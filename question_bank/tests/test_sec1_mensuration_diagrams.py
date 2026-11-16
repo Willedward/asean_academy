@@ -779,6 +779,7 @@ def test_applying_all_batches_clears_strict_geometry(repository_root, tmp_path):
 def test_apply_revisions_files_and_records_the_decisions(repository_root, tmp_path):
     bank = copy_bank(repository_root, tmp_path)
     before = json.loads((bank / "questions" / "g5-l5-002.json").read_text())
+    added_before = json.loads((bank / "questions" / "g5-l2-011.json").read_text())
     count = json.loads((bank / "diagram_audit.json").read_text())["diagram_question_count"]
     report = regenerate_batch(bank, "B002", apply=True, add=NEW_FIGURES["B002"])
     assert report.ok
@@ -795,7 +796,9 @@ def test_apply_revisions_files_and_records_the_decisions(repository_root, tmp_pa
 
     added = json.loads((bank / "questions" / "g5-l2-011.json").read_text())
     assert added["stem"][1] == {"type": "asset_ref", "asset_key": "g5-l2-011-diagram"}
-    assert added["revision"] == 2
+    # g5-l2-011 already has its figure, so regenerating keeps its revision and file.
+    assert added["revision"] == added_before["revision"]
+    assert added["assets"][0]["path"].endswith(f"-r{added['revision']}.svg")
     audit = json.loads((bank / "diagram_audit.json").read_text())
     decision = next(item for item in audit["decisions"] if item["question_key"] == "g5-l2-011")
     assert decision["decision"] == "diagram_added"
@@ -826,3 +829,42 @@ def test_the_contradictory_wording_is_refused():
     )
 
     assert sm.text_only_reason(prompt) is not None
+
+
+def test_a_drilled_solid_can_be_asked_for_its_surface_area(tmp_path):
+    inputs = {"side": cm(14), "radius": cm(3.5), "asks": "surface_area"}
+    stated = (
+        "A cube of side 14 cm has a cylindrical hole of radius 3.5 cm drilled straight through it."
+    )
+    diagram = sm.cube_cylindrical_hole(inputs, ["1407"])
+    forbidden = set(diagram.generation_spec["forbidden_visible_labels"])
+
+    assert diagram.content_findings == []
+    assert findings(tmp_path, diagram, ["1407"], stated) == []
+    # 6 × 14² = 1176, two circles 77, curved lining 308.
+    assert {"1407", "1176", "77", "308"} <= forbidden
+    assert sm.cube_cylindrical_hole(inputs, ["2205"]).content_findings
+    with pytest.raises(UnsupportedDiagram):
+        sm.cube_cylindrical_hole({**inputs, "asks": "mass"})
+
+
+def test_corner_removed_algebra_can_state_the_width_and_keep_the_equation_linear(tmp_path):
+    inputs = {
+        "width": cm(12),
+        "height_extra": 3,
+        "cut_width": cm(5),
+        "cut_height": cm(3),
+        "remaining_area": {"value": 93, "unit": "cm²"},
+    }
+    stated = "A rectangle measures 12 cm by (x + 3) cm. A 5 cm by 3 cm corner is removed."
+    diagram = sm.corner_removed_algebra(inputs, ["6"])
+    spec = diagram.generation_spec
+
+    assert diagram.content_findings == []
+    assert findings(tmp_path, diagram, ["6"], stated) == []
+    assert spec["dimensions"] == {"expressions": ["(x + 3) cm"]}
+    assert "12 cm" in diagram.alt_text
+    assert {"6", "9"} <= set(spec["forbidden_visible_labels"])
+    # x = 6 is drawn at a neutral size, and the stated width is drawn to scale.
+    assert abs(spec["neutral_lengths"][0]["drawn"] - 6) >= 1.2
+    assert sm.corner_removed_algebra(inputs, ["5"]).content_findings

@@ -510,7 +510,82 @@ def sas_condition(inputs: dict[str, Any], answers: Sequence[str] = ()) -> Diagra
     )
 
 
+def _angle_text(item: dict[str, int]) -> str:
+    """Write an angle expression in x, such as (2x + 10)° or 2x°."""
+    if item["constant"] == 0:
+        coefficient = "" if item["coefficient"] == 1 else item["coefficient"]
+        return f"{coefficient}x°"
+    return _text(item, "°")
+
+
+def congruent_angle_expressions(inputs: dict[str, Any], answers: Sequence[str] = ()) -> Diagram:
+    """Congruent triangles ABC and PQR whose angles A, P and Q are given in x; find angle C.
+
+    The figure shows the correspondence: one arc at A and at P, two arcs at B and at Q. The
+    expressions themselves stay in the question (recorded in ``omitted_givens``), because a label
+    such as (2x + 10)° does not fit inside the angle beside its arc. Both triangles are drawn with
+    their true angles; angle C, the answer, is not labelled.
+    """
+    a_expr, p_expr, q_expr = inputs["a"], inputs["p"], inputs["q"]
+    x = _solve_equal(a_expr, p_expr)
+    angle_a = a_expr["coefficient"] * x + a_expr["constant"]
+    angle_b = q_expr["coefficient"] * x + q_expr["constant"]
+    angle_c = 180 - angle_a - angle_b
+    _require(min(angle_a, angle_b, angle_c) > 0, "The expressions give an impossible triangle.")
+    ra, rb = math.radians(angle_a), math.radians(angle_b)
+    ac = math.sin(rb) / math.sin(ra + rb)
+    base = [(0.0, 0.0), (1.0, 0.0), (ac * math.cos(ra), ac * math.sin(ra))]
+    _, _, x1, _ = _span(base)
+    # PQR is ABC turned through 180°, so every angle keeps its size and its partner.
+    copy = _placed_right_of(_rotated(base, 180), x1 + 0.45)
+    points = {"A": base[0], "B": base[1], "C": base[2], "P": copy[0], "Q": copy[1], "R": copy[2]}
+    figure = _Scene(points, max_width=500, max_height=230, top=48)
+    figure.shape("ABC", "ABC")
+    figure.shape("PQR", "PQR", fill=FILL_ALT)
+    figure.relate("congruent", figures=["ABC", "PQR"])
+    canvas = figure.canvas
+    canvas.angle_arc("angle-A", "A", "B", "C", 34, round(angle_a, 2))
+    canvas.angle_arc("angle-P", "P", "Q", "R", 34, round(angle_a, 2))
+    for vertex, first, second in (("B", "C", "A"), ("Q", "R", "P")):
+        canvas.angle_arc(f"angle-{vertex}", vertex, first, second, 30, round(angle_b, 2))
+        canvas.angle_arc(f"angle-{vertex}2", vertex, first, second, 38, round(angle_b, 2))
+    figure.relate("matching_angles", angles=["angle-A", "angle-P"], figures=["ABC", "PQR"])
+    figure.relate("matching_angles", angles=["angle-B", "angle-Q"], figures=["ABC", "PQR"])
+    first, second = figure.centre("ABC"), figure.centre("PQR")
+    for name in "ABC":
+        figure.vertex_label(name, away_from=first)
+    for name in "PQR":
+        figure.vertex_label(name, away_from=second)
+    labels = {key: _angle_text(inputs[key]) for key in ("a", "p", "q")}
+    reason = "An angle expression stated in the question; the arcs show which angles correspond."
+    for key in ("a", "p", "q"):
+        for value in (inputs[key]["coefficient"], abs(inputs[key]["constant"])):
+            if value and not any(item["value"] == number(value) for item in figure.omitted):
+                figure.omit(number(value), reason)
+    return figure.scene(
+        template="congruent_angle_expressions",
+        inputs=inputs,
+        kind="congruent_triangles",
+        dimensions={"A": labels["a"], "P": labels["p"], "Q": labels["q"]},
+        title="Congruent triangles ABC and PQR",
+        alt_text=(
+            "Two triangles ABC and PQR, with PQR turned upside down. Angles A and P each have one "
+            "arc, and angles B and Q each have two arcs."
+        ),
+        answers=answers,
+        derived=[x, angle_a, angle_b, angle_c],
+        findings=_key_findings(angle_c, answers),
+        extra={"forbid_right_angle_marker": True},
+    )
+
+
 def shared_side(inputs: dict[str, Any], answers: Sequence[str] = ()) -> Diagram:
+    """Triangles ABC and ADC on either side of their shared side AC.
+
+    With no inputs the sides carry only their equal-length ticks. With ``ab``, ``ad`` and ``dc``
+    expressions in x, the congruence AB = AD and BC = DC fixes x, and the figure labels those
+    three sides; the perimeter of ABCD is the value withheld.
+    """
     points = {"A": (0.0, 1.0), "C": (0.0, -0.72), "B": (-0.74, 0.28), "D": (0.74, 0.28)}
     figure = _Scene(points, max_width=340, max_height=320, top=44)
     figure.canvas.polygon(("A", "B", "C", "D"), role="figure")
@@ -526,20 +601,47 @@ def shared_side(inputs: dict[str, Any], answers: Sequence[str] = ()) -> Diagram:
     centre = figure.centre("ABCD")
     for name in "ABCD":
         figure.vertex_label(name, away_from=centre)
-    figure.omit_codes("1", "2", "3", "4")
+    if "ab" not in inputs:
+        figure.omit_codes("1", "2", "3", "4")
+        return figure.scene(
+            template="shared_side",
+            inputs=inputs,
+            kind="shared_side",
+            dimensions={"sides": "AB = AD and BC = DC, with AC shared"},
+            title="Triangles ABC and ADC sharing side AC",
+            alt_text=(
+                "Two triangles ABC and ADC, on either side of their shared side AC. AB and AD have "
+                "one tick, and BC and DC have two ticks."
+            ),
+            answers=answers,
+            words=TEST_NAMES,
+            extra={"answer_kind": "classification_code", "forbid_right_angle_marker": True},
+        )
+    ab, ad, dc = inputs["ab"], inputs["ad"], inputs["dc"]
+    x = _solve_equal(ab, ad)
+    long_side = ab["coefficient"] * x + ab["constant"]
+    short_side = dc["coefficient"] * x + dc["constant"]
+    _require(long_side > 0 and short_side > 0, "The expressions give an impossible side.")
+    perimeter = 2 * (long_side + short_side)
+    labels = {key: f"{_text(inputs[key])} cm" for key in ("ab", "ad", "dc")}
+    figure.length_label(labels["ab"], "A", "B", away_from=centre)
+    figure.length_label(labels["ad"], "A", "D", away_from=centre)
+    figure.length_label(labels["dc"], "D", "C", away_from=centre)
     return figure.scene(
         template="shared_side",
         inputs=inputs,
         kind="shared_side",
-        dimensions={"sides": "AB = AD and BC = DC, with AC shared"},
-        title="Triangles ABC and ADC sharing side AC",
+        dimensions={"AB": labels["ab"], "AD": labels["ad"], "DC": labels["dc"]},
+        title="Congruent triangles ABC and ADC sharing side AC",
         alt_text=(
-            "Two triangles ABC and ADC, on either side of their shared side AC. AB and AD have one "
-            "tick, and BC and DC have two ticks."
+            f"Two triangles ABC and ADC, on either side of their shared side AC. AB is marked "
+            f"{labels['ab']}, AD is marked {labels['ad']} and DC is marked {labels['dc']}. AB and "
+            "AD have one tick, and BC and DC have two ticks."
         ),
         answers=answers,
-        words=TEST_NAMES,
-        extra={"answer_kind": "classification_code", "forbid_right_angle_marker": True},
+        derived=[x, long_side, short_side, perimeter],
+        findings=_key_findings(perimeter, answers),
+        extra={"forbid_right_angle_marker": True},
     )
 
 
@@ -1736,6 +1838,7 @@ TEMPLATES: dict[str, Callable[..., Diagram]] = {
         congruent_pentagons,
         sas_condition,
         shared_side,
+        congruent_angle_expressions,
         similar_edges,
         similar_perimeter,
         similar_angle,
@@ -2007,7 +2110,11 @@ PATTERNS: list[tuple[str, re.Pattern[str], Callable[[re.Match[str]], dict[str, A
 # draw a false relationship, so the question stays text-only.
 TEXT_ONLY: list[tuple[re.Pattern[str], str]] = [
     (
-        re.compile(r"enlarged by scale factor 3/2 and then reduced by scale factor 2/3"),
+        # The factors may be typed as text or set as inline maths, which leaves only spaces here.
+        re.compile(
+            r"enlarged by scale factor\s+(?:3/2\s+)?and then reduced by scale factor"
+            r"(?:\s+2/3)?\s*\.\s*The resulting triangle is enlarged again"
+        ),
         "An accurate chain draws the second reduction back at the original size, which shows the "
         "cancelling step this item assesses. Any other sizes would draw false factors.",
     ),
