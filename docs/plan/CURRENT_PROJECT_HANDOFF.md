@@ -1,190 +1,161 @@
 # Current project handoff
 
-Updated: 11 November 2026 (Asia/Singapore)
+Updated: 17 November 2026 (Asia/Singapore)
 
 This is the short restart file for a new session or collaborator. Read it before loading
 the larger plans; do not use the full chat transcript as project state.
 
-## Start here: state on 11 November 2026
+## Start here: state on 17 November 2026
 
-This section replaces the older status notes further down, which are kept as history. Where they
-disagree, trust this section and the repo.
+This is the current operating summary. For evidence and the full delivery sequence, read
+[`REPOSITORY_RECONCILIATION_AUDIT_2026_11_16.md`](REPOSITORY_RECONCILIATION_AUDIT_2026_11_16.md)
+and [`LAUNCH_EXECUTION_ROADMAP_2026_11_16.md`](LAUNCH_EXECUTION_ROADMAP_2026_11_16.md). Older notes
+below are archival and must not be used as the active queue without checking the current repository.
 
-### What we are building towards
+### Product and schedule
 
-A beta pilot for the ASEAN Scholarship Sec 3-entry test: Indonesian applicants entering Secondary 3
-in Singapore, tested at Sec 1-2 level in Mathematics and English. Both Sec 1 and Sec 2 Mathematics
-and English are in the pilot, and the AI tutor is on.
+- The requested pilot includes Mathematics (Sec 1 and Sec 2), English, GAT, leagues and automated
+  essay marking. The tutor also remains in scope.
+- Target: invited free beta at the end of December 2026; small paid pilot in early January 2027.
+  These are gated planning targets, not release promises.
+- General feature work is paused through 27 November for finals. William separately authorised
+  preparation priorities 1–11: baseline reconciliation, diagnostic packet exports, handoff refresh,
+  populated-database upgrade/import regressions, cross-subject readiness reporting and locked-lesson
+  navigation/error states, the GAT schema/persistence/assessment foundation, and the XP/streak/league
+  foundation, the offline essay worker with a fake provider, fake orders/payments/access, and
+  consolidation with combined verification. These are complete locally within their stated scopes;
+  release and hosted acceptance requirements remain outstanding.
+- The CTO expects 30–40 hours/week after finals; reviewer and Alvaro availability remains to be
+  confirmed. Multiple Claude and Codex subscriptions can support parallel implementation sessions,
+  but do not add human academic approval capacity.
 
-### Decisions already made by William
+### Current Git and local changes
 
-Don't ask about these again.
+- Work on `audit/reconcile-2026-11-16`, verified code checkpoint
+  `33e25c0f7a9e21f859dcc671807dad06e547e5f4`, followed by the documentation checkpoint.
+  The reconciliation baseline is merge commit `2897e8e25d95f82e5f2ec9e499a51ec1d89cd78d`.
+  This preserves local handover commit `5feff105` and merges integration `3e6bbade` without
+  conflicts. No push or PR has been made.
+- Before continuing after the pause, fetch and check whether GitHub integration has advanced. If it
+  has, merge its new tip into this branch and rerun the affected checks.
+- Priority 11 preserved the accumulated work in eight local commits plus the final documentation
+  commit. See [`CONSOLIDATION_REVIEW_2026_11_17.md`](CONSOLIDATION_REVIEW_2026_11_17.md) for the
+  commit map, exact verification and prepared draft PR. These have not been pushed or submitted.
+  A fresh fetch on 17 November confirmed integration remains `3e6bbade`.
+- Committed preparation includes the six generated diagnostic reviewer packets, November 16
+  planning documents, this refreshed handoff, the populated-database regression tests and their CI
+  step/documentation, the cross-subject report CLI/tests/CI artifacts, learner navigation/error fixes,
+  draft-only GAT source contracts/importer/repository/tests with additive migration 55, and engagement
+  policy/ledger/streak/league repository/tests with additive migration 56, plus fake essay-worker
+  polling/expiry recovery, CLI/tests and additive migration 57, plus isolated fake-payment
+  contracts/gateway/repository/tests and additive migration 58, plus deletion preview compatibility
+  and integration regressions.
+  Preserve these files. The old
+  `.n6-b002-chart-requests.json` and `CODEX_TO_CLAUDE_HANDOFF_2026_11_09.md` are historical; they are
+  not the active work queue.
 
-- **Work order:** Mathematics batches, then the Mathematics diagrams, the two-course gate and the
-  staging test. English fixes come after that, because Mathematics review starts first.
-- **English in the pilot:** required, so the two-course gate stays as it is.
-- **English level:** the same Sec 3-entry test as Mathematics, Sec 1-2 level. The paper has no
-  editing questions and no "answer in your own words" questions. See
-  `docs/plan/ENGLISH_LEVEL_REVIEW_SEC3_2026_11.md`.
-- **Tutor:** Gemini only for the pilot, no premium routing. Model switching must stay easy for the
-  full launch (see "Switching tutor models").
-- **Content fix decisions** in `docs/plan/CONTENT_FIX_LEDGER.md`: D1 A, D2 A, D3 A, D4 B, D5 B, D6 B,
-  D7 A, D8 C, D9 A. For D3, area and volume scale factors and standard form stay, with teaching;
-  other flagged topics are rewritten in scope. D8 C means fix categories 1-3 first, then the rest;
-  both are now done for every batch except the held Sec 1 N2 batches.
+### Verified content and technical state
 
-### Rules that CI or the release process depend on
+- Mathematics: 38 banks, 19 topic groups, 2,052 questions; `catalogue-validate` and
+  `authoring-validate` pass with 0 errors and 0 duplicate errors. There are 45 lint warnings to
+  triage, including possible answer/solution mismatches, hint leaks, near-duplicates and notation.
+- Review readiness including diagnostics: 94 batches; 90 ready, 4 complete, 0 blocked, 0 in progress,
+  0 pending assets. All 19 diagnostic batches have reviewer packets. Readiness means review can be
+  assigned; it is not academic approval or publication.
+- English: 51 lessons, 214 question records / 882 scored parts, 78 passages, 25 forms, 13 essay
+  prompts and 1 rubric. Foundation and authoring validators pass; recorded decisions remain pending.
+- Maths and English source content remains draft. The content and test results do not establish a
+  hosted end-to-end release. Hosted API readiness/authenticated learner flows still need fresh
+  verification.
+- Baseline checks on this merged commit: question-bank tests 1,029 passed; API tests 318 passed and
+  34 PostgreSQL-dependent tests skipped; web lint/typecheck passed; 189 web tests passed; production
+  web build passed. See the audit for command/environment details.
+- Priority 4 adds four real PostgreSQL upgrade/import regressions, all passing on a disposable local
+  database. CI now runs them in a named step. See
+  [`POPULATED_DATABASE_UPGRADE_TESTS.md`](POPULATED_DATABASE_UPGRADE_TESTS.md) for scenarios and commands.
+- Priority 5 adds source-only Maths/English inventory and explicit unverified GAT, essay, league,
+  tutor, hosted/operations and paid-pilot evidence checks. See
+  [`CROSS_SUBJECT_LAUNCH_READINESS.md`](CROSS_SUBJECT_LAUNCH_READINESS.md). Reports remain blocked;
+  authoritative database/runtime evidence adapters and human decisions are still required.
+- Priority 6 handles locked lesson starts explicitly, preserves lesson content after a failed practice
+  start and offers manual recovery from unexpected page errors. Diagnostic suggestions explain that
+  prerequisites may apply. Local tests do not replace a hosted learner walkthrough.
+- Priority 7 adds GAT's own source schema, transactional revisioned imports, protected inventory roles
+  and PostgreSQL assessment sessions with autosave, timing, deterministic scoring and concurrency
+  checks. All content contracts are draft-only; no learner endpoint or release is enabled. See
+  [`GAT_ASSESSMENT_FOUNDATION.md`](GAT_ASSESSMENT_FOUNDATION.md) for commands and remaining integration.
+  The 30 distinct GAT/upgrade regression checks passed locally, including 9 GAT PostgreSQL cases;
+  normal bootstrap also applied optional migration 55 and verified existing Maths/English content.
+- Priority 8 adds explicit versioned XP policies, an append-only ledger with compensating events,
+  derived streaks, opt-in pseudonymous cohort leagues, deterministic ties and local-week rollover.
+  Policies/accounts/cohorts are not seeded and no completion hooks or learner endpoints are enabled.
+  See [`ENGAGEMENT_FOUNDATION.md`](ENGAGEMENT_FOUNDATION.md) for provisional semantics and remaining W4 work.
+  All 25 targeted policy/engagement/upgrade checks passed; normal bootstrap applied optional migration 56
+  and verified existing Maths/English content in the disposable database.
+- Priority 9 adds a bounded offline worker for `development-fake`/`deterministic-fake-v1`, persisted
+  leases, expired-attempt recovery, safe failure messages and explicit-reservation retries. Fake
+  output is excluded from learner feedback reports. No live provider, learner request endpoint or
+  release/consent/calibration decision is enabled. See [`ESSAY_FAKE_WORKER.md`](ESSAY_FAKE_WORKER.md).
+  Verification passed: 351 API tests, 13 worker PostgreSQL cases, 4 populated-upgrade/import cases
+  and the existing non-fake essay submission/provider/report PostgreSQL regression. Normal bootstrap
+  applied optional migration 57 and verified existing content. The development database server is stopped.
+- Priority 10 adds server-priced synthetic orders, signed fake notifications, durable replay handling,
+  atomic order-scoped access grants/revocations and missing-notification reconciliation. No real
+  gateway, checkout route or production access enforcement is enabled. See
+  [`FAKE_PAYMENT_FOUNDATION.md`](FAKE_PAYMENT_FOUNDATION.md) for the explicit test policies and W5 work.
+  All 35 targeted checks passed: 11 contract, 20 payment PostgreSQL and 4 populated-upgrade/import
+  tests. Normal bootstrap applied migration 58 and verified existing Maths/English content.
+- Priority 11's combined checks passed: 1,044 question-bank, 362 API unit, 95 distinct PostgreSQL
+  checks (94 in the full run plus the additional minimum-schema case), 196 web tests, web contracts/
+  types/lint and the 204-page production build. Fixed erasure-preview coverage/freshness for the new
+  foundations, refetching page retry and linting generated E2E builds. The existing restore drill
+  verified its 33 listed tables; expanding recovery coverage remains Priority 16.
+  Browser expectations were met with 24 ordinary passes and **two existing expected failures**:
+  checkpoint progression after a wrong answer and restoration of unlocked help on resume. Repair
+  these in Priority 14; a green runner does not establish that these journeys work.
+  Local databases were cleaned up and the temporary server stopped. See the consolidation report.
 
-- PRs target `feature/bulk-question-authoring-pipeline`. `main` is 750+ commits behind and
-  unprotected. The Render review site deploys the integration branch automatically once checks pass.
-- A content PR changes exactly one claimed batch, on the exact branch
-  `fix/<batch-id>-willedward`. `question-bank authoring-pr-check` enforces this; run it locally with
-  `--changed-files`, `--head-branch` and `--output`.
-- Bump `revision` on every changed question. Keep `status` as `draft`. Never record a Mathematics or
-  editorial approval, because only human reviewers do that.
-- Diagrams: keep the old SVG, add a revisioned file (`-r2`), and update `sha256` and
-  `generation_spec`. Draw only through the checked generators in
-  `question_bank/src/question_bank/diagrams/`. A stored template overrides the prompt, so a rewritten
-  prompt keeps its old figure unless the template changes too.
-- Never edit an existing migration, force-push a shared branch, commit secrets or learner data, or
-  use paid LLM APIs for content.
-- Check every changed item through `question_bank.checking.check_answer` with right and plausible
-  wrong answers, and with every form the old version accepted. A trailing `\%` in `canonical_latex`
-  is what lets "40%" pass; removing it rejected correct answers on 18 Sec 1 N3 items until #568 and
-  #603-#605. Grep `services/learning_api/tests` for changed keys, because tests can assert on
-  content.
-- Merge only when all 5 named checks pass on the PR's current head, using `gh pr merge --merge
-  --match-head-commit`. A missing check counts as not passed. Don't use `--delete-branch` while a
-  worktree depends on the branch, and never run agent git commands in the main checkout.
-- Known CI noise: a browser-journey "socket hang up", the slow two-course-track spec, and "window is
-  not defined" in the web job. Read the log, then rerun once.
+### Work order when project execution resumes
 
-### Done
+The proposed next independent preparation task is Priority 12 (security and ownership regressions).
+Priorities 12–17 are listed in the consolidation report; wait for William's request before starting
+another priority. The following post-finals release sequence still applies.
 
-- **Mathematics questions, all fix categories:** categories 1-3 first, then answer leaks and
-  plain-text maths (#437-#508), then duplicates, teaching gaps and polish (76 batch PRs, #515-#633,
-  including G4/G5 #610-#617). Every batch except the 4 held Sec 1 N2 batches was cleaned. Over
-  400 answer keys changed, mostly where duplicates got new numbers; each PR body lists them old and
-  new. Reviewers should treat these as new items.
-- **Lessons:** 238 of 327 lesson findings fixed in 19 PRs (#558-#642), including the Sec 1 G5 figures
-  D-22 to D-31, new worked examples under D7 A, and the D1 S$ gloss. New chart and polygon templates
-  were added to the generators.
-- **Checks on the final state (10 November):** `catalogue-validate` and `authoring-validate` 0 errors,
-  0 duplicates, 2,052 questions; `review-readiness` 71 ready, 4 approved, 0 blocked, 0 in progress;
-  all 8,995 maths blocks in questions, lessons and English parse in KaTeX (two `\pih` typos fixed in
-  `g5-l5-501`); no answer form accepted before this pass is now rejected across 1,636 changed
-  questions.
-- **Ledger:** records carry a `resolution`: `fixed_in_content` or `left_open`, with batches and PRs.
-  Statuses are never updated.
-- **English:** quality findings 270 to 27 (#588-#631). Banked cloze keys no longer follow bank order,
-  vocabulary targets appear in their sentences, the longest option is no longer the key, and the
-  three diagnostic forms no longer share one key sequence. Six validator rules stop these recurring.
-  The v2 diagnostic generator now refuses to overwrite the hand-fixed content (#636).
-- **App:** hint maths renders inline (#525); diagnostic answers save on Next and resume at the first
-  unanswered question (#526); tutor provider and model are deploy variables (#532); admin and learner
-  accessibility (#432, #436, #637, #640), including animations that stop within 5 seconds and fixed
-  heading order; the admin content status route (#442).
-- **Tooling:** plain-text maths lint warns (#627, 23 questions flagged, 16 in Sec 1 N2); hint-leak lint
-  no longer crashes on fractions (#624).
-- **Diagnostic:** connected to the Mathematics course (#418-#431). Students wait on human approval of
-  its 76 questions. The English diagnostic is 43 parts in 60 minutes (#370).
-- **Release:** two-course gate (#313), single invitation (#280).
-- **Review deploy fixed (#648):** every review-API deploy from 9 November 10:58 UTC failed, because
-  three G5 diagnostic questions reused revision 1's figure filename at revision 2 and
-  `math_question_assets.storage_path` is unique across revisions. CI imports into an empty database,
-  so it never saw it. Question assets now need an `-rN` filename from revision 2. The first good
-  deploy since then is `a12cefd5` (10 November 15:53 UTC). To check what the live API runs, read the
-  `x-release-sha` header on `/api/v1/ready`, and see Render's deploy statuses on GitHub.
-- **Second pass, 10-11 November:**
-  - Visual check of 380 practice questions and all 87 lessons in the real app at 390 and 1440 px,
-    with six display bugs fixed: equations cut off on phones, stranded punctuation, glued sentences,
-    the generic recall message, prompt size and step alignment, and split spaced numbers
-    (#651-#661).
-  - New generator templates: balance scale, angle types with reflex arcs, a points-only grid,
-    sine/cosine, and label placement that avoids plotted lines (#654, #690, #695, #700, #702).
-  - The Sec 1 S1 diagram audit (#657). The five test-pinned questions were fixed (#662-#677).
-  - D3 A congruence rewrites in Sec 2 G2 (#686, #687, #696, #699). New keys: `g2-l3-502` 55,
-    `g2-l3-509` 10, `g2-l4-505` 44, `g2-l4-509` 70; also `n3-l1-001` 64 and `g5-l5-005` 1407.
-  - 11 manifests now cite house rules v2 (CFL-612, 787, and Sec 2 N7).
-  - English: nine editing items and six correct-the-text prompts replaced, with rules against both;
-    diagnostic and mock passages at 300-450 words, with a rule; 12 draft essay prompts; a
-    form-equivalence report, `question-bank english-form-equivalence` (#649-#683). English findings
-    are down to 23.
+1. Refresh Git and hosted status; confirm exact candidate SHA, API/web readiness and Google sign-in
+   journey. Human sign-in and staging walkthrough are required.
+2. Resolve the M0 decisions in the roadmap: reviewer roster/hours, GAT blueprint/content owner,
+   English route, N2 reopening, five legacy seed questions, diagnostic outcome-tag metadata path,
+   `n5-l1-515` intent, Maths full-mock promise, payment entity/provider and release environment.
+3. Begin Mathematics review from `docs/plan/MATH_REVIEWER_GUIDE.md`; prepare the English reviewer
+   route with its educator. Start with technically ready material, while reviewers return corrections
+   in the normal workflow. Keep every source `draft` until humans record their decisions.
+4. Continue technical foundations in the roadmap: authoritative cross-subject release evidence adapters,
+   hosted acceptance of learner error states, GAT blueprint/content and HTTP/learner/review integration,
+   live essay provider,
+   verified XP completion adapters and league API/UI integration, and real payment/entitlement paths
+   built from the isolated fake-payment foundation (not by treating test grants as live access).
+5. Reforecast the beta and paid-pilot windows from accepted PR throughput, reviewer hours, essay
+   calibration, merchant activation and hosted evidence. If a gate misses, move the date.
 
-### Still to do, in suggested order
+### Content and change-control rules
 
-1. **Staging test on the review site.** William signs in with Google. Check the site loads first: its
-   API timed out on 5 and 9 November. Click through review, a mock, the tutor and calibration, and do
-   the B5 accessibility check with a phone screen reader. None of the rewritten content or the new
-   lesson figures has been viewed in the app yet, so look at some.
-2. **Start Mathematics review** with `docs/plan/MATH_REVIEWER_GUIDE.md`, from the 71 ready batches.
-3. **Questions for William,** below.
-4. **English educator:** the 27 baseline findings left (11 replacement vocabulary words, 16 lesson
-   examples that copy assessment), vocabulary that looks too hard for Sec 1-2 (for example tenable,
-   equivocal, circumspect, cogent), six editing-type practice items the real paper doesn't have, four
-   diagnostic passages under 300 words, and form equivalence (plan: the educator rates each target
-   word, swap outliers between forms, lengthen passages to 300-450 words, add a per-form equivalence
-   report, and alternate baseline and endline forms in the pilot). `eb-l5-203` gap 5 may take "rapid" as well as "steady".
-5. **Production:** Railway staging and production aren't set up and no GitHub secrets exist. See
-   `docs/plan/RELEASE_OPERATIONS.md` and `docs/plan/HOSTED_STAGING.md`.
+- Keep authored content `draft`; bump question revisions when question content changes. Never write
+  human Mathematics/editorial approvals, essay calibration results, guardian consent or release
+  evidence on anyone's behalf.
+- For a question-content change, follow the current one-claimed-batch-per-PR workflow and regenerate
+  that batch's reviewer packet with the supported exporter. Do not hand-edit exported packets as the
+  source of truth.
+- Preserve prior SVGs and use the checked diagram generators and revisioned asset paths when a
+  figure changes. Validate answers against accepted and plausible incorrect forms.
+- Do not edit existing migrations, force-push shared branches, or commit secrets or learner data.
+  Keep production provider credentials and costs separate from coding-subscription accounts.
 
-### Left open after the cleanup pass
+## Historical implementation notes (11 November and earlier)
 
-Ledger records with `resolution.status` `left_open` (112). By kind:
-
-- **Policy or tooling:** total_marks equal to difficulty, calculator flags, manifests citing house
-  rules v1, generation_spec shape, diagram audits (Sec 1 S1 `diagram_audit.json`, CFL-426), the lesson
-  length metric (CFL-547), and terminology policy records.
-- **Difficulty relabels:** need blueprint rebalancing (for example CFL-386, 458, 461, 462, 472, 501).
-- **Generators that don't exist:** the balance figure in `n7-lesson-01`, the angle-types figure in
-  `g1-lesson-01`, the points-only figure in `n6-lesson-01`, sine and cosine templates (CFL-384), and
-  optional figures for text-only items (CFL-465, 466, 474, 479, 481, 489, 504).
-- **Pinned by tests:** `s1-l3-001`, `g5-l2-011`, `g5-l4-010`, `g5-l5-005`, `n3-l1-001`.
-- **Held:** Sec 1 N2 (D4) and the five older calibration questions outside any batch (below).
-- **Scope:** formal congruence and similarity tests (CFL-580) stay taught, because bank items
-  `g2-l3-502`, `g2-l3-509`, `g2-l4-505` and `g2-l4-509` still use them; f(x) notation (CFL-406).
-
-### Questions for William
-
-New:
-
-- **Diagnostic outcome tags:** the fix for B13, E13, B28, E27 and E28 is ready and tested, but all 19
-  diagnostic manifests store `plan.json`'s checksum, so it must change 19 batches in one PR, which
-  pr-check rejects. Recommended: approve one multi-batch PR as an exception. The patch is kept with
-  the coordinator's notes.
-
-- **Locked lessons:** Learn and Progress link to locked lessons, where "Start draft practice" leads to
-  an error page. Recommended: show the lock state up front.
-- **Tutor plan sheet:** unreachable (the API never sends `tutor_plan_required`), links to `/plans`
-  (404), and "Send this to my parent" does nothing. Recommended: hide it for the pilot.
-- **Older calibration questions** `n1-l3-01`, `n1-l1-04`, `n1-l1-14`, `n1-l1-15`, `n1-l2-11`: live in
-  Sec 1 N1 pools (practice, unit checkpoint, reserve), outside any batch, so pr-check blocks edits.
-  `n1-l3-01`'s alt text reads its answers aloud. Recommended: a sanctioned seed-question path in
-  pr-check, then fix them; or remove them from the pools.
-- **Sec 1 N2:** D4 B says reopen after the ranked batches, which is now. Reopening cancels its human
-  approvals, so it needs an explicit yes.
-- `n5-l1-515` prints 5a/5b and the key agrees. 5a/6b (CFL-598) would change the answer: which was
-  intended?
-
-Earlier judgement calls, each easy to reverse:
-
-- Sec 1 S1 coded items at difficulty 3+ now take a display code plus a reason code (D6 B).
-- D3 A rewrites: Sec 1 N1 divisor counts, completing squares and cubes, bounds, scaled inequalities and
-  the section formula; Sec 1 N6 composite functions; Sec 1 N5 factorising by grouping; Sec 2 N6 uses
-  symmetry instead of x = -b/(2a); Sec 2 S2 uses listing and trees instead of the multiplication rule.
-- GST glossed; n3-lesson-05's 9% GST example became a generic 8% sales tax.
-- Text-only "is it right-angled?" items in Sec 2 G4 under D6 B.
-- `simplified_fraction` on Sec 1 N5 "simplest form" items, and `expanded` rejecting `6(x+2)` on
-  "Simplify" items.
-- `s1-l2-015` replaced with an issue-code item; `g5-l3-011` asks for the perimeter (key 44).
-- `g1-l4-011` stays text-only, because a drawn polygon shows its number of sides.
-- Diagnostic outcome tags (B13, E13, B28, E27, E28) are wrong in `plan.json`. Recommended: per-item
-  overrides in the generator.
-- Diagnostic form design: 13 of 19 topic groups use different outcomes across the two forms.
-  Recommended: report at topic level for the pilot.
-- Diagnostic balance: recommended replacing B28 with a trigonometry item, B29 to 2 marks, E30 to 3, and
-  relabelling B34, B35, E11 and E36 as difficulty 2. E35 (frequency density) needs confirming against
-  the syllabus.
+The following detailed notes were accurate for earlier implementation stages. Their counts, pending
+lists, branch tips, environment names and deployment statements may now be stale. Use the current
+Start here, audit and roadmap above for today's decisions; verify repository and hosting state before
+reusing any operational instruction below.
 
 ### Switching tutor models
 
