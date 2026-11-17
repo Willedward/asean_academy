@@ -1,13 +1,18 @@
 import type { components } from "./schema";
 import { createApiClient } from "./client";
-import { apiErrorMessage } from "./errors";
+import { apiErrorMessage, apiRequestError } from "./errors";
 
-export type LessonProgressResponse = components["schemas"]["LessonProgressResponse"];
+export type LessonProgressResponse =
+  components["schemas"]["LessonProgressResponse"];
 export type ProgressResponse = components["schemas"]["ProgressResponse"];
-export type CheckpointProgressResponse = components["schemas"]["CheckpointProgressResponse"];
-export type LearningHomeResponse = components["schemas"]["LearningHomeResponse"];
-export type LessonSectionProgressResponse = components["schemas"]["LessonSectionProgressResponse"];
-export type ActiveRecallAttemptResponse = components["schemas"]["ActiveRecallAttemptResponse"];
+export type CheckpointProgressResponse =
+  components["schemas"]["CheckpointProgressResponse"];
+export type LearningHomeResponse =
+  components["schemas"]["LearningHomeResponse"];
+export type LessonSectionProgressResponse =
+  components["schemas"]["LessonSectionProgressResponse"];
+export type ActiveRecallAttemptResponse =
+  components["schemas"]["ActiveRecallAttemptResponse"];
 
 function fixtureGuard(): void {
   if (process.env.NEXT_PUBLIC_USE_API_FIXTURES === "true") {
@@ -23,13 +28,16 @@ export async function startLesson(
     "/api/v1/lessons/{lesson_key}/start",
     { params: { path: { lesson_key: lessonKey } } },
   );
-  if (error || !data) throw new Error(apiErrorMessage(error, response.status));
+  if (error || !data) throw apiRequestError(error, response.status);
   return data;
 }
 
-export async function getProgress(accessToken?: string): Promise<ProgressResponse> {
+export async function getProgress(
+  accessToken?: string,
+): Promise<ProgressResponse> {
   fixtureGuard();
-  const { data, error, response } = await createApiClient(accessToken).GET("/api/v1/progress");
+  const { data, error, response } =
+    await createApiClient(accessToken).GET("/api/v1/progress");
   if (error || !data) throw new Error(apiErrorMessage(error, response.status));
   return data;
 }
@@ -44,7 +52,6 @@ export async function getLearningHome(
   if (error || !data) throw new Error(apiErrorMessage(error, response.status));
   return data;
 }
-
 
 export async function getLessonSectionProgress(
   lessonKey: string,

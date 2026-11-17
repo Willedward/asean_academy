@@ -2,6 +2,7 @@ import {
   AlertTriangle,
   Clock3,
   Construction,
+  Lock,
   PlayCircle,
   RefreshCw,
 } from "lucide-react";
@@ -57,6 +58,27 @@ export function LiveLessonError({
         <Button variant="primary" icon={RefreshCw} onClick={onRetry}>
           Try again
         </Button>
+        <Button href="/learn">Back to learning</Button>
+      </Card>
+    </div>
+  );
+}
+
+export function LiveLessonLocked() {
+  return (
+    <div role="status">
+      <Card className="items-start gap-4 p-6 lg:p-8">
+        <Tag tone="neutral" icon={Lock}>
+          Lesson locked
+        </Tag>
+        <H2>Finish the earlier lesson first</H2>
+        <Muted>
+          Reach proficiency in the prerequisite lesson before starting this
+          lesson. Your course map shows what is available now.
+        </Muted>
+        <Button variant="primary" href="/learn">
+          Go to learning
+        </Button>
       </Card>
     </div>
   );
@@ -65,12 +87,14 @@ export function LiveLessonError({
 export function LiveLessonView({
   lesson,
   progressWarning,
+  practiceError,
   startingPractice,
   sectionApi,
   onStartPractice,
 }: {
   lesson: LessonResponse;
   progressWarning: string | null;
+  practiceError: string | null;
   startingPractice: boolean;
   sectionApi?: LessonContentApi;
   onStartPractice: () => void;
@@ -165,6 +189,12 @@ export function LiveLessonView({
             ? " These draft questions are available only in development preview."
             : ""}
         </Muted>
+        {practiceError ? (
+          <Callout role="alert" tone="amber" icon={AlertTriangle}>
+            <strong>Practice could not be started</strong>
+            <span>{practiceError}</span>
+          </Callout>
+        ) : null}
         <Button
           variant="primary"
           icon={PlayCircle}

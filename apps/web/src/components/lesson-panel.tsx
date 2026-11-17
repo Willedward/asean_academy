@@ -15,6 +15,7 @@ import { useEffect, useState } from "react";
 import {
   LiveLessonError,
   LiveLessonLoading,
+  LiveLessonLocked,
   LiveLessonView,
 } from "@/beta-kit/live/live-lesson-view";
 import {
@@ -29,6 +30,7 @@ import {
   type PracticeSessionResponse,
 } from "@/lib/api/practice";
 import { startLesson, type LessonProgressResponse } from "@/lib/api/progress";
+import { ApiRequestError } from "@/lib/api/errors";
 
 type Props = {
   lessonKey: string;
@@ -42,7 +44,11 @@ type Props = {
   sectionApi?: LessonContentApi;
 };
 
-export function LessonPanel({
+export function LessonPanel(props: Props) {
+  return <LessonPanelContent key={props.lessonKey} {...props} />;
+}
+
+function LessonPanelContent({
   lessonKey,
   appearance = "established",
   loadLesson = getLesson,
@@ -56,33 +62,43 @@ export function LessonPanel({
   const [reload, setReload] = useState(0);
   const [startingPractice, setStartingPractice] = useState(false);
   const [progressWarning, setProgressWarning] = useState<string | null>(null);
+  const [locked, setLocked] = useState(false);
+  const [practiceError, setPracticeError] = useState<string | null>(null);
 
   useEffect(() => {
     let active = true;
-    void loadLesson(lessonKey)
-      .then((result) => {
-        if (active) {
-          setLesson(result);
-          setError(null);
-          void recordStart(result.stable_key).catch((caught: unknown) => {
-            if (active) {
-              setProgressWarning(
-                caught instanceof Error
-                  ? caught.message
-                  : "Lesson progress could not be recorded.",
-              );
-            }
-          });
+    async function load() {
+      try {
+        const result = await loadLesson(lessonKey);
+        if (!active) return;
+        try {
+          await recordStart(result.stable_key);
+        } catch (caught: unknown) {
+          if (!active) return;
+          if (
+            caught instanceof ApiRequestError &&
+            caught.code === "lesson_locked"
+          ) {
+            setLocked(true);
+            return;
+          }
+          setProgressWarning(
+            caught instanceof Error
+              ? caught.message
+              : "Lesson progress could not be recorded.",
+          );
         }
-      })
-      .catch((caught: unknown) => {
+        if (active) setLesson(result);
+      } catch (caught: unknown) {
         if (active)
           setError(
             caught instanceof Error
               ? caught.message
               : "The lesson could not be loaded.",
           );
-      });
+      }
+    }
+    void load();
     return () => {
       active = false;
     };
@@ -91,6 +107,7 @@ export function LessonPanel({
   async function beginPractice() {
     if (!lesson) return;
     setStartingPractice(true);
+    setPracticeError(null);
     try {
       const session = await startSession(
         lesson.stable_key,
@@ -98,7 +115,7 @@ export function LessonPanel({
       );
       router.push(`/practice/${session.session_id}`);
     } catch (caught: unknown) {
-      setError(
+      setPracticeError(
         caught instanceof Error
           ? caught.message
           : "The practice session could not be started.",
@@ -110,8 +127,29 @@ export function LessonPanel({
   const retry = () => {
     setError(null);
     setLesson(null);
+    setLocked(false);
+    setProgressWarning(null);
+    setPracticeError(null);
     setReload((value) => value + 1);
   };
+
+  if (locked) {
+    if (appearance === "nextscholar") return <LiveLessonLocked />;
+    return (
+      <div className="status-card border-amber-200 bg-amber-50" role="status">
+        <div className="grow">
+          <p className="status-title">Lesson locked</p>
+          <p className="status-copy">
+            Reach proficiency in the prerequisite lesson before starting this
+            lesson. Your course map shows what is available now.
+          </p>
+        </div>
+        <Link href="/learn" className="font-semibold text-teal-800 underline">
+          Go to learning
+        </Link>
+      </div>
+    );
+  }
 
   if (error) {
     if (appearance === "nextscholar") {
@@ -128,6 +166,9 @@ export function LessonPanel({
           <RefreshCw aria-hidden="true" className="mr-2 size-4" />
           Retry
         </Button>
+        <Link href="/learn" className="font-semibold text-teal-800 underline">
+          Back to learning
+        </Link>
       </div>
     );
   }
@@ -146,6 +187,7 @@ export function LessonPanel({
       <LiveLessonView
         lesson={lesson}
         progressWarning={progressWarning}
+        practiceError={practiceError}
         sectionApi={sectionApi}
         startingPractice={startingPractice}
         onStartPractice={() => void beginPractice()}
@@ -249,6 +291,11 @@ export function LessonPanel({
             ? " You can exercise the complete flow locally while the questions remain drafts."
             : " Practice unlocks for learners after the lesson and question revisions are reviewed."}
         </p>
+        {practiceError ? (
+          <p role="alert" className="text-rose-700">
+            Practice could not be started. {practiceError}
+          </p>
+        ) : null}
         {lesson.practice.available || lesson.practice.development_available ? (
           <Button
             disabled={startingPractice}

@@ -1,14 +1,18 @@
 import type { components } from "./schema";
 import { createApiClient } from "./client";
-import { apiErrorMessage } from "./errors";
+import { apiErrorMessage, apiRequestError } from "./errors";
 
-export type PracticeSessionResponse = components["schemas"]["PracticeSessionResponse"];
-export type PracticeSessionSummary = components["schemas"]["PracticeSessionSummary"];
-export type NextQuestionResponse = components["schemas"]["NextQuestionResponse"];
+export type PracticeSessionResponse =
+  components["schemas"]["PracticeSessionResponse"];
+export type PracticeSessionSummary =
+  components["schemas"]["PracticeSessionSummary"];
+export type NextQuestionResponse =
+  components["schemas"]["NextQuestionResponse"];
 export type AttemptResponse = components["schemas"]["AttemptResponse"];
 export type HintResponse = components["schemas"]["HintResponse"];
 export type GiveUpResponse = components["schemas"]["GiveUpResponse"];
-type CreatePracticeSessionRequest = components["schemas"]["CreatePracticeSessionRequest"];
+type CreatePracticeSessionRequest =
+  components["schemas"]["CreatePracticeSessionRequest"];
 
 function fixtureGuard(): void {
   if (process.env.NEXT_PUBLIC_USE_API_FIXTURES === "true") {
@@ -32,7 +36,7 @@ async function startPracticeSession(
       body,
     },
   );
-  if (error || !data) throw new Error(apiErrorMessage(error, response.status));
+  if (error || !data) throw apiRequestError(error, response.status);
   return data;
 }
 

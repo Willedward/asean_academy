@@ -8,6 +8,7 @@ import {
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { lessonFixture } from "@/lib/api/course";
+import { ApiRequestError } from "@/lib/api/errors";
 import type { PracticeSessionResponse } from "@/lib/api/practice";
 import type {
   LessonProgressResponse,
@@ -25,6 +26,134 @@ vi.mock("next/navigation", () => ({
 afterEach(cleanup);
 
 describe("LessonPanel", () => {
+  it.each(["established", "nextscholar"] as const)(
+    "explains a locked lesson and links to learning in %s",
+    async (appearance) => {
+      const startSession = vi.fn();
+      const recordStart = vi
+        .fn()
+        .mockRejectedValue(new ApiRequestError("locked", 409, "lesson_locked"));
+      render(
+        <LessonPanel
+          appearance={appearance}
+          lessonKey="n1-lesson-02"
+          loadLesson={vi.fn().mockResolvedValue(lessonFixture)}
+          recordStart={recordStart}
+          startSession={startSession}
+        />,
+      );
+      expect(await screen.findByText("Lesson locked")).toBeInTheDocument();
+      expect(screen.getByText(/prerequisite lesson/i)).toBeInTheDocument();
+      expect(
+        screen.getByRole("link", { name: "Go to learning" }),
+      ).toHaveAttribute("href", "/learn");
+      expect(
+        screen.queryByRole("button", { name: /start.*practice/i }),
+      ).not.toBeInTheDocument();
+      expect(startSession).not.toHaveBeenCalled();
+    },
+  );
+
+  it.each(["established", "nextscholar"] as const)(
+    "keeps the lesson visible and allows retry after practice fails in %s",
+    async (appearance) => {
+      const startSession = vi
+        .fn()
+        .mockRejectedValueOnce(new Error("Please try again."));
+      render(
+        <LessonPanel
+          appearance={appearance}
+          lessonKey="n1-lesson-01"
+          loadLesson={vi.fn().mockResolvedValue(lessonFixture)}
+          recordStart={vi.fn().mockResolvedValue({})}
+          startSession={startSession}
+          sectionApi={{
+            getProgress: vi
+              .fn()
+              .mockResolvedValue({ completed_section_keys: [] }),
+            setCompletion: vi.fn(),
+            checkRecall: vi.fn(),
+          }}
+        />,
+      );
+      fireEvent.click(
+        await screen.findByRole("button", { name: "Start draft practice" }),
+      );
+      expect(await screen.findByRole("alert")).toHaveTextContent(
+        "Please try again.",
+      );
+      expect(
+        screen.getByRole("heading", { name: lessonFixture.title }),
+      ).toBeInTheDocument();
+      expect(
+        screen.getByRole("button", { name: "Start draft practice" }),
+      ).toBeEnabled();
+    },
+  );
+
+  it("allows reading with a warning when recording progress fails for a different reason", async () => {
+    render(
+      <LessonPanel
+        appearance="nextscholar"
+        lessonKey="n1-lesson-01"
+        loadLesson={vi.fn().mockResolvedValue(lessonFixture)}
+        recordStart={vi
+          .fn()
+          .mockRejectedValue(
+            new ApiRequestError("Service unavailable", 503, "unavailable"),
+          )}
+        sectionApi={{
+          getProgress: vi
+            .fn()
+            .mockResolvedValue({ completed_section_keys: [] }),
+          setCompletion: vi.fn(),
+          checkRecall: vi.fn(),
+        }}
+      />,
+    );
+    expect(
+      await screen.findByRole("heading", { name: lessonFixture.title }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText(/progress could not be recorded/i),
+    ).toBeInTheDocument();
+    expect(screen.getByText(/Service unavailable/)).toBeInTheDocument();
+  });
+
+  it("allows a failed lesson load to be retried without recording a start first", async () => {
+    const loadLesson = vi
+      .fn()
+      .mockRejectedValueOnce(new Error("Could not connect."))
+      .mockResolvedValueOnce(lessonFixture);
+    const recordStart = vi.fn().mockResolvedValue({});
+    render(
+      <LessonPanel
+        appearance="nextscholar"
+        lessonKey="n1-lesson-01"
+        loadLesson={loadLesson}
+        recordStart={recordStart}
+        sectionApi={{
+          getProgress: vi
+            .fn()
+            .mockResolvedValue({ completed_section_keys: [] }),
+          setCompletion: vi.fn(),
+          checkRecall: vi.fn(),
+        }}
+      />,
+    );
+    expect(await screen.findByRole("alert")).toHaveTextContent(
+      "Could not connect.",
+    );
+    expect(recordStart).not.toHaveBeenCalled();
+    expect(
+      screen.getByRole("link", { name: "Back to learning" }),
+    ).toHaveAttribute("href", "/learn");
+    fireEvent.click(screen.getByRole("button", { name: "Try again" }));
+    expect(
+      await screen.findByRole("heading", { name: lessonFixture.title }),
+    ).toBeInTheDocument();
+    expect(recordStart).toHaveBeenCalledOnce();
+  });
   it("renders the draft lesson note and opens development practice", async () => {
     const loadLesson = vi.fn().mockResolvedValue(lessonFixture);
     const session: PracticeSessionResponse = {
