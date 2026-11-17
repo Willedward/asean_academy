@@ -91,6 +91,19 @@ jobs:
           fi
           exit "$status"
       - run: uv run --project services/learning_api pytest scripts/test_smoke_deployment.py scripts/test_deploy_workflows.py
+      - name: Generate cross-subject planning reports (not release approval)
+        run: |
+          for stage in free_beta paid_pilot; do
+            uv run --project services/learning_api --locked python services/learning_api/scripts/launch_readiness.py \
+              --stage "$stage" --english-route full --report-only \
+              --output-dir "$RUNNER_TEMP/launch-readiness/$stage"
+          done
+      - name: Upload cross-subject planning reports
+        uses: actions/upload-artifact@v4
+        with:
+          name: launch-readiness
+          path: ${{ runner.temp }}/launch-readiness/
+          if-no-files-found: error
       - run: uv sync --project question_bank --locked
       - run: uv run --project question_bank question-bank course-registry-validate
       - run: uv run --project question_bank question-bank authoring-validate
@@ -181,8 +194,12 @@ jobs:
       - run: uv run --project services/learning_api --locked question-bank course-import-db
       - run: uv run --project services/learning_api --locked question-bank english-import-db
       - run: uv run --project services/learning_api --locked question-bank diagnostic-import-db
+      - name: Prove populated database upgrades and import rollback
+        run: uv run --project services/learning_api --locked pytest -q services/learning_api/tests/test_content_upgrade_postgres.py
+        env:
+          TEST_DATABASE_URL: postgresql://postgres:postgres@localhost:5432/asean_academy_test
       - name: Run database integration tests (including bootstrap)
-        run: uv run --project services/learning_api --locked pytest services/learning_api/tests -m postgres
+        run: uv run --project services/learning_api --locked pytest services/learning_api/tests -m postgres --ignore=services/learning_api/tests/test_content_upgrade_postgres.py
         env:
           TEST_DATABASE_URL: postgresql://postgres:postgres@localhost:5432/asean_academy_test
       - name: Create empty recovery target
