@@ -224,7 +224,67 @@ class PostgresAccountDeletionRepository:
             {"learner_id": learner_id},
         ).fetchone()
         assert row is not None
-        return dict(row)
+        counts = dict(row)
+        # Foundations are optional at the core API's schema floor. Include their
+        # records in preview freshness without requiring a migration on old hosts.
+        owned_tables = (
+            "gat_sessions",
+            "gat_session_keys",
+            "engagement_accounts",
+            "engagement_xp_events",
+            "engagement_memberships",
+            "payment_test_orders",
+            "payment_test_entitlements",
+        )
+        for table in owned_tables:
+            exists = connection.execute(
+                "select to_regclass(%s) as name", ("public." + table,)
+            ).fetchone()["name"]
+            counts[table] = (
+                0
+                if exists is None
+                else connection.execute(
+                    sql.SQL("select count(*) as count from {} where student_id=%s").format(
+                        sql.Identifier(table)
+                    ),
+                    (learner_id,),
+                ).fetchone()["count"]
+            )
+        for table in ("gat_responses", "gat_save_keys"):
+            exists = connection.execute(
+                "select to_regclass(%s) as name", ("public." + table,)
+            ).fetchone()["name"]
+            counts[table] = (
+                0
+                if exists is None
+                else connection.execute(
+                    sql.SQL("""select count(*) as count from {} records
+                    join gat_sessions sessions on sessions.id=records.session_id
+                    where sessions.student_id=%s""").format(sql.Identifier(table)),
+                    (learner_id,),
+                ).fetchone()["count"]
+            )
+        payments_exist = connection.execute(
+            "select to_regclass('public.payment_test_orders') as name"
+        ).fetchone()["name"]
+        counts["payment_test_payer_orders"] = (
+            0
+            if payments_exist is None
+            else connection.execute(
+                "select count(*) as count from payment_test_orders where payer_id=%s", (learner_id,)
+            ).fetchone()["count"]
+        )
+        counts["payment_test_events"] = (
+            0
+            if payments_exist is None
+            else connection.execute(
+                """select count(*) as count from payment_test_events events
+                   join payment_test_orders orders on orders.id=events.order_id
+                   where orders.student_id=%s or orders.payer_id=%s""",
+                (learner_id, learner_id),
+            ).fetchone()["count"]
+        )
+        return counts
 
     def _student(self, connection, learner_id: str, *, lock: bool = False):
         suffix = " for update" if lock else ""
@@ -232,7 +292,8 @@ class PostgresAccountDeletionRepository:
             """
             select id, email, display_name, role::text as role
             from profiles where id = %s
-            """ + suffix,
+            """
+            + suffix,
             (learner_id,),
         ).fetchone()
         if row is None or row["role"] != "student":
@@ -272,15 +333,11 @@ class PostgresAccountDeletionRepository:
     def _verify(self, token: str) -> dict:
         try:
             encoded, supplied = token.rsplit(".", 1)
-            expected = hmac.new(
-                self.secret, encoded.encode("ascii"), hashlib.sha256
-            ).hexdigest()
+            expected = hmac.new(self.secret, encoded.encode("ascii"), hashlib.sha256).hexdigest()
             if not hmac.compare_digest(supplied, expected):
                 raise ValueError
             padding = "=" * (-len(encoded) % 4)
-            payload = json.loads(
-                base64.urlsafe_b64decode(encoded + padding).decode("utf-8")
-            )
+            payload = json.loads(base64.urlsafe_b64decode(encoded + padding).decode("utf-8"))
             if int(payload["expires_at"]) < int(datetime.now(UTC).timestamp()):
                 raise BetaOperationsError(
                     "deletion_preview_expired",
@@ -392,6 +449,14 @@ class PostgresAccountDeletionRepository:
                 raise BetaOperationsError(
                     "deletion_preview_stale",
                     "Learner data changed after the preview. Generate a new preview.",
+                    409,
+                )
+            if counts["payment_test_orders"] or counts["payment_test_payer_orders"]:
+                # Test receipts deliberately restrict deletion. Never report a
+                # successful erasure or partially delete unrelated learning data.
+                raise BetaOperationsError(
+                    "deletion_payment_records_present",
+                    "Payment records require operator review before account deletion.",
                     409,
                 )
             target_reference = self._reference("learner", str(learner_id))
