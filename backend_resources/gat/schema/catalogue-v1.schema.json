@@ -1,0 +1,286 @@
+{
+  "$defs": {
+    "GatChoice": {
+      "additionalProperties": false,
+      "properties": {
+        "key": {
+          "pattern": "^[A-Z]$",
+          "title": "Key",
+          "type": "string"
+        },
+        "text": {
+          "maxLength": 8000,
+          "minLength": 1,
+          "title": "Text",
+          "type": "string"
+        }
+      },
+      "required": [
+        "key",
+        "text"
+      ],
+      "title": "GatChoice",
+      "type": "object"
+    },
+    "GatForm": {
+      "additionalProperties": false,
+      "properties": {
+        "stable_key": {
+          "maxLength": 120,
+          "pattern": "^gat-[a-z0-9]+(?:-[a-z0-9]+)*$",
+          "title": "Stable Key",
+          "type": "string"
+        },
+        "revision": {
+          "minimum": 1,
+          "title": "Revision",
+          "type": "integer"
+        },
+        "status": {
+          "const": "draft",
+          "default": "draft",
+          "title": "Status",
+          "type": "string"
+        },
+        "purpose": {
+          "enum": [
+            "practice",
+            "baseline",
+            "endline"
+          ],
+          "title": "Purpose",
+          "type": "string"
+        },
+        "title": {
+          "maxLength": 8000,
+          "minLength": 1,
+          "title": "Title",
+          "type": "string"
+        },
+        "instructions": {
+          "maxLength": 8000,
+          "minLength": 1,
+          "title": "Instructions",
+          "type": "string"
+        },
+        "duration_seconds": {
+          "maximum": 28800,
+          "minimum": 1,
+          "title": "Duration Seconds",
+          "type": "integer"
+        },
+        "items": {
+          "items": {
+            "$ref": "#/$defs/GatItemReference"
+          },
+          "maxItems": 200,
+          "minItems": 1,
+          "title": "Items",
+          "type": "array"
+        }
+      },
+      "required": [
+        "stable_key",
+        "revision",
+        "purpose",
+        "title",
+        "instructions",
+        "duration_seconds",
+        "items"
+      ],
+      "title": "GatForm",
+      "type": "object"
+    },
+    "GatItemReference": {
+      "additionalProperties": false,
+      "properties": {
+        "question_key": {
+          "maxLength": 120,
+          "pattern": "^gat-[a-z0-9]+(?:-[a-z0-9]+)*$",
+          "title": "Question Key",
+          "type": "string"
+        },
+        "question_revision": {
+          "minimum": 1,
+          "title": "Question Revision",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "question_key",
+        "question_revision"
+      ],
+      "title": "GatItemReference",
+      "type": "object"
+    },
+    "GatProvenance": {
+      "additionalProperties": false,
+      "properties": {
+        "author": {
+          "maxLength": 8000,
+          "minLength": 1,
+          "title": "Author",
+          "type": "string"
+        },
+        "rights": {
+          "enum": [
+            "original",
+            "licensed"
+          ],
+          "title": "Rights",
+          "type": "string"
+        },
+        "source_reference": {
+          "maxLength": 8000,
+          "minLength": 1,
+          "title": "Source Reference",
+          "type": "string"
+        },
+        "license_reference": {
+          "anyOf": [
+            {
+              "maxLength": 8000,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "License Reference"
+        }
+      },
+      "required": [
+        "author",
+        "rights",
+        "source_reference"
+      ],
+      "title": "GatProvenance",
+      "type": "object"
+    },
+    "GatQuestion": {
+      "additionalProperties": false,
+      "properties": {
+        "stable_key": {
+          "maxLength": 120,
+          "pattern": "^gat-[a-z0-9]+(?:-[a-z0-9]+)*$",
+          "title": "Stable Key",
+          "type": "string"
+        },
+        "revision": {
+          "minimum": 1,
+          "title": "Revision",
+          "type": "integer"
+        },
+        "status": {
+          "const": "draft",
+          "default": "draft",
+          "title": "Status",
+          "type": "string"
+        },
+        "role": {
+          "enum": [
+            "practice",
+            "baseline",
+            "endline"
+          ],
+          "title": "Role",
+          "type": "string"
+        },
+        "family": {
+          "maxLength": 120,
+          "pattern": "^gat-[a-z0-9]+(?:-[a-z0-9]+)*$",
+          "title": "Family",
+          "type": "string"
+        },
+        "prompt": {
+          "maxLength": 8000,
+          "minLength": 1,
+          "title": "Prompt",
+          "type": "string"
+        },
+        "choices": {
+          "items": {
+            "$ref": "#/$defs/GatChoice"
+          },
+          "maxItems": 8,
+          "minItems": 2,
+          "title": "Choices",
+          "type": "array"
+        },
+        "correct_choice": {
+          "pattern": "^[A-Z]$",
+          "title": "Correct Choice",
+          "type": "string"
+        },
+        "explanation": {
+          "maxLength": 8000,
+          "minLength": 1,
+          "title": "Explanation",
+          "type": "string"
+        },
+        "marks": {
+          "maximum": 10,
+          "minimum": 1,
+          "title": "Marks",
+          "type": "integer"
+        },
+        "provenance": {
+          "$ref": "#/$defs/GatProvenance"
+        }
+      },
+      "required": [
+        "stable_key",
+        "revision",
+        "role",
+        "family",
+        "prompt",
+        "choices",
+        "correct_choice",
+        "explanation",
+        "marks",
+        "provenance"
+      ],
+      "title": "GatQuestion",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0",
+      "default": "1.0.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "subject": {
+      "const": "GAT",
+      "default": "GAT",
+      "title": "Subject",
+      "type": "string"
+    },
+    "questions": {
+      "items": {
+        "$ref": "#/$defs/GatQuestion"
+      },
+      "minItems": 1,
+      "title": "Questions",
+      "type": "array"
+    },
+    "forms": {
+      "items": {
+        "$ref": "#/$defs/GatForm"
+      },
+      "minItems": 1,
+      "title": "Forms",
+      "type": "array"
+    }
+  },
+  "required": [
+    "questions",
+    "forms"
+  ],
+  "title": "GatCatalogue",
+  "type": "object"
+}
