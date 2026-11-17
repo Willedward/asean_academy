@@ -667,6 +667,14 @@ class PostgresTutorRepository:
             )
         route_decision_id = str(uuid4()) if routing is not None else None
         with self._connect() as connection:
+            session = connection.execute(
+                "select status::text from tutor_sessions where id=%s and student_id=%s for update",
+                (session_id, learner_id),
+            ).fetchone()
+            if session is None:
+                raise TutorError("tutor_session_not_found", "The tutor session was not found.", 404)
+            if session["status"] != "active":
+                raise TutorError("tutor_session_closed", "This tutor session is closed.", 409)
             connection.execute(
                 "select pg_advisory_xact_lock(hashtextextended(%s, 0))",
                 (f"tutor:{learner_id}",),
@@ -1311,7 +1319,14 @@ class InMemoryTutorRepository:
         row = self.sessions.get(session_id)
         if row is None or self.owners.get(session_id) != learner_id:
             raise TutorError("tutor_session_not_found", "The tutor session was not found.", 404)
-        return {**row, "messages": list(self.messages[session_id])}
+        return {**row, "messages": [self._public_message(item) for item in self.messages[session_id]]}
+
+    @staticmethod
+    def _public_message(row: dict) -> dict:
+        return {
+            key: row[key]
+            for key in ("id", "role", "mode", "blocks", "safety_outcome", "created_at")
+        }
 
     def close_session(self, learner_id: str, session_id: str) -> dict:
         self.get_session(learner_id, session_id)
@@ -1352,10 +1367,7 @@ class InMemoryTutorRepository:
                "model_tier": model_tier, "route_decision_id": route_decision_id,
                "latency_ms": latency_ms, "created_at": datetime.now(UTC)}
         self.messages[session_id].append(row)
-        return {
-            key: row[key]
-            for key in ("id", "role", "mode", "blocks", "safety_outcome", "created_at")
-        }
+        return self._public_message(row)
 
     def reserve(self, learner_id: str, session_id: str, limits: TutorLimits, *, request_id: str, quote: UsageReservationQuote | None = None, routing: TutorRoutePlan | None = None) -> UsageReservation:
         del request_id
@@ -1377,6 +1389,9 @@ class InMemoryTutorRepository:
                 503,
             )
         with self._lock:
+            session = self.get_session(learner_id, session_id)
+            if session["status"] != "active":
+                raise TutorError("tutor_session_closed", "This tutor session is closed.", 409)
             if self.reserved:
                 raise TutorError("tutor_generation_in_progress", "Wait for the current tutor response before sending another message.", 409)
             today = datetime.now(UTC).date()

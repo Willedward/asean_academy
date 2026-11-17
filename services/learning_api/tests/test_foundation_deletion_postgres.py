@@ -14,7 +14,6 @@ from test_fake_payment_contracts import offer_source
 
 from learning_api.account_deletion_repository import PostgresAccountDeletionRepository
 from learning_api.admin_repository import BetaOperationsError
-from learning_api.config import REQUIRED_SCHEMA_REVISION
 from learning_api.identity import AuthenticatedLearner
 from learning_api.payment_contracts import TestOffer
 from learning_api.payment_repository import FakePaymentRepository
@@ -42,7 +41,7 @@ def database(request):
         with psycopg.connect(url, autocommit=True) as connection:
             connection.execute(helper)
             for migration in sorted((ROOT / "supabase/migrations").glob("*.sql")):
-                cutoff = {"previous": "202611040054", "floor": REQUIRED_SCHEMA_REVISION}.get(
+                cutoff = {"previous": "202611040054", "floor": "202611020047"}.get(
                     request.param
                 )
                 if cutoff is not None and migration.name[:12] > cutoff:

@@ -4,6 +4,43 @@ import { describe, expect, it } from "vitest";
 import { TutorContent } from "./tutor-content";
 
 describe("TutorContent", () => {
+  it("keeps HTML and delimiter-style maths in prose inert", () => {
+    const { container } = render(
+      <TutorContent
+        blocks={[
+          { type: "text", content: '<img src=x onerror="alert(1)"> $x^2$' },
+          {
+            type: "bullets",
+            content: "<script>alert(1)</script> \\frac{1}{2}",
+          },
+        ]}
+      />,
+    );
+    expect(container.querySelector("img, script, math")).toBeNull();
+    expect(container).toHaveTextContent("$x^2$");
+    expect(container).toHaveTextContent("<script>alert(1)</script>");
+  });
+
+  it("rejects trusted KaTeX commands and survives invalid LaTeX", () => {
+    const { container } = render(
+      <TutorContent
+        blocks={[
+          {
+            type: "inline_math",
+            content: "\\href{javascript:alert(1)}{click}",
+          },
+          {
+            type: "display_math",
+            content: "\\includegraphics{https://example.invalid/tracker}",
+          },
+          { type: "display_math", content: "\\frac{" },
+        ]}
+      />,
+    );
+    expect(container.querySelector("a, img, script, iframe")).toBeNull();
+    expect(container.querySelector(".katex-error")).toBeTruthy();
+  });
+
   it("renders inline and display mathematics with surrounding tutor prose", () => {
     render(
       <TutorContent

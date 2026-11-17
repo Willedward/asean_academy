@@ -7,6 +7,7 @@ from typing import Annotated, Literal
 from fastapi import APIRouter, HTTPException, Path, Request
 from fastapi.responses import FileResponse
 
+from ..content_asset_access import authorize_content_asset
 from ..course_catalogue import CatalogueError
 from ..dependencies import LearnerDependency
 
@@ -27,6 +28,10 @@ async def content_asset(
     _learner: LearnerDependency,
 ) -> FileResponse:
     try:
+        authorize_content_asset(
+            request.app.state.settings, _learner, request.app.state.course_catalogue,
+            content_kind, stable_key, asset_key,
+        )
         path, asset = request.app.state.course_catalogue.content_asset(
             content_kind, stable_key, asset_key
         )
@@ -44,7 +49,7 @@ async def content_asset(
         path,
         media_type=media_type,
         headers={
-            "Cache-Control": "private, max-age=3600",
+            "Cache-Control": "private, no-store",
             "Content-Security-Policy": "default-src 'none'; style-src 'unsafe-inline'",
             "X-Content-Type-Options": "nosniff",
         },

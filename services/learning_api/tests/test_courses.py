@@ -379,6 +379,14 @@ def test_validated_geometry_assets_are_served_for_lessons_and_questions():
     assert missing_response.status_code == 404
 
 
+def test_draft_assets_are_not_available_without_explicit_preview():
+    for path in (
+        "/api/v1/content-assets/lesson/g2-lesson-01/g2-lesson-01-diagram",
+        "/api/v1/content-assets/question/g2-l1-501/g2-l1-501-diagram",
+    ):
+        assert get(path, allow_drafts=False).status_code == 404
+
+
 def test_draft_registry_entries_are_not_available_without_preview():
     response = get("/api/v1/courses", allow_drafts=False)
 

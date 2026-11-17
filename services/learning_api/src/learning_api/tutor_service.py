@@ -236,8 +236,12 @@ class TutorService:
         safety_outcome = "accepted"
         suggested_replies = list(generated.suggested_replies[:4])
         next_action = generated.recommended_next_action
+        visible_blocks = blocks + tuple(
+            TutorBlock(type="text", content=text)
+            for text in [*suggested_replies, next_action] if text
+        )
         if grounding.answer_lock_state.answer_locked and self._likely_leakage(
-            blocks, grounding.leakage_answers
+            visible_blocks, grounding.leakage_answers
         ):
             blocks = (
                 TutorBlock(
@@ -308,9 +312,7 @@ class TutorService:
                 answer_compact = re.sub(r"\s+", "", answer)
                 if not answer_compact:
                     continue
-                if block.type in {"inline_math", "display_math"} and compact.strip(
-                    "$ "
-                ) == answer_compact.strip("$ "):
+                if compact.strip("$ ") == answer_compact.strip("$ "):
                     return True
                 escaped = re.escape(answer)
                 if re.search(rf"(?:final answer|answer is|answer:)\s*\$?{escaped}(?:\b|\$|$)", rendered):

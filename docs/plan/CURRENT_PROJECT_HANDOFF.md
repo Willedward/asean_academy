@@ -19,11 +19,11 @@ below are archival and must not be used as the active queue without checking the
 - Target: invited free beta at the end of December 2026; small paid pilot in early January 2027.
   These are gated planning targets, not release promises.
 - General feature work is paused through 27 November for finals. William separately authorised
-  preparation priorities 1–11: baseline reconciliation, diagnostic packet exports, handoff refresh,
+  preparation priorities 1–12: baseline reconciliation, diagnostic packet exports, handoff refresh,
   populated-database upgrade/import regressions, cross-subject readiness reporting and locked-lesson
   navigation/error states, the GAT schema/persistence/assessment foundation, and the XP/streak/league
   foundation, the offline essay worker with a fake provider, fake orders/payments/access, and
-  consolidation with combined verification. These are complete locally within their stated scopes;
+  consolidation with combined verification, and security/ownership regressions. These are complete locally within their stated scopes;
   release and hosted acceptance requirements remain outstanding.
 - The CTO expects 30–40 hours/week after finals; reviewer and Alvaro availability remains to be
   confirmed. Multiple Claude and Codex subscriptions can support parallel implementation sessions,
@@ -31,8 +31,9 @@ below are archival and must not be used as the active queue without checking the
 
 ### Current Git and local changes
 
-- Work on `audit/reconcile-2026-11-16`, verified code checkpoint
-  `33e25c0f7a9e21f859dcc671807dad06e547e5f4`, followed by the documentation checkpoint.
+- Work on `audit/reconcile-2026-11-16`. The latest checkpoint is the Priority 12
+  security/ownership change following Priority 11's documentation commit `141b5244`;
+  use `git log -1` for its exact SHA.
   The reconciliation baseline is merge commit `2897e8e25d95f82e5f2ec9e499a51ec1d89cd78d`.
   This preserves local handover commit `5feff105` and merges integration `3e6bbade` without
   conflicts. No push or PR has been made.
@@ -42,6 +43,9 @@ below are archival and must not be used as the active queue without checking the
   commit. See [`CONSOLIDATION_REVIEW_2026_11_17.md`](CONSOLIDATION_REVIEW_2026_11_17.md) for the
   commit map, exact verification and prepared draft PR. These have not been pushed or submitted.
   A fresh fetch on 17 November confirmed integration remains `3e6bbade`.
+- Priority 12 follows the documentation checkpoint `141b5244`. See
+  [`SECURITY_OWNERSHIP_REVIEW_2026_11_17.md`](SECURITY_OWNERSHIP_REVIEW_2026_11_17.md)
+  for its security fixes, regression evidence and migration order. No hosted changes were made.
 - Committed preparation includes the six generated diagnostic reviewer packets, November 16
   planning documents, this refreshed handoff, the populated-database regression tests and their CI
   step/documentation, the cross-subject report CLI/tests/CI artifacts, learner navigation/error fixes,
@@ -114,11 +118,19 @@ below are archival and must not be used as the active queue without checking the
   checkpoint progression after a wrong answer and restoration of unlocked help on resume. Repair
   these in Priority 14; a green runner does not establish that these journeys work.
   Local databases were cleaned up and the temporary server stopped. See the consolidation report.
+- Priority 12 restricts protected diagram access, removes browser reads of raw assessment/essay
+  feedback evidence, checks tutor ownership at reservation time, and covers suggested replies and
+  next-action text in the answer-leakage guard. **Apply migration `202611170059` before deploying
+  this candidate**; readiness rejects restored browser read permissions. All content remains draft.
+  Local verification: 100 PostgreSQL cases, 363 API unit cases plus the final targeted tutor suite,
+  199 web tests, contracts/lint/types and the 204-page production build. See the security report
+  for precise scope and remaining limits. Chat already renders structured LaTeX using KaTeX;
+  raw `$...$` inside a plain-text reply remains plain text.
 
 ### Work order when project execution resumes
 
-The proposed next independent preparation task is Priority 12 (security and ownership regressions).
-Priorities 12–17 are listed in the consolidation report; wait for William's request before starting
+The proposed next independent preparation task is Priority 13 (verified completion delivery to XP).
+Priorities 13–17 are listed in the consolidation report; wait for William's request before starting
 another priority. The following post-finals release sequence still applies.
 
 1. Refresh Git and hosted status; confirm exact candidate SHA, API/web readiness and Google sign-in

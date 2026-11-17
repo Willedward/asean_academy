@@ -373,6 +373,18 @@ def create_app(
                                 select 1 from information_schema.tables
                                 where table_schema = 'public'
                                   and table_name = 'english_essay_processing_consent_events'
+                            ) and (
+                                select count(*) = 7 and bool_and(
+                                    not has_any_column_privilege('anon', tables.oid, 'SELECT')
+                                    and not has_any_column_privilege('authenticated', tables.oid, 'SELECT')
+                                ) from pg_class tables
+                                join pg_namespace schemas on schemas.oid=tables.relnamespace
+                                where schemas.nspname='public' and tables.relname in (
+                                    'attempts', 'english_checkpoint_session_questions',
+                                    'english_checkpoint_attempts', 'english_diagnostic_session_questions',
+                                    'english_diagnostic_attempts', 'english_essay_provider_feedback',
+                                    'english_essay_provider_feedback_attempts'
+                                )
                             ) as schema_ready
                         """
                     ).fetchone()

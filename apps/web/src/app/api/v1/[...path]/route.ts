@@ -155,9 +155,7 @@ async function forward(
   }
 
   const responseHeaders = new Headers({
-    "Cache-Control": contentType.startsWith("image/")
-      ? "private, max-age=3600"
-      : "private, no-store",
+    "Cache-Control": "private, no-store",
   });
   FORWARDED_RESPONSE_HEADERS.forEach((name) => {
     const value = upstream.headers.get(name);
