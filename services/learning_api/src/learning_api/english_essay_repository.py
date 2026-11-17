@@ -268,6 +268,7 @@ class InMemoryEnglishEssayRepository:
                 for row in self.provider_feedback.values()
                 if row["learner_id"] == learner_id
                 and row["submission_id"] == submission_id
+                and not row.get("development_only", False)
             ),
             None,
         )
@@ -1138,11 +1139,13 @@ class PostgresEnglishEssayRepository:
                    feedback.transfer_goal, feedback.learner_disclaimer,
                    feedback.created_at
               from english_essay_provider_feedback feedback
+              join english_essay_provider_feedback_attempts attempts on attempts.id=feedback.attempt_id
               join english_essay_rubric_versions rubric_versions
                 on rubric_versions.id = feedback.rubric_version_id
               join english_essay_rubrics rubrics
                 on rubrics.id = rubric_versions.rubric_id
              where feedback.submission_id=%s and feedback.student_id=%s
+               and attempts.provider_name <> 'development-fake'
             """,
             (submission_id, learner_id),
         ).fetchone()

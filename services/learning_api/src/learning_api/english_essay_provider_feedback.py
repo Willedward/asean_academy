@@ -199,9 +199,19 @@ def process_provider_feedback_attempt(
     )
     if claimed is None:
         return False
+    return process_claimed_provider_feedback_attempt(
+        repository, claimed, provider=provider, request_id=request_id
+    )
+
+
+def process_claimed_provider_feedback_attempt(
+    repository, claimed: dict, *, provider: EssayFeedbackProvider, request_id: str
+) -> bool:
+    """Process an already leased attempt; never retries a provider call automatically."""
+    attempt_id = claimed["attempt_id"]
     try:
         result = provider.generate(claimed)
-        if result.actual_cost_micros_sgd < 0:
+        if type(result.actual_cost_micros_sgd) is not int or result.actual_cost_micros_sgd < 0:
             raise EnglishEssayError(
                 "essay_feedback_provider_usage_invalid",
                 "The feedback provider reported invalid usage.",
@@ -222,14 +232,33 @@ def process_provider_feedback_attempt(
             request_id=request_id,
         )
     except Exception as exc:
-        repository.fail_and_release(
-            attempt_id,
-            lease_token=claimed["lease_token"],
-            error_code=(
-                exc.code if isinstance(exc, EnglishEssayError) else "essay_feedback_provider_failed"
-            ),
-            error_message=f"{type(exc).__name__}: {exc}",
-            request_id=request_id,
+        safe_codes = {
+            "essay_feedback_provider_schema_invalid",
+            "essay_feedback_provider_rubric_mismatch",
+            "essay_feedback_provider_coverage_invalid",
+            "essay_feedback_evidence_mismatch",
+            "essay_feedback_prohibited_claim",
+            "essay_feedback_provider_usage_invalid",
+        }
+        code = (
+            exc.code
+            if isinstance(exc, EnglishEssayError) and exc.code in safe_codes
+            else "essay_feedback_provider_timeout"
+            if isinstance(exc, TimeoutError)
+            else "essay_feedback_provider_failed"
         )
+        try:
+            repository.fail_and_release(
+                attempt_id,
+                lease_token=claimed["lease_token"],
+                error_code=code,
+                error_message="Provider feedback could not be completed; no feedback was published.",
+                request_id=request_id,
+            )
+        except EnglishEssayError as failure:
+            # A sweeper/other finaliser already owns the terminal state. Never
+            # release someone else's reservation or run the provider again.
+            if failure.code != "essay_feedback_attempt_lease_lost":
+                raise
         return False
     return True

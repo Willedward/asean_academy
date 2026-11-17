@@ -84,7 +84,7 @@ def _valid_feedback():
     }
 
 
-def _repositories():
+def _repositories(provider_name="calibration-provider", model_name="calibration-model"):
     essays = EligibleEssayRepository()
     limits = _limits()
     allowances = InMemoryEssayFeedbackAllowanceRepository(essays)
@@ -95,8 +95,8 @@ def _repositories():
         limits=limits,
         idempotency_key="provider-attempt",
         request_id="reserve-request",
-        provider_name="calibration-provider",
-        model_name="calibration-model",
+        provider_name=provider_name,
+        model_name=model_name,
         policy_version="essay-feedback-policy-v1",
         at=datetime(2026, 11, 1, tzinfo=UTC),
     )
@@ -108,8 +108,8 @@ def _repositories():
         rubric_key="english-essay-rubric-instructional-v1",
         rubric_revision=2,
         rubric_criteria=CRITERIA,
-        provider_name="calibration-provider",
-        model_name="calibration-model",
+        provider_name=provider_name,
+        model_name=model_name,
         policy_version="essay-feedback-policy-v1",
         schema_version=PROVIDER_FEEDBACK_SCHEMA_VERSION,
     )
