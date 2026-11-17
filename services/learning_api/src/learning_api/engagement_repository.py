@@ -151,50 +151,55 @@ class EngagementRepository:
         """Accept only a trusted, persisted completion's stable semantic identity."""
         self._key(source_key)
         with self._connect() as connection:
-            account, policy = self._account(connection, learner_id, lock=True)
-            self._eligible(account)
-            rule = next(
-                (r for r in policy.rules if (r.subject, r.action) == (subject, action)), None
+            return self._award(
+                connection, learner_id, subject=subject, action=action, source_key=source_key
             )
-            if rule is None:
-                raise EngagementError(
-                    "engagement_action_ineligible", "This activity has no XP rule.", 422
-                )
-            existing = connection.execute(
-                """select * from engagement_xp_events where student_id=%s
-                and subject=%s and action=%s and source_key=%s and kind='award'""",
-                (UUID(learner_id), subject, action, source_key),
-            ).fetchone()
-            if existing:
-                return self._receipt(existing, replayed=True)
-            now = self._now(connection)
-            day = activity_day(now, policy.timezone)
-            used = connection.execute(
-                """select coalesce(sum(points),0) as used from engagement_xp_events
-                where student_id=%s and credit_day=%s""",
-                (UUID(learner_id), day),
-            ).fetchone()["used"]
-            points = max(0, min(rule.points, policy.daily_xp_cap - used))
-            row = connection.execute(
-                """insert into engagement_xp_events(
-                student_id,policy_key,kind,subject,action,source_key,points,qualifies_streak,
-                credited_at,credit_day,credit_week,created_at)
-                values(%s,%s,'award',%s,%s,%s,%s,%s,%s,%s,%s,%s) returning *""",
-                (
-                    UUID(learner_id),
-                    policy.policy_key,
-                    subject,
-                    action,
-                    source_key,
-                    points,
-                    rule.qualifies_streak,
-                    now,
-                    day,
-                    week_start(day),
-                    now,
-                ),
-            ).fetchone()
-            return self._receipt(row, replayed=False)
+
+    def _award(self, connection, learner_id, *, subject, action, source_key, credited_at=None):
+        """Share the delivery transaction; receipt time comes only from persisted server evidence."""
+        self._key(source_key)
+        account, policy = self._account(connection, learner_id, lock=True)
+        self._eligible(account)
+        rule = next((r for r in policy.rules if (r.subject, r.action) == (subject, action)), None)
+        if rule is None:
+            raise EngagementError(
+                "engagement_action_ineligible", "This activity has no XP rule.", 422
+            )
+        existing = connection.execute(
+            """select * from engagement_xp_events where student_id=%s
+            and subject=%s and action=%s and source_key=%s and kind='award'""",
+            (UUID(learner_id), subject, action, source_key),
+        ).fetchone()
+        if existing:
+            return self._receipt(existing, replayed=True)
+        now = aware_utc(credited_at) if credited_at is not None else self._now(connection)
+        day = activity_day(now, policy.timezone)
+        used = connection.execute(
+            """select coalesce(sum(points),0) as used from engagement_xp_events
+            where student_id=%s and credit_day=%s""",
+            (UUID(learner_id), day),
+        ).fetchone()["used"]
+        points = max(0, min(rule.points, policy.daily_xp_cap - used))
+        row = connection.execute(
+            """insert into engagement_xp_events(
+            student_id,policy_key,kind,subject,action,source_key,points,qualifies_streak,
+            credited_at,credit_day,credit_week,created_at)
+            values(%s,%s,'award',%s,%s,%s,%s,%s,%s,%s,%s,%s) returning *""",
+            (
+                UUID(learner_id),
+                policy.policy_key,
+                subject,
+                action,
+                source_key,
+                points,
+                rule.qualifies_streak,
+                now,
+                day,
+                week_start(day),
+                self._now(connection),
+            ),
+        ).fetchone()
+        return self._receipt(row, replayed=False)
 
     def reverse(self, learner_id: str, event_id: str, *, reason_code: str) -> dict:
         """Full, idempotent compensation; historical period totals can be restated."""

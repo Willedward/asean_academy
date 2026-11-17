@@ -55,6 +55,7 @@ class PostgresPracticeEngine:
         allowed = questions if allow_drafts else [q for q in questions if q.status == "published"]
         self.questions = {question.stable_key: question for question in allowed}
         self.development_drafts = any(q.status != "published" for q in allowed)
+        self.engagement_preview = allow_drafts
         self.rng = rng or random.SystemRandom()
 
     def _connect(self):
@@ -234,6 +235,7 @@ class PostgresPracticeEngine:
             "outcomes": outcomes,
             "question_keys": ordered_question_keys,
             **(context or {}),
+            "engagement_preview": self.engagement_preview,
         }
         fingerprint = _fingerprint({"question_count": question_count, "scope": scope})
         with self._connect() as connection:

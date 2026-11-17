@@ -1,8 +1,9 @@
 # Priority 8 — XP ledger, streak and league foundation
 
 Implemented locally on 17 November 2026. This completes the persistence and
-calculation foundation. W4 still needs approved reward/access policy, verified
-completion adapters, learner/admin endpoints, UI integration and hosted acceptance.
+calculation foundation. Priority 13 now adds
+[verified completion delivery](ENGAGEMENT_COMPLETION_DELIVERY.md). W4 still needs
+approved reward/access policy, learner/admin endpoints, UI integration and hosted acceptance.
 
 ## Implemented contract
 
@@ -24,7 +25,9 @@ completion adapters, learner/admin endpoints, UI integration and hosted acceptan
 
 Migration `202611170056_engagement_foundation.sql` adds five tables. It creates no
 policies, accounts, rewards or league members. No HTTP route, feature flag,
-completion hook, job or learner UI is enabled. The existing core API schema floor
+completion hook, job or learner UI is enabled by migration 56. Optional migration 60
+adds completion capture gated by explicit account configuration; it enables no account.
+The existing core API schema floor
 is unchanged; future engagement endpoints must check migration 56 and their
 configuration before serving data.
 
@@ -113,17 +116,18 @@ Local results on 17 November: **25 targeted tests passed** (10 policy/calendar,
 Normal bootstrap applied migration 56 and verified existing Maths/English content.
 API-tree Ruff lint, changed-file format checks, migration-safety checks and
 `git diff --check` passed. GitHub CI and hosted acceptance have not run these
-uncommitted changes.
+local changes.
 
 ## Remaining W4 work
 
 1. Agree qualifying units, first-completion/retake rules, point values, caps,
    timezone, corrections, cohort eligibility and consent/opt-in wording. Bound
    farming opportunities across new session IDs/content revisions.
-2. Build verified completion adapters and a durable delivery/outbox strategy.
-   Resolve award commit/crash/retry behaviour with each subject's completion
-   transaction; reconcile source completions against XP. No existing completion
-   path earns XP yet.
+2. Priority 13 supplies verified Maths/English adapters, atomic capture/delivery,
+   bounded reconciliation and crash/replay regressions; see the delivery document.
+   GAT previews remain explicitly excluded. Agree production eligibility/rules,
+   provide a published non-preview GAT path and configure hosted worker scheduling,
+   retry/backoff/alerts before activating real learners. No production account is enabled.
 3. Add authenticated/rate-limited private-progress, opt-in and cohort-standing
    endpoints; restrict policy/cohort/exclusion/correction operations to the
    appropriate admin roles. Do not accept arbitrary XP amounts or source IDs
@@ -131,8 +135,8 @@ uncommitted changes.
 4. Replace preview XP/streak/rank data with owned responses. Cover empty/opted-out/
    excluded states, ties, reset and screen-reader announcements. Do not show
    fixture players as real or expose names/emails through analytics/logs.
-5. Extend account-deletion preview counts/fingerprints and admin operations to
-   include engagement records. Auth-user deletion already cascades the ledger,
+5. Priorities 11 and 13 extended account-deletion preview counts/fingerprints to
+   include engagement and delivery records. Auth-user deletion cascades the ledger,
    reversals and memberships; direct evidence deletion remains blocked.
 6. Verify hosted reconciliation, restart/replay, opt-out and a real weekly
    rollover during beta; attach exact-candidate evidence to the release report.

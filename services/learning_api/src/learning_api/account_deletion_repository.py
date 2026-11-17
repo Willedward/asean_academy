@@ -233,6 +233,8 @@ class PostgresAccountDeletionRepository:
             "engagement_accounts",
             "engagement_xp_events",
             "engagement_memberships",
+            "engagement_delivery_accounts",
+            "engagement_completion_outbox",
             "payment_test_orders",
             "payment_test_entitlements",
         )

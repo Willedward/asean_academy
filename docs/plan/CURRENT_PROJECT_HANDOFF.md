@@ -1,11 +1,11 @@
 # Current project handoff
 
-Updated: 17 November 2026 (Asia/Singapore)
+Updated: 18 November 2026 (Asia/Singapore)
 
 This is the short restart file for a new session or collaborator. Read it before loading
 the larger plans; do not use the full chat transcript as project state.
 
-## Start here: state on 17 November 2026
+## Start here: state on 18 November 2026
 
 This is the current operating summary. For evidence and the full delivery sequence, read
 [`REPOSITORY_RECONCILIATION_AUDIT_2026_11_16.md`](REPOSITORY_RECONCILIATION_AUDIT_2026_11_16.md)
@@ -19,11 +19,12 @@ below are archival and must not be used as the active queue without checking the
 - Target: invited free beta at the end of December 2026; small paid pilot in early January 2027.
   These are gated planning targets, not release promises.
 - General feature work is paused through 27 November for finals. William separately authorised
-  preparation priorities 1–12: baseline reconciliation, diagnostic packet exports, handoff refresh,
+  preparation priorities 1–13: baseline reconciliation, diagnostic packet exports, handoff refresh,
   populated-database upgrade/import regressions, cross-subject readiness reporting and locked-lesson
   navigation/error states, the GAT schema/persistence/assessment foundation, and the XP/streak/league
   foundation, the offline essay worker with a fake provider, fake orders/payments/access, and
-  consolidation with combined verification, and security/ownership regressions. These are complete locally within their stated scopes;
+  consolidation with combined verification, security/ownership regressions, and verified completion
+  delivery to XP. These are complete locally within their stated scopes;
   release and hosted acceptance requirements remain outstanding.
 - The CTO expects 30–40 hours/week after finals; reviewer and Alvaro availability remains to be
   confirmed. Multiple Claude and Codex subscriptions can support parallel implementation sessions,
@@ -31,8 +32,8 @@ below are archival and must not be used as the active queue without checking the
 
 ### Current Git and local changes
 
-- Work on `audit/reconcile-2026-11-16`. The latest checkpoint is the Priority 12
-  security/ownership change following Priority 11's documentation commit `141b5244`;
+- Work on `audit/reconcile-2026-11-16`. The latest checkpoint is the Priority 13
+  completion delivery change following Priority 12's commit `48ea08c4`;
   use `git log -1` for its exact SHA.
   The reconciliation baseline is merge commit `2897e8e25d95f82e5f2ec9e499a51ec1d89cd78d`.
   This preserves local handover commit `5feff105` and merges integration `3e6bbade` without
@@ -46,6 +47,9 @@ below are archival and must not be used as the active queue without checking the
 - Priority 12 follows the documentation checkpoint `141b5244`. See
   [`SECURITY_OWNERSHIP_REVIEW_2026_11_17.md`](SECURITY_OWNERSHIP_REVIEW_2026_11_17.md)
   for its security fixes, regression evidence and migration order. No hosted changes were made.
+- Priority 13 follows `48ea08c4`; its optional migration 60, completion verifier,
+  outbox worker, tests and configuration/recovery contract are documented in
+  [`ENGAGEMENT_COMPLETION_DELIVERY.md`](ENGAGEMENT_COMPLETION_DELIVERY.md).
 - Committed preparation includes the six generated diagnostic reviewer packets, November 16
   planning documents, this refreshed handoff, the populated-database regression tests and their CI
   step/documentation, the cross-subject report CLI/tests/CI artifacts, learner navigation/error fixes,
@@ -126,11 +130,19 @@ below are archival and must not be used as the active queue without checking the
   199 web tests, contracts/lint/types and the 204-page production build. See the security report
   for precise scope and remaining limits. Chat already renders structured LaTeX using KaTeX;
   raw `$...$` inside a plain-text reply remains plain text.
+- Priority 13 adds optional migration `202611180060`: completion capture, a durable outbox,
+  verified Maths/English reward identities, atomic XP/receipt delivery, bounded reconciliation
+  and safe retries. GAT previews, protected diagnostics/mocks and shortened/unsupported activity
+  earn no XP. No reward policy/account/worker is enabled automatically. **373 API unit and
+  117 PostgreSQL tests passed**, plus the final 34-case delivery/ledger/worker regression run and
+  fresh migration chain. Read [`ENGAGEMENT_COMPLETION_DELIVERY.md`](ENGAGEMENT_COMPLETION_DELIVERY.md)
+  before enabling or extending delivery. Source content remains draft; production reward decisions,
+  live GAT, engagement endpoints/UI and hosted rollout evidence remain outstanding.
 
 ### Work order when project execution resumes
 
-The proposed next independent preparation task is Priority 13 (verified completion delivery to XP).
-Priorities 13–17 are listed in the consolidation report; wait for William's request before starting
+The proposed next independent preparation task is Priority 14 (local end-to-end journeys and the
+two known player fixes). Priorities 14–17 are listed in the consolidation report; wait for William's request before starting
 another priority. The following post-finals release sequence still applies.
 
 1. Refresh Git and hosted status; confirm exact candidate SHA, API/web readiness and Google sign-in

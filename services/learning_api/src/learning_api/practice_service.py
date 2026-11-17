@@ -218,6 +218,7 @@ class PracticeService:
                 "course_key": course.stable_key,
                 "course_revision": course.revision,
                 "lesson_key": lesson.stable_key,
+                "lesson_revision": lesson.revision,
                 "mode": mode,
                 "stages": stages,
                 "selection_reason": selection_reason,
