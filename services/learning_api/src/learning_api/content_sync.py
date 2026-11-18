@@ -13,6 +13,11 @@ class ContentSyncError(RuntimeError):
     pass
 
 
+def _row_values(rows):
+    """Support both tuple and psycopg dict-row connections used by release tooling."""
+    return (tuple(row.values()) if isinstance(row, dict) else row for row in rows)
+
+
 def check_content(connection, catalogue: CourseCatalogue) -> dict:
     reports = list(catalogue.reports.values())
     expected = {}
@@ -37,7 +42,7 @@ def check_content(connection, catalogue: CourseCatalogue) -> dict:
         from math_question_versions v join math_questions q on q.id = v.question_id
     """).fetchall()
     actual = {(kind, key, revision): (digest, status)
-              for kind, key, revision, digest, status in rows}
+              for kind, key, revision, digest, status in _row_values(rows)}
     mismatches = [f"{kind}:{key}:r{revision}"
                   for (kind, key, revision), value in expected.items()
                   if actual.get((kind, key, revision)) != value]
@@ -59,7 +64,7 @@ def check_content(connection, catalogue: CourseCatalogue) -> dict:
     """).fetchall()
     actual_english_questions = {
         (key, revision): (digest, status)
-        for key, revision, digest, status in english_question_rows
+        for key, revision, digest, status in _row_values(english_question_rows)
     }
     english_question_mismatches = [
         f"english_question:{key}:r{revision}"
@@ -78,7 +83,7 @@ def check_content(connection, catalogue: CourseCatalogue) -> dict:
     """).fetchall()
     actual_passages = {
         (key, revision): (digest, status)
-        for key, revision, digest, status in passage_rows
+        for key, revision, digest, status in _row_values(passage_rows)
     }
     passage_mismatches = [
         f"english_passage:{key}:r{revision}"

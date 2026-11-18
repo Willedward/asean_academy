@@ -119,3 +119,12 @@ def test_missing_english_revision_blocks_readiness():
 
     with pytest.raises(ContentSyncError, match="english_question:ev-l1-001:r2"):
         check_content(stored, catalogue)
+
+
+def test_release_gate_dict_row_connections_use_values_not_column_names():
+    catalogue = CourseCatalogue(ROOT, allow_drafts=True)
+    stored = database(catalogue)
+    for attribute in ("rows", "english_questions", "english_passages"):
+        setattr(stored, attribute, [dict(enumerate(row)) for row in getattr(stored, attribute)])
+    stored.current = stored.rows
+    assert check_content(stored, catalogue)["english_questions"] == 214

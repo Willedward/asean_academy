@@ -202,6 +202,20 @@ jobs:
         run: uv run --project services/learning_api --locked pytest services/learning_api/tests -m postgres --ignore=services/learning_api/tests/test_content_upgrade_postgres.py
         env:
           TEST_DATABASE_URL: postgresql://postgres:postgres@localhost:5432/asean_academy_test
+      - name: Generate read-only database planning reports (synthetic CI data)
+        run: |
+          for stage in free_beta paid_pilot; do
+            uv run --project services/learning_api --locked python services/learning_api/scripts/launch_readiness.py \
+              --stage "$stage" --english-route full --database-env DATABASE_URL --report-only \
+              --output-dir "$RUNNER_TEMP/launch-readiness-database/$stage"
+          done
+      - name: Upload database planning observations (not hosted release evidence)
+        uses: actions/upload-artifact@v4
+        with:
+          name: launch-readiness-database
+          path: ${{ runner.temp }}/launch-readiness-database
+          if-no-files-found: error
+          retention-days: 7
       - name: Create empty recovery target
         run: psql -X "$DATABASE_URL" -v ON_ERROR_STOP=1 -c "create database asean_academy_restore"
       - name: Prove PostgreSQL backup and restore integrity

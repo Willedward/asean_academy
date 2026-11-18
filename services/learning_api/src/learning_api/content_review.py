@@ -1139,11 +1139,11 @@ def request_lifecycle(repository, catalogue, administrator, kind, stable_key, bo
     }
 
 
-def verify_release_workflow(connection, catalogue: CourseCatalogue) -> dict:
+def verify_release_workflow(connection, catalogue: CourseCatalogue, *, items=None) -> dict:
     reviews, lifecycle = _snapshot(connection)
     failures = []
     checked = 0
-    for item in catalogue_review_items(catalogue):
+    for item in catalogue_review_items(catalogue) if items is None else items:
         if item.source_status == "draft":
             continue
         checked += 1

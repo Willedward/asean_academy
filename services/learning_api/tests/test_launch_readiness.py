@@ -121,3 +121,54 @@ def test_cli_blocks_by_default_and_report_only_keeps_blocked_artifact(
     written = json.loads((tmp_path / "report.json").read_text())
     assert written["status"] == "blocked"
     assert written["release_authorized"] is False
+
+
+@pytest.mark.parametrize(
+    "extra",
+    [
+        ["--database-env", "UNCONFIGURED_READINESS_DATABASE"],
+        ["--api-base-url", "https://api.example.test"],
+        ["--expected-environment", "staging"],
+        ["--max-evidence-age-seconds", "3601"],
+    ],
+)
+def test_cli_rejects_ambiguous_or_unbounded_evidence_configuration(monkeypatch, tmp_path, extra):
+    spec = importlib.util.spec_from_file_location(
+        "readiness_cli_guard", ROOT / "services/learning_api/scripts/launch_readiness.py"
+    )
+    cli = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(cli)
+    monkeypatch.delenv("UNCONFIGURED_READINESS_DATABASE", raising=False)
+    with pytest.raises(SystemExit) as error:
+        cli.main(
+            [
+                "--stage",
+                "free_beta",
+                "--english-route",
+                "full",
+                "--output-dir",
+                str(tmp_path),
+                *extra,
+            ]
+        )
+    assert error.value.code == 2
+
+
+def test_cli_does_not_write_reports_into_candidate_checkout():
+    spec = importlib.util.spec_from_file_location(
+        "readiness_cli_output_guard", ROOT / "services/learning_api/scripts/launch_readiness.py"
+    )
+    cli = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(cli)
+    with pytest.raises(SystemExit) as error:
+        cli.main(
+            [
+                "--stage",
+                "free_beta",
+                "--english-route",
+                "full",
+                "--output-dir",
+                str(ROOT / "never-write"),
+            ]
+        )
+    assert error.value.code == 2

@@ -13,6 +13,7 @@ from question_bank.validation import validate_catalogue
 
 from .beta_release import BetaReleaseRequirements, source_checks
 from .course_catalogue import CourseCatalogue
+from .launch_readiness_adapters import collect_database, collect_runtime
 
 # These are verifier gaps, not claims that a feature cannot exist. Replace each with
 # a tested authoritative adapter when available; file presence is never evidence.
@@ -89,7 +90,7 @@ def _check(check_id, area, status, owner, action, **details):
 
 
 def content_fingerprint(root: Path) -> dict:
-    """Hash authored JSON/SVG bytes and paths, including uncommitted source changes.
+    """Hash authored JSON and supported asset bytes/paths, including dirty changes.
 
     Excludes generated reviewer packets. Never emits source bodies or answers.
     This is a content identity, not a Git/code/deployment identity.
@@ -99,17 +100,19 @@ def content_fingerprint(root: Path) -> dict:
     for path in sorted((root / "backend_resources").rglob("*")):
         if (
             not path.is_file()
-            or path.suffix not in {".json", ".svg"}
+            or path.suffix.lower() not in {".json", ".svg", ".png", ".webp"}
             or "review_packets" in path.parts
         ):
             continue
+        if path.is_symlink():
+            raise OSError("Authored evidence must not follow symlinks")
         digest.update(path.relative_to(root).as_posix().encode() + b"\0")
         digest.update(hashlib.sha256(path.read_bytes()).digest())
         count += 1
     return {
         "sha256": digest.hexdigest(),
         "file_count": count,
-        "scope": "backend_resources JSON/SVG excluding review_packets",
+        "scope": "backend_resources JSON/SVG/PNG/WebP excluding review_packets",
     }
 
 
@@ -234,12 +237,32 @@ def english_source(root: Path, route: str) -> tuple[list[dict], dict]:
 
 
 def build_report(
-    root: Path, *, stage: str, english_route: str, commit: str, repository_clean: bool
+    root: Path,
+    *,
+    stage: str,
+    english_route: str,
+    commit: str,
+    repository_clean: bool,
+    candidate_commit: str | None = None,
+    database_url: str | None = None,
+    api_base_url: str | None = None,
+    expected_environment: str | None = None,
+    max_age_seconds: int = 300,
+    candidate_probe=None,
+    clock=lambda: datetime.now(UTC),
 ) -> dict:
     if stage not in {"free_beta", "paid_pilot"}:
         raise ValueError("Unknown launch stage")
     if english_route not in {"full", "core", "sprint"}:
         raise ValueError("Unknown English route")
+    if type(max_age_seconds) is not int or not 1 <= max_age_seconds <= 3600:
+        raise ValueError("Evidence age must be between 1 and 3600 seconds")
+    started = clock()
+    candidate_commit = commit if candidate_commit is None else candidate_commit
+    try:
+        fingerprint = content_fingerprint(root)
+    except OSError:
+        fingerprint = None
     checks = [
         _check(
             "candidate.clean_commit",
@@ -253,6 +276,19 @@ def build_report(
             "Bind release evidence to a clean exact Git commit.",
         )
     ]
+    checks.append(
+        _check(
+            "candidate.exact_commit",
+            "Candidate",
+            "pass"
+            if candidate_commit == commit
+            and len(commit) == 40
+            and all(c in "0123456789abcdef" for c in commit)
+            else "blocked",
+            "CTO",
+            "Use the exact checked-out 40-character candidate SHA; prefixes do not match.",
+        )
+    )
     snapshots = {}
     for subject, collect in (
         ("maths", lambda: maths_source(root)),
@@ -273,8 +309,93 @@ def build_report(
                     error_type=type(exc).__name__,
                 )
             )
+    observations = {}
+    if database_url:
+        try:
+            database_evidence, observations["database"] = collect_database(
+                database_url,
+                CourseCatalogue(root, allow_drafts=True),
+                clock=clock,
+            )
+            checks.extend(database_evidence)
+        except Exception as error:
+            checks.append(
+                _check(
+                    "database.connection",
+                    "Platform",
+                    "blocked",
+                    "CTO",
+                    "Collect a current read-only database snapshot from the intended environment.",
+                    error_type=type(error).__name__,
+                )
+            )
+    if api_base_url:
+        try:
+            api_checks, observations["api"] = collect_runtime(
+                api_base_url,
+                candidate_commit,
+                expected_environment,
+                max_age_seconds=max_age_seconds,
+                clock=clock,
+            )
+            checks.extend(api_checks)
+        except Exception as error:
+            checks.append(
+                _check(
+                    "candidate.api_identity",
+                    "Platform",
+                    "blocked",
+                    "CTO",
+                    "Probe uncached health/readiness for the exact candidate and environment.",
+                    error_type=type(error).__name__,
+                )
+            )
+    else:
+        checks.append(
+            _check(
+                "candidate.api_identity",
+                "Platform",
+                "unverified",
+                "CTO",
+                "Observe the API's exact candidate, current database readiness and environment directly.",
+            )
+        )
+    by_id = {check["id"]: check for check in checks}
     pending = PENDING_CHECKS + ((PAYMENT_CHECK,) if stage == "paid_pilot" else ())
     for check_id, area, owner, action in pending:
+        if database_url and check_id in {"maths.release_evidence", "english.release_evidence"}:
+            required = [
+                "database.schema",
+                "database.imported_content",
+                "database.current_revisions",
+                "database.protected_access",
+            ]
+            required += (
+                [
+                    "maths.database.all_question_hashes",
+                    "maths.database.human_approvals",
+                    "maths.database.diagnostic_isolation",
+                    "maths.database.diagnostic_plan",
+                ]
+                if check_id.startswith("maths")
+                else [
+                    "english.database.human_approvals",
+                    "english.database.review_coverage",
+                    "english.database.assessment_isolation",
+                ]
+            )
+            passed = all(by_id.get(key, {}).get("status") == "pass" for key in required)
+            checks.append(
+                _check(
+                    check_id,
+                    area,
+                    "pass" if passed else "blocked",
+                    owner,
+                    "All named database release prerequisites must pass; hosted/manual release remains separate.",
+                    required_checks=required,
+                )
+            )
+            continue
         checks.append(
             _check(
                 check_id,
@@ -286,35 +407,71 @@ def build_report(
             )
         )
     try:
-        fingerprint = content_fingerprint(root)
-    except OSError as exc:
-        fingerprint = None
-        checks.append(
-            _check(
-                "candidate.content_identity",
-                "Candidate",
-                "blocked",
-                "CTO",
-                "Resolve unreadable authored content.",
-                error_type=type(exc).__name__,
-            )
+        unchanged = fingerprint is not None and content_fingerprint(root) == fingerprint
+        ending_commit, ending_clean = (
+            candidate_probe() if candidate_probe else (commit, repository_clean)
         )
+        unchanged = unchanged and ending_commit == commit and ending_clean == repository_clean
+    except Exception:
+        unchanged = False
+    checks.append(
+        _check(
+            "candidate.stable_snapshot",
+            "Candidate",
+            "pass" if unchanged else "blocked",
+            "CTO",
+            "Keep the checkout, source bytes and candidate identity stable throughout collection.",
+        )
+    )
+    finished = clock()
+    fresh = 0 <= (finished - started).total_seconds() <= max_age_seconds
+    for snapshot in observations.values():
+        rows = snapshot.get("observations", [snapshot])
+        for row in rows:
+            try:
+                at = datetime.fromisoformat(row["observed_at"])
+                fresh = (
+                    fresh
+                    and at.tzinfo is not None
+                    and -30 <= (finished - at).total_seconds() <= max_age_seconds
+                )
+            except (KeyError, TypeError, ValueError):
+                fresh = False
+    checks.append(
+        _check(
+            "candidate.fresh_observations",
+            "Candidate",
+            "pass" if fresh else "blocked",
+            "CTO",
+            "Regenerate observations within the bounded freshness window; future observations fail closed.",
+            max_age_seconds=max_age_seconds,
+        )
+    )
     blockers = [check["id"] for check in checks if check["status"] != "pass"]
     return {
-        "schema_version": "1.0.0",
-        "generated_at": datetime.now(UTC).isoformat(),
+        "schema_version": "2.0.0",
+        "generated_at": finished.isoformat(),
         "kind": "launch_readiness_planning_report",
         "release_authorized": False,
         "status": "blocked" if blockers else "source_checks_passed",
         "stage": stage,
         "commit": commit,
+        "candidate_commit": candidate_commit,
         "repository_clean": repository_clean,
         "content_fingerprint": fingerprint,
+        "observations": {
+            "candidate_commit": candidate_commit,
+            "content_sha256": fingerprint["sha256"] if fingerprint else None,
+            "started_at": started.isoformat(),
+            "finished_at": finished.isoformat(),
+            **observations,
+        },
         "snapshots": snapshots,
         "checks": checks,
         "blockers": blockers,
-        "limits": "Read-only source inspection. No database, hosted, human approval or "
-        "provider evidence is verified. This report cannot authorise a release.",
+        "limits": "Read-only named source/database/API observations only. Missing adapters, "
+        "human decisions, live providers, web/OAuth acceptance and operational sign-off remain "
+        "separate blockers. This report cannot authorise a release.",
     }
 
 
@@ -327,6 +484,7 @@ def report_markdown(report: dict) -> str:
         "",
         f"**Status:** {report['status']} · **Stage:** {report['stage']}",
         f"**Commit:** `{report['commit']}` · **Clean tree:** {report['repository_clean']}",
+        f"**Requested candidate:** `{report['candidate_commit']}`",
         f"**Generated:** {report['generated_at']}",
         "",
         report["limits"],

@@ -19,12 +19,13 @@ below are archival and must not be used as the active queue without checking the
 - Target: invited free beta at the end of December 2026; small paid pilot in early January 2027.
   These are gated planning targets, not release promises.
 - General feature work is paused through 27 November for finals. William separately authorised
-  preparation priorities 1–14: baseline reconciliation, diagnostic packet exports, handoff refresh,
+  preparation priorities 1–15: baseline reconciliation, diagnostic packet exports, handoff refresh,
   populated-database upgrade/import regressions, cross-subject readiness reporting and locked-lesson
   navigation/error states, the GAT schema/persistence/assessment foundation, and the XP/streak/league
   foundation, the offline essay worker with a fake provider, fake orders/payments/access, and
   consolidation with combined verification, security/ownership regressions, and verified completion
-  delivery to XP, and local foundation journeys plus the two player fixes. These are complete locally within their stated scopes;
+  delivery to XP, local foundation journeys plus the two player fixes, and direct database/API
+  readiness observations. These are complete locally within their stated scopes;
   release and hosted acceptance requirements remain outstanding.
 - The CTO expects 30–40 hours/week after finals; reviewer and Alvaro availability remains to be
   confirmed. Multiple Claude and Codex subscriptions can support parallel implementation sessions,
@@ -32,8 +33,8 @@ below are archival and must not be used as the active queue without checking the
 
 ### Current Git and local changes
 
-- Work on `audit/reconcile-2026-11-16`. The latest checkpoint is the Priority 14
-  local journey/player fix change following Priority 13's commit `f4024898`;
+- Work on `audit/reconcile-2026-11-16`. The latest checkpoint is the Priority 15
+  readiness adapter change following Priority 14's commit `3fc42d9e`;
   use `git log -1` for its exact SHA.
   The reconciliation baseline is merge commit `2897e8e25d95f82e5f2ec9e499a51ec1d89cd78d`.
   This preserves local handover commit `5feff105` and merges integration `3e6bbade` without
@@ -54,6 +55,10 @@ below are archival and must not be used as the active queue without checking the
   Priority 11 are now fixed and pass normally. See
   [`LOCAL_FOUNDATION_JOURNEYS_2026_11_18.md`](LOCAL_FOUNDATION_JOURNEYS_2026_11_18.md)
   for current coverage and its local/backend-only limits.
+- Priority 15 follows `3fc42d9e`. Read
+  [`AUTHORITATIVE_LAUNCH_READINESS_2026_11_18.md`](AUTHORITATIVE_LAUNCH_READINESS_2026_11_18.md)
+  and the report CLI guide before collecting explicit database/API observations.
+  No new migration, source revision, approval, provider activation or deployment was added.
 - Committed preparation includes the six generated diagnostic reviewer packets, November 16
   planning documents, this refreshed handoff, the populated-database regression tests and their CI
   step/documentation, the cross-subject report CLI/tests/CI artifacts, learner navigation/error fixes,
@@ -88,7 +93,8 @@ below are archival and must not be used as the active queue without checking the
 - Priority 5 adds source-only Maths/English inventory and explicit unverified GAT, essay, league,
   tutor, hosted/operations and paid-pilot evidence checks. See
   [`CROSS_SUBJECT_LAUNCH_READINESS.md`](CROSS_SUBJECT_LAUNCH_READINESS.md). Reports remain blocked;
-  authoritative database/runtime evidence adapters and human decisions are still required.
+  Priority 15 supplies named database/API adapters; uncovered domains, hosted acceptance and
+  human decisions remain required.
 - Priority 6 handles locked lesson starts explicitly, preserves lesson content after a failed practice
   start and offers manual recovery from unexpected page errors. Diagnostic suggestions explain that
   prerequisites may apply. Local tests do not replace a hosted learner walkthrough.
@@ -150,11 +156,24 @@ below are archival and must not be used as the active queue without checking the
   web: **203 passed** with bounded
   workers, contracts/lint/types and the 204-page production build; changed SQLite practice: **18
   passed**. No new migration, source approval, production policy or hosted activation was added.
+- Priority 15 adds opt-in read-only repeatable-read database observations, complete candidate SHA
+  matching, direct uncached API health/readiness probes and bounded freshness/snapshot checks.
+  It checks imported/current identities, all Maths hashes/bank roles, the existing human review/
+  publication workflow, exact protected diagnostic plans, English protected pools and review
+  coverage, browser column/table SELECT grants and completion-delivery integrity. **402 API unit
+  tests pass**, as do **129 full PostgreSQL cases** (including the **11 new isolated cases**)
+  and **19 workflow/deployment tests**.
+  Reports retain `release_authorized: false` and remain blocked for draft content and missing
+  release evidence. A new explicit blocker identifies **19 English items outside the sanctioned
+  review catalogue: 13 essay prompts, 1 rubric and 5 non-checkpoint assessment forms**. Extend their
+  review/fingerprint/publication workflow before release; do not stamp approvals. The schema
+  comparison covers the migration ledger, not every DDL object; API SHA is self-reported and
+  operators still verify the selected database/API configuration. See the implementation report.
 
 ### Work order when project execution resumes
 
-The proposed next independent preparation task is Priority 15 (authoritative database/candidate/
-freshness readiness adapters). Priorities 15–17 are listed in the consolidation report; wait for William's request before starting
+The proposed next independent preparation task is Priority 16 (expanded recovery, rollback and
+privacy-safe operator diagnostics). Priorities 16–17 are listed in the consolidation report; wait for William's request before starting
 another priority. The following post-finals release sequence still applies.
 
 1. Refresh Git and hosted status; confirm exact candidate SHA, API/web readiness and Google sign-in
@@ -165,7 +184,8 @@ another priority. The following post-finals release sequence still applies.
 3. Begin Mathematics review from `docs/plan/MATH_REVIEWER_GUIDE.md`; prepare the English reviewer
    route with its educator. Start with technically ready material, while reviewers return corrections
    in the normal workflow. Keep every source `draft` until humans record their decisions.
-4. Continue technical foundations in the roadmap: authoritative cross-subject release evidence adapters,
+4. Continue technical foundations in the roadmap: remaining cross-subject release evidence adapters,
+   the 19 English review-coverage gaps,
    hosted acceptance of learner error states, GAT blueprint/content and HTTP/learner/review integration,
    live essay provider,
    verified XP completion adapters and league API/UI integration, and real payment/entitlement paths
