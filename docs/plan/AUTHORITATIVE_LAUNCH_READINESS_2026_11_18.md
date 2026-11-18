@@ -75,6 +75,21 @@ was weakened or test skipped. The final combined suite passed all 129 cases.
 Real CLI runs against the disposable local database/API retain blocked overall
 status and `release_authorized: false`, even when exact candidate/API/freshness
 observations pass. Imported drafts and matching hashes never become approval.
+Final observations bind the clean implementation commit
+`fe669fe3c428373dad12fbe536a46f0e03a1cbb6`: all five candidate checks, imported/current
+identity checks, complete Maths hashes and protected-access checks pass. Free beta
+has 16 grouped blockers (strict exit **1**); paid pilot adds the payment gate for
+17 (report-only exit **0**). These are gate counts, not defect or effort counts.
+Files are in `committed-free-beta-warm/` and `committed-paid-pilot-warm/` under the
+local log directory. Later documentation commits do not turn these observations
+into evidence for a new SHA; regenerate for the intended deployment candidate.
+
+Initial concurrent local probes exceeded the unchanged five-second request timeout
+while readiness initialized its content catalogue. The adapter correctly reported
+`TimeoutError` and blocked API identity. A direct readiness request and subsequent
+fresh CLI probes returned ready after initialization. Warm success does not prove
+a cold-start latency budget; measure startup/concurrent readiness in the intended
+hosting environment before release. No timeout was relaxed to get a pass.
 
 ## What this does not establish
 

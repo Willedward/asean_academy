@@ -169,6 +169,10 @@ below are archival and must not be used as the active queue without checking the
   review/fingerprint/publication workflow before release; do not stamp approvals. The schema
   comparison covers the migration ledger, not every DDL object; API SHA is self-reported and
   operators still verify the selected database/API configuration. See the implementation report.
+  Final local CLI observations pass all candidate checks on clean implementation commit
+  `fe669fe3`; reports remain blocked (16 free-beta / 17 paid-pilot grouped gates).
+  Initial concurrent cold API readiness exceeded the five-second probe timeout; warm probes
+  passed without relaxing it. Measure cold-start/readiness latency on the intended host.
 
 ### Work order when project execution resumes
 
