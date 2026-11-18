@@ -172,7 +172,10 @@ export function LivePracticeView({
     : "/progress";
   const leaveHref = checkpoint ? "/progress" : lessonHref;
   const position = current.position ?? current.session.resolved_count + 1;
-  const finished = Boolean(attempt?.correct || solution);
+  const finished = Boolean(attempt?.question_finished || solution);
+  const solutionAvailable = Boolean(
+    attempt?.solution_available || current.solution_available,
+  );
   const wrongTries = attempt?.correct
     ? 0
     : Math.max(attempt?.attempt_number ?? 0, current.attempt_count ?? 0);
@@ -299,7 +302,9 @@ export function LivePracticeView({
                   {status === "correct"
                     ? "Correct"
                     : status === "wrong"
-                      ? "Not yet"
+                      ? checkpoint
+                        ? "Incorrect"
+                        : "Not yet"
                       : status === "unreadable"
                         ? "Check format"
                         : `${part.marks} ${part.marks === 1 ? "mark" : "marks"}`}
@@ -320,7 +325,9 @@ export function LivePracticeView({
                 placeholder={part.input_placeholder}
                 disabled={finished}
                 aria-invalid={
-                  status === "wrong" || status === "unreadable" ? true : undefined
+                  status === "wrong" || status === "unreadable"
+                    ? true
+                    : undefined
                 }
                 aria-describedby={
                   result?.error
@@ -404,20 +411,29 @@ export function LivePracticeView({
           <Callout role="status" tone="amber" icon={AlertTriangle}>
             <strong>Check your answer</strong>
             <span>
-              An answer could not be read, so this check was not counted. Fix the
-              answer marked &ldquo;Check format&rdquo; and check again.
+              An answer could not be read, so this check was not counted. Fix
+              the answer marked &ldquo;Check format&rdquo; and check again.
             </span>
           </Callout>
         ) : attempt ? (
-          <Callout role="status"
+          <Callout
+            role="status"
             tone={attempt.correct ? "success" : "danger"}
             icon={attempt.correct ? CheckCircle2 : AlertTriangle}
           >
-            <strong>{attempt.correct ? "Correct" : "Try again"}</strong>
+            <strong>
+              {attempt.correct
+                ? "Correct"
+                : checkpoint
+                  ? "Answer submitted"
+                  : "Try again"}
+            </strong>
             <span>
               {attempt.correct
                 ? `You earned ${attempt.marks_awarded} of ${attempt.marks_available} marks.`
-                : "That final answer is not correct yet. Retry it or open an authored hint."}
+                : checkpoint
+                  ? "Your answer has been recorded. Continue to the next question."
+                  : "That final answer is not correct yet. Retry it or open an authored hint."}
             </span>
           </Callout>
         ) : null}
@@ -518,7 +534,7 @@ export function LivePracticeView({
                 </Button>
               </>
             ) : null}
-            {attempt?.solution_available && !checkpoint ? (
+            {solutionAvailable && !checkpoint ? (
               <Button disabled={busy} onClick={onRevealSolution}>
                 Give up and show solution
               </Button>

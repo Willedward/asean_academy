@@ -87,12 +87,13 @@ def setup(template_db):
             admin.execute(sql.SQL("drop database {} with (force)").format(sql.Identifier(name)))
 
 
-def enqueue(url, *, provider=FAKE_PROVIDER, model=FAKE_MODEL):
-    learner = str(uuid4())
-    with psycopg.connect(url) as connection:
-        connection.execute(
-            "insert into auth.users(id,email) values(%s,%s)", (learner, "synthetic@example.invalid")
-        )
+def enqueue(url, *, provider=FAKE_PROVIDER, model=FAKE_MODEL, learner=None):
+    if learner is None:
+        learner = str(uuid4())
+        with psycopg.connect(url) as connection:
+            connection.execute(
+                "insert into auth.users(id,email) values(%s,%s)", (learner, "synthetic@example.invalid")
+            )
     essays = PostgresEnglishEssayRepository(url)
     service = EnglishEssayService(ROOT, essays, learner, allow_drafts=True)
     prompt = service.current_prompt()

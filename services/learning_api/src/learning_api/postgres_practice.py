@@ -20,6 +20,7 @@ from question_bank.practice import (
     has_format_error,
     public_question,
     solution_for,
+    unlocked_hints_for,
 )
 
 from .retry_policy import transition_retry
@@ -556,6 +557,9 @@ class PostgresPracticeEngine:
                 "attempt_count": attempt_count,
                 "highest_hint_stage": pending["highest_hint_stage"],
                 "solution_available": pending["incorrect_attempts"] >= 2,
+                "unlocked_hints": unlocked_hints_for(
+                    question, 0 if session["scope"].get("mode") == "checkpoint" else pending["highest_hint_stage"]
+                ),
                 "question": public_question(question),
             }
 

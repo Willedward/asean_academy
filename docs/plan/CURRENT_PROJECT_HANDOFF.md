@@ -19,12 +19,12 @@ below are archival and must not be used as the active queue without checking the
 - Target: invited free beta at the end of December 2026; small paid pilot in early January 2027.
   These are gated planning targets, not release promises.
 - General feature work is paused through 27 November for finals. William separately authorised
-  preparation priorities 1–13: baseline reconciliation, diagnostic packet exports, handoff refresh,
+  preparation priorities 1–14: baseline reconciliation, diagnostic packet exports, handoff refresh,
   populated-database upgrade/import regressions, cross-subject readiness reporting and locked-lesson
   navigation/error states, the GAT schema/persistence/assessment foundation, and the XP/streak/league
   foundation, the offline essay worker with a fake provider, fake orders/payments/access, and
   consolidation with combined verification, security/ownership regressions, and verified completion
-  delivery to XP. These are complete locally within their stated scopes;
+  delivery to XP, and local foundation journeys plus the two player fixes. These are complete locally within their stated scopes;
   release and hosted acceptance requirements remain outstanding.
 - The CTO expects 30–40 hours/week after finals; reviewer and Alvaro availability remains to be
   confirmed. Multiple Claude and Codex subscriptions can support parallel implementation sessions,
@@ -32,8 +32,8 @@ below are archival and must not be used as the active queue without checking the
 
 ### Current Git and local changes
 
-- Work on `audit/reconcile-2026-11-16`. The latest checkpoint is the Priority 13
-  completion delivery change following Priority 12's commit `48ea08c4`;
+- Work on `audit/reconcile-2026-11-16`. The latest checkpoint is the Priority 14
+  local journey/player fix change following Priority 13's commit `f4024898`;
   use `git log -1` for its exact SHA.
   The reconciliation baseline is merge commit `2897e8e25d95f82e5f2ec9e499a51ec1d89cd78d`.
   This preserves local handover commit `5feff105` and merges integration `3e6bbade` without
@@ -50,6 +50,10 @@ below are archival and must not be used as the active queue without checking the
 - Priority 13 follows `48ea08c4`; its optional migration 60, completion verifier,
   outbox worker, tests and configuration/recovery contract are documented in
   [`ENGAGEMENT_COMPLETION_DELIVERY.md`](ENGAGEMENT_COMPLETION_DELIVERY.md).
+- Priority 14 follows `f4024898`. The two player expected failures recorded in
+  Priority 11 are now fixed and pass normally. See
+  [`LOCAL_FOUNDATION_JOURNEYS_2026_11_18.md`](LOCAL_FOUNDATION_JOURNEYS_2026_11_18.md)
+  for current coverage and its local/backend-only limits.
 - Committed preparation includes the six generated diagnostic reviewer packets, November 16
   planning documents, this refreshed handoff, the populated-database regression tests and their CI
   step/documentation, the cross-subject report CLI/tests/CI artifacts, learner navigation/error fixes,
@@ -138,11 +142,19 @@ below are archival and must not be used as the active queue without checking the
   fresh migration chain. Read [`ENGAGEMENT_COMPLETION_DELIVERY.md`](ENGAGEMENT_COMPLETION_DELIVERY.md)
   before enabling or extending delivery. Source content remains draft; production reward decisions,
   live GAT, engagement endpoints/UI and hosted rollout evidence remain outstanding.
+- Priority 14 fixes final wrong checkpoint progression in both player layouts and restores
+  previously opened hints/Give up state from a read-only `unlocked_hints` response. **26 Chromium
+  journeys pass normally, with zero expected failures**; the two Priority 11 defects are closed
+  locally. The combined backend journey checks real persistence/CLI workers, payment replay/refund,
+  GAT resume, XP and league opt-out. API unit: **373 passed**; PostgreSQL: **118 passed**;
+  web: **203 passed** with bounded
+  workers, contracts/lint/types and the 204-page production build; changed SQLite practice: **18
+  passed**. No new migration, source approval, production policy or hosted activation was added.
 
 ### Work order when project execution resumes
 
-The proposed next independent preparation task is Priority 14 (local end-to-end journeys and the
-two known player fixes). Priorities 14–17 are listed in the consolidation report; wait for William's request before starting
+The proposed next independent preparation task is Priority 15 (authoritative database/candidate/
+freshness readiness adapters). Priorities 15–17 are listed in the consolidation report; wait for William's request before starting
 another priority. The following post-finals release sequence still applies.
 
 1. Refresh Git and hosted status; confirm exact candidate SHA, API/web readiness and Google sign-in

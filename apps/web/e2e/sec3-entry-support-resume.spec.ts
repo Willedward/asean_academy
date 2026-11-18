@@ -108,14 +108,6 @@ test.describe.serial("Sec 3-entry resume and tutor fallback", () => {
   test("a resumed question restores its opened hint and the unlocked Give up control", async ({
     page,
   }) => {
-    test.fail(
-      true,
-      "Product bug: the practice player ignores highest_hint_stage and " +
-        "solution_available from GET /practice-sessions/{id}/next. After a " +
-        "reload, sign-in or second browser the opened Hint 1 is gone and Give " +
-        "up stays hidden until the learner submits a third wrong answer, " +
-        "although the server already unlocked it.",
-    );
     await authenticate(page, learner);
     const resumed = await resumeFromLearningHome(page);
     expect(resumed.solution_available).toBe(true);
@@ -165,9 +157,10 @@ test.describe.serial("Sec 3-entry resume and tutor fallback", () => {
       })
       .click();
 
-    // The current UI forgets Hint 1 after a reload (see the expected failure
-    // above), so open both stages again; the server records the highest.
-    await page.getByRole("button", { name: "Hint 1", exact: true }).click();
+    // Hint 1 was restored from the server; only the next stage can be opened.
+    await expect(
+      page.getByRole("button", { name: "Hint 1", exact: true }),
+    ).toBeDisabled();
     await page.getByRole("button", { name: "Hint 2", exact: true }).click();
     await expect(page.getByRole("region", { name: "Hints" })).toContainText(
       "Hint 2",
@@ -235,22 +228,14 @@ test.describe.serial("Sec 3-entry resume and tutor fallback", () => {
     const body = await json<{ error: { code: string } }>(refused, 429);
     expect(body.error.code).toBe("tutor_quota_exceeded");
 
-    // Authored help is independent of the tutor allowance.
-    await page.getByRole("button", { name: "Hint 1", exact: true }).click();
+    // Authored help is restored independently of the tutor allowance. No extra
+    // wrong answer is needed to restore the already-unlocked Give up control.
     await expect(page.getByRole("region", { name: "Hints" })).toContainText(
       "Hint 1",
     );
-    expect(
-      await submitAnswer(
-        page,
-        Object.fromEntries(
-          Object.keys(correctAnswers(key)).map((p) => [
-            p,
-            WRONG_NUMERIC_ANSWER,
-          ]),
-        ),
-      ),
-    ).toBe(false);
+    expect((await currentQuestion(page, practiceSessionId)).attempt_count).toBe(
+      2,
+    );
     await page
       .getByRole("button", { name: "Give up and show solution" })
       .click();

@@ -5572,6 +5572,8 @@ export interface components {
              * @enum {string}
              */
             status: "active" | "completed";
+            /** Unlocked Hints */
+            unlocked_hints?: components["schemas"]["HintResponse"][];
         };
         /** OperationalDatabaseStatus */
         OperationalDatabaseStatus: {
