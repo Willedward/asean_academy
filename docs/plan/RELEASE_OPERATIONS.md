@@ -70,6 +70,13 @@ Avoid reversing a database migration after users may have written data in the
 new format. Application rollback is normally safer because additive schema
 changes remain compatible with the previous release.
 
+Use [the current recovery/rollback runbook](RECOVERY_ROLLBACK_2026_11_19.md) for
+worker pause/restart order, lease and completion-delivery handling, protected
+payment/provider reconciliation, restore verification and aggregate operator
+diagnostics. A passing data restore does not authorise traffic promotion or a
+previous application SHA. Verify the actual prior API/web/worker compatibility
+and retain migration 59's protected-data restrictions.
+
 ## When maintenance mode is justified
 
 A short announced maintenance window is appropriate for an unavoidable table

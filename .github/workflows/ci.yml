@@ -90,7 +90,7 @@ jobs:
           PY
           fi
           exit "$status"
-      - run: uv run --project services/learning_api pytest scripts/test_smoke_deployment.py scripts/test_deploy_workflows.py
+      - run: uv run --project services/learning_api pytest scripts/test_smoke_deployment.py scripts/test_deploy_workflows.py scripts/test_backup_restore_drill.py
       - name: Generate cross-subject planning reports (not release approval)
         run: |
           for stage in free_beta paid_pilot; do

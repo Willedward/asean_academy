@@ -88,11 +88,15 @@ Incident sequence:
 
 ## 5. Restore and release rehearsal
 
-`scripts/backup_restore_drill.py` verifies SHA-256 row signatures for 27 critical tables, including every diagnostic table, question reports and pseudonymous account-deletion records. The target must be an empty disposable database and must never be production or staging.
+`scripts/backup_restore_drill.py` now verifies every discovered non-system table/materialized view,
+including the newer English/GAT/essay/engagement/payment foundations, from an exported consistent
+snapshot. Sequence state, table/column ACLs and RLS are compared too. The old fixed 27/33-table
+coverage is superseded by [the Priority 16 recovery runbook](RECOVERY_ROLLBACK_2026_11_19.md).
+The target must be an empty disposable database and must never be production or staging.
 
 ```bash
-SOURCE_DATABASE_URL='postgresql://source' \
-RESTORE_DATABASE_URL='postgresql://empty-disposable-target' \
+# Configure SOURCE_DATABASE_URL and RESTORE_DATABASE_URL privately first.
+# Each must specify its host, database and user; target a newly created disposable database.
 uv run --project services/learning_api --locked \
   python scripts/backup_restore_drill.py
 ```

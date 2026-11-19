@@ -1,11 +1,11 @@
 # Current project handoff
 
-Updated: 18 November 2026 (Asia/Singapore)
+Updated: 19 November 2026 (Asia/Singapore)
 
 This is the short restart file for a new session or collaborator. Read it before loading
 the larger plans; do not use the full chat transcript as project state.
 
-## Start here: state on 18 November 2026
+## Start here: state on 19 November 2026
 
 This is the current operating summary. For evidence and the full delivery sequence, read
 [`REPOSITORY_RECONCILIATION_AUDIT_2026_11_16.md`](REPOSITORY_RECONCILIATION_AUDIT_2026_11_16.md)
@@ -19,13 +19,14 @@ below are archival and must not be used as the active queue without checking the
 - Target: invited free beta at the end of December 2026; small paid pilot in early January 2027.
   These are gated planning targets, not release promises.
 - General feature work is paused through 27 November for finals. William separately authorised
-  preparation priorities 1–15: baseline reconciliation, diagnostic packet exports, handoff refresh,
+  preparation priorities 1–16: baseline reconciliation, diagnostic packet exports, handoff refresh,
   populated-database upgrade/import regressions, cross-subject readiness reporting and locked-lesson
   navigation/error states, the GAT schema/persistence/assessment foundation, and the XP/streak/league
   foundation, the offline essay worker with a fake provider, fake orders/payments/access, and
   consolidation with combined verification, security/ownership regressions, and verified completion
   delivery to XP, local foundation journeys plus the two player fixes, and direct database/API
-  readiness observations. These are complete locally within their stated scopes;
+  readiness observations, and expanded recovery/rollback tooling with aggregate diagnostics.
+  These are complete locally within their stated scopes;
   release and hosted acceptance requirements remain outstanding.
 - The CTO expects 30–40 hours/week after finals; reviewer and Alvaro availability remains to be
   confirmed. Multiple Claude and Codex subscriptions can support parallel implementation sessions,
@@ -33,8 +34,8 @@ below are archival and must not be used as the active queue without checking the
 
 ### Current Git and local changes
 
-- Work on `audit/reconcile-2026-11-16`. The latest checkpoint is the Priority 15
-  readiness adapter change following Priority 14's commit `3fc42d9e`;
+- Work on `audit/reconcile-2026-11-16`. The latest checkpoint is the Priority 16
+  recovery/rollback change following Priority 15's documentation commit `ef174cae`;
   use `git log -1` for its exact SHA.
   The reconciliation baseline is merge commit `2897e8e25d95f82e5f2ec9e499a51ec1d89cd78d`.
   This preserves local handover commit `5feff105` and merges integration `3e6bbade` without
@@ -59,6 +60,10 @@ below are archival and must not be used as the active queue without checking the
   [`AUTHORITATIVE_LAUNCH_READINESS_2026_11_18.md`](AUTHORITATIVE_LAUNCH_READINESS_2026_11_18.md)
   and the report CLI guide before collecting explicit database/API observations.
   No new migration, source revision, approval, provider activation or deployment was added.
+- Priority 16 follows `ef174cae`. Read
+  [`RECOVERY_ROLLBACK_2026_11_19.md`](RECOVERY_ROLLBACK_2026_11_19.md) for expanded
+  snapshot/ACL/RLS/sequence verification, aggregate diagnostics, worker restart order and
+  rollback limits. The requested post-finals human checklist is preserved below.
 - Committed preparation includes the six generated diagnostic reviewer packets, November 16
   planning documents, this refreshed handoff, the populated-database regression tests and their CI
   step/documentation, the cross-subject report CLI/tests/CI artifacts, learner navigation/error fixes,
@@ -173,11 +178,23 @@ below are archival and must not be used as the active queue without checking the
   `fe669fe3`; reports remain blocked (16 free-beta / 17 paid-pilot grouped gates).
   Initial concurrent cold API readiness exceeded the five-second probe timeout; warm probes
   passed without relaxing it. Measure cold-start/readiness latency on the intended host.
+- Priority 16 replaces fixed-list restore comparison with discovery of non-system tables and
+  materialized views, an exported shared row snapshot, streaming hashes, sequence and table/
+  column ACL/RLS checks. Source and target must be explicit and different; the target must be
+  empty. Errors do not print raw database-tool output or connection details. The diagnostic CLI
+  reads only aggregate schema/queue/delivery/GAT/synthetic-payment/privacy counts and performs no
+  recovery actions. **408 API unit tests and 136 full PostgreSQL cases** pass, plus the final **20-case recovery/CLI
+  regression** and **26 backup/deployment/workflow unit checks**. The direct CLI restored and
+  verified **133 tables** in the synthetic full-suite database; separately populated foundation
+  fixtures verify payments, worker leases, pending XP, GAT replay and fake-feedback isolation.
+  Actual hosted rollback, PITR, object-storage bytes, global roles/secrets, live-provider/payment
+  reconciliation and production RPO/RTO remain human/operator acceptance tasks after finals.
+  No new migration, source approval, reward policy, live provider or deployment was added.
 
 ### Work order when project execution resumes
 
-The proposed next independent preparation task is Priority 16 (expanded recovery, rollback and
-privacy-safe operator diagnostics). Priorities 16–17 are listed in the consolidation report; wait for William's request before starting
+The proposed next independent preparation task is Priority 17 (keyboard/accessibility,
+responsive navigation, links and recovery). Wait for William's request before starting
 another priority. The following post-finals release sequence still applies.
 
 1. Refresh Git and hosted status; confirm exact candidate SHA, API/web readiness and Google sign-in
@@ -196,6 +213,23 @@ another priority. The following post-finals release sequence still applies.
    built from the isolated fake-payment foundation (not by treating test grants as live access).
 5. Reforecast the beta and paid-pilot windows from accepted PR throughput, reviewer hours, essay
    calibration, merchant activation and hosted evidence. If a gate misses, move the date.
+
+### Requested final human-action checklist
+
+William requested this on 19 November: after the remaining authorised preparation milestones
+are finished, compile one consolidated human-action checklist for the post-finals period,
+from 28 November 2026 onward. Reconcile it against the actual completed work and remaining
+blockers; do not assume technical completion means release readiness.
+
+Cover Maths/English/GAT academic and editorial review, diagnostic/mock calibration, unresolved
+content and product decisions, live AI essay/tutor evaluation, reward/league policies, merchant
+and payment setup, privacy/guardian processes, hosted sign-in and acceptance, recovery rehearsals,
+support/marketing preparation and beta/paid-pilot go/no-go. Distinguish tasks humans must perform
+from implementation that can proceed after their decisions. For each action, give the proposed
+owner, prerequisites, review order, relevant files or screens, expected output and acceptance
+criteria. Mark unconfirmed ownership and effort explicitly. Do not assign human work before
+28 November or record decisions/approvals on their behalf. Preparing this checklist does not
+authorise starting another technical priority.
 
 ### Content and change-control rules
 

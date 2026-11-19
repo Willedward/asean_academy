@@ -110,16 +110,23 @@ would intentionally activate rate limits.
 
 1. rejects identical source and target databases;
 2. requires an empty disposable restore database;
-3. creates a custom-format dump without owner or ACL statements;
+3. holds a read-only repeatable-read transaction and exports its snapshot to a custom-format
+   dump (without ownership statements, retaining ACLs);
 4. restores into the disposable target;
-5. calculates deterministic row counts and SHA-256 signatures; and
-6. fails if any critical table differs.
+5. streams deterministic row counts and SHA-256 signatures for every discovered non-system
+   table/materialized view; and
+6. fails on table inventory/data, sequence, table/column ACL or RLS differences.
 
 The verified data includes Auth users, profiles, enrolments, practice sessions, selected
 questions, attempts, question and lesson progress, mastery, diagnostics, question reports,
 pseudonymous account-deletion evidence, immutable content revisions, review/audit records,
 abuse counters/events, and migration history. Connection strings come only from
-environment variables and are not printed.
+environment variables and are not printed. Priority 16 expands coverage to English, GAT,
+essay/provider/allowance evidence, XP/leagues/completion delivery and synthetic payments, including
+future non-system tables. Quiesce source writers/workers for sequence and external-system consistency.
+Database-global roles must already exist on the target; ownership is deliberately not restored.
+See [the current recovery and rollback runbook](RECOVERY_ROLLBACK_2026_11_19.md) for limits,
+post-restore checks, aggregate diagnostics and safe worker restart order.
 
 ```bash
 read -r -s -p "Source database URL: " SOURCE_DATABASE_URL
