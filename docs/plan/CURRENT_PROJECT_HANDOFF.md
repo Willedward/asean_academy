@@ -1,11 +1,11 @@
 # Current project handoff
 
-Updated: 19 November 2026 (Asia/Singapore)
+Updated: 23 November 2026 (Asia/Singapore)
 
 This is the short restart file for a new session or collaborator. Read it before loading
 the larger plans; do not use the full chat transcript as project state.
 
-## Start here: state on 19 November 2026
+## Start here: state on 23 November 2026
 
 This is the current operating summary. For evidence and the full delivery sequence, read
 [`REPOSITORY_RECONCILIATION_AUDIT_2026_11_16.md`](REPOSITORY_RECONCILIATION_AUDIT_2026_11_16.md)
@@ -19,13 +19,14 @@ below are archival and must not be used as the active queue without checking the
 - Target: invited free beta at the end of December 2026; small paid pilot in early January 2027.
   These are gated planning targets, not release promises.
 - General feature work is paused through 27 November for finals. William separately authorised
-  preparation priorities 1–16: baseline reconciliation, diagnostic packet exports, handoff refresh,
+  preparation priorities 1–17: baseline reconciliation, diagnostic packet exports, handoff refresh,
   populated-database upgrade/import regressions, cross-subject readiness reporting and locked-lesson
   navigation/error states, the GAT schema/persistence/assessment foundation, and the XP/streak/league
   foundation, the offline essay worker with a fake provider, fake orders/payments/access, and
   consolidation with combined verification, security/ownership regressions, and verified completion
   delivery to XP, local foundation journeys plus the two player fixes, and direct database/API
-  readiness observations, and expanded recovery/rollback tooling with aggregate diagnostics.
+  readiness observations, expanded recovery/rollback tooling with aggregate diagnostics, and
+  targeted keyboard/responsive-navigation improvements.
   These are complete locally within their stated scopes;
   release and hosted acceptance requirements remain outstanding.
 - The CTO expects 30–40 hours/week after finals; reviewer and Alvaro availability remains to be
@@ -34,8 +35,8 @@ below are archival and must not be used as the active queue without checking the
 
 ### Current Git and local changes
 
-- Work on `audit/reconcile-2026-11-16`. The latest checkpoint is the Priority 16
-  recovery/rollback change following Priority 15's documentation commit `ef174cae`;
+- Work on `audit/reconcile-2026-11-16`. The latest checkpoint follows the Priority 16
+  recovery/rollback commit `f0c63bde` and includes Priority 17 navigation changes;
   use `git log -1` for its exact SHA.
   The reconciliation baseline is merge commit `2897e8e25d95f82e5f2ec9e499a51ec1d89cd78d`.
   This preserves local handover commit `5feff105` and merges integration `3e6bbade` without
@@ -64,6 +65,16 @@ below are archival and must not be used as the active queue without checking the
   [`RECOVERY_ROLLBACK_2026_11_19.md`](RECOVERY_ROLLBACK_2026_11_19.md) for expanded
   snapshot/ACL/RLS/sequence verification, aggregate diagnostics, worker restart order and
   rollback limits. The requested post-finals human checklist is preserved below.
+- Priority 17 follows `f0c63bde`: the phone learner shell exposes sign-out, older learner
+  pages have a focusable skip target, long desktop sidebars can scroll and the admin mobile
+  menu closes when resizing to desktop. Local verification passed **206 web unit tests**,
+  lint, type checks and the 204-page production build, plus **three selected Chromium journeys** covering 390/768/1440
+  widths, skip-link activation, admin menu resize, phone sign-out and progress restoration.
+  Real phone/screen-reader and full accessibility acceptance remain outstanding. See the
+  [targeted accessibility report](ACCESSIBILITY_NAVIGATION_2026_11_23.md) and
+  [`HUMAN_ACTION_CHECKLIST_FROM_2026_11_28.md`](HUMAN_ACTION_CHECKLIST_FROM_2026_11_28.md)
+  for William's requested consolidated human review and release work list. This is targeted
+  preparation, not comprehensive accessibility or hosted release acceptance.
 - Committed preparation includes the six generated diagnostic reviewer packets, November 16
   planning documents, this refreshed handoff, the populated-database regression tests and their CI
   step/documentation, the cross-subject report CLI/tests/CI artifacts, learner navigation/error fixes,
@@ -193,9 +204,10 @@ below are archival and must not be used as the active queue without checking the
 
 ### Work order when project execution resumes
 
-The proposed next independent preparation task is Priority 17 (keyboard/accessibility,
-responsive navigation, links and recovery). Wait for William's request before starting
-another priority. The following post-finals release sequence still applies.
+Priorities 1–17 are locally complete within their documented scopes. General execution remains
+paused for finals until 28 November. Use the consolidated
+[human-action checklist](HUMAN_ACTION_CHECKLIST_FROM_2026_11_28.md) and the following
+post-finals release sequence; outstanding product and hosted release work remains.
 
 1. Refresh Git and hosted status; confirm exact candidate SHA, API/web readiness and Google sign-in
    journey. Human sign-in and staging walkthrough are required.
@@ -216,12 +228,13 @@ another priority. The following post-finals release sequence still applies.
 
 ### Requested final human-action checklist
 
-William requested this on 19 November: after the remaining authorised preparation milestones
-are finished, compile one consolidated human-action checklist for the post-finals period,
-from 28 November 2026 onward. Reconcile it against the actual completed work and remaining
-blockers; do not assume technical completion means release readiness.
+William requested this on 19 November. The consolidated
+[human-action checklist](HUMAN_ACTION_CHECKLIST_FROM_2026_11_28.md) was prepared after
+Priority 17 for the post-finals period, from 28 November 2026 onward. Refresh it against
+completed work and remaining blockers when work resumes; technical preparation is not
+release readiness.
 
-Cover Maths/English/GAT academic and editorial review, diagnostic/mock calibration, unresolved
+It covers Maths/English/GAT academic and editorial review, diagnostic/mock calibration, unresolved
 content and product decisions, live AI essay/tutor evaluation, reward/league policies, merchant
 and payment setup, privacy/guardian processes, hosted sign-in and acceptance, recovery rehearsals,
 support/marketing preparation and beta/paid-pilot go/no-go. Distinguish tasks humans must perform

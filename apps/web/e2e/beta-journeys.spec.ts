@@ -114,6 +114,21 @@ test.describe.serial("authenticated beta journeys", () => {
     await page.getByRole("button", { name: "Join the beta course" }).click();
     await continueFromReadiness(page);
 
+    for (const width of [390, 768, 1440]) {
+      await page.setViewportSize({ width, height: 844 });
+      await page.goto("/learn");
+      const skip = page.getByRole("link", { name: "Skip to content" });
+      await expect(page.locator("a[href]").first()).toHaveText("Skip to content");
+      await skip.focus();
+      await expect(skip).toBeFocused();
+      await page.keyboard.press("Enter");
+      await expect(page.locator("main#main-content")).toBeFocused();
+      await expectNoPageOverflow(page);
+      const signOut = page.getByRole("banner").getByRole("button", { name: "Sign out" });
+      if (width < 1024) await expect(signOut).toBeVisible();
+      else await expect(signOut).toBeHidden();
+    }
+
     await page
       .getByRole("link", { name: /Primes and prime factorisation/ })
       .click();
@@ -212,7 +227,8 @@ test.describe.serial("authenticated beta journeys", () => {
     await expect(lessonProgress).toContainText("In progress");
     await expect(lessonProgress).toContainText("Solutions revealed");
 
-    await page.getByRole("button", { name: "Sign out" }).click();
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.getByRole("banner").getByRole("button", { name: "Sign out" }).click();
     await page.waitForURL("**/login");
     await authenticate(page, identities.studentA);
     await page.goto("/progress");

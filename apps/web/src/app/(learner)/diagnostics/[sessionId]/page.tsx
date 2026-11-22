@@ -17,7 +17,7 @@ function EstablishedDiagnosticSessionPage({
   return (
     <>
       <LearnerHeader />
-      <main className="mx-auto w-full max-w-4xl px-5 py-10 sm:px-8">
+      <main id="main-content" tabIndex={-1} className="mx-auto w-full max-w-4xl px-5 py-10 sm:px-8">
         <DiagnosticPlayer sessionId={sessionId} />
       </main>
     </>
