@@ -1,11 +1,11 @@
 # Current project handoff
 
-Updated: 24 November 2026 (Asia/Singapore)
+Updated: 25 November 2026 (Asia/Singapore)
 
 This is the short restart file for a new session or collaborator. Read it before loading
 the larger plans; do not use the full chat transcript as project state.
 
-## Start here: state on 24 November 2026
+## Start here: state on 25 November 2026
 
 This is the current operating summary. For evidence and the full delivery sequence, read
 [`REPOSITORY_RECONCILIATION_AUDIT_2026_11_16.md`](REPOSITORY_RECONCILIATION_AUDIT_2026_11_16.md)
@@ -42,8 +42,8 @@ below are archival and must not be used as the active queue without checking the
 
 ### Current Git and local changes
 
-- Work on `audit/reconcile-2026-11-16`. The latest checkpoint follows Priority 17
-  (`d9dea51f`) and adds the 24 November billing/finance planning extension;
+- Work on `audit/reconcile-2026-11-16`. The latest checkpoint follows the billing/finance
+  plan (`fcb3bb81`) and completes follow-up preparation task 1, English review coverage;
   use `git log -1` for its exact SHA.
   The reconciliation baseline is merge commit `2897e8e25d95f82e5f2ec9e499a51ec1d89cd78d`.
   This preserves local handover commit `5feff105` and merges integration `3e6bbade` without
@@ -82,6 +82,17 @@ below are archival and must not be used as the active queue without checking the
   [`HUMAN_ACTION_CHECKLIST_FROM_2026_11_28.md`](HUMAN_ACTION_CHECKLIST_FROM_2026_11_28.md)
   for William's requested consolidated human review and release work list. This is targeted
   preparation, not comprehensive accessibility or hosted release acceptance.
+- Follow-up preparation task 1 (25 November) closes the 19-item English review gap: all
+  382 records now support review, including 13 essay prompts, one rubric and five protected
+  assessment forms. New kinds pin dependency fingerprints and have protected reviewer UI;
+  draft content remains unapproved. **Apply migration `202611250061` before this API**;
+  required schema floor is now 61. Verification: 419 API unit tests initially passed, then
+  the one stale schema expectation was corrected and all 21 tutor tests passed on rerun;
+  all 420 selected API tests are covered. Also passed: **139 PostgreSQL tests, 209 web tests,
+  26 operations tests**, lint, TypeScript and the 204-page build. The read-only readiness CLI
+  confirms 382 required English records with zero uncovered; approvals/publication stay blocked
+  and release remains unauthorised. Read
+  [`ENGLISH_REVIEW_COVERAGE_2026_11_25.md`](ENGLISH_REVIEW_COVERAGE_2026_11_25.md).
 - Committed preparation includes the six generated diagnostic reviewer packets, November 16
   planning documents, this refreshed handoff, the populated-database regression tests and their CI
   step/documentation, the cross-subject report CLI/tests/CI artifacts, learner navigation/error fixes,
@@ -187,9 +198,9 @@ below are archival and must not be used as the active queue without checking the
   tests pass**, as do **129 full PostgreSQL cases** (including the **11 new isolated cases**)
   and **19 workflow/deployment tests**.
   Reports retain `release_authorized: false` and remain blocked for draft content and missing
-  release evidence. A new explicit blocker identifies **19 English items outside the sanctioned
-  review catalogue: 13 essay prompts, 1 rubric and 5 non-checkpoint assessment forms**. Extend their
-  review/fingerprint/publication workflow before release; do not stamp approvals. The schema
+  release evidence. Priority 15 identified **19 English items outside the sanctioned
+  review catalogue: 13 essay prompts, 1 rubric and 5 non-checkpoint assessment forms**. Follow-up
+  task 1 closes this technical gap; human review/publication is still required. The schema
   comparison covers the migration ledger, not every DDL object; API SHA is self-reported and
   operators still verify the selected database/API configuration. See the implementation report.
   Final local CLI observations pass all candidate checks on clean implementation commit
@@ -216,6 +227,11 @@ paused for finals until 28 November. Use the consolidated
 [human-action checklist](HUMAN_ACTION_CHECKLIST_FROM_2026_11_28.md) and the following
 post-finals release sequence; outstanding product and hosted release work remains.
 
+William separately authorised follow-up preparation task 1 on 25 November. Its English review
+coverage work is complete locally. The next proposed autonomous task is canonical read-only
+AI usage/cost extraction in test mode; wait for his request. This does not start live billing/
+provider implementation or supply any human decisions.
+
 The [billing/finance plan](BILLING_FINANCE_OPERATIONS_PLAN_2026_11_24.md) adds proposed B0–B5
 packages: route/policy decisions, production billing/access core, one selected verified rail,
 refund/settlement/bank reconciliation, cost/expense/FX reporting and monthly close, then actual
@@ -233,7 +249,7 @@ the historical project totals. Never relabel current micro-SGD usage valuations 
    route with its educator. Start with technically ready material, while reviewers return corrections
    in the normal workflow. Keep every source `draft` until humans record their decisions.
 4. Continue technical foundations in the roadmap: remaining cross-subject release evidence adapters,
-   the 19 English review-coverage gaps,
+   human review through the now-complete English review catalogue,
    hosted acceptance of learner error states, GAT blueprint/content and HTTP/learner/review integration,
    live essay provider,
    verified XP completion adapters and league API/UI integration, and real payment/entitlement paths

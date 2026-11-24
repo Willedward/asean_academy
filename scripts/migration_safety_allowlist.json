@@ -93,5 +93,17 @@
       "match": "drop constraint english_diagnostic_sessions_form_key_check",
       "reason": "Removes no data. The same transaction adds a wider check that still accepts every existing baseline and endline key."
     }
+  ],
+  "202611250061_english_review_coverage.sql": [
+    {
+      "category": "drop_object",
+      "match": "drop constraint content_review_records_item_kind_check",
+      "reason": "The same transaction recreates this check with all previously allowed kinds plus protected English assessment forms and essay prompts/rubrics. No rows, approvals or publication decisions are changed."
+    },
+    {
+      "category": "drop_object",
+      "match": "drop constraint content_lifecycle_requests_item_kind_check",
+      "reason": "The same transaction recreates this check with all previously allowed kinds plus protected English assessment forms and essay prompts/rubrics. No rows, approvals or publication decisions are changed."
+    }
   ]
 }

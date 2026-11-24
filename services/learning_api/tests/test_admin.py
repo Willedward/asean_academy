@@ -248,7 +248,7 @@ def test_only_academic_admin_can_view_deployment_status():
     assert response.status_code == 200
     assert response.json()["request_id"] == "operations-test"
     assert response.json()["database"]["resources"]["current_questions"] == 40
-    assert response.json()["release"]["required_schema_revision"] == "202611170059"
+    assert response.json()["release"]["required_schema_revision"] == "202611250061"
 
 
 def test_academic_admin_can_record_safe_release_evidence_but_environment_stays_off():
@@ -436,6 +436,23 @@ def test_content_admin_can_open_protected_n2_reviewer_preview():
     assert "canonical_answer" in preview.text
     assert "hints" in preview.text
     assert "solution" in preview.text
+
+
+@pytest.mark.parametrize("kind", ["english_assessment_form", "english_essay_prompt", "english_essay_rubric"])
+def test_new_english_previews_remain_staff_only_and_student_view_is_redacted(kind):
+    app, _ = application()
+    item = next(i for i in catalogue_review_items(app.state.course_catalogue) if i.kind == kind)
+    base = f"/api/v1/admin/content/{kind}/{item.stable_key}"
+    for token, status in ((None, 401), ("student-token", 403)):
+        denied = request(app, "GET", base + "/review-preview", token)
+        assert denied.status_code == status
+        assert "review_dependencies" not in denied.text
+    protected = request(app, "GET", base + "/review-preview", "admin-token")
+    assert protected.status_code == 200, protected.text
+    assert protected.json()["review_content"]["review_dependencies"]
+    public = request(app, "GET", base + "/preview", "admin-token")
+    assert public.status_code == 200, public.text
+    assert "review_dependencies" not in public.text and "correct_key" not in public.text
 
 
 def test_content_admin_can_export_a_scoped_correction_queue(monkeypatch):

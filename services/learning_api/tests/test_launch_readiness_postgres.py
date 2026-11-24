@@ -104,18 +104,18 @@ def test_imported_drafts_match_hashes_but_never_count_as_approved(database, cata
         "database.protected_access",
         "maths.database.all_question_hashes",
         "english.database.assessment_isolation",
+        "english.database.review_coverage",
     ):
         assert result[key]["status"] == "pass", result[key]
     for key in (
         "maths.database.human_approvals",
         "english.database.human_approvals",
-        "english.database.review_coverage",
         "maths.database.diagnostic_isolation",
         "maths.database.diagnostic_plan",
     ):
         assert result[key]["status"] == "blocked", key
     assert (
-        result["english.database.review_coverage"]["details"]["unsupported_or_uncovered_items"] > 0
+        result["english.database.review_coverage"]["details"]["unsupported_or_uncovered_items"] == 0
     )
     with psycopg.connect(database) as connection:
         assert connection.execute("select count(*) from content_review_records").fetchone() == (
@@ -186,7 +186,7 @@ def test_savepoint_isolates_missing_optional_tables_and_does_not_hide_other_chec
         result["leagues.database.delivery_integrity"]["details"]["error_type"] == "UndefinedTable"
     )
     assert result["database.imported_content"]["status"] == "pass"
-    assert result["english.database.review_coverage"]["status"] == "blocked"
+    assert result["english.database.review_coverage"]["status"] == "pass"
 
 
 def test_database_approval_adapter_rejects_silent_write_attempt(database, catalogue, monkeypatch):

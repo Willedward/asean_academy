@@ -266,7 +266,15 @@ def collect_database(url, catalogue, *, clock=lambda: datetime.now(UTC)):
             expected = {("english_lesson", i.stable_key) for i in report.lessons}
             expected |= {("english_question", i.stable_key) for i in report.questions}
             expected |= {("english_passage", i.stable_key) for i in report.passages}
-            expected |= {("english_checkpoint_form", i.form_key) for i in report.forms}
+            expected |= {
+                (
+                    "english_checkpoint_form"
+                    if i.form_type == "checkpoint"
+                    else "english_assessment_form",
+                    i.form_key,
+                )
+                for i in report.forms
+            }
             expected |= {("english_essay_prompt", i.stable_key) for i in report.essay_prompts}
             expected |= {("english_essay_rubric", i.stable_key) for i in report.essay_rubrics}
             missing = expected - {(i.kind, i.stable_key) for i in items}

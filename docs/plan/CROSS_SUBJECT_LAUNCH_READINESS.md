@@ -105,9 +105,11 @@ Existing runtime code or a passing unit test does not prove hosted acceptance.
 
 1. Retain `beta_release_gate.py` and the existing release workflow. Priority 15
    reuses their checks; operator evidence and actual hosted acceptance remain required.
-2. Extend sanctioned English review coverage before release: the current catalogue
-   omits **13 essay prompts, 1 rubric and 5 non-checkpoint assessment forms**.
-   The new coverage check blocks all 19 gaps. A shorter route is not an exposure contract.
+2. The [25 November review-coverage change](ENGLISH_REVIEW_COVERAGE_2026_11_25.md)
+   supports the previously omitted **13 essay prompts, 1 rubric and 5 non-checkpoint
+   assessment forms**. Coverage is now complete; actual English/editorial decisions and
+   publication still block release. Apply migration 61 for the matching API/web. A shorter
+   route is not an exposure contract.
 3. Add GAT evidence once its blueprint, content and runtime contracts exist.
 4. Connect essay calibration/release/consent evidence to the exact provider,
    model, prompt, rubric and candidate; verify the real provider journey.

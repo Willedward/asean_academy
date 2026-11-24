@@ -17,6 +17,8 @@ from question_bank.english_authoring import (
 )
 from question_bank.english_models import (
     EnglishAssessmentForm,
+    EnglishEssayPrompt,
+    EnglishEssayRubric,
     EnglishLesson,
     EnglishObjectiveQuestion,
     EnglishPassage,
@@ -53,6 +55,7 @@ class CatalogueReviewItem:
     batch_id: str | None = None
     unit_key: str | None = None
     route_keys: tuple[str, ...] = ()
+    review_dependencies: tuple[dict, ...] = ()
 
 
 def _without_workflow_metadata(value):
@@ -69,9 +72,7 @@ def _without_workflow_metadata(value):
         "review_notes",
     }
     return {
-        key: _without_workflow_metadata(item)
-        for key, item in value.items()
-        if key not in ignored
+        key: _without_workflow_metadata(item) for key, item in value.items() if key not in ignored
     }
 
 
@@ -92,6 +93,26 @@ def _english_source_hash(model: Any) -> str:
     return hashlib.sha256(encoded).hexdigest()
 
 
+def _dependent_english_fingerprint(model, dependencies):
+    """New kinds pin revisions and semantics without changing legacy sprint fingerprints."""
+    return english_review_fingerprint(
+        {
+            "contract": "english-dependent-review-v1",
+            "source_revision": model.revision,
+            "content": model.model_dump(mode="json"),
+            "dependencies": dependencies,
+        }
+    )
+
+
+def _english_dependency(kind, model):
+    payload = model.model_dump(mode="json")
+    result = {"kind": kind, "pinned_revision": payload.get("revision"), "content": payload}
+    if kind == "english_exam_profile":
+        result["evidence_status"] = payload["status"]
+    return result
+
+
 def _english_review_items(catalogue: CourseCatalogue) -> list[CatalogueReviewItem]:
     report = catalogue.english_review_report
     batch_by_question = catalogue.english_review_question_batches
@@ -99,7 +120,11 @@ def _english_review_items(catalogue: CourseCatalogue) -> list[CatalogueReviewIte
     sprint_lesson_keys = {lesson.stable_key for lesson in sprint.lessons}
     sprint_question_keys = {question.stable_key for question in sprint.questions}
     sprint_passage_keys = {passage.stable_key for passage in sprint.passages}
+    sprint_form_keys = {form.form_key for form in sprint.forms}
     sprint_route = (ENGLISH_SPRINT_ROUTE_KEY,)
+    questions = {q.stable_key: q for q in report.questions}
+    passages = {p.stable_key: p for p in report.passages}
+    rubrics = {(r.stable_key, r.revision): r for r in report.essay_rubrics}
     items = []
     for lesson in report.lessons:
         module_code = lesson.lesson_code.split(".", 1)[0].lower()
@@ -118,7 +143,9 @@ def _english_review_items(catalogue: CourseCatalogue) -> list[CatalogueReviewIte
                 route_keys=(sprint_route if lesson.stable_key in sprint_lesson_keys else ()),
             )
         )
-    for form in sprint.forms:
+    for form in report.forms:
+        if form.form_type != "checkpoint":
+            continue
         items.append(
             CatalogueReviewItem(
                 kind="english_checkpoint_form",
@@ -130,7 +157,70 @@ def _english_review_items(catalogue: CourseCatalogue) -> list[CatalogueReviewIte
                 source_status=form.status,
                 model=form,
                 unit_key=f"english-{form.module_code.lower()}",
-                route_keys=sprint_route,
+                route_keys=sprint_route if form.form_key in sprint_form_keys else (),
+            )
+        )
+    for form in report.forms:
+        if form.form_type == "checkpoint":
+            continue
+        dependencies = [_english_dependency("english_exam_profile", report.exam_profile)]
+        seen_passages = set()
+        for key in form.question_keys:
+            question = questions[key]
+            dependencies.append(_english_dependency("english_question", question))
+            if question.passage_ref and question.passage_ref.stable_key not in seen_passages:
+                passage = passages[question.passage_ref.stable_key]
+                dependencies.append(_english_dependency("english_passage", passage))
+                seen_passages.add(passage.stable_key)
+        items.append(
+            CatalogueReviewItem(
+                kind="english_assessment_form",
+                stable_key=form.form_key,
+                revision=form.revision,
+                source_hash=_english_source_hash(form),
+                fingerprint=_dependent_english_fingerprint(form, dependencies),
+                title=form.title,
+                source_status=form.status,
+                model=form,
+                unit_key="english-protected-forms",
+                review_dependencies=tuple(dependencies),
+            )
+        )
+    for rubric in report.essay_rubrics:
+        dependencies = (_english_dependency("english_exam_profile", report.exam_profile),)
+        items.append(
+            CatalogueReviewItem(
+                kind="english_essay_rubric",
+                stable_key=rubric.stable_key,
+                revision=rubric.revision,
+                source_hash=_english_source_hash(rubric),
+                fingerprint=_dependent_english_fingerprint(rubric, dependencies),
+                title=rubric.title,
+                source_status=rubric.status,
+                model=rubric,
+                unit_key="english-essay-rubrics",
+                review_dependencies=dependencies,
+            )
+        )
+    for prompt in report.essay_prompts:
+        dependencies = (
+            _english_dependency("english_exam_profile", report.exam_profile),
+            _english_dependency(
+                "english_essay_rubric", rubrics[(prompt.rubric_key, prompt.rubric_revision)]
+            ),
+        )
+        items.append(
+            CatalogueReviewItem(
+                kind="english_essay_prompt",
+                stable_key=prompt.stable_key,
+                revision=prompt.revision,
+                source_hash=_english_source_hash(prompt),
+                fingerprint=_dependent_english_fingerprint(prompt, dependencies),
+                title=prompt.title,
+                source_status=prompt.status,
+                model=prompt,
+                unit_key="english-essay-prompts",
+                review_dependencies=dependencies,
             )
         )
     for question in report.questions:
@@ -151,9 +241,7 @@ def _english_review_items(catalogue: CourseCatalogue) -> list[CatalogueReviewIte
                 outcome_code=question.outcome_code,
                 batch_id=batch_id,
                 unit_key=unit_key,
-                route_keys=(
-                    sprint_route if question.stable_key in sprint_question_keys else ()
-                ),
+                route_keys=(sprint_route if question.stable_key in sprint_question_keys else ()),
             )
         )
     passage_batches: dict[str, set[str]] = {}
@@ -177,9 +265,7 @@ def _english_review_items(catalogue: CourseCatalogue) -> list[CatalogueReviewIte
                 model=passage,
                 batch_id=next(iter(batches)) if len(batches) == 1 else None,
                 unit_key="english-passages",
-                route_keys=(
-                    sprint_route if passage.stable_key in sprint_passage_keys else ()
-                ),
+                route_keys=(sprint_route if passage.stable_key in sprint_passage_keys else ()),
             )
         )
     return items
@@ -229,9 +315,7 @@ def catalogue_review_items(catalogue: CourseCatalogue) -> list[CatalogueReviewIt
             difficulty=question.difficulty,
             outcome_code=question.primary_outcome,
             batch_id=catalogue.review_question_batches.get(question.stable_key),
-            unit_key=(
-                f"g3-sec{question.school_level[-1]}-{question.topic_code.lower()}"
-            ),
+            unit_key=(f"g3-sec{question.school_level[-1]}-{question.topic_code.lower()}"),
         )
         for question in catalogue.review_questions
     )
@@ -355,7 +439,12 @@ def _snapshot(connection) -> tuple[dict, dict]:
     ).fetchall()
     return (
         {
-            (row["item_kind"], row["stable_key"], row["review_fingerprint"], row["dimension"]): dict(row)
+            (
+                row["item_kind"],
+                row["stable_key"],
+                row["review_fingerprint"],
+                row["dimension"],
+            ): dict(row)
             for row in reviews
         },
         {
@@ -428,10 +517,16 @@ def _serialize_item(item: CatalogueReviewItem, reviews: dict, lifecycle: dict) -
         blockers.append("The lesson has no learning sections.")
     if item.source_status == "retired":
         blockers.append("Retired content cannot be published again without a new revision.")
+    if item.source_status == "planned":
+        blockers.append("Planned content must be authored before publication.")
 
     if item.source_status == "retired":
         state = "retired"
-    elif item.source_status == "published" and active_request and active_request["action"] == "retire":
+    elif (
+        item.source_status == "published"
+        and active_request
+        and active_request["action"] == "retire"
+    ):
         state = "retirement_requested"
     elif item.source_status == "published":
         state = "published"
@@ -492,15 +587,10 @@ def list_review_queue(
     with repository._connect() as connection:
         reviews, lifecycle = _snapshot(connection)
     items = [
-        _serialize_item(item, reviews, lifecycle)
-        for item in catalogue_review_items(catalogue)
+        _serialize_item(item, reviews, lifecycle) for item in catalogue_review_items(catalogue)
     ]
-    batch_ids = sorted(
-        {item["batch_id"] for item in items if item["batch_id"] is not None}
-    )
-    unit_keys = sorted(
-        {item["unit_key"] for item in items if item["unit_key"] is not None}
-    )
+    batch_ids = sorted({item["batch_id"] for item in items if item["batch_id"] is not None})
+    unit_keys = sorted({item["unit_key"] for item in items if item["unit_key"] is not None})
     route_keys = sorted({key for item in items for key in item["route_keys"]})
     if kind:
         items = [item for item in items if item["content_kind"] == kind]
@@ -530,6 +620,9 @@ def list_review_queue(
         "english_passage": 5,
         "english_question": 6,
         "tutor_grounding": 7,
+        "english_assessment_form": 8,
+        "english_essay_prompt": 9,
+        "english_essay_rubric": 10,
     }
     items.sort(
         key=lambda item: (
@@ -579,16 +672,11 @@ def build_route_release_manifest(
             404,
         )
     items = sorted(
-        (
-            item
-            for item in catalogue_review_items(catalogue)
-            if route_key in item.route_keys
-        ),
+        (item for item in catalogue_review_items(catalogue) if route_key in item.route_keys),
         key=lambda item: (item.kind, item.stable_key),
     )
     item_counts = {
-        kind: sum(item.kind == kind for item in items)
-        for kind in ENGLISH_SPRINT_EXPECTED_COUNTS
+        kind: sum(item.kind == kind for item in items) for kind in ENGLISH_SPRINT_EXPECTED_COUNTS
     }
     if item_counts != ENGLISH_SPRINT_EXPECTED_COUNTS:
         raise BetaOperationsError(
@@ -768,7 +856,7 @@ def student_preview(catalogue: CourseCatalogue, kind: str, stable_key: str) -> d
                 for section in lesson.sections
             ],
         }
-    elif kind == "english_checkpoint_form":
+    elif kind in {"english_checkpoint_form", "english_assessment_form"}:
         form: EnglishAssessmentForm = item.model
         content = {
             "form_key": form.form_key,
@@ -781,6 +869,39 @@ def student_preview(catalogue: CourseCatalogue, kind: str, stable_key: str) -> d
             "module_code": form.module_code,
             "mastery_lesson_keys": form.mastery_lesson_keys,
         }
+    elif kind == "english_essay_prompt":
+        prompt: EnglishEssayPrompt = item.model
+        content = {
+            key: getattr(prompt, key)
+            for key in (
+                "stable_key",
+                "revision",
+                "title",
+                "prompt_family",
+                "prompt_text",
+                "instructions",
+                "time_limit_minutes",
+                "word_count_guidance",
+                "word_count_status",
+                "rubric_key",
+                "rubric_revision",
+            )
+        }
+    elif kind == "english_essay_rubric":
+        rubric: EnglishEssayRubric = item.model
+        content = {
+            key: getattr(rubric, key)
+            for key in (
+                "stable_key",
+                "revision",
+                "title",
+                "purpose",
+                "scale_min",
+                "scale_max",
+                "learner_disclaimer",
+            )
+        }
+        content["criteria"] = [criterion.model_dump(mode="json") for criterion in rubric.criteria]
     elif kind == "english_passage":
         passage: EnglishPassage = item.model
         content = {
@@ -832,17 +953,18 @@ def student_preview(catalogue: CourseCatalogue, kind: str, stable_key: str) -> d
 
 
 def _reviewer_preview_item(item: CatalogueReviewItem) -> dict:
+    content = (
+        item.model.model_dump(mode="json") if hasattr(item.model, "model_dump") else item.model
+    )
+    if item.review_dependencies:
+        content = {**content, "review_dependencies": list(item.review_dependencies)}
     return {
         "content_kind": item.kind,
         "stable_key": item.stable_key,
         "revision": item.revision,
         "review_fingerprint": item.fingerprint,
         "batch_id": item.batch_id,
-        "review_content": (
-            item.model.model_dump(mode="json")
-            if hasattr(item.model, "model_dump")
-            else item.model
-        ),
+        "review_content": content,
     }
 
 
@@ -852,9 +974,7 @@ def reviewer_preview(catalogue: CourseCatalogue, kind: str, stable_key: str) -> 
 
 
 def _bulk_targets(catalogue: CourseCatalogue, body) -> list[CatalogueReviewItem]:
-    available = {
-        (item.kind, item.stable_key): item for item in catalogue_review_items(catalogue)
-    }
+    available = {(item.kind, item.stable_key): item for item in catalogue_review_items(catalogue)}
     identities = [(target.content_kind, target.stable_key) for target in body.targets]
     if len(identities) != len(set(identities)):
         raise BetaOperationsError(
@@ -1030,14 +1150,16 @@ def record_review(repository, catalogue, administrator, kind, stable_key, body, 
             (
                 administrator.learner_id,
                 request_id,
-                Jsonb({
-                    "content_kind": kind,
-                    "stable_key": stable_key,
-                    "source_revision": item.revision,
-                    "review_fingerprint": item.fingerprint,
-                    "dimension": body.dimension,
-                    "decision": body.decision,
-                }),
+                Jsonb(
+                    {
+                        "content_kind": kind,
+                        "stable_key": stable_key,
+                        "source_revision": item.revision,
+                        "review_fingerprint": item.fingerprint,
+                        "dimension": body.dimension,
+                        "decision": body.decision,
+                    }
+                ),
             ),
         )
         profile = connection.execute(
@@ -1115,13 +1237,15 @@ def request_lifecycle(repository, catalogue, administrator, kind, stable_key, bo
                 event_type,
                 administrator.learner_id,
                 request_id,
-                Jsonb({
-                    "content_kind": kind,
-                    "stable_key": stable_key,
-                    "source_revision": item.revision,
-                    "review_fingerprint": item.fingerprint,
-                    "action": body.action,
-                }),
+                Jsonb(
+                    {
+                        "content_kind": kind,
+                        "stable_key": stable_key,
+                        "source_revision": item.revision,
+                        "review_fingerprint": item.fingerprint,
+                        "action": body.action,
+                    }
+                ),
             ),
         )
         profile = connection.execute(
@@ -1151,16 +1275,26 @@ def verify_release_workflow(connection, catalogue: CourseCatalogue, *, items=Non
         subject = "english" if item.kind.startswith("english_") else "mathematics"
         subject_review = serialized[f"{subject}_review"]
         if subject_review is None or subject_review["decision"] != "approved":
-            failures.append(
-                f"{item.kind}:{item.stable_key} lacks {subject.title()} approval"
-            )
-        if serialized["editorial_review"] is None or serialized["editorial_review"]["decision"] != "approved":
+            failures.append(f"{item.kind}:{item.stable_key} lacks {subject.title()} approval")
+        if (
+            serialized["editorial_review"] is None
+            or serialized["editorial_review"]["decision"] != "approved"
+        ):
             failures.append(f"{item.kind}:{item.stable_key} lacks editorial approval")
         if item.source_status in {"published", "retired"}:
             required_action = "retire" if item.source_status == "retired" else "publish"
             request = serialized["lifecycle_request"]
             if request is None or request["action"] != required_action:
                 failures.append(f"{item.kind}:{item.stable_key} lacks a {required_action} request")
+        if item.source_status == "published":
+            for dependency in item.review_dependencies:
+                if (
+                    dependency["kind"] != "english_exam_profile"
+                    and dependency["content"].get("status") != "published"
+                ):
+                    failures.append(
+                        f"{item.kind}:{item.stable_key} has an unpublished review dependency"
+                    )
     if failures:
         raise BetaOperationsError(
             "content_release_unapproved",

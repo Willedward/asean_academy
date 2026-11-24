@@ -318,6 +318,9 @@ def create_app(
                                       'content_review_records_item_kind_check'
                                   and pg_get_constraintdef(constraints.oid)
                                       like '%english_checkpoint_form%'
+                                  and pg_get_constraintdef(constraints.oid) like '%english_assessment_form%'
+                                  and pg_get_constraintdef(constraints.oid) like '%english_essay_prompt%'
+                                  and pg_get_constraintdef(constraints.oid) like '%english_essay_rubric%'
                             ) and exists (
                                 select 1
                                 from pg_constraint constraints
@@ -329,6 +332,9 @@ def create_app(
                                       'content_lifecycle_requests_item_kind_check'
                                   and pg_get_constraintdef(constraints.oid)
                                       like '%english_checkpoint_form%'
+                                  and pg_get_constraintdef(constraints.oid) like '%english_assessment_form%'
+                                  and pg_get_constraintdef(constraints.oid) like '%english_essay_prompt%'
+                                  and pg_get_constraintdef(constraints.oid) like '%english_essay_rubric%'
                             ) and exists (
                                 select 1 from pg_enum e join pg_type t on t.oid=e.enumtypid
                                 where t.typname='beta_audit_event_type'

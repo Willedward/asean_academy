@@ -9,6 +9,11 @@ collection channel is selected.** Direct bank integration and third-party collec
 options; bank transfer can be supported by either. Existing payment estimates are historical
 until the expanded work is reconciled with the remaining backlog at restart.
 
+**25 November preparation follow-up:** [English review coverage](ENGLISH_REVIEW_COVERAGE_2026_11_25.md)
+closes the 19-item technical catalogue gap. All 382 records can enter supported human review;
+source remains draft and no actual approvals were recorded. Apply migration 61 before the
+matching API/web. The source/approval/live-provider/hosted release gates remain outstanding.
+
 Evidence: [Repository reconciliation and delivery audit](REPOSITORY_RECONCILIATION_AUDIT_2026_11_16.md). Source baseline is reconciliation commit `2897e8e2`, which preserves local handover commit `5feff105` and merges GitHub integration `3e6bbade`. This document is a proposed execution contract, not a release approval.
 
 ## 1. Decisions and planning recommendation
@@ -248,7 +253,7 @@ Each package needs an issue/owner, dependencies, exact baseline SHA, scope, esti
 - Triage the 45 Maths warnings and the 23 English baseline findings with actual examples and outcomes. Preserve harmless historical evidence while distinguishing accepted false positives from defects.
 - Extend/orchestrate release evidence so the exact candidate covers Maths, the selected English route, GAT, live essay evidence, league policy and, for payment launch, entitlements. Retain existing fail-closed Maths constraints.
 - Priority 6 handles locked lesson starts and failed practice starts, makes diagnostic recommendations prerequisite-aware in their wording, and provides manual recovery for unexpected page errors. Verify the real hosted sign-in, diagnostic-to-lesson and recovery journeys at restart; local tests do not establish hosted behaviour.
-- Priority 5 generates read-only JSON/Markdown planning reports for free beta and paid pilot in CI. Priority 15 adds opt-in database/API observations, exact candidate/freshness checks and a synthetic-database CI artifact. See [cross-subject readiness reporting](CROSS_SUBJECT_LAUNCH_READINESS.md). Human decisions, remaining subject/provider adapters and hosted/operational acceptance remain W1 work; a report artifact is not deployment approval. English release is explicitly blocked on 19 review-coverage gaps (13 essay prompts, 1 rubric and 5 assessment forms) as well as pending content reviews.
+- Priority 5 generates read-only JSON/Markdown planning reports for free beta and paid pilot in CI. Priority 15 adds opt-in database/API observations, exact candidate/freshness checks and a synthetic-database CI artifact. See [cross-subject readiness reporting](CROSS_SUBJECT_LAUNCH_READINESS.md). Human decisions, remaining subject/provider adapters and hosted/operational acceptance remain W1 work; a report artifact is not deployment approval. Follow-up preparation task 1 (25 Nov) closes the 19-item English technical review gap, adding dependency-aware prompt/rubric/assessment review. Actual academic/editorial decisions and publication remain pending.
 - Verify source/content hashes, current human decisions and publication in staging. Use the existing lifecycle; do not bulk stamp approvals/statuses from a script.
 
 ### W2 — GAT production subject

@@ -2,6 +2,8 @@
 
 Prepared 23 November for William and collaborators after preparation priorities 1–17.
 Updated 24 November with the [detailed payments/business-finance plan](BILLING_FINANCE_OPERATIONS_PLAN_2026_11_24.md).
+Updated 25 November: [English review coverage](ENGLISH_REVIEW_COVERAGE_2026_11_25.md) now
+supports all 382 records; human decisions remain outstanding. Use the matching API/web and migration 61.
 This is a planning checklist, not a record of approval. Recheck Git, hosting, review
 state and the linked roadmap at restart; the work may have changed. All owners other
 than William are proposed until confirmed. Reviewer capacity and duration remain unknown.
@@ -50,10 +52,10 @@ approvals. Check the latest readiness report and packets before assigning each b
    alt text and marking. Triage the 45 previously recorded Maths warnings with examples.
 5. **Remaining English and GAT.** English educator checks reading/writing, passages,
    prompts and rubric; GAT owner checks original material and its approved blueprint.
-   Triage the 23 previously recorded English quality findings. The current sanctioned
-   English review catalogue omits 13 essay prompts, one rubric and five assessment forms;
-   technical implementation must extend it before those items can receive supported
-   review/publication decisions. Do not manufacture approvals to bypass this blocker.
+   Triage the 23 previously recorded English quality findings. The review catalogue now
+   supports the previously omitted 13 essay prompts, one rubric and five assessment forms,
+   with dependency previews/fingerprints. Assign their actual academic/editorial review;
+   technical coverage does not approve them. Do not manufacture approvals.
 6. **Essay calibration in parallel.** English educator evaluates actual provider/model,
    frozen prompts and rubric against authorised, privately held examples, including weak,
    strong and borderline work; check evidence citations, fairness and actionable feedback.
