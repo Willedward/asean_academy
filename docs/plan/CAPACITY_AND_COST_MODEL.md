@@ -15,6 +15,12 @@ These figures are planning ranges rather than vendor quotes or capacity guarante
 production tier must pass an authenticated load test before promotion. Instance counts
 should then be revised from observed CPU, memory, database, latency, and error data.
 
+For the post-28 November **actual business reporting, costs and monthly close** design, use
+the [24 November billing/finance plan](BILLING_FINANCE_OPERATIONS_PLAN_2026_11_24.md).
+This document remains a historical USD capacity/budget model. Actual sales, execution usage
+valuations, supplier invoices, expenses and cash payments need their own currency-aware
+records, FX policy and reconciliation; these budget figures are not accounting actuals.
+
 ## Workload assumptions
 
 The user counts in this document mean **monthly active users (MAU)**, not total registered

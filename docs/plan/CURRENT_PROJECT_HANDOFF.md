@@ -1,11 +1,11 @@
 # Current project handoff
 
-Updated: 23 November 2026 (Asia/Singapore)
+Updated: 24 November 2026 (Asia/Singapore)
 
 This is the short restart file for a new session or collaborator. Read it before loading
 the larger plans; do not use the full chat transcript as project state.
 
-## Start here: state on 23 November 2026
+## Start here: state on 24 November 2026
 
 This is the current operating summary. For evidence and the full delivery sequence, read
 [`REPOSITORY_RECONCILIATION_AUDIT_2026_11_16.md`](REPOSITORY_RECONCILIATION_AUDIT_2026_11_16.md)
@@ -32,11 +32,18 @@ below are archival and must not be used as the active queue without checking the
 - The CTO expects 30–40 hours/week after finals; reviewer and Alvaro availability remains to be
   confirmed. Multiple Claude and Codex subscriptions can support parallel implementation sessions,
   but do not add human academic approval capacity.
+- William requested the detailed payments, accounting/reporting and automatic activation plan
+  on 24 November. Read
+  [`BILLING_FINANCE_OPERATIONS_PLAN_2026_11_24.md`](BILLING_FINANCE_OPERATIONS_PLAN_2026_11_24.md).
+  **No bank, gateway, agency or collection channel is selected.** Bank transfer can use a
+  direct trusted bank integration or a third-party collector; ordinary transfers without a
+  trusted feed require an explicit manual process. Planning is complete; implementation and
+  commercial/finance decisions are scheduled from 28 November onward.
 
 ### Current Git and local changes
 
-- Work on `audit/reconcile-2026-11-16`. The latest checkpoint follows the Priority 16
-  recovery/rollback commit `f0c63bde` and includes Priority 17 navigation changes;
+- Work on `audit/reconcile-2026-11-16`. The latest checkpoint follows Priority 17
+  (`d9dea51f`) and adds the 24 November billing/finance planning extension;
   use `git log -1` for its exact SHA.
   The reconciliation baseline is merge commit `2897e8e25d95f82e5f2ec9e499a51ec1d89cd78d`.
   This preserves local handover commit `5feff105` and merges integration `3e6bbade` without
@@ -209,6 +216,14 @@ paused for finals until 28 November. Use the consolidated
 [human-action checklist](HUMAN_ACTION_CHECKLIST_FROM_2026_11_28.md) and the following
 post-finals release sequence; outstanding product and hosted release work remains.
 
+The [billing/finance plan](BILLING_FINANCE_OPERATIONS_PLAN_2026_11_24.md) adds proposed B0–B5
+packages: route/policy decisions, production billing/access core, one selected verified rail,
+refund/settlement/bank reconciliation, cost/expense/FX reporting and monthly close, then actual
+acceptance. These are **not completed priorities 18–20** and do not select a provider. The
+92–166-hour preliminary envelope overlaps old W5/W3/W6/W7 and adds finance/reporting work;
+reconcile remaining tasks and reforecast on 6 December rather than adding it wholesale to
+the historical project totals. Never relabel current micro-SGD usage valuations as IDR bills.
+
 1. Refresh Git and hosted status; confirm exact candidate SHA, API/web readiness and Google sign-in
    journey. Human sign-in and staging walkthrough are required.
 2. Resolve the M0 decisions in the roadmap: reviewer roster/hours, GAT blueprint/content owner,
@@ -222,7 +237,8 @@ post-finals release sequence; outstanding product and hosted release work remain
    hosted acceptance of learner error states, GAT blueprint/content and HTTP/learner/review integration,
    live essay provider,
    verified XP completion adapters and league API/UI integration, and real payment/entitlement paths
-   built from the isolated fake-payment foundation (not by treating test grants as live access).
+   built from the isolated fake-payment foundation (not by treating test grants as live access),
+   plus the detailed business metrics, cost/expense capture and monthly-finance workflow.
 5. Reforecast the beta and paid-pilot windows from accepted PR throughput, reviewer hours, essay
    calibration, merchant activation and hosted evidence. If a gate misses, move the date.
 

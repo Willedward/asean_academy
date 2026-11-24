@@ -1,6 +1,7 @@
 # Human action checklist — from 28 November 2026
 
 Prepared 23 November for William and collaborators after preparation priorities 1–17.
+Updated 24 November with the [detailed payments/business-finance plan](BILLING_FINANCE_OPERATIONS_PLAN_2026_11_24.md).
 This is a planning checklist, not a record of approval. Recheck Git, hosting, review
 state and the linked roadmap at restart; the work may have changed. All owners other
 than William are proposed until confirmed. Reviewer capacity and duration remain unknown.
@@ -18,7 +19,8 @@ hours/week; reviewers and Alvaro are part-time, with actual hours to be confirme
 | Refresh the actual release candidate, Git branches, hosting and outstanding PRs; verify who has access. | William; a technical collaborator can gather evidence. | Record exact SHA, integration state, hosted API/web versions, environment, outstanding changes and one integration owner. Run current CI; reconcile rather than overwrite local work. |
 | Name Maths, English, editorial and GAT reviewers and book weekly hours. | William and subject owners. | Named people with access, committed hours, weekly targets and escalation contact; track actual reviewed current revisions, corrections and re-review. If hours are unknown, date forecast is unknown. |
 | Decide scope and unresolved content issues: N2, the five legacy seed questions, diagnostic outcome tags B13/E13/B28/E27/E28, `n5-l1-515`, Maths full-mock promise, English route and GAT blueprint/content ownership. | William with subject educators; inspect [handoff](CURRENT_PROJECT_HANDOFF.md) and [roadmap](LAUNCH_EXECUTION_ROADMAP_2026_11_16.md). | Written decisions with owner, rationale and affected items; freeze each batch only after relevant corrections. |
-| Select Indonesia business entity, bank, provider candidates, pricing and refund policy; start merchant onboarding. | William / business owner with Alvaro; recheck current provider eligibility, support for foreign cards, settlement, pricing and channel activation directly. | Merchant documents submitted, named provider contact, verified supported domestic/cross-border methods and dates; record pending decisions. Sandbox tests do not establish activation. |
+| Confirm collecting entity/account and evaluate direct bank integration versus third-party collection; no bank/gateway is selected. | William / business owner with Alvaro; compare actual bank/API/feed access, merchant eligibility, payment methods, fees, refunds, payout reporting and support. | Dated route/capability decision, actual application/contact and lead times; no minute-level automation promise without trusted confirmation. Manual-assisted pilot is a separate disclosed decision. |
+| Freeze commercial and financial policies before selling. | Business owner with William, privacy owner and Indonesian accountant; use B0 in the detailed plan. | Versioned price/plan/features/quotas, payer–learner linking, service start/end, renewal/duplicate purchase/refund, receipt/tax/recognition/FX/retention rules and finance authority. No automatic policy approval. |
 | Decide pilot cohorts, safeguarding, consent, privacy/retention and support ownership. | William and business/privacy owner; seek qualified local advice where needed. | Agreed age/guardian process, data handling and deletion commitments, owner and backup, support hours and incident escalation. |
 
 ## Content review order
@@ -71,7 +73,8 @@ approvals. Check the latest readiness report and packets before assigning each b
 | Decide XP/streak and league policy, privacy and opt-in; check weekly reset and ties. | William with product/safeguarding owner; current implementation uses test policies. | Signed-off rules, cohort visibility, timezone and opt-out; a witnessed end-to-end rollover and access-control test on the candidate. |
 | Evaluate tutor and essay live providers. | William, educator and privacy owner; actual integrations and credentials required. | Provider/model/prompt/rubric versions, approved budget and limits, failure/retry handling, data terms, safety and educational evaluation; hosted learner test and human release decision. |
 | Complete GAT product acceptance. | GAT owner and William after blueprint/content/learner integration exist. | Reviewed inventory and lesson/form coverage, deterministic marking, protected pool isolation, timed/resume journey and accessibility checks. The existing GAT foundation is not a learner release. |
-| Test merchant/payment and entitlements. | Business owner / William after merchant approval and real gateway integration. | Sandbox and authorised production smoke evidence for pending/failed/successful payments, duplicate notifications, correct learner access, settlement, refund/revocation and support. Confirm foreign-card acceptance with the provider; do not treat synthetic receipts as real. |
+| Test the selected bank/gateway route and entitlements. | Business owner / William after actual collection eligibility and selected integration; named tester and finance operator. | Sandbox and separately authorised production evidence: trusted payment activates correct eligible learner once; pending/forged/ambiguous payments grant none; delayed events, expiry, renewal/refund, source outage and actual bank/fee/payout reconciliation work. Verify any promised foreign methods directly. |
+| Approve reports, costs and monthly-close operation. | William / finance preparer and business owner/accountant; definitions and data ingestion from B4. | Registered/purchasing/active learner and plan metrics reconcile; tutor/essay valuations, invoices, expenses and cash are separate; original currencies and versioned IDR FX retained; private exports and reviewed close/reopen policy tested. Code subscription costs are separate from production inference. |
 | Test hosted invitations and authenticated journeys. | William / named tester with Google sign-in; use fresh test accounts. | Exact API/web SHA and current schema, correct invite/wrong email/revoked invite, onboarding, diagnostics, lessons/practice, progress, tutor, essay, GAT and league journeys, including resume and failures. Verify phone/tablet/desktop, keyboard and real screen reader. |
 | Rehearse backup, restore and rollback. | Named primary and backup operator; authorised isolated target and managed backups. | Review [recovery runbook](RECOVERY_ROLLBACK_2026_11_19.md); demonstrate actual hosted restore, object storage, role/permission and provider/payment reconciliation, prior-application compatibility, and record measured RPO/RTO. Local synthetic drills are preparation only. |
 | Set up support, monitoring and communications. | William / Alvaro / designated support owner. | Tested support contact, incident/backup owner, alerts, cost caps and support hours; verified sending domain/delivery, consent-aware WhatsApp links, and accurate public claims and pilot terms. Use authorised reference material. |
@@ -84,9 +87,18 @@ approvals. Check the latest readiness report and packets before assigning each b
   candidate readiness and unresolved issues; personally record go/no-go. If a mandatory
   gate is missing, move the beta date.
 - **Before paid pilot:** complete meaningful beta observation and a witnessed league rollover,
-  resolve critical incidents, activate the merchant, verify payments and settlement/refunds,
+  resolve critical incidents, confirm selected collection eligibility, verify payments and settlement/refunds,
   agree terms and support, then personally record the paid go/no-go. The roadmap uses at
   least 14 meaningful beta days as a planning gate; a quiet holiday cohort is not evidence.
+- **Collection clarification:** merchant activation applies when a third-party route is chosen;
+  a direct-bank route instead needs actual account/API/feed eligibility and trusted credit
+  confirmation. Neither route is selected yet. Before charging families, approve the detailed
+  plan's commercial/finance decisions and verify reports, cost capture, exception support and
+  actual selected-rail reconciliation. A manual-only fallback must be separately accepted.
+- **Monthly finance review:** name preparer/reviewer, reconcile payment/refund/fee/payout/bank
+  balances and supplier invoices/expenses; prepare a provisional close in the next month's
+  first 3–5 business days, finalise with adequate evidence and document any estimates/adjustments.
+  Reissue/version corrections; do not silently change an already exported month.
 - **Every week:** track approved current item revisions by subject and review role, hours
   actually available, corrections/re-review, candidate CI and hosted evidence, GAT progress,
   essay calibration, merchant activation and open blockers. Reforecast from measured

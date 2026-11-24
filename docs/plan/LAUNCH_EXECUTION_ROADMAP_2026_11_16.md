@@ -2,6 +2,13 @@
 
 Planning baseline: 16 November 2026, Asia/Singapore. Dates below are in Singapore time unless a product timezone is stated. November/December mean 2026; January onward means 2027.
 
+**24 November planning extension:** [Payments, plans, business reporting and monthly finance
+operations](BILLING_FINANCE_OPERATIONS_PLAN_2026_11_24.md) is the detailed post-finals contract
+for automatic plan activation, costs, reporting and reconciliation. **No bank, gateway or
+collection channel is selected.** Direct bank integration and third-party collection remain
+options; bank transfer can be supported by either. Existing payment estimates are historical
+until the expanded work is reconciled with the remaining backlog at restart.
+
 Evidence: [Repository reconciliation and delivery audit](REPOSITORY_RECONCILIATION_AUDIT_2026_11_16.md). Source baseline is reconciliation commit `2897e8e2`, which preserves local handover commit `5feff105` and merges GitHub integration `3e6bbade`. This document is a proposed execution contract, not a release approval.
 
 ## 1. Decisions and planning recommendation
@@ -42,7 +49,7 @@ These are planning windows, not probability estimates. Account availability alon
 | GAT | Draft-only source schema/importer, additive database migration and tested revision-pinned assessment repository, alongside design/demo references | Approved blueprint, original bank/lessons/assets, HTTP/access integration, learner flow, admin review/publication and release evidence |
 | Leagues | Server-only versioned policy/XP ledger, streaks, opt-in pseudonymous league repository and verified Maths/English completion outbox/delivery, plus preview screens | Approved reward/calendar/access rules, non-preview GAT completion adapter, learner/admin API/UI integration, worker rollout and hosted reconciliation/rollover evidence |
 | Automated essay marking | Drafts/submissions, fixture queue, provider-candidate validation/allowances, bounded fake-provider queue worker with leases/recovery, offline calibration and release/consent controls | Actual network adapter, supervised live dispatch/reconciliation and learner request/status flow; 12–16 scored anchors × 2 captured runs; evidence and activation |
-| Payments | Priority 10: isolated fake orders, signed events, atomic test grants/revocations and replay/reconciliation tests | Merchant acceptance, real provider adapter, authenticated checkout/API access enforcement, settlement/refunds, support and receipts |
+| Payments and finance | Priority 10: isolated fake orders/events/test grants and replay/reconciliation tests; existing tutor/essay usage valuations; detailed 24 Nov implementation plan | Choose bank/gateway route, production payer/order/access contracts, trusted confirmation, refunds/settlement/bank reconciliation, plan/customer dashboard, expenses/FX/cost attribution and monthly-close exports |
 | Marketing/support | Components and route handoff | Approved copy, honest feature claims, live support links/ownership, email delivery and access conversion |
 
 Do not use one overall completion percentage: an authored question, an approved question and a published learner revision are different states. No Maths learning question is published in the inspected source. Four N2 batch approvals do not remove the remaining review workload. GAT and league designs are not backend completion.
@@ -62,7 +69,8 @@ This keeps every feature William required while limiting the first version of ea
 | Streak | If retained in the learner UI, a simple server-owned daily qualifying-activity record, explicit timezone/cutoff and idempotent update; otherwise do not display a fictional streak | Complex freezes, purchasable protection or extensive badge economies |
 | Essay marking | Real automated criterion feedback and a bounded preparation estimate under the existing instructional rubric, pinned to the exact essay/prompt/rubric; visible AI label; appeal route and allowance | Official-score predictions, scholarship selection probabilities, automatic admission claims or unlimited feedback |
 | Maths tutor | Existing Gemini-only pilot with the authored answer-lock boundary and cost controls | Premium/hybrid routing expansion or switching providers during the measurement window |
-| Payments | One provider, IDR, one one-off pilot pass with explicit access dates and a documented refund process; domestic methods plus foreign cards if activated | Auto-renewal, instalments, countdown pricing, multi-currency accounting, two simultaneous gateway integrations |
+| Payments | One selected collection integration (direct bank or gateway, undecided), IDR, one one-off pilot pass with explicit access dates/quotas/refund rules; domestic methods and foreign cards only if supported/activated | Auto-renewal, instalments, complex proration, multi-currency checkout, two simultaneous integrations; manual-only fallback requires a separate disclosed business decision |
+| Business reporting | Registered/purchasing/active learner and plan statistics, payment/refund/payout status, tutor/essay cost facts, expense register, currency-aware IDR reports, reconciliation and versioned close/export | Full ERP/payroll/tax filing, arbitrary financial approval automation, labelling cash collections as profit |
 | Communication | Working support WhatsApp link and support inbox; essential access/payment messages; consent records for any guardian delivery | Full WhatsApp Business automation, bulk campaigns and a parent portal |
 
 A separate production Maths full-mock engine is not established by the audit. If full Maths mocks are a paid promise, add a protected form/session/result work package and approximately 16–28 focused engineering hours plus academic form review; recalculate the dates. Confirm this at M0, rather than discovering the gap during beta.
@@ -72,6 +80,14 @@ The existing Maths release gate expects the complete catalogue, at least 1,900 l
 ## 4. Capacity and effort model
 
 These are initial AI-assisted engineering estimates based on the existing code, not external benchmarks or promises. They include integration and targeted tests, but not academic review, account approval or all unforeseen rework. They were already AI-assisted before the larger subscription pool was confirmed. Retain them as the original work-package allowance; do not interpret them as measured hands-on CTO hours or divide them by the number of accounts. Re-estimate the human/agent split after the first real vertical slice.
+
+The following table/totals are the **16 November historical baseline**, not current remaining
+hours for the expanded scope. The 24 November billing/finance plan proposes **92–166 focused
+engineering hours** across B0–B5 for one automated route and minimal reporting/close operations.
+It overlaps W5 and parts of W3/W6/W7 and includes newly explicit finance work: do not add it
+wholesale to these totals. Reconcile completed work, dependencies and overlaps on 28–30 Nov;
+publish a combined remaining-work forecast on 6 Dec. Direct-bank integration is contingent
+on actual bank/API requirements and may need a different estimate.
 
 | ID | Engineering package | Focused hours | Main dependencies |
 | --- | --- | ---: | --- |
@@ -172,13 +188,13 @@ This table describes the requested route. It is a benchmark for detecting a slip
 | Window | Milestone | Engineering and operations | Academic/business lane | Exit evidence / decision |
 | --- | --- | --- | --- | --- |
 | 16–27 Nov | P0: finals pause | Preserve local work and reports; baseline reconciliation, six diagnostic packet exports and this handoff refresh completed by explicit authorization | No reviewer/marketing work assumed | Integrated local baseline at `2897e8e2`; six packets exported; current restart instructions available |
-| 28–30 Nov | M0: verify and freeze | Refresh Git/hosted status; verify API/logs/SHA; decide release branch, hosting and subject contracts; size GAT/league/essay/payment slices; initialise two isolated AI builder lanes and one integration owner | Name reviewers and weekly hours; decide N2/seed/diagnostic questions; choose payment entity/provider; collect authorised references | Fresh integrated baseline, approved scope sheet, roster, budget, task/file ownership and issue list; otherwise accelerated dates are red |
-| 1–6 Dec | M1: establish throughput and unblock release | Confirm packet currency; correction/metadata policy; fix locked/invalid actions; provision release environment; progress GAT/essay/league/payment foundations; expand to three builders only after integration proves manageable | Freeze diagnostic revisions; first timed reviews; submit merchant/channel documents; acquire private calibration anchors | By 6 Dec: stable staging, accepted AI output per CTO hour and rework measured, all three subject designs, provider sandbox/account progress, recalculated date |
-| 7–13 Dec | M2: prove vertical slices | One persisted GAT journey; one real controlled essay feedback journey; XP survives replay; sandbox payment unlock/refund; essential communication works | About half the estimated review workload cleared, with correction backlog measured; educator observes first captured essay outputs | Demonstration from a fresh account across all required features; missing GAT/essay slice means December beta is at risk |
-| 14–18 Dec | M3: feature/content freeze | Complete GAT inventory integration, league reset/opt-out, payment lifecycle, error/recovery and final release evidence | Finish candidate academic/editorial decisions and publication; final anchor calibration/privacy/consent process | All promised learner revisions approved/published; all release gates current; no unresolved P0/P1 issues |
-| 19–20 Dec | M4a: founder alpha | 1–2 fresh accounts, full authenticated journeys, second device, interrupted test, essay failure/retry, restore and rollback | Review sampled output, alt text and visible instructions; verify support playbook | Signed exact-SHA evidence, zero blocking failures |
+| 28–30 Nov | M0: verify and freeze | Refresh Git/hosted status; size remaining subject work; B0 bank/gateway capability and billing contract spike; identify migration/integration ownership | Name reviewers; decide content issues; confirm entity and bank, compare collection routes, freeze offer/access/refund/payer policies and finance owner; no vendor presumed selected | Baseline, roster, actual route feasibility, decision register and capacity/overlap reconciliation; unresolved decisions tracked |
+| 1–6 Dec | M1: establish throughput and unblock release | Progress mandatory GAT/essay/league lanes; B1 provider-independent order/access core and initial cost/expense capture; onboarding in parallel | Timed subject reviews, authorised references and private calibration anchors; bank/merchant applications, fee/FX/recognition/metric decisions | Stable staging and measured throughput; actual bank/provider sandbox access and revised combined remaining-work/date forecast by 6 Dec |
+| 7–13 Dec | M2: prove vertical slices | Persisted GAT and controlled live essay; XP replay; B2 selected-rail confirmation/access and pending UI; basic plan/sales/cost reporting; begin refund/reconciliation | Review throughput and corrections measured; educator observes captured essays; business tester checks payer/learner purchase and exception cases | Fresh-account demonstrations; missing GAT/essay or reliable payment rail makes relevant launch target at risk |
+| 14–18 Dec | M3: feature/content freeze | Complete mandatory subject/league integration; B3 refunds/settlement/bank matching and minimum B4 dashboard/expense/export/close; security/recovery | Final reviews/publication and calibration/privacy; approve customer/support/refund and accounting policies | Current release gates and reliable reports; no unresolved blocking failures or unapproved payment fallback |
+| 19–20 Dec | M4a: founder alpha | 1–2 fresh accounts, authenticated journeys, second device/interruption, provider failure/retry, restore/rollback; B5 selected-rail acceptance | Review output/alt text/support; separately authorise any real purchase/refund; inspect actual payout/bank evidence when available | Exact-SHA evidence and zero blockers; do not claim settlement verification before actual payout arrives |
 | 21–22 Dec | M4b: friendly users | 3–5 observed users; fix onboarding and persistence blockers; final accessibility and cost checks | Verify guardian process and genuine usability; schedule support cover | Go/no-go on 22 Dec; do not invite cohort if blocked |
-| 23 Dec–5 Jan | M5: invited free beta | 10–15 learners; all three subjects, league and real automated essay feedback; daily ops review; weekly reset observed | Structured feedback, random essay audit, question reports, activation/return measurements | 14 days of meaningful observation, repeat sessions and a functioning support/cost record |
+| 23 Dec–5 Jan | M5: invited free beta | 10–15 learners; all three subjects, league and real essay feedback; capture actual production costs, daily ops and witnessed reset | Structured feedback/essay audit; inspect costs and prepare provisional December expense/close when invoices/statements arrive | 14 meaningful beta days and functioning support/cost evidence; incomplete costs remain flagged |
 | 6–10 Jan | M6: small paid pilot | Invite 5–10 families; verify paid orders, entitlements, actual settlement and refund readiness | Honest pricing/access terms; payer/learner mapping; contact every failed onboarding/payment | Paid go/no-go, no critical beta incidents; continue free beta if any mandatory gate fails |
 | 11–31 Jan | M7: stabilise and expand carefully | Resolve beta/pilot findings; strengthen observability/abuse/cost controls; avoid unrelated product expansion | Continue content moderation and essay audit; interview parents; evaluate GAT usefulness | Decide whether cohort can grow; calibrate prices/support load from evidence |
 | 1–14 Feb | M8: broader-release decision | Rehearse production candidate and restore again; open signup only if separately accepted | Match marketing promises to actual availability; recheck official application information | Broader release only after paid-pilot evidence, not because a calendar date arrived |
@@ -268,14 +284,27 @@ Each package needs an issue/owner, dependencies, exact baseline SHA, scope, esti
 
 ### W5 — Payment and paid access
 
+- The detailed [billing and finance plan](BILLING_FINANCE_OPERATIONS_PLAN_2026_11_24.md)
+  defines B0–B5 business decisions, data model, state machines, APIs/jobs, tests, reporting,
+  cost/FX treatment and monthly close. Work starts after 28 November; the bank/agency route
+  remains undecided. Select one trusted direct-bank or gateway integration on actual evidence.
+- Automatic activation requires authoritative confirmed payment/credit, verified payer–learner
+  linkage, server-priced immutable offers, atomic payment/allocation/access and independently
+  satisfied academic/privacy/AI gates. Ordinary transfers without a trusted bank feed are an
+  explicitly manual-assisted lane, never automatic screenshot verification.
+- Add plan/customer statistics, cost and expense capture, settlement/bank reconciliation,
+  private finance capabilities, CSV exports and a versioned monthly close before paid-pilot
+  acceptance. Operational micro-SGD cost valuations, supplier invoices, IDR conversions and
+  cash payments remain separate quantities. Human/accountant approval sets policy.
+
 - Priority 10 now supplies an isolated, disabled-by-default fake-gateway foundation, with immutable server prices, idempotent orders, signed test notifications, atomic access changes and reconciliation/concurrency/rollback tests. See [fake payment foundation](FAKE_PAYMENT_FOUNDATION.md). No production prices, merchant, routes or API enforcement are enabled; this is preparation for W5, not its acceptance or a basis for reducing the remaining estimate without sizing integration.
 - Separate merchant eligibility from customer geography. Confirm the collecting entity, approved bank account, payer details, access dates, tax/invoice responsibilities and refund policy with the business owner before production activation.
-- Implement server-priced orders in IDR, stable order IDs, provider references and explicit pending/paid/failed/expired/refunded states. The payer may be a guardian with a different email from the learner.
+- Implement server-priced orders in IDR, stable order/transaction references and separate order, checkout, payment, access, refund and payout states. The payer may differ from the learner and consenting guardian.
 - Verify provider notifications using the selected provider's documented mechanism, check order/amount/currency and process duplicate/delayed/out-of-order events safely. Reconcile missing notifications against provider status. A browser success redirect must not grant access.
 - Apply/revoke server-side entitlements transactionally and enforce them on the API, including solution/tutor/essay limits. Test two learners, expired passes, refunded orders, an event replay and a simultaneous checkout.
-- Use hosted checkout/tokenisation so card numbers/CVV never pass through NextScholar servers. Keep the provider behind a small adapter; do not build a full payment abstraction platform.
+- If cards/gateway are selected, use hosted checkout/tokenisation so card numbers/CVV never pass through NextScholar servers. For direct bank, use only approved bank interfaces and trusted bank-credit evidence. Keep the chosen integration behind a small adapter; do not build a universal payment platform.
 - Test pending virtual-account/QR payments, cancellation, failed card/3DS, expired checkout, duplicate paid notification, refund and dispute/manual reversal handling. Demonstrate reconciliation to actual provider records and an approved production smoke purchase/refund when authorised.
-- Acceptance: a legitimately paid family receives exactly the agreed access, forged/failed/pending payments grant none, a refund follows the documented access policy, and the business owner can reconcile receipts and settlements.
+- Acceptance: a legitimately paid eligible family receives exactly the agreed access, forged/failed/pending payments grant none, refund/renewal/expiry follow policy, reports reconcile to immutable facts, and the business owner can reconcile actual fees/payouts/bank credits and monthly costs. Human owner records go/no-go.
 
 ### W6 — Marketing, communication and support
 
@@ -328,21 +357,39 @@ Within each ready queue, prioritise the first learner journey and high-impact di
 
 Track weekly: assigned items, academically approved current revisions, editorially approved current revisions, corrections outstanding, published revisions, review hours and oldest blocking issue. Forecast with `remaining review hours / committed reviewer hours per week`, using the slowest subject lane. Do not count an old approval after a revision changes.
 
-## 9. Payment recommendation for the Indonesia-first pilot
+## 9. Collection route decision and business finance — updated 24 November
 
-Use one Indonesia-capable gateway with domestic methods and, if activated for this merchant, foreign-issued Visa/Mastercard. Xendit and Midtrans are reasonable candidates to evaluate against actual eligibility, support, pricing and channel activation; no account has been opened or selected by this audit.
+**No bank, gateway or payment agency is confirmed.** Use the detailed
+[payments/business-finance plan](BILLING_FINANCE_OPERATIONS_PLAN_2026_11_24.md) as the
+current contract. Bank transfer is a payment method; it can be collected through a
+bank's own trusted integration or a third party. The earlier vendor shortlist was
+research, not a selection or activation.
 
-Stripe's official availability page currently labels Indonesia **Preview**. Do not build the January critical path around general Indonesian Stripe onboarding or assume an Indonesian bank account alone gives Stripe access. Recheck availability when selecting a provider. [Stripe global availability](https://stripe.com/global).
+At M0 compare actual direct-bank/API/feed access with one gateway option. Select on
+trusted confirmation, recovery, fees, payout reporting, support, merchant eligibility
+and the market's required payment methods. Do not assume an Indonesian bank account
+alone provides an API, instantaneous matching, foreign-card acceptance or access to
+any particular gateway. Recheck current terms and eligibility directly.
 
-An Indonesian merchant does not necessarily need Stripe just because a Malaysian/Vietnamese customer pays. Xendit documents worldwide card charging with IDR settlement for Indonesian merchants; the issuer converts the cardholder's statement and may charge FX fees. Midtrans documents IDR processing with foreign-card currency handled by card networks. These are capabilities, not a guarantee that every card/merchant will be approved. [Xendit foreign cards](https://help.xendit.co/hc/en-us/articles/360026383052-What-happens-if-I-charge-a-foreign-card-in-IDR-or-PHP), [Midtrans transaction currency](https://docs.midtrans.com/docs/can-i-receive-payments-using-other-currency-than-idr).
+Propose IDR sales/reporting and one one-off pilot pass. Start entity/bank/merchant
+feasibility on 28 November while building the provider-independent core. Record actual
+external lead times; the historical planning buffer is not a bank/provider SLA.
+Cross-border cards, overseas local methods and multi-currency settlement are distinct
+requirements to decide, not capabilities implied by domestic bank transfer.
 
-Therefore price and settle in IDR initially, disclose any displayed foreign-currency estimate, and test real card acceptance through the approved provider. Foreign cards are different from accepting Malaysian/Vietnamese local bank transfers or wallets. Local overseas payment methods and multi-currency settlement can be later expansions without removing cross-border card support from the pilot.
+Automatic access requires authenticated payment/credit confirmation and correct
+allocation to the learner. Ordinary shared-account transfers with no trusted feed need
+an explicitly approved manual verification process and support promise. A screenshot
+or return URL cannot mark an order paid. If the automated route is not ready, continue
+free beta or obtain a separate, disclosed manual-pilot business decision; move the paid
+date if necessary. [Midtrans payment/status handling](https://docs.midtrans.com/docs/handle-after-payment)
+and [Xendit payment events](https://docs.xendit.co/docs/payments-api-webhooks) illustrate
+confirmation capabilities without selecting either vendor.
 
-Start merchant activation on 28 November and use a **planning buffer of 1–3 weeks**, subject to the provider's actual response; this is not a published activation SLA. Xendit requires activation documents, and individual channels can require separate approval and website review. Test mode can proceed while that happens. An Indonesian bank account is one input, not the entire merchant launch. [Xendit document requirement](https://help.xendit.co/hc/en-us/articles/4407497671705-What-if-I-don-t-have-the-complete-legal-documents-required-for-activation), [channel activation](https://help.xendit.co/hc/en-us/articles/4412705625241-Is-there-any-SLA-for-payment-channel-activation).
-
-Payment notification authenticity, duplicates, success-state handling and missing-notification reconciliation are core implementation tasks. They are documented provider behaviour, not optional polish. [Midtrans notification handling](https://docs.midtrans.com/docs/https-notification-webhooks).
-
-If activation is delayed, keep the cohort free. A tightly managed invoice/bank-transfer paid pilot is a separate business choice requiring a reconciled order and audited access-grant process; do not silently substitute screenshots of transfers for a payment system.
+The expanded plan also covers plan/customer metrics, costs and expenses, FX, revenue
+versus cash/payout, finance permissions, settlement/bank matching and versioned monthly
+close/exports. Original project-hour totals are historical: reconcile the 92–166-hour
+billing/finance envelope with W5/W3/W6/W7 overlaps and completed work before forecasting.
 
 ## 10. Missing considerations in the original timeline
 
@@ -355,13 +402,13 @@ If activation is delayed, keep the cohort free. A tightly managed invoice/bank-t
 | Hosting versus a deploy badge | Free review hosting/API may be unavailable despite a successful deployment | Paid learner tier, verified SHA/schema, alarms and hosted acceptance early |
 | Production branch/configuration | Workflow requires `main`; integration has current code; Actions secrets are empty | Resolve release contract and secrets before rehearsal |
 | Existing-database upgrades | Empty CI databases miss immutable-revision collisions | Upgrade/import test and restore/rollback rehearsal |
-| Merchant/channel activation | Eligibility, website review and settlement can delay payment beyond coding | Start on resume; one provider; explicit buffer and fallback decision |
+| Bank/merchant/channel readiness | Bank API access, merchant eligibility, matching and payout evidence can delay collection beyond coding | Start 28 Nov; evaluate bank and gateway without presuming selection; record actual lead times and fallback decision |
 | League fairness and privacy | Replays, timezone changes and public names cause problems even in a small cohort | Durable event identity, fixed cutoff, opt-in/pseudonyms and anti-farming rules |
 | Test evidence validity | Two questions/topic do not support precise outcome mastery or causal learning claims | Topic-level cautious reporting, matched forms and educator review; no official-score claim |
 | Copyright/provenance | Reference gathering is not permission to redistribute or feed copied books into a product | Authorised references and original items/passages, with provenance |
 | Email/support operation | A link alone does not deliver receipts, resolve access or handle safeguarding | Delivery tests, inbox/WhatsApp owner, published hours and backup |
 | Holiday availability | Christmas/New Year overlap the proposed beta and payment activation | Staffed coverage or move the cohort; do not assume daily availability |
-| Costs and abuse | Essays/tutor can create variable cost; public signup increases abuse | Per-user/global caps, alarms, circuit breakers and a founder-approved budget |
+| Costs, finance and abuse | Usage estimates, supplier invoices, cash and multiple currencies differ; public signup increases spend | Durable usage/expense facts, explicit FX, finance reports/close, reconciliation, per-user/global caps and an approved budget |
 | Marketing promises | “All subjects/full mocks/instant marking” can exceed delivered scope | Copy is checked against the release manifest before campaigns |
 | Official application calendar | January assumptions and country schedules may change | Alvaro checks the official MOE country page at restart and before campaigns; dates are not verified by this audit |
 
@@ -384,7 +431,9 @@ The official Indonesia scholarship page could not be read reliably during this a
 
 - The free beta supplies at least 14 meaningful days, repeat use and a witnessed league rollover. No unresolved security/data-loss/safeguarding/payment-critical issue; no blocking broken learner journey.
 - Every beta learner is offered all three subjects and receives at least one supervised/observed opportunity to exercise the required flows. Proposed usability target: at least 80% of a minimum 10 observed learners complete the agreed core tasks without CTO intervention; if the sample is smaller, report it and treat conclusions as provisional.
-- Payment success/pending/failure/refund, event replay and account ownership tests pass; approved merchant channels, access dates, receipts and daily reconciliation are operational.
+- Payment success/pending/failure/refund, event replay and account ownership tests pass; the selected bank/gateway route is actually eligible/activated, with agreed access dates, receipts, exceptions and daily reconciliation. A manual-only route needs its own disclosed business decision and support capacity.
+- Plan/customer metrics and cost/expense/FX capture operate from immutable source facts; sales/refunds/fees/payouts/bank balances reconcile; finance capabilities and private exports work; the monthly-close preparer/reviewer and adjustment policy are named. Current micro-SGD usage valuation is not automatically billed IDR expense.
+- The paid-readiness adapter verifies the selected live rail and money/access invariants on the exact candidate, while human financial and release decisions remain separate. Do not simply flip the existing unverified payment-evidence placeholder.
 - Run an authorised production purchase/refund rehearsal before accepting the first family payment; keep it documented and separate from fake test evidence.
 - Actual essay/tutor cost and latency stay within the configured limits. Review a random 5% of beta essay feedback plus every appeal/safety flag; small samples do not establish broad marking accuracy.
 - A human signs the exact release record and approves the cohort size, price and support cover.
