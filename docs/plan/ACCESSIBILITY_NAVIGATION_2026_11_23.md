@@ -45,6 +45,12 @@ timed Maths/English/GAT assessments, feedback/announcements, content contrast,
 diagram alt text and failure recovery. Confirm provider/hosted releases separately.
 No content review, approval, migration or provider activation is included here.
 
+**26 November follow-up:** the [complete browser regression](BROWSER_REGRESSION_2026_11_26.md)
+now passes all **27 configured Chromium journeys** against the candidate containing these
+navigation changes and preparation follow-ups 1–3. This supersedes the three selected
+journeys as the latest local browser evidence; the historical verification above remains
+unchanged. Hosted/device/screen-reader acceptance is still outstanding.
+
 William's requested consolidated checklist for work from 28 November onward is
 [here](HUMAN_ACTION_CHECKLIST_FROM_2026_11_28.md). It distinguishes human decisions
 and reviews from implementation that Codex or Claude can do in parallel.

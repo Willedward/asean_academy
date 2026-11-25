@@ -25,6 +25,12 @@ relaxing the five-second probe timeout. The earlier timeout is reproducible in t
 the local preview startup path already warms content before traffic. Hosted timing and
 capacity acceptance remain post-finals work, with no production defect presumed.
 
+**26 November follow-up task 4:** the [complete configured browser suite](BROWSER_REGRESSION_2026_11_26.md)
+passes **27 Chromium journeys**, first run with zero retries/skips, against `ae250c0c` and
+fresh synthetic local accounts/database. No product fixes were required. This refreshes
+Priority 17's selected-browser evidence; hosted OAuth, production builds, other browsers,
+live providers and the remaining release gates retain their existing acceptance requirements.
+
 Evidence: [Repository reconciliation and delivery audit](REPOSITORY_RECONCILIATION_AUDIT_2026_11_16.md). Source baseline is reconciliation commit `2897e8e2`, which preserves local handover commit `5feff105` and merges GitHub integration `3e6bbade`. This document is a proposed execution contract, not a release approval.
 
 ## 1. Decisions and planning recommendation

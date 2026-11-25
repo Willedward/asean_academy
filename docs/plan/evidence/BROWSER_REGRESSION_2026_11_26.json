@@ -1,0 +1,398 @@
+{
+  "candidate_sha": "ae250c0c3ae412aa81f34375c5ecefcb168f08f6",
+  "candidate_worktree_clean_before_run": true,
+  "command": "corepack pnpm --filter @asean-academy/web exec playwright test --reporter=list,json,html",
+  "configuration": {
+    "default_timeout_ms": 60000,
+    "existing_per_test_timeout_overrides_preserved": true,
+    "next_e2e_cache_cleared_before_run": true,
+    "projects": [
+      "chromium"
+    ],
+    "retries": 0,
+    "workers": 1
+  },
+  "contract": "local-browser-regression-v1",
+  "environment": {
+    "accounts": {
+      "synthetic_admins": 2,
+      "synthetic_invited_learners": 8
+    },
+    "allow_draft_content": true,
+    "api": "test",
+    "api_fixtures": false,
+    "auth": "local E2E signed-session fixture; not Google OAuth",
+    "chromium_package_browser_version": "140.0.7339.186",
+    "chromium_revision": "1193",
+    "database": "fresh disposable loopback PostgreSQL",
+    "node": "24.21.0",
+    "platform": "darwin",
+    "playwright": "1.55.1",
+    "pnpm": "12.5.1",
+    "tutor_provider": "synthetic",
+    "web": "test / Next.js development server"
+  },
+  "limits": [
+    "Configured Chromium suite only; no Firefox/WebKit run.",
+    "Local dev-server/test-mode evidence, not hosted or production-build acceptance.",
+    "Fixture essay feedback and synthetic tutor; no live AI or payment activation.",
+    "Not complete GAT/league/payment browser coverage or a human content/accessibility review."
+  ],
+  "product_changes_required": false,
+  "raw_report_sha256": "d9a89c97dd921ea8f0f3d8214132475d3f27341ce77257cf02f793ae5b7db286",
+  "release_authorized": false,
+  "report_date_singapore": "2026-11-26",
+  "server_log_observations": {
+    "console_clean_or_no_aborted_request_claim": false,
+    "context": "Secondary 2 invitation acceptance navigation and immediate reload; journey passed",
+    "destination_stream_closed_early_count": 2,
+    "interpretation": "Consistent with cancelled rendering; exact trigger not independently proved.",
+    "source": "installed React server renderer destination close/cancel handler"
+  },
+  "source_sha256": {
+    "apps/web/e2e/accessibility-navigation.spec.ts": "78e7a8888419bac3897a58932d792dfd895329abc73d4fa7cc7f60cee31bab8b",
+    "apps/web/e2e/beta-journeys.spec.ts": "d7cbad08d38a0e76c16dd27d33bffe040dd86b1820972f87dd0f61d30d991e2e",
+    "apps/web/e2e/sec3-entry-checkpoint-mastery.spec.ts": "21c43d0390f8b88a1ef38ba7f27711fd150ec29d9a8acab6372875b050fc5029",
+    "apps/web/e2e/sec3-entry-diagnostic.spec.ts": "5426cd1d9d0a4ad634c7bc0a3693f7e769d1a6f9a9e4a83b97ea2ec15393a234",
+    "apps/web/e2e/sec3-entry-one-invitation.spec.ts": "f79a5ff35cf0d9dff06774459e40e6511949122b0191bbd276daa8e8aef0ba6f",
+    "apps/web/e2e/sec3-entry-spaced-review.spec.ts": "9d770177aadb2d8aed1a14c2e894ddf47c222a7ae4401b895bc09a56e3b21409",
+    "apps/web/e2e/sec3-entry-support-resume.spec.ts": "24e3a5c1cd24ebdf81f752984490eafb49e9965ae1905363a61bbc8267fd24ce",
+    "apps/web/e2e/sec3-entry-two-course-track.spec.ts": "bdf81d6dac1dcdc8905a2aa69301fb73255d2ae0c66006dbb96f4da62c43b2fe",
+    "apps/web/e2e/support/sec3-entry.ts": "3934af26490cd55a5baf18e4f113ea69d27b564301ab64372a5ea28c5fb2a4e4",
+    "apps/web/playwright.config.ts": "8fc429723a23dc31c3d8d9b9d1217951da0191c3b9981b1a7b242d2d339c9af8",
+    "services/learning_api/scripts/seed_e2e.py": "90deac535a138cbe0f4473ab6acefd8491d6f65bf501b35f593b53d260b7e765"
+  },
+  "stats": {
+    "duration": 131844.93899999998,
+    "expected": 27,
+    "flaky": 0,
+    "runner_errors": 0,
+    "skipped": 0,
+    "startTime": "2026-11-25T16:50:47.468Z",
+    "startTimeSingapore": "2026-11-26T00:50:47.468000+08:00",
+    "unexpected": 0
+  },
+  "tests": [
+    {
+      "duration_ms": 6473,
+      "file": "accessibility-navigation.spec.ts",
+      "project": "chromium",
+      "retry": 0,
+      "status": "passed",
+      "suite": [
+        "accessibility-navigation.spec.ts"
+      ],
+      "title": "admin mobile menu closes across the desktop breakpoint"
+    },
+    {
+      "duration_ms": 1188,
+      "file": "beta-journeys.spec.ts",
+      "project": "chromium",
+      "retry": 0,
+      "status": "passed",
+      "suite": [
+        "beta-journeys.spec.ts",
+        "authenticated beta journeys"
+      ],
+      "title": "English deep links preserve their destination through sign-in"
+    },
+    {
+      "duration_ms": 10797,
+      "file": "beta-journeys.spec.ts",
+      "project": "chromium",
+      "retry": 0,
+      "status": "passed",
+      "suite": [
+        "beta-journeys.spec.ts",
+        "authenticated beta journeys"
+      ],
+      "title": "student onboarding, lesson progress, practice feedback and session persistence"
+    },
+    {
+      "duration_ms": 4828,
+      "file": "beta-journeys.spec.ts",
+      "project": "chromium",
+      "retry": 0,
+      "status": "passed",
+      "suite": [
+        "beta-journeys.spec.ts",
+        "authenticated beta journeys"
+      ],
+      "title": "an English essay working draft autosaves and survives a reload"
+    },
+    {
+      "duration_ms": 2482,
+      "file": "beta-journeys.spec.ts",
+      "project": "chromium",
+      "retry": 0,
+      "status": "passed",
+      "suite": [
+        "beta-journeys.spec.ts",
+        "authenticated beta journeys"
+      ],
+      "title": "a second student cannot see the first student's progress"
+    },
+    {
+      "duration_ms": 11889,
+      "file": "beta-journeys.spec.ts",
+      "project": "chromium",
+      "retry": 0,
+      "status": "passed",
+      "suite": [
+        "beta-journeys.spec.ts",
+        "authenticated beta journeys"
+      ],
+      "title": "database roles protect administrator capabilities and content preview"
+    },
+    {
+      "duration_ms": 4339,
+      "file": "beta-journeys.spec.ts",
+      "project": "chromium",
+      "retry": 0,
+      "status": "passed",
+      "suite": [
+        "beta-journeys.spec.ts",
+        "authenticated beta journeys"
+      ],
+      "title": "administrator shell is responsive, keyboard operable and role aware"
+    },
+    {
+      "duration_ms": 6132,
+      "file": "beta-journeys.spec.ts",
+      "project": "chromium",
+      "retry": 0,
+      "status": "passed",
+      "suite": [
+        "beta-journeys.spec.ts",
+        "authenticated beta journeys"
+      ],
+      "title": "administrator pages are titled, skippable and reflow at phone width"
+    },
+    {
+      "duration_ms": 21876,
+      "file": "sec3-entry-checkpoint-mastery.spec.ts",
+      "project": "chromium",
+      "retry": 0,
+      "status": "passed",
+      "suite": [
+        "sec3-entry-checkpoint-mastery.spec.ts",
+        "Sec 3-entry checkpoint, retry and mastery"
+      ],
+      "title": "every N1 lesson becomes proficient and unlocks the checkpoint"
+    },
+    {
+      "duration_ms": 1928,
+      "file": "sec3-entry-checkpoint-mastery.spec.ts",
+      "project": "chromium",
+      "retry": 0,
+      "status": "passed",
+      "suite": [
+        "sec3-entry-checkpoint-mastery.spec.ts",
+        "Sec 3-entry checkpoint, retry and mastery"
+      ],
+      "title": "a wrong checkpoint answer is final and the player moves on to the next question"
+    },
+    {
+      "duration_ms": 4894,
+      "file": "sec3-entry-checkpoint-mastery.spec.ts",
+      "project": "chromium",
+      "retry": 0,
+      "status": "passed",
+      "suite": [
+        "sec3-entry-checkpoint-mastery.spec.ts",
+        "Sec 3-entry checkpoint, retry and mastery"
+      ],
+      "title": "a failed checkpoint keeps proficiency and queues missed questions for spaced retry"
+    },
+    {
+      "duration_ms": 3994,
+      "file": "sec3-entry-checkpoint-mastery.spec.ts",
+      "project": "chromium",
+      "retry": 0,
+      "status": "passed",
+      "suite": [
+        "sec3-entry-checkpoint-mastery.spec.ts",
+        "Sec 3-entry checkpoint, retry and mastery"
+      ],
+      "title": "a passed retake masters every N1 lesson and cannot be repeated"
+    },
+    {
+      "duration_ms": 4505,
+      "file": "sec3-entry-diagnostic.spec.ts",
+      "project": "chromium",
+      "retry": 0,
+      "status": "passed",
+      "suite": [
+        "sec3-entry-diagnostic.spec.ts"
+      ],
+      "title": "a two-course learner completes one cross-year readiness check"
+    },
+    {
+      "duration_ms": 1124,
+      "file": "sec3-entry-one-invitation.spec.ts",
+      "project": "chromium",
+      "retry": 0,
+      "status": "passed",
+      "suite": [
+        "sec3-entry-one-invitation.spec.ts"
+      ],
+      "title": "one Sec 3-entry invitation opens both Mathematics courses"
+    },
+    {
+      "duration_ms": 3542,
+      "file": "sec3-entry-spaced-review.spec.ts",
+      "project": "chromium",
+      "retry": 0,
+      "status": "passed",
+      "suite": [
+        "sec3-entry-spaced-review.spec.ts",
+        "Sec 3-entry spaced review"
+      ],
+      "title": "a due review is recommended and completed, then rescheduled after a reload"
+    },
+    {
+      "duration_ms": 1489,
+      "file": "sec3-entry-spaced-review.spec.ts",
+      "project": "chromium",
+      "retry": 0,
+      "status": "passed",
+      "suite": [
+        "sec3-entry-spaced-review.spec.ts",
+        "Sec 3-entry spaced review"
+      ],
+      "title": "the rescheduled review survives signing out and back in"
+    },
+    {
+      "duration_ms": 5145,
+      "file": "sec3-entry-support-resume.spec.ts",
+      "project": "chromium",
+      "retry": 0,
+      "status": "passed",
+      "suite": [
+        "sec3-entry-support-resume.spec.ts",
+        "Sec 3-entry resume and tutor fallback"
+      ],
+      "title": "interrupted practice resumes at the same question in a second browser"
+    },
+    {
+      "duration_ms": 922,
+      "file": "sec3-entry-support-resume.spec.ts",
+      "project": "chromium",
+      "retry": 0,
+      "status": "passed",
+      "suite": [
+        "sec3-entry-support-resume.spec.ts",
+        "Sec 3-entry resume and tutor fallback"
+      ],
+      "title": "a resumed question restores its opened hint and the unlocked Give up control"
+    },
+    {
+      "duration_ms": 2414,
+      "file": "sec3-entry-support-resume.spec.ts",
+      "project": "chromium",
+      "retry": 0,
+      "status": "passed",
+      "suite": [
+        "sec3-entry-support-resume.spec.ts",
+        "Sec 3-entry resume and tutor fallback"
+      ],
+      "title": "a tutor outage leaves authored hints and solutions working"
+    },
+    {
+      "duration_ms": 4522,
+      "file": "sec3-entry-support-resume.spec.ts",
+      "project": "chromium",
+      "retry": 0,
+      "status": "passed",
+      "suite": [
+        "sec3-entry-support-resume.spec.ts",
+        "Sec 3-entry resume and tutor fallback"
+      ],
+      "title": "an exhausted tutor allowance is enforced by the server and authored help remains"
+    },
+    {
+      "duration_ms": 2027,
+      "file": "sec3-entry-two-course-track.spec.ts",
+      "project": "chromium",
+      "retry": 0,
+      "status": "passed",
+      "suite": [
+        "sec3-entry-two-course-track.spec.ts",
+        "Sec 3-entry two-course track"
+      ],
+      "title": "the learner joins Secondary 1 and both track courses are registered"
+    },
+    {
+      "duration_ms": 757,
+      "file": "sec3-entry-two-course-track.spec.ts",
+      "project": "chromium",
+      "retry": 0,
+      "status": "passed",
+      "suite": [
+        "sec3-entry-two-course-track.spec.ts",
+        "Sec 3-entry two-course track"
+      ],
+      "title": "the Secondary 1\u20132 readiness diagnostic can be started"
+    },
+    {
+      "duration_ms": 1729,
+      "file": "sec3-entry-two-course-track.spec.ts",
+      "project": "chromium",
+      "retry": 0,
+      "status": "passed",
+      "suite": [
+        "sec3-entry-two-course-track.spec.ts",
+        "Sec 3-entry two-course track"
+      ],
+      "title": "Secondary 1 practice progress persists after a reload"
+    },
+    {
+      "duration_ms": 1234,
+      "file": "sec3-entry-two-course-track.spec.ts",
+      "project": "chromium",
+      "retry": 0,
+      "status": "passed",
+      "suite": [
+        "sec3-entry-two-course-track.spec.ts",
+        "Sec 3-entry two-course track"
+      ],
+      "title": "the learner accepts a Secondary 2 invitation and keeps both enrolments"
+    },
+    {
+      "duration_ms": 2858,
+      "file": "sec3-entry-two-course-track.spec.ts",
+      "project": "chromium",
+      "retry": 0,
+      "status": "passed",
+      "suite": [
+        "sec3-entry-two-course-track.spec.ts",
+        "Sec 3-entry two-course track"
+      ],
+      "title": "the learner moves between the Level 1 and Level 2 courses from the learning shell"
+    },
+    {
+      "duration_ms": 1279,
+      "file": "sec3-entry-two-course-track.spec.ts",
+      "project": "chromium",
+      "retry": 0,
+      "status": "passed",
+      "suite": [
+        "sec3-entry-two-course-track.spec.ts",
+        "Sec 3-entry two-course track"
+      ],
+      "title": "Secondary 2 practice is recorded separately from Secondary 1 progress"
+    },
+    {
+      "duration_ms": 13498,
+      "file": "sec3-entry-two-course-track.spec.ts",
+      "project": "chromium",
+      "retry": 0,
+      "status": "passed",
+      "suite": [
+        "sec3-entry-two-course-track.spec.ts",
+        "Sec 3-entry two-course track"
+      ],
+      "title": "a Secondary 2 lesson and checkpoint reach mastery and show on the progress page"
+    }
+  ]
+}

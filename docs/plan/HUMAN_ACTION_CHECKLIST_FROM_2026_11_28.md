@@ -10,6 +10,9 @@ micro-SGD execution valuations must not be used as complete supplier bills or ca
 Follow-up task 3 [measures startup/readiness](STARTUP_READINESS_PERFORMANCE_2026_11_25.md)
 and removes duplicate cold validation; measure startup/idle-resume/concurrent probes on the
 exact hosted candidate after finals before setting latency or capacity promises.
+Updated 26 November: [all 27 configured Chromium journeys](BROWSER_REGRESSION_2026_11_26.md)
+pass on the latest local application candidate. Hosted authentication, live integrations,
+real-device/accessibility and release acceptance remain human/operator work after finals.
 This is a planning checklist, not a record of approval. Recheck Git, hosting, review
 state and the linked roadmap at restart; the work may have changed. All owners other
 than William are proposed until confirmed. Reviewer capacity and duration remain unknown.

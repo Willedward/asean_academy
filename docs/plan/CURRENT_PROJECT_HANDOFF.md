@@ -1,11 +1,11 @@
 # Current project handoff
 
-Updated: 25 November 2026 (Asia/Singapore)
+Updated: 26 November 2026 (Asia/Singapore)
 
 This is the short restart file for a new session or collaborator. Read it before loading
 the larger plans; do not use the full chat transcript as project state.
 
-## Start here: state on 25 November 2026
+## Start here: state on 26 November 2026
 
 This is the current operating summary. For evidence and the full delivery sequence, read
 [`REPOSITORY_RECONCILIATION_AUDIT_2026_11_16.md`](REPOSITORY_RECONCILIATION_AUDIT_2026_11_16.md)
@@ -43,9 +43,10 @@ below are archival and must not be used as the active queue without checking the
 ### Current Git and local changes
 
 - Work on `audit/reconcile-2026-11-16`. The latest checkpoint follows the billing/finance
-  plan (`fcb3bb81`), English review coverage (`a67fab64`) and cost extraction (`8cda66d2`),
-  and completes follow-up preparation task 3, measured startup/readiness initialization;
-  use `git log -1` for its exact SHA.
+  plan (`fcb3bb81`), English review coverage (`a67fab64`), cost extraction (`8cda66d2`)
+  and startup profiling (`ae250c0c`). It records follow-up task 4's complete local browser
+  regression; application/test sources match tested candidate `ae250c0c`.
+  Use `git log -1` for the documentation checkpoint's exact SHA.
   The reconciliation baseline is merge commit `2897e8e25d95f82e5f2ec9e499a51ec1d89cd78d`.
   This preserves local handover commit `5feff105` and merges integration `3e6bbade` without
   conflicts. No push or PR has been made.
@@ -112,6 +113,14 @@ below are archival and must not be used as the active queue without checking the
   separately, **21 PostgreSQL regression cases**, **26 operations/workflow checks**, Python
   lint/format and documentation/evidence/whitespace checks passed. All 46 post-fix loopback
   HTTP probes passed; hosted timing remains unverified.
+- Follow-up preparation task 4 (26 November) runs the complete current browser suite:
+  **27 Chromium journeys passed in 2.2 minutes**, first run, with zero failures/skips/retries.
+  Fresh database, two synthetic administrators/eight learners and a cleared E2E build cache;
+  no product/test changes were required. Two renderer stream-close messages during one
+  navigation/reload were inspected and retained in the report; no console-clean claim is made.
+  See [complete browser regression](BROWSER_REGRESSION_2026_11_26.md) for exact-candidate
+  evidence, coverage and hosted/live-provider limits. Temporary servers are stopped and
+  the disposable database was removed.
 - Committed preparation includes the six generated diagnostic reviewer packets, November 16
   planning documents, this refreshed handoff, the populated-database regression tests and their CI
   step/documentation, the cross-subject report CLI/tests/CI artifacts, learner navigation/error fixes,
@@ -246,11 +255,11 @@ paused for finals until 28 November. Use the consolidated
 [human-action checklist](HUMAN_ACTION_CHECKLIST_FROM_2026_11_28.md) and the following
 post-finals release sequence; outstanding product and hosted release work remains.
 
-William separately authorised follow-up preparation tasks 1–3 on 25 November. English
-review coverage, nonproduction read-only AI usage/cost extraction and measured startup/readiness
-initialization are complete locally within their documented scopes. Wait for his next task;
-this does not start live billing/
-provider implementation or supply any human decisions. B0–B5 production work remains pending.
+William separately authorised follow-up preparation tasks 1–3 on 25 November and task 4 on
+26 November. English review coverage, nonproduction read-only AI usage/cost extraction,
+measured startup/readiness initialization and the complete configured browser regression are
+complete locally within their documented scopes. Wait for his next task. Live billing/provider
+implementation and human decisions remain pending, including B0–B5 production work.
 
 The [billing/finance plan](BILLING_FINANCE_OPERATIONS_PLAN_2026_11_24.md) adds proposed B0–B5
 packages: route/policy decisions, production billing/access core, one selected verified rail,
