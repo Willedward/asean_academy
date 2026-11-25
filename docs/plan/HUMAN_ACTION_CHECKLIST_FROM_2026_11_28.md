@@ -4,6 +4,9 @@ Prepared 23 November for William and collaborators after preparation priorities 
 Updated 24 November with the [detailed payments/business-finance plan](BILLING_FINANCE_OPERATIONS_PLAN_2026_11_24.md).
 Updated 25 November: [English review coverage](ENGLISH_REVIEW_COVERAGE_2026_11_25.md) now
 supports all 382 records; human decisions remain outstanding. Use the matching API/web and migration 61.
+Follow-up task 2 adds [test-mode usage/cost extraction](AI_USAGE_COST_EXTRACTION_2026_11_25.md);
+owner/accountant decisions and production invoice/charge evidence remain pending. These
+micro-SGD execution valuations must not be used as complete supplier bills or cash spending.
 This is a planning checklist, not a record of approval. Recheck Git, hosting, review
 state and the linked roadmap at restart; the work may have changed. All owners other
 than William are proposed until confirmed. Reviewer capacity and duration remain unknown.

@@ -43,7 +43,8 @@ below are archival and must not be used as the active queue without checking the
 ### Current Git and local changes
 
 - Work on `audit/reconcile-2026-11-16`. The latest checkpoint follows the billing/finance
-  plan (`fcb3bb81`) and completes follow-up preparation task 1, English review coverage;
+  plan (`fcb3bb81`) and English review coverage (`a67fab64`), and completes follow-up
+  preparation task 2, read-only nonproduction usage/cost extraction;
   use `git log -1` for its exact SHA.
   The reconciliation baseline is merge commit `2897e8e25d95f82e5f2ec9e499a51ec1d89cd78d`.
   This preserves local handover commit `5feff105` and merges integration `3e6bbade` without
@@ -93,6 +94,13 @@ below are archival and must not be used as the active queue without checking the
   confirms 382 required English records with zero uncovered; approvals/publication stay blocked
   and release remains unauthorised. Read
   [`ENGLISH_REVIEW_COVERAGE_2026_11_25.md`](ENGLISH_REVIEW_COVERAGE_2026_11_25.md).
+- Follow-up preparation task 2 (25 November) adds canonical read-only tutor/essay execution
+  valuations and private JSON/CSV exports in test mode. It deduplicates corroborating events,
+  separates reserved budget/unknown released charges, preserves micro-SGD and flags missing
+  supplier-call/invoice evidence. No production extraction, finance writes or provider calls
+  are enabled. **57 targeted unit/regression tests, three real PostgreSQL cases (including
+  actual CLI export), 26 operations/workflow checks**, Python lint/format and whitespace
+  checks passed. See [usage/cost extraction](AI_USAGE_COST_EXTRACTION_2026_11_25.md).
 - Committed preparation includes the six generated diagnostic reviewer packets, November 16
   planning documents, this refreshed handoff, the populated-database regression tests and their CI
   step/documentation, the cross-subject report CLI/tests/CI artifacts, learner navigation/error fixes,
@@ -227,10 +235,10 @@ paused for finals until 28 November. Use the consolidated
 [human-action checklist](HUMAN_ACTION_CHECKLIST_FROM_2026_11_28.md) and the following
 post-finals release sequence; outstanding product and hosted release work remains.
 
-William separately authorised follow-up preparation task 1 on 25 November. Its English review
-coverage work is complete locally. The next proposed autonomous task is canonical read-only
-AI usage/cost extraction in test mode; wait for his request. This does not start live billing/
-provider implementation or supply any human decisions.
+William separately authorised follow-up preparation tasks 1 and 2 on 25 November. English
+review coverage and nonproduction read-only AI usage/cost extraction are complete locally
+within their documented scopes. Wait for his next task; this does not start live billing/
+provider implementation or supply any human decisions. B0–B5 production work remains pending.
 
 The [billing/finance plan](BILLING_FINANCE_OPERATIONS_PLAN_2026_11_24.md) adds proposed B0–B5
 packages: route/policy decisions, production billing/access core, one selected verified rail,

@@ -209,6 +209,12 @@ jobs:
               --stage "$stage" --english-route full --database-env DATABASE_URL --report-only \
               --output-dir "$RUNNER_TEMP/launch-readiness-database/$stage"
           done
+      - name: Prove read-only test cost extraction (synthetic CI data)
+        run: |
+          uv run --project services/learning_api --locked python services/learning_api/scripts/ai_cost_report.py \
+            --test-mode --database-env DATABASE_URL --source-namespace ci-synthetic-v1 \
+            --environment test --month "$(TZ=Asia/Jakarta date +%Y-%m)" \
+            --output-dir "$RUNNER_TEMP/ai-execution-valuations"
       - name: Upload database planning observations (not hosted release evidence)
         uses: actions/upload-artifact@v4
         with:

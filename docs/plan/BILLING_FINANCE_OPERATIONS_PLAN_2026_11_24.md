@@ -9,6 +9,12 @@ not implementation, account opening, money movement, prices, tax policy or produ
 one chosen collection route initially. All defaults below require the appropriate business
 owner's decision before production. Preserve academic review, privacy, consent and release gates.
 
+**25 November authorised preparation:** [follow-up task 2](AI_USAGE_COST_EXTRACTION_2026_11_25.md)
+implements nonproduction read-only tutor/essay valuation extraction and private exports.
+This narrowly scoped B4 groundwork does not authorise the remaining production packages or
+complete invoice/expense/FX/close work. Required supplier-call and charged-failure evidence
+gaps are now explicit; preserve the distinction between execution valuations and supplier bills.
+
 ## 1. Intended outcome and scope
 
 Parents can buy a clearly described pass for a linked learner, see reliable payment status,

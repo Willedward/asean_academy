@@ -14,6 +14,11 @@ closes the 19-item technical catalogue gap. All 382 records can enter supported 
 source remains draft and no actual approvals were recorded. Apply migration 61 before the
 matching API/web. The source/approval/live-provider/hosted release gates remain outstanding.
 
+Follow-up task 2 adds [nonproduction AI usage/cost extraction](AI_USAGE_COST_EXTRACTION_2026_11_25.md):
+canonical operational valuations, replayable private exports and explicit evidence gaps.
+This is limited B4 groundwork; production billing, supplier invoices, FX, plan profitability
+and financial close remain pending. No commercial policy was approved.
+
 Evidence: [Repository reconciliation and delivery audit](REPOSITORY_RECONCILIATION_AUDIT_2026_11_16.md). Source baseline is reconciliation commit `2897e8e2`, which preserves local handover commit `5feff105` and merges GitHub integration `3e6bbade`. This document is a proposed execution contract, not a release approval.
 
 ## 1. Decisions and planning recommendation
