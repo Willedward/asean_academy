@@ -7,6 +7,9 @@ supports all 382 records; human decisions remain outstanding. Use the matching A
 Follow-up task 2 adds [test-mode usage/cost extraction](AI_USAGE_COST_EXTRACTION_2026_11_25.md);
 owner/accountant decisions and production invoice/charge evidence remain pending. These
 micro-SGD execution valuations must not be used as complete supplier bills or cash spending.
+Follow-up task 3 [measures startup/readiness](STARTUP_READINESS_PERFORMANCE_2026_11_25.md)
+and removes duplicate cold validation; measure startup/idle-resume/concurrent probes on the
+exact hosted candidate after finals before setting latency or capacity promises.
 This is a planning checklist, not a record of approval. Recheck Git, hosting, review
 state and the linked roadmap at restart; the work may have changed. All owners other
 than William are proposed until confirmed. Reviewer capacity and duration remain unknown.

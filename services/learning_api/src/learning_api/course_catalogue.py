@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from functools import cached_property
 from pathlib import Path
+from threading import RLock
 
 from question_bank.authoring import load_manifest
 from question_bank.course_models import ActiveRecallSection
@@ -33,6 +34,20 @@ SYLLABUS_PATH = Path("backend_resources/syllabi/g3_math/v1/catalogue.json")
 ENGLISH_ROOT = Path("backend_resources/english/v1")
 
 
+class _SnapshotProperty(cached_property):
+    """Coalesce concurrent validation of a serving snapshot, scoped to one catalogue.
+
+    cached_property alone permits duplicate first evaluations on supported Python versions.
+    Its second cache check runs under the instance lock; exceptions remain uncached.
+    """
+
+    def __get__(self, instance, owner=None):
+        if instance is None:
+            return self
+        with instance._snapshot_lock:
+            return super().__get__(instance, owner)
+
+
 class CatalogueError(RuntimeError):
     def __init__(self, code: str, message: str, status_code: int):
         super().__init__(message)
@@ -58,8 +73,9 @@ class CourseCatalogue:
     def __init__(self, repository_root: Path, *, allow_drafts: bool):
         self.repository_root = repository_root.resolve()
         self.allow_drafts = allow_drafts
+        self._snapshot_lock = RLock()
 
-    @cached_property
+    @_SnapshotProperty
     def reports(self):
         reports = {}
         course_root = self.repository_root / COURSE_CATALOGUE_ROOT
@@ -187,7 +203,7 @@ class CourseCatalogue:
             )
         return report
 
-    @cached_property
+    @_SnapshotProperty
     def english_learner_report(self):
         """Return validated English sources for learner-safe service adapters."""
         report = validate_english_foundation(self.repository_root / ENGLISH_ROOT)
@@ -287,9 +303,11 @@ class CourseCatalogue:
     def asset_model(self, content_kind: str, stable_key: str):
         """Return the validated source used by asset authorization and resolution."""
         candidates = (
-            self.review_questions if content_kind == "question" else
-            [lesson for report in self.reports.values() for lesson in report.lessons]
-            if content_kind == "lesson" else []
+            self.review_questions
+            if content_kind == "question"
+            else [lesson for report in self.reports.values() for lesson in report.lessons]
+            if content_kind == "lesson"
+            else []
         )
         model = next((item for item in candidates if item.stable_key == stable_key), None)
         if model is None:

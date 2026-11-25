@@ -43,8 +43,8 @@ below are archival and must not be used as the active queue without checking the
 ### Current Git and local changes
 
 - Work on `audit/reconcile-2026-11-16`. The latest checkpoint follows the billing/finance
-  plan (`fcb3bb81`) and English review coverage (`a67fab64`), and completes follow-up
-  preparation task 2, read-only nonproduction usage/cost extraction;
+  plan (`fcb3bb81`), English review coverage (`a67fab64`) and cost extraction (`8cda66d2`),
+  and completes follow-up preparation task 3, measured startup/readiness initialization;
   use `git log -1` for its exact SHA.
   The reconciliation baseline is merge commit `2897e8e25d95f82e5f2ec9e499a51ec1d89cd78d`.
   This preserves local handover commit `5feff105` and merges integration `3e6bbade` without
@@ -101,6 +101,17 @@ below are archival and must not be used as the active queue without checking the
   are enabled. **57 targeted unit/regression tests, three real PostgreSQL cases (including
   actual CLI export), 26 operations/workflow checks**, Python lint/format and whitespace
   checks passed. See [usage/cost extraction](AI_USAGE_COST_EXTRACTION_2026_11_25.md).
+- Follow-up preparation task 3 (25 November) profiles cold/warm/concurrent readiness and
+  removes duplicate first-time Maths/English snapshot validation with a per-catalogue lock.
+  Four cold test-mode requests changed from four five-second timeouts to four 200s in
+  3.906–3.908 s locally. Preview startup already warmed content before traffic; no production
+  defect or hosted performance budget is asserted. All per-request live schema/ACL/content
+  checks and the probe timeout remain unchanged. See
+  [startup/readiness performance](STARTUP_READINESS_PERFORMANCE_2026_11_25.md).
+  Verification: **439 full API unit tests**, two additional profiler-target guards tested
+  separately, **21 PostgreSQL regression cases**, **26 operations/workflow checks**, Python
+  lint/format and documentation/evidence/whitespace checks passed. All 46 post-fix loopback
+  HTTP probes passed; hosted timing remains unverified.
 - Committed preparation includes the six generated diagnostic reviewer packets, November 16
   planning documents, this refreshed handoff, the populated-database regression tests and their CI
   step/documentation, the cross-subject report CLI/tests/CI artifacts, learner navigation/error fixes,
@@ -235,9 +246,10 @@ paused for finals until 28 November. Use the consolidated
 [human-action checklist](HUMAN_ACTION_CHECKLIST_FROM_2026_11_28.md) and the following
 post-finals release sequence; outstanding product and hosted release work remains.
 
-William separately authorised follow-up preparation tasks 1 and 2 on 25 November. English
-review coverage and nonproduction read-only AI usage/cost extraction are complete locally
-within their documented scopes. Wait for his next task; this does not start live billing/
+William separately authorised follow-up preparation tasks 1–3 on 25 November. English
+review coverage, nonproduction read-only AI usage/cost extraction and measured startup/readiness
+initialization are complete locally within their documented scopes. Wait for his next task;
+this does not start live billing/
 provider implementation or supply any human decisions. B0–B5 production work remains pending.
 
 The [billing/finance plan](BILLING_FINANCE_OPERATIONS_PLAN_2026_11_24.md) adds proposed B0–B5

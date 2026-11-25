@@ -91,6 +91,12 @@ fresh CLI probes returned ready after initialization. Warm success does not prov
 a cold-start latency budget; measure startup/concurrent readiness in the intended
 hosting environment before release. No timeout was relaxed to get a pass.
 
+**25 November follow-up:** [startup/readiness profiling](STARTUP_READINESS_PERFORMANCE_2026_11_25.md)
+reproduces the cold test-mode timeout and confirms concurrent duplicate source initialization.
+A per-catalogue lock removes that duplicate work while retaining all readiness checks and
+the five-second timeout. Local preview startup already validated content before traffic.
+The comparison is local evidence; the hosted cold-start budget remains unverified.
+
 ## What this does not establish
 
 The API reports its configured SHA; this is not independent binary attestation.

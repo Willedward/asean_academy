@@ -19,6 +19,12 @@ canonical operational valuations, replayable private exports and explicit eviden
 This is limited B4 groundwork; production billing, supplier invoices, FX, plan profitability
 and financial close remain pending. No commercial policy was approved.
 
+Follow-up task 3 [profiles startup/readiness](STARTUP_READINESS_PERFORMANCE_2026_11_25.md)
+and coalesces duplicate cold source initialization without reducing per-request checks or
+relaxing the five-second probe timeout. The earlier timeout is reproducible in test mode;
+the local preview startup path already warms content before traffic. Hosted timing and
+capacity acceptance remain post-finals work, with no production defect presumed.
+
 Evidence: [Repository reconciliation and delivery audit](REPOSITORY_RECONCILIATION_AUDIT_2026_11_16.md). Source baseline is reconciliation commit `2897e8e2`, which preserves local handover commit `5feff105` and merges GitHub integration `3e6bbade`. This document is a proposed execution contract, not a release approval.
 
 ## 1. Decisions and planning recommendation
