@@ -230,6 +230,8 @@ class PostgresAccountDeletionRepository:
         owned_tables = (
             "gat_sessions",
             "gat_session_keys",
+            "ai_provider_calls",
+            "ai_provider_call_receipts",
             "engagement_accounts",
             "engagement_xp_events",
             "engagement_memberships",

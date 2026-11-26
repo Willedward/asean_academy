@@ -15,6 +15,7 @@ from urllib.request import Request, urlopen
 
 from pydantic import BaseModel, ConfigDict, Field, ValidationError
 
+from .ai_call_receipts import CallEvidence, CallRecorder
 from .tutor_contracts import TutorBlock, TutorMode
 
 
@@ -56,6 +57,7 @@ class TutorProviderRequest:
     solution_locked: bool
     prompt_version: str
     max_output_tokens: int
+    call_recorder: CallRecorder | None = None
 
 
 @dataclass(frozen=True, slots=True)
@@ -270,13 +272,19 @@ def _request_with_retries(
     timeout_seconds: float,
     max_attempts: int,
     api_key: str,
+    recorder: CallRecorder | None = None,
+    observe_response: Callable[[bytes], CallEvidence] | None = None,
 ) -> bytes:
     """Keep blocking transport and its bounded backoff inside one worker thread."""
 
     for attempt in range(1, max_attempts + 1):
+        # Persist before dispatch. Receipt-storage failures must never cause another call.
+        call_id = recorder.start() if recorder else None
         try:
-            return transport(url, headers, body, timeout_seconds)
+            raw = transport(url, headers, body, timeout_seconds)
         except HTTPError as exc:
+            if recorder:
+                recorder.record(call_id, CallEvidence("transport_error"))
             detail = _safe_http_error_detail(exc, api_key)
             if exc.code not in _RETRYABLE_HTTP_STATUSES:
                 raise TutorProviderError(
@@ -287,10 +295,16 @@ def _request_with_retries(
                     f"The tutor provider remained unavailable: {detail}."
                 ) from exc
         except (TimeoutError, URLError, OSError) as exc:
+            if recorder:
+                recorder.record(call_id, CallEvidence("transport_error"))
             if attempt == max_attempts:
                 raise TutorProviderError(
                     "The tutor provider is temporarily unavailable."
                 ) from exc
+        else:
+            if recorder:
+                recorder.record(call_id, observe_response(raw))
+            return raw
         sleep(min(0.25 * (2 ** (attempt - 1)), 1.0))
     raise TutorProviderError("The tutor provider is temporarily unavailable.")
 
@@ -399,6 +413,8 @@ class GeminiTutorProvider:
         self._transport = transport
 
     async def generate(self, request: TutorProviderRequest) -> TutorProviderResult:
+        if request.call_recorder:
+            request.call_recorder.bind_transport("gemini", self._model, self._input_price, self._output_price)
         body = json.dumps(self._request_payload(request), ensure_ascii=True).encode("utf-8")
         url = f"{self._BASE_URL}/{quote(self._model, safe='')}:generateContent"
         headers = {
@@ -414,8 +430,31 @@ class GeminiTutorProvider:
             float(self._timeout_seconds),
             self._max_attempts,
             self._api_key,
+            request.call_recorder,
+            self._call_evidence,
         )
         return self._parse_response(raw)
+
+    records_transport_calls = True
+
+    def _call_evidence(self, raw: bytes) -> CallEvidence:
+        usage = self._reported_usage(raw)
+        try:
+            payload = json.loads(raw)
+            identity = payload.get('responseId') if isinstance(payload, dict) else None
+        except (TypeError, ValueError):
+            identity = None
+        # Keep only a bounded opaque response identifier, never arbitrary provider text.
+        if not isinstance(identity, str) or not re.fullmatch(r"[A-Za-z0-9_.:/-]{1,200}", identity):
+            identity = None
+        return CallEvidence(
+            outcome="response_received",
+            valuation_quality="configured_token_estimate" if usage else "unknown",
+            provider_request_id=identity,
+            input_tokens=usage.input_tokens if usage else None,
+            output_tokens=usage.output_tokens if usage else None,
+            cost_micros_sgd=usage.cost_micros_sgd if usage else None,
+        )
 
     def _request_payload(self, request: TutorProviderRequest) -> dict:
         return {
@@ -451,8 +490,10 @@ class GeminiTutorProvider:
             text = "".join(part.get("text", "") for part in parts)
             output = _TutorOutput.model_validate_json(text)
             usage = payload["usageMetadata"]
-            input_tokens = int(usage["promptTokenCount"])
-            output_tokens = int(usage["candidatesTokenCount"])
+            input_tokens = usage["promptTokenCount"]
+            output_tokens = usage["candidatesTokenCount"]
+            if type(input_tokens) is not int or type(output_tokens) is not int:
+                raise ValueError("invalid usage")
             if input_tokens < 0 or output_tokens < 0:
                 raise ValueError("negative usage")
         except (
@@ -485,8 +526,10 @@ class GeminiTutorProvider:
     def _reported_usage(self, raw: bytes) -> TutorProviderUsage | None:
         try:
             usage = json.loads(raw)["usageMetadata"]
-            input_tokens = int(usage["promptTokenCount"])
-            output_tokens = int(usage["candidatesTokenCount"])
+            input_tokens = usage["promptTokenCount"]
+            output_tokens = usage["candidatesTokenCount"]
+            if type(input_tokens) is not int or type(output_tokens) is not int:
+                raise ValueError("invalid usage")
         except (KeyError, TypeError, ValueError):
             return None
         if input_tokens < 0 or output_tokens < 0:
@@ -540,6 +583,8 @@ class OpenAITutorProvider:
         self._transport = transport
 
     async def generate(self, request: TutorProviderRequest) -> TutorProviderResult:
+        if request.call_recorder:
+            request.call_recorder.bind_transport("openai", self._model, self._input_price, self._output_price)
         body = json.dumps(self._request_payload(request), ensure_ascii=True).encode("utf-8")
         headers = {
             "Authorization": f"Bearer {self._api_key}",
@@ -554,8 +599,31 @@ class OpenAITutorProvider:
             float(self._timeout_seconds),
             self._max_attempts,
             self._api_key,
+            request.call_recorder,
+            self._call_evidence,
         )
         return self._parse_response(raw)
+
+    records_transport_calls = True
+
+    def _call_evidence(self, raw: bytes) -> CallEvidence:
+        usage = self._reported_usage(raw)
+        try:
+            payload = json.loads(raw)
+            identity = payload.get('id') if isinstance(payload, dict) else None
+        except (TypeError, ValueError):
+            identity = None
+        # Keep only a bounded opaque response identifier, never arbitrary provider text.
+        if not isinstance(identity, str) or not re.fullmatch(r"[A-Za-z0-9_.:/-]{1,200}", identity):
+            identity = None
+        return CallEvidence(
+            outcome="response_received",
+            valuation_quality="configured_token_estimate" if usage else "unknown",
+            provider_request_id=identity,
+            input_tokens=usage.input_tokens if usage else None,
+            output_tokens=usage.output_tokens if usage else None,
+            cost_micros_sgd=usage.cost_micros_sgd if usage else None,
+        )
 
     def _request_payload(self, request: TutorProviderRequest) -> dict:
         return {
@@ -582,8 +650,10 @@ class OpenAITutorProvider:
     def _reported_usage(self, raw: bytes) -> TutorProviderUsage | None:
         try:
             usage = json.loads(raw)["usage"]
-            input_tokens = int(usage["input_tokens"])
-            output_tokens = int(usage["output_tokens"])
+            input_tokens = usage["input_tokens"]
+            output_tokens = usage["output_tokens"]
+            if type(input_tokens) is not int or type(output_tokens) is not int:
+                raise ValueError("invalid usage")
         except (KeyError, TypeError, ValueError):
             return None
         if input_tokens < 0 or output_tokens < 0:
@@ -609,8 +679,10 @@ class OpenAITutorProvider:
                         text_parts.append(str(content.get("text", "")))
             output = _TutorOutput.model_validate_json("".join(text_parts))
             usage = payload["usage"]
-            input_tokens = int(usage["input_tokens"])
-            output_tokens = int(usage["output_tokens"])
+            input_tokens = usage["input_tokens"]
+            output_tokens = usage["output_tokens"]
+            if type(input_tokens) is not int or type(output_tokens) is not int:
+                raise ValueError("invalid usage")
             if input_tokens < 0 or output_tokens < 0:
                 raise ValueError("negative usage")
         except (

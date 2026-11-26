@@ -3,8 +3,10 @@
 from __future__ import annotations
 
 import re
+from dataclasses import replace
 from time import perf_counter
 
+from .ai_call_receipts import CallEvidence, CallRecorder
 from .tutor_contracts import TutorBlock, TutorMode
 from .tutor_provider import (
     TutorProvider,
@@ -189,10 +191,24 @@ class TutorService:
             if execution.tier == "premium"
             else self.economy_provider
         )
+        recorder = CallRecorder(
+            self.repository.ai_calls,
+            student_id=self.learner_id, tutor_reservation_id=reservation.reservation_id,
+            provider_name=execution.provider_name, model_name=execution.model_name,
+            policy_version=execution.policy_version,
+            input_price_micros_sgd=execution.input_cost_per_million_micros_sgd,
+            output_price_micros_sgd=execution.output_cost_per_million_micros_sgd,
+        )
+        request = replace(request, call_recorder=recorder)
+        # HTTP adapters record every physical dispatch, including internal retries.
+        # Synthetic/custom providers have one generation boundary until instrumented.
+        fallback_call = None if getattr(provider, "records_transport_calls", False) else recorder.start()
         started = perf_counter()
         try:
             generated = await provider.generate(request)
         except TutorProviderResponseError as exc:
+            if fallback_call:
+                recorder.record(fallback_call, self._call_evidence(exc.usage, execution.provider_name))
             self.repository.charge_failed_generation(
                 reservation,
                 exc.usage
@@ -210,6 +226,8 @@ class TutorService:
                 503,
             ) from exc
         except TutorProviderError as exc:
+            if fallback_call:
+                recorder.record(fallback_call, CallEvidence("transport_error"))
             self.repository.release(
                 reservation,
                 request_id=request_id,
@@ -220,6 +238,8 @@ class TutorService:
                 "The AI tutor is temporarily unavailable. Authored hints and worked solutions still work.",
                 503,
             ) from exc
+        if fallback_call:
+            recorder.record(fallback_call, self._call_evidence(generated.usage, execution.provider_name))
         latency_ms = round((perf_counter() - started) * 1000)
         actual = UsageActual(
             input_tokens=generated.usage.input_tokens,
@@ -288,6 +308,17 @@ class TutorService:
             "answer_lock_state": grounding.answer_lock_state.model_dump(),
             "quota": self._quota_dict(quota),
         }
+
+    @staticmethod
+    def _call_evidence(usage, provider_name):
+        return CallEvidence(
+            "response_received",
+            valuation_quality=("synthetic" if provider_name == "synthetic" and usage.cost_micros_sgd == 0
+                               else "provider_estimate") if usage else "unknown",
+            input_tokens=usage.input_tokens if usage else None,
+            output_tokens=usage.output_tokens if usage else None,
+            cost_micros_sgd=usage.cost_micros_sgd if usage else None,
+        )
 
     @staticmethod
     def _quota_dict(quota: QuotaSnapshot) -> dict:

@@ -10,6 +10,12 @@ database records and activates no provider, payment route or learner access.
 control/full-width prefixes and tests persisted private-data omission and denied CLI roles.
 All CSV cells are now quoted; canonical JSON/fact identity and valuations are unchanged.
 
+**26 November extension:** [follow-up 7](AI_CALL_RECEIPTS_2026_11_26.md) adds durable dispatch
+and append-only observation records, captures tutor HTTP retries and failed essay usage, and
+upgrades the export to `ai-execution-valuation-v2`. Instrumented per-call facts replace reservation
+proxies; unknown costs remain null. The sections below describe the original v1 baseline; use the
+follow-up 7 contract for current fields, period attribution, schema floor and remaining limitations.
+
 ## Delivered contract
 
 `services/learning_api/scripts/ai_cost_report.py` exports a private `report.json` and

@@ -135,7 +135,7 @@ def test_real_reservation_event_route_and_feedback_evidence_never_multiply_cost(
         )
         before = connection.execute("select count(*) from tutor_usage_events").fetchone()[0]
     report = extract(database)
-    assert len(report["facts"]) == 3
+    assert len(report["facts"]) == 4
     assert sum(group["execution_cost_micros_sgd"] for group in report["groups"]) == 303
     assert report["observed_open_reserved_budget_micros_sgd_by_feature"]["tutor"] == 10000
     assert {e["code"] for e in report["exceptions"]} >= {
@@ -147,7 +147,12 @@ def test_real_reservation_event_route_and_feedback_evidence_never_multiply_cost(
     assert len(first_fact["source_event_ids"]) == 2
     assert first_fact["route_decision_id"] == first.route_decision_id
     assert first_fact["routing_mode"] == "shadow"
-    essay = next(f for f in report["facts"] if f["feature"] == "essay_feedback")
+    assert sum(g["unknown_cost_facts"] for g in report["groups"]) == 1
+    essay = next(
+        f
+        for f in report["facts"]
+        if f["feature"] == "essay_feedback" and f["execution_cost_micros_sgd"] == 0
+    )
     assert (
         essay["provider_class"] == "synthetic"
         and essay["attempt_id"]
@@ -180,7 +185,7 @@ def test_real_reservation_event_route_and_feedback_evidence_never_multiply_cost(
         capture_output=True,
         check=True,
     )
-    assert json.loads(process.stdout)["valued_reservations"] == 3
+    assert json.loads(process.stdout)["execution_facts"] == 4
     assert (
         json.loads((artifact / "report.json").read_text())["report_digest"]
         == report["report_digest"]

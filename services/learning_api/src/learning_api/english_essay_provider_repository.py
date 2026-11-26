@@ -15,6 +15,7 @@ import psycopg
 from psycopg.rows import dict_row
 from psycopg.types.json import Jsonb
 
+from .ai_call_receipts import InMemoryCallLedger, PostgresCallLedger
 from .english_essay_allowance import (
     EssayFeedbackActual,
     EssayFeedbackLimits,
@@ -26,6 +27,7 @@ from .english_essay_repository import EnglishEssayError
 class InMemoryEnglishEssayProviderFeedbackRepository:
     def __init__(self, essay_repository, allowance_repository, limits: EssayFeedbackLimits):
         self.essay_repository = essay_repository
+        self.ai_calls = InMemoryCallLedger()
         self.allowance_repository = allowance_repository
         self.limits = limits
         self.attempts: dict[str, dict] = {}
@@ -229,6 +231,7 @@ class InMemoryEnglishEssayProviderFeedbackRepository:
 class PostgresEnglishEssayProviderFeedbackRepository:
     def __init__(self, database_url: str):
         self.database_url = database_url
+        self.ai_calls = PostgresCallLedger(database_url)
 
     def _connect(self):
         return psycopg.connect(

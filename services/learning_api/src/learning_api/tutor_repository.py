@@ -15,6 +15,7 @@ import psycopg
 from psycopg.rows import dict_row
 from psycopg.types.json import Jsonb
 
+from .ai_call_receipts import InMemoryCallLedger, PostgresCallLedger
 from .tutor_contracts import AnswerLockState, TutorMode
 from .tutor_routing import TutorRouteDecision, TutorRoutePlan
 
@@ -134,6 +135,8 @@ def decode_tutor_route_cursor(cursor: str) -> TutorRouteDecisionCursor:
 
 
 class TutorRepository(Protocol):
+    ai_calls: InMemoryCallLedger | PostgresCallLedger
+
     def create_session(
         self,
         learner_id: str,
@@ -291,6 +294,7 @@ def _message_record(row: dict) -> dict:
 class PostgresTutorRepository:
     def __init__(self, database_url: str, *, allow_draft_grounding: bool = False):
         self.database_url = database_url
+        self.ai_calls = PostgresCallLedger(database_url)
         self.allow_draft_grounding = allow_draft_grounding
 
     def _connect(self):
@@ -1282,6 +1286,7 @@ class InMemoryTutorRepository:
 
     def __init__(self, grounding: TutorGrounding):
         self.grounding_value = grounding
+        self.ai_calls = InMemoryCallLedger()
         self.sessions: dict[str, dict] = {}
         self.owners: dict[str, str] = {}
         self.messages: dict[str, list[dict]] = {}

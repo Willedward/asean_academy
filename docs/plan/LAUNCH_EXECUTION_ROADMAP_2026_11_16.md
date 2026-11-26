@@ -43,6 +43,13 @@ archived browser/startup results are not current proof, and fresh launch observa
 be collected explicitly. It reports missing/stale/mismatched evidence without modifying
 history or authorising release. Validation: 66 targeted tests plus web lint/TypeScript pass.
 
+Follow-up task 7 adds [durable AI call receipts](AI_CALL_RECEIPTS_2026_11_26.md), separately
+from learner allowance settlement. Each tutor HTTP retry is recorded; essay failure usage survives
+release; unknown costs stay explicit. Private exports use per-dispatch evidence instead of adding
+it to reservation proxies. Migration 62 is required before this API/worker. Final verification on 27 November
+passed 505 API unit tests, 158 database tests, 86 final focused cases and 62 operations checks.
+This is further B4 preparation; merchant, invoice, retention, live-provider and hosted acceptance work remains open.
+
 Evidence: [Repository reconciliation and delivery audit](REPOSITORY_RECONCILIATION_AUDIT_2026_11_16.md). Source baseline is reconciliation commit `2897e8e2`, which preserves local handover commit `5feff105` and merges GitHub integration `3e6bbade`. This document is a proposed execution contract, not a release approval.
 
 ## 1. Decisions and planning recommendation

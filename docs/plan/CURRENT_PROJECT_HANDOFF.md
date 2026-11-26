@@ -1,11 +1,11 @@
 # Current project handoff
 
-Updated: 26 November 2026 (Asia/Singapore)
+Updated: 27 November 2026 (Asia/Singapore)
 
 This is the short restart file for a new session or collaborator. Read it before loading
 the larger plans; do not use the full chat transcript as project state.
 
-## Start here: state on 26 November 2026
+## Start here: state on 27 November 2026
 
 This is the current operating summary. For evidence and the full delivery sequence, read
 [`REPOSITORY_RECONCILIATION_AUDIT_2026_11_16.md`](REPOSITORY_RECONCILIATION_AUDIT_2026_11_16.md)
@@ -90,7 +90,7 @@ below are archival and must not be used as the active queue without checking the
 - Follow-up preparation task 1 (25 November) closes the 19-item English review gap: all
   382 records now support review, including 13 essay prompts, one rubric and five protected
   assessment forms. New kinds pin dependency fingerprints and have protected reviewer UI;
-  draft content remains unapproved. **Apply migration `202611250061` before this API**;
+  draft content remains unapproved. Migration `202611250061` introduced this change; the current API also requires migration 62;
   required schema floor is now 61. Verification: 419 API unit tests initially passed, then
   the one stale schema expectation was corrected and all 21 tutor tests passed on rerun;
   all 420 selected API tests are covered. Also passed: **139 PostgreSQL tests, 209 web tests,
@@ -142,6 +142,16 @@ below are archival and must not be used as the active queue without checking the
   correctly flags the old browser SHA/harness, unbound/outdated startup comparison and missing
   fresh launch observations. Regenerate evidence honestly on the chosen clean candidate at
   restart; do not edit historical dates/SHAs. See [restart evidence guide](RESTART_EVIDENCE_CHECK_2026_11_26.md).
+- Follow-up preparation task 7 (26 November), separately authorised, adds durable provider-call
+  receipts and per-dispatch cost reporting. Tutor HTTP retries have distinct IDs; essay failures
+  retain reported usage before allowance release. Unknown charges remain null, and receipt replay
+  cannot duplicate costs. Apply **migration `202611260062`** before this API/worker (the current
+  schema floor; 63 migration files). Final verification on 27 November passed **505 API unit
+  tests, 158 PostgreSQL tests, 86 final focused cases and 62 operations/evidence tests**, plus
+  lint/migration/structural checks. Read [call receipt contract and validation](AI_CALL_RECEIPTS_2026_11_26.md).
+  This extends B4 groundwork without activating a provider or changing finance/retention policy.
+  Follow-ups 8–11 (GAT administration, test-mode GAT flow, leagues integration, essay orchestration)
+  are proposed only; do not confuse them with the earlier completed priorities 1–17.
 - Committed preparation includes the six generated diagnostic reviewer packets, November 16
   planning documents, this refreshed handoff, the populated-database regression tests and their CI
   step/documentation, the cross-subject report CLI/tests/CI artifacts, learner navigation/error fixes,

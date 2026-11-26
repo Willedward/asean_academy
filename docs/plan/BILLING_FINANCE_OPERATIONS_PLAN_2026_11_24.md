@@ -15,6 +15,11 @@ This narrowly scoped B4 groundwork does not authorise the remaining production p
 complete invoice/expense/FX/close work. Required supplier-call and charged-failure evidence
 gaps are now explicit; preserve the distinction between execution valuations and supplier bills.
 
+**26 November authorised preparation:** [follow-up 7](AI_CALL_RECEIPTS_2026_11_26.md) implements
+per-dispatch AI receipts, retained failure/unknown evidence and report precedence over reservation
+proxies. It leaves commercial decisions, production finance access/retention, supplier-invoice
+reconciliation and financial close outstanding. Estimates require the existing restart reforecast.
+
 ## 1. Intended outcome and scope
 
 Parents can buy a clearly described pass for a linked learner, see reliable payment status,

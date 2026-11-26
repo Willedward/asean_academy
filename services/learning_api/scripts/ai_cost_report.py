@@ -58,7 +58,7 @@ def main(argv=None):
         json.dumps(
             {
                 "status": "observed",
-                "valued_reservations": len(report["facts"]),
+                "execution_facts": len(report["facts"]),
                 "exceptions": len(report["exceptions"]),
                 "supplier_billing_complete": False,
                 "release_authorized": False,
