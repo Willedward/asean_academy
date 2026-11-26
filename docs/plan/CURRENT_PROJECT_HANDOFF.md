@@ -44,9 +44,10 @@ below are archival and must not be used as the active queue without checking the
 
 - Work on `audit/reconcile-2026-11-16`. The latest checkpoint follows the billing/finance
   plan (`fcb3bb81`), English review coverage (`a67fab64`), cost extraction (`8cda66d2`)
-  and startup profiling (`ae250c0c`). It records follow-up task 4's complete local browser
-  regression; application/test sources match tested candidate `ae250c0c`.
-  Use `git log -1` for the documentation checkpoint's exact SHA.
+  and startup profiling (`ae250c0c`), then browser evidence (`a9d6ed8d`). Follow-up task 5
+  adds review-cache/export privacy fixes and access regressions. The last complete browser
+  run remains bound to `ae250c0c`; it predates these backend privacy changes.
+  Use `git log -1` for the latest checkpoint's exact SHA.
   The reconciliation baseline is merge commit `2897e8e25d95f82e5f2ec9e499a51ec1d89cd78d`.
   This preserves local handover commit `5feff105` and merges integration `3e6bbade` without
   conflicts. No push or PR has been made.
@@ -121,6 +122,15 @@ below are archival and must not be used as the active queue without checking the
   See [complete browser regression](BROWSER_REGRESSION_2026_11_26.md) for exact-candidate
   evidence, coverage and hosted/live-provider limits. Temporary servers are stopped and
   the disposable database was removed.
+- Follow-up preparation task 5 (26 November) tests the new review/reporting boundaries.
+  Direct review API responses now explicitly use `private, no-store`; CSV escaping covers
+  control/full-width formula prefixes and quotes every cell without changing canonical JSON.
+  Outsider/forged-role/revoked-staff checks, editorial-versus-academic permissions, raw-table
+  denial and persisted private-data omission pass in disposable databases. Targeted results:
+  **58 unit cases, five PostgreSQL cases, three web proxy checks and 26 operations checks**.
+  Full verification passed: **484 API unit tests and 152 PostgreSQL tests**, plus lint/format,
+  document links and whitespace checks. Temporary databases/server were removed/stopped. Read
+  [review/report privacy](REVIEW_REPORT_PRIVACY_2026_11_26.md).
 - Committed preparation includes the six generated diagnostic reviewer packets, November 16
   planning documents, this refreshed handoff, the populated-database regression tests and their CI
   step/documentation, the cross-subject report CLI/tests/CI artifacts, learner navigation/error fixes,
@@ -255,10 +265,11 @@ paused for finals until 28 November. Use the consolidated
 [human-action checklist](HUMAN_ACTION_CHECKLIST_FROM_2026_11_28.md) and the following
 post-finals release sequence; outstanding product and hosted release work remains.
 
-William separately authorised follow-up preparation tasks 1–3 on 25 November and task 4 on
+William separately authorised follow-up preparation tasks 1–3 on 25 November and tasks 4–5 on
 26 November. English review coverage, nonproduction read-only AI usage/cost extraction,
 measured startup/readiness initialization and the complete configured browser regression are
-complete locally within their documented scopes. Wait for his next task. Live billing/provider
+complete locally within their documented scopes. Task 5's privacy fixes and targeted checks
+also pass full API/PostgreSQL verification. Wait for his next task. Live billing/provider
 implementation and human decisions remain pending, including B0–B5 production work.
 
 The [billing/finance plan](BILLING_FINANCE_OPERATIONS_PLAN_2026_11_24.md) adds proposed B0–B5

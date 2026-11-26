@@ -53,6 +53,12 @@ from .routers.tutor_evaluation import router as tutor_evaluation_router
 LOGGER = logging.getLogger("learning_api")
 
 
+def _protect_review_cache(request: Request, response) -> None:
+    path = request.url.path
+    if path == "/api/v1/admin/content" or path.startswith("/api/v1/admin/content/"):
+        response.headers["Cache-Control"] = "private, no-store"
+
+
 def _error_response(
     request: Request,
     *,
@@ -70,11 +76,13 @@ def _error_response(
             details=details,
         )
     )
-    return JSONResponse(
+    response = JSONResponse(
         status_code=status_code,
         content=body.model_dump(mode="json"),
         headers=headers,
     )
+    _protect_review_cache(request, response)
+    return response
 
 
 def create_app(
@@ -170,6 +178,7 @@ def create_app(
             response = await call_next(request)
         response.headers[REQUEST_ID_HEADER] = request.state.request_id
         response.headers[RELEASE_SHA_HEADER] = settings.release_sha
+        _protect_review_cache(request, response)
         duration_ms = round((perf_counter() - started_at) * 1000, 2)
         log = LOGGER.warning if duration_ms >= settings.slow_request_ms else LOGGER.info
         log(

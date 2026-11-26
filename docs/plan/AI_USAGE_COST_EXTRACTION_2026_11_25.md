@@ -6,6 +6,10 @@ This is a nonproduction preparation slice of B4 in the
 [English review coverage](ENGLISH_REVIEW_COVERAGE_2026_11_25.md). It creates no financial
 database records and activates no provider, payment route or learner access.
 
+26 November: [follow-up 5](REVIEW_REPORT_PRIVACY_2026_11_26.md) expands CSV defenses for
+control/full-width prefixes and tests persisted private-data omission and denied CLI roles.
+All CSV cells are now quoted; canonical JSON/fact identity and valuations are unchanged.
+
 ## Delivered contract
 
 `services/learning_api/scripts/ai_cost_report.py` exports a private `report.json` and

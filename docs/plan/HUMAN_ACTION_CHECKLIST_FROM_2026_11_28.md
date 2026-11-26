@@ -13,6 +13,9 @@ exact hosted candidate after finals before setting latency or capacity promises.
 Updated 26 November: [all 27 configured Chromium journeys](BROWSER_REGRESSION_2026_11_26.md)
 pass on the latest local application candidate. Hosted authentication, live integrations,
 real-device/accessibility and release acceptance remain human/operator work after finals.
+Follow-up task 5 [checks review/reporting privacy](REVIEW_REPORT_PRIVACY_2026_11_26.md).
+Current academic/content roles retain their documented review boundaries; local cost reports
+remain private operator artifacts, not a new finance portal or an approved data-sharing policy.
 This is a planning checklist, not a record of approval. Recheck Git, hosting, review
 state and the linked roadmap at restart; the work may have changed. All owners other
 than William are proposed until confirmed. Reviewer capacity and duration remain unknown.

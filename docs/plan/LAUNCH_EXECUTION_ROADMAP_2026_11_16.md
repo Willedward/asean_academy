@@ -31,6 +31,12 @@ fresh synthetic local accounts/database. No product fixes were required. This re
 Priority 17's selected-browser evidence; hosted OAuth, production builds, other browsers,
 live providers and the remaining release gates retain their existing acceptance requirements.
 
+Follow-up task 5 [tests review/reporting privacy](REVIEW_REPORT_PRIVACY_2026_11_26.md):
+database-backed outsider/staff/revocation checks, private-data omission, direct-review API
+no-store headers and stronger CSV defenses. Verification passed: 484 API unit tests,
+152 PostgreSQL tests, three web proxy checks and 26 operations checks. It assigns no live
+finance permissions or human approvals and remains local preparation.
+
 Evidence: [Repository reconciliation and delivery audit](REPOSITORY_RECONCILIATION_AUDIT_2026_11_16.md). Source baseline is reconciliation commit `2897e8e2`, which preserves local handover commit `5feff105` and merges GitHub integration `3e6bbade`. This document is a proposed execution contract, not a release approval.
 
 ## 1. Decisions and planning recommendation

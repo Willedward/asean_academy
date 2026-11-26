@@ -4,6 +4,9 @@ Implemented locally on 25 November after the 17 preparation priorities and billi
 This closes Priority 15's technical review-catalogue gap. No actual human approval, source
 publication, content rewrite or learner/provider activation is included.
 
+26 November: [follow-up 5](REVIEW_REPORT_PRIVACY_2026_11_26.md) adds direct-API no-store
+headers and database-backed outsider/staff/revocation tests for all three new kinds.
+
 ## Inventory and workflow
 
 All **382 English records** are reviewable: 51 lessons, 214 objective questions, 78 passages,

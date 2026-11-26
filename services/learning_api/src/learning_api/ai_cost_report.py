@@ -265,6 +265,20 @@ def extract_report(database_url, *, namespace, environment, month, timezone="Asi
         )
 
 
+def _spreadsheet_text(value):
+    if not isinstance(value, str):
+        return value
+    trimmed = value.lstrip()
+    leading = value[: len(value) - len(trimmed)]
+    # Treat controls and locale-specific formula prefixes as text too. Do not change
+    # canonical JSON; CSV is a human-viewing export, not a lossless ingestion format.
+    if trimmed.startswith(("=", "+", "-", "@", "＝", "＋", "－", "＠", "\x00")) or any(
+        character in leading for character in ("\t", "\r", "\n")
+    ):
+        return "'" + value
+    return value
+
+
 def facts_csv(report):
     """A private export with spreadsheet-formula neutralisation for every text cell."""
     fields = [
@@ -289,13 +303,10 @@ def facts_csv(report):
         "flags",
     ]
     output = io.StringIO(newline="")
-    writer = csv.DictWriter(output, fieldnames=fields)
+    writer = csv.DictWriter(output, fieldnames=fields, quoting=csv.QUOTE_ALL)
     writer.writeheader()
     for fact in report["facts"]:
         row = {key: fact[key] for key in fields}
         row["flags"] = ";".join(row["flags"])
-        for key, value in row.items():
-            if isinstance(value, str) and value.lstrip().startswith(("=", "+", "-", "@")):
-                row[key] = "'" + value
-        writer.writerow(row)
+        writer.writerow({key: _spreadsheet_text(value) for key, value in row.items()})
     return output.getvalue()
