@@ -90,7 +90,20 @@ jobs:
           PY
           fi
           exit "$status"
-      - run: uv run --project services/learning_api pytest scripts/test_smoke_deployment.py scripts/test_deploy_workflows.py scripts/test_backup_restore_drill.py
+      - run: uv run --project services/learning_api pytest scripts/test_smoke_deployment.py scripts/test_deploy_workflows.py scripts/test_backup_restore_drill.py scripts/test_restart_evidence.py
+      - name: Check restart links and artifact structure (not current-evidence approval)
+        run: |
+          uv run --project services/learning_api --locked ruff check scripts/check_restart_evidence.py scripts/test_restart_evidence.py
+          uv run --project services/learning_api --locked python scripts/check_restart_evidence.py \
+            --fail-on structural --output-dir "$RUNNER_TEMP/restart-evidence"
+      - name: Upload restart audit including current-evidence blockers
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: restart-evidence-audit
+          path: ${{ runner.temp }}/restart-evidence/
+          if-no-files-found: ignore
+          retention-days: 7
       - name: Generate cross-subject planning reports (not release approval)
         run: |
           for stage in free_beta paid_pilot; do

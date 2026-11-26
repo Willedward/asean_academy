@@ -12,6 +12,7 @@ import sys
 import threading
 import time
 from concurrent.futures import ThreadPoolExecutor
+from datetime import UTC, datetime
 from pathlib import Path
 
 from psycopg.conninfo import conninfo_to_dict
@@ -165,6 +166,24 @@ def worker(case, database_url):
             raise RuntimeError("Local profiling server failed to stop")
 
 
+def collection_identity():
+    def git(*args):
+        return subprocess.run(
+            ["git", *args], cwd=ROOT, capture_output=True, text=True, check=True
+        ).stdout.strip()
+
+    return (
+        git("rev-parse", "HEAD"),
+        bool(git("status", "--porcelain", "--untracked-files=all")),
+        {
+            name: hashlib.sha256(
+                (ROOT / "services/learning_api/src/learning_api" / name).read_bytes()
+            ).hexdigest()
+            for name in ("main.py", "course_catalogue.py", "content_sync.py")
+        },
+    )
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--database-env", required=True)
@@ -182,6 +201,8 @@ def main(argv=None):
             parser.error("--output is required")
         if args.output.exists():
             raise ValueError("Choose a new private output file")
+        started = datetime.now(UTC)
+        before = collection_identity()
         cases = []
         for case in CASES:
             process = subprocess.run(
@@ -202,28 +223,18 @@ def main(argv=None):
             if process.returncode:
                 raise RuntimeError("Local profiling worker failed")
             cases.append(json.loads(process.stdout))
-        revision = subprocess.run(
-            ["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=True, text=True, check=True
-        ).stdout.strip()
-        dirty = bool(
-            subprocess.run(
-                ["git", "status", "--porcelain"],
-                cwd=ROOT,
-                capture_output=True,
-                text=True,
-                check=True,
-            ).stdout
-        )
+        after = collection_identity()
+        if before != after:
+            raise RuntimeError("Candidate/source changed during profiling")
+        revision, dirty, hashes = after
         report = {
             "contract": "local-readiness-profile-v1",
+            "candidate_sha": revision,
+            "started_at": started.isoformat(),
+            "generated_at": datetime.now(UTC).isoformat(),
             "base_revision": revision,
             "dirty_worktree": dirty,
-            "measured_source_sha256": {
-                name: hashlib.sha256(
-                    (ROOT / "services/learning_api/src/learning_api" / name).read_bytes()
-                ).hexdigest()
-                for name in ("main.py", "course_catalogue.py", "content_sync.py")
-            },
+            "measured_source_sha256": hashes,
             "python": sys.version.split()[0],
             "process_cases": cases,
             "client_timeout_seconds": 5,

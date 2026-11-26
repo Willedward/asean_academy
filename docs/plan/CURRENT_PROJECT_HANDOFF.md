@@ -47,6 +47,8 @@ below are archival and must not be used as the active queue without checking the
   and startup profiling (`ae250c0c`), then browser evidence (`a9d6ed8d`). Follow-up task 5
   adds review-cache/export privacy fixes and access regressions. The last complete browser
   run remains bound to `ae250c0c`; it predates these backend privacy changes.
+  Follow-up task 6 builds on privacy checkpoint `519aae0e`, adding the offline restart audit
+  and candidate/timestamp metadata in evidence producers.
   Use `git log -1` for the latest checkpoint's exact SHA.
   The reconciliation baseline is merge commit `2897e8e25d95f82e5f2ec9e499a51ec1d89cd78d`.
   This preserves local handover commit `5feff105` and merges integration `3e6bbade` without
@@ -131,6 +133,15 @@ below are archival and must not be used as the active queue without checking the
   Full verification passed: **484 API unit tests and 152 PostgreSQL tests**, plus lint/format,
   document links and whitespace checks. Temporary databases/server were removed/stopped. Read
   [review/report privacy](REVIEW_REPORT_PRIVACY_2026_11_26.md).
+- Follow-up preparation task 6 (26 November) adds an automated offline restart audit for
+  local links/anchors, required files, artifact formats, candidate/source identity and freshness.
+  Run `python3 scripts/check_restart_evidence.py --output-dir /private/tmp/restart-audit-new`
+  from the intended candidate. **66 targeted tests**, web lint/TypeScript and Python lint/format
+  passed. CI gates structural defects but retains all freshness/candidate blockers in its report;
+  its green structural step never means current evidence or release is ready. The real checkout
+  correctly flags the old browser SHA/harness, unbound/outdated startup comparison and missing
+  fresh launch observations. Regenerate evidence honestly on the chosen clean candidate at
+  restart; do not edit historical dates/SHAs. See [restart evidence guide](RESTART_EVIDENCE_CHECK_2026_11_26.md).
 - Committed preparation includes the six generated diagnostic reviewer packets, November 16
   planning documents, this refreshed handoff, the populated-database regression tests and their CI
   step/documentation, the cross-subject report CLI/tests/CI artifacts, learner navigation/error fixes,
@@ -265,12 +276,17 @@ paused for finals until 28 November. Use the consolidated
 [human-action checklist](HUMAN_ACTION_CHECKLIST_FROM_2026_11_28.md) and the following
 post-finals release sequence; outstanding product and hosted release work remains.
 
-William separately authorised follow-up preparation tasks 1–3 on 25 November and tasks 4–5 on
+William separately authorised follow-up preparation tasks 1–3 on 25 November and tasks 4–6 on
 26 November. English review coverage, nonproduction read-only AI usage/cost extraction,
 measured startup/readiness initialization and the complete configured browser regression are
 complete locally within their documented scopes. Task 5's privacy fixes and targeted checks
 also pass full API/PostgreSQL verification. Wait for his next task. Live billing/provider
 implementation and human decisions remain pending, including B0–B5 production work.
+
+Task 6's restart/evidence automation is also locally complete. Its strict result remains
+blocked by genuinely missing/stale current-candidate evidence; this is the expected audit
+finding, not permission to relabel old results. Run it after the planned Git reconciliation
+on 28 November, refresh the named evidence and keep independent release gates intact.
 
 The [billing/finance plan](BILLING_FINANCE_OPERATIONS_PLAN_2026_11_24.md) adds proposed B0–B5
 packages: route/policy decisions, production billing/access core, one selected verified rail,

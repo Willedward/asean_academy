@@ -37,6 +37,12 @@ no-store headers and stronger CSV defenses. Verification passed: 484 API unit te
 152 PostgreSQL tests, three web proxy checks and 26 operations checks. It assigns no live
 finance permissions or human approvals and remains local preparation.
 
+Follow-up task 6 adds the [automated restart/evidence audit](RESTART_EVIDENCE_CHECK_2026_11_26.md)
+and CI structural checks. Run its strict mode after selecting the 28 November candidate:
+archived browser/startup results are not current proof, and fresh launch observations must
+be collected explicitly. It reports missing/stale/mismatched evidence without modifying
+history or authorising release. Validation: 66 targeted tests plus web lint/TypeScript pass.
+
 Evidence: [Repository reconciliation and delivery audit](REPOSITORY_RECONCILIATION_AUDIT_2026_11_16.md). Source baseline is reconciliation commit `2897e8e2`, which preserves local handover commit `5feff105` and merges GitHub integration `3e6bbade`. This document is a proposed execution contract, not a release approval.
 
 ## 1. Decisions and planning recommendation

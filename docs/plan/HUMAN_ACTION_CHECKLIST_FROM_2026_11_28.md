@@ -16,6 +16,9 @@ real-device/accessibility and release acceptance remain human/operator work afte
 Follow-up task 5 [checks review/reporting privacy](REVIEW_REPORT_PRIVACY_2026_11_26.md).
 Current academic/content roles retain their documented review boundaries; local cost reports
 remain private operator artifacts, not a new finance portal or an approved data-sharing policy.
+Follow-up task 6 provides an [automated restart/evidence check](RESTART_EVIDENCE_CHECK_2026_11_26.md).
+Run strict mode on the chosen clean candidate; collect genuinely fresh missing reports.
+A green structural CI step does not clear stale-candidate or release blockers.
 This is a planning checklist, not a record of approval. Recheck Git, hosting, review
 state and the linked roadmap at restart; the work may have changed. All owners other
 than William are proposed until confirmed. Reviewer capacity and duration remain unknown.
@@ -30,7 +33,7 @@ hours/week; reviewers and Alvaro are part-time, with actual hours to be confirme
 
 | Human action | Proposed owner / prerequisite | Output and completion criterion |
 | --- | --- | --- |
-| Refresh the actual release candidate, Git branches, hosting and outstanding PRs; verify who has access. | William; a technical collaborator can gather evidence. | Record exact SHA, integration state, hosted API/web versions, environment, outstanding changes and one integration owner. Run current CI; reconcile rather than overwrite local work. |
+| Refresh the actual release candidate, Git branches, hosting and outstanding PRs; verify who has access. | William; a technical collaborator can gather evidence. | Record exact SHA, integration state, hosted API/web versions, environment, outstanding changes and one integration owner. Run current CI and the strict restart/evidence check; repair structural issues and refresh genuine current-candidate evidence. Reconcile rather than overwrite local work. |
 | Name Maths, English, editorial and GAT reviewers and book weekly hours. | William and subject owners. | Named people with access, committed hours, weekly targets and escalation contact; track actual reviewed current revisions, corrections and re-review. If hours are unknown, date forecast is unknown. |
 | Decide scope and unresolved content issues: N2, the five legacy seed questions, diagnostic outcome tags B13/E13/B28/E27/E28, `n5-l1-515`, Maths full-mock promise, English route and GAT blueprint/content ownership. | William with subject educators; inspect [handoff](CURRENT_PROJECT_HANDOFF.md) and [roadmap](LAUNCH_EXECUTION_ROADMAP_2026_11_16.md). | Written decisions with owner, rationale and affected items; freeze each batch only after relevant corrections. |
 | Confirm collecting entity/account and evaluate direct bank integration versus third-party collection; no bank/gateway is selected. | William / business owner with Alvaro; compare actual bank/API/feed access, merchant eligibility, payment methods, fees, refunds, payout reporting and support. | Dated route/capability decision, actual application/contact and lead times; no minute-level automation promise without trusted confirmation. Manual-assisted pilot is a separate disclosed decision. |

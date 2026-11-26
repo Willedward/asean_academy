@@ -1,4 +1,5 @@
 import { defineConfig, devices } from "@playwright/test";
+import { execFileSync } from "node:child_process";
 
 const databaseUrl = process.env.E2E_DATABASE_URL;
 if (!databaseUrl)
@@ -7,6 +8,17 @@ if (!databaseUrl)
 export const e2eSecret = "asean-academy-local-e2e-secret-2026-only";
 
 export default defineConfig({
+  metadata: {
+    contract: "local-browser-candidate-v1",
+    candidate_sha: execFileSync("git", ["rev-parse", "HEAD"], {
+      encoding: "utf8",
+    }).trim(),
+    repository_clean: !execFileSync(
+      "git",
+      ["status", "--porcelain", "--untracked-files=all"],
+      { encoding: "utf8" },
+    ).trim(),
+  },
   testDir: "./e2e",
   fullyParallel: false,
   timeout: 60_000,
