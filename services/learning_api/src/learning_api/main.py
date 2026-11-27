@@ -55,7 +55,15 @@ LOGGER = logging.getLogger("learning_api")
 
 def _protect_review_cache(request: Request, response) -> None:
     path = request.url.path
-    if path == "/api/v1/admin/content" or path.startswith("/api/v1/admin/content/"):
+    if (
+        path == "/api/v1/admin/content"
+        or path.startswith("/api/v1/admin/content/")
+        or path.startswith("/api/v1/admin/gat/")
+        or (
+            path.startswith("/api/v1/admin/students/")
+            and (path.endswith("/gat-progress") or "/deletion/" in path)
+        )
+    ):
         response.headers["Cache-Control"] = "private, no-store"
 
 

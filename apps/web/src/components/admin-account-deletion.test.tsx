@@ -95,3 +95,19 @@ describe("AdminAccountDeletion", () => {
     expect(screen.getByText(result.target_reference)).toBeInTheDocument();
   });
 });
+
+
+it("labels all GAT erasure categories and explains retained authored content", async () => {
+  const api = {
+    preview: vi.fn(async () => ({ ...preview, counts: { gat_sessions: 1, gat_session_keys: 2, gat_responses: 3, gat_save_keys: 4 } })),
+    execute: vi.fn(async () => result),
+  };
+  render(<AdminAccountDeletion learnerId={learnerId} studentEmail={preview.email} api={api} />);
+  fireEvent.click(screen.getByRole("button", { name: "Preview account deletion" }));
+  expect(await screen.findByText("GAT assessment sessions")).toBeInTheDocument();
+  for (const label of ["GAT session replay records", "GAT saved answers", "GAT answer-save replay records"]) {
+    expect(screen.getByText(label)).toBeInTheDocument();
+  }
+  expect(screen.getByText(/Imported GAT questions and forms are retained/)).toBeInTheDocument();
+  expect(screen.getByRole("button", { name: "Permanently delete learner" })).toBeDisabled();
+});

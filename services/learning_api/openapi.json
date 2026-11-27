@@ -633,6 +633,210 @@
         "title": "AdminEnrolmentResponse",
         "type": "object"
       },
+      "AdminGatInventoryPurposeResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "current_form_items": {
+            "minimum": 0.0,
+            "title": "Current Form Items",
+            "type": "integer"
+          },
+          "current_forms": {
+            "minimum": 0.0,
+            "title": "Current Forms",
+            "type": "integer"
+          },
+          "current_questions": {
+            "minimum": 0.0,
+            "title": "Current Questions",
+            "type": "integer"
+          },
+          "form_revisions": {
+            "minimum": 0.0,
+            "title": "Form Revisions",
+            "type": "integer"
+          },
+          "purpose": {
+            "enum": [
+              "practice",
+              "baseline",
+              "endline"
+            ],
+            "title": "Purpose",
+            "type": "string"
+          },
+          "question_revisions": {
+            "minimum": 0.0,
+            "title": "Question Revisions",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "purpose",
+          "current_questions",
+          "question_revisions",
+          "current_forms",
+          "form_revisions",
+          "current_form_items"
+        ],
+        "title": "AdminGatInventoryPurposeResponse",
+        "type": "object"
+      },
+      "AdminGatInventoryResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "available": {
+            "title": "Available",
+            "type": "boolean"
+          },
+          "draft_only": {
+            "const": true,
+            "default": true,
+            "title": "Draft Only",
+            "type": "boolean"
+          },
+          "inventory_fingerprint": {
+            "anyOf": [
+              {
+                "pattern": "^[0-9a-f]{64}$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Inventory Fingerprint"
+          },
+          "purposes": {
+            "items": {
+              "$ref": "#/components/schemas/AdminGatInventoryPurposeResponse"
+            },
+            "title": "Purposes",
+            "type": "array"
+          },
+          "release_authorized": {
+            "const": false,
+            "default": false,
+            "title": "Release Authorized",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "available",
+          "purposes"
+        ],
+        "title": "AdminGatInventoryResponse",
+        "type": "object"
+      },
+      "AdminGatProgressPurposeResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "expired_unsubmitted": {
+            "minimum": 0.0,
+            "title": "Expired Unsubmitted",
+            "type": "integer"
+          },
+          "last_started_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Last Started At"
+          },
+          "last_submitted_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Last Submitted At"
+          },
+          "purpose": {
+            "enum": [
+              "practice",
+              "baseline",
+              "endline"
+            ],
+            "title": "Purpose",
+            "type": "string"
+          },
+          "saved_responses": {
+            "minimum": 0.0,
+            "title": "Saved Responses",
+            "type": "integer"
+          },
+          "sessions_in_progress": {
+            "minimum": 0.0,
+            "title": "Sessions In Progress",
+            "type": "integer"
+          },
+          "sessions_started": {
+            "minimum": 0.0,
+            "title": "Sessions Started",
+            "type": "integer"
+          },
+          "sessions_submitted": {
+            "minimum": 0.0,
+            "title": "Sessions Submitted",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "purpose",
+          "sessions_started",
+          "sessions_submitted",
+          "sessions_in_progress",
+          "expired_unsubmitted",
+          "saved_responses",
+          "last_started_at",
+          "last_submitted_at"
+        ],
+        "title": "AdminGatProgressPurposeResponse",
+        "type": "object"
+      },
+      "AdminGatProgressResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "available": {
+            "title": "Available",
+            "type": "boolean"
+          },
+          "draft_preview_only": {
+            "const": true,
+            "default": true,
+            "title": "Draft Preview Only",
+            "type": "boolean"
+          },
+          "learner_id": {
+            "format": "uuid",
+            "title": "Learner Id",
+            "type": "string"
+          },
+          "purposes": {
+            "items": {
+              "$ref": "#/components/schemas/AdminGatProgressPurposeResponse"
+            },
+            "title": "Purposes",
+            "type": "array"
+          }
+        },
+        "required": [
+          "learner_id",
+          "available",
+          "purposes"
+        ],
+        "title": "AdminGatProgressResponse",
+        "type": "object"
+      },
       "AdminLessonProgressResponse": {
         "additionalProperties": false,
         "properties": {
@@ -15311,6 +15515,122 @@
         ]
       }
     },
+    "/api/v1/admin/gat/inventory": {
+      "get": {
+        "operationId": "getAdminGatInventory",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminGatInventoryResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Request Entity Too Large"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Too Many Requests"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Internal Server Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Inspect draft GAT inventory counts without protected content",
+        "tags": [
+          "admin"
+        ]
+      }
+    },
     "/api/v1/admin/invitations": {
       "get": {
         "operationId": "listBetaInvitations",
@@ -17461,6 +17781,134 @@
           }
         ],
         "summary": "Record opaque guardian consent or revocation evidence",
+        "tags": [
+          "admin"
+        ]
+      }
+    },
+    "/api/v1/admin/students/{learner_id}/gat-progress": {
+      "get": {
+        "operationId": "getAdminGatProgress",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "learner_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Learner Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminGatProgressResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Request Entity Too Large"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Too Many Requests"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Internal Server Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Inspect GAT session activity without learner responses or protected forms",
         "tags": [
           "admin"
         ]

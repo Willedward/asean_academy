@@ -92,6 +92,13 @@ migration-safety checks, generated-schema identity, CLI validation and
 databases were removed. GitHub CI and hosted learner acceptance have not run
 these uncommitted changes.
 
+## Administration extension — 27 November
+
+[Follow-up 8](GAT_ADMINISTRATION_2026_11_27.md) adds read-only staff inventory/activity views,
+clear erasure labels and fingerprint-bound GAT deletion previews. Existing cascade/count coverage
+was preserved. This is draft-preview operational visibility; academic item review/publication and
+learner HTTP/runtime integration remain open. It adds no GAT content or approval.
+
 ## Remaining production integration
 
 1. Agree the educator-owned blueprint: families, item/lesson volume, valid
@@ -107,9 +114,9 @@ these uncommitted changes.
 4. Build the learner form/timer/autosave/resume/result/progress screens and
    navigation. Show stale-device conflicts and expired-but-unsubmitted work;
    test offline recovery. Keep protected forms out of practice/hints/tutor.
-5. Extend admin review/progress and deletion-preview counts/fingerprints to
-   include GAT before connecting endpoints. Database deletion cascades already
-   work; the current admin UI does not yet describe GAT records.
+5. Staff inventory/progress and deletion-preview counts/fingerprints are covered by follow-up 8.
+   Implement the separate educator review/publication workflow before production content exposure;
+   the administration extension does not add item-answer previews or human approvals.
 6. Verify a fresh hosted learner journey, access denial, publication and
    exact-candidate release evidence. The cross-subject report still correctly
    marks GAT release evidence unverified.

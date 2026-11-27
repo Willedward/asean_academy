@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound, redirect } from "next/navigation";
 import {
   StudentsPanel,
+  GatInventoryPanel,
   QuestionsPanel,
   UsersPanel,
   OperationsPanel,
@@ -18,6 +19,7 @@ const viewTitles = new Map([
   ["questions", "Question analytics"],
   ["reports", "Reports inbox"],
   ["content", "Content review"],
+  ["gat", "GAT inventory"],
   ["tutor-evaluation", "Tutor evaluation"],
   ["users", "Users & roles"],
   ["operations", "System status"],
@@ -69,6 +71,11 @@ export default async function AdminView({
       description:
         "Review student-raised content concerns and record an auditable learner-visible resolution.",
       content: <ReportsPanel />,
+    },
+    gat: {
+      title: "GAT inventory",
+      description: "Inspect imported draft inventory and revision counts without exposing protected assessment content.",
+      content: <GatInventoryPanel />,
     },
     content: {
       title: "Content review and publication",

@@ -150,8 +150,19 @@ below are archival and must not be used as the active queue without checking the
   tests, 158 PostgreSQL tests, 86 final focused cases and 62 operations/evidence tests**, plus
   lint/migration/structural checks. Read [call receipt contract and validation](AI_CALL_RECEIPTS_2026_11_26.md).
   This extends B4 groundwork without activating a provider or changing finance/retention policy.
-  Follow-ups 8–11 (GAT administration, test-mode GAT flow, leagues integration, essay orchestration)
-  are proposed only; do not confuse them with the earlier completed priorities 1–17.
+  Follow-ups 9–11 (test-mode GAT flow, leagues integration, essay orchestration) remain
+  proposed; do not confuse them with the earlier completed priorities 1–17.
+- Follow-up preparation task 8 (27 November) adds **Admin → GAT inventory** and privacy-limited
+  GAT activity on student detail, clearer erasure labels and GAT fingerprints in signed deletion
+  previews. Existing counts/cascades were reused; same-count answer edits and submissions now
+  invalidate the preview. Database-resolved staff roles gate all reads, and academic-only erasure
+  remains enforced. No migration/content revision/approval was added; schema floor remains 62.
+  Verification passed **514 API unit tests, 23 affected PostgreSQL tests, 215 web tests and two
+  new Chromium journeys**, plus lint/types/build and 36 evidence-tool tests. Disposable databases
+  were removed and PostgreSQL stopped. The preceding receipt checkpoint is `69dfb6ec`; use
+  `git log -1` for this follow-up's local commit. No push or deployment was made.
+  Read [GAT administration coverage](GAT_ADMINISTRATION_2026_11_27.md). Follow-up 9 (test-mode
+  GAT learner flow) is the next proposal, awaiting an explicit request.
 - Committed preparation includes the six generated diagnostic reviewer packets, November 16
   planning documents, this refreshed handoff, the populated-database regression tests and their CI
   step/documentation, the cross-subject report CLI/tests/CI artifacts, learner navigation/error fixes,

@@ -50,6 +50,13 @@ it to reservation proxies. Migration 62 is required before this API/worker. Fina
 passed 505 API unit tests, 158 database tests, 86 final focused cases and 62 operations checks.
 This is further B4 preparation; merchant, invoice, retention, live-provider and hosted acceptance work remains open.
 
+**27 November follow-up task 8:** [GAT administration](GAT_ADMINISTRATION_2026_11_27.md)
+connects read-only draft inventory and student activity, and strengthens signed erasure snapshots
+against same-count GAT changes. It reuses existing count/cascade coverage, adds no migration or
+approval, and leaves learner runtime/publication for the remaining GAT milestones. Local validation
+passed 514 API unit tests, 23 affected database cases, 215 web tests, two new Chromium journeys,
+lint/types and the production build; exact scope/initial fixture correction is in the report.
+
 Evidence: [Repository reconciliation and delivery audit](REPOSITORY_RECONCILIATION_AUDIT_2026_11_16.md). Source baseline is reconciliation commit `2897e8e2`, which preserves local handover commit `5feff105` and merges GitHub integration `3e6bbade`. This document is a proposed execution contract, not a release approval.
 
 ## 1. Decisions and planning recommendation

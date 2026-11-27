@@ -210,3 +210,38 @@ class CurriculumMigrationResponse(ApiModel):
     migrated: bool
     learner_id: UUID
     course_revision: int
+
+
+class AdminGatInventoryPurposeResponse(ApiModel):
+    purpose: Literal["practice", "baseline", "endline"]
+    current_questions: int = Field(ge=0)
+    question_revisions: int = Field(ge=0)
+    current_forms: int = Field(ge=0)
+    form_revisions: int = Field(ge=0)
+    current_form_items: int = Field(ge=0)
+
+
+class AdminGatInventoryResponse(ApiModel):
+    available: bool
+    draft_only: Literal[True] = True
+    release_authorized: Literal[False] = False
+    inventory_fingerprint: str | None = Field(default=None, pattern=r"^[0-9a-f]{64}$")
+    purposes: list[AdminGatInventoryPurposeResponse]
+
+
+class AdminGatProgressPurposeResponse(ApiModel):
+    purpose: Literal["practice", "baseline", "endline"]
+    sessions_started: int = Field(ge=0)
+    sessions_submitted: int = Field(ge=0)
+    sessions_in_progress: int = Field(ge=0)
+    expired_unsubmitted: int = Field(ge=0)
+    saved_responses: int = Field(ge=0)
+    last_started_at: datetime | None
+    last_submitted_at: datetime | None
+
+
+class AdminGatProgressResponse(ApiModel):
+    learner_id: UUID
+    available: bool
+    draft_preview_only: Literal[True] = True
+    purposes: list[AdminGatProgressPurposeResponse]

@@ -279,6 +279,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/admin/gat/inventory": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Inspect draft GAT inventory counts without protected content */
+        get: operations["getAdminGatInventory"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/admin/invitations": {
         parameters: {
             query?: never;
@@ -513,6 +530,23 @@ export interface paths {
         put?: never;
         /** Record opaque guardian consent or revocation evidence */
         post: operations["recordEnglishEssayProcessingConsent"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/students/{learner_id}/gat-progress": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Inspect GAT session activity without learner responses or protected forms */
+        get: operations["getAdminGatProgress"];
+        put?: never;
+        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -2153,6 +2187,85 @@ export interface components {
             course_revision: number;
             /** Status */
             status: string;
+        };
+        /** AdminGatInventoryPurposeResponse */
+        AdminGatInventoryPurposeResponse: {
+            /** Current Form Items */
+            current_form_items: number;
+            /** Current Forms */
+            current_forms: number;
+            /** Current Questions */
+            current_questions: number;
+            /** Form Revisions */
+            form_revisions: number;
+            /**
+             * Purpose
+             * @enum {string}
+             */
+            purpose: "practice" | "baseline" | "endline";
+            /** Question Revisions */
+            question_revisions: number;
+        };
+        /** AdminGatInventoryResponse */
+        AdminGatInventoryResponse: {
+            /** Available */
+            available: boolean;
+            /**
+             * Draft Only
+             * @default true
+             * @constant
+             */
+            draft_only: true;
+            /** Inventory Fingerprint */
+            inventory_fingerprint?: string | null;
+            /** Purposes */
+            purposes: components["schemas"]["AdminGatInventoryPurposeResponse"][];
+            /**
+             * Release Authorized
+             * @default false
+             * @constant
+             */
+            release_authorized: false;
+        };
+        /** AdminGatProgressPurposeResponse */
+        AdminGatProgressPurposeResponse: {
+            /** Expired Unsubmitted */
+            expired_unsubmitted: number;
+            /** Last Started At */
+            last_started_at: string | null;
+            /** Last Submitted At */
+            last_submitted_at: string | null;
+            /**
+             * Purpose
+             * @enum {string}
+             */
+            purpose: "practice" | "baseline" | "endline";
+            /** Saved Responses */
+            saved_responses: number;
+            /** Sessions In Progress */
+            sessions_in_progress: number;
+            /** Sessions Started */
+            sessions_started: number;
+            /** Sessions Submitted */
+            sessions_submitted: number;
+        };
+        /** AdminGatProgressResponse */
+        AdminGatProgressResponse: {
+            /** Available */
+            available: boolean;
+            /**
+             * Draft Preview Only
+             * @default true
+             * @constant
+             */
+            draft_preview_only: true;
+            /**
+             * Learner Id
+             * Format: uuid
+             */
+            learner_id: string;
+            /** Purposes */
+            purposes: components["schemas"]["AdminGatProgressPurposeResponse"][];
         };
         /** AdminLessonProgressResponse */
         AdminLessonProgressResponse: {
@@ -8476,6 +8589,107 @@ export interface operations {
             };
         };
     };
+    getAdminGatInventory: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdminGatInventoryResponse"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Request Entity Too Large */
+            413: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Too Many Requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+        };
+    };
     listBetaInvitations: {
         parameters: {
             query?: {
@@ -10058,6 +10272,109 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["ConsentDecisionResponse"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Request Entity Too Large */
+            413: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Too Many Requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+        };
+    };
+    getAdminGatProgress: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                learner_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdminGatProgressResponse"];
                 };
             };
             /** @description Bad Request */

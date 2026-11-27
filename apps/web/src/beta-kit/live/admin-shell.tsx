@@ -54,6 +54,7 @@ const links: AdminLink[] = [
   { href: "/admin/questions", label: "Question analytics", icon: BarChart3 },
   { href: "/admin/reports", label: "Reports inbox", icon: FileQuestion },
   { href: "/admin/content", label: "Content review", icon: BookOpenCheck },
+  { href: "/admin/gat", label: "GAT inventory", icon: ClipboardList },
   {
     href: "/admin/tutor-evaluation",
     label: "Tutor evaluation",

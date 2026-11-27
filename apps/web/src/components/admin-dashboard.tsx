@@ -12,6 +12,8 @@ import {
   type Overview,
   type Students,
   type StudentDetail,
+  type GatInventory,
+  type GatProgress,
   type Diagnostics,
   type Questions,
   type Users,
@@ -435,6 +437,7 @@ export function StudentPanel({
           ))}
         </Table>
       )}
+      <GatProgressPanel learnerId={learnerId} />
       <h3 className="text-xl font-bold">Performance by difficulty</h3>
       {!data.difficulty_performance.length ? (
         <p>No attempts yet.</p>
@@ -1099,5 +1102,97 @@ export function ReportsPanel() {
         </div>
       )}
     </div>
+  );
+}
+
+
+export function GatInventoryPanel() {
+  const { data, error, reload } = useResource<GatInventory>("gat/inventory");
+  if (!data) return <State error={error} reload={reload} />;
+  if (!data.available) return <p>GAT inventory is unavailable on this database.</p>;
+  return (
+    <section className="space-y-4" aria-label="GAT inventory">
+      <p>
+        Draft inventory only. These counts do not establish academic approval or
+        learner availability.
+      </p>
+      <Button variant="outline" onClick={reload}>Refresh GAT inventory</Button>
+      <Table
+        label="GAT inventory table"
+        headers={[
+          "Purpose", "Current questions", "Question revisions", "Current forms",
+          "Form revisions", "Current form items",
+        ]}
+      >
+        {data.purposes.map((item) => (
+          <tr key={item.purpose}>
+            <td>{pretty(item.purpose)}</td>
+            <td>{item.current_questions}</td>
+            <td>{item.question_revisions}</td>
+            <td>{item.current_forms}</td>
+            <td>{item.form_revisions}</td>
+            <td>{item.current_form_items}</td>
+          </tr>
+        ))}
+      </Table>
+      {data.purposes.every((item) => item.current_questions === 0 && item.current_forms === 0) ? (
+        <p>No current GAT content has been imported.</p>
+      ) : null}
+      <details>
+        <summary>Inventory fingerprint</summary>
+        <code className="break-all">{data.inventory_fingerprint}</code>
+      </details>
+      <p>
+        Learner activity is available under each student. Protected questions and
+        answers are omitted.
+      </p>
+    </section>
+  );
+}
+
+export function GatProgressPanel({ learnerId }: { learnerId: string }) {
+  const { data, error, reload } = useResource<GatProgress>(
+    `students/${encodeURIComponent(learnerId)}/gat-progress`,
+  );
+  return (
+    <section className="space-y-3" aria-labelledby="gat-progress-title">
+      <h3 className="text-xl font-bold" id="gat-progress-title">GAT assessment activity</h3>
+      {!data ? (
+        <State error={error} reload={reload} />
+      ) : !data.available ? (
+        <p>GAT activity is unavailable on this database.</p>
+      ) : (
+        <>
+          <p>
+            Draft preview activity only. This does not establish readiness or an
+            official assessment result.
+          </p>
+          {!data.purposes.length ? (
+            <p>No GAT sessions yet.</p>
+          ) : (
+            <Table
+              label="GAT assessment activity table"
+              headers={[
+                "Purpose", "Started", "Submitted", "In progress", "Expired, unsubmitted",
+                "Saved answers", "Last started", "Last submitted",
+              ]}
+            >
+              {data.purposes.map((item) => (
+                <tr key={item.purpose}>
+                  <td>{pretty(item.purpose)}</td>
+                  <td>{item.sessions_started}</td>
+                  <td>{item.sessions_submitted}</td>
+                  <td>{item.sessions_in_progress}</td>
+                  <td>{item.expired_unsubmitted}</td>
+                  <td>{item.saved_responses}</td>
+                  <td>{date(item.last_started_at)}</td>
+                  <td>{date(item.last_submitted_at)}</td>
+                </tr>
+              ))}
+            </Table>
+          )}
+        </>
+      )}
+    </section>
   );
 }

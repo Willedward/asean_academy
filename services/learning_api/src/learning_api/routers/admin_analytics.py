@@ -9,6 +9,8 @@ from fastapi import APIRouter, Query, Request
 
 from ..admin_analytics_contracts import (
     AdminAnalyticsOverviewResponse,
+    AdminGatInventoryResponse,
+    AdminGatProgressResponse,
     AdminQuestionAnalyticsListResponse,
     AdminStudentDetailResponse,
     AdminStudentListResponse,
@@ -180,3 +182,19 @@ async def migrate_curriculum(learner_id: UUID, body: CurriculumMigrationRequest,
                              _rate_limit: AdminWriteRateLimitDependency):
     return _safe(lambda: migrate(repository, administrator, learner_id, body,
                                 current_request_id(request), request.app.state.course_catalogue))
+
+
+@router.get("/gat/inventory", operation_id="getAdminGatInventory",
+            response_model=AdminGatInventoryResponse,
+            summary="Inspect draft GAT inventory counts without protected content")
+async def gat_inventory(administrator: AdminLearnerDependency,
+                        repository: AdminAnalyticsRepositoryDependency) -> AdminGatInventoryResponse:
+    return _safe(repository.gat_inventory)
+
+
+@router.get("/students/{learner_id}/gat-progress", operation_id="getAdminGatProgress",
+            response_model=AdminGatProgressResponse,
+            summary="Inspect GAT session activity without learner responses or protected forms")
+async def gat_progress(learner_id: UUID, administrator: AdminLearnerDependency,
+                       repository: AdminAnalyticsRepositoryDependency) -> AdminGatProgressResponse:
+    return _safe(lambda: repository.gat_progress(learner_id))

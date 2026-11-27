@@ -16,6 +16,7 @@ from psycopg.rows import dict_row
 from psycopg.types.json import Jsonb
 
 from .admin_repository import BetaOperationsError
+from .gat_admin import deletion_fingerprint
 from .identity import AuthenticatedLearner
 
 LOGGER = logging.getLogger(__name__)
@@ -315,12 +316,15 @@ class PostgresAccountDeletionRepository:
             hashlib.sha256,
         ).hexdigest()
 
-    def _snapshot(self, learner_id: str, email: str, counts: dict[str, int]) -> str:
+    def _snapshot(
+        self, learner_id: str, email: str, counts: dict[str, int], gat_fingerprint: str
+    ) -> str:
         value = json.dumps(
             {
                 "learner_id": learner_id,
                 "email": email,
                 "counts": counts,
+                "gat_fingerprint": gat_fingerprint,
             },
             separators=(",", ":"),
             sort_keys=True,
@@ -360,14 +364,16 @@ class PostgresAccountDeletionRepository:
 
     def preview(self, learner_id: UUID) -> dict:
         with self._connect() as connection:
+            connection.execute("set transaction isolation level repeatable read, read only")
             student = self._student(connection, str(learner_id))
             counts = self._counts(connection, str(learner_id))
+            gat_fingerprint = deletion_fingerprint(connection, str(learner_id))
         email = student["email"].strip().casefold()
         expires_at = datetime.now(UTC) + self.PREVIEW_LIFETIME
         token = self._sign(
             {
                 "learner_id": str(learner_id),
-                "snapshot": self._snapshot(str(learner_id), email, counts),
+                "snapshot": self._snapshot(str(learner_id), email, counts, gat_fingerprint),
                 "expires_at": int(expires_at.timestamp()),
             }
         )
@@ -439,16 +445,30 @@ class PostgresAccountDeletionRepository:
                 "select pg_advisory_xact_lock(hashtextextended(%s, 0))",
                 (f"account-deletion:{learner_id}",),
             )
+            connection.execute(
+                "select pg_advisory_xact_lock(hashtextextended(%s,55))", (str(learner_id),)
+            )
             student = self._student(connection, str(learner_id), lock=True)
+            connection.execute(
+                "select id from auth.users where id=%s for update", (str(learner_id),)
+            )
+            if connection.execute("select to_regclass('public.gat_sessions') as name").fetchone()[
+                "name"
+            ]:
+                connection.execute(
+                    "select id from gat_sessions where student_id=%s order by id for update",
+                    (str(learner_id),),
+                ).fetchall()
             email = student["email"].strip().casefold()
             counts = self._counts(connection, str(learner_id))
+            gat_fingerprint = deletion_fingerprint(connection, str(learner_id))
             if not hmac.compare_digest(confirmation_email.strip().casefold(), email):
                 raise BetaOperationsError(
                     "deletion_confirmation_mismatch",
                     "The confirmation email does not match the learner account.",
                     409,
                 )
-            current_snapshot = self._snapshot(str(learner_id), email, counts)
+            current_snapshot = self._snapshot(str(learner_id), email, counts, gat_fingerprint)
             if not hmac.compare_digest(str(payload.get("snapshot", "")), current_snapshot):
                 raise BetaOperationsError(
                     "deletion_preview_stale",
