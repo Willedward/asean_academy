@@ -70,6 +70,7 @@ class Settings:
     supabase_jwt_audience: str = "authenticated"
     e2e_auth_secret: str | None = None
     gat_test_preview_enabled: bool = False
+    essay_job_test_preview_enabled: bool = False
     engagement_test_preview_enabled: bool = False
     rate_limits_enabled: bool = True
     abuse_hash_secret: str = "development-only-abuse-hash-secret"
@@ -208,6 +209,9 @@ class Settings:
             ),
             supabase_jwt_audience=os.getenv("SUPABASE_JWT_AUDIENCE", "authenticated").strip(),
             e2e_auth_secret=e2e_auth_secret,
+            essay_job_test_preview_enabled=_boolean(
+                "ASEAN_ACADEMY_ESSAY_JOB_TEST_PREVIEW_ENABLED", False
+            ),
             engagement_test_preview_enabled=_boolean(
                 "ASEAN_ACADEMY_ENGAGEMENT_TEST_PREVIEW_ENABLED", False
             ),

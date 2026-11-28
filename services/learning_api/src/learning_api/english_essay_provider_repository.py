@@ -7,6 +7,7 @@ reservation, learner usage, academy usage and audit event in one transaction.
 from __future__ import annotations
 
 import json
+from contextlib import nullcontext
 from datetime import UTC, datetime, timedelta
 from threading import Lock
 from uuid import uuid4
@@ -323,9 +324,13 @@ class PostgresEnglishEssayProviderFeedbackRepository:
         model_name: str,
         policy_version: str,
         schema_version: str,
+        connection: psycopg.Connection | None = None,
     ) -> dict:
         del rubric_criteria
-        with self._connect() as connection, connection.transaction():
+        with (
+            nullcontext(connection) if connection is not None else self._connect() as connection,
+            connection.transaction(),
+        ):
             source = connection.execute(
                 """
                 select submissions.rubric_version_id,

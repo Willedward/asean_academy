@@ -43,6 +43,7 @@ from .routers.courses import router as courses_router
 from .routers.diagnostics import router as diagnostics_router
 from .routers.engagement_preview import router as engagement_preview_router
 from .routers.english import router as english_router
+from .routers.essay_job_preview import router as essay_job_preview_router
 from .routers.gat_preview import router as gat_preview_router
 from .routers.identity import router as identity_router
 from .routers.practice import router as practice_router
@@ -63,6 +64,7 @@ def _protect_review_cache(request: Request, response) -> None:
         or path.startswith("/api/v1/admin/gat/")
         or path.startswith("/api/v1/test/gat")
         or path.startswith("/api/v1/test/engagement/")
+        or path.startswith("/api/v1/test/essay-jobs/")
         or (
             path.startswith("/api/v1/admin/students/")
             and (path.endswith("/gat-progress") or "/deletion/" in path)
@@ -486,6 +488,7 @@ def create_app(
 
     application.include_router(gat_preview_router)
     application.include_router(engagement_preview_router)
+    application.include_router(essay_job_preview_router)
     application.include_router(identity_router)
     application.include_router(admin_router)
     application.include_router(admin_analytics_router)

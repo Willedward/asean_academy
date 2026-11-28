@@ -150,7 +150,7 @@ below are archival and must not be used as the active queue without checking the
   tests, 158 PostgreSQL tests, 86 final focused cases and 62 operations/evidence tests**, plus
   lint/migration/structural checks. Read [call receipt contract and validation](AI_CALL_RECEIPTS_2026_11_26.md).
   This extends B4 groundwork without activating a provider or changing finance/retention policy.
-  Follow-ups 9 and 10 are described below. Follow-up 11 (essay orchestration) remains proposed.
+  Follow-ups 9 through 11 are described below.
   This follow-up queue is separate from the earlier completed priorities 1–17.
 - Follow-up preparation task 8 (27 November) adds **Admin → GAT inventory** and privacy-limited
   GAT activity on student detail, clearer erasure labels and GAT fingerprints in signed deletion
@@ -178,7 +178,12 @@ below are archival and must not be used as the active queue without checking the
   policy, signed test identities and the existing reward ledger. Verified Maths and English
   completion delivery reaches the learner API in disposable PostgreSQL tests.
   [Setup, privacy behaviour and verification](ENGAGEMENT_TEST_LEARNER_FLOW_2026_11_28.md).
-  Follow-up **11 (essay job orchestration and recovery)** is next.
+- Follow-up preparation task 11 (29 November) connects the English essay self-review screen to the
+  local simulated worker. A request queues one job and reserves allowance in the same database
+  transaction. Learners can reopen the essay to check its status and explicitly retry a failed job.
+  Chromium exercised a timeout followed by a successful retry. Production marking still needs a
+  real provider, educator calibration, consent and hosted acceptance.
+  [Essay job setup and recovery evidence](ESSAY_JOB_ORCHESTRATION_2026_11_29.md).
 - Committed preparation includes the six generated diagnostic reviewer packets, November 16
   planning documents, this refreshed handoff, the populated-database regression tests and their CI
   step/documentation, the cross-subject report CLI/tests/CI artifacts, learner navigation/error fixes,

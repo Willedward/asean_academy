@@ -1,3 +1,4 @@
+import { spawnSync } from "node:child_process";
 import { expect, test, type Page, type TestInfo } from "@playwright/test";
 
 const e2eSecret = "asean-academy-local-e2e-secret-2026-only";
@@ -350,6 +351,60 @@ test.describe.serial("authenticated beta journeys", () => {
         /learner-authored and contains no AI feedback or official score/,
       ),
     ).toBeVisible();
+
+    if (process.env.E2E_ESSAY_JOB_PREVIEW === "true") {
+      const simulation = page.getByRole("region", {
+        name: "Essay marking simulation",
+      });
+      const runWorker = (scenario: string) =>
+        spawnSync(
+          "uv",
+          [
+            "run",
+            "--project",
+            "../../services/learning_api",
+            "--locked",
+            "python",
+            "../../services/learning_api/scripts/essay_fake_worker.py",
+            "--scenario",
+            scenario,
+          ],
+          {
+            env: {
+              ...process.env,
+              ASEAN_ACADEMY_ENV: "test",
+              TEST_DATABASE_URL: process.env.E2E_DATABASE_URL,
+            },
+            encoding: "utf8",
+          },
+        );
+      await simulation
+        .getByRole("button", { name: "Start simulation" })
+        .click();
+      await expect(simulation).toContainText("Waiting for the test worker.");
+      await page.reload();
+      await expect(simulation).toContainText("Waiting for the test worker.");
+      // The CLI exits 1 when it records a simulated failure.
+      const failed = runWorker("timeout");
+      expect(failed.status).toBe(1);
+      expect(JSON.parse(failed.stdout).failed).toBe(1);
+      await simulation
+        .getByRole("button", { name: "Refresh simulation status" })
+        .click();
+      await simulation
+        .getByRole("button", { name: "Retry simulation" })
+        .click();
+      await expect(simulation).toContainText("Waiting for the test worker.");
+      const succeeded = runWorker("success");
+      expect(succeeded.status).toBe(0);
+      expect(JSON.parse(succeeded.stdout).succeeded).toBe(1);
+      await simulation
+        .getByRole("button", { name: "Refresh simulation status" })
+        .click();
+      await expect(simulation).toContainText(
+        "Simulation complete. No grade was issued.",
+      );
+    }
 
     const fixtureJob = page.waitForResponse(
       (response) =>

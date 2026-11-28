@@ -62,7 +62,9 @@ function savedLabel(value: string): string {
 
 export function EnglishEssayDraftEditor({
   initialDraft,
+  showSimulation = false,
 }: {
+  showSimulation?: boolean;
   initialDraft: EnglishEssayDraftResponse;
 }) {
   const [body, setBody] = useState(initialDraft.body);
@@ -542,6 +544,7 @@ export function EnglishEssayDraftEditor({
               </div>
               <EnglishEssaySelfReview
                 key={submission.submission_id}
+                showSimulation={showSimulation}
                 submission={submission}
               />
             </>

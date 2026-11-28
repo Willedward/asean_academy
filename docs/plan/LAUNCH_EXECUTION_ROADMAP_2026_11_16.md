@@ -72,6 +72,11 @@ standings now run in a synthetic local learner preview. The PostgreSQL integrati
 connects verified Maths and English completion delivery to the learner API. Real policy,
 consent and hosted checks remain part of W4. [Engagement test learner flow](ENGAGEMENT_TEST_LEARNER_FLOW_2026_11_28.md).
 
+**29 November follow-up task 11.** The signed test learner can request simulated marking after
+self-review, reopen the essay and retry a failed attempt. The database and browser checks cover
+interruption and duplicate requests. Live essay marking remains a launch dependency.
+[Essay job orchestration and recovery](ESSAY_JOB_ORCHESTRATION_2026_11_29.md).
+
 Evidence: [Repository reconciliation and delivery audit](REPOSITORY_RECONCILIATION_AUDIT_2026_11_16.md). Source baseline is reconciliation commit `2897e8e2`, which preserves local handover commit `5feff105` and merges GitHub integration `3e6bbade`. This document is a proposed execution contract, not a release approval.
 
 ## 1. Decisions and planning recommendation

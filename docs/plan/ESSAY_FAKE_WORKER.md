@@ -90,6 +90,12 @@ migration safety, CLI empty-queue smoke and `git diff --check` passed. All isola
 `essay_worker_*` and `content_upgrade_*` databases were removed. GitHub CI and
 hosted/live-provider acceptance have not run these uncommitted changes.
 
+## November 29 update
+
+The signed local test learner can now request and check a simulated job after self-review.
+Reservation and enqueue commit together. The operator can exercise an interrupted worker,
+recovery and explicit retry on a disposable database. [Setup and evidence](ESSAY_JOB_ORCHESTRATION_2026_11_29.md).
+
 ## Remaining live-delivery work
 
 1. Add the selected real provider adapter and explicit network timeouts/output

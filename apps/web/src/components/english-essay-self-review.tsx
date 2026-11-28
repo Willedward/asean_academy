@@ -27,6 +27,7 @@ import {
   getEnglishEssaySelfReviewWorkspace,
 } from "@/lib/api/english";
 
+import { EssayJobPreview } from "./essay-job-preview";
 import { EnglishEssayMarking } from "./english-essay-marking";
 
 type ReflectionDraft = {
@@ -145,7 +146,9 @@ function SubmittedEssayCard({
 
 export function EnglishEssaySelfReview({
   submission,
+  showSimulation = false,
 }: {
+  showSimulation?: boolean;
   submission: EnglishEssaySubmissionResponse;
 }) {
   const [workspace, setWorkspace] =
@@ -204,6 +207,9 @@ export function EnglishEssaySelfReview({
         <SubmittedEssayCard workspace={workspace} />
         <div className="flex flex-col gap-4">
           {completedReview(completed, completed.completed_at)}
+          {showSimulation && (
+            <EssayJobPreview submissionId={submission.submission_id} />
+          )}
           <EnglishEssayMarking submissionId={submission.submission_id} />
         </div>
       </div>

@@ -87,12 +87,13 @@ def setup(template_db):
             admin.execute(sql.SQL("drop database {} with (force)").format(sql.Identifier(name)))
 
 
-def enqueue(url, *, provider=FAKE_PROVIDER, model=FAKE_MODEL, learner=None):
+def reviewed_submission(url, learner=None, *, reviewed=True):
     if learner is None:
         learner = str(uuid4())
         with psycopg.connect(url) as connection:
             connection.execute(
-                "insert into auth.users(id,email) values(%s,%s)", (learner, "synthetic@example.invalid")
+                "insert into auth.users(id,email) values(%s,%s)",
+                (learner, "synthetic@example.invalid"),
             )
     essays = PostgresEnglishEssayRepository(url)
     service = EnglishEssayService(ROOT, essays, learner, allow_drafts=True)
@@ -109,6 +110,8 @@ def enqueue(url, *, provider=FAKE_PROVIDER, model=FAKE_MODEL, learner=None):
         draft.draft_id, expected_edit_revision=saved.edit_revision, idempotency_key="submission"
     )
     workspace = service.self_review_workspace(submission.submission_id)
+    if not reviewed:
+        return service, submission, workspace
     service.create_self_review(
         submission.submission_id,
         criterion_reflections=[
@@ -123,6 +126,12 @@ def enqueue(url, *, provider=FAKE_PROVIDER, model=FAKE_MODEL, learner=None):
         overall_reflection="Synthetic self-review.",
         idempotency_key="self-review",
     )
+    return service, submission, workspace
+
+
+def enqueue(url, *, provider=FAKE_PROVIDER, model=FAKE_MODEL, learner=None):
+    service, submission, workspace = reviewed_submission(url, learner)
+    learner = service.learner_id
     allowances = PostgresEssayFeedbackAllowanceRepository(url)
     limits = EssayFeedbackLimits(
         enabled=True,
@@ -370,3 +379,98 @@ def test_failed_completion_transaction_rolls_back_feedback_and_commit_before_rel
             ).fetchone()[0]
             == 1
         )
+
+
+def test_preview_request_recovery_retry_and_replay_through_learner_api(setup):
+    from test_admin_analytics import request
+    from test_essay_job_preview import preview_app
+
+    service, submission, _ = reviewed_submission(setup)
+    app = preview_app(setup, service.learner_id)
+    path = f"/api/v1/test/essay-jobs/{submission.submission_id}"
+
+    def send(body):
+        result = request(app, "POST", path, "learner", json=body)
+        assert result.status_code == 200, result.text
+        return result.json()
+
+    def read():
+        result = request(app, "GET", path, "learner")
+        assert result.status_code == 200, result.text
+        assert result.headers["cache-control"] == "private, no-store"
+        return result.json()
+
+    assert read() == {"job_id": None, "status": "ready"}
+    for method in ("GET", "POST"):
+        assert request(app, method, path, "outsider", json={}).status_code == 404
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        initial, repeated = list(pool.map(send, [{}, {}]))
+    assert read() == initial == repeated
+    assert initial["status"] == "queued"
+    assert (
+        request(app, "POST", path, "learner", json={"retry_of": initial["job_id"]}).status_code
+        == 409
+    )
+    worker = PostgresEnglishEssayProviderFeedbackRepository(setup)
+    claimed = worker.claim_next(
+        provider_name=FAKE_PROVIDER, model_name=FAKE_MODEL, worker_id="interrupted"
+    )
+    assert read() == {"job_id": initial["job_id"], "status": "processing"}
+    with psycopg.connect(setup) as connection:
+        connection.execute(
+            "update english_essay_provider_feedback_attempts set lease_expires_at=clock_timestamp()-interval '1 second' where id=%s",
+            (claimed["attempt_id"],),
+        )
+    swept = run_fake_batch(worker)
+    assert (swept["recovered"], swept["claimed"]) == (1, 0)
+    assert read() == send({}) == {"job_id": initial["job_id"], "status": "permanent_failed"}
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        retry, replay = list(pool.map(send, [{"retry_of": initial["job_id"]}] * 2))
+    assert retry == replay and retry["job_id"] != initial["job_id"]
+    assert run_fake_batch(worker)["succeeded"] == 1
+    assert (
+        read()
+        == send({"retry_of": initial["job_id"]})
+        == send({})
+        == {"job_id": retry["job_id"], "status": "succeeded"}
+    )
+    assert service.feedback_report(submission.submission_id).feedback is None
+    with psycopg.connect(setup) as connection:
+        assert dict(
+            connection.execute(
+                "select event_type, count(*) from english_essay_feedback_usage_events group by event_type"
+            ).fetchall()
+        ) == {"reserved": 2, "released": 1, "committed": 1}
+
+
+def test_preview_rolls_back_interrupted_enqueue_and_checks_self_review(setup, monkeypatch):
+    from learning_api.english_essay_repository import EnglishEssayError
+    from learning_api.essay_job_preview import EssayJobPreview
+
+    preview = EssayJobPreview(setup)
+    service, submission, _ = reviewed_submission(setup, reviewed=False)
+    args = (service.learner_id, submission.submission_id)
+    assert preview.status(*args)["status"] == "self_review_required"
+    with pytest.raises(EnglishEssayError, match="self-review"):
+        preview.request(*args, None)
+    service, submission, _ = reviewed_submission(setup)
+    args = (service.learner_id, submission.submission_id)
+
+    def fail_enqueue(*args, **kwargs):
+        raise RuntimeError("simulated process interruption")
+
+    with monkeypatch.context() as patch:
+        patch.setattr(preview.attempts, "enqueue", fail_enqueue)
+        with pytest.raises(RuntimeError, match="interruption"):
+            preview.request(*args, None)
+    with psycopg.connect(setup) as connection:
+        for table in (
+            "english_essay_feedback_reservations",
+            "english_essay_feedback_usage_events",
+            "english_essay_feedback_reservation_idempotency_keys",
+            "english_essay_provider_feedback_attempts",
+        ):
+            assert connection.execute(
+                sql.SQL("select count(*) from {}").format(sql.Identifier(table))
+            ).fetchone() == (0,)
+    assert preview.request(*args, None)["status"] == "queued"
