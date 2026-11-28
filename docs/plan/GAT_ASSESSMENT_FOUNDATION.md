@@ -20,9 +20,9 @@ learner access rules and release decisions remain pending.
 
 The foundation exports a Python repository, not an HTTP endpoint. The repository
 defaults to `allow_draft_preview=False` and rejects every assessment operation.
-Only a server-side caller explicitly constructing it with `True` can exercise
-draft content in a disposable development environment. No application setting,
-router, learner navigation or hosted publication has been enabled.
+Only an explicit server-side preview caller can exercise draft content in a disposable
+development environment. Follow-up 9 adds the separately gated synthetic-only test router
+and screens described below; no real learner access or hosted publication is enabled.
 
 ## Local validation/import
 
@@ -99,6 +99,13 @@ clear erasure labels and fingerprint-bound GAT deletion previews. Existing casca
 was preserved. This is draft-preview operational visibility; academic item review/publication and
 learner HTTP/runtime integration remain open. It adds no GAT content or approval.
 
+## Synthetic learner extension — 28 November
+
+[Follow-up 9](GAT_TEST_LEARNER_FLOW_2026_11_28.md) adds authenticated/rate-limited test-only HTTP
+contracts and `/gat-test` screens for fixed synthetic fixtures. It covers autosave, resume, conflicts,
+expiry, submission and results without enabling academic inventory or live learner access.
+Production eligibility, review/publication and release checks remain separate work.
+
 ## Remaining production integration
 
 1. Agree the educator-owned blueprint: families, item/lesson volume, valid
@@ -108,11 +115,11 @@ learner HTTP/runtime integration remain open. It adds no GAT content or approval
 2. Implement human academic/editorial review, fingerprint-bound decisions,
    sanctioned publication/import and release checks. The draft-only enum
    deliberately prevents accidental publication through this importer.
-3. Add authenticated/rate-limited HTTP contracts, dedicated GAT access and
+3. Extend the synthetic-only HTTP groundwork with production contracts, dedicated GAT access and
    baseline/endline eligibility, reset/retake policy, source/database identity
    checks and safe unavailable behaviour. Generate OpenAPI/client contracts.
-4. Build the learner form/timer/autosave/resume/result/progress screens and
-   navigation. Show stale-device conflicts and expired-but-unsubmitted work;
+4. Integrate the tested form/timer/autosave/resume/result/progress components into production
+   navigation once access and publication checks exist. Show stale-device conflicts and expired-but-unsubmitted work;
    test offline recovery. Keep protected forms out of practice/hints/tutor.
 5. Staff inventory/progress and deletion-preview counts/fingerprints are covered by follow-up 8.
    Implement the separate educator review/publication workflow before production content exposure;

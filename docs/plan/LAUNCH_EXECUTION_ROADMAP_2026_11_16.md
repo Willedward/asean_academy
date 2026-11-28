@@ -57,6 +57,16 @@ approval, and leaves learner runtime/publication for the remaining GAT milestone
 passed 514 API unit tests, 23 affected database cases, 215 web tests, two new Chromium journeys,
 lint/types and the production build; exact scope/initial fixture correction is in the report.
 
+**28 November follow-up task 9:** [Synthetic GAT learner flow](GAT_TEST_LEARNER_FLOW_2026_11_28.md)
+adds authenticated/rate-limited test-only HTTP and `/gat-test` screens for pinned sessions,
+autosave/retry/conflicts, server timing, resume and frozen scores. Exact fixture identity checks
+exclude all academic inventory; existing live gates remain closed. CI exercises the two new
+journeys alongside existing browser coverage; **all 31 Chromium journeys pass**, as do API/web/
+database regression checks and the production build (counts and limits in the report). No migration
+or human approval is added. Real GAT
+content, production eligibility, publication and hosted acceptance still gate W2; this completes
+its synthetic runtime rehearsal rather than the production subject milestone.
+
 Evidence: [Repository reconciliation and delivery audit](REPOSITORY_RECONCILIATION_AUDIT_2026_11_16.md). Source baseline is reconciliation commit `2897e8e2`, which preserves local handover commit `5feff105` and merges GitHub integration `3e6bbade`. This document is a proposed execution contract, not a release approval.
 
 ## 1. Decisions and planning recommendation

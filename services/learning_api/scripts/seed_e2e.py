@@ -109,6 +109,14 @@ def _publish_diagnostics_for_e2e(connection) -> None:
 
 def main() -> None:
     database_url = _database_url()
+    gat_students = (
+        (
+            ("10000000-0000-4000-8000-000000000003", "gat.learner@example.test"),
+            ("10000000-0000-4000-8000-000000000004", "gat.other@example.test"),
+        )
+        if os.getenv("E2E_GAT_PREVIEW") == "true"
+        else ()
+    )
     identities = (
         (ACADEMIC_ADMIN_ID, ACADEMIC_ADMIN_EMAIL, "academic_admin"),
         (CONTENT_ADMIN_ID, CONTENT_ADMIN_EMAIL, "content_admin"),
@@ -124,10 +132,15 @@ def main() -> None:
     with psycopg.connect(database_url) as connection:
         existing = connection.execute(
             "select count(*) from auth.users where id = any(%s::uuid[])",
-            ([row[0] for row in (*identities, *students)],),
+            ([row[0] for row in (*identities, *students, *gat_students)],),
         ).fetchone()[0]
         if existing:
             raise SystemExit("The E2E database already contains fixture identities; recreate it.")
+        # Synthetic GAT uses test authentication only, without inventing live enrolment policy.
+        for user_id, email in gat_students:
+            connection.execute(
+                "insert into auth.users(id, email) values (%s, %s)", (user_id, email)
+            )
         sec1_version = _current_course_version(connection, "g3-sec1-math")
         if sec1_version is None:
             raise SystemExit("Import the current course catalogue before seeding E2E identities.")

@@ -42,6 +42,7 @@ from .routers.content_review import router as content_review_router
 from .routers.courses import router as courses_router
 from .routers.diagnostics import router as diagnostics_router
 from .routers.english import router as english_router
+from .routers.gat_preview import router as gat_preview_router
 from .routers.identity import router as identity_router
 from .routers.practice import router as practice_router
 from .routers.progress import router as progress_router
@@ -59,6 +60,7 @@ def _protect_review_cache(request: Request, response) -> None:
         path == "/api/v1/admin/content"
         or path.startswith("/api/v1/admin/content/")
         or path.startswith("/api/v1/admin/gat/")
+        or path.startswith("/api/v1/test/gat")
         or (
             path.startswith("/api/v1/admin/students/")
             and (path.endswith("/gat-progress") or "/deletion/" in path)
@@ -480,6 +482,7 @@ def create_app(
     async def unexpected_error_contract() -> None:
         raise RuntimeError("private failure detail")
 
+    application.include_router(gat_preview_router)
     application.include_router(identity_router)
     application.include_router(admin_router)
     application.include_router(admin_analytics_router)

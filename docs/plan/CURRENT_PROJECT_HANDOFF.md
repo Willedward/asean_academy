@@ -1,11 +1,11 @@
 # Current project handoff
 
-Updated: 27 November 2026 (Asia/Singapore)
+Updated: 28 November 2026 (Asia/Singapore)
 
 This is the short restart file for a new session or collaborator. Read it before loading
 the larger plans; do not use the full chat transcript as project state.
 
-## Start here: state on 27 November 2026
+## Start here: state on 28 November 2026
 
 This is the current operating summary. For evidence and the full delivery sequence, read
 [`REPOSITORY_RECONCILIATION_AUDIT_2026_11_16.md`](REPOSITORY_RECONCILIATION_AUDIT_2026_11_16.md)
@@ -150,8 +150,8 @@ below are archival and must not be used as the active queue without checking the
   tests, 158 PostgreSQL tests, 86 final focused cases and 62 operations/evidence tests**, plus
   lint/migration/structural checks. Read [call receipt contract and validation](AI_CALL_RECEIPTS_2026_11_26.md).
   This extends B4 groundwork without activating a provider or changing finance/retention policy.
-  Follow-ups 9–11 (test-mode GAT flow, leagues integration, essay orchestration) remain
-  proposed; do not confuse them with the earlier completed priorities 1–17.
+  Follow-up 9 is now implemented as described below; follow-ups 10–11
+  (test-mode leagues integration and essay orchestration) remain proposed; do not confuse them with the earlier completed priorities 1–17.
 - Follow-up preparation task 8 (27 November) adds **Admin → GAT inventory** and privacy-limited
   GAT activity on student detail, clearer erasure labels and GAT fingerprints in signed deletion
   previews. Existing counts/cascades were reused; same-count answer edits and submissions now
@@ -161,8 +161,19 @@ below are archival and must not be used as the active queue without checking the
   new Chromium journeys**, plus lint/types/build and 36 evidence-tool tests. Disposable databases
   were removed and PostgreSQL stopped. The preceding receipt checkpoint is `69dfb6ec`; use
   `git log -1` for this follow-up's local commit. No push or deployment was made.
-  Read [GAT administration coverage](GAT_ADMINISTRATION_2026_11_27.md). Follow-up 9 (test-mode
-  GAT learner flow) is the next proposal, awaiting an explicit request.
+  Read [GAT administration coverage](GAT_ADMINISTRATION_2026_11_27.md).
+- Follow-up preparation task 9 (28 November), explicitly authorised, connects the fixed synthetic
+  GAT fixture to authenticated/rate-limited test-only endpoints and `/gat-test` screens. Autosave,
+  exact-key retries, conflict recovery, countdown, resume, submission and results are implemented.
+  Each transaction verifies the exact fixture and schema; production/preview/development gates
+  stay closed. No live eligibility/retake/publication policy or academic approval was introduced.
+  CI opts into the synthetic fixture and two new browser journeys. Verification: **536 full API
+  unit cases plus 35 final guard/workflow checks, 16 PostgreSQL cases, 220 full web tests plus
+  11 final preview/layout cases, all 31 Chromium journeys**, lint/types/build and 36 evidence tests. See
+  [GAT test learner flow](GAT_TEST_LEARNER_FLOW_2026_11_28.md) for setup, verification and limits.
+  No new migration; schema floor remains 62. GitHub fetch on 28 November confirms integration
+  remains `3e6bbade`, already contained in this branch; there is no incoming reconciliation work.
+  Follow-up **10 (test-mode leagues/streaks integration)** is next, awaiting an explicit request.
 - Committed preparation includes the six generated diagnostic reviewer packets, November 16
   planning documents, this refreshed handoff, the populated-database regression tests and their CI
   step/documentation, the cross-subject report CLI/tests/CI artifacts, learner navigation/error fixes,
