@@ -150,8 +150,8 @@ below are archival and must not be used as the active queue without checking the
   tests, 158 PostgreSQL tests, 86 final focused cases and 62 operations/evidence tests**, plus
   lint/migration/structural checks. Read [call receipt contract and validation](AI_CALL_RECEIPTS_2026_11_26.md).
   This extends B4 groundwork without activating a provider or changing finance/retention policy.
-  Follow-up 9 is now implemented as described below; follow-ups 10–11
-  (test-mode leagues integration and essay orchestration) remain proposed; do not confuse them with the earlier completed priorities 1–17.
+  Follow-ups 9 and 10 are described below. Follow-up 11 (essay orchestration) remains proposed.
+  This follow-up queue is separate from the earlier completed priorities 1–17.
 - Follow-up preparation task 8 (27 November) adds **Admin → GAT inventory** and privacy-limited
   GAT activity on student detail, clearer erasure labels and GAT fingerprints in signed deletion
   previews. Existing counts/cascades were reused; same-count answer edits and submissions now
@@ -173,7 +173,12 @@ below are archival and must not be used as the active queue without checking the
   [GAT test learner flow](GAT_TEST_LEARNER_FLOW_2026_11_28.md) for setup, verification and limits.
   No new migration; schema floor remains 62. GitHub fetch on 28 November confirms integration
   remains `3e6bbade`, already contained in this branch; there is no incoming reconciliation work.
-  Follow-up **10 (test-mode leagues/streaks integration)** is next, awaiting an explicit request.
+- Follow-up preparation task 10 (28 November) connects private XP and streaks, league opt-in
+  and current standings in the local `/engagement-test` preview. It uses a fixed synthetic
+  policy, signed test identities and the existing reward ledger. Verified Maths and English
+  completion delivery reaches the learner API in disposable PostgreSQL tests.
+  [Setup, privacy behaviour and verification](ENGAGEMENT_TEST_LEARNER_FLOW_2026_11_28.md).
+  Follow-up **11 (essay job orchestration and recovery)** is next.
 - Committed preparation includes the six generated diagnostic reviewer packets, November 16
   planning documents, this refreshed handoff, the populated-database regression tests and their CI
   step/documentation, the cross-subject report CLI/tests/CI artifacts, learner navigation/error fixes,

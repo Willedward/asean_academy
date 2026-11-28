@@ -48,6 +48,8 @@ export default defineConfig({
         ASEAN_ACADEMY_DEVELOPMENT_LEARNER_ID: "",
         ASEAN_ACADEMY_E2E_AUTH_SECRET: e2eSecret,
         ASEAN_ACADEMY_ENV: "test",
+        ASEAN_ACADEMY_ENGAGEMENT_TEST_PREVIEW_ENABLED:
+          process.env.E2E_ENGAGEMENT_PREVIEW === "true" ? "true" : "false",
         ASEAN_ACADEMY_GAT_TEST_PREVIEW_ENABLED:
           process.env.E2E_GAT_PREVIEW === "true" ? "true" : "false",
         ASEAN_ACADEMY_REPOSITORY_ROOT: "../..",
@@ -64,6 +66,8 @@ export default defineConfig({
         ASEAN_ACADEMY_BETA_LEARNING_UI: "true",
         ASEAN_ACADEMY_E2E_AUTH_SECRET: e2eSecret,
         ASEAN_ACADEMY_ENV: "test",
+        ASEAN_ACADEMY_ENGAGEMENT_TEST_PREVIEW_ENABLED:
+          process.env.E2E_ENGAGEMENT_PREVIEW === "true" ? "true" : "false",
         ASEAN_ACADEMY_GAT_TEST_PREVIEW_ENABLED:
           process.env.E2E_GAT_PREVIEW === "true" ? "true" : "false",
         LEARNING_API_URL: "http://127.0.0.1:8100",

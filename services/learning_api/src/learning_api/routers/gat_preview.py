@@ -23,7 +23,8 @@ from ..gat_contracts import (
     GatSession,
     GatStartRequest,
 )
-from ..gat_preview import GatPreviewRepository, local_test_database
+from ..gat_preview import GatPreviewRepository
+from ..local_test_database import local_test_database
 
 
 def preview_gate(request: Request):

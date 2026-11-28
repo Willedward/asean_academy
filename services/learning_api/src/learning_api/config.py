@@ -70,6 +70,7 @@ class Settings:
     supabase_jwt_audience: str = "authenticated"
     e2e_auth_secret: str | None = None
     gat_test_preview_enabled: bool = False
+    engagement_test_preview_enabled: bool = False
     rate_limits_enabled: bool = True
     abuse_hash_secret: str = "development-only-abuse-hash-secret"
     trust_proxy_headers: bool = False
@@ -207,6 +208,9 @@ class Settings:
             ),
             supabase_jwt_audience=os.getenv("SUPABASE_JWT_AUDIENCE", "authenticated").strip(),
             e2e_auth_secret=e2e_auth_secret,
+            engagement_test_preview_enabled=_boolean(
+                "ASEAN_ACADEMY_ENGAGEMENT_TEST_PREVIEW_ENABLED", False
+            ),
             gat_test_preview_enabled=_boolean("ASEAN_ACADEMY_GAT_TEST_PREVIEW_ENABLED", False),
             rate_limits_enabled=_boolean("ASEAN_ACADEMY_RATE_LIMITS_ENABLED", True),
             abuse_hash_secret=os.getenv(

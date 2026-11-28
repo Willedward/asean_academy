@@ -253,23 +253,26 @@ class EngagementRepository:
     def progress(self, learner_id: str) -> dict:
         with self._connect() as connection:
             _, policy = self._account(connection, learner_id, lock=True)
-            now = self._now(connection)
-            day = activity_day(now, policy.timezone)
-            start = week_start(day)
-            totals = connection.execute(
-                """select coalesce(sum(points),0) as total,
-                coalesce(sum(points) filter(where credit_week=%s),0) as weekly,
-                coalesce(sum(points) filter(where credit_day=%s),0) as daily
-                from engagement_xp_events where student_id=%s and created_at<=%s""",
-                (start, day, UUID(learner_id), now),
-            ).fetchone()
-            rows = connection.execute(
-                """select distinct credit_day from engagement_xp_events awards
-                where student_id=%s and kind='award' and qualifies_streak and created_at<=%s
-                and not exists(select 1 from engagement_xp_events corrections
-                               where corrections.reverses_event_id=awards.id and corrections.created_at<=%s)""",
-                (UUID(learner_id), now, now),
-            ).fetchall()
+            return self._progress(connection, learner_id, policy)
+
+    def _progress(self, connection, learner_id, policy):
+        now = self._now(connection)
+        day = activity_day(now, policy.timezone)
+        start = week_start(day)
+        totals = connection.execute(
+            """select coalesce(sum(points),0) as total,
+            coalesce(sum(points) filter(where credit_week=%s),0) as weekly,
+            coalesce(sum(points) filter(where credit_day=%s),0) as daily
+            from engagement_xp_events where student_id=%s and created_at<=%s""",
+            (start, day, UUID(learner_id), now),
+        ).fetchone()
+        rows = connection.execute(
+            """select distinct credit_day from engagement_xp_events awards
+            where student_id=%s and kind='award' and qualifies_streak and created_at<=%s
+            and not exists(select 1 from engagement_xp_events corrections
+                           where corrections.reverses_event_id=awards.id and corrections.created_at<=%s)""",
+            (UUID(learner_id), now, now),
+        ).fetchall()
         return {
             "policy_key": policy.policy_key,
             "timezone": policy.timezone,
@@ -330,8 +333,10 @@ class EngagementRepository:
             if opted_in:
                 self._eligible(account)
             row = connection.execute(
-                "select * from engagement_memberships where league_key=%s and student_id=%s",
-                (league_key, UUID(learner_id)),
+                """select members.* from engagement_memberships members
+                join engagement_leagues leagues using(league_key)
+                where members.league_key=%s and members.student_id=%s and leagues.policy_key=%s""",
+                (league_key, UUID(learner_id), account["policy_key"]),
             ).fetchone()
             if row is None:
                 raise EngagementError(
@@ -357,9 +362,11 @@ class EngagementRepository:
             account, policy = self._account(connection, learner_id, lock=True)
             self._eligible(account)
             member = connection.execute(
-                """select * from engagement_memberships
-                where league_key=%s and student_id=%s and opted_in""",
-                (league_key, UUID(learner_id)),
+                """select members.* from engagement_memberships members
+                join engagement_leagues leagues using(league_key)
+                where members.league_key=%s and members.student_id=%s and members.opted_in
+                  and leagues.policy_key=%s""",
+                (league_key, UUID(learner_id), policy.policy_key),
             ).fetchone()
             if member is None:
                 raise EngagementError(
@@ -384,11 +391,11 @@ class EngagementRepository:
                   and events.credited_at >= %s and events.credited_at < %s
                   and events.credited_at >= members.ranking_since and events.created_at <= %s
                 where members.league_key=%s and members.opted_in and accounts.eligible
-                  and members.ranking_since < %s
+                  and members.ranking_since < %s and accounts.policy_key=%s
                 group by members.id,members.public_alias
             ) select id,public_alias,xp,rank() over(order by xp desc) as rank
               from scores order by xp desc,id""",
-                (begin, end, now, league_key, end),
+                (begin, end, now, league_key, end, policy.policy_key),
             ).fetchall()
         return {
             "league_key": league_key,

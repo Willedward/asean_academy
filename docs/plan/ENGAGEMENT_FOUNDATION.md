@@ -118,6 +118,12 @@ API-tree Ruff lint, changed-file format checks, migration-safety checks and
 `git diff --check` passed. GitHub CI and hosted acceptance have not run these
 local changes.
 
+## Synthetic learner preview
+
+Follow-up 10 connects the ledger to authenticated test-only progress, opt-in and standings
+endpoints and the local `/engagement-test` page. Production policy and release decisions
+remain W4 work. [Setup and verification](ENGAGEMENT_TEST_LEARNER_FLOW_2026_11_28.md).
+
 ## Remaining W4 work
 
 1. Agree qualifying units, first-completion/retake rules, point values, caps,
@@ -128,11 +134,10 @@ local changes.
    GAT previews remain explicitly excluded. Agree production eligibility/rules,
    provide a published non-preview GAT path and configure hosted worker scheduling,
    retry/backoff/alerts before activating real learners. No production account is enabled.
-3. Add authenticated/rate-limited private-progress, opt-in and cohort-standing
-   endpoints; restrict policy/cohort/exclusion/correction operations to the
+3. Extend the test endpoints for production private progress, opt-in and standings; restrict policy/cohort/exclusion/correction operations to the
    appropriate admin roles. Do not accept arbitrary XP amounts or source IDs
    from the browser. Add schema/config readiness and safe unavailable behaviour.
-4. Replace preview XP/streak/rank data with owned responses. Cover empty/opted-out/
+4. Integrate private responses and eligible standings into production learner navigation. Cover empty/opted-out/
    excluded states, ties, reset and screen-reader announcements. Do not show
    fixture players as real or expose names/emails through analytics/logs.
 5. Priorities 11 and 13 extended account-deletion preview counts/fingerprints to

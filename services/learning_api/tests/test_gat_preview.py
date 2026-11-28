@@ -8,8 +8,8 @@ from test_admin_analytics import request
 
 from learning_api.abuse import InMemoryRateLimiter
 from learning_api.config import Settings
-from learning_api.gat_preview import local_test_database
 from learning_api.identity import AuthenticatedLearner, StaticTokenVerifier
+from learning_api.local_test_database import local_test_database
 from learning_api.main import create_app
 from learning_api.routers.gat_preview import repository
 

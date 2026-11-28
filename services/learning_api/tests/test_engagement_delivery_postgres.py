@@ -17,6 +17,8 @@ from question_bank.english_models import MultipleResponse, SingleChoiceResponse
 from question_bank.gat_models import GatCatalogue
 from question_bank.gat_repository import GatImporter
 from question_bank.models import NumericResponse
+from test_admin_analytics import request as api_request
+from test_engagement_preview import BASE, application
 from test_gat_assessment import synthetic_source
 
 from learning_api.account_deletion_repository import PostgresAccountDeletionRepository
@@ -24,6 +26,7 @@ from learning_api.admin_repository import BetaOperationsError
 from learning_api.course_catalogue import CourseCatalogue
 from learning_api.engagement_delivery import EngagementDeliveryRepository
 from learning_api.engagement_policy import EngagementPolicy
+from learning_api.engagement_preview import LEAGUE_KEY, LEAGUE_TITLE, synthetic_policy
 from learning_api.engagement_repository import EngagementRepository
 from learning_api.english_learning_repository import PostgresEnglishLearningRepository
 from learning_api.english_learning_service import EnglishLearningService
@@ -59,11 +62,11 @@ def source():
 
 
 @pytest.fixture
-def context(source):
+def context(source, request):
     parent = os.getenv("TEST_DATABASE_URL")
     if not parent:
         pytest.skip("Requires a fully imported disposable database with CREATE DATABASE permission")
-    name = "engagement_delivery_" + uuid4().hex
+    name = "engagement_delivery_test_" + uuid4().hex
     url = make_conninfo(parent, dbname=name)
     with psycopg.connect(parent, autocommit=True) as connection:
         connection.execute(
@@ -111,30 +114,31 @@ def context(source):
                     (learner,),
                 )
         ledger = EngagementRepository(url)
-        ledger.register_policy(
-            EngagementPolicy.model_validate(
-                {
-                    "policy_key": "synthetic-delivery-v1",
-                    "timezone": "Asia/Jakarta",
-                    "daily_xp_cap": 25,
-                    "time_assignment": "server_receipt",
-                    "week_boundary": "monday_0000",
-                    "rules": [
-                        {
-                            "subject": subject,
-                            "action": action,
-                            "points": 10,
-                            "qualifies_streak": True,
-                        }
-                        for subject in ("maths", "english", "gat")
-                        for action in ("practice_completed", "checkpoint_passed")
-                    ],
-                }
-            )
+        policy = EngagementPolicy.model_validate(
+            {
+                "policy_key": "synthetic-delivery-v1",
+                "timezone": "Asia/Jakarta",
+                "daily_xp_cap": 25,
+                "time_assignment": "server_receipt",
+                "week_boundary": "monday_0000",
+                "rules": [
+                    {
+                        "subject": subject,
+                        "action": action,
+                        "points": 10,
+                        "qualifies_streak": True,
+                    }
+                    for subject in ("maths", "english", "gat")
+                    for action in ("practice_completed", "checkpoint_passed")
+                ],
+            }
         )
+        if getattr(request, "param", None) == "preview":
+            policy = synthetic_policy()
+        ledger.register_policy(policy)
         delivery = EngagementDeliveryRepository(url, source)
         for learner in people:
-            ledger.register_account(learner, "synthetic-delivery-v1")
+            ledger.register_account(learner, policy.policy_key)
         delivery.configure_account(people[0], enabled=True)
         yield url, people, ledger, delivery, source
     finally:
@@ -278,6 +282,66 @@ def test_english_practice_and_real_passed_checkpoint_share_atomic_delivery(conte
     result = delivery.drain()
     assert result["delivered"] == 2 and result["retryable"] == result["ignored"] == 0
     assert ledger.progress(people[0])["total_xp"] == 20
+
+
+@pytest.mark.parametrize("context", ["preview"], indirect=True)
+def test_preview_reads_verified_delivery_and_exposes_only_opted_in_members(context):
+    url, (learner, peer, unassigned), ledger, delivery, _ = context
+    app = application(url, learner, peer=peer, unassigned=unassigned, outsider=str(uuid4()))
+    policy = synthetic_policy()
+    ledger.create_league(LEAGUE_KEY, policy_key=policy.policy_key, title=LEAGUE_TITLE)
+    for member in (learner, peer):
+        ledger.register_membership(member, LEAGUE_KEY)
+
+    def get(path, token="learner"):
+        return api_request(app, "GET", f"{BASE}/{path}", token)
+
+    def prefer(yes, token="learner"):
+        return api_request(app, "PUT", f"{BASE}/opt-in", token, json={"opted_in": yes})
+
+    assert get("progress", "outsider").json()["error"]["code"] == "engagement_not_registered"
+    assert get("progress", "unassigned").json()["league"]["assigned"] is False
+    assert prefer(True, "unassigned").status_code == 404
+    assert get("standings").status_code == 403
+    assert prefer(True).status_code == 200
+    assert prefer(True, "peer").status_code == 200
+    maths(context)
+    english(context)
+    assert delivery.drain()["delivered"] == 2
+    progress = get("progress")
+    assert progress.headers["cache-control"] == "private, no-store"
+    assert progress.json()["total_xp"] == 15
+    assert progress.json()["streak"]["current_days"] == 1
+    assert get("progress", "peer").json()["total_xp"] == 0
+    board = get("standings", "peer")
+    assert board.status_code == 200
+    assert [r["xp"] for r in board.json()["entries"]] == [15, 0]
+    assert board.json()["entries"][1]["is_you"] is True
+    assert all(
+        secret not in board.text for secret in (learner, peer, "@example.invalid", "source_key")
+    )
+    assert prefer(True).status_code == 200
+    assert [r["xp"] for r in get("standings", "peer").json()["entries"]] == [15, 0]
+    assert prefer(False).json()["public_alias"] is None
+    assert get("standings").status_code == 403
+    assert len(get("standings", "peer").json()["entries"]) == 1
+    assert get("progress").json()["total_xp"] == 15
+    assert prefer(True).status_code == 200
+    assert [r["xp"] for r in get("standings", "peer").json()["entries"]] == [0, 0]
+    ledger.set_eligible(learner, False)
+    assert get("progress").json()["total_xp"] == 15
+    assert get("standings").status_code == 403
+    assert len(get("standings", "peer").json()["entries"]) == 1
+    assert prefer(False).status_code == 200
+    assert prefer(True).status_code == 403
+
+    # A partially applied schema must not appear as empty progress or standings.
+    with psycopg.connect(url) as connection:
+        connection.execute("alter table engagement_xp_events rename to missing_xp_events")
+    unavailable = get("progress")
+    assert unavailable.status_code == 503
+    assert unavailable.json()["error"]["code"] == "engagement_preview_unavailable"
+    assert unavailable.headers["cache-control"] == "private, no-store"
 
 
 def test_maths_checkpoint_requires_persisted_pass_evidence(context):

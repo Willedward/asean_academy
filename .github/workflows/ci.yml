@@ -263,6 +263,7 @@ jobs:
     env:
       E2E_DATABASE_URL: postgresql://postgres:postgres@127.0.0.1:5432/asean_academy_e2e
       E2E_GAT_PREVIEW: "true"
+      E2E_ENGAGEMENT_PREVIEW: "true"
       NEXT_TELEMETRY_DISABLED: "1"
     steps:
       - uses: actions/checkout@v4
@@ -288,6 +289,7 @@ jobs:
           DATABASE_URL="$E2E_DATABASE_URL" uv run --project services/learning_api --locked question-bank english-import-db
       - run: uv run --project services/learning_api --locked python services/learning_api/scripts/seed_e2e.py
       - run: TEST_DATABASE_URL="$E2E_DATABASE_URL" uv run --project services/learning_api --locked python services/learning_api/scripts/seed_gat_preview.py
+      - run: TEST_DATABASE_URL="$E2E_DATABASE_URL" uv run --project services/learning_api --locked python services/learning_api/scripts/seed_engagement_preview.py
       - run: pnpm --filter @asean-academy/web exec playwright install --with-deps chromium
       - run: pnpm test:e2e
       - name: Upload browser acceptance evidence

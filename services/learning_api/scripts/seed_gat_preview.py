@@ -6,8 +6,9 @@ import psycopg
 from question_bank.gat_models import GatCatalogue
 from question_bank.gat_repository import GatImporter
 
-from learning_api.gat_preview import GatPreviewRepository, local_test_database
+from learning_api.gat_preview import GatPreviewRepository
 from learning_api.gat_test_fixture import synthetic_source
+from learning_api.local_test_database import local_test_database
 
 
 def main():

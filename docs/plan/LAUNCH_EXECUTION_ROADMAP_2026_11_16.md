@@ -67,6 +67,11 @@ or human approval is added. Real GAT
 content, production eligibility, publication and hosted acceptance still gate W2; this completes
 its synthetic runtime rehearsal rather than the production subject milestone.
 
+**28 November follow-up task 10:** Private XP and streaks, league opt-in and current weekly
+standings now run in a synthetic local learner preview. The PostgreSQL integration test
+connects verified Maths and English completion delivery to the learner API. Real policy,
+consent and hosted checks remain part of W4. [Engagement test learner flow](ENGAGEMENT_TEST_LEARNER_FLOW_2026_11_28.md).
+
 Evidence: [Repository reconciliation and delivery audit](REPOSITORY_RECONCILIATION_AUDIT_2026_11_16.md). Source baseline is reconciliation commit `2897e8e2`, which preserves local handover commit `5feff105` and merges GitHub integration `3e6bbade`. This document is a proposed execution contract, not a release approval.
 
 ## 1. Decisions and planning recommendation
