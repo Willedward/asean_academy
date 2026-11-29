@@ -76,7 +76,7 @@ TEST_DATABASE_URL=postgresql://... \
 
 It checks invitation onboarding, per-learner idempotency, cross-learner session isolation, immutable attempts, and concurrent duplicate session creation.
 
-The Google OAuth and hosted environment runbook is in `docs/plan/HOSTED_AUTH_ONBOARDING.md`. Administrator invitation operations and observability are documented in `docs/plan/BETA_OPERATIONS.md`. Student analytics and role management are documented in `docs/plan/ADMIN_ANALYTICS_ROLE_MANAGEMENT.md`, and rolling release procedures are in `docs/plan/RELEASE_OPERATIONS.md`. Checkpoint, mastery, retry behavior and the frontend contract are documented in `docs/plan/CHECKPOINT_MASTERY_RETRY.md`.
+The Google OAuth and hosted environment runbook is in `docs/plan/operations/HOSTED_AUTH_ONBOARDING.md`. Administrator invitation operations and observability are documented in `docs/plan/operations/BETA_OPERATIONS.md`. Student analytics and role management are documented in `docs/plan/platform/ADMIN_ANALYTICS_ROLE_MANAGEMENT.md`, and rolling release procedures are in `docs/plan/operations/RELEASE_OPERATIONS.md`. Checkpoint, mastery, retry behavior and the frontend contract are documented in `docs/plan/platform/CHECKPOINT_MASTERY_RETRY.md`.
 
 ## AI tutor provider evaluation
 
@@ -100,7 +100,7 @@ human-review requirement apply.
 
 The disabled economy/premium learner router, OpenAI premium adapter, route evidence schema,
 cost calculation, configuration, and activation gates are documented in
-`docs/plan/TUTOR_HYBRID_MODEL_ROUTING.md`.
+`docs/plan/platform/TUTOR_HYBRID_MODEL_ROUTING.md`.
 
 After applying migrations through `202610200030`, shadow routing can be enabled with
 `ASEAN_ACADEMY_TUTOR_HYBRID_ROUTING_SHADOW_ENABLED=true`. It records the premium route

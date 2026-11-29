@@ -1,5 +1,5 @@
 /**
- * Contract tests from docs/plan/AI_TUTOR_FRONTEND_BACKEND_HANDOFF.md
+ * Contract tests from docs/plan/platform/AI_TUTOR_FRONTEND_BACKEND_HANDOFF.md
  * ("Minimum integration tests"), against a mocked Learning API.
  */
 import { readFileSync, readdirSync } from "node:fs";

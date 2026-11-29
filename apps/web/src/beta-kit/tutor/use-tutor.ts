@@ -2,7 +2,7 @@
 
 /**
  * Client state for one tutor conversation, pinned to one practice question.
- * Follows docs/plan/AI_TUTOR_FRONTEND_BACKEND_HANDOFF.md:
+ * Follows docs/plan/platform/AI_TUTOR_FRONTEND_BACKEND_HANDOFF.md:
  * - the server owns the conversation; the browser only remembers the session id
  *   (sessionStorage) so a refresh can restore it with GET;
  * - one send at a time, and a failed send is only retried when the learner taps

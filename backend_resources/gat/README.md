@@ -22,6 +22,6 @@ alternative puzzle rule, ambiguity or protected-answer leak; educators must
 independently solve/review each item.
 
 Use the validation/import command described in
-[`GAT_ASSESSMENT_FOUNDATION.md`](../../docs/plan/GAT_ASSESSMENT_FOUNDATION.md).
+[`GAT_ASSESSMENT_FOUNDATION.md`](../../docs/plan/platform/GAT_ASSESSMENT_FOUNDATION.md).
 All assessment data remains server-only and requires an explicit development
 preview opt-in. No GAT learner route or release is enabled by this foundation.

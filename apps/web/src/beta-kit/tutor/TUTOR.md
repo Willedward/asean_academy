@@ -2,7 +2,7 @@
 
 The learner side of William's tutor backend (`feat/tutor-hybrid-model-routing`), built from the
 design canvas page "AI tutor (V2)". Product plan: `AI_TUTOR_PLAN.md` in the ASEAN Academy project.
-API contract: `docs/plan/AI_TUTOR_FRONTEND_BACKEND_HANDOFF.md`.
+API contract: `docs/plan/platform/AI_TUTOR_FRONTEND_BACKEND_HANDOFF.md`.
 
 **Integrated 10 October 2026:** `TutorDock` is mounted in the live student practice
 screen. It appears after the first wrong try, remains available after Give up so it can
@@ -101,4 +101,4 @@ Mapped by `code` and status, never by message text (`format.ts`, tested):
 and the free plan. `src/components/practice-player.test.tsx` verifies the live identity wiring.
 The authenticated Playwright journey verifies a wrong student answer through the Next.js gateway,
 FastAPI, PostgreSQL grounding and quota accounting, and the deterministic synthetic provider. Run
-with `corepack pnpm test:web`; see `docs/plan/AUTHENTICATED_BETA_E2E.md` for the browser suite.
+with `corepack pnpm test:web`; see `docs/plan/operations/AUTHENTICATED_BETA_E2E.md` for the browser suite.

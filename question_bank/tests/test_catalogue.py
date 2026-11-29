@@ -123,7 +123,7 @@ def test_catalogue_validation_reports_remaining_scope(repository_root):
         if any(questions.glob("*.json"))
     )
     assert report.as_dict()["authored_topic_level_count"] == authored_bank_count
-    # Missing symbolic forms are tracked in docs/plan/ANSWER_CHECKER_FORM_SETTINGS.md.
+    # Missing symbolic forms are tracked in docs/plan/content/maths/ANSWER_CHECKER_FORM_SETTINGS.md.
     assert not [
         issue
         for issue in non_legacy_diagram_warnings(structural_warnings(report))

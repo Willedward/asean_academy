@@ -8,10 +8,10 @@ verified Maths and English completion delivery and a synthetic opt-in learner jo
 Essay marking has a simulated queue and recovery journey. Payments and cost extraction
 have test foundations. Verify the current hosted candidate, content decisions and external
 accounts at restart. [Project handoff](CURRENT_PROJECT_HANDOFF.md),
-[GAT rehearsal](GAT_TEST_LEARNER_FLOW_2026_11_28.md),
-[League rehearsal](ENGAGEMENT_TEST_LEARNER_FLOW_2026_11_28.md),
-[Essay rehearsal](ESSAY_JOB_ORCHESTRATION_2026_11_29.md),
-[Payment foundation](FAKE_PAYMENT_FOUNDATION.md).
+[GAT rehearsal](evidence/GAT_TEST_LEARNER_FLOW_2026_11_28.md),
+[League rehearsal](evidence/ENGAGEMENT_TEST_LEARNER_FLOW_2026_11_28.md),
+[Essay rehearsal](evidence/ESSAY_JOB_ORCHESTRATION_2026_11_29.md),
+[Payment foundation](billing/FAKE_PAYMENT_FOUNDATION.md).
 
 **Target** — invited free beta in late December 2026, then a small paid pilot in early
 January 2027. Both include Maths, English, GAT, leagues, real automated essay feedback
@@ -45,8 +45,8 @@ raw essays, guardian records and bank or customer documents in approved private 
   learner or ordinary account cannot access reviewer material. Check wrong-email and
   revoked invitations, and confirm reviewer identity, permitted roles and access to
   the current packets. Give reviewers the verified review URL and assignment list.
-  [Maths reviewer guide](MATH_REVIEWER_GUIDE.md), [Beta operations](BETA_OPERATIONS.md),
-  [Deployment runbook](DEPLOYMENT_AUTOMATION_OBSERVABILITY.md).
+  [Maths reviewer guide](MATH_REVIEWER_GUIDE.md), [Beta operations](operations/BETA_OPERATIONS.md),
+  [Deployment runbook](operations/DEPLOYMENT_AUTOMATION_OBSERVABILITY.md).
 
 ### 2. Assign owners, review hours and backups
 
@@ -80,7 +80,7 @@ raw essays, guardian records and bank or customer documents in approved private 
   lessons is a proposal. Agree eligibility, attempts/retakes and how results are
   described to families. Secure rights-cleared references and diagrams for all subjects
   and use original or licensed passages, questions and assets. Record provenance.
-  [Reconciliation decisions](REPOSITORY_RECONCILIATION_AUDIT_2026_11_16.md),
+  [Reconciliation decisions](evidence/REPOSITORY_RECONCILIATION_AUDIT_2026_11_16.md),
   [Roadmap scope](LAUNCH_EXECUTION_ROADMAP_2026_11_16.md#3-release-scope-that-is-small-enough-to-estimate).
 
 ### 4. Agree safeguarding, consent and data handling
@@ -92,8 +92,8 @@ raw essays, guardian records and bank or customer documents in approved private 
   raw essay and provider data handling, and how a parent reports a concern or appeals
   feedback. Name who can act on requests and suspend a feature. Store actual consent
   evidence privately and use the application's supported record for each learner.
-  [Privacy operations](B3_OPERATIONAL_PRIVACY_RELEASE_CONTROLS.md),
-  [Essay release and consent controls](ENGLISH_ESSAY_LIVE_RELEASE_GATE.md).
+  [Privacy operations](operations/B3_OPERATIONAL_PRIVACY_RELEASE_CONTROLS.md),
+  [Essay release and consent controls](content/english/ENGLISH_ESSAY_LIVE_RELEASE_GATE.md).
 
 ### 5. Choose the AI configuration and prepare calibration
 
@@ -108,8 +108,8 @@ raw essays, guardian records and bank or customer documents in approved private 
   the exact prompts and rubric. Score every anchor once by criterion and cover weak
   through strong work, off-topic, memorised, very short, error-heavy and adversarial
   inputs. Prepare to observe two real provider captures per anchor in step 10.
-  [Calibration criteria](ENGLISH_ESSAY_CALIBRATION_GATE.md),
-  [Tutor integration and safety outcomes](AI_TUTOR_FRONTEND_BACKEND_HANDOFF.md).
+  [Calibration criteria](content/english/ENGLISH_ESSAY_CALIBRATION_GATE.md),
+  [Tutor integration and safety outcomes](platform/AI_TUTOR_FRONTEND_BACKEND_HANDOFF.md).
 
 ### 6. Approve production reward and league rules
 
@@ -118,8 +118,8 @@ raw essays, guardian records and bank or customer documents in approved private 
   duplicate/late-event treatment, timezone and cutoff, weekly reset, tie rule,
   pseudonyms, visibility, opt-in and immediate opt-out. Confirm private progress stays
   available on opt-out. Record a policy version and examples for engineering tests.
-  [Engagement foundation](ENGAGEMENT_FOUNDATION.md),
-  [Verified completion delivery](ENGAGEMENT_COMPLETION_DELIVERY.md).
+  [Engagement foundation](platform/ENGAGEMENT_FOUNDATION.md),
+  [Verified completion delivery](platform/ENGAGEMENT_COMPLETION_DELIVERY.md).
 
 ### 7. Start bank or gateway setup and freeze commercial terms
 
@@ -144,7 +144,7 @@ raw essays, guardian records and bank or customer documents in approved private 
   staffed, explicitly disclosed manual transfer pilot only as a separate decision if
   trusted automatic confirmation is unavailable. A payer screenshot can open a support
   case. Bank-origin evidence is required to confirm a credit.
-  [Payment route scorecard and billing decisions](BILLING_FINANCE_OPERATIONS_PLAN_2026_11_24.md#3-decisions-required-at-m0-2830-november).
+  [Payment route scorecard and billing decisions](billing/BILLING_FINANCE_OPERATIONS_PLAN_2026_11_24.md#3-decisions-required-at-m0-2830-november).
 
 ### 8. Arrange communications, support and recruitment
 
@@ -159,8 +159,8 @@ raw essays, guardian records and bank or customer documents in approved private 
   phone reaches a named responder. Prepare private triage for access/payment problems,
   content reports, appeals, data requests and safeguarding. Confirm alert recipients
   and who can pause learner access, the AI worker or new payments.
-  [Marketing handoff](PUBLIC_MARKETING_SITE_HANDOFF.md),
-  [Beta operations](BETA_OPERATIONS.md).
+  [Marketing handoff](product/PUBLIC_MARKETING_SITE_HANDOFF.md),
+  [Beta operations](operations/BETA_OPERATIONS.md).
 
 ### 9. Review, correct and publish content in this order
 
@@ -199,9 +199,9 @@ and editorial decisions separately from publication.
    and the actual learner-visible catalogue. Maintain a weekly scoreboard of reviewed
    current revisions, corrections awaiting re-review and published revisions.
    [Maths reviewer guide](MATH_REVIEWER_GUIDE.md),
-   [English review workflow](ENGLISH_REVIEW_COVERAGE_2026_11_25.md),
-   [English diagnostic specification](ENGLISH_DIAGNOSTIC_60_MINUTE_V2.md),
-   [GAT staff inventory](GAT_ADMINISTRATION_2026_11_27.md).
+   [English review workflow](evidence/ENGLISH_REVIEW_COVERAGE_2026_11_25.md),
+   [English diagnostic specification](content/english/ENGLISH_DIAGNOSTIC_60_MINUTE_V2.md),
+   [GAT staff inventory](evidence/GAT_ADMINISTRATION_2026_11_27.md).
 
 ### 10. Evaluate real model outputs and record the release decisions
 
@@ -220,8 +220,8 @@ and editorial decisions separately from publication.
   the chosen configuration. Check answer-lock behaviour, hints, incorrect or unsafe
   outputs, maths formatting, timeout/limit messaging and the actual latency and costs.
   Record a named escalation path for tutor and essay reports.
-  [Calibration gate](ENGLISH_ESSAY_CALIBRATION_GATE.md),
-  [Live essay release workflow](ENGLISH_ESSAY_LIVE_RELEASE_GATE.md).
+  [Calibration gate](content/english/ENGLISH_ESSAY_CALIBRATION_GATE.md),
+  [Live essay release workflow](content/english/ENGLISH_ESSAY_LIVE_RELEASE_GATE.md).
 
 ### 11. Witness hosted acceptance and recovery
 
@@ -238,8 +238,8 @@ and editorial decisions separately from publication.
   window, alert delivery and escalation. Test deletion/export and document relevant
   provider/worker and payment restart or reconciliation steps. Re-run final smoke after
   a candidate change and capture SHA, configuration, results and open issues.
-  [Recovery runbook](RECOVERY_ROLLBACK_2026_11_19.md),
-  [Release operations](RELEASE_OPERATIONS.md).
+  [Recovery runbook](operations/RECOVERY_ROLLBACK_2026_11_19.md),
+  [Release operations](operations/RELEASE_OPERATIONS.md).
 
 ### 12. Run founder alpha, then decide and operate the free beta
 
@@ -274,7 +274,7 @@ and editorial decisions separately from publication.
   review exceptions and actual cost/support load. Prepare a provisional close in
   the first 3–5 business days after month-end and finalise with the accountant.
   Version later corrections. Make a separate evidence-based decision before
-  broadening recruitment. [Payment acceptance and finance operations](BILLING_FINANCE_OPERATIONS_PLAN_2026_11_24.md#10-financial-records-and-monthly-close).
+  broadening recruitment. [Payment acceptance and finance operations](billing/BILLING_FINANCE_OPERATIONS_PLAN_2026_11_24.md#10-financial-records-and-monthly-close).
 
 ## Remaining technical gaps and execution order
 
@@ -299,5 +299,5 @@ The aim is one bounded PR per engineering slice with one integration owner and a
 acceptance result. Track open decisions, current review counts, completed engineering and
 external lead times in the weekly CTO checkpoint. Reforecast from accepted work and actual
 reviewer throughput. [Launch work-package benchmarks](LAUNCH_EXECUTION_ROADMAP_2026_11_16.md#7-work-package-acceptance-benchmarks-for-claudecodex),
-[Billing work packages](BILLING_FINANCE_OPERATIONS_PLAN_2026_11_24.md#13-execution-packages-owners-and-revised-workload),
-[Restart evidence commands](RESTART_EVIDENCE_CHECK_2026_11_26.md).
+[Billing work packages](billing/BILLING_FINANCE_OPERATIONS_PLAN_2026_11_24.md#13-execution-packages-owners-and-revised-workload),
+[Restart evidence commands](operations/RESTART_EVIDENCE_CHECK_2026_11_26.md).

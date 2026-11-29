@@ -1,89 +1,20 @@
 # NextScholar launch execution roadmap — 16 November 2026
 
-Planning baseline: 16 November 2026, Asia/Singapore. Dates below are in Singapore time unless a product timezone is stated. November/December mean 2026; January onward means 2027.
+Planning baseline 16 November 2026, Asia/Singapore. Delivery dates are planning benchmarks.
+Use the [current handoff](CURRENT_PROJECT_HANDOFF.md) for verified implementation status
+and the [ordered checklist](HUMAN_ACTION_CHECKLIST_FROM_2026_11_28.md) for active decisions
+and their engineering dependencies.
 
-**24 November planning extension:** [Payments, plans, business reporting and monthly finance
-operations](BILLING_FINANCE_OPERATIONS_PLAN_2026_11_24.md) is the detailed post-finals contract
-for automatic plan activation, costs, reporting and reconciliation. **No bank, gateway or
-collection channel is selected.** Direct bank integration and third-party collection remain
-options; bank transfer can be supported by either. Existing payment estimates are historical
-until the expanded work is reconciled with the remaining backlog at restart.
-
-**25 November preparation follow-up:** [English review coverage](ENGLISH_REVIEW_COVERAGE_2026_11_25.md)
-closes the 19-item technical catalogue gap. All 382 records can enter supported human review;
-source remains draft and no actual approvals were recorded. Apply migration 61 before the
-matching API/web. The source/approval/live-provider/hosted release gates remain outstanding.
-
-Follow-up task 2 adds [nonproduction AI usage/cost extraction](AI_USAGE_COST_EXTRACTION_2026_11_25.md):
-canonical operational valuations, replayable private exports and explicit evidence gaps.
-This is limited B4 groundwork; production billing, supplier invoices, FX, plan profitability
-and financial close remain pending. No commercial policy was approved.
-
-Follow-up task 3 [profiles startup/readiness](STARTUP_READINESS_PERFORMANCE_2026_11_25.md)
-and coalesces duplicate cold source initialization without reducing per-request checks or
-relaxing the five-second probe timeout. The earlier timeout is reproducible in test mode;
-the local preview startup path already warms content before traffic. Hosted timing and
-capacity acceptance remain post-finals work, with no production defect presumed.
-
-**26 November follow-up task 4:** the [complete configured browser suite](BROWSER_REGRESSION_2026_11_26.md)
-passes **27 Chromium journeys**, first run with zero retries/skips, against `ae250c0c` and
-fresh synthetic local accounts/database. No product fixes were required. This refreshes
-Priority 17's selected-browser evidence; hosted OAuth, production builds, other browsers,
-live providers and the remaining release gates retain their existing acceptance requirements.
-
-Follow-up task 5 [tests review/reporting privacy](REVIEW_REPORT_PRIVACY_2026_11_26.md):
-database-backed outsider/staff/revocation checks, private-data omission, direct-review API
-no-store headers and stronger CSV defenses. Verification passed: 484 API unit tests,
-152 PostgreSQL tests, three web proxy checks and 26 operations checks. It assigns no live
-finance permissions or human approvals and remains local preparation.
-
-Follow-up task 6 adds the [automated restart/evidence audit](RESTART_EVIDENCE_CHECK_2026_11_26.md)
-and CI structural checks. Run its strict mode after selecting the 28 November candidate:
-archived browser/startup results are not current proof, and fresh launch observations must
-be collected explicitly. It reports missing/stale/mismatched evidence without modifying
-history or authorising release. Validation: 66 targeted tests plus web lint/TypeScript pass.
-
-Follow-up task 7 adds [durable AI call receipts](AI_CALL_RECEIPTS_2026_11_26.md), separately
-from learner allowance settlement. Each tutor HTTP retry is recorded; essay failure usage survives
-release; unknown costs stay explicit. Private exports use per-dispatch evidence instead of adding
-it to reservation proxies. Migration 62 is required before this API/worker. Final verification on 27 November
-passed 505 API unit tests, 158 database tests, 86 final focused cases and 62 operations checks.
-This is further B4 preparation; merchant, invoice, retention, live-provider and hosted acceptance work remains open.
-
-**27 November follow-up task 8:** [GAT administration](GAT_ADMINISTRATION_2026_11_27.md)
-connects read-only draft inventory and student activity, and strengthens signed erasure snapshots
-against same-count GAT changes. It reuses existing count/cascade coverage, adds no migration or
-approval, and leaves learner runtime/publication for the remaining GAT milestones. Local validation
-passed 514 API unit tests, 23 affected database cases, 215 web tests, two new Chromium journeys,
-lint/types and the production build; exact scope/initial fixture correction is in the report.
-
-**28 November follow-up task 9:** [Synthetic GAT learner flow](GAT_TEST_LEARNER_FLOW_2026_11_28.md)
-adds authenticated/rate-limited test-only HTTP and `/gat-test` screens for pinned sessions,
-autosave/retry/conflicts, server timing, resume and frozen scores. Exact fixture identity checks
-exclude all academic inventory; existing live gates remain closed. CI exercises the two new
-journeys alongside existing browser coverage; **all 31 Chromium journeys pass**, as do API/web/
-database regression checks and the production build (counts and limits in the report). No migration
-or human approval is added. Real GAT
-content, production eligibility, publication and hosted acceptance still gate W2; this completes
-its synthetic runtime rehearsal rather than the production subject milestone.
-
-**28 November follow-up task 10:** Private XP and streaks, league opt-in and current weekly
-standings now run in a synthetic local learner preview. The PostgreSQL integration test
-connects verified Maths and English completion delivery to the learner API. Real policy,
-consent and hosted checks remain part of W4. [Engagement test learner flow](ENGAGEMENT_TEST_LEARNER_FLOW_2026_11_28.md).
-
-**29 November follow-up task 11.** The signed test learner can request simulated marking after
-self-review, reopen the essay and retry a failed attempt. The database and browser checks cover
-interruption and duplicate requests. Live essay marking remains a launch dependency.
-[Essay job orchestration and recovery](ESSAY_JOB_ORCHESTRATION_2026_11_29.md).
-
-Evidence: [Repository reconciliation and delivery audit](REPOSITORY_RECONCILIATION_AUDIT_2026_11_16.md). Source baseline is reconciliation commit `2897e8e2`, which preserves local handover commit `5feff105` and merges GitHub integration `3e6bbade`. This document is a proposed execution contract, not a release approval.
+The [billing and finance plan](billing/BILLING_FINANCE_OPERATIONS_PLAN_2026_11_24.md)
+defines payment activation, reporting and reconciliation. The collecting bank or gateway
+is still open. Re-estimate the remaining engineering and review effort with the chosen
+route, measured reviewer throughput and current hosted evidence.
 
 ## 1. Decisions and planning recommendation
 
 William confirmed:
 
-- Pause general feature execution through 27 November; resume on 28 November after university finals. William separately authorised preparation priorities 1–17. These are locally complete within their documented scopes: reconciliation/packets/status, upgrade/readiness checks, learner recovery, GAT/engagement/fake-worker/fake-payment foundations, consolidation, security, verified completion delivery, local journeys/player fixes, direct database/API observations, recovery/rollback tooling and targeted accessibility/navigation improvements. Backend foundations remain distinct from connected learner UI and hosted release acceptance. See [consolidation](CONSOLIDATION_REVIEW_2026_11_17.md), [security](SECURITY_OWNERSHIP_REVIEW_2026_11_17.md), [completion delivery](ENGAGEMENT_COMPLETION_DELIVERY.md), [local journeys](LOCAL_FOUNDATION_JOURNEYS_2026_11_18.md), [readiness adapters](AUTHORITATIVE_LAUNCH_READINESS_2026_11_18.md), [recovery/rollback](RECOVERY_ROLLBACK_2026_11_19.md) and the requested [post-finals human checklist](HUMAN_ACTION_CHECKLIST_FROM_2026_11_28.md).
+- Pause general feature execution through 27 November; resume on 28 November after university finals. William separately authorised preparation priorities 1–17. These are locally complete within their documented scopes: reconciliation/packets/status, upgrade/readiness checks, learner recovery, GAT/engagement/fake-worker/fake-payment foundations, consolidation, security, verified completion delivery, local journeys/player fixes, direct database/API observations, recovery/rollback tooling and targeted accessibility/navigation improvements. Backend foundations remain distinct from connected learner UI and hosted release acceptance. See [consolidation](evidence/CONSOLIDATION_REVIEW_2026_11_17.md), [security](evidence/SECURITY_OWNERSHIP_REVIEW_2026_11_17.md), [completion delivery](platform/ENGAGEMENT_COMPLETION_DELIVERY.md), [local journeys](evidence/LOCAL_FOUNDATION_JOURNEYS_2026_11_18.md), [readiness adapters](evidence/AUTHORITATIVE_LAUNCH_READINESS_2026_11_18.md), [recovery/rollback](operations/RECOVERY_ROLLBACK_2026_11_19.md) and the requested [post-finals human checklist](HUMAN_ACTION_CHECKLIST_FROM_2026_11_28.md).
 - CTO availability after the pause: 30–40 hours/week. Alvaro and reviewers are part-time; their exact committed hours are not yet known.
 - Development resources: one Claude Max subscription, multiple ChatGPT Plus accounts with Codex access, and multiple Claude Pro accounts. Plan for several independent AI work sessions; the exact available seats/limits are checked at restart. This is a development-capacity assumption, not extra human reviewer hours.
 - Target an invited free beta at the end of December, followed by a small paid pilot in early January.
@@ -114,9 +45,9 @@ These are planning windows, not probability estimates. Account availability alon
 | English | 51 lessons, 214 question records / 882 parts, 78 passages, 25 forms, 13 essay prompts; 60-minute diagnostic with 15 vocabulary parts; objective runtime/mocks | Human review/publication, 23 known quality findings, vocabulary/form calibration, live essay integration and evidence |
 | Core platform | Auth/invitations, two-course learning, practice, retry scheduling, checkpoints, progress, reporting, review admin and migrations | Real hosted end-to-end acceptance, stable learner hosting, access/error UX, release operations |
 | Tutor | Provider integration, quota/usage controls, deployment settings and review tooling | Current provider safety/teaching evidence, paid data-processing setup, hosted acceptance and budget |
-| GAT | Draft-only source schema/importer, additive database migration and tested revision-pinned assessment repository, alongside design/demo references | Approved blueprint, original bank/lessons/assets, HTTP/access integration, learner flow, admin review/publication and release evidence |
+| GAT | Draft source, revision-pinned assessments, staff inventory and synthetic learner start, resume and results | Approved blueprint, original bank/lessons/assets, live eligibility and learner flow, review/publication and hosted evidence |
 | Leagues | Server-only versioned policy/XP ledger, streaks, opt-in pseudonymous league repository and verified Maths/English completion outbox/delivery, plus preview screens | Approved reward/calendar/access rules, non-preview GAT completion adapter, learner/admin API/UI integration, worker rollout and hosted reconciliation/rollover evidence |
-| Automated essay marking | Drafts/submissions, fixture queue, provider-candidate validation/allowances, bounded fake-provider queue worker with leases/recovery, offline calibration and release/consent controls | Actual network adapter, supervised live dispatch/reconciliation and learner request/status flow; 12–16 scored anchors × 2 captured runs; evidence and activation |
+| Automated essay marking | Drafts/submissions, fixture queue, provider-candidate validation/allowances, simulated learner request/status/retry and queue-worker recovery, offline calibration and release/consent controls | Actual network adapter, supervised live dispatch/reconciliation and learner request/status flow; 12–16 scored anchors × 2 captured runs; evidence and activation |
 | Payments and finance | Priority 10: isolated fake orders/events/test grants and replay/reconciliation tests; existing tutor/essay usage valuations; detailed 24 Nov implementation plan | Choose bank/gateway route, production payer/order/access contracts, trusted confirmation, refunds/settlement/bank reconciliation, plan/customer dashboard, expenses/FX/cost attribution and monthly-close exports |
 | Marketing/support | Components and route handoff | Approved copy, honest feature claims, live support links/ownership, email delivery and access conversion |
 
@@ -243,7 +174,7 @@ On 28 November–2 December, time two representative 26-question Maths batches, 
 | Alvaro / business owner — confirm assignment | Merchant/entity/bank activation, rights-cleared reference materials, approved marketing, beta recruitment, webinar decision |
 | Primary support/incident owner + backup | Access/payment issues, child safeguarding escalation, provider suspension, holiday coverage and recovery |
 
-General feature execution remains paused during finals. William authorised the bounded P0 baseline reconciliation, diagnostic packet export, handoff refresh and populated-database upgrade/import tests; those tasks are complete locally. Leave feature agents, provider jobs, deploys and recruitment campaigns inactive until 28 November unless William separately changes that instruction.
+The finals pause ended on 28 November. The bounded reconciliation, diagnostic packet export, handoff and upgrade tests are complete locally. Use the [ordered checklist](HUMAN_ACTION_CHECKLIST_FROM_2026_11_28.md) to schedule review, provider setup, deployment and recruitment.
 
 When implementation resumes, parallelise independent ownership lanes, not Git state. Use isolated worktrees from the same agreed integration SHA. One coordinator owns merges. Content remains one claimed batch per PR, on the required exact branch. Release a claim only after its content change lands. Keep authored changes draft, bump revisions, regenerate packets and leave approvals to humans.
 
@@ -303,7 +234,7 @@ Each package needs an issue/owner, dependencies, exact baseline SHA, scope, esti
 
 - The local handover `5feff105` and integration `3e6bbade` are reconciled on `audit/reconcile-2026-11-16` at `2897e8e2`; the current handoff, audit and roadmap now record that state. Fetch again at restart and merge only if integration has advanced.
 - The 9 November chart request/handoff is no longer the active queue. `CURRENT_PROJECT_HANDOFF.md` was refreshed on 16 November with current scope, readiness counts, remaining decisions and evidence links.
-- Diagnose the current API timeout through logs/database/schema/readiness; verify web and API release identities and a real private-window Google invitation flow. Fresh invite, wrong email, revoked invite, sign-out and resume must behave correctly.
+- Verify hosted readiness and API/web release identities. If readiness times out, inspect logs, database connectivity and schema. Test a real private-window Google invitation flow. Fresh invite, wrong email, revoked invite, sign-out and resume must behave correctly.
 - Select a stable paid hosting tier before inviting learners, configure exact production-domain/OAuth callbacks, check mail links and keep review draft access isolated from learners.
 - Protect the shared release branches where supported. Resolve the integration-versus-`main` deploy contract with a reviewed integration promotion or a deliberate workflow change; do not force-push `main`.
 - Put credentials into the appropriate secret stores, not Git or these documents. Verify alert delivery, owners, cost ceilings and an actual restore/rollback path.
@@ -316,12 +247,12 @@ Each package needs an issue/owner, dependencies, exact baseline SHA, scope, esti
 - Triage the 45 Maths warnings and the 23 English baseline findings with actual examples and outcomes. Preserve harmless historical evidence while distinguishing accepted false positives from defects.
 - Extend/orchestrate release evidence so the exact candidate covers Maths, the selected English route, GAT, live essay evidence, league policy and, for payment launch, entitlements. Retain existing fail-closed Maths constraints.
 - Priority 6 handles locked lesson starts and failed practice starts, makes diagnostic recommendations prerequisite-aware in their wording, and provides manual recovery for unexpected page errors. Verify the real hosted sign-in, diagnostic-to-lesson and recovery journeys at restart; local tests do not establish hosted behaviour.
-- Priority 5 generates read-only JSON/Markdown planning reports for free beta and paid pilot in CI. Priority 15 adds opt-in database/API observations, exact candidate/freshness checks and a synthetic-database CI artifact. See [cross-subject readiness reporting](CROSS_SUBJECT_LAUNCH_READINESS.md). Human decisions, remaining subject/provider adapters and hosted/operational acceptance remain W1 work; a report artifact is not deployment approval. Follow-up preparation task 1 (25 Nov) closes the 19-item English technical review gap, adding dependency-aware prompt/rubric/assessment review. Actual academic/editorial decisions and publication remain pending.
+- Priority 5 generates read-only JSON/Markdown planning reports for free beta and paid pilot in CI. Priority 15 adds opt-in database/API observations, exact candidate/freshness checks and a synthetic-database CI artifact. See [cross-subject readiness reporting](operations/CROSS_SUBJECT_LAUNCH_READINESS.md). Human decisions, remaining subject/provider adapters and hosted/operational acceptance remain W1 work; a report artifact is not deployment approval. Follow-up preparation task 1 (25 Nov) closes the 19-item English technical review gap, adding dependency-aware prompt/rubric/assessment review. Actual academic/editorial decisions and publication remain pending.
 - Verify source/content hashes, current human decisions and publication in staging. Use the existing lifecycle; do not bulk stamp approvals/statuses from a script.
 
 ### W2 — GAT production subject
 
-- Priority 7 completes the schema/persistence/assessment foundation locally: draft-only MCQ contracts, transactional revisioned imports, protected pools, resumable sessions, autosave/conflicts, server deadlines and deterministic scores. See [GAT foundation](GAT_ASSESSMENT_FOUNDATION.md). It has no registered learner route; do not count this as the complete W2 vertical slice or reduce the estimate without sizing the remaining work.
+- Priority 7 completes the schema/persistence/assessment foundation locally: draft-only MCQ contracts, transactional revisioned imports, protected pools, resumable sessions, autosave/conflicts, server deadlines and deterministic scores. See [GAT foundation](platform/GAT_ASSESSMENT_FOUNDATION.md). [The synthetic learner flow](evidence/GAT_TEST_LEARNER_FLOW_2026_11_28.md) now exercises that foundation with signed test accounts. Real content, learner eligibility, publication and hosted acceptance remain W2 work.
 - Agree an educator-reviewed blueprint and clearly labelled pilot scope. Use original or licensed items with recorded provenance; pin content revisions and protected/learning roles.
 - Give GAT its own valid subject identity. Reuse assessment patterns where they fit without forcing GAT into Mathematics-specific outcome namespaces or pretending it is an English question.
 - Support authorised start/resume, server-pinned item order, autosave, deterministic scoring, completion/result, ownership checks and progress. Test refresh, second device, duplicate submission and expired/interrupted session behaviour.
@@ -331,7 +262,7 @@ Each package needs an issue/owner, dependencies, exact baseline SHA, scope, esti
 
 ### W3 — Real automated essay marking
 
-- Priority 9 now exercises the provider-candidate queue with a bounded, zero-network fake worker, atomic validation/allowance completion, lease recovery and privacy-safe errors. See [offline essay worker](ESSAY_FAKE_WORKER.md). Fake outputs are hidden from learner reports and do not count as live delivery or calibration evidence. Supervised live dispatch, real-provider accounting/timeouts, access/release checks and the learner journey remain.
+- The [simulated essay learner flow](evidence/ESSAY_JOB_ORCHESTRATION_2026_11_29.md) covers request and status, atomic reservation and enqueue, reload, timeout recovery and explicit retry. W3 still requires supervised real dispatch, real-provider accounting, calibrated output, consent and learner report delivery.
 - Implement the actual provider adapter and bounded runner using the existing provider protocol and durable attempt repository. Wire a learner-authorised request/status/report journey; the current fixture endpoint must not masquerade as live feedback.
 - Pin essay, prompt, rubric, model and policy identity. Validate schema, complete criterion coverage and exact evidence spans before exposing output.
 - Handle timeouts, provider failures, malformed output, abandoned jobs and duplicate requests without double charging or repeated feedback consumption. Expose recoverable status and a support/request ID; keep essays out of logs/analytics.
@@ -342,7 +273,7 @@ Each package needs an issue/owner, dependencies, exact baseline SHA, scope, esti
 
 ### W4 — League and basic streak
 
-- Priority 8 supplies the server-side policy/ledger/streak/league foundation. Priority 13 adds verified Maths/English completion adapters, transactional outbox capture, atomic XP/receipt delivery and bounded reconciliation/retries. Migration 60 enables no account or worker; GAT previews and protected diagnostics/mocks earn no XP. See [engagement foundation](ENGAGEMENT_FOUNDATION.md) and [completion delivery](ENGAGEMENT_COMPLETION_DELIVERY.md). Production reward policy, worker rollout, GAT publication/runtime, W4 acceptance and UI delivery remain outstanding.
+- Priority 8 supplies the server-side policy/ledger/streak/league foundation. Priority 13 adds verified Maths/English completion adapters, transactional outbox capture, atomic XP/receipt delivery and bounded reconciliation/retries. Migration 60 enables no account or worker; GAT previews and protected diagnostics/mocks earn no XP. See [engagement foundation](platform/ENGAGEMENT_FOUNDATION.md) and [completion delivery](platform/ENGAGEMENT_COMPLETION_DELIVERY.md). Production reward policy, worker rollout, GAT publication/runtime, W4 acceptance and UI delivery remain outstanding.
 - Freeze eligible learning actions and XP amounts. Prefer completion/consistent practice over answer speed; no repeated XP from request replay, refresh, hint spam or submitting the same activity twice. Protected assessment design must not incentivise answer farming.
 - Store append-only XP events with a unique learner/source/action identity and derive totals from them. Correct an error with a compensating event, not silent history edits.
 - Define one pilot week boundary (proposed: Monday 00:00 Asia/Jakarta), UTC storage, tie handling, late events, excluded/revoked accounts and a reproducible reset. Do not let changing a device timezone earn extra daily rewards.
@@ -352,7 +283,7 @@ Each package needs an issue/owner, dependencies, exact baseline SHA, scope, esti
 
 ### W5 — Payment and paid access
 
-- The detailed [billing and finance plan](BILLING_FINANCE_OPERATIONS_PLAN_2026_11_24.md)
+- The detailed [billing and finance plan](billing/BILLING_FINANCE_OPERATIONS_PLAN_2026_11_24.md)
   defines B0–B5 business decisions, data model, state machines, APIs/jobs, tests, reporting,
   cost/FX treatment and monthly close. Work starts after 28 November; the bank/agency route
   remains undecided. Select one trusted direct-bank or gateway integration on actual evidence.
@@ -365,7 +296,7 @@ Each package needs an issue/owner, dependencies, exact baseline SHA, scope, esti
   acceptance. Operational micro-SGD cost valuations, supplier invoices, IDR conversions and
   cash payments remain separate quantities. Human/accountant approval sets policy.
 
-- Priority 10 now supplies an isolated, disabled-by-default fake-gateway foundation, with immutable server prices, idempotent orders, signed test notifications, atomic access changes and reconciliation/concurrency/rollback tests. See [fake payment foundation](FAKE_PAYMENT_FOUNDATION.md). No production prices, merchant, routes or API enforcement are enabled; this is preparation for W5, not its acceptance or a basis for reducing the remaining estimate without sizing integration.
+- Priority 10 now supplies an isolated, disabled-by-default fake-gateway foundation, with immutable server prices, idempotent orders, signed test notifications, atomic access changes and reconciliation/concurrency/rollback tests. See [fake payment foundation](billing/FAKE_PAYMENT_FOUNDATION.md). No production prices, merchant, routes or API enforcement are enabled; this is preparation for W5, not its acceptance or a basis for reducing the remaining estimate without sizing integration.
 - Separate merchant eligibility from customer geography. Confirm the collecting entity, approved bank account, payer details, access dates, tax/invoice responsibilities and refund policy with the business owner before production activation.
 - Implement server-priced orders in IDR, stable order/transaction references and separate order, checkout, payment, access, refund and payout states. The payer may differ from the learner and consenting guardian.
 - Verify provider notifications using the selected provider's documented mechanism, check order/amount/currency and process duplicate/delayed/out-of-order events safely. Reconcile missing notifications against provider status. A browser success redirect must not grant access.
@@ -389,19 +320,19 @@ Each package needs an issue/owner, dependencies, exact baseline SHA, scope, esti
   local browser journeys now pass without expected failures. A combined real-database/backend
   journey also covers fake payment replay/refund, GAT resume, the separate fake essay-worker process,
   verified XP and league opt-out. This does not add connected GAT/league/payment learner routes or
-  activate live services. See [the current journey evidence](LOCAL_FOUNDATION_JOURNEYS_2026_11_18.md).
+  activate live services. See [the current journey evidence](evidence/LOCAL_FOUNDATION_JOURNEYS_2026_11_18.md).
 - Priority 12 adds protected-asset authorization, raw-evidence browser permission restrictions,
   tutor reservation ownership checks and wider tutor leakage filtering. Migration `202611170059`
   is required before deployment; readiness checks effective browser read permissions. Local
   security/ownership regressions and the existing replay suites pass. This does not replace hosted
-  acceptance or adversarial/live-provider evaluation; see [the security report](SECURITY_OWNERSHIP_REVIEW_2026_11_17.md).
-- Priority 11 consolidated the preparation code into local commits and passed the combined suites/build after fixing erasure-preview integration, actual Next.js refetching retry and generated-artifact linting. Its two recorded browser expected failures were repaired in Priority 14. See [consolidation evidence and limits](CONSOLIDATION_REVIEW_2026_11_17.md). This is local engineering evidence; GitHub candidate CI and hosted release acceptance remain outstanding.
+  acceptance or adversarial/live-provider evaluation; see [the security report](evidence/SECURITY_OWNERSHIP_REVIEW_2026_11_17.md).
+- Priority 11 consolidated the preparation code into local commits and passed the combined suites/build after fixing erasure-preview integration, actual Next.js refetching retry and generated-artifact linting. Its two recorded browser expected failures were repaired in Priority 14. See [consolidation evidence and limits](evidence/CONSOLIDATION_REVIEW_2026_11_17.md). This is local engineering evidence; GitHub candidate CI and hosted release acceptance remain outstanding.
 - Run CI on the exact candidate, including migrations/PostgreSQL, contracts/web, authenticated browser journeys and applicable batch checks. Explain legitimately skipped jobs; do not accept missing required evidence for changed scope.
-- Priority 4 now supplies automated predecessor-migration, content-upgrade, collision, rollback and replay cases in CI; all four pass locally. See [populated-database regression coverage](POPULATED_DATABASE_UPGRADE_TESTS.md). Before release, also rehearse against an authorised disposable copy of the actual preceding hosted database; the synthetic predecessor fixture does not replace that operational evidence.
+- Priority 4 now supplies automated predecessor-migration, content-upgrade, collision, rollback and replay cases in CI; all four pass locally. See [populated-database regression coverage](evidence/POPULATED_DATABASE_UPGRADE_TESTS.md). Before release, also rehearse against an authorised disposable copy of the actual preceding hosted database; the synthetic predecessor fixture does not replace that operational evidence.
 - Rehearse backup restore and application rollback with explicit owners and a recorded RPO/RTO target. Keep raw backups/private essays out of Git and obey operational retention.
 - Priority 16 adds exported-snapshot restore comparison for all discovered application tables,
   sequence/table ACL/RLS checks, populated foundation restart/replay regressions and read-only
-  aggregate operator diagnostics. The [recovery/rollback runbook](RECOVERY_ROLLBACK_2026_11_19.md)
+  aggregate operator diagnostics. The [recovery/rollback runbook](operations/RECOVERY_ROLLBACK_2026_11_19.md)
   gives pause/restart order and external-system limits. Local restore proof does not establish
   hosted PITR, file-byte recovery, a previous-SHA deployment rollback or production RPO/RTO.
 - Complete 390/768/1,440-pixel, keyboard and real phone screen-reader journeys, including maths/diagram alt text, timed assessments, league announcements and essay status/errors.
@@ -428,7 +359,7 @@ Track weekly: assigned items, academically approved current revisions, editorial
 ## 9. Collection route decision and business finance — updated 24 November
 
 **No bank, gateway or payment agency is confirmed.** Use the detailed
-[payments/business-finance plan](BILLING_FINANCE_OPERATIONS_PLAN_2026_11_24.md) as the
+[payments/business-finance plan](billing/BILLING_FINANCE_OPERATIONS_PLAN_2026_11_24.md) as the
 current contract. Bank transfer is a payment method; it can be collected through a
 bank's own trusted integration or a third party. The earlier vendor shortlist was
 research, not a selection or activation.
@@ -529,4 +460,4 @@ Claude/Codex should start the first post-finals session in this order:
 5. Run appropriate checks, submit bounded PRs with evidence, and keep the milestone table accurate. Reforecast from observed effort rather than adding untracked scope.
 6. Stop before any release gate that lacks real evidence. Report the exact owner/action needed; never manufacture approvals or silently lower the product requirements.
 
-Unresolved M0 choices: exact reviewer roster/hours; actual AI seats/usage availability and bounded lane ownership; any additional human implementation owner; approved GAT blueprint/volume; English route; whether production Maths full mocks are promised; N2 reopening; diagnostic shared-plan exception; collecting entity/merchant/bank eligibility; pass price/access/refund terms; separate development-subscription and production-provider budgets; hosting/domain; safeguarding/support/holiday cover. Resolve them at restart rather than assigning William project work during finals.
+Unresolved M0 choices: exact reviewer roster/hours; actual AI seats/usage availability and bounded lane ownership; any additional human implementation owner; approved GAT blueprint/volume; English route; whether production Maths full mocks are promised; N2 reopening; diagnostic shared-plan exception; collecting entity/merchant/bank eligibility; pass price/access/refund terms; separate development-subscription and production-provider budgets; hosting/domain; safeguarding/support/holiday cover. Record each decision at restart with its owner and due date.
