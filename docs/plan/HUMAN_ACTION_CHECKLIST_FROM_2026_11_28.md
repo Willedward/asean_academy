@@ -1,126 +1,303 @@
-# Human action checklist — from 28 November 2026
+# Post-finals human checklist and engineering handoff
 
-Prepared 23 November for William and collaborators after preparation priorities 1–17.
-Updated 24 November with the [detailed payments/business-finance plan](BILLING_FINANCE_OPERATIONS_PLAN_2026_11_24.md).
-Updated 25 November: [English review coverage](ENGLISH_REVIEW_COVERAGE_2026_11_25.md) now
-supports all 382 records; human decisions remain outstanding. Use the matching API/web and migration 61.
-Follow-up task 2 adds [test-mode usage/cost extraction](AI_USAGE_COST_EXTRACTION_2026_11_25.md);
-owner/accountant decisions and production invoice/charge evidence remain pending. These
-micro-SGD execution valuations must not be used as complete supplier bills or cash spending.
-Follow-up task 3 [measures startup/readiness](STARTUP_READINESS_PERFORMANCE_2026_11_25.md)
-and removes duplicate cold validation; measure startup/idle-resume/concurrent probes on the
-exact hosted candidate after finals before setting latency or capacity promises.
-Updated 26 November: [all 27 configured Chromium journeys](BROWSER_REGRESSION_2026_11_26.md)
-pass on the latest local application candidate. Hosted authentication, live integrations,
-real-device/accessibility and release acceptance remain human/operator work after finals.
-Follow-up task 5 [checks review/reporting privacy](REVIEW_REPORT_PRIVACY_2026_11_26.md).
-Current academic/content roles retain their documented review boundaries; local cost reports
-remain private operator artifacts, not a new finance portal or an approved data-sharing policy.
-Follow-up task 6 provides an [automated restart/evidence check](RESTART_EVIDENCE_CHECK_2026_11_26.md).
-Run strict mode on the chosen clean candidate; collect genuinely fresh missing reports.
-A green structural CI step does not clear stale-candidate or release blockers.
-This is a planning checklist, not a record of approval. Recheck Git, hosting, review
-state and the linked roadmap at restart; the work may have changed. All owners other
-than William are proposed until confirmed. Reviewer capacity and duration remain unknown.
+Updated 29 November 2026, Asia/Singapore. Repository baseline for this checklist is
+`bd22d4e6` on `audit/reconcile-2026-11-16`. On that commit all 32 local Chromium journeys
+passed, including the simulated essay timeout and retry. GAT has a draft-only assessment
+foundation, staff inventory and synthetic learner journey. Leagues have a reward ledger,
+verified Maths and English completion delivery and a synthetic opt-in learner journey.
+Essay marking has a simulated queue and recovery journey. Payments and cost extraction
+have test foundations. Verify the current hosted candidate, content decisions and external
+accounts at restart. [Project handoff](CURRENT_PROJECT_HANDOFF.md),
+[GAT rehearsal](GAT_TEST_LEARNER_FLOW_2026_11_28.md),
+[League rehearsal](ENGAGEMENT_TEST_LEARNER_FLOW_2026_11_28.md),
+[Essay rehearsal](ESSAY_JOB_ORCHESTRATION_2026_11_29.md),
+[Payment foundation](FAKE_PAYMENT_FOUNDATION.md).
 
-The targets are invited free beta in late December 2026 and a small paid pilot in early
-January 2027. Maths, English, GAT, leagues and real automated essay marking are required;
-the tutor remains in scope. These dates are **not commitments**: move them if review,
-provider, privacy, technical or acceptance gates are not met. William expects 30–40
-hours/week; reviewers and Alvaro are part-time, with actual hours to be confirmed.
+**Target** — invited free beta in late December 2026, then a small paid pilot in early
+January 2027. Both include Maths, English, GAT, leagues, real automated essay feedback
+and the tutor. Retain the roadmap's 14 meaningful beta days and a witnessed league
+rollover before charging families. William has 30–40 hours per week. Confirm Alvaro's
+and each reviewer's availability before forecasting dates. [Launch roadmap](LAUNCH_EXECUTION_ROADMAP_2026_11_16.md).
 
-## First: restart and assign owners (28–30 November)
+## Human actions in execution order
 
-| Human action | Proposed owner / prerequisite | Output and completion criterion |
+Start with steps 1–2. Steps 3–8 have different owners and can overlap. Begin step 9
+as soon as reviewer access works and the first batches are stable. Steps 10–13 require
+specific builds or evidence from the engineering section below. Engineering can start
+once the decisions for its own work package are recorded.
+
+For each unchecked action, record the named owner, due date, affected revision or policy,
+decision and evidence link. Owners other than William are proposed. Keep credentials,
+raw essays, guardian records and bank or customer documents in approved private storage.
+
+### 1. Confirm access and the release candidate
+
+- [ ] **William** chooses the integration owner and release route. Confirm the GitHub
+  branch and PR state, how the selected commit reaches the protected production workflow,
+  who can deploy and roll back, and where staging/review and learner environments live.
+  Confirm access to hosting, Supabase, Google OAuth, DNS and secret stores. Approve the
+  learner hosting budget and primary domain. Record Git SHA, API/web runtime identities
+  and schema version. The rehearsal at `bd22d4e6` had browser evidence for that exact
+  commit and still needed fresh startup and launch-readiness reports. Engineering can
+  collect the reports after the environment and candidate are chosen.
+- [ ] **William and one reviewer** sign in with Google in a private window using a
+  fresh invitation. Verify that the reviewer sees the correct content scope and a
+  learner or ordinary account cannot access reviewer material. Check wrong-email and
+  revoked invitations, and confirm reviewer identity, permitted roles and access to
+  the current packets. Give reviewers the verified review URL and assignment list.
+  [Maths reviewer guide](MATH_REVIEWER_GUIDE.md), [Beta operations](BETA_OPERATIONS.md),
+  [Deployment runbook](DEPLOYMENT_AUTOMATION_OBSERVABILITY.md).
+
+### 2. Assign owners, review hours and backups
+
+- [ ] **William** names Maths, English and GAT academic reviewers, editorial coverage
+  for each subject, an English essay calibrator, an academic administrator for publication,
+  and owners for safeguarding/privacy, business/finance, and support/incidents. Name a
+  backup for deployment, incidents and payment exceptions. Confirm holiday coverage.
+  Put Alvaro's actual assignments and hours in the roster.
+- [ ] **Subject leads** commit weekly hours and time a representative sample early.
+  Use two 26-question Maths batches, one four-question diagnostic batch, two English
+  groups and two lessons as the starting sample. Record time per item and lesson,
+  correction rate and available re-review time. Forecast from the slowest required
+  lane and revisit by **6 December** alongside external provider and payment lead times.
+  [Roadmap capacity model](LAUNCH_EXECUTION_ROADMAP_2026_11_16.md#human-review-is-a-separate-capacity-budget).
+
+### 3. Freeze the beta scope and resolve content decisions
+
+- [ ] **William and the Maths lead** settle whether to reopen N2, how to bring the
+  five legacy N1 seed questions under batch ownership and fix answer-revealing alt text,
+  the intended reading of `n5-l1-515`, and the diagnostic outcome tags
+  **B13, E13, B28, E27 and E28**. Agree how to correct their shared plan across the
+  19 diagnostic manifests. Decide whether a production Maths full mock is a pilot
+  promise. The 38-item baseline and endline are separate diagnostic forms. A promised
+  full mock needs its own content, runtime and review.
+- [ ] **William and the English lead** choose the actual first learner route, which
+  lessons/forms it exposes, the diagnostic design and any English mocks offered in the
+  pilot. Provide the approved scope and assessment inventory to reviewers.
+- [ ] **GAT lead and William** approve reasoning families, practice/lesson scope,
+  form lengths, timing, difficulty, scoring and baseline/endline equivalence. The
+  roadmap sizing of 60 practice items, 30 baseline, 30 endline and eight strategy
+  lessons is a proposal. Agree eligibility, attempts/retakes and how results are
+  described to families. Secure rights-cleared references and diagrams for all subjects
+  and use original or licensed passages, questions and assets. Record provenance.
+  [Reconciliation decisions](REPOSITORY_RECONCILIATION_AUDIT_2026_11_16.md),
+  [Roadmap scope](LAUNCH_EXECUTION_ROADMAP_2026_11_16.md#3-release-scope-that-is-small-enough-to-estimate).
+
+### 4. Agree safeguarding, consent and data handling
+
+- [ ] **William, the privacy/safeguarding owner and qualified local advisers as needed**
+  decide cohort ages and eligibility, how learners, consenting guardians and payers are
+  verified and linked, and what each can see. Approve plain-language privacy/AI notices,
+  consent grant, expiry and revocation, student-data access/export/deletion, retention,
+  raw essay and provider data handling, and how a parent reports a concern or appeals
+  feedback. Name who can act on requests and suspend a feature. Store actual consent
+  evidence privately and use the application's supported record for each learner.
+  [Privacy operations](B3_OPERATIONAL_PRIVACY_RELEASE_CONTROLS.md),
+  [Essay release and consent controls](ENGLISH_ESSAY_LIVE_RELEASE_GATE.md).
+
+### 5. Choose the AI configuration and prepare calibration
+
+- [ ] **William, the educators and privacy owner** select the real essay provider/model
+  candidate and confirm the tutor pilot configuration. Approve production API accounts,
+  spending caps, timeout and suspension expectations, data-processing terms, retention,
+  region and subprocessors before transmitting private examples. Record the exact
+  provider/model/prompt/rubric/policy to evaluate. Set the learner-facing description,
+  limits and appeals path. Budget production inference separately from Claude/Codex
+  development subscriptions.
+- [ ] **English calibrator** selects 12–16 authorised private essay anchors pinned to
+  the exact prompts and rubric. Score every anchor once by criterion and cover weak
+  through strong work, off-topic, memorised, very short, error-heavy and adversarial
+  inputs. Prepare to observe two real provider captures per anchor in step 10.
+  [Calibration criteria](ENGLISH_ESSAY_CALIBRATION_GATE.md),
+  [Tutor integration and safety outcomes](AI_TUTOR_FRONTEND_BACKEND_HANDOFF.md).
+
+### 6. Approve production reward and league rules
+
+- [ ] **William and the safeguarding/product owner** choose eligible users and cohorts,
+  which verified activities earn XP or extend a streak, GAT eligibility, caps,
+  duplicate/late-event treatment, timezone and cutoff, weekly reset, tie rule,
+  pseudonyms, visibility, opt-in and immediate opt-out. Confirm private progress stays
+  available on opt-out. Record a policy version and examples for engineering tests.
+  [Engagement foundation](ENGAGEMENT_FOUNDATION.md),
+  [Verified completion delivery](ENGAGEMENT_COMPLETION_DELIVERY.md).
+
+### 7. Start bank or gateway setup and freeze commercial terms
+
+- [ ] **William and proposed business owner Alvaro** confirm the Indonesian collecting
+  entity and authorised bank account. Obtain actual eligibility, onboarding documents,
+  channel activation, sandbox/API access, fees, confirmation latency, payout reports
+  and refund/support terms. Compare a trusted direct bank feed with one third-party
+  collector. Decide which domestic methods are promised and whether foreign-issued
+  Malaysian or Vietnamese cards are in the first pilot. Confirm the actual enabled
+  channels before making a public promise. Bank route and provider are currently open.
+- [ ] **The business owner and William** approve a versioned offer with IDR price,
+  included subjects and quotas, service interval and access start, payment expiry/late
+  credit, renewal or repurchase, duplicate purchases, refunds, discrepancies and
+  disputes. Specify what the payer sees and how support handles failed linking or a
+  payment held for review. The roadmap proposes one one-off pass. Record any approved
+  change before engineering prices orders.
+- [ ] **The business owner and accountant** approve who can verify credits, approve
+  refunds/expenses, view private exports and close or reopen a month. Agree plan and
+  learner counts, sales/refunds/fees/payouts, cost categories, receipt and applicable
+  tax/accounting treatment, reporting timezone, IDR FX source/date/rounding, and
+  reconciliation/retention rules. Decide the acceptable activation delay. Consider a
+  staffed, explicitly disclosed manual transfer pilot only as a separate decision if
+  trusted automatic confirmation is unavailable. A payer screenshot can open a support
+  case. Bank-origin evidence is required to confirm a credit.
+  [Payment route scorecard and billing decisions](BILLING_FINANCE_OPERATIONS_PLAN_2026_11_24.md#3-decisions-required-at-m0-2830-november).
+
+### 8. Arrange communications, support and recruitment
+
+- [ ] **Alvaro or the named business owner** confirms the invited cohort, messaging
+  schedule and landing-page copy, scope claims and approved branding. Check the
+  applicable official scholarship calendar before quoting dates. Use permissioned
+  testimonials and authorised source material. Decide whether to make videos or run a
+  webinar. Keep referrals and broader campaigns optional unless separately approved.
+- [ ] **William and the support owner** approve the public inbox, WhatsApp link,
+  sending domain, access and receipt email wording, privacy/AI notices, help and
+  refund wording, support hours and holiday cover. Test that a message sent from a
+  phone reaches a named responder. Prepare private triage for access/payment problems,
+  content reports, appeals, data requests and safeguarding. Confirm alert recipients
+  and who can pause learner access, the AI worker or new payments.
+  [Marketing handoff](PUBLIC_MARKETING_SITE_HANDOFF.md),
+  [Beta operations](BETA_OPERATIONS.md).
+
+### 9. Review, correct and publish content in this order
+
+Review stable batches in parallel across subjects. In `/admin/content`, use the current
+packet and protected preview. Earlier Maths inventory was 94 batches, 90 technically
+ready and four complete. Refresh readiness before assigning. Check current academic
+and editorial decisions separately from publication.
+
+1. [ ] **Protected diagnostics first.** Maths reviewers independently solve all 19
+   diagnostic batches and walk both assembled 38-item forms. Check outcome tags, marks,
+   alternate answers, balance and isolation. English educators try baseline, endline
+   and reserve as complete **43-part, 60-minute** forms. Check **15 vocabulary items
+   at roughly one minute each**, banked/open cloze and one narrative plus one factual
+   passage per form. Assess answer keys, acceptable alternatives, timing and matched
+   difficulty. GAT diagnostics enter this queue when the blueprint and forms are ready.
+2. [ ] **First learner journey and foundations.** Review Maths Sec 1 number, fractions,
+   percentages and ratio once affected N2/seed questions are settled. Review English
+   vocabulary, grammar and cloze on the chosen introductory route. Check lessons,
+   examples, questions, hints and feedback together.
+3. [ ] **Remaining Maths across both school years.** Review algebra and graphs, then
+   geometry and measurement, then statistics and probability. Solve each item first.
+   Check accepted and rejected answers, workings, diagrams, chart labels, alt text,
+   difficulty and marking. Triage the 45 previously reported warnings against the
+   actual items and record which need edits.
+4. [ ] **Remaining English and GAT.** English educators check reading/writing,
+   passages, examples, prompts, rubric and form dependencies. Triage the 23 previously
+   reported English findings. GAT reviewers independently solve every promised item.
+   Look for multiple plausible rules, broken distractors, figure/alt-text issues
+   and overlap with protected forms. Run timing trials. Verify that lessons, practice,
+   hints and tutor material preserve the protected pools.
+5. [ ] **Re-review changes and confirm publication.** Reviewers record their own
+   academic and editorial decisions on each exact revision. When engineering changes
+   an item, inspect the bumped revision and regenerated packet before approving it.
+   Academic administrators record publication requests through the supported workflow.
+   After release, independently verify the assembled forms, source/import identities
+   and the actual learner-visible catalogue. Maintain a weekly scoreboard of reviewed
+   current revisions, corrections awaiting re-review and published revisions.
+   [Maths reviewer guide](MATH_REVIEWER_GUIDE.md),
+   [English review workflow](ENGLISH_REVIEW_COVERAGE_2026_11_25.md),
+   [English diagnostic specification](ENGLISH_DIAGNOSTIC_60_MINUTE_V2.md),
+   [GAT staff inventory](GAT_ADMINISTRATION_2026_11_27.md).
+
+### 10. Evaluate real model outputs and record the release decisions
+
+- [ ] **English calibrator** reviews two captured outputs per anchor from the real
+  essay adapter. Use the existing thresholds for evidence fidelity, agreement,
+  repeatability, usefulness, child-appropriate tone, safety, claims, cost and
+  latency. Record observations in private storage and import the aggregate through
+  `/admin/essay-feedback`. If the candidate changes or fails, evaluate the updated
+  configuration before release.
+- [ ] **Privacy owner and academic administrator** record the exact privacy and
+  safeguarding review and explicit essay release decision. Record and verify
+  each learner's current guardian consent before granting that learner access.
+  **William** verifies the deployment setting after calibration, privacy review
+  and academic release pass. Exercise revocation, suspension and an ineligible account.
+- [ ] **Maths educator and William** run the real tutor teaching/safety evaluation for
+  the chosen configuration. Check answer-lock behaviour, hints, incorrect or unsafe
+  outputs, maths formatting, timeout/limit messaging and the actual latency and costs.
+  Record a named escalation path for tutor and essay reports.
+  [Calibration gate](ENGLISH_ESSAY_CALIBRATION_GATE.md),
+  [Live essay release workflow](ENGLISH_ESSAY_LIVE_RELEASE_GATE.md).
+
+### 11. Witness hosted acceptance and recovery
+
+- [ ] **William and named testers** use fresh staging accounts for invitation,
+  onboarding, Maths/English diagnostic timing, lessons and checkpoints, GAT
+  start/resume/expiry/results, progress, tutor, essay consent/request/failure/retry/report
+  and league opt-in/private progress. Exercise refresh, interruption and a second
+  device. Verify published revision identities, private-data boundaries and correct
+  login/session behaviour. Walk core paths on phone, tablet and desktop with keyboard
+  and a real screen reader.
+- [ ] **Primary and backup operators** rehearse the preceding hosted database upgrade
+  and recovery on an authorised isolated target. Witness restore of database and
+  relevant files, access and progress, application rollback, recovery time and data-loss
+  window, alert delivery and escalation. Test deletion/export and document relevant
+  provider/worker and payment restart or reconciliation steps. Re-run final smoke after
+  a candidate change and capture SHA, configuration, results and open issues.
+  [Recovery runbook](RECOVERY_ROLLBACK_2026_11_19.md),
+  [Release operations](RELEASE_OPERATIONS.md).
+
+### 12. Run founder alpha, then decide and operate the free beta
+
+- [ ] **William and support** observe founder/friendly users on the complete hosted
+  scope. Fix and repeat broken journeys. William records a go/no-go with the exact
+  candidate, content, consent, support coverage, budget and unresolved issues. Invite
+  the agreed free cohort only after required evidence passes.
+- [ ] **William, educators and support** log repeat usage, task completion, accessibility,
+  learner/parent feedback, incidents and real cost/latency. Witness a live league
+  rollover and reconcile XP/rank. Review a random 5% of beta essay feedback plus
+  every appeal/safety flag, as planned. Count at least 14 meaningful beta days before
+  paid access. Shift the paid date if the beta is delayed or required evidence is
+  incomplete. [Roadmap release gates](LAUNCH_EXECUTION_ROADMAP_2026_11_16.md#11-gates-measurements-and-release-record).
+
+### 13. Witness payments and finance, then decide the paid pilot
+
+- [ ] **Business owner and finance operator**, in parallel with beta where ready, witness
+  sandbox acceptance and separately authorise a controlled real purchase and refund
+  before the first family payment. Verify the right learner gets exactly the agreed
+  access after trusted confirmation. Check pending, delayed, duplicate, ambiguous,
+  expired and refunded payments, measured activation delay, receipt delivery, actual
+  fees and payout credited at the bank. Trial supported foreign methods if promised.
+  If a manual route was approved, rehearse statement matching and the disclosed
+  turnaround. Resolve live exceptions through the named operator.
+- [ ] **Finance preparer and reviewer** compare plan/learner totals, refunds, provider
+  fees and payouts to source/bank records. Compare estimated AI usage costs with
+  supplier invoices and cash paid, with separate totals. Test privacy-limited exports, FX and
+  versioned close/reopen. Confirm who owns daily reconciliation and expense evidence.
+- [ ] **William and the business owner** sign the paid go/no-go on the exact candidate
+  after beta, subject/AI/privacy, trusted collection, finance and support gates pass.
+  Confirm offer, cohort size, access/consent and holiday cover. During the pilot,
+  review exceptions and actual cost/support load. Prepare a provisional close in
+  the first 3–5 business days after month-end and finalise with the accountant.
+  Version later corrections. Make a separate evidence-based decision before
+  broadening recruitment. [Payment acceptance and finance operations](BILLING_FINANCE_OPERATIONS_PLAN_2026_11_24.md#10-financial-records-and-monthly-close).
+
+## Remaining technical gaps and execution order
+
+Start each package when its listed inputs are ready. Content review, provider onboarding
+and payment onboarding can overlap with engineering. Reserve the final candidate checks
+for the reviewed release. The package numbers in parentheses refer to the launch roadmap
+or billing plan.
+
+| Order and package | Human input | Engineering remaining and acceptance evidence |
 | --- | --- | --- |
-| Refresh the actual release candidate, Git branches, hosting and outstanding PRs; verify who has access. | William; a technical collaborator can gather evidence. | Record exact SHA, integration state, hosted API/web versions, environment, outstanding changes and one integration owner. Run current CI and the strict restart/evidence check; repair structural issues and refresh genuine current-candidate evidence. Reconcile rather than overwrite local work. |
-| Name Maths, English, editorial and GAT reviewers and book weekly hours. | William and subject owners. | Named people with access, committed hours, weekly targets and escalation contact; track actual reviewed current revisions, corrections and re-review. If hours are unknown, date forecast is unknown. |
-| Decide scope and unresolved content issues: N2, the five legacy seed questions, diagnostic outcome tags B13/E13/B28/E27/E28, `n5-l1-515`, Maths full-mock promise, English route and GAT blueprint/content ownership. | William with subject educators; inspect [handoff](CURRENT_PROJECT_HANDOFF.md) and [roadmap](LAUNCH_EXECUTION_ROADMAP_2026_11_16.md). | Written decisions with owner, rationale and affected items; freeze each batch only after relevant corrections. |
-| Confirm collecting entity/account and evaluate direct bank integration versus third-party collection; no bank/gateway is selected. | William / business owner with Alvaro; compare actual bank/API/feed access, merchant eligibility, payment methods, fees, refunds, payout reporting and support. | Dated route/capability decision, actual application/contact and lead times; no minute-level automation promise without trusted confirmation. Manual-assisted pilot is a separate disclosed decision. |
-| Freeze commercial and financial policies before selling. | Business owner with William, privacy owner and Indonesian accountant; use B0 in the detailed plan. | Versioned price/plan/features/quotas, payer–learner linking, service start/end, renewal/duplicate purchase/refund, receipt/tax/recognition/FX/retention rules and finance authority. No automatic policy approval. |
-| Decide pilot cohorts, safeguarding, consent, privacy/retention and support ownership. | William and business/privacy owner; seek qualified local advice where needed. | Agreed age/guardian process, data handling and deletion commitments, owner and backup, support hours and incident escalation. |
+| **1. Restore and verify staging (W0)** | Steps 1–2, chosen branch/deploy owner, access and hosting | Reconcile newer integration changes if any, establish a reviewed candidate PR and run GitHub CI. Apply compatible upgrades on a disposable copy first and deploy the agreed staging candidate. Verify Google callbacks, API/web SHA and database schema, draft/reviewer access, cold/warm/idle/concurrent readiness, and monitoring for the planned cohort. Collect fresh exact-candidate reports. |
+| **2. Unblock reviews and integrate content release (W1)** | Steps 3 and 9, decisions and reviewer changes | Correct sanctioned diagnostic metadata and legacy seed ownership, resolve assigned warnings/findings, and regenerate current packets. Use one claimed batch per question-content PR, bump revisions, keep source draft through review and validate. Finish subject-level publication/readiness adapters and verify immutable imports. Scope Maths full-mock engineering only if promised. If required, build its protected forms, session, timing, marking/results and review path separately from diagnostics. |
+| **3. Connect real GAT (W2)** | Steps 3–4, approved blueprint/provenance, eligibility and review | Reuse revision-pinned persistence, deterministic scoring and staff inventory. Add real content/lesson imports, item and form review/publication, production navigation, eligibility and retake rules, session and progress UI, accessibility and authoritative readiness. Prove reviewed protected forms stay isolated and deadline, resume and repeat submission work on the hosted candidate. |
+| **4. Deliver real essay marking and finish tutor acceptance (W3)** | Steps 4–5 before private capture, step 10 before activation | Add the selected network adapter with bounded calls and supervised worker scheduling. Use atomic reservation and enqueue, durable request/status/report, pinned identities, schema and evidence validation, per-user/global caps and exact release/consent checks. Reconcile timed-out or indeterminate provider charges before retrying. Build supportable status, safe errors, alerts and pause/restart controls. Capture private real calibration runs using the approved setup. Wire real feedback after clearance and verify hosted tutor safety, latency and spend. |
+| **5. Ship live XP, streaks and leagues (W4)** | Steps 4 and 6, released GAT if its activity qualifies | Configure the approved policy and cohorts, connect verified production completion sources and supervise the outbox worker. Add production learner progress/league routes and privacy-safe opt-in standings. Test rollover, ties, duplicate/late events, opt-out and ledger reconciliation, then support the observed beta rollover. |
+| **6. Build billing core and the chosen collection integration (W5, B1–B3)** | Steps 4 and 7, actual selected rail sandbox before adapter | Add production payer–learner verification, server-priced versioned offers, orders and API-enforced entitlements. Connect one trusted rail with checkout/status, verification of transaction/amount/currency, idempotent payment allocation and access grant, replay/reconciliation for missed or uncertain confirmations, expiry/renewal and refund/reversal handling. Add settlement/bank matching and private exceptions. Measure time from trusted confirmation to usable access. Ordinary bank credits use the specifically approved operator process when a feed is unavailable. |
+| **7. Build reporting and monthly finance (B4)** | Step 7 definitions and role matrix. Actual invoices, bank and collector samples for acceptance | Extend physical AI-call receipts and cost extraction into production cost facts, price versions, expenses, supplier invoices, currency-aware FX and bank/payout reconciliation. Build registered/active/paying learner and plan metrics, restricted exports, cost and cash reporting, and reproducible versioned close/reopen. Capture charged failures/retries and credits. Test reports against source balances and access permissions. Can start alongside billing core once definitions are agreed. |
+| **8. Finish communications and support integrations (W6)** | Steps 4, 7 and 8, approved copy and accounts | Promote the approved landing page and wire the intended invite/register route, verified support contacts and consent-aware messaging. Configure domain authentication and essential email delivery, bounce/retry and duplicate suppression. Test receipts and access notices on the selected rail and surface operational alerts to named owners. |
+| **9. Integrate exact candidate and rehearse release (W7, B5)** | Steps 9–11, approved isolated targets and owner availability. Steps 12–13 for live cohort/pilot acceptance | Run clean-candidate CI/browser, populated upgrade, ownership/privacy, load/accessibility, restore and rollback checks. Collect exact SHA, schema/content hashes, model/policy versions and genuine hosted observations for all feature gates. Run the strict restart audit and release-readiness in the intended environment. Keep test identities and fixtures out of live flows. Fix blockers and repeat affected checks before presenting evidence for free or paid go/no-go. |
 
-## Content review order
-
-Review can run alongside implementation as soon as individual batches are stable and
-technically ready. The progress figures below are prior local observations, not current
-approvals. Check the latest readiness report and packets before assigning each batch.
-
-1. **Prepare reviewers and resolve prerequisites.** William confirms accounts, access,
-   metadata and the decisions above. Reviewers use [the Maths guide](MATH_REVIEWER_GUIDE.md)
-   and the reviewer UI / `/admin/content` when hosted access is confirmed. The prior local
-   inventory had 94 Maths batches, 90 technically ready and 4 complete; these labels do not
-   prove approval or publication. Check revised packets and claims before work begins.
-2. **Protected diagnostics first.** Maths reviewer(s) independently solve all 19 diagnostic
-   batches; English educator reviews baseline, endline and reserve forms, including 15
-   vocabulary questions, narrative/factual passages, timing, answer keys and isolation.
-   GAT educator reviews the blueprint and forms when frozen. Confirm two distinct Maths
-   38-item forms and their metadata. Output: item decisions and corrections plus an assembled
-   form-level review; timing and difficulty require educator judgment.
-3. **First learner journey and foundations.** Maths reviewer(s) check Sec 1 number,
-   fractions, percentages and ratio after the N2 decision. English educator checks the
-   selected introductory route, vocabulary, grammar and cloze. Review lessons and examples
-   as well as questions. Output: reviewed current revisions, with corrections returned.
-4. **Remaining Maths.** Review algebra/graphs, then geometry/measurement and statistics/
-   probability across both school years; assign geometry/graph expertise where available.
-   Solve independently and check answers, alternate valid forms, solutions, hints, diagrams,
-   alt text and marking. Triage the 45 previously recorded Maths warnings with examples.
-5. **Remaining English and GAT.** English educator checks reading/writing, passages,
-   prompts and rubric; GAT owner checks original material and its approved blueprint.
-   Triage the 23 previously recorded English quality findings. The review catalogue now
-   supports the previously omitted 13 essay prompts, one rubric and five assessment forms,
-   with dependency previews/fingerprints. Assign their actual academic/editorial review;
-   technical coverage does not approve them. Do not manufacture approvals.
-6. **Essay calibration in parallel.** English educator evaluates actual provider/model,
-   frozen prompts and rubric against authorised, privately held examples, including weak,
-   strong and borderline work; check evidence citations, fairness and actionable feedback.
-   Privacy owner checks consent and provider/data terms. Output: documented calibration,
-   thresholds and human release decision for the exact configuration before student use.
-7. **Correct, re-review, assemble and publish.** Codex/Claude can implement corrections,
-   bump revisions and regenerate packets; the appropriate human reviewers repeat checks
-   on changed revisions and record Maths/English plus editorial decisions themselves.
-   Academic admin handles publication requests through the supported workflow. Review
-   complete assembled forms and learner journeys, then verify exact content hashes/imports.
-   A passing validator or a ready batch is never a human approval.
-
-## Product, operations and acceptance — in parallel
-
-| Human action | Proposed owner / prerequisite | Output and completion criterion |
-| --- | --- | --- |
-| Decide XP/streak and league policy, privacy and opt-in; check weekly reset and ties. | William with product/safeguarding owner; current implementation uses test policies. | Signed-off rules, cohort visibility, timezone and opt-out; a witnessed end-to-end rollover and access-control test on the candidate. |
-| Evaluate tutor and essay live providers. | William, educator and privacy owner; actual integrations and credentials required. | Provider/model/prompt/rubric versions, approved budget and limits, failure/retry handling, data terms, safety and educational evaluation; hosted learner test and human release decision. |
-| Complete GAT product acceptance. | GAT owner and William after blueprint/content/learner integration exist. | Reviewed inventory and lesson/form coverage, deterministic marking, protected pool isolation, timed/resume journey and accessibility checks. The existing GAT foundation is not a learner release. |
-| Test the selected bank/gateway route and entitlements. | Business owner / William after actual collection eligibility and selected integration; named tester and finance operator. | Sandbox and separately authorised production evidence: trusted payment activates correct eligible learner once; pending/forged/ambiguous payments grant none; delayed events, expiry, renewal/refund, source outage and actual bank/fee/payout reconciliation work. Verify any promised foreign methods directly. |
-| Approve reports, costs and monthly-close operation. | William / finance preparer and business owner/accountant; definitions and data ingestion from B4. | Registered/purchasing/active learner and plan metrics reconcile; tutor/essay valuations, invoices, expenses and cash are separate; original currencies and versioned IDR FX retained; private exports and reviewed close/reopen policy tested. Code subscription costs are separate from production inference. |
-| Test hosted invitations and authenticated journeys. | William / named tester with Google sign-in; use fresh test accounts. | Exact API/web SHA and current schema, correct invite/wrong email/revoked invite, onboarding, diagnostics, lessons/practice, progress, tutor, essay, GAT and league journeys, including resume and failures. Verify phone/tablet/desktop, keyboard and real screen reader. |
-| Rehearse backup, restore and rollback. | Named primary and backup operator; authorised isolated target and managed backups. | Review [recovery runbook](RECOVERY_ROLLBACK_2026_11_19.md); demonstrate actual hosted restore, object storage, role/permission and provider/payment reconciliation, prior-application compatibility, and record measured RPO/RTO. Local synthetic drills are preparation only. |
-| Set up support, monitoring and communications. | William / Alvaro / designated support owner. | Tested support contact, incident/backup owner, alerts, cost caps and support hours; verified sending domain/delivery, consent-aware WhatsApp links, and accurate public claims and pilot terms. Use authorised reference material. |
-| Observe real learners in founder/friendly-user alpha. | William and invited testers, after the above foundations work. | Record failures, accessibility issues, onboarding friction, provider behaviour and repeat usage; fix and retest blockers before inviting the wider beta cohort. |
-
-## Release decisions and weekly tracking
-
-- **Before invited beta:** release owner checks every mandatory subject and feature, reviewed
-  published content, accessibility, safeguarding, hosted recovery and support. Review exact
-  candidate readiness and unresolved issues; personally record go/no-go. If a mandatory
-  gate is missing, move the beta date.
-- **Before paid pilot:** complete meaningful beta observation and a witnessed league rollover,
-  resolve critical incidents, confirm selected collection eligibility, verify payments and settlement/refunds,
-  agree terms and support, then personally record the paid go/no-go. The roadmap uses at
-  least 14 meaningful beta days as a planning gate; a quiet holiday cohort is not evidence.
-- **Collection clarification:** merchant activation applies when a third-party route is chosen;
-  a direct-bank route instead needs actual account/API/feed eligibility and trusted credit
-  confirmation. Neither route is selected yet. Before charging families, approve the detailed
-  plan's commercial/finance decisions and verify reports, cost capture, exception support and
-  actual selected-rail reconciliation. A manual-only fallback must be separately accepted.
-- **Monthly finance review:** name preparer/reviewer, reconcile payment/refund/fee/payout/bank
-  balances and supplier invoices/expenses; prepare a provisional close in the next month's
-  first 3–5 business days, finalise with adequate evidence and document any estimates/adjustments.
-  Reissue/version corrections; do not silently change an already exported month.
-- **Every week:** track approved current item revisions by subject and review role, hours
-  actually available, corrections/re-review, candidate CI and hosted evidence, GAT progress,
-  essay calibration, merchant activation and open blockers. Reforecast from measured
-  throughput and the slowest review lane; do not count assignments as completed reviews.
-
-Technical collaborators can prepare packets, build missing workflows, run tests and present
-evidence. Human reviewers and owners must make their own educational, financial, privacy and
-release decisions. No one should record those decisions on another person's behalf.
+The aim is one bounded PR per engineering slice with one integration owner and a documented
+acceptance result. Track open decisions, current review counts, completed engineering and
+external lead times in the weekly CTO checkpoint. Reforecast from accepted work and actual
+reviewer throughput. [Launch work-package benchmarks](LAUNCH_EXECUTION_ROADMAP_2026_11_16.md#7-work-package-acceptance-benchmarks-for-claudecodex),
+[Billing work packages](BILLING_FINANCE_OPERATIONS_PLAN_2026_11_24.md#13-execution-packages-owners-and-revised-workload),
+[Restart evidence commands](RESTART_EVIDENCE_CHECK_2026_11_26.md).
