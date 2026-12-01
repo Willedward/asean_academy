@@ -42,6 +42,7 @@ from ..dependencies import (
 from .admin import _safe
 
 LOGGER = logging.getLogger("learning_api.admin.content")
+# Run blocking validation and database work in FastAPI's worker pool.
 router = APIRouter(prefix="/api/v1/admin/content", tags=["admin", "content-review"])
 
 
@@ -51,7 +52,7 @@ router = APIRouter(prefix="/api/v1/admin/content", tags=["admin", "content-revie
     response_model=ContentReviewQueueResponse,
     summary="List deployed content and its latest review decisions",
 )
-async def review_queue(
+def review_queue(
     request: Request,
     administrator: AdminLearnerDependency,
     repository: AdminAnalyticsRepositoryDependency,
@@ -89,7 +90,7 @@ async def review_queue(
     response_model=ContentReviewQueueResponse,
     summary="Export the current requested corrections for repository authoring",
 )
-async def correction_queue(
+def correction_queue(
     request: Request,
     administrator: AdminLearnerDependency,
     repository: AdminAnalyticsRepositoryDependency,
@@ -126,7 +127,7 @@ async def correction_queue(
     response_model=RouteReleaseManifestResponse,
     summary="Build fail-closed release evidence for a fixed content route",
 )
-async def release_manifest(
+def release_manifest(
     request: Request,
     administrator: AdminLearnerDependency,
     repository: AdminAnalyticsRepositoryDependency,
@@ -148,7 +149,7 @@ async def release_manifest(
     response_model=BulkContentReviewerPreviewResponse,
     summary="Preview an exact batch, unit or route selection in one review session",
 )
-async def preview_bulk_content_for_review(
+def preview_bulk_content_for_review(
     body: BulkContentReviewPreviewRequest,
     request: Request,
     administrator: AdminLearnerDependency,
@@ -166,7 +167,7 @@ async def preview_bulk_content_for_review(
     status_code=status.HTTP_201_CREATED,
     summary="Append one review decision for every selected content fingerprint",
 )
-async def review_bulk_content(
+def review_bulk_content(
     body: BulkContentReviewRequest,
     request: Request,
     administrator: AdminLearnerDependency,
@@ -202,7 +203,7 @@ async def review_bulk_content(
     response_model=ContentStudentPreviewResponse,
     summary="Preview public content without private answers or locked feedback",
 )
-async def preview_content(
+def preview_content(
     kind: ContentKind,
     stable_key: str,
     request: Request,
@@ -220,7 +221,7 @@ async def preview_content(
     response_model=ContentReviewerPreviewResponse,
     summary="Preview protected authoring content with answers and feedback",
 )
-async def preview_content_for_review(
+def preview_content_for_review(
     kind: ContentKind,
     stable_key: str,
     request: Request,
@@ -239,7 +240,7 @@ async def preview_content_for_review(
     status_code=status.HTTP_201_CREATED,
     summary="Append a Mathematics or editorial review decision",
 )
-async def review_content(
+def review_content(
     kind: ContentKind,
     stable_key: str,
     body: RecordContentReviewRequest,
@@ -279,7 +280,7 @@ async def review_content(
     status_code=status.HTTP_201_CREATED,
     summary="Request a Git-authored publication or retirement release",
 )
-async def lifecycle_request(
+def lifecycle_request(
     kind: ContentKind,
     stable_key: str,
     body: CreateLifecycleRequest,

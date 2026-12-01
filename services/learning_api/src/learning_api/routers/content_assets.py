@@ -10,6 +10,7 @@ from fastapi.responses import FileResponse
 from ..course_catalogue import CatalogueError
 from ..dependencies import LearnerDependency
 
+# Run blocking validation and database work in FastAPI's worker pool.
 router = APIRouter(prefix="/api/v1", tags=["content-assets"])
 
 
@@ -19,7 +20,7 @@ router = APIRouter(prefix="/api/v1", tags=["content-assets"])
     response_class=FileResponse,
     summary="Return an authenticated validated lesson or question diagram",
 )
-async def content_asset(
+def content_asset(
     request: Request,
     content_kind: Literal["lesson", "question"],
     stable_key: Annotated[str, Path(pattern=r"^[a-z0-9-]+$")],
