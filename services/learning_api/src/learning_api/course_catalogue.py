@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from functools import cached_property
 from pathlib import Path
+from threading import RLock
 
 from question_bank.authoring import load_manifest
 from question_bank.course_models import ActiveRecallSection
@@ -33,6 +34,20 @@ SYLLABUS_PATH = Path("backend_resources/syllabi/g3_math/v1/catalogue.json")
 ENGLISH_ROOT = Path("backend_resources/english/v1")
 
 
+class _SnapshotProperty(cached_property):
+    """Coalesce concurrent validation of a serving snapshot, scoped to one catalogue.
+
+    cached_property alone permits duplicate first evaluations on supported Python versions.
+    Its second cache check runs under the instance lock; exceptions remain uncached.
+    """
+
+    def __get__(self, instance, owner=None):
+        if instance is None:
+            return self
+        with instance._snapshot_lock:
+            return super().__get__(instance, owner)
+
+
 class CatalogueError(RuntimeError):
     def __init__(self, code: str, message: str, status_code: int):
         super().__init__(message)
@@ -58,8 +73,9 @@ class CourseCatalogue:
     def __init__(self, repository_root: Path, *, allow_drafts: bool):
         self.repository_root = repository_root.resolve()
         self.allow_drafts = allow_drafts
+        self._snapshot_lock = RLock()
 
-    @cached_property
+    @_SnapshotProperty
     def reports(self):
         reports = {}
         course_root = self.repository_root / COURSE_CATALOGUE_ROOT
@@ -144,7 +160,7 @@ class CourseCatalogue:
         """Return the learner questions of every course. Stable keys are globally unique."""
         return [question for report in self.reports.values() for question in report.questions]
 
-    @cached_property
+    @_SnapshotProperty
     def review_catalogue_report(self):
         report = validate_catalogue(
             self.repository_root / BANK_ROOT,
@@ -163,7 +179,7 @@ class CourseCatalogue:
         """Return every valid authored question, including banks not deployed to learners."""
         return self.review_catalogue_report.questions
 
-    @cached_property
+    @_SnapshotProperty
     def review_question_batches(self) -> dict[str, str]:
         """Map authored question keys to their controlled authoring batch."""
         authored_keys = {question.stable_key for question in self.review_questions}
@@ -175,7 +191,7 @@ class CourseCatalogue:
                     batches[question_key] = manifest.batch_id
         return batches
 
-    @cached_property
+    @_SnapshotProperty
     def english_review_report(self):
         """Return valid English drafts for the protected administrator review queue."""
         report = validate_english_foundation(self.repository_root / ENGLISH_ROOT)
@@ -187,7 +203,7 @@ class CourseCatalogue:
             )
         return report
 
-    @cached_property
+    @_SnapshotProperty
     def english_learner_report(self):
         """Return validated English sources for learner-safe service adapters."""
         report = validate_english_foundation(self.repository_root / ENGLISH_ROOT)
@@ -199,7 +215,7 @@ class CourseCatalogue:
             )
         return report
 
-    @cached_property
+    @_SnapshotProperty
     def english_review_question_batches(self) -> dict[str, str]:
         root = self.repository_root / ENGLISH_ROOT
         report = validate_english_authoring(root, content_checks=False)
