@@ -1,9 +1,15 @@
 # Current project handoff
 
-Updated 29 November 2026, Asia/Singapore. [Planning index](README.md).
+Updated 1 December 2026, Asia/Singapore. [Planning index](README.md).
 
 ## Start here
 
+- **Review-service reliability** — local correction on `rehearsal/preview-readiness-dec01`
+  moves blocking review/diagram work into worker threads and coalesces cold catalogue
+  validation. The observed hosted service still runs `3e6bbade`; local results do not
+  establish hosted recovery. Deploy the selected candidate and repeat the four-item
+  G1 diagnostic preview while monitoring readiness and Render restart events.
+  [Evidence and rollout steps](operations/CONTENT_SYNC_ADMIN_DASHBOARD.md#review-service-reliability--1-december-2026).
 - **Working branch** — `audit/reconcile-2026-11-16` is on GitHub. It contains the local handover
   `5feff105` and integration snapshot `3e6bbade` through merge `2897e8e2`.
   The last verified integration fetch was 28 November. Refresh refs before choosing the release

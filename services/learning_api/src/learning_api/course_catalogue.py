@@ -160,7 +160,7 @@ class CourseCatalogue:
         """Return the learner questions of every course. Stable keys are globally unique."""
         return [question for report in self.reports.values() for question in report.questions]
 
-    @cached_property
+    @_SnapshotProperty
     def review_catalogue_report(self):
         report = validate_catalogue(
             self.repository_root / BANK_ROOT,
@@ -179,7 +179,7 @@ class CourseCatalogue:
         """Return every valid authored question, including banks not deployed to learners."""
         return self.review_catalogue_report.questions
 
-    @cached_property
+    @_SnapshotProperty
     def review_question_batches(self) -> dict[str, str]:
         """Map authored question keys to their controlled authoring batch."""
         authored_keys = {question.stable_key for question in self.review_questions}
@@ -191,7 +191,7 @@ class CourseCatalogue:
                     batches[question_key] = manifest.batch_id
         return batches
 
-    @cached_property
+    @_SnapshotProperty
     def english_review_report(self):
         """Return valid English drafts for the protected administrator review queue."""
         report = validate_english_foundation(self.repository_root / ENGLISH_ROOT)
@@ -215,7 +215,7 @@ class CourseCatalogue:
             )
         return report
 
-    @cached_property
+    @_SnapshotProperty
     def english_review_question_batches(self) -> dict[str, str]:
         root = self.repository_root / ENGLISH_ROOT
         report = validate_english_authoring(root, content_checks=False)

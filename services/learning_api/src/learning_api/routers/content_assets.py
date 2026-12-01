@@ -11,6 +11,8 @@ from ..content_asset_access import authorize_content_asset
 from ..course_catalogue import CatalogueError
 from ..dependencies import LearnerDependency
 
+# Synchronous handlers run validation and psycopg work in FastAPI's worker pool,
+# leaving the event loop available for health checks and other requests.
 router = APIRouter(prefix="/api/v1", tags=["content-assets"])
 
 
@@ -20,7 +22,7 @@ router = APIRouter(prefix="/api/v1", tags=["content-assets"])
     response_class=FileResponse,
     summary="Return an authenticated validated lesson or question diagram",
 )
-async def content_asset(
+def content_asset(
     request: Request,
     content_kind: Literal["lesson", "question"],
     stable_key: Annotated[str, Path(pattern=r"^[a-z0-9-]+$")],

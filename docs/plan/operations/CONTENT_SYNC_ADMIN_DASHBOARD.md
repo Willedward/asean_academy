@@ -1,5 +1,8 @@
 # Content synchronization and administrator dashboard
 
+The introductory milestone metadata below is historical. For the December review-service
+incident and its local correction, see [Review-service reliability](#review-service-reliability--1-december-2026).
+
 **Branch:** `feature/content-review-publication`
 **Required migrations:** through `202609280010_content_review_workflow.sql`
 **Current authored catalogue:** `g3-sec1-math` revision 2; 40 N1 draft questions.
@@ -73,6 +76,69 @@ Reuse an already running web server on port 3000 rather than launching a second 
 
 Sign in with the existing academic-administrator Google account. No separate shared
 admin password or hard-coded admin credential is introduced.
+
+## Review-service reliability — 1 December 2026
+
+**Status: corrected and tested locally; hosted rollout and acceptance pending.** The
+working candidate is `rehearsal/preview-readiness-dec01`, based on `de858d96` before
+this correction. The Render API observed during investigation runs `3e6bbade` on
+Free compute. Do not assume it contains the newer rehearsal or reliability changes.
+
+Render logged repeated five-second readiness failures and instance restarts. A bulk
+preview completed in 42,307 ms while a readiness request took 41,196 ms. Its async
+handler directly ran synchronous source validation and database work on the event
+loop. This could prevent unrelated HTTP requests from completing. Memory exhaustion
+was not established, and the screenshot's individual request ID was not correlated.
+
+The correction makes all nine content-review handlers and the diagram handler
+synchronous FastAPI endpoints, so their work uses the worker pool. The existing
+per-catalogue initialization lock now also coalesces Maths review validation, Maths
+batch indexing, English review validation and English authoring batch validation.
+Validation failures remain retryable rather than cached as success. Database roles,
+review decisions, revision/fingerprint checks and asset permissions are still checked
+through the existing paths. No content approvals, source revisions, migrations,
+hosting settings, health-check timeouts or HTTP caching policies change in this fix.
+
+Local measurements used actual HTTP application handlers, disposable PostgreSQL and
+synthetic staff credentials. Learner content was verified first, matching production
+startup; review content remained cold. All measured requests returned HTTP 200:
+
+| Scenario | Preview maximum | Health maximum | Readiness maximum |
+| --- | ---: | ---: | ---: |
+| One cold four-item preview | 5,777 ms | 101 ms | 371 ms |
+| Four concurrent warm previews | 1,456 ms | 3 ms | 1,412 ms |
+| Four concurrent cold previews | 7,049 ms | 86 ms | 525 ms |
+
+These are local development-machine measurements, not a Render capacity guarantee.
+The shared worker pool and CPU remain finite. Free-service idle wake-ups, database
+latency and resource contention can still cause delays; this correction addresses the
+confirmed blocking handler and duplicate cold initialization paths.
+
+Verification covers 26 responsiveness/catalogue/health tests, 41 existing admin,
+course and English-review tests, and seven real-database review/diagram-security
+tests. The bulk-preview responsiveness regression fails on archived deployed code
+and passes on the correction. The additional browser regression opens
+`g3-sec1-g1-diagnostic-b001`, scrolls through all four diagrams, refreshes the packet
+and verifies the review-submission button stays disabled. It records no decisions.
+Private local evidence is under `.local/integration-rehearsal-2026-12-01/reliability/`.
+
+Hosted rollout sequence:
+
+1. Confirm the deployment candidate and current remote refs. The rehearsal branch
+   includes other changes relative to the hosted SHA; do not treat that entire branch
+   as a runtime-only hotfix. Follow the existing migration/import and rollback runbooks
+   if deploying the full candidate. A backport must retain catalogue-lock dependencies
+   and be tested on its own exact revision.
+2. Deploy through the existing preview pipeline and verify the reported release SHA,
+   successful startup and readiness. Keep the current readiness checks intact.
+3. Open the four-item G1 diagnostic packet, scroll every image into view, refresh it,
+   and repeat with concurrent preview requests. Do not submit test approvals.
+4. Observe readiness durations, request errors and Render restart events during active
+   reviewing for at least 15 minutes. Capture fresh evidence for the deployed SHA;
+   investigate any readiness request exceeding Render's five-second limit.
+5. If limits persist, measure worker/CPU/memory and database time before tuning. An
+   always-on paid instance is a separate owner spending decision. Local verification
+   alone does not close this hosted incident.
 
 ## Dashboard behavior
 
