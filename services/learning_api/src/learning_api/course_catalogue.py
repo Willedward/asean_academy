@@ -97,6 +97,18 @@ class CourseCatalogue:
             )
         return reports
 
+    @_SnapshotProperty
+    def expected_content(self):
+        from .content_sync import build_expected_content
+
+        return build_expected_content(self)
+
+    @_SnapshotProperty
+    def review_items(self):
+        from .content_review import build_catalogue_review_items
+
+        return tuple(build_catalogue_review_items(self))
+
     @cached_property
     def report(self):
         """Deprecated Secondary 1 alias kept for the single-course release gate.
