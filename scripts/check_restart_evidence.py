@@ -197,6 +197,13 @@ def instant(value):
     return result.astimezone(UTC)
 
 
+def fresh_observation(value, now, max_age):
+    try:
+        return 0 <= (now - instant(value)).total_seconds() <= max_age
+    except (ValueError, TypeError):
+        return False
+
+
 def browser_metadata(data):
     if data.get("contract") == "local-browser-regression-v1":
         tests = data["tests"]
@@ -588,18 +595,28 @@ def audit(
                     and expected.get("file_count") == actual["file_count"],
                     "Regenerate launch observations after authored content changes.",
                 )
-                for component in ("database", "api"):
-                    row = data["observations"].get(component, {})
-                    try:
-                        fresh = (
-                            0
-                            <= (
-                                started - instant(row.get("observed_at"))
-                            ).total_seconds()
-                            <= age_limit
-                        )
-                    except (ValueError, TypeError):
-                        fresh = False
+                database = data["observations"].get("database", {})
+                probes = data["observations"].get("api", {}).get("observations")
+                api_fresh = (
+                    isinstance(probes, list)
+                    and len(probes) == 2
+                    and all(isinstance(p, dict) for p in probes)
+                    and {p.get("endpoint") for p in probes} == {"health", "ready"}
+                    and all(
+                        fresh_observation(p.get(field), started, age_limit)
+                        for p in probes
+                        for field in ("observed_at", "server_date")
+                    )
+                )
+                for component, fresh in (
+                    (
+                        "database",
+                        fresh_observation(
+                            database.get("observed_at"), started, age_limit
+                        ),
+                    ),
+                    ("api", api_fresh),
+                ):
                     check(
                         f"evidence.{label}.{component}",
                         "current_evidence",

@@ -144,8 +144,17 @@ def fixture(tmp_path):
         "blockers": ["english.human_approval"],
         "content_fingerprint": checker.content_fingerprint(root),
         "observations": {
-            component: {"observed_at": NOW.isoformat()}
-            for component in ("database", "api")
+            "database": {"observed_at": NOW.isoformat()},
+            "api": {
+                "observations": [
+                    {
+                        "endpoint": endpoint,
+                        "observed_at": NOW.isoformat(),
+                        "server_date": NOW.isoformat(),
+                    }
+                    for endpoint in ("health", "ready")
+                ]
+            },
         },
     }
     receipts = {"browser": browser, "startup": startup, "launch": launch}
@@ -306,6 +315,28 @@ def test_changed_content_runtime_and_missing_live_observations_are_flagged(fixtu
         "evidence.launch.api",
         "candidate.clean_checkout",
     } <= blocked(result)
+
+
+@pytest.mark.parametrize(
+    "defect", ["missing", "duplicate", "old_shape", "stale", "future"]
+)
+def test_launch_requires_two_fresh_api_probes(fixture, defect):
+    def change(data):
+        api = data["observations"]["api"]
+        probes = api["observations"]
+        if defect == "missing":
+            probes.pop()
+        elif defect == "duplicate":
+            probes[1]["endpoint"] = "health"
+        elif defect == "old_shape":
+            data["observations"]["api"] = {"observed_at": NOW.isoformat()}
+        elif defect == "stale":
+            probes[0]["server_date"] = (NOW - timedelta(seconds=301)).isoformat()
+        else:
+            probes[1]["observed_at"] = (NOW + timedelta(seconds=1)).isoformat()
+
+    receipt(fixture, "launch", change)
+    assert "evidence.launch.api" in blocked(run(fixture))
 
 
 def test_failed_skipped_empty_browser_and_unbound_native_metadata_do_not_pass(fixture):
