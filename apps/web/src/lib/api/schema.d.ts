@@ -2520,7 +2520,7 @@ export interface components {
              * Event Type
              * @enum {string}
              */
-            event_type: "invitation_created" | "invitation_revoked" | "invitation_accepted" | "role_changed" | "course_revision_changed" | "content_review_recorded" | "content_publication_requested" | "content_retirement_requested" | "question_report_created" | "question_report_status_changed" | "account_deletion_completed" | "tutor_evaluation_run_created" | "tutor_evaluation_review_recorded" | "english_essay_calibration_report_recorded" | "english_essay_privacy_review_recorded" | "english_essay_feedback_released" | "english_essay_feedback_suspended" | "english_essay_consent_recorded";
+            event_type: "invitation_created" | "invitation_revoked" | "invitation_accepted" | "role_changed" | "course_revision_changed" | "content_review_recorded" | "content_publication_requested" | "content_retirement_requested" | "question_report_created" | "question_report_status_changed" | "account_deletion_completed" | "tutor_evaluation_run_created" | "tutor_evaluation_review_recorded" | "tutor_evaluation_conversation_created" | "tutor_evaluation_conversation_turn_created" | "english_essay_calibration_report_recorded" | "english_essay_privacy_review_recorded" | "english_essay_feedback_released" | "english_essay_feedback_suspended" | "english_essay_consent_recorded";
             /** Invitation Id */
             invitation_id: string | null;
             /** Metadata */
