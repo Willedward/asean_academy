@@ -10,6 +10,7 @@ import subprocess
 from pathlib import Path
 
 from learning_api.launch_readiness import build_report, report_markdown
+from learning_api.launch_readiness_adapters import OBSERVABLE_ENVIRONMENTS
 
 ROOT = Path(__file__).resolve().parents[3]
 
@@ -28,9 +29,7 @@ def main(argv=None) -> int:
     parser.add_argument(
         "--api-base-url", help="Direct HTTPS API origin, or HTTP loopback for local observations."
     )
-    parser.add_argument(
-        "--expected-environment", choices=("development", "test", "staging", "production")
-    )
+    parser.add_argument("--expected-environment", choices=OBSERVABLE_ENVIRONMENTS)
     parser.add_argument("--max-evidence-age-seconds", type=int, default=300)
     parser.add_argument(
         "--report-only",

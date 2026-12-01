@@ -30,6 +30,10 @@ from .config import REQUIRED_SCHEMA_REVISION
 from .content_review import catalogue_review_items, verify_release_workflow
 from .content_sync import check_content
 
+# Keep staging available to existing report callers. Hosted NextScholar APIs
+# identify their staging deployment as preview in both health responses.
+OBSERVABLE_ENVIRONMENTS = ("development", "test", "preview", "staging", "production")
+
 
 def check(check_id, area, passed, action, **details):
     return dict(
@@ -517,7 +521,7 @@ def collect_runtime(
         or (parsed.scheme == "http" and parsed.hostname not in {"127.0.0.1", "localhost", "::1"})
     ):
         raise ValueError("Use an HTTPS API origin, or HTTP loopback for local checks")
-    if environment not in {"development", "test", "staging", "production"}:
+    if environment not in OBSERVABLE_ENVIRONMENTS:
         raise ValueError("An expected environment is required")
     observations = []
     for path, status in (("health", "ok"), ("ready", "ready")):

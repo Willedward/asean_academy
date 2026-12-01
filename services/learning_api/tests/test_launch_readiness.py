@@ -117,7 +117,19 @@ def test_cli_blocks_by_default_and_report_only_keeps_blocked_artifact(
     )
     arguments = ["--stage", "free_beta", "--english-route", "full", "--output-dir", str(tmp_path)]
     assert cli.main(arguments) == 1
-    assert cli.main([*arguments, "--report-only"]) == 0
+    assert (
+        cli.main(
+            [
+                *arguments,
+                "--report-only",
+                "--api-base-url",
+                "http://127.0.0.1",
+                "--expected-environment",
+                "preview",
+            ]
+        )
+        == 0
+    )
     written = json.loads((tmp_path / "report.json").read_text())
     assert written["status"] == "blocked"
     assert written["release_authorized"] is False

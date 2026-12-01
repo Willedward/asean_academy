@@ -38,7 +38,7 @@ process environment with the intended target's connection string, then run:
 uv run --project services/learning_api --locked python services/learning_api/scripts/launch_readiness.py \
   --stage free_beta --english-route full --candidate-sha "$(git rev-parse HEAD)" \
   --database-env READINESS_DATABASE_URL \
-  --api-base-url https://your-staging-api.example --expected-environment staging \
+  --api-base-url https://your-staging-api.example --expected-environment preview \
   --max-evidence-age-seconds 300 --report-only \
   --output-dir /private/tmp/nextscholar-launch-readiness/observed
 ```

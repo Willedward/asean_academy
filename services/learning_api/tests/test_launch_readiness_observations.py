@@ -35,16 +35,19 @@ def api_observation(url, nonce):
     }
 
 
-def test_exact_uncached_candidate_observation(monkeypatch):
+@pytest.mark.parametrize("environment", ["preview", "staging"])
+def test_exact_uncached_candidate_observation(monkeypatch, environment):
     calls = []
 
     def observe(url, nonce):
         calls.append((url, nonce))
-        return api_observation(url, nonce)
+        payload, headers = api_observation(url, nonce)
+        payload["environment"] = environment
+        return payload, headers
 
     monkeypatch.setattr(adapters, "fetch_json", observe)
     checks, snapshot = adapters.collect_runtime(
-        "https://api.example.test", SHA, "staging", max_age_seconds=300, clock=lambda: NOW
+        "https://api.example.test", SHA, environment, max_age_seconds=300, clock=lambda: NOW
     )
     assert checks[0]["status"] == "pass"
     assert calls[0][1] != calls[1][1]
