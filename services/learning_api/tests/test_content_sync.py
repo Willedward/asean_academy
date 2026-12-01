@@ -80,7 +80,9 @@ def database(catalogue, rows=None):
     )
 
 
-def test_exact_content_revisions_are_required_even_when_database_exists():
+def test_exact_content_revisions_are_required_even_when_database_exists(monkeypatch):
+    from learning_api import content_sync
+
     catalogue = CourseCatalogue(ROOT, allow_drafts=True)
     rows = imported(catalogue)
     result = check_content(database(catalogue, rows), catalogue)
@@ -90,6 +92,13 @@ def test_exact_content_revisions_are_required_even_when_database_exists():
         "g3-sec1-math",
         "g3-sec2-math",
     ]
+    def unexpected_rehash(*args):
+        pytest.fail("Readiness recalculated an unchanged source hash.")
+
+    for name in ("course_content_hash", "lesson_content_hash", "content_hash", "english_question_content_hash"):
+        monkeypatch.setattr(content_sync, name, unexpected_rehash)
+
+    assert check_content(database(catalogue, rows), catalogue) == result
     # A missing Secondary 2 course must block readiness like a missing Secondary 1 one.
     without_sec2 = [row for row in rows if row[1] != "g3-sec2-math"]
     with pytest.raises(ContentSyncError, match="course:g3-sec2-math"):
