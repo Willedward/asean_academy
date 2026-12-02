@@ -73,13 +73,13 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
 
-## g1-l3-002 — Straight-line ratio
+## g1-l3-002 — Straight-line ratio and angle split
 
 [Open this question in the HTML preview](index.html#g1-l3-002)
 
 - Outcome: `1.2`
 - Difficulty: `3`
-- Marks: `2`
+- Marks: `3`
 - Mathematics decision: `pending`
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._

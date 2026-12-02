@@ -103,6 +103,13 @@ def test_every_template_has_a_case():
     assert set(CASES) == set(pg.TEMPLATES)
 
 
+def test_straight_line_ratio_can_check_a_later_sum_and_difference_split(tmp_path):
+    diagram = pg.straight_line_ratio({"ratio": [2, 3], "split_difference": 18}, ["63"])
+    assert not diagram.content_findings
+    assert not findings(tmp_path, diagram, ["63"])
+    assert "63" in diagram.generation_spec["forbidden_visible_labels"]
+
+
 @pytest.mark.parametrize("template", sorted(CASES))
 def test_template_passes_the_checks_and_is_deterministic(tmp_path, template):
     first, answers = render(template)
