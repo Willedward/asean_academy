@@ -1,0 +1,23 @@
+/*
+ * Living Islands: every stylesheet, in the order it must load (audit F-019, 2 Dec 2026).
+ * In the app import only this file, once, after Tailwind and the beta-kit theme, e.g. from the Living Islands layout:
+ *   import "@/living-islands/index.css";
+ * The preview (preview/preview.css) imports this same file, so the preview and the app can't drift apart.
+ * A test (index-css.test.ts) fails if a .css file in this folder is missing here.
+ * look.css and look-world.css stay last: they are unlayered on purpose and restyle the study screens (see HANDOVER).
+ */
+@import "./living-islands.css";
+@import "./screens/learn-anim.css";
+@import "./screens/celebrate/celebrate-anim.css";
+@import "./screens/review/review.css";
+@import "./screens/start/start-anim.css";
+@import "./screens/pages/me/me-anim.css";
+@import "./screens/pages/practise-anim.css";
+@import "./screens/parent/parent-anim.css";
+@import "./screens/gat/gat-anim.css";
+@import "./components/frame-anim.css";
+@import "./screens/pages/streak-anim.css";
+@import "./screens/group/group-anim.css";
+/* phase 35: the study layer; Calm islands (phase 36) adds its block to look.css. Last, after every other style. */
+@import "./look.css";
+@import "./look-world.css";

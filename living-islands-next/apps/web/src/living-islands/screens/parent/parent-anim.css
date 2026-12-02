@@ -1,0 +1,11 @@
+/* Keyframes for the parent's view, the shared links page, the interest page, the brand options, the empty, loading
+   and error states and the report sheet. The screens use them (names start li-pv so they do not clash with other screens) with Tailwind's animate-[li-<name>_...] utilities. */
+@keyframes li-pvfade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes li-pvup { from { transform: translateY(24px); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes li-pvflicker { 50% { transform: scale(1.06, .95) rotate(-2deg); } }
+@keyframes li-pvnetin { from { opacity: 0; transform: translate(-50%, 14px); } to { opacity: 1; transform: translate(-50%, 0); } }
+@keyframes li-pvshimmer { from { background-position: 100% 0; } to { background-position: -200% 0; } }
+@keyframes li-pvbob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+@keyframes li-pvrise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@keyframes li-pvpopin { 0% { transform: scale(0.6); } 100% { transform: scale(1); } }
+@keyframes li-pvspin { to { transform: rotate(360deg); } }
