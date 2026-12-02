@@ -89,6 +89,8 @@ def test_new_review_kinds_enforce_database_roles_for_single_bulk_and_lifecycle(
 ):
     clone = copy.copy(catalogue)
     clone.english_review_report = copy.deepcopy(catalogue.english_review_report)
+    # A changed source is a new snapshot; do not inherit derived review items.
+    clone.__dict__.pop("review_items", None)
     clone.english_review_report.exam_profile.source_refs = [PRIVATE]
     for form in clone.english_review_report.forms:
         form.source_refs = [PRIVATE]

@@ -272,6 +272,11 @@ def _english_review_items(catalogue: CourseCatalogue) -> list[CatalogueReviewIte
 
 
 def catalogue_review_items(catalogue: CourseCatalogue) -> list[CatalogueReviewItem]:
+    """Return authored review items. Review decisions and lifecycle state are read separately."""
+    return list(catalogue.review_items)
+
+
+def build_catalogue_review_items(catalogue: CourseCatalogue) -> list[CatalogueReviewItem]:
     items = []
     for report in catalogue.reports.values():
         course = report.course

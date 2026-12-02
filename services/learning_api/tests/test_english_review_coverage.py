@@ -38,6 +38,8 @@ def english(catalogue):
 def changed(catalogue):
     clone = copy.copy(catalogue)
     clone.english_review_report = copy.deepcopy(catalogue.english_review_report)
+    # A changed source is a new snapshot; do not inherit derived review items.
+    clone.__dict__.pop("review_items", None)
     return clone
 
 

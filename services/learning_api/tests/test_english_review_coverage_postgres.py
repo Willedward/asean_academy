@@ -109,6 +109,8 @@ def test_new_kinds_require_both_reviews_and_stale_dependencies_invalidate_reques
                 )
     clone = copy.copy(catalogue)
     clone.english_review_report = copy.deepcopy(catalogue.english_review_report)
+    # A changed source is a new snapshot; do not inherit derived review items.
+    clone.__dict__.pop("review_items", None)
     if kind == "english_assessment_form":
         clone.english_review_report.exam_profile.evidence_boundary += " changed"
     elif kind == "english_essay_prompt":

@@ -69,6 +69,8 @@ const eventLabels: Record<
   account_deletion_completed: "Student account deleted",
   tutor_evaluation_run_created: "Tutor evaluation run created",
   tutor_evaluation_review_recorded: "Tutor evaluation review recorded",
+  tutor_evaluation_conversation_created: "Tutor evaluation conversation created",
+  tutor_evaluation_conversation_turn_created: "Tutor evaluation conversation turn created",
   english_essay_calibration_report_recorded: "Essay calibration report recorded",
   english_essay_privacy_review_recorded: "Essay privacy review recorded",
   english_essay_feedback_released: "Essay feedback released",

@@ -222,6 +222,29 @@ def test_admin_summary_and_audit_are_privacy_minimal():
     assert "raw-code" not in events.text
 
 
+def test_admin_audit_accepts_tutor_conversation_events():
+    app, repository = application()
+    original_audit_events = repository.audit_events
+
+    def audit_events(*, limit):
+        result = original_audit_events(limit=limit)
+        base = result["events"][0]
+        return {
+            "events": [
+                {**base, "event_type": "tutor_evaluation_conversation_created"},
+                {**base, "event_type": "tutor_evaluation_conversation_turn_created"},
+            ]
+        }
+
+    repository.audit_events = audit_events
+    response = request(app, "GET", "/api/v1/admin/audit-events", "admin-token")
+    assert response.status_code == 200
+    assert [event["event_type"] for event in response.json()["events"]] == [
+        "tutor_evaluation_conversation_created",
+        "tutor_evaluation_conversation_turn_created",
+    ]
+
+
 def test_only_academic_admin_can_view_deployment_status():
     app, repository = application()
 

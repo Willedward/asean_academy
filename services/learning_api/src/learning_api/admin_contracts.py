@@ -125,6 +125,8 @@ class AuditEventResponse(ApiModel):
         "question_report_created", "question_report_status_changed",
         "account_deletion_completed",
         "tutor_evaluation_run_created", "tutor_evaluation_review_recorded",
+        "tutor_evaluation_conversation_created",
+        "tutor_evaluation_conversation_turn_created",
         "english_essay_calibration_report_recorded",
         "english_essay_privacy_review_recorded",
         "english_essay_feedback_released", "english_essay_feedback_suspended",

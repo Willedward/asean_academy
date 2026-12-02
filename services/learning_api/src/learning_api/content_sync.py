@@ -18,7 +18,8 @@ def _row_values(rows):
     return (tuple(row.values()) if isinstance(row, dict) else row for row in rows)
 
 
-def check_content(connection, catalogue: CourseCatalogue) -> dict:
+def build_expected_content(catalogue: CourseCatalogue):
+    """Compute expected revisions from the process's validated source snapshot."""
     reports = list(catalogue.reports.values())
     expected = {}
     for report in reports:
@@ -30,6 +31,34 @@ def check_content(connection, catalogue: CourseCatalogue) -> dict:
             **{("question", item.stable_key, item.revision): (content_hash(item), item.status)
                for item in report.questions},
         })
+    english = catalogue.english_learner_report
+    expected_english_questions = {
+        (item.stable_key, item.revision): (english_question_content_hash(item), item.status)
+        for item in english.questions
+    }
+    expected_passages = {
+        (item.stable_key, item.revision): (item.content_sha256, item.status)
+        for item in english.passages
+    }
+    summary = {
+        "status": "current",
+        # The first course, kept for single-course readers; see courses for all of them.
+        "course_key": reports[0].course.stable_key,
+        "course_revision": reports[0].course.revision,
+        "courses": [
+            {"course_key": report.course.stable_key, "course_revision": report.course.revision}
+            for report in reports
+        ],
+        "lessons": sum(len(report.lessons) for report in reports),
+        "questions": sum(len(report.questions) for report in reports),
+        "english_passages": len(english.passages),
+        "english_questions": len(english.questions),
+    }
+    return expected, expected_english_questions, expected_passages, summary
+
+
+def check_content(connection, catalogue: CourseCatalogue) -> dict:
+    expected, expected_english_questions, expected_passages, summary = catalogue.expected_content
     # Do not compare is_current: old and new releases can overlap during a rolling deploy.
     rows = connection.execute("""
         select 'course', c.course_key, v.revision, v.content_sha256, v.status::text
@@ -51,11 +80,6 @@ def check_content(connection, catalogue: CourseCatalogue) -> dict:
             "Imported content is out of sync: " + ", ".join(mismatches[:8])
             + ". Run corepack pnpm bootstrap:api --apply."
         )
-    english = catalogue.english_learner_report
-    expected_english_questions = {
-        (item.stable_key, item.revision): (english_question_content_hash(item), item.status)
-        for item in english.questions
-    }
     english_question_rows = connection.execute("""
         select questions.stable_key, versions.revision, versions.content_sha256,
                questions.status::text
@@ -71,10 +95,6 @@ def check_content(connection, catalogue: CourseCatalogue) -> dict:
         for (key, revision), value in expected_english_questions.items()
         if actual_english_questions.get((key, revision)) != value
     ]
-    expected_passages = {
-        (item.stable_key, item.revision): (item.content_sha256, item.status)
-        for item in english.passages
-    }
     passage_rows = connection.execute("""
         select passages.stable_key, versions.revision, versions.content_sha256,
                versions.status::text
@@ -97,20 +117,7 @@ def check_content(connection, catalogue: CourseCatalogue) -> dict:
             + ", ".join(english_mismatches[:8])
             + ". Run corepack pnpm bootstrap:api --apply."
         )
-    return {
-        "status": "current",
-        # The first course, kept for single-course readers; see courses for all of them.
-        "course_key": reports[0].course.stable_key,
-        "course_revision": reports[0].course.revision,
-        "courses": [
-            {"course_key": report.course.stable_key, "course_revision": report.course.revision}
-            for report in reports
-        ],
-        "lessons": sum(len(report.lessons) for report in reports),
-        "questions": sum(len(report.questions) for report in reports),
-        "english_passages": len(english.passages),
-        "english_questions": len(english.questions),
-    }
+    return {**summary, "courses": [course.copy() for course in summary["courses"]]}
 
 
 def verify_database_content(database_url: str, catalogue: CourseCatalogue) -> dict:
