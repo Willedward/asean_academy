@@ -6,7 +6,7 @@ import { useSyncExternalStore } from "react";
 import type { LinkStatus, ReportKind } from "./parent-data";
 import { familyStore } from "../signup/signup-store";
 import { now } from "../../lib/dates";
-import { useStoreSelector } from "../../lib/store";
+import { useStoreSelector, guardWrite, registerStudentStore } from "../../lib/store";
 
 export interface SharedLink {
   k: ReportKind;
@@ -40,7 +40,7 @@ function derive(): ParentState {
 }
 const subs = new Set<() => void>();
 function refresh() { state = derive(); subs.forEach((f) => f()); }
-function set(next: ParentState) { links = next.links; refresh(); }
+function set(next: ParentState) { guardWrite("parentStore"); links = next.links; refresh(); }
 familyStore.subscribe(refresh);
 
 export const parentStore = {
@@ -85,3 +85,6 @@ export function parentLinksLine(s: ParentState): string {
   const n = s.links.filter((l) => l.status === "active").length;
   return (n ? n + " link" + (n > 1 ? "s" : "") + " working" : s.links.length ? "No links working" : "Nothing shared yet") + (s.parent ? " · parent added" : "");
 }
+
+/* Cleared when the signed-in student changes (audit F-024, lib/store.ts). */
+registerStudentStore("parent-links", () => { guardWrite("parentStore"); links = []; refresh(); });

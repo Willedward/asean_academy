@@ -7,6 +7,7 @@
  *   the selection test months and the test-day helpers that Plan and Try again both count from.
  * No React here, so rules, stores and tests can import it.
  * ---------------------------------------------------------------------------------------------- */
+import { guardWrite } from "./student-state";
 
 /** "Today" in the preview: Tuesday 3 November 2026. // NEW: the server's date in the app */
 export const SAMPLE_TODAY_DATE = new Date(2026, 10, 3);
@@ -24,6 +25,7 @@ export function now(): Date {
 }
 /** Set "today" (the server's date in the app; tests). Only the date part is kept. */
 export function setToday(d: Date): void {
+  guardWrite("setToday");
   current = new Date(d.getFullYear(), d.getMonth(), d.getDate());
 }
 /** Back to the sample date (tests). */

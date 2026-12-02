@@ -7,14 +7,14 @@ import { useSyncExternalStore } from "react";
 
 import type { Answers } from "./readiness-data";
 import { isStillSaved, scoreShort, type ShortResult } from "./short-check";
-import { useStoreSelector } from "../../lib/store";
+import { useStoreSelector, guardWrite, registerStudentStore } from "../../lib/store";
 
 export interface ShortCheckState { answers: Answers | null; savedAt: number | null; result: ShortResult | null; fullDone: boolean }
 
 const EMPTY: ShortCheckState = { answers: null, savedAt: null, result: null, fullDone: false };
 let state: ShortCheckState = EMPTY;
 const subs = new Set<() => void>();
-function set(next: ShortCheckState) { state = next; subs.forEach((f) => f()); }
+function set(next: ShortCheckState) { guardWrite("shortCheckStore"); state = next; subs.forEach((f) => f()); }
 
 export const shortCheckStore = {
   get: () => state,
@@ -50,3 +50,6 @@ export function useRoughBand(): ShortResult | null {
   const s = useShortCheck();
   return s.result && !s.fullDone ? s.result : null;
 }
+
+/* Cleared when the signed-in student changes (audit F-024, lib/store.ts). */
+registerStudentStore("short-check", () => set(EMPTY));

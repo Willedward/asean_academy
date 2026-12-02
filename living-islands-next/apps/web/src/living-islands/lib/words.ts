@@ -19,6 +19,7 @@ import {
   type ChoiceOption, type EnglishQuestion, type ExposurePool,
 } from "./english-course";
 import { LADDER_STEPS, backIn, gapFor } from "./ladder-steps";
+import { guardWrite, registerStudentStore } from "./store";
 
 /* ================= spacing ================= */
 
@@ -271,10 +272,10 @@ let session: ChestWord[] | null = null;
 const chestSubs = new Set<() => void>();
 export const chestStore = {
   get(): ChestWord[] { return (session ??= sampleChest()); },
-  set(next: ChestWord[]) { session = next; chestSubs.forEach((f) => f()); },
+  set(next: ChestWord[]) { guardWrite("chestStore"); session = next; chestSubs.forEach((f) => f()); },
   subscribe(f: () => void) { chestSubs.add(f); return () => { chestSubs.delete(f); }; },
   /** Back to the sample (tests, "Start as a new student"). */
-  reset() { session = null; chestSubs.forEach((f) => f()); },
+  reset() { guardWrite("chestStore"); session = null; chestSubs.forEach((f) => f()); },
 };
 
 /** One marked answer: the question, and right or wrong for each part (english-marking QuestionScore). */
@@ -315,3 +316,6 @@ export function chestSegments(text: string, words: string[]): ChestSegment[] {
   if (at < text.length) out.push({ text: text.slice(at) });
   return out;
 }
+
+/* Cleared when the signed-in student changes (audit F-024, lib/store.ts). */
+registerStudentStore("word-chest", () => chestStore.reset());

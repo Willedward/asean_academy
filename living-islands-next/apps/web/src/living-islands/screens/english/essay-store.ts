@@ -5,6 +5,7 @@
  * composition stop pages show what is waiting.
  * ---------------------------------------------------------------------------------------------- */
 import { useSyncExternalStore } from "react";
+import { guardWrite, registerStudentStore } from "../../lib/store";
 
 export interface HandedIn {
   id: number;
@@ -27,8 +28,8 @@ const subs = new Set<() => void>();
 
 export const essayStore = {
   get: (): HandedIn[] => list,
-  add(e: Omit<HandedIn, "id">) { list = [...list, { ...e, id: nextId++ }]; subs.forEach((f) => f()); },
-  reset() { list = []; subs.forEach((f) => f()); },
+  add(e: Omit<HandedIn, "id">) { guardWrite("essayStore"); list = [...list, { ...e, id: nextId++ }]; subs.forEach((f) => f()); },
+  reset() { guardWrite("essayStore"); list = []; nextId = 1; subs.forEach((f) => f()); },
   subscribe(f: () => void) { subs.add(f); return () => { subs.delete(f); }; },
 };
 
@@ -42,3 +43,6 @@ export function useEssays(code?: string): HandedIn[] {
 export function essayLabel(e: HandedIn): string {
   return e.from === "checkpoint" ? `Essay mock: ${e.prompt}` : `${e.code} essay, ${e.kind}: ${e.prompt}`;
 }
+
+/* Cleared when the signed-in student changes (audit F-024, lib/store.ts). */
+registerStudentStore("essay", () => essayStore.reset());

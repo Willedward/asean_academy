@@ -17,7 +17,7 @@ import { newPlayer, samplePlayer } from "./sample-player";
 
 import { STAGE_INFO } from "./art/hornbill-art";
 import { DEFAULT_TEST_MONTH } from "./lib/dates";
-import { useStoreSelector } from "./lib/store";
+import { useStoreSelector, guardWrite, registerStudentStore } from "./lib/store";
 import type { Player } from "./types";
 import type { Look } from "./lib/look";
 
@@ -118,7 +118,7 @@ export const questsDone = (qs: QuestLike[]) => qs.filter((q) => q.got >= q.need)
 const START: StudentState = { profile: SAMPLE_PROFILE, plan: null, toast: null };
 let state: StudentState = START;
 const subs = new Set<() => void>();
-function set(next: StudentState) { state = next; subs.forEach((f) => f()); }
+function set(next: StudentState) { guardWrite("studentStore"); state = next; subs.forEach((f) => f()); }
 
 export const studentStore = {
   get: () => state,
@@ -192,3 +192,6 @@ export function nextBackLine(t: TryAgainCounts | null): string {
   const n = t?.next && t.next !== "today" ? t.next : null;
   return n ? `The next question comes back ${n}.` : "New questions come back here after your next lesson.";
 }
+
+/* Cleared when the signed-in student changes (audit F-024, lib/store.ts). */
+registerStudentStore("student", () => set(START));

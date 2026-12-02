@@ -11,7 +11,7 @@ import {
   type CheerCheck, type CodeCheck, type Group, type Work, type WorkResult,
 } from "./group-rules";
 import { ME, SAMPLE_GROUPS, SAMPLE_JOINERS, sampleGroup } from "./group-data";
-import { useStoreSelector } from "../../lib/store";
+import { useStoreSelector, guardWrite, registerStudentStore } from "../../lib/store";
 
 export type MyStatus = "none" | "waiting" | "member";
 export interface GroupState {
@@ -32,7 +32,7 @@ export interface GroupState {
 const START: GroupState = { groups: SAMPLE_GROUPS, myCode: null, news: null, lastAdded: { n: 0, added: 0 }, finishedN: 0, myStage: 2 };
 let state: GroupState = START;
 const subs = new Set<() => void>();
-function set(next: GroupState) { state = next; subs.forEach((f) => f()); }
+function set(next: GroupState) { guardWrite("groupStore"); state = next; subs.forEach((f) => f()); }
 const myName = () => studentStore.get().profile.firstName;
 const put = (g: Group, extra: Partial<GroupState> = {}) => set({ ...state, ...extra, groups: state.groups.some((x) => x.code === g.code) ? state.groups.map((x) => (x.code === g.code ? g : x)) : [...state.groups, g] });
 
@@ -132,3 +132,6 @@ export function useGroupWork(o: { addXp: (n: number) => void; toast: (t: string)
     else if (r.capped) o.toast("You've added 6 planks today, the most for one day. Your friends get a turn too!");
   };
 }
+
+/* Cleared when the signed-in student changes (audit F-024, lib/store.ts). */
+registerStudentStore("group", () => set(START));
