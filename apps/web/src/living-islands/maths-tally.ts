@@ -11,6 +11,9 @@ export interface MathsTally { lessonsDone: number; lessonsTotal: number; islands
 export function mathsTally(p: MapProgress["maths"]): MathsTally {
   const cur = Math.max(0, Math.min(TOTAL_ISLANDS, p.island));
   const lessonsTotal = ISLANDS.reduce((a, i) => a + i.lessons.length, 0);
-  const lessonsDone = ISLANDS.slice(0, cur).reduce((a, i) => a + i.lessons.length, 0) + (cur < TOTAL_ISLANDS ? Math.min(Math.max(0, p.lessonsDone), ISLANDS[cur]!.lessons.length) : 0);
-  return { lessonsDone, lessonsTotal, islandsDone: cur, islandsTotal: TOTAL_ISLANDS, pct: lessonsTotal ? Math.round((lessonsDone / lessonsTotal) * 100) : 0 };
+  const onCurrent = cur < TOTAL_ISLANDS ? Math.min(Math.max(0, p.lessonsDone), ISLANDS[cur]!.lessons.length) : 0;
+  /* the API's list of done islands when there is one (port slice 1); otherwise every island before the current one */
+  const doneIslands = p.done ? [...new Set(p.done)].filter((i) => i >= 0 && i < TOTAL_ISLANDS && i !== cur) : ISLANDS.slice(0, cur).map((_, i) => i);
+  const lessonsDone = doneIslands.reduce((a, i) => a + ISLANDS[i]!.lessons.length, 0) + onCurrent;
+  return { lessonsDone, lessonsTotal, islandsDone: doneIslands.length, islandsTotal: TOTAL_ISLANDS, pct: lessonsTotal ? Math.round((lessonsDone / lessonsTotal) * 100) : 0 };
 }

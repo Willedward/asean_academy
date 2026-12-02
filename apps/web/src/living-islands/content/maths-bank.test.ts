@@ -64,7 +64,7 @@ describe("protected questions stay out of practice and mocks (T3-02)", () => {
       expect(lessonAt(i, k)).not.toBeNull();
     }));
     expect(bad).toEqual([]);
-  });
+  }, 30_000); /* walks every lesson and round of the bundled bank: slow under a full parallel run */
   it("never serves one as a Try again new version or in the mixed review", () => {
     const bad: string[] = [];
     sampleCourse.islands.forEach((keys, i) => keys.forEach((_, k) => {

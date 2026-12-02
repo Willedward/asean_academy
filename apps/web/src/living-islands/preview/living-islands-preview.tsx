@@ -21,6 +21,8 @@ import { FinalContext } from "../screens/misc/stage-layer";
 import { logSpaced, type MasteryLog } from "../screens/review/mastery";
 import type { HomeState, MapProgress, RegionHud, Subject } from "../types";
 import { DemoMenu, type DemoCommand } from "./demo-menu";
+import { LIVE_PAGES } from "../api/live-routes";
+import type { LiveApp } from "../live-app";
 import { chestStore } from "../lib/words";
 import { essayStore } from "../screens/english/essay-store";
 import { MePage } from "../screens/pages/me-page";
@@ -187,7 +189,10 @@ function backdrop(o: Overlay): { band: string; base?: string } {
   return { band: "bg-[#fffaf0]" };
 }
 
-export function LivingIslandsPreview() {
+/** The app shell. In the preview it runs on the sample student. The app passes `live` (port slice 1): the map's
+ *  numbers come from the learning API, the Demo menu and the bundled course are left out, and screens that are not
+ *  ported yet open the page of the app as it is today (live.open). */
+export function LivingIslandsPreview({ live }: { live?: LiveApp } = {}) {
   const student = useStudent();
   /* phase 21: the family's plan (the sample is on the full plan); a locked button opens planStore.lock.
      Two selectors, so a worked solution used on the free plan doesn't re-render the shell (audit F-12). */
@@ -196,8 +201,10 @@ export function LivingIslandsPreview() {
   const [music, setMusicOn] = useState(false);
   /* the Sounds switch lives in lib/audio.ts (soundsStore) so Settings, the Demo menu and the music button share it */
   const sounds = useSoundsSetting();
-  const [progress, setProgress] = useState<MapProgress>(sampleProgress);
-  const [level, setLevel] = useState(sampleMap.player.level);
+  const [sampleProg, setProgress] = useState<MapProgress>(sampleProgress);
+  /* in the app the numbers are the API's; they change when the page reloads its data, never in this component */
+  const progress = live?.progress ?? sampleProg;
+  const [level, setLevel] = useState(live ? 1 : sampleMap.player.level);
   const [goTo, setGoTo] = useState<{ subject: Subject; n: number } | undefined>();
   const [note, setNote] = useState<string>();
   /* the map's imperative calls (audit F-07): open or close the current island */
@@ -230,7 +237,7 @@ export function LivingIslandsPreview() {
   const earnLeague = useLeagueEarn(mLog, progress.maths);
   const did = (s: Partial<Session>) => setSession((o) => ({ answered: o.answered + (s.answered ?? 0), firstTry: o.firstTry + (s.firstTry ?? 0), lessons: o.lessons + (s.lessons ?? 0), cleared: o.cleared + (s.cleared ?? 0) }));
   /* the sample student has his parent (Rahma, from the sample sign-up); a new sign-up replaces them */
-  useState(() => { familyStore.ensureSample(); return 0; });
+  useState(() => { if (!live) familyStore.ensureSample(); return 0; });
   /* preview only: show the app in a desktop, tablet (820 x 1180) or phone (390 x 844) frame; the device the
      screens see is measured from the app box, so a real phone gets the phone layout too */
   /* "Laptop" always shows the desktop layout (the 1280 x 800 stage scaled to fit, rail, clouds), however narrow the
@@ -243,7 +250,7 @@ export function LivingIslandsPreview() {
   const [appRef, measured] = useMeasuredDevice<HTMLDivElement>();
   /* Full screen (Alvaro, 5 Nov): the app fills the browser window like the real product, and the Demo menu moves into
    * a small pop-up. Opens straight away when the link ends in #app. The layout follows the window's own width. */
-  const [full, setFull] = useState(false);
+  const [full, setFull] = useState(!!live); /* the app always fills the window */
   useLayoutEffect(() => {
     if (window.innerWidth < PHONE_MAX) setFrame("phone");
     if (/^#(app|full)$/.test(window.location.hash)) setFull(true);
@@ -268,6 +275,8 @@ export function LivingIslandsPreview() {
   const liteValue = useMemo(() => ({ lite: liteOn || liteAuto, state: { on: liteOn, auto: liteAuto }, setOn: setLiteOn }), [liteOn, liteAuto]);
   const [replay, setReplay] = useState(0);
   const navigate = (key: PageKey, opts?: { tab?: string; subject?: Subject }) => {
+    /* port slice 1: a page that does not read the API yet opens the app's own page, or says it is coming */
+    if (live && !LIVE_PAGES.has(key)) { const r = live.open(`page:${key}${opts?.tab ? `:${opts.tab}` : ""}`); if (r !== false) { if (typeof r === "string") studentStore.toast(r); return; } }
     setPage((p) => ({ key, tab: opts?.tab, subject: opts?.subject, n: p.n + 1 }));
     if (key === "map" && opts?.subject && opts.subject !== subject) setGoTo((g) => ({ subject: opts.subject!, n: (g?.n ?? 0) + 1 }));
   };
@@ -287,6 +296,8 @@ export function LivingIslandsPreview() {
   /* every button that leaves its own screen comes through here */
   const route = (target: string): string | void => {
     const [what, arg, arg2] = target.split(":");
+    /* port slice 1: in the app, a screen that is not ported yet opens the page of the app as it is today */
+    if (live) { const r = live.open(target); if (r !== false) return r === true ? undefined : r; }
     /* phase 21: anything the free plan locks (lessons after Lesson 1, checkpoints) opens the "full plan" sheet */
     if (planGate(target)) return;
     switch (what) {
@@ -381,6 +392,7 @@ export function LivingIslandsPreview() {
 
   /* buttons on the pages: things on the islands open there; the rest go through the router */
   const pageAction = (target: string): string | void => {
+    if (live) { const r = live.open(target); if (r !== false) return r === true ? undefined : r; } /* port slice 1 */
     if (planGate(target)) return; /* phase 21 */
     if (/^notes:/.test(target)) target = target.replace(/^notes:/, "lesson:"); // the lesson screen is the notes
     if (/^(island|lesson|practise|retry|checkpoint):/.test(target)) {
@@ -400,7 +412,7 @@ export function LivingIslandsPreview() {
 
   /* the streak follows the home state like the prototype: 0 after a break, 13 when today is done */
   const fresh = student.profile.fresh;
-  const streakDays = home === "back" ? 0 : home === "done" ? 13 : home === "first" || fresh ? 1 : undefined;
+  const streakDays = live ? live.streakDays : home === "back" ? 0 : home === "done" ? 13 : home === "first" || fresh ? 1 : undefined;
   /* phase 35: the look (Explorer or Focus) follows the track unless the student picked one; in Focus the hornbill's
      outfit is hidden unless the student turned outfits on (A115, provisional) */
   /* standardized 1 Dec 2026: screens get the Focus version (STUDY_LOOK), the maps the Explorer version (WORLD_LOOK) */
@@ -410,13 +422,15 @@ export function LivingIslandsPreview() {
   const todayNum = dayOf(today());
   const testDay = todayNum + daysToTest(student.profile.testMonth);
   /* Try again: the questions due today, from the same list the Try again page shows */
-  const tryAgainDue = useMemo(() => (taLog.done ? 0 : ladderToday(progress.maths, samplePool, codeOf, siblingFor).length), [taLog.done, progress.maths]);
+  const sampleDue = useMemo(() => (taLog.done ? 0 : ladderToday(progress.maths, samplePool, codeOf, siblingFor).length), [taLog.done, progress.maths]);
+  const tryAgainDue = live ? live.reviewDue : sampleDue; /* in the app: the API's count of reviews waiting */
   /* audit F-04: the counts for Me > Progress, Practise and Try again (QA T2-10) are worked out here, from the one Try
      again log, and handed down with TryAgainCountsContext. No second copy in a store to fall out of step. */
   const taCounts = useMemo(() => {
+    if (live) return tryAgainCounts(tryAgainDue, []);
     const later = [...taLog.later, ...ladderLaterSample(progress.maths, samplePool, todayNum, testDay)];
     return tryAgainCounts(tryAgainDue, later.map((r) => (isLadderRow(r) ? r.days : 1)));
-  }, [tryAgainDue, taLog.later, progress.maths, todayNum, testDay]);
+  }, [live, tryAgainDue, taLog.later, progress.maths, todayNum, testDay]);
   const quests = useMemo(() => questsWith(SAMPLE_QUESTS[fresh ? "first" : home], session), [fresh, home, session]);
   /* the map opens on Maths; after that it keeps its own subject and only redraws. The shell adds what only it knows:
      the student's track on the journey card, today's lessons and quests on the Up next card. */
@@ -431,7 +445,7 @@ export function LivingIslandsPreview() {
     const after = [
       ...(tryAgainDue > 0 ? [{ label: `Review (${tryAgainDue})`, target: "review" }] : []),
       ...(!progress.gat.dailyDone ? [{ label: GAT_DAILY_NAME, target: "gat-daily" }] : []),
-    ];
+    ].filter((a) => !live || live.supports(a.target)); /* port slice 1: no links to screens that are not there yet */
     const today = up.today && /lessons/.test(up.today.label)
       ? (() => { const done = Math.min(up.today.total, (fresh ? 0 : up.today.done) + session.lessons); return { ...up.today, done, label: up.today.label.replace(/\d+ of (\d+)/, `${done} of $1`) }; })()
       : up.today;
@@ -442,7 +456,7 @@ export function LivingIslandsPreview() {
         maths: { ...m.regions.maths, hud: withTrack(m.regions.maths.hud), levels: m.regions.maths.levels?.map(withTrack), upNext: { ...up, secondary: sec, today, after } },
       },
     };
-  }, [player, progress, home, student.profile.track, quests, session.lessons, fresh, tryAgainDue]);
+  }, [player, progress, home, student.profile.track, quests, session.lessons, fresh, tryAgainDue, live]);
   const stage = stageForLevel(level);
 
   const pageProps = { map, progress, subject: page.subject ?? subject, stage, onNavigate: navigate, onAction: pageAction, mastery: mLog };
@@ -773,7 +787,7 @@ export function LivingIslandsPreview() {
             onSubjectChange={(s) => { setSubject(s); if (music) void setMusic(TRACK[s]); }}
             onAction={route}
             ref={mapRef}
-            content={planKind === "free" ? sampleSource : SOURCE /* phase 21: on free, "Practise again" stays on the free lesson (no mixed-in later lessons) */}
+            content={live ? undefined : planKind === "free" ? sampleSource : SOURCE /* phase 21: on free, "Practise again" stays on the free lesson (no mixed-in later lessons) */}
             onLearnChange={setLearning}
             demoCheckpoint={demoCp}
             onCheckpointPassed={(e) => {
@@ -814,7 +828,7 @@ export function LivingIslandsPreview() {
         {compact && !focus && <BottomBar active={railActive} due={tryAgainDue} onPick={railPick} />}
       </div>
       {!full && <DemoMenu subject={subject} level={level} music={music} sounds={sounds} note={note} run={run} />}
-      {full && (
+      {full && !live && (
         <>
           {/* the reviewer's way back in: a small, quiet button in the corner; the Demo menu opens in a pop-up */}
           <button type="button" onClick={() => setDemoOpen(true)} aria-label="Open the Demo menu"
