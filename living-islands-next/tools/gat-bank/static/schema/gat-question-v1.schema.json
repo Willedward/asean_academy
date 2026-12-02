@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "gat-question-v1",
+  "title": "GAT question v1 (NextScholar draft, mirrors question-v1 and the English single_choice response)",
+  "type": "object",
+  "required": ["schema_version", "revision", "stable_key", "bank_key", "curriculum_version", "audience_band", "family", "outcome_code", "title", "difficulty", "question_type", "exposure_pool", "feedback_timing", "status", "instructions", "total_marks", "generation", "puzzle", "assets", "parts", "provenance"],
+  "properties": {
+    "schema_version": { "const": "1.0.0" },
+    "revision": { "type": "integer", "minimum": 1 },
+    "stable_key": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+    "bank_key": { "const": "g3-gat-v1" },
+    "curriculum_version": { "const": "asean_scholarship_gat_v1_draft" },
+    "audience_band": { "const": "secondary_school" },
+    "family": { "type": "string" },
+    "outcome_code": { "type": "string", "pattern": "^GAT\\.[A-Z]+$" },
+    "title": { "type": "string", "minLength": 1, "maxLength": 160 },
+    "difficulty": { "type": "integer", "minimum": 1, "maximum": 5 },
+    "difficulty_raw": { "type": "number", "minimum": 0, "maximum": 10 },
+    "question_type": { "enum": ["1rule", "2rule", "3rule", "motion", "2x2", "2x2two", "picture", "join", "keep", "cancel", "series", "seriesmid", "odd", "number", "mirror", "texture", "instruct", "addsub", "hatch", "mixop", "halfjoin"] },
+    "exposure_pool": { "enum": ["guided_practice", "independent_practice", "module_checkpoint", "retry_review", "full_mock"] },
+    "feedback_timing": { "enum": ["after_item", "after_form"] },
+    "status": { "enum": ["draft", "reviewed", "published", "retired"] },
+    "mock_part": { "enum": ["A", "B", "C", "D", "E"] },
+    "instructions": { "type": "string", "minLength": 1 },
+    "total_marks": { "const": 1 },
+    "generation": {
+      "type": "object",
+      "required": ["generator", "generator_version", "generator_sha256", "kind", "seed", "settings"],
+      "properties": { "generator_sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" }, "seed": { "type": "integer" }, "settings": { "type": "object", "required": ["colour", "options"], "properties": { "options": { "enum": [5, 6, 8] } } } }
+    },
+    "puzzle": { "type": "object", "required": ["type", "cells", "gap", "picture", "rules"] },
+    "assets": {
+      "type": "array", "minItems": 1,
+      "items": { "type": "object", "required": ["asset_key", "kind", "format", "path", "alt_text", "generation_spec", "sha256"], "properties": { "kind": { "const": "image" }, "format": { "const": "svg" }, "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" } } }
+    },
+    "parts": {
+      "type": "array", "minItems": 1, "maxItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["position", "prompt", "marks", "primary_outcome", "response", "hints", "solution"],
+        "properties": {
+          "response": {
+            "type": "object",
+            "required": ["type", "options", "correct_key", "choice_rationales"],
+            "properties": {
+              "type": { "const": "single_choice" },
+              "options": { "type": "array", "minItems": 5, "maxItems": 8, "items": { "type": "object", "required": ["key", "text"], "properties": { "key": { "type": "string", "pattern": "^[A-H]$" }, "text": { "type": "string", "minLength": 1 } } } },
+              "correct_key": { "type": "string", "pattern": "^[A-H]$" },
+              "choice_rationales": { "type": "object", "additionalProperties": { "type": "string", "minLength": 1 } }
+            }
+          },
+          "hints": { "type": "array", "minItems": 2, "maxItems": 2, "items": { "type": "object", "required": ["stage", "content"], "properties": { "stage": { "enum": [1, 2] } } } },
+          "solution": { "type": "array", "minItems": 1 }
+        }
+      }
+    },
+    "provenance": { "type": "object", "required": ["authoring_method", "created_at", "authored_by"], "properties": { "authoring_method": { "const": "original_generated" } } }
+  }
+}
