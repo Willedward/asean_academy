@@ -13,7 +13,7 @@
 import { useSyncExternalStore } from "react";
 
 import { today as todayNow } from "../lib/dates";
-import { useStoreSelector } from "../lib/store";
+import { useStoreSelector, guardWrite, registerStudentStore } from "../lib/store";
 import { addMonth, lockFor, solutionsLeft, usedThisWeek, type LockReason, type PayMethod, type PlanKind } from "./plan-rules";
 
 export interface Receipt { id: string; date: Date; plan: PlanKind; method: PayMethod; note?: { en: string; id: string } }
@@ -43,7 +43,7 @@ const START: PlanState = {
 
 let state: PlanState = START;
 const subs = new Set<() => void>();
-function set(next: PlanState) { state = next; subs.forEach((f) => f()); }
+function set(next: PlanState) { guardWrite("planStore"); state = next; subs.forEach((f) => f()); }
 
 export const planStore = {
   get: () => state,
@@ -98,3 +98,6 @@ export function planGate(target: string): boolean {
   planStore.showLock(r);
   return true;
 }
+
+/* Cleared when the signed-in student changes (audit F-024, lib/store.ts). */
+registerStudentStore("plan", () => set(START));

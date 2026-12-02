@@ -5,6 +5,7 @@ import { useSyncExternalStore } from "react";
 
 import type { Lang } from "../parent/parent-data";
 import type { MathsSpot } from "../review/retry-rules";
+import { guardWrite, registerStudentStore } from "../../lib/store";
 import {
   makeHomework, type FamilyPack, type HomeworkItem, type HomeworkPick, type PackId, type ParentReport, type ProblemKind,
   type Provider, type RatingAnswer, type TutorSession,
@@ -159,12 +160,12 @@ export function sampleTutoring(): TutoringState {
 
 let state: TutoringState = sampleTutoring();
 const subs = new Set<() => void>();
-const set = (f: (s: TutoringState) => TutoringState) => { state = { ...f(state), n: state.n + 1 }; subs.forEach((x) => x()); };
+const set = (f: (s: TutoringState) => TutoringState) => { guardWrite("tutoringStore"); state = { ...f(state), n: state.n + 1 }; subs.forEach((x) => x()); };
 
 export const tutoringStore = {
   get: () => state,
   subscribe(f: () => void) { subs.add(f); return () => { subs.delete(f); }; },
-  reset() { state = sampleTutoring(); subs.forEach((x) => x()); },
+  reset() { guardWrite("tutoringStore"); state = sampleTutoring(); subs.forEach((x) => x()); },
   /** A new pack from the checkout (the preview takes no payment). Starts today; earlier sessions stay on record. */
   buy(packId: PackId) { set((s) => ({ ...s, pack: { packId, bought: TODAY } })); },
   book(tutorId: string, at: string): TutorSession {
@@ -214,3 +215,6 @@ export function dateLabel(iso: string, l: Lang = "en"): string {
   const d = new Date(`${iso.slice(0, 10)}T00:00:00Z`);
   return `${d.getUTCDate()} ${MONS[l][d.getUTCMonth()]} ${d.getUTCFullYear()}`;
 }
+
+/* Cleared when the signed-in student changes (audit F-024, lib/store.ts). */
+registerStudentStore("tutoring", () => tutoringStore.reset());

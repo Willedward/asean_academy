@@ -17,3 +17,14 @@ export function useStoreSelector<S, T>(store: ReadableStore<S>, select: (s: S) =
   const read = () => select(store.get());
   return useSyncExternalStore(store.subscribe, read, read);
 }
+
+
+/* Per-student state safety (audit F-024) lives in student-state.ts (no React), re-exported here for the stores. */
+export {
+  guardWrite,
+  onServer,
+  registerStudentStore,
+  resetStudentStores,
+  setServerModeForTests,
+  studentStoreNames,
+} from "./student-state";

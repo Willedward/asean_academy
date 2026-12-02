@@ -19,7 +19,7 @@ import {
   type AvatarId, type LeagueAccess, type SentCheer, type WeekResult,
 } from "./league-rules";
 import { SAMPLE_AVATAR, SAMPLE_DIVISION, SAMPLE_NICKNAME, SAMPLE_RECEIVED, SAMPLE_YOU } from "./league-data";
-import { useStoreSelector } from "../../lib/store";
+import { useStoreSelector, guardWrite, registerStudentStore } from "../../lib/store";
 
 export interface LeagueState {
   nickname: string;
@@ -42,7 +42,7 @@ const START: LeagueState = {
 };
 let state: LeagueState = START;
 const subs = new Set<() => void>();
-function set(next: LeagueState) { state = next; subs.forEach((f) => f()); }
+function set(next: LeagueState) { guardWrite("leagueStore"); state = next; subs.forEach((f) => f()); }
 
 /** The league's "today": the app's today (lib/dates), or the Monday after it once a new week has started. */
 export const leagueToday = (s: LeagueState): Date => {
@@ -111,3 +111,6 @@ export function useLeagueSelector<T>(select: (s: LeagueState) => T): T {
 export function useLeagueAccess(): LeagueAccess {
   return accessFor(useFamily());
 }
+
+/* Cleared when the signed-in student changes (audit F-024, lib/store.ts). */
+registerStudentStore("league", () => set({ ...START }));

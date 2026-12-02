@@ -6,7 +6,7 @@ import type { Lang } from "../parent/parent-data";
 import {
   buildConsentRecord, defaultChoices, makeSignInCode, type ChildSignIn, type Choices, type ConsentRecord, type Invite,
 } from "./signup-rules";
-import { useStoreSelector } from "../../lib/store";
+import { useStoreSelector, guardWrite, registerStudentStore } from "../../lib/store";
 
 export type Track = "sec1" | "sec3";
 export interface ParentAccount { name: string; email: string; whatsapp: string; verifiedWith: "google" | "email-code" }
@@ -56,7 +56,7 @@ export function sampleFamily(): FamilyState {
 const EMPTY: FamilyState = { parent: null, child: null, choices: defaultChoices(), records: [], league: null };
 let state: FamilyState = EMPTY;
 const subs = new Set<() => void>();
-function set(next: FamilyState) { state = next; subs.forEach((f) => f()); }
+function set(next: FamilyState) { guardWrite("familyStore"); state = next; subs.forEach((f) => f()); }
 
 export const familyStore = {
   get: () => state,
@@ -97,3 +97,6 @@ export function useFamilySelector<T>(select: (s: FamilyState) => T): T {
 }
 
 export const childCode = (name: string) => makeSignInCode(name, 4); // NEW: the server makes it in the app
+
+/* Cleared when the signed-in student changes (audit F-024, lib/store.ts). */
+registerStudentStore("family", () => set(EMPTY));

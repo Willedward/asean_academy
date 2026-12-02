@@ -6,13 +6,14 @@
 import { useSyncExternalStore } from "react";
 
 import { useReducedMotion } from "../../lib/viewport";
+import { guardWrite, registerStudentStore } from "../../lib/store";
 
 let on = true;
 const subs = new Set<() => void>();
 
 export const celebrateStore = {
   get: () => on,
-  set(next: boolean) { on = next; subs.forEach((f) => f()); },
+  set(next: boolean) { guardWrite("celebrateStore"); on = next; subs.forEach((f) => f()); },
   subscribe(f: () => void) { subs.add(f); return () => { subs.delete(f); }; },
 };
 
@@ -31,3 +32,6 @@ export function useCelebrations(): boolean {
   const reduced = useReducedMotion();
   return celebrationsOn(setting, reduced);
 }
+
+/* Cleared when the signed-in student changes (audit F-024, lib/store.ts). */
+registerStudentStore("celebrate", () => celebrateStore.set(true));
