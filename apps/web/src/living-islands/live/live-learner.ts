@@ -22,10 +22,10 @@ export interface ApiHome {
   next_action: { href: string; type: string; title: string };
   checkpoints: ApiCheckpoint[];
   unresolved_retry_count: number;
-  scheduled_retry_count: number;
-  next_retry_due_at: string | null;
+  scheduled_retry_count?: number;
+  next_retry_due_at?: string | null;
 }
-export interface ApiProfile { display_name: string | null; email: string; target_track: string | null }
+export interface ApiProfile { display_name?: string | null; email: string; target_track?: string | null }
 
 /** What the app shell needs from the API to draw a real student. */
 export interface LiveLearner {
@@ -66,7 +66,7 @@ function firstNameOf(p: ApiProfile): { first: string; full: string } {
   return { first: full.split(/\s+/)[0] ?? full, full };
 }
 
-function trackOf(t: string | null): Track {
+function trackOf(t: string | null | undefined): Track {
   return t && /sec\s*-?3|sec3/i.test(t) ? "sec3" : "sec1";
 }
 
@@ -84,7 +84,7 @@ function daysUntil(iso: string, now: Date): number {
  *  questions count as due once the earliest due date has come. */
 export function tryAgainFromHome(home: ApiHome, now: Date): TryAgainCounts {
   const waiting = Math.max(0, home.unresolved_retry_count);
-  const scheduled = Math.max(waiting, home.scheduled_retry_count);
+  const scheduled = Math.max(waiting, home.scheduled_retry_count ?? 0);
   if (!waiting && !scheduled) return { due: 0, scheduled: 0, next: null };
   const days = home.next_retry_due_at ? daysUntil(home.next_retry_due_at, now) : 0;
   if (days === 0) return { due: waiting, scheduled, next: waiting ? "today" : null };

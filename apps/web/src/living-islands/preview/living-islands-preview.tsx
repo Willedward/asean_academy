@@ -75,6 +75,7 @@ import { MusicIcon } from "../components/icons";
 import { GAME_FOCUS, GAME_PRESS } from "../components/game-ui";
 import { LookContext, STUDY_LOOK, WORLD_LOOK } from "../lib/look";
 import { liveHref, type LiveLearner } from "../live/live-learner";
+import { newPlayer } from "../sample-player";
 
 /* phase 35: full-screen layers that are study screens (look.css data-ui="study"); GAT, English and words decide per
    screen inside their own layer, because they hold both maps (world) and lessons (study) */
@@ -204,7 +205,7 @@ export function LivingIslandsPreview({ live }: { live?: LiveLearner } = {}) {
   /* the Sounds switch lives in lib/audio.ts (soundsStore) so Settings, the Demo menu and the music button share it */
   const sounds = useSoundsSetting();
   const [progress, setProgress] = useState<MapProgress>(() => (live ? { maths: live.maths, english: FRESH_ENGLISH, gat: { practised: [], dailyDone: false } } : sampleProgress));
-  const [level, setLevel] = useState(sampleMap.player.level);
+  const [level, setLevel] = useState(live ? newPlayer.level : sampleMap.player.level); /* live: no level API yet, so a new student's level */
   const [goTo, setGoTo] = useState<{ subject: Subject; n: number } | undefined>();
   const [note, setNote] = useState<string>();
   /* the map's imperative calls (audit F-07): open or close the current island */

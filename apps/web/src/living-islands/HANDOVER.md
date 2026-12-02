@@ -99,6 +99,18 @@ Dead code was archived on 2 Dec 2026 (audit F-018), never deleted: the old landi
 | `border-[3px]` + `aria-pressed` | Subject chips become hairline pills | A `Chip` component with `aria-pressed` styles |
 | `border-[3px]`, `border-b-4`, `border-b-[5px]` to `[7px]` (`data-look="focus"`) | The parked Focus world look | Delete with the Focus rules (the app root is always Explorer since 1 Dec) |
 
+### 2d. Live mode: the first connection to the learning API (2 Dec 2026)
+
+The app can now start from a real learner instead of the sample student. In William's repo it runs at **`/islands`** (`apps/web/src/app/(learner)/islands/`), behind the usual sign-in and enrolment check and a switch, `ASEAN_ACADEMY_LIVING_ISLANDS` (on by default in development, off in production unless set to `true`, like `ASEAN_ACADEMY_BETA_LEARNING_UI`).
+
+- **What is real:** the learner's name and track (`GET /me`), where they are on the maths islands (lesson `progress_state` from `GET /courses/{key}/map` for `g3-sec1-math` and `g3-sec2-math`, plus passed checkpoints from `GET /learning-home`), and the Try again counts (`unresolved_retry_count`, `scheduled_retry_count`, `next_retry_due_at`). An island counts as finished when every lesson is proficient or mastered and its checkpoint is passed.
+- **Lessons go to the real pages:** Start lesson, Read the notes, Practise again and Try again on a maths island open `/lessons/{key}` (William's lesson and practice screens, marked on the server). A checkpoint opens the course page (`/courses/{key}`), where the checkpoint is started. The built-in sample lesson, paper and checkpoint screens are not used in live mode.
+- **Fresh, not sample:** English position, GAT, streak, XP and level, league, groups, parent and billing have no endpoint yet, so live mode shows a new student there (level 1, no streak, English on E0) instead of Dimas's numbers. The Demo menu and preview frame are hidden.
+- **Code:** `live/live-learner.ts` (`liveFromApi()` turns the three API answers into a `LiveLearner`; `liveHref()` maps a map button to a real page) with `live/live-learner.test.ts`. The shell takes `<LivingIslandsPreview live={...} />`; `SubjectMap` takes `openElsewhere`; `studentStore.startLive()` sets the profile.
+- **Browser only:** the page renders the app with `next/dynamic` and `ssr: false`, because the stores are module-level (F-024). That also means no server-rendered first paint yet.
+- **Checks in William's repo:** `src/living-islands/**` type-checks with the web app (`pnpm typecheck`) but is skipped by its ESLint (the 61 known errors, section 7) and its Vitest (these tests need the preview aliases). Run them from `living-islands-next/preview`: `npm ci`, `npx vitest run --config vitest.config.mjs`, `npm run lint`.
+- **Not done yet:** the hornbill AI tutor, English, the readiness check and question reports in the Living Islands screens (all have endpoints); a server date (`setToday`); per-request stores so the page can render on the server.
+
 ## 3. What is pretend (replace with real data)
 
 - **All state lives in memory.** The stores (`*-store.ts`) and about 29 pieces of learning state in the preview shell are sample data. Audit F-03: this should become a progress store backed by your API.

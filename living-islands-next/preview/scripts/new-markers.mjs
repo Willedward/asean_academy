@@ -12,7 +12,7 @@ import { fileURLToPath } from "node:url";
 import { execSync } from "node:child_process";
 
 const here = dirname(fileURLToPath(import.meta.url));
-const SRC = resolve(here, "../../apps/web/src/living-islands");
+const SRC = resolve(here, "../../../apps/web/src/living-islands");
 const DOC = join(SRC, "HANDOVER.md");
 const args = new Set(process.argv.slice(2));
 

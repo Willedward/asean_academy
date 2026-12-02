@@ -24,7 +24,7 @@ const js = await build({
   jsx: "automatic", define: { "process.env.NODE_ENV": '"production"' }, metafile: LANDING,
   loader: { ".module.css": "local-css", ".css": "css", ".woff2": "dataurl", ".woff": "empty", ".ttf": "empty" },
   alias: {
-    "@/living-islands": resolve(here, "../apps/web/src/living-islands"),
+    "@/living-islands": resolve(here, "../../apps/web/src/living-islands"),
     "@/beta-kit": resolve(here, "vendor/beta-kit"),
     "@/lib": resolve(here, "vendor/lib"),
     "@/components": resolve(here, "vendor/components"),
@@ -42,7 +42,7 @@ let twIn = "preview.css";
 if (LANDING) {
   const rel = (p) => relative(resolve(OUT), resolve(here, p)).split("\\").join("/");
   const srcs = Object.keys(js.metafile.inputs).filter((p) => /\.(tsx?|jsx?)$/.test(p) && !p.includes("node_modules"));
-  const LI = "../apps/web/src/living-islands";
+  const LI = "../../apps/web/src/living-islands";
   twIn = `${OUT}/landing-input.css`;
   writeFileSync(twIn, [
     `@import "tailwindcss" source(none);`,
@@ -85,7 +85,7 @@ const walk = (d) => readdirSync(d).forEach((n) => {
   if (INLINE) assets["/" + key] = "data:" + (p.endsWith(".mp3") ? "audio/mpeg" : "application/octet-stream") + ";base64," + readFileSync(p).toString("base64");
   else { mkdirSync(dirname(join(OUT, key)), { recursive: true }); copyFileSync(p, join(OUT, key)); assets["/" + key] = key; }
 });
-if (!LANDING) walk("../apps/web/public");
+if (!LANDING) walk("../../apps/web/public");
 const assetScript = LANDING ? "" : `<script>window.__LI_ASSETS=${JSON.stringify(assets)};</script>`;
 
 /* F-003: a real document (no quirks mode; phones lay it out at device width; screen readers know the language) */
