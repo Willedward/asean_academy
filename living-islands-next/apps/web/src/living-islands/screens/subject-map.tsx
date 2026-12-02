@@ -114,6 +114,7 @@ export function SubjectMap({
   today = 0,
   testDay,
   covered = false,
+  openElsewhere,
   ref,
 }: {
   /** Imperative calls from the shell (SubjectMapHandle). */
@@ -139,6 +140,9 @@ export function SubjectMap({
   /** Called with the island key when an island opens, and null when you are back on the map (e.g. for the village music). */
   onIslandChange?: (key: string | null) => void;
   onAction?: (target: string) => string | void;
+  /** Live mode (2 Dec 2026): a lesson, practice, Try again or checkpoint target opens a real page instead of the
+   *  built-in sample screens. Return true when it was handled (the map then does nothing more). */
+  openElsewhere?: (target: string) => boolean;
   /** Ask the map to fly to a subject (e.g. from the Demo menu). Change `n` to ask again. */
   goTo?: { subject: Subject; n: number };
   /** Phone and tablet: shown at the top of the map's path (the shell passes today's plan). */
@@ -376,6 +380,7 @@ export function SubjectMap({
     const p = map.regions.maths.places[index];
     if (index < 0 || !p || p.kind !== "island") return;
     if (p.island.state === "locked") { say(`Island ${p.island.n} is still in the mist.`, 2400); return; }
+    if (m[1] !== "island" && openElsewhere?.(target)) return; /* live mode: the real lesson or course page */
     /* jump there without the cloud flight: the page you came from was covering the map. A switch or zoom still
        running underneath is dropped first (perf P-09). */
     leaveSequences();
@@ -451,6 +456,7 @@ export function SubjectMap({
     /* lesson buttons on an island open the lesson or the practice paper */
     const lm = /^(lesson|notes|practise):[^:]+:(\d+)$/.exec(target);
     const cm = /^(checkpoint|checkpoint-answers):/.exec(target);
+    if ((lm || cm) && openElsewhere?.(target.replace(/^checkpoint-answers:/, "checkpoint:"))) return; /* live mode */
     if (cm && zoom && content?.checkpoint) {
       const here = map.regions.maths.places[zoom.index];
       if (here?.kind === "island" && here.island.state === "done" && !cpRuns[zoom.index]?.result) { islandSays("This checkpoint is passed. Every lesson here is at least Learned."); return; }
@@ -467,7 +473,7 @@ export function SubjectMap({
     }
     const reply = onAction?.(target);
     if (typeof reply === "string") { if (zoom) islandSays(reply); else say(reply, 3200); }
-  }, [content, cpRuns, current, islandSays, map.regions.maths.places, onAction, openCheckpoint, say, zoom, zoomIn]);
+  }, [content, cpRuns, current, islandSays, map.regions.maths.places, onAction, openCheckpoint, openElsewhere, say, zoom, zoomIn]);
 
   const tap = useCallback((p: MapPlace) => {
     setTip(null);

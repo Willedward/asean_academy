@@ -130,6 +130,11 @@ export const studentStore = {
     const firstName = p.firstName.trim() || SAMPLE_PROFILE.firstName;
     set({ ...state, plan: null, profile: { firstName, fullName: firstName, hornbillName: p.hornbillName.trim() || "Enggi", track: p.track, testMonth: p.testMonth, outfit: null, fresh: true } });
   },
+  /** Live mode: a real student from the learning API (name and track). Fresh numbers, because XP, streak and the
+   *  rest have no endpoint yet. The hornbill's name and test month stay at the defaults until the profile API has them. */
+  startLive(p: { firstName: string; fullName: string; track: Track }) {
+    set({ ...state, plan: null, profile: { ...SAMPLE_PROFILE, firstName: p.firstName, fullName: p.fullName, track: p.track, outfit: null, fresh: true } });
+  },
   setTestMonth(testMonth: string) { set({ ...state, profile: { ...state.profile, testMonth } }); },
   setOutfit(outfit: Player["equippedOutfit"]) { set({ ...state, profile: { ...state.profile, outfit } }); },
   /** Phase 35: Me > Settings > Look and the Demo menu. `undefined` goes back to the track's default. */

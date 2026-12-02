@@ -74,6 +74,7 @@ import { groupStore, myStatus as groupStatus, useGroupWork } from "../screens/gr
 import { MusicIcon } from "../components/icons";
 import { GAME_FOCUS, GAME_PRESS } from "../components/game-ui";
 import { LookContext, STUDY_LOOK, WORLD_LOOK } from "../lib/look";
+import { liveHref, type LiveLearner } from "../live/live-learner";
 
 /* phase 35: full-screen layers that are study screens (look.css data-ui="study"); GAT, English and words decide per
    screen inside their own layer, because they hold both maps (world) and lessons (study) */
@@ -187,7 +188,13 @@ function backdrop(o: Overlay): { band: string; base?: string } {
   return { band: "bg-[#fffaf0]" };
 }
 
-export function LivingIslandsPreview() {
+/** Live mode (2 Dec 2026): pass `live` (built by liveFromApi from William's API) to start from a real student instead
+ *  of the sample: their name and track, where they are on the maths islands and their Try again counts. Lessons,
+ *  practice and checkpoints then open the real pages; the Demo menu and the preview frame are hidden. Areas the API
+ *  doesn't have yet (English position, GAT, streak, league, parent, billing) start fresh rather than showing sample
+ *  numbers. Render it in the browser only (the stores are module-level, audit F-024). */
+export function LivingIslandsPreview({ live }: { live?: LiveLearner } = {}) {
+  useState(() => { if (live) studentStore.startLive({ firstName: live.firstName, fullName: live.fullName, track: live.track }); return 0; });
   const student = useStudent();
   /* phase 21: the family's plan (the sample is on the full plan); a locked button opens planStore.lock.
      Two selectors, so a worked solution used on the free plan doesn't re-render the shell (audit F-12). */
@@ -196,7 +203,7 @@ export function LivingIslandsPreview() {
   const [music, setMusicOn] = useState(false);
   /* the Sounds switch lives in lib/audio.ts (soundsStore) so Settings, the Demo menu and the music button share it */
   const sounds = useSoundsSetting();
-  const [progress, setProgress] = useState<MapProgress>(sampleProgress);
+  const [progress, setProgress] = useState<MapProgress>(() => (live ? { maths: live.maths, english: FRESH_ENGLISH, gat: { practised: [], dailyDone: false } } : sampleProgress));
   const [level, setLevel] = useState(sampleMap.player.level);
   const [goTo, setGoTo] = useState<{ subject: Subject; n: number } | undefined>();
   const [note, setNote] = useState<string>();
@@ -243,7 +250,7 @@ export function LivingIslandsPreview() {
   const [appRef, measured] = useMeasuredDevice<HTMLDivElement>();
   /* Full screen (Alvaro, 5 Nov): the app fills the browser window like the real product, and the Demo menu moves into
    * a small pop-up. Opens straight away when the link ends in #app. The layout follows the window's own width. */
-  const [full, setFull] = useState(false);
+  const [full, setFull] = useState(!!live);
   useLayoutEffect(() => {
     if (window.innerWidth < PHONE_MAX) setFrame("phone");
     if (/^#(app|full)$/.test(window.location.hash)) setFull(true);
@@ -410,13 +417,14 @@ export function LivingIslandsPreview() {
   const todayNum = dayOf(today());
   const testDay = todayNum + daysToTest(student.profile.testMonth);
   /* Try again: the questions due today, from the same list the Try again page shows */
-  const tryAgainDue = useMemo(() => (taLog.done ? 0 : ladderToday(progress.maths, samplePool, codeOf, siblingFor).length), [taLog.done, progress.maths]);
+  const tryAgainDue = useMemo(() => (live ? live.tryAgain.due : taLog.done ? 0 : ladderToday(progress.maths, samplePool, codeOf, siblingFor).length), [live, taLog.done, progress.maths]);
   /* audit F-04: the counts for Me > Progress, Practise and Try again (QA T2-10) are worked out here, from the one Try
      again log, and handed down with TryAgainCountsContext. No second copy in a store to fall out of step. */
   const taCounts = useMemo(() => {
+    if (live) return live.tryAgain; /* live mode: the API's retry counts */
     const later = [...taLog.later, ...ladderLaterSample(progress.maths, samplePool, todayNum, testDay)];
     return tryAgainCounts(tryAgainDue, later.map((r) => (isLadderRow(r) ? r.days : 1)));
-  }, [tryAgainDue, taLog.later, progress.maths, todayNum, testDay]);
+  }, [live, tryAgainDue, taLog.later, progress.maths, todayNum, testDay]);
   const quests = useMemo(() => questsWith(SAMPLE_QUESTS[fresh ? "first" : home], session), [fresh, home, session]);
   /* the map opens on Maths; after that it keeps its own subject and only redraws. The shell adds what only it knows:
      the student's track on the journey card, today's lessons and quests on the Up next card. */
@@ -772,6 +780,7 @@ export function LivingIslandsPreview() {
             goTo={goTo}
             onSubjectChange={(s) => { setSubject(s); if (music) void setMusic(TRACK[s]); }}
             onAction={route}
+            openElsewhere={live ? (t) => { const href = liveHref(live, t); if (!href) return false; window.location.assign(href); return true; } : undefined}
             ref={mapRef}
             content={planKind === "free" ? sampleSource : SOURCE /* phase 21: on free, "Practise again" stays on the free lesson (no mixed-in later lessons) */}
             onLearnChange={setLearning}
@@ -813,8 +822,8 @@ export function LivingIslandsPreview() {
         </main>
         {compact && !focus && <BottomBar active={railActive} due={tryAgainDue} onPick={railPick} />}
       </div>
-      {!full && <DemoMenu subject={subject} level={level} music={music} sounds={sounds} note={note} run={run} />}
-      {full && (
+      {!full && !live && <DemoMenu subject={subject} level={level} music={music} sounds={sounds} note={note} run={run} />}
+      {full && !live && (
         <>
           {/* the reviewer's way back in: a small, quiet button in the corner; the Demo menu opens in a pop-up */}
           <button type="button" onClick={() => setDemoOpen(true)} aria-label="Open the Demo menu"
