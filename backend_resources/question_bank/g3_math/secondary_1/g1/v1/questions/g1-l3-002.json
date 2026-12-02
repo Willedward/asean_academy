@@ -1,13 +1,13 @@
 {
   "schema_version": "1.0.0",
-  "revision": 3,
+  "revision": 4,
   "stable_key": "g1-l3-002",
   "bank_key": "g3-sec1-g1-v1",
   "curriculum_version": "g3_math_v1_draft",
   "school_level": "secondary_1",
   "topic_code": "G1",
   "primary_outcome": "1.2",
-  "title": "Straight-line ratio",
+  "title": "Straight-line ratio and angle split",
   "difficulty": 3,
   "calculator_allowed": false,
   "question_type": "structured",
@@ -15,7 +15,7 @@
   "stem": [
     {
       "type": "text",
-      "text": "Use the schematic together with the measurements stated in the question. The diagram is not drawn to scale."
+      "text": "The diagram shows the original two adjacent angles. The further split described in the question is not shown. The diagram is not drawn to scale."
     },
     {
       "type": "asset_ref",
@@ -29,17 +29,17 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Two adjacent angles on a straight line are in the ratio 2:3. Find the larger angle in degrees."
+          "text": "Two adjacent angles on a straight line are in the ratio 2:3. The larger angle is then divided into two angles that differ by 18°. Find the size, in degrees, of the larger of these two new angles."
         }
       ],
-      "marks": 2,
+      "marks": 3,
       "primary_outcome": "1.2",
       "secondary_outcomes": [],
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "108",
-        "canonical_latex": "108",
+        "canonical_answer": "63",
+        "canonical_latex": "63",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -51,7 +51,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Split 180° into 5 ratio parts."
+              "text": "First find the larger original angle using the straight angle and the 2:3 ratio."
             }
           ]
         },
@@ -60,7 +60,7 @@
           "content": [
             {
               "type": "text",
-              "text": "The larger angle uses 3 parts."
+              "text": "The two new angles add up to the larger original angle and differ by 18°. Set up an equation for them."
             }
           ]
         }
@@ -71,7 +71,7 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "180^\\circ\\div5=36^\\circ"
+              "latex": "\\frac{3}{2+3}\\times180^\\circ=108^\\circ"
             }
           ],
           "mark_type": "M",
@@ -82,7 +82,18 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "3(36^\\circ)=108^\\circ"
+              "latex": "x+(x+18^\\circ)=108^\\circ\\implies x=45^\\circ"
+            }
+          ],
+          "mark_type": "M",
+          "mark_value": 1
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "display_math",
+              "latex": "45^\\circ+18^\\circ=63^\\circ"
             }
           ],
           "mark_type": "A",
@@ -91,13 +102,13 @@
       ]
     }
   ],
-  "total_marks": 2,
+  "total_marks": 3,
   "assets": [
     {
       "asset_key": "g1-l3-002-diagram",
       "kind": "geometry",
       "format": "svg",
-      "path": "assets/g1-l3-002-diagram-r3.svg",
+      "path": "assets/g1-l3-002-diagram-r4.svg",
       "alt_text": "A straight line with one ray from a point on it. The two adjacent angles are marked 2k and 3k, where k is the size of one ratio part. Not drawn to scale.",
       "generation_spec": {
         "renderer": "nextscholar-plane-geometry-svg-v1",
@@ -109,7 +120,8 @@
           "ratio": [
             2,
             3
-          ]
+          ],
+          "split_difference": 18
         },
         "not_to_scale": true,
         "dimensions": {
@@ -120,8 +132,9 @@
           "angle_sum": 180
         },
         "forbidden_visible_labels": [
-          "108",
+          "63",
           "72",
+          "108",
           "36"
         ],
         "unknowns": [],
