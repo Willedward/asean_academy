@@ -27,8 +27,8 @@ describe("index.css", () => {
     expect(list.slice(-2)).toEqual(["look.css", "look-world.css"]);
   });
   it("is what the preview loads (and the preview loads no Living Islands file on its own)", () => {
-    const pv = imports(resolve(here, "../../../../preview/preview.css"));
-    expect(pv).toContain("../apps/web/src/living-islands/index.css");
+    const pv = imports(resolve(here, "../../../../living-islands-next/preview/preview.css"));
+    expect(pv).toContain("../../apps/web/src/living-islands/index.css");
     expect(pv.filter((p) => p.includes("living-islands/") && !p.endsWith("/index.css"))).toEqual([]);
   });
 });

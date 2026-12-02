@@ -12,7 +12,7 @@ import json, sys, glob, os, re
 repo = sys.argv[1]
 label = sys.argv[2] if len(sys.argv) > 2 else os.path.basename(repo.rstrip("/"))
 root = os.path.join(repo, "backend_resources/question_bank/g3_math")
-out = os.path.join(os.path.dirname(__file__), "../../apps/web/src/living-islands/content/maths-bank.json")
+out = os.path.join(os.path.dirname(__file__), "../../../apps/web/src/living-islands/content/maths-bank.json")
 
 def svg_min(s):
     s = re.sub(r"<!--.*?-->", "", s, flags=re.S)

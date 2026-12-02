@@ -13,7 +13,7 @@ import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const here = dirname(fileURLToPath(import.meta.url));
-const li = resolve(here, "../../apps/web/src/living-islands");
+const li = resolve(here, "../../../apps/web/src/living-islands");
 
 const entry = `
 import { sampleCourse, lessonAt, practiceCount, checkpointSize } from "./content/sample-course";

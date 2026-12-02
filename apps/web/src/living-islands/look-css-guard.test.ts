@@ -10,8 +10,8 @@ import { describe, expect, it } from "vitest";
  * The long-term fix (theme tokens and data-* hooks) and the mapping list are in HANDOVER.md, "look.css". */
 const here = resolve(__dirname);
 const SHEETS = ["look.css", "look-world.css"];
-/* The beta kit's screens render inside the app too (preview.css @source), so their classes count. */
-const VENDOR = resolve(here, "../../../../preview/vendor/beta-kit");
+/* The beta kit's screens render inside the app too, so their classes count. */
+const VENDOR = resolve(here, "../beta-kit");
 /* Already matching nothing when the guard was added (2 Dec 2026): no source file uses these classes. look.css is
  * owned by the app-fix batch, so they are listed here instead of deleted. Delete each rule (or this entry) when
  * look.css moves to tokens (Batch 6). The test fails if one of them comes back, so the list can't go stale. */

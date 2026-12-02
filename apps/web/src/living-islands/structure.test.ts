@@ -52,7 +52,7 @@ describe("one palette (F-017)", () => {
 
 describe("strong colour tokens (F-020)", () => {
   it("live in the beta-kit theme, and no Living Islands stylesheet has an @theme block", () => {
-    const theme = read(resolve(here, "../../../../preview/vendor/beta-kit/theme.css"));
+    const theme = read(resolve(here, "../beta-kit/theme.css"));
     expect(theme).toMatch(/--color-ns-mint-strong:\s*#17796f/);
     expect(theme).toMatch(/--color-ns-coral-strong:\s*#b5462d/);
     expect(all.filter((p) => p.endsWith(".css") && /@theme\s*\{/.test(read(p))).map(rel)).toEqual([]);

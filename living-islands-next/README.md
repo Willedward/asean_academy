@@ -2,6 +2,13 @@
 
 # Living Islands, in the app's own format
 
+> **Moved on 2 December 2026 (port slice 0).** The screens now live in the app at
+> `apps/web/src/living-islands/` and the music at `apps/web/public/living-islands/`. There is one copy:
+> edit them there. The preview tooling in `preview/` builds and tests that folder, so `npm run check`,
+> `npm test` and `npm run build` work as before. In the app the screens are at `/islands`, behind
+> `ASEAN_ACADEMY_LIVING_ISLANDS_UI=true`, sign-in and enrolment, still on sample data. Paths below that
+> start with `living-islands-next/apps/web/` now start with `apps/web/`.
+
 From 1 Nov 2026, Living Islands is built here in the same stack as William's website, so nothing has to be converted later:
 Next.js 16, React 19, TypeScript (strict), Tailwind 4, and the beta kit's `ns-` design tokens.
 

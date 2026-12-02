@@ -1497,7 +1497,7 @@ function lineOptions(ans: number, traps: [number, string][], n: number, r: Rng):
 }
 function buildAddSub(r: Rng, cfg: Settings): Built | null {
   for (let tries = 0; tries < 200; tries++) {
-    const X = r.int(0, 11); let Y = r.int(0, 11); if (Y === X) continue;
+    const X = r.int(0, 11); const Y = r.int(0, 11); if (Y === X) continue;
     const cells: Cell[][] = [];
     let ok = true;
     for (let i = 0; i < 3; i++) {
