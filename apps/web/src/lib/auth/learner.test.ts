@@ -3,9 +3,12 @@ import { describe, expect, it } from "vitest";
 import type { CurrentLearnerResponse } from "@/lib/api/identity";
 
 import { hasActiveEnrolment } from "./learner-state";
+import { testClock, testPreferences } from "@/test/learner-fixtures";
 
 function learner(status: "active" | "completed" | "withdrawn"): CurrentLearnerResponse {
   return {
+    clock: testClock,
+    preferences: testPreferences,
     profile: {
       learner_id: "bd9f63f0-87fb-4b2a-a33b-1d58a18a91cf",
       email: "student@example.test",

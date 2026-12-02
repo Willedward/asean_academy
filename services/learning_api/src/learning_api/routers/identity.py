@@ -8,16 +8,23 @@ from fastapi import APIRouter, HTTPException, Request
 
 from ..conventions import current_request_id
 from ..dependencies import (
+    EnrolledLearnerDependency,
     IdentityRepositoryDependency,
     LearnerDependency,
+    LearnerPreferencesRepositoryDependency,
+    LearnerPreferencesWriteRateLimitDependency,
     OnboardingRateLimitDependency,
 )
 from ..identity_contracts import (
     AcceptInvitationRequest,
     CurrentLearnerResponse,
     InvitationAcceptanceResponse,
+    LearnerPreferencesResponse,
+    SafeNamesResponse,
+    UpdateLearnerPreferencesRequest,
 )
 from ..identity_repository import IdentityError
+from ..learner_preferences import PreferenceError, safe_names_payload
 
 LOGGER = logging.getLogger("learning_api.identity")
 router = APIRouter(prefix="/api/v1", tags=["identity"])
@@ -26,7 +33,7 @@ router = APIRouter(prefix="/api/v1", tags=["identity"])
 def _safe(call):
     try:
         return call()
-    except IdentityError as exc:
+    except (IdentityError, PreferenceError) as exc:
         raise HTTPException(
             status_code=exc.status,
             detail={"code": exc.code, "message": str(exc)},
@@ -52,6 +59,7 @@ async def accept_invitation(
             body.invitation_code,
             body.display_name,
             current_request_id(request),
+            request.app.state.settings.learner_timezone,
         )
     except IdentityError as exc:
         LOGGER.warning(
@@ -71,10 +79,43 @@ async def accept_invitation(
     "/me",
     operation_id="getCurrentLearner",
     response_model=CurrentLearnerResponse,
-    summary="Get the authenticated learner profile and pinned enrolments",
+    summary="Get the authenticated learner profile, enrolments, preferences and server clock",
 )
-async def current_learner(
+def current_learner(
+    request: Request,
     learner: LearnerDependency,
     repository: IdentityRepositoryDependency,
 ) -> CurrentLearnerResponse:
-    return _safe(lambda: repository.current_learner(learner))
+    # A synchronous handler: the database work runs in the worker pool, not on the event loop.
+    return _safe(
+        lambda: repository.current_learner_profile(
+            learner, request.app.state.settings.learner_timezone
+        )
+    )
+
+
+@router.patch(
+    "/me/preferences",
+    operation_id="updateLearnerPreferences",
+    response_model=LearnerPreferencesResponse,
+    summary="Change the authenticated learner's own preferences",
+)
+def update_preferences(
+    body: UpdateLearnerPreferencesRequest,
+    learner: EnrolledLearnerDependency,
+    repository: LearnerPreferencesRepositoryDependency,
+    _rate_limit: LearnerPreferencesWriteRateLimitDependency,
+) -> LearnerPreferencesResponse:
+    # Only fields present in the request change. An explicit null clears a field.
+    changes = {name: getattr(body, name) for name in body.model_fields_set}
+    return _safe(lambda: repository.update(learner.learner_id, changes))
+
+
+@router.get(
+    "/me/safe-names",
+    operation_id="getLearnerSafeNames",
+    response_model=SafeNamesResponse,
+    summary="List the league nicknames and avatars a learner may choose from",
+)
+def safe_names(_learner: LearnerDependency) -> SafeNamesResponse:
+    return safe_names_payload()

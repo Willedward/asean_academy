@@ -271,7 +271,7 @@ def test_only_academic_admin_can_view_deployment_status():
     assert response.status_code == 200
     assert response.json()["request_id"] == "operations-test"
     assert response.json()["database"]["resources"]["current_questions"] == 40
-    assert response.json()["release"]["required_schema_revision"] == "202611260062"
+    assert response.json()["release"]["required_schema_revision"] == "202612030063"
 
 
 def test_academic_admin_can_record_safe_release_evidence_but_environment_stays_off():
