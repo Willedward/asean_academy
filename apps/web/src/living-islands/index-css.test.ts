@@ -1,6 +1,8 @@
 /// <reference types="node" />
 import { readFileSync, readdirSync, statSync } from "node:fs";
 import { join, relative, resolve } from "node:path";
+
+import { PREVIEW_DIR } from "./test-paths";
 import { describe, expect, it } from "vitest";
 
 /* Audit F-019 (2 Dec 2026): index.css is the one stylesheet William imports. It must pull in every .css file in this
@@ -27,8 +29,8 @@ describe("index.css", () => {
     expect(list.slice(-2)).toEqual(["look.css", "look-world.css"]);
   });
   it("is what the preview loads (and the preview loads no Living Islands file on its own)", () => {
-    const pv = imports(resolve(here, "../../../../preview/preview.css"));
-    expect(pv).toContain("../apps/web/src/living-islands/index.css");
+    const pv = imports(resolve(PREVIEW_DIR, "preview.css"));
+    expect(pv).toContain(relative(PREVIEW_DIR, resolve(here, "index.css")).split("\\").join("/"));
     expect(pv.filter((p) => p.includes("living-islands/") && !p.endsWith("/index.css"))).toEqual([]);
   });
 });

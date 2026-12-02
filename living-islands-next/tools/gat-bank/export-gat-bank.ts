@@ -5,7 +5,7 @@
 import { createHash } from "node:crypto";
 import { cpSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { GAT_FAMILIES, GATGEN_VERSION, OV_NAMES, SHADE, cellSVG, check, describeCell, make, mock, patchSVG, pictureSVG, texturePatchSVG, textureSVG, type Cell, type Kind, type Question } from "../../apps/web/src/living-islands/lib/gatgen";
+import { GAT_FAMILIES, GATGEN_VERSION, OV_NAMES, SHADE, cellSVG, check, describeCell, make, mock, patchSVG, pictureSVG, texturePatchSVG, textureSVG, type Cell, type Kind, type Question } from "../../../apps/web/src/living-islands/lib/gatgen";
 
 const OUT = process.argv[2] ?? "gat-bank-out";
 /* choices: default 6 in practice, 6 in mock parts A and B and 8 in C to E. Pass 5 as the 3rd argument for A to E everywhere. */

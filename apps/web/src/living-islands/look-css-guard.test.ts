@@ -1,6 +1,8 @@
 /// <reference types="node" />
 import { readFileSync, readdirSync, statSync } from "node:fs";
 import { join, resolve } from "node:path";
+
+import { PREVIEW_DIR } from "./test-paths";
 import { describe, expect, it } from "vitest";
 
 /* Audit F-016 (2 Dec 2026, decision 7: freeze for now). look.css and look-world.css restyle screens by matching
@@ -11,7 +13,7 @@ import { describe, expect, it } from "vitest";
 const here = resolve(__dirname);
 const SHEETS = ["look.css", "look-world.css"];
 /* The beta kit's screens render inside the app too (preview.css @source), so their classes count. */
-const VENDOR = resolve(here, "../../../../preview/vendor/beta-kit");
+const VENDOR = resolve(PREVIEW_DIR, "vendor/beta-kit");
 /* Already matching nothing when the guard was added (2 Dec 2026): no source file uses these classes. look.css is
  * owned by the app-fix batch, so they are listed here instead of deleted. Delete each rule (or this entry) when
  * look.css moves to tokens (Batch 6). The test fails if one of them comes back, so the list can't go stale. */
