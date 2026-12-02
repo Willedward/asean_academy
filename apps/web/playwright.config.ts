@@ -66,6 +66,7 @@ export default defineConfig({
       timeout: 60_000,
       env: {
         ASEAN_ACADEMY_BETA_LEARNING_UI: "true",
+        ASEAN_ACADEMY_LIVING_ISLANDS_UI: "true",
         ASEAN_ACADEMY_E2E_AUTH_SECRET: e2eSecret,
         ASEAN_ACADEMY_ENV: "test",
         ASEAN_ACADEMY_ESSAY_JOB_TEST_PREVIEW_ENABLED:
