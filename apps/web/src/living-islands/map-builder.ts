@@ -110,9 +110,11 @@ export { mathsTally, type MathsTally } from "./maths-tally";
 function mathsRegion(p: MapProgress["maths"], home: HomeState = "normal"): RegionState {
   const cur = Math.max(0, Math.min(TOTAL_ISLANDS, p.island));
   const finished = cur >= TOTAL_ISLANDS;
+  /* the API's list of done islands when there is one (port slice 1); otherwise every island before the current one */
+  const isDone = (i: number) => finished || (p.done ? p.done.includes(i) && i !== cur : i < cur);
   const islands: MathsIsland[] = ISLANDS.map((isl, i) => ({
     ...isl,
-    state: finished || i < cur ? "done" : i === cur ? "current" : "locked",
+    state: isDone(i) ? "done" : i === cur ? "current" : "locked",
     lessonsDone: i === cur ? Math.min(p.lessonsDone, isl.lessons.length) : undefined,
   }));
   const places: MapPlace[] = islands.map((island, i) => {

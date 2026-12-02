@@ -125,6 +125,8 @@ export const studentStore = {
   subscribe(f: () => void) { subs.add(f); return () => { subs.delete(f); }; },
   /** Back to Dimas (Demo menu: Back to the sample). */
   reset() { set({ ...START, toast: state.toast }); },
+  /** The signed-in student's profile from the API (api/profile.ts), set once when their session starts. */
+  setProfile(profile: StudentProfile) { set({ profile, plan: null, toast: null }); },
   /** The first visit is finished: a new student with fresh numbers. */
   start(p: { firstName: string; hornbillName: string; track: Track; testMonth: string }) {
     const firstName = p.firstName.trim() || SAMPLE_PROFILE.firstName;

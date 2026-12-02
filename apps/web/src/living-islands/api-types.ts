@@ -63,6 +63,10 @@ export interface MapProgress {
     island: number; // API: derivable from LessonProgressResponse
     /** Lessons finished on that island. Equal to its lesson count = checkpoint open. */
     lessonsDone: number; // API
+    /** The islands that are done, by index, when the API says so (port slice 1). Without it, every island before
+     *  `island` counts as done (the preview's straight-line journey). With it, an island is done only if listed, so a
+     *  course that unlocks its islands in another order than they are drawn is still shown truthfully. */
+    done?: number[]; // API: units with every lesson learned and the checkpoint passed
   };
   english: {
     /** Index of the module you are on (0 to 9). */

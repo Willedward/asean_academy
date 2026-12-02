@@ -2,15 +2,22 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
 import { requireEnrolledLearner } from "@/lib/auth/learner";
+import { activeCourseKeys } from "@/lib/auth/learner-state";
+import { getVerifiedSession } from "@/lib/auth/session";
 import { livingIslandsUiEnabled } from "@/lib/features/living-islands-ui";
+import {
+  getServerCourseMap,
+  getServerLearningHome,
+  ServerLearningApiError,
+} from "@/lib/server/learning-api";
 
-import { LivingIslandsSampleApp } from "./sample-app";
+import { LivingIslandsApp } from "./islands-app";
 
-export const metadata: Metadata = { title: "Living Islands preview" };
+export const metadata: Metadata = { title: "Living Islands" };
 /* The flag and the sign-in are checked on every request, never at build time. */
 export const dynamic = "force-dynamic";
 
-/** The pilot's calendar day (Asia/Jakarta) until the API sends its own date (port slice 1). */
+/** The pilot's calendar day (Asia/Jakarta) until the API sends its own date (backend extensions §1). */
 function pilotDay(now: Date = new Date()): string {
   return new Intl.DateTimeFormat("en-CA", {
     timeZone: "Asia/Jakarta",
@@ -21,20 +28,55 @@ function pilotDay(now: Date = new Date()): string {
 }
 
 /**
- * Port slice 0: the Living Islands screens inside the real app, behind the
- * flag and sign-in, still on sample data. Slices 1 onwards replace the sample
- * data with the API and move the screens to the learner routes.
+ * The Living Islands learner UI (port slice 1): the map on the signed-in
+ * learner's own profile and course progress, behind the flag, sign-in and
+ * enrolment. Lessons, practice and the other screens still open the pages of
+ * the app as it is today until their slices land.
  */
 export default async function LivingIslandsPage() {
   if (!livingIslandsUiEnabled()) notFound();
 
   const learner = await requireEnrolledLearner("/islands");
-  if (!learner) return null;
+  const session = await getVerifiedSession();
+  if (!learner || !session) return null;
+
+  const result = await Promise.all([
+    getServerLearningHome(session),
+    Promise.all(
+      activeCourseKeys(learner).map((courseKey) =>
+        getServerCourseMap(session, courseKey),
+      ),
+    ),
+  ])
+    .then(([home, courses]) => ({ home, courses, error: null }))
+    .catch((error: unknown) => ({ home: null, courses: null, error }));
+
+  if (result.error || !result.home || !result.courses) {
+    if (result.error && !(result.error instanceof ServerLearningApiError))
+      throw result.error;
+    return (
+      <main id="main-content" className="mx-auto max-w-xl p-8 text-center">
+        <h1 className="text-xl font-bold">We could not load your map</h1>
+        <p className="mt-2">
+          Your progress is safe. Try again in a moment, or open{" "}
+          <a className="underline" href="/learn">
+            your lessons
+          </a>
+          .
+        </p>
+        {result.error instanceof ServerLearningApiError && (
+          <p className="mt-2 text-sm">Reference: {result.error.requestId}</p>
+        )}
+      </main>
+    );
+  }
 
   return (
-    <LivingIslandsSampleApp
-      studentId={learner.profile.learner_id}
+    <LivingIslandsApp
+      profile={learner.profile}
       today={pilotDay()}
+      home={result.home}
+      courses={result.courses}
     />
   );
 }

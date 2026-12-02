@@ -15,7 +15,7 @@
  * - `today` is the server's calendar date (YYYY-MM-DD, e.g. from the API's server_time). It is set here, in the
  *   browser only, before any screen draws, so every screen and rule counts from the server's day, not the device's.
  * ---------------------------------------------------------------------------------------------- */
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useEffectEvent, useState, type ReactNode } from "react";
 
 import { setToday } from "./dates";
 import { resetStudentStores } from "./student-state";
@@ -33,19 +33,24 @@ export function startStudentState(today?: string): void {
   if (today) setToday(parseServerDay(today));
 }
 
-export function StudentSession({ studentId, today, fallback = null, children }: {
+export function StudentSession({ studentId, today, fallback = null, onStart, children }: {
   /** The signed-in student's id. A different id clears every store first. */
   studentId: string;
   /** The server's calendar date, YYYY-MM-DD. */
   today?: string;
   /** Shown on the server and until the browser has started this student's state. */
   fallback?: ReactNode;
+  /** Runs in the browser once the stores are clear and today is set, before any screen draws: fill the stores from
+   *  the data the server passed down (for example studentStore.setProfile). */
+  onStart?: () => void;
   children: ReactNode;
 }) {
   const [readyFor, setReadyFor] = useState<string | null>(null);
   const key = `${studentId}|${today ?? ""}`;
+  const fill = useEffectEvent(() => onStart?.());
   useEffect(() => {
     startStudentState(today);
+    fill();
     // eslint-disable-next-line react-hooks/set-state-in-effect -- the browser-only start must run before screens draw
     setReadyFor(key);
     return () => resetStudentStores();
