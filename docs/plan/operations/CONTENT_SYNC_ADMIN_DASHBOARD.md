@@ -79,12 +79,57 @@ admin password or hard-coded admin credential is introduced.
 
 ## Review-service reliability — 1 December 2026
 
-**Status: corrected and tested locally; hosted rollout and acceptance pending.** The
-working candidate is `rehearsal/preview-readiness-dec01`, based on `de858d96` before
-this correction. The Render API observed during investigation runs `3e6bbade` on
-Free compute. Do not assume it contains the newer rehearsal or reliability changes.
+**Status: both fixes are deployed and the hosted G1 preview passed.** PR #707
+backported the review and diagram worker changes to the existing integration branch.
+Render first deployed `a9b39d4c` at 22:08 Singapore time and automatically deployed
+the same revision at 22:19. The broader rehearsal candidate remains separate.
+The active deployment was `dep-dc7ddcutlv9c73fejca0` when checked.
 
-Render logged repeated five-second readiness failures and instance restarts. A bulk
+Render recorded new five-second health-check failures at 22:25 and 22:28 after
+the automatic deploy. The queue eventually loaded, but a G1 diagnostic batch
+filter stalled. Free compute provides 0.15 CPU and 512 MB. The dashboard did
+not expose CPU or memory usage on this tier, so the incident remains
+unattributed to memory or an actual process restart.
+
+PR #708 caches the expected content hashes and review item fingerprints for each
+validated source snapshot. Readiness still checks the live database on each request,
+and review requests still fetch current decisions. All five GitHub checks passed.
+Render started deploying merge `51fb4b64` at 22:54 Singapore time in
+`dep-dc7dvdbm8hqs73fu6sj0`. On local tests with in-memory
+database rows, warm content checks fell from about 163 ms to 0.5 ms, and warm
+review item assembly fell from about 335 ms to under 1 ms. With disposable
+PostgreSQL and four concurrent warm previews, the slowest preview fell from
+1,600 ms to 19 ms and the simultaneous readiness check from 1,600 ms to 31 ms.
+Cold review catalogue validation remains a substantial one-time cost. These
+measurements exclude the Render network and instance constraints.
+
+The follow-up went live at 22:57. Render recorded HTTP 200 for the first G1
+bulk preview in 49,183 ms and its next refresh in 26 ms. Readiness took between
+89 ms and 277 ms before that preview, rose to 3,303 ms while the review catalogue
+loaded, then returned to about 85–170 ms. A public probe during catalogue loading
+confirmed the exact release, current schema and content in 1,079 ms. The
+dashboard showed no post-deploy instance failure in the initial observation.
+A first preview can still take about a minute after the API process restarts.
+The same browser packet refreshed again at 23:07. The API logged HTTP 200 in
+33 ms. The browser stayed busy longer before completing, so the API timings
+should not be used as a browser latency estimate.
+
+Ten public readiness probes from 23:00 to 23:09 all returned HTTP 200 in
+190–412 ms on the same instance. Later samples have gaps. At 23:23 the same
+revision responded in 238 ms on a different instance. A 23:32 probe reached its
+eight-second client timeout. A subsequent check returned HTTP 200 in 295 ms on
+`51fb4b64` with database, schema and content ready. The dashboard did not
+respond to the follow-up browser check, so the cause of the late timeout and
+the later instance changes remains unconfirmed. The source and HTTP profile
+results are in the private local reliability evidence folder.
+
+PRs #707–#712 are merged into the rehearsal candidate on local branch
+`rehearsal/reconcile-integration-dec02` (`447f82c0`, 2 December). The merge keeps
+#708's caches and the candidate's tuple and dict row support. It passed 574 API unit
+tests and 177 PostgreSQL tests on a disposable database. It does not yet include
+#713. The branch is not pushed and has no GitHub CI or web test run yet.
+
+Before PR #707, Render logged repeated five-second readiness failures. A bulk
 preview completed in 42,307 ms while a readiness request took 41,196 ms. Its async
 handler directly ran synchronous source validation and database work on the event
 loop. This could prevent unrelated HTTP requests from completing. Memory exhaustion
