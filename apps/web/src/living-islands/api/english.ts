@@ -73,12 +73,18 @@ export function nextEnglishLesson(m: LiveEnglishModule): LiveEnglishLesson | und
   return m.lessons.find((l) => l.ready && !l.done) ?? m.lessons.find((l) => l.ready);
 }
 
+/** The server would let the learner take (or go on with) this stop's checkpoint. */
+export const checkpointOpen = (m: LiveEnglishModule) => m.checkpoint?.state === "available" || m.checkpoint?.state === "in_progress";
+
+export const englishCheckpointHref = (moduleCode: string) => `/islands/english/checkpoints/start/${encodeURIComponent(moduleCode)}`;
+
 /** Where the learner is in the harbour. The word chest and harbour board have no backend, so they are hidden. */
 export function englishProgressFromApi(modules: LiveEnglishModule[]): MapProgress["english"] {
   const stop = (code: string) => MODULES.findIndex((m) => m.code === code);
   const placed = modules.filter((m) => stop(m.code) >= 0);
+  /* the first stop with something to do now: a lesson to learn, or a checkpoint that is open */
   const current =
-    placed.find((m) => !m.done && m.lessons.some((l) => l.ready && !l.done))
+    placed.find((m) => !m.done && (m.lessons.some((l) => l.ready && !l.done) || checkpointOpen(m)))
     ?? placed.find((m) => !m.done && m.lessons.some((l) => l.ready))
     ?? placed.find((m) => !m.done)
     ?? placed.at(-1);
@@ -90,15 +96,22 @@ export function englishProgressFromApi(modules: LiveEnglishModule[]): MapProgres
     wordsDue: 0,
     board: [],
     hideWordTools: true,
+    ...(current && checkpointOpen(current) ? { checkpoint: true } : {}),
   };
 }
 
-/** Where an "english-…" button goes, or null when it is not one this slice ports. */
+/** Where an "english-…" button goes, or null when it is not ported yet (essays and reviews). A checkpoint target
+ *  names the module ("english-checkpoint:E1"); the server picks the form. */
 export function englishAnswer(target: string, modules: LiveEnglishModule[]): { href: string } | { say: string } | null {
   const [what, code, n] = target.split(":");
-  if (what !== "english-lesson" && what !== "english-practice") return null;
+  if (what === "english-readiness") return { href: "/islands/english/readiness" };
+  if (what !== "english-lesson" && what !== "english-practice" && what !== "english-checkpoint") return null;
   const m = modules.find((x) => x.code === code);
   if (!m) return { say: "This stop is still being written." };
+  if (what === "english-checkpoint") {
+    if (m.checkpoint?.state === "passed") return { say: `You have passed the ${m.title} checkpoint.` };
+    return checkpointOpen(m) ? { href: englishCheckpointHref(m.code) } : { say: "Learn every lesson at this stop first." };
+  }
   if (what === "english-lesson" && n !== undefined) {
     const lesson = m.lessons.find((l) => l.position === Number(n));
     return lesson?.ready ? { href: `/islands/english/lessons/${encodeURIComponent(lesson.key)}` } : { say: "This lesson is still being written." };

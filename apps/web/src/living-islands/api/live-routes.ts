@@ -69,7 +69,7 @@ export function liveRoute(target: string, islands: LiveIsland[], home: LearningH
   if (REVIEW_TARGETS.has(what)) return home?.next_action?.type === "retry_practice" ? { href: home.next_action.href } : { href: "/learn" };
   if (SHELL_TARGETS.has(what)) return null;
   if (TARGET_HREF[what]) return { href: TARGET_HREF[what] };
-  /* English stops, lessons and practice: slice 7a. Checkpoints, essays and reviews open today's English page. */
+  /* English stops, lessons, practice, checkpoints and the check: slice 7. Essays and reviews open today's English page. */
   if (what.startsWith("english")) return (english.length ? englishAnswer(target, english) : null) ?? { href: "/english" };
   if (what === "sign-out") return { href: "/learn" };
   return { say: COMING_SOON };

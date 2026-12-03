@@ -28,6 +28,7 @@ SEC3_DIAGNOSTIC_ID = "30000000-0000-4000-8000-000000000006"
 LIVING_ISLANDS_ID = "30000000-0000-4000-8000-000000000007"
 LIVING_ISLANDS_LESSON_ID = "30000000-0000-4000-8000-000000000008"
 LIVING_ISLANDS_ENGLISH_ID = "30000000-0000-4000-8000-000000000014"
+LIVING_ISLANDS_ENGLISH_TESTS_ID = "30000000-0000-4000-8000-000000000015"
 LIVING_ISLANDS_ME_ID = "30000000-0000-4000-8000-000000000012"
 
 ACADEMIC_ADMIN_EMAIL = "academic.e2e@example.test"
@@ -43,6 +44,7 @@ SEC3_DIAGNOSTIC_EMAIL = "sec3.diagnostic.e2e@example.test"
 LIVING_ISLANDS_EMAIL = "living-islands.e2e@example.test"
 LIVING_ISLANDS_LESSON_EMAIL = "living-islands.lesson.e2e@example.test"
 LIVING_ISLANDS_ENGLISH_EMAIL = "living-islands.english.e2e@example.test"
+LIVING_ISLANDS_ENGLISH_TESTS_EMAIL = "living-islands.english-tests.e2e@example.test"
 LIVING_ISLANDS_ME_EMAIL = "living-islands.me.e2e@example.test"
 
 STUDENT_A_CODE = "e2e-student-a-invitation-2026"
@@ -57,6 +59,7 @@ SEC3_DIAGNOSTIC_CODE = "e2e-sec3-diagnostic-invitation-2026"
 LIVING_ISLANDS_CODE = "e2e-living-islands-invitation-2026"
 LIVING_ISLANDS_LESSON_CODE = "e2e-living-islands-lesson-invitation-2026"
 LIVING_ISLANDS_ENGLISH_CODE = "e2e-living-islands-english-invitation-2026"
+LIVING_ISLANDS_ENGLISH_TESTS_CODE = "e2e-living-islands-english-tests-invitation-2026"
 LIVING_ISLANDS_ME_CODE = "e2e-living-islands-me-invitation-2026"
 
 # The review learner starts with one Give up that became due an hour ago. The API
@@ -146,6 +149,12 @@ def main() -> None:
         (LIVING_ISLANDS_LESSON_ID, LIVING_ISLANDS_LESSON_EMAIL, LIVING_ISLANDS_LESSON_CODE),
         # Owned by apps/web/e2e/living-islands-english.spec.ts (Living Islands port slice 7a).
         (LIVING_ISLANDS_ENGLISH_ID, LIVING_ISLANDS_ENGLISH_EMAIL, LIVING_ISLANDS_ENGLISH_CODE),
+        # Owned by apps/web/e2e/living-islands-english-tests.spec.ts (Living Islands port slice 7b).
+        (
+            LIVING_ISLANDS_ENGLISH_TESTS_ID,
+            LIVING_ISLANDS_ENGLISH_TESTS_EMAIL,
+            LIVING_ISLANDS_ENGLISH_TESTS_CODE,
+        ),
         # Owned by apps/web/e2e/living-islands-me.spec.ts (Living Islands port slice 6).
         (LIVING_ISLANDS_ME_ID, LIVING_ISLANDS_ME_EMAIL, LIVING_ISLANDS_ME_CODE),
     )

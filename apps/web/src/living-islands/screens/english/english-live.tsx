@@ -33,7 +33,6 @@ export function EnglishModuleLive({ module: m, onBack, onLesson, checkpointHref 
   module: LiveEnglishModule;
   onBack: () => void;
   onLesson: (lessonKey: string) => void;
-  /** Today's English page, where checkpoints live until slice 7b. */
   checkpointHref: string;
 }) {
   const compact = useCompact();
@@ -164,7 +163,11 @@ export interface PaperQuestion {
 }
 export interface PaperVerdict { right: boolean; got: number; total: number; classify: boolean; comesBack: boolean; parts: { position: number; right: boolean; text: string }[] }
 
+/** A checkpoint, check or mock: answers are final and nothing is marked until the end. */
+export interface TestMode { name: string; leave: string; clock?: string }
+
 export interface EnglishPaperLiveProps<C extends string> {
+  test?: TestMode;
   question: PaperQuestion;
   /** "3 of 12". */
   place: string;
@@ -243,7 +246,7 @@ function Part<C extends string>({ p, props, bank }: { p: PaperQuestion["parts"][
 }
 
 export function EnglishPaperLive<C extends string>(props: EnglishPaperLiveProps<C>) {
-  const { question: q, verdict } = props;
+  const { question: q, verdict, test } = props;
   const compact = useCompact();
   const [picked, setPicked] = useState<C | null>(null);
   const heading = useRef<HTMLHeadingElement>(null), feedback = useRef<HTMLDivElement>(null);
@@ -256,10 +259,12 @@ export function EnglishPaperLive<C extends string>(props: EnglishPaperLiveProps<
     return typeof v !== "string" ? "" : bank ? bank.find((o) => o.key === v)?.text ?? "" : v;
   };
   return (
-    <Page label="English practice">
+    <Page label={test?.name ?? "English practice"}>
       <div className="flex flex-wrap items-center gap-3">
-        <button type="button" className={GAME_BACK} onClick={props.onBack}>‹ Leave practice</button>
+        <button type="button" className={GAME_BACK} onClick={props.onBack}>‹ {test?.leave ?? "Leave practice"}</button>
+        {test && <span className={E.pill()}>{test.name}</span>}
         <span className={E.pill(false)}>Question {props.place}</span>
+        {test?.clock && <span className={E.pill(false)}>{test.clock}</span>}
       </div>
       <h1 ref={heading} tabIndex={-1} className={`${E.qtitle} outline-none`}>{q.title}</h1>
       <p className={`${E.instr} whitespace-pre-line`}>{q.instructions}</p>
@@ -301,8 +306,8 @@ export function EnglishPaperLive<C extends string>(props: EnglishPaperLiveProps<
           <div className="flex flex-wrap gap-2.5">
             {!verdict ? (
               <>
-                <button type="button" className={kb("", true)} disabled={!props.ready || props.busy} onClick={props.onCheck}>Check</button>
-                {!props.hints && <button type="button" className={E.hintBtn} disabled={props.busy} onClick={props.onHint}>Hint</button>}
+                <button type="button" className={kb("", true)} disabled={!props.ready || props.busy} onClick={props.onCheck}>{!test ? "Check" : props.busy ? "Saving…" : "Submit answer"}</button>
+                {test ? <span className={`${E.small} self-center`}>You can&rsquo;t change an answer after you submit it.</span> : !props.hints && <button type="button" className={E.hintBtn} disabled={props.busy} onClick={props.onHint}>Hint</button>}
               </>
             ) : <button type="button" className={kb("", true)} disabled={!props.canContinue || props.busy} onClick={props.onNext}>Next</button>}
           </div>
@@ -324,6 +329,114 @@ export function EnglishPaperDone({ right, total, onLesson, onHarbour }: { right:
           <button type="button" className={kb("g", true)} onClick={onLesson}>Open the lesson</button>
         </div>
       </div>
+    </Page>
+  );
+}
+
+/* ---------- checkpoints, the readiness check and mocks (port slice 7b) ---------- */
+
+const none = () => undefined;
+
+/** One test question: the practice paper without hints, marking or the mistake step. */
+export function EnglishTestLive(props: Pick<EnglishPaperLiveProps<string>, "question" | "place" | "answers" | "ready" | "busy" | "error" | "onAnswer" | "onBack"> & { test: TestMode; onSubmit: () => void; onReload: () => void }) {
+  const { onSubmit, onReload, ...rest } = props;
+  return <EnglishPaperLive {...rest} verdict={null} hints={null} mistakes={[]} classified={false} canContinue={false} onCheck={onSubmit} onNext={onReload} onHint={none} onClassify={none} />;
+}
+
+export function EnglishCheckpointDone({ passed, right, total, moduleCode, onHarbour, onStop, onRetry }: {
+  /** The server's verdict. */
+  passed: boolean;
+  right: number;
+  total: number;
+  moduleCode: string;
+  onHarbour: () => void;
+  onStop: () => void;
+  onRetry: () => void;
+}) {
+  return (
+    <Page label="Checkpoint result">
+      <div className={`${CARD} m-auto max-w-[520px] items-center px-8 py-8 text-center`}>
+        <h1 className={`m-0 ${TITLE_FONT} text-[28px]`}>{passed ? "Checkpoint passed" : "Not passed yet"}</h1>
+        <p className="m-0 text-[20px]">{right} of {total} parts right</p>
+        <p className={E.small}>{passed ? `${moduleCode} is done.` : "Your lessons stay learned. The next try has different questions."}</p>
+        <div className="flex flex-wrap justify-center gap-2">
+          <button type="button" className={kb("", true)} onClick={onHarbour}>Back to harbour</button>
+          {!passed && <button type="button" className={kb("s", true)} onClick={onRetry}>Try again</button>}
+          <button type="button" className={kb("g", true)} onClick={onStop}>{passed ? `See ${moduleCode}` : "Review the lessons"}</button>
+        </div>
+      </div>
+    </Page>
+  );
+}
+
+/** Before the readiness check: what it is, in the server's words, and what the learner can do now. */
+export function EnglishCheckIntro({ title, message, facts, canStart, busy, error, resultLabel, onStart, onResult, onBack }: {
+  title: string;
+  message: string;
+  facts: string[];
+  canStart: boolean;
+  busy: boolean;
+  error: string | null;
+  resultLabel: string | null;
+  onStart: () => void;
+  onResult: () => void;
+  onBack: () => void;
+}) {
+  return (
+    <Page label={title}>
+      <div><button type="button" className={GAME_BACK} onClick={onBack}>‹ Back to harbour</button></div>
+      <div className={`${CARD} m-auto max-w-[620px] px-8 py-7`}>
+        <h1 className={`m-0 ${TITLE_FONT} text-[28px]`}>{title}</h1>
+        <p className="m-0 text-[17px] leading-[1.5]">{message}</p>
+        {canStart && (
+          <ul className="m-0 flex flex-col gap-1 pl-5 text-[16px]">
+            {facts.map((f) => <li key={f}>{f}</li>)}
+            <li>No hints. Each answer is final.</li>
+            <li>You can leave and come back: your answers are saved.</li>
+          </ul>
+        )}
+        {error && <p role="alert" className="m-0 text-[15px] text-[#b5462d]">{error}</p>}
+        <div className="flex flex-wrap gap-2">
+          {canStart && <button type="button" className={kb("", true)} disabled={busy} onClick={onStart}>{busy ? "Starting…" : "Start the check"}</button>}
+          {resultLabel && <button type="button" className={kb(canStart ? "g" : "", true)} onClick={onResult}>{resultLabel}</button>}
+          <button type="button" className={kb("g", true)} onClick={onBack}>{canStart ? "Do it later" : "Back to harbour"}</button>
+        </div>
+      </div>
+    </Page>
+  );
+}
+
+export interface EnglishSkillScore { name: string; right: number; total: number; pct: number; lessonKey: string; lessonTitle: string }
+
+export function EnglishTestResult({ name, right, total, pct, band, skills, onLesson, onHarbour }: {
+  name: string;
+  right: number;
+  total: number;
+  pct: number | null;
+  band: string | null;
+  skills: EnglishSkillScore[];
+  onLesson: (lessonKey: string) => void;
+  onHarbour: () => void;
+}) {
+  const compact = useCompact();
+  return (
+    <Page label={`${name} result`}>
+      <div className={`${CARD} items-center px-6 py-6 text-center`}>
+        <span className={E.eye}>{name} finished</span>
+        <h1 className={`m-0 ${TITLE_FONT} text-[28px]`}>{right} of {total} parts right</h1>
+        {pct !== null && <p className="m-0 text-[18px]">{Math.round(pct)}%{band ? ` · ${band[0]!.toUpperCase()}${band.slice(1)}` : ""}</p>}
+        <p className={E.small}>This is a NextScholar skill profile, not an official ASEAN Scholarship score.</p>
+      </div>
+      <ul className={`m-0 list-none gap-3 p-0 ${compact ? "flex flex-col" : "grid grid-cols-2"}`}>
+        {skills.map((s) => (
+          <li key={s.name} className={CARD}>
+            <b className={`${TITLE_FONT} text-[20px]`}>{s.name}</b>
+            <span>{s.right} of {s.total} right ({Math.round(s.pct)}%)</span>
+            <button type="button" className={`${kb("g", true)} self-start`} onClick={() => onLesson(s.lessonKey)}>Review {s.lessonTitle}</button>
+          </li>
+        ))}
+      </ul>
+      <div><button type="button" className={kb("", true)} onClick={onHarbour}>Back to harbour</button></div>
     </Page>
   );
 }
