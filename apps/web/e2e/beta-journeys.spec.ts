@@ -52,8 +52,14 @@ async function onboard(
 }
 
 async function continueFromReadiness(page: Page) {
-  await page.waitForURL("**/diagnostics");
-  await page.getByRole("link", { name: "Continue to course" }).click();
+  await page.waitForURL(/\/(?:diagnostics|islands\/readiness)$/);
+  if (new URL(page.url()).pathname === "/islands/readiness") {
+    await page.getByRole("button", { name: "Do it later" }).click();
+    await page.waitForURL("**/islands");
+    await page.goto("/learn");
+  } else {
+    await page.getByRole("link", { name: "Continue to course" }).click();
+  }
   await page.waitForURL("**/learn");
   await expect(
     page.getByRole("heading", { name: /^Welcome back, / }),
