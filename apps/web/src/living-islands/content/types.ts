@@ -5,6 +5,8 @@ import type { ContentBlock } from "@/components/math-content";
 
 export type { ContentBlock };
 
+/** How an answer is checked. In the app, questions come from the API without their answers (audit F-02): the
+ *  response only says what kind of input to show (`type`) and `comparison_mode` is "server". */
 export interface AnswerSpec {
   type: string;
   comparison_mode: string;
@@ -19,7 +21,9 @@ export interface AnswerSpec {
 export type LessonSection =
   | { stable_key: string; type: "explanation" | "summary"; title: string; blocks: ContentBlock[] }
   | { stable_key: string; type: "worked_example"; title: string; prompt: ContentBlock[]; steps: { position: number; content: ContentBlock[] }[]; verification_note?: string }
-  | { stable_key: string; type: "active_recall"; title: string; prompt: ContentBlock[]; response: AnswerSpec; feedback: ContentBlock[] };
+  /* "Check yourself". From the API there is no `response` or `feedback` (the server marks it and sends the feedback
+     with the result); `responseType` says which input to show. The preview's snapshot has all three. */
+  | { stable_key: string; type: "active_recall"; title: string; prompt: ContentBlock[]; response?: AnswerSpec; feedback?: ContentBlock[]; responseType?: "numeric" | "algebraic_expression" };
 
 export interface Lesson {
   key: string;
@@ -39,12 +43,16 @@ export interface QuestionPart {
   prompt: ContentBlock[];
   marks?: number;
   response: AnswerSpec;
+  /** What the input box shows before typing, e.g. "Enter a number" (from the API). */
+  placeholder?: string;
   hints?: { stage: number; content: ContentBlock[] }[];
   solution?: { position: number; content: ContentBlock[]; mark_type?: string | null; mark_value?: number | null }[];
 }
 
 export interface Question {
   key: string;
+  /** The question's revision. An attempt must name the revision it answers (from the API; the preview has none). */
+  revision?: number;
   title: string;
   difficulty: number;
   calc: boolean;

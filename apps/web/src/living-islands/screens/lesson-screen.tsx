@@ -152,7 +152,7 @@ function LessonInner({ lesson, position, count, plannedTitle, islandLabel, stage
   const check = (s: Extract<LessonSection, { type: "active_recall" }>) => {
     const r = recall[s.stable_key] ?? { val: "", ok: false, tries: 0 };
     if (!r.val.trim()) return setRecall((x) => ({ ...x, [s.stable_key]: { ...r, msg: "Type your answer first." } }));
-    if (checkAnswer(s.response, r.val)) { playSfx("right"); setRecall((x) => ({ ...x, [s.stable_key]: { ...r, ok: true, msg: undefined } })); got(s.stable_key); return; }
+    if (s.response && checkAnswer(s.response, r.val)) { playSfx("right"); setRecall((x) => ({ ...x, [s.stable_key]: { ...r, ok: true, msg: undefined } })); got(s.stable_key); return; }
     playSfx("wrong");
     const tries = r.tries + 1;
     setRecall((x) => ({ ...x, [s.stable_key]: { ...r, tries, msg: tries > 1 ? "Not yet. Look back at the worked example above, then try again." : "Not quite. Check your working and try again." } }));
@@ -263,7 +263,7 @@ function LessonInner({ lesson, position, count, plannedTitle, islandLabel, stage
                 return (
                   <>
                     <div className={L.prompt}><Blocks blocks={s.prompt} className={L.text} /></div>
-                    {r.ok ? <div className="flex flex-wrap items-center gap-3"><div className={cx(QFB, "min-w-0 flex-1 border-l-[3px] border-[#17796f] pl-3 text-[#17796f]")}><Blocks blocks={s.feedback} /></div><button className={P.ask} type="button" aria-pressed={tutor === s.stable_key} onClick={() => { if (planGate("tutor")) return; openTutor(s.stable_key); }}>{free ? <TutorLockLabel /> : "AI tutor"}</button></div> : (
+                    {r.ok ? <div className="flex flex-wrap items-center gap-3"><div className={cx(QFB, "min-w-0 flex-1 border-l-[3px] border-[#17796f] pl-3 text-[#17796f]")}><Blocks blocks={s.feedback ?? []} /></div><button className={P.ask} type="button" aria-pressed={tutor === s.stable_key} onClick={() => { if (planGate("tutor")) return; openTutor(s.stable_key); }}>{free ? <TutorLockLabel /> : "AI tutor"}</button></div> : (
                       <div className="flex flex-col gap-2">
                         <input className={cx("rounded-[0.75rem] border-[1.5px] bg-white px-3.5 py-2.5 text-[22px] font-extrabold tracking-[.02em] text-[#0f3d40] focus:border-[#1b7f88] focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-[#f2a93b]", r.tries > 0 && !r.ok && !r.msg?.startsWith("Type") ? "border-[#b5462d]" : "border-[#d6d2c6]")} type="text" id={id} aria-invalid={(r.tries > 0 && !r.ok) || undefined} aria-describedby={`${id}-msg`} autoComplete="off" spellCheck={false} placeholder="Type your answer" aria-label="Your answer"
                           value={r.val} onChange={(e) => setVal(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter") check(s); }} />
