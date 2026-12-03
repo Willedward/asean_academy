@@ -18,6 +18,7 @@ import {
   CoreLearningDashboard,
 } from "./core-learning-screens";
 import { LiveProgressView } from "./live-progress-view";
+import { testClock, testPreferences } from "@/test/learner-fixtures";
 
 vi.mock("@/components/course-map-panel", () => ({
   CourseMapPanel: ({ courseKey }: { courseKey: string }) => (
@@ -109,6 +110,7 @@ const progress: ProgressResponse = {
 };
 
 const home: LearningHomeResponse = {
+  clock: testClock,
   learner_id: "learner-1",
   course_key: "g3-sec1-math",
   courses,
@@ -130,6 +132,8 @@ function currentLearner(
   enrolments: [string, "active" | "completed" | "withdrawn"][],
 ): CurrentLearnerResponse {
   return {
+    clock: testClock,
+    preferences: testPreferences,
     profile: {
       learner_id: "bd9f63f0-87fb-4b2a-a33b-1d58a18a91cf",
       email: "student@example.test",
