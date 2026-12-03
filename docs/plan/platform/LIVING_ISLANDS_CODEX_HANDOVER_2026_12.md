@@ -8,7 +8,7 @@ about 80% of the beta port and hand over. Read this first, then the documents it
 The beta uses Alvaro's new learner UI ("Living Islands"). The prototype now lives inside the real web
 app at `/islands`, behind `ASEAN_ACADEMY_LIVING_ISLANDS_UI` (off by default), sign-in and enrolment.
 Each part was built as a slice with its own stacked draft PR. **Nothing is merged, and the slices have
-never been run together.**
+never been run together.** Claude has stopped: no agents are running and every slice branch is pushed.
 
 | Slice | What it covers | Branch | PR |
 | --- | --- | --- | --- |
@@ -23,9 +23,9 @@ never been run together.**
 | 5 | Readiness check | `port/living-islands-slice-5` | #725 |
 | 6 | Me, Plan, practice days | `port/living-islands-slice-6` | #727 |
 | 7a | English map, lessons, practice | `port/living-islands-slice-7a` | #731 |
-| 7b | English checkpoints and diagnostic | `port/living-islands-slice-7b` | <!--7B--> in progress |
+| 7b | English checkpoints and diagnostic | `port/living-islands-slice-7b` | #733 |
 | 9 | AI maths tutor, question reports | `port/living-islands-slice-9` | #730 |
-| 10 | GAT timed test (test preview only) | `port/living-islands-slice-10` | <!--10--> in progress |
+| 10 | GAT timed test (test preview only) | `port/living-islands-slice-10` | #734 |
 | 11 | Real streak; league (test preview only) | `port/living-islands-slice-11` | #732 |
 | Backend | Server date, preferences, progress history, review queue | `port/backend-extensions-1-4` | #723 |
 | Docs | These plans and the review board | `docs/living-islands-port-plans-dec03` | #728 |
@@ -58,10 +58,17 @@ This is the largest remaining risk. Create `port/living-islands-integration` fro
 5. `origin/feature/bulk-question-authoring-pipeline` (the review site's branch: #713, #718, #719 and
    anything newer)
 
-Expect conflicts where both sides should be kept in: `living-islands/api/live-routes.ts` and its test,
-`living-islands/live-app.ts`, `app/(learner)/islands/page.tsx` and `islands-app.tsx`,
-`preview/living-islands-preview.tsx`, `lib/server/learning-api.ts`, `marking-guard.test.ts`,
-`living-islands-next/preview/tsconfig.json` and `services/learning_api/scripts/seed_e2e.py`.
+Conflicts found by trial merges on 3 December. Keep both sides unless the code says otherwise:
+
+| Merging into slice 3b | Conflicting files |
+| --- | --- |
+| Slice 9 | None |
+| Slice 5 | `lib/server/learning-api.ts`, `seed_e2e.py` |
+| Slice 10 (with 6 and 11) | `islands-app.tsx`, `islands/page.tsx`, `lib/server/learning-api.ts`, `api/live-routes.ts`, `live-app.ts`, `screens/island-mastered.tsx`, preview `tsconfig.json`, `seed_e2e.py` |
+| Slice 7b, after slice 10 | `islands-app.tsx`, `islands/page.tsx`, `api/live-routes.ts`, perhaps more once the earlier merges are in |
+| `feature/bulk-question-authoring-pipeline` | None |
+
+A merge without conflicts can still be wrong: check `live-routes.ts` by hand, because every slice repoints targets there.
 After merging, regenerate the contract and run every check below, including the **whole** Playwright suite.
 
 Then fix what only shows up once combined:
@@ -74,6 +81,8 @@ Then fix what only shows up once combined:
 - [ ] The practice result doesn't name the day a question comes back (the review queue now knows it).
 - [ ] New learners land on `/diagnostics` after onboarding. Send them to `/islands/readiness` when the
   flag is on.
+- [ ] The harbour's Up next card, the English check link and the review links were only tested on their own branches.
+- [ ] No browser run covers a failed English checkpoint and its retry, or the league and GAT previews switched off.
 - [ ] Phone layouts were barely checked in a browser. Check every ported screen at 390 px.
 
 ### 2. Slice 8: English mocks and essays (the last unbuilt screens)
@@ -93,6 +102,9 @@ Do not carry over the prototype's promise of human "alumnus" marking in about 3 
 
 - [ ] Delete the bundled banks and sample data from the app build, and empty `marking-guard.test.ts`.
   Some entries stay only because Alvaro's preview uses them, so agree with Alvaro how the preview gets its data.
+- [ ] The `/islands` map still imports the GAT puzzle generator (`lib/gatgen.ts`, answers included) through
+  `course.ts`, `lib/gat-curriculum.ts` and the shell's lazy preview GAT screen. No button opens it, but it must go.
+- [ ] The shell (`preview/living-islands-preview.tsx`) still carries the preview's sample screens into the app bundle. Split them out.
 - [ ] Confirm no `/islands` route loads a bundled bank. Slice 5's agent noticed the English course JSON
   still reaching the map and readiness routes through shared modules. `english-live.test.ts` shows how
   to trace imports.
@@ -151,7 +163,7 @@ The branches are ordinary local git branches, also on GitHub unless noted above.
 | Pilot timezone | "Today", streaks and due days. The review daily cap still counts in Asia/Singapore, so pick one | Asia/Jakarta |
 | Secondary 2 island order | Drawn in syllabus order, unlocked in course order | Drawing kept; done islands matched by topic |
 | League and reward rules, nickname and avatar lists | The league can't go live without them (step 6) | Hidden |
-| GAT blueprint and real content | Only 6 synthetic questions exist, with no pictures (step 3) | Hidden |
+| GAT blueprint and real content | Only 6 synthetic questions exist. The API also has no image field or question-type names (step 3) | Hidden |
 | Hornbill-name block list | Needs a safeguarding review (step 4) | Starter list |
 | Human essay marking promise | Changes what families are told | Not promised |
 | Skipping readiness-check questions | The server needs every answer | Skipping not allowed |
