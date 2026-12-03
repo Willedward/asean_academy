@@ -30,6 +30,7 @@ LIVING_ISLANDS_REVIEW_ID = "30000000-0000-4000-8000-000000000013"
 LIVING_ISLANDS_LESSON_ID = "30000000-0000-4000-8000-000000000008"
 LIVING_ISLANDS_PRACTICE_ID = "30000000-0000-4000-8000-000000000009"
 LIVING_ISLANDS_CHECKPOINT_ID = "30000000-0000-4000-8000-000000000011"
+LIVING_ISLANDS_HELP_ID = "30000000-0000-4000-8000-000000000016"
 
 ACADEMIC_ADMIN_EMAIL = "academic.e2e@example.test"
 CONTENT_ADMIN_EMAIL = "content.e2e@example.test"
@@ -46,6 +47,7 @@ LIVING_ISLANDS_REVIEW_EMAIL = "living-islands.review.e2e@example.test"
 LIVING_ISLANDS_LESSON_EMAIL = "living-islands.lesson.e2e@example.test"
 LIVING_ISLANDS_PRACTICE_EMAIL = "living-islands.practice.e2e@example.test"
 LIVING_ISLANDS_CHECKPOINT_EMAIL = "living-islands.checkpoint.e2e@example.test"
+LIVING_ISLANDS_HELP_EMAIL = "living-islands.help.e2e@example.test"
 
 STUDENT_A_CODE = "e2e-student-a-invitation-2026"
 STUDENT_B_CODE = "e2e-student-b-invitation-2026"
@@ -61,6 +63,7 @@ LIVING_ISLANDS_REVIEW_CODE = "e2e-living-islands-review-invitation-2026"
 LIVING_ISLANDS_LESSON_CODE = "e2e-living-islands-lesson-invitation-2026"
 LIVING_ISLANDS_PRACTICE_CODE = "e2e-living-islands-practice-invitation-2026"
 LIVING_ISLANDS_CHECKPOINT_CODE = "e2e-living-islands-checkpoint-invitation-2026"
+LIVING_ISLANDS_HELP_CODE = "e2e-living-islands-help-invitation-2026"
 
 # The review learner starts with one Give up that became due an hour ago. The API
 # trusts database time and has no test clock, so a one-shot seed is the only way to
@@ -153,6 +156,8 @@ def main() -> None:
         (LIVING_ISLANDS_PRACTICE_ID, LIVING_ISLANDS_PRACTICE_EMAIL, LIVING_ISLANDS_PRACTICE_CODE),
         # Owned by apps/web/e2e/living-islands-checkpoint.spec.ts (Living Islands port slice 4).
         (LIVING_ISLANDS_CHECKPOINT_ID, LIVING_ISLANDS_CHECKPOINT_EMAIL, LIVING_ISLANDS_CHECKPOINT_CODE),
+        # Owned by apps/web/e2e/living-islands-help.spec.ts (Living Islands port slice 9).
+        (LIVING_ISLANDS_HELP_ID, LIVING_ISLANDS_HELP_EMAIL, LIVING_ISLANDS_HELP_CODE),
     )
     with psycopg.connect(database_url) as connection:
         existing = connection.execute(

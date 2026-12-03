@@ -36,6 +36,7 @@ const TARGET_HREF: Record<string, string> = {
   words: "/english",
   "words-review": "/english",
   board: "/english",
+  "question-reports": "/islands/reports",
 };
 
 /** What the hornbill says for each of the API's lock reasons. */
