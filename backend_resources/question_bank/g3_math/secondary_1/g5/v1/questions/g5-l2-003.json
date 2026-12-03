@@ -1,0 +1,356 @@
+{
+  "schema_version": "1.0.0",
+  "revision": 4,
+  "stable_key": "g5-l2-003",
+  "bank_key": "g3-sec1-g5-v1",
+  "curriculum_version": "g3_math_v1_draft",
+  "school_level": "secondary_1",
+  "topic_code": "G5",
+  "primary_outcome": "5.3",
+  "title": "Triangular prism volume",
+  "difficulty": 2,
+  "calculator_allowed": false,
+  "question_type": "structured",
+  "status": "draft",
+  "stem": [
+    {
+      "type": "text",
+      "text": "Use the schematic together with the measurements stated in the question. The diagram is not drawn to scale."
+    },
+    {
+      "type": "asset_ref",
+      "asset_key": "g5-l2-003-diagram"
+    }
+  ],
+  "parts": [
+    {
+      "position": 1,
+      "label": null,
+      "prompt": [
+        {
+          "type": "text",
+          "text": "A triangular prism has a right-triangle cross-section with base 6 cm and height 4 cm. Its length is 10 cm. Find its volume in cm³. Enter the numerical value only."
+        }
+      ],
+      "marks": 2,
+      "primary_outcome": "5.3",
+      "secondary_outcomes": [],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "120",
+        "canonical_latex": "120",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "hints": [
+        {
+          "stage": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Find the triangular cross-sectional area first."
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Multiply "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{1}{2}\\times 6\\times 4"
+            },
+            {
+              "type": "text",
+              "text": " by 10."
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "display_math",
+              "latex": "V=\\frac12(6)(4)(10)"
+            }
+          ],
+          "mark_type": "M",
+          "mark_value": 1
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "display_math",
+              "latex": "V=120"
+            }
+          ],
+          "mark_type": "A",
+          "mark_value": 1
+        }
+      ]
+    }
+  ],
+  "total_marks": 2,
+  "assets": [
+    {
+      "asset_key": "g5-l2-003-diagram",
+      "kind": "geometry",
+      "format": "svg",
+      "path": "assets/g5-l2-003-diagram-r4.svg",
+      "alt_text": "A triangular prism. Its front face is a right triangle with perpendicular sides 6 cm and 4 cm, and the right angle is marked. The prism is 10 cm long, and hidden edges are dashed. Not drawn to scale.",
+      "generation_spec": {
+        "renderer": "nextscholar-sec1-mensuration-svg-v1",
+        "diagram_kind": "prism",
+        "question_key": "g5-l2-003",
+        "outcome": "5.3",
+        "template": "prism_right_triangle_legs",
+        "inputs": {
+          "base": {
+            "value": 6,
+            "unit": "cm"
+          },
+          "height": {
+            "value": 4,
+            "unit": "cm"
+          },
+          "length": {
+            "value": 10,
+            "unit": "cm"
+          }
+        },
+        "not_to_scale": true,
+        "dimensions": {
+          "base": {
+            "value": 6,
+            "unit": "cm"
+          },
+          "height": {
+            "value": 4,
+            "unit": "cm"
+          },
+          "length": {
+            "value": 10,
+            "unit": "cm"
+          }
+        },
+        "forbidden_visible_labels": [
+          "120",
+          "12"
+        ],
+        "unknowns": [],
+        "drawn_scale": 39.3134,
+        "depth_factor": 0.5,
+        "figures": [
+          {
+            "type": "prism",
+            "front": [
+              "A",
+              "B",
+              "C"
+            ],
+            "back": [
+              "Ab",
+              "Bb",
+              "Cb"
+            ],
+            "hidden_vertex": "Ab",
+            "cross_section": {
+              "type": "right_triangle",
+              "points": [
+                "A",
+                "B",
+                "C"
+              ],
+              "right_at": "A"
+            },
+            "segments": [
+              "AbBb",
+              "CbAb",
+              "AAb",
+              "BbCb",
+              "BBb",
+              "CCb",
+              "AB",
+              "BC",
+              "CA"
+            ]
+          }
+        ],
+        "measures": [
+          {
+            "segment": "AB",
+            "label": "6 cm",
+            "factor": 1.0,
+            "value": 6.0
+          },
+          {
+            "segment": "CA",
+            "label": "4 cm",
+            "factor": 1.0,
+            "value": 4.0
+          },
+          {
+            "segment": "BBb",
+            "label": "10 cm",
+            "factor": 0.5,
+            "value": 10.0
+          }
+        ],
+        "captions": [],
+        "shades": [
+          "rear-face",
+          "side-BC",
+          "cross-section"
+        ],
+        "viewbox": [
+          600.0,
+          388.0
+        ],
+        "points": {
+          "A": [
+            101.55,
+            300.0
+          ],
+          "B": [
+            337.43,
+            300.0
+          ],
+          "C": [
+            101.55,
+            142.75
+          ],
+          "Ab": [
+            262.57,
+            187.25
+          ],
+          "Bb": [
+            498.45,
+            187.25
+          ],
+          "Cb": [
+            262.57,
+            30.0
+          ]
+        },
+        "segments": [
+          {
+            "key": "AbBb",
+            "from": "Ab",
+            "to": "Bb",
+            "hidden": true,
+            "role": "edge"
+          },
+          {
+            "key": "CbAb",
+            "from": "Cb",
+            "to": "Ab",
+            "hidden": true,
+            "role": "edge"
+          },
+          {
+            "key": "AAb",
+            "from": "A",
+            "to": "Ab",
+            "hidden": true,
+            "role": "edge"
+          },
+          {
+            "key": "BbCb",
+            "from": "Bb",
+            "to": "Cb",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "BBb",
+            "from": "B",
+            "to": "Bb",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "CCb",
+            "from": "C",
+            "to": "Cb",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "AB",
+            "from": "A",
+            "to": "B",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "BC",
+            "from": "B",
+            "to": "C",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "CA",
+            "from": "C",
+            "to": "A",
+            "hidden": false,
+            "role": "edge"
+          }
+        ],
+        "right_angles": [
+          {
+            "vertex": "A",
+            "arms": [
+              "B",
+              "C"
+            ],
+            "marker_size": 20
+          }
+        ],
+        "labels": [
+          {
+            "text": "6 cm",
+            "target": "segment:AB"
+          },
+          {
+            "text": "4 cm",
+            "target": "segment:CA"
+          },
+          {
+            "text": "10 cm",
+            "target": "segment:BBb"
+          }
+        ],
+        "relationships": [],
+        "min_phone_font_px": 13.13
+      },
+      "sha256": "72f59948fb7a8edd41b5dcf2078c2fefd91ac3a03f0afb5e3d0a0014a426774e",
+      "width": 600,
+      "height": 388
+    }
+  ],
+  "provenance": {
+    "authoring_method": "original_generated",
+    "style_references": [
+      "backend_resources/sample_papers/TMS 2023 1E Math P2 (QP).pdf",
+      "backend_resources/sample_papers/TMS 2023 1E Math P2 (ANS).pdf",
+      "backend_resources/sample_papers/2022 Sec 2 Express Math EOY Anglo Chinese School with Answers.pdf",
+      "backend_resources/sample_papers/2022 Sec 2 Express Math EOY Canberra Secondary with Answers.pdf",
+      "backend_resources/sample_papers/Math - Sec2 - SA2 - 2023 - Zhonghua Sec.pdf"
+    ],
+    "created_at": "2026-10-13T11:30:00+08:00",
+    "authored_by": "OpenAI Codex",
+    "reviewed_at": null,
+    "reviewed_by": null,
+    "review_notes": "Diagram regenerated from the content data with nextscholar-sec1-mensuration-svg-v1; awaiting Mathematics and editorial review."
+  }
+}

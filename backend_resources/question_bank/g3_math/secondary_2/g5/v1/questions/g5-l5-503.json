@@ -1,0 +1,602 @@
+{
+  "schema_version": "1.0.0",
+  "revision": 4,
+  "stable_key": "g5-l5-503",
+  "bank_key": "g3-sec2-g5-v1",
+  "curriculum_version": "g3_math_v1_draft",
+  "school_level": "secondary_2",
+  "topic_code": "G5",
+  "primary_outcome": "5.6",
+  "title": "Pyramid with a volume constraint",
+  "difficulty": 5,
+  "calculator_allowed": true,
+  "question_type": "structured",
+  "status": "draft",
+  "stem": [
+    {
+      "type": "text",
+      "text": "Use the labelled mensuration schematic. The diagram is not drawn to scale."
+    },
+    {
+      "type": "asset_ref",
+      "asset_key": "g5-l5-503-diagram"
+    }
+  ],
+  "parts": [
+    {
+      "position": 1,
+      "label": null,
+      "prompt": [
+        {
+          "type": "text",
+          "text": "A sand-art designer fills two pyramid moulds with the same amount of sand. The first square-based pyramid has base side 10 cm and perpendicular height 15 cm. A second pyramid has the same volume but base side 5 cm. Find the second pyramid’s perpendicular height in cm."
+        }
+      ],
+      "marks": 5,
+      "primary_outcome": "5.6",
+      "secondary_outcomes": [],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "60",
+        "canonical_latex": "60",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "hints": [
+        {
+          "stage": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Find the first volume, then keep it fixed for the second pyramid."
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Write the volume of each pyramid and set them equal."
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Volume of the first pyramid:"
+            },
+            {
+              "type": "display_math",
+              "latex": "V=\\frac13(10)^2(15)=500\\text{ cm}^3"
+            }
+          ],
+          "mark_type": "M",
+          "mark_value": 1
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Volume of the second pyramid with height H:"
+            },
+            {
+              "type": "display_math",
+              "latex": "\\frac13(5)^2H=\\frac{25}{3}H"
+            }
+          ],
+          "mark_type": "M",
+          "mark_value": 1
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "The volumes are equal."
+            },
+            {
+              "type": "display_math",
+              "latex": "\\frac{25}{3}H=500"
+            }
+          ],
+          "mark_type": "M",
+          "mark_value": 1
+        },
+        {
+          "position": 4,
+          "content": [
+            {
+              "type": "display_math",
+              "latex": "H=\\frac{3\\times500}{25}"
+            }
+          ],
+          "mark_type": "M",
+          "mark_value": 1
+        },
+        {
+          "position": 5,
+          "content": [
+            {
+              "type": "display_math",
+              "latex": "H=60\\text{ cm}"
+            }
+          ],
+          "mark_type": "A",
+          "mark_value": 1
+        }
+      ]
+    }
+  ],
+  "total_marks": 5,
+  "assets": [
+    {
+      "asset_key": "g5-l5-503-diagram",
+      "kind": "geometry",
+      "format": "svg",
+      "path": "assets/g5-l5-503-diagram-r4.svg",
+      "alt_text": "Two separate square-based pyramids with the same volume. The first has base side 10 cm and perpendicular height 15 cm. The second has base side 5 cm and perpendicular height h. Each height runs from the apex to the centre of the base. Not drawn to scale.",
+      "generation_spec": {
+        "renderer": "nextscholar-mensuration-svg-v2",
+        "diagram_kind": "pyramid",
+        "question_key": "g5-l5-503",
+        "outcome": "5.6",
+        "template": "pyramid_volume_constraint",
+        "inputs": {
+          "base_side": {
+            "value": 10,
+            "unit": "cm"
+          },
+          "height": {
+            "value": 15,
+            "unit": "cm"
+          },
+          "second_base_side": {
+            "value": 5,
+            "unit": "cm"
+          }
+        },
+        "not_to_scale": true,
+        "dimensions": {
+          "first": {
+            "base_side": {
+              "value": 10,
+              "unit": "cm"
+            },
+            "height": {
+              "value": 15,
+              "unit": "cm"
+            }
+          },
+          "second": {
+            "base_side": {
+              "value": 5,
+              "unit": "cm"
+            }
+          }
+        },
+        "forbidden_visible_labels": [
+          "60",
+          "500",
+          "100",
+          "25"
+        ],
+        "unknowns": [
+          {
+            "target": "segment:bVbO",
+            "label": "h"
+          }
+        ],
+        "solids": [
+          {
+            "type": "pyramid",
+            "base": "square",
+            "points": {
+              "P1": "aP1",
+              "P2": "aP2",
+              "P3": "aP3",
+              "P4": "aP4",
+              "O": "aO",
+              "V": "aV",
+              "S": "aS",
+              "X": "aX"
+            }
+          },
+          {
+            "type": "pyramid",
+            "base": "square",
+            "points": {
+              "P1": "bP1",
+              "P2": "bP2",
+              "P3": "bP3",
+              "P4": "bP4",
+              "O": "bO",
+              "V": "bV",
+              "S": "bS",
+              "X": "bX"
+            }
+          }
+        ],
+        "viewbox": [
+          600.0,
+          526.0
+        ],
+        "points": {
+          "aP1": [
+            125.0,
+            360.68
+          ],
+          "aP2": [
+            275.0,
+            360.68
+          ],
+          "aP3": [
+            344.96,
+            316.96
+          ],
+          "aP4": [
+            194.96,
+            316.96
+          ],
+          "aO": [
+            234.98,
+            338.82
+          ],
+          "aV": [
+            234.98,
+            113.82
+          ],
+          "aX": [
+            264.98,
+            338.82
+          ],
+          "bP1": [
+            410.0,
+            360.68
+          ],
+          "bP2": [
+            485.0,
+            360.68
+          ],
+          "bP3": [
+            519.98,
+            338.82
+          ],
+          "bP4": [
+            444.98,
+            338.82
+          ],
+          "bO": [
+            464.99,
+            349.75
+          ],
+          "bV": [
+            464.99,
+            46.0
+          ],
+          "bX": [
+            494.99,
+            349.75
+          ]
+        },
+        "segments": [
+          {
+            "key": "aP1aP4",
+            "from": "aP1",
+            "to": "aP4",
+            "hidden": true,
+            "role": "edge"
+          },
+          {
+            "key": "aP4aP3",
+            "from": "aP4",
+            "to": "aP3",
+            "hidden": true,
+            "role": "edge"
+          },
+          {
+            "key": "aVaP4",
+            "from": "aV",
+            "to": "aP4",
+            "hidden": true,
+            "role": "edge"
+          },
+          {
+            "key": "aP1aP2",
+            "from": "aP1",
+            "to": "aP2",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "aP2aP3",
+            "from": "aP2",
+            "to": "aP3",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "aVaP1",
+            "from": "aV",
+            "to": "aP1",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "aVaP2",
+            "from": "aV",
+            "to": "aP2",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "aVaP3",
+            "from": "aV",
+            "to": "aP3",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "aVaO",
+            "from": "aV",
+            "to": "aO",
+            "hidden": true,
+            "role": "edge"
+          },
+          {
+            "key": "bP1bP4",
+            "from": "bP1",
+            "to": "bP4",
+            "hidden": true,
+            "role": "edge"
+          },
+          {
+            "key": "bP4bP3",
+            "from": "bP4",
+            "to": "bP3",
+            "hidden": true,
+            "role": "edge"
+          },
+          {
+            "key": "bVbP4",
+            "from": "bV",
+            "to": "bP4",
+            "hidden": true,
+            "role": "edge"
+          },
+          {
+            "key": "bP1bP2",
+            "from": "bP1",
+            "to": "bP2",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "bP2bP3",
+            "from": "bP2",
+            "to": "bP3",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "bVbP1",
+            "from": "bV",
+            "to": "bP1",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "bVbP2",
+            "from": "bV",
+            "to": "bP2",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "bVbP3",
+            "from": "bV",
+            "to": "bP3",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "bVbO",
+            "from": "bV",
+            "to": "bO",
+            "hidden": true,
+            "role": "edge"
+          }
+        ],
+        "right_angles": [
+          {
+            "vertex": "aO",
+            "arms": [
+              "aV",
+              "aX"
+            ],
+            "marker_size": 16
+          },
+          {
+            "vertex": "bO",
+            "arms": [
+              "bV",
+              "bX"
+            ],
+            "marker_size": 16
+          }
+        ],
+        "leaders": [
+          {
+            "target": "segment:aVaO",
+            "from": [
+              234.98,
+              226.32
+            ],
+            "to": [
+              180.98,
+              207.42
+            ]
+          },
+          {
+            "target": "segment:bVbO",
+            "from": [
+              464.99,
+              197.88
+            ],
+            "to": [
+              409.38,
+              203.43
+            ]
+          }
+        ],
+        "labels": [
+          {
+            "text": "10 cm",
+            "target": "segment:aP1aP2"
+          },
+          {
+            "text": "15 cm",
+            "target": "segment:aVaO"
+          },
+          {
+            "text": "5 cm",
+            "target": "segment:bP1bP2"
+          },
+          {
+            "text": "h",
+            "target": "segment:bVbO"
+          }
+        ],
+        "relationships": [
+          {
+            "type": "polygon_sides",
+            "points": [
+              "aP1",
+              "aP2",
+              "aP3",
+              "aP4"
+            ],
+            "count": 4
+          },
+          {
+            "type": "parallelogram",
+            "points": [
+              "aP1",
+              "aP2",
+              "aP3",
+              "aP4"
+            ]
+          },
+          {
+            "type": "centroid",
+            "point": "aO",
+            "of": [
+              "aP1",
+              "aP2",
+              "aP3",
+              "aP4"
+            ]
+          },
+          {
+            "type": "vertical",
+            "points": [
+              "aV",
+              "aO"
+            ]
+          },
+          {
+            "type": "inside_polygon",
+            "point": "aO",
+            "polygon": [
+              "aP1",
+              "aP2",
+              "aP3",
+              "aP4"
+            ]
+          },
+          {
+            "type": "hidden_segment",
+            "segment": "aVaO"
+          },
+          {
+            "type": "polygon_sides",
+            "points": [
+              "bP1",
+              "bP2",
+              "bP3",
+              "bP4"
+            ],
+            "count": 4
+          },
+          {
+            "type": "parallelogram",
+            "points": [
+              "bP1",
+              "bP2",
+              "bP3",
+              "bP4"
+            ]
+          },
+          {
+            "type": "centroid",
+            "point": "bO",
+            "of": [
+              "bP1",
+              "bP2",
+              "bP3",
+              "bP4"
+            ]
+          },
+          {
+            "type": "vertical",
+            "points": [
+              "bV",
+              "bO"
+            ]
+          },
+          {
+            "type": "inside_polygon",
+            "point": "bO",
+            "polygon": [
+              "bP1",
+              "bP2",
+              "bP3",
+              "bP4"
+            ]
+          },
+          {
+            "type": "hidden_segment",
+            "segment": "bVbO"
+          }
+        ],
+        "min_phone_font_px": 13.13
+      },
+      "sha256": "580a7b02b1c1a356b7a118d0a29b2bb057408431c93b146a0b9b14894b07724f",
+      "width": 600,
+      "height": 526
+    }
+  ],
+  "provenance": {
+    "authoring_method": "original_generated",
+    "style_references": [
+      "backend_resources/sample_papers/TMS 2023 1E Math P2 (QP).pdf",
+      "backend_resources/sample_papers/TMS 2023 1E Math P2 (ANS).pdf",
+      "backend_resources/sample_papers/2022 Sec 2 Express Math EOY Anglo Chinese School with Answers.pdf",
+      "backend_resources/sample_papers/2022 Sec 2 Express Math EOY Canberra Secondary with Answers.pdf",
+      "backend_resources/sample_papers/Math - Sec2 - SA2 - 2023 - Zhonghua Sec.pdf"
+    ],
+    "created_at": "2026-10-14T19:00:00+08:00",
+    "authored_by": "OpenAI Codex",
+    "reviewed_at": null,
+    "reviewed_by": null,
+    "review_notes": "Pre-review cleanup: context rewritten, worked steps split by mark, duplicate dimensions varied where listed; awaiting Mathematics and editorial review."
+  }
+}

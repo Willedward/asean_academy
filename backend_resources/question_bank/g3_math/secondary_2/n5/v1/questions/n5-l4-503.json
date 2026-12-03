@@ -1,0 +1,161 @@
+{
+  "schema_version": "1.0.0",
+  "revision": 4,
+  "stable_key": "n5-l4-503",
+  "bank_key": "g3-sec2-n5-v1",
+  "curriculum_version": "g3_math_v1_draft",
+  "school_level": "secondary_2",
+  "topic_code": "N5",
+  "primary_outcome": "5.15",
+  "title": "Fractions with a difference of squares",
+  "difficulty": 4,
+  "calculator_allowed": true,
+  "question_type": "structured",
+  "status": "draft",
+  "stem": [],
+  "parts": [
+    {
+      "position": 1,
+      "label": null,
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Simplify "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\left(\\frac{x^{2}-25}{5x}\\right)\\left(\\frac{3x}{x+5}\\right)"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ],
+      "marks": 4,
+      "primary_outcome": "5.15",
+      "secondary_outcomes": [],
+      "response": {
+        "type": "algebraic_expression",
+        "comparison_mode": "symbolic_equivalence",
+        "canonical_expression": "(3*(x-5))/(5)",
+        "canonical_latex": "\\frac{3(x-5)}{5}",
+        "variables": [
+          "x"
+        ],
+        "domain_constraints": [
+          "x != 0",
+          "x+5 != 0"
+        ],
+        "accepted_equivalents": [],
+        "checker_config": {
+          "form": "simplified_fraction"
+        }
+      },
+      "hints": [
+        {
+          "stage": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Factorise the numerator "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x^2-25"
+            },
+            {
+              "type": "text",
+              "text": " before cancelling."
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "inline_math",
+              "latex": "x^2-25"
+            },
+            {
+              "type": "text",
+              "text": " is a difference of two squares; once it is factorised, a bracket and the "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x"
+            },
+            {
+              "type": "text",
+              "text": " cancel across the two fractions."
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Factorise, then cancel the common bracket "
+            },
+            {
+              "type": "inline_math",
+              "latex": "(x+5)"
+            },
+            {
+              "type": "text",
+              "text": " and the factor "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x"
+            },
+            {
+              "type": "text",
+              "text": ". "
+            },
+            {
+              "type": "display_math",
+              "latex": "\\frac{(x-5)(x+5)}{5x}\\times\\frac{3x}{x+5}=\\frac{3(x-5)}{5}"
+            }
+          ],
+          "mark_type": "M",
+          "mark_value": 3
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "So "
+            },
+            {
+              "type": "display_math",
+              "latex": "\\frac{3(x-5)}{5},\\quad x\\neq0,\\ x\\neq-5"
+            }
+          ],
+          "mark_type": "A",
+          "mark_value": 1
+        }
+      ]
+    }
+  ],
+  "total_marks": 4,
+  "assets": [],
+  "provenance": {
+    "authoring_method": "original_generated",
+    "style_references": [
+      "backend_resources/sample_papers/TMS 2023 1E Math P2 (QP).pdf",
+      "backend_resources/sample_papers/TMS 2023 1E Math P2 (ANS).pdf",
+      "backend_resources/sample_papers/2022 Sec 2 Express Math EOY Anglo Chinese School with Answers.pdf",
+      "backend_resources/sample_papers/2022 Sec 2 Express Math EOY Canberra Secondary with Answers.pdf",
+      "backend_resources/sample_papers/Math - Sec2 - SA2 - 2023 - Zhonghua Sec.pdf"
+    ],
+    "created_at": "2026-10-14T22:00:00+08:00",
+    "authored_by": "OpenAI Codex",
+    "reviewed_at": null,
+    "reviewed_by": null,
+    "review_notes": "Awaiting Mathematics and editorial review."
+  }
+}

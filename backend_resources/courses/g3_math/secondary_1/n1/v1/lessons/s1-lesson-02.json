@@ -1,0 +1,471 @@
+{
+  "schema_version": "1.0.0",
+  "revision": 3,
+  "stable_key": "s1-lesson-02",
+  "course_key": "g3-sec1-math",
+  "unit_key": "g3-sec1-s1",
+  "position": 2,
+  "status": "draft",
+  "title": "Analysis and interpretation of tables, bar graphs, pictograms, line graphs and pie charts",
+  "summary": "Read scales and keys precisely, calculate comparisons and changes, and connect pie-chart angles to frequencies and percentages.",
+  "outcomes": [
+    "1.2"
+  ],
+  "prerequisite_lessons": [
+    "s1-lesson-01"
+  ],
+  "estimated_minutes": 50,
+  "objectives": [
+    "Read exact values and comparisons from common statistical representations.",
+    "Apply pictogram keys and graph scales, including partial symbols and non-unit intervals.",
+    "Convert between pie-chart angles, frequencies, fractions and percentages."
+  ],
+  "mastery_policy_key": "s1-default-v1",
+  "sections": [
+    {
+      "stable_key": "s1-12-reading-framework",
+      "position": 1,
+      "type": "explanation",
+      "title": "Read the frame before the data",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Begin with the title: it identifies what was measured and often when or where. Read both axis labels, units, tick intervals, category labels and any legend or key. Do not assume that each grid line represents 1 or that a vertical axis begins at zero. Estimate between ticks only when the scale supports it."
+        },
+        {
+          "type": "text",
+          "text": "Tables support exact lookup. Bar graphs compare separate categories, so bars usually have gaps. Line graphs connect ordered observations and emphasise change, often over time. The line graph below follows club attendance from Monday to Friday, the data in the first worked example. Its vertical axis starts at 30, so it carries a break mark, and each grid interval is 2."
+        },
+        {
+          "type": "asset_ref",
+          "asset_key": "s1-lesson-02-chart-reading"
+        }
+      ]
+    },
+    {
+      "stable_key": "s1-12-keys-and-parts",
+      "position": 2,
+      "type": "explanation",
+      "title": "Use keys, totals and proportions",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "In a pictogram, multiply the number of symbols by the value represented by one complete symbol. A half-symbol represents half of the key only when the picture is divided proportionally. State the unit in the answer. In a table, use row and column totals to choose the correct comparison rather than adding unrelated entries."
+        },
+        {
+          "type": "text",
+          "text": "A pie chart divides one total into sectors. A category’s fraction of the total equals its fraction of 360°, and multiplying the fraction by 100 gives its percentage. All sector angles should total 360°, allowing for reasonable rounding when angles are estimated from a diagram."
+        },
+        {
+          "type": "display_math",
+          "latex": "\\frac{\\text{sector angle}}{360^\\circ}=\\frac{\\text{category frequency}}{\\text{total frequency}}=\\frac{\\text{percentage}}{100}"
+        }
+      ]
+    },
+    {
+      "stable_key": "s1-12-line-example",
+      "position": 3,
+      "type": "worked_example",
+      "title": "Worked example: interpret ordered change",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "A line graph records attendance from Monday to Friday as 32, 36, 34, 42 and 46. Find the overall increase and the greatest one-day increase."
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "The overall increase compares the last value with the first."
+            },
+            {
+              "type": "display_math",
+              "latex": "46-32=14"
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Calculate consecutive changes, keeping their signs."
+            },
+            {
+              "type": "display_math",
+              "latex": "36-32=4,\\quad34-36=-2,\\quad42-34=8,\\quad46-42=4"
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "The greatest one-day increase is 8, from Wednesday to Thursday. The decrease of 2 from Tuesday to Wednesday should not be described as an increase."
+            }
+          ]
+        }
+      ],
+      "verification_note": "Starting at 32 and applying the four changes gives 32 + 4 − 2 + 8 + 4 = 46, matching Friday’s plotted value."
+    },
+    {
+      "stable_key": "s1-12-pie-example",
+      "position": 4,
+      "type": "worked_example",
+      "title": "Worked example: convert a pie-chart sector",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "A 72° sector in a survey of 150 learners represents cycling. Find the cycling frequency and percentage."
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Write the sector as a fraction of the complete circle and simplify."
+            },
+            {
+              "type": "display_math",
+              "latex": "\\frac{72}{360}=\\frac{1}{5}"
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Apply this fraction to the total frequency."
+            },
+            {
+              "type": "display_math",
+              "latex": "\\frac{1}{5}\\times150=30"
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "Convert the same fraction to a percentage."
+            },
+            {
+              "type": "display_math",
+              "latex": "\\frac{1}{5}\\times100\\%=20\\%"
+            }
+          ]
+        },
+        {
+          "position": 4,
+          "content": [
+            {
+              "type": "text",
+              "text": "Therefore the sector represents 30 learners, or 20% of the survey."
+            }
+          ]
+        }
+      ],
+      "verification_note": "Thirty out of 150 is 30 ÷ 150 = 0.2 = 20%, and 20% of 360° is 72°, so all three forms agree."
+    },
+    {
+      "stable_key": "s1-12-comparisons",
+      "position": 5,
+      "type": "explanation",
+      "title": "Separate absolute and relative comparisons",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "An absolute difference subtracts two values. A relative comparison divides by a chosen reference value. Saying that one category has 12 more responses is different from saying it is 30% greater. Name the reference group whenever you calculate a percentage increase or decrease."
+        },
+        {
+          "type": "display_math",
+          "latex": "\\text{percentage change}=\\frac{\\text{new}-\\text{original}}{\\text{original}}\\times100\\%"
+        },
+        {
+          "type": "text",
+          "text": "A graph shows only the observations supplied. A line between two measured points can suggest a trend, but it does not prove what happened at every point between them. Avoid extending a trend beyond the shown interval unless the question supplies a model or additional evidence."
+        }
+      ]
+    },
+    {
+      "stable_key": "s1-12-recall",
+      "position": 6,
+      "type": "active_recall",
+      "title": "Check your understanding",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "A pie-chart sector is 54°. What percentage of the whole does it represent? Enter the number without the percent sign."
+        }
+      ],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "15",
+        "canonical_latex": "15",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "feedback": [
+        {
+          "type": "text",
+          "text": "Calculate 54 ÷ 360 × 100 = 15, so the sector represents 15% of the whole."
+        }
+      ]
+    },
+    {
+      "stable_key": "s1-lesson-02-summary",
+      "position": 7,
+      "type": "summary",
+      "title": "Method checklist",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Read the title, labels, units, tick interval, baseline, key and legend before extracting a value."
+        },
+        {
+          "type": "text",
+          "text": "Use tables for exact entries, bars for category comparisons, lines for ordered change, pictogram keys for symbol values and 360° as the pie-chart total."
+        },
+        {
+          "type": "text",
+          "text": "State whether a comparison is an absolute difference, a fraction of a total or a percentage change, and verify calculated values against the display."
+        }
+      ]
+    }
+  ],
+  "assets": [
+    {
+      "asset_key": "s1-lesson-02-chart-reading",
+      "kind": "chart",
+      "format": "svg",
+      "path": "assets/s1-lesson-02-chart-reading-r3.svg",
+      "alt_text": "Line graph of club attendance from Monday to Friday: 32, 36, 34, 42 and 46. The vertical axis starts at 30, shown by a break mark, with ticks every 2 up to 48.",
+      "generation_spec": {
+        "renderer": "nextscholar-data-chart-svg-v1",
+        "diagram_kind": "line_chart",
+        "lesson_key": "s1-lesson-02",
+        "template": "line_chart",
+        "inputs": {
+          "categories": [
+            "Mon",
+            "Tue",
+            "Wed",
+            "Thu",
+            "Fri"
+          ],
+          "values": [
+            32,
+            36,
+            34,
+            42,
+            46
+          ],
+          "y_min": 30,
+          "y_max": 48,
+          "tick_step": 2,
+          "axis_break": true,
+          "y_label": "Attendance",
+          "title": "Club attendance, Monday to Friday",
+          "alt_text": "Line graph of club attendance from Monday to Friday: 32, 36, 34, 42 and 46. The vertical axis starts at 30, shown by a break mark, with ticks every 2 up to 48."
+        },
+        "viewbox": [
+          720,
+          480
+        ],
+        "chart_marks": [
+          {
+            "key": "point-0",
+            "kind": "point",
+            "value": "32",
+            "tag": "circle",
+            "geometry": {
+              "cx": "149",
+              "cy": "353.888889",
+              "r": "6"
+            }
+          },
+          {
+            "key": "point-1",
+            "kind": "point",
+            "value": "36",
+            "tag": "circle",
+            "geometry": {
+              "cx": "267",
+              "cy": "291.666667",
+              "r": "6"
+            }
+          },
+          {
+            "key": "point-2",
+            "kind": "point",
+            "value": "34",
+            "tag": "circle",
+            "geometry": {
+              "cx": "385",
+              "cy": "322.777778",
+              "r": "6"
+            }
+          },
+          {
+            "key": "point-3",
+            "kind": "point",
+            "value": "42",
+            "tag": "circle",
+            "geometry": {
+              "cx": "503",
+              "cy": "198.333333",
+              "r": "6"
+            }
+          },
+          {
+            "key": "point-4",
+            "kind": "point",
+            "value": "46",
+            "tag": "circle",
+            "geometry": {
+              "cx": "621",
+              "cy": "136.111111",
+              "r": "6"
+            }
+          }
+        ],
+        "chart_ticks": [
+          {
+            "key": "y:30",
+            "axis": "y",
+            "value": "30",
+            "position": "385",
+            "label": "30"
+          },
+          {
+            "key": "y:32",
+            "axis": "y",
+            "value": "32",
+            "position": "353.888889",
+            "label": "32"
+          },
+          {
+            "key": "y:34",
+            "axis": "y",
+            "value": "34",
+            "position": "322.777778",
+            "label": "34"
+          },
+          {
+            "key": "y:36",
+            "axis": "y",
+            "value": "36",
+            "position": "291.666667",
+            "label": "36"
+          },
+          {
+            "key": "y:38",
+            "axis": "y",
+            "value": "38",
+            "position": "260.555556",
+            "label": "38"
+          },
+          {
+            "key": "y:40",
+            "axis": "y",
+            "value": "40",
+            "position": "229.444444",
+            "label": "40"
+          },
+          {
+            "key": "y:42",
+            "axis": "y",
+            "value": "42",
+            "position": "198.333333",
+            "label": "42"
+          },
+          {
+            "key": "y:44",
+            "axis": "y",
+            "value": "44",
+            "position": "167.222222",
+            "label": "44"
+          },
+          {
+            "key": "y:46",
+            "axis": "y",
+            "value": "46",
+            "position": "136.111111",
+            "label": "46"
+          },
+          {
+            "key": "y:48",
+            "axis": "y",
+            "value": "48",
+            "position": "105",
+            "label": "48"
+          },
+          {
+            "key": "x:Mon",
+            "axis": "x",
+            "value": "Mon",
+            "position": "149",
+            "label": "Mon"
+          },
+          {
+            "key": "x:Tue",
+            "axis": "x",
+            "value": "Tue",
+            "position": "267",
+            "label": "Tue"
+          },
+          {
+            "key": "x:Wed",
+            "axis": "x",
+            "value": "Wed",
+            "position": "385",
+            "label": "Wed"
+          },
+          {
+            "key": "x:Thu",
+            "axis": "x",
+            "value": "Thu",
+            "position": "503",
+            "label": "Thu"
+          },
+          {
+            "key": "x:Fri",
+            "axis": "x",
+            "value": "Fri",
+            "position": "621",
+            "label": "Fri"
+          }
+        ],
+        "forbidden_visible_labels": [],
+        "min_phone_font_px": 12.43,
+        "axis": {
+          "y_min": 30.0,
+          "y_max": 48.0,
+          "tick_step": 2.0
+        }
+      },
+      "sha256": "ca51c323240714ee684c7873985178e0e023474c5ceef5bfeae043f9aac0ac15",
+      "width": 720,
+      "height": 480
+    }
+  ],
+  "provenance": {
+    "authoring_method": "original_authored",
+    "created_at": "2026-10-14T10:30:00+08:00",
+    "authored_by": "ASEAN Academy content team with OpenAI Codex",
+    "reviewed_at": null,
+    "reviewed_by": null,
+    "review_notes": "Diagram regenerated from the content data with nextscholar-data-chart-svg-v1; awaiting Mathematics and editorial review."
+  }
+}

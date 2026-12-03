@@ -1,0 +1,185 @@
+{
+  "schema_version": "1.0.0",
+  "revision": 3,
+  "stable_key": "s1-l4-016",
+  "bank_key": "g3-sec1-s1-v1",
+  "curriculum_version": "g3_math_v1_draft",
+  "school_level": "secondary_1",
+  "topic_code": "S1",
+  "primary_outcome": "1.4",
+  "title": "Repair unequal time spacing",
+  "difficulty": 4,
+  "calculator_allowed": true,
+  "question_type": "structured",
+  "status": "draft",
+  "stem": [
+    {
+      "type": "text",
+      "text": "Use the data display together with the information in the question."
+    },
+    {
+      "type": "asset_ref",
+      "asset_key": "s1-l4-016-diagram"
+    }
+  ],
+  "parts": [
+    {
+      "position": 1,
+      "label": null,
+      "prompt": [
+        {
+          "type": "text",
+          "text": "On this timeline, every gap between neighbouring labelled years is drawn 2 cm long. If 2 cm is meant to represent one year, how many cm longer should the whole timeline be to be drawn to scale? Enter the numerical value only."
+        }
+      ],
+      "marks": 4,
+      "primary_outcome": "1.4",
+      "secondary_outcomes": [],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "8",
+        "canonical_latex": "8",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "hints": [
+        {
+          "stage": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Work out how long each gap should be, using 2 cm for one year."
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Add the correct lengths of the three gaps, then subtract the length actually drawn."
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "The gaps cover 1, 4 and 2 years, so they should be 2 cm, 8 cm and 4 cm: 14 cm in total. The drawn timeline is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "3\\times2=6"
+            },
+            {
+              "type": "text",
+              "text": " cm."
+            }
+          ],
+          "mark_type": "M",
+          "mark_value": 3
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "inline_math",
+              "latex": "14-6=8"
+            }
+          ],
+          "mark_type": "A",
+          "mark_value": 1
+        }
+      ]
+    }
+  ],
+  "total_marks": 4,
+  "assets": [
+    {
+      "asset_key": "s1-l4-016-diagram",
+      "kind": "chart",
+      "format": "svg",
+      "path": "assets/s1-l4-016-diagram-r3.svg",
+      "alt_text": "Horizontal timeline with the years 2014, 2015, 2019 and 2021 at equal 2 cm gaps.",
+      "generation_spec": {
+        "renderer": "nextscholar-data-chart-svg-v1",
+        "diagram_kind": "vertical_scale",
+        "question_key": "s1-l4-016",
+        "outcome": "1.4",
+        "template": "vertical_scale",
+        "inputs": {
+          "ticks": [
+            2014,
+            2015,
+            2019,
+            2021
+          ],
+          "title": "Timeline",
+          "orientation": "horizontal",
+          "alt_text": "Horizontal timeline with the years 2014, 2015, 2019 and 2021 at equal 2 cm gaps."
+        },
+        "viewbox": [
+          720,
+          480
+        ],
+        "chart_marks": [],
+        "chart_ticks": [
+          {
+            "key": "x:2014",
+            "axis": "x",
+            "value": "2014",
+            "position": "90",
+            "label": "2014"
+          },
+          {
+            "key": "x:2015",
+            "axis": "x",
+            "value": "2015",
+            "position": "270",
+            "label": "2015"
+          },
+          {
+            "key": "x:2019",
+            "axis": "x",
+            "value": "2019",
+            "position": "450",
+            "label": "2019"
+          },
+          {
+            "key": "x:2021",
+            "axis": "x",
+            "value": "2021",
+            "position": "630",
+            "label": "2021"
+          }
+        ],
+        "forbidden_visible_labels": [],
+        "min_phone_font_px": 12.43
+      },
+      "sha256": "6c30424d227bd55aae518274b45167d69475902081fe0dead3aeb78c8e3729d8",
+      "width": 720,
+      "height": 480
+    }
+  ],
+  "provenance": {
+    "authoring_method": "original_generated",
+    "style_references": [
+      "backend_resources/sample_papers/TMS 2023 1E Math P2 (QP).pdf",
+      "backend_resources/sample_papers/TMS 2023 1E Math P2 (ANS).pdf",
+      "backend_resources/sample_papers/2022 Sec 2 Express Math EOY Anglo Chinese School with Answers.pdf",
+      "backend_resources/sample_papers/2022 Sec 2 Express Math EOY Canberra Secondary with Answers.pdf",
+      "backend_resources/sample_papers/Math - Sec2 - SA2 - 2023 - Zhonghua Sec.pdf"
+    ],
+    "created_at": "2026-10-13T16:00:00+08:00",
+    "authored_by": "OpenAI Codex",
+    "reviewed_at": null,
+    "reviewed_by": null,
+    "review_notes": "Diagram regenerated from the content data with nextscholar-data-chart-svg-v1; awaiting Mathematics and editorial review."
+  }
+}

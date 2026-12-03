@@ -1,0 +1,240 @@
+{
+  "schema_version": "1.0.0",
+  "revision": 3,
+  "stable_key": "s1-l2-007",
+  "bank_key": "g3-sec1-s1-v1",
+  "curriculum_version": "g3_math_v1_draft",
+  "school_level": "secondary_1",
+  "topic_code": "S1",
+  "primary_outcome": "1.4",
+  "title": "Displayed score-height ratio",
+  "difficulty": 2,
+  "calculator_allowed": false,
+  "question_type": "structured",
+  "status": "draft",
+  "stem": [
+    {
+      "type": "text",
+      "text": "Use the data display together with the information in the question."
+    },
+    {
+      "type": "asset_ref",
+      "asset_key": "s1-l2-007-diagram"
+    }
+  ],
+  "parts": [
+    {
+      "position": 1,
+      "label": null,
+      "prompt": [
+        {
+          "type": "text",
+          "text": "The bar chart shows scores A and B. Using the height of each bar above the bottom of the axis, how many times as tall is bar B as bar A? Enter the numerical value only."
+        }
+      ],
+      "marks": 2,
+      "primary_outcome": "1.4",
+      "secondary_outcomes": [],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "4",
+        "canonical_latex": "4",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "hints": [
+        {
+          "stage": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Subtract the value at the bottom of the axis from each plotted value."
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Divide bar B's height above the axis by bar A's height above the axis."
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "inline_math",
+              "latex": "62-60=2\\quad\\text{and}\\quad 68-60=8"
+            }
+          ],
+          "mark_type": "M",
+          "mark_value": 1
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "inline_math",
+              "latex": "\\frac{8}{2}=4"
+            }
+          ],
+          "mark_type": "A",
+          "mark_value": 1
+        }
+      ]
+    }
+  ],
+  "total_marks": 2,
+  "assets": [
+    {
+      "asset_key": "s1-l2-007-diagram",
+      "kind": "chart",
+      "format": "svg",
+      "path": "assets/s1-l2-007-diagram-r3.svg",
+      "alt_text": "Bar chart with an axis break and a vertical axis from 60 to 70 in steps of 2. A: 62, B: 68.",
+      "generation_spec": {
+        "renderer": "nextscholar-data-chart-svg-v1",
+        "diagram_kind": "bar_chart",
+        "question_key": "s1-l2-007",
+        "outcome": "1.4",
+        "template": "bar_chart",
+        "inputs": {
+          "categories": [
+            "A",
+            "B"
+          ],
+          "values": [
+            62,
+            68
+          ],
+          "y_max": 70,
+          "tick_step": 2,
+          "y_label": "Score",
+          "title": "Two scores",
+          "y_min": 60,
+          "alt_text": "Bar chart with an axis break and a vertical axis from 60 to 70 in steps of 2. A: 62, B: 68."
+        },
+        "viewbox": [
+          720,
+          480
+        ],
+        "chart_marks": [
+          {
+            "key": "bar-0",
+            "kind": "bar",
+            "value": "62",
+            "tag": "rect",
+            "geometry": {
+              "x": "149",
+              "y": "329",
+              "width": "177",
+              "height": "56"
+            }
+          },
+          {
+            "key": "bar-1",
+            "kind": "bar",
+            "value": "68",
+            "tag": "rect",
+            "geometry": {
+              "x": "444",
+              "y": "161",
+              "width": "177",
+              "height": "224"
+            }
+          }
+        ],
+        "chart_ticks": [
+          {
+            "key": "y:60",
+            "axis": "y",
+            "value": "60",
+            "position": "385",
+            "label": "60"
+          },
+          {
+            "key": "y:62",
+            "axis": "y",
+            "value": "62",
+            "position": "329",
+            "label": "62"
+          },
+          {
+            "key": "y:64",
+            "axis": "y",
+            "value": "64",
+            "position": "273",
+            "label": "64"
+          },
+          {
+            "key": "y:66",
+            "axis": "y",
+            "value": "66",
+            "position": "217",
+            "label": "66"
+          },
+          {
+            "key": "y:68",
+            "axis": "y",
+            "value": "68",
+            "position": "161",
+            "label": "68"
+          },
+          {
+            "key": "y:70",
+            "axis": "y",
+            "value": "70",
+            "position": "105",
+            "label": "70"
+          },
+          {
+            "key": "x:A",
+            "axis": "x",
+            "value": "A",
+            "position": "237.5",
+            "label": "A"
+          },
+          {
+            "key": "x:B",
+            "axis": "x",
+            "value": "B",
+            "position": "532.5",
+            "label": "B"
+          }
+        ],
+        "forbidden_visible_labels": [],
+        "min_phone_font_px": 12.43,
+        "axis": {
+          "y_min": 60.0,
+          "y_max": 70.0,
+          "tick_step": 2.0
+        }
+      },
+      "sha256": "b4de28a2ed629c9aa278729d867d40000402f333c4f1dc2847f624c6a2a3166c",
+      "width": 720,
+      "height": 480
+    }
+  ],
+  "provenance": {
+    "authoring_method": "original_generated",
+    "style_references": [
+      "backend_resources/sample_papers/TMS 2023 1E Math P2 (QP).pdf",
+      "backend_resources/sample_papers/TMS 2023 1E Math P2 (ANS).pdf",
+      "backend_resources/sample_papers/2022 Sec 2 Express Math EOY Anglo Chinese School with Answers.pdf",
+      "backend_resources/sample_papers/2022 Sec 2 Express Math EOY Canberra Secondary with Answers.pdf",
+      "backend_resources/sample_papers/Math - Sec2 - SA2 - 2023 - Zhonghua Sec.pdf"
+    ],
+    "created_at": "2026-10-13T16:00:00+08:00",
+    "authored_by": "OpenAI Codex",
+    "reviewed_at": null,
+    "reviewed_by": null,
+    "review_notes": "Diagram regenerated from the content data with nextscholar-data-chart-svg-v1; awaiting Mathematics and editorial review."
+  }
+}

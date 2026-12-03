@@ -1,0 +1,269 @@
+{
+  "schema_version": "1.0.0",
+  "revision": 3,
+  "stable_key": "s1-l3-512",
+  "bank_key": "g3-sec2-s1-v1",
+  "curriculum_version": "g3_math_v1_draft",
+  "school_level": "secondary_2",
+  "topic_code": "S1",
+  "primary_outcome": "1.7",
+  "title": "Comparing displayed bar heights",
+  "difficulty": 3,
+  "calculator_allowed": true,
+  "question_type": "structured",
+  "status": "draft",
+  "stem": [
+    {
+      "type": "text",
+      "text": "Use the data display together with the information in the question."
+    },
+    {
+      "type": "asset_ref",
+      "asset_key": "s1-l3-512-diagram"
+    }
+  ],
+  "parts": [
+    {
+      "position": 1,
+      "label": null,
+      "prompt": [
+        {
+          "type": "text",
+          "text": "The vertical scale on a bar chart starts at 115 rather than zero. The first bar reaches 150 and the second reaches 164. By what percentage is the displayed height of the second bar greater than that of the first?"
+        }
+      ],
+      "marks": 3,
+      "primary_outcome": "1.7",
+      "secondary_outcomes": [],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "40",
+        "canonical_latex": "40",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": {
+          "canonical": "%",
+          "accepted": [
+            "%",
+            "percent",
+            "per cent"
+          ],
+          "required": false
+        }
+      },
+      "hints": [
+        {
+          "stage": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "First measure each bar from 115, where the displayed vertical scale begins."
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "The visible heights are "
+            },
+            {
+              "type": "inline_math",
+              "latex": "150-115"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "164-115"
+            },
+            {
+              "type": "text",
+              "text": ". Compare the increase with the first visible height."
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Measure heights from the truncated baseline. "
+            },
+            {
+              "type": "display_math",
+              "latex": "\\frac{(164-115)-(150-115)}{150-115}\\times100=\\frac{14}{35}\\times100"
+            }
+          ],
+          "mark_type": "M",
+          "mark_value": 2
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "So the apparent increase is "
+            },
+            {
+              "type": "display_math",
+              "latex": "40\\%"
+            }
+          ],
+          "mark_type": "A",
+          "mark_value": 1
+        }
+      ]
+    }
+  ],
+  "total_marks": 3,
+  "assets": [
+    {
+      "asset_key": "s1-l3-512-diagram",
+      "kind": "chart",
+      "format": "svg",
+      "path": "assets/s1-l3-512-diagram-r3.svg",
+      "alt_text": "Bar chart with First: 150, Second: 164.",
+      "generation_spec": {
+        "renderer": "nextscholar-data-chart-svg-v1",
+        "diagram_kind": "bar_chart",
+        "question_key": "s1-l3-512",
+        "outcome": "1.7",
+        "template": "bar_chart",
+        "inputs": {
+          "title": "Truncated bar chart",
+          "categories": [
+            "First",
+            "Second"
+          ],
+          "values": [
+            150,
+            164
+          ],
+          "y_min": 115,
+          "y_max": 164,
+          "tick_step": 10,
+          "y_label": "Value",
+          "forbidden_visible_labels": [
+            "40"
+          ]
+        },
+        "viewbox": [
+          720,
+          480
+        ],
+        "chart_marks": [
+          {
+            "key": "bar-0",
+            "kind": "bar",
+            "value": "150",
+            "tag": "rect",
+            "geometry": {
+              "x": "149",
+              "y": "185",
+              "width": "177",
+              "height": "200"
+            }
+          },
+          {
+            "key": "bar-1",
+            "kind": "bar",
+            "value": "164",
+            "tag": "rect",
+            "geometry": {
+              "x": "444",
+              "y": "105",
+              "width": "177",
+              "height": "280"
+            }
+          }
+        ],
+        "chart_ticks": [
+          {
+            "key": "y:115",
+            "axis": "y",
+            "value": "115",
+            "position": "385",
+            "label": "115"
+          },
+          {
+            "key": "y:125",
+            "axis": "y",
+            "value": "125",
+            "position": "327.857143",
+            "label": "125"
+          },
+          {
+            "key": "y:135",
+            "axis": "y",
+            "value": "135",
+            "position": "270.714286",
+            "label": "135"
+          },
+          {
+            "key": "y:145",
+            "axis": "y",
+            "value": "145",
+            "position": "213.571429",
+            "label": "145"
+          },
+          {
+            "key": "y:155",
+            "axis": "y",
+            "value": "155",
+            "position": "156.428571",
+            "label": "155"
+          },
+          {
+            "key": "x:First",
+            "axis": "x",
+            "value": "First",
+            "position": "237.5",
+            "label": "First"
+          },
+          {
+            "key": "x:Second",
+            "axis": "x",
+            "value": "Second",
+            "position": "532.5",
+            "label": "Second"
+          }
+        ],
+        "forbidden_visible_labels": [
+          "40"
+        ],
+        "min_phone_font_px": 12.43,
+        "axis": {
+          "y_min": 115.0,
+          "y_max": 164.0,
+          "tick_step": 10.0
+        }
+      },
+      "sha256": "f0023426dd968b8fc0a74a9ba0394524658f79fe121b17f276060f77137e62bc",
+      "width": 720,
+      "height": 480
+    }
+  ],
+  "provenance": {
+    "authoring_method": "original_generated",
+    "style_references": [
+      "backend_resources/sample_papers/TMS 2023 1E Math P2 (QP).pdf",
+      "backend_resources/sample_papers/TMS 2023 1E Math P2 (ANS).pdf",
+      "backend_resources/sample_papers/2022 Sec 2 Express Math EOY Anglo Chinese School with Answers.pdf",
+      "backend_resources/sample_papers/2022 Sec 2 Express Math EOY Canberra Secondary with Answers.pdf",
+      "backend_resources/sample_papers/Math - Sec2 - SA2 - 2023 - Zhonghua Sec.pdf"
+    ],
+    "created_at": "2026-10-15T22:00:00+08:00",
+    "authored_by": "OpenAI Codex",
+    "reviewed_at": null,
+    "reviewed_by": null,
+    "review_notes": "Diagram regenerated from the content data with nextscholar-data-chart-svg-v1; awaiting Mathematics and editorial review."
+  }
+}

@@ -1,0 +1,6447 @@
+[
+  {
+    "schema_version": "1.0.0",
+    "revision": 4,
+    "stable_key": "g4-l1-512",
+    "bank_key": "g3-sec2-g4-v1",
+    "curriculum_version": "g3_math_v1_draft",
+    "school_level": "secondary_2",
+    "topic_code": "G4",
+    "primary_outcome": "4.1",
+    "title": "Find the hypotenuse",
+    "difficulty": 1,
+    "calculator_allowed": true,
+    "question_type": "structured",
+    "status": "draft",
+    "stem": [
+      {
+        "type": "text",
+        "text": "Use the labelled right-triangle schematic. The diagram is not drawn to scale."
+      },
+      {
+        "type": "asset_ref",
+        "asset_key": "g4-l1-512-diagram"
+      }
+    ],
+    "parts": [
+      {
+        "position": 1,
+        "label": null,
+        "prompt": [
+          {
+            "type": "text",
+            "text": "A right-angled triangular banner hangs from a stage rail. It has perpendicular sides 88 cm and 105 cm. Calculate the hypotenuse c in centimetres. Enter the numerical value only."
+          }
+        ],
+        "marks": 1,
+        "primary_outcome": "4.1",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "137",
+          "canonical_latex": "137",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": null
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Identify the two perpendicular sides before using Pythagoras’ theorem."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Evaluate the square root of "
+              },
+              {
+                "type": "inline_math",
+                "latex": "88^{2}+105^{2}"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "The hypotenuse is opposite the right angle, so by Pythagoras’ theorem"
+              },
+              {
+                "type": "display_math",
+                "latex": "c^2=88^2+105^2=18769,\\quad c=\\sqrt{18769}=137"
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
+      }
+    ],
+    "total_marks": 1,
+    "assets": [
+      {
+        "asset_key": "g4-l1-512-diagram",
+        "kind": "geometry",
+        "format": "svg",
+        "path": "assets/g4-l1-512-diagram-r4.svg",
+        "alt_text": "Right-angled triangle with perpendicular sides 88 cm and 105 cm, right angle marked; the hypotenuse is labelled c. Not drawn to scale.",
+        "generation_spec": {
+          "renderer": "nextscholar-right-triangle-svg-v2",
+          "diagram_kind": "right_triangle",
+          "question_key": "g4-l1-512",
+          "outcome": "4.1",
+          "template": "find_hypotenuse",
+          "inputs": {
+            "legs": [
+              {
+                "value": 88,
+                "unit": "cm"
+              },
+              {
+                "value": 105,
+                "unit": "cm"
+              }
+            ]
+          },
+          "not_to_scale": true,
+          "dimensions": {
+            "perpendicular_sides": [
+              {
+                "value": 88,
+                "unit": "cm"
+              },
+              {
+                "value": 105,
+                "unit": "cm"
+              }
+            ]
+          },
+          "forbidden_visible_labels": [
+            "137"
+          ],
+          "unknowns": [
+            {
+              "target": "segment:BC",
+              "label": "c"
+            }
+          ],
+          "task": "find_hypotenuse",
+          "drawn_to_scale": true,
+          "viewbox": [
+            600.0,
+            466.0
+          ],
+          "points": {
+            "A": [
+              126.99,
+              346.0
+            ],
+            "B": [
+              126.99,
+              56.0
+            ],
+            "C": [
+              473.01,
+              346.0
+            ]
+          },
+          "segments": [
+            {
+              "key": "AB",
+              "from": "A",
+              "to": "B",
+              "hidden": false,
+              "role": "edge"
+            },
+            {
+              "key": "AC",
+              "from": "A",
+              "to": "C",
+              "hidden": false,
+              "role": "edge"
+            },
+            {
+              "key": "BC",
+              "from": "B",
+              "to": "C",
+              "hidden": false,
+              "role": "edge"
+            }
+          ],
+          "right_angles": [
+            {
+              "vertex": "A",
+              "arms": [
+                "B",
+                "C"
+              ],
+              "marker_size": 22
+            }
+          ],
+          "labels": [
+            {
+              "text": "88 cm",
+              "target": "segment:AB"
+            },
+            {
+              "text": "105 cm",
+              "target": "segment:AC"
+            },
+            {
+              "text": "c",
+              "target": "segment:BC"
+            }
+          ],
+          "relationships": [
+            {
+              "type": "length_ratio",
+              "segments": [
+                "AB",
+                "AC"
+              ],
+              "value": 0.8381,
+              "tolerance": 0.02
+            }
+          ],
+          "min_phone_font_px": 13.13
+        },
+        "sha256": "3c4f793c36bcb5918e9405737ebd3c55124cd3a436120a4b312a8b2742bdf77d",
+        "width": 600,
+        "height": 466
+      }
+    ],
+    "provenance": {
+      "authoring_method": "original_generated",
+      "style_references": [
+        "backend_resources/sample_papers/TMS 2023 1E Math P2 (QP).pdf",
+        "backend_resources/sample_papers/TMS 2023 1E Math P2 (ANS).pdf",
+        "backend_resources/sample_papers/2022 Sec 2 Express Math EOY Anglo Chinese School with Answers.pdf",
+        "backend_resources/sample_papers/2022 Sec 2 Express Math EOY Canberra Secondary with Answers.pdf",
+        "backend_resources/sample_papers/Math - Sec2 - SA2 - 2023 - Zhonghua Sec.pdf"
+      ],
+      "created_at": "2026-10-14T14:30:00+08:00",
+      "authored_by": "OpenAI Codex",
+      "reviewed_at": null,
+      "reviewed_by": null,
+      "review_notes": "Pre-review cleanup: context rewritten, worked steps split by mark, duplicate numbers varied where listed; awaiting Mathematics and editorial review."
+    }
+  },
+  {
+    "schema_version": "1.0.0",
+    "revision": 4,
+    "stable_key": "g4-l1-513",
+    "bank_key": "g3-sec2-g4-v1",
+    "curriculum_version": "g3_math_v1_draft",
+    "school_level": "secondary_2",
+    "topic_code": "G4",
+    "primary_outcome": "4.1",
+    "title": "Find the hypotenuse",
+    "difficulty": 1,
+    "calculator_allowed": true,
+    "question_type": "structured",
+    "status": "draft",
+    "stem": [
+      {
+        "type": "text",
+        "text": "Use the labelled right-triangle schematic. The diagram is not drawn to scale."
+      },
+      {
+        "type": "asset_ref",
+        "asset_key": "g4-l1-513-diagram"
+      }
+    ],
+    "parts": [
+      {
+        "position": 1,
+        "label": null,
+        "prompt": [
+          {
+            "type": "text",
+            "text": "On a worksheet, a right-angled triangle is drawn on squared paper. It has perpendicular sides 3 cm and 4 cm. Calculate the hypotenuse c in centimetres. Enter the numerical value only."
+          }
+        ],
+        "marks": 1,
+        "primary_outcome": "4.1",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "5",
+          "canonical_latex": "5",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": null
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Identify the two perpendicular sides before using Pythagoras’ theorem."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Evaluate the square root of "
+              },
+              {
+                "type": "inline_math",
+                "latex": "3^{2}+4^{2}"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "The hypotenuse is opposite the right angle, so by Pythagoras’ theorem"
+              },
+              {
+                "type": "display_math",
+                "latex": "c^2=3^2+4^2=25,\\quad c=\\sqrt{25}=5"
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
+      }
+    ],
+    "total_marks": 1,
+    "assets": [
+      {
+        "asset_key": "g4-l1-513-diagram",
+        "kind": "geometry",
+        "format": "svg",
+        "path": "assets/g4-l1-513-diagram-r4.svg",
+        "alt_text": "Right-angled triangle with perpendicular sides 3 cm and 4 cm, right angle marked; the hypotenuse is labelled c. Not drawn to scale.",
+        "generation_spec": {
+          "renderer": "nextscholar-right-triangle-svg-v2",
+          "diagram_kind": "right_triangle",
+          "question_key": "g4-l1-513",
+          "outcome": "4.1",
+          "template": "find_hypotenuse",
+          "inputs": {
+            "legs": [
+              {
+                "value": 3,
+                "unit": "cm"
+              },
+              {
+                "value": 4,
+                "unit": "cm"
+              }
+            ]
+          },
+          "not_to_scale": true,
+          "dimensions": {
+            "perpendicular_sides": [
+              {
+                "value": 3,
+                "unit": "cm"
+              },
+              {
+                "value": 4,
+                "unit": "cm"
+              }
+            ]
+          },
+          "forbidden_visible_labels": [
+            "5"
+          ],
+          "unknowns": [
+            {
+              "target": "segment:BC",
+              "label": "c"
+            }
+          ],
+          "task": "find_hypotenuse",
+          "drawn_to_scale": true,
+          "viewbox": [
+            600.0,
+            446.0
+          ],
+          "points": {
+            "A": [
+              120.0,
+              326.0
+            ],
+            "B": [
+              120.0,
+              56.0
+            ],
+            "C": [
+              480.0,
+              326.0
+            ]
+          },
+          "segments": [
+            {
+              "key": "AB",
+              "from": "A",
+              "to": "B",
+              "hidden": false,
+              "role": "edge"
+            },
+            {
+              "key": "AC",
+              "from": "A",
+              "to": "C",
+              "hidden": false,
+              "role": "edge"
+            },
+            {
+              "key": "BC",
+              "from": "B",
+              "to": "C",
+              "hidden": false,
+              "role": "edge"
+            }
+          ],
+          "right_angles": [
+            {
+              "vertex": "A",
+              "arms": [
+                "B",
+                "C"
+              ],
+              "marker_size": 22
+            }
+          ],
+          "labels": [
+            {
+              "text": "3 cm",
+              "target": "segment:AB"
+            },
+            {
+              "text": "4 cm",
+              "target": "segment:AC"
+            },
+            {
+              "text": "c",
+              "target": "segment:BC"
+            }
+          ],
+          "relationships": [
+            {
+              "type": "length_ratio",
+              "segments": [
+                "AB",
+                "AC"
+              ],
+              "value": 0.75,
+              "tolerance": 0.02
+            }
+          ],
+          "min_phone_font_px": 13.13
+        },
+        "sha256": "d9af52461b50262f165be353dec00103fdc47fc60a6023a5d950b6156c029983",
+        "width": 600,
+        "height": 446
+      }
+    ],
+    "provenance": {
+      "authoring_method": "original_generated",
+      "style_references": [
+        "backend_resources/sample_papers/TMS 2023 1E Math P2 (QP).pdf",
+        "backend_resources/sample_papers/TMS 2023 1E Math P2 (ANS).pdf",
+        "backend_resources/sample_papers/2022 Sec 2 Express Math EOY Anglo Chinese School with Answers.pdf",
+        "backend_resources/sample_papers/2022 Sec 2 Express Math EOY Canberra Secondary with Answers.pdf",
+        "backend_resources/sample_papers/Math - Sec2 - SA2 - 2023 - Zhonghua Sec.pdf"
+      ],
+      "created_at": "2026-10-14T14:30:00+08:00",
+      "authored_by": "OpenAI Codex",
+      "reviewed_at": null,
+      "reviewed_by": null,
+      "review_notes": "Pre-review cleanup: context rewritten, worked steps split by mark, duplicate numbers varied where listed; awaiting Mathematics and editorial review."
+    }
+  },
+  {
+    "schema_version": "1.0.0",
+    "revision": 4,
+    "stable_key": "g4-l2-516",
+    "bank_key": "g3-sec2-g4-v1",
+    "curriculum_version": "g3_math_v1_draft",
+    "school_level": "secondary_2",
+    "topic_code": "G4",
+    "primary_outcome": "4.1",
+    "title": "Find a missing perpendicular side",
+    "difficulty": 2,
+    "calculator_allowed": true,
+    "question_type": "structured",
+    "status": "draft",
+    "stem": [
+      {
+        "type": "text",
+        "text": "Use the labelled right-triangle schematic. The diagram is not drawn to scale."
+      },
+      {
+        "type": "asset_ref",
+        "asset_key": "g4-l2-516-diagram"
+      }
+    ],
+    "parts": [
+      {
+        "position": 1,
+        "label": null,
+        "prompt": [
+          {
+            "type": "text",
+            "text": "A support cable is attached to a flagpole and fixed to level ground. In this right-angled triangle, the hypotenuse is 17 m and one shorter side is 8 m. Find the other shorter side b, the distance from the foot of the flagpole to the ground fixing, in metres. Enter the numerical value only."
+          }
+        ],
+        "marks": 2,
+        "primary_outcome": "4.1",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "15",
+          "canonical_latex": "15",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": null
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "The unknown is a shorter side, so subtract its known partner’s square from the hypotenuse square."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Compute "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\sqrt{17^{2}-8^{2}}"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "The 17 m side is the hypotenuse, so by Pythagoras’ theorem"
+              },
+              {
+                "type": "display_math",
+                "latex": "b^2=17^2-8^2=289-64=225"
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "display_math",
+                "latex": "b=\\sqrt{225}=15"
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
+      }
+    ],
+    "total_marks": 2,
+    "assets": [
+      {
+        "asset_key": "g4-l2-516-diagram",
+        "kind": "geometry",
+        "format": "svg",
+        "path": "assets/g4-l2-516-diagram-r4.svg",
+        "alt_text": "Right-angled triangle with hypotenuse 17 m and one perpendicular side 8 m, right angle marked; the other perpendicular side is labelled b. Not drawn to scale.",
+        "generation_spec": {
+          "renderer": "nextscholar-right-triangle-svg-v2",
+          "diagram_kind": "right_triangle",
+          "question_key": "g4-l2-516",
+          "outcome": "4.1",
+          "template": "missing_leg",
+          "inputs": {
+            "hypotenuse": {
+              "value": 17,
+              "unit": "m"
+            },
+            "leg": {
+              "value": 8,
+              "unit": "m"
+            }
+          },
+          "not_to_scale": true,
+          "dimensions": {
+            "hypotenuse": {
+              "value": 17,
+              "unit": "m"
+            },
+            "perpendicular_side": {
+              "value": 8,
+              "unit": "m"
+            }
+          },
+          "forbidden_visible_labels": [
+            "15"
+          ],
+          "unknowns": [
+            {
+              "target": "segment:AC",
+              "label": "b"
+            }
+          ],
+          "task": "find_leg",
+          "drawn_to_scale": true,
+          "viewbox": [
+            600.0,
+            368.0
+          ],
+          "points": {
+            "A": [
+              120.0,
+              248.0
+            ],
+            "B": [
+              120.0,
+              56.0
+            ],
+            "C": [
+              480.0,
+              248.0
+            ]
+          },
+          "segments": [
+            {
+              "key": "AB",
+              "from": "A",
+              "to": "B",
+              "hidden": false,
+              "role": "edge"
+            },
+            {
+              "key": "AC",
+              "from": "A",
+              "to": "C",
+              "hidden": false,
+              "role": "edge"
+            },
+            {
+              "key": "BC",
+              "from": "B",
+              "to": "C",
+              "hidden": false,
+              "role": "edge"
+            }
+          ],
+          "right_angles": [
+            {
+              "vertex": "A",
+              "arms": [
+                "B",
+                "C"
+              ],
+              "marker_size": 22
+            }
+          ],
+          "labels": [
+            {
+              "text": "8 m",
+              "target": "segment:AB"
+            },
+            {
+              "text": "b",
+              "target": "segment:AC"
+            },
+            {
+              "text": "17 m",
+              "target": "segment:BC"
+            }
+          ],
+          "relationships": [
+            {
+              "type": "length_ratio",
+              "segments": [
+                "AB",
+                "AC"
+              ],
+              "value": 0.5333,
+              "tolerance": 0.02
+            }
+          ],
+          "min_phone_font_px": 13.13
+        },
+        "sha256": "8298cb2b5543c96d597af8e4c4cf1fc6f3f4927eb1e3ed9f2310ef2b458d5a6f",
+        "width": 600,
+        "height": 368
+      }
+    ],
+    "provenance": {
+      "authoring_method": "original_generated",
+      "style_references": [
+        "backend_resources/sample_papers/TMS 2023 1E Math P2 (QP).pdf",
+        "backend_resources/sample_papers/TMS 2023 1E Math P2 (ANS).pdf",
+        "backend_resources/sample_papers/2022 Sec 2 Express Math EOY Anglo Chinese School with Answers.pdf",
+        "backend_resources/sample_papers/2022 Sec 2 Express Math EOY Canberra Secondary with Answers.pdf",
+        "backend_resources/sample_papers/Math - Sec2 - SA2 - 2023 - Zhonghua Sec.pdf"
+      ],
+      "created_at": "2026-10-14T14:30:00+08:00",
+      "authored_by": "OpenAI Codex",
+      "reviewed_at": null,
+      "reviewed_by": null,
+      "review_notes": "Pre-review cleanup: context rewritten, worked steps split by mark, duplicate numbers varied where listed; awaiting Mathematics and editorial review."
+    }
+  },
+  {
+    "schema_version": "1.0.0",
+    "revision": 4,
+    "stable_key": "g4-l2-517",
+    "bank_key": "g3-sec2-g4-v1",
+    "curriculum_version": "g3_math_v1_draft",
+    "school_level": "secondary_2",
+    "topic_code": "G4",
+    "primary_outcome": "4.1",
+    "title": "Find a missing perpendicular side",
+    "difficulty": 2,
+    "calculator_allowed": true,
+    "question_type": "structured",
+    "status": "draft",
+    "stem": [
+      {
+        "type": "text",
+        "text": "Use the labelled right-triangle schematic. The diagram is not drawn to scale."
+      },
+      {
+        "type": "asset_ref",
+        "asset_key": "g4-l2-517-diagram"
+      }
+    ],
+    "parts": [
+      {
+        "position": 1,
+        "label": null,
+        "prompt": [
+          {
+            "type": "text",
+            "text": "A conveyor belt lifts grain to the top of a storage bin. Treating the belt as the sloping side of a right-angled triangle, the hypotenuse is 26 m and one shorter side is 10 m. Find the other shorter side b, the horizontal distance covered, in metres. Enter the numerical value only."
+          }
+        ],
+        "marks": 2,
+        "primary_outcome": "4.1",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "24",
+          "canonical_latex": "24",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": null
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "The unknown is a shorter side, so subtract its known partner’s square from the hypotenuse square."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Compute "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\sqrt{26^{2}-10^{2}}"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "The 26 m side is the hypotenuse, so by Pythagoras’ theorem"
+              },
+              {
+                "type": "display_math",
+                "latex": "b^2=26^2-10^2=676-100=576"
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "display_math",
+                "latex": "b=\\sqrt{576}=24"
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
+      }
+    ],
+    "total_marks": 2,
+    "assets": [
+      {
+        "asset_key": "g4-l2-517-diagram",
+        "kind": "geometry",
+        "format": "svg",
+        "path": "assets/g4-l2-517-diagram-r4.svg",
+        "alt_text": "Right-angled triangle with hypotenuse 26 m and one perpendicular side 10 m, right angle marked; the other perpendicular side is labelled b. Not drawn to scale.",
+        "generation_spec": {
+          "renderer": "nextscholar-right-triangle-svg-v2",
+          "diagram_kind": "right_triangle",
+          "question_key": "g4-l2-517",
+          "outcome": "4.1",
+          "template": "missing_leg",
+          "inputs": {
+            "hypotenuse": {
+              "value": 26,
+              "unit": "m"
+            },
+            "leg": {
+              "value": 10,
+              "unit": "m"
+            }
+          },
+          "not_to_scale": true,
+          "dimensions": {
+            "hypotenuse": {
+              "value": 26,
+              "unit": "m"
+            },
+            "perpendicular_side": {
+              "value": 10,
+              "unit": "m"
+            }
+          },
+          "forbidden_visible_labels": [
+            "24"
+          ],
+          "unknowns": [
+            {
+              "target": "segment:AC",
+              "label": "b"
+            }
+          ],
+          "task": "find_leg",
+          "drawn_to_scale": true,
+          "viewbox": [
+            600.0,
+            326.0
+          ],
+          "points": {
+            "A": [
+              120.0,
+              206.0
+            ],
+            "B": [
+              120.0,
+              56.0
+            ],
+            "C": [
+              480.0,
+              206.0
+            ]
+          },
+          "segments": [
+            {
+              "key": "AB",
+              "from": "A",
+              "to": "B",
+              "hidden": false,
+              "role": "edge"
+            },
+            {
+              "key": "AC",
+              "from": "A",
+              "to": "C",
+              "hidden": false,
+              "role": "edge"
+            },
+            {
+              "key": "BC",
+              "from": "B",
+              "to": "C",
+              "hidden": false,
+              "role": "edge"
+            }
+          ],
+          "right_angles": [
+            {
+              "vertex": "A",
+              "arms": [
+                "B",
+                "C"
+              ],
+              "marker_size": 22
+            }
+          ],
+          "labels": [
+            {
+              "text": "10 m",
+              "target": "segment:AB"
+            },
+            {
+              "text": "b",
+              "target": "segment:AC"
+            },
+            {
+              "text": "26 m",
+              "target": "segment:BC"
+            }
+          ],
+          "relationships": [
+            {
+              "type": "length_ratio",
+              "segments": [
+                "AB",
+                "AC"
+              ],
+              "value": 0.4167,
+              "tolerance": 0.02
+            }
+          ],
+          "min_phone_font_px": 13.13
+        },
+        "sha256": "c1d0f784f43387d5ef6de7f9dbf8fc7ff02104a888350907ba6dbb53bea04b32",
+        "width": 600,
+        "height": 326
+      }
+    ],
+    "provenance": {
+      "authoring_method": "original_generated",
+      "style_references": [
+        "backend_resources/sample_papers/TMS 2023 1E Math P2 (QP).pdf",
+        "backend_resources/sample_papers/TMS 2023 1E Math P2 (ANS).pdf",
+        "backend_resources/sample_papers/2022 Sec 2 Express Math EOY Anglo Chinese School with Answers.pdf",
+        "backend_resources/sample_papers/2022 Sec 2 Express Math EOY Canberra Secondary with Answers.pdf",
+        "backend_resources/sample_papers/Math - Sec2 - SA2 - 2023 - Zhonghua Sec.pdf"
+      ],
+      "created_at": "2026-10-14T14:30:00+08:00",
+      "authored_by": "OpenAI Codex",
+      "reviewed_at": null,
+      "reviewed_by": null,
+      "review_notes": "Pre-review cleanup: context rewritten, worked steps split by mark, duplicate numbers varied where listed; awaiting Mathematics and editorial review."
+    }
+  },
+  {
+    "schema_version": "1.0.0",
+    "revision": 4,
+    "stable_key": "g4-l3-516",
+    "bank_key": "g3-sec2-g4-v1",
+    "curriculum_version": "g3_math_v1_draft",
+    "school_level": "secondary_2",
+    "topic_code": "G4",
+    "primary_outcome": "4.1",
+    "title": "Diagonal across a rectangular structure",
+    "difficulty": 3,
+    "calculator_allowed": true,
+    "question_type": "structured",
+    "status": "draft",
+    "stem": [
+      {
+        "type": "text",
+        "text": "Use the labelled right-triangle schematic. The diagram is not drawn to scale."
+      },
+      {
+        "type": "asset_ref",
+        "asset_key": "g4-l3-516-diagram"
+      }
+    ],
+    "parts": [
+      {
+        "position": 1,
+        "label": null,
+        "prompt": [
+          {
+            "type": "text",
+            "text": "A flat rectangular roof measures 20 m by 21 m. A cable runs straight from one corner to the opposite corner as part of a lightning-protection system. Find the length d of the cable in metres. Enter the numerical value only."
+          }
+        ],
+        "marks": 3,
+        "primary_outcome": "4.1",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "29",
+          "canonical_latex": "29",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": null
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "The rectangle’s diagonal is the hypotenuse of a right triangle."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Use "
+              },
+              {
+                "type": "inline_math",
+                "latex": "d^{2}=20^{2}+21^{2}"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Two adjacent sides of the rectangle meet at a right angle, so the diagonal is the hypotenuse of a right-angled triangle with shorter sides 20 m and 21 m."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "By Pythagoras’ theorem,"
+              },
+              {
+                "type": "display_math",
+                "latex": "d^2=20^2+21^2=400+441=841"
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 3,
+            "content": [
+              {
+                "type": "display_math",
+                "latex": "d=\\sqrt{841}=29"
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
+      }
+    ],
+    "total_marks": 3,
+    "assets": [
+      {
+        "asset_key": "g4-l3-516-diagram",
+        "kind": "geometry",
+        "format": "svg",
+        "path": "assets/g4-l3-516-diagram-r4.svg",
+        "alt_text": "Rectangle 21 m by 20 m with a cable along the diagonal from one corner to the opposite corner, labelled d. Not drawn to scale.",
+        "generation_spec": {
+          "renderer": "nextscholar-right-triangle-svg-v2",
+          "diagram_kind": "right_triangle",
+          "question_key": "g4-l3-516",
+          "outcome": "4.1",
+          "template": "rectangle_diagonal",
+          "inputs": {
+            "sides": [
+              {
+                "value": 20,
+                "unit": "m"
+              },
+              {
+                "value": 21,
+                "unit": "m"
+              }
+            ]
+          },
+          "not_to_scale": true,
+          "dimensions": {
+            "sides": [
+              {
+                "value": 21,
+                "unit": "m"
+              },
+              {
+                "value": 20,
+                "unit": "m"
+              }
+            ]
+          },
+          "forbidden_visible_labels": [
+            "29"
+          ],
+          "unknowns": [
+            {
+              "target": "segment:BC",
+              "label": "d"
+            }
+          ],
+          "task": "find_hypotenuse",
+          "drawn_to_scale": true,
+          "viewbox": [
+            600.0,
+            446.0
+          ],
+          "points": {
+            "A": [
+              158.25,
+              326.0
+            ],
+            "B": [
+              158.25,
+              56.0
+            ],
+            "C": [
+              441.75,
+              326.0
+            ],
+            "D": [
+              441.75,
+              56.0
+            ]
+          },
+          "segments": [
+            {
+              "key": "AB",
+              "from": "A",
+              "to": "B",
+              "hidden": false,
+              "role": "edge"
+            },
+            {
+              "key": "AC",
+              "from": "A",
+              "to": "C",
+              "hidden": false,
+              "role": "edge"
+            },
+            {
+              "key": "CD",
+              "from": "C",
+              "to": "D",
+              "hidden": false,
+              "role": "edge"
+            },
+            {
+              "key": "BD",
+              "from": "B",
+              "to": "D",
+              "hidden": false,
+              "role": "edge"
+            },
+            {
+              "key": "BC",
+              "from": "B",
+              "to": "C",
+              "hidden": false,
+              "role": "edge"
+            }
+          ],
+          "right_angles": [
+            {
+              "vertex": "A",
+              "arms": [
+                "B",
+                "C"
+              ],
+              "marker_size": 22
+            }
+          ],
+          "labels": [
+            {
+              "text": "20 m",
+              "target": "segment:AB"
+            },
+            {
+              "text": "21 m",
+              "target": "segment:AC"
+            },
+            {
+              "text": "d",
+              "target": "segment:BC"
+            }
+          ],
+          "relationships": [
+            {
+              "type": "parallel",
+              "segments": [
+                "AB",
+                "CD"
+              ]
+            },
+            {
+              "type": "parallel",
+              "segments": [
+                "AC",
+                "BD"
+              ]
+            },
+            {
+              "type": "length_ratio",
+              "segments": [
+                "AB",
+                "AC"
+              ],
+              "value": 0.9524,
+              "tolerance": 0.02
+            }
+          ],
+          "min_phone_font_px": 13.13
+        },
+        "sha256": "d32d7fbe16e25546db320fba1845650b6d9f1fbb2a5ba94575db282ca1f8ac31",
+        "width": 600,
+        "height": 446
+      }
+    ],
+    "provenance": {
+      "authoring_method": "original_generated",
+      "style_references": [
+        "backend_resources/sample_papers/TMS 2023 1E Math P2 (QP).pdf",
+        "backend_resources/sample_papers/TMS 2023 1E Math P2 (ANS).pdf",
+        "backend_resources/sample_papers/2022 Sec 2 Express Math EOY Anglo Chinese School with Answers.pdf",
+        "backend_resources/sample_papers/2022 Sec 2 Express Math EOY Canberra Secondary with Answers.pdf",
+        "backend_resources/sample_papers/Math - Sec2 - SA2 - 2023 - Zhonghua Sec.pdf"
+      ],
+      "created_at": "2026-10-14T14:30:00+08:00",
+      "authored_by": "OpenAI Codex",
+      "reviewed_at": null,
+      "reviewed_by": null,
+      "review_notes": "Pre-review cleanup: context rewritten, worked steps split by mark, duplicate numbers varied where listed; awaiting Mathematics and editorial review."
+    }
+  },
+  {
+    "schema_version": "1.0.0",
+    "revision": 4,
+    "stable_key": "g4-l3-517",
+    "bank_key": "g3-sec2-g4-v1",
+    "curriculum_version": "g3_math_v1_draft",
+    "school_level": "secondary_2",
+    "topic_code": "G4",
+    "primary_outcome": "4.1",
+    "title": "Diagonal across a rectangular structure",
+    "difficulty": 3,
+    "calculator_allowed": true,
+    "question_type": "structured",
+    "status": "draft",
+    "stem": [
+      {
+        "type": "text",
+        "text": "Use the labelled right-triangle schematic. The diagram is not drawn to scale."
+      },
+      {
+        "type": "asset_ref",
+        "asset_key": "g4-l3-517-diagram"
+      }
+    ],
+    "parts": [
+      {
+        "position": 1,
+        "label": null,
+        "prompt": [
+          {
+            "type": "text",
+            "text": "A long rectangular strip of farmland measures 15 m by 112 m. A cable runs straight from one corner to the opposite corner to an irrigation pump. Find the length d of the cable in metres. Enter the numerical value only."
+          }
+        ],
+        "marks": 3,
+        "primary_outcome": "4.1",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "113",
+          "canonical_latex": "113",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": null
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "The rectangle’s diagonal is the hypotenuse of a right triangle."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Use "
+              },
+              {
+                "type": "inline_math",
+                "latex": "d^{2}=15^{2}+112^{2}"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Two adjacent sides of the rectangle meet at a right angle, so the diagonal is the hypotenuse of a right-angled triangle with shorter sides 15 m and 112 m."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "By Pythagoras’ theorem,"
+              },
+              {
+                "type": "display_math",
+                "latex": "d^2=15^2+112^2=225+12544=12769"
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 3,
+            "content": [
+              {
+                "type": "display_math",
+                "latex": "d=\\sqrt{12769}=113"
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
+      }
+    ],
+    "total_marks": 3,
+    "assets": [
+      {
+        "asset_key": "g4-l3-517-diagram",
+        "kind": "geometry",
+        "format": "svg",
+        "path": "assets/g4-l3-517-diagram-r4.svg",
+        "alt_text": "Rectangle 112 m by 15 m with a cable along the diagonal from one corner to the opposite corner, labelled d. Not drawn to scale.",
+        "generation_spec": {
+          "renderer": "nextscholar-right-triangle-svg-v2",
+          "diagram_kind": "right_triangle",
+          "question_key": "g4-l3-517",
+          "outcome": "4.1",
+          "template": "rectangle_diagonal",
+          "inputs": {
+            "sides": [
+              {
+                "value": 15,
+                "unit": "m"
+              },
+              {
+                "value": 112,
+                "unit": "m"
+              }
+            ]
+          },
+          "not_to_scale": true,
+          "dimensions": {
+            "sides": [
+              {
+                "value": 112,
+                "unit": "m"
+              },
+              {
+                "value": 15,
+                "unit": "m"
+              }
+            ]
+          },
+          "forbidden_visible_labels": [
+            "113"
+          ],
+          "unknowns": [
+            {
+              "target": "segment:BC",
+              "label": "d"
+            }
+          ],
+          "task": "find_hypotenuse",
+          "drawn_to_scale": false,
+          "viewbox": [
+            600.0,
+            300.0
+          ],
+          "points": {
+            "A": [
+              110.0,
+              140.44
+            ],
+            "B": [
+              110.0,
+              56.0
+            ],
+            "C": [
+              490.0,
+              140.44
+            ],
+            "D": [
+              490.0,
+              56.0
+            ]
+          },
+          "segments": [
+            {
+              "key": "AB",
+              "from": "A",
+              "to": "B",
+              "hidden": false,
+              "role": "edge"
+            },
+            {
+              "key": "AC",
+              "from": "A",
+              "to": "C",
+              "hidden": false,
+              "role": "edge"
+            },
+            {
+              "key": "CD",
+              "from": "C",
+              "to": "D",
+              "hidden": false,
+              "role": "edge"
+            },
+            {
+              "key": "BD",
+              "from": "B",
+              "to": "D",
+              "hidden": false,
+              "role": "edge"
+            },
+            {
+              "key": "BC",
+              "from": "B",
+              "to": "C",
+              "hidden": false,
+              "role": "edge"
+            }
+          ],
+          "right_angles": [
+            {
+              "vertex": "A",
+              "arms": [
+                "B",
+                "C"
+              ],
+              "marker_size": 22
+            }
+          ],
+          "labels": [
+            {
+              "text": "15 m",
+              "target": "segment:AB"
+            },
+            {
+              "text": "112 m",
+              "target": "segment:AC"
+            },
+            {
+              "text": "d",
+              "target": "segment:BC"
+            }
+          ],
+          "relationships": [
+            {
+              "type": "parallel",
+              "segments": [
+                "AB",
+                "CD"
+              ]
+            },
+            {
+              "type": "parallel",
+              "segments": [
+                "AC",
+                "BD"
+              ]
+            }
+          ],
+          "min_phone_font_px": 13.13
+        },
+        "sha256": "f6f9b552c4d91219ee27e0a36894092e05e3f92d2434745d6493853f3ba70eed",
+        "width": 600,
+        "height": 300
+      }
+    ],
+    "provenance": {
+      "authoring_method": "original_generated",
+      "style_references": [
+        "backend_resources/sample_papers/TMS 2023 1E Math P2 (QP).pdf",
+        "backend_resources/sample_papers/TMS 2023 1E Math P2 (ANS).pdf",
+        "backend_resources/sample_papers/2022 Sec 2 Express Math EOY Anglo Chinese School with Answers.pdf",
+        "backend_resources/sample_papers/2022 Sec 2 Express Math EOY Canberra Secondary with Answers.pdf",
+        "backend_resources/sample_papers/Math - Sec2 - SA2 - 2023 - Zhonghua Sec.pdf"
+      ],
+      "created_at": "2026-10-14T14:30:00+08:00",
+      "authored_by": "OpenAI Codex",
+      "reviewed_at": null,
+      "reviewed_by": null,
+      "review_notes": "Diagram regenerated from the content data with nextscholar-right-triangle-svg-v2; awaiting Mathematics and editorial review."
+    }
+  },
+  {
+    "schema_version": "1.0.0",
+    "revision": 4,
+    "stable_key": "g4-l3-518",
+    "bank_key": "g3-sec2-g4-v1",
+    "curriculum_version": "g3_math_v1_draft",
+    "school_level": "secondary_2",
+    "topic_code": "G4",
+    "primary_outcome": "4.1",
+    "title": "Diagonal across a rectangular structure",
+    "difficulty": 3,
+    "calculator_allowed": true,
+    "question_type": "structured",
+    "status": "draft",
+    "stem": [
+      {
+        "type": "text",
+        "text": "Use the labelled right-triangle schematic. The diagram is not drawn to scale."
+      },
+      {
+        "type": "asset_ref",
+        "asset_key": "g4-l3-518-diagram"
+      }
+    ],
+    "parts": [
+      {
+        "position": 1,
+        "label": null,
+        "prompt": [
+          {
+            "type": "text",
+            "text": "A rectangular market square measures 14 m by 48 m. A cable runs straight from one corner to the opposite corner, hung with lanterns for a festival. Find the length d of the cable in metres. Enter the numerical value only."
+          }
+        ],
+        "marks": 3,
+        "primary_outcome": "4.1",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "50",
+          "canonical_latex": "50",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": null
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "The rectangle’s diagonal is the hypotenuse of a right triangle."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Use "
+              },
+              {
+                "type": "inline_math",
+                "latex": "d^{2}=14^{2}+48^{2}"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Two adjacent sides of the rectangle meet at a right angle, so the diagonal is the hypotenuse of a right-angled triangle with shorter sides 14 m and 48 m."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "By Pythagoras’ theorem,"
+              },
+              {
+                "type": "display_math",
+                "latex": "d^2=14^2+48^2=196+2304=2500"
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 3,
+            "content": [
+              {
+                "type": "display_math",
+                "latex": "d=\\sqrt{2500}=50"
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
+      }
+    ],
+    "total_marks": 3,
+    "assets": [
+      {
+        "asset_key": "g4-l3-518-diagram",
+        "kind": "geometry",
+        "format": "svg",
+        "path": "assets/g4-l3-518-diagram-r4.svg",
+        "alt_text": "Rectangle 48 m by 14 m with a cable along the diagonal from one corner to the opposite corner, labelled d. Not drawn to scale.",
+        "generation_spec": {
+          "renderer": "nextscholar-right-triangle-svg-v2",
+          "diagram_kind": "right_triangle",
+          "question_key": "g4-l3-518",
+          "outcome": "4.1",
+          "template": "rectangle_diagonal",
+          "inputs": {
+            "sides": [
+              {
+                "value": 14,
+                "unit": "m"
+              },
+              {
+                "value": 48,
+                "unit": "m"
+              }
+            ]
+          },
+          "not_to_scale": true,
+          "dimensions": {
+            "sides": [
+              {
+                "value": 48,
+                "unit": "m"
+              },
+              {
+                "value": 14,
+                "unit": "m"
+              }
+            ]
+          },
+          "forbidden_visible_labels": [
+            "50"
+          ],
+          "unknowns": [
+            {
+              "target": "segment:BC",
+              "label": "d"
+            }
+          ],
+          "task": "find_hypotenuse",
+          "drawn_to_scale": true,
+          "viewbox": [
+            600.0,
+            300.0
+          ],
+          "points": {
+            "A": [
+              110.0,
+              166.83
+            ],
+            "B": [
+              110.0,
+              56.0
+            ],
+            "C": [
+              490.0,
+              166.83
+            ],
+            "D": [
+              490.0,
+              56.0
+            ]
+          },
+          "segments": [
+            {
+              "key": "AB",
+              "from": "A",
+              "to": "B",
+              "hidden": false,
+              "role": "edge"
+            },
+            {
+              "key": "AC",
+              "from": "A",
+              "to": "C",
+              "hidden": false,
+              "role": "edge"
+            },
+            {
+              "key": "CD",
+              "from": "C",
+              "to": "D",
+              "hidden": false,
+              "role": "edge"
+            },
+            {
+              "key": "BD",
+              "from": "B",
+              "to": "D",
+              "hidden": false,
+              "role": "edge"
+            },
+            {
+              "key": "BC",
+              "from": "B",
+              "to": "C",
+              "hidden": false,
+              "role": "edge"
+            }
+          ],
+          "right_angles": [
+            {
+              "vertex": "A",
+              "arms": [
+                "B",
+                "C"
+              ],
+              "marker_size": 22
+            }
+          ],
+          "labels": [
+            {
+              "text": "14 m",
+              "target": "segment:AB"
+            },
+            {
+              "text": "48 m",
+              "target": "segment:AC"
+            },
+            {
+              "text": "d",
+              "target": "segment:BC"
+            }
+          ],
+          "relationships": [
+            {
+              "type": "parallel",
+              "segments": [
+                "AB",
+                "CD"
+              ]
+            },
+            {
+              "type": "parallel",
+              "segments": [
+                "AC",
+                "BD"
+              ]
+            },
+            {
+              "type": "length_ratio",
+              "segments": [
+                "AB",
+                "AC"
+              ],
+              "value": 0.2917,
+              "tolerance": 0.02
+            }
+          ],
+          "min_phone_font_px": 13.13
+        },
+        "sha256": "fa68b52a10961be4d3ce7bcab6837d8cb95386d2d20d45748f8edd86f0e6a86c",
+        "width": 600,
+        "height": 300
+      }
+    ],
+    "provenance": {
+      "authoring_method": "original_generated",
+      "style_references": [
+        "backend_resources/sample_papers/TMS 2023 1E Math P2 (QP).pdf",
+        "backend_resources/sample_papers/TMS 2023 1E Math P2 (ANS).pdf",
+        "backend_resources/sample_papers/2022 Sec 2 Express Math EOY Anglo Chinese School with Answers.pdf",
+        "backend_resources/sample_papers/2022 Sec 2 Express Math EOY Canberra Secondary with Answers.pdf",
+        "backend_resources/sample_papers/Math - Sec2 - SA2 - 2023 - Zhonghua Sec.pdf"
+      ],
+      "created_at": "2026-10-14T14:30:00+08:00",
+      "authored_by": "OpenAI Codex",
+      "reviewed_at": null,
+      "reviewed_by": null,
+      "review_notes": "Pre-review cleanup: context rewritten, worked steps split by mark, duplicate numbers varied where listed; awaiting Mathematics and editorial review."
+    }
+  },
+  {
+    "schema_version": "1.0.0",
+    "revision": 4,
+    "stable_key": "g4-l4-509",
+    "bank_key": "g3-sec2-g4-v1",
+    "curriculum_version": "g3_math_v1_draft",
+    "school_level": "secondary_2",
+    "topic_code": "G4",
+    "primary_outcome": "4.1",
+    "title": "Cable with fastening allowance",
+    "difficulty": 4,
+    "calculator_allowed": true,
+    "question_type": "structured",
+    "status": "draft",
+    "stem": [
+      {
+        "type": "text",
+        "text": "Use the labelled right-triangle schematic. The diagram is not drawn to scale."
+      },
+      {
+        "type": "asset_ref",
+        "asset_key": "g4-l4-509-diagram"
+      }
+    ],
+    "parts": [
+      {
+        "position": 1,
+        "label": null,
+        "prompt": [
+          {
+            "type": "text",
+            "text": "A wind-measuring station uses a guy wire stretched from the top of a 20 m vertical post to an anchor 48 m from its base. Another 2 m is required for fastening. Work out the total length of wire, in metres. Enter the numerical value only."
+          }
+        ],
+        "marks": 4,
+        "primary_outcome": "4.1",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "54",
+          "canonical_latex": "54",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": null
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "First find the sloping part as the hypotenuse; the fastening allowance is separate."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Let "
+              },
+              {
+                "type": "inline_math",
+                "latex": "c"
+              },
+              {
+                "type": "text",
+                "text": " be the sloping length, so "
+              },
+              {
+                "type": "inline_math",
+                "latex": "c^{2}=20^{2}+48^{2}"
+              },
+              {
+                "type": "text",
+                "text": ". Find "
+              },
+              {
+                "type": "inline_math",
+                "latex": "c"
+              },
+              {
+                "type": "text",
+                "text": " first, then think about what the fastening allowance adds to it."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "The post is vertical and the ground is level, so the sloping cable c is the hypotenuse of a right-angled triangle."
+              },
+              {
+                "type": "display_math",
+                "latex": "c^2=20^2+48^2=400+2304=2704"
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "display_math",
+                "latex": "c=\\sqrt{2704}=52\\text{ m}"
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 3,
+            "content": [
+              {
+                "type": "text",
+                "text": "Add the fastening allowance."
+              },
+              {
+                "type": "display_math",
+                "latex": "52+2"
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 4,
+            "content": [
+              {
+                "type": "display_math",
+                "latex": "\\text{total length}=54\\text{ m}"
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
+      }
+    ],
+    "total_marks": 4,
+    "assets": [
+      {
+        "asset_key": "g4-l4-509-diagram",
+        "kind": "geometry",
+        "format": "svg",
+        "path": "assets/g4-l4-509-diagram-r4.svg",
+        "alt_text": "Vertical post 20 m high with a cable c from its top to an anchor 48 m from its base, right angle marked at the base. A further 2 m of cable is shown beyond the anchor for fastening. Not drawn to scale.",
+        "generation_spec": {
+          "renderer": "nextscholar-right-triangle-svg-v2",
+          "diagram_kind": "right_triangle",
+          "question_key": "g4-l4-509",
+          "outcome": "4.1",
+          "template": "cable_allowance",
+          "inputs": {
+            "post": {
+              "value": 20,
+              "unit": "m"
+            },
+            "anchor_distance": {
+              "value": 48,
+              "unit": "m"
+            },
+            "allowance": {
+              "value": 2,
+              "unit": "m"
+            }
+          },
+          "not_to_scale": true,
+          "dimensions": {
+            "post": {
+              "value": 20,
+              "unit": "m"
+            },
+            "anchor_distance": {
+              "value": 48,
+              "unit": "m"
+            },
+            "allowance": {
+              "value": 2,
+              "unit": "m"
+            }
+          },
+          "forbidden_visible_labels": [
+            "54",
+            "52"
+          ],
+          "unknowns": [
+            {
+              "target": "segment:BC",
+              "label": "c"
+            }
+          ],
+          "task": "find_hypotenuse_then_add",
+          "drawn_to_scale": true,
+          "viewbox": [
+            600.0,
+            322.0
+          ],
+          "points": {
+            "A": [
+              110.0,
+              192.49
+            ],
+            "B": [
+              110.0,
+              56.0
+            ],
+            "C": [
+              437.59,
+              192.49
+            ],
+            "E": [
+              490.0,
+              192.49
+            ]
+          },
+          "segments": [
+            {
+              "key": "AB",
+              "from": "A",
+              "to": "B",
+              "hidden": false,
+              "role": "edge"
+            },
+            {
+              "key": "AC",
+              "from": "A",
+              "to": "C",
+              "hidden": false,
+              "role": "edge"
+            },
+            {
+              "key": "BC",
+              "from": "B",
+              "to": "C",
+              "hidden": false,
+              "role": "edge"
+            },
+            {
+              "key": "CE",
+              "from": "C",
+              "to": "E",
+              "hidden": true,
+              "role": "allowance"
+            }
+          ],
+          "right_angles": [
+            {
+              "vertex": "A",
+              "arms": [
+                "B",
+                "C"
+              ],
+              "marker_size": 22
+            }
+          ],
+          "labels": [
+            {
+              "text": "20 m",
+              "target": "segment:AB"
+            },
+            {
+              "text": "48 m",
+              "target": "segment:AC"
+            },
+            {
+              "text": "c",
+              "target": "segment:BC"
+            },
+            {
+              "text": "+2 m",
+              "target": "segment:CE"
+            }
+          ],
+          "relationships": [
+            {
+              "type": "length_ratio",
+              "segments": [
+                "AB",
+                "AC"
+              ],
+              "value": 0.4167,
+              "tolerance": 0.02
+            },
+            {
+              "type": "collinear",
+              "points": [
+                "A",
+                "C",
+                "E"
+              ]
+            }
+          ],
+          "min_phone_font_px": 13.13
+        },
+        "sha256": "7d127f3adece0e6591c275832c7f136d1f395e8d4526c32e7dd84e8cefc8fc8c",
+        "width": 600,
+        "height": 322
+      }
+    ],
+    "provenance": {
+      "authoring_method": "original_generated",
+      "style_references": [
+        "backend_resources/sample_papers/TMS 2023 1E Math P2 (QP).pdf",
+        "backend_resources/sample_papers/TMS 2023 1E Math P2 (ANS).pdf",
+        "backend_resources/sample_papers/2022 Sec 2 Express Math EOY Anglo Chinese School with Answers.pdf",
+        "backend_resources/sample_papers/2022 Sec 2 Express Math EOY Canberra Secondary with Answers.pdf",
+        "backend_resources/sample_papers/Math - Sec2 - SA2 - 2023 - Zhonghua Sec.pdf"
+      ],
+      "created_at": "2026-10-14T14:30:00+08:00",
+      "authored_by": "OpenAI Codex",
+      "reviewed_at": null,
+      "reviewed_by": null,
+      "review_notes": "Diagram regenerated from the content data with nextscholar-right-triangle-svg-v2; awaiting Mathematics and editorial review."
+    }
+  },
+  {
+    "schema_version": "1.0.0",
+    "revision": 4,
+    "stable_key": "g4-l5-504",
+    "bank_key": "g3-sec2-g4-v1",
+    "curriculum_version": "g3_math_v1_draft",
+    "school_level": "secondary_2",
+    "topic_code": "G4",
+    "primary_outcome": "4.1",
+    "title": "Composite diagonal route",
+    "difficulty": 5,
+    "calculator_allowed": true,
+    "question_type": "structured",
+    "status": "draft",
+    "stem": [
+      {
+        "type": "text",
+        "text": "Use the labelled right-triangle schematic. The diagram is not drawn to scale."
+      },
+      {
+        "type": "asset_ref",
+        "asset_key": "g4-l5-504-diagram"
+      }
+    ],
+    "parts": [
+      {
+        "position": 1,
+        "label": null,
+        "prompt": [
+          {
+            "type": "text",
+            "text": "A delivery robot in a warehouse crosses a rectangular floor 24 m by 70 m diagonally, then continues 30 m along a straight corridor to the loading bay. Find the length of the complete route in metres. Enter the numerical value only."
+          }
+        ],
+        "marks": 5,
+        "primary_outcome": "4.1",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "104",
+          "canonical_latex": "104",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": null
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Split the route into the rectangular diagonal and the corridor segment."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Find the diagonal of the floor first, using the two sides of the rectangle, then add the straight part of the route."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "The diagonal d is the hypotenuse of a right-angled triangle with shorter sides 24 m and 70 m."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "display_math",
+                "latex": "d^2=24^2+70^2=576+4900=5476"
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 3,
+            "content": [
+              {
+                "type": "display_math",
+                "latex": "d=\\sqrt{5476}=74\\text{ m}"
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 4,
+            "content": [
+              {
+                "type": "text",
+                "text": "Add the straight part of the route."
+              },
+              {
+                "type": "display_math",
+                "latex": "74+30"
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 5,
+            "content": [
+              {
+                "type": "display_math",
+                "latex": "\\text{route length}=104\\text{ m}"
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
+      }
+    ],
+    "total_marks": 5,
+    "assets": [
+      {
+        "asset_key": "g4-l5-504-diagram",
+        "kind": "geometry",
+        "format": "svg",
+        "path": "assets/g4-l5-504-diagram-r4.svg",
+        "alt_text": "Rectangular floor 70 m by 24 m. The route crosses the floor along the diagonal d, then continues 30 m along a straight corridor. Not drawn to scale.",
+        "generation_spec": {
+          "renderer": "nextscholar-right-triangle-svg-v2",
+          "diagram_kind": "right_triangle",
+          "question_key": "g4-l5-504",
+          "outcome": "4.1",
+          "template": "diagonal_route",
+          "inputs": {
+            "floor": [
+              {
+                "value": 24,
+                "unit": "m"
+              },
+              {
+                "value": 70,
+                "unit": "m"
+              }
+            ],
+            "corridor": {
+              "value": 30,
+              "unit": "m"
+            }
+          },
+          "not_to_scale": true,
+          "dimensions": {
+            "floor": [
+              {
+                "value": 70,
+                "unit": "m"
+              },
+              {
+                "value": 24,
+                "unit": "m"
+              }
+            ],
+            "corridor": {
+              "value": 30,
+              "unit": "m"
+            }
+          },
+          "forbidden_visible_labels": [
+            "104",
+            "74"
+          ],
+          "unknowns": [
+            {
+              "target": "segment:AD",
+              "label": "d"
+            }
+          ],
+          "task": "composite_route",
+          "drawn_to_scale": true,
+          "viewbox": [
+            600.0,
+            300.0
+          ],
+          "points": {
+            "A": [
+              65.0,
+              172.8
+            ],
+            "B": [
+              65.0,
+              60.0
+            ],
+            "C": [
+              394.0,
+              172.8
+            ],
+            "D": [
+              394.0,
+              60.0
+            ],
+            "E": [
+              535.0,
+              60.0
+            ]
+          },
+          "segments": [
+            {
+              "key": "AB",
+              "from": "A",
+              "to": "B",
+              "hidden": false,
+              "role": "edge"
+            },
+            {
+              "key": "AC",
+              "from": "A",
+              "to": "C",
+              "hidden": false,
+              "role": "edge"
+            },
+            {
+              "key": "CD",
+              "from": "C",
+              "to": "D",
+              "hidden": false,
+              "role": "edge"
+            },
+            {
+              "key": "BD",
+              "from": "B",
+              "to": "D",
+              "hidden": false,
+              "role": "edge"
+            },
+            {
+              "key": "AD",
+              "from": "A",
+              "to": "D",
+              "hidden": false,
+              "role": "edge"
+            },
+            {
+              "key": "DE",
+              "from": "D",
+              "to": "E",
+              "hidden": false,
+              "role": "edge"
+            }
+          ],
+          "right_angles": [
+            {
+              "vertex": "C",
+              "arms": [
+                "A",
+                "D"
+              ],
+              "marker_size": 22
+            }
+          ],
+          "labels": [
+            {
+              "text": "70 m",
+              "target": "segment:AC"
+            },
+            {
+              "text": "24 m",
+              "target": "segment:CD"
+            },
+            {
+              "text": "d",
+              "target": "segment:AD"
+            },
+            {
+              "text": "30 m",
+              "target": "segment:DE"
+            }
+          ],
+          "relationships": [
+            {
+              "type": "parallel",
+              "segments": [
+                "AB",
+                "CD"
+              ]
+            },
+            {
+              "type": "collinear",
+              "points": [
+                "B",
+                "D",
+                "E"
+              ]
+            },
+            {
+              "type": "length_ratio",
+              "segments": [
+                "CD",
+                "AC"
+              ],
+              "value": 0.3429,
+              "tolerance": 0.02
+            },
+            {
+              "type": "length_ratio",
+              "segments": [
+                "DE",
+                "AC"
+              ],
+              "value": 0.4286,
+              "tolerance": 0.02
+            }
+          ],
+          "min_phone_font_px": 13.13
+        },
+        "sha256": "420f3992dc99cc9ed913933eeef0ad42e9b3fca32517967c172006dd01229701",
+        "width": 600,
+        "height": 300
+      }
+    ],
+    "provenance": {
+      "authoring_method": "original_generated",
+      "style_references": [
+        "backend_resources/sample_papers/TMS 2023 1E Math P2 (QP).pdf",
+        "backend_resources/sample_papers/TMS 2023 1E Math P2 (ANS).pdf",
+        "backend_resources/sample_papers/2022 Sec 2 Express Math EOY Anglo Chinese School with Answers.pdf",
+        "backend_resources/sample_papers/2022 Sec 2 Express Math EOY Canberra Secondary with Answers.pdf",
+        "backend_resources/sample_papers/Math - Sec2 - SA2 - 2023 - Zhonghua Sec.pdf"
+      ],
+      "created_at": "2026-10-14T14:30:00+08:00",
+      "authored_by": "OpenAI Codex",
+      "reviewed_at": null,
+      "reviewed_by": null,
+      "review_notes": "Diagram regenerated from the content data with nextscholar-right-triangle-svg-v2; awaiting Mathematics and editorial review."
+    }
+  },
+  {
+    "schema_version": "1.0.0",
+    "revision": 4,
+    "stable_key": "g4-l1-514",
+    "bank_key": "g3-sec2-g4-v1",
+    "curriculum_version": "g3_math_v1_draft",
+    "school_level": "secondary_2",
+    "topic_code": "G4",
+    "primary_outcome": "4.2",
+    "title": "Test whether a triangle is right-angled",
+    "difficulty": 1,
+    "calculator_allowed": true,
+    "question_type": "structured",
+    "status": "draft",
+    "stem": [],
+    "parts": [
+      {
+        "position": 1,
+        "label": null,
+        "prompt": [
+          {
+            "type": "text",
+            "text": "A triangular pennant is cut from cloth for a sports day. It has side lengths 25 cm, 60 cm and 65 cm. Enter 1 if it is right-angled and 0 if it is not."
+          }
+        ],
+        "marks": 1,
+        "primary_outcome": "4.2",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "1",
+          "canonical_latex": "1",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": null
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Treat the longest side as the possible hypotenuse."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Compare "
+              },
+              {
+                "type": "inline_math",
+                "latex": "25^{2}+60^{2}"
+              },
+              {
+                "type": "text",
+                "text": " with "
+              },
+              {
+                "type": "inline_math",
+                "latex": "65^{2}"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Square the two shorter sides and the longest side."
+              },
+              {
+                "type": "display_math",
+                "latex": "25^2+60^2=4225,\\quad 65^2=4225"
+              },
+              {
+                "type": "text",
+                "text": "The two results are equal, so by the converse of Pythagoras’ theorem the triangle is right-angled, with the right angle opposite the 65 cm side."
+              },
+              {
+                "type": "display_math",
+                "latex": "\\boxed{1}"
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
+      }
+    ],
+    "total_marks": 1,
+    "assets": [],
+    "provenance": {
+      "authoring_method": "original_generated",
+      "style_references": [
+        "backend_resources/sample_papers/TMS 2023 1E Math P2 (QP).pdf",
+        "backend_resources/sample_papers/TMS 2023 1E Math P2 (ANS).pdf",
+        "backend_resources/sample_papers/2022 Sec 2 Express Math EOY Anglo Chinese School with Answers.pdf",
+        "backend_resources/sample_papers/2022 Sec 2 Express Math EOY Canberra Secondary with Answers.pdf",
+        "backend_resources/sample_papers/Math - Sec2 - SA2 - 2023 - Zhonghua Sec.pdf"
+      ],
+      "created_at": "2026-10-14T14:30:00+08:00",
+      "authored_by": "OpenAI Codex",
+      "reviewed_at": null,
+      "reviewed_by": null,
+      "review_notes": "Pre-review cleanup: context rewritten, worked steps split by mark, duplicate numbers varied where listed; awaiting Mathematics and editorial review."
+    }
+  },
+  {
+    "schema_version": "1.0.0",
+    "revision": 4,
+    "stable_key": "g4-l2-518",
+    "bank_key": "g3-sec2-g4-v1",
+    "curriculum_version": "g3_math_v1_draft",
+    "school_level": "secondary_2",
+    "topic_code": "G4",
+    "primary_outcome": "4.2",
+    "title": "Test whether a triangle is right-angled",
+    "difficulty": 2,
+    "calculator_allowed": true,
+    "question_type": "structured",
+    "status": "draft",
+    "stem": [],
+    "parts": [
+      {
+        "position": 1,
+        "label": null,
+        "prompt": [
+          {
+            "type": "text",
+            "text": "A triangular stand for a radio antenna is welded from three rods. It has side lengths 30 cm, 72 cm and 79 cm. Enter 1 if it is right-angled and 0 if it is not."
+          }
+        ],
+        "marks": 2,
+        "primary_outcome": "4.2",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "0",
+          "canonical_latex": "0",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": null
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Treat the longest side as the possible hypotenuse."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Compare "
+              },
+              {
+                "type": "inline_math",
+                "latex": "30^{2}+72^{2}"
+              },
+              {
+                "type": "text",
+                "text": " with "
+              },
+              {
+                "type": "inline_math",
+                "latex": "79^{2}"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Square the two shorter sides and the longest side."
+              },
+              {
+                "type": "display_math",
+                "latex": "30^2+72^2=6084,\\quad 79^2=6241"
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "6084 is not equal to 6241, so by the converse of Pythagoras’ theorem the triangle is not right-angled."
+              },
+              {
+                "type": "display_math",
+                "latex": "\\boxed{0}"
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
+      }
+    ],
+    "total_marks": 2,
+    "assets": [],
+    "provenance": {
+      "authoring_method": "original_generated",
+      "style_references": [
+        "backend_resources/sample_papers/TMS 2023 1E Math P2 (QP).pdf",
+        "backend_resources/sample_papers/TMS 2023 1E Math P2 (ANS).pdf",
+        "backend_resources/sample_papers/2022 Sec 2 Express Math EOY Anglo Chinese School with Answers.pdf",
+        "backend_resources/sample_papers/2022 Sec 2 Express Math EOY Canberra Secondary with Answers.pdf",
+        "backend_resources/sample_papers/Math - Sec2 - SA2 - 2023 - Zhonghua Sec.pdf"
+      ],
+      "created_at": "2026-10-14T14:30:00+08:00",
+      "authored_by": "OpenAI Codex",
+      "reviewed_at": null,
+      "reviewed_by": null,
+      "review_notes": "Pre-review cleanup: context rewritten, worked steps split by mark, duplicate numbers varied where listed; awaiting Mathematics and editorial review."
+    }
+  },
+  {
+    "schema_version": "1.0.0",
+    "revision": 4,
+    "stable_key": "g4-l2-519",
+    "bank_key": "g3-sec2-g4-v1",
+    "curriculum_version": "g3_math_v1_draft",
+    "school_level": "secondary_2",
+    "topic_code": "G4",
+    "primary_outcome": "4.2",
+    "title": "Test whether a triangle is right-angled",
+    "difficulty": 2,
+    "calculator_allowed": true,
+    "question_type": "structured",
+    "status": "draft",
+    "stem": [],
+    "parts": [
+      {
+        "position": 1,
+        "label": null,
+        "prompt": [
+          {
+            "type": "text",
+            "text": "A thin triangular guide for a recycling-centre conveyor is cut from steel. It has side lengths 13 cm, 84 cm and 85 cm. Enter 1 if it is right-angled and 0 if it is not."
+          }
+        ],
+        "marks": 2,
+        "primary_outcome": "4.2",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "1",
+          "canonical_latex": "1",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": null
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Treat the longest side as the possible hypotenuse."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Compare "
+              },
+              {
+                "type": "inline_math",
+                "latex": "13^{2}+84^{2}"
+              },
+              {
+                "type": "text",
+                "text": " with "
+              },
+              {
+                "type": "inline_math",
+                "latex": "85^{2}"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Square the two shorter sides and the longest side."
+              },
+              {
+                "type": "display_math",
+                "latex": "13^2+84^2=7225,\\quad 85^2=7225"
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "The two results are equal, so by the converse of Pythagoras’ theorem the triangle is right-angled, with the right angle opposite the 85 cm side."
+              },
+              {
+                "type": "display_math",
+                "latex": "\\boxed{1}"
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
+      }
+    ],
+    "total_marks": 2,
+    "assets": [],
+    "provenance": {
+      "authoring_method": "original_generated",
+      "style_references": [
+        "backend_resources/sample_papers/TMS 2023 1E Math P2 (QP).pdf",
+        "backend_resources/sample_papers/TMS 2023 1E Math P2 (ANS).pdf",
+        "backend_resources/sample_papers/2022 Sec 2 Express Math EOY Anglo Chinese School with Answers.pdf",
+        "backend_resources/sample_papers/2022 Sec 2 Express Math EOY Canberra Secondary with Answers.pdf",
+        "backend_resources/sample_papers/Math - Sec2 - SA2 - 2023 - Zhonghua Sec.pdf"
+      ],
+      "created_at": "2026-10-14T14:30:00+08:00",
+      "authored_by": "OpenAI Codex",
+      "reviewed_at": null,
+      "reviewed_by": null,
+      "review_notes": "Pre-review cleanup: context rewritten, worked steps split by mark, duplicate numbers varied where listed; awaiting Mathematics and editorial review."
+    }
+  },
+  {
+    "schema_version": "1.0.0",
+    "revision": 4,
+    "stable_key": "g4-l2-520",
+    "bank_key": "g3-sec2-g4-v1",
+    "curriculum_version": "g3_math_v1_draft",
+    "school_level": "secondary_2",
+    "topic_code": "G4",
+    "primary_outcome": "4.2",
+    "title": "Test whether a triangle is right-angled",
+    "difficulty": 2,
+    "calculator_allowed": true,
+    "question_type": "structured",
+    "status": "draft",
+    "stem": [],
+    "parts": [
+      {
+        "position": 1,
+        "label": null,
+        "prompt": [
+          {
+            "type": "text",
+            "text": "A triangular greenhouse roof panel is cut from clear plastic. It has side lengths 20 cm, 99 cm and 102 cm. Enter 1 if it is right-angled and 0 if it is not."
+          }
+        ],
+        "marks": 2,
+        "primary_outcome": "4.2",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "0",
+          "canonical_latex": "0",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": null
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Treat the longest side as the possible hypotenuse."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Compare "
+              },
+              {
+                "type": "inline_math",
+                "latex": "20^{2}+99^{2}"
+              },
+              {
+                "type": "text",
+                "text": " with "
+              },
+              {
+                "type": "inline_math",
+                "latex": "102^{2}"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Square the two shorter sides and the longest side."
+              },
+              {
+                "type": "display_math",
+                "latex": "20^2+99^2=10201,\\quad 102^2=10404"
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "10201 is not equal to 10404, so by the converse of Pythagoras’ theorem the triangle is not right-angled."
+              },
+              {
+                "type": "display_math",
+                "latex": "\\boxed{0}"
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
+      }
+    ],
+    "total_marks": 2,
+    "assets": [],
+    "provenance": {
+      "authoring_method": "original_generated",
+      "style_references": [
+        "backend_resources/sample_papers/TMS 2023 1E Math P2 (QP).pdf",
+        "backend_resources/sample_papers/TMS 2023 1E Math P2 (ANS).pdf",
+        "backend_resources/sample_papers/2022 Sec 2 Express Math EOY Anglo Chinese School with Answers.pdf",
+        "backend_resources/sample_papers/2022 Sec 2 Express Math EOY Canberra Secondary with Answers.pdf",
+        "backend_resources/sample_papers/Math - Sec2 - SA2 - 2023 - Zhonghua Sec.pdf"
+      ],
+      "created_at": "2026-10-14T14:30:00+08:00",
+      "authored_by": "OpenAI Codex",
+      "reviewed_at": null,
+      "reviewed_by": null,
+      "review_notes": "Pre-review cleanup: context rewritten, worked steps split by mark, duplicate numbers varied where listed; awaiting Mathematics and editorial review."
+    }
+  },
+  {
+    "schema_version": "1.0.0",
+    "revision": 4,
+    "stable_key": "g4-l3-519",
+    "bank_key": "g3-sec2-g4-v1",
+    "curriculum_version": "g3_math_v1_draft",
+    "school_level": "secondary_2",
+    "topic_code": "G4",
+    "primary_outcome": "4.2",
+    "title": "Test whether a triangle is right-angled",
+    "difficulty": 3,
+    "calculator_allowed": true,
+    "question_type": "structured",
+    "status": "draft",
+    "stem": [],
+    "parts": [
+      {
+        "position": 1,
+        "label": null,
+        "prompt": [
+          {
+            "type": "text",
+            "text": "A long triangular brace is made for a bicycle-shelter roof. It has side lengths 19 cm, 1.8 m and 181 cm. Enter 1 if it is right-angled and 0 if it is not."
+          }
+        ],
+        "marks": 3,
+        "primary_outcome": "4.2",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "1",
+          "canonical_latex": "1",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": null
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Write all three sides in the same unit, then treat the longest side as the possible hypotenuse."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "In centimetres, compare "
+              },
+              {
+                "type": "inline_math",
+                "latex": "19^{2}+180^{2}"
+              },
+              {
+                "type": "text",
+                "text": " with "
+              },
+              {
+                "type": "inline_math",
+                "latex": "181^{2}"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Write every side in centimetres."
+              },
+              {
+                "type": "display_math",
+                "latex": "1.8\\text{ m}=180\\text{ cm}"
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Square the two shorter sides and the longest side."
+              },
+              {
+                "type": "display_math",
+                "latex": "19^2+180^2=32761,\\quad 181^2=32761"
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 3,
+            "content": [
+              {
+                "type": "text",
+                "text": "The two results are equal, so by the converse of Pythagoras’ theorem the triangle is right-angled, with the right angle opposite the 181 cm side."
+              },
+              {
+                "type": "display_math",
+                "latex": "\\boxed{1}"
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
+      }
+    ],
+    "total_marks": 3,
+    "assets": [],
+    "provenance": {
+      "authoring_method": "original_generated",
+      "style_references": [
+        "backend_resources/sample_papers/TMS 2023 1E Math P2 (QP).pdf",
+        "backend_resources/sample_papers/TMS 2023 1E Math P2 (ANS).pdf",
+        "backend_resources/sample_papers/2022 Sec 2 Express Math EOY Anglo Chinese School with Answers.pdf",
+        "backend_resources/sample_papers/2022 Sec 2 Express Math EOY Canberra Secondary with Answers.pdf",
+        "backend_resources/sample_papers/Math - Sec2 - SA2 - 2023 - Zhonghua Sec.pdf"
+      ],
+      "created_at": "2026-10-14T14:30:00+08:00",
+      "authored_by": "OpenAI Codex",
+      "reviewed_at": null,
+      "reviewed_by": null,
+      "review_notes": "Pre-review cleanup: context rewritten, worked steps split by mark, duplicate numbers varied where listed; awaiting Mathematics and editorial review."
+    }
+  },
+  {
+    "schema_version": "1.0.0",
+    "revision": 4,
+    "stable_key": "g4-l3-520",
+    "bank_key": "g3-sec2-g4-v1",
+    "curriculum_version": "g3_math_v1_draft",
+    "school_level": "secondary_2",
+    "topic_code": "G4",
+    "primary_outcome": "4.2",
+    "title": "Test whether a triangle is right-angled",
+    "difficulty": 3,
+    "calculator_allowed": true,
+    "question_type": "structured",
+    "status": "draft",
+    "stem": [],
+    "parts": [
+      {
+        "position": 1,
+        "label": null,
+        "prompt": [
+          {
+            "type": "text",
+            "text": "A small triangular reflector is cut for a road marker. It has side lengths 5 cm, 0.12 m and 14 cm. Enter 1 if it is right-angled and 0 if it is not."
+          }
+        ],
+        "marks": 3,
+        "primary_outcome": "4.2",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "0",
+          "canonical_latex": "0",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": null
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Write all three sides in the same unit, then treat the longest side as the possible hypotenuse."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "In centimetres, compare "
+              },
+              {
+                "type": "inline_math",
+                "latex": "5^{2}+12^{2}"
+              },
+              {
+                "type": "text",
+                "text": " with "
+              },
+              {
+                "type": "inline_math",
+                "latex": "14^{2}"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Write every side in centimetres."
+              },
+              {
+                "type": "display_math",
+                "latex": "0.12\\text{ m}=12\\text{ cm}"
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Square the two shorter sides and the longest side."
+              },
+              {
+                "type": "display_math",
+                "latex": "5^2+12^2=169,\\quad 14^2=196"
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 3,
+            "content": [
+              {
+                "type": "text",
+                "text": "169 is not equal to 196, so by the converse of Pythagoras’ theorem the triangle is not right-angled."
+              },
+              {
+                "type": "display_math",
+                "latex": "\\boxed{0}"
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
+      }
+    ],
+    "total_marks": 3,
+    "assets": [],
+    "provenance": {
+      "authoring_method": "original_generated",
+      "style_references": [
+        "backend_resources/sample_papers/TMS 2023 1E Math P2 (QP).pdf",
+        "backend_resources/sample_papers/TMS 2023 1E Math P2 (ANS).pdf",
+        "backend_resources/sample_papers/2022 Sec 2 Express Math EOY Anglo Chinese School with Answers.pdf",
+        "backend_resources/sample_papers/2022 Sec 2 Express Math EOY Canberra Secondary with Answers.pdf",
+        "backend_resources/sample_papers/Math - Sec2 - SA2 - 2023 - Zhonghua Sec.pdf"
+      ],
+      "created_at": "2026-10-14T14:30:00+08:00",
+      "authored_by": "OpenAI Codex",
+      "reviewed_at": null,
+      "reviewed_by": null,
+      "review_notes": "Pre-review cleanup: context rewritten, worked steps split by mark, duplicate numbers varied where listed; awaiting Mathematics and editorial review."
+    }
+  },
+  {
+    "schema_version": "1.0.0",
+    "revision": 4,
+    "stable_key": "g4-l3-521",
+    "bank_key": "g3-sec2-g4-v1",
+    "curriculum_version": "g3_math_v1_draft",
+    "school_level": "secondary_2",
+    "topic_code": "G4",
+    "primary_outcome": "4.2",
+    "title": "Test whether a triangle is right-angled",
+    "difficulty": 3,
+    "calculator_allowed": true,
+    "question_type": "structured",
+    "status": "draft",
+    "stem": [],
+    "parts": [
+      {
+        "position": 1,
+        "label": null,
+        "prompt": [
+          {
+            "type": "text",
+            "text": "A triangular warning sign is cut for a wildlife crossing. It has side lengths 8 cm, 15 cm and 0.17 m. Enter 1 if it is right-angled and 0 if it is not."
+          }
+        ],
+        "marks": 3,
+        "primary_outcome": "4.2",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "1",
+          "canonical_latex": "1",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": null
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Write all three sides in the same unit, then treat the longest side as the possible hypotenuse."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "In centimetres, compare "
+              },
+              {
+                "type": "inline_math",
+                "latex": "8^{2}+15^{2}"
+              },
+              {
+                "type": "text",
+                "text": " with "
+              },
+              {
+                "type": "inline_math",
+                "latex": "17^{2}"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Write every side in centimetres."
+              },
+              {
+                "type": "display_math",
+                "latex": "0.17\\text{ m}=17\\text{ cm}"
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Square the two shorter sides and the longest side."
+              },
+              {
+                "type": "display_math",
+                "latex": "8^2+15^2=289,\\quad 17^2=289"
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 3,
+            "content": [
+              {
+                "type": "text",
+                "text": "The two results are equal, so by the converse of Pythagoras’ theorem the triangle is right-angled, with the right angle opposite the 17 cm side."
+              },
+              {
+                "type": "display_math",
+                "latex": "\\boxed{1}"
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
+      }
+    ],
+    "total_marks": 3,
+    "assets": [],
+    "provenance": {
+      "authoring_method": "original_generated",
+      "style_references": [
+        "backend_resources/sample_papers/TMS 2023 1E Math P2 (QP).pdf",
+        "backend_resources/sample_papers/TMS 2023 1E Math P2 (ANS).pdf",
+        "backend_resources/sample_papers/2022 Sec 2 Express Math EOY Anglo Chinese School with Answers.pdf",
+        "backend_resources/sample_papers/2022 Sec 2 Express Math EOY Canberra Secondary with Answers.pdf",
+        "backend_resources/sample_papers/Math - Sec2 - SA2 - 2023 - Zhonghua Sec.pdf"
+      ],
+      "created_at": "2026-10-14T14:30:00+08:00",
+      "authored_by": "OpenAI Codex",
+      "reviewed_at": null,
+      "reviewed_by": null,
+      "review_notes": "Pre-review cleanup: context rewritten, worked steps split by mark, duplicate numbers varied where listed; awaiting Mathematics and editorial review."
+    }
+  },
+  {
+    "schema_version": "1.0.0",
+    "revision": 4,
+    "stable_key": "g4-l4-510",
+    "bank_key": "g3-sec2-g4-v1",
+    "curriculum_version": "g3_math_v1_draft",
+    "school_level": "secondary_2",
+    "topic_code": "G4",
+    "primary_outcome": "4.2",
+    "title": "Complete a right-angled specification",
+    "difficulty": 4,
+    "calculator_allowed": true,
+    "question_type": "structured",
+    "status": "draft",
+    "stem": [
+      {
+        "type": "text",
+        "text": "Use the labelled right-triangle schematic. The diagram is not drawn to scale."
+      },
+      {
+        "type": "asset_ref",
+        "asset_key": "g4-l4-510-diagram"
+      }
+    ],
+    "parts": [
+      {
+        "position": 1,
+        "label": null,
+        "prompt": [
+          {
+            "type": "text",
+            "text": "Steel bars are welded together for a laboratory equipment stand. The shorter sides of a triangular frame in the stand are 36 cm and 77 cm. The angle between them must be 90°. Find the length of the third bar x in centimetres. Enter the numerical value only."
+          }
+        ],
+        "marks": 4,
+        "primary_outcome": "4.2",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "85",
+          "canonical_latex": "85",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": null
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "A right angle between the known sides makes the unknown side the hypotenuse."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Solve "
+              },
+              {
+                "type": "inline_math",
+                "latex": "x^{2}=36^{2}+77^{2}"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "The 90° angle lies between the two shorter sides, so the longest side x is the hypotenuse."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "By Pythagoras’ theorem,"
+              },
+              {
+                "type": "display_math",
+                "latex": "x^2=36^2+77^2=1296+5929=7225"
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 3,
+            "content": [
+              {
+                "type": "display_math",
+                "latex": "x=\\sqrt{7225}"
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 4,
+            "content": [
+              {
+                "type": "display_math",
+                "latex": "x=85"
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
+      }
+    ],
+    "total_marks": 4,
+    "assets": [
+      {
+        "asset_key": "g4-l4-510-diagram",
+        "kind": "geometry",
+        "format": "svg",
+        "path": "assets/g4-l4-510-diagram-r4.svg",
+        "alt_text": "Triangle with shorter sides 36 cm and 77 cm meeting at a marked right angle; the longest side is labelled x. Not drawn to scale.",
+        "generation_spec": {
+          "renderer": "nextscholar-right-triangle-svg-v2",
+          "diagram_kind": "right_triangle",
+          "question_key": "g4-l4-510",
+          "outcome": "4.2",
+          "template": "right_angle_specification",
+          "inputs": {
+            "legs": [
+              {
+                "value": 36,
+                "unit": "cm"
+              },
+              {
+                "value": 77,
+                "unit": "cm"
+              }
+            ]
+          },
+          "not_to_scale": true,
+          "dimensions": {
+            "perpendicular_sides": [
+              {
+                "value": 36,
+                "unit": "cm"
+              },
+              {
+                "value": 77,
+                "unit": "cm"
+              }
+            ]
+          },
+          "forbidden_visible_labels": [
+            "85"
+          ],
+          "unknowns": [
+            {
+              "target": "segment:BC",
+              "label": "x"
+            }
+          ],
+          "task": "find_hypotenuse",
+          "drawn_to_scale": true,
+          "viewbox": [
+            600.0,
+            344.0
+          ],
+          "points": {
+            "A": [
+              120.0,
+              224.31
+            ],
+            "B": [
+              120.0,
+              56.0
+            ],
+            "C": [
+              480.0,
+              224.31
+            ]
+          },
+          "segments": [
+            {
+              "key": "AB",
+              "from": "A",
+              "to": "B",
+              "hidden": false,
+              "role": "edge"
+            },
+            {
+              "key": "AC",
+              "from": "A",
+              "to": "C",
+              "hidden": false,
+              "role": "edge"
+            },
+            {
+              "key": "BC",
+              "from": "B",
+              "to": "C",
+              "hidden": false,
+              "role": "edge"
+            }
+          ],
+          "right_angles": [
+            {
+              "vertex": "A",
+              "arms": [
+                "B",
+                "C"
+              ],
+              "marker_size": 22
+            }
+          ],
+          "labels": [
+            {
+              "text": "36 cm",
+              "target": "segment:AB"
+            },
+            {
+              "text": "77 cm",
+              "target": "segment:AC"
+            },
+            {
+              "text": "x",
+              "target": "segment:BC"
+            }
+          ],
+          "relationships": [
+            {
+              "type": "length_ratio",
+              "segments": [
+                "AB",
+                "AC"
+              ],
+              "value": 0.4675,
+              "tolerance": 0.02
+            }
+          ],
+          "min_phone_font_px": 13.13
+        },
+        "sha256": "8a5ae28093c90f268ba8a77945cc254347657ecc4ad3e5a2c2029e299a152e86",
+        "width": 600,
+        "height": 344
+      }
+    ],
+    "provenance": {
+      "authoring_method": "original_generated",
+      "style_references": [
+        "backend_resources/sample_papers/TMS 2023 1E Math P2 (QP).pdf",
+        "backend_resources/sample_papers/TMS 2023 1E Math P2 (ANS).pdf",
+        "backend_resources/sample_papers/2022 Sec 2 Express Math EOY Anglo Chinese School with Answers.pdf",
+        "backend_resources/sample_papers/2022 Sec 2 Express Math EOY Canberra Secondary with Answers.pdf",
+        "backend_resources/sample_papers/Math - Sec2 - SA2 - 2023 - Zhonghua Sec.pdf"
+      ],
+      "created_at": "2026-10-14T14:30:00+08:00",
+      "authored_by": "OpenAI Codex",
+      "reviewed_at": null,
+      "reviewed_by": null,
+      "review_notes": "Diagram regenerated from the content data with nextscholar-right-triangle-svg-v2; awaiting Mathematics and editorial review."
+    }
+  },
+  {
+    "schema_version": "1.0.0",
+    "revision": 4,
+    "stable_key": "g4-l1-515",
+    "bank_key": "g3-sec2-g4-v1",
+    "curriculum_version": "g3_math_v1_draft",
+    "school_level": "secondary_2",
+    "topic_code": "G4",
+    "primary_outcome": "4.3",
+    "title": "Find the adjacent side",
+    "difficulty": 1,
+    "calculator_allowed": true,
+    "question_type": "structured",
+    "status": "draft",
+    "stem": [
+      {
+        "type": "text",
+        "text": "Use the labelled right-triangle schematic. The diagram is not drawn to scale."
+      },
+      {
+        "type": "asset_ref",
+        "asset_key": "g4-l1-515-diagram"
+      }
+    ],
+    "parts": [
+      {
+        "position": 1,
+        "label": null,
+        "prompt": [
+          {
+            "type": "text",
+            "text": "A straight conveyor belt rises from the factory floor at an acute 45° angle to a raised platform. The platform height gives the side opposite the angle, and the opposite side is 9 m. Find the adjacent side x, the horizontal distance covered by the belt, in metres. Enter the numerical value only."
+          }
+        ],
+        "marks": 1,
+        "primary_outcome": "4.3",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "9",
+          "canonical_latex": "9",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": null
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Tangent compares the opposite and adjacent sides."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Write "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\tan 45^{\\circ}"
+              },
+              {
+                "type": "text",
+                "text": " as a fraction using the opposite and adjacent sides."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Relative to the 45° angle, the given side is opposite and x is adjacent, so"
+              },
+              {
+                "type": "display_math",
+                "latex": "\\tan45^\\circ=\\frac{9}{x}=1\\Rightarrow x=9"
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
+      }
+    ],
+    "total_marks": 1,
+    "assets": [
+      {
+        "asset_key": "g4-l1-515-diagram",
+        "kind": "geometry",
+        "format": "svg",
+        "path": "assets/g4-l1-515-diagram-r4.svg",
+        "alt_text": "Right-angled triangle with a marked acute angle of 45°. The side opposite that angle is 9 m and the adjacent side is labelled x. Not drawn to scale.",
+        "generation_spec": {
+          "renderer": "nextscholar-right-triangle-svg-v2",
+          "diagram_kind": "right_triangle",
+          "question_key": "g4-l1-515",
+          "outcome": "4.3",
+          "template": "tangent_adjacent",
+          "inputs": {
+            "angle": 45,
+            "opposite": {
+              "value": 9,
+              "unit": "m"
+            }
+          },
+          "not_to_scale": true,
+          "dimensions": {
+            "angle_degrees": 45.0,
+            "opposite": {
+              "value": 9,
+              "unit": "m"
+            }
+          },
+          "forbidden_visible_labels": [],
+          "forbidden_label_exemptions": [
+            {
+              "value": "9",
+              "reason": "equals a stated value shown on the diagram"
+            }
+          ],
+          "unknowns": [
+            {
+              "target": "segment:AC",
+              "label": "x"
+            }
+          ],
+          "task": "find_side_trigonometry",
+          "drawn_to_scale": true,
+          "viewbox": [
+            600.0,
+            466.0
+          ],
+          "points": {
+            "A": [
+              155.0,
+              346.0
+            ],
+            "B": [
+              155.0,
+              56.0
+            ],
+            "C": [
+              445.0,
+              346.0
+            ]
+          },
+          "segments": [
+            {
+              "key": "AB",
+              "from": "A",
+              "to": "B",
+              "hidden": false,
+              "role": "edge"
+            },
+            {
+              "key": "AC",
+              "from": "A",
+              "to": "C",
+              "hidden": false,
+              "role": "edge"
+            },
+            {
+              "key": "BC",
+              "from": "B",
+              "to": "C",
+              "hidden": false,
+              "role": "edge"
+            }
+          ],
+          "right_angles": [
+            {
+              "vertex": "A",
+              "arms": [
+                "B",
+                "C"
+              ],
+              "marker_size": 22
+            }
+          ],
+          "angles": [
+            {
+              "vertex": "C",
+              "arms": [
+                "A",
+                "B"
+              ],
+              "marker_key": "angle-C",
+              "drawn_degrees": 45.0,
+              "degrees": 45.0
+            }
+          ],
+          "angle_markers": [
+            {
+              "marker_key": "angle-C",
+              "center": [
+                445.0,
+                346.0
+              ],
+              "radius": 46.0,
+              "start_ray_point": [
+                155.0,
+                346.0
+              ],
+              "end_ray_point": [
+                155.0,
+                56.0
+              ],
+              "large_arc": 0,
+              "sweep": 1
+            }
+          ],
+          "labels": [
+            {
+              "text": "45°",
+              "target": "angle:C"
+            },
+            {
+              "text": "9 m",
+              "target": "segment:AB"
+            },
+            {
+              "text": "x",
+              "target": "segment:AC"
+            }
+          ],
+          "relationships": [
+            {
+              "type": "length_ratio",
+              "segments": [
+                "AB",
+                "AC"
+              ],
+              "value": 1.0,
+              "tolerance": 0.02
+            }
+          ],
+          "min_phone_font_px": 13.13
+        },
+        "sha256": "b9cd6e3fde824f0b2dcb65fd14ca50b3800d253ad0dd0fa8023e625f0271d922",
+        "width": 600,
+        "height": 466
+      }
+    ],
+    "provenance": {
+      "authoring_method": "original_generated",
+      "style_references": [
+        "backend_resources/sample_papers/TMS 2023 1E Math P2 (QP).pdf",
+        "backend_resources/sample_papers/TMS 2023 1E Math P2 (ANS).pdf",
+        "backend_resources/sample_papers/2022 Sec 2 Express Math EOY Anglo Chinese School with Answers.pdf",
+        "backend_resources/sample_papers/2022 Sec 2 Express Math EOY Canberra Secondary with Answers.pdf",
+        "backend_resources/sample_papers/Math - Sec2 - SA2 - 2023 - Zhonghua Sec.pdf"
+      ],
+      "created_at": "2026-10-14T14:30:00+08:00",
+      "authored_by": "OpenAI Codex",
+      "reviewed_at": null,
+      "reviewed_by": null,
+      "review_notes": "Pre-review cleanup: context rewritten, worked steps split by mark, duplicate numbers varied where listed; awaiting Mathematics and editorial review."
+    }
+  },
+  {
+    "schema_version": "1.0.0",
+    "revision": 4,
+    "stable_key": "g4-l1-516",
+    "bank_key": "g3-sec2-g4-v1",
+    "curriculum_version": "g3_math_v1_draft",
+    "school_level": "secondary_2",
+    "topic_code": "G4",
+    "primary_outcome": "4.3",
+    "title": "Find the adjacent side",
+    "difficulty": 1,
+    "calculator_allowed": true,
+    "question_type": "structured",
+    "status": "draft",
+    "stem": [
+      {
+        "type": "text",
+        "text": "Use the labelled right-triangle schematic. The diagram is not drawn to scale."
+      },
+      {
+        "type": "asset_ref",
+        "asset_key": "g4-l1-516-diagram"
+      }
+    ],
+    "parts": [
+      {
+        "position": 1,
+        "label": null,
+        "prompt": [
+          {
+            "type": "text",
+            "text": "A support cable runs from the top of a zip-line platform to the ground, meeting it at an acute 45° angle. For this angle, the opposite side is 10 m. Find the adjacent side x, the distance from the foot of the platform to the cable anchor, in metres. Enter the numerical value only."
+          }
+        ],
+        "marks": 1,
+        "primary_outcome": "4.3",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "10",
+          "canonical_latex": "10",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": null
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Tangent compares the opposite and adjacent sides."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Write "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\tan 45^{\\circ}"
+              },
+              {
+                "type": "text",
+                "text": " as a fraction using the opposite and adjacent sides."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Relative to the 45° angle, the given side is opposite and x is adjacent, so"
+              },
+              {
+                "type": "display_math",
+                "latex": "\\tan45^\\circ=\\frac{10}{x}=1\\Rightarrow x=10"
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
+      }
+    ],
+    "total_marks": 1,
+    "assets": [
+      {
+        "asset_key": "g4-l1-516-diagram",
+        "kind": "geometry",
+        "format": "svg",
+        "path": "assets/g4-l1-516-diagram-r4.svg",
+        "alt_text": "Right-angled triangle with a marked acute angle of 45°. The side opposite that angle is 10 m and the adjacent side is labelled x. Not drawn to scale.",
+        "generation_spec": {
+          "renderer": "nextscholar-right-triangle-svg-v2",
+          "diagram_kind": "right_triangle",
+          "question_key": "g4-l1-516",
+          "outcome": "4.3",
+          "template": "tangent_adjacent",
+          "inputs": {
+            "angle": 45,
+            "opposite": {
+              "value": 10,
+              "unit": "m"
+            }
+          },
+          "not_to_scale": true,
+          "dimensions": {
+            "angle_degrees": 45.0,
+            "opposite": {
+              "value": 10,
+              "unit": "m"
+            }
+          },
+          "forbidden_visible_labels": [],
+          "forbidden_label_exemptions": [
+            {
+              "value": "10",
+              "reason": "equals a stated value shown on the diagram"
+            }
+          ],
+          "unknowns": [
+            {
+              "target": "segment:AC",
+              "label": "x"
+            }
+          ],
+          "task": "find_side_trigonometry",
+          "drawn_to_scale": true,
+          "viewbox": [
+            600.0,
+            466.0
+          ],
+          "points": {
+            "A": [
+              155.0,
+              346.0
+            ],
+            "B": [
+              155.0,
+              56.0
+            ],
+            "C": [
+              445.0,
+              346.0
+            ]
+          },
+          "segments": [
+            {
+              "key": "AB",
+              "from": "A",
+              "to": "B",
+              "hidden": false,
+              "role": "edge"
+            },
+            {
+              "key": "AC",
+              "from": "A",
+              "to": "C",
+              "hidden": false,
+              "role": "edge"
+            },
+            {
+              "key": "BC",
+              "from": "B",
+              "to": "C",
+              "hidden": false,
+              "role": "edge"
+            }
+          ],
+          "right_angles": [
+            {
+              "vertex": "A",
+              "arms": [
+                "B",
+                "C"
+              ],
+              "marker_size": 22
+            }
+          ],
+          "angles": [
+            {
+              "vertex": "C",
+              "arms": [
+                "A",
+                "B"
+              ],
+              "marker_key": "angle-C",
+              "drawn_degrees": 45.0,
+              "degrees": 45.0
+            }
+          ],
+          "angle_markers": [
+            {
+              "marker_key": "angle-C",
+              "center": [
+                445.0,
+                346.0
+              ],
+              "radius": 46.0,
+              "start_ray_point": [
+                155.0,
+                346.0
+              ],
+              "end_ray_point": [
+                155.0,
+                56.0
+              ],
+              "large_arc": 0,
+              "sweep": 1
+            }
+          ],
+          "labels": [
+            {
+              "text": "45°",
+              "target": "angle:C"
+            },
+            {
+              "text": "10 m",
+              "target": "segment:AB"
+            },
+            {
+              "text": "x",
+              "target": "segment:AC"
+            }
+          ],
+          "relationships": [
+            {
+              "type": "length_ratio",
+              "segments": [
+                "AB",
+                "AC"
+              ],
+              "value": 1.0,
+              "tolerance": 0.02
+            }
+          ],
+          "min_phone_font_px": 13.13
+        },
+        "sha256": "80f7fc1a4b0fc4256c9d970bac01a8ac95f5df53a8f1ba18203e30a6ac4029a7",
+        "width": 600,
+        "height": 466
+      }
+    ],
+    "provenance": {
+      "authoring_method": "original_generated",
+      "style_references": [
+        "backend_resources/sample_papers/TMS 2023 1E Math P2 (QP).pdf",
+        "backend_resources/sample_papers/TMS 2023 1E Math P2 (ANS).pdf",
+        "backend_resources/sample_papers/2022 Sec 2 Express Math EOY Anglo Chinese School with Answers.pdf",
+        "backend_resources/sample_papers/2022 Sec 2 Express Math EOY Canberra Secondary with Answers.pdf",
+        "backend_resources/sample_papers/Math - Sec2 - SA2 - 2023 - Zhonghua Sec.pdf"
+      ],
+      "created_at": "2026-10-14T14:30:00+08:00",
+      "authored_by": "OpenAI Codex",
+      "reviewed_at": null,
+      "reviewed_by": null,
+      "review_notes": "Pre-review cleanup: context rewritten, worked steps split by mark, duplicate numbers varied where listed; awaiting Mathematics and editorial review."
+    }
+  },
+  {
+    "schema_version": "1.0.0",
+    "revision": 4,
+    "stable_key": "g4-l2-521",
+    "bank_key": "g3-sec2-g4-v1",
+    "curriculum_version": "g3_math_v1_draft",
+    "school_level": "secondary_2",
+    "topic_code": "G4",
+    "primary_outcome": "4.3",
+    "title": "Find the vertical height",
+    "difficulty": 2,
+    "calculator_allowed": true,
+    "question_type": "structured",
+    "status": "draft",
+    "stem": [
+      {
+        "type": "text",
+        "text": "Use the labelled right-triangle schematic. The diagram is not drawn to scale."
+      },
+      {
+        "type": "asset_ref",
+        "asset_key": "g4-l2-521-diagram"
+      }
+    ],
+    "parts": [
+      {
+        "position": 1,
+        "label": null,
+        "prompt": [
+          {
+            "type": "text",
+            "text": "An architect checks the roof edge of an office building from ground level. The sight line makes an angle of 35° with level ground. The horizontal distance is 17 m. Find the vertical height x of the building in metres, correct to 1 decimal place."
+          }
+        ],
+        "marks": 2,
+        "primary_outcome": "4.3",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "rounded_dp",
+          "canonical_answer": "11.9",
+          "canonical_latex": "11.9",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": 1,
+          "unit": null
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Relative to the given angle, identify the vertical side as opposite and the horizontal side as adjacent."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Use "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\tan 35^{\\circ}=\\frac{x}{17}"
+              },
+              {
+                "type": "text",
+                "text": " and round only the final answer."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Relative to the 35° angle, x is opposite and the 17 m distance is adjacent, so use the tangent ratio."
+              },
+              {
+                "type": "display_math",
+                "latex": "\\tan 35^\\circ=\\frac{x}{17}"
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "display_math",
+                "latex": "x=17\\tan 35^\\circ=11.904\\ldots=11.9"
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
+      }
+    ],
+    "total_marks": 2,
+    "assets": [
+      {
+        "asset_key": "g4-l2-521-diagram",
+        "kind": "geometry",
+        "format": "svg",
+        "path": "assets/g4-l2-521-diagram-r4.svg",
+        "alt_text": "Right-angled triangle on level ground. The sight line makes 35° with the ground, the horizontal distance is 17 m and the vertical height is labelled x. Not drawn to scale.",
+        "generation_spec": {
+          "renderer": "nextscholar-right-triangle-svg-v2",
+          "diagram_kind": "right_triangle",
+          "question_key": "g4-l2-521",
+          "outcome": "4.3",
+          "template": "tangent_opposite",
+          "inputs": {
+            "angle": 35,
+            "adjacent": {
+              "value": 17,
+              "unit": "m"
+            }
+          },
+          "not_to_scale": true,
+          "dimensions": {
+            "angle_degrees": 35.0,
+            "adjacent": {
+              "value": 17,
+              "unit": "m"
+            }
+          },
+          "forbidden_visible_labels": [
+            "11.9",
+            "11.90"
+          ],
+          "unknowns": [
+            {
+              "target": "segment:AB",
+              "label": "x"
+            }
+          ],
+          "task": "find_side_trigonometry",
+          "drawn_to_scale": true,
+          "viewbox": [
+            600.0,
+            428.0
+          ],
+          "points": {
+            "A": [
+              120.0,
+              308.07
+            ],
+            "B": [
+              120.0,
+              56.0
+            ],
+            "C": [
+              480.0,
+              308.07
+            ]
+          },
+          "segments": [
+            {
+              "key": "AB",
+              "from": "A",
+              "to": "B",
+              "hidden": false,
+              "role": "edge"
+            },
+            {
+              "key": "AC",
+              "from": "A",
+              "to": "C",
+              "hidden": false,
+              "role": "edge"
+            },
+            {
+              "key": "BC",
+              "from": "B",
+              "to": "C",
+              "hidden": false,
+              "role": "edge"
+            }
+          ],
+          "right_angles": [
+            {
+              "vertex": "A",
+              "arms": [
+                "B",
+                "C"
+              ],
+              "marker_size": 22
+            }
+          ],
+          "angles": [
+            {
+              "vertex": "C",
+              "arms": [
+                "A",
+                "B"
+              ],
+              "marker_key": "angle-C",
+              "drawn_degrees": 35.0,
+              "degrees": 35.0
+            }
+          ],
+          "angle_markers": [
+            {
+              "marker_key": "angle-C",
+              "center": [
+                480.0,
+                308.07
+              ],
+              "radius": 46.0,
+              "start_ray_point": [
+                120.0,
+                308.07
+              ],
+              "end_ray_point": [
+                120.0,
+                56.0
+              ],
+              "large_arc": 0,
+              "sweep": 1
+            }
+          ],
+          "labels": [
+            {
+              "text": "35°",
+              "target": "angle:C"
+            },
+            {
+              "text": "x",
+              "target": "segment:AB"
+            },
+            {
+              "text": "17 m",
+              "target": "segment:AC"
+            },
+            {
+              "text": "sight line",
+              "target": "segment:BC"
+            }
+          ],
+          "relationships": [
+            {
+              "type": "length_ratio",
+              "segments": [
+                "AB",
+                "AC"
+              ],
+              "value": 0.7002,
+              "tolerance": 0.02
+            }
+          ],
+          "min_phone_font_px": 13.13
+        },
+        "sha256": "3362f86cb11de68fa1358c44f0b2c87e0f0e0c1ad55a5e02b1d19329cd1b81b7",
+        "width": 600,
+        "height": 428
+      }
+    ],
+    "provenance": {
+      "authoring_method": "original_generated",
+      "style_references": [
+        "backend_resources/sample_papers/TMS 2023 1E Math P2 (QP).pdf",
+        "backend_resources/sample_papers/TMS 2023 1E Math P2 (ANS).pdf",
+        "backend_resources/sample_papers/2022 Sec 2 Express Math EOY Anglo Chinese School with Answers.pdf",
+        "backend_resources/sample_papers/2022 Sec 2 Express Math EOY Canberra Secondary with Answers.pdf",
+        "backend_resources/sample_papers/Math - Sec2 - SA2 - 2023 - Zhonghua Sec.pdf"
+      ],
+      "created_at": "2026-10-14T14:30:00+08:00",
+      "authored_by": "OpenAI Codex",
+      "reviewed_at": null,
+      "reviewed_by": null,
+      "review_notes": "Pre-review cleanup: context rewritten, worked steps split by mark, duplicate numbers varied where listed; awaiting Mathematics and editorial review."
+    }
+  },
+  {
+    "schema_version": "1.0.0",
+    "revision": 4,
+    "stable_key": "g4-l2-522",
+    "bank_key": "g3-sec2-g4-v1",
+    "curriculum_version": "g3_math_v1_draft",
+    "school_level": "secondary_2",
+    "topic_code": "G4",
+    "primary_outcome": "4.3",
+    "title": "Find the vertical height",
+    "difficulty": 2,
+    "calculator_allowed": true,
+    "question_type": "structured",
+    "status": "draft",
+    "stem": [
+      {
+        "type": "text",
+        "text": "Use the labelled right-triangle schematic. The diagram is not drawn to scale."
+      },
+      {
+        "type": "asset_ref",
+        "asset_key": "g4-l2-522-diagram"
+      }
+    ],
+    "parts": [
+      {
+        "position": 1,
+        "label": null,
+        "prompt": [
+          {
+            "type": "text",
+            "text": "A street lamp is viewed from a point on the pavement. The sight line to the lamp makes an angle of 40° with level ground. The horizontal distance is 6 m. Find the vertical height x of the lamp in metres, correct to 1 decimal place."
+          }
+        ],
+        "marks": 2,
+        "primary_outcome": "4.3",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "rounded_dp",
+          "canonical_answer": "5.0",
+          "canonical_latex": "5.0",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": 1,
+          "unit": null
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Relative to the given angle, identify the vertical side as opposite and the horizontal side as adjacent."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Use "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\tan 40^{\\circ}=\\frac{x}{6}"
+              },
+              {
+                "type": "text",
+                "text": " and round only the final answer."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Relative to the 40° angle, x is opposite and the 6 m distance is adjacent, so use the tangent ratio."
+              },
+              {
+                "type": "display_math",
+                "latex": "\\tan 40^\\circ=\\frac{x}{6}"
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "display_math",
+                "latex": "x=6\\tan 40^\\circ=5.035\\ldots=5.0"
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
+      }
+    ],
+    "total_marks": 2,
+    "assets": [
+      {
+        "asset_key": "g4-l2-522-diagram",
+        "kind": "geometry",
+        "format": "svg",
+        "path": "assets/g4-l2-522-diagram-r4.svg",
+        "alt_text": "Right-angled triangle on level ground. The sight line makes 40° with the ground, the horizontal distance is 6 m and the vertical height is labelled x. Not drawn to scale.",
+        "generation_spec": {
+          "renderer": "nextscholar-right-triangle-svg-v2",
+          "diagram_kind": "right_triangle",
+          "question_key": "g4-l2-522",
+          "outcome": "4.3",
+          "template": "tangent_opposite",
+          "inputs": {
+            "angle": 40,
+            "adjacent": {
+              "value": 6,
+              "unit": "m"
+            }
+          },
+          "not_to_scale": true,
+          "dimensions": {
+            "angle_degrees": 40.0,
+            "adjacent": {
+              "value": 6,
+              "unit": "m"
+            }
+          },
+          "forbidden_visible_labels": [
+            "5.0",
+            "5",
+            "5.03"
+          ],
+          "unknowns": [
+            {
+              "target": "segment:AB",
+              "label": "x"
+            }
+          ],
+          "task": "find_side_trigonometry",
+          "drawn_to_scale": true,
+          "viewbox": [
+            600.0,
+            466.0
+          ],
+          "points": {
+            "A": [
+              127.2,
+              346.0
+            ],
+            "B": [
+              127.2,
+              56.0
+            ],
+            "C": [
+              472.8,
+              346.0
+            ]
+          },
+          "segments": [
+            {
+              "key": "AB",
+              "from": "A",
+              "to": "B",
+              "hidden": false,
+              "role": "edge"
+            },
+            {
+              "key": "AC",
+              "from": "A",
+              "to": "C",
+              "hidden": false,
+              "role": "edge"
+            },
+            {
+              "key": "BC",
+              "from": "B",
+              "to": "C",
+              "hidden": false,
+              "role": "edge"
+            }
+          ],
+          "right_angles": [
+            {
+              "vertex": "A",
+              "arms": [
+                "B",
+                "C"
+              ],
+              "marker_size": 22
+            }
+          ],
+          "angles": [
+            {
+              "vertex": "C",
+              "arms": [
+                "A",
+                "B"
+              ],
+              "marker_key": "angle-C",
+              "drawn_degrees": 40.0,
+              "degrees": 40.0
+            }
+          ],
+          "angle_markers": [
+            {
+              "marker_key": "angle-C",
+              "center": [
+                472.8,
+                346.0
+              ],
+              "radius": 46.0,
+              "start_ray_point": [
+                127.2,
+                346.0
+              ],
+              "end_ray_point": [
+                127.2,
+                56.0
+              ],
+              "large_arc": 0,
+              "sweep": 1
+            }
+          ],
+          "labels": [
+            {
+              "text": "40°",
+              "target": "angle:C"
+            },
+            {
+              "text": "x",
+              "target": "segment:AB"
+            },
+            {
+              "text": "6 m",
+              "target": "segment:AC"
+            },
+            {
+              "text": "sight line",
+              "target": "segment:BC"
+            }
+          ],
+          "relationships": [
+            {
+              "type": "length_ratio",
+              "segments": [
+                "AB",
+                "AC"
+              ],
+              "value": 0.8391,
+              "tolerance": 0.02
+            }
+          ],
+          "min_phone_font_px": 13.13
+        },
+        "sha256": "5fa5cb211972ba8c30ae9eb9699639eae3a54a855529cd64b4cf843b6845c60b",
+        "width": 600,
+        "height": 466
+      }
+    ],
+    "provenance": {
+      "authoring_method": "original_generated",
+      "style_references": [
+        "backend_resources/sample_papers/TMS 2023 1E Math P2 (QP).pdf",
+        "backend_resources/sample_papers/TMS 2023 1E Math P2 (ANS).pdf",
+        "backend_resources/sample_papers/2022 Sec 2 Express Math EOY Anglo Chinese School with Answers.pdf",
+        "backend_resources/sample_papers/2022 Sec 2 Express Math EOY Canberra Secondary with Answers.pdf",
+        "backend_resources/sample_papers/Math - Sec2 - SA2 - 2023 - Zhonghua Sec.pdf"
+      ],
+      "created_at": "2026-10-14T14:30:00+08:00",
+      "authored_by": "OpenAI Codex",
+      "reviewed_at": null,
+      "reviewed_by": null,
+      "review_notes": "Pre-review cleanup: context rewritten, worked steps split by mark, duplicate numbers varied where listed; awaiting Mathematics and editorial review."
+    }
+  },
+  {
+    "schema_version": "1.0.0",
+    "revision": 4,
+    "stable_key": "g4-l2-523",
+    "bank_key": "g3-sec2-g4-v1",
+    "curriculum_version": "g3_math_v1_draft",
+    "school_level": "secondary_2",
+    "topic_code": "G4",
+    "primary_outcome": "4.3",
+    "title": "Find the vertical height",
+    "difficulty": 2,
+    "calculator_allowed": true,
+    "question_type": "structured",
+    "status": "draft",
+    "stem": [
+      {
+        "type": "text",
+        "text": "Use the labelled right-triangle schematic. The diagram is not drawn to scale."
+      },
+      {
+        "type": "asset_ref",
+        "asset_key": "g4-l2-523-diagram"
+      }
+    ],
+    "parts": [
+      {
+        "position": 1,
+        "label": null,
+        "prompt": [
+          {
+            "type": "text",
+            "text": "During a concert set-up, a light meter on the floor is aimed at the top of a stage scaffold. The sight line makes an angle of 20° with level ground. The horizontal distance is 22 m. Find the vertical height x of the scaffold in metres, correct to 1 decimal place."
+          }
+        ],
+        "marks": 2,
+        "primary_outcome": "4.3",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "rounded_dp",
+          "canonical_answer": "8.0",
+          "canonical_latex": "8.0",
+          "accepted_answers": [
+            "8"
+          ],
+          "absolute_tolerance": null,
+          "rounding_precision": 1,
+          "unit": null
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Relative to the given angle, identify the vertical side as opposite and the horizontal side as adjacent."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Use "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\tan 20^{\\circ}=\\frac{x}{22}"
+              },
+              {
+                "type": "text",
+                "text": " and round only the final answer."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Relative to the 20° angle, x is opposite and the 22 m distance is adjacent, so use the tangent ratio."
+              },
+              {
+                "type": "display_math",
+                "latex": "\\tan 20^\\circ=\\frac{x}{22}"
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "display_math",
+                "latex": "x=22\\tan 20^\\circ=8.007\\ldots=8.0"
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
+      }
+    ],
+    "total_marks": 2,
+    "assets": [
+      {
+        "asset_key": "g4-l2-523-diagram",
+        "kind": "geometry",
+        "format": "svg",
+        "path": "assets/g4-l2-523-diagram-r4.svg",
+        "alt_text": "Right-angled triangle on level ground. The sight line makes 20° with the ground, the horizontal distance is 22 m and the vertical height is labelled x. Not drawn to scale.",
+        "generation_spec": {
+          "renderer": "nextscholar-right-triangle-svg-v2",
+          "diagram_kind": "right_triangle",
+          "question_key": "g4-l2-523",
+          "outcome": "4.3",
+          "template": "tangent_opposite",
+          "inputs": {
+            "angle": 20,
+            "adjacent": {
+              "value": 22,
+              "unit": "m"
+            }
+          },
+          "not_to_scale": true,
+          "dimensions": {
+            "angle_degrees": 20.0,
+            "adjacent": {
+              "value": 22,
+              "unit": "m"
+            }
+          },
+          "forbidden_visible_labels": [
+            "8.0",
+            "8",
+            "8.01"
+          ],
+          "unknowns": [
+            {
+              "target": "segment:AB",
+              "label": "x"
+            }
+          ],
+          "task": "find_side_trigonometry",
+          "drawn_to_scale": true,
+          "viewbox": [
+            600.0,
+            307.0
+          ],
+          "points": {
+            "A": [
+              120.0,
+              187.03
+            ],
+            "B": [
+              120.0,
+              56.0
+            ],
+            "C": [
+              480.0,
+              187.03
+            ]
+          },
+          "segments": [
+            {
+              "key": "AB",
+              "from": "A",
+              "to": "B",
+              "hidden": false,
+              "role": "edge"
+            },
+            {
+              "key": "AC",
+              "from": "A",
+              "to": "C",
+              "hidden": false,
+              "role": "edge"
+            },
+            {
+              "key": "BC",
+              "from": "B",
+              "to": "C",
+              "hidden": false,
+              "role": "edge"
+            }
+          ],
+          "right_angles": [
+            {
+              "vertex": "A",
+              "arms": [
+                "B",
+                "C"
+              ],
+              "marker_size": 22
+            }
+          ],
+          "angles": [
+            {
+              "vertex": "C",
+              "arms": [
+                "A",
+                "B"
+              ],
+              "marker_key": "angle-C",
+              "drawn_degrees": 20.0,
+              "degrees": 20.0
+            }
+          ],
+          "angle_markers": [
+            {
+              "marker_key": "angle-C",
+              "center": [
+                480.0,
+                187.03
+              ],
+              "radius": 69.0,
+              "start_ray_point": [
+                120.0,
+                187.03
+              ],
+              "end_ray_point": [
+                120.0,
+                56.0
+              ],
+              "large_arc": 0,
+              "sweep": 1
+            }
+          ],
+          "labels": [
+            {
+              "text": "20°",
+              "target": "angle:C"
+            },
+            {
+              "text": "x",
+              "target": "segment:AB"
+            },
+            {
+              "text": "22 m",
+              "target": "segment:AC"
+            },
+            {
+              "text": "sight line",
+              "target": "segment:BC"
+            }
+          ],
+          "relationships": [
+            {
+              "type": "length_ratio",
+              "segments": [
+                "AB",
+                "AC"
+              ],
+              "value": 0.364,
+              "tolerance": 0.02
+            }
+          ],
+          "min_phone_font_px": 13.13
+        },
+        "sha256": "09664f52599657bd9531a0f42fbcc12cf3faaf8bde44c429b6ccc2d95a56112e",
+        "width": 600,
+        "height": 307
+      }
+    ],
+    "provenance": {
+      "authoring_method": "original_generated",
+      "style_references": [
+        "backend_resources/sample_papers/TMS 2023 1E Math P2 (QP).pdf",
+        "backend_resources/sample_papers/TMS 2023 1E Math P2 (ANS).pdf",
+        "backend_resources/sample_papers/2022 Sec 2 Express Math EOY Anglo Chinese School with Answers.pdf",
+        "backend_resources/sample_papers/2022 Sec 2 Express Math EOY Canberra Secondary with Answers.pdf",
+        "backend_resources/sample_papers/Math - Sec2 - SA2 - 2023 - Zhonghua Sec.pdf"
+      ],
+      "created_at": "2026-10-14T14:30:00+08:00",
+      "authored_by": "OpenAI Codex",
+      "reviewed_at": null,
+      "reviewed_by": null,
+      "review_notes": "Diagram regenerated from the content data with nextscholar-right-triangle-svg-v2; awaiting Mathematics and editorial review."
+    }
+  },
+  {
+    "schema_version": "1.0.0",
+    "revision": 4,
+    "stable_key": "g4-l3-522",
+    "bank_key": "g3-sec2-g4-v1",
+    "curriculum_version": "g3_math_v1_draft",
+    "school_level": "secondary_2",
+    "topic_code": "G4",
+    "primary_outcome": "4.3",
+    "title": "Find an acute angle",
+    "difficulty": 3,
+    "calculator_allowed": true,
+    "question_type": "structured",
+    "status": "draft",
+    "stem": [
+      {
+        "type": "text",
+        "text": "Use the labelled right-triangle schematic. The diagram is not drawn to scale."
+      },
+      {
+        "type": "asset_ref",
+        "asset_key": "g4-l3-522-diagram"
+      }
+    ],
+    "parts": [
+      {
+        "position": 1,
+        "label": null,
+        "prompt": [
+          {
+            "type": "text",
+            "text": "A model step ladder leans against a wall at angle θ to the floor. The right-angled triangle it forms has an opposite side of 35 cm and an adjacent side of 12 cm relative to angle θ. Find θ correct to 1 decimal place."
+          }
+        ],
+        "marks": 3,
+        "primary_outcome": "4.3",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "rounded_dp",
+          "canonical_answer": "71.1",
+          "canonical_latex": "71.1^\\circ",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": 1,
+          "unit": {
+            "canonical": "°",
+            "accepted": [
+              "°",
+              "degrees"
+            ],
+            "required": false
+          }
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Both named sides are relative to "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\theta"
+              },
+              {
+                "type": "text",
+                "text": ", so use the tangent ratio."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Write "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\tan\\theta"
+              },
+              {
+                "type": "text",
+                "text": " as a fraction using the two given sides, then use the inverse tangent in degree mode."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Relative to θ, the opposite and adjacent sides are given, so use the tangent ratio."
+              },
+              {
+                "type": "display_math",
+                "latex": "\\tan\\theta=\\frac{35}{12}"
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "display_math",
+                "latex": "\\theta=\\tan^{-1}\\left(\\frac{35}{12}\\right)=71.075\\ldots^\\circ"
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 3,
+            "content": [
+              {
+                "type": "display_math",
+                "latex": "\\theta=71.1^\\circ"
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
+      }
+    ],
+    "total_marks": 3,
+    "assets": [
+      {
+        "asset_key": "g4-l3-522-diagram",
+        "kind": "geometry",
+        "format": "svg",
+        "path": "assets/g4-l3-522-diagram-r4.svg",
+        "alt_text": "Right-angled triangle with the acute angle θ marked. Relative to θ, the opposite side is 35 cm and the adjacent side is 12 cm. Not drawn to scale.",
+        "generation_spec": {
+          "renderer": "nextscholar-right-triangle-svg-v2",
+          "diagram_kind": "right_triangle",
+          "question_key": "g4-l3-522",
+          "outcome": "4.3",
+          "template": "find_angle",
+          "inputs": {
+            "opposite": {
+              "value": 35,
+              "unit": "cm"
+            },
+            "adjacent": {
+              "value": 12,
+              "unit": "cm"
+            }
+          },
+          "not_to_scale": true,
+          "dimensions": {
+            "opposite": {
+              "value": 35,
+              "unit": "cm"
+            },
+            "adjacent": {
+              "value": 12,
+              "unit": "cm"
+            }
+          },
+          "forbidden_visible_labels": [
+            "71.1",
+            "71.08"
+          ],
+          "unknowns": [
+            {
+              "target": "angle:C",
+              "label": "θ"
+            }
+          ],
+          "task": "find_angle",
+          "drawn_to_scale": true,
+          "viewbox": [
+            600.0,
+            466.0
+          ],
+          "points": {
+            "A": [
+              250.29,
+              346.0
+            ],
+            "B": [
+              250.29,
+              56.0
+            ],
+            "C": [
+              349.71,
+              346.0
+            ]
+          },
+          "segments": [
+            {
+              "key": "AB",
+              "from": "A",
+              "to": "B",
+              "hidden": false,
+              "role": "edge"
+            },
+            {
+              "key": "AC",
+              "from": "A",
+              "to": "C",
+              "hidden": false,
+              "role": "edge"
+            },
+            {
+              "key": "BC",
+              "from": "B",
+              "to": "C",
+              "hidden": false,
+              "role": "edge"
+            }
+          ],
+          "right_angles": [
+            {
+              "vertex": "A",
+              "arms": [
+                "B",
+                "C"
+              ],
+              "marker_size": 22
+            }
+          ],
+          "angles": [
+            {
+              "vertex": "C",
+              "arms": [
+                "A",
+                "B"
+              ],
+              "marker_key": "angle-C",
+              "drawn_degrees": 71.08,
+              "degrees": 71.08
+            }
+          ],
+          "angle_markers": [
+            {
+              "marker_key": "angle-C",
+              "center": [
+                349.71,
+                346.0
+              ],
+              "radius": 46.0,
+              "start_ray_point": [
+                250.29,
+                346.0
+              ],
+              "end_ray_point": [
+                250.29,
+                56.0
+              ],
+              "large_arc": 0,
+              "sweep": 1
+            }
+          ],
+          "labels": [
+            {
+              "text": "θ",
+              "target": "angle:C"
+            },
+            {
+              "text": "35 cm",
+              "target": "segment:AB"
+            },
+            {
+              "text": "12 cm",
+              "target": "segment:AC"
+            }
+          ],
+          "relationships": [
+            {
+              "type": "length_ratio",
+              "segments": [
+                "AB",
+                "AC"
+              ],
+              "value": 2.9167,
+              "tolerance": 0.02
+            }
+          ],
+          "min_phone_font_px": 13.13
+        },
+        "sha256": "d947ab06a94d9e100425cf7d7921a27933c7fa6c524d43ee2ff27f6a5d77a445",
+        "width": 600,
+        "height": 466
+      }
+    ],
+    "provenance": {
+      "authoring_method": "original_generated",
+      "style_references": [
+        "backend_resources/sample_papers/TMS 2023 1E Math P2 (QP).pdf",
+        "backend_resources/sample_papers/TMS 2023 1E Math P2 (ANS).pdf",
+        "backend_resources/sample_papers/2022 Sec 2 Express Math EOY Anglo Chinese School with Answers.pdf",
+        "backend_resources/sample_papers/2022 Sec 2 Express Math EOY Canberra Secondary with Answers.pdf",
+        "backend_resources/sample_papers/Math - Sec2 - SA2 - 2023 - Zhonghua Sec.pdf"
+      ],
+      "created_at": "2026-10-14T14:30:00+08:00",
+      "authored_by": "OpenAI Codex",
+      "reviewed_at": null,
+      "reviewed_by": null,
+      "review_notes": "Diagram regenerated from the content data with nextscholar-right-triangle-svg-v2; awaiting Mathematics and editorial review."
+    }
+  },
+  {
+    "schema_version": "1.0.0",
+    "revision": 4,
+    "stable_key": "g4-l3-523",
+    "bank_key": "g3-sec2-g4-v1",
+    "curriculum_version": "g3_math_v1_draft",
+    "school_level": "secondary_2",
+    "topic_code": "G4",
+    "primary_outcome": "4.3",
+    "title": "Find an acute angle",
+    "difficulty": 3,
+    "calculator_allowed": true,
+    "question_type": "structured",
+    "status": "draft",
+    "stem": [
+      {
+        "type": "text",
+        "text": "Use the labelled right-triangle schematic. The diagram is not drawn to scale."
+      },
+      {
+        "type": "asset_ref",
+        "asset_key": "g4-l3-523-diagram"
+      }
+    ],
+    "parts": [
+      {
+        "position": 1,
+        "label": null,
+        "prompt": [
+          {
+            "type": "text",
+            "text": "A sloping drainage channel model drops steadily towards an outlet. Its right-angled profile has an opposite side of 33 cm and an adjacent side of 56 cm relative to angle θ. Find θ correct to 1 decimal place."
+          }
+        ],
+        "marks": 3,
+        "primary_outcome": "4.3",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "rounded_dp",
+          "canonical_answer": "30.5",
+          "canonical_latex": "30.5^\\circ",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": 1,
+          "unit": {
+            "canonical": "°",
+            "accepted": [
+              "°",
+              "degrees"
+            ],
+            "required": false
+          }
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Both named sides are relative to "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\theta"
+              },
+              {
+                "type": "text",
+                "text": ", so use the tangent ratio."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Write "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\tan\\theta"
+              },
+              {
+                "type": "text",
+                "text": " as a fraction using the two given sides, then use the inverse tangent in degree mode."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Relative to θ, the opposite and adjacent sides are given, so use the tangent ratio."
+              },
+              {
+                "type": "display_math",
+                "latex": "\\tan\\theta=\\frac{33}{56}"
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "display_math",
+                "latex": "\\theta=\\tan^{-1}\\left(\\frac{33}{56}\\right)=30.510\\ldots^\\circ"
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 3,
+            "content": [
+              {
+                "type": "display_math",
+                "latex": "\\theta=30.5^\\circ"
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
+      }
+    ],
+    "total_marks": 3,
+    "assets": [
+      {
+        "asset_key": "g4-l3-523-diagram",
+        "kind": "geometry",
+        "format": "svg",
+        "path": "assets/g4-l3-523-diagram-r4.svg",
+        "alt_text": "Right-angled triangle with the acute angle θ marked. Relative to θ, the opposite side is 33 cm and the adjacent side is 56 cm. Not drawn to scale.",
+        "generation_spec": {
+          "renderer": "nextscholar-right-triangle-svg-v2",
+          "diagram_kind": "right_triangle",
+          "question_key": "g4-l3-523",
+          "outcome": "4.3",
+          "template": "find_angle",
+          "inputs": {
+            "opposite": {
+              "value": 33,
+              "unit": "cm"
+            },
+            "adjacent": {
+              "value": 56,
+              "unit": "cm"
+            }
+          },
+          "not_to_scale": true,
+          "dimensions": {
+            "opposite": {
+              "value": 33,
+              "unit": "cm"
+            },
+            "adjacent": {
+              "value": 56,
+              "unit": "cm"
+            }
+          },
+          "forbidden_visible_labels": [
+            "30.5",
+            "30.51"
+          ],
+          "unknowns": [
+            {
+              "target": "angle:C",
+              "label": "θ"
+            }
+          ],
+          "task": "find_angle",
+          "drawn_to_scale": true,
+          "viewbox": [
+            600.0,
+            388.0
+          ],
+          "points": {
+            "A": [
+              120.0,
+              268.14
+            ],
+            "B": [
+              120.0,
+              56.0
+            ],
+            "C": [
+              480.0,
+              268.14
+            ]
+          },
+          "segments": [
+            {
+              "key": "AB",
+              "from": "A",
+              "to": "B",
+              "hidden": false,
+              "role": "edge"
+            },
+            {
+              "key": "AC",
+              "from": "A",
+              "to": "C",
+              "hidden": false,
+              "role": "edge"
+            },
+            {
+              "key": "BC",
+              "from": "B",
+              "to": "C",
+              "hidden": false,
+              "role": "edge"
+            }
+          ],
+          "right_angles": [
+            {
+              "vertex": "A",
+              "arms": [
+                "B",
+                "C"
+              ],
+              "marker_size": 22
+            }
+          ],
+          "angles": [
+            {
+              "vertex": "C",
+              "arms": [
+                "A",
+                "B"
+              ],
+              "marker_key": "angle-C",
+              "drawn_degrees": 30.51,
+              "degrees": 30.51
+            }
+          ],
+          "angle_markers": [
+            {
+              "marker_key": "angle-C",
+              "center": [
+                480.0,
+                268.14
+              ],
+              "radius": 46.0,
+              "start_ray_point": [
+                120.0,
+                268.14
+              ],
+              "end_ray_point": [
+                120.0,
+                56.0
+              ],
+              "large_arc": 0,
+              "sweep": 1
+            }
+          ],
+          "labels": [
+            {
+              "text": "θ",
+              "target": "angle:C"
+            },
+            {
+              "text": "33 cm",
+              "target": "segment:AB"
+            },
+            {
+              "text": "56 cm",
+              "target": "segment:AC"
+            }
+          ],
+          "relationships": [
+            {
+              "type": "length_ratio",
+              "segments": [
+                "AB",
+                "AC"
+              ],
+              "value": 0.5893,
+              "tolerance": 0.02
+            }
+          ],
+          "min_phone_font_px": 13.13
+        },
+        "sha256": "8d8bbd955f21d4a104018855dcdb1abb524418447d76391553caa54dbdb258c7",
+        "width": 600,
+        "height": 388
+      }
+    ],
+    "provenance": {
+      "authoring_method": "original_generated",
+      "style_references": [
+        "backend_resources/sample_papers/TMS 2023 1E Math P2 (QP).pdf",
+        "backend_resources/sample_papers/TMS 2023 1E Math P2 (ANS).pdf",
+        "backend_resources/sample_papers/2022 Sec 2 Express Math EOY Anglo Chinese School with Answers.pdf",
+        "backend_resources/sample_papers/2022 Sec 2 Express Math EOY Canberra Secondary with Answers.pdf",
+        "backend_resources/sample_papers/Math - Sec2 - SA2 - 2023 - Zhonghua Sec.pdf"
+      ],
+      "created_at": "2026-10-14T14:30:00+08:00",
+      "authored_by": "OpenAI Codex",
+      "reviewed_at": null,
+      "reviewed_by": null,
+      "review_notes": "Diagram regenerated from the content data with nextscholar-right-triangle-svg-v2; awaiting Mathematics and editorial review."
+    }
+  },
+  {
+    "schema_version": "1.0.0",
+    "revision": 4,
+    "stable_key": "g4-l4-511",
+    "bank_key": "g3-sec2-g4-v1",
+    "curriculum_version": "g3_math_v1_draft",
+    "school_level": "secondary_2",
+    "topic_code": "G4",
+    "primary_outcome": "4.3",
+    "title": "Angle of elevation with observer height",
+    "difficulty": 4,
+    "calculator_allowed": true,
+    "question_type": "structured",
+    "status": "draft",
+    "stem": [
+      {
+        "type": "text",
+        "text": "Use the labelled right-triangle schematic. The diagram is not drawn to scale."
+      },
+      {
+        "type": "asset_ref",
+        "asset_key": "g4-l4-511-diagram"
+      }
+    ],
+    "parts": [
+      {
+        "position": 1,
+        "label": null,
+        "prompt": [
+          {
+            "type": "text",
+            "text": "At a nature park, a visitor stands 18 m from a vertical tower used for bird-watching. The angle of elevation from eye level to the top is 60°. Her eye is 1.6 m above the ground. How tall is the tower? Give the height h in metres, correct to 1 decimal place."
+          }
+        ],
+        "marks": 4,
+        "primary_outcome": "4.3",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "rounded_dp",
+          "canonical_answer": "32.8",
+          "canonical_latex": "32.8",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": 1,
+          "unit": null
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "First calculate the height above eye level using tangent."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Use "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\tan 60^{\\circ}=\\frac{h-1.6}{18}"
+              },
+              {
+                "type": "text",
+                "text": " to find the height above eye level, then account for the eye height."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "From the eye, the height above eye level, h − 1.6, is opposite the 60° angle and the 18 m distance is adjacent."
+              },
+              {
+                "type": "display_math",
+                "latex": "\\tan 60^\\circ=\\frac{h-1.6}{18}"
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "display_math",
+                "latex": "h-1.6=18\\tan 60^\\circ=31.177\\ldots"
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 3,
+            "content": [
+              {
+                "type": "text",
+                "text": "Add the eye height."
+              },
+              {
+                "type": "display_math",
+                "latex": "h=31.177\\ldots+1.6=32.777\\ldots"
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 4,
+            "content": [
+              {
+                "type": "display_math",
+                "latex": "h=32.8\\text{ m}"
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
+      }
+    ],
+    "total_marks": 4,
+    "assets": [
+      {
+        "asset_key": "g4-l4-511-diagram",
+        "kind": "geometry",
+        "format": "svg",
+        "path": "assets/g4-l4-511-diagram-r4.svg",
+        "alt_text": "An observer stands 18 m from a vertical tower of height h on level ground. The observer's eye is 1.6 m above the ground. A dashed eye-level line meets the tower at a right angle, and the angle of elevation from eye level to the top is 60°. Not drawn to scale.",
+        "generation_spec": {
+          "renderer": "nextscholar-right-triangle-svg-v2",
+          "diagram_kind": "right_triangle",
+          "question_key": "g4-l4-511",
+          "outcome": "4.3",
+          "template": "elevation_observer",
+          "inputs": {
+            "distance": {
+              "value": 18,
+              "unit": "m"
+            },
+            "angle": 60,
+            "eye_height": {
+              "value": 1.6,
+              "unit": "m"
+            }
+          },
+          "not_to_scale": true,
+          "dimensions": {
+            "distance": {
+              "value": 18,
+              "unit": "m"
+            },
+            "angle_degrees": 60.0,
+            "eye_height": {
+              "value": 1.6,
+              "unit": "m"
+            }
+          },
+          "forbidden_visible_labels": [
+            "32.8",
+            "32.78",
+            "31.2",
+            "31.18"
+          ],
+          "unknowns": [
+            {
+              "target": "segment:TQ",
+              "label": "h"
+            }
+          ],
+          "task": "angle_of_elevation",
+          "drawn_to_scale": true,
+          "viewbox": [
+            600.0,
+            470.0
+          ],
+          "points": {
+            "F": [
+              217.62,
+              350.0
+            ],
+            "E": [
+              217.62,
+              335.36
+            ],
+            "T": [
+              382.38,
+              350.0
+            ],
+            "P": [
+              382.38,
+              335.36
+            ],
+            "Q": [
+              382.38,
+              50.0
+            ]
+          },
+          "segments": [
+            {
+              "key": "FT",
+              "from": "F",
+              "to": "T",
+              "hidden": false,
+              "role": "ground"
+            },
+            {
+              "key": "TQ",
+              "from": "T",
+              "to": "Q",
+              "hidden": false,
+              "role": "tower"
+            },
+            {
+              "key": "FE",
+              "from": "F",
+              "to": "E",
+              "hidden": false,
+              "role": "observer"
+            },
+            {
+              "key": "EP",
+              "from": "E",
+              "to": "P",
+              "hidden": true,
+              "role": "eye_level"
+            },
+            {
+              "key": "EQ",
+              "from": "E",
+              "to": "Q",
+              "hidden": false,
+              "role": "line_of_sight"
+            }
+          ],
+          "right_angles": [
+            {
+              "vertex": "P",
+              "arms": [
+                "E",
+                "Q"
+              ],
+              "marker_size": 18
+            }
+          ],
+          "angles": [
+            {
+              "vertex": "E",
+              "arms": [
+                "P",
+                "Q"
+              ],
+              "marker_key": "angle-E",
+              "drawn_degrees": 60.0,
+              "degrees": 60.0
+            }
+          ],
+          "angle_markers": [
+            {
+              "marker_key": "angle-E",
+              "center": [
+                217.62,
+                335.36
+              ],
+              "radius": 46.0,
+              "start_ray_point": [
+                382.38,
+                335.36
+              ],
+              "end_ray_point": [
+                382.38,
+                50.0
+              ],
+              "large_arc": 0,
+              "sweep": 0
+            }
+          ],
+          "labels": [
+            {
+              "text": "60°",
+              "target": "angle:E"
+            },
+            {
+              "text": "18 m",
+              "target": "segment:FT"
+            },
+            {
+              "text": "1.6 m",
+              "target": "segment:FE"
+            },
+            {
+              "text": "h",
+              "target": "segment:TQ"
+            }
+          ],
+          "relationships": [
+            {
+              "type": "collinear",
+              "points": [
+                "T",
+                "P",
+                "Q"
+              ]
+            },
+            {
+              "type": "parallel",
+              "segments": [
+                "FT",
+                "EP"
+              ]
+            },
+            {
+              "type": "length_ratio",
+              "segments": [
+                "FE",
+                "FT"
+              ],
+              "value": 0.0889,
+              "tolerance": 0.02
+            }
+          ],
+          "min_phone_font_px": 13.13
+        },
+        "sha256": "2d9aed2f6b190a6e8b69d03ba787c62876b2b04cfdc994dc0dec3f02f0c27fd2",
+        "width": 600,
+        "height": 470
+      }
+    ],
+    "provenance": {
+      "authoring_method": "original_generated",
+      "style_references": [
+        "backend_resources/sample_papers/TMS 2023 1E Math P2 (QP).pdf",
+        "backend_resources/sample_papers/TMS 2023 1E Math P2 (ANS).pdf",
+        "backend_resources/sample_papers/2022 Sec 2 Express Math EOY Anglo Chinese School with Answers.pdf",
+        "backend_resources/sample_papers/2022 Sec 2 Express Math EOY Canberra Secondary with Answers.pdf",
+        "backend_resources/sample_papers/Math - Sec2 - SA2 - 2023 - Zhonghua Sec.pdf"
+      ],
+      "created_at": "2026-10-14T14:30:00+08:00",
+      "authored_by": "OpenAI Codex",
+      "reviewed_at": null,
+      "reviewed_by": null,
+      "review_notes": "Pre-review cleanup: context rewritten, worked steps split by mark, duplicate numbers varied where listed; awaiting Mathematics and editorial review."
+    }
+  },
+  {
+    "schema_version": "1.0.0",
+    "revision": 4,
+    "stable_key": "g4-l4-512",
+    "bank_key": "g3-sec2-g4-v1",
+    "curriculum_version": "g3_math_v1_draft",
+    "school_level": "secondary_2",
+    "topic_code": "G4",
+    "primary_outcome": "4.3",
+    "title": "Angle of elevation with observer height",
+    "difficulty": 4,
+    "calculator_allowed": true,
+    "question_type": "structured",
+    "status": "draft",
+    "stem": [
+      {
+        "type": "text",
+        "text": "Use the labelled right-triangle schematic. The diagram is not drawn to scale."
+      },
+      {
+        "type": "asset_ref",
+        "asset_key": "g4-l4-512-diagram"
+      }
+    ],
+    "parts": [
+      {
+        "position": 1,
+        "label": null,
+        "prompt": [
+          {
+            "type": "text",
+            "text": "A student stands 19 m from a vertical tower that holds the school bell. The angle of elevation from eye level to the top is 30°, and the student's eye is 1.6 m above the ground. Work out the height h of the tower in metres, correct to 1 decimal place."
+          }
+        ],
+        "marks": 4,
+        "primary_outcome": "4.3",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "rounded_dp",
+          "canonical_answer": "12.6",
+          "canonical_latex": "12.6",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": 1,
+          "unit": null
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "First calculate the height above eye level using tangent."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Use "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\tan 30^{\\circ}=\\frac{h-1.6}{19}"
+              },
+              {
+                "type": "text",
+                "text": " to find the height above eye level, then account for the eye height."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "From the eye, the height above eye level, h − 1.6, is opposite the 30° angle and the 19 m distance is adjacent."
+              },
+              {
+                "type": "display_math",
+                "latex": "\\tan 30^\\circ=\\frac{h-1.6}{19}"
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "display_math",
+                "latex": "h-1.6=19\\tan 30^\\circ=10.970\\ldots"
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 3,
+            "content": [
+              {
+                "type": "text",
+                "text": "Add the eye height."
+              },
+              {
+                "type": "display_math",
+                "latex": "h=10.970\\ldots+1.6=12.570\\ldots"
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 4,
+            "content": [
+              {
+                "type": "display_math",
+                "latex": "h=12.6\\text{ m}"
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
+      }
+    ],
+    "total_marks": 4,
+    "assets": [
+      {
+        "asset_key": "g4-l4-512-diagram",
+        "kind": "geometry",
+        "format": "svg",
+        "path": "assets/g4-l4-512-diagram-r4.svg",
+        "alt_text": "An observer stands 19 m from a vertical tower of height h on level ground. The observer's eye is 1.6 m above the ground. A dashed eye-level line meets the tower at a right angle, and the angle of elevation from eye level to the top is 30°. Not drawn to scale.",
+        "generation_spec": {
+          "renderer": "nextscholar-right-triangle-svg-v2",
+          "diagram_kind": "right_triangle",
+          "question_key": "g4-l4-512",
+          "outcome": "4.3",
+          "template": "elevation_observer",
+          "inputs": {
+            "distance": {
+              "value": 19,
+              "unit": "m"
+            },
+            "angle": 30,
+            "eye_height": {
+              "value": 1.6,
+              "unit": "m"
+            }
+          },
+          "not_to_scale": true,
+          "dimensions": {
+            "distance": {
+              "value": 19,
+              "unit": "m"
+            },
+            "angle_degrees": 30.0,
+            "eye_height": {
+              "value": 1.6,
+              "unit": "m"
+            }
+          },
+          "forbidden_visible_labels": [
+            "12.6",
+            "12.57",
+            "11.0",
+            "11",
+            "10.97"
+          ],
+          "unknowns": [
+            {
+              "target": "segment:TQ",
+              "label": "h"
+            }
+          ],
+          "task": "angle_of_elevation",
+          "drawn_to_scale": true,
+          "viewbox": [
+            600.0,
+            368.0
+          ],
+          "points": {
+            "F": [
+              150.0,
+              248.47
+            ],
+            "E": [
+              150.0,
+              223.21
+            ],
+            "T": [
+              450.0,
+              248.47
+            ],
+            "P": [
+              450.0,
+              223.21
+            ],
+            "Q": [
+              450.0,
+              50.0
+            ]
+          },
+          "segments": [
+            {
+              "key": "FT",
+              "from": "F",
+              "to": "T",
+              "hidden": false,
+              "role": "ground"
+            },
+            {
+              "key": "TQ",
+              "from": "T",
+              "to": "Q",
+              "hidden": false,
+              "role": "tower"
+            },
+            {
+              "key": "FE",
+              "from": "F",
+              "to": "E",
+              "hidden": false,
+              "role": "observer"
+            },
+            {
+              "key": "EP",
+              "from": "E",
+              "to": "P",
+              "hidden": true,
+              "role": "eye_level"
+            },
+            {
+              "key": "EQ",
+              "from": "E",
+              "to": "Q",
+              "hidden": false,
+              "role": "line_of_sight"
+            }
+          ],
+          "right_angles": [
+            {
+              "vertex": "P",
+              "arms": [
+                "E",
+                "Q"
+              ],
+              "marker_size": 18
+            }
+          ],
+          "angles": [
+            {
+              "vertex": "E",
+              "arms": [
+                "P",
+                "Q"
+              ],
+              "marker_key": "angle-E",
+              "drawn_degrees": 30.0,
+              "degrees": 30.0
+            }
+          ],
+          "angle_markers": [
+            {
+              "marker_key": "angle-E",
+              "center": [
+                150.0,
+                223.21
+              ],
+              "radius": 46.0,
+              "start_ray_point": [
+                450.0,
+                223.21
+              ],
+              "end_ray_point": [
+                450.0,
+                50.0
+              ],
+              "large_arc": 0,
+              "sweep": 0
+            }
+          ],
+          "labels": [
+            {
+              "text": "30°",
+              "target": "angle:E"
+            },
+            {
+              "text": "19 m",
+              "target": "segment:FT"
+            },
+            {
+              "text": "1.6 m",
+              "target": "segment:FE"
+            },
+            {
+              "text": "h",
+              "target": "segment:TQ"
+            }
+          ],
+          "relationships": [
+            {
+              "type": "collinear",
+              "points": [
+                "T",
+                "P",
+                "Q"
+              ]
+            },
+            {
+              "type": "parallel",
+              "segments": [
+                "FT",
+                "EP"
+              ]
+            },
+            {
+              "type": "length_ratio",
+              "segments": [
+                "FE",
+                "FT"
+              ],
+              "value": 0.0842,
+              "tolerance": 0.02
+            }
+          ],
+          "min_phone_font_px": 13.13
+        },
+        "sha256": "383c1a7181651617252250efec86719b520eab07da9ed57483e20304ce5c6ede",
+        "width": 600,
+        "height": 368
+      }
+    ],
+    "provenance": {
+      "authoring_method": "original_generated",
+      "style_references": [
+        "backend_resources/sample_papers/TMS 2023 1E Math P2 (QP).pdf",
+        "backend_resources/sample_papers/TMS 2023 1E Math P2 (ANS).pdf",
+        "backend_resources/sample_papers/2022 Sec 2 Express Math EOY Anglo Chinese School with Answers.pdf",
+        "backend_resources/sample_papers/2022 Sec 2 Express Math EOY Canberra Secondary with Answers.pdf",
+        "backend_resources/sample_papers/Math - Sec2 - SA2 - 2023 - Zhonghua Sec.pdf"
+      ],
+      "created_at": "2026-10-14T14:30:00+08:00",
+      "authored_by": "OpenAI Codex",
+      "reviewed_at": null,
+      "reviewed_by": null,
+      "review_notes": "Pre-review cleanup: context rewritten, worked steps split by mark, duplicate numbers varied where listed; awaiting Mathematics and editorial review."
+    }
+  }
+]

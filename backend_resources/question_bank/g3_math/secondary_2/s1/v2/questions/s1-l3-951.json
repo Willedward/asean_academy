@@ -1,0 +1,198 @@
+{
+  "schema_version": "1.0.0",
+  "revision": 2,
+  "stable_key": "s1-l3-951",
+  "bank_key": "g3-sec2-s1-v2",
+  "curriculum_version": "g3_math_v1_draft",
+  "school_level": "secondary_2",
+  "topic_code": "S1",
+  "primary_outcome": "1.5",
+  "title": "Reading a stem-and-leaf diagram",
+  "difficulty": 3,
+  "calculator_allowed": false,
+  "question_type": "structured",
+  "status": "draft",
+  "stem": [
+    {
+      "type": "text",
+      "text": "The stem-and-leaf diagram shows a set of values."
+    },
+    {
+      "type": "asset_ref",
+      "asset_key": "s1-l3-951-diagram"
+    }
+  ],
+  "parts": [
+    {
+      "position": 1,
+      "label": null,
+      "prompt": [
+        {
+          "type": "text",
+          "text": "How many values are at least 25?"
+        }
+      ],
+      "marks": 3,
+      "primary_outcome": "1.5",
+      "secondary_outcomes": [],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "4",
+        "canonical_latex": "4",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "hints": [
+        {
+          "stage": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Use the key to turn each stem-and-leaf entry into a number."
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Count the entries that are 25 or more, working through the rows from the top."
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "display_math",
+              "latex": "\\text{Values at least }25:\\ 25,28,31,36"
+            }
+          ],
+          "mark_type": "M",
+          "mark_value": 2
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "display_math",
+              "latex": "\\text{Number of values}=4"
+            }
+          ],
+          "mark_type": "A",
+          "mark_value": 1
+        }
+      ]
+    }
+  ],
+  "total_marks": 3,
+  "assets": [
+    {
+      "asset_key": "s1-l3-951-diagram",
+      "kind": "chart",
+      "format": "svg",
+      "path": "assets/s1-l3-951-diagram-r2.svg",
+      "alt_text": "Stem-and-leaf diagram. stem 1, leaves 2 4 7; stem 2, leaves 0 0 5 8; stem 3, leaves 1 6. Key: 2 | 5 = 25.",
+      "generation_spec": {
+        "renderer": "nextscholar-data-chart-svg-v1",
+        "diagram_kind": "stem_leaf",
+        "question_key": "s1-l3-951",
+        "outcome": "1.5",
+        "template": "stem_leaf",
+        "inputs": {
+          "rows": [
+            {
+              "stem": 1,
+              "leaves": [
+                2,
+                4,
+                7
+              ]
+            },
+            {
+              "stem": 2,
+              "leaves": [
+                0,
+                0,
+                5,
+                8
+              ]
+            },
+            {
+              "stem": 3,
+              "leaves": [
+                1,
+                6
+              ]
+            }
+          ],
+          "key": "2 | 5 = 25",
+          "title": "Stem-and-leaf diagram"
+        },
+        "viewbox": [
+          720,
+          480
+        ],
+        "chart_marks": [
+          {
+            "key": "row-0",
+            "kind": "stem-leaf-row",
+            "value": "1|2 4 7",
+            "tag": "text",
+            "geometry": {
+              "x": "335",
+              "y": "125"
+            }
+          },
+          {
+            "key": "row-1",
+            "kind": "stem-leaf-row",
+            "value": "2|0 0 5 8",
+            "tag": "text",
+            "geometry": {
+              "x": "335",
+              "y": "183"
+            }
+          },
+          {
+            "key": "row-2",
+            "kind": "stem-leaf-row",
+            "value": "3|1 6",
+            "tag": "text",
+            "geometry": {
+              "x": "335",
+              "y": "241"
+            }
+          }
+        ],
+        "chart_ticks": [],
+        "forbidden_visible_labels": [],
+        "min_phone_font_px": 12.43
+      },
+      "sha256": "6a9bf5231f7a4f51fb9c72b5ae283c34091e7564893211291f4e1a2b3348cee4",
+      "width": 720,
+      "height": 480
+    }
+  ],
+  "provenance": {
+    "authoring_method": "original_generated",
+    "style_references": [
+      "backend_resources/sample_papers/TMS 2023 1E Math P2 (QP).pdf",
+      "backend_resources/sample_papers/TMS 2023 1E Math P2 (ANS).pdf",
+      "backend_resources/sample_papers/2022 Sec 2 Express Math EOY Anglo Chinese School with Answers.pdf",
+      "backend_resources/sample_papers/2022 Sec 2 Express Math EOY Canberra Secondary with Answers.pdf",
+      "backend_resources/sample_papers/Math - Sec2 - SA2 - 2023 - Zhonghua Sec.pdf"
+    ],
+    "created_at": "2026-10-18T16:00:00+08:00",
+    "authored_by": "OpenAI Codex",
+    "reviewed_at": null,
+    "reviewed_by": null,
+    "review_notes": "Diagram regenerated from the content data with nextscholar-data-chart-svg-v1; awaiting Mathematics and editorial review."
+  }
+}

@@ -1,0 +1,483 @@
+{
+  "schema_version": "1.0.0",
+  "revision": 5,
+  "stable_key": "n6-lesson-05",
+  "course_key": "g3-sec1-math",
+  "unit_key": "g3-sec1-n6",
+  "position": 5,
+  "status": "draft",
+  "title": "Gradient of a linear graph as the ratio of vertical change to horizontal change",
+  "summary": "Calculate and interpret positive, negative, zero and fractional gradients from points, graphs and contexts.",
+  "outcomes": [
+    "6.5"
+  ],
+  "prerequisite_lessons": [
+    "n6-lesson-04"
+  ],
+  "estimated_minutes": 50,
+  "objectives": [
+    "Calculate gradient from vertical and horizontal changes.",
+    "Find gradient from two coordinates using a consistent subtraction order.",
+    "Use equal gradients to solve problems involving parallel or collinear lines."
+  ],
+  "mastery_policy_key": "n6-default-v1",
+  "sections": [
+    {
+      "stable_key": "n6-gradient-method",
+      "position": 1,
+      "type": "explanation",
+      "title": "Calculate vertical change over horizontal change",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Gradient measures how y changes as x increases. Choose two distinct points on the line and subtract their coordinates in the same order. The numerator is the signed vertical change and the denominator is the signed horizontal change."
+        },
+        {
+          "type": "display_math",
+          "latex": "m=\\frac{\\text{vertical change}}{\\text{horizontal change}}=\\frac{y_2-y_1}{x_2-x_1}"
+        },
+        {
+          "type": "asset_ref",
+          "asset_key": "n6-lesson-05-gradient"
+        },
+        {
+          "type": "text",
+          "text": "In the diagram, moving from (1, 1) to (5, 3) gives a horizontal change of 4 and a vertical change of 2, so the gradient is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{2}{4}=\\frac{1}{2}"
+        },
+        {
+          "type": "text",
+          "text": ". Reversing both point orders gives "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{-2}{-4}"
+        },
+        {
+          "type": "text",
+          "text": ", the same result."
+        }
+      ]
+    },
+    {
+      "stable_key": "n6-gradient-sign-steepness",
+      "position": 2,
+      "type": "explanation",
+      "title": "Interpret sign, steepness and units",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A line rising from left to right has positive gradient; a falling line has negative gradient. A horizontal line has zero vertical change and gradient 0. A vertical line has zero horizontal change, so its gradient is undefined because division by zero is impossible."
+        },
+        {
+          "type": "text",
+          "text": "For axes with equal visual scaling, a larger absolute gradient appears steeper. When the axes represent different quantities, attach units: a distance-time gradient may be kilometres per hour, while a cost-quantity gradient may be dollars per item."
+        },
+        {
+          "type": "display_math",
+          "latex": "\\text{gradient units}=\\frac{\\text{vertical-axis units}}{\\text{horizontal-axis units}}"
+        }
+      ]
+    },
+    {
+      "stable_key": "n6-gradient-parallel-collinear",
+      "position": 3,
+      "type": "explanation",
+      "title": "Use gradients for parallel and collinear lines",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Parallel non-vertical lines have equal gradients because they rise or fall at the same rate. Points are collinear when the gradient between one pair matches the gradient between another pair on the same proposed line."
+        },
+        {
+          "type": "text",
+          "text": "Equal gradients alone do not prove that two equations represent the same line: parallel lines can have different intercepts. To prove that a point lies on a given line, substitute it into the equation or show both the correct gradient and a shared point."
+        },
+        {
+          "type": "display_math",
+          "latex": "m_1=m_2\\Rightarrow\\text{parallel or the same line, depending on intercepts}"
+        }
+      ]
+    },
+    {
+      "stable_key": "n6-gradient-example",
+      "position": 4,
+      "type": "worked_example",
+      "title": "Worked example: gradient from two points",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Find the gradient of the line through (−3, 8) and (2, −7), and interpret its sign."
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Calculate the signed vertical change."
+            },
+            {
+              "type": "display_math",
+              "latex": "-7-8=-15"
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Calculate the matching horizontal change, in the same order."
+            },
+            {
+              "type": "display_math",
+              "latex": "2-(-3)=5"
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "Divide and interpret."
+            },
+            {
+              "type": "display_math",
+              "latex": "m=\\frac{-15}{5}=-3"
+            }
+          ]
+        }
+      ],
+      "verification_note": "The negative result agrees with the line falling as x increases: moving 1 unit right corresponds to moving 3 units down. Taking the points in the other order gives 15 ÷ (−5) = −3 as well."
+    },
+    {
+      "stable_key": "n6-gradient-missing-coordinate-example",
+      "position": 5,
+      "type": "worked_example",
+      "title": "Worked example: use a parallel gradient",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "The line through (1, 4) and (k, 10) is parallel to a line of gradient "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{3}{2}"
+        },
+        {
+          "type": "text",
+          "text": ". Find k."
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Parallel lines have the same gradient."
+            },
+            {
+              "type": "display_math",
+              "latex": "\\frac{10-4}{k-1}=\\frac32"
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Cross-multiply and solve."
+            },
+            {
+              "type": "display_math",
+              "latex": "\\frac6{k-1}=\\frac32\\Rightarrow12=3(k-1)\\Rightarrow k=5"
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "Check using the two completed points."
+            },
+            {
+              "type": "display_math",
+              "latex": "\\frac{10-4}{5-1}=\\frac64=\\frac32"
+            }
+          ]
+        }
+      ],
+      "verification_note": "The verified gradient equals 3/2, and k = 5 places the second point to the right of the first, consistent with a positive gradient."
+    },
+    {
+      "stable_key": "n6-gradient-recall",
+      "position": 6,
+      "type": "active_recall",
+      "title": "Check your understanding",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "A line rises 12 units while moving 8 units to the right. Find its gradient."
+        }
+      ],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "1.5",
+        "canonical_latex": "1.5",
+        "accepted_answers": [
+          "3/2"
+        ],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "feedback": [
+        {
+          "type": "text",
+          "text": "Gradient = vertical change ÷ horizontal change = 12 ÷ 8 = 1.5, which is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{3}{2}"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ]
+    },
+    {
+      "stable_key": "n6-lesson-05-summary",
+      "position": 7,
+      "type": "summary",
+      "title": "Method checklist",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Subtract y-coordinates and x-coordinates in the same point order, simplify the ratio, and use the sign to check whether the line should rise or fall from left to right."
+        },
+        {
+          "type": "text",
+          "text": "State gradient units in context. Equal gradients identify parallel directions; combine gradient with a shared point or intercept when deciding whether two descriptions give the same line."
+        }
+      ]
+    }
+  ],
+  "assets": [
+    {
+      "asset_key": "n6-lesson-05-gradient",
+      "kind": "chart",
+      "format": "svg",
+      "path": "assets/n6-lesson-05-gradient-r5.svg",
+      "alt_text": "Line through (1, 1) and (5, 3) with equal unit scales. From (1, 1) to (5, 3) the horizontal change is 4 and the vertical change is 2.",
+      "generation_spec": {
+        "renderer": "nextscholar-data-chart-svg-v1",
+        "diagram_kind": "line_graph",
+        "lesson_key": "n6-lesson-05",
+        "template": "line_graph",
+        "inputs": {
+          "lines": [
+            {
+              "a": 1,
+              "b": -2,
+              "c": -1
+            }
+          ],
+          "x_min": -1,
+          "x_max": 6,
+          "y_min": -1,
+          "y_max": 4,
+          "points": [
+            {
+              "x": 1,
+              "y": 1,
+              "label": "(1, 1)",
+              "dx": 12,
+              "dy": 24
+            },
+            {
+              "x": 5,
+              "y": 3,
+              "label": "(5, 3)",
+              "dx": -12,
+              "dy": -14,
+              "anchor": "end"
+            }
+          ],
+          "title": "Gradient from two points",
+          "alt_text": "Line through (1, 1) and (5, 3) with equal unit scales. From (1, 1) to (5, 3) the horizontal change is 4 and the vertical change is 2."
+        },
+        "viewbox": [
+          720,
+          535
+        ],
+        "chart_marks": [
+          {
+            "key": "line-0",
+            "kind": "line",
+            "value": "1,-2,-1",
+            "tag": "line",
+            "geometry": {
+              "x1": "104",
+              "y1": "399",
+              "x2": "636",
+              "y2": "133"
+            }
+          },
+          {
+            "key": "point-0",
+            "kind": "point",
+            "value": "1,1",
+            "tag": "circle",
+            "geometry": {
+              "cx": "256",
+              "cy": "323",
+              "r": "8"
+            }
+          },
+          {
+            "key": "point-1",
+            "kind": "point",
+            "value": "5,3",
+            "tag": "circle",
+            "geometry": {
+              "cx": "560",
+              "cy": "171",
+              "r": "8"
+            }
+          }
+        ],
+        "chart_ticks": [
+          {
+            "key": "x:-1",
+            "axis": "x",
+            "value": "-1",
+            "position": "104",
+            "label": "-1"
+          },
+          {
+            "key": "x:0",
+            "axis": "x",
+            "value": "0",
+            "position": "180",
+            "label": "0"
+          },
+          {
+            "key": "x:1",
+            "axis": "x",
+            "value": "1",
+            "position": "256",
+            "label": "1"
+          },
+          {
+            "key": "x:2",
+            "axis": "x",
+            "value": "2",
+            "position": "332",
+            "label": "2"
+          },
+          {
+            "key": "x:3",
+            "axis": "x",
+            "value": "3",
+            "position": "408",
+            "label": "3"
+          },
+          {
+            "key": "x:4",
+            "axis": "x",
+            "value": "4",
+            "position": "484",
+            "label": "4"
+          },
+          {
+            "key": "x:5",
+            "axis": "x",
+            "value": "5",
+            "position": "560",
+            "label": "5"
+          },
+          {
+            "key": "x:6",
+            "axis": "x",
+            "value": "6",
+            "position": "636",
+            "label": "6"
+          },
+          {
+            "key": "y:-1",
+            "axis": "y",
+            "value": "-1",
+            "position": "475",
+            "label": "-1"
+          },
+          {
+            "key": "y:0",
+            "axis": "y",
+            "value": "0",
+            "position": "399",
+            "label": "0"
+          },
+          {
+            "key": "y:1",
+            "axis": "y",
+            "value": "1",
+            "position": "323",
+            "label": "1"
+          },
+          {
+            "key": "y:2",
+            "axis": "y",
+            "value": "2",
+            "position": "247",
+            "label": "2"
+          },
+          {
+            "key": "y:3",
+            "axis": "y",
+            "value": "3",
+            "position": "171",
+            "label": "3"
+          },
+          {
+            "key": "y:4",
+            "axis": "y",
+            "value": "4",
+            "position": "95",
+            "label": "4"
+          }
+        ],
+        "forbidden_visible_labels": [],
+        "min_phone_font_px": 12.43,
+        "axis": {
+          "x_min": -1.0,
+          "x_max": 6.0,
+          "y_min": -1.0,
+          "y_max": 4.0
+        },
+        "unit_px": "76"
+      },
+      "sha256": "528f4f9cab673a43153f534df218923922afdef8b981c8aaa4c95d4a287377a0",
+      "width": 720,
+      "height": 535
+    }
+  ],
+  "provenance": {
+    "authoring_method": "original_authored",
+    "created_at": "2026-10-14T01:02:52+08:00",
+    "authored_by": "ASEAN Academy content team with OpenAI Codex",
+    "reviewed_at": null,
+    "reviewed_by": null,
+    "review_notes": "Diagram regenerated from the content data with nextscholar-data-chart-svg-v1; awaiting Mathematics and editorial review."
+  }
+}

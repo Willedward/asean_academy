@@ -1,0 +1,264 @@
+{
+  "schema_version": "1.0.0",
+  "revision": 6,
+  "stable_key": "s1-l4-513",
+  "bank_key": "g3-sec2-s1-v1",
+  "curriculum_version": "g3_math_v1_draft",
+  "school_level": "secondary_2",
+  "topic_code": "S1",
+  "primary_outcome": "1.7",
+  "title": "True frequency density from a histogram",
+  "difficulty": 4,
+  "calculator_allowed": true,
+  "question_type": "structured",
+  "status": "draft",
+  "stem": [
+    {
+      "type": "text",
+      "text": "Use the data display together with the information in the question."
+    },
+    {
+      "type": "asset_ref",
+      "asset_key": "s1-l4-513-diagram"
+    }
+  ],
+  "parts": [
+    {
+      "position": 1,
+      "label": null,
+      "prompt": [
+        {
+          "type": "text",
+          "text": "A misleading histogram uses frequency as bar height. A class of width 5 has frequency 10, and a class of width 15 has frequency 45. The second bar is 4.5 times as tall as the first. The frequency density of the second class is how many times the frequency density of the first class?"
+        }
+      ],
+      "marks": 4,
+      "primary_outcome": "1.7",
+      "secondary_outcomes": [],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "1.5",
+        "canonical_latex": "1.5",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "hints": [
+        {
+          "stage": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Frequency density is frequency divided by class width."
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Find the density of each class, then divide the second density by the first."
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Find each frequency density. "
+            },
+            {
+              "type": "display_math",
+              "latex": "\\frac{10}{5}=2,\\quad\\frac{45}{15}=3"
+            }
+          ],
+          "mark_type": "M",
+          "mark_value": 3
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "So the true ratio of densities is "
+            },
+            {
+              "type": "display_math",
+              "latex": "\\frac{3}{2}=1.5"
+            }
+          ],
+          "mark_type": "A",
+          "mark_value": 1
+        }
+      ]
+    }
+  ],
+  "total_marks": 4,
+  "assets": [
+    {
+      "asset_key": "s1-l4-513-diagram",
+      "kind": "chart",
+      "format": "svg",
+      "path": "assets/s1-l4-513-diagram-r6.svg",
+      "alt_text": "Histogram with 2 classes; frequency values 10, 45.",
+      "generation_spec": {
+        "renderer": "nextscholar-data-chart-svg-v1",
+        "diagram_kind": "histogram",
+        "question_key": "s1-l4-513",
+        "outcome": "1.7",
+        "template": "histogram",
+        "inputs": {
+          "title": "Class frequencies",
+          "bins": [
+            {
+              "start": 0,
+              "end": 5,
+              "height": 10
+            },
+            {
+              "start": 5,
+              "end": 20,
+              "height": 45
+            }
+          ],
+          "y_max": 50,
+          "tick_step": 10,
+          "y_label": "Frequency",
+          "forbidden_visible_labels": [
+            "35"
+          ]
+        },
+        "viewbox": [
+          720,
+          480
+        ],
+        "chart_marks": [
+          {
+            "key": "bin-0",
+            "kind": "histogram-bin",
+            "value": "10",
+            "tag": "rect",
+            "geometry": {
+              "x": "90",
+              "y": "323",
+              "width": "147.5",
+              "height": "62"
+            }
+          },
+          {
+            "key": "bin-1",
+            "kind": "histogram-bin",
+            "value": "45",
+            "tag": "rect",
+            "geometry": {
+              "x": "237.5",
+              "y": "106",
+              "width": "442.5",
+              "height": "279"
+            }
+          }
+        ],
+        "chart_ticks": [
+          {
+            "key": "y:0",
+            "axis": "y",
+            "value": "0",
+            "position": "385",
+            "label": "0"
+          },
+          {
+            "key": "y:10",
+            "axis": "y",
+            "value": "10",
+            "position": "323",
+            "label": "10"
+          },
+          {
+            "key": "y:20",
+            "axis": "y",
+            "value": "20",
+            "position": "261",
+            "label": "20"
+          },
+          {
+            "key": "y:30",
+            "axis": "y",
+            "value": "30",
+            "position": "199",
+            "label": "30"
+          },
+          {
+            "key": "y:40",
+            "axis": "y",
+            "value": "40",
+            "position": "137",
+            "label": "40"
+          },
+          {
+            "key": "y:50",
+            "axis": "y",
+            "value": "50",
+            "position": "75",
+            "label": "50"
+          },
+          {
+            "key": "x:0",
+            "axis": "x",
+            "value": "0",
+            "position": "90",
+            "label": "0"
+          },
+          {
+            "key": "x:5",
+            "axis": "x",
+            "value": "5",
+            "position": "237.5",
+            "label": "5"
+          },
+          {
+            "key": "x:20",
+            "axis": "x",
+            "value": "20",
+            "position": "680",
+            "label": "20"
+          }
+        ],
+        "forbidden_visible_labels": [
+          "35"
+        ],
+        "min_phone_font_px": 12.43,
+        "axis": {
+          "x_min": 0.0,
+          "x_max": 20.0,
+          "y_min": 0,
+          "y_max": 50.0,
+          "tick_step": 10.0
+        }
+      },
+      "sha256": "b844331bef9140b2e5f686d1bd28fdc9d79aa1d00ffebce9801a73c12e2bd2f0",
+      "width": 720,
+      "height": 480
+    }
+  ],
+  "provenance": {
+    "authoring_method": "original_generated",
+    "style_references": [
+      "backend_resources/sample_papers/TMS 2023 1E Math P2 (QP).pdf",
+      "backend_resources/sample_papers/TMS 2023 1E Math P2 (ANS).pdf",
+      "backend_resources/sample_papers/2022 Sec 2 Express Math EOY Anglo Chinese School with Answers.pdf",
+      "backend_resources/sample_papers/2022 Sec 2 Express Math EOY Canberra Secondary with Answers.pdf",
+      "backend_resources/sample_papers/Math - Sec2 - SA2 - 2023 - Zhonghua Sec.pdf"
+    ],
+    "created_at": "2026-10-15T22:00:00+08:00",
+    "authored_by": "OpenAI Codex",
+    "reviewed_at": null,
+    "reviewed_by": null,
+    "review_notes": "Diagram regenerated from the content data with nextscholar-data-chart-svg-v1; awaiting Mathematics and editorial review."
+  }
+}

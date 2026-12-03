@@ -1,0 +1,239 @@
+{
+  "schema_version": "1.0.0",
+  "revision": 4,
+  "stable_key": "g5-l1-515",
+  "bank_key": "g3-sec2-g5-v1",
+  "curriculum_version": "g3_math_v1_draft",
+  "school_level": "secondary_2",
+  "topic_code": "G5",
+  "primary_outcome": "5.6",
+  "title": "Curved area of a hemisphere",
+  "difficulty": 1,
+  "calculator_allowed": true,
+  "question_type": "structured",
+  "status": "draft",
+  "stem": [
+    {
+      "type": "text",
+      "text": "Use the labelled mensuration schematic. The diagram is not drawn to scale."
+    },
+    {
+      "type": "asset_ref",
+      "asset_key": "g5-l1-515-diagram"
+    }
+  ],
+  "parts": [
+    {
+      "position": 1,
+      "label": null,
+      "prompt": [
+        {
+          "type": "text",
+          "text": "A gardener lines a hanging basket with moss. The basket is an open hemisphere, and the open hemisphere has radius 10 cm. Its curved surface area is kπ cm². Find k."
+        }
+      ],
+      "marks": 1,
+      "primary_outcome": "5.6",
+      "secondary_outcomes": [],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "200",
+        "canonical_latex": "200",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "hints": [
+        {
+          "stage": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "An open hemisphere uses only half the sphere’s curved surface."
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Halve the sphere’s surface-area formula to get "
+            },
+            {
+              "type": "inline_math",
+              "latex": "2\\pi r^{2}"
+            },
+            {
+              "type": "text",
+              "text": ", then compare with "
+            },
+            {
+              "type": "inline_math",
+              "latex": "k\\pi"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "display_math",
+              "latex": "A=\\tfrac12\\times4\\pi(10)^2=2\\pi(10)^2=200\\pi"
+            },
+            {
+              "type": "text",
+              "text": "so k = 200."
+            }
+          ],
+          "mark_type": "A",
+          "mark_value": 1
+        }
+      ]
+    }
+  ],
+  "total_marks": 1,
+  "assets": [
+    {
+      "asset_key": "g5-l1-515-diagram",
+      "kind": "geometry",
+      "format": "svg",
+      "path": "assets/g5-l1-515-diagram-r4.svg",
+      "alt_text": "Open hemisphere (a bowl) with radius r = 10 cm drawn from the centre of the rim to its edge. Not drawn to scale.",
+      "generation_spec": {
+        "renderer": "nextscholar-mensuration-svg-v2",
+        "diagram_kind": "hemisphere",
+        "question_key": "g5-l1-515",
+        "outcome": "5.6",
+        "template": "hemisphere_curved_area",
+        "inputs": {
+          "radius": {
+            "value": 10,
+            "unit": "cm"
+          }
+        },
+        "not_to_scale": true,
+        "dimensions": {
+          "radius": {
+            "value": 10,
+            "unit": "cm"
+          },
+          "open": true
+        },
+        "forbidden_visible_labels": [
+          "200",
+          "200π",
+          "628.3",
+          "628.32"
+        ],
+        "unknowns": [],
+        "solids": [
+          {
+            "type": "hemisphere",
+            "open": true,
+            "points": {
+              "O": "O",
+              "L": "L",
+              "R": "R"
+            }
+          }
+        ],
+        "viewbox": [
+          600.0,
+          425.0
+        ],
+        "points": {
+          "O": [
+            300.0,
+            124.6
+          ],
+          "L": [
+            110.0,
+            124.6
+          ],
+          "R": [
+            490.0,
+            124.6
+          ]
+        },
+        "segments": [
+          {
+            "key": "OR",
+            "from": "O",
+            "to": "R",
+            "hidden": false,
+            "role": "edge"
+          }
+        ],
+        "ellipses": {
+          "rim": {
+            "center": "O",
+            "rx": 190.0,
+            "ry": 64.6
+          }
+        },
+        "right_angles": [],
+        "leaders": [
+          {
+            "target": "segment:OR",
+            "from": [
+              395.0,
+              124.6
+            ],
+            "to": [
+              439.02,
+              51.22
+            ]
+          }
+        ],
+        "labels": [
+          {
+            "text": "r = 10 cm",
+            "target": "segment:OR"
+          }
+        ],
+        "relationships": [
+          {
+            "type": "ellipse_centre",
+            "ellipse": "rim",
+            "point": "O"
+          },
+          {
+            "type": "on_ellipse",
+            "ellipse": "rim",
+            "points": [
+              "R"
+            ]
+          }
+        ],
+        "min_phone_font_px": 13.13
+      },
+      "sha256": "45c4d413d02d9aec626e91b24715cc9b1aeac0844670126d9fc975ea73d77ebe",
+      "width": 600,
+      "height": 425
+    }
+  ],
+  "provenance": {
+    "authoring_method": "original_generated",
+    "style_references": [
+      "backend_resources/sample_papers/TMS 2023 1E Math P2 (QP).pdf",
+      "backend_resources/sample_papers/TMS 2023 1E Math P2 (ANS).pdf",
+      "backend_resources/sample_papers/2022 Sec 2 Express Math EOY Anglo Chinese School with Answers.pdf",
+      "backend_resources/sample_papers/2022 Sec 2 Express Math EOY Canberra Secondary with Answers.pdf",
+      "backend_resources/sample_papers/Math - Sec2 - SA2 - 2023 - Zhonghua Sec.pdf"
+    ],
+    "created_at": "2026-10-14T19:00:00+08:00",
+    "authored_by": "OpenAI Codex",
+    "reviewed_at": null,
+    "reviewed_by": null,
+    "review_notes": "Pre-review cleanup: context rewritten, worked steps split by mark, duplicate dimensions varied where listed; awaiting Mathematics and editorial review."
+  }
+}

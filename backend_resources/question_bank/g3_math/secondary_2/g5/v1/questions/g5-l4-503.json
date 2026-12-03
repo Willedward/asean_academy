@@ -1,0 +1,324 @@
+{
+  "schema_version": "1.0.0",
+  "revision": 3,
+  "stable_key": "g5-l4-503",
+  "bank_key": "g3-sec2-g5-v1",
+  "curriculum_version": "g3_math_v1_draft",
+  "school_level": "secondary_2",
+  "topic_code": "G5",
+  "primary_outcome": "5.6",
+  "title": "Percentage change in sphere volume",
+  "difficulty": 4,
+  "calculator_allowed": true,
+  "question_type": "structured",
+  "status": "draft",
+  "stem": [
+    {
+      "type": "text",
+      "text": "Use the labelled mensuration schematic. The diagram is not drawn to scale."
+    },
+    {
+      "type": "asset_ref",
+      "asset_key": "g5-l4-503-diagram"
+    }
+  ],
+  "parts": [
+    {
+      "position": 1,
+      "label": null,
+      "prompt": [
+        {
+          "type": "text",
+          "text": "A balloon is inflated until it is larger but still round. The radius of a sphere is increased by 50%. Find the percentage increase in its volume, correct to 1 decimal place."
+        }
+      ],
+      "marks": 4,
+      "primary_outcome": "5.6",
+      "secondary_outcomes": [],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "rounded_dp",
+        "canonical_answer": "237.5",
+        "canonical_latex": "237.5\\%",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": 1,
+        "unit": {
+          "canonical": "%",
+          "accepted": [
+            "%",
+            "percent",
+            "per cent"
+          ],
+          "required": false
+        }
+      },
+      "hints": [
+        {
+          "stage": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Sphere volume is proportional to the cube of its radius."
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Write the new radius as "
+            },
+            {
+              "type": "inline_math",
+              "latex": "1.5r"
+            },
+            {
+              "type": "text",
+              "text": " and compare the two volume formulas."
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "A 50% increase multiplies the radius by 1.5."
+            },
+            {
+              "type": "display_math",
+              "latex": "R=1.5r"
+            }
+          ],
+          "mark_type": "M",
+          "mark_value": 1
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Volume depends on the cube of the radius."
+            },
+            {
+              "type": "display_math",
+              "latex": "\\frac{V_{\\text{new}}}{V_{\\text{old}}}=\\frac{\\frac43\\pi(1.5r)^3}{\\frac43\\pi r^3}=1.5^3=3.375"
+            }
+          ],
+          "mark_type": "M",
+          "mark_value": 1
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "Convert the increase to a percentage."
+            },
+            {
+              "type": "display_math",
+              "latex": "(3.375-1)\\times100\\%"
+            }
+          ],
+          "mark_type": "M",
+          "mark_value": 1
+        },
+        {
+          "position": 4,
+          "content": [
+            {
+              "type": "display_math",
+              "latex": "237.5\\%"
+            }
+          ],
+          "mark_type": "A",
+          "mark_value": 1
+        }
+      ]
+    }
+  ],
+  "total_marks": 4,
+  "assets": [
+    {
+      "asset_key": "g5-l4-503-diagram",
+      "kind": "geometry",
+      "format": "svg",
+      "path": "assets/g5-l4-503-diagram-r3.svg",
+      "alt_text": "Two spheres side by side: the original with radius r, and the enlarged sphere with radius R, which is r increased by 50%. Not drawn to scale.",
+      "generation_spec": {
+        "renderer": "nextscholar-mensuration-svg-v2",
+        "diagram_kind": "sphere",
+        "question_key": "g5-l4-503",
+        "outcome": "5.6",
+        "template": "sphere_percentage_change",
+        "inputs": {
+          "percent": 50
+        },
+        "not_to_scale": true,
+        "dimensions": {
+          "radius_increase_percent": 50.0
+        },
+        "forbidden_visible_labels": [
+          "237.5",
+          "237.50",
+          "3.4",
+          "3.38",
+          "1.5³",
+          "1.5r"
+        ],
+        "unknowns": [],
+        "solids": [
+          {
+            "type": "sphere",
+            "points": {
+              "O": "aO",
+              "E": "aE",
+              "D1": "aD1",
+              "D2": "aD2"
+            }
+          },
+          {
+            "type": "sphere",
+            "points": {
+              "O": "bO",
+              "E": "bE",
+              "D1": "bD1",
+              "D2": "bD2"
+            }
+          }
+        ],
+        "viewbox": [
+          600.0,
+          500.0
+        ],
+        "points": {
+          "aO": [
+            130.0,
+            200.0
+          ],
+          "aE": [
+            206.6,
+            135.72
+          ],
+          "bO": [
+            420.0,
+            200.0
+          ],
+          "bE": [
+            534.91,
+            103.58
+          ]
+        },
+        "segments": [
+          {
+            "key": "aOaE",
+            "from": "aO",
+            "to": "aE",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "bObE",
+            "from": "bO",
+            "to": "bE",
+            "hidden": false,
+            "role": "edge"
+          }
+        ],
+        "circles": {
+          "asphere": {
+            "center": "aO",
+            "radius": 100.0,
+            "hidden": false
+          },
+          "bsphere": {
+            "center": "bO",
+            "radius": 150.0,
+            "hidden": false
+          }
+        },
+        "ellipses": {
+          "aequator": {
+            "center": "aO",
+            "rx": 100.0,
+            "ry": 30.0
+          },
+          "bequator": {
+            "center": "bO",
+            "rx": 150.0,
+            "ry": 45.0
+          }
+        },
+        "right_angles": [],
+        "labels": [
+          {
+            "text": "r",
+            "target": "segment:aOaE"
+          },
+          {
+            "text": "R",
+            "target": "segment:bObE"
+          }
+        ],
+        "relationships": [
+          {
+            "type": "circle_centre",
+            "circle": "asphere",
+            "point": "aO"
+          },
+          {
+            "type": "on_circle",
+            "circle": "asphere",
+            "points": [
+              "aE"
+            ]
+          },
+          {
+            "type": "circle_centre",
+            "circle": "bsphere",
+            "point": "bO"
+          },
+          {
+            "type": "on_circle",
+            "circle": "bsphere",
+            "points": [
+              "bE"
+            ]
+          },
+          {
+            "type": "circle_ratio",
+            "circles": [
+              "bsphere",
+              "asphere"
+            ],
+            "value": 1.5,
+            "tolerance": 0.01
+          }
+        ],
+        "min_phone_font_px": 13.13
+      },
+      "sha256": "15e8780214c19fe9d1402d1d1d7516b989e3f12c69c29f72901759c849f4595b",
+      "width": 600,
+      "height": 500
+    }
+  ],
+  "provenance": {
+    "authoring_method": "original_generated",
+    "style_references": [
+      "backend_resources/sample_papers/TMS 2023 1E Math P2 (QP).pdf",
+      "backend_resources/sample_papers/TMS 2023 1E Math P2 (ANS).pdf",
+      "backend_resources/sample_papers/2022 Sec 2 Express Math EOY Anglo Chinese School with Answers.pdf",
+      "backend_resources/sample_papers/2022 Sec 2 Express Math EOY Canberra Secondary with Answers.pdf",
+      "backend_resources/sample_papers/Math - Sec2 - SA2 - 2023 - Zhonghua Sec.pdf"
+    ],
+    "created_at": "2026-10-14T19:00:00+08:00",
+    "authored_by": "OpenAI Codex",
+    "reviewed_at": null,
+    "reviewed_by": null,
+    "review_notes": "Pre-review cleanup: context rewritten, worked steps split by mark, duplicate dimensions varied where listed; awaiting Mathematics and editorial review."
+  }
+}

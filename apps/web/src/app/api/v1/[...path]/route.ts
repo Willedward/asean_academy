@@ -1,0 +1,177 @@
+import { createHmac } from "node:crypto";
+
+import { type NextRequest, NextResponse } from "next/server";
+
+import {
+  getVerifiedSession,
+  isAuthenticationConfigured,
+} from "@/lib/auth/session";
+import { ensureLearningApiReady } from "@/lib/server/learning-api-readiness";
+
+const FORWARDED_REQUEST_HEADERS = [
+  "accept",
+  "content-type",
+  "idempotency-key",
+  "x-request-id",
+] as const;
+const FORWARDED_RESPONSE_HEADERS = [
+  "content-type",
+  "content-security-policy",
+  "retry-after",
+  "x-content-type-options",
+  "x-request-id",
+] as const;
+const PUBLIC_PATHS = new Set(["health"]);
+
+type Context = { params: Promise<{ path: string[] }> };
+
+// The API sees this server's address, so per-address limits need the learner's own.
+function setClientAddress(request: NextRequest, headers: Headers) {
+  const secret = process.env.ASEAN_ACADEMY_ABUSE_HASH_SECRET;
+  const address = request.headers
+    .get("x-forwarded-for")
+    ?.split(",", 1)[0]
+    ?.trim();
+  if (!secret || !address) return;
+  headers.set("x-academy-client-address", address);
+  headers.set(
+    "x-academy-client-address-signature",
+    createHmac("sha256", secret)
+      .update(`client-address:${address}`)
+      .digest("hex"),
+  );
+}
+
+function learningApiBaseUrl(): string {
+  return (process.env.LEARNING_API_URL ?? "http://127.0.0.1:8000").replace(
+    /\/$/,
+    "",
+  );
+}
+
+function authenticationError() {
+  const requestId = crypto.randomUUID();
+  return NextResponse.json(
+    {
+      error: {
+        code: "authentication_required",
+        message: "Sign in before using the learning application.",
+        request_id: requestId,
+        details: null,
+      },
+    },
+    {
+      status: 401,
+      headers: {
+        "Cache-Control": "private, no-store",
+        "WWW-Authenticate": "Bearer",
+        "X-Request-ID": requestId,
+      },
+    },
+  );
+}
+
+function invalidUpstreamResponse(upstream: Response, requestId: string) {
+  return NextResponse.json(
+    {
+      error: {
+        code: "learning_api_invalid_response",
+        message:
+          "The learning service timed out or restarted. Please try again.",
+        request_id: requestId,
+        details: null,
+      },
+    },
+    {
+      status: upstream.ok ? 502 : upstream.status,
+      headers: { "Cache-Control": "no-store", "X-Request-ID": requestId },
+    },
+  );
+}
+
+async function forward(
+  request: NextRequest,
+  context: Context,
+): Promise<Response> {
+  const { path } = await context.params;
+  const relativePath = path.join("/");
+  const baseUrl = learningApiBaseUrl();
+  const target = new URL(`/api/v1/${relativePath}`, baseUrl);
+  target.search = request.nextUrl.search;
+
+  const headers = new Headers();
+  FORWARDED_REQUEST_HEADERS.forEach((name) => {
+    const value = request.headers.get(name);
+    if (value) headers.set(name, value);
+  });
+  setClientAddress(request, headers);
+
+  if (isAuthenticationConfigured() && !PUBLIC_PATHS.has(relativePath)) {
+    const session = await getVerifiedSession();
+    if (!session) return authenticationError();
+    headers.set("Authorization", `Bearer ${session.accessToken}`);
+  }
+
+  const hasBody = request.method !== "GET" && request.method !== "HEAD";
+  let upstream: Response;
+  try {
+    await ensureLearningApiReady(baseUrl);
+    upstream = await fetch(target, {
+      method: request.method,
+      headers,
+      body: hasBody ? await request.arrayBuffer() : undefined,
+      cache: "no-store",
+      redirect: "manual",
+    });
+  } catch {
+    const requestId = headers.get("x-request-id") ?? crypto.randomUUID();
+    return NextResponse.json(
+      {
+        error: {
+          code: "learning_api_unavailable",
+          message: "The learning service could not be reached.",
+          request_id: requestId,
+          details: null,
+        },
+      },
+      {
+        status: 503,
+        headers: { "Cache-Control": "no-store", "X-Request-ID": requestId },
+      },
+    );
+  }
+
+  const contentType = upstream.headers.get("content-type")?.toLowerCase() ?? "";
+  if (
+    !contentType.includes("application/json") &&
+    !contentType.startsWith("image/")
+  ) {
+    return invalidUpstreamResponse(
+      upstream,
+      upstream.headers.get("x-request-id") ??
+        headers.get("x-request-id") ??
+        crypto.randomUUID(),
+    );
+  }
+
+  const responseHeaders = new Headers({
+    "Cache-Control": "private, no-store",
+  });
+  FORWARDED_RESPONSE_HEADERS.forEach((name) => {
+    const value = upstream.headers.get(name);
+    if (value) responseHeaders.set(name, value);
+  });
+  return new Response(upstream.body, {
+    status: upstream.status,
+    statusText: upstream.statusText,
+    headers: responseHeaders,
+  });
+}
+
+export const GET = forward;
+export const POST = forward;
+export const PUT = forward;
+export const PATCH = forward;
+export const DELETE = forward;
+export const HEAD = forward;
+export const OPTIONS = forward;

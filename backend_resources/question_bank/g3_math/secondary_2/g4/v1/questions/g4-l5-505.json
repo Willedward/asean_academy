@@ -1,0 +1,421 @@
+{
+  "schema_version": "1.0.0",
+  "revision": 4,
+  "stable_key": "g4-l5-505",
+  "bank_key": "g3-sec2-g4-v1",
+  "curriculum_version": "g3_math_v1_draft",
+  "school_level": "secondary_2",
+  "topic_code": "G4",
+  "primary_outcome": "4.3",
+  "title": "Two-position angle-of-elevation problem",
+  "difficulty": 5,
+  "calculator_allowed": true,
+  "question_type": "structured",
+  "status": "draft",
+  "stem": [
+    {
+      "type": "text",
+      "text": "Use the labelled right-triangle schematic. The diagram is not drawn to scale."
+    },
+    {
+      "type": "asset_ref",
+      "asset_key": "g4-l5-505-diagram"
+    }
+  ],
+  "parts": [
+    {
+      "position": 1,
+      "label": null,
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Two observation points on level ground are 20 m apart and lie on a straight line with the foot of a vertical mast. The angles of elevation to its top are 35° at the farther point and 50° at the nearer point. Find the height h of the mast in metres, correct to 1 decimal place."
+        }
+      ],
+      "marks": 5,
+      "primary_outcome": "4.3",
+      "secondary_outcomes": [],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "rounded_dp",
+        "canonical_answer": "34.0",
+        "canonical_latex": "34.0",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": 1,
+        "unit": null
+      },
+      "hints": [
+        {
+          "stage": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Let the nearer horizontal distance be "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x"
+            },
+            {
+              "type": "text",
+              "text": "; the farther distance is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x+20"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Write "
+            },
+            {
+              "type": "inline_math",
+              "latex": "h=x \\tan 50^{\\circ}"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "h=(x+20) \\tan 35^{\\circ}"
+            },
+            {
+              "type": "text",
+              "text": ", then eliminate "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "From the nearer point, h is opposite the 50° angle and x is adjacent."
+            },
+            {
+              "type": "display_math",
+              "latex": "h=x\\tan50^\\circ"
+            }
+          ],
+          "mark_type": "M",
+          "mark_value": 1
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "From the farther point, the adjacent side is x + 20."
+            },
+            {
+              "type": "display_math",
+              "latex": "h=(x+20)\\tan35^\\circ"
+            }
+          ],
+          "mark_type": "M",
+          "mark_value": 1
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "Equate the two expressions and solve for x."
+            },
+            {
+              "type": "display_math",
+              "latex": "x\\tan50^\\circ=(x+20)\\tan35^\\circ\\Rightarrow x=\\frac{20\\tan35^\\circ}{\\tan50^\\circ-\\tan35^\\circ}=28.490\\ldots"
+            }
+          ],
+          "mark_type": "M",
+          "mark_value": 1
+        },
+        {
+          "position": 4,
+          "content": [
+            {
+              "type": "display_math",
+              "latex": "h=x\\tan50^\\circ=33.953\\ldots"
+            }
+          ],
+          "mark_type": "M",
+          "mark_value": 1
+        },
+        {
+          "position": 5,
+          "content": [
+            {
+              "type": "display_math",
+              "latex": "h=34.0\\text{ m}"
+            }
+          ],
+          "mark_type": "A",
+          "mark_value": 1
+        }
+      ]
+    }
+  ],
+  "total_marks": 5,
+  "assets": [
+    {
+      "asset_key": "g4-l5-505-diagram",
+      "kind": "geometry",
+      "format": "svg",
+      "path": "assets/g4-l5-505-diagram-r4.svg",
+      "alt_text": "A vertical mast of height h stands on level ground. Two observation points on the same line as the mast are 20 m apart; the nearer point is x from the mast. The angle of elevation of the top is 35° from the farther point and 50° from the nearer point. Not drawn to scale.",
+      "generation_spec": {
+        "renderer": "nextscholar-right-triangle-svg-v2",
+        "diagram_kind": "right_triangle",
+        "question_key": "g4-l5-505",
+        "outcome": "4.3",
+        "template": "two_position",
+        "inputs": {
+          "gap": {
+            "value": 20,
+            "unit": "m"
+          },
+          "far_angle": 35,
+          "near_angle": 50
+        },
+        "not_to_scale": true,
+        "dimensions": {
+          "gap": {
+            "value": 20,
+            "unit": "m"
+          },
+          "far_angle_degrees": 35.0,
+          "near_angle_degrees": 50.0
+        },
+        "forbidden_visible_labels": [
+          "34.0",
+          "34",
+          "33.95",
+          "28.5",
+          "28.49"
+        ],
+        "unknowns": [
+          {
+            "target": "segment:TQ",
+            "label": "h"
+          },
+          {
+            "target": "segment:NT",
+            "label": "x"
+          }
+        ],
+        "task": "two_angles_of_elevation",
+        "drawn_to_scale": true,
+        "viewbox": [
+          600.0,
+          460.0
+        ],
+        "points": {
+          "F": [
+            100.06,
+            330.0
+          ],
+          "N": [
+            264.99,
+            330.0
+          ],
+          "T": [
+            499.94,
+            330.0
+          ],
+          "Q": [
+            499.94,
+            50.0
+          ]
+        },
+        "segments": [
+          {
+            "key": "FN",
+            "from": "F",
+            "to": "N",
+            "hidden": false,
+            "role": "ground"
+          },
+          {
+            "key": "NT",
+            "from": "N",
+            "to": "T",
+            "hidden": false,
+            "role": "ground"
+          },
+          {
+            "key": "TQ",
+            "from": "T",
+            "to": "Q",
+            "hidden": false,
+            "role": "mast"
+          },
+          {
+            "key": "FQ",
+            "from": "F",
+            "to": "Q",
+            "hidden": false,
+            "role": "line_of_sight"
+          },
+          {
+            "key": "NQ",
+            "from": "N",
+            "to": "Q",
+            "hidden": false,
+            "role": "line_of_sight"
+          }
+        ],
+        "right_angles": [
+          {
+            "vertex": "T",
+            "arms": [
+              "N",
+              "Q"
+            ],
+            "marker_size": 18
+          }
+        ],
+        "angles": [
+          {
+            "vertex": "F",
+            "arms": [
+              "N",
+              "Q"
+            ],
+            "marker_key": "angle-F",
+            "drawn_degrees": 35.0,
+            "degrees": 35.0
+          },
+          {
+            "vertex": "N",
+            "arms": [
+              "T",
+              "Q"
+            ],
+            "marker_key": "angle-N",
+            "drawn_degrees": 50.0,
+            "degrees": 50.0
+          }
+        ],
+        "angle_markers": [
+          {
+            "marker_key": "angle-F",
+            "center": [
+              100.06,
+              330.0
+            ],
+            "radius": 60.0,
+            "start_ray_point": [
+              264.99,
+              330.0
+            ],
+            "end_ray_point": [
+              499.94,
+              50.0
+            ],
+            "large_arc": 0,
+            "sweep": 0
+          },
+          {
+            "marker_key": "angle-N",
+            "center": [
+              264.99,
+              330.0
+            ],
+            "radius": 46.0,
+            "start_ray_point": [
+              499.94,
+              330.0
+            ],
+            "end_ray_point": [
+              499.94,
+              50.0
+            ],
+            "large_arc": 0,
+            "sweep": 0
+          }
+        ],
+        "labels": [
+          {
+            "text": "35°",
+            "target": "angle:F"
+          },
+          {
+            "text": "50°",
+            "target": "angle:N"
+          },
+          {
+            "text": "20 m",
+            "target": "segment:FN"
+          },
+          {
+            "text": "x",
+            "target": "segment:NT"
+          },
+          {
+            "text": "h",
+            "target": "segment:TQ"
+          }
+        ],
+        "relationships": [
+          {
+            "type": "collinear",
+            "points": [
+              "F",
+              "N",
+              "T"
+            ]
+          },
+          {
+            "type": "length_ratio",
+            "segments": [
+              "FN",
+              "NT"
+            ],
+            "value": 0.702,
+            "tolerance": 0.02
+          }
+        ],
+        "min_phone_font_px": 13.13
+      },
+      "sha256": "b006b3b39a83a59103832994eb2efdb0edce3d4daf721bf3250751d41dccca77",
+      "width": 600,
+      "height": 460
+    }
+  ],
+  "provenance": {
+    "authoring_method": "original_generated",
+    "style_references": [
+      "backend_resources/sample_papers/TMS 2023 1E Math P2 (QP).pdf",
+      "backend_resources/sample_papers/TMS 2023 1E Math P2 (ANS).pdf",
+      "backend_resources/sample_papers/2022 Sec 2 Express Math EOY Anglo Chinese School with Answers.pdf",
+      "backend_resources/sample_papers/2022 Sec 2 Express Math EOY Canberra Secondary with Answers.pdf",
+      "backend_resources/sample_papers/Math - Sec2 - SA2 - 2023 - Zhonghua Sec.pdf"
+    ],
+    "created_at": "2026-10-14T14:30:00+08:00",
+    "authored_by": "OpenAI Codex",
+    "reviewed_at": null,
+    "reviewed_by": null,
+    "review_notes": "Pre-review cleanup: context rewritten, worked steps split by mark, duplicate numbers varied where listed; awaiting Mathematics and editorial review."
+  }
+}

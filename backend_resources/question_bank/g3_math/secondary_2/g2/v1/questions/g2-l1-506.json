@@ -1,0 +1,254 @@
+{
+  "schema_version": "1.0.0",
+  "revision": 6,
+  "stable_key": "g2-l1-506",
+  "bank_key": "g3-sec2-g2-v1",
+  "curriculum_version": "g3_math_v1_draft",
+  "school_level": "secondary_2",
+  "topic_code": "G2",
+  "primary_outcome": "2.5",
+  "title": "Toy car on a design sketch",
+  "difficulty": 1,
+  "calculator_allowed": false,
+  "question_type": "structured",
+  "status": "draft",
+  "stem": [
+    {
+      "type": "text",
+      "text": "Use the schematic together with the measurements stated in the question. The diagram is not drawn to scale."
+    },
+    {
+      "type": "asset_ref",
+      "asset_key": "g2-l1-506-diagram"
+    }
+  ],
+  "parts": [
+    {
+      "position": 1,
+      "label": null,
+      "prompt": [
+        {
+          "type": "text",
+          "text": "On a design sketch, a toy car is 2 cm long. The toy itself is 5 times as long. The diagram marks the toy's length y cm. Find y. Enter the numerical value only."
+        }
+      ],
+      "marks": 1,
+      "primary_outcome": "2.5",
+      "secondary_outcomes": [],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "10",
+        "canonical_latex": "10",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "hints": [
+        {
+          "stage": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Multiply the represented length by the stated scale factor."
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Calculate "
+            },
+            {
+              "type": "inline_math",
+              "latex": "2\\times 5"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "display_math",
+              "latex": "L=2\\times5=10"
+            }
+          ],
+          "mark_type": "A",
+          "mark_value": 1
+        }
+      ]
+    }
+  ],
+  "total_marks": 1,
+  "assets": [
+    {
+      "asset_key": "g2-l1-506-diagram",
+      "kind": "geometry",
+      "format": "svg",
+      "path": "assets/g2-l1-506-diagram-r6.svg",
+      "alt_text": "Two straight segments, one above the other. The upper, labelled design, is marked 2 cm. An arrow marked × 5 points down to the lower, longer segment, labelled toy, which is marked y. Not drawn to scale.",
+      "generation_spec": {
+        "renderer": "nextscholar-similarity-svg-v1",
+        "diagram_kind": "scale_segments",
+        "question_key": "g2-l1-506",
+        "outcome": "2.5",
+        "template": "scale_segments",
+        "inputs": {
+          "length": {
+            "value": 2,
+            "unit": "cm"
+          },
+          "factor": 5,
+          "names": [
+            "design",
+            "toy"
+          ]
+        },
+        "not_to_scale": true,
+        "dimensions": {
+          "length": {
+            "value": 2,
+            "unit": "cm"
+          },
+          "factor": 5
+        },
+        "forbidden_visible_labels": [
+          "10"
+        ],
+        "unknowns": [
+          {
+            "target": "segment:T1T2",
+            "label": "y"
+          }
+        ],
+        "forbid_right_angle_marker": true,
+        "viewbox": [
+          600.0,
+          367.0
+        ],
+        "points": {
+          "D1": [
+            65.0,
+            70.0
+          ],
+          "D2": [
+            159.0,
+            70.0
+          ],
+          "T1": [
+            65.0,
+            267.4
+          ],
+          "T2": [
+            535.0,
+            267.4
+          ],
+          "Tail": [
+            112.0,
+            125.27
+          ],
+          "Tip": [
+            112.0,
+            227.92
+          ]
+        },
+        "segments": [
+          {
+            "key": "D1D2",
+            "from": "D1",
+            "to": "D2",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "T1T2",
+            "from": "T1",
+            "to": "T2",
+            "hidden": false,
+            "role": "edge"
+          }
+        ],
+        "right_angles": [],
+        "labels": [
+          {
+            "text": "× 5",
+            "target": "caption:factor"
+          },
+          {
+            "text": "2 cm",
+            "target": "segment:D1D2"
+          },
+          {
+            "text": "y",
+            "target": "segment:T1T2"
+          },
+          {
+            "text": "design",
+            "target": "caption:first"
+          },
+          {
+            "text": "toy",
+            "target": "caption:second"
+          }
+        ],
+        "relationships": [
+          {
+            "type": "length_ratio",
+            "segments": [
+              "T1T2",
+              "D1D2"
+            ],
+            "value": 5.0
+          },
+          {
+            "type": "to_scale",
+            "lengths": [
+              [
+                [
+                  "D1",
+                  "D2"
+                ],
+                2.0
+              ],
+              [
+                [
+                  "T1",
+                  "T2"
+                ],
+                10.0
+              ]
+            ]
+          }
+        ],
+        "min_phone_font_px": 13.13
+      },
+      "sha256": "1dfc787d4f2e907fa4a21fcaa4921936e0f03410b3580b645c12b006269cacd4",
+      "width": 600,
+      "height": 367
+    }
+  ],
+  "provenance": {
+    "authoring_method": "original_generated",
+    "style_references": [
+      "backend_resources/sample_papers/TMS 2023 1E Math P2 (QP).pdf",
+      "backend_resources/sample_papers/TMS 2023 1E Math P2 (ANS).pdf",
+      "backend_resources/sample_papers/2022 Sec 2 Express Math EOY Anglo Chinese School with Answers.pdf",
+      "backend_resources/sample_papers/2022 Sec 2 Express Math EOY Canberra Secondary with Answers.pdf",
+      "backend_resources/sample_papers/Math - Sec2 - SA2 - 2023 - Zhonghua Sec.pdf"
+    ],
+    "created_at": "2026-10-13T20:00:00+08:00",
+    "authored_by": "OpenAI Codex",
+    "reviewed_at": null,
+    "reviewed_by": null,
+    "review_notes": "Diagram regenerated from the content data with nextscholar-similarity-svg-v1; awaiting Mathematics and editorial review."
+  }
+}

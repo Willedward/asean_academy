@@ -1,0 +1,385 @@
+{
+  "schema_version": "1.0.0",
+  "revision": 4,
+  "stable_key": "g2-l1-501",
+  "bank_key": "g3-sec2-g2-v1",
+  "curriculum_version": "g3_math_v1_draft",
+  "school_level": "secondary_2",
+  "topic_code": "G2",
+  "primary_outcome": "2.1",
+  "title": "Matching triangular tiles",
+  "difficulty": 1,
+  "calculator_allowed": false,
+  "question_type": "structured",
+  "status": "draft",
+  "stem": [
+    {
+      "type": "text",
+      "text": "Use the schematic together with the measurements stated in the question. The diagram is not drawn to scale."
+    },
+    {
+      "type": "asset_ref",
+      "asset_key": "g2-l1-501-diagram"
+    }
+  ],
+  "parts": [
+    {
+      "position": 1,
+      "label": null,
+      "prompt": [
+        {
+          "type": "text",
+          "text": "A triangular tile has side lengths 4 cm, 6 cm and 7 cm. A second tile has side lengths 7 cm, 4 cm and 6 cm. Use code 1 for congruent, 2 for similar but not congruent, and 3 for neither. Enter the numerical value only."
+        }
+      ],
+      "marks": 2,
+      "primary_outcome": "2.1",
+      "secondary_outcomes": [],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "1",
+        "canonical_latex": "1",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "hints": [
+        {
+          "stage": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Compare the three side lengths without regard to their order."
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "List each triangle's sides in increasing order and compare."
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "display_math",
+              "latex": "\\{4,6,7\\}=\\{7,4,6\\}"
+            }
+          ],
+          "mark_type": "M",
+          "mark_value": 1
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "display_math",
+              "latex": "\\text{code}=1"
+            }
+          ],
+          "mark_type": "A",
+          "mark_value": 1
+        }
+      ]
+    }
+  ],
+  "total_marks": 2,
+  "assets": [
+    {
+      "asset_key": "g2-l1-501-diagram",
+      "kind": "geometry",
+      "format": "svg",
+      "path": "assets/g2-l1-501-diagram-r4.svg",
+      "alt_text": "Two triangles. The sides of the first are marked 4 cm, 6 cm and 7 cm. The second triangle is turned, and its sides are marked 7 cm, 4 cm and 6 cm. Not drawn to scale.",
+      "generation_spec": {
+        "renderer": "nextscholar-similarity-svg-v1",
+        "diagram_kind": "congruent_triangles",
+        "question_key": "g2-l1-501",
+        "outcome": "2.1",
+        "template": "scalene_tiles",
+        "inputs": {
+          "first": [
+            {
+              "value": 4,
+              "unit": "cm"
+            },
+            {
+              "value": 6,
+              "unit": "cm"
+            },
+            {
+              "value": 7,
+              "unit": "cm"
+            }
+          ],
+          "second": [
+            {
+              "value": 7,
+              "unit": "cm"
+            },
+            {
+              "value": 4,
+              "unit": "cm"
+            },
+            {
+              "value": 6,
+              "unit": "cm"
+            }
+          ]
+        },
+        "not_to_scale": true,
+        "dimensions": {
+          "first": [
+            {
+              "value": 4,
+              "unit": "cm"
+            },
+            {
+              "value": 6,
+              "unit": "cm"
+            },
+            {
+              "value": 7,
+              "unit": "cm"
+            }
+          ],
+          "second": [
+            {
+              "value": 7,
+              "unit": "cm"
+            },
+            {
+              "value": 4,
+              "unit": "cm"
+            },
+            {
+              "value": 6,
+              "unit": "cm"
+            }
+          ]
+        },
+        "forbidden_visible_labels": [
+          "1",
+          "congruent",
+          "same shape",
+          "same size",
+          "similar",
+          "not congruent"
+        ],
+        "unknowns": [],
+        "answer_kind": "classification_code",
+        "forbid_right_angle_marker": true,
+        "figures": {
+          "first": [
+            "S1",
+            "S2",
+            "S3"
+          ],
+          "second": [
+            "T1",
+            "T2",
+            "T3"
+          ]
+        },
+        "omitted_givens": [
+          {
+            "value": "1",
+            "reason": "A response code in the question, not a measurement of the figure."
+          },
+          {
+            "value": "2",
+            "reason": "A response code in the question, not a measurement of the figure."
+          },
+          {
+            "value": "3",
+            "reason": "A response code in the question, not a measurement of the figure."
+          }
+        ],
+        "viewbox": [
+          600.0,
+          300.0
+        ],
+        "points": {
+          "S1": [
+            100.0,
+            155.91
+          ],
+          "S2": [
+            263.96,
+            155.91
+          ],
+          "S3": [
+            148.52,
+            75.76
+          ],
+          "T1": [
+            500.0,
+            64.0
+          ],
+          "T2": [
+            345.93,
+            120.08
+          ],
+          "T3": [
+            481.82,
+            155.91
+          ]
+        },
+        "segments": [
+          {
+            "key": "S1S2",
+            "from": "S1",
+            "to": "S2",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "S2S3",
+            "from": "S2",
+            "to": "S3",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "S3S1",
+            "from": "S3",
+            "to": "S1",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "T1T2",
+            "from": "T1",
+            "to": "T2",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "T2T3",
+            "from": "T2",
+            "to": "T3",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "T3T1",
+            "from": "T3",
+            "to": "T1",
+            "hidden": false,
+            "role": "edge"
+          }
+        ],
+        "right_angles": [],
+        "labels": [
+          {
+            "text": "4 cm",
+            "target": "segment:S3S1"
+          },
+          {
+            "text": "6 cm",
+            "target": "segment:S2S3"
+          },
+          {
+            "text": "7 cm",
+            "target": "segment:S1S2"
+          },
+          {
+            "text": "7 cm",
+            "target": "segment:T1T2"
+          },
+          {
+            "text": "4 cm",
+            "target": "segment:T3T1"
+          },
+          {
+            "text": "6 cm",
+            "target": "segment:T2T3"
+          }
+        ],
+        "relationships": [
+          {
+            "type": "congruent",
+            "figures": [
+              "first",
+              "second"
+            ]
+          },
+          {
+            "type": "to_scale",
+            "lengths": [
+              [
+                [
+                  "S1",
+                  "S2"
+                ],
+                7.0
+              ],
+              [
+                [
+                  "S1",
+                  "S3"
+                ],
+                4.0
+              ],
+              [
+                [
+                  "S2",
+                  "S3"
+                ],
+                6.0
+              ],
+              [
+                [
+                  "T1",
+                  "T2"
+                ],
+                7.0
+              ],
+              [
+                [
+                  "T1",
+                  "T3"
+                ],
+                4.0
+              ],
+              [
+                [
+                  "T2",
+                  "T3"
+                ],
+                6.0
+              ]
+            ]
+          }
+        ],
+        "min_phone_font_px": 13.13
+      },
+      "sha256": "7857c77ce3ff33305becc605c361aadcc913154c59ab249d63769fa02aad975a",
+      "width": 600,
+      "height": 300
+    }
+  ],
+  "provenance": {
+    "authoring_method": "original_generated",
+    "style_references": [
+      "backend_resources/sample_papers/TMS 2023 1E Math P2 (QP).pdf",
+      "backend_resources/sample_papers/TMS 2023 1E Math P2 (ANS).pdf",
+      "backend_resources/sample_papers/2022 Sec 2 Express Math EOY Anglo Chinese School with Answers.pdf",
+      "backend_resources/sample_papers/2022 Sec 2 Express Math EOY Canberra Secondary with Answers.pdf",
+      "backend_resources/sample_papers/Math - Sec2 - SA2 - 2023 - Zhonghua Sec.pdf"
+    ],
+    "created_at": "2026-10-13T20:00:00+08:00",
+    "authored_by": "OpenAI Codex",
+    "reviewed_at": null,
+    "reviewed_by": null,
+    "review_notes": "Diagram regenerated from the content data with nextscholar-similarity-svg-v1; awaiting Mathematics and editorial review."
+  }
+}

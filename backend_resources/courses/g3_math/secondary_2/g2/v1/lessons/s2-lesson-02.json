@@ -1,0 +1,429 @@
+{
+  "schema_version": "1.0.0",
+  "revision": 3,
+  "stable_key": "s2-lesson-02",
+  "course_key": "g3-sec2-math",
+  "unit_key": "g3-sec2-s2",
+  "position": 2,
+  "status": "draft",
+  "title": "Probability of single events",
+  "summary": "Construct complete sample spaces, recognise equally likely outcomes, and calculate single-event probabilities using systematic lists, tables and complements.",
+  "outcomes": [
+    "2.2"
+  ],
+  "prerequisite_lessons": [
+    "s2-lesson-01"
+  ],
+  "estimated_minutes": 55,
+  "objectives": [
+    "List all possible outcomes in a simple chance situation without omissions or repetition.",
+    "Calculate event probabilities when elementary outcomes are equally likely.",
+    "Use tables, ordered pairs and complements to solve single-event problems."
+  ],
+  "mastery_policy_key": "s2-default-v1",
+  "sections": [
+    {
+      "stable_key": "s2-22-sample-space",
+      "position": 1,
+      "type": "explanation",
+      "title": "Define the sample space and event",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A sample space is the complete set of possible outcomes of a chance situation. An event is any selected subset of that sample space. For one fair six-sided die, the sample space is {1, 2, 3, 4, 5, 6}; the event ‘an even number’ is {2, 4, 6}. Listing the sample space first makes the denominator visible and prevents an attractive outcome from being counted twice."
+        },
+        {
+          "type": "display_math",
+          "latex": "P(A)=\\frac{\\text{number of outcomes in }A}{\\text{total number of outcomes}}"
+        },
+        {
+          "type": "text",
+          "text": "This counting formula applies only when the elementary outcomes are equally likely. The six faces of a fair die are equally likely, but the totals from two dice are not: there is one ordered outcome producing a total of 2, (1, 1), but three producing a total of 4, (1, 3), (2, 2) and (3, 1). When outcomes carry different probabilities, add the probabilities of the outcomes in the event instead of merely counting labels."
+        }
+      ]
+    },
+    {
+      "stable_key": "s2-22-systematic-listing",
+      "position": 2,
+      "type": "explanation",
+      "title": "List outcomes systematically",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "For a situation with two stages, use ordered pairs, a table or a tree diagram. Fix one first-stage outcome and pair it with every second-stage outcome before moving to the next row or branch. Order matters when the stages or objects are distinct: HT and TH are different sequences even though both contain one head and one tail."
+        },
+        {
+          "type": "asset_ref",
+          "asset_key": "s2-lesson-02-sample-space"
+        },
+        {
+          "type": "text",
+          "text": "The table shows a colour chosen at random from three, followed by a fair coin, giving 3 × 2 = 6 equally likely outcomes. The two outcomes in the Red column, RH and RT, form the event ‘red is chosen’, so its probability is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{2}{6}=\\frac{1}{3}"
+        },
+        {
+          "type": "text",
+          "text": ". A product counts all outcomes only when each first-stage choice can be paired with every second-stage choice."
+        },
+        {
+          "type": "display_math",
+          "latex": "\\text{number of outcomes}=\\text{first-stage choices}\\times\\text{second-stage choices}"
+        }
+      ]
+    },
+    {
+      "stable_key": "s2-22-coins-example",
+      "position": 3,
+      "type": "worked_example",
+      "title": "Worked example: list a two-stage sample space",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "A fair coin is tossed twice. Find the probability of getting exactly one head."
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "List the ordered outcomes."
+            },
+            {
+              "type": "display_math",
+              "latex": "S=\\{HH,HT,TH,TT\\}"
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Exactly one head occurs in HT and TH, so there are two favourable outcomes."
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "display_math",
+              "latex": "P(\\text{exactly one head})=\\frac{2}{4}=\\frac12"
+            }
+          ]
+        },
+        {
+          "position": 4,
+          "content": [
+            {
+              "type": "text",
+              "text": "Do not combine HT and TH into one outcome: they are two different ordered sequences and each has probability "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{1}{4}"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        }
+      ],
+      "verification_note": "The four outcomes are equally likely and exhaustive. The complementary events zero heads and two heads occupy TT and HH, leaving two of the four outcomes for exactly one head."
+    },
+    {
+      "stable_key": "s2-22-die-example",
+      "position": 4,
+      "type": "worked_example",
+      "title": "Worked example: combine conditions in one event",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "A fair die is rolled once. Find the probability that the result is a factor of 6 or greater than 4."
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Write each condition as a subset of the sample space."
+            },
+            {
+              "type": "display_math",
+              "latex": "\\text{factors of 6}=\\{1,2,3,6\\},\\qquad\\text{greater than 4}=\\{5,6\\}"
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "For ‘or’, combine the sets and count the shared value 6 only once."
+            },
+            {
+              "type": "display_math",
+              "latex": "A=\\{1,2,3,5,6\\}"
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "display_math",
+              "latex": "P(A)=\\frac56"
+            }
+          ]
+        }
+      ],
+      "verification_note": "The only outcome outside the event is 4, so the complement has probability 1/6 and 5/6 + 1/6 = 1."
+    },
+    {
+      "stable_key": "s2-22-replacement-example",
+      "position": 5,
+      "type": "worked_example",
+      "title": "Worked example: list outcomes without replacement",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "A bag holds two red counters, R1 and R2, and one blue counter, B. Two counters are taken out one after the other, without replacement. Find the probability that both are red."
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Without replacement, the second counter cannot be the one already taken. List the ordered outcomes systematically, first counter first."
+            },
+            {
+              "type": "display_math",
+              "latex": "R1R2,\\ R1B,\\ R2R1,\\ R2B,\\ BR1,\\ BR2"
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "There are 6 equally likely ordered outcomes. Both counters are red in R1R2 and R2R1."
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "display_math",
+              "latex": "P(\\text{both red})=\\frac26=\\frac13"
+            }
+          ]
+        }
+      ],
+      "verification_note": "The complement, at least one blue, contains the other 4 outcomes, and 2/6 + 4/6 = 1. Naming the two red counters R1 and R2 makes every outcome equally likely."
+    },
+    {
+      "stable_key": "s2-22-model-checks",
+      "position": 6,
+      "type": "explanation",
+      "title": "Check equally likely outcomes and wording",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Translate words before counting. ‘Exactly one’ excludes zero and two; ‘at least one’ includes one or more; ‘at most one’ includes zero and one. For an ‘or’ event, include outcomes satisfying either condition and count an overlap once. For an ‘and’ event, keep outcomes satisfying both conditions. A complement is often the shortest route for ‘at least one’."
+        },
+        {
+          "type": "text",
+          "text": "Do not assume visible categories are equally likely. A spinner with unequal sectors, a bag with different numbers of each colour, or the possible sums of two dice requires weighted outcomes. Build the sample space at the elementary level—for example, ordered die pairs—then collect the outcomes that satisfy the event."
+        },
+        {
+          "type": "text",
+          "text": "When an item is selected and returned, the next stage has the same composition; without replacement, it changes. That distinction affects later probabilities and the branches of a tree. This lesson focuses on one stated event, but the sample-space discipline remains the same: define the experiment, list valid elementary outcomes and match the denominator to that list."
+        },
+        {
+          "type": "display_math",
+          "latex": "P(A)+P(A')=1"
+        }
+      ]
+    },
+    {
+      "stable_key": "s2-22-recall",
+      "position": 7,
+      "type": "active_recall",
+      "title": "Check your understanding",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "A fair coin is tossed and a fair three-section spinner labelled 1, 2 and 3 is spun. How many equally likely ordered outcomes are in the sample space?"
+        }
+      ],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "6",
+        "canonical_latex": "6",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "feedback": [
+        {
+          "type": "text",
+          "text": "There are 2 coin outcomes and 3 spinner outcomes. Pairing every coin result with every spinner result gives 2 × 3 = 6 outcomes."
+        }
+      ]
+    },
+    {
+      "stable_key": "s2-lesson-02-summary",
+      "position": 8,
+      "type": "summary",
+      "title": "Method checklist",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Define the experiment and event, then list a complete sample space using a systematic list, table, ordered pairs or a tree. Include each elementary outcome exactly once."
+        },
+        {
+          "type": "text",
+          "text": "Check whether the elementary outcomes are equally likely before using favourable outcomes divided by total outcomes. Otherwise, add their individual probabilities."
+        },
+        {
+          "type": "text",
+          "text": "Translate exactly, at least, at most, and/or carefully; handle overlaps once; simplify the final fraction; and verify that the answer lies from 0 to 1 and agrees with its complement."
+        }
+      ]
+    }
+  ],
+  "assets": [
+    {
+      "asset_key": "s2-lesson-02-sample-space",
+      "kind": "table",
+      "format": "svg",
+      "path": "assets/s2-lesson-02-sample-space-r3.svg",
+      "alt_text": "Sample-space table. The columns are the colours red, blue and green, chosen at random, and the rows are the coin results H and T. The six cells are RH, BH, GH, RT, BT and GT, each an equally likely outcome.",
+      "generation_spec": {
+        "renderer": "nextscholar-data-chart-svg-v1",
+        "diagram_kind": "data_table",
+        "lesson_key": "s2-lesson-02",
+        "template": "data_table",
+        "inputs": {
+          "columns": [
+            "Red",
+            "Blue",
+            "Green"
+          ],
+          "rows": [
+            "H",
+            "T"
+          ],
+          "cells": [
+            [
+              "RH",
+              "BH",
+              "GH"
+            ],
+            [
+              "RT",
+              "BT",
+              "GT"
+            ]
+          ],
+          "title": "One colour at random, then a fair coin",
+          "alt_text": "Sample-space table. The columns are the colours red, blue and green, chosen at random, and the rows are the coin results H and T. The six cells are RH, BH, GH, RT, BT and GT, each an equally likely outcome."
+        },
+        "viewbox": [
+          720,
+          480
+        ],
+        "chart_marks": [
+          {
+            "key": "cell-0-0",
+            "kind": "table-cell",
+            "value": "RH",
+            "tag": "text",
+            "geometry": {
+              "x": "291.25",
+              "y": "209.24"
+            }
+          },
+          {
+            "key": "cell-0-1",
+            "kind": "table-cell",
+            "value": "BH",
+            "tag": "text",
+            "geometry": {
+              "x": "428.75",
+              "y": "209.24"
+            }
+          },
+          {
+            "key": "cell-0-2",
+            "kind": "table-cell",
+            "value": "GH",
+            "tag": "text",
+            "geometry": {
+              "x": "566.25",
+              "y": "209.24"
+            }
+          },
+          {
+            "key": "cell-1-0",
+            "kind": "table-cell",
+            "value": "RT",
+            "tag": "text",
+            "geometry": {
+              "x": "291.25",
+              "y": "277.24"
+            }
+          },
+          {
+            "key": "cell-1-1",
+            "kind": "table-cell",
+            "value": "BT",
+            "tag": "text",
+            "geometry": {
+              "x": "428.75",
+              "y": "277.24"
+            }
+          },
+          {
+            "key": "cell-1-2",
+            "kind": "table-cell",
+            "value": "GT",
+            "tag": "text",
+            "geometry": {
+              "x": "566.25",
+              "y": "277.24"
+            }
+          }
+        ],
+        "chart_ticks": [],
+        "forbidden_visible_labels": [],
+        "min_phone_font_px": 12.43
+      },
+      "sha256": "d0718d16651637932c346d5f04be4996cf74d6b91c3e3faf061bf74adcf172da",
+      "width": 720,
+      "height": 480
+    }
+  ],
+  "provenance": {
+    "authoring_method": "original_authored",
+    "created_at": "2026-10-14T15:00:00+08:00",
+    "authored_by": "ASEAN Academy content team with OpenAI Codex",
+    "reviewed_at": null,
+    "reviewed_by": null,
+    "review_notes": "Diagram regenerated from the content data with nextscholar-data-chart-svg-v1; awaiting Mathematics and editorial review."
+  }
+}

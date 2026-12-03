@@ -1,0 +1,413 @@
+{
+  "schema_version": "1.0.0",
+  "revision": 5,
+  "stable_key": "g5-l5-501",
+  "bank_key": "g3-sec2-g5-v1",
+  "curriculum_version": "g3_math_v1_draft",
+  "school_level": "secondary_2",
+  "topic_code": "G5",
+  "primary_outcome": "5.6",
+  "title": "Equal-volume cone and sphere",
+  "difficulty": 5,
+  "calculator_allowed": true,
+  "question_type": "structured",
+  "status": "draft",
+  "stem": [
+    {
+      "type": "text",
+      "text": "Use the labelled mensuration schematic. The diagram is not drawn to scale."
+    },
+    {
+      "type": "asset_ref",
+      "asset_key": "g5-l5-501-diagram"
+    }
+  ],
+  "parts": [
+    {
+      "position": 1,
+      "label": null,
+      "prompt": [
+        {
+          "type": "text",
+          "text": "A jeweller melts a solid metal ball and recasts all of it, with no metal lost, as a solid cone. The cone and a sphere both have radius 3 cm. The cone has the same volume as the sphere. Find the cone’s perpendicular height in cm."
+        }
+      ],
+      "marks": 5,
+      "primary_outcome": "5.6",
+      "secondary_outcomes": [],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "12",
+        "canonical_latex": "12",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "hints": [
+        {
+          "stage": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Equate the two volume formulas before cancelling common factors."
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Cancel the common factors π and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "r^{2}"
+            },
+            {
+              "type": "text",
+              "text": " before substituting "
+            },
+            {
+              "type": "inline_math",
+              "latex": "r=3"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Volume of the sphere:"
+            },
+            {
+              "type": "display_math",
+              "latex": "\\frac43\\pi(3)^3=36\\pi"
+            }
+          ],
+          "mark_type": "M",
+          "mark_value": 1
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Volume of the cone with height h:"
+            },
+            {
+              "type": "display_math",
+              "latex": "\\frac13\\pi(3)^2h=3\\pi h"
+            }
+          ],
+          "mark_type": "M",
+          "mark_value": 1
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "No metal is lost, so the volumes are equal."
+            },
+            {
+              "type": "display_math",
+              "latex": "3\\pi h=36\\pi"
+            }
+          ],
+          "mark_type": "M",
+          "mark_value": 1
+        },
+        {
+          "position": 4,
+          "content": [
+            {
+              "type": "display_math",
+              "latex": "h=\\frac{36}{3}"
+            }
+          ],
+          "mark_type": "M",
+          "mark_value": 1
+        },
+        {
+          "position": 5,
+          "content": [
+            {
+              "type": "display_math",
+              "latex": "h=12\\text{ cm}"
+            }
+          ],
+          "mark_type": "A",
+          "mark_value": 1
+        }
+      ]
+    }
+  ],
+  "total_marks": 5,
+  "assets": [
+    {
+      "asset_key": "g5-l5-501-diagram",
+      "kind": "geometry",
+      "format": "svg",
+      "path": "assets/g5-l5-501-diagram-r5.svg",
+      "alt_text": "A sphere and a separate cone side by side, each with radius 3 cm. The cone has the same volume as the sphere; its perpendicular height h is marked but not given. Not drawn to scale.",
+      "generation_spec": {
+        "renderer": "nextscholar-mensuration-svg-v2",
+        "diagram_kind": "separate_solids",
+        "question_key": "g5-l5-501",
+        "outcome": "5.6",
+        "template": "equal_volume_cone_sphere",
+        "inputs": {
+          "radius": {
+            "value": 3,
+            "unit": "cm"
+          }
+        },
+        "not_to_scale": true,
+        "dimensions": {
+          "radius": {
+            "value": 3,
+            "unit": "cm"
+          }
+        },
+        "forbidden_visible_labels": [
+          "12",
+          "113.1",
+          "113.10",
+          "36π"
+        ],
+        "unknowns": [
+          {
+            "target": "segment:cVcO",
+            "label": "h"
+          }
+        ],
+        "solids": [
+          {
+            "type": "sphere",
+            "points": {
+              "O": "sO",
+              "E": "sE",
+              "D1": "sD1",
+              "D2": "sD2"
+            }
+          },
+          {
+            "type": "cone",
+            "orientation": "vertex_up",
+            "points": {
+              "O": "cO",
+              "V": "cV",
+              "L": "cL",
+              "R": "cR"
+            }
+          }
+        ],
+        "viewbox": [
+          600.0,
+          451.0
+        ],
+        "points": {
+          "sO": [
+            130.0,
+            196.3
+          ],
+          "sE": [
+            202.77,
+            135.24
+          ],
+          "cO": [
+            465.0,
+            259.0
+          ],
+          "cV": [
+            465.0,
+            50.0
+          ],
+          "cL": [
+            370.0,
+            259.0
+          ],
+          "cR": [
+            560.0,
+            259.0
+          ]
+        },
+        "segments": [
+          {
+            "key": "sOsE",
+            "from": "sO",
+            "to": "sE",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "cVcL",
+            "from": "cV",
+            "to": "cL",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "cVcR",
+            "from": "cV",
+            "to": "cR",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "cVcO",
+            "from": "cV",
+            "to": "cO",
+            "hidden": true,
+            "role": "edge"
+          },
+          {
+            "key": "cOcR",
+            "from": "cO",
+            "to": "cR",
+            "hidden": true,
+            "role": "edge"
+          }
+        ],
+        "circles": {
+          "ssphere": {
+            "center": "sO",
+            "radius": 95.0,
+            "hidden": false
+          }
+        },
+        "ellipses": {
+          "sequator": {
+            "center": "sO",
+            "rx": 95.0,
+            "ry": 28.5
+          },
+          "cbase": {
+            "center": "cO",
+            "rx": 95.0,
+            "ry": 32.3
+          }
+        },
+        "right_angles": [
+          {
+            "vertex": "cO",
+            "arms": [
+              "cV",
+              "cR"
+            ],
+            "marker_size": 16
+          }
+        ],
+        "leaders": [
+          {
+            "target": "segment:sOsE",
+            "from": [
+              166.38,
+              165.77
+            ],
+            "to": [
+              138.6,
+              96.3
+            ]
+          },
+          {
+            "target": "segment:cOcR",
+            "from": [
+              512.5,
+              259.0
+            ],
+            "to": [
+              492.18,
+              326.72
+            ]
+          }
+        ],
+        "labels": [
+          {
+            "text": "r = 3 cm",
+            "target": "segment:sOsE"
+          },
+          {
+            "text": "r = 3 cm",
+            "target": "segment:cOcR"
+          },
+          {
+            "text": "h",
+            "target": "segment:cVcO"
+          }
+        ],
+        "relationships": [
+          {
+            "type": "circle_centre",
+            "circle": "ssphere",
+            "point": "sO"
+          },
+          {
+            "type": "on_circle",
+            "circle": "ssphere",
+            "points": [
+              "sE"
+            ]
+          },
+          {
+            "type": "vertical",
+            "points": [
+              "cV",
+              "cO"
+            ]
+          },
+          {
+            "type": "ellipse_centre",
+            "ellipse": "cbase",
+            "point": "cO"
+          },
+          {
+            "type": "on_ellipse",
+            "ellipse": "cbase",
+            "points": [
+              "cL",
+              "cR"
+            ]
+          },
+          {
+            "type": "midpoint",
+            "point": "cO",
+            "of": [
+              "cL",
+              "cR"
+            ]
+          }
+        ],
+        "min_phone_font_px": 13.13
+      },
+      "sha256": "8961faff2ff500b585b5fa25ae6320a251ba1a9b7cf8c47a98720839ca94a95b",
+      "width": 600,
+      "height": 451
+    }
+  ],
+  "provenance": {
+    "authoring_method": "original_generated",
+    "style_references": [
+      "backend_resources/sample_papers/TMS 2023 1E Math P2 (QP).pdf",
+      "backend_resources/sample_papers/TMS 2023 1E Math P2 (ANS).pdf",
+      "backend_resources/sample_papers/2022 Sec 2 Express Math EOY Anglo Chinese School with Answers.pdf",
+      "backend_resources/sample_papers/2022 Sec 2 Express Math EOY Canberra Secondary with Answers.pdf",
+      "backend_resources/sample_papers/Math - Sec2 - SA2 - 2023 - Zhonghua Sec.pdf"
+    ],
+    "created_at": "2026-10-14T19:00:00+08:00",
+    "authored_by": "OpenAI Codex",
+    "reviewed_at": null,
+    "reviewed_by": null,
+    "review_notes": "Pre-review cleanup: context rewritten, worked steps split by mark, duplicate dimensions varied where listed; awaiting Mathematics and editorial review."
+  }
+}

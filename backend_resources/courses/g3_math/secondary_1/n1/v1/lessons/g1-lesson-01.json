@@ -1,0 +1,491 @@
+{
+  "schema_version": "1.0.0",
+  "revision": 5,
+  "stable_key": "g1-lesson-01",
+  "course_key": "g3-sec1-math",
+  "unit_key": "g3-sec1-g1",
+  "position": 1,
+  "status": "draft",
+  "title": "Right, acute, obtuse and reflex angles",
+  "summary": "Classify and calculate angles using quarter, half and complete turns.",
+  "outcomes": [
+    "1.1"
+  ],
+  "prerequisite_lessons": [],
+  "estimated_minutes": 55,
+  "objectives": [
+    "Classify angles as acute, right, obtuse or reflex from their measures.",
+    "Use complements, supplements and complete turns to calculate unknown angles.",
+    "Solve simple angle problems involving bisectors and related expressions."
+  ],
+  "mastery_policy_key": "g1-default-v1",
+  "sections": [
+    {
+      "stable_key": "g1-11-method",
+      "position": 1,
+      "type": "explanation",
+      "title": "Angle size and classification",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Acute angles lie between 0° and 90°, a right angle is 90°, obtuse angles lie between 90° and 180°, and reflex angles lie between 180° and 360°. An angle of exactly 180° is a straight angle (half a turn), and 360° is a complete turn."
+        },
+        {
+          "type": "display_math",
+          "latex": "0^\\circ<\\text{acute}<90^\\circ<\\text{obtuse}<180^\\circ<\\text{reflex}<360^\\circ"
+        }
+      ]
+    },
+    {
+      "stable_key": "g1-lesson-01-visual",
+      "position": 2,
+      "type": "explanation",
+      "title": "Read the diagram",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "An angle is the amount of turn from one ray to another, measured at the vertex. Read the smaller turn unless a reflex angle is explicitly marked. Acute angles lie between 0° and 90°, a right angle is exactly 90°, obtuse angles lie between 90° and 180°, and reflex angles lie between 180° and 360°."
+        },
+        {
+          "type": "asset_ref",
+          "asset_key": "g1-lesson-01-diagram"
+        }
+      ]
+    },
+    {
+      "stable_key": "g1-lesson-01-reasoning",
+      "position": 3,
+      "type": "explanation",
+      "title": "Reasoning method",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Complementary angles total 90°, supplementary angles total 180°, and angles in a complete turn total 360°. Translate the geometry into one of these totals before forming an equation. An angle bisector divides one angle into two equal angles, so represent both parts by the same expression."
+        }
+      ]
+    },
+    {
+      "stable_key": "g1-11-example",
+      "position": 4,
+      "type": "worked_example",
+      "title": "Worked example: find a reflex angle",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Two rays from a point make a smaller angle of 128°. Find the reflex angle between the same two rays."
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "The smaller angle and the reflex angle together make a complete turn of 360°. Call the reflex angle r."
+            },
+            {
+              "type": "display_math",
+              "latex": "128^\\circ+r=360^\\circ"
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "display_math",
+              "latex": "r=360^\\circ-128^\\circ=232^\\circ"
+            }
+          ]
+        }
+      ],
+      "verification_note": "232° lies between 180° and 360°, so it is reflex, and 128° + 232° = 360°."
+    },
+    {
+      "stable_key": "g1-lesson-01-example-2",
+      "position": 5,
+      "type": "worked_example",
+      "title": "Worked example: angles around a point",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "A reflex angle is three times its smaller angle around the same point. Find both angles."
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Let the smaller angle be x°. The reflex angle is 3x°."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Angles around a point total 360°."
+            },
+            {
+              "type": "display_math",
+              "latex": "x+3x=360"
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "display_math",
+              "latex": "4x=360\\quad\\Rightarrow\\quad x=90"
+            },
+            {
+              "type": "text",
+              "text": "The two angles are 90° and 270°."
+            }
+          ]
+        }
+      ],
+      "verification_note": "The two results total 360°, and 270° is between 180° and 360°."
+    },
+    {
+      "stable_key": "g1-lesson-01-pitfalls",
+      "position": 6,
+      "type": "explanation",
+      "title": "Common errors and checks",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Do not classify an angle from the way a sketch looks. Use its stated or calculated measure. Do not call 90° acute or 180° obtuse: boundary values have their own names. For a reflex angle, confirm that the answer exceeds 180°."
+        }
+      ]
+    },
+    {
+      "stable_key": "g1-11-recall",
+      "position": 7,
+      "type": "active_recall",
+      "title": "Check your understanding",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "What is the complement of 34°?"
+        }
+      ],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "56",
+        "canonical_latex": "56",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "feedback": [
+        {
+          "type": "text",
+          "text": "Complements total 90°, so 90 - 34 = 56."
+        }
+      ]
+    },
+    {
+      "stable_key": "g1-lesson-01-summary",
+      "position": 8,
+      "type": "summary",
+      "title": "Method checklist",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Classify an angle by its size: acute (less than 90°), right (90°), obtuse (between 90° and 180°), straight (180°), reflex (between 180° and 360°)."
+        },
+        {
+          "type": "text",
+          "text": "Use the totals 90° (complementary), 180° (supplementary or a straight line) and 360° (a complete turn) to write an equation, and check that each answer has the right type."
+        }
+      ]
+    }
+  ],
+  "assets": [
+    {
+      "asset_key": "g1-lesson-01-diagram",
+      "kind": "geometry",
+      "format": "svg",
+      "path": "assets/g1-lesson-01-angle_types-r5.svg",
+      "alt_text": "Four angles drawn to size, each between two rays from one point: an acute angle of 60°, a right angle of 90° with a corner mark, an obtuse angle of 120° and a reflex angle of 240°, measured the long way round.",
+      "generation_spec": {
+        "renderer": "nextscholar-plane-geometry-svg-v1",
+        "diagram_kind": "angle_types",
+        "lesson_key": "g1-lesson-01",
+        "template": "lesson_angle_types",
+        "inputs": {
+          "angle_measures": {
+            "acute": 60,
+            "right": 90,
+            "obtuse": 120,
+            "reflex": 240
+          }
+        },
+        "not_to_scale": false,
+        "dimensions": {
+          "angle_measures": {
+            "acute": 60,
+            "right": 90,
+            "obtuse": 120,
+            "reflex": 240
+          }
+        },
+        "forbidden_visible_labels": [],
+        "unknowns": [],
+        "task": "teaching",
+        "drawn_to_scale": true,
+        "angle_measures": {
+          "acute": 60,
+          "right": 90,
+          "obtuse": 120,
+          "reflex": 240
+        },
+        "viewbox": [
+          600.0,
+          560.0
+        ],
+        "points": {
+          "Vacute": [
+            75.0,
+            205.0
+          ],
+          "Hacute": [
+            225.0,
+            205.0
+          ],
+          "Racute": [
+            150.0,
+            75.1
+          ],
+          "Vright": [
+            375.0,
+            205.0
+          ],
+          "Hright": [
+            525.0,
+            205.0
+          ],
+          "Rright": [
+            375.0,
+            55.0
+          ],
+          "Vobtuse": [
+            205.0,
+            455.0
+          ],
+          "Hobtuse": [
+            355.0,
+            455.0
+          ],
+          "Robtuse": [
+            130.0,
+            325.1
+          ],
+          "Vreflex": [
+            440.0,
+            400.0
+          ],
+          "Hreflex": [
+            560.0,
+            400.0
+          ],
+          "Rreflex": [
+            380.0,
+            503.92
+          ]
+        },
+        "segments": [
+          {
+            "key": "VacuteHacute",
+            "from": "Vacute",
+            "to": "Hacute",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "VacuteRacute",
+            "from": "Vacute",
+            "to": "Racute",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "VrightHright",
+            "from": "Vright",
+            "to": "Hright",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "VrightRright",
+            "from": "Vright",
+            "to": "Rright",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "VobtuseHobtuse",
+            "from": "Vobtuse",
+            "to": "Hobtuse",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "VobtuseRobtuse",
+            "from": "Vobtuse",
+            "to": "Robtuse",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "VreflexHreflex",
+            "from": "Vreflex",
+            "to": "Hreflex",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "VreflexRreflex",
+            "from": "Vreflex",
+            "to": "Rreflex",
+            "hidden": false,
+            "role": "edge"
+          }
+        ],
+        "right_angles": [
+          {
+            "vertex": "Vright",
+            "arms": [
+              "Hright",
+              "Rright"
+            ],
+            "marker_size": 24
+          }
+        ],
+        "angles": [
+          {
+            "vertex": "Vacute",
+            "arms": [
+              "Hacute",
+              "Racute"
+            ],
+            "marker_key": "angle-acute",
+            "drawn_degrees": 60.0,
+            "degrees": 60.0
+          },
+          {
+            "vertex": "Vobtuse",
+            "arms": [
+              "Hobtuse",
+              "Robtuse"
+            ],
+            "marker_key": "angle-obtuse",
+            "drawn_degrees": 120.0,
+            "degrees": 120.0
+          },
+          {
+            "vertex": "Vreflex",
+            "arms": [
+              "Hreflex",
+              "Rreflex"
+            ],
+            "marker_key": "angle-reflex",
+            "drawn_degrees": 240.0,
+            "reflex": true,
+            "degrees": 240.0
+          }
+        ],
+        "angle_markers": [
+          {
+            "marker_key": "angle-acute",
+            "center": [
+              75.0,
+              205.0
+            ],
+            "radius": 44.0,
+            "start_ray_point": [
+              225.0,
+              205.0
+            ],
+            "end_ray_point": [
+              150.0,
+              75.1
+            ],
+            "large_arc": 0,
+            "sweep": 0
+          },
+          {
+            "marker_key": "angle-obtuse",
+            "center": [
+              205.0,
+              455.0
+            ],
+            "radius": 44.0,
+            "start_ray_point": [
+              355.0,
+              455.0
+            ],
+            "end_ray_point": [
+              130.0,
+              325.1
+            ],
+            "large_arc": 0,
+            "sweep": 0
+          },
+          {
+            "marker_key": "angle-reflex",
+            "center": [
+              440.0,
+              400.0
+            ],
+            "radius": 34.0,
+            "start_ray_point": [
+              560.0,
+              400.0
+            ],
+            "end_ray_point": [
+              380.0,
+              503.92
+            ],
+            "large_arc": 1,
+            "sweep": 0
+          }
+        ],
+        "labels": [
+          {
+            "text": "60°",
+            "target": "angle:angle-acute"
+          },
+          {
+            "text": "120°",
+            "target": "angle:angle-obtuse"
+          },
+          {
+            "text": "240°",
+            "target": "angle:angle-reflex"
+          }
+        ],
+        "relationships": [],
+        "min_phone_font_px": 13.13
+      },
+      "sha256": "efdeabd9cca6b4c31df5798ed67b27ad5b293b4c54a67b484b19e943bbd4cde1",
+      "width": 600,
+      "height": 560
+    }
+  ],
+  "provenance": {
+    "authoring_method": "original_authored",
+    "created_at": "2026-10-13T10:30:00+08:00",
+    "authored_by": "ASEAN Academy content team with OpenAI Codex",
+    "reviewed_at": null,
+    "reviewed_by": null,
+    "review_notes": "Diagram regenerated from the content data with nextscholar-plane-geometry-svg-v1; awaiting Mathematics and editorial review."
+  }
+}

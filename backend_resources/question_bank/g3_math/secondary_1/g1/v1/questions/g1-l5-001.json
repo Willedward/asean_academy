@@ -1,0 +1,375 @@
+{
+  "schema_version": "1.0.0",
+  "revision": 4,
+  "stable_key": "g1-l5-001",
+  "bank_key": "g3-sec1-g1-v1",
+  "curriculum_version": "g3_math_v1_draft",
+  "school_level": "secondary_1",
+  "topic_code": "G1",
+  "primary_outcome": "1.3",
+  "title": "Angle between two transversals",
+  "difficulty": 5,
+  "calculator_allowed": false,
+  "question_type": "structured",
+  "status": "draft",
+  "stem": [
+    {
+      "type": "text",
+      "text": "Use the schematic together with the measurements stated in the question. The diagram is not drawn to scale."
+    },
+    {
+      "type": "asset_ref",
+      "asset_key": "g1-l5-001-diagram"
+    }
+  ],
+  "parts": [
+    {
+      "position": 1,
+      "label": null,
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Two parallel horizontal lines are crossed by two transversals that meet between them. One transversal makes an acute angle of 38° with the parallels and the other makes an acute angle of 67° on the opposite side. Find, in degrees, the angle between the upward rays of the transversals."
+        }
+      ],
+      "marks": 3,
+      "primary_outcome": "1.3",
+      "secondary_outcomes": [],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "75",
+        "canonical_latex": "75",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "hints": [
+        {
+          "stage": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Draw a line through the meeting point, parallel to the given lines."
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Use alternate angles at the meeting point, then the fact that the three angles on the new line lie on a straight line."
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Draw a line through P parallel to the given lines. Alternate angles give 38° and 67° at P, on either side of x."
+            }
+          ],
+          "mark_type": "M",
+          "mark_value": 1
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "inline_math",
+              "latex": "38^\\circ+x+67^\\circ=180^\\circ"
+            }
+          ],
+          "mark_type": "M",
+          "mark_value": 1
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "inline_math",
+              "latex": "x=75^\\circ"
+            }
+          ],
+          "mark_type": "A",
+          "mark_value": 1
+        }
+      ]
+    }
+  ],
+  "total_marks": 3,
+  "assets": [
+    {
+      "asset_key": "g1-l5-001-diagram",
+      "kind": "geometry",
+      "format": "svg",
+      "path": "assets/g1-l5-001-diagram-r4.svg",
+      "alt_text": "Two parallel horizontal lines, shown with arrow marks, and two transversals that cross at point P between them. Going up from P, one transversal reaches the upper line to the left, making an angle marked 38° with it, and the other reaches it to the right, making an angle marked 67°. The angle at P between the two upward rays is marked x. Not drawn to scale.",
+      "generation_spec": {
+        "renderer": "nextscholar-plane-geometry-svg-v1",
+        "diagram_kind": "parallel_lines",
+        "question_key": "g1-l5-001",
+        "outcome": "1.3",
+        "template": "two_transversals_meeting",
+        "inputs": {
+          "left_angle": 38,
+          "right_angle": 67
+        },
+        "not_to_scale": true,
+        "dimensions": {
+          "angles": {
+            "left": 38,
+            "right": 67
+          }
+        },
+        "forbidden_visible_labels": [
+          "75"
+        ],
+        "unknowns": [
+          {
+            "target": "angle:angle-x",
+            "label": "x"
+          }
+        ],
+        "parallel_marks": [
+          {
+            "segments": [
+              "L1L2",
+              "M1M2"
+            ]
+          }
+        ],
+        "viewbox": [
+          600.0,
+          354.0
+        ],
+        "points": {
+          "L1": [
+            65.0,
+            30.0
+          ],
+          "L2": [
+            535.0,
+            30.0
+          ],
+          "M1": [
+            65.0,
+            280.01
+          ],
+          "M2": [
+            535.0,
+            280.01
+          ],
+          "P": [
+            357.6,
+            200.01
+          ],
+          "A": [
+            140.0,
+            30.0
+          ],
+          "B": [
+            429.76,
+            30.0
+          ],
+          "C": [
+            460.0,
+            280.01
+          ],
+          "D": [
+            323.64,
+            280.01
+          ]
+        },
+        "segments": [
+          {
+            "key": "L1L2",
+            "from": "L1",
+            "to": "L2",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "M1M2",
+            "from": "M1",
+            "to": "M2",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "AC",
+            "from": "A",
+            "to": "C",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "BD",
+            "from": "B",
+            "to": "D",
+            "hidden": false,
+            "role": "edge"
+          }
+        ],
+        "right_angles": [],
+        "angles": [
+          {
+            "vertex": "A",
+            "arms": [
+              "B",
+              "P"
+            ],
+            "marker_key": "angle-left",
+            "drawn_degrees": 38.0,
+            "degrees": 38.0
+          },
+          {
+            "vertex": "B",
+            "arms": [
+              "A",
+              "P"
+            ],
+            "marker_key": "angle-right",
+            "drawn_degrees": 67.0,
+            "degrees": 67.0
+          },
+          {
+            "vertex": "P",
+            "arms": [
+              "A",
+              "B"
+            ],
+            "marker_key": "angle-x",
+            "drawn_degrees": 75.0,
+            "degrees": 75.0
+          }
+        ],
+        "angle_markers": [
+          {
+            "marker_key": "angle-left",
+            "center": [
+              140.0,
+              30.0
+            ],
+            "radius": 52.0,
+            "start_ray_point": [
+              429.76,
+              30.0
+            ],
+            "end_ray_point": [
+              357.6,
+              200.01
+            ],
+            "large_arc": 0,
+            "sweep": 1
+          },
+          {
+            "marker_key": "angle-right",
+            "center": [
+              429.76,
+              30.0
+            ],
+            "radius": 40.0,
+            "start_ray_point": [
+              140.0,
+              30.0
+            ],
+            "end_ray_point": [
+              357.6,
+              200.01
+            ],
+            "large_arc": 0,
+            "sweep": 0
+          },
+          {
+            "marker_key": "angle-x",
+            "center": [
+              357.6,
+              200.01
+            ],
+            "radius": 34.0,
+            "start_ray_point": [
+              140.0,
+              30.0
+            ],
+            "end_ray_point": [
+              429.76,
+              30.0
+            ],
+            "large_arc": 0,
+            "sweep": 1
+          }
+        ],
+        "labels": [
+          {
+            "text": "38°",
+            "target": "angle:angle-left"
+          },
+          {
+            "text": "67°",
+            "target": "angle:angle-right"
+          },
+          {
+            "text": "x",
+            "target": "angle:angle-x"
+          },
+          {
+            "text": "P",
+            "target": "point:P"
+          }
+        ],
+        "relationships": [
+          {
+            "type": "collinear",
+            "points": [
+              "A",
+              "P",
+              "C"
+            ]
+          },
+          {
+            "type": "collinear",
+            "points": [
+              "B",
+              "P",
+              "D"
+            ]
+          },
+          {
+            "type": "angle_sum",
+            "angles": [
+              "angle-left",
+              "angle-right",
+              "angle-x"
+            ],
+            "value": 180
+          }
+        ],
+        "min_phone_font_px": 13.13
+      },
+      "sha256": "d159d86068e17f3cb54df9ba20bd24c87aeec7df7a8444de7ed7230bb8adbd4a",
+      "width": 600,
+      "height": 354
+    }
+  ],
+  "provenance": {
+    "authoring_method": "original_generated",
+    "style_references": [
+      "backend_resources/sample_papers/TMS 2023 1E Math P2 (QP).pdf",
+      "backend_resources/sample_papers/TMS 2023 1E Math P2 (ANS).pdf",
+      "backend_resources/sample_papers/2022 Sec 2 Express Math EOY Anglo Chinese School with Answers.pdf",
+      "backend_resources/sample_papers/2022 Sec 2 Express Math EOY Canberra Secondary with Answers.pdf",
+      "backend_resources/sample_papers/Math - Sec2 - SA2 - 2023 - Zhonghua Sec.pdf"
+    ],
+    "created_at": "2026-10-13T10:30:00+08:00",
+    "authored_by": "OpenAI Codex",
+    "reviewed_at": null,
+    "reviewed_by": null,
+    "review_notes": "Diagram regenerated from the content data with nextscholar-plane-geometry-svg-v1; awaiting Mathematics and editorial review."
+  }
+}

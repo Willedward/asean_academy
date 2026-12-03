@@ -1,0 +1,285 @@
+{
+  "schema_version": "1.0.0",
+  "revision": 3,
+  "stable_key": "n5-lesson-02",
+  "course_key": "g3-sec1-math",
+  "unit_key": "g3-sec1-n5",
+  "position": 2,
+  "status": "draft",
+  "title": "Interpreting algebraic notation",
+  "summary": "Interpret coefficients, powers, products, brackets and fraction bars so that algebraic notation matches the intended operation order.",
+  "outcomes": [
+    "5.2"
+  ],
+  "prerequisite_lessons": [
+    "n5-lesson-01"
+  ],
+  "estimated_minutes": 45,
+  "objectives": [
+    "Identify terms, factors, coefficients, powers, numerators and denominators.",
+    "Translate verbal descriptions into unambiguous bracketed or fractional notation.",
+    "Distinguish expressions that look similar but have different structures."
+  ],
+  "mastery_policy_key": "n5-default-v1",
+  "sections": [
+    {
+      "stable_key": "notation-structure",
+      "position": 1,
+      "type": "explanation",
+      "title": "Read structure before calculating",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "An expression is built from terms separated by addition or subtraction. Each term may contain numerical and variable factors. In −4x²y, the coefficient is −4 and the variable factors are x² and y. The exponent 2 applies only to x; it means x multiplied by x. A missing multiplication sign between a number, letter or bracket is conventional algebraic notation."
+        },
+        {
+          "type": "display_math",
+          "latex": "-4x^2y=(-4)\\times x\\times x\\times y"
+        },
+        {
+          "type": "text",
+          "text": "Brackets make a group act as one quantity. Thus 3(x + y) means three copies of the entire sum, while 3x + y multiplies only x by 3. Read from the outermost operation inward: 3(x + y) says “three times the sum”, whereas "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{3x+y}{5}"
+        },
+        {
+          "type": "text",
+          "text": " says “one fifth of the whole numerator”."
+        }
+      ]
+    },
+    {
+      "stable_key": "notation-example",
+      "position": 2,
+      "type": "worked_example",
+      "title": "Worked example: a squared quotient",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Write the square of the quotient of x − y and 2z, then simplify the squared denominator."
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Keep the difference x − y together and form the quotient."
+            },
+            {
+              "type": "display_math",
+              "latex": "\\frac{x-y}{2z}"
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Square the complete quotient, using outer brackets."
+            },
+            {
+              "type": "display_math",
+              "latex": "\\left(\\frac{x-y}{2z}\\right)^2"
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "A square applies to the whole numerator and the whole denominator, and (2z)² = 4z²."
+            },
+            {
+              "type": "display_math",
+              "latex": "\\frac{(x-y)^2}{4z^2}"
+            }
+          ]
+        }
+      ],
+      "verification_note": "For x = 5, y = 1 and z = 1, the quotient is 4/2 = 2 and its square is 4; the final fraction gives 16/4 = 4 as well."
+    },
+    {
+      "stable_key": "fractions-and-brackets",
+      "position": 3,
+      "type": "explanation",
+      "title": "Fraction bars are grouping symbols",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A fraction bar groups everything in its numerator and everything in its denominator. The expression "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{x+7}{5}"
+        },
+        {
+          "type": "text",
+          "text": " means add first and divide the result by 5. By contrast, "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x+\\frac75"
+        },
+        {
+          "type": "text",
+          "text": " divides only 7 by 5. When typing, put brackets around a whole numerator or denominator to reproduce the grouping shown by a printed fraction bar."
+        },
+        {
+          "type": "display_math",
+          "latex": "\\frac{x+7}{5}\\ne x+\\frac75"
+        },
+        {
+          "type": "text",
+          "text": "Powers also depend on grouping. In −p² the square applies to p before the negative sign, giving −(p²). In (−p)² the negative value is included in the base, so the result is positive. Careful brackets prevent sign errors during later substitution."
+        }
+      ]
+    },
+    {
+      "stable_key": "verbal-notation-example",
+      "position": 4,
+      "type": "worked_example",
+      "title": "Worked example: translate a layered phrase",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Write twice the difference between p and 5, divided by q squared."
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "The difference between p and 5 is a grouped subtraction."
+            },
+            {
+              "type": "display_math",
+              "latex": "p-5"
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Twice that difference forms the complete numerator."
+            },
+            {
+              "type": "display_math",
+              "latex": "2(p-5)"
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "Divide by q squared, keeping the denominator intact."
+            },
+            {
+              "type": "display_math",
+              "latex": "\\frac{2(p-5)}{q^2}"
+            }
+          ]
+        }
+      ],
+      "verification_note": "With p = 9 and q = 2, the phrase gives twice 4 divided by 4, which is 2; the expression also gives 2."
+    },
+    {
+      "stable_key": "notation-misreadings",
+      "position": 5,
+      "type": "explanation",
+      "title": "Prevent common notation misreadings",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A coefficient and an exponent perform different operations: 3x is three copies of x, while x³ is three factors of x. The expression ab means a multiplied by b, but a + b remains a sum. Never cancel terms across addition: the a in "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{a+b}{a}"
+        },
+        {
+          "type": "text",
+          "text": " cannot be cancelled because the numerator is not a single product."
+        },
+        {
+          "type": "display_math",
+          "latex": "3x\\ne x^3,\\qquad \\frac{a+b}{a}=1+\\frac ba\\quad(a\\ne0)"
+        },
+        {
+          "type": "text",
+          "text": "To interpret unfamiliar notation, name the outermost operation, identify its complete inputs, and then move inward. Rewrite the expression with explicit multiplication signs and brackets if necessary. This process is slower than guessing from visual proximity and is far more reliable."
+        }
+      ]
+    },
+    {
+      "stable_key": "notation-recall",
+      "position": 6,
+      "type": "active_recall",
+      "title": "Check your understanding",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Write one fifth of the sum of x and 7 as an algebraic expression."
+        }
+      ],
+      "response": {
+        "type": "algebraic_expression",
+        "comparison_mode": "symbolic_equivalence",
+        "canonical_expression": "(x+7)/5",
+        "canonical_latex": "\\frac{x+7}{5}",
+        "variables": [
+          "x"
+        ],
+        "domain_constraints": [],
+        "accepted_equivalents": [],
+        "checker_config": {}
+      },
+      "feedback": [
+        {
+          "type": "text",
+          "text": "Keep x + 7 together in the numerator: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{x+7}{5}"
+        },
+        {
+          "type": "text",
+          "text": ". When typing, put brackets around the numerator."
+        }
+      ]
+    },
+    {
+      "stable_key": "n5-lesson-02-summary",
+      "position": 7,
+      "type": "summary",
+      "title": "Method checklist",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Identify terms and factors, distinguish coefficients from powers, and treat brackets and fraction bars as grouping symbols. Translate phrases from the named group outward, add brackets when typing a fraction or power, and check that every multiplier or exponent acts on exactly the intended quantity."
+        }
+      ]
+    }
+  ],
+  "assets": [],
+  "provenance": {
+    "authoring_method": "original_authored",
+    "created_at": "2026-10-12T17:30:00+08:00",
+    "authored_by": "ASEAN Academy content team with OpenAI Codex",
+    "reviewed_at": null,
+    "reviewed_by": null,
+    "review_notes": "Expanded to the full lesson-note standard; awaiting Mathematics and editorial review."
+  }
+}

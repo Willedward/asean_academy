@@ -1,0 +1,231 @@
+{
+  "schema_version": "1.0.0",
+  "revision": 2,
+  "stable_key": "n4-lesson-01",
+  "course_key": "g3-sec1-math",
+  "unit_key": "g3-sec1-n4",
+  "position": 1,
+  "status": "draft",
+  "title": "Concepts of average rate, speed, constant speed and average speed",
+  "summary": "Interpret rates as comparisons of quantities, calculate average speed from total distance and total elapsed time, and distinguish constant speed from an average.",
+  "outcomes": [
+    "4.1"
+  ],
+  "prerequisite_lessons": [],
+  "estimated_minutes": 35,
+  "objectives": [
+    "State a rate with both quantities and a meaningful compound unit.",
+    "Calculate average rate or average speed using the relevant totals.",
+    "Explain why average speed is generally not the arithmetic mean of stage speeds."
+  ],
+  "mastery_policy_key": "n4-default-v1",
+  "sections": [
+    {
+      "stable_key": "rate-as-comparison",
+      "position": 1,
+      "type": "explanation",
+      "title": "A rate compares two quantities",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A rate describes how one quantity changes relative to another. Write the comparison as "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{\\text{amount}}{\\text{time}}"
+        },
+        {
+          "type": "text",
+          "text": " and keep both units, such as litres per minute or kilometres per hour. Speed is the rate at which distance changes with time."
+        }
+      ]
+    },
+    {
+      "stable_key": "average-speed-totals",
+      "position": 2,
+      "type": "explanation",
+      "title": "Average speed uses totals",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "For a whole journey, add every distance and use the total elapsed time, including a stop when the question says to include it. Then calculate "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\text{average speed}=\\frac{\\text{total distance}}{\\text{total time}}"
+        },
+        {
+          "type": "text",
+          "text": ". Constant speed stays unchanged; average speed summarises a journey that may contain several different speeds."
+        }
+      ]
+    },
+    {
+      "stable_key": "constant-and-average-speed",
+      "position": 3,
+      "type": "explanation",
+      "title": "Constant speed and average speed",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "An object moves at constant speed when it covers equal distances in equal times, so its speed never changes. Average speed describes a whole journey with one number, even when the speed changes. A car that travels 120 km in 2 hours has an average speed of 60 km/h, but it need not have travelled at a constant 60 km/h: it may have gone faster on an open road and stopped at traffic lights."
+        },
+        {
+          "type": "text",
+          "text": "Common errors: averaging the stage speeds instead of dividing total distance by total time; leaving out a stop that the question says to include; and adding times written in different units, such as hours and minutes, without converting them first."
+        }
+      ]
+    },
+    {
+      "stable_key": "production-rate-example",
+      "position": 4,
+      "type": "worked_example",
+      "title": "Worked example: average production rate",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "A machine produces 840 components in 12 minutes. Find its average production rate."
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Divide the total output by the total time."
+            },
+            {
+              "type": "display_math",
+              "latex": "\\frac{840}{12}=70"
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Attach the compound unit."
+            },
+            {
+              "type": "display_math",
+              "latex": "70\\text{ components/min}"
+            }
+          ]
+        }
+      ],
+      "verification_note": "At 70 components per minute, 12 minutes produces 70 \u00d7 12 = 840 components."
+    },
+    {
+      "stable_key": "journey-average-example",
+      "position": 5,
+      "type": "worked_example",
+      "title": "Worked example: average speed including a stop",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "A cyclist travels 30 km in 2 hours, rests for 20 minutes, and then travels another 18 km in 40 minutes. Find the average speed for the entire period."
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Add the distances."
+            },
+            {
+              "type": "display_math",
+              "latex": "30+18=48\\text{ km}"
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Convert the minutes to hours and add all the elapsed times, including the rest."
+            },
+            {
+              "type": "display_math",
+              "latex": "2+\\frac{20}{60}+\\frac{40}{60}=2+\\frac13+\\frac23=3\\text{ h}"
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "Divide the total distance by the total elapsed time."
+            },
+            {
+              "type": "display_math",
+              "latex": "\\frac{48}{3}=16\\text{ km/h}"
+            }
+          ]
+        }
+      ],
+      "verification_note": "16 km/h \u00d7 3 h = 48 km. Without the rest, the time would be 2\u2154 h and the average 18 km/h, so including the stop lowers the average, as it should."
+    },
+    {
+      "stable_key": "average-speed-recall",
+      "position": 6,
+      "type": "active_recall",
+      "title": "Check your understanding",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "A car travels 150 km in 2.5 hours. Find its average speed."
+        }
+      ],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "60",
+        "canonical_latex": "60\\text{ km/h}",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": {
+          "canonical": "km/h",
+          "accepted": [
+            "km/h",
+            "kilometres per hour"
+          ],
+          "required": true
+        }
+      },
+      "feedback": [
+        {
+          "type": "text",
+          "text": "Divide 150 km by 2.5 h. The average speed is 60 km/h."
+        }
+      ]
+    },
+    {
+      "stable_key": "rate-concepts-summary",
+      "position": 7,
+      "type": "summary",
+      "title": "Method checklist",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Name both quantities, align their units, use the relevant totals, divide amount by time, and state the compound unit. For an average speed, do not average the listed speeds unless their time intervals are equal."
+        }
+      ]
+    }
+  ],
+  "assets": [],
+  "provenance": {
+    "authoring_method": "original_authored",
+    "created_at": "2026-10-12T13:00:00+08:00",
+    "authored_by": "ASEAN Academy content team with OpenAI Codex",
+    "reviewed_at": null,
+    "reviewed_by": null,
+    "review_notes": "Awaiting Mathematics and editorial review."
+  }
+}

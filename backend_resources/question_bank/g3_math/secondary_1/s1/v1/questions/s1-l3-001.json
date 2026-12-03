@@ -1,0 +1,231 @@
+{
+  "schema_version": "1.0.0",
+  "revision": 3,
+  "stable_key": "s1-l3-001",
+  "bank_key": "g3-sec1-s1-v1",
+  "curriculum_version": "g3_math_v1_draft",
+  "school_level": "secondary_1",
+  "topic_code": "S1",
+  "primary_outcome": "1.1",
+  "title": "Complete a two-way grand total",
+  "difficulty": 3,
+  "calculator_allowed": true,
+  "question_type": "structured",
+  "status": "draft",
+  "stem": [
+    {
+      "type": "text",
+      "text": "Use the data display together with the information in the question."
+    },
+    {
+      "type": "asset_ref",
+      "asset_key": "s1-l3-001-diagram"
+    }
+  ],
+  "parts": [
+    {
+      "position": 1,
+      "label": null,
+      "prompt": [
+        {
+          "type": "text",
+          "text": "The survey table has two rows and two columns of counts, and a Total column that gives each row's total. Find the value in the cell marked ?. Enter the numerical value only."
+        }
+      ],
+      "marks": 3,
+      "primary_outcome": "1.1",
+      "secondary_outcomes": [],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "18",
+        "canonical_latex": "18",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "hints": [
+        {
+          "stage": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Look at the row that contains the missing cell."
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Subtract the known cell in that row from the row total."
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "The cell marked ? is in the row with total 32."
+            },
+            {
+              "type": "display_math",
+              "latex": "14+\\text{?}=32"
+            }
+          ],
+          "mark_type": "M",
+          "mark_value": 2
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Subtract 14 from the row total."
+            },
+            {
+              "type": "display_math",
+              "latex": "32-14=18"
+            }
+          ],
+          "mark_type": "A",
+          "mark_value": 1
+        }
+      ]
+    }
+  ],
+  "total_marks": 3,
+  "assets": [
+    {
+      "asset_key": "s1-l3-001-diagram",
+      "kind": "chart",
+      "format": "svg",
+      "path": "assets/s1-l3-001-diagram-r3.svg",
+      "alt_text": "Two-way table with two rows and columns Column 1, Column 2 and Total. Row 1: 17, 11, total 28. Row 2: 14, unknown, total 32.",
+      "generation_spec": {
+        "renderer": "nextscholar-data-chart-svg-v1",
+        "diagram_kind": "data_table",
+        "question_key": "s1-l3-001",
+        "outcome": "1.1",
+        "template": "data_table",
+        "inputs": {
+          "columns": [
+            "Column 1",
+            "Column 2",
+            "Total"
+          ],
+          "rows": [
+            "Row 1",
+            "Row 2"
+          ],
+          "cells": [
+            [
+              17,
+              11,
+              28
+            ],
+            [
+              14,
+              null,
+              32
+            ]
+          ],
+          "title": "Survey table",
+          "alt_text": "Two-way table with two rows and columns Column 1, Column 2 and Total. Row 1: 17, 11, total 28. Row 2: 14, unknown, total 32."
+        },
+        "viewbox": [
+          720,
+          480
+        ],
+        "chart_marks": [
+          {
+            "key": "cell-0-0",
+            "kind": "table-cell",
+            "value": "17",
+            "tag": "text",
+            "geometry": {
+              "x": "291.25",
+              "y": "209.24"
+            }
+          },
+          {
+            "key": "cell-0-1",
+            "kind": "table-cell",
+            "value": "11",
+            "tag": "text",
+            "geometry": {
+              "x": "428.75",
+              "y": "209.24"
+            }
+          },
+          {
+            "key": "cell-0-2",
+            "kind": "table-cell",
+            "value": "28",
+            "tag": "text",
+            "geometry": {
+              "x": "566.25",
+              "y": "209.24"
+            }
+          },
+          {
+            "key": "cell-1-0",
+            "kind": "table-cell",
+            "value": "14",
+            "tag": "text",
+            "geometry": {
+              "x": "291.25",
+              "y": "277.24"
+            }
+          },
+          {
+            "key": "cell-1-1",
+            "kind": "table-cell",
+            "value": "?",
+            "tag": "text",
+            "geometry": {
+              "x": "428.75",
+              "y": "277.24"
+            }
+          },
+          {
+            "key": "cell-1-2",
+            "kind": "table-cell",
+            "value": "32",
+            "tag": "text",
+            "geometry": {
+              "x": "566.25",
+              "y": "277.24"
+            }
+          }
+        ],
+        "chart_ticks": [],
+        "forbidden_visible_labels": [],
+        "min_phone_font_px": 12.43
+      },
+      "sha256": "b807ef7fceeebbc88fa29bb7df4bb33fe22993a9b8db0e88808d47249f6f51f2",
+      "width": 720,
+      "height": 480
+    }
+  ],
+  "provenance": {
+    "authoring_method": "original_generated",
+    "style_references": [
+      "backend_resources/sample_papers/TMS 2023 1E Math P2 (QP).pdf",
+      "backend_resources/sample_papers/TMS 2023 1E Math P2 (ANS).pdf",
+      "backend_resources/sample_papers/2022 Sec 2 Express Math EOY Anglo Chinese School with Answers.pdf",
+      "backend_resources/sample_papers/2022 Sec 2 Express Math EOY Canberra Secondary with Answers.pdf",
+      "backend_resources/sample_papers/Math - Sec2 - SA2 - 2023 - Zhonghua Sec.pdf"
+    ],
+    "created_at": "2026-10-13T16:00:00+08:00",
+    "authored_by": "OpenAI Codex",
+    "reviewed_at": null,
+    "reviewed_by": null,
+    "review_notes": "Diagram regenerated from the content data with nextscholar-data-chart-svg-v1; awaiting Mathematics and editorial review."
+  }
+}

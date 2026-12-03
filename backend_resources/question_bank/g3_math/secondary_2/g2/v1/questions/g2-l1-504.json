@@ -1,0 +1,328 @@
+{
+  "schema_version": "1.0.0",
+  "revision": 4,
+  "stable_key": "g2-l1-504",
+  "bank_key": "g3-sec2-g2-v1",
+  "curriculum_version": "g3_math_v1_draft",
+  "school_level": "secondary_2",
+  "topic_code": "G2",
+  "primary_outcome": "2.3",
+  "title": "Corresponding acute angles",
+  "difficulty": 1,
+  "calculator_allowed": false,
+  "question_type": "structured",
+  "status": "draft",
+  "stem": [
+    {
+      "type": "text",
+      "text": "Use the schematic together with the measurements stated in the question. The diagram is not drawn to scale."
+    },
+    {
+      "type": "asset_ref",
+      "asset_key": "g2-l1-504-diagram"
+    }
+  ],
+  "parts": [
+    {
+      "position": 1,
+      "label": null,
+      "prompt": [
+        {
+          "type": "text",
+          "text": "In a pair of similar triangles, a 48° acute angle corresponds to angle x°. Find x. Enter the numerical value only."
+        }
+      ],
+      "marks": 1,
+      "primary_outcome": "2.3",
+      "secondary_outcomes": [],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "48",
+        "canonical_latex": "48",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "hints": [
+        {
+          "stage": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Corresponding angles in similar figures are equal."
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Which angle in the first figure is in the same position as "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x"
+            },
+            {
+              "type": "text",
+              "text": "? Its size is not changed by similarity."
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "display_math",
+              "latex": "x=48^\\circ"
+            }
+          ],
+          "mark_type": "A",
+          "mark_value": 1
+        }
+      ]
+    }
+  ],
+  "total_marks": 1,
+  "assets": [
+    {
+      "asset_key": "g2-l1-504-diagram",
+      "kind": "geometry",
+      "format": "svg",
+      "path": "assets/g2-l1-504-diagram-r4.svg",
+      "alt_text": "Two similar triangles in the same position, the second larger. The top angle of the first is marked 48° and the top angle of the second is marked x°, each with one arc. Not drawn to scale.",
+      "generation_spec": {
+        "renderer": "nextscholar-similarity-svg-v1",
+        "diagram_kind": "similar_triangles",
+        "question_key": "g2-l1-504",
+        "outcome": "2.3",
+        "template": "similar_angle",
+        "inputs": {
+          "given": 48
+        },
+        "not_to_scale": true,
+        "dimensions": {
+          "angles": {
+            "given": 48
+          }
+        },
+        "forbidden_visible_labels": [],
+        "forbidden_label_exemptions": [
+          {
+            "value": "48",
+            "reason": "equals a stated value shown on the diagram"
+          }
+        ],
+        "unknowns": [
+          {
+            "target": "angle:angle-x",
+            "label": "x°"
+          }
+        ],
+        "forbid_right_angle_marker": true,
+        "figures": {
+          "first": [
+            "S1",
+            "S2",
+            "S3"
+          ],
+          "second": [
+            "T1",
+            "T2",
+            "T3"
+          ]
+        },
+        "viewbox": [
+          600.0,
+          444.0
+        ],
+        "points": {
+          "S1": [
+            138.6,
+            102.0
+          ],
+          "S2": [
+            35.31,
+            334.0
+          ],
+          "S3": [
+            236.73,
+            322.4
+          ],
+          "T1": [
+            442.03,
+            44.0
+          ],
+          "T2": [
+            312.92,
+            334.0
+          ],
+          "T3": [
+            564.69,
+            319.5
+          ]
+        },
+        "segments": [
+          {
+            "key": "S1S2",
+            "from": "S1",
+            "to": "S2",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "S2S3",
+            "from": "S2",
+            "to": "S3",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "S3S1",
+            "from": "S3",
+            "to": "S1",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "T1T2",
+            "from": "T1",
+            "to": "T2",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "T2T3",
+            "from": "T2",
+            "to": "T3",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "T3T1",
+            "from": "T3",
+            "to": "T1",
+            "hidden": false,
+            "role": "edge"
+          }
+        ],
+        "right_angles": [],
+        "angles": [
+          {
+            "vertex": "S1",
+            "arms": [
+              "S2",
+              "S3"
+            ],
+            "marker_key": "angle-given",
+            "drawn_degrees": 48.0,
+            "degrees": 48.0
+          },
+          {
+            "vertex": "T1",
+            "arms": [
+              "T2",
+              "T3"
+            ],
+            "marker_key": "angle-x",
+            "drawn_degrees": 48.0,
+            "degrees": 48.0
+          }
+        ],
+        "angle_markers": [
+          {
+            "marker_key": "angle-given",
+            "center": [
+              138.6,
+              102.0
+            ],
+            "radius": 70.0,
+            "start_ray_point": [
+              35.31,
+              334.0
+            ],
+            "end_ray_point": [
+              236.73,
+              322.4
+            ],
+            "large_arc": 0,
+            "sweep": 0
+          },
+          {
+            "marker_key": "angle-x",
+            "center": [
+              442.03,
+              44.0
+            ],
+            "radius": 87.5,
+            "start_ray_point": [
+              312.92,
+              334.0
+            ],
+            "end_ray_point": [
+              564.69,
+              319.5
+            ],
+            "large_arc": 0,
+            "sweep": 0
+          }
+        ],
+        "labels": [
+          {
+            "text": "48°",
+            "target": "angle:angle-given"
+          },
+          {
+            "text": "x°",
+            "target": "angle:angle-x"
+          }
+        ],
+        "relationships": [
+          {
+            "type": "similar",
+            "figures": [
+              "first",
+              "second"
+            ],
+            "value": 1.25
+          },
+          {
+            "type": "matching_angles",
+            "angles": [
+              "angle-given",
+              "angle-x"
+            ],
+            "figures": [
+              "first",
+              "second"
+            ]
+          }
+        ],
+        "min_phone_font_px": 13.13
+      },
+      "sha256": "c320fdffc2f997720423c3da529852c682acebca239b0ac517ef7cfb5d044653",
+      "width": 600,
+      "height": 444
+    }
+  ],
+  "provenance": {
+    "authoring_method": "original_generated",
+    "style_references": [
+      "backend_resources/sample_papers/TMS 2023 1E Math P2 (QP).pdf",
+      "backend_resources/sample_papers/TMS 2023 1E Math P2 (ANS).pdf",
+      "backend_resources/sample_papers/2022 Sec 2 Express Math EOY Anglo Chinese School with Answers.pdf",
+      "backend_resources/sample_papers/2022 Sec 2 Express Math EOY Canberra Secondary with Answers.pdf",
+      "backend_resources/sample_papers/Math - Sec2 - SA2 - 2023 - Zhonghua Sec.pdf"
+    ],
+    "created_at": "2026-10-13T20:00:00+08:00",
+    "authored_by": "OpenAI Codex",
+    "reviewed_at": null,
+    "reviewed_by": null,
+    "review_notes": "Diagram regenerated from the content data with nextscholar-similarity-svg-v1; awaiting Mathematics and editorial review."
+  }
+}

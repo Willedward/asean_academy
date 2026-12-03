@@ -1,0 +1,118 @@
+{
+  "schema_version": "1.0.0",
+  "revision": 4,
+  "stable_key": "s1-l5-503",
+  "bank_key": "g3-sec2-s1-v1",
+  "curriculum_version": "g3_math_v1_draft",
+  "school_level": "secondary_2",
+  "topic_code": "S1",
+  "primary_outcome": "1.9",
+  "title": "Robust centre for contaminated sensor readings",
+  "difficulty": 5,
+  "calculator_allowed": false,
+  "question_type": "structured",
+  "status": "draft",
+  "stem": [],
+  "parts": [
+    {
+      "position": 1,
+      "label": null,
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Use code 1 for mean, 2 for median and 3 for mode. A sensor records 40 stable readings near 25, but one transmission error records 2500. The analyst needs a representative centre without deleting a value before investigation. Enter the defensible measure code."
+        }
+      ],
+      "marks": 5,
+      "primary_outcome": "1.9",
+      "secondary_outcomes": [],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "2",
+        "canonical_latex": "2",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "hints": [
+        {
+          "stage": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Consider the influence a value one hundred times larger has on each measure."
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Compare what one reading of 2500 does to a measure that adds every value and to a measure that depends only on the order of the values."
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "The transmission error pulls the mean far above "
+            },
+            {
+              "type": "inline_math",
+              "latex": "25"
+            },
+            {
+              "type": "text",
+              "text": ". There is no mode that is defined by repeated values here. The median is unaffected by the one extreme value. "
+            },
+            {
+              "type": "display_math",
+              "latex": "\\text{median}\\Rightarrow2"
+            }
+          ],
+          "mark_type": "M",
+          "mark_value": 4
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Enter "
+            },
+            {
+              "type": "display_math",
+              "latex": "2"
+            }
+          ],
+          "mark_type": "A",
+          "mark_value": 1
+        }
+      ]
+    }
+  ],
+  "total_marks": 5,
+  "assets": [],
+  "provenance": {
+    "authoring_method": "original_generated",
+    "style_references": [
+      "backend_resources/sample_papers/TMS 2023 1E Math P2 (QP).pdf",
+      "backend_resources/sample_papers/TMS 2023 1E Math P2 (ANS).pdf",
+      "backend_resources/sample_papers/2022 Sec 2 Express Math EOY Anglo Chinese School with Answers.pdf",
+      "backend_resources/sample_papers/2022 Sec 2 Express Math EOY Canberra Secondary with Answers.pdf",
+      "backend_resources/sample_papers/Math - Sec2 - SA2 - 2023 - Zhonghua Sec.pdf"
+    ],
+    "created_at": "2026-10-15T22:00:00+08:00",
+    "authored_by": "OpenAI Codex",
+    "reviewed_at": null,
+    "reviewed_by": null,
+    "review_notes": "Awaiting Mathematics and editorial review."
+  }
+}

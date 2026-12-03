@@ -1,0 +1,65 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": [
+      "dom",
+      "dom.iterable",
+      "esnext"
+    ],
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "noEmit": true,
+    "esModuleInterop": true,
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "jsx": "react-jsx",
+    "skipLibCheck": true,
+    "paths": {
+      "@/living-islands/*": [
+        "./../../apps/web/src/living-islands/*"
+      ],
+      "@/beta-kit/*": [
+        "./vendor/beta-kit/*"
+      ],
+      "@/lib/*": [
+        "./vendor/lib/*"
+      ],
+      "next/link": [
+        "./shims/next-link.tsx"
+      ],
+      "next/image": [
+        "./shims/next-image.tsx"
+      ],
+      "@/components/*": [
+        "./vendor/components/*"
+      ]
+    },
+    "typeRoots": [
+      "node_modules/@types"
+    ],
+    "types": []
+  },
+  "include": [
+    "../../apps/web/src/living-islands/**/*.ts",
+    "../../apps/web/src/living-islands/**/*.tsx",
+    "entry.tsx",
+    "entry-landing.tsx",
+    "shims/**/*",
+    "globals.d.ts"
+  ],
+  "exclude": [
+    "../../apps/web/src/living-islands/api/**/*.test.ts",
+    "../../apps/web/src/living-islands/api/**/*.test.tsx",
+    "../../apps/web/src/living-islands/api/use-*.ts",
+    "../../apps/web/src/living-islands/api/review-queue.ts",
+    "../../apps/web/src/living-islands/api/progress.ts",
+    "../../apps/web/src/living-islands/api/league.ts",
+    "../../apps/web/src/living-islands/api/gat.ts",
+    "../../apps/web/src/living-islands/screens/english/english-essay-entry-live.tsx",
+    "../../apps/web/src/living-islands/screens/english/english-mocks-live.tsx",
+    "../../apps/web/src/living-islands/screens/gat/*.test.tsx",
+    "../../apps/web/src/living-islands/screens/league/*.test.tsx"
+  ]
+}

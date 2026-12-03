@@ -1,0 +1,414 @@
+{
+  "schema_version": "1.0.0",
+  "revision": 4,
+  "stable_key": "g2-lesson-01",
+  "course_key": "g3-sec2-math",
+  "unit_key": "g3-sec2-g2",
+  "position": 1,
+  "status": "draft",
+  "title": "Congruent figures",
+  "summary": "Recognise congruent figures and use corresponding equal sides and angles.",
+  "outcomes": [
+    "2.1"
+  ],
+  "prerequisite_lessons": [],
+  "estimated_minutes": 55,
+  "objectives": [
+    "Recognise figures with identical shape and size.",
+    "Match corresponding vertices, sides and angles.",
+    "Use corresponding sides and angles of congruent figures to find unknown lengths and angles."
+  ],
+  "mastery_policy_key": "g2-default-v1",
+  "sections": [
+    {
+      "stable_key": "g2-21-method",
+      "position": 1,
+      "type": "explanation",
+      "title": "Core method",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Congruent figures can be mapped exactly onto one another by translations, rotations or reflections. Their corresponding sides and angles are equal; orientation may differ."
+        },
+        {
+          "type": "display_math",
+          "latex": "\\text{corresponding sides equal},\\quad\\text{corresponding angles equal}"
+        }
+      ]
+    },
+    {
+      "stable_key": "g2-lesson-01-visual",
+      "position": 2,
+      "type": "explanation",
+      "title": "Read the diagram",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Congruent figures have identical shape and size even after a translation, rotation or reflection. In the diagram, triangle PQR is triangle ABC turned upside down. Matching tick marks show the corresponding sides: one tick on AB and PQ, two on BC and QR, three on CA and RP. Write corresponding vertices in matching order, A↔P, B↔Q and C↔R, before transferring any length or angle."
+        },
+        {
+          "type": "asset_ref",
+          "asset_key": "g2-lesson-01-diagram"
+        }
+      ]
+    },
+    {
+      "stable_key": "g2-lesson-01-reasoning",
+      "position": 3,
+      "type": "explanation",
+      "title": "Reasoning method",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Write the vertex correspondence first, for example A↔P, B↔Q and C↔R. In congruent figures every pair of corresponding sides is equal and every pair of corresponding angles is equal, so a length or angle known in one figure gives the matching one in the other. A figure and its image under a translation, rotation or reflection are always congruent."
+        }
+      ]
+    },
+    {
+      "stable_key": "g2-21-example",
+      "position": 4,
+      "type": "worked_example",
+      "title": "Worked example: equal corresponding sides",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "In the diagram, triangles ABC and PQR are congruent, with AB = (3x + 1) cm and PQ = 16 cm. Find x."
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "AB and PQ both carry one tick, so they are corresponding sides, and corresponding sides of congruent figures are equal."
+            },
+            {
+              "type": "display_math",
+              "latex": "3x+1=16"
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "display_math",
+              "latex": "3x=15\\quad\\Rightarrow\\quad x=5"
+            }
+          ]
+        }
+      ],
+      "verification_note": "Substituting x = 5 gives AB = 3(5) + 1 = 16 cm, which equals PQ."
+    },
+    {
+      "stable_key": "g2-lesson-01-example-2",
+      "position": 5,
+      "type": "worked_example",
+      "title": "Worked example: transfer sides and angles",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Triangles ABC and PQR are congruent, with A↔P, B↔Q and C↔R. AB = 7 cm, angle B = 64° and angle C = 48°. Find PQ and angle P."
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "PQ corresponds to AB, so the two sides are equal."
+            },
+            {
+              "type": "display_math",
+              "latex": "PQ=AB=7\\text{ cm}"
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Angle P corresponds to angle A. Find angle A from the angle sum of triangle ABC."
+            },
+            {
+              "type": "display_math",
+              "latex": "\\angle A=180^\\circ-64^\\circ-48^\\circ=68^\\circ"
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "display_math",
+              "latex": "\\angle P=\\angle A=68^\\circ"
+            }
+          ]
+        }
+      ],
+      "verification_note": "The angles of triangle PQR are 68°, 64° and 48°, which total 180°, and every value was taken from the vertex it corresponds to."
+    },
+    {
+      "stable_key": "g2-lesson-01-pitfalls",
+      "position": 6,
+      "type": "explanation",
+      "title": "Common errors and checks",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Equal angles alone do not make two figures congruent: an enlargement keeps every angle but changes the lengths. Do not pair sides because they look alike on the page; use the vertex correspondence or matching tick marks. State the correspondence before transferring a side or angle from one figure to the other, and check that the angle sum still works."
+        }
+      ]
+    },
+    {
+      "stable_key": "g2-21-recall",
+      "position": 7,
+      "type": "active_recall",
+      "title": "Check your understanding",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "A triangle is reflected. Use code 1 if the image must be congruent and code 0 otherwise."
+        }
+      ],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "1",
+        "canonical_latex": "1",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "feedback": [
+        {
+          "type": "text",
+          "text": "A reflection preserves every length and angle, so the image is congruent."
+        }
+      ]
+    },
+    {
+      "stable_key": "g2-lesson-01-summary",
+      "position": 8,
+      "type": "summary",
+      "title": "Lesson checklist",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Congruent figures have equal corresponding sides and equal corresponding angles; only their position or orientation changes."
+        },
+        {
+          "type": "text",
+          "text": "Write the vertex correspondence first, then copy each length or angle from the vertex or side that matches it, and check that the angle sum still works."
+        }
+      ]
+    }
+  ],
+  "assets": [
+    {
+      "asset_key": "g2-lesson-01-diagram",
+      "kind": "geometry",
+      "format": "svg",
+      "path": "assets/g2-lesson-01-congruent-r4.svg",
+      "alt_text": "Two triangles ABC and PQR, with PQR turned upside down. AB is marked (3x + 1) cm and PQ is marked 16 cm. AB and PQ have one tick, BC and QR have two ticks, and CA and RP have three ticks. Not drawn to scale.",
+      "generation_spec": {
+        "renderer": "nextscholar-similarity-svg-v1",
+        "diagram_kind": "congruent_triangles",
+        "lesson_key": "g2-lesson-01",
+        "template": "congruent_algebra",
+        "inputs": {
+          "ab": {
+            "coefficient": 3,
+            "constant": 1
+          },
+          "pq": {
+            "value": 16,
+            "unit": "cm"
+          }
+        },
+        "not_to_scale": true,
+        "dimensions": {
+          "PQ": {
+            "value": 16,
+            "unit": "cm"
+          },
+          "AB": "(3x + 1) cm"
+        },
+        "forbidden_visible_labels": [
+          "5"
+        ],
+        "unknowns": [],
+        "forbid_right_angle_marker": true,
+        "figures": {
+          "ABC": [
+            "A",
+            "B",
+            "C"
+          ],
+          "PQR": [
+            "P",
+            "Q",
+            "R"
+          ]
+        },
+        "equal_marks": [
+          {
+            "segments": [
+              "AB",
+              "PQ"
+            ],
+            "ticks": 1
+          },
+          {
+            "segments": [
+              "BC",
+              "QR"
+            ],
+            "ticks": 2
+          },
+          {
+            "segments": [
+              "CA",
+              "RP"
+            ],
+            "ticks": 3
+          }
+        ],
+        "viewbox": [
+          600.0,
+          300.0
+        ],
+        "points": {
+          "A": [
+            50.0,
+            181.33
+          ],
+          "B": [
+            246.08,
+            181.33
+          ],
+          "C": [
+            116.67,
+            48.0
+          ],
+          "P": [
+            550.0,
+            48.0
+          ],
+          "Q": [
+            353.92,
+            48.0
+          ],
+          "R": [
+            483.33,
+            181.33
+          ]
+        },
+        "segments": [
+          {
+            "key": "AB",
+            "from": "A",
+            "to": "B",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "BC",
+            "from": "B",
+            "to": "C",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "CA",
+            "from": "C",
+            "to": "A",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "PQ",
+            "from": "P",
+            "to": "Q",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "QR",
+            "from": "Q",
+            "to": "R",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "RP",
+            "from": "R",
+            "to": "P",
+            "hidden": false,
+            "role": "edge"
+          }
+        ],
+        "right_angles": [],
+        "labels": [
+          {
+            "text": "A",
+            "target": "point:A"
+          },
+          {
+            "text": "B",
+            "target": "point:B"
+          },
+          {
+            "text": "C",
+            "target": "point:C"
+          },
+          {
+            "text": "P",
+            "target": "point:P"
+          },
+          {
+            "text": "Q",
+            "target": "point:Q"
+          },
+          {
+            "text": "R",
+            "target": "point:R"
+          },
+          {
+            "text": "(3x + 1) cm",
+            "target": "segment:AB"
+          },
+          {
+            "text": "16 cm",
+            "target": "segment:PQ"
+          }
+        ],
+        "relationships": [
+          {
+            "type": "congruent",
+            "figures": [
+              "ABC",
+              "PQR"
+            ]
+          }
+        ],
+        "min_phone_font_px": 13.13
+      },
+      "sha256": "146a1c687f4c4c15a891e804149f1aa75bc1e415469e63c0b0205c24596e4d0a",
+      "width": 600,
+      "height": 300
+    }
+  ],
+  "provenance": {
+    "authoring_method": "original_authored",
+    "created_at": "2026-10-13T20:00:00+08:00",
+    "authored_by": "ASEAN Academy content team with OpenAI Codex",
+    "reviewed_at": null,
+    "reviewed_by": null,
+    "review_notes": "Diagram regenerated from the content data with nextscholar-similarity-svg-v1; awaiting Mathematics and editorial review."
+  }
+}

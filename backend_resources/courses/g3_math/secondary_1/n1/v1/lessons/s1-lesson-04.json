@@ -1,0 +1,407 @@
+{
+  "schema_version": "1.0.0",
+  "revision": 3,
+  "stable_key": "s1-lesson-04",
+  "course_key": "g3-sec1-math",
+  "unit_key": "g3-sec1-s1",
+  "position": 4,
+  "status": "draft",
+  "title": "Explaining why a statistical diagram leads to misinterpretation of data",
+  "summary": "Audit scales, symbols, labels, samples and selected time windows, quantify the distortion, and propose a fairer display.",
+  "outcomes": [
+    "1.4"
+  ],
+  "prerequisite_lessons": [
+    "s1-lesson-03"
+  ],
+  "estimated_minutes": 50,
+  "objectives": [
+    "Identify visual and contextual features that can distort a statistical diagram.",
+    "Quantify exaggeration caused by truncated axes or resized symbols.",
+    "Explain how to redraw or annotate a diagram so that it communicates fairly."
+  ],
+  "mastery_policy_key": "s1-default-v1",
+  "sections": [
+    {
+      "stable_key": "s1-14-axis-audit",
+      "position": 1,
+      "type": "explanation",
+      "title": "Audit the scale before trusting the shape",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Check where each axis begins, whether tick intervals are equal, whether any break is marked and whether two graphs use comparable scales. A bar graph normally begins at zero because bar length encodes magnitude. A truncated baseline can be legitimate when small changes need detailed study, but it must be conspicuous and the reader should not mistake the displayed height for the full value."
+        },
+        {
+          "type": "text",
+          "text": "The scores 84 and 92 in the diagram look very different above a baseline of 80. Their displayed heights are 4 and 12, a ratio of 3, although the actual values differ by only 8 and have a ratio close to 1.1."
+        },
+        {
+          "type": "asset_ref",
+          "asset_key": "s1-lesson-04-truncated-axis"
+        },
+        {
+          "type": "display_math",
+          "latex": "\\text{displayed height}=\\text{data value}-\\text{axis baseline}"
+        }
+      ]
+    },
+    {
+      "stable_key": "s1-14-symbol-context",
+      "position": 2,
+      "type": "explanation",
+      "title": "Inspect symbols, labels and missing context",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A picture scaled in both width and height represents quantity by area, not by side length. Doubling the side of a square makes its area four times as large; doubling every dimension of a solid makes its volume eight times as large. Decorative three-dimensional bars also introduce perspective, making front objects appear larger than equal objects behind them."
+        },
+        {
+          "type": "text",
+          "text": "Misinterpretation can also come from missing units, an unclear key, unequal time intervals, sectors that do not total 360°, or selecting only dates that support a claim. A percentage without the original sample size can exaggerate a small change, and an average without its type or data spread may hide important differences."
+        }
+      ]
+    },
+    {
+      "stable_key": "s1-14-axis-example",
+      "position": 3,
+      "type": "worked_example",
+      "title": "Worked example: quantify a truncated-axis exaggeration",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "The bar chart in the diagram shows scores 84 and 92 above a baseline of 80. Compare the displayed-height ratio with the actual-value ratio and explain the risk."
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Subtract the baseline to find the visible bar heights."
+            },
+            {
+              "type": "display_math",
+              "latex": "h_1=84-80=4,\\qquad h_2=92-80=12"
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Compare the displayed heights."
+            },
+            {
+              "type": "display_math",
+              "latex": "\\frac{h_2}{h_1}=\\frac{12}{4}=3"
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "Compare the actual values."
+            },
+            {
+              "type": "display_math",
+              "latex": "\\frac{92}{84}\\approx1.095"
+            }
+          ]
+        },
+        {
+          "position": 4,
+          "content": [
+            {
+              "type": "text",
+              "text": "The graph makes the second score look three times the first in bar height, although it is only about 9.5% greater. Redraw the bars from zero, or keep the break mark and say clearly that the chart shows differences, not full sizes."
+            }
+          ]
+        }
+      ],
+      "verification_note": "The arithmetic separates the visual ratio 3 from the data ratio of about 1.095. Drawn from zero, the bars would be 84 and 92 units tall, almost equal."
+    },
+    {
+      "stable_key": "s1-14-area-example",
+      "position": 4,
+      "type": "worked_example",
+      "title": "Worked example: detect area distortion",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Two square icons represent values 20 and 40. The first has side length 3 cm and the second has side length 6 cm. Explain why the display exaggerates the increase."
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "The data value doubles."
+            },
+            {
+              "type": "display_math",
+              "latex": "\\frac{40}{20}=2"
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Calculate the two icon areas."
+            },
+            {
+              "type": "display_math",
+              "latex": "A_1=3^2=9\\text{ cm}^2,\\qquad A_2=6^2=36\\text{ cm}^2"
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "Compare the visible areas."
+            },
+            {
+              "type": "display_math",
+              "latex": "\\frac{A_2}{A_1}=\\frac{36}{9}=4"
+            }
+          ]
+        },
+        {
+          "position": 4,
+          "content": [
+            {
+              "type": "text",
+              "text": "The area appears four times as large for a value that is only twice as large. Use equal-sized repeated symbols, a bar whose length doubles, or square sides scaled by the square root of the value ratio."
+            }
+          ]
+        }
+      ],
+      "verification_note": "Equal-sized unit symbols or a zero-based bar graph would show a factor of 2, matching the data instead of the misleading area factor of 4."
+    },
+    {
+      "stable_key": "s1-14-repair",
+      "position": 5,
+      "type": "explanation",
+      "title": "Explain the effect and propose a repair",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A strong critique names the feature, describes the false impression and supports the claim with numbers. ‘The graph is misleading’ is incomplete. A precise explanation might say that the non-zero baseline changes bar heights from 84 and 92 to 4 and 12, making a 9.5% increase look like a threefold comparison."
+        },
+        {
+          "type": "text",
+          "text": "Then recommend a repair: begin a magnitude-encoding bar chart at zero, use equal intervals, label units and sample sizes, preserve proportional symbol area, show the complete relevant time period and identify missing or estimated values. If a truncated axis is necessary for detailed fluctuation, mark the break and state that the chart focuses on differences rather than full magnitudes."
+        }
+      ]
+    },
+    {
+      "stable_key": "s1-14-recall",
+      "position": 6,
+      "type": "active_recall",
+      "title": "Check your understanding",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Values 63 and 66 are drawn above a baseline of 60. By what factor is the second displayed bar height greater than the first?"
+        }
+      ],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "2",
+        "canonical_latex": "2",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "feedback": [
+        {
+          "type": "text",
+          "text": "The displayed heights are 63 − 60 = 3 and 66 − 60 = 6. Their ratio is 6 ÷ 3 = 2, even though 66 is less than 5% more than 63."
+        }
+      ]
+    },
+    {
+      "stable_key": "s1-lesson-04-summary",
+      "position": 7,
+      "type": "summary",
+      "title": "Method checklist",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Inspect titles, units, baselines, tick intervals, axis breaks, keys, time windows, sample sizes and totals before accepting the visual impression."
+        },
+        {
+          "type": "text",
+          "text": "Quantify the distortion by comparing displayed lengths or areas with the actual data relationship. Remember that area scales with length squared and volume with length cubed."
+        },
+        {
+          "type": "text",
+          "text": "State the likely misinterpretation and propose a specific fairer scale, symbol, label set or time window. A critique should connect visual design to mathematical evidence."
+        }
+      ]
+    }
+  ],
+  "assets": [
+    {
+      "asset_key": "s1-lesson-04-truncated-axis",
+      "kind": "chart",
+      "format": "svg",
+      "path": "assets/s1-lesson-04-truncated-axis-r3.svg",
+      "alt_text": "Bar chart of two scores, Team A 84 and Team B 92, with the vertical axis starting at 80, shown by a break mark, and ticks every 2 up to 94.",
+      "generation_spec": {
+        "renderer": "nextscholar-data-chart-svg-v1",
+        "diagram_kind": "bar_chart",
+        "lesson_key": "s1-lesson-04",
+        "template": "bar_chart",
+        "inputs": {
+          "categories": [
+            "Team A",
+            "Team B"
+          ],
+          "values": [
+            84,
+            92
+          ],
+          "y_min": 80,
+          "y_max": 94,
+          "tick_step": 2,
+          "y_label": "Score",
+          "title": "Scores drawn from a baseline of 80",
+          "alt_text": "Bar chart of two scores, Team A 84 and Team B 92, with the vertical axis starting at 80, shown by a break mark, and ticks every 2 up to 94."
+        },
+        "viewbox": [
+          720,
+          480
+        ],
+        "chart_marks": [
+          {
+            "key": "bar-0",
+            "kind": "bar",
+            "value": "84",
+            "tag": "rect",
+            "geometry": {
+              "x": "149",
+              "y": "305",
+              "width": "177",
+              "height": "80"
+            }
+          },
+          {
+            "key": "bar-1",
+            "kind": "bar",
+            "value": "92",
+            "tag": "rect",
+            "geometry": {
+              "x": "444",
+              "y": "145",
+              "width": "177",
+              "height": "240"
+            }
+          }
+        ],
+        "chart_ticks": [
+          {
+            "key": "y:80",
+            "axis": "y",
+            "value": "80",
+            "position": "385",
+            "label": "80"
+          },
+          {
+            "key": "y:82",
+            "axis": "y",
+            "value": "82",
+            "position": "345",
+            "label": "82"
+          },
+          {
+            "key": "y:84",
+            "axis": "y",
+            "value": "84",
+            "position": "305",
+            "label": "84"
+          },
+          {
+            "key": "y:86",
+            "axis": "y",
+            "value": "86",
+            "position": "265",
+            "label": "86"
+          },
+          {
+            "key": "y:88",
+            "axis": "y",
+            "value": "88",
+            "position": "225",
+            "label": "88"
+          },
+          {
+            "key": "y:90",
+            "axis": "y",
+            "value": "90",
+            "position": "185",
+            "label": "90"
+          },
+          {
+            "key": "y:92",
+            "axis": "y",
+            "value": "92",
+            "position": "145",
+            "label": "92"
+          },
+          {
+            "key": "y:94",
+            "axis": "y",
+            "value": "94",
+            "position": "105",
+            "label": "94"
+          },
+          {
+            "key": "x:Team A",
+            "axis": "x",
+            "value": "Team A",
+            "position": "237.5",
+            "label": "Team A"
+          },
+          {
+            "key": "x:Team B",
+            "axis": "x",
+            "value": "Team B",
+            "position": "532.5",
+            "label": "Team B"
+          }
+        ],
+        "forbidden_visible_labels": [],
+        "min_phone_font_px": 12.43,
+        "axis": {
+          "y_min": 80.0,
+          "y_max": 94.0,
+          "tick_step": 2.0
+        }
+      },
+      "sha256": "ca4678f389592e93ac4ac135de0428e05b0d74e5a88f722402fdf7fa78f18922",
+      "width": 720,
+      "height": 480
+    }
+  ],
+  "provenance": {
+    "authoring_method": "original_authored",
+    "created_at": "2026-10-14T10:30:00+08:00",
+    "authored_by": "ASEAN Academy content team with OpenAI Codex",
+    "reviewed_at": null,
+    "reviewed_by": null,
+    "review_notes": "Diagram regenerated from the content data with nextscholar-data-chart-svg-v1; awaiting Mathematics and editorial review."
+  }
+}

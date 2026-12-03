@@ -1,0 +1,308 @@
+{
+  "schema_version": "1.0.0",
+  "revision": 4,
+  "stable_key": "n7-lesson-01",
+  "course_key": "g3-sec1-math",
+  "unit_key": "g3-sec1-n7",
+  "position": 1,
+  "status": "draft",
+  "title": "Concept of equation",
+  "summary": "Interpret an equation as a balance, test proposed solutions and recognise transformations that preserve the solution set.",
+  "outcomes": [
+    "7.1"
+  ],
+  "prerequisite_lessons": [],
+  "estimated_minutes": 50,
+  "objectives": [
+    "Explain what it means for two expressions to be equal.",
+    "Test whether a value satisfies an equation by substitution.",
+    "Recognise that applying the same valid operation to both sides preserves equality."
+  ],
+  "mastery_policy_key": "n7-default-v1",
+  "sections": [
+    {
+      "stable_key": "n7-71-method",
+      "position": 1,
+      "type": "explanation",
+      "title": "Equality, solutions and balance",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "An equation states that two expressions have the same value. A variable represents a number, and a solution is a value that makes the equation true. The equals sign describes a relationship between both sides; it does not mean that a calculation must always follow it."
+        },
+        {
+          "type": "display_math",
+          "latex": "2x+3=11"
+        },
+        {
+          "type": "text",
+          "text": "When x = 4, the left side is 2(4) + 3 = 11, exactly matching the right side. The level balance in the diagram is a useful model: changing only one pan destroys the equality."
+        },
+        {
+          "type": "asset_ref",
+          "asset_key": "n7-lesson-01-equation-balance"
+        }
+      ]
+    },
+    {
+      "stable_key": "n7-71-equivalent-equations",
+      "position": 2,
+      "type": "explanation",
+      "title": "Keep an equation equivalent",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Equivalent equations have the same solution set. Equality is preserved when the same number is added to or subtracted from both sides, or when both sides are multiplied or divided by the same non-zero number. These actions undo operations while keeping the balance."
+        },
+        {
+          "type": "display_math",
+          "latex": "2x+3=11\\iff2x=8\\iff x=4"
+        },
+        {
+          "type": "text",
+          "text": "The double arrow means each equation is equivalent to the one before it. Dividing by zero is never valid. At this level, use operations whose inverse is defined and write each new equation on its own line so every change can be checked."
+        }
+      ]
+    },
+    {
+      "stable_key": "n7-71-truth-checks",
+      "position": 3,
+      "type": "explanation",
+      "title": "Distinguish expressions, equations and checks",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "An expression such as 3x - 5 has a value but makes no claim of equality. An equation such as 3x - 5 = 10 can be true for some values and false for others. To test a proposed solution, substitute it into the original equation and evaluate the left and right sides separately."
+        },
+        {
+          "type": "display_math",
+          "latex": "x=5:\\quad 3x-5=3(5)-5=10"
+        },
+        {
+          "type": "text",
+          "text": "A statement such as 2(x + 1) = 2x + 2 is true for every value because both sides simplify to the same expression. A statement such as x + 4 = x + 7 is never true because subtracting x would give 4 = 7. Recognising these cases prevents the false conclusion that every equation has exactly one solution."
+        },
+        {
+          "type": "text",
+          "text": "An identity is true for every value of x, so after any brackets are expanded, the coefficient of x and the constant term must match on the two sides. For example, 2(x + 4) = 2x + b is an identity only when b = 8, because 2(x + 4) = 2x + 8."
+        }
+      ]
+    },
+    {
+      "stable_key": "n7-71-example",
+      "position": 4,
+      "type": "worked_example",
+      "title": "Worked example: test and transform an equation",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Show that x = 5 satisfies 3x - 4 = 11, then write an equivalent equation after adding 4 to both sides."
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Substitute x = 5 into the left-hand side."
+            },
+            {
+              "type": "display_math",
+              "latex": "3(5)-4=15-4=11"
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "The left side equals the right side, so x = 5 satisfies the equation."
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "Add 4 to both sides and simplify."
+            },
+            {
+              "type": "display_math",
+              "latex": "3x-4+4=11+4\\Rightarrow3x=15"
+            }
+          ]
+        }
+      ],
+      "verification_note": "Substitution gives 11 = 11, and both 3x - 4 = 11 and 3x = 15 have the same solution x = 5."
+    },
+    {
+      "stable_key": "n7-71-candidate-example",
+      "position": 5,
+      "type": "worked_example",
+      "title": "Worked example: choose a solution from candidates",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Which of x = −2, x = 1 and x = 4 satisfies 2x + 5 = 3x + 1?"
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Substitute each candidate into both sides and compare."
+            },
+            {
+              "type": "display_math",
+              "latex": "x=-2:\\quad 2(-2)+5=1,\\qquad 3(-2)+1=-5"
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "display_math",
+              "latex": "x=1:\\quad 2(1)+5=7,\\qquad 3(1)+1=4"
+            },
+            {
+              "type": "display_math",
+              "latex": "x=4:\\quad 2(4)+5=13,\\qquad 3(4)+1=13"
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "Only x = 4 makes the two sides equal, so x = 4 is the solution from the list."
+            }
+          ]
+        }
+      ],
+      "verification_note": "Solving confirms it: subtracting 2x from both sides gives 5 = x + 1, so x = 4."
+    },
+    {
+      "stable_key": "n7-71-recall",
+      "position": 6,
+      "type": "active_recall",
+      "title": "Check your understanding",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "For 4x + 1 = 23, what value does the left-hand side have when x = 5?"
+        }
+      ],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "21",
+        "canonical_latex": "21",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "feedback": [
+        {
+          "type": "text",
+          "text": "4(5) + 1 = 21. The right-hand side is 23, so x = 5 is not a solution of this equation."
+        }
+      ]
+    },
+    {
+      "stable_key": "n7-lesson-01-summary",
+      "position": 7,
+      "type": "summary",
+      "title": "Method checklist",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Read the equals sign as a claim that two expressions have the same value. Test a proposed solution in the original equation by calculating both sides."
+        },
+        {
+          "type": "text",
+          "text": "Keep an equation balanced by applying the same valid operation to both sides. Equivalent equations preserve the solution set; division by zero is never allowed."
+        }
+      ]
+    }
+  ],
+  "assets": [
+    {
+      "asset_key": "n7-lesson-01-equation-balance",
+      "kind": "image",
+      "format": "svg",
+      "path": "assets/n7-lesson-01-equation-balance-r4.svg",
+      "alt_text": "A level balance scale with 2x + 3 on the left pan and 11 on the right pan, representing the equation 2x + 3 = 11.",
+      "generation_spec": {
+        "renderer": "nextscholar-data-chart-svg-v1",
+        "diagram_kind": "equation_balance",
+        "lesson_key": "n7-lesson-01",
+        "template": "balance_scale",
+        "inputs": {
+          "left": "2x + 3",
+          "right": "11",
+          "balanced": true,
+          "alt_text": "A level balance scale with 2x + 3 on the left pan and 11 on the right pan, representing the equation 2x + 3 = 11."
+        },
+        "viewbox": [
+          600,
+          300
+        ],
+        "chart_marks": [
+          {
+            "key": "beam",
+            "kind": "beam",
+            "value": "level",
+            "tag": "line",
+            "geometry": {
+              "x1": "120",
+              "y1": "70",
+              "x2": "480",
+              "y2": "70"
+            }
+          },
+          {
+            "key": "pan-left",
+            "kind": "pan",
+            "value": "2x + 3",
+            "tag": "path",
+            "geometry": {
+              "d": "M12 210 Q120 280 228 210 Z"
+            }
+          },
+          {
+            "key": "pan-right",
+            "kind": "pan",
+            "value": "11",
+            "tag": "path",
+            "geometry": {
+              "d": "M372 210 Q480 280 588 210 Z"
+            }
+          }
+        ],
+        "chart_ticks": [],
+        "forbidden_visible_labels": [],
+        "min_phone_font_px": 14.92,
+        "balanced": true
+      },
+      "sha256": "a020058891553195ccb3c615744f606a04cdaa69d16878bf4ecf48500157f584",
+      "width": 600,
+      "height": 300
+    }
+  ],
+  "provenance": {
+    "authoring_method": "original_authored",
+    "created_at": "2026-10-14T01:25:00+08:00",
+    "authored_by": "ASEAN Academy content team with OpenAI Codex",
+    "reviewed_at": null,
+    "reviewed_by": null,
+    "review_notes": "Diagram regenerated from the content data with nextscholar-data-chart-svg-v1; awaiting Mathematics and editorial review."
+  }
+}

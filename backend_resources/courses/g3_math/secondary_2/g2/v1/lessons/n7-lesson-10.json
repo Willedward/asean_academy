@@ -1,0 +1,231 @@
+{
+  "schema_version": "1.0.0",
+  "revision": 3,
+  "course_key": "g3-sec2-math",
+  "unit_key": "g3-sec2-n7",
+  "status": "draft",
+  "mastery_policy_key": "n7-default-v1",
+  "provenance": {
+    "authoring_method": "original_authored",
+    "created_at": "2026-10-15T16:00:00+08:00",
+    "authored_by": "ASEAN Academy content team with OpenAI Codex",
+    "reviewed_at": null,
+    "reviewed_by": null,
+    "review_notes": "Awaiting Mathematics and editorial review."
+  },
+  "stable_key": "n7-lesson-10",
+  "position": 6,
+  "title": "Formulating simultaneous equations from problems",
+  "summary": "Define variables, translate two independent conditions into linear equations and interpret the simultaneous solution in context.",
+  "outcomes": [
+    "7.10"
+  ],
+  "prerequisite_lessons": [
+    "n7-lesson-09"
+  ],
+  "estimated_minutes": 60,
+  "objectives": [
+    "Choose clear variables with units.",
+    "Translate two independent totals or relationships into linear equations.",
+    "Solve, check and interpret the values in the original situation."
+  ],
+  "sections": [
+    {
+      "stable_key": "n7-10-explanation-1",
+      "position": 1,
+      "type": "explanation",
+      "title": "Define before forming",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "State what each variable represents, including units where relevant. Two unknowns require two independent conditions. Common models include total number, total cost, total mass, perimeter, age relationships and digit values."
+        }
+      ]
+    },
+    {
+      "stable_key": "n7-10-explanation-2",
+      "position": 2,
+      "type": "explanation",
+      "title": "Translate one condition at a time",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Words such as altogether usually signal addition, while “three more than” describes a difference. A cost or mass total is a weighted sum: quantity multiplied by value per item. Keep the two conditions separate until both equations are complete."
+        }
+      ]
+    },
+    {
+      "stable_key": "n7-10-explanation-3",
+      "position": 3,
+      "type": "explanation",
+      "title": "Interpret and reject impossible values",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "After solving, substitute into both model equations and read the question again. Counts must normally be whole and non-negative; digits lie from 0 to 9 and a tens digit cannot be zero. A mathematically valid intersection may still be unsuitable for the stated context."
+        }
+      ]
+    },
+    {
+      "stable_key": "n7-10-errors",
+      "position": 4,
+      "type": "explanation",
+      "title": "Common errors",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Write down what each variable means before forming equations. Use two different facts from the question, not the same fact written twice. In cost problems, multiply each number of items by its price. After solving, check that the answers make sense: counts must be whole numbers that are not negative, and digits must be from 0 to 9."
+        }
+      ]
+    },
+    {
+      "stable_key": "n7-10-example-1",
+      "position": 5,
+      "type": "worked_example",
+      "title": "Worked example: model ticket sales",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Adult tickets cost S$7 and child tickets cost S$4. Fifteen tickets earn S$78 (S$ means Singapore dollars). Find the number of each."
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Let x be the number of adult tickets and y the number of child tickets."
+            },
+            {
+              "type": "display_math",
+              "latex": "x+y=15,\\qquad 7x+4y=78"
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Subtract 4 times the first equation from the second to eliminate y."
+            },
+            {
+              "type": "display_math",
+              "latex": "7x+4y-4(x+y)=78-60\\quad\\Rightarrow\\quad 3x=18\\quad\\Rightarrow\\quad x=6"
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "display_math",
+              "latex": "y=15-6=9"
+            }
+          ]
+        }
+      ],
+      "verification_note": "There are 6 + 9 = 15 tickets, and 6(7) + 9(4) = 42 + 36 = 78 dollars."
+    },
+    {
+      "stable_key": "n7-10-example-2",
+      "position": 6,
+      "type": "worked_example",
+      "title": "Worked example: model a two-digit number",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "A two-digit number has digit sum 13 and is 45 greater than the number formed by reversing its digits. Find it."
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Let x be the tens digit and y the units digit. The number is 10x + y and its reversal is 10y + x."
+            },
+            {
+              "type": "display_math",
+              "latex": "x+y=13,\\qquad (10x+y)-(10y+x)=45"
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Simplify the second equation."
+            },
+            {
+              "type": "display_math",
+              "latex": "9x-9y=45\\quad\\Rightarrow\\quad x-y=5"
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "Add this to x + y = 13."
+            },
+            {
+              "type": "display_math",
+              "latex": "2x=18\\quad\\Rightarrow\\quad x=9,\\quad y=4"
+            }
+          ]
+        }
+      ],
+      "verification_note": "The number is 94: 9 + 4 = 13 and 94 − 49 = 45, and both digits are between 0 and 9."
+    },
+    {
+      "stable_key": "n7-10-recall",
+      "position": 7,
+      "type": "active_recall",
+      "title": "Check your understanding",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Two counts total 10 and differ by 4. Find the larger count."
+        }
+      ],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "7",
+        "canonical_latex": "7",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "feedback": [
+        {
+          "type": "text",
+          "text": "The equations x+y=10 and x-y=4 give 2x=14, so x=7."
+        }
+      ]
+    },
+    {
+      "stable_key": "n7-10-summary",
+      "position": 8,
+      "type": "summary",
+      "title": "Lesson checklist",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Define two variables with units, then write one equation for each independent condition, such as a total count and a total cost."
+        },
+        {
+          "type": "text",
+          "text": "Solve by elimination or substitution, check the values in the words of the question, and reject values the context does not allow."
+        }
+      ]
+    }
+  ],
+  "assets": []
+}

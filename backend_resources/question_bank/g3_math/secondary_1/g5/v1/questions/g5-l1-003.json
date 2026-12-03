@@ -1,0 +1,346 @@
+{
+  "schema_version": "1.0.0",
+  "revision": 4,
+  "stable_key": "g5-l1-003",
+  "bank_key": "g3-sec1-g5-v1",
+  "curriculum_version": "g3_math_v1_draft",
+  "school_level": "secondary_1",
+  "topic_code": "G5",
+  "primary_outcome": "5.2",
+  "title": "Rectangle and square area",
+  "difficulty": 1,
+  "calculator_allowed": false,
+  "question_type": "structured",
+  "status": "draft",
+  "stem": [
+    {
+      "type": "text",
+      "text": "Use the schematic together with the measurements stated in the question. The diagram is not drawn to scale."
+    },
+    {
+      "type": "asset_ref",
+      "asset_key": "g5-l1-003-diagram"
+    }
+  ],
+  "parts": [
+    {
+      "position": 1,
+      "label": null,
+      "prompt": [
+        {
+          "type": "text",
+          "text": "A composite card is made from a rectangle 8 cm by 5 cm and a non-overlapping square of side 3 cm. Find its total area in cm². Enter the numerical value only."
+        }
+      ],
+      "marks": 1,
+      "primary_outcome": "5.2",
+      "secondary_outcomes": [],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "49",
+        "canonical_latex": "49",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "hints": [
+        {
+          "stage": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Add the areas of the two parts."
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Calculate "
+            },
+            {
+              "type": "inline_math",
+              "latex": "8\\times 5+3\\times 3"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "display_math",
+              "latex": "A=8(5)+3^2=40+9=49"
+            }
+          ],
+          "mark_type": "A",
+          "mark_value": 1
+        }
+      ]
+    }
+  ],
+  "total_marks": 1,
+  "assets": [
+    {
+      "asset_key": "g5-l1-003-diagram",
+      "kind": "geometry",
+      "format": "svg",
+      "path": "assets/g5-l1-003-diagram-r4.svg",
+      "alt_text": "A rectangle 8 cm by 5 cm with a square of side 3 cm attached along one edge. The two shapes do not overlap, and the four sides of the square carry equal marks. Not drawn to scale.",
+      "generation_spec": {
+        "renderer": "nextscholar-sec1-mensuration-svg-v1",
+        "diagram_kind": "composite_plane",
+        "question_key": "g5-l1-003",
+        "outcome": "5.2",
+        "template": "rectangle_and_square",
+        "inputs": {
+          "width": {
+            "value": 8,
+            "unit": "cm"
+          },
+          "height": {
+            "value": 5,
+            "unit": "cm"
+          },
+          "side": {
+            "value": 3,
+            "unit": "cm"
+          }
+        },
+        "not_to_scale": true,
+        "dimensions": {
+          "width": {
+            "value": 8,
+            "unit": "cm"
+          },
+          "height": {
+            "value": 5,
+            "unit": "cm"
+          },
+          "side": {
+            "value": 3,
+            "unit": "cm"
+          }
+        },
+        "forbidden_visible_labels": [
+          "49",
+          "40",
+          "9"
+        ],
+        "unknowns": [],
+        "drawn_scale": 36.7236,
+        "depth_factor": 0.5,
+        "figures": [
+          {
+            "type": "rectangle",
+            "points": [
+              "A",
+              "B",
+              "C",
+              "D"
+            ],
+            "segments": [
+              "AB",
+              "JC",
+              "CD",
+              "DA"
+            ]
+          },
+          {
+            "type": "square",
+            "points": [
+              "B",
+              "S",
+              "T",
+              "J"
+            ],
+            "non_overlapping": [
+              "A",
+              "B",
+              "C",
+              "D"
+            ],
+            "segments": [
+              "BS",
+              "ST",
+              "TJ",
+              "BJ"
+            ]
+          }
+        ],
+        "measures": [
+          {
+            "segment": "AB",
+            "label": "8 cm",
+            "factor": 1.0,
+            "value": 8.0
+          },
+          {
+            "segment": "DA",
+            "label": "5 cm",
+            "factor": 1.0,
+            "value": 5.0
+          },
+          {
+            "segment": "ST",
+            "label": "3 cm",
+            "factor": 1.0,
+            "value": 3.0
+          }
+        ],
+        "captions": [],
+        "shades": [
+          "rectangle",
+          "square"
+        ],
+        "equal_marks": [
+          {
+            "segments": [
+              "BS",
+              "ST",
+              "TJ",
+              "BJ"
+            ],
+            "ticks": 1
+          }
+        ],
+        "viewbox": [
+          600.0,
+          312.0
+        ],
+        "points": {
+          "A": [
+            98.02,
+            223.62
+          ],
+          "B": [
+            391.81,
+            223.62
+          ],
+          "J": [
+            391.81,
+            113.45
+          ],
+          "C": [
+            391.81,
+            40.0
+          ],
+          "D": [
+            98.02,
+            40.0
+          ],
+          "S": [
+            501.98,
+            223.62
+          ],
+          "T": [
+            501.98,
+            113.45
+          ]
+        },
+        "segments": [
+          {
+            "key": "AB",
+            "from": "A",
+            "to": "B",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "JC",
+            "from": "J",
+            "to": "C",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "CD",
+            "from": "C",
+            "to": "D",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "DA",
+            "from": "D",
+            "to": "A",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "BS",
+            "from": "B",
+            "to": "S",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "ST",
+            "from": "S",
+            "to": "T",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "TJ",
+            "from": "T",
+            "to": "J",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "BJ",
+            "from": "B",
+            "to": "J",
+            "hidden": false,
+            "role": "edge"
+          }
+        ],
+        "right_angles": [],
+        "labels": [
+          {
+            "text": "8 cm",
+            "target": "segment:AB"
+          },
+          {
+            "text": "5 cm",
+            "target": "segment:DA"
+          },
+          {
+            "text": "3 cm",
+            "target": "segment:ST"
+          }
+        ],
+        "relationships": [],
+        "min_phone_font_px": 13.13
+      },
+      "sha256": "1eaccde54748a1f00724ac89900522f7e143cddf6a479ed5773ca829ed8559ad",
+      "width": 600,
+      "height": 312
+    }
+  ],
+  "provenance": {
+    "authoring_method": "original_generated",
+    "style_references": [
+      "backend_resources/sample_papers/TMS 2023 1E Math P2 (QP).pdf",
+      "backend_resources/sample_papers/TMS 2023 1E Math P2 (ANS).pdf",
+      "backend_resources/sample_papers/2022 Sec 2 Express Math EOY Anglo Chinese School with Answers.pdf",
+      "backend_resources/sample_papers/2022 Sec 2 Express Math EOY Canberra Secondary with Answers.pdf",
+      "backend_resources/sample_papers/Math - Sec2 - SA2 - 2023 - Zhonghua Sec.pdf"
+    ],
+    "created_at": "2026-10-13T11:30:00+08:00",
+    "authored_by": "OpenAI Codex",
+    "reviewed_at": null,
+    "reviewed_by": null,
+    "review_notes": "Diagram regenerated from the content data with nextscholar-sec1-mensuration-svg-v1; awaiting Mathematics and editorial review."
+  }
+}

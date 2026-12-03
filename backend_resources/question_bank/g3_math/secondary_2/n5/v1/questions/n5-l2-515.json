@@ -1,0 +1,173 @@
+{
+  "schema_version": "1.0.0",
+  "revision": 4,
+  "stable_key": "n5-l2-515",
+  "bank_key": "g3-sec2-n5-v1",
+  "curriculum_version": "g3_math_v1_draft",
+  "school_level": "secondary_2",
+  "topic_code": "N5",
+  "primary_outcome": "5.16",
+  "title": "Unlike linear denominators",
+  "difficulty": 2,
+  "calculator_allowed": false,
+  "question_type": "structured",
+  "status": "draft",
+  "stem": [],
+  "parts": [
+    {
+      "position": 1,
+      "label": null,
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Simplify "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{1}{x-6}+\\frac{2}{x-8}"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ],
+      "marks": 2,
+      "primary_outcome": "5.16",
+      "secondary_outcomes": [],
+      "response": {
+        "type": "algebraic_expression",
+        "comparison_mode": "symbolic_equivalence",
+        "canonical_expression": "(3*x-20)/((x-6)*(x-8))",
+        "canonical_latex": "\\frac{3x-20}{(x-6)(x-8)}",
+        "variables": [
+          "x"
+        ],
+        "domain_constraints": [
+          "x-6 != 0",
+          "x-8 != 0"
+        ],
+        "accepted_equivalents": [],
+        "checker_config": {
+          "form": "simplified_fraction"
+        }
+      },
+      "hints": [
+        {
+          "stage": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Use the common denominator "
+            },
+            {
+              "type": "inline_math",
+              "latex": "(x-6)(x-8)"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Multiply "
+            },
+            {
+              "type": "inline_math",
+              "latex": "1"
+            },
+            {
+              "type": "text",
+              "text": " by "
+            },
+            {
+              "type": "inline_math",
+              "latex": "(x-8)"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "2"
+            },
+            {
+              "type": "text",
+              "text": " by "
+            },
+            {
+              "type": "inline_math",
+              "latex": "(x-6)"
+            },
+            {
+              "type": "text",
+              "text": ", then collect like terms in the numerator."
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Write both fractions over "
+            },
+            {
+              "type": "inline_math",
+              "latex": "(x-6)(x-8)"
+            },
+            {
+              "type": "text",
+              "text": ". "
+            },
+            {
+              "type": "display_math",
+              "latex": "\\frac{(x-8)+2(x-6)}{(x-6)(x-8)}=\\frac{x-8+2x-12}{(x-6)(x-8)}"
+            }
+          ],
+          "mark_type": "M",
+          "mark_value": 1
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Collect like terms: "
+            },
+            {
+              "type": "display_math",
+              "latex": "\\frac{3x-20}{(x-6)(x-8)},\\quad x\\neq6,\\ x\\neq8"
+            }
+          ],
+          "mark_type": "A",
+          "mark_value": 1
+        }
+      ]
+    }
+  ],
+  "total_marks": 2,
+  "assets": [],
+  "provenance": {
+    "authoring_method": "original_generated",
+    "style_references": [
+      "backend_resources/sample_papers/TMS 2023 1E Math P2 (QP).pdf",
+      "backend_resources/sample_papers/TMS 2023 1E Math P2 (ANS).pdf",
+      "backend_resources/sample_papers/2022 Sec 2 Express Math EOY Anglo Chinese School with Answers.pdf",
+      "backend_resources/sample_papers/2022 Sec 2 Express Math EOY Canberra Secondary with Answers.pdf",
+      "backend_resources/sample_papers/Math - Sec2 - SA2 - 2023 - Zhonghua Sec.pdf"
+    ],
+    "created_at": "2026-10-14T22:00:00+08:00",
+    "authored_by": "OpenAI Codex",
+    "reviewed_at": null,
+    "reviewed_by": null,
+    "review_notes": "Awaiting Mathematics and editorial review."
+  }
+}

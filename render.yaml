@@ -1,0 +1,124 @@
+services:
+  - type: web
+    name: nextscholar-review-api
+    runtime: python
+    plan: free
+    region: singapore
+    branch: feature/bulk-question-authoring-pipeline
+    autoDeployTrigger: checksPass
+    buildCommand: >-
+      pip install uv==0.12.5 &&
+      uv sync --project services/learning_api --locked --no-dev &&
+      uv run --project services/learning_api --locked python services/learning_api/scripts/bootstrap_hosted.py
+    startCommand: services/learning_api/.venv/bin/uvicorn learning_api.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/v1/ready
+    envVars:
+      - key: ASEAN_ACADEMY_ENV
+        value: preview
+      - key: ASEAN_ACADEMY_ALLOW_DRAFT_CONTENT
+        value: "true"
+      - key: ASEAN_ACADEMY_LOG_FORMAT
+        value: json
+      - key: ASEAN_ACADEMY_RATE_LIMITS_ENABLED
+        value: "true"
+      - key: ASEAN_ACADEMY_TUTOR_ENABLED
+        value: "true"
+      - key: ASEAN_ACADEMY_TUTOR_PROVIDER
+        value: gemini
+      - key: ASEAN_ACADEMY_TUTOR_GEMINI_MODEL
+        value: gemini-3.5-flash-lite
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: ASEAN_ACADEMY_TUTOR_GEMINI_INPUT_COST_PER_MILLION_MICROS_SGD
+        value: "384000"
+      - key: ASEAN_ACADEMY_TUTOR_GEMINI_OUTPUT_COST_PER_MILLION_MICROS_SGD
+        value: "3200000"
+      - key: ASEAN_ACADEMY_TUTOR_HYBRID_ROUTING_ENABLED
+        value: "false"
+      - key: ASEAN_ACADEMY_TUTOR_HYBRID_ROUTING_SHADOW_ENABLED
+        value: "true"
+      - key: ASEAN_ACADEMY_TUTOR_ROUTING_COHORT
+        value: admins
+      - key: ASEAN_ACADEMY_TUTOR_ECONOMY_MAX_OUTPUT_TOKENS
+        value: "500"
+      - key: ASEAN_ACADEMY_TUTOR_PREMIUM_PROVIDER
+        value: openai
+      - key: ASEAN_ACADEMY_TUTOR_OPENAI_MODEL
+        value: gpt-4o-2024-11-20
+      - key: ASEAN_ACADEMY_TUTOR_OPENAI_INPUT_COST_PER_MILLION_MICROS_SGD
+        value: "3200000"
+      - key: ASEAN_ACADEMY_TUTOR_OPENAI_OUTPUT_COST_PER_MILLION_MICROS_SGD
+        value: "12800000"
+      - key: ASEAN_ACADEMY_TUTOR_ROUTING_POLICY_VERSION
+        value: math-tutor-routing-v1
+      - key: ASEAN_ACADEMY_ENGLISH_ESSAY_FEEDBACK_ENABLED
+        value: "false"
+      - key: ASEAN_ACADEMY_ENGLISH_ESSAY_PROVIDER_NAME
+        value: disabled
+      - key: ASEAN_ACADEMY_ENGLISH_ESSAY_MODEL_NAME
+        value: disabled
+      - key: ASEAN_ACADEMY_ENGLISH_ESSAY_PROVIDER_POLICY_VERSION
+        value: english-essay-feedback-policy-v1
+      - key: ASEAN_ACADEMY_ENGLISH_ESSAY_CONSENT_POLICY_VERSION
+        value: english-essay-consent-v1
+      - key: ASEAN_ACADEMY_TUTOR_PREMIUM_THRESHOLD
+        value: "5"
+      - key: ASEAN_ACADEMY_TUTOR_MAX_PREMIUM_TURNS_PER_SESSION
+        value: "3"
+      - key: ASEAN_ACADEMY_TUTOR_PREMIUM_MAX_OUTPUT_TOKENS
+        value: "700"
+      - key: ASEAN_ACADEMY_TRUST_PROXY_HEADERS
+        value: "true"
+      - key: ASEAN_ACADEMY_ABUSE_HASH_SECRET
+        generateValue: true
+      - key: ASEAN_ACADEMY_DATABASE_URL
+        sync: false
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_ANON_KEY
+        sync: false
+      - key: ASEAN_ACADEMY_CORS_ORIGINS
+        fromService:
+          type: web
+          name: nextscholar-review-web
+          envVarKey: RENDER_EXTERNAL_URL
+
+  - type: web
+    name: nextscholar-review-web
+    runtime: node
+    plan: free
+    region: singapore
+    branch: feature/bulk-question-authoring-pipeline
+    autoDeployTrigger: checksPass
+    buildCommand: corepack pnpm install --frozen-lockfile && corepack pnpm --filter @asean-academy/web build
+    startCommand: cd apps/web && corepack pnpm exec next start --hostname 0.0.0.0 --port $PORT
+    healthCheckPath: /login
+    envVars:
+      - key: NODE_VERSION
+        value: "24"
+      - key: NEXT_TELEMETRY_DISABLED
+        value: "1"
+      - key: NEXT_PUBLIC_USE_API_FIXTURES
+        value: "false"
+      - key: ASEAN_ACADEMY_BETA_LEARNING_UI
+        value: "true"
+      - key: ASEAN_ACADEMY_ABUSE_HASH_SECRET
+        fromService:
+          type: web
+          name: nextscholar-review-api
+          envVarKey: ASEAN_ACADEMY_ABUSE_HASH_SECRET
+      - key: LEARNING_API_URL
+        fromService:
+          type: web
+          name: nextscholar-review-api
+          envVarKey: RENDER_EXTERNAL_URL
+      - key: NEXT_PUBLIC_SUPABASE_URL
+        fromService:
+          type: web
+          name: nextscholar-review-api
+          envVarKey: SUPABASE_URL
+      - key: NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY
+        fromService:
+          type: web
+          name: nextscholar-review-api
+          envVarKey: SUPABASE_ANON_KEY

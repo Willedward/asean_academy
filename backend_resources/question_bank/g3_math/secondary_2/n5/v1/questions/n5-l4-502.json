@@ -1,0 +1,194 @@
+{
+  "schema_version": "1.0.0",
+  "revision": 4,
+  "stable_key": "n5-l4-502",
+  "bank_key": "g3-sec2-n5-v1",
+  "curriculum_version": "g3_math_v1_draft",
+  "school_level": "secondary_2",
+  "topic_code": "N5",
+  "primary_outcome": "5.14",
+  "title": "Factorise a harder quadratic completely",
+  "difficulty": 4,
+  "calculator_allowed": true,
+  "question_type": "structured",
+  "status": "draft",
+  "stem": [],
+  "parts": [
+    {
+      "position": 1,
+      "label": null,
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Factorise "
+        },
+        {
+          "type": "inline_math",
+          "latex": "20x^{2}+140x+225"
+        },
+        {
+          "type": "text",
+          "text": " completely."
+        }
+      ],
+      "marks": 4,
+      "primary_outcome": "5.14",
+      "secondary_outcomes": [],
+      "response": {
+        "type": "algebraic_expression",
+        "comparison_mode": "symbolic_equivalence",
+        "canonical_expression": "5*(2*x+5)*(2*x+9)",
+        "canonical_latex": "5(2x+5)(2x+9)",
+        "variables": [
+          "x"
+        ],
+        "domain_constraints": [],
+        "accepted_equivalents": [],
+        "checker_config": {
+          "form": "factorised_completely"
+        }
+      },
+      "hints": [
+        {
+          "stage": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "All three coefficients share a common factor. Take it out first."
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "After removing "
+            },
+            {
+              "type": "inline_math",
+              "latex": "5"
+            },
+            {
+              "type": "text",
+              "text": ", the quadratic "
+            },
+            {
+              "type": "inline_math",
+              "latex": "4x^2+28x+45"
+            },
+            {
+              "type": "text",
+              "text": " needs two numbers with product "
+            },
+            {
+              "type": "inline_math",
+              "latex": "4\\times45=180"
+            },
+            {
+              "type": "text",
+              "text": " and sum "
+            },
+            {
+              "type": "inline_math",
+              "latex": "28"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Take out the common factor "
+            },
+            {
+              "type": "inline_math",
+              "latex": "5"
+            },
+            {
+              "type": "text",
+              "text": ", then split the middle term using "
+            },
+            {
+              "type": "inline_math",
+              "latex": "10"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "18"
+            },
+            {
+              "type": "text",
+              "text": " (product "
+            },
+            {
+              "type": "inline_math",
+              "latex": "180"
+            },
+            {
+              "type": "text",
+              "text": ", sum "
+            },
+            {
+              "type": "inline_math",
+              "latex": "28"
+            },
+            {
+              "type": "text",
+              "text": "). "
+            },
+            {
+              "type": "display_math",
+              "latex": "5(4x^2+28x+45)=5(4x^2+10x+18x+45)=5\\left[2x(2x+5)+9(2x+5)\\right]"
+            }
+          ],
+          "mark_type": "M",
+          "mark_value": 3
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "So "
+            },
+            {
+              "type": "display_math",
+              "latex": "5(2x+5)(2x+9)"
+            }
+          ],
+          "mark_type": "A",
+          "mark_value": 1
+        }
+      ]
+    }
+  ],
+  "total_marks": 4,
+  "assets": [],
+  "provenance": {
+    "authoring_method": "original_generated",
+    "style_references": [
+      "backend_resources/sample_papers/TMS 2023 1E Math P2 (QP).pdf",
+      "backend_resources/sample_papers/TMS 2023 1E Math P2 (ANS).pdf",
+      "backend_resources/sample_papers/2022 Sec 2 Express Math EOY Anglo Chinese School with Answers.pdf",
+      "backend_resources/sample_papers/2022 Sec 2 Express Math EOY Canberra Secondary with Answers.pdf",
+      "backend_resources/sample_papers/Math - Sec2 - SA2 - 2023 - Zhonghua Sec.pdf"
+    ],
+    "created_at": "2026-10-14T22:00:00+08:00",
+    "authored_by": "OpenAI Codex",
+    "reviewed_at": null,
+    "reviewed_by": null,
+    "review_notes": "Awaiting Mathematics and editorial review."
+  }
+}

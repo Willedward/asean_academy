@@ -1,0 +1,370 @@
+{
+  "schema_version": "1.0.0",
+  "revision": 3,
+  "stable_key": "g1-l5-002",
+  "bank_key": "g3-sec1-g1-v1",
+  "curriculum_version": "g3_math_v1_draft",
+  "school_level": "secondary_1",
+  "topic_code": "G1",
+  "primary_outcome": "1.2",
+  "title": "Alternating expressions at an intersection",
+  "difficulty": 5,
+  "calculator_allowed": false,
+  "question_type": "structured",
+  "status": "draft",
+  "stem": [
+    {
+      "type": "text",
+      "text": "Use the schematic together with the measurements stated in the question. The diagram is not drawn to scale."
+    },
+    {
+      "type": "asset_ref",
+      "asset_key": "g1-l5-002-diagram"
+    }
+  ],
+  "parts": [
+    {
+      "position": 1,
+      "label": null,
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Four angles made by two intersecting lines alternate between (3x - 5)° and (2x + 15)°. Find x."
+        }
+      ],
+      "marks": 3,
+      "primary_outcome": "1.2",
+      "secondary_outcomes": [],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "34",
+        "canonical_latex": "34",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "hints": [
+        {
+          "stage": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "There are two angles of each expression around the point."
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Their complete-turn sum is 360°."
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "display_math",
+              "latex": "2(3x-5)+2(2x+15)=360"
+            }
+          ],
+          "mark_type": "M",
+          "mark_value": 1
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "display_math",
+              "latex": "10x+20=360"
+            }
+          ],
+          "mark_type": "M",
+          "mark_value": 1
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "display_math",
+              "latex": "x=34"
+            }
+          ],
+          "mark_type": "A",
+          "mark_value": 1
+        }
+      ]
+    }
+  ],
+  "total_marks": 3,
+  "assets": [
+    {
+      "asset_key": "g1-l5-002-diagram",
+      "kind": "geometry",
+      "format": "svg",
+      "path": "assets/g1-l5-002-diagram-r3.svg",
+      "alt_text": "Two straight lines crossing at a point, with an arc in each of the four angles. Going round the point, the angles are marked (3x − 5)°, (2x + 15)°, (3x − 5)° and (2x + 15)°. Not drawn to scale.",
+      "generation_spec": {
+        "renderer": "nextscholar-plane-geometry-svg-v1",
+        "diagram_kind": "intersecting_lines",
+        "question_key": "g1-l5-002",
+        "outcome": "1.2",
+        "template": "intersection_expressions",
+        "inputs": {
+          "first": {
+            "coefficient": 3,
+            "constant": -5
+          },
+          "second": {
+            "coefficient": 2,
+            "constant": 15
+          }
+        },
+        "not_to_scale": true,
+        "dimensions": {
+          "expressions": [
+            "(3x − 5)°",
+            "(2x + 15)°"
+          ]
+        },
+        "forbidden_visible_labels": [
+          "34",
+          "2a + 2b",
+          "a + b",
+          "360",
+          "97",
+          "83"
+        ],
+        "unknowns": [],
+        "viewbox": [
+          600.0,
+          412.0
+        ],
+        "points": {
+          "W": [
+            153.91,
+            193.0
+          ],
+          "E": [
+            446.09,
+            193.0
+          ],
+          "O": [
+            300.0,
+            193.0
+          ],
+          "P": [
+            282.2,
+            48.0
+          ],
+          "Q": [
+            317.8,
+            338.0
+          ]
+        },
+        "segments": [
+          {
+            "key": "WE",
+            "from": "W",
+            "to": "E",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "QP",
+            "from": "Q",
+            "to": "P",
+            "hidden": false,
+            "role": "edge"
+          }
+        ],
+        "right_angles": [],
+        "angles": [
+          {
+            "vertex": "O",
+            "arms": [
+              "E",
+              "P"
+            ],
+            "marker_key": "angle-1",
+            "drawn_degrees": 97.0,
+            "degrees": 97.0
+          },
+          {
+            "vertex": "O",
+            "arms": [
+              "P",
+              "W"
+            ],
+            "marker_key": "angle-2",
+            "drawn_degrees": 83.0,
+            "degrees": 83.0
+          },
+          {
+            "vertex": "O",
+            "arms": [
+              "W",
+              "Q"
+            ],
+            "marker_key": "angle-3",
+            "drawn_degrees": 97.0,
+            "degrees": 97.0
+          },
+          {
+            "vertex": "O",
+            "arms": [
+              "Q",
+              "E"
+            ],
+            "marker_key": "angle-4",
+            "drawn_degrees": 83.0,
+            "degrees": 83.0
+          }
+        ],
+        "angle_markers": [
+          {
+            "marker_key": "angle-1",
+            "center": [
+              300.0,
+              193.0
+            ],
+            "radius": 40.0,
+            "start_ray_point": [
+              446.09,
+              193.0
+            ],
+            "end_ray_point": [
+              282.2,
+              48.0
+            ],
+            "large_arc": 0,
+            "sweep": 0
+          },
+          {
+            "marker_key": "angle-2",
+            "center": [
+              300.0,
+              193.0
+            ],
+            "radius": 52.0,
+            "start_ray_point": [
+              282.2,
+              48.0
+            ],
+            "end_ray_point": [
+              153.91,
+              193.0
+            ],
+            "large_arc": 0,
+            "sweep": 0
+          },
+          {
+            "marker_key": "angle-3",
+            "center": [
+              300.0,
+              193.0
+            ],
+            "radius": 40.0,
+            "start_ray_point": [
+              153.91,
+              193.0
+            ],
+            "end_ray_point": [
+              317.8,
+              338.0
+            ],
+            "large_arc": 0,
+            "sweep": 0
+          },
+          {
+            "marker_key": "angle-4",
+            "center": [
+              300.0,
+              193.0
+            ],
+            "radius": 52.0,
+            "start_ray_point": [
+              317.8,
+              338.0
+            ],
+            "end_ray_point": [
+              446.09,
+              193.0
+            ],
+            "large_arc": 0,
+            "sweep": 0
+          }
+        ],
+        "labels": [
+          {
+            "text": "(3x − 5)°",
+            "target": "angle:angle-1"
+          },
+          {
+            "text": "(2x + 15)°",
+            "target": "angle:angle-2"
+          },
+          {
+            "text": "(3x − 5)°",
+            "target": "angle:angle-3"
+          },
+          {
+            "text": "(2x + 15)°",
+            "target": "angle:angle-4"
+          }
+        ],
+        "relationships": [
+          {
+            "type": "collinear",
+            "points": [
+              "W",
+              "O",
+              "E"
+            ]
+          },
+          {
+            "type": "collinear",
+            "points": [
+              "Q",
+              "O",
+              "P"
+            ]
+          },
+          {
+            "type": "angle_sum",
+            "angles": [
+              "angle-1",
+              "angle-2"
+            ],
+            "value": 180
+          }
+        ],
+        "min_phone_font_px": 13.13
+      },
+      "sha256": "34ad14f2e1ec8c49eb57194ab3b98bfa8b9dd9b027148ed8e0e92d2a0177a849",
+      "width": 600,
+      "height": 412
+    }
+  ],
+  "provenance": {
+    "authoring_method": "original_generated",
+    "style_references": [
+      "backend_resources/sample_papers/TMS 2023 1E Math P2 (QP).pdf",
+      "backend_resources/sample_papers/TMS 2023 1E Math P2 (ANS).pdf",
+      "backend_resources/sample_papers/2022 Sec 2 Express Math EOY Anglo Chinese School with Answers.pdf",
+      "backend_resources/sample_papers/2022 Sec 2 Express Math EOY Canberra Secondary with Answers.pdf",
+      "backend_resources/sample_papers/Math - Sec2 - SA2 - 2023 - Zhonghua Sec.pdf"
+    ],
+    "created_at": "2026-10-13T10:30:00+08:00",
+    "authored_by": "OpenAI Codex",
+    "reviewed_at": null,
+    "reviewed_by": null,
+    "review_notes": "Diagram regenerated from the content data with nextscholar-plane-geometry-svg-v1; awaiting Mathematics and editorial review."
+  }
+}

@@ -1,0 +1,446 @@
+{
+  "schema_version": "1.0.0",
+  "revision": 4,
+  "stable_key": "g2-l3-530",
+  "bank_key": "g3-sec2-g2-v1",
+  "curriculum_version": "g3_math_v1_draft",
+  "school_level": "secondary_2",
+  "topic_code": "G2",
+  "primary_outcome": "2.5",
+  "title": "Indirect height with eye level",
+  "difficulty": 3,
+  "calculator_allowed": true,
+  "question_type": "structured",
+  "status": "draft",
+  "stem": [
+    {
+      "type": "text",
+      "text": "Use the schematic together with the measurements stated in the question. The diagram is not drawn to scale."
+    },
+    {
+      "type": "asset_ref",
+      "asset_key": "g2-l3-530-diagram"
+    }
+  ],
+  "parts": [
+    {
+      "position": 1,
+      "label": null,
+      "prompt": [
+        {
+          "type": "text",
+          "text": "A mirror method forms similar triangles. A student's eye is 1.6 m above the ground. The student stands 2 m from the mirror, measured along the ground. The mirror is 10 m from the base of the flagpole. Find the flagpole height in metres. Enter the numerical value only."
+        }
+      ],
+      "marks": 3,
+      "primary_outcome": "2.5",
+      "secondary_outcomes": [],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "8",
+        "canonical_latex": "8",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "hints": [
+        {
+          "stage": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Use eye height over student distance equals pole height over pole distance."
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Set "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{1.6}{2}=\\frac{h}{10}"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "display_math",
+              "latex": "\\frac{1.6}{2}=\\frac{h}{10}"
+            }
+          ],
+          "mark_type": "M",
+          "mark_value": 1
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "display_math",
+              "latex": "h=10(0.8)"
+            }
+          ],
+          "mark_type": "M",
+          "mark_value": 1
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "display_math",
+              "latex": "h=8"
+            }
+          ],
+          "mark_type": "A",
+          "mark_value": 1
+        }
+      ]
+    }
+  ],
+  "total_marks": 3,
+  "assets": [
+    {
+      "asset_key": "g2-l3-530-diagram",
+      "kind": "geometry",
+      "format": "svg",
+      "path": "assets/g2-l3-530-diagram-r4.svg",
+      "alt_text": "A mirror on level ground between a student and a flagpole, with a right angle shown by a corner mark at the student's feet and at the foot of the flagpole. The student's eye is marked 1.6 m above the ground. Along the ground, the distance from the student to the mirror is marked 2 m and the distance from the mirror to the flagpole is marked 10 m. The flagpole height is marked h. Dashed lines join the eye to the mirror and the mirror to the top of the flagpole, and one arc on each side of the mirror marks equal angles. Not drawn to scale.",
+      "generation_spec": {
+        "renderer": "nextscholar-similarity-svg-v1",
+        "diagram_kind": "mirror",
+        "question_key": "g2-l3-530",
+        "outcome": "2.5",
+        "template": "mirror_method",
+        "inputs": {
+          "eye": {
+            "value": 1.6,
+            "unit": "m"
+          },
+          "near": {
+            "value": 2,
+            "unit": "m"
+          },
+          "far": {
+            "value": 10,
+            "unit": "m"
+          }
+        },
+        "not_to_scale": true,
+        "dimensions": {
+          "eye": {
+            "value": 1.6,
+            "unit": "m"
+          },
+          "near": {
+            "value": 2,
+            "unit": "m"
+          },
+          "far": {
+            "value": 10,
+            "unit": "m"
+          }
+        },
+        "forbidden_visible_labels": [
+          "8",
+          "5"
+        ],
+        "unknowns": [
+          {
+            "target": "segment:BT",
+            "label": "h"
+          }
+        ],
+        "figures": {
+          "student": [
+            "F",
+            "E",
+            "M"
+          ],
+          "pole": [
+            "B",
+            "T",
+            "M"
+          ]
+        },
+        "viewbox": [
+          600.0,
+          423.0
+        ],
+        "points": {
+          "F": [
+            126.67,
+            318.63
+          ],
+          "E": [
+            126.67,
+            266.1
+          ],
+          "M": [
+            192.32,
+            318.63
+          ],
+          "B": [
+            520.61,
+            318.63
+          ],
+          "T": [
+            520.61,
+            56.0
+          ],
+          "PadL": [
+            40.0,
+            318.63
+          ],
+          "PadR": [
+            560.0,
+            318.63
+          ]
+        },
+        "segments": [
+          {
+            "key": "FE",
+            "from": "F",
+            "to": "E",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "FM",
+            "from": "F",
+            "to": "M",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "MB",
+            "from": "M",
+            "to": "B",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "BT",
+            "from": "B",
+            "to": "T",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "EM",
+            "from": "E",
+            "to": "M",
+            "hidden": true,
+            "role": "edge"
+          },
+          {
+            "key": "MT",
+            "from": "M",
+            "to": "T",
+            "hidden": true,
+            "role": "edge"
+          }
+        ],
+        "right_angles": [
+          {
+            "vertex": "F",
+            "arms": [
+              "E",
+              "M"
+            ],
+            "marker_size": 14
+          },
+          {
+            "vertex": "B",
+            "arms": [
+              "M",
+              "T"
+            ],
+            "marker_size": 16
+          }
+        ],
+        "angles": [
+          {
+            "vertex": "M",
+            "arms": [
+              "F",
+              "E"
+            ],
+            "marker_key": "mirror-near",
+            "drawn_degrees": 38.67
+          },
+          {
+            "vertex": "M",
+            "arms": [
+              "B",
+              "T"
+            ],
+            "marker_key": "mirror-far",
+            "drawn_degrees": 38.66
+          }
+        ],
+        "angle_markers": [
+          {
+            "marker_key": "mirror-near",
+            "center": [
+              192.32,
+              318.63
+            ],
+            "radius": 30.0,
+            "start_ray_point": [
+              126.67,
+              318.63
+            ],
+            "end_ray_point": [
+              126.67,
+              266.1
+            ],
+            "large_arc": 0,
+            "sweep": 1
+          },
+          {
+            "marker_key": "mirror-far",
+            "center": [
+              192.32,
+              318.63
+            ],
+            "radius": 30.0,
+            "start_ray_point": [
+              520.61,
+              318.63
+            ],
+            "end_ray_point": [
+              520.61,
+              56.0
+            ],
+            "large_arc": 0,
+            "sweep": 0
+          }
+        ],
+        "labels": [
+          {
+            "text": "1.6 m",
+            "target": "segment:FE"
+          },
+          {
+            "text": "h",
+            "target": "segment:BT"
+          },
+          {
+            "text": "2 m",
+            "target": "segment:FM"
+          },
+          {
+            "text": "10 m",
+            "target": "segment:MB"
+          },
+          {
+            "text": "eye",
+            "target": "caption:eye"
+          },
+          {
+            "text": "flagpole",
+            "target": "caption:pole"
+          },
+          {
+            "text": "mirror",
+            "target": "caption:mirror"
+          }
+        ],
+        "relationships": [
+          {
+            "type": "similar",
+            "figures": [
+              "student",
+              "pole"
+            ],
+            "value": 5.0
+          },
+          {
+            "type": "collinear",
+            "points": [
+              "F",
+              "M",
+              "B"
+            ]
+          },
+          {
+            "type": "to_scale",
+            "lengths": [
+              [
+                [
+                  "F",
+                  "E"
+                ],
+                1.6
+              ],
+              [
+                [
+                  "F",
+                  "M"
+                ],
+                2.0
+              ],
+              [
+                [
+                  "M",
+                  "B"
+                ],
+                10.0
+              ],
+              [
+                [
+                  "B",
+                  "T"
+                ],
+                8.0
+              ]
+            ]
+          },
+          {
+            "type": "matching_angles",
+            "angles": [
+              "mirror-near",
+              "mirror-far"
+            ],
+            "figures": [
+              "student",
+              "pole"
+            ]
+          }
+        ],
+        "min_phone_font_px": 13.13
+      },
+      "sha256": "692a077d6d4d6999440239f210591a79bc04a3edd323cc8d74d444ba16edf5af",
+      "width": 600,
+      "height": 423
+    }
+  ],
+  "provenance": {
+    "authoring_method": "original_generated",
+    "style_references": [
+      "backend_resources/sample_papers/TMS 2023 1E Math P2 (QP).pdf",
+      "backend_resources/sample_papers/TMS 2023 1E Math P2 (ANS).pdf",
+      "backend_resources/sample_papers/2022 Sec 2 Express Math EOY Anglo Chinese School with Answers.pdf",
+      "backend_resources/sample_papers/2022 Sec 2 Express Math EOY Canberra Secondary with Answers.pdf",
+      "backend_resources/sample_papers/Math - Sec2 - SA2 - 2023 - Zhonghua Sec.pdf"
+    ],
+    "created_at": "2026-10-13T20:00:00+08:00",
+    "authored_by": "OpenAI Codex",
+    "reviewed_at": null,
+    "reviewed_by": null,
+    "review_notes": "Diagram regenerated from the content data with nextscholar-similarity-svg-v1; awaiting Mathematics and editorial review."
+  }
+}

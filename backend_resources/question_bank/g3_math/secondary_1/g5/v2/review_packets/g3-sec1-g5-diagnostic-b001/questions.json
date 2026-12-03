@@ -1,0 +1,555 @@
+[
+  {
+    "schema_version": "1.0.0",
+    "revision": 1,
+    "stable_key": "g5-l2-901",
+    "bank_key": "g3-sec1-g5-v2",
+    "curriculum_version": "g3_math_v1_draft",
+    "school_level": "secondary_1",
+    "topic_code": "G5",
+    "primary_outcome": "5.1",
+    "title": "Equal shares of a trapezium",
+    "difficulty": 2,
+    "calculator_allowed": false,
+    "question_type": "structured",
+    "status": "draft",
+    "stem": [
+      {
+        "type": "text",
+        "text": "A trapezium is divided into two pieces of equal area. Its parallel sides are 9 cm and 17 cm, and its perpendicular height is 8 cm. The diagram is not drawn to scale."
+      },
+      {
+        "type": "asset_ref",
+        "asset_key": "g5-l2-901-trapezium"
+      }
+    ],
+    "parts": [
+      {
+        "position": 1,
+        "label": null,
+        "prompt": [
+          {
+            "type": "text",
+            "text": "Find the area of each piece in cm². Enter the numerical value only."
+          }
+        ],
+        "marks": 3,
+        "primary_outcome": "5.1",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "52",
+          "canonical_latex": "52",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": null
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "First find the area of the whole trapezium using its two parallel sides and perpendicular height."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Use one half times (9 + 17) times 8, then divide the result by 2 because the pieces have equal area."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "display_math",
+                "latex": "\\text{Area of trapezium}=\\frac12(9+17)(8)"
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "display_math",
+                "latex": "\\text{Area of trapezium}=104\\text{ cm}^2"
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          },
+          {
+            "position": 3,
+            "content": [
+              {
+                "type": "display_math",
+                "latex": "\\text{Area of each piece}=104\\div2=52\\text{ cm}^2"
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
+      }
+    ],
+    "total_marks": 3,
+    "assets": [
+      {
+        "asset_key": "g5-l2-901-trapezium",
+        "kind": "geometry",
+        "format": "svg",
+        "path": "assets/g5-l2-901-trapezium.svg",
+        "alt_text": "A trapezium with parallel sides 9 centimetres and 17 centimetres and perpendicular height 8 centimetres, divided into two equal-area pieces.",
+        "generation_spec": {
+          "renderer": "hand-authored-svg-v1",
+          "diagram_kind": "trapezium_dimensions",
+          "question_key": "g5-l2-901",
+          "not_to_scale": true,
+          "relationships": [
+            "parallel sides 9 centimetres and 17 centimetres",
+            "perpendicular height 8 centimetres",
+            "two pieces of equal area"
+          ]
+        },
+        "sha256": "c06b161755021099f24b79b65eee4b061bd63653c1e12e071b853f5511b8e028",
+        "width": 940,
+        "height": 500
+      }
+    ],
+    "provenance": {
+      "authoring_method": "original_generated",
+      "style_references": [
+        "backend_resources/sample_papers/TMS 2023 1E Math P2 (QP).pdf",
+        "backend_resources/sample_papers/TMS 2023 1E Math P2 (ANS).pdf",
+        "backend_resources/sample_papers/2022 Sec 2 Express Math EOY Anglo Chinese School with Answers.pdf",
+        "backend_resources/sample_papers/2022 Sec 2 Express Math EOY Canberra Secondary with Answers.pdf",
+        "backend_resources/sample_papers/Math - Sec2 - SA2 - 2023 - Zhonghua Sec.pdf"
+      ],
+      "created_at": "2026-10-17T12:48:42.122021Z",
+      "authored_by": "OpenAI Codex",
+      "reviewed_at": null,
+      "reviewed_by": null,
+      "review_notes": null
+    }
+  },
+  {
+    "schema_version": "1.0.0",
+    "revision": 1,
+    "stable_key": "g5-l3-902",
+    "bank_key": "g3-sec1-g5-v2",
+    "curriculum_version": "g3_math_v1_draft",
+    "school_level": "secondary_1",
+    "topic_code": "G5",
+    "primary_outcome": "5.2",
+    "title": "Area after a trapezium cut-out",
+    "difficulty": 3,
+    "calculator_allowed": false,
+    "question_type": "structured",
+    "status": "draft",
+    "stem": [
+      {
+        "type": "text",
+        "text": "A rectangular sign measuring 22 cm by 14 cm has a trapezium cut out of it. The cut-out has parallel sides 6 cm and 10 cm and perpendicular height 4 cm. The diagram is not drawn to scale."
+      },
+      {
+        "type": "asset_ref",
+        "asset_key": "g5-l3-902-composite-cutout"
+      }
+    ],
+    "parts": [
+      {
+        "position": 1,
+        "label": null,
+        "prompt": [
+          {
+            "type": "text",
+            "text": "Find the remaining area of the sign in cm². Enter the numerical value only."
+          }
+        ],
+        "marks": 3,
+        "primary_outcome": "5.2",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "276",
+          "canonical_latex": "276",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": null
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Find the area of the outer rectangle and the area of the trapezium separately."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Subtract one half times (6 + 10) times 4 from 22 times 14."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "display_math",
+                "latex": "\\text{Area of rectangle}=22\\times14=308\\text{ cm}^2"
+              }
+            ],
+            "mark_type": "B",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "display_math",
+                "latex": "\\text{Area of cut-out}=\\frac12(6+10)(4)=32\\text{ cm}^2"
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 3,
+            "content": [
+              {
+                "type": "display_math",
+                "latex": "\\text{Remaining area}=308-32=276\\text{ cm}^2"
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
+      }
+    ],
+    "total_marks": 3,
+    "assets": [
+      {
+        "asset_key": "g5-l3-902-composite-cutout",
+        "kind": "geometry",
+        "format": "svg",
+        "path": "assets/g5-l3-902-composite-cutout.svg",
+        "alt_text": "A 22 centimetre by 14 centimetre rectangle with a trapezium cut-out whose parallel sides are 6 centimetres and 10 centimetres and whose perpendicular height is 4 centimetres.",
+        "generation_spec": {
+          "renderer": "hand-authored-svg-v1",
+          "diagram_kind": "rectangle_with_trapezium_cutout",
+          "question_key": "g5-l3-902",
+          "not_to_scale": true,
+          "relationships": [
+            "outer rectangle 22 centimetres by 14 centimetres",
+            "inner trapezium is removed",
+            "trapezium parallel sides 6 centimetres and 10 centimetres",
+            "trapezium perpendicular height 4 centimetres"
+          ]
+        },
+        "sha256": "47c4947c8692111a8414f8ab6e2118aca71b99a48d41238e01ee5e6d3c7fd851",
+        "width": 940,
+        "height": 500
+      }
+    ],
+    "provenance": {
+      "authoring_method": "original_generated",
+      "style_references": [
+        "backend_resources/sample_papers/TMS 2023 1E Math P2 (QP).pdf",
+        "backend_resources/sample_papers/TMS 2023 1E Math P2 (ANS).pdf",
+        "backend_resources/sample_papers/2022 Sec 2 Express Math EOY Anglo Chinese School with Answers.pdf",
+        "backend_resources/sample_papers/2022 Sec 2 Express Math EOY Canberra Secondary with Answers.pdf",
+        "backend_resources/sample_papers/Math - Sec2 - SA2 - 2023 - Zhonghua Sec.pdf"
+      ],
+      "created_at": "2026-10-17T12:48:42.122021Z",
+      "authored_by": "OpenAI Codex",
+      "reviewed_at": null,
+      "reviewed_by": null,
+      "review_notes": null
+    }
+  },
+  {
+    "schema_version": "1.0.0",
+    "revision": 1,
+    "stable_key": "g5-l2-903",
+    "bank_key": "g3-sec1-g5-v2",
+    "curriculum_version": "g3_math_v1_draft",
+    "school_level": "secondary_1",
+    "topic_code": "G5",
+    "primary_outcome": "5.3",
+    "title": "Volume from a cylinder diameter",
+    "difficulty": 2,
+    "calculator_allowed": false,
+    "question_type": "structured",
+    "status": "draft",
+    "stem": [
+      {
+        "type": "text",
+        "text": "A cylindrical container has diameter 14 cm and height 9 cm. The diagram is not drawn to scale."
+      },
+      {
+        "type": "asset_ref",
+        "asset_key": "g5-l2-903-cylinder"
+      }
+    ],
+    "parts": [
+      {
+        "position": 1,
+        "label": null,
+        "prompt": [
+          {
+            "type": "text",
+            "text": "Using π = 22/7, find the volume of the container in cm³. Enter the numerical value only."
+          }
+        ],
+        "marks": 2,
+        "primary_outcome": "5.3",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "1386",
+          "canonical_latex": "1386",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": null
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "The radius is half the diameter."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Use radius 7 cm in the formula V = πr²h."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "display_math",
+                "latex": "r=14\\div2=7\\text{ cm}"
+              }
+            ],
+            "mark_type": "B",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "display_math",
+                "latex": "V=\\frac{22}{7}\\times7^2\\times9=1386\\text{ cm}^3"
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
+      }
+    ],
+    "total_marks": 2,
+    "assets": [
+      {
+        "asset_key": "g5-l2-903-cylinder",
+        "kind": "geometry",
+        "format": "svg",
+        "path": "assets/g5-l2-903-cylinder.svg",
+        "alt_text": "A cylinder with diameter 14 centimetres and height 9 centimetres.",
+        "generation_spec": {
+          "renderer": "hand-authored-svg-v1",
+          "diagram_kind": "cylinder_dimensions",
+          "question_key": "g5-l2-903",
+          "not_to_scale": true,
+          "relationships": [
+            "diameter 14 centimetres",
+            "height 9 centimetres"
+          ]
+        },
+        "sha256": "5b1a39571be219cbe181201307c2d5a3c5b8c70f6c6426eb998adc8bcd8a48ea",
+        "width": 940,
+        "height": 500
+      }
+    ],
+    "provenance": {
+      "authoring_method": "original_generated",
+      "style_references": [
+        "backend_resources/sample_papers/TMS 2023 1E Math P2 (QP).pdf",
+        "backend_resources/sample_papers/TMS 2023 1E Math P2 (ANS).pdf",
+        "backend_resources/sample_papers/2022 Sec 2 Express Math EOY Anglo Chinese School with Answers.pdf",
+        "backend_resources/sample_papers/2022 Sec 2 Express Math EOY Canberra Secondary with Answers.pdf",
+        "backend_resources/sample_papers/Math - Sec2 - SA2 - 2023 - Zhonghua Sec.pdf"
+      ],
+      "created_at": "2026-10-17T12:48:42.122021Z",
+      "authored_by": "OpenAI Codex",
+      "reviewed_at": null,
+      "reviewed_by": null,
+      "review_notes": null
+    }
+  },
+  {
+    "schema_version": "1.0.0",
+    "revision": 1,
+    "stable_key": "g5-l3-904",
+    "bank_key": "g3-sec1-g5-v2",
+    "curriculum_version": "g3_math_v1_draft",
+    "school_level": "secondary_1",
+    "topic_code": "G5",
+    "primary_outcome": "5.4",
+    "title": "Mosaic area in square metres",
+    "difficulty": 3,
+    "calculator_allowed": false,
+    "question_type": "structured",
+    "status": "draft",
+    "stem": [
+      {
+        "type": "text",
+        "text": "A mosaic is made from 24 equal tiles. Each tile has area 250 cm²."
+      },
+      {
+        "type": "asset_ref",
+        "asset_key": "g5-l3-904-tile-grid"
+      }
+    ],
+    "parts": [
+      {
+        "position": 1,
+        "label": null,
+        "prompt": [
+          {
+            "type": "text",
+            "text": "Find the total area of the mosaic in m². Enter the numerical value only."
+          }
+        ],
+        "marks": 2,
+        "primary_outcome": "5.4",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "0.6",
+          "canonical_latex": "0.6",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": null
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "First multiply the number of tiles by the area of one tile."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "After finding the area in cm², use 1 m² = 10 000 cm²."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "display_math",
+                "latex": "24\\times250=6000\\text{ cm}^2"
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "display_math",
+                "latex": "6000\\div10000=0.6\\text{ m}^2"
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
+      }
+    ],
+    "total_marks": 2,
+    "assets": [
+      {
+        "asset_key": "g5-l3-904-tile-grid",
+        "kind": "geometry",
+        "format": "svg",
+        "path": "assets/g5-l3-904-tile-grid.svg",
+        "alt_text": "A grid of 24 equal tiles, with one tile highlighted and labelled as having area 250 square centimetres.",
+        "generation_spec": {
+          "renderer": "hand-authored-svg-v1",
+          "diagram_kind": "rectangular_tile_grid",
+          "question_key": "g5-l3-904",
+          "not_to_scale": false,
+          "relationships": [
+            "24 equal tiles",
+            "each tile has area 250 square centimetres"
+          ]
+        },
+        "sha256": "3bf6bbbeb74d098e102f4f51f44463c68754becd32b14393d2bb3a63ef0bec69",
+        "width": 940,
+        "height": 500
+      }
+    ],
+    "provenance": {
+      "authoring_method": "original_generated",
+      "style_references": [
+        "backend_resources/sample_papers/TMS 2023 1E Math P2 (QP).pdf",
+        "backend_resources/sample_papers/TMS 2023 1E Math P2 (ANS).pdf",
+        "backend_resources/sample_papers/2022 Sec 2 Express Math EOY Anglo Chinese School with Answers.pdf",
+        "backend_resources/sample_papers/2022 Sec 2 Express Math EOY Canberra Secondary with Answers.pdf",
+        "backend_resources/sample_papers/Math - Sec2 - SA2 - 2023 - Zhonghua Sec.pdf"
+      ],
+      "created_at": "2026-10-17T12:48:42.122021Z",
+      "authored_by": "OpenAI Codex",
+      "reviewed_at": null,
+      "reviewed_by": null,
+      "review_notes": null
+    }
+  }
+]

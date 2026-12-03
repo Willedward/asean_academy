@@ -1,0 +1,247 @@
+{
+  "schema_version": "1.0.0",
+  "revision": 3,
+  "stable_key": "n5-lesson-08",
+  "course_key": "g3-sec1-math",
+  "unit_key": "g3-sec1-n5",
+  "position": 8,
+  "status": "draft",
+  "title": "Use of brackets and extraction of common factors",
+  "summary": "Expand brackets and reverse the process by extracting the greatest common numerical and variable factor from every term.",
+  "outcomes": [
+    "5.8"
+  ],
+  "prerequisite_lessons": [
+    "n5-lesson-07"
+  ],
+  "estimated_minutes": 45,
+  "objectives": [
+    "Expand a factor across every term and track signs accurately.",
+    "Identify and extract the greatest common factor of coefficients and variable parts.",
+    "Verify complete factorisation by re-expanding and checking that no common factor remains inside."
+  ],
+  "mastery_policy_key": "n5-default-v1",
+  "sections": [
+    {
+      "stable_key": "factorisation-check",
+      "position": 1,
+      "type": "explanation",
+      "title": "Factorisation reverses expansion",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Expansion multiplies an outside factor into every bracket term. Factorisation reverses that process: identify a factor shared by every term, write it outside a bracket, and divide each original term by it to obtain the bracket contents. The equality must preserve both coefficients and signs."
+        },
+        {
+          "type": "display_math",
+          "latex": "6k^2+9k=3k(2k+3)"
+        },
+        {
+          "type": "text",
+          "text": "The highest common factor (HCF, also called the greatest common factor) gives a complete single-factor extraction. For the numerical part, use the HCF of the coefficients. For each variable, use the lowest exponent that appears in every term. A variable missing from one term is not common to all terms."
+        }
+      ]
+    },
+    {
+      "stable_key": "common-factor-example",
+      "position": 2,
+      "type": "worked_example",
+      "title": "Worked example: extract a common factor",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Factorise 15pq + 25p completely."
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "The highest common numerical factor of 15 and 25 is 5, and both terms contain p."
+            },
+            {
+              "type": "display_math",
+              "latex": "\\operatorname{HCF}=5p"
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Divide each term by 5p."
+            },
+            {
+              "type": "display_math",
+              "latex": "15pq\\div5p=3q,\\qquad 25p\\div5p=5"
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "Write the HCF outside the bracket."
+            },
+            {
+              "type": "display_math",
+              "latex": "15pq+25p=5p(3q+5)"
+            }
+          ]
+        }
+      ],
+      "verification_note": "Expanding 5p(3q + 5) gives 15pq + 25p, and 3q and 5 have no further common factor."
+    },
+    {
+      "stable_key": "greatest-variable-factor",
+      "position": 3,
+      "type": "explanation",
+      "title": "Choose numerical and variable factors",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Consider coefficients and variables separately. For 18x³y and 24x²y², the highest common numerical factor is 6. The lowest shared power of x is x² and the lowest shared power of y is y. Therefore the HCF is 6x²y."
+        },
+        {
+          "type": "display_math",
+          "latex": "\\operatorname{HCF}(18,24)=6,\\qquad \\min(x^3,x^2)=x^2,\\qquad \\min(y,y^2)=y"
+        },
+        {
+          "type": "text",
+          "text": "A negative common factor may be useful when the leading term is negative, because it leaves a positive first term inside the bracket. Either sign can produce an equivalent factorisation, but the chosen factor must divide every term and the re-expanded signs must match exactly."
+        }
+      ]
+    },
+    {
+      "stable_key": "negative-common-factor-example",
+      "position": 4,
+      "type": "worked_example",
+      "title": "Worked example: factorise with a negative leading term",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Factorise −18x²y + 24xy² completely, leaving a positive first term inside the bracket."
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Find the greatest shared magnitude and variable part."
+            },
+            {
+              "type": "display_math",
+              "latex": "6xy"
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Choose −6xy so the first bracket term will be positive."
+            },
+            {
+              "type": "display_math",
+              "latex": "(-18x^2y)\\div(-6xy)=3x,\\quad (24xy^2)\\div(-6xy)=-4y"
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "Write the complete factorisation."
+            },
+            {
+              "type": "display_math",
+              "latex": "-6xy(3x-4y)"
+            }
+          ]
+        }
+      ],
+      "verification_note": "Expanding gives −18x²y + 24xy², and 3x and −4y share no numerical or variable factor."
+    },
+    {
+      "stable_key": "factorisation-verification",
+      "position": 5,
+      "type": "explanation",
+      "title": "Verify completeness by expanding",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Always multiply the proposed outside factor back through the bracket. Each reconstructed term must match the original coefficient, variables, exponents and sign. This check catches division mistakes immediately and confirms that factorisation has not changed the expression."
+        },
+        {
+          "type": "display_math",
+          "latex": "k(A+B)=kA+kB"
+        },
+        {
+          "type": "text",
+          "text": "Then inspect the bracket for any factor common to every term. If one remains, the factor you took out was not the highest common factor. Factorisation is especially useful for revealing a shared structure, solving later equations and rewriting area expressions as products of possible side lengths."
+        }
+      ]
+    },
+    {
+      "stable_key": "factorisation-recall",
+      "position": 6,
+      "type": "active_recall",
+      "title": "Check your understanding",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Factorise 10x + 15 completely."
+        }
+      ],
+      "response": {
+        "type": "algebraic_expression",
+        "comparison_mode": "symbolic_equivalence",
+        "canonical_expression": "5(2x+3)",
+        "canonical_latex": "5(2x+3)",
+        "variables": [
+          "x"
+        ],
+        "domain_constraints": [],
+        "accepted_equivalents": [],
+        "checker_config": {
+          "form": "factorised_completely"
+        }
+      },
+      "feedback": [
+        {
+          "type": "text",
+          "text": "The highest common factor is 5, so divide both terms by 5 inside the bracket."
+        }
+      ]
+    },
+    {
+      "stable_key": "n5-lesson-08-summary",
+      "position": 7,
+      "type": "summary",
+      "title": "Method checklist",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "For expansion, multiply the outside factor by every term. For factorisation, find the HCF of the coefficients and the lowest shared power of each variable, divide every term, and place the common factor outside. Re-expand to verify all signs and confirm that no common factor remains inside."
+        }
+      ]
+    }
+  ],
+  "assets": [],
+  "provenance": {
+    "authoring_method": "original_authored",
+    "created_at": "2026-10-12T17:30:00+08:00",
+    "authored_by": "ASEAN Academy content team with OpenAI Codex",
+    "reviewed_at": null,
+    "reviewed_by": null,
+    "review_notes": "Expanded to the full lesson-note standard; awaiting Mathematics and editorial review."
+  }
+}

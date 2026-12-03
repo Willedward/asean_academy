@@ -1,0 +1,149 @@
+{
+  "schema_version": "1.0.0",
+  "revision": 4,
+  "stable_key": "n5-l3-522",
+  "bank_key": "g3-sec2-n5-v1",
+  "curriculum_version": "g3_math_v1_draft",
+  "school_level": "secondary_2",
+  "topic_code": "N5",
+  "primary_outcome": "5.16",
+  "title": "Add fractions with a quadratic denominator",
+  "difficulty": 3,
+  "calculator_allowed": true,
+  "question_type": "structured",
+  "status": "draft",
+  "stem": [],
+  "parts": [
+    {
+      "position": 1,
+      "label": null,
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Simplify "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{1}{x^{2}-25}+\\frac{6}{x-5}"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ],
+      "marks": 3,
+      "primary_outcome": "5.16",
+      "secondary_outcomes": [],
+      "response": {
+        "type": "algebraic_expression",
+        "comparison_mode": "symbolic_equivalence",
+        "canonical_expression": "(6*x+31)/((x-5)*(x+5))",
+        "canonical_latex": "\\frac{6x+31}{(x-5)(x+5)}",
+        "variables": [
+          "x"
+        ],
+        "domain_constraints": [
+          "x-5 != 0",
+          "x+5 != 0"
+        ],
+        "accepted_equivalents": [],
+        "checker_config": {
+          "form": "simplified_fraction"
+        }
+      },
+      "hints": [
+        {
+          "stage": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Factorise "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x^2-25"
+            },
+            {
+              "type": "text",
+              "text": " first and use it as the common denominator."
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "The second fraction needs its top and bottom multiplied by "
+            },
+            {
+              "type": "inline_math",
+              "latex": "(x+5)"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Factorise the denominator and write both fractions over "
+            },
+            {
+              "type": "inline_math",
+              "latex": "(x-5)(x+5)"
+            },
+            {
+              "type": "text",
+              "text": ". "
+            },
+            {
+              "type": "display_math",
+              "latex": "\\frac{1}{(x-5)(x+5)}+\\frac{6(x+5)}{(x-5)(x+5)}=\\frac{1+6x+30}{(x-5)(x+5)}"
+            }
+          ],
+          "mark_type": "M",
+          "mark_value": 2
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Collect like terms: "
+            },
+            {
+              "type": "display_math",
+              "latex": "\\frac{6x+31}{(x-5)(x+5)},\\quad x\\neq\\pm5"
+            }
+          ],
+          "mark_type": "A",
+          "mark_value": 1
+        }
+      ]
+    }
+  ],
+  "total_marks": 3,
+  "assets": [],
+  "provenance": {
+    "authoring_method": "original_generated",
+    "style_references": [
+      "backend_resources/sample_papers/TMS 2023 1E Math P2 (QP).pdf",
+      "backend_resources/sample_papers/TMS 2023 1E Math P2 (ANS).pdf",
+      "backend_resources/sample_papers/2022 Sec 2 Express Math EOY Anglo Chinese School with Answers.pdf",
+      "backend_resources/sample_papers/2022 Sec 2 Express Math EOY Canberra Secondary with Answers.pdf",
+      "backend_resources/sample_papers/Math - Sec2 - SA2 - 2023 - Zhonghua Sec.pdf"
+    ],
+    "created_at": "2026-10-14T22:00:00+08:00",
+    "authored_by": "OpenAI Codex",
+    "reviewed_at": null,
+    "reviewed_by": null,
+    "review_notes": "Awaiting Mathematics and editorial review."
+  }
+}

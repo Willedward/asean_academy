@@ -1,0 +1,488 @@
+{
+  "schema_version": "1.0.0",
+  "revision": 3,
+  "course_key": "g3-sec2-math",
+  "unit_key": "g3-sec2-n7",
+  "status": "draft",
+  "mastery_policy_key": "n7-default-v1",
+  "provenance": {
+    "authoring_method": "original_authored",
+    "created_at": "2026-10-15T16:00:00+08:00",
+    "authored_by": "ASEAN Academy content team with OpenAI Codex",
+    "reviewed_at": null,
+    "reviewed_by": null,
+    "review_notes": "Diagram regenerated from the content data with nextscholar-data-chart-svg-v1; awaiting Mathematics and editorial review."
+  },
+  "stable_key": "n7-lesson-08",
+  "position": 4,
+  "title": "Simultaneous linear equations",
+  "summary": "Solve pairs of linear equations by substitution, elimination and graphs, then check the common solution.",
+  "outcomes": [
+    "7.8"
+  ],
+  "prerequisite_lessons": [
+    "n7-lesson-07"
+  ],
+  "estimated_minutes": 60,
+  "objectives": [
+    "Choose between substitution and elimination efficiently.",
+    "Interpret the intersection of two lines as a simultaneous solution.",
+    "Verify a solution in both original equations."
+  ],
+  "sections": [
+    {
+      "stable_key": "n7-08-explanation-1",
+      "position": 1,
+      "type": "explanation",
+      "title": "One pair, one common solution",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A solution of simultaneous equations must satisfy both equations at the same time. Algebraically, substitution or elimination reduces the pair to one variable. Graphically, the solution is the point where the two straight lines intersect. The diagram shows the lines of the second worked example, x + y = 8 and 4x + 3y = 29, crossing at (5, 3)."
+        },
+        {
+          "type": "asset_ref",
+          "asset_key": "n7-lesson-08-diagram"
+        }
+      ]
+    },
+    {
+      "stable_key": "n7-08-explanation-2",
+      "position": 2,
+      "type": "explanation",
+      "title": "Choose substitution or elimination",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Substitution is efficient when one variable is already isolated or has coefficient 1. Elimination is efficient when coefficients match or become opposites after a small multiplication. Record any multiplication across every term of an equation."
+        }
+      ]
+    },
+    {
+      "stable_key": "n7-08-explanation-3",
+      "position": 3,
+      "type": "explanation",
+      "title": "Use graphs with the right precision",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Plot at least two accurate points for each line and read the intersection using the stated scale. A graph may give an estimate, so substitute the read coordinates into both equations when an exact answer is expected. Parallel distinct lines have no common solution; the same line has infinitely many."
+        }
+      ]
+    },
+    {
+      "stable_key": "n7-08-errors",
+      "position": 4,
+      "type": "explanation",
+      "title": "Common errors",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "When multiplying an equation to match coefficients, multiply every term, including the constant. Subtract whole equations carefully, sign by sign. Find both unknowns, not just one, and check the pair in both original equations, because a pair that satisfies only one equation is not a solution."
+        }
+      ]
+    },
+    {
+      "stable_key": "n7-08-example-1",
+      "position": 5,
+      "type": "worked_example",
+      "title": "Worked example: eliminate directly",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Solve 2x + y = 11 and x − y = 1."
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "The y-terms are opposites, so add the equations to eliminate y."
+            },
+            {
+              "type": "display_math",
+              "latex": "3x=12\\quad\\Rightarrow\\quad x=4"
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Substitute into x − y = 1."
+            },
+            {
+              "type": "display_math",
+              "latex": "4-y=1\\quad\\Rightarrow\\quad y=3"
+            }
+          ]
+        }
+      ],
+      "verification_note": "(4, 3) satisfies both: 8 + 3 = 11 and 4 − 3 = 1."
+    },
+    {
+      "stable_key": "n7-08-example-2",
+      "position": 6,
+      "type": "worked_example",
+      "title": "Worked example: use substitution",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Solve x + y = 8 and 4x + 3y = 29."
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "From x + y = 8, write y in terms of x."
+            },
+            {
+              "type": "display_math",
+              "latex": "y=8-x"
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Substitute into the second equation and simplify."
+            },
+            {
+              "type": "display_math",
+              "latex": "4x+3(8-x)=29\\quad\\Rightarrow\\quad 4x+24-3x=29\\quad\\Rightarrow\\quad x=5"
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "display_math",
+              "latex": "y=8-5=3"
+            }
+          ]
+        }
+      ],
+      "verification_note": "(5, 3) gives 5 + 3 = 8 and 20 + 9 = 29, and it is the crossing point in the diagram."
+    },
+    {
+      "stable_key": "n7-08-recall",
+      "position": 7,
+      "type": "active_recall",
+      "title": "Check your understanding",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "For 2x + y = 11 and x + y = 7, find x."
+        }
+      ],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "4",
+        "canonical_latex": "4",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "feedback": [
+        {
+          "type": "text",
+          "text": "Subtracting the second equation from the first gives x = 4 (and then y = 3)."
+        }
+      ]
+    },
+    {
+      "stable_key": "n7-08-summary",
+      "position": 8,
+      "type": "summary",
+      "title": "Lesson checklist",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The solution of a pair of simultaneous equations satisfies both equations; on a graph it is the point where the two lines cross."
+        },
+        {
+          "type": "text",
+          "text": "Use substitution when a variable is easy to isolate, and elimination when coefficients match or can be matched. Find both values and check them in both original equations."
+        }
+      ]
+    }
+  ],
+  "assets": [
+    {
+      "asset_key": "n7-lesson-08-diagram",
+      "kind": "chart",
+      "format": "svg",
+      "path": "assets/n7-lesson-08-intersection-r3.svg",
+      "alt_text": "Graphs of the straight lines x + y = 8 and 4x + 3y = 29 on axes from −1 to 9 for x and −1 to 10 for y, with equal unit scales. The lines cross at the marked point (5, 3).",
+      "generation_spec": {
+        "renderer": "nextscholar-data-chart-svg-v1",
+        "diagram_kind": "line_graph",
+        "lesson_key": "n7-lesson-08",
+        "template": "line_graph",
+        "inputs": {
+          "lines": [
+            {
+              "a": 1,
+              "b": 1,
+              "c": 8,
+              "label": "x + y = 8",
+              "label_x": 6.3,
+              "label_y": 2.6
+            },
+            {
+              "a": 4,
+              "b": 3,
+              "c": 29,
+              "label": "4x + 3y = 29",
+              "label_x": 1.6,
+              "label_y": 9.4
+            }
+          ],
+          "x_min": -1,
+          "x_max": 9,
+          "y_min": -1,
+          "y_max": 10,
+          "points": [
+            {
+              "x": 5,
+              "y": 3,
+              "label": "(5, 3)",
+              "dx": -16,
+              "dy": -12,
+              "anchor": "end"
+            }
+          ],
+          "title": "Two lines meeting at one point",
+          "alt_text": "Graphs of the straight lines x + y = 8 and 4x + 3y = 29 on axes from −1 to 9 for x and −1 to 10 for y, with equal unit scales. The lines cross at the marked point (5, 3)."
+        },
+        "viewbox": [
+          720,
+          535
+        ],
+        "chart_marks": [
+          {
+            "key": "line-0",
+            "kind": "line",
+            "value": "1,1,8",
+            "tag": "line",
+            "geometry": {
+              "x1": "197.272727",
+              "y1": "129.545455",
+              "x2": "542.727273",
+              "y2": "475"
+            }
+          },
+          {
+            "key": "line-1",
+            "kind": "line",
+            "value": "4,3,29",
+            "tag": "line",
+            "geometry": {
+              "x1": "223.181818",
+              "y1": "95",
+              "x2": "508.181818",
+              "y2": "475"
+            }
+          },
+          {
+            "key": "point-0",
+            "kind": "point",
+            "value": "5,3",
+            "tag": "circle",
+            "geometry": {
+              "cx": "404.545455",
+              "cy": "336.818182",
+              "r": "8"
+            }
+          }
+        ],
+        "chart_ticks": [
+          {
+            "key": "x:-1",
+            "axis": "x",
+            "value": "-1",
+            "position": "197.272727",
+            "label": "-1"
+          },
+          {
+            "key": "x:0",
+            "axis": "x",
+            "value": "0",
+            "position": "231.818182",
+            "label": "0"
+          },
+          {
+            "key": "x:1",
+            "axis": "x",
+            "value": "1",
+            "position": "266.363636",
+            "label": "1"
+          },
+          {
+            "key": "x:2",
+            "axis": "x",
+            "value": "2",
+            "position": "300.909091",
+            "label": "2"
+          },
+          {
+            "key": "x:3",
+            "axis": "x",
+            "value": "3",
+            "position": "335.454545",
+            "label": "3"
+          },
+          {
+            "key": "x:4",
+            "axis": "x",
+            "value": "4",
+            "position": "370",
+            "label": "4"
+          },
+          {
+            "key": "x:5",
+            "axis": "x",
+            "value": "5",
+            "position": "404.545455",
+            "label": "5"
+          },
+          {
+            "key": "x:6",
+            "axis": "x",
+            "value": "6",
+            "position": "439.090909",
+            "label": "6"
+          },
+          {
+            "key": "x:7",
+            "axis": "x",
+            "value": "7",
+            "position": "473.636364",
+            "label": "7"
+          },
+          {
+            "key": "x:8",
+            "axis": "x",
+            "value": "8",
+            "position": "508.181818",
+            "label": "8"
+          },
+          {
+            "key": "x:9",
+            "axis": "x",
+            "value": "9",
+            "position": "542.727273",
+            "label": "9"
+          },
+          {
+            "key": "y:-1",
+            "axis": "y",
+            "value": "-1",
+            "position": "475",
+            "label": "-1"
+          },
+          {
+            "key": "y:0",
+            "axis": "y",
+            "value": "0",
+            "position": "440.454545",
+            "label": "0"
+          },
+          {
+            "key": "y:1",
+            "axis": "y",
+            "value": "1",
+            "position": "405.909091",
+            "label": "1"
+          },
+          {
+            "key": "y:2",
+            "axis": "y",
+            "value": "2",
+            "position": "371.363636",
+            "label": "2"
+          },
+          {
+            "key": "y:3",
+            "axis": "y",
+            "value": "3",
+            "position": "336.818182",
+            "label": "3"
+          },
+          {
+            "key": "y:4",
+            "axis": "y",
+            "value": "4",
+            "position": "302.272727",
+            "label": "4"
+          },
+          {
+            "key": "y:5",
+            "axis": "y",
+            "value": "5",
+            "position": "267.727273",
+            "label": "5"
+          },
+          {
+            "key": "y:6",
+            "axis": "y",
+            "value": "6",
+            "position": "233.181818",
+            "label": "6"
+          },
+          {
+            "key": "y:7",
+            "axis": "y",
+            "value": "7",
+            "position": "198.636364",
+            "label": "7"
+          },
+          {
+            "key": "y:8",
+            "axis": "y",
+            "value": "8",
+            "position": "164.090909",
+            "label": "8"
+          },
+          {
+            "key": "y:9",
+            "axis": "y",
+            "value": "9",
+            "position": "129.545455",
+            "label": "9"
+          },
+          {
+            "key": "y:10",
+            "axis": "y",
+            "value": "10",
+            "position": "95",
+            "label": "10"
+          }
+        ],
+        "forbidden_visible_labels": [],
+        "min_phone_font_px": 12.43,
+        "axis": {
+          "x_min": -1.0,
+          "x_max": 9.0,
+          "y_min": -1.0,
+          "y_max": 10.0
+        },
+        "unit_px": "34.545455"
+      },
+      "sha256": "edfacfa30146c1a2ff612ec2a308b1906e9a90233bd6c70dc18d416ad1893fab",
+      "width": 720,
+      "height": 535
+    }
+  ]
+}

@@ -1,0 +1,241 @@
+{
+  "schema_version": "1.0.0",
+  "revision": 3,
+  "stable_key": "n5-lesson-05",
+  "course_key": "g3-sec1-math",
+  "unit_key": "g3-sec1-n5",
+  "position": 5,
+  "status": "draft",
+  "title": "Recognising and representing patterns and relationships by finding an algebraic expression for the nth term",
+  "summary": "Find and verify nth-term rules for arithmetic sequences and growing linear patterns using the common difference and constant adjustment.",
+  "outcomes": [
+    "5.5"
+  ],
+  "prerequisite_lessons": [
+    "n5-lesson-04"
+  ],
+  "estimated_minutes": 45,
+  "objectives": [
+    "Recognise when a numerical or visual pattern has a constant first difference.",
+    "Form an nth-term rule dn + c from the common difference and a known term.",
+    "Verify a rule against several terms and use it to find or test term positions."
+  ],
+  "mastery_policy_key": "n5-default-v1",
+  "sections": [
+    {
+      "stable_key": "nth-term-rule",
+      "position": 1,
+      "type": "explanation",
+      "title": "From common difference to nth term",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "An arithmetic sequence changes by the same amount from one term to the next. That common difference d becomes the coefficient of n in a linear nth-term rule. Start with dn, compare its first value d with the actual first term, and add the constant adjustment c."
+        },
+        {
+          "type": "display_math",
+          "latex": "T_n=dn+c"
+        },
+        {
+          "type": "text",
+          "text": "For 5, 8, 11, 14, … the common difference is 3. The trial rule 3n starts 3, 6, 9, 12, which is always 2 too small, so Tₙ = 3n + 2. The position n begins at 1 unless the problem explicitly defines a stage 0."
+        }
+      ]
+    },
+    {
+      "stable_key": "later-terms-example",
+      "position": 2,
+      "type": "worked_example",
+      "title": "Worked example: use two later terms",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "A linear sequence has third term 14 and eighth term 39. Find its nth term."
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Five term intervals separate positions 3 and 8, so find the change per interval."
+            },
+            {
+              "type": "display_math",
+              "latex": "d=\\frac{39-14}{8-3}=5"
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Use Tₙ = 5n + c and substitute the third term."
+            },
+            {
+              "type": "display_math",
+              "latex": "14=5(3)+c"
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "display_math",
+              "latex": "c=-1,\\qquad T_n=5n-1"
+            }
+          ]
+        }
+      ],
+      "verification_note": "The rule gives T₃ = 15 − 1 = 14 and T₈ = 40 − 1 = 39, matching both pieces of information."
+    },
+    {
+      "stable_key": "visual-linear-patterns",
+      "position": 3,
+      "type": "explanation",
+      "title": "Count what is fixed and what grows",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A visual pattern can also be linear. Separate a fixed starting part from a group added at every new stage. If stage 1 has 6 sticks and each later stage shares one side while adding 5 sticks, the total is 6 + 5(n − 1). Simplifying gives the same dn + c form used for a number sequence."
+        },
+        {
+          "type": "display_math",
+          "latex": "6+5(n-1)=6+5n-5=5n+1"
+        },
+        {
+          "type": "text",
+          "text": "The coefficient 5 describes the growth per stage. The constant 1 is an adjustment determined by the starting arrangement; it does not necessarily count a visible group by itself. Draw or tabulate the first few stages before deciding which part repeats."
+        }
+      ]
+    },
+    {
+      "stable_key": "matchstick-pattern-example",
+      "position": 4,
+      "type": "worked_example",
+      "title": "Worked example: model joined pentagons",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Stage 1 is one pentagon made from 5 sticks. Each new pentagon shares one side with the previous pentagon. Find the rule and the number of sticks at stage 12."
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "The first pentagon contributes 5 sticks; each of the remaining n − 1 pentagons adds 4."
+            },
+            {
+              "type": "display_math",
+              "latex": "T_n=5+4(n-1)"
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Expand and simplify the nth-term rule."
+            },
+            {
+              "type": "display_math",
+              "latex": "T_n=4n+1"
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "Substitute n = 12."
+            },
+            {
+              "type": "display_math",
+              "latex": "T_{12}=4(12)+1=49"
+            }
+          ]
+        }
+      ],
+      "verification_note": "The first three values from the rule are 5, 9 and 13, matching the construction’s increase of 4 sticks per stage."
+    },
+    {
+      "stable_key": "rule-verification",
+      "position": 5,
+      "type": "explanation",
+      "title": "Verify linearity and position",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A constant first difference supports a linear rule; changing first differences require another model. Do not write “first term plus the difference times n” because that counts one extra increase. The safe form is first term + (n − 1) differences, which simplifies to dn + c."
+        },
+        {
+          "type": "display_math",
+          "latex": "T_n=T_1+(n-1)d"
+        },
+        {
+          "type": "text",
+          "text": "Check at least two known positions, including n = 1. To decide whether a value belongs to a sequence, set Tₙ equal to that value and solve for n. It is a term only if the solution is an allowed positive whole-number position."
+        }
+      ]
+    },
+    {
+      "stable_key": "nth-term-recall",
+      "position": 6,
+      "type": "active_recall",
+      "title": "Check your understanding",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Find the nth term of 6, 10, 14, 18, ..."
+        }
+      ],
+      "response": {
+        "type": "algebraic_expression",
+        "comparison_mode": "symbolic_equivalence",
+        "canonical_expression": "4n+2",
+        "canonical_latex": "4n+2",
+        "variables": [
+          "n"
+        ],
+        "domain_constraints": [],
+        "accepted_equivalents": [],
+        "checker_config": {}
+      },
+      "feedback": [
+        {
+          "type": "text",
+          "text": "The common difference is 4, and 4(1) needs 2 more to make the first term 6."
+        }
+      ]
+    },
+    {
+      "stable_key": "n5-lesson-05-summary",
+      "position": 7,
+      "type": "summary",
+      "title": "Method checklist",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Confirm a constant first difference, use it as the coefficient of n, and find the constant adjustment from a known term. For visual patterns, separate the initial structure from the repeated growth. Verify the rule at n = 1 and another known position before using it to predict or test a term."
+        }
+      ]
+    }
+  ],
+  "assets": [],
+  "provenance": {
+    "authoring_method": "original_authored",
+    "created_at": "2026-10-12T17:30:00+08:00",
+    "authored_by": "ASEAN Academy content team with OpenAI Codex",
+    "reviewed_at": null,
+    "reviewed_by": null,
+    "review_notes": "Expanded to the full lesson-note standard; awaiting Mathematics and editorial review."
+  }
+}

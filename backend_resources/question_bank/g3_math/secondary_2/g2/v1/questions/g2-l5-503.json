@@ -1,0 +1,419 @@
+{
+  "schema_version": "1.0.0",
+  "revision": 5,
+  "stable_key": "g2-l5-503",
+  "bank_key": "g3-sec2-g2-v1",
+  "curriculum_version": "g3_math_v1_draft",
+  "school_level": "secondary_2",
+  "topic_code": "G2",
+  "primary_outcome": "2.3",
+  "title": "Similar-triangle ratio synthesis",
+  "difficulty": 5,
+  "calculator_allowed": true,
+  "question_type": "structured",
+  "status": "draft",
+  "stem": [
+    {
+      "type": "text",
+      "text": "Use the schematic together with the measurements stated in the question. The diagram is not drawn to scale."
+    },
+    {
+      "type": "asset_ref",
+      "asset_key": "g2-l5-503-diagram"
+    }
+  ],
+  "parts": [
+    {
+      "position": 1,
+      "label": null,
+      "prompt": [
+        {
+          "type": "text",
+          "text": "BC is parallel to DE, and triangles ABC and ADE are similar, with AB corresponding to AD and BC corresponding to DE. AB = (x + 2) cm, AD = (2x − 1) cm, BC = 12 cm and DE = 21 cm. Find x. Enter the numerical value only."
+        }
+      ],
+      "marks": 4,
+      "primary_outcome": "2.3",
+      "secondary_outcomes": [],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "18",
+        "canonical_latex": "18",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "hints": [
+        {
+          "stage": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Write one proportion using the stated corresponding sides."
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Use "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{2x-1}{x+2}=\\frac{21}{12}"
+            },
+            {
+              "type": "text",
+              "text": " and cross-multiply."
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "display_math",
+              "latex": "\\frac{2x-1}{x+2}=\\frac{21}{12}=\\frac74"
+            }
+          ],
+          "mark_type": "M",
+          "mark_value": 1
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "display_math",
+              "latex": "4(2x-1)=7(x+2)"
+            }
+          ],
+          "mark_type": "M",
+          "mark_value": 1
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "display_math",
+              "latex": "8x-4=7x+14"
+            }
+          ],
+          "mark_type": "M",
+          "mark_value": 1
+        },
+        {
+          "position": 4,
+          "content": [
+            {
+              "type": "display_math",
+              "latex": "x=18"
+            }
+          ],
+          "mark_type": "A",
+          "mark_value": 1
+        }
+      ]
+    }
+  ],
+  "total_marks": 4,
+  "assets": [
+    {
+      "asset_key": "g2-l5-503-diagram",
+      "kind": "geometry",
+      "format": "svg",
+      "path": "assets/g2-l5-503-diagram-r5.svg",
+      "alt_text": "Triangle ABC inside triangle ADE, sharing vertex A, with B on AD and C on AE. AB is marked (x + 2) cm, the whole of AD is marked (2x − 1) cm, BC is marked 12 cm and DE is marked 21 cm. Not drawn to scale.",
+      "generation_spec": {
+        "renderer": "nextscholar-similarity-svg-v1",
+        "diagram_kind": "nested_triangles",
+        "question_key": "g2-l5-503",
+        "outcome": "2.3",
+        "template": "nested_shared_vertex",
+        "inputs": {
+          "ab": {
+            "coefficient": 1,
+            "constant": 2
+          },
+          "ad": {
+            "coefficient": 2,
+            "constant": -1
+          },
+          "bc": {
+            "value": 12,
+            "unit": "cm"
+          },
+          "de": {
+            "value": 21,
+            "unit": "cm"
+          }
+        },
+        "not_to_scale": true,
+        "dimensions": {
+          "AB": "(x + 2) cm",
+          "AD": "(2x − 1) cm",
+          "BC": {
+            "value": 12,
+            "unit": "cm"
+          },
+          "DE": {
+            "value": 21,
+            "unit": "cm"
+          }
+        },
+        "forbidden_visible_labels": [
+          "18",
+          "20",
+          "35"
+        ],
+        "unknowns": [],
+        "forbid_right_angle_marker": true,
+        "figures": {
+          "ABC": [
+            "A",
+            "B",
+            "C"
+          ],
+          "ADE": [
+            "A",
+            "D",
+            "E"
+          ]
+        },
+        "viewbox": [
+          600.0,
+          512.0
+        ],
+        "points": {
+          "A": [
+            379.73,
+            44.0
+          ],
+          "D": [
+            305.78,
+            422.02
+          ],
+          "E": [
+            536.89,
+            422.02
+          ],
+          "B": [
+            337.47,
+            260.01
+          ],
+          "C": [
+            469.54,
+            260.01
+          ],
+          "PadL": [
+            40.0,
+            422.02
+          ],
+          "PadR": [
+            560.0,
+            422.02
+          ],
+          "dim-AB-1": [
+            289.44,
+            26.34
+          ],
+          "dim-AB-2": [
+            247.18,
+            242.35
+          ],
+          "dim-AD-1": [
+            336.55,
+            35.55
+          ],
+          "dim-AD-2": [
+            262.6,
+            413.57
+          ]
+        },
+        "segments": [
+          {
+            "key": "AD",
+            "from": "A",
+            "to": "D",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "AE",
+            "from": "A",
+            "to": "E",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "DE",
+            "from": "D",
+            "to": "E",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "BC",
+            "from": "B",
+            "to": "C",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "dim-AB",
+            "from": "dim-AB-1",
+            "to": "dim-AB-2",
+            "hidden": false,
+            "role": "dimension"
+          },
+          {
+            "key": "dim-AD",
+            "from": "dim-AD-1",
+            "to": "dim-AD-2",
+            "hidden": false,
+            "role": "dimension"
+          }
+        ],
+        "right_angles": [],
+        "dimension_lines": [
+          {
+            "segment": "dim-AB",
+            "measures": "AB"
+          },
+          {
+            "segment": "dim-AD",
+            "measures": "AD"
+          }
+        ],
+        "labels": [
+          {
+            "text": "(x + 2) cm",
+            "target": "segment:AB"
+          },
+          {
+            "text": "(2x − 1) cm",
+            "target": "segment:AD"
+          },
+          {
+            "text": "A",
+            "target": "point:A"
+          },
+          {
+            "text": "D",
+            "target": "point:D"
+          },
+          {
+            "text": "E",
+            "target": "point:E"
+          },
+          {
+            "text": "B",
+            "target": "point:B"
+          },
+          {
+            "text": "C",
+            "target": "point:C"
+          },
+          {
+            "text": "12 cm",
+            "target": "segment:BC"
+          },
+          {
+            "text": "21 cm",
+            "target": "segment:DE"
+          }
+        ],
+        "relationships": [
+          {
+            "type": "similar",
+            "figures": [
+              "ABC",
+              "ADE"
+            ],
+            "value": 1.75
+          },
+          {
+            "type": "collinear",
+            "points": [
+              "A",
+              "B",
+              "D"
+            ]
+          },
+          {
+            "type": "collinear",
+            "points": [
+              "A",
+              "C",
+              "E"
+            ]
+          },
+          {
+            "type": "parallel",
+            "segments": [
+              "BC",
+              "DE"
+            ]
+          },
+          {
+            "type": "to_scale",
+            "lengths": [
+              [
+                [
+                  "A",
+                  "B"
+                ],
+                20.0
+              ],
+              [
+                [
+                  "A",
+                  "D"
+                ],
+                35.0
+              ],
+              [
+                [
+                  "B",
+                  "C"
+                ],
+                12.0
+              ],
+              [
+                [
+                  "D",
+                  "E"
+                ],
+                21.0
+              ]
+            ]
+          }
+        ],
+        "min_phone_font_px": 13.13
+      },
+      "sha256": "8e9ad76e64dc35ecbf92cab49a8a28577002c8eac47ebc6bb127d88214971cfb",
+      "width": 600,
+      "height": 512
+    }
+  ],
+  "provenance": {
+    "authoring_method": "original_generated",
+    "style_references": [
+      "backend_resources/sample_papers/TMS 2023 1E Math P2 (QP).pdf",
+      "backend_resources/sample_papers/TMS 2023 1E Math P2 (ANS).pdf",
+      "backend_resources/sample_papers/2022 Sec 2 Express Math EOY Anglo Chinese School with Answers.pdf",
+      "backend_resources/sample_papers/2022 Sec 2 Express Math EOY Canberra Secondary with Answers.pdf",
+      "backend_resources/sample_papers/Math - Sec2 - SA2 - 2023 - Zhonghua Sec.pdf"
+    ],
+    "created_at": "2026-10-13T20:00:00+08:00",
+    "authored_by": "OpenAI Codex",
+    "reviewed_at": null,
+    "reviewed_by": null,
+    "review_notes": "Diagram regenerated from the content data with nextscholar-similarity-svg-v1; awaiting Mathematics and editorial review."
+  }
+}

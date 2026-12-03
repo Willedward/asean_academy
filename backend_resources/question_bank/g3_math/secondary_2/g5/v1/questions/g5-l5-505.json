@@ -1,0 +1,373 @@
+{
+  "schema_version": "1.0.0",
+  "revision": 4,
+  "stable_key": "g5-l5-505",
+  "bank_key": "g3-sec2-g5-v1",
+  "curriculum_version": "g3_math_v1_draft",
+  "school_level": "secondary_2",
+  "topic_code": "G5",
+  "primary_outcome": "5.6",
+  "title": "Core removed from a sphere",
+  "difficulty": 5,
+  "calculator_allowed": true,
+  "question_type": "structured",
+  "status": "draft",
+  "stem": [
+    {
+      "type": "text",
+      "text": "Use the labelled mensuration schematic. The diagram is not drawn to scale."
+    },
+    {
+      "type": "asset_ref",
+      "asset_key": "g5-l5-505-diagram"
+    }
+  ],
+  "parts": [
+    {
+      "position": 1,
+      "label": null,
+      "prompt": [
+        {
+          "type": "text",
+          "text": "An ornament is made lighter by hollowing out its centre. The spherical object of radius 6 cm has a concentric spherical core of radius 3 cm removed. Find the percentage of the original volume that remains, correct to 1 decimal place."
+        }
+      ],
+      "marks": 5,
+      "primary_outcome": "5.6",
+      "secondary_outcomes": [],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "rounded_dp",
+        "canonical_answer": "87.5",
+        "canonical_latex": "87.5\\%",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": 1,
+        "unit": {
+          "canonical": "%",
+          "accepted": [
+            "%",
+            "percent",
+            "per cent"
+          ],
+          "required": false
+        }
+      },
+      "hints": [
+        {
+          "stage": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "The constant "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{4\\pi}{3}"
+            },
+            {
+              "type": "text",
+              "text": " cancels in the volume fraction."
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Compare "
+            },
+            {
+              "type": "inline_math",
+              "latex": "R^{3}-r^{3}"
+            },
+            {
+              "type": "text",
+              "text": " with "
+            },
+            {
+              "type": "inline_math",
+              "latex": "R^{3}"
+            },
+            {
+              "type": "text",
+              "text": ", then multiply by 100%."
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Original volume:"
+            },
+            {
+              "type": "display_math",
+              "latex": "\\frac43\\pi(6)^3"
+            }
+          ],
+          "mark_type": "M",
+          "mark_value": 1
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Volume of the core:"
+            },
+            {
+              "type": "display_math",
+              "latex": "\\frac43\\pi(3)^3"
+            }
+          ],
+          "mark_type": "M",
+          "mark_value": 1
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "Fraction remaining; the factor 4π/3 cancels."
+            },
+            {
+              "type": "display_math",
+              "latex": "\\frac{6^3-3^3}{6^3}=\\frac{189}{216}"
+            }
+          ],
+          "mark_type": "M",
+          "mark_value": 1
+        },
+        {
+          "position": 4,
+          "content": [
+            {
+              "type": "display_math",
+              "latex": "\\frac{189}{216}\\times100\\%"
+            }
+          ],
+          "mark_type": "M",
+          "mark_value": 1
+        },
+        {
+          "position": 5,
+          "content": [
+            {
+              "type": "display_math",
+              "latex": "87.5\\%"
+            }
+          ],
+          "mark_type": "A",
+          "mark_value": 1
+        }
+      ]
+    }
+  ],
+  "total_marks": 5,
+  "assets": [
+    {
+      "asset_key": "g5-l5-505-diagram",
+      "kind": "geometry",
+      "format": "svg",
+      "path": "assets/g5-l5-505-diagram-r4.svg",
+      "alt_text": "Sphere of radius R = 6 cm with a dashed concentric spherical core of radius r = 3 cm removed. Not drawn to scale.",
+      "generation_spec": {
+        "renderer": "nextscholar-mensuration-svg-v2",
+        "diagram_kind": "hollow_sphere",
+        "question_key": "g5-l5-505",
+        "outcome": "5.6",
+        "template": "sphere_core_removed",
+        "inputs": {
+          "outer_radius": {
+            "value": 6,
+            "unit": "cm"
+          },
+          "inner_radius": {
+            "value": 3,
+            "unit": "cm"
+          }
+        },
+        "not_to_scale": true,
+        "dimensions": {
+          "outer_radius": {
+            "value": 6,
+            "unit": "cm"
+          },
+          "inner_radius": {
+            "value": 3,
+            "unit": "cm"
+          }
+        },
+        "forbidden_visible_labels": [
+          "87.5",
+          "87.50",
+          "12.5",
+          "12.50",
+          "1/8",
+          "7/8",
+          "904.8",
+          "904.78",
+          "113.1",
+          "113.10"
+        ],
+        "unknowns": [],
+        "solids": [
+          {
+            "type": "sphere",
+            "points": {
+              "O": "O",
+              "E": "E",
+              "D1": "D1",
+              "D2": "D2"
+            },
+            "inner_sphere": "inner"
+          }
+        ],
+        "viewbox": [
+          600.0,
+          470.0
+        ],
+        "points": {
+          "O": [
+            300.0,
+            215.0
+          ],
+          "E": [
+            426.4,
+            108.94
+          ],
+          "I": [
+            236.8,
+            268.03
+          ]
+        },
+        "segments": [
+          {
+            "key": "OE",
+            "from": "O",
+            "to": "E",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "OI",
+            "from": "O",
+            "to": "I",
+            "hidden": false,
+            "role": "edge"
+          }
+        ],
+        "circles": {
+          "sphere": {
+            "center": "O",
+            "radius": 165.0,
+            "hidden": false
+          },
+          "inner": {
+            "center": "O",
+            "radius": 82.5,
+            "hidden": true
+          }
+        },
+        "right_angles": [],
+        "leaders": [
+          {
+            "target": "segment:OE",
+            "from": [
+              373.31,
+              153.49
+            ],
+            "to": [
+              471.39,
+              114.25
+            ]
+          },
+          {
+            "target": "segment:OI",
+            "from": [
+              268.4,
+              241.51
+            ],
+            "to": [
+              183.34,
+              396.17
+            ]
+          }
+        ],
+        "labels": [
+          {
+            "text": "R = 6 cm",
+            "target": "segment:OE"
+          },
+          {
+            "text": "core r = 3 cm",
+            "target": "segment:OI"
+          }
+        ],
+        "relationships": [
+          {
+            "type": "circle_centre",
+            "circle": "sphere",
+            "point": "O"
+          },
+          {
+            "type": "on_circle",
+            "circle": "sphere",
+            "points": [
+              "E"
+            ]
+          },
+          {
+            "type": "circle_centre",
+            "circle": "inner",
+            "point": "O"
+          },
+          {
+            "type": "on_circle",
+            "circle": "inner",
+            "points": [
+              "I"
+            ]
+          },
+          {
+            "type": "hidden_circle",
+            "circle": "inner"
+          },
+          {
+            "type": "circle_ratio",
+            "circles": [
+              "inner",
+              "sphere"
+            ],
+            "value": 0.5,
+            "tolerance": 0.01
+          }
+        ],
+        "min_phone_font_px": 13.13
+      },
+      "sha256": "0152aa73ac60633a38bcf976f83e45e9d89323ea86cccce26399140ee79e25f7",
+      "width": 600,
+      "height": 470
+    }
+  ],
+  "provenance": {
+    "authoring_method": "original_generated",
+    "style_references": [
+      "backend_resources/sample_papers/TMS 2023 1E Math P2 (QP).pdf",
+      "backend_resources/sample_papers/TMS 2023 1E Math P2 (ANS).pdf",
+      "backend_resources/sample_papers/2022 Sec 2 Express Math EOY Anglo Chinese School with Answers.pdf",
+      "backend_resources/sample_papers/2022 Sec 2 Express Math EOY Canberra Secondary with Answers.pdf",
+      "backend_resources/sample_papers/Math - Sec2 - SA2 - 2023 - Zhonghua Sec.pdf"
+    ],
+    "created_at": "2026-10-14T19:00:00+08:00",
+    "authored_by": "OpenAI Codex",
+    "reviewed_at": null,
+    "reviewed_by": null,
+    "review_notes": "Pre-review cleanup: context rewritten, worked steps split by mark, duplicate dimensions varied where listed; awaiting Mathematics and editorial review."
+  }
+}

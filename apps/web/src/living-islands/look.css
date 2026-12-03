@@ -1,0 +1,244 @@
+/*
+ * Phase 35 (1 Dec 2026): the study layer and the two student looks (design/grown-up-look-plan-2026-12.md).
+ *
+ *   data-look="explorer" | "focus"   on the app root (lib/look.ts; Sec 1 starts on Explorer, Sec 3 on Focus)
+ *   data-ui="study"                  on study screens: lessons, practice papers, checkpoints, rechecks, review,
+ *                                    mocks, readiness checks, Practise, Plan, Me (stats), Try again ...
+ *   data-ui="world"                  (optional) on world screens: map, islands, harbour, atoll, Group, celebrations
+ *
+ * These rules are NOT in a cascade layer on purpose: Tailwind 4 puts its utilities in @layer utilities, and plain
+ * CSS outside any layer always wins over layered CSS. So one rule here re-styles every card on a study screen
+ * without touching each screen's classes. In William's app the same idea becomes CSS variables in the theme
+ * (plan section 8, "tokens, not forks").
+ *
+ * What changes (plan sections 3 and 4):
+ *   study, both looks   Figtree; thin outlines (no thick dark comic outline); soft shadows; sentence case buttons
+ *   study, Focus        1px line colour, Figtree everywhere, smaller corners (8 to 12), lip 2px, lighter cream
+ * Fonts (clean-up 2 Dec 2026): two families. Fraunces (.li-display) for big headlines and big numbers only; Figtree
+ * (font-ns, .li-title) for everything else on every screen. Fredoka is left only in the map drawing (.li-scene text,
+ * art/*.ts) and the full-screen celebrations. The old rounded body font is gone.
+ *
+ * Global remaps on study screens (audit F-063, 2 Dec 2026; read these before trusting a class name):
+ *   .font-black      renders 800 (the classes were picked for the old body font; Figtree is darker at the same weight)
+ *   .font-extrabold  renders 700
+ *   .uppercase       renders sentence case (no text-transform, no letter spacing)
+ * Audit fixes, 2 Dec 2026 (design/audit-2026-12-02/00-fix-list.md, batch 3):
+ *   F-010  one filled main button per screen, in gold. A teal filled button renders as the white secondary pill.
+ *   F-059  lessons, papers, checkpoints and mocks get the calm finish: pill buttons with no lip, 16px card corners,
+ *          hairlines and no card shadows (one soft shadow only for floating sheets and toasts).
+ *   F-064  the parked Focus world rules moved to living-islands-next/_archive/look-focus-world-rules-2026-12-02.css.
+ *   F-094  the global :active nudge is gone (buttons keep their own press). F-095 plain CSS hovers need a mouse.
+ */
+
+/* ---------------------------------------------------------------- tokens */
+/* Standardized 1 Dec 2026 (Alvaro): every study screen uses the Focus (Sec 3) version, whatever the app root's
+ * data-look says. The app root is data-look="explorer", so the maps keep the Explorer drawing and the Focus world
+ * rules at the end of this file (and in look-world.css) are parked. The switchable version: git tag lin-phase35-two-looks. */
+[data-ui="study"] {
+  --li-study-title: var(--font-figtree, Figtree), "Helvetica Neue", system-ui, sans-serif;
+  --li-study-body: var(--font-figtree, Figtree), "Helvetica Neue", system-ui, sans-serif;
+  --li-study-line: #e4e1d8; /* ns-line */
+  --li-study-line-w: 1px;
+  --li-study-btn-w: 1.5px;
+  --li-study-lip: 2px;
+  /* F-059: cards are flat (hairline, no shadow), as on the calm pages; floating things get --li-study-float */
+  --li-study-shadow: none;
+  --li-study-float: 0 12px 32px rgb(15 61 64 / 0.10);
+}
+
+/* ---------------------------------------------------------------- study layer: type */
+[data-ui="study"] .li-title,
+[data-ui="study"] :is(h1, h2, h3) {
+  font-family: var(--li-study-title);
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+/* Focus: Figtree for the body text too (it is the brand font, so the app feels like the product parents see) */
+[data-ui="study"],
+[data-ui="study"] :is(.font-ns, button, input, textarea, select) {
+  font-family: var(--li-study-body);
+}
+/* the weight classes were picked for the old body font; Figtree is darker at the same weight: step the heaviest down one */
+[data-ui="study"] .font-black { font-weight: 800; }
+[data-ui="study"] .font-extrabold { font-weight: 700; }
+/* Font clean-up (2 Dec 2026): every screen, not only study screens. A title (.li-title) is Figtree 700; a display
+ * element (.li-display: page titles at 24px or more, big stat numbers) is Fraunces 600. The doubled class makes
+ * .li-display win over the study rule above for h1 to h3. */
+.li-title {
+  font-family: var(--font-ns, var(--font-figtree, Figtree)), "Helvetica Neue", system-ui, sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+.li-display.li-display {
+  font-family: var(--font-display, Fraunces), Georgia, serif;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  font-optical-sizing: auto;
+}
+/* sentence case on study buttons and eyebrows in both looks ("Start review", not "START REVIEW") */
+[data-ui="study"] .uppercase { text-transform: none; letter-spacing: 0; }
+
+/* ---------------------------------------------------------------- study layer: outlines, depth, corners */
+/* cards and boxes with the thick dark outline: a thin soft outline and a soft shadow instead */
+[data-ui="study"] :is([class*="border-ns-dark"], [class*="border-[#0a2a2c]"], [class*="border-[#0f3d40]"]):not(button, a, [role="button"], [role="tab"], input) {
+  border-width: var(--li-study-line-w);
+  border-color: var(--li-study-line);
+}
+[data-ui="study"] :is([class*="border-ns-dark"], [class*="border-[#0a2a2c]"]):not(button, a, [role="button"], [role="tab"], input, [class*="rounded-full"]) {
+  box-shadow: var(--li-study-shadow);
+}
+/* hard "lip" shadows (0 4px 0 #0a2a2c and friends) become soft shadows */
+[data-ui="study"] [class*="shadow-[0_"]:not(button, a) { box-shadow: var(--li-study-shadow); }
+/* F-059: sheets, pop-ups and toasts float, so they keep one soft shadow */
+[data-ui="study"] [class*="shadow-[0_"]:is([role="dialog"], [role="alertdialog"], [role="status"]) { box-shadow: var(--li-study-float); }
+/* buttons: the gold main button keeps a thin dark outline; F-059: a pill with no lip (the lip stays on the map).
+ * The teal button gets the same shape here and turns into the white secondary pill in the F-010 rule below. */
+:is([data-ui="study"], [data-calm]) :is(button, a, [role="button"]):is([class*="bg-[#f2a93b]"], [class*="bg-[#1b7f88]"]) {
+  border-radius: 999px;
+  border-width: var(--li-study-btn-w, 1.5px);
+  border-bottom-width: var(--li-study-btn-w, 1.5px);
+  border-color: #0f3d40;
+  box-shadow: none;
+}
+/* every other outlined button (white, cream, tabs): soft outline, small lip */
+[data-ui="study"] :is(button, a, [role="button"], [role="tab"]):is([class*="border-ns-dark"], [class*="border-[#0a2a2c]"], [class*="border-[#e2d5b8]"], [class*="border-[#efe4cc]"]):not([class*="bg-[#f2a93b]"], [class*="bg-[#1b7f88]"]) {
+  border-width: var(--li-study-line-w);
+  border-bottom-width: calc(var(--li-study-line-w) + 1px);
+  border-color: var(--li-study-line);
+}
+
+/* F-059: the calm corners on every study screen: 16 for cards and tiles, 24 for big panels; rows and inputs keep 12 */
+[data-ui="study"] :is([class*="rounded-[14px]"], [class*="rounded-[16px]"], [class*="rounded-[18px]"], [class*="rounded-[20px]"], [class*="rounded-[22px]"], .rounded-2xl) {
+  border-radius: 16px;
+}
+[data-ui="study"] :is([class*="rounded-[24px]"], [class*="rounded-[28px]"], [class*="rounded-[32px]"], .rounded-3xl) { border-radius: 24px; }
+/* F-059: the warmer creams become the calm cream (#fffaf0), the same page colour as Practise, Plan and Me */
+[data-ui="study"] :is([class*="bg-[#fff8e8]"], [class*="bg-[#fdf6e6]"], [class*="bg-[#fff7e6]"]) { background-color: #fffaf0; }
+[data-ui="study"] :is([class*="bg-[linear-gradient(#d9f2ec,#fffaf0"]) { background: linear-gradient(#e6f0ef, #fffaf0 55%); }
+[data-ui="study"][class*="bg-[linear-gradient(#d9f2ec,#fffaf0"] { background: linear-gradient(#e6f0ef, #fffaf0 55%); }
+
+/* ---------------------------------------------------------------- Calm islands: the study pages (Dec 2026)
+ * design/calm-islands-direction-2026-12.md, "The system" and "The app" items 1, 2, 3 and 6.
+ * Scope: the pages inside PageFrame (Practise, Plan, Me, Try again, streak, quests, shared links ...: the section has
+ * data-ui="study" AND data-layer) and anything marked data-calm (the review session, the recheck, the parent's report).
+ * Lessons, practice papers, checkpoints and mocks keep the study rules above, and the map (data-ui="world" or no
+ * data-ui) is never touched. Every selector starts with :is([data-ui="study"][data-layer], [data-calm]), which is
+ * one class step more specific than the study rules above, so these win where both match.
+ *   cream page (#fffaf0), white cards with a 1px hairline (#e4e1d8), 16px corners, no shadows on cards (one soft
+ *   shadow only for floating sheets and toasts), Fraunces page titles, pill buttons and chips, gold the one main
+ *   button, teal the second, mint for progress and done. */
+:is([data-ui="study"][data-layer], [data-calm]) {
+  --calm-cream: #fffaf0;
+  --calm-sea: #e6f0ef;
+  --calm-ink: #0f3d40;
+  --calm-teal: #1b7f88;
+  --calm-mint: #17796f;
+  --calm-coral: #b5462d;
+  --calm-muted: #4e6667;
+  --calm-line: #e4e1d8;
+  --calm-float: 0 12px 32px rgb(15 61 64 / 0.10);
+}
+[data-ui="study"][data-layer] { background: var(--calm-cream); }
+/* page titles: Fraunces 600 (the size is set on each h1, because Tailwind's ! sizes beat plain CSS) */
+:is([data-ui="study"][data-layer], [data-calm]) h1 {
+  font-family: var(--font-display, Fraunces), Georgia, serif;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  font-optical-sizing: auto;
+}
+/* card titles: Figtree 700, 17 to 20px */
+:is([data-ui="study"][data-layer], [data-calm]) :is(h2, h3) { letter-spacing: -0.01em; }
+/* tabular figures for numbers everywhere on these pages */
+:is([data-ui="study"][data-layer], [data-calm]) { font-variant-numeric: tabular-nums; }
+
+/* cards that had the thick dark outline: white, 1px hairline on every side, 16px corners, no shadow */
+:is([data-ui="study"][data-layer], [data-calm]) :is([class*="border-ns-dark"], [class*="border-[#0a2a2c]"]):not(button, a, [role="button"], [role="tab"], input, i, [class*="rounded-full"]) {
+  border-width: 1px;
+  border-color: var(--calm-line);
+  box-shadow: none;
+}
+:is([data-ui="study"][data-layer], [data-calm]) :is([class*="border-ns-dark"], [class*="border-[#0a2a2c]"])[class*="bg-[#fffaf0]"]:not(button, a, [role="button"], [role="tab"]) { background-color: #fff; }
+:is([data-ui="study"][data-layer], [data-calm]) [class*="shadow-[0_"]:not(button, a, [role="dialog"], [role="status"]) { box-shadow: none; }
+/* floating things keep one soft shadow: sheets, pop-ups, toasts */
+:is([data-ui="study"][data-layer], [data-calm]) :is([role="dialog"], [data-ppicker]) > :is(div, section):first-child:not([class*="bg-[rgba"]),
+:is([data-ui="study"][data-layer], [data-calm]) [data-ppicker],
+:is([data-ui="study"][data-layer], [data-calm]) [role="status"]:is([class*="absolute"], [class*="pointer-events-none"]) { box-shadow: var(--calm-float) !important; }
+/* inner rows and tiles with the cream outline: the same hairline, 1px */
+:is([data-ui="study"][data-layer], [data-calm]) :is([class*="border-[#efe4cc]"], [class*="border-[#e8dcc3]"], [class*="border-[#dcdcd2]"]):not([class*="border-t-"], [class*="border-dashed"]) {
+  border-width: 1px;
+  border-color: var(--calm-line);
+}
+/* corners: 16 for cards and tiles (the study rule above made them 12), 12 stays for rows and inputs */
+:is([data-ui="study"][data-layer], [data-calm]) :is([class*="rounded-[16px]"], [class*="rounded-[18px]"], [class*="rounded-[20px]"], [class*="rounded-[22px]"], .rounded-2xl):not(button, a, [role="button"], [role="tab"]) { border-radius: 16px; }
+:is([data-ui="study"][data-layer], [data-calm]) :is([class*="rounded-[24px]"], [class*="rounded-[28px]"], [class*="rounded-[32px]"], .rounded-3xl):not(button, a, [role="button"], [role="tab"]) { border-radius: 24px; }
+/* the old sand fills become calmer: sand tiles to warm grey, pale gold stays for "start here" */
+:is([data-ui="study"][data-layer], [data-calm]) :is([class*="bg-[#f2e6c9]"], [class*="bg-[#f3ead6]"], [class*="bg-[#f6ecd6]"], [class*="bg-[#f8f0dd]"]) { background-color: #f3f1ea; }
+:is([data-ui="study"][data-layer], [data-calm]) :is([class*="bg-[#dff0ea]"], [class*="bg-[#e7f4ef]"], [class*="bg-[#bfe8d8]"]) { background-color: var(--calm-sea); }
+/* progress fills: mint, on a hairline-grey track */
+:is([data-ui="study"][data-layer], [data-calm]) [class*="bg-[#2fb5a5]"] { background-color: var(--calm-mint); }
+:is([data-ui="study"][data-layer], [data-calm]) [class*="bg-[#f1e4c6]"] { background-color: #ece9e0; }
+
+/* buttons: pills (shape rule near the top of the file). F-010 (2 Dec 2026): gold is the ONE filled main button on a
+ * screen; every other action is the white secondary pill with a hairline, and teal is for links only. So a teal
+ * filled button renders as the white secondary pill here (on every study screen), until each screen's class is
+ * swapped at the source. Disabled buttons keep their own grey. */
+:is([data-ui="study"], [data-calm]) :is(button, a, [role="button"])[class*="bg-[#1b7f88]"]:not(:disabled, [aria-disabled="true"]) {
+  border-width: 1px;
+  border-bottom-width: 1px;
+  border-color: #e4e1d8;
+  background-color: #fff;
+  color: #0f3d40;
+}
+/* the white secondary pill (kb "g", the back button): pill, 1px hairline, no lip, on every study screen (F-059) */
+:is([data-ui="study"], [data-calm]) :is(button, a, [role="button"]):is([class*="border-[#e2d5b8]"], [class*="border-[#e8b7ae]"]):not([role="tab"], [role="radio"], [role="checkbox"], [role="switch"], [aria-pressed]) {
+  border-radius: 999px;
+  border-width: 1px;
+  border-bottom-width: 1px;
+  border-color: #e4e1d8;
+  box-shadow: none;
+}
+/* F-095: plain CSS hovers only where there is a mouse, so they do not stick after a tap on a phone */
+@media (hover: hover) and (pointer: fine) {
+  :is([data-ui="study"], [data-calm]) :is(button, a, [role="button"])[class*="border-[#e2d5b8]"]:not([role="tab"], [aria-pressed], :disabled):hover,
+  :is([data-ui="study"], [data-calm]) :is(button, a, [role="button"])[class*="bg-[#1b7f88]"]:not(:disabled, [aria-disabled="true"]):hover { border-color: #c9c4b5; background-color: #fdfcf8; }
+}
+/* tabs (Me tabs, Level 1 / Level 2): quiet pills, the chosen one in ink */
+:is([data-ui="study"][data-layer], [data-calm]) [role="tab"] {
+  border-radius: 999px;
+  border-width: 1px;
+  border-color: var(--calm-line);
+  background-color: #fff;
+  font-weight: 700;
+}
+:is([data-ui="study"][data-layer], [data-calm]) [role="tab"][aria-selected="true"] {
+  border-color: var(--calm-ink);
+  background-color: var(--calm-ink);
+  color: #fff;
+}
+/* subject chips (All, English, Maths, GAT, Full mocks): pills with a hairline, the chosen one filled */
+:is([data-ui="study"][data-layer], [data-calm]) button[aria-pressed]:is([class*="border-ns-dark"], [class*="border-[3px]"]) {
+  border-width: 1px;
+  border-color: var(--calm-line);
+  border-radius: 999px;
+}
+:is([data-ui="study"][data-layer], [data-calm]) button[aria-pressed="true"]:is([class*="border-ns-dark"], [class*="border-[3px]"]) { border-color: transparent; }
+
+/* bento tiles on Practise (data-tile): gold for the main review, sea for mixed review, dark teal for mocks and rechecks */
+:is([data-ui="study"][data-layer], [data-calm]) [data-tile="gold"] { background-color: #fbe7bf; border-color: #f3d494; }
+:is([data-ui="study"][data-layer], [data-calm]) [data-tile="sea"] { background-color: var(--calm-sea); border-color: transparent; }
+:is([data-ui="study"][data-layer], [data-calm]) [data-tile="dark"] { background-color: var(--calm-ink); border-color: var(--calm-ink); color: #fff; }
+:is([data-ui="study"][data-layer], [data-calm]) [data-tile="dark"] :is(h2, h3, b, strong) { color: #fff; }
+:is([data-ui="study"][data-layer], [data-calm]) [data-tile="dark"] p { color: #cfe0de; }
+:is([data-ui="study"][data-layer], [data-calm]) [data-tile="dark"] :is(button, a)[class*="bg-[#1b7f88]"],
+:is([data-ui="study"][data-layer], [data-calm]) [data-tile="dark"] :is(button, a)[class*="border-[#e2d5b8]"] {
+  background-color: var(--calm-cream);
+  border-color: var(--calm-cream);
+  color: var(--calm-ink);
+}
+@media (hover: hover) and (pointer: fine) {
+  :is([data-ui="study"][data-layer], [data-calm]) [data-tile="dark"] :is(button, a)[class*="bg-[#1b7f88]"]:hover { background-color: #fff; }
+}
+:is([data-ui="study"][data-layer], [data-calm]) [data-tile="dark"] [class*="rounded-full"][class*="border-[#e2d5b8]"]:not(button) { background-color: rgb(255 255 255 / 0.1); border-color: rgb(255 255 255 / 0.18); color: #fff; }
+:is([data-ui="study"][data-layer], [data-calm]) [data-tile] :is([class*="border-[#efe4cc]"]):not(button) { border-color: transparent; }
+/* small tiles inside a sea or gold tile turn white, so they still read as tiles */
+:is([data-ui="study"][data-layer], [data-calm]) :is([data-tile="sea"], [data-tile="gold"]) :is([class*="bg-[#f6ecd6]"], [class*="bg-[#dff0ea]"], [class*="bg-[#f8f0dd]"], [class*="bg-[#fff6e4]"]) { background-color: #fff; }

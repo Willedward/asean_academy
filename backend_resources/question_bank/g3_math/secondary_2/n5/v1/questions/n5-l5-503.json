@@ -1,0 +1,165 @@
+{
+  "schema_version": "1.0.0",
+  "revision": 4,
+  "stable_key": "n5-l5-503",
+  "bank_key": "g3-sec2-n5-v1",
+  "curriculum_version": "g3_math_v1_draft",
+  "school_level": "secondary_2",
+  "topic_code": "N5",
+  "primary_outcome": "5.15",
+  "title": "Divide fractions with a difference of squares",
+  "difficulty": 5,
+  "calculator_allowed": true,
+  "question_type": "structured",
+  "status": "draft",
+  "stem": [],
+  "parts": [
+    {
+      "position": 1,
+      "label": null,
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Simplify "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\left(\\frac{x^{2}-25}{4x^{2}}\\right)\\div \\left(\\frac{x-5}{5x}\\right)"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ],
+      "marks": 5,
+      "primary_outcome": "5.15",
+      "secondary_outcomes": [],
+      "response": {
+        "type": "algebraic_expression",
+        "comparison_mode": "symbolic_equivalence",
+        "canonical_expression": "(5*(x+5))/(4*x)",
+        "canonical_latex": "\\frac{5(x+5)}{4x}",
+        "variables": [
+          "x"
+        ],
+        "domain_constraints": [
+          "x != 0",
+          "x-5 != 0"
+        ],
+        "accepted_equivalents": [],
+        "checker_config": {
+          "form": "simplified_fraction"
+        }
+      },
+      "hints": [
+        {
+          "stage": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Dividing by a fraction is the same as multiplying by its reciprocal, and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x^2-25"
+            },
+            {
+              "type": "text",
+              "text": " should be factorised first."
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "After inverting, cancel the common bracket and the powers of "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x"
+            },
+            {
+              "type": "text",
+              "text": ". Keep track of the values of "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x"
+            },
+            {
+              "type": "text",
+              "text": " that make any denominator or divisor zero."
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Factorise "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x^2-25"
+            },
+            {
+              "type": "text",
+              "text": " and multiply by the reciprocal. "
+            },
+            {
+              "type": "display_math",
+              "latex": "\\frac{(x-5)(x+5)}{4x^2}\\times\\frac{5x}{x-5}=\\frac{5x(x+5)}{4x^2}"
+            }
+          ],
+          "mark_type": "M",
+          "mark_value": 4
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Cancel the common factor "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x"
+            },
+            {
+              "type": "text",
+              "text": ": "
+            },
+            {
+              "type": "display_math",
+              "latex": "\\frac{5(x+5)}{4x},\\quad x\\neq0,\\ x\\neq5"
+            }
+          ],
+          "mark_type": "A",
+          "mark_value": 1
+        }
+      ]
+    }
+  ],
+  "total_marks": 5,
+  "assets": [],
+  "provenance": {
+    "authoring_method": "original_generated",
+    "style_references": [
+      "backend_resources/sample_papers/TMS 2023 1E Math P2 (QP).pdf",
+      "backend_resources/sample_papers/TMS 2023 1E Math P2 (ANS).pdf",
+      "backend_resources/sample_papers/2022 Sec 2 Express Math EOY Anglo Chinese School with Answers.pdf",
+      "backend_resources/sample_papers/2022 Sec 2 Express Math EOY Canberra Secondary with Answers.pdf",
+      "backend_resources/sample_papers/Math - Sec2 - SA2 - 2023 - Zhonghua Sec.pdf"
+    ],
+    "created_at": "2026-10-14T22:00:00+08:00",
+    "authored_by": "OpenAI Codex",
+    "reviewed_at": null,
+    "reviewed_by": null,
+    "review_notes": "Awaiting Mathematics and editorial review."
+  }
+}

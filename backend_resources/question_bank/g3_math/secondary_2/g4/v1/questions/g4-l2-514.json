@@ -1,0 +1,281 @@
+{
+  "schema_version": "1.0.0",
+  "revision": 4,
+  "stable_key": "g4-l2-514",
+  "bank_key": "g3-sec2-g4-v1",
+  "curriculum_version": "g3_math_v1_draft",
+  "school_level": "secondary_2",
+  "topic_code": "G4",
+  "primary_outcome": "4.3",
+  "title": "Find the vertical height",
+  "difficulty": 2,
+  "calculator_allowed": true,
+  "question_type": "structured",
+  "status": "draft",
+  "stem": [
+    {
+      "type": "text",
+      "text": "Use the labelled right-triangle schematic. The diagram is not drawn to scale."
+    },
+    {
+      "type": "asset_ref",
+      "asset_key": "g4-l2-514-diagram"
+    }
+  ],
+  "parts": [
+    {
+      "position": 1,
+      "label": null,
+      "prompt": [
+        {
+          "type": "text",
+          "text": "A drone camera resting on the ground is aimed at the top of a water tower. Its sight line makes an angle of 50° with level ground. The horizontal distance is 16 m. Find the vertical height x of the water tower in metres, correct to 1 decimal place."
+        }
+      ],
+      "marks": 2,
+      "primary_outcome": "4.3",
+      "secondary_outcomes": [],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "rounded_dp",
+        "canonical_answer": "19.1",
+        "canonical_latex": "19.1",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": 1,
+        "unit": null
+      },
+      "hints": [
+        {
+          "stage": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Relative to the given angle, identify the vertical side as opposite and the horizontal side as adjacent."
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Use "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\tan 50^{\\circ}=\\frac{x}{16}"
+            },
+            {
+              "type": "text",
+              "text": " and round only the final answer."
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Relative to the 50° angle, x is opposite and the 16 m distance is adjacent, so use the tangent ratio."
+            },
+            {
+              "type": "display_math",
+              "latex": "\\tan 50^\\circ=\\frac{x}{16}"
+            }
+          ],
+          "mark_type": "M",
+          "mark_value": 1
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "display_math",
+              "latex": "x=16\\tan 50^\\circ=19.068\\ldots=19.1"
+            }
+          ],
+          "mark_type": "A",
+          "mark_value": 1
+        }
+      ]
+    }
+  ],
+  "total_marks": 2,
+  "assets": [
+    {
+      "asset_key": "g4-l2-514-diagram",
+      "kind": "geometry",
+      "format": "svg",
+      "path": "assets/g4-l2-514-diagram-r4.svg",
+      "alt_text": "Right-angled triangle on level ground. The sight line makes 50° with the ground, the horizontal distance is 16 m and the vertical height is labelled x. Not drawn to scale.",
+      "generation_spec": {
+        "renderer": "nextscholar-right-triangle-svg-v2",
+        "diagram_kind": "right_triangle",
+        "question_key": "g4-l2-514",
+        "outcome": "4.3",
+        "template": "tangent_opposite",
+        "inputs": {
+          "angle": 50,
+          "adjacent": {
+            "value": 16,
+            "unit": "m"
+          }
+        },
+        "not_to_scale": true,
+        "dimensions": {
+          "angle_degrees": 50.0,
+          "adjacent": {
+            "value": 16,
+            "unit": "m"
+          }
+        },
+        "forbidden_visible_labels": [
+          "19.1",
+          "19.07"
+        ],
+        "unknowns": [
+          {
+            "target": "segment:AB",
+            "label": "x"
+          }
+        ],
+        "task": "find_side_trigonometry",
+        "drawn_to_scale": true,
+        "viewbox": [
+          600.0,
+          466.0
+        ],
+        "points": {
+          "A": [
+            178.33,
+            346.0
+          ],
+          "B": [
+            178.33,
+            56.0
+          ],
+          "C": [
+            421.67,
+            346.0
+          ]
+        },
+        "segments": [
+          {
+            "key": "AB",
+            "from": "A",
+            "to": "B",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "AC",
+            "from": "A",
+            "to": "C",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "BC",
+            "from": "B",
+            "to": "C",
+            "hidden": false,
+            "role": "edge"
+          }
+        ],
+        "right_angles": [
+          {
+            "vertex": "A",
+            "arms": [
+              "B",
+              "C"
+            ],
+            "marker_size": 22
+          }
+        ],
+        "angles": [
+          {
+            "vertex": "C",
+            "arms": [
+              "A",
+              "B"
+            ],
+            "marker_key": "angle-C",
+            "drawn_degrees": 50.0,
+            "degrees": 50.0
+          }
+        ],
+        "angle_markers": [
+          {
+            "marker_key": "angle-C",
+            "center": [
+              421.67,
+              346.0
+            ],
+            "radius": 46.0,
+            "start_ray_point": [
+              178.33,
+              346.0
+            ],
+            "end_ray_point": [
+              178.33,
+              56.0
+            ],
+            "large_arc": 0,
+            "sweep": 1
+          }
+        ],
+        "labels": [
+          {
+            "text": "50°",
+            "target": "angle:C"
+          },
+          {
+            "text": "x",
+            "target": "segment:AB"
+          },
+          {
+            "text": "16 m",
+            "target": "segment:AC"
+          },
+          {
+            "text": "sight line",
+            "target": "segment:BC"
+          }
+        ],
+        "relationships": [
+          {
+            "type": "length_ratio",
+            "segments": [
+              "AB",
+              "AC"
+            ],
+            "value": 1.1918,
+            "tolerance": 0.02
+          }
+        ],
+        "min_phone_font_px": 13.13
+      },
+      "sha256": "35dc767286585ff6b02ea6300edcb6d629ff289ef8c1658698b2cd2c88388437",
+      "width": 600,
+      "height": 466
+    }
+  ],
+  "provenance": {
+    "authoring_method": "original_generated",
+    "style_references": [
+      "backend_resources/sample_papers/TMS 2023 1E Math P2 (QP).pdf",
+      "backend_resources/sample_papers/TMS 2023 1E Math P2 (ANS).pdf",
+      "backend_resources/sample_papers/2022 Sec 2 Express Math EOY Anglo Chinese School with Answers.pdf",
+      "backend_resources/sample_papers/2022 Sec 2 Express Math EOY Canberra Secondary with Answers.pdf",
+      "backend_resources/sample_papers/Math - Sec2 - SA2 - 2023 - Zhonghua Sec.pdf"
+    ],
+    "created_at": "2026-10-14T14:30:00+08:00",
+    "authored_by": "OpenAI Codex",
+    "reviewed_at": null,
+    "reviewed_by": null,
+    "review_notes": "Pre-review cleanup: context rewritten, worked steps split by mark, duplicate numbers varied where listed; awaiting Mathematics and editorial review."
+  }
+}

@@ -1,0 +1,312 @@
+{
+  "schema_version": "1.0.0",
+  "revision": 4,
+  "stable_key": "g2-l4-505",
+  "bank_key": "g3-sec2-g2-v1",
+  "curriculum_version": "g3_math_v1_draft",
+  "school_level": "secondary_2",
+  "topic_code": "G2",
+  "primary_outcome": "2.1",
+  "title": "Perimeter from congruent triangles on a shared side",
+  "difficulty": 4,
+  "calculator_allowed": true,
+  "question_type": "structured",
+  "status": "draft",
+  "stem": [
+    {
+      "type": "text",
+      "text": "Use the schematic together with the measurements stated in the question. The diagram is not drawn to scale."
+    },
+    {
+      "type": "asset_ref",
+      "asset_key": "g2-l4-505-diagram"
+    }
+  ],
+  "parts": [
+    {
+      "position": 1,
+      "label": null,
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Triangle ABC is congruent to triangle ADC, with A, B and C corresponding to A, D and C. AB = (3x − 2) cm, AD = (x + 8) cm and DC = (2x − 1) cm. Find the perimeter of quadrilateral ABCD in cm. Enter the numerical value only."
+        }
+      ],
+      "marks": 3,
+      "primary_outcome": "2.1",
+      "secondary_outcomes": [],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "44",
+        "canonical_latex": "44",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "hints": [
+        {
+          "stage": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Corresponding sides of congruent triangles are equal. Which side of triangle ADC matches AB, and which side of triangle ABC matches DC?"
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "AB corresponds to AD, so solve "
+            },
+            {
+              "type": "inline_math",
+              "latex": "3x-2=x+8"
+            },
+            {
+              "type": "text",
+              "text": ". BC corresponds to DC."
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "AB corresponds to AD, so they are equal."
+            },
+            {
+              "type": "display_math",
+              "latex": "3x-2=x+8\\ \\Rightarrow\\ x=5"
+            }
+          ],
+          "mark_type": "M",
+          "mark_value": 1
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "So AB = AD = 13 cm, and BC = DC = 2(5) − 1 = 9 cm."
+            },
+            {
+              "type": "display_math",
+              "latex": "AB=AD=13,\\quad BC=DC=9"
+            }
+          ],
+          "mark_type": "M",
+          "mark_value": 1
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "display_math",
+              "latex": "P=13+13+9+9=44"
+            }
+          ],
+          "mark_type": "A",
+          "mark_value": 1
+        }
+      ]
+    }
+  ],
+  "total_marks": 3,
+  "assets": [
+    {
+      "asset_key": "g2-l4-505-diagram",
+      "kind": "geometry",
+      "format": "svg",
+      "path": "assets/g2-l4-505-diagram-r4.svg",
+      "alt_text": "Two triangles ABC and ADC, on either side of their shared side AC. AB is marked (3x − 2) cm, AD is marked (x + 8) cm and DC is marked (2x − 1) cm. AB and AD have one tick, and BC and DC have two ticks. Not drawn to scale.",
+      "generation_spec": {
+        "renderer": "nextscholar-similarity-svg-v1",
+        "diagram_kind": "shared_side",
+        "question_key": "g2-l4-505",
+        "outcome": "2.1",
+        "template": "shared_side",
+        "inputs": {
+          "ab": {
+            "coefficient": 3,
+            "constant": -2
+          },
+          "ad": {
+            "coefficient": 1,
+            "constant": 8
+          },
+          "dc": {
+            "coefficient": 2,
+            "constant": -1
+          }
+        },
+        "not_to_scale": true,
+        "dimensions": {
+          "AB": "(3x − 2) cm",
+          "AD": "(x + 8) cm",
+          "DC": "(2x − 1) cm"
+        },
+        "forbidden_visible_labels": [
+          "44",
+          "5",
+          "13",
+          "9"
+        ],
+        "unknowns": [],
+        "forbid_right_angle_marker": true,
+        "figures": {
+          "ABC": [
+            "A",
+            "B",
+            "C"
+          ],
+          "ADC": [
+            "A",
+            "D",
+            "C"
+          ]
+        },
+        "equal_marks": [
+          {
+            "segments": [
+              "AB",
+              "AD"
+            ],
+            "ticks": 1
+          },
+          {
+            "segments": [
+              "BC",
+              "DC"
+            ],
+            "ticks": 2
+          }
+        ],
+        "viewbox": [
+          600.0,
+          474.0
+        ],
+        "points": {
+          "A": [
+            300.0,
+            44.0
+          ],
+          "C": [
+            300.0,
+            364.0
+          ],
+          "B": [
+            162.33,
+            177.95
+          ],
+          "D": [
+            437.67,
+            177.95
+          ]
+        },
+        "segments": [
+          {
+            "key": "AB",
+            "from": "A",
+            "to": "B",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "AD",
+            "from": "A",
+            "to": "D",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "BC",
+            "from": "B",
+            "to": "C",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "DC",
+            "from": "D",
+            "to": "C",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "AC",
+            "from": "A",
+            "to": "C",
+            "hidden": false,
+            "role": "edge"
+          }
+        ],
+        "right_angles": [],
+        "labels": [
+          {
+            "text": "A",
+            "target": "point:A"
+          },
+          {
+            "text": "B",
+            "target": "point:B"
+          },
+          {
+            "text": "C",
+            "target": "point:C"
+          },
+          {
+            "text": "D",
+            "target": "point:D"
+          },
+          {
+            "text": "(3x − 2) cm",
+            "target": "segment:AB"
+          },
+          {
+            "text": "(x + 8) cm",
+            "target": "segment:AD"
+          },
+          {
+            "text": "(2x − 1) cm",
+            "target": "segment:DC"
+          }
+        ],
+        "relationships": [
+          {
+            "type": "congruent",
+            "figures": [
+              "ABC",
+              "ADC"
+            ]
+          }
+        ],
+        "min_phone_font_px": 13.13
+      },
+      "sha256": "f75dac21c691cb65f1c018c608b2d05fff53e82c200a0c4a41c0579450840376",
+      "width": 600,
+      "height": 474
+    }
+  ],
+  "provenance": {
+    "authoring_method": "original_generated",
+    "style_references": [
+      "backend_resources/sample_papers/TMS 2023 1E Math P2 (QP).pdf",
+      "backend_resources/sample_papers/TMS 2023 1E Math P2 (ANS).pdf",
+      "backend_resources/sample_papers/2022 Sec 2 Express Math EOY Anglo Chinese School with Answers.pdf",
+      "backend_resources/sample_papers/2022 Sec 2 Express Math EOY Canberra Secondary with Answers.pdf",
+      "backend_resources/sample_papers/Math - Sec2 - SA2 - 2023 - Zhonghua Sec.pdf"
+    ],
+    "created_at": "2026-10-13T20:00:00+08:00",
+    "authored_by": "OpenAI Codex",
+    "reviewed_at": null,
+    "reviewed_by": null,
+    "review_notes": "Diagram regenerated from the content data with nextscholar-similarity-svg-v1; awaiting Mathematics and editorial review."
+  }
+}

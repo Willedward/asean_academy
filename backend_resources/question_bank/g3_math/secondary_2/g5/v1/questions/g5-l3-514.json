@@ -1,0 +1,351 @@
+{
+  "schema_version": "1.0.0",
+  "revision": 4,
+  "stable_key": "g5-l3-514",
+  "bank_key": "g3-sec2-g5-v1",
+  "curriculum_version": "g3_math_v1_draft",
+  "school_level": "secondary_2",
+  "topic_code": "G5",
+  "primary_outcome": "5.6",
+  "title": "Total surface area of a cone",
+  "difficulty": 3,
+  "calculator_allowed": true,
+  "question_type": "structured",
+  "status": "draft",
+  "stem": [
+    {
+      "type": "text",
+      "text": "Use the labelled mensuration schematic. The diagram is not drawn to scale."
+    },
+    {
+      "type": "asset_ref",
+      "asset_key": "g5-l3-514-diagram"
+    }
+  ],
+  "parts": [
+    {
+      "position": 1,
+      "label": null,
+      "prompt": [
+        {
+          "type": "text",
+          "text": "A tall road marker is a solid cone. The closed cone has radius 7 cm and perpendicular height 24 cm. Find its total surface area in cm², correct to 1 decimal place."
+        }
+      ],
+      "marks": 3,
+      "primary_outcome": "5.6",
+      "secondary_outcomes": [],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "rounded_dp",
+        "canonical_answer": "703.7",
+        "canonical_latex": "703.7",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": 1,
+        "unit": null
+      },
+      "hints": [
+        {
+          "stage": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Find the slant height before calculating the curved area."
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Use Pythagoras’ theorem for the slant height "
+            },
+            {
+              "type": "inline_math",
+              "latex": "l"
+            },
+            {
+              "type": "text",
+              "text": ", then add "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\pi rl"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\pi r^{2}"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "The radius, perpendicular height and slant height form a right-angled triangle."
+            },
+            {
+              "type": "display_math",
+              "latex": "l=\\sqrt{7^2+24^2}=25\\text{ cm}"
+            }
+          ],
+          "mark_type": "M",
+          "mark_value": 1
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Total surface area = curved area + base area."
+            },
+            {
+              "type": "display_math",
+              "latex": "S=\\pi(7)(25)+\\pi(7)^2=175\\pi+49\\pi=224\\pi"
+            }
+          ],
+          "mark_type": "M",
+          "mark_value": 1
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "display_math",
+              "latex": "S=703.717\\ldots=703.7\\text{ cm}^2"
+            }
+          ],
+          "mark_type": "A",
+          "mark_value": 1
+        }
+      ]
+    }
+  ],
+  "total_marks": 3,
+  "assets": [
+    {
+      "asset_key": "g5-l3-514-diagram",
+      "kind": "geometry",
+      "format": "svg",
+      "path": "assets/g5-l3-514-diagram-r4.svg",
+      "alt_text": "Closed cone with base radius r = 7 cm and perpendicular height h = 24 cm from the vertex to the centre of the base, right angle marked. The slant edge is drawn but not labelled. Not drawn to scale.",
+      "generation_spec": {
+        "renderer": "nextscholar-mensuration-svg-v2",
+        "diagram_kind": "cone",
+        "question_key": "g5-l3-514",
+        "outcome": "5.6",
+        "template": "cone_total_area",
+        "inputs": {
+          "radius": {
+            "value": 7,
+            "unit": "cm"
+          },
+          "height": {
+            "value": 24,
+            "unit": "cm"
+          }
+        },
+        "not_to_scale": true,
+        "dimensions": {
+          "radius": {
+            "value": 7,
+            "unit": "cm"
+          },
+          "height": {
+            "value": 24,
+            "unit": "cm"
+          }
+        },
+        "forbidden_visible_labels": [
+          "703.7",
+          "703.72",
+          "549.8",
+          "549.78",
+          "153.9",
+          "153.94",
+          "25",
+          "224π",
+          "175π"
+        ],
+        "unknowns": [],
+        "solids": [
+          {
+            "type": "cone",
+            "orientation": "vertex_up",
+            "points": {
+              "O": "O",
+              "V": "V",
+              "L": "L",
+              "R": "R"
+            }
+          }
+        ],
+        "viewbox": [
+          600.0,
+          490.0
+        ],
+        "points": {
+          "O": [
+            340.0,
+            350.0
+          ],
+          "V": [
+            340.0,
+            50.0
+          ],
+          "L": [
+            252.5,
+            350.0
+          ],
+          "R": [
+            427.5,
+            350.0
+          ]
+        },
+        "segments": [
+          {
+            "key": "VL",
+            "from": "V",
+            "to": "L",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "VR",
+            "from": "V",
+            "to": "R",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "VO",
+            "from": "V",
+            "to": "O",
+            "hidden": true,
+            "role": "edge"
+          },
+          {
+            "key": "OR",
+            "from": "O",
+            "to": "R",
+            "hidden": true,
+            "role": "edge"
+          }
+        ],
+        "ellipses": {
+          "base": {
+            "center": "O",
+            "rx": 87.5,
+            "ry": 29.75
+          }
+        },
+        "right_angles": [
+          {
+            "vertex": "O",
+            "arms": [
+              "V",
+              "R"
+            ],
+            "marker_size": 16
+          }
+        ],
+        "leaders": [
+          {
+            "target": "segment:OR",
+            "from": [
+              383.75,
+              350.0
+            ],
+            "to": [
+              377.71,
+              410.39
+            ]
+          },
+          {
+            "target": "segment:VO",
+            "from": [
+              340.0,
+              200.0
+            ],
+            "to": [
+              284.99,
+              205.5
+            ]
+          }
+        ],
+        "labels": [
+          {
+            "text": "r = 7 cm",
+            "target": "segment:OR"
+          },
+          {
+            "text": "h = 24 cm",
+            "target": "segment:VO"
+          }
+        ],
+        "relationships": [
+          {
+            "type": "vertical",
+            "points": [
+              "V",
+              "O"
+            ]
+          },
+          {
+            "type": "ellipse_centre",
+            "ellipse": "base",
+            "point": "O"
+          },
+          {
+            "type": "on_ellipse",
+            "ellipse": "base",
+            "points": [
+              "L",
+              "R"
+            ]
+          },
+          {
+            "type": "midpoint",
+            "point": "O",
+            "of": [
+              "L",
+              "R"
+            ]
+          }
+        ],
+        "min_phone_font_px": 13.13
+      },
+      "sha256": "b95b62e7e503abbd137401fda967e29da37fdf1d469b9d3ec919801aa9a05af8",
+      "width": 600,
+      "height": 490
+    }
+  ],
+  "provenance": {
+    "authoring_method": "original_generated",
+    "style_references": [
+      "backend_resources/sample_papers/TMS 2023 1E Math P2 (QP).pdf",
+      "backend_resources/sample_papers/TMS 2023 1E Math P2 (ANS).pdf",
+      "backend_resources/sample_papers/2022 Sec 2 Express Math EOY Anglo Chinese School with Answers.pdf",
+      "backend_resources/sample_papers/2022 Sec 2 Express Math EOY Canberra Secondary with Answers.pdf",
+      "backend_resources/sample_papers/Math - Sec2 - SA2 - 2023 - Zhonghua Sec.pdf"
+    ],
+    "created_at": "2026-10-14T19:00:00+08:00",
+    "authored_by": "OpenAI Codex",
+    "reviewed_at": null,
+    "reviewed_by": null,
+    "review_notes": "Diagram regenerated from the content data with nextscholar-mensuration-svg-v2; awaiting Mathematics and editorial review."
+  }
+}

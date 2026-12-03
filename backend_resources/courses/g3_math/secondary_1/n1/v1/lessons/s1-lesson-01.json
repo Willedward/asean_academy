@@ -1,0 +1,401 @@
+{
+  "schema_version": "1.0.0",
+  "revision": 3,
+  "stable_key": "s1-lesson-01",
+  "course_key": "g3-sec1-math",
+  "unit_key": "g3-sec1-s1",
+  "position": 1,
+  "status": "draft",
+  "title": "Collecting, classifying and tabulating data",
+  "summary": "Plan a fair collection, classify every observation consistently, and organise raw data into checked one-way and two-way frequency tables.",
+  "outcomes": [
+    "1.1"
+  ],
+  "prerequisite_lessons": [],
+  "estimated_minutes": 50,
+  "objectives": [
+    "Distinguish categorical and quantitative data and identify suitable collection methods.",
+    "Create non-overlapping categories that include every valid observation.",
+    "Construct and check one-way and two-way frequency tables from raw data."
+  ],
+  "mastery_policy_key": "s1-default-v1",
+  "sections": [
+    {
+      "stable_key": "s1-11-data-plan",
+      "position": 1,
+      "type": "explanation",
+      "title": "Begin with a clear data question",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Data are observations collected to answer a question. State the population you want to understand, the variable you will record and the unit or category before collecting anything. A population is the complete group of interest; a sample is the smaller group actually observed. A sample should represent the population rather than only the easiest people to reach."
+        },
+        {
+          "type": "text",
+          "text": "Categorical data use labels such as travel method or preferred activity. Quantitative data use numbers. Counts such as the number of siblings are discrete because they take separate values, while measurements such as time or mass may vary continuously. This distinction guides the categories, units and table structure."
+        },
+        {
+          "type": "display_math",
+          "latex": "\\text{clear question}\\longrightarrow\\text{consistent observations}\\longrightarrow\\text{reliable table}"
+        }
+      ]
+    },
+    {
+      "stable_key": "s1-11-classification",
+      "position": 2,
+      "type": "explanation",
+      "title": "Build categories and tally accurately",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Categories must be mutually exclusive, so an observation cannot enter two categories, and exhaustive, so every valid observation has a place. For ages, intervals such as 10–12 and 12–14 overlap at 12. Use unambiguous boundaries such as 10 ≤ age < 12 and 12 ≤ age < 14, or list individual integer ages when that matches the question."
+        },
+        {
+          "type": "text",
+          "text": "Read the raw list once and add one tally for each observation. Convert tallies to frequencies only after the list is complete. Then add every frequency and compare the sum with the number of observations. The table below shows the result for eight learners’ travel methods: one tally stroke per learner, a frequency for each category, and a total of 3 + 2 + 3 = 8 that matches the eight observations."
+        },
+        {
+          "type": "asset_ref",
+          "asset_key": "s1-lesson-01-frequency-table"
+        },
+        {
+          "type": "display_math",
+          "latex": "\\text{sample size}=\\sum\\text{category frequencies}"
+        }
+      ]
+    },
+    {
+      "stable_key": "s1-11-one-way-example",
+      "position": 3,
+      "type": "worked_example",
+      "title": "Worked example: construct a one-way table",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Eight response times, in minutes, are 12, 9, 11, 12, 10, 9, 12 and 11. Construct a frequency table and identify the most frequent time."
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "List the distinct values in order: 9, 10, 11 and 12 minutes. This prevents a value from being omitted or counted in the wrong row."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Tally each entry, then convert the tallies to frequencies."
+            },
+            {
+              "type": "display_math",
+              "latex": "\\begin{array}{c|cccc}\\text{time (min)}&9&10&11&12\\\\\\hline\\text{frequency}&2&1&2&3\\end{array}"
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "The greatest frequency is 3, so 12 minutes is the most frequent time."
+            }
+          ]
+        },
+        {
+          "position": 4,
+          "content": [
+            {
+              "type": "text",
+              "text": "Check the total."
+            },
+            {
+              "type": "display_math",
+              "latex": "2+1+2+3=8"
+            }
+          ]
+        }
+      ],
+      "verification_note": "The four frequencies total 8, matching the eight raw observations, and recounting the list confirms that 12 occurs three times."
+    },
+    {
+      "stable_key": "s1-11-two-way-example",
+      "position": 4,
+      "type": "worked_example",
+      "title": "Worked example: complete a two-way table",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Group A has 14 learners choosing reading and 11 choosing sport. Group B has 9 choosing reading and 16 choosing sport. Complete the row totals, column totals and grand total."
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Add across each row."
+            },
+            {
+              "type": "display_math",
+              "latex": "\\text{Group A}:14+11=25,\\qquad\\text{Group B}:9+16=25"
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Add down each category column."
+            },
+            {
+              "type": "display_math",
+              "latex": "\\text{Reading}:14+9=23,\\qquad\\text{Sport}:11+16=27"
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "Find the grand total in two independent ways."
+            },
+            {
+              "type": "display_math",
+              "latex": "25+25=50\\qquad\\text{and}\\qquad23+27=50"
+            }
+          ]
+        },
+        {
+          "position": 4,
+          "content": [
+            {
+              "type": "text",
+              "text": "Record the margins around the four inner frequencies. A two-way table lets the reader compare one variable within levels of another variable without mixing the categories."
+            }
+          ]
+        }
+      ],
+      "verification_note": "Both the row totals and the column totals give the same grand total of 50, so the completed margins are internally consistent."
+    },
+    {
+      "stable_key": "s1-11-quality",
+      "position": 5,
+      "type": "explanation",
+      "title": "Collect data without building in bias",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Use measurement for quantities such as height, observation for visible events and a questionnaire for opinions or self-reported behaviour. Record the same variable in the same way for every observation. A leading question such as ‘How useful was the excellent workshop?’ encourages a favourable response; a neutral version asks respondents to rate usefulness on a stated scale."
+        },
+        {
+          "type": "text",
+          "text": "Missing responses, changing units and convenience samples can make a neat table unreliable. Keep an ‘other’ or ‘no response’ category when appropriate, state units in the heading, and describe who was sampled. Classification organises the evidence; it cannot repair a biased collection method."
+        }
+      ]
+    },
+    {
+      "stable_key": "s1-11-recall",
+      "position": 6,
+      "type": "active_recall",
+      "title": "Check your understanding",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "A frequency table has category frequencies 7, 12, 5 and 6. What is the sample size?"
+        }
+      ],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "30",
+        "canonical_latex": "30",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "feedback": [
+        {
+          "type": "text",
+          "text": "Add every category frequency: 7 + 12 + 5 + 6 = 30. The total is the sample size represented by the table."
+        }
+      ]
+    },
+    {
+      "stable_key": "s1-lesson-01-summary",
+      "position": 7,
+      "type": "summary",
+      "title": "Method checklist",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "State the data question, population, variable and unit or categories. Use a collection method and sample that fit the question."
+        },
+        {
+          "type": "text",
+          "text": "Make categories non-overlapping and complete, tally every observation once, and label rows and columns clearly."
+        },
+        {
+          "type": "text",
+          "text": "Check a one-way table against the sample size. In a two-way table, confirm that row totals and column totals produce the same grand total."
+        }
+      ]
+    }
+  ],
+  "assets": [
+    {
+      "asset_key": "s1-lesson-01-frequency-table",
+      "kind": "table",
+      "format": "svg",
+      "path": "assets/s1-lesson-01-frequency-table-r3.svg",
+      "alt_text": "Frequency table for eight travel-to-school observations. Walk has tally three strokes and frequency 3, bicycle two strokes and frequency 2, bus three strokes and frequency 3, and the total frequency is 8.",
+      "generation_spec": {
+        "renderer": "nextscholar-data-chart-svg-v1",
+        "diagram_kind": "data_table",
+        "lesson_key": "s1-lesson-01",
+        "template": "data_table",
+        "inputs": {
+          "columns": [
+            "Tally",
+            "Frequency"
+          ],
+          "rows": [
+            "Walk",
+            "Bicycle",
+            "Bus",
+            "Total"
+          ],
+          "cells": [
+            [
+              "|||",
+              3
+            ],
+            [
+              "||",
+              2
+            ],
+            [
+              "|||",
+              3
+            ],
+            [
+              "",
+              8
+            ]
+          ],
+          "title": "Travel to school: tally and frequency",
+          "alt_text": "Frequency table for eight travel-to-school observations. Walk has tally three strokes and frequency 3, bicycle two strokes and frequency 2, bus three strokes and frequency 3, and the total frequency is 8."
+        },
+        "viewbox": [
+          720,
+          480
+        ],
+        "chart_marks": [
+          {
+            "key": "cell-0-0",
+            "kind": "table-cell",
+            "value": "|||",
+            "tag": "text",
+            "geometry": {
+              "x": "360",
+              "y": "195.8"
+            }
+          },
+          {
+            "key": "cell-0-1",
+            "kind": "table-cell",
+            "value": "3",
+            "tag": "text",
+            "geometry": {
+              "x": "543.333333",
+              "y": "195.8"
+            }
+          },
+          {
+            "key": "cell-1-0",
+            "kind": "table-cell",
+            "value": "||",
+            "tag": "text",
+            "geometry": {
+              "x": "360",
+              "y": "255.8"
+            }
+          },
+          {
+            "key": "cell-1-1",
+            "kind": "table-cell",
+            "value": "2",
+            "tag": "text",
+            "geometry": {
+              "x": "543.333333",
+              "y": "255.8"
+            }
+          },
+          {
+            "key": "cell-2-0",
+            "kind": "table-cell",
+            "value": "|||",
+            "tag": "text",
+            "geometry": {
+              "x": "360",
+              "y": "315.8"
+            }
+          },
+          {
+            "key": "cell-2-1",
+            "kind": "table-cell",
+            "value": "3",
+            "tag": "text",
+            "geometry": {
+              "x": "543.333333",
+              "y": "315.8"
+            }
+          },
+          {
+            "key": "cell-3-0",
+            "kind": "table-cell",
+            "value": "",
+            "tag": "text",
+            "geometry": {
+              "x": "360",
+              "y": "375.8"
+            }
+          },
+          {
+            "key": "cell-3-1",
+            "kind": "table-cell",
+            "value": "8",
+            "tag": "text",
+            "geometry": {
+              "x": "543.333333",
+              "y": "375.8"
+            }
+          }
+        ],
+        "chart_ticks": [],
+        "forbidden_visible_labels": [],
+        "min_phone_font_px": 12.43
+      },
+      "sha256": "4a61697621c74f838c4019e1862da06d55010049789b2a64c2c5655ae45d04a6",
+      "width": 720,
+      "height": 480
+    }
+  ],
+  "provenance": {
+    "authoring_method": "original_authored",
+    "created_at": "2026-10-14T10:30:00+08:00",
+    "authored_by": "ASEAN Academy content team with OpenAI Codex",
+    "reviewed_at": null,
+    "reviewed_by": null,
+    "review_notes": "Diagram regenerated from the content data with nextscholar-data-chart-svg-v1; awaiting Mathematics and editorial review."
+  }
+}

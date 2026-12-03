@@ -1,0 +1,513 @@
+{
+  "schema_version": "1.0.0",
+  "revision": 4,
+  "stable_key": "g2-lesson-03",
+  "course_key": "g3-sec2-math",
+  "unit_key": "g3-sec2-g2",
+  "position": 3,
+  "status": "draft",
+  "title": "Properties of similar triangles and polygons",
+  "summary": "Use equal corresponding angles and proportional corresponding sides to solve geometric problems.",
+  "outcomes": [
+    "2.3"
+  ],
+  "prerequisite_lessons": [
+    "g2-lesson-02"
+  ],
+  "estimated_minutes": 55,
+  "objectives": [
+    "State a correct correspondence between vertices.",
+    "Form and solve proportions from corresponding sides.",
+    "Use angle sums and similarity properties together."
+  ],
+  "mastery_policy_key": "g2-default-v1",
+  "sections": [
+    {
+      "stable_key": "g2-23-method",
+      "position": 1,
+      "type": "explanation",
+      "title": "Core method",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The order of vertices fixes the correspondence. If ABC is similar to PQR, then A matches P, B matches Q and C matches R. Ratios must keep that order."
+        },
+        {
+          "type": "display_math",
+          "latex": "\\frac{AB}{PQ}=\\frac{BC}{QR}=\\frac{AC}{PR}"
+        }
+      ]
+    },
+    {
+      "stable_key": "g2-lesson-03-visual",
+      "position": 2,
+      "type": "explanation",
+      "title": "Read the diagram",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A similarity statement such as triangle ABC similar to triangle PQR fixes A↔P, B↔Q and C↔R, so the corresponding sides are AB↔PQ, BC↔QR and AC↔PR. The diagram shows a common case: D is on AB, E is on AC and DE is parallel to BC. Because DE is parallel to BC, triangle ABC is an enlargement of triangle ADE with centre A, so the two triangles are similar, with A↔A, D↔B and E↔C."
+        },
+        {
+          "type": "asset_ref",
+          "asset_key": "g2-lesson-03-diagram"
+        }
+      ]
+    },
+    {
+      "stable_key": "g2-lesson-03-reasoning",
+      "position": 3,
+      "type": "explanation",
+      "title": "Reasoning method",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Write each ratio as a side of one figure over the corresponding side of the other, in the same order every time, for example "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{AB}{PQ}=\\frac{BC}{QR}"
+        },
+        {
+          "type": "text",
+          "text": ". Cross-multiplication then solves an unknown side. Once you know, or are told, that two figures are similar, their corresponding angles are equal and every corresponding length follows the same scale factor."
+        }
+      ]
+    },
+    {
+      "stable_key": "g2-23-example",
+      "position": 4,
+      "type": "worked_example",
+      "title": "Worked example: a triangle inside a triangle",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "In the diagram, DE is parallel to BC, AD = 5 cm, AB = 15 cm and DE = 6 cm. Find BC, which is marked y cm."
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Triangle ADE is similar to triangle ABC, with AD↔AB and DE↔BC. Use the whole side AB, not DB."
+            },
+            {
+              "type": "display_math",
+              "latex": "k=\\frac{AB}{AD}=\\frac{15}{5}=3"
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "display_math",
+              "latex": "y=BC=3\\times DE=3\\times6=18"
+            }
+          ]
+        }
+      ],
+      "verification_note": "The ratios agree: 15/5 = 18/6 = 3. Using DB = 10 cm instead of AB would give the wrong factor 2."
+    },
+    {
+      "stable_key": "g2-lesson-03-example-2",
+      "position": 5,
+      "type": "worked_example",
+      "title": "Worked example: two unknown sides",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Triangles ABC and PQR are similar in that order. AB = 8 cm, BC = 12 cm, PQ = 14 cm and PR = 21 cm. Find QR and AC."
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "The scale factor from ABC to PQR is"
+            },
+            {
+              "type": "display_math",
+              "latex": "\\frac{PQ}{AB}=\\frac{14}{8}=\\frac74"
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "display_math",
+              "latex": "QR=BC\\times\\frac74=12\\times\\frac74=21\\text{ cm}"
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "AC corresponds to PR, so divide by the factor."
+            },
+            {
+              "type": "display_math",
+              "latex": "AC=PR\\div\\frac74=21\\times\\frac47=12\\text{ cm}"
+            }
+          ]
+        }
+      ],
+      "verification_note": "The three ratios PQ/AB = 14/8, QR/BC = 21/12 and PR/AC = 21/12 all equal 7/4."
+    },
+    {
+      "stable_key": "g2-lesson-03-pitfalls",
+      "position": 6,
+      "type": "explanation",
+      "title": "Common errors and checks",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Do not pair sides because they occupy a similar place on the page. Use vertex order or equal-angle markings. Avoid reversing only one ratio; write a complete correspondence line before calculating."
+        }
+      ]
+    },
+    {
+      "stable_key": "g2-23-recall",
+      "position": 7,
+      "type": "active_recall",
+      "title": "Check your understanding",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Two corresponding sides are 4 cm and 10 cm. Find the scale factor from the first figure to the second."
+        }
+      ],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "2.5",
+        "canonical_latex": "2.5",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "feedback": [
+        {
+          "type": "text",
+          "text": "Divide the image side by its corresponding original: 10 ÷ 4 = 2.5."
+        }
+      ]
+    },
+    {
+      "stable_key": "g2-lesson-03-summary",
+      "position": 8,
+      "type": "summary",
+      "title": "Lesson checklist",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The order of the vertices in a similarity statement fixes which sides correspond. All pairs of corresponding sides have the same ratio."
+        },
+        {
+          "type": "text",
+          "text": "Write the correspondence, find the scale factor from one known pair, then multiply or divide by it. When one triangle sits inside another, use the whole side of the large triangle."
+        }
+      ]
+    }
+  ],
+  "assets": [
+    {
+      "asset_key": "g2-lesson-03-diagram",
+      "kind": "geometry",
+      "format": "svg",
+      "path": "assets/g2-lesson-03-proportion-r4.svg",
+      "alt_text": "Triangle ABC with D on AB and E on AC. DE and BC are parallel, shown with arrow marks. AD is marked 5 cm, the whole of AB is marked 15 cm, DE is marked 6 cm and BC is marked y cm. Not drawn to scale.",
+      "generation_spec": {
+        "renderer": "nextscholar-similarity-svg-v1",
+        "diagram_kind": "nested_triangles",
+        "lesson_key": "g2-lesson-03",
+        "template": "nested_parallel",
+        "inputs": {
+          "ad": {
+            "value": 5,
+            "unit": "cm"
+          },
+          "ab": {
+            "value": 15,
+            "unit": "cm"
+          },
+          "de": {
+            "value": 6,
+            "unit": "cm"
+          }
+        },
+        "not_to_scale": true,
+        "dimensions": {
+          "AD": {
+            "value": 5,
+            "unit": "cm"
+          },
+          "AB": {
+            "value": 15,
+            "unit": "cm"
+          },
+          "DE": {
+            "value": 6,
+            "unit": "cm"
+          }
+        },
+        "forbidden_visible_labels": [
+          "18",
+          "3"
+        ],
+        "unknowns": [
+          {
+            "target": "segment:BC",
+            "label": "y cm"
+          }
+        ],
+        "forbid_right_angle_marker": true,
+        "figures": {
+          "ADE": [
+            "A",
+            "D",
+            "E"
+          ],
+          "ABC": [
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        "parallel_marks": [
+          {
+            "segments": [
+              "DE",
+              "BC"
+            ]
+          }
+        ],
+        "viewbox": [
+          600.0,
+          412.0
+        ],
+        "points": {
+          "A": [
+            307.81,
+            44.0
+          ],
+          "B": [
+            197.89,
+            316.06
+          ],
+          "C": [
+            550.0,
+            316.06
+          ],
+          "D": [
+            271.17,
+            134.69
+          ],
+          "E": [
+            388.54,
+            134.69
+          ],
+          "PadL": [
+            50.0,
+            316.06
+          ],
+          "dim-AD-1": [
+            215.09,
+            6.54
+          ],
+          "dim-AD-2": [
+            178.45,
+            97.23
+          ],
+          "dim-AB-1": [
+            263.31,
+            26.02
+          ],
+          "dim-AB-2": [
+            153.39,
+            298.08
+          ]
+        },
+        "segments": [
+          {
+            "key": "AB",
+            "from": "A",
+            "to": "B",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "AC",
+            "from": "A",
+            "to": "C",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "BC",
+            "from": "B",
+            "to": "C",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "DE",
+            "from": "D",
+            "to": "E",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "dim-AD",
+            "from": "dim-AD-1",
+            "to": "dim-AD-2",
+            "hidden": false,
+            "role": "dimension"
+          },
+          {
+            "key": "dim-AB",
+            "from": "dim-AB-1",
+            "to": "dim-AB-2",
+            "hidden": false,
+            "role": "dimension"
+          }
+        ],
+        "right_angles": [],
+        "dimension_lines": [
+          {
+            "segment": "dim-AD",
+            "measures": "AD"
+          },
+          {
+            "segment": "dim-AB",
+            "measures": "AB"
+          }
+        ],
+        "labels": [
+          {
+            "text": "5 cm",
+            "target": "segment:AD"
+          },
+          {
+            "text": "15 cm",
+            "target": "segment:AB"
+          },
+          {
+            "text": "A",
+            "target": "point:A"
+          },
+          {
+            "text": "B",
+            "target": "point:B"
+          },
+          {
+            "text": "C",
+            "target": "point:C"
+          },
+          {
+            "text": "D",
+            "target": "point:D"
+          },
+          {
+            "text": "E",
+            "target": "point:E"
+          },
+          {
+            "text": "6 cm",
+            "target": "segment:DE"
+          },
+          {
+            "text": "y cm",
+            "target": "segment:BC"
+          }
+        ],
+        "relationships": [
+          {
+            "type": "similar",
+            "figures": [
+              "ADE",
+              "ABC"
+            ],
+            "value": 3.0
+          },
+          {
+            "type": "collinear",
+            "points": [
+              "A",
+              "D",
+              "B"
+            ]
+          },
+          {
+            "type": "collinear",
+            "points": [
+              "A",
+              "E",
+              "C"
+            ]
+          },
+          {
+            "type": "parallel",
+            "segments": [
+              "DE",
+              "BC"
+            ]
+          },
+          {
+            "type": "to_scale",
+            "lengths": [
+              [
+                [
+                  "A",
+                  "D"
+                ],
+                5.0
+              ],
+              [
+                [
+                  "A",
+                  "B"
+                ],
+                15.0
+              ],
+              [
+                [
+                  "D",
+                  "E"
+                ],
+                6.0
+              ],
+              [
+                [
+                  "B",
+                  "C"
+                ],
+                18.0
+              ]
+            ]
+          }
+        ],
+        "min_phone_font_px": 13.13
+      },
+      "sha256": "d294678fefaa5dbfd59ca4b2e9ad2eddd5f99452772d52443e38153702047b49",
+      "width": 600,
+      "height": 412
+    }
+  ],
+  "provenance": {
+    "authoring_method": "original_authored",
+    "created_at": "2026-10-13T20:00:00+08:00",
+    "authored_by": "ASEAN Academy content team with OpenAI Codex",
+    "reviewed_at": null,
+    "reviewed_by": null,
+    "review_notes": "Diagram regenerated from the content data with nextscholar-similarity-svg-v1; awaiting Mathematics and editorial review."
+  }
+}

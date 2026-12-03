@@ -1,0 +1,303 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main, "feature/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  web:
+    name: Web contract, lint, test and build
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 12.5.1
+          run_install: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+      - uses: astral-sh/setup-uv@v6
+        with:
+          version: "0.12.5"
+          enable-cache: true
+      - run: uv sync --project services/learning_api --locked
+      - run: pnpm install --frozen-lockfile
+      - name: Run web contract, lint, test and build
+        shell: bash
+        run: |
+          set +e
+          pnpm ci:web > "$RUNNER_TEMP/web-ci.log" 2>&1
+          status=$?
+          set -e
+          cat "$RUNNER_TEMP/web-ci.log"
+          if (( status != 0 )); then
+            python3 - "$RUNNER_TEMP/web-ci.log" <<'PY'
+          from pathlib import Path
+          import sys
+
+          lines = Path(sys.argv[1]).read_text(errors="replace").splitlines()
+          message = "\n".join(lines[-160:])
+          message = message.replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A")
+          print(f"::error title=Web CI failed::{message}")
+          PY
+          fi
+          exit "$status"
+        env:
+          NEXT_TELEMETRY_DISABLED: "1"
+      - name: Verify committed generated contracts and fixtures
+        run: git diff --exit-code -- services/learning_api/openapi.json apps/web/src/lib/api/schema.d.ts apps/web/src/fixtures
+
+  python:
+    name: Learning API and question domain
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          version: "0.12.5"
+          enable-cache: true
+      - run: uv sync --project services/learning_api --locked
+      - run: uv run --project services/learning_api ruff check services/learning_api/src services/learning_api/tests services/learning_api/scripts scripts/backup_restore_drill.py scripts/load_test_api.py
+      - name: Run Learning API tests
+        shell: bash
+        run: |
+          set +e
+          uv run --project services/learning_api pytest services/learning_api/tests \
+            > "$RUNNER_TEMP/learning-api-pytest.log" 2>&1
+          status=$?
+          set -e
+          cat "$RUNNER_TEMP/learning-api-pytest.log"
+          if (( status != 0 )); then
+            python3 - "$RUNNER_TEMP/learning-api-pytest.log" <<'PY'
+          from pathlib import Path
+          import sys
+
+          lines = Path(sys.argv[1]).read_text(errors="replace").splitlines()
+          message = "\n".join(lines[-120:])
+          message = message.replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A")
+          print(f"::error title=Learning API pytest failed::{message}")
+          PY
+          fi
+          exit "$status"
+      - run: uv run --project services/learning_api pytest scripts/test_smoke_deployment.py scripts/test_deploy_workflows.py scripts/test_backup_restore_drill.py scripts/test_restart_evidence.py
+      - name: Check restart links and artifact structure (not current-evidence approval)
+        run: |
+          uv run --project services/learning_api --locked ruff check scripts/check_restart_evidence.py scripts/test_restart_evidence.py
+          uv run --project services/learning_api --locked python scripts/check_restart_evidence.py \
+            --fail-on structural --output-dir "$RUNNER_TEMP/restart-evidence"
+      - name: Upload restart audit including current-evidence blockers
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: restart-evidence-audit
+          path: ${{ runner.temp }}/restart-evidence/
+          if-no-files-found: ignore
+          retention-days: 7
+      - name: Generate cross-subject planning reports (not release approval)
+        run: |
+          for stage in free_beta paid_pilot; do
+            uv run --project services/learning_api --locked python services/learning_api/scripts/launch_readiness.py \
+              --stage "$stage" --english-route full --report-only \
+              --output-dir "$RUNNER_TEMP/launch-readiness/$stage"
+          done
+      - name: Upload cross-subject planning reports
+        uses: actions/upload-artifact@v4
+        with:
+          name: launch-readiness
+          path: ${{ runner.temp }}/launch-readiness/
+          if-no-files-found: error
+      - run: uv sync --project question_bank --locked
+      - run: uv run --project question_bank question-bank course-registry-validate
+      - run: uv run --project question_bank question-bank authoring-validate
+      - run: uv run --project question_bank question-bank authoring-claims-validate
+      - run: uv run --project question_bank question-bank english-authoring-validate
+      - run: uv run --project question_bank ruff check question_bank/src question_bank/tests
+      - run: uv run --project question_bank pytest question_bank/tests
+
+  authoring-pull-request:
+    name: Question batch ownership and reviewer evidence
+    # Each authoring PR is validated before it enters this named integration branch.
+    # The integration PR intentionally combines those already-validated batches.
+    if: github.event_name == 'pull_request' && github.head_ref != 'feature/bulk-question-authoring-pipeline' && github.head_ref != 'port/living-islands-integration'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: astral-sh/setup-uv@v6
+        with:
+          version: "0.12.5"
+          enable-cache: true
+      - run: uv sync --project question_bank --locked
+      - name: List pull-request changes
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: git diff --name-only "$BASE_SHA...$HEAD_SHA" > "$RUNNER_TEMP/authoring-changed-files.txt"
+      - name: Validate ownership and export reviewer evidence
+        env:
+          HEAD_BRANCH: ${{ github.head_ref }}
+        run: |
+          set +e
+          uv run --project question_bank --locked question-bank authoring-pr-check \
+            --changed-files "$RUNNER_TEMP/authoring-changed-files.txt" \
+            --head-branch "$HEAD_BRANCH" \
+            --output build/authoring-pr-review
+          status=$?
+          cat build/authoring-pr-review/summary.md >> "$GITHUB_STEP_SUMMARY"
+          exit "$status"
+      - name: Export consolidated English Sprint reviewer evidence
+        run: |
+          uv run --project question_bank --locked question-bank \
+            english-route-review-export \
+            build/authoring-pr-review/english-sprint-route-v3b \
+            --route sprint
+          cat build/authoring-pr-review/english-sprint-route-v3b/review.md \
+            >> "$GITHUB_STEP_SUMMARY"
+      - name: Upload question reviewer packets and validation evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: question-authoring-review-${{ github.event.pull_request.number }}
+          path: build/authoring-pr-review
+          if-no-files-found: error
+          retention-days: 14
+
+  migrations:
+    name: PostgreSQL migrations and integration tests
+    runs-on: ubuntu-24.04
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: asean_academy_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d asean_academy_test"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      DATABASE_URL: postgresql://postgres:postgres@localhost:5432/asean_academy_test
+    steps:
+      - uses: actions/checkout@v4
+      - name: Reject unreviewed destructive migrations
+        run: python3 scripts/check_migration_safety.py
+      - run: bash scripts/validate_migrations.sh
+      - uses: astral-sh/setup-uv@v6
+        with:
+          version: "0.12.5"
+          enable-cache: true
+      - run: uv sync --project services/learning_api --locked
+      - run: uv run --project services/learning_api --locked question-bank catalogue-import-db
+      - run: uv run --project services/learning_api --locked question-bank course-import-db
+      - run: uv run --project services/learning_api --locked question-bank english-import-db
+      - run: uv run --project services/learning_api --locked question-bank diagnostic-import-db
+      - name: Prove populated database upgrades and import rollback
+        run: uv run --project services/learning_api --locked pytest -q services/learning_api/tests/test_content_upgrade_postgres.py
+        env:
+          TEST_DATABASE_URL: postgresql://postgres:postgres@localhost:5432/asean_academy_test
+      - name: Run database integration tests (including bootstrap)
+        run: uv run --project services/learning_api --locked pytest services/learning_api/tests -m postgres --ignore=services/learning_api/tests/test_content_upgrade_postgres.py
+        env:
+          TEST_DATABASE_URL: postgresql://postgres:postgres@localhost:5432/asean_academy_test
+      - name: Generate read-only database planning reports (synthetic CI data)
+        run: |
+          for stage in free_beta paid_pilot; do
+            uv run --project services/learning_api --locked python services/learning_api/scripts/launch_readiness.py \
+              --stage "$stage" --english-route full --database-env DATABASE_URL --report-only \
+              --output-dir "$RUNNER_TEMP/launch-readiness-database/$stage"
+          done
+      - name: Prove read-only test cost extraction (synthetic CI data)
+        run: |
+          uv run --project services/learning_api --locked python services/learning_api/scripts/ai_cost_report.py \
+            --test-mode --database-env DATABASE_URL --source-namespace ci-synthetic-v1 \
+            --environment test --month "$(TZ=Asia/Jakarta date +%Y-%m)" \
+            --output-dir "$RUNNER_TEMP/ai-execution-valuations"
+      - name: Upload database planning observations (not hosted release evidence)
+        uses: actions/upload-artifact@v4
+        with:
+          name: launch-readiness-database
+          path: ${{ runner.temp }}/launch-readiness-database
+          if-no-files-found: error
+          retention-days: 7
+      - name: Create empty recovery target
+        run: psql -X "$DATABASE_URL" -v ON_ERROR_STOP=1 -c "create database asean_academy_restore"
+      - name: Prove PostgreSQL backup and restore integrity
+        run: uv run --project services/learning_api --locked python scripts/backup_restore_drill.py
+        env:
+          SOURCE_DATABASE_URL: postgresql://postgres:postgres@localhost:5432/asean_academy_test
+          RESTORE_DATABASE_URL: postgresql://postgres:postgres@localhost:5432/asean_academy_restore
+
+  authenticated-e2e:
+    name: Authenticated beta browser journeys
+    runs-on: ubuntu-24.04
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: asean_academy_e2e
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d asean_academy_e2e"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      E2E_DATABASE_URL: postgresql://postgres:postgres@127.0.0.1:5432/asean_academy_e2e
+      E2E_GAT_PREVIEW: "true"
+      E2E_ENGAGEMENT_PREVIEW: "true"
+      E2E_ESSAY_JOB_PREVIEW: "true"
+      NEXT_TELEMETRY_DISABLED: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 12.5.1
+          run_install: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+      - uses: astral-sh/setup-uv@v6
+        with:
+          version: "0.12.5"
+          enable-cache: true
+      - run: uv sync --project services/learning_api --locked
+      - run: pnpm install --frozen-lockfile
+      - name: Prepare disposable E2E database
+        run: |
+          DATABASE_URL="$E2E_DATABASE_URL" bash scripts/validate_migrations.sh
+          DATABASE_URL="$E2E_DATABASE_URL" uv run --project services/learning_api --locked question-bank catalogue-import-db
+          DATABASE_URL="$E2E_DATABASE_URL" uv run --project services/learning_api --locked question-bank course-import-db
+          DATABASE_URL="$E2E_DATABASE_URL" uv run --project services/learning_api --locked question-bank english-import-db
+      - run: uv run --project services/learning_api --locked python services/learning_api/scripts/seed_e2e.py
+      - run: TEST_DATABASE_URL="$E2E_DATABASE_URL" uv run --project services/learning_api --locked python services/learning_api/scripts/seed_gat_preview.py
+      - run: TEST_DATABASE_URL="$E2E_DATABASE_URL" uv run --project services/learning_api --locked python services/learning_api/scripts/seed_engagement_preview.py
+      - run: pnpm --filter @asean-academy/web exec playwright install --with-deps chromium
+      - run: pnpm test:e2e
+      - name: Upload browser acceptance evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report
+          path: apps/web/playwright-report
+          if-no-files-found: ignore
+          retention-days: 7

@@ -1,0 +1,243 @@
+{
+  "schema_version": "1.0.0",
+  "revision": 3,
+  "stable_key": "g5-l3-519",
+  "bank_key": "g3-sec2-g5-v1",
+  "curriculum_version": "g3_math_v1_draft",
+  "school_level": "secondary_2",
+  "topic_code": "G5",
+  "primary_outcome": "5.6",
+  "title": "Convert a sphere volume",
+  "difficulty": 3,
+  "calculator_allowed": true,
+  "question_type": "structured",
+  "status": "draft",
+  "stem": [
+    {
+      "type": "text",
+      "text": "Use the labelled mensuration schematic. The diagram is not drawn to scale."
+    },
+    {
+      "type": "asset_ref",
+      "asset_key": "g5-l3-519-diagram"
+    }
+  ],
+  "parts": [
+    {
+      "position": 1,
+      "label": null,
+      "prompt": [
+        {
+          "type": "text",
+          "text": "A weather balloon is filled with gas until it forms a sphere. The sphere has radius 120 cm. Find its volume in m³, correct to 1 decimal place."
+        }
+      ],
+      "marks": 3,
+      "primary_outcome": "5.6",
+      "secondary_outcomes": [],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "rounded_dp",
+        "canonical_answer": "7.2",
+        "canonical_latex": "7.2",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": 1,
+        "unit": null
+      },
+      "hints": [
+        {
+          "stage": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Calculate in cubic centimetres before converting."
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Divide the volume in cm³ by 1,000,000 to obtain m³."
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Volume in cubic centimetres:"
+            },
+            {
+              "type": "display_math",
+              "latex": "V=\\frac43\\pi(120)^3=7238229.5\\ldots\\text{ cm}^3"
+            }
+          ],
+          "mark_type": "M",
+          "mark_value": 1
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "There are 1,000,000 cm³ in 1 m³."
+            },
+            {
+              "type": "display_math",
+              "latex": "V=7238229.5\\ldots\\div1\\,000\\,000=7.2382\\ldots\\text{ m}^3"
+            }
+          ],
+          "mark_type": "M",
+          "mark_value": 1
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "display_math",
+              "latex": "V=7.2\\text{ m}^3"
+            }
+          ],
+          "mark_type": "A",
+          "mark_value": 1
+        }
+      ]
+    }
+  ],
+  "total_marks": 3,
+  "assets": [
+    {
+      "asset_key": "g5-l3-519-diagram",
+      "kind": "geometry",
+      "format": "svg",
+      "path": "assets/g5-l3-519-diagram-r3.svg",
+      "alt_text": "Sphere with radius r = 120 cm drawn from the centre to the surface. Not drawn to scale.",
+      "generation_spec": {
+        "renderer": "nextscholar-mensuration-svg-v2",
+        "diagram_kind": "sphere",
+        "question_key": "g5-l3-519",
+        "outcome": "5.6",
+        "template": "sphere_volume_radius",
+        "inputs": {
+          "radius": {
+            "value": 120,
+            "unit": "cm"
+          },
+          "answer_unit": "m³"
+        },
+        "not_to_scale": true,
+        "dimensions": {
+          "radius": {
+            "value": 120,
+            "unit": "cm"
+          },
+          "answer_unit": "m³"
+        },
+        "forbidden_visible_labels": [
+          "7.2",
+          "7.24",
+          "1.2 m",
+          "7238229.5",
+          "7238229.47",
+          "2304000π"
+        ],
+        "unknowns": [],
+        "solids": [
+          {
+            "type": "sphere",
+            "points": {
+              "O": "O",
+              "E": "E",
+              "D1": "D1",
+              "D2": "D2"
+            },
+            "given": "radius"
+          }
+        ],
+        "viewbox": [
+          600.0,
+          460.0
+        ],
+        "points": {
+          "O": [
+            300.0,
+            210.0
+          ],
+          "E": [
+            431.06,
+            118.23
+          ]
+        },
+        "segments": [
+          {
+            "key": "OE",
+            "from": "O",
+            "to": "E",
+            "hidden": false,
+            "role": "edge"
+          }
+        ],
+        "circles": {
+          "sphere": {
+            "center": "O",
+            "radius": 160.0,
+            "hidden": false
+          }
+        },
+        "ellipses": {
+          "equator": {
+            "center": "O",
+            "rx": 160.0,
+            "ry": 48.0
+          }
+        },
+        "right_angles": [],
+        "labels": [
+          {
+            "text": "r = 120 cm",
+            "target": "segment:OE"
+          }
+        ],
+        "relationships": [
+          {
+            "type": "circle_centre",
+            "circle": "sphere",
+            "point": "O"
+          },
+          {
+            "type": "on_circle",
+            "circle": "sphere",
+            "points": [
+              "E"
+            ]
+          }
+        ],
+        "min_phone_font_px": 13.13
+      },
+      "sha256": "cc1551d462ba09d50ada58447fe6f3576a5865a962e213e9155a0054ceaaa6f4",
+      "width": 600,
+      "height": 460
+    }
+  ],
+  "provenance": {
+    "authoring_method": "original_generated",
+    "style_references": [
+      "backend_resources/sample_papers/TMS 2023 1E Math P2 (QP).pdf",
+      "backend_resources/sample_papers/TMS 2023 1E Math P2 (ANS).pdf",
+      "backend_resources/sample_papers/2022 Sec 2 Express Math EOY Anglo Chinese School with Answers.pdf",
+      "backend_resources/sample_papers/2022 Sec 2 Express Math EOY Canberra Secondary with Answers.pdf",
+      "backend_resources/sample_papers/Math - Sec2 - SA2 - 2023 - Zhonghua Sec.pdf"
+    ],
+    "created_at": "2026-10-14T19:00:00+08:00",
+    "authored_by": "OpenAI Codex",
+    "reviewed_at": null,
+    "reviewed_by": null,
+    "review_notes": "Diagram regenerated from the content data with nextscholar-mensuration-svg-v2; awaiting Mathematics and editorial review."
+  }
+}

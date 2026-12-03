@@ -1,0 +1,259 @@
+{
+  "schema_version": "1.0.0",
+  "revision": 3,
+  "stable_key": "n5-lesson-03",
+  "course_key": "g3-sec1-math",
+  "unit_key": "g3-sec1-n5",
+  "position": 3,
+  "status": "draft",
+  "title": "Evaluation of algebraic expressions and formulae",
+  "summary": "Evaluate expressions and formulae by substituting values with brackets, respecting operation order and checking units and scale.",
+  "outcomes": [
+    "5.3"
+  ],
+  "prerequisite_lessons": [
+    "n5-lesson-02"
+  ],
+  "estimated_minutes": 45,
+  "objectives": [
+    "Substitute values into every occurrence of a variable without changing the formula structure.",
+    "Use brackets for negative values and follow the order of operations accurately.",
+    "Check an evaluated result using units, estimation or an alternative calculation."
+  ],
+  "mastery_policy_key": "n5-default-v1",
+  "sections": [
+    {
+      "stable_key": "substitution-method",
+      "position": 1,
+      "type": "explanation",
+      "title": "Substitute before calculating",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Evaluation turns an algebraic expression into a number for specified variable values. Copy the expression first, replace every occurrence of each letter, and keep the original operations visible. Put a substituted negative number in brackets so that its sign stays attached to the value, especially when the variable is squared or multiplied."
+        },
+        {
+          "type": "display_math",
+          "latex": "2p^2-5p+3\\text{ at }p=-1:\\quad 2(-1)^2-5(-1)+3"
+        },
+        {
+          "type": "text",
+          "text": "After substitution, follow the usual operation order: brackets, powers, multiplication and division, then addition and subtraction. Do not calculate from left to right when this would ignore a power or product. In the example, (−1)² is 1 and −5(−1) is +5, so the value is 2 + 5 + 3 = 10."
+        }
+      ]
+    },
+    {
+      "stable_key": "formula-evaluation-example",
+      "position": 2,
+      "type": "worked_example",
+      "title": "Worked example: evaluate a motion formula",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Use "
+        },
+        {
+          "type": "inline_math",
+          "latex": "s=ut+\\frac{at^2}{2}"
+        },
+        {
+          "type": "text",
+          "text": " when u = 5, a = 4 and t = 3."
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Substitute all three values without removing the fraction structure."
+            },
+            {
+              "type": "display_math",
+              "latex": "s=5(3)+\\frac{4(3^2)}{2}"
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Evaluate the power and each product."
+            },
+            {
+              "type": "display_math",
+              "latex": "s=15+\\frac{4\\times9}{2}"
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "Divide, then add."
+            },
+            {
+              "type": "display_math",
+              "latex": "s=15+18=33"
+            }
+          ]
+        }
+      ],
+      "verification_note": "Check by a different route: the formula can also be written s = t(u + at/2) = 3(5 + 4 × 3 ÷ 2) = 3(5 + 6) = 33."
+    },
+    {
+      "stable_key": "formula-inputs-and-units",
+      "position": 3,
+      "type": "explanation",
+      "title": "Match values to variables and units",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A formula is a rule with named inputs. Match each given value to the correct letter rather than inserting numbers in the order they appear in the question. When physical quantities are involved, convert to compatible units before substitution. A length in metres and another in centimetres cannot be combined until one is converted."
+        },
+        {
+          "type": "display_math",
+          "latex": "A=\\frac{(a+b)h}{2}"
+        },
+        {
+          "type": "text",
+          "text": "The output unit follows from the operations. In an area formula, multiplying two lengths produces square units. In a speed formula, distance divided by time produces a compound unit such as kilometres per hour. Units provide a useful error check because an answer with the wrong type of unit cannot be correct."
+        }
+      ]
+    },
+    {
+      "stable_key": "trapezium-formula-example",
+      "position": 4,
+      "type": "worked_example",
+      "title": "Worked example: evaluate a geometric formula",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "A trapezium (a four-sided shape with exactly one pair of parallel sides) has parallel sides a = 7 cm and b = 11 cm, with height h = 6 cm. Use "
+        },
+        {
+          "type": "inline_math",
+          "latex": "A=\\frac{(a+b)h}{2}"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Substitute the three lengths into their matching variables."
+            },
+            {
+              "type": "display_math",
+              "latex": "A=\\frac{(7+11)\\times6}{2}"
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Evaluate the bracket before multiplying."
+            },
+            {
+              "type": "display_math",
+              "latex": "A=\\frac{18\\times6}{2}"
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "Divide to obtain the area and include square units."
+            },
+            {
+              "type": "display_math",
+              "latex": "A=54\\text{ cm}^2"
+            }
+          ]
+        }
+      ],
+      "verification_note": "The average of the parallel sides is 9 cm, and 9 × 6 gives the same area, 54 cm²."
+    },
+    {
+      "stable_key": "evaluation-checks",
+      "position": 5,
+      "type": "explanation",
+      "title": "Check signs, size and repeated variables",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Circle or highlight every occurrence of a variable before substituting. In x² + 3x, the value of x appears twice and both copies must be replaced. For negative inputs, compare −x² with (−x)² carefully: if x = 4, the first is −16 while the second is 16."
+        },
+        {
+          "type": "display_math",
+          "latex": "-x^2=-(x^2),\\qquad (-x)^2=x^2"
+        },
+        {
+          "type": "text",
+          "text": "Estimate the expected size before final calculation. If every length is positive, an area should be positive. If a rate and time are modest, an enormous output suggests a unit or power error. A second evaluation with a different order of equivalent arithmetic can confirm the result."
+        }
+      ]
+    },
+    {
+      "stable_key": "substitution-recall",
+      "position": 6,
+      "type": "active_recall",
+      "title": "Check your understanding",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Find 3x - 2y when x = 5 and y = -2."
+        }
+      ],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "19",
+        "canonical_latex": "19",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "feedback": [
+        {
+          "type": "text",
+          "text": "Substitute with brackets: 3(5) - 2(-2) = 15 + 4 = 19."
+        }
+      ]
+    },
+    {
+      "stable_key": "n5-lesson-03-summary",
+      "position": 7,
+      "type": "summary",
+      "title": "Method checklist",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Copy the formula, match each value to its variable, convert units, and substitute every occurrence using brackets around negative values. Evaluate brackets and powers before products and sums. Finish by checking the sign, approximate size and output unit against the situation."
+        }
+      ]
+    }
+  ],
+  "assets": [],
+  "provenance": {
+    "authoring_method": "original_authored",
+    "created_at": "2026-10-12T17:30:00+08:00",
+    "authored_by": "ASEAN Academy content team with OpenAI Codex",
+    "reviewed_at": null,
+    "reviewed_by": null,
+    "review_notes": "Expanded to the full lesson-note standard; awaiting Mathematics and editorial review."
+  }
+}

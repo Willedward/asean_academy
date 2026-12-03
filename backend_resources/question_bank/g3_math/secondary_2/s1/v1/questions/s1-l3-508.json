@@ -1,0 +1,301 @@
+{
+  "schema_version": "1.0.0",
+  "revision": 4,
+  "stable_key": "s1-l3-508",
+  "bank_key": "g3-sec2-s1-v1",
+  "curriculum_version": "g3_math_v1_draft",
+  "school_level": "secondary_2",
+  "topic_code": "S1",
+  "primary_outcome": "1.5",
+  "title": "Observations at or above 10 on a histogram",
+  "difficulty": 3,
+  "calculator_allowed": true,
+  "question_type": "structured",
+  "status": "draft",
+  "stem": [
+    {
+      "type": "text",
+      "text": "Use the data display together with the information in the question."
+    },
+    {
+      "type": "asset_ref",
+      "asset_key": "s1-l3-508-diagram"
+    }
+  ],
+  "parts": [
+    {
+      "position": 1,
+      "label": null,
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Use the histogram. How many observations are in the classes "
+        },
+        {
+          "type": "inline_math",
+          "latex": "10\\leq x<20"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "20\\leq x<30"
+        },
+        {
+          "type": "text",
+          "text": " altogether?"
+        }
+      ],
+      "marks": 3,
+      "primary_outcome": "1.5",
+      "secondary_outcomes": [],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "13",
+        "canonical_latex": "13",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "hints": [
+        {
+          "stage": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Equal class widths mean the stated frequencies can be added directly."
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Read the two relevant bar heights from the histogram, then add them."
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Read the bar heights for the two classes and add. "
+            },
+            {
+              "type": "display_math",
+              "latex": "7+6"
+            }
+          ],
+          "mark_type": "M",
+          "mark_value": 2
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Altogether "
+            },
+            {
+              "type": "display_math",
+              "latex": "13"
+            },
+            {
+              "type": "text",
+              "text": " observations."
+            }
+          ],
+          "mark_type": "A",
+          "mark_value": 1
+        }
+      ]
+    }
+  ],
+  "total_marks": 3,
+  "assets": [
+    {
+      "asset_key": "s1-l3-508-diagram",
+      "kind": "chart",
+      "format": "svg",
+      "path": "assets/s1-l3-508-diagram-r4.svg",
+      "alt_text": "Histogram with 3 classes; frequency values 5, 7, 6.",
+      "generation_spec": {
+        "renderer": "nextscholar-data-chart-svg-v1",
+        "diagram_kind": "histogram",
+        "question_key": "s1-l3-508",
+        "outcome": "1.5",
+        "template": "histogram",
+        "inputs": {
+          "title": "Frequency histogram",
+          "bins": [
+            {
+              "start": 0,
+              "end": 10,
+              "height": 5
+            },
+            {
+              "start": 10,
+              "end": 20,
+              "height": 7
+            },
+            {
+              "start": 20,
+              "end": 30,
+              "height": 6
+            }
+          ],
+          "y_max": 8,
+          "tick_step": 2,
+          "y_label": "Frequency",
+          "forbidden_visible_labels": [
+            "13"
+          ]
+        },
+        "viewbox": [
+          720,
+          480
+        ],
+        "chart_marks": [
+          {
+            "key": "bin-0",
+            "kind": "histogram-bin",
+            "value": "5",
+            "tag": "rect",
+            "geometry": {
+              "x": "90",
+              "y": "191.25",
+              "width": "196.666667",
+              "height": "193.75"
+            }
+          },
+          {
+            "key": "bin-1",
+            "kind": "histogram-bin",
+            "value": "7",
+            "tag": "rect",
+            "geometry": {
+              "x": "286.666667",
+              "y": "113.75",
+              "width": "196.666667",
+              "height": "271.25"
+            }
+          },
+          {
+            "key": "bin-2",
+            "kind": "histogram-bin",
+            "value": "6",
+            "tag": "rect",
+            "geometry": {
+              "x": "483.333333",
+              "y": "152.5",
+              "width": "196.666667",
+              "height": "232.5"
+            }
+          }
+        ],
+        "chart_ticks": [
+          {
+            "key": "y:0",
+            "axis": "y",
+            "value": "0",
+            "position": "385",
+            "label": "0"
+          },
+          {
+            "key": "y:2",
+            "axis": "y",
+            "value": "2",
+            "position": "307.5",
+            "label": "2"
+          },
+          {
+            "key": "y:4",
+            "axis": "y",
+            "value": "4",
+            "position": "230",
+            "label": "4"
+          },
+          {
+            "key": "y:6",
+            "axis": "y",
+            "value": "6",
+            "position": "152.5",
+            "label": "6"
+          },
+          {
+            "key": "y:8",
+            "axis": "y",
+            "value": "8",
+            "position": "75",
+            "label": "8"
+          },
+          {
+            "key": "x:0",
+            "axis": "x",
+            "value": "0",
+            "position": "90",
+            "label": "0"
+          },
+          {
+            "key": "x:10",
+            "axis": "x",
+            "value": "10",
+            "position": "286.666667",
+            "label": "10"
+          },
+          {
+            "key": "x:20",
+            "axis": "x",
+            "value": "20",
+            "position": "483.333333",
+            "label": "20"
+          },
+          {
+            "key": "x:30",
+            "axis": "x",
+            "value": "30",
+            "position": "680",
+            "label": "30"
+          }
+        ],
+        "forbidden_visible_labels": [
+          "13"
+        ],
+        "min_phone_font_px": 12.43,
+        "axis": {
+          "x_min": 0.0,
+          "x_max": 30.0,
+          "y_min": 0,
+          "y_max": 8.0,
+          "tick_step": 2.0
+        }
+      },
+      "sha256": "9f37c7e8e3052403a30fb8f96596073711b4ffc6e0de2e8cd9d1cc61f1ea61f5",
+      "width": 720,
+      "height": 480
+    }
+  ],
+  "provenance": {
+    "authoring_method": "original_generated",
+    "style_references": [
+      "backend_resources/sample_papers/TMS 2023 1E Math P2 (QP).pdf",
+      "backend_resources/sample_papers/TMS 2023 1E Math P2 (ANS).pdf",
+      "backend_resources/sample_papers/2022 Sec 2 Express Math EOY Anglo Chinese School with Answers.pdf",
+      "backend_resources/sample_papers/2022 Sec 2 Express Math EOY Canberra Secondary with Answers.pdf",
+      "backend_resources/sample_papers/Math - Sec2 - SA2 - 2023 - Zhonghua Sec.pdf"
+    ],
+    "created_at": "2026-10-15T22:00:00+08:00",
+    "authored_by": "OpenAI Codex",
+    "reviewed_at": null,
+    "reviewed_by": null,
+    "review_notes": "Diagram regenerated from the content data with nextscholar-data-chart-svg-v1; awaiting Mathematics and editorial review."
+  }
+}

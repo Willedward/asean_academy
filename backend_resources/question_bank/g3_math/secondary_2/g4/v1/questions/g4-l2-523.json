@@ -1,0 +1,284 @@
+{
+  "schema_version": "1.0.0",
+  "revision": 4,
+  "stable_key": "g4-l2-523",
+  "bank_key": "g3-sec2-g4-v1",
+  "curriculum_version": "g3_math_v1_draft",
+  "school_level": "secondary_2",
+  "topic_code": "G4",
+  "primary_outcome": "4.3",
+  "title": "Find the vertical height",
+  "difficulty": 2,
+  "calculator_allowed": true,
+  "question_type": "structured",
+  "status": "draft",
+  "stem": [
+    {
+      "type": "text",
+      "text": "Use the labelled right-triangle schematic. The diagram is not drawn to scale."
+    },
+    {
+      "type": "asset_ref",
+      "asset_key": "g4-l2-523-diagram"
+    }
+  ],
+  "parts": [
+    {
+      "position": 1,
+      "label": null,
+      "prompt": [
+        {
+          "type": "text",
+          "text": "During a concert set-up, a light meter on the floor is aimed at the top of a stage scaffold. The sight line makes an angle of 20° with level ground. The horizontal distance is 22 m. Find the vertical height x of the scaffold in metres, correct to 1 decimal place."
+        }
+      ],
+      "marks": 2,
+      "primary_outcome": "4.3",
+      "secondary_outcomes": [],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "rounded_dp",
+        "canonical_answer": "8.0",
+        "canonical_latex": "8.0",
+        "accepted_answers": [
+          "8"
+        ],
+        "absolute_tolerance": null,
+        "rounding_precision": 1,
+        "unit": null
+      },
+      "hints": [
+        {
+          "stage": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Relative to the given angle, identify the vertical side as opposite and the horizontal side as adjacent."
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Use "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\tan 20^{\\circ}=\\frac{x}{22}"
+            },
+            {
+              "type": "text",
+              "text": " and round only the final answer."
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Relative to the 20° angle, x is opposite and the 22 m distance is adjacent, so use the tangent ratio."
+            },
+            {
+              "type": "display_math",
+              "latex": "\\tan 20^\\circ=\\frac{x}{22}"
+            }
+          ],
+          "mark_type": "M",
+          "mark_value": 1
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "display_math",
+              "latex": "x=22\\tan 20^\\circ=8.007\\ldots=8.0"
+            }
+          ],
+          "mark_type": "A",
+          "mark_value": 1
+        }
+      ]
+    }
+  ],
+  "total_marks": 2,
+  "assets": [
+    {
+      "asset_key": "g4-l2-523-diagram",
+      "kind": "geometry",
+      "format": "svg",
+      "path": "assets/g4-l2-523-diagram-r4.svg",
+      "alt_text": "Right-angled triangle on level ground. The sight line makes 20° with the ground, the horizontal distance is 22 m and the vertical height is labelled x. Not drawn to scale.",
+      "generation_spec": {
+        "renderer": "nextscholar-right-triangle-svg-v2",
+        "diagram_kind": "right_triangle",
+        "question_key": "g4-l2-523",
+        "outcome": "4.3",
+        "template": "tangent_opposite",
+        "inputs": {
+          "angle": 20,
+          "adjacent": {
+            "value": 22,
+            "unit": "m"
+          }
+        },
+        "not_to_scale": true,
+        "dimensions": {
+          "angle_degrees": 20.0,
+          "adjacent": {
+            "value": 22,
+            "unit": "m"
+          }
+        },
+        "forbidden_visible_labels": [
+          "8.0",
+          "8",
+          "8.01"
+        ],
+        "unknowns": [
+          {
+            "target": "segment:AB",
+            "label": "x"
+          }
+        ],
+        "task": "find_side_trigonometry",
+        "drawn_to_scale": true,
+        "viewbox": [
+          600.0,
+          307.0
+        ],
+        "points": {
+          "A": [
+            120.0,
+            187.03
+          ],
+          "B": [
+            120.0,
+            56.0
+          ],
+          "C": [
+            480.0,
+            187.03
+          ]
+        },
+        "segments": [
+          {
+            "key": "AB",
+            "from": "A",
+            "to": "B",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "AC",
+            "from": "A",
+            "to": "C",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "BC",
+            "from": "B",
+            "to": "C",
+            "hidden": false,
+            "role": "edge"
+          }
+        ],
+        "right_angles": [
+          {
+            "vertex": "A",
+            "arms": [
+              "B",
+              "C"
+            ],
+            "marker_size": 22
+          }
+        ],
+        "angles": [
+          {
+            "vertex": "C",
+            "arms": [
+              "A",
+              "B"
+            ],
+            "marker_key": "angle-C",
+            "drawn_degrees": 20.0,
+            "degrees": 20.0
+          }
+        ],
+        "angle_markers": [
+          {
+            "marker_key": "angle-C",
+            "center": [
+              480.0,
+              187.03
+            ],
+            "radius": 69.0,
+            "start_ray_point": [
+              120.0,
+              187.03
+            ],
+            "end_ray_point": [
+              120.0,
+              56.0
+            ],
+            "large_arc": 0,
+            "sweep": 1
+          }
+        ],
+        "labels": [
+          {
+            "text": "20°",
+            "target": "angle:C"
+          },
+          {
+            "text": "x",
+            "target": "segment:AB"
+          },
+          {
+            "text": "22 m",
+            "target": "segment:AC"
+          },
+          {
+            "text": "sight line",
+            "target": "segment:BC"
+          }
+        ],
+        "relationships": [
+          {
+            "type": "length_ratio",
+            "segments": [
+              "AB",
+              "AC"
+            ],
+            "value": 0.364,
+            "tolerance": 0.02
+          }
+        ],
+        "min_phone_font_px": 13.13
+      },
+      "sha256": "09664f52599657bd9531a0f42fbcc12cf3faaf8bde44c429b6ccc2d95a56112e",
+      "width": 600,
+      "height": 307
+    }
+  ],
+  "provenance": {
+    "authoring_method": "original_generated",
+    "style_references": [
+      "backend_resources/sample_papers/TMS 2023 1E Math P2 (QP).pdf",
+      "backend_resources/sample_papers/TMS 2023 1E Math P2 (ANS).pdf",
+      "backend_resources/sample_papers/2022 Sec 2 Express Math EOY Anglo Chinese School with Answers.pdf",
+      "backend_resources/sample_papers/2022 Sec 2 Express Math EOY Canberra Secondary with Answers.pdf",
+      "backend_resources/sample_papers/Math - Sec2 - SA2 - 2023 - Zhonghua Sec.pdf"
+    ],
+    "created_at": "2026-10-14T14:30:00+08:00",
+    "authored_by": "OpenAI Codex",
+    "reviewed_at": null,
+    "reviewed_by": null,
+    "review_notes": "Diagram regenerated from the content data with nextscholar-right-triangle-svg-v2; awaiting Mathematics and editorial review."
+  }
+}

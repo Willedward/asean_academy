@@ -1,0 +1,315 @@
+{
+  "schema_version": "1.0.0",
+  "revision": 3,
+  "stable_key": "g5-l4-516",
+  "bank_key": "g3-sec2-g5-v1",
+  "curriculum_version": "g3_math_v1_draft",
+  "school_level": "secondary_2",
+  "topic_code": "G5",
+  "primary_outcome": "5.6",
+  "title": "Volume of a hollow spherical shell",
+  "difficulty": 4,
+  "calculator_allowed": true,
+  "question_type": "structured",
+  "status": "draft",
+  "stem": [
+    {
+      "type": "text",
+      "text": "Use the labelled mensuration schematic. The diagram is not drawn to scale."
+    },
+    {
+      "type": "asset_ref",
+      "asset_key": "g5-l4-516-diagram"
+    }
+  ],
+  "parts": [
+    {
+      "position": 1,
+      "label": null,
+      "prompt": [
+        {
+          "type": "text",
+          "text": "A chocolate egg is modelled as a round shell of chocolate. The hollow spherical shell has outer radius 6 cm and inner radius 4 cm. Find the volume of chocolate in cm³, correct to 1 decimal place."
+        }
+      ],
+      "marks": 4,
+      "primary_outcome": "5.6",
+      "secondary_outcomes": [],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "rounded_dp",
+        "canonical_answer": "636.7",
+        "canonical_latex": "636.7",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": 1,
+        "unit": null
+      },
+      "hints": [
+        {
+          "stage": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "The material is the outer sphere with the inner space removed."
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Subtract the inner sphere’s volume from the outer sphere’s volume."
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Volume of the outer sphere:"
+            },
+            {
+              "type": "display_math",
+              "latex": "\\frac43\\pi(6)^3=288\\pi"
+            }
+          ],
+          "mark_type": "M",
+          "mark_value": 1
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Volume of the inner space:"
+            },
+            {
+              "type": "display_math",
+              "latex": "\\frac43\\pi(4)^3=\\frac{256}{3}\\pi"
+            }
+          ],
+          "mark_type": "M",
+          "mark_value": 1
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "Subtract."
+            },
+            {
+              "type": "display_math",
+              "latex": "V=288\\pi-\\frac{256}{3}\\pi=\\frac{608}{3}\\pi=636.696\\ldots"
+            }
+          ],
+          "mark_type": "M",
+          "mark_value": 1
+        },
+        {
+          "position": 4,
+          "content": [
+            {
+              "type": "display_math",
+              "latex": "V=636.7\\text{ cm}^3"
+            }
+          ],
+          "mark_type": "A",
+          "mark_value": 1
+        }
+      ]
+    }
+  ],
+  "total_marks": 4,
+  "assets": [
+    {
+      "asset_key": "g5-l4-516-diagram",
+      "kind": "geometry",
+      "format": "svg",
+      "path": "assets/g5-l4-516-diagram-r3.svg",
+      "alt_text": "Hollow spherical shell: an outer sphere of radius R = 6 cm with a dashed concentric inner sphere of radius r = 4 cm. Not drawn to scale.",
+      "generation_spec": {
+        "renderer": "nextscholar-mensuration-svg-v2",
+        "diagram_kind": "hollow_sphere",
+        "question_key": "g5-l4-516",
+        "outcome": "5.6",
+        "template": "hollow_shell",
+        "inputs": {
+          "outer_radius": {
+            "value": 6,
+            "unit": "cm"
+          },
+          "inner_radius": {
+            "value": 4,
+            "unit": "cm"
+          }
+        },
+        "not_to_scale": true,
+        "dimensions": {
+          "outer_radius": {
+            "value": 6,
+            "unit": "cm"
+          },
+          "inner_radius": {
+            "value": 4,
+            "unit": "cm"
+          }
+        },
+        "forbidden_visible_labels": [
+          "636.7",
+          "636.70",
+          "904.8",
+          "904.78",
+          "268.1",
+          "268.08"
+        ],
+        "unknowns": [],
+        "solids": [
+          {
+            "type": "sphere",
+            "points": {
+              "O": "O",
+              "E": "E",
+              "D1": "D1",
+              "D2": "D2"
+            },
+            "inner_sphere": "inner"
+          }
+        ],
+        "viewbox": [
+          600.0,
+          470.0
+        ],
+        "points": {
+          "O": [
+            300.0,
+            215.0
+          ],
+          "E": [
+            426.4,
+            108.94
+          ],
+          "I": [
+            215.74,
+            285.71
+          ]
+        },
+        "segments": [
+          {
+            "key": "OE",
+            "from": "O",
+            "to": "E",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "OI",
+            "from": "O",
+            "to": "I",
+            "hidden": false,
+            "role": "edge"
+          }
+        ],
+        "circles": {
+          "sphere": {
+            "center": "O",
+            "radius": 165.0,
+            "hidden": false
+          },
+          "inner": {
+            "center": "O",
+            "radius": 110.0,
+            "hidden": true
+          }
+        },
+        "right_angles": [],
+        "leaders": [
+          {
+            "target": "segment:OE",
+            "from": [
+              373.31,
+              153.49
+            ],
+            "to": [
+              471.39,
+              114.25
+            ]
+          }
+        ],
+        "labels": [
+          {
+            "text": "R = 6 cm",
+            "target": "segment:OE"
+          },
+          {
+            "text": "r = 4 cm",
+            "target": "segment:OI"
+          }
+        ],
+        "relationships": [
+          {
+            "type": "circle_centre",
+            "circle": "sphere",
+            "point": "O"
+          },
+          {
+            "type": "on_circle",
+            "circle": "sphere",
+            "points": [
+              "E"
+            ]
+          },
+          {
+            "type": "circle_centre",
+            "circle": "inner",
+            "point": "O"
+          },
+          {
+            "type": "on_circle",
+            "circle": "inner",
+            "points": [
+              "I"
+            ]
+          },
+          {
+            "type": "hidden_circle",
+            "circle": "inner"
+          },
+          {
+            "type": "circle_ratio",
+            "circles": [
+              "inner",
+              "sphere"
+            ],
+            "value": 0.6667,
+            "tolerance": 0.01
+          }
+        ],
+        "min_phone_font_px": 13.13
+      },
+      "sha256": "539474bff20f6cf4a0e7d62c2019d77590441e7b5b1b83af432a8115ab985040",
+      "width": 600,
+      "height": 470
+    }
+  ],
+  "provenance": {
+    "authoring_method": "original_generated",
+    "style_references": [
+      "backend_resources/sample_papers/TMS 2023 1E Math P2 (QP).pdf",
+      "backend_resources/sample_papers/TMS 2023 1E Math P2 (ANS).pdf",
+      "backend_resources/sample_papers/2022 Sec 2 Express Math EOY Anglo Chinese School with Answers.pdf",
+      "backend_resources/sample_papers/2022 Sec 2 Express Math EOY Canberra Secondary with Answers.pdf",
+      "backend_resources/sample_papers/Math - Sec2 - SA2 - 2023 - Zhonghua Sec.pdf"
+    ],
+    "created_at": "2026-10-14T19:00:00+08:00",
+    "authored_by": "OpenAI Codex",
+    "reviewed_at": null,
+    "reviewed_by": null,
+    "review_notes": "Diagram regenerated from the content data with nextscholar-mensuration-svg-v2; awaiting Mathematics and editorial review."
+  }
+}

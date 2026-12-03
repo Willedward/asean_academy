@@ -1,0 +1,308 @@
+{
+  "schema_version": "1.0.0",
+  "revision": 4,
+  "stable_key": "g4-l5-501",
+  "bank_key": "g3-sec2-g4-v1",
+  "curriculum_version": "g3_math_v1_draft",
+  "school_level": "secondary_2",
+  "topic_code": "G4",
+  "primary_outcome": "4.2",
+  "title": "Use perimeter and verify a right angle",
+  "difficulty": 5,
+  "calculator_allowed": true,
+  "question_type": "structured",
+  "status": "draft",
+  "stem": [
+    {
+      "type": "text",
+      "text": "Use the labelled triangle. The diagram is not drawn to scale."
+    },
+    {
+      "type": "asset_ref",
+      "asset_key": "g4-l5-501-diagram"
+    }
+  ],
+  "parts": [
+    {
+      "position": 1,
+      "label": null,
+      "prompt": [
+        {
+          "type": "text",
+          "text": "A triangular vegetable plot beside an aquaculture walkway has perimeter 84 m. Two sides measure 12 m and 35 m. Find the third side x, then verify that the triangle is right-angled. Enter x only."
+        }
+      ],
+      "marks": 5,
+      "primary_outcome": "4.2",
+      "secondary_outcomes": [],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "37",
+        "canonical_latex": "37",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "hints": [
+        {
+          "stage": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Use the perimeter to determine the missing side before testing the converse of Pythagoras' theorem."
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Add the three sides and set the total equal to the perimeter to find "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x"
+            },
+            {
+              "type": "text",
+              "text": ". Then check whether the squares of the two shorter sides add up to the square of the longest side."
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "The three sides add up to the perimeter."
+            },
+            {
+              "type": "display_math",
+              "latex": "x+12+35=84"
+            }
+          ],
+          "mark_type": "M",
+          "mark_value": 1
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "display_math",
+              "latex": "x=84-12-35=37"
+            }
+          ],
+          "mark_type": "M",
+          "mark_value": 1
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "The longest side is x, so compare the squares."
+            },
+            {
+              "type": "display_math",
+              "latex": "12^2+35^2=144+1225=1369,\\quad 37^2=1369"
+            }
+          ],
+          "mark_type": "M",
+          "mark_value": 1
+        },
+        {
+          "position": 4,
+          "content": [
+            {
+              "type": "text",
+              "text": "The results are equal, so by the converse of Pythagoras’ theorem the triangle is right-angled, with the right angle opposite the 37 m side."
+            }
+          ],
+          "mark_type": "M",
+          "mark_value": 1
+        },
+        {
+          "position": 5,
+          "content": [
+            {
+              "type": "display_math",
+              "latex": "x=37"
+            }
+          ],
+          "mark_type": "A",
+          "mark_value": 1
+        }
+      ]
+    }
+  ],
+  "total_marks": 5,
+  "assets": [
+    {
+      "asset_key": "g4-l5-501-diagram",
+      "kind": "geometry",
+      "format": "svg",
+      "path": "assets/g4-l5-501-diagram-r4.svg",
+      "alt_text": "Triangle with perimeter 84 m. Two sides are 12 m and 35 m; the third side is labelled x. No angle is marked. Not drawn to scale.",
+      "generation_spec": {
+        "renderer": "nextscholar-right-triangle-svg-v2",
+        "diagram_kind": "right_triangle",
+        "question_key": "g4-l5-501",
+        "outcome": "4.2",
+        "template": "perimeter_verify",
+        "inputs": {
+          "perimeter": {
+            "value": 84,
+            "unit": "m"
+          },
+          "sides": [
+            {
+              "value": 12,
+              "unit": "m"
+            },
+            {
+              "value": 35,
+              "unit": "m"
+            }
+          ]
+        },
+        "not_to_scale": true,
+        "dimensions": {
+          "perimeter": {
+            "value": 84,
+            "unit": "m"
+          },
+          "sides": [
+            {
+              "value": 12,
+              "unit": "m"
+            },
+            {
+              "value": 35,
+              "unit": "m"
+            }
+          ]
+        },
+        "forbidden_visible_labels": [
+          "37",
+          "right-angled",
+          "right angled",
+          "right angle",
+          "right triangle",
+          "right-triangle",
+          "not right-angled",
+          "90°",
+          "hypotenuse"
+        ],
+        "unknowns": [
+          {
+            "target": "segment:AC",
+            "label": "x"
+          }
+        ],
+        "task": "perimeter_verify",
+        "drawn_to_scale": true,
+        "forbid_right_angle_marker": true,
+        "viewbox": [
+          600.0,
+          317.0
+        ],
+        "points": {
+          "A": [
+            110.0,
+            176.58
+          ],
+          "B": [
+            149.97,
+            60.0
+          ],
+          "C": [
+            490.0,
+            176.58
+          ]
+        },
+        "segments": [
+          {
+            "key": "AB",
+            "from": "A",
+            "to": "B",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "AC",
+            "from": "A",
+            "to": "C",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "BC",
+            "from": "B",
+            "to": "C",
+            "hidden": false,
+            "role": "edge"
+          }
+        ],
+        "right_angles": [],
+        "labels": [
+          {
+            "text": "12 m",
+            "target": "segment:AB"
+          },
+          {
+            "text": "35 m",
+            "target": "segment:BC"
+          },
+          {
+            "text": "x",
+            "target": "segment:AC"
+          }
+        ],
+        "relationships": [
+          {
+            "type": "length_ratio",
+            "segments": [
+              "AB",
+              "AC"
+            ],
+            "value": 0.3243,
+            "tolerance": 0.02
+          },
+          {
+            "type": "length_ratio",
+            "segments": [
+              "BC",
+              "AC"
+            ],
+            "value": 0.9459,
+            "tolerance": 0.02
+          }
+        ],
+        "min_phone_font_px": 13.13
+      },
+      "sha256": "2a9d6dfa48d8b2c15653b5b1dfb7cdef95fea738ebf4793b6e911c9347c8320c",
+      "width": 600,
+      "height": 317
+    }
+  ],
+  "provenance": {
+    "authoring_method": "original_generated",
+    "style_references": [
+      "backend_resources/sample_papers/TMS 2023 1E Math P2 (QP).pdf",
+      "backend_resources/sample_papers/TMS 2023 1E Math P2 (ANS).pdf",
+      "backend_resources/sample_papers/2022 Sec 2 Express Math EOY Anglo Chinese School with Answers.pdf",
+      "backend_resources/sample_papers/2022 Sec 2 Express Math EOY Canberra Secondary with Answers.pdf",
+      "backend_resources/sample_papers/Math - Sec2 - SA2 - 2023 - Zhonghua Sec.pdf"
+    ],
+    "created_at": "2026-10-14T14:30:00+08:00",
+    "authored_by": "OpenAI Codex",
+    "reviewed_at": null,
+    "reviewed_by": null,
+    "review_notes": "Diagram regenerated from the content data with nextscholar-right-triangle-svg-v2; awaiting Mathematics and editorial review."
+  }
+}

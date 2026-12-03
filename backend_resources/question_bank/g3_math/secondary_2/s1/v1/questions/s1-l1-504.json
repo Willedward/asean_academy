@@ -1,0 +1,205 @@
+{
+  "schema_version": "1.0.0",
+  "revision": 4,
+  "stable_key": "s1-l1-504",
+  "bank_key": "g3-sec2-s1-v1",
+  "curriculum_version": "g3_math_v1_draft",
+  "school_level": "secondary_2",
+  "topic_code": "S1",
+  "primary_outcome": "1.7",
+  "title": "Identify a truncated vertical axis",
+  "difficulty": 1,
+  "calculator_allowed": false,
+  "question_type": "structured",
+  "status": "draft",
+  "stem": [
+    {
+      "type": "text",
+      "text": "Use the data display together with the information in the question."
+    },
+    {
+      "type": "asset_ref",
+      "asset_key": "s1-l1-504-diagram"
+    }
+  ],
+  "parts": [
+    {
+      "position": 1,
+      "label": null,
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Use code 1 for a truncated vertical axis, 2 for unequal time spacing, 3 for using raw frequency with unequal class widths, 4 for area-scaled pictures and 5 for a selectively shortened time period. A bar chart begins its vertical axis at 80 although the values are 86 and 90. Enter the issue code."
+        }
+      ],
+      "marks": 1,
+      "primary_outcome": "1.7",
+      "secondary_outcomes": [],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "1",
+        "canonical_latex": "1",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "hints": [
+        {
+          "stage": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Match the construction flaw to the supplied list."
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Focus on the scale, spacing, bar-area rule, symbol area or selected time window."
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "display_math",
+              "latex": "\\text{issue code}=1"
+            }
+          ],
+          "mark_type": "A",
+          "mark_value": 1
+        }
+      ]
+    }
+  ],
+  "total_marks": 1,
+  "assets": [
+    {
+      "asset_key": "s1-l1-504-diagram",
+      "kind": "chart",
+      "format": "svg",
+      "path": "assets/s1-l1-504-diagram-r4.svg",
+      "alt_text": "Bar chart with First: 86, Second: 90.",
+      "generation_spec": {
+        "renderer": "nextscholar-data-chart-svg-v1",
+        "diagram_kind": "bar_chart",
+        "question_key": "s1-l1-504",
+        "outcome": "1.7",
+        "template": "bar_chart",
+        "inputs": {
+          "categories": [
+            "First",
+            "Second"
+          ],
+          "values": [
+            86,
+            90
+          ],
+          "y_min": 80,
+          "y_max": 90,
+          "tick_step": 5
+        },
+        "viewbox": [
+          720,
+          480
+        ],
+        "chart_marks": [
+          {
+            "key": "bar-0",
+            "kind": "bar",
+            "value": "86",
+            "tag": "rect",
+            "geometry": {
+              "x": "149",
+              "y": "217",
+              "width": "177",
+              "height": "168"
+            }
+          },
+          {
+            "key": "bar-1",
+            "kind": "bar",
+            "value": "90",
+            "tag": "rect",
+            "geometry": {
+              "x": "444",
+              "y": "105",
+              "width": "177",
+              "height": "280"
+            }
+          }
+        ],
+        "chart_ticks": [
+          {
+            "key": "y:80",
+            "axis": "y",
+            "value": "80",
+            "position": "385",
+            "label": "80"
+          },
+          {
+            "key": "y:85",
+            "axis": "y",
+            "value": "85",
+            "position": "245",
+            "label": "85"
+          },
+          {
+            "key": "y:90",
+            "axis": "y",
+            "value": "90",
+            "position": "105",
+            "label": "90"
+          },
+          {
+            "key": "x:First",
+            "axis": "x",
+            "value": "First",
+            "position": "237.5",
+            "label": "First"
+          },
+          {
+            "key": "x:Second",
+            "axis": "x",
+            "value": "Second",
+            "position": "532.5",
+            "label": "Second"
+          }
+        ],
+        "forbidden_visible_labels": [],
+        "min_phone_font_px": 12.43,
+        "axis": {
+          "y_min": 80.0,
+          "y_max": 90.0,
+          "tick_step": 5.0
+        }
+      },
+      "sha256": "b3970892363a607751c5399c00454d222ff0074fe5594afabe055ac2a4800776",
+      "width": 720,
+      "height": 480
+    }
+  ],
+  "provenance": {
+    "authoring_method": "original_generated",
+    "style_references": [
+      "backend_resources/sample_papers/TMS 2023 1E Math P2 (QP).pdf",
+      "backend_resources/sample_papers/TMS 2023 1E Math P2 (ANS).pdf",
+      "backend_resources/sample_papers/2022 Sec 2 Express Math EOY Anglo Chinese School with Answers.pdf",
+      "backend_resources/sample_papers/2022 Sec 2 Express Math EOY Canberra Secondary with Answers.pdf",
+      "backend_resources/sample_papers/Math - Sec2 - SA2 - 2023 - Zhonghua Sec.pdf"
+    ],
+    "created_at": "2026-10-15T22:00:00+08:00",
+    "authored_by": "OpenAI Codex",
+    "reviewed_at": null,
+    "reviewed_by": null,
+    "review_notes": "Diagram regenerated from the content data with nextscholar-data-chart-svg-v1; awaiting Mathematics and editorial review."
+  }
+}

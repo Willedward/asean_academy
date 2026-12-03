@@ -1,0 +1,360 @@
+{
+  "schema_version": "1.0.0",
+  "revision": 3,
+  "stable_key": "g5-l4-508",
+  "bank_key": "g3-sec2-g5-v1",
+  "curriculum_version": "g3_math_v1_draft",
+  "school_level": "secondary_2",
+  "topic_code": "G5",
+  "primary_outcome": "5.6",
+  "title": "External area of a joined solid",
+  "difficulty": 4,
+  "calculator_allowed": true,
+  "question_type": "structured",
+  "status": "draft",
+  "stem": [
+    {
+      "type": "text",
+      "text": "Use the labelled mensuration schematic. The diagram is not drawn to scale."
+    },
+    {
+      "type": "asset_ref",
+      "asset_key": "g5-l4-508-diagram"
+    }
+  ],
+  "parts": [
+    {
+      "position": 1,
+      "label": null,
+      "prompt": [
+        {
+          "type": "text",
+          "text": "A buoy is painted all over the outside. The buoy's cone of radius 5 cm and slant height 13 cm is joined base-to-base to a hemisphere of radius 5 cm. Find the external surface area in cm², correct to 1 decimal place."
+        }
+      ],
+      "marks": 4,
+      "primary_outcome": "5.6",
+      "secondary_outcomes": [],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "rounded_dp",
+        "canonical_answer": "361.3",
+        "canonical_latex": "361.3",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": 1,
+        "unit": null
+      },
+      "hints": [
+        {
+          "stage": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "The circular join is internal and must not be counted."
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Add only the cone’s curved area and hemisphere’s curved area."
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Curved area of the cone:"
+            },
+            {
+              "type": "display_math",
+              "latex": "\\pi(5)(13)=65\\pi"
+            }
+          ],
+          "mark_type": "M",
+          "mark_value": 1
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Curved area of the hemisphere:"
+            },
+            {
+              "type": "display_math",
+              "latex": "2\\pi(5)^2=50\\pi"
+            }
+          ],
+          "mark_type": "M",
+          "mark_value": 1
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "The joined circular faces are inside the solid, so add only the two curved areas."
+            },
+            {
+              "type": "display_math",
+              "latex": "S=65\\pi+50\\pi=115\\pi"
+            }
+          ],
+          "mark_type": "M",
+          "mark_value": 1
+        },
+        {
+          "position": 4,
+          "content": [
+            {
+              "type": "display_math",
+              "latex": "S=361.283\\ldots=361.3\\text{ cm}^2"
+            }
+          ],
+          "mark_type": "A",
+          "mark_value": 1
+        }
+      ]
+    }
+  ],
+  "total_marks": 4,
+  "assets": [
+    {
+      "asset_key": "g5-l4-508-diagram",
+      "kind": "geometry",
+      "format": "svg",
+      "path": "assets/g5-l4-508-diagram-r3.svg",
+      "alt_text": "Solid made of a cone joined base to base with a hemisphere of radius r = 5 cm. The cone's slant height is l = 13 cm. The joined circular faces are hidden inside the solid. Not drawn to scale.",
+      "generation_spec": {
+        "renderer": "nextscholar-mensuration-svg-v2",
+        "diagram_kind": "cone_hemisphere",
+        "question_key": "g5-l4-508",
+        "outcome": "5.6",
+        "template": "cone_hemisphere_area",
+        "inputs": {
+          "radius": {
+            "value": 5,
+            "unit": "cm"
+          },
+          "slant_height": {
+            "value": 13,
+            "unit": "cm"
+          }
+        },
+        "not_to_scale": true,
+        "dimensions": {
+          "radius": {
+            "value": 5,
+            "unit": "cm"
+          },
+          "slant_height": {
+            "value": 13,
+            "unit": "cm"
+          }
+        },
+        "forbidden_visible_labels": [
+          "361.3",
+          "361.28",
+          "204.2",
+          "204.20",
+          "157.1",
+          "157.08",
+          "115π"
+        ],
+        "unknowns": [],
+        "solids": [
+          {
+            "type": "cone",
+            "orientation": "vertex_up",
+            "points": {
+              "O": "O",
+              "V": "V",
+              "L": "L",
+              "R": "R"
+            }
+          },
+          {
+            "type": "hemisphere",
+            "open": false,
+            "points": {
+              "O": "hO",
+              "L": "hL",
+              "R": "hR"
+            }
+          }
+        ],
+        "viewbox": [
+          600.0,
+          500.0
+        ],
+        "points": {
+          "hO": [
+            330.0,
+            296.0
+          ],
+          "hL": [
+            225.83,
+            296.0
+          ],
+          "hR": [
+            434.17,
+            296.0
+          ],
+          "O": [
+            330.0,
+            296.0
+          ],
+          "V": [
+            330.0,
+            46.0
+          ],
+          "L": [
+            225.83,
+            296.0
+          ],
+          "R": [
+            434.17,
+            296.0
+          ]
+        },
+        "segments": [
+          {
+            "key": "VL",
+            "from": "V",
+            "to": "L",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "VR",
+            "from": "V",
+            "to": "R",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "OR",
+            "from": "O",
+            "to": "R",
+            "hidden": true,
+            "role": "edge"
+          }
+        ],
+        "ellipses": {
+          "hrim": {
+            "center": "hO",
+            "rx": 104.17,
+            "ry": 35.42
+          },
+          "base": {
+            "center": "O",
+            "rx": 104.17,
+            "ry": 35.42
+          }
+        },
+        "right_angles": [],
+        "leaders": [
+          {
+            "target": "segment:OR",
+            "from": [
+              382.09,
+              296.0
+            ],
+            "to": [
+              436.61,
+              304.18
+            ]
+          }
+        ],
+        "labels": [
+          {
+            "text": "r = 5 cm",
+            "target": "segment:OR"
+          },
+          {
+            "text": "l = 13 cm",
+            "target": "segment:VR"
+          }
+        ],
+        "relationships": [
+          {
+            "type": "vertical",
+            "points": [
+              "V",
+              "O"
+            ]
+          },
+          {
+            "type": "ellipse_centre",
+            "ellipse": "base",
+            "point": "O"
+          },
+          {
+            "type": "on_ellipse",
+            "ellipse": "base",
+            "points": [
+              "L",
+              "R"
+            ]
+          },
+          {
+            "type": "midpoint",
+            "point": "O",
+            "of": [
+              "L",
+              "R"
+            ]
+          },
+          {
+            "type": "same_point",
+            "points": [
+              "hO",
+              "O"
+            ]
+          },
+          {
+            "type": "same_point",
+            "points": [
+              "hR",
+              "R"
+            ]
+          },
+          {
+            "type": "same_point",
+            "points": [
+              "hL",
+              "L"
+            ]
+          }
+        ],
+        "min_phone_font_px": 13.13
+      },
+      "sha256": "fde8723d2132e3045a2c4e090525030475421ec9c7f86a45e5a446df9f96e02d",
+      "width": 600,
+      "height": 500
+    }
+  ],
+  "provenance": {
+    "authoring_method": "original_generated",
+    "style_references": [
+      "backend_resources/sample_papers/TMS 2023 1E Math P2 (QP).pdf",
+      "backend_resources/sample_papers/TMS 2023 1E Math P2 (ANS).pdf",
+      "backend_resources/sample_papers/2022 Sec 2 Express Math EOY Anglo Chinese School with Answers.pdf",
+      "backend_resources/sample_papers/2022 Sec 2 Express Math EOY Canberra Secondary with Answers.pdf",
+      "backend_resources/sample_papers/Math - Sec2 - SA2 - 2023 - Zhonghua Sec.pdf"
+    ],
+    "created_at": "2026-10-14T19:00:00+08:00",
+    "authored_by": "OpenAI Codex",
+    "reviewed_at": null,
+    "reviewed_by": null,
+    "review_notes": "Pre-review cleanup: context rewritten, worked steps split by mark, duplicate dimensions varied where listed; awaiting Mathematics and editorial review."
+  }
+}

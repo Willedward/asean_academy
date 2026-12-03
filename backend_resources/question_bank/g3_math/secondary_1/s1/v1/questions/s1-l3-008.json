@@ -1,0 +1,195 @@
+{
+  "schema_version": "1.0.0",
+  "revision": 3,
+  "stable_key": "s1-l3-008",
+  "bank_key": "g3-sec1-s1-v1",
+  "curriculum_version": "g3_math_v1_draft",
+  "school_level": "secondary_1",
+  "topic_code": "S1",
+  "primary_outcome": "1.4",
+  "title": "Area icon versus true ratio",
+  "difficulty": 3,
+  "calculator_allowed": true,
+  "question_type": "structured",
+  "status": "draft",
+  "stem": [
+    {
+      "type": "text",
+      "text": "Use the data display together with the information in the question."
+    },
+    {
+      "type": "asset_ref",
+      "asset_key": "s1-l3-008-diagram"
+    }
+  ],
+  "parts": [
+    {
+      "position": 1,
+      "label": null,
+      "prompt": [
+        {
+          "type": "text",
+          "text": "The two circular symbols in the figure represent the values shown below them. Divide the displayed area ratio by the true data ratio. Enter the numerical value only."
+        }
+      ],
+      "marks": 3,
+      "primary_outcome": "1.4",
+      "secondary_outcomes": [],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "4",
+        "canonical_latex": "4",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "hints": [
+        {
+          "stage": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Circle area scales with diameter squared."
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Find the ratio of the areas from the diameters and the ratio of the values, then divide."
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Area ratio "
+            },
+            {
+              "type": "inline_math",
+              "latex": "=\\frac{4^2}{1^2}=16"
+            },
+            {
+              "type": "text",
+              "text": " and data ratio "
+            },
+            {
+              "type": "inline_math",
+              "latex": "=\\frac{100}{25}=4"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ],
+          "mark_type": "M",
+          "mark_value": 2
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "inline_math",
+              "latex": "16\\div4=4"
+            }
+          ],
+          "mark_type": "A",
+          "mark_value": 1
+        }
+      ]
+    }
+  ],
+  "total_marks": 3,
+  "assets": [
+    {
+      "asset_key": "s1-l3-008-diagram",
+      "kind": "chart",
+      "format": "svg",
+      "path": "assets/s1-l3-008-diagram-r3.svg",
+      "alt_text": "Two circles: Value 25 with diameter 1 unit and Value 100 with diameter 4 units.",
+      "generation_spec": {
+        "renderer": "nextscholar-data-chart-svg-v1",
+        "diagram_kind": "scaled_icons",
+        "question_key": "s1-l3-008",
+        "outcome": "1.4",
+        "template": "scaled_icons",
+        "inputs": {
+          "shape": "circle",
+          "items": [
+            {
+              "label": "Value 25",
+              "caption": "diameter 1 unit",
+              "width": 1,
+              "height": 1
+            },
+            {
+              "label": "Value 100",
+              "caption": "diameter 4 units",
+              "width": 4,
+              "height": 4
+            }
+          ],
+          "title": "Two circular symbols",
+          "alt_text": "Two circles: Value 25 with diameter 1 unit and Value 100 with diameter 4 units."
+        },
+        "viewbox": [
+          720,
+          480
+        ],
+        "chart_marks": [
+          {
+            "key": "icon-0",
+            "kind": "circle-icon",
+            "value": "1x1",
+            "tag": "circle",
+            "geometry": {
+              "cx": "180",
+              "cy": "310",
+              "r": "30"
+            }
+          },
+          {
+            "key": "icon-1",
+            "kind": "circle-icon",
+            "value": "4x4",
+            "tag": "circle",
+            "geometry": {
+              "cx": "540",
+              "cy": "220",
+              "r": "120"
+            }
+          }
+        ],
+        "chart_ticks": [],
+        "forbidden_visible_labels": [],
+        "min_phone_font_px": 12.43
+      },
+      "sha256": "2b10495fb42b61b526cfaace21fb018ddd1a5d6b12122183185280c7499ebb6b",
+      "width": 720,
+      "height": 480
+    }
+  ],
+  "provenance": {
+    "authoring_method": "original_generated",
+    "style_references": [
+      "backend_resources/sample_papers/TMS 2023 1E Math P2 (QP).pdf",
+      "backend_resources/sample_papers/TMS 2023 1E Math P2 (ANS).pdf",
+      "backend_resources/sample_papers/2022 Sec 2 Express Math EOY Anglo Chinese School with Answers.pdf",
+      "backend_resources/sample_papers/2022 Sec 2 Express Math EOY Canberra Secondary with Answers.pdf",
+      "backend_resources/sample_papers/Math - Sec2 - SA2 - 2023 - Zhonghua Sec.pdf"
+    ],
+    "created_at": "2026-10-13T16:00:00+08:00",
+    "authored_by": "OpenAI Codex",
+    "reviewed_at": null,
+    "reviewed_by": null,
+    "review_notes": "Diagram regenerated from the content data with nextscholar-data-chart-svg-v1; awaiting Mathematics and editorial review."
+  }
+}

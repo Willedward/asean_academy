@@ -1,0 +1,375 @@
+{
+  "schema_version": "1.0.0",
+  "revision": 4,
+  "stable_key": "g5-l5-003",
+  "bank_key": "g3-sec1-g5-v1",
+  "curriculum_version": "g3_math_v1_draft",
+  "school_level": "secondary_1",
+  "topic_code": "G5",
+  "primary_outcome": "5.3",
+  "title": "Open cylindrical tank",
+  "difficulty": 5,
+  "calculator_allowed": true,
+  "question_type": "structured",
+  "status": "draft",
+  "stem": [
+    {
+      "type": "text",
+      "text": "Use the schematic together with the measurements stated in the question. The diagram is not drawn to scale."
+    },
+    {
+      "type": "asset_ref",
+      "asset_key": "g5-l5-003-diagram"
+    }
+  ],
+  "parts": [
+    {
+      "position": 1,
+      "label": null,
+      "prompt": [
+        {
+          "type": "text",
+          "text": "An open cylindrical tank has radius 7 cm. The base and curved surface together use 594 cm² of metal. Using "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\pi=\\frac{22}{7}"
+        },
+        {
+          "type": "text",
+          "text": ", find the tank's volume in cm³. Enter the numerical value only."
+        }
+      ],
+      "marks": 5,
+      "primary_outcome": "5.3",
+      "secondary_outcomes": [],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "1540",
+        "canonical_latex": "1540",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "hints": [
+        {
+          "stage": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Use the metal area to find the height before finding volume."
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Solve "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\pi r^{2}+2\\pi rh=594"
+            },
+            {
+              "type": "text",
+              "text": ", then use "
+            },
+            {
+              "type": "inline_math",
+              "latex": "V=\\pi r^{2}h"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "display_math",
+              "latex": "154+44h=594"
+            }
+          ],
+          "mark_type": "M",
+          "mark_value": 3
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "display_math",
+              "latex": "h=10"
+            }
+          ],
+          "mark_type": "M",
+          "mark_value": 1
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "display_math",
+              "latex": "V=154(10)=1540"
+            }
+          ],
+          "mark_type": "A",
+          "mark_value": 1
+        }
+      ]
+    }
+  ],
+  "total_marks": 5,
+  "assets": [
+    {
+      "asset_key": "g5-l5-003-diagram",
+      "kind": "geometry",
+      "format": "svg",
+      "path": "assets/g5-l5-003-diagram-r4.svg",
+      "alt_text": "A cylinder that is open at the top, with radius 7 cm and an unknown height marked h. The inside of the rim is shaded, and the far half of the base is dashed. Not drawn to scale.",
+      "generation_spec": {
+        "renderer": "nextscholar-sec1-mensuration-svg-v1",
+        "diagram_kind": "cylinder",
+        "question_key": "g5-l5-003",
+        "outcome": "5.3",
+        "template": "open_cylinder_material",
+        "inputs": {
+          "radius": {
+            "value": 7,
+            "unit": "cm"
+          },
+          "material": {
+            "value": 594,
+            "unit": "cm²"
+          }
+        },
+        "not_to_scale": true,
+        "dimensions": {
+          "radius": {
+            "value": 7,
+            "unit": "cm"
+          }
+        },
+        "forbidden_visible_labels": [
+          "1540",
+          "10",
+          "154",
+          "44",
+          "440"
+        ],
+        "unknowns": [
+          {
+            "target": "segment:A2C2",
+            "label": "h"
+          }
+        ],
+        "drawn_scale": 18.0769,
+        "depth_factor": 1.0,
+        "figures": [
+          {
+            "type": "cylinder",
+            "rim": "rim",
+            "base": "base",
+            "sides": [
+              "A1C1",
+              "A2C2"
+            ],
+            "radius": "OA2",
+            "open_top": true,
+            "interior": "#c5dcd8",
+            "segments": [
+              "A1C1",
+              "A2C2",
+              "OA2"
+            ]
+          }
+        ],
+        "measures": [
+          {
+            "segment": "A2C2",
+            "label": "h",
+            "factor": 1.0,
+            "variable": "h",
+            "constant": 0.0
+          },
+          {
+            "segment": "OA2",
+            "label": "7 cm",
+            "factor": 1.0,
+            "value": 7.0
+          }
+        ],
+        "captions": [
+          "Open top"
+        ],
+        "shades": [
+          "curved-surface"
+        ],
+        "neutral_lengths": [
+          {
+            "variable": "h",
+            "drawn": 13.0,
+            "avoid": 10.0
+          }
+        ],
+        "viewbox": [
+          600.0,
+          437.0
+        ],
+        "points": {
+          "O": [
+            300.0,
+            89.96
+          ],
+          "B": [
+            300.0,
+            324.96
+          ],
+          "A1": [
+            173.46,
+            89.96
+          ],
+          "A2": [
+            426.54,
+            89.96
+          ],
+          "C1": [
+            173.46,
+            324.96
+          ],
+          "C2": [
+            426.54,
+            324.96
+          ]
+        },
+        "segments": [
+          {
+            "key": "A1C1",
+            "from": "A1",
+            "to": "C1",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "A2C2",
+            "from": "A2",
+            "to": "C2",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "OA2",
+            "from": "O",
+            "to": "A2",
+            "hidden": false,
+            "role": "edge"
+          }
+        ],
+        "ellipses": {
+          "base": {
+            "center": "B",
+            "rx": 126.54,
+            "ry": 37.96
+          },
+          "rim": {
+            "center": "O",
+            "rx": 126.54,
+            "ry": 37.96
+          }
+        },
+        "right_angles": [],
+        "leaders": [
+          {
+            "target": "segment:OA2",
+            "from": [
+              363.27,
+              89.96
+            ],
+            "to": [
+              363.27,
+              152.92
+            ]
+          }
+        ],
+        "labels": [
+          {
+            "text": "h",
+            "target": "segment:A2C2"
+          },
+          {
+            "text": "7 cm",
+            "target": "segment:OA2"
+          }
+        ],
+        "relationships": [
+          {
+            "type": "ellipse_centre",
+            "ellipse": "rim",
+            "point": "O"
+          },
+          {
+            "type": "ellipse_centre",
+            "ellipse": "base",
+            "point": "B"
+          },
+          {
+            "type": "on_ellipse",
+            "ellipse": "rim",
+            "points": [
+              "A1",
+              "A2"
+            ]
+          },
+          {
+            "type": "on_ellipse",
+            "ellipse": "base",
+            "points": [
+              "C1",
+              "C2"
+            ]
+          },
+          {
+            "type": "vertical",
+            "points": [
+              "A1",
+              "C1"
+            ]
+          },
+          {
+            "type": "vertical",
+            "points": [
+              "A2",
+              "C2"
+            ]
+          }
+        ],
+        "min_phone_font_px": 13.13
+      },
+      "sha256": "eb184a0dd49896a7814ea469c033413afd7dfd81a7ebd972d29cb1613a17df63",
+      "width": 600,
+      "height": 437
+    }
+  ],
+  "provenance": {
+    "authoring_method": "original_generated",
+    "style_references": [
+      "backend_resources/sample_papers/TMS 2023 1E Math P2 (QP).pdf",
+      "backend_resources/sample_papers/TMS 2023 1E Math P2 (ANS).pdf",
+      "backend_resources/sample_papers/2022 Sec 2 Express Math EOY Anglo Chinese School with Answers.pdf",
+      "backend_resources/sample_papers/2022 Sec 2 Express Math EOY Canberra Secondary with Answers.pdf",
+      "backend_resources/sample_papers/Math - Sec2 - SA2 - 2023 - Zhonghua Sec.pdf"
+    ],
+    "created_at": "2026-10-13T11:30:00+08:00",
+    "authored_by": "OpenAI Codex",
+    "reviewed_at": null,
+    "reviewed_by": null,
+    "review_notes": "Diagram regenerated from the content data with nextscholar-sec1-mensuration-svg-v1; awaiting Mathematics and editorial review."
+  }
+}

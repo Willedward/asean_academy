@@ -1,0 +1,269 @@
+{
+  "schema_version": "1.0.0",
+  "revision": 4,
+  "stable_key": "g4-l1-520",
+  "bank_key": "g3-sec2-g4-v1",
+  "curriculum_version": "g3_math_v1_draft",
+  "school_level": "secondary_2",
+  "topic_code": "G4",
+  "primary_outcome": "4.3",
+  "title": "Find the adjacent side",
+  "difficulty": 1,
+  "calculator_allowed": true,
+  "question_type": "structured",
+  "status": "draft",
+  "stem": [
+    {
+      "type": "text",
+      "text": "Use the labelled right-triangle schematic. The diagram is not drawn to scale."
+    },
+    {
+      "type": "asset_ref",
+      "asset_key": "g4-l1-520-diagram"
+    }
+  ],
+  "parts": [
+    {
+      "position": 1,
+      "label": null,
+      "prompt": [
+        {
+          "type": "text",
+          "text": "A funicular track climbs a hillside at an acute 45° angle to the horizontal. In the right-angled triangle formed with the vertical rise between the stations, the opposite side is 11 m. Find the adjacent side x, the horizontal distance between the two stations, in metres. Enter the numerical value only."
+        }
+      ],
+      "marks": 1,
+      "primary_outcome": "4.3",
+      "secondary_outcomes": [],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "11",
+        "canonical_latex": "11",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "hints": [
+        {
+          "stage": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Tangent compares the opposite and adjacent sides."
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Write "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\tan 45^{\\circ}"
+            },
+            {
+              "type": "text",
+              "text": " as a fraction using the opposite and adjacent sides."
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Relative to the 45° angle, the given side is opposite and x is adjacent, so"
+            },
+            {
+              "type": "display_math",
+              "latex": "\\tan45^\\circ=\\frac{11}{x}=1\\Rightarrow x=11"
+            }
+          ],
+          "mark_type": "A",
+          "mark_value": 1
+        }
+      ]
+    }
+  ],
+  "total_marks": 1,
+  "assets": [
+    {
+      "asset_key": "g4-l1-520-diagram",
+      "kind": "geometry",
+      "format": "svg",
+      "path": "assets/g4-l1-520-diagram-r4.svg",
+      "alt_text": "Right-angled triangle with a marked acute angle of 45°. The side opposite that angle is 11 m and the adjacent side is labelled x. Not drawn to scale.",
+      "generation_spec": {
+        "renderer": "nextscholar-right-triangle-svg-v2",
+        "diagram_kind": "right_triangle",
+        "question_key": "g4-l1-520",
+        "outcome": "4.3",
+        "template": "tangent_adjacent",
+        "inputs": {
+          "angle": 45,
+          "opposite": {
+            "value": 11,
+            "unit": "m"
+          }
+        },
+        "not_to_scale": true,
+        "dimensions": {
+          "angle_degrees": 45.0,
+          "opposite": {
+            "value": 11,
+            "unit": "m"
+          }
+        },
+        "forbidden_visible_labels": [],
+        "forbidden_label_exemptions": [
+          {
+            "value": "11",
+            "reason": "equals a stated value shown on the diagram"
+          }
+        ],
+        "unknowns": [
+          {
+            "target": "segment:AC",
+            "label": "x"
+          }
+        ],
+        "task": "find_side_trigonometry",
+        "drawn_to_scale": true,
+        "viewbox": [
+          600.0,
+          466.0
+        ],
+        "points": {
+          "A": [
+            155.0,
+            346.0
+          ],
+          "B": [
+            155.0,
+            56.0
+          ],
+          "C": [
+            445.0,
+            346.0
+          ]
+        },
+        "segments": [
+          {
+            "key": "AB",
+            "from": "A",
+            "to": "B",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "AC",
+            "from": "A",
+            "to": "C",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "BC",
+            "from": "B",
+            "to": "C",
+            "hidden": false,
+            "role": "edge"
+          }
+        ],
+        "right_angles": [
+          {
+            "vertex": "A",
+            "arms": [
+              "B",
+              "C"
+            ],
+            "marker_size": 22
+          }
+        ],
+        "angles": [
+          {
+            "vertex": "C",
+            "arms": [
+              "A",
+              "B"
+            ],
+            "marker_key": "angle-C",
+            "drawn_degrees": 45.0,
+            "degrees": 45.0
+          }
+        ],
+        "angle_markers": [
+          {
+            "marker_key": "angle-C",
+            "center": [
+              445.0,
+              346.0
+            ],
+            "radius": 46.0,
+            "start_ray_point": [
+              155.0,
+              346.0
+            ],
+            "end_ray_point": [
+              155.0,
+              56.0
+            ],
+            "large_arc": 0,
+            "sweep": 1
+          }
+        ],
+        "labels": [
+          {
+            "text": "45°",
+            "target": "angle:C"
+          },
+          {
+            "text": "11 m",
+            "target": "segment:AB"
+          },
+          {
+            "text": "x",
+            "target": "segment:AC"
+          }
+        ],
+        "relationships": [
+          {
+            "type": "length_ratio",
+            "segments": [
+              "AB",
+              "AC"
+            ],
+            "value": 1.0,
+            "tolerance": 0.02
+          }
+        ],
+        "min_phone_font_px": 13.13
+      },
+      "sha256": "b0c9c603d635714ed3e03fae35cd6195dcc2641770b0e421c153ab3f145a1c8c",
+      "width": 600,
+      "height": 466
+    }
+  ],
+  "provenance": {
+    "authoring_method": "original_generated",
+    "style_references": [
+      "backend_resources/sample_papers/TMS 2023 1E Math P2 (QP).pdf",
+      "backend_resources/sample_papers/TMS 2023 1E Math P2 (ANS).pdf",
+      "backend_resources/sample_papers/2022 Sec 2 Express Math EOY Anglo Chinese School with Answers.pdf",
+      "backend_resources/sample_papers/2022 Sec 2 Express Math EOY Canberra Secondary with Answers.pdf",
+      "backend_resources/sample_papers/Math - Sec2 - SA2 - 2023 - Zhonghua Sec.pdf"
+    ],
+    "created_at": "2026-10-14T14:30:00+08:00",
+    "authored_by": "OpenAI Codex",
+    "reviewed_at": null,
+    "reviewed_by": null,
+    "review_notes": "Pre-review cleanup: context rewritten, worked steps split by mark, duplicate numbers varied where listed; awaiting Mathematics and editorial review."
+  }
+}

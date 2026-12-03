@@ -1,0 +1,247 @@
+{
+  "schema_version": "1.0.0",
+  "revision": 3,
+  "stable_key": "n5-lesson-06",
+  "course_key": "g3-sec1-math",
+  "unit_key": "g3-sec1-n5",
+  "position": 6,
+  "status": "draft",
+  "title": "Addition and subtraction of linear expressions",
+  "summary": "Add and subtract linear expressions by removing brackets correctly and combining only terms with identical variable parts.",
+  "outcomes": [
+    "5.6"
+  ],
+  "prerequisite_lessons": [
+    "n5-lesson-05"
+  ],
+  "estimated_minutes": 45,
+  "objectives": [
+    "Identify like terms by matching their complete variable parts.",
+    "Add and subtract expressions while preserving every sign.",
+    "Verify equivalent expressions through substitution or reverse grouping."
+  ],
+  "mastery_policy_key": "n5-default-v1",
+  "sections": [
+    {
+      "stable_key": "like-terms",
+      "position": 1,
+      "type": "explanation",
+      "title": "Only like terms combine",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Like terms have exactly the same variable part, including every variable and exponent. The terms 4x and −7x are like terms, while 4x and 4x² are not. Constants form their own group. Combine coefficients and keep the shared variable part unchanged."
+        },
+        {
+          "type": "display_math",
+          "latex": "4x-7x=-3x,\\qquad 2ab+5ab=7ab"
+        },
+        {
+          "type": "text",
+          "text": "Addition allows brackets to be removed without changing internal signs. Subtraction is different: subtracting an expression means adding its opposite, so every sign in the subtracted bracket changes. Writing an intermediate line prevents the minus sign from affecting only the first term."
+        }
+      ]
+    },
+    {
+      "stable_key": "expression-subtraction-example",
+      "position": 2,
+      "type": "worked_example",
+      "title": "Worked example: subtract two expressions",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Simplify (9a − 4) − (3a + 7)."
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Rewrite subtraction of the second bracket by changing both signs."
+            },
+            {
+              "type": "display_math",
+              "latex": "9a-4-3a-7"
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Group the a-terms and the constants."
+            },
+            {
+              "type": "display_math",
+              "latex": "(9a-3a)+(-4-7)"
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "Combine each group."
+            },
+            {
+              "type": "display_math",
+              "latex": "6a-11"
+            }
+          ]
+        }
+      ],
+      "verification_note": "For a = 2, the original expression is 14 − 13 = 1, and 6(2) − 11 is also 1."
+    },
+    {
+      "stable_key": "multi-variable-collection",
+      "position": 3,
+      "type": "explanation",
+      "title": "Organise several kinds of terms",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Expressions may contain several variables. Treat x-terms, y-terms and constants as separate columns. A term xy belongs to another group because its variable part contains both x and y. Reordering by the commutative law makes the groups visible without changing their values."
+        },
+        {
+          "type": "display_math",
+          "latex": "3x-2y+5+4y-x-7=(3x-x)+(-2y+4y)+(5-7)"
+        },
+        {
+          "type": "text",
+          "text": "Keep the sign attached to each term while moving it. The expression above simplifies to 2x + 2y − 2. A negative coefficient belongs to the term, so −2y must move as one unit rather than leaving its minus sign behind."
+        }
+      ]
+    },
+    {
+      "stable_key": "two-variable-subtraction-example",
+      "position": 4,
+      "type": "worked_example",
+      "title": "Worked example: subtract with negative terms",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Simplify (5p − 2q + 7) − (−3p + 4q − 6)."
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Change every sign in the second bracket."
+            },
+            {
+              "type": "display_math",
+              "latex": "5p-2q+7+3p-4q+6"
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Group like terms."
+            },
+            {
+              "type": "display_math",
+              "latex": "(5p+3p)+(-2q-4q)+(7+6)"
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "Combine coefficients and constants."
+            },
+            {
+              "type": "display_math",
+              "latex": "8p-6q+13"
+            }
+          ]
+        }
+      ],
+      "verification_note": "With p = 2 and q = 1, both the original and simplified expressions evaluate to 23."
+    },
+    {
+      "stable_key": "equivalence-checks",
+      "position": 5,
+      "type": "explanation",
+      "title": "Use substitution to detect sign errors",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Two expressions are equivalent when they have the same value for every permitted variable choice. Substituting one convenient set of values is a useful error check, although it is not a proof. Values such as 0, 1 and −1 expose missing constants and sign changes quickly."
+        },
+        {
+          "type": "display_math",
+          "latex": "(A)-(B)=A+(-B)"
+        },
+        {
+          "type": "text",
+          "text": "Common errors include combining unlike terms, changing only the first sign after a subtraction bracket, or losing a zero coefficient. If x-terms cancel, write 0x mentally and retain any remaining y-terms and constants. Then present the final expression without the zero term."
+        }
+      ]
+    },
+    {
+      "stable_key": "linear-operations-recall",
+      "position": 6,
+      "type": "active_recall",
+      "title": "Check your understanding",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Simplify (4x + 3) + (2x - 5)."
+        }
+      ],
+      "response": {
+        "type": "algebraic_expression",
+        "comparison_mode": "symbolic_equivalence",
+        "canonical_expression": "6x-2",
+        "canonical_latex": "6x-2",
+        "variables": [
+          "x"
+        ],
+        "domain_constraints": [],
+        "accepted_equivalents": [],
+        "checker_config": {
+          "form": "expanded"
+        }
+      },
+      "feedback": [
+        {
+          "type": "text",
+          "text": "Combine the x-terms and constants separately: 4x + 2x + 3 - 5."
+        }
+      ]
+    },
+    {
+      "stable_key": "n5-lesson-06-summary",
+      "position": 7,
+      "type": "summary",
+      "title": "Method checklist",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Attach each sign to its term, remove addition brackets directly, and change every sign in a subtracted bracket. Group terms only when their full variable parts match, combine their coefficients, and keep constants separate. Check the simplified form with a simple substitution."
+        }
+      ]
+    }
+  ],
+  "assets": [],
+  "provenance": {
+    "authoring_method": "original_authored",
+    "created_at": "2026-10-12T17:30:00+08:00",
+    "authored_by": "ASEAN Academy content team with OpenAI Codex",
+    "reviewed_at": null,
+    "reviewed_by": null,
+    "review_notes": "Expanded to the full lesson-note standard; awaiting Mathematics and editorial review."
+  }
+}

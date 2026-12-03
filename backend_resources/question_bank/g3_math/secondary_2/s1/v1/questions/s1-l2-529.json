@@ -1,0 +1,269 @@
+{
+  "schema_version": "1.0.0",
+  "revision": 5,
+  "stable_key": "s1-l2-529",
+  "bank_key": "g3-sec2-s1-v1",
+  "curriculum_version": "g3_math_v1_draft",
+  "school_level": "secondary_2",
+  "topic_code": "S1",
+  "primary_outcome": "1.7",
+  "title": "Apparent increase in shop sales",
+  "difficulty": 2,
+  "calculator_allowed": true,
+  "question_type": "structured",
+  "status": "draft",
+  "stem": [
+    {
+      "type": "text",
+      "text": "Use the data display together with the information in the question."
+    },
+    {
+      "type": "asset_ref",
+      "asset_key": "s1-l2-529-diagram"
+    }
+  ],
+  "parts": [
+    {
+      "position": 1,
+      "label": null,
+      "prompt": [
+        {
+          "type": "text",
+          "text": "A shop's sales chart begins its vertical axis at 105. The bars for two weeks reach 115 and 125. Relative to the displayed height of the first bar, what percentage increase does the second bar appear to show?"
+        }
+      ],
+      "marks": 2,
+      "primary_outcome": "1.7",
+      "secondary_outcomes": [],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "100",
+        "canonical_latex": "100",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": {
+          "canonical": "%",
+          "accepted": [
+            "%",
+            "percent",
+            "per cent"
+          ],
+          "required": false
+        }
+      },
+      "hints": [
+        {
+          "stage": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Displayed height is measured from the truncated baseline, not from zero."
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "The visible heights are "
+            },
+            {
+              "type": "inline_math",
+              "latex": "115-105"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "125-105"
+            },
+            {
+              "type": "text",
+              "text": ". Compare the increase with the first visible height."
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Measure heights from the truncated baseline. "
+            },
+            {
+              "type": "display_math",
+              "latex": "\\frac{(125-105)-(115-105)}{115-105}\\times100=\\frac{10}{10}\\times100"
+            }
+          ],
+          "mark_type": "M",
+          "mark_value": 1
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "So the apparent increase is "
+            },
+            {
+              "type": "display_math",
+              "latex": "100\\%"
+            }
+          ],
+          "mark_type": "A",
+          "mark_value": 1
+        }
+      ]
+    }
+  ],
+  "total_marks": 2,
+  "assets": [
+    {
+      "asset_key": "s1-l2-529-diagram",
+      "kind": "chart",
+      "format": "svg",
+      "path": "assets/s1-l2-529-diagram-r5.svg",
+      "alt_text": "Bar chart with First: 115, Second: 125.",
+      "generation_spec": {
+        "renderer": "nextscholar-data-chart-svg-v1",
+        "diagram_kind": "bar_chart",
+        "question_key": "s1-l2-529",
+        "outcome": "1.7",
+        "template": "bar_chart",
+        "inputs": {
+          "title": "Weekly sales",
+          "categories": [
+            "First",
+            "Second"
+          ],
+          "values": [
+            115,
+            125
+          ],
+          "y_min": 105,
+          "y_max": 125,
+          "tick_step": 5,
+          "y_label": "Sales",
+          "forbidden_visible_labels": [
+            "100"
+          ]
+        },
+        "viewbox": [
+          720,
+          480
+        ],
+        "chart_marks": [
+          {
+            "key": "bar-0",
+            "kind": "bar",
+            "value": "115",
+            "tag": "rect",
+            "geometry": {
+              "x": "149",
+              "y": "245",
+              "width": "177",
+              "height": "140"
+            }
+          },
+          {
+            "key": "bar-1",
+            "kind": "bar",
+            "value": "125",
+            "tag": "rect",
+            "geometry": {
+              "x": "444",
+              "y": "105",
+              "width": "177",
+              "height": "280"
+            }
+          }
+        ],
+        "chart_ticks": [
+          {
+            "key": "y:105",
+            "axis": "y",
+            "value": "105",
+            "position": "385",
+            "label": "105"
+          },
+          {
+            "key": "y:110",
+            "axis": "y",
+            "value": "110",
+            "position": "315",
+            "label": "110"
+          },
+          {
+            "key": "y:115",
+            "axis": "y",
+            "value": "115",
+            "position": "245",
+            "label": "115"
+          },
+          {
+            "key": "y:120",
+            "axis": "y",
+            "value": "120",
+            "position": "175",
+            "label": "120"
+          },
+          {
+            "key": "y:125",
+            "axis": "y",
+            "value": "125",
+            "position": "105",
+            "label": "125"
+          },
+          {
+            "key": "x:First",
+            "axis": "x",
+            "value": "First",
+            "position": "237.5",
+            "label": "First"
+          },
+          {
+            "key": "x:Second",
+            "axis": "x",
+            "value": "Second",
+            "position": "532.5",
+            "label": "Second"
+          }
+        ],
+        "forbidden_visible_labels": [
+          "100"
+        ],
+        "min_phone_font_px": 12.43,
+        "axis": {
+          "y_min": 105.0,
+          "y_max": 125.0,
+          "tick_step": 5.0
+        }
+      },
+      "sha256": "b4ef1c8361d679eec47ed63733ecf92f5b20ad7d0b8b219a6927b042d674db9e",
+      "width": 720,
+      "height": 480
+    }
+  ],
+  "provenance": {
+    "authoring_method": "original_generated",
+    "style_references": [
+      "backend_resources/sample_papers/TMS 2023 1E Math P2 (QP).pdf",
+      "backend_resources/sample_papers/TMS 2023 1E Math P2 (ANS).pdf",
+      "backend_resources/sample_papers/2022 Sec 2 Express Math EOY Anglo Chinese School with Answers.pdf",
+      "backend_resources/sample_papers/2022 Sec 2 Express Math EOY Canberra Secondary with Answers.pdf",
+      "backend_resources/sample_papers/Math - Sec2 - SA2 - 2023 - Zhonghua Sec.pdf"
+    ],
+    "created_at": "2026-10-15T22:00:00+08:00",
+    "authored_by": "OpenAI Codex",
+    "reviewed_at": null,
+    "reviewed_by": null,
+    "review_notes": "Diagram regenerated from the content data with nextscholar-data-chart-svg-v1; awaiting Mathematics and editorial review."
+  }
+}

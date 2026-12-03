@@ -1,0 +1,41 @@
+{
+  "name": "living-islands-preview",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Preview tooling for Living Islands (not part of the app): type check, tests, lint, the one-file build and the handover marker list.",
+  "scripts": {
+    "check": "tsc -p tsconfig.json",
+    "test": "vitest run --config vitest.config.mjs",
+    "build": "node build.mjs",
+    "verify": "npm run check && npm test && npm run build",
+    "lint": "cd ../.. && eslint -c living-islands-next/preview/scripts/eslint.config.mjs apps/web/src/living-islands",
+    "markers": "node scripts/new-markers.mjs",
+    "shoot": "node ../tools/screenshots/shoot.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@types/katex": "^0.16.8",
+    "clsx": "^2.1.1",
+    "katex": "^0.18.10",
+    "lucide-react": "^0.544.0",
+    "react": "^19.3.0",
+    "react-dom": "^19.3.0",
+    "tailwind-merge": "^3.7.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.3.3",
+    "@types/node": "^22.20.7",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "esbuild": "^0.28.2",
+    "eslint": "^9.39.5",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "playwright-core": "^1.65.1",
+    "tailwindcss": "^4.3.3",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.74.0",
+    "vitest": "^3.2.7"
+  }
+}

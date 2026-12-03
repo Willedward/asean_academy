@@ -1,0 +1,287 @@
+{
+  "schema_version": "1.0.0",
+  "revision": 4,
+  "stable_key": "g5-l2-531",
+  "bank_key": "g3-sec2-g5-v1",
+  "curriculum_version": "g3_math_v1_draft",
+  "school_level": "secondary_2",
+  "topic_code": "G5",
+  "primary_outcome": "5.6",
+  "title": "Curved surface area of a cone",
+  "difficulty": 2,
+  "calculator_allowed": true,
+  "question_type": "structured",
+  "status": "draft",
+  "stem": [
+    {
+      "type": "text",
+      "text": "Use the labelled mensuration schematic. The diagram is not drawn to scale."
+    },
+    {
+      "type": "asset_ref",
+      "asset_key": "g5-l2-531-diagram"
+    }
+  ],
+  "parts": [
+    {
+      "position": 1,
+      "label": null,
+      "prompt": [
+        {
+          "type": "text",
+          "text": "A spire on a model building is shaped as a cone. The cone has radius 10 cm and slant height 26 cm. Find its curved surface area in cm², correct to 1 decimal place."
+        }
+      ],
+      "marks": 2,
+      "primary_outcome": "5.6",
+      "secondary_outcomes": [],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "rounded_dp",
+        "canonical_answer": "816.8",
+        "canonical_latex": "816.8",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": 1,
+        "unit": null
+      },
+      "hints": [
+        {
+          "stage": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Curved surface area uses radius and slant height."
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Use "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\pi r l"
+            },
+            {
+              "type": "text",
+              "text": " with the slant height; do not add the base."
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Curved surface area of a cone:"
+            },
+            {
+              "type": "display_math",
+              "latex": "A=\\pi rl=\\pi\\times10\\times26=260\\pi"
+            }
+          ],
+          "mark_type": "M",
+          "mark_value": 1
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "display_math",
+              "latex": "A=816.814\\ldots=816.8\\text{ cm}^2"
+            }
+          ],
+          "mark_type": "A",
+          "mark_value": 1
+        }
+      ]
+    }
+  ],
+  "total_marks": 2,
+  "assets": [
+    {
+      "asset_key": "g5-l2-531-diagram",
+      "kind": "geometry",
+      "format": "svg",
+      "path": "assets/g5-l2-531-diagram-r4.svg",
+      "alt_text": "Cone with base radius r = 10 cm and slant height l = 26 cm marked along the sloping surface from the vertex to the edge of the base. Not drawn to scale.",
+      "generation_spec": {
+        "renderer": "nextscholar-mensuration-svg-v2",
+        "diagram_kind": "cone",
+        "question_key": "g5-l2-531",
+        "outcome": "5.6",
+        "template": "cone_curved_area",
+        "inputs": {
+          "radius": {
+            "value": 10,
+            "unit": "cm"
+          },
+          "slant_height": {
+            "value": 26,
+            "unit": "cm"
+          }
+        },
+        "not_to_scale": true,
+        "dimensions": {
+          "radius": {
+            "value": 10,
+            "unit": "cm"
+          },
+          "slant_height": {
+            "value": 26,
+            "unit": "cm"
+          }
+        },
+        "forbidden_visible_labels": [
+          "816.8",
+          "816.81",
+          "260π"
+        ],
+        "unknowns": [],
+        "solids": [
+          {
+            "type": "cone",
+            "orientation": "vertex_up",
+            "points": {
+              "O": "O",
+              "V": "V",
+              "L": "L",
+              "R": "R"
+            }
+          }
+        ],
+        "viewbox": [
+          600.0,
+          502.0
+        ],
+        "points": {
+          "O": [
+            340.0,
+            350.0
+          ],
+          "V": [
+            340.0,
+            50.0
+          ],
+          "L": [
+            215.0,
+            350.0
+          ],
+          "R": [
+            465.0,
+            350.0
+          ]
+        },
+        "segments": [
+          {
+            "key": "VL",
+            "from": "V",
+            "to": "L",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "VR",
+            "from": "V",
+            "to": "R",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "OR",
+            "from": "O",
+            "to": "R",
+            "hidden": true,
+            "role": "edge"
+          }
+        ],
+        "ellipses": {
+          "base": {
+            "center": "O",
+            "rx": 125.0,
+            "ry": 42.5
+          }
+        },
+        "right_angles": [],
+        "leaders": [
+          {
+            "target": "segment:OR",
+            "from": [
+              402.5,
+              350.0
+            ],
+            "to": [
+              427.5,
+              421.45
+            ]
+          }
+        ],
+        "labels": [
+          {
+            "text": "r = 10 cm",
+            "target": "segment:OR"
+          },
+          {
+            "text": "l = 26 cm",
+            "target": "segment:VR"
+          }
+        ],
+        "relationships": [
+          {
+            "type": "vertical",
+            "points": [
+              "V",
+              "O"
+            ]
+          },
+          {
+            "type": "ellipse_centre",
+            "ellipse": "base",
+            "point": "O"
+          },
+          {
+            "type": "on_ellipse",
+            "ellipse": "base",
+            "points": [
+              "L",
+              "R"
+            ]
+          },
+          {
+            "type": "midpoint",
+            "point": "O",
+            "of": [
+              "L",
+              "R"
+            ]
+          }
+        ],
+        "min_phone_font_px": 13.13
+      },
+      "sha256": "4d843384a94b487d8c6b71a7cf114b693d9898a33fb3337acec65b44cc39332e",
+      "width": 600,
+      "height": 502
+    }
+  ],
+  "provenance": {
+    "authoring_method": "original_generated",
+    "style_references": [
+      "backend_resources/sample_papers/TMS 2023 1E Math P2 (QP).pdf",
+      "backend_resources/sample_papers/TMS 2023 1E Math P2 (ANS).pdf",
+      "backend_resources/sample_papers/2022 Sec 2 Express Math EOY Anglo Chinese School with Answers.pdf",
+      "backend_resources/sample_papers/2022 Sec 2 Express Math EOY Canberra Secondary with Answers.pdf",
+      "backend_resources/sample_papers/Math - Sec2 - SA2 - 2023 - Zhonghua Sec.pdf"
+    ],
+    "created_at": "2026-10-14T19:00:00+08:00",
+    "authored_by": "OpenAI Codex",
+    "reviewed_at": null,
+    "reviewed_by": null,
+    "review_notes": "Diagram regenerated from the content data with nextscholar-mensuration-svg-v2; awaiting Mathematics and editorial review."
+  }
+}

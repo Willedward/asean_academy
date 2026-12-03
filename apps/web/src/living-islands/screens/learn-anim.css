@@ -1,0 +1,12 @@
+/* Keyframes for the lesson screen and the exam-paper screens (Tailwind can't define them inline).
+ * Used as animate-[li-q3stamp_...], animate-[li-q3rise_...] etc. from screens/learn-ui.ts. li-pin is in components/frame-anim.css. */
+@keyframes li-q3stamp { 0% { transform: scale(2.2) rotate(-20deg); opacity: 0; } 60% { transform: scale(.92) rotate(-6deg); opacity: 1; } 100% { transform: scale(1) rotate(-8deg); } }
+@keyframes li-q3rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@keyframes li-q3hop { 0% { transform: translateY(0); } 35% { transform: translateY(-18px); } 60% { transform: translateY(0); } 78% { transform: translateY(-6px); } 100% { transform: translateY(0); } }
+@keyframes li-q3dance { 0%, 100% { transform: rotate(0) translateY(0); } 20% { transform: rotate(-8deg) translateY(-14px); } 40% { transform: rotate(6deg) translateY(0); } 60% { transform: rotate(-6deg) translateY(-10px); } 80% { transform: rotate(4deg) translateY(0); } }
+@keyframes li-q3shake { 0%, 100% { transform: translateX(0); } 20% { transform: translateX(-5px); } 40% { transform: translateX(5px); } 60% { transform: translateX(-3px); } 80% { transform: translateX(3px); } }
+@keyframes li-tspin { to { transform: rotate(360deg); } }
+
+/* Phase 19: on phone and tablet the learning screens carry data-li-learn (screens/compact-layer.tsx and each
+ * layer's root). No text under 13 px there; desktop keeps the prototype's sizes. */
+[data-li-learn] :is(.text-\[10px\], .text-\[11px\], .text-\[11\.5px\], .text-\[12px\], .text-\[12\.5px\], .text-xs) { font-size: 13px; }
