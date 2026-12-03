@@ -104,7 +104,7 @@ export function recallTutorSource(s: Extract<LessonSection, { type: "active_reca
   return {
     subject: "maths", title: s.title, parts: 1, partWord: "part", marks: null, markScheme: [],
     hints: [{ text: "Look back at the worked example just above. Which step matches this question?" }],
-    whyNot: [], explain: tried && s.feedback.length ? [{ text: s.feedback }] : [],
+    whyNot: [], explain: tried && s.feedback?.length ? [{ text: s.feedback }] : [],
     tried, wrong: st.tries, quick: false, pace: null,
     clueWord: "hint", similar: "The practice paper after this lesson has more like this one, starting easy.",
   };

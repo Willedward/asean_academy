@@ -7,7 +7,7 @@ describe("answer checking", () => {
   it("accepts every real answer in the course (questions and check-yourself)", () => {
     const bad: string[] = [];
     Object.values(sampleCourse.questions).forEach((q) => q.parts.forEach((p) => { if (!checkAnswer(p.response, sampleAnswer(p.response))) bad.push(`${q.key} ${p.response.comparison_mode}`); }));
-    Object.values(sampleCourse.lessons).forEach((l) => l.sections.forEach((s) => { if (s.type === "active_recall" && !checkAnswer(s.response, sampleAnswer(s.response))) bad.push(`${l.key} recall`); }));
+    Object.values(sampleCourse.lessons).forEach((l) => l.sections.forEach((s) => { /* the preview snapshot always has the answer; a recall without one would be an API lesson */ if (s.type === "active_recall" && (!s.response || !checkAnswer(s.response, sampleAnswer(s.response)))) bad.push(`${l.key} recall`); }));
     expect(bad).toEqual([]);
   });
   it("rejects wrong answers and accepts other ways of writing the right one", () => {
