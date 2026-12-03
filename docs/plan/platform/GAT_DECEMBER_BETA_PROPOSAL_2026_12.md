@@ -1,20 +1,88 @@
-# December GAT beta: proposed assessment blueprint
+# GAT plan: December test and the 500-question bank
 
-**Status: proposal for William and Alvaro to review. No content is approved or published by this document.** William reports that juniors who took the assessment describe its format as **100 questions in 60 minutes**. Treat that as the format target for the timed beta test, pending verification against an authoritative current specification. The December scope is one timed test and a small practice set for each type. Short lessons and league rules remain January work. This is a beta learning tool, not a claim to reproduce or predict an official assessment.
+Updated 4 December 2026, Asia/Singapore. Nothing here approves or publishes a question.
 
-| Type | Timed test | Practice | What to assess |
-| --- | ---: | ---: | --- |
-| Odd one out | 20 | 4 | Find the feature that breaks a shared rule. |
-| Sequences | 20 | 4 | Continue a picture or number pattern; find a missing middle. |
-| Pairs and grids | 20 | 4 | Apply one or two changes across a pair or grid. |
-| Overlays | 20 | 4 | Combine, retain or cancel features. |
-| Spatial changes | 20 | 4 | Track rotation, reflection or movement. |
-| **Total** | **100** | **20** | **120 original, reviewed items** |
+## Decided by William, 4 December
 
-**Timing and scoring.** The timed form has 100 items in 60 minutes (36 seconds per item); the server owns the deadline. The proposed beta scoring is one mark per correct answer, zero for unanswered or incorrect, with no negative marking. This scoring rule, the number of choices and the question-type mix still need confirmation before authoring. Show total marks, percentage and type totals after submission. Do not show correctness, hints or explanations during the timed form. Practice is untimed with feedback after a submitted answer, using a separate item pool. Offer one baseline attempt per learner during December; a retake or endline needs a separate decision.
+- **December test:** 30 questions in 18 minutes (36 seconds each, the pace of the reported 100 in 60).
+- **Question bank:** about 500 questions, rotated so a student has **5 different full tests**.
+- **Look:** like the sample puzzles in Alvaro's design (picture puzzles with one right choice).
+- GAT is in the December beta. League and short lessons are January.
 
-**Difficulty target for the timed form.** Provisional mix: 30 introductory, 50 intermediate and 20 demanding items, distributed across types after the type taxonomy is confirmed. Human reviewers, not a word-count heuristic, set the final difficulty. Trial timing with a small learner group before treating the 60-minute form as ready. Provide text alternatives for every visual item and test that the correct choice is unambiguous without relying on colour alone.
+## What that means in numbers
 
-**Release conditions.** William and Alvaro must approve the type mix, form length, timing, scoring and practice scope. Then author original or licensed items with asset rights and provenance, keep practice and timed pools separate, and obtain academic plus editorial review of the exact revisions. Production routes must enforce authentication, eligibility, protected answers, server marking, deadlines, resume and cross-learner denial. Keep GAT hidden from real learners until approved content is published and a staging journey passes.
+| | December | January target |
+| --- | --- | --- |
+| Full tests a student can take | 5 sets of 30 | 5 sets of 100 |
+| Questions in the tests, none repeated | 150 | 500 |
+| Practice questions, kept apart from the tests | 20 to 40 | 100 or more |
 
-**Decisions requested:** Confirm the 100-question, 60-minute reference and the actual question-type mix and choice format. Should the one attempt be called a baseline, or simply a timed check? Is the 20-item practice set in December scope? Which two people will perform the academic and editorial review of each item? The 100-question form requires substantially more authoring and review time than the earlier 30-question proposal.
+The 150 December questions count towards the 500. Practice questions never appear in a test, so they come on
+top of the 500. **To confirm:** 5 sets in December (recommended), or fewer to cut review time.
+
+## Can we make 500? Checked on 4 December
+
+Alvaro's generator (`apps/web/src/living-islands/lib/gatgen.ts`) makes original puzzles from a seed and checks
+each one: one right answer, no two choices alike, answer not guessable from the choices alone. A trial of 600
+seeds per puzzle kind, with 5 choices, gave about 9,500 different puzzles that passed.
+
+| Type | Different puzzles | Type | Different puzzles |
+| --- | ---: | --- | ---: |
+| Cancel the shared part | 600 | Join | 600 |
+| Two line rules | 600 | **Moving square** | **24** |
+| Add then take away | 600 | **Number series** | **160** |
+| Half and half | 600 | Mirror grid | 600 |
+| Overlap shading | 592 | Odd one out | 590 |
+| Instruction picture | 597 | Fill the middle | 324 |
+| Keep the shared part | 600 | **One rule** | **36** |
+| Three rules at once | 547 | A is to B | 1,064 |
+| Two rules at once | 547 | Complete the picture | 533 |
+| | | Next in the row | 324 |
+
+Counts are what the trial found, not the maximum. "Moving square" and "One rule" run out quickly, so each gets only
+a few places in the bank. Passing the checks means a puzzle has one answer under the generator's rules. It does not
+mean it looks like the real test, or that no student could argue for another answer.
+
+## Decision needed first: which types match the real test
+
+**Alvaro marked the generated puzzles as wrong on 3 November, "many are in the wrong format" (note G31). The
+repository does not record which ones or why.** Writing 500 in the wrong format would waste the work and the review.
+
+William and Alvaro mark each type on the sheet below: *matches*, *wrong format (say how)* or *leave out*. Two
+examples per type, with the right choice outlined in green. These examples must not be used as test questions.
+
+![Two sample puzzles for each of the 19 types](assets/gat-question-types-2026-12-04.png)
+
+Also confirm, ideally with someone who sat the test recently:
+
+1. How many choices: 5 (A to E, shown here), 6 or 8.
+2. Black and white only, or some colour.
+3. Whether number series appear at all.
+4. Whether the test gets harder as it goes.
+
+Use memories of the format only. Do not copy real test questions.
+
+## Proposed defaults
+
+- **Scoring:** 1 mark for each right answer, nothing for wrong or blank, no negative marking.
+- **Order:** easy to hard, every set with the same mix of types and difficulty, so scores can be compared.
+- **Attempts:** each set once. A student gets the next unused set. After all five, sets can be retaken and are
+  labelled as a retake.
+- **During the test:** server deadline, no hints, no right or wrong shown. Afterwards: total, and score by type.
+  Answers and explanations for a set are not shown, because they would spoil retakes.
+- **Practice:** untimed, feedback after each answer.
+
+## Steps
+
+| # | Step | Who | Waits for |
+| --- | --- | --- | --- |
+| 1 | Mark the 19 types and answer the four questions above | William and Alvaro | Nothing |
+| 2 | Server support for pictures in questions and choices, type names, sets and rotation, publishing, and access for real students. The test-only gate stays until step 6 | Engineering | Nothing |
+| 3 | Fix any type marked "wrong format" in the generator | Engineering | Step 1 |
+| 4 | Generate the first 150 and the practice set as drafts: text descriptions for every picture, near-duplicates removed, balanced sets | Engineering | Steps 1 to 3 |
+| 5 | Review every question: one clear answer, right format, fair difficulty. At about a minute each, 150 questions is roughly 2½ hours for each reviewer | Two named reviewers | Step 4 |
+| 6 | Publish the approved questions, test on staging, open GAT to beta students | William | Steps 2 and 5 |
+| 7 | Grow to 500 and switch to 100 in 60 | All | January |
+
+Draw questions on the server and send finished pictures. The generator holds the answers, so it must never run in a
+student's browser.
