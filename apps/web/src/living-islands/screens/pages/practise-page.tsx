@@ -225,7 +225,7 @@ function PractiseLive({ props }: { props: PageProps & { tab?: string } }) {
       <div className="h-full overflow-y-auto p-5 text-ns-ink md:p-10">
         <h1 className="text-[32px] font-bold">Practise</h1>
         <p className="mt-2 text-[16px]">Choose what you want to work on today.</p>
-        <div className="mt-6 grid max-w-[900px] gap-4 md:grid-cols-2">
+        <div className="mt-6 grid gap-4 md:grid-cols-2 in-[.pv-desk]:grid-cols-3">
           {options.map(({ title, detail, target }) => (
             <div className="rounded-[18px] border border-[#e4e1d8] bg-white p-5" key={target}>
               <h2 className="text-[21px] font-bold">{title}</h2>

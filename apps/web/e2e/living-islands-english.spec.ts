@@ -91,6 +91,6 @@ test("a learner goes from the English harbour through a lesson to a finished pra
   expect(Number(total[1])).toBe(Number(total[2]) - 1);
 
   await page.getByRole("button", { name: "Back to harbour" }).click();
-  await page.waitForURL(/\/islands$/);
+  await page.waitForURL(/\/islands\?subject=english$/);
   expect(pageErrors).toEqual([]);
 });

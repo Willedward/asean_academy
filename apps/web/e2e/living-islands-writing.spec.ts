@@ -26,7 +26,9 @@ async function finishCheck(page: Page) {
     expect(response.ok(), `${url}: ${await response.text()}`).toBe(true);
     return response.json();
   };
-  const { session_id } = await post("diagnostic-sessions", { purpose: next.purpose });
+  const { session_id } = await post("diagnostic-sessions", {
+    expected_purpose: next.purpose,
+  });
   for (;;) {
     const step = await (
       await page.request.get(`/api/v1/english/diagnostic-sessions/${session_id}/next`)
@@ -90,8 +92,10 @@ test("a learner hands in and reviews an essay, then takes an English mock", asyn
 
   /* review it against each job */
   const review = page.getByRole("region", { name: "Essay self-review form" });
-  for (const band of await review.locator('input[type="radio"][value="3"]').all())
-    await band.check();
+  await expect(review.getByLabel("Overall reflection")).toBeVisible();
+  const bands = await review.locator('input[type="radio"][value="3"]').all();
+  expect(bands).toHaveLength(4);
+  for (const band of bands) await band.check();
   for (const label of ["Evidence from this essay", "One specific improvement action"])
     for (const field of await review.getByLabel(label).all())
       await field.fill("I will add one more specific example.");

@@ -102,6 +102,8 @@ describe("plan and progress words", () => {
   it("works out today's state for the plan", () => {
     expect(planTodayFromApi(d, "2026-12-03", new Set(["2026-12-02"]))).toEqual({ home: "normal", currentLessonState: "practice_completed" });
     expect(planTodayFromApi(d, "2026-12-03", new Set(["2026-11-20"])).home).toBe("back");
+    /* a lesson opened but nothing practised yet is not "away" */
+    expect(planTodayFromApi(d, "2026-12-03", new Set()).home).toBe("normal");
     expect(planTodayFromApi({ ...d, retryTotal: 0 }, "2026-12-03", new Set(["2026-12-03"])).home).toBe("done");
     expect(planTodayFromApi({ ...d, first: true }, "2026-12-03", new Set()).home).toBe("first");
   });

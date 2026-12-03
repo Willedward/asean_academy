@@ -430,7 +430,9 @@ function FullPlanPage(props: PageProps) {
   const p = planPace(x), w = planWeek(x, p), tasks = planToday(x, p, w), t = p.test, back = p.light, first = isFirst(x);
   const { chips, mins } = weekChips(x, p, w);
   const doneDays = w.days.filter((d) => d.kind === "past").length + (pl.days[ti] && (live ? live.practiceDays.has(live.today) : x.home === "done") ? 1 : 0);
-  const marks: [string, string, boolean][] = [["Now", MONTHS[monday.getMonth()]!, false], ["Level 1 done", p.l1Done, false], ["Level 2 done", p.l2Done, false], ["Review weeks", p.reviewFrom, false], ["Test", t.label, true]];
+  /* a learner whose course has one level sees only that level */
+  const hasLevel = (level: number) => !planLive || planLive.order.some((i) => ISLANDS[i]!.level === level);
+  const marks: [string, string, boolean][] = [["Now", MONTHS[(planLive ? today : monday).getMonth()]!, false], ...(hasLevel(1) ? [["Level 1 done", p.l1Done, false] as [string, string, boolean]] : []), ...(hasLevel(2) ? [["Level 2 done", p.l2Done, false] as [string, string, boolean]] : []), ["Review weeks", p.reviewFrom, false], ["Test", t.label, true]];
   const seq = planSeq(planLive?.order);
   const planIntro = live
     ? (back ? "You were away for a few days. No catching up needed: this week is lighter, and the plan starts from where you are." : first ? "Your first week. It starts at island 1 and grows as you go." : "Built from your test date and where you are on the map.")
@@ -557,7 +559,7 @@ function FullPlanPage(props: PageProps) {
             <span className={`m-0 text-[13px] ${MUTED}`}>{t.guess ? "Not sure yet, so April 2027" : t.label + " · change in Settings"}</span>
           </div>
           <div className="flex min-w-0 flex-1 flex-col justify-center gap-2.5">
-            <ol className="relative m-0 grid list-none grid-cols-5 p-0 before:absolute before:left-[7px] before:right-[7px] before:top-[6px] before:h-1 before:rounded-[4px] before:bg-[#f1e4c6] before:content-['']">
+            <ol className={`relative m-0 grid list-none ${marks.length === 4 ? "grid-cols-4" : "grid-cols-5"} p-0 before:absolute before:left-[7px] before:right-[7px] before:top-[6px] before:h-1 before:rounded-[4px] before:bg-[#f1e4c6] before:content-['']`}>
               {marks.map((m, k) => (
                 <li key={m[0]} className={`relative flex flex-col gap-px text-[13px] ${MUTED} last:items-end last:text-right`}>
                   <i className={"relative mb-1 box-border size-4 rounded-full border-[3px] " + (k === 0 ? "border-ns-dark bg-[#f2a93b]" : m[2] ? "border-ns-dark bg-ns-ink" : "border-[#2fb5a5] bg-white")} />

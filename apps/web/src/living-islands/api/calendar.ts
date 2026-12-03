@@ -88,6 +88,7 @@ export function planTodayFromApi(maths: MathsData, today: string, days: Readonly
   if (maths.first) return { home: "first", currentLessonState };
   if (days.has(today) && maths.retryTotal === 0) return { home: "done", currentLessonState };
   const last = [...days].filter((d) => d <= today).sort().pop();
-  if (!last || daysBetween(last, today) >= 4) return { home: "back", currentLessonState };
+  /* no practice day yet: a lesson is open but nothing is practised, so they can't have been away */
+  if (last && daysBetween(last, today) >= 4) return { home: "back", currentLessonState };
   return { home: "normal", currentLessonState };
 }

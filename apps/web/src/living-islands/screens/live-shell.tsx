@@ -28,8 +28,13 @@ import { TryAgainPage } from "./review/try-again-page";
 import { TryAgainCountsContext, playerFor, studentStore, trackLabel, tryAgainCounts, useStudent } from "../student-store";
 import type { RegionHud, RegionState, Subject } from "../types";
 
-/** The sea behind the map where the panel is taller or wider than the drawing (its two blues meet at the same height). */
-const SEA = "linear-gradient(#a8e0d7 76%, #9edbcf 76%)";
+/** The sea behind the map where the panel is taller or wider than the drawing , in each map's own colours. The
+ *  drawing sits at the bottom, so room above it is open sea, and room beside it carries on the sea and the shore. */
+const SEA: Record<Subject, string> = {
+  maths: "linear-gradient(#a8e0d7 82%, #9ddad0 82%)",
+  english: "linear-gradient(#7cc4dc 91.1%, #0a2a2c 91.1% 91.5%, #e5d3ae 91.5%) left / 50% 100% no-repeat, #7cc4dc",
+  patterns: "#8fd6cf",
+};
 const isSubject = (s: string | undefined): s is Subject => s === "maths" || s === "english" || s === "patterns";
 
 export function LivingIslandsLive({ live, openOn = "maths" }: { live: LiveApp; /** The subject the map opens on. */ openOn?: Subject }) {
@@ -51,7 +56,12 @@ export function LivingIslandsLive({ live, openOn = "maths" }: { live: LiveApp; /
     const withTrack = (hud: RegionHud): RegionHud => ({ ...hud, eyebrow: `${hud.eyebrow} · ${track}` });
     const up = base.regions.maths.upNext;
     const english: RegionState = { ...base.regions.english, hud: { ...base.regions.english.hud, actions: [{ label: "Essay practice", target: "english-essay" }, { label: "Full mocks", target: "english-mocks" }] } };
-    const gat: RegionState = gatOpen ? base.regions.patterns : {
+    /* only the timed tests have a backend: no daily puzzles, lessons or drills */
+    const gat: RegionState = gatOpen ? {
+      ...base.regions.patterns,
+      hud: { ...base.regions.patterns.hud, line: "Timed tests", actions: [{ label: "All timed tests", target: "rules" }] },
+      upNext: { eyebrow: "GAT", title: "Timed tests", detail: "Tests against the clock. Your answers are marked when you finish.", primary: { label: "Open the tests", target: "gat-home" } },
+    } : {
       ...base.regions.patterns,
       hud: { ...base.regions.patterns.hud, line: "Not open yet", actions: [] },
       upNext: { eyebrow: "GAT", title: "Opening later", detail: "GAT practice isn't open yet. Maths and English are ready for you.", primary: { label: "Go to Maths", target: "map:maths" } },
@@ -147,10 +157,10 @@ export function LivingIslandsLive({ live, openOn = "maths" }: { live: LiveApp; /
                       {page.key === "me" && <MePage key={page.n} {...pageProps} tab={page.tab} onTab={meTab} />}
                       {page.key === "try-again" && <TryAgainPage key={page.n} {...pageProps} live={live.review} tab={page.tab === "later" || page.tab === "cleared" ? page.tab : undefined} />}
                       {page.key === "streak" && <StreakPage key={page.n} {...pageProps} />}
-                      <div className={compact ? "absolute inset-0" : "flex h-full min-h-0 justify-center overflow-hidden rounded-[20px]"} style={{ background: compact ? undefined : SEA, display: page.key === "map" ? undefined : "none" }} inert={page.key !== "map"}>
+                      <div className={compact ? "absolute inset-0" : "flex h-full min-h-0 items-end justify-center overflow-hidden rounded-[20px]"} style={{ background: compact ? undefined : SEA[subject], display: page.key === "map" ? undefined : "none" }} inert={page.key !== "map"}>
                         <LayerHiddenContext.Provider value={page.key !== "map"}>
                           {/* laptop: as wide as the panel, but never taller than it (the drawing is 1280 x 800) */}
-                          <div className={compact ? "contents" : "w-full flex-none"} style={compact ? undefined : { maxWidth: "calc((100dvh - 24px) * 1.6)" }}>
+                          <div className={compact ? "contents" : "w-full flex-none"} style={compact ? undefined : { maxWidth: "calc((100dvh - 24px) * 1.6)", /* hides the drawing's own left edge, where the shore carries on beside it */ clipPath: subject === "english" ? "inset(0 0 0 3px)" : undefined }}>
                             <SubjectMap map={map} soundOn={sounds} goTo={goTo} onSubjectChange={setSubject} onAction={action} />
                           </div>
                         </LayerHiddenContext.Provider>
