@@ -1,13 +1,21 @@
 "use client";
 
-import { useCallback } from "react";
+import { useCallback, useState } from "react";
 import { useRouter } from "next/navigation";
 
+import { TutorContent } from "@/components/tutor-content";
+import { createQuestionReport } from "@/lib/api/question-reports";
+import { useLiveTutor } from "@/living-islands/api/use-live-tutor";
 import { usePracticeSession } from "@/living-islands/api/use-practice-session";
 import { AssetContext } from "@/living-islands/components/blocks";
 import { LiveFrame } from "@/living-islands/components/live-frame";
 import { StudentSession } from "@/living-islands/lib/student-session";
+import {
+  LiveReportSheet,
+  type ReportTarget,
+} from "@/living-islands/screens/misc/report-live";
 import { PracticePaper } from "@/living-islands/screens/practice-paper";
+import { LiveTutorPanel } from "@/living-islands/screens/tutor-panel-live";
 
 /** The practice paper on a real session, inside a StudentSession (audit F-024). */
 export function PracticeApp({
@@ -34,9 +42,44 @@ export function PracticeApp({
   );
 }
 
+/** Keyed by question, so each question has its own conversation. */
+function QuestionTutor({
+  sessionId,
+  questionKey,
+  revision,
+  open,
+  onClose,
+}: {
+  sessionId: string;
+  questionKey: string;
+  revision: number;
+  open: boolean;
+  onClose: () => void;
+}) {
+  const tutor = useLiveTutor(
+    {
+      practiceSessionId: sessionId,
+      questionKey,
+      questionRevision: revision,
+    },
+    open,
+  );
+  if (!open) return null;
+  return (
+    <LiveTutorPanel
+      tutor={tutor}
+      content={(blocks) => <TutorContent blocks={blocks} />}
+      onClose={onClose}
+    />
+  );
+}
+
 function LivePractice({ sessionId }: { sessionId: string }) {
   const router = useRouter();
   const live = usePracticeSession(sessionId);
+  const [report, setReport] = useState<ReportTarget | null>(null);
+  const question = live.question;
+  const revision = question?.revision;
   const back = useCallback(() => {
     router.push("/islands");
     router.refresh();
@@ -60,7 +103,44 @@ function LivePractice({ sessionId }: { sessionId: string }) {
           onClose={back}
           onFinish={back}
           live={live}
+          onReport={
+            question && revision !== undefined
+              ? () =>
+                  setReport({
+                    key: question.key,
+                    title: question.title,
+                    revision,
+                  })
+              : undefined
+          }
+          tutor={
+            question && revision !== undefined
+              ? (panel) => (
+                  <QuestionTutor
+                    key={`${question.key}:${revision}`}
+                    sessionId={sessionId}
+                    questionKey={question.key}
+                    revision={revision}
+                    {...panel}
+                  />
+                )
+              : undefined
+          }
         />
+        {report && (
+          <LiveReportSheet
+            question={report}
+            onClose={() => setReport(null)}
+            send={async (r) => {
+              await createQuestionReport({
+                session_id: sessionId,
+                question_key: report.key,
+                question_revision: report.revision,
+                ...r,
+              });
+            }}
+          />
+        )}
       </AssetContext.Provider>
     </LiveFrame>
   );
