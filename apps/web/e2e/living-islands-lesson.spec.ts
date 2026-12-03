@@ -19,6 +19,8 @@ test("a learner opens a lesson from the map, saves progress, checks an answer an
   page.on("pageerror", (error) => pageErrors.push(error.message));
 
   await page.goto("/islands");
+  /* let the sign-in redirect settle, or it aborts the next page load */
+  await expect(page).toHaveURL(/\/login\?next=/);
   const signIn = await page.request.post("/auth/e2e-session", {
     data: { learner_id: learner.learner_id, email: learner.email },
     headers: { "x-asean-e2e-secret": e2eSecret },
