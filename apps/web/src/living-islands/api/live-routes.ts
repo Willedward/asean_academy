@@ -13,17 +13,17 @@ export type LiveAnswer = { href: string } | { say: string } | null;
 export const COMING_SOON = "This part is still being built in the new look.";
 
 /** The shell's pages that already read the API. Rail buttons for the others answer through liveRoute. */
-export const LIVE_PAGES: ReadonlySet<string> = new Set(["map"]);
+export const LIVE_PAGES: ReadonlySet<string> = new Set(["map", "me", "plan", "streak"]); /* me, plan, streak: slice 6 */
+/** The Me tabs that read the API (slice 6). Readiness, tutors, badges and the league come with later slices. */
+export const LIVE_ME_TABS: ReadonlySet<string> = new Set(["profile", "progress", "settings"]);
 
 /** Targets the shell works out itself, also in the app: the map, an island, and bare words that become full targets. */
-const SHELL_TARGETS = new Set(["map", "island", "lesson", "notes", "checkpoint", "checkpoint-answers", "new-session", "warm-up", "practise", "retry"]);
+const SHELL_TARGETS = new Set(["map", "island", "lesson", "notes", "checkpoint", "checkpoint-answers", "new-session", "warm-up", "practise", "retry", "progress", "plan", "streak"]);
 
 const REVIEW_TARGETS = new Set(["review", "review-list", "try-again"]);
 
 /** Pages of the app as it is today, for buttons whose screen is not ported yet. */
-const PAGE_HREF: Record<string, string> = { me: "/progress" };
 const TARGET_HREF: Record<string, string> = {
-  progress: "/progress",
   readiness: "/diagnostics",
   "final-check": "/diagnostics",
   words: "/english",
@@ -59,7 +59,8 @@ function checkpointAnswer(island: LiveIsland | undefined, home: LearningHome | n
 export function liveRoute(target: string, islands: LiveIsland[], home: LearningHome | null): LiveAnswer {
   const [what = "", arg, arg2] = target.split(":");
   /* a page and its tab, e.g. "page:me:league": only Me's progress tab has a page in the app today */
-  if (what === "page") return arg && PAGE_HREF[arg] && (!arg2 || arg2 === "progress") ? { href: PAGE_HREF[arg] } : { say: COMING_SOON };
+  /* a page, or a Me tab, that does not read the API yet ("page:me:league") */
+  if (what === "page") return arg && LIVE_PAGES.has(arg) && (arg !== "me" || !arg2 || LIVE_ME_TABS.has(arg2)) ? null : { say: COMING_SOON };
   const byKey = (key: string | undefined) => islands.find((i) => i.key === key);
   if ((what === "lesson" || what === "notes" || what === "practise" || what === "retry") && arg && arg2 !== undefined) return lessonAnswer(byKey(arg), Number(arg2) || 0);
   if ((what === "checkpoint" || what === "checkpoint-answers") && arg) return checkpointAnswer(byKey(arg), home);

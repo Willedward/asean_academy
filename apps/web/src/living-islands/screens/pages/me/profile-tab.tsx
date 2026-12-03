@@ -12,6 +12,7 @@ import type { MapProgress, Player, Subject } from "../../../types";
 import { studentStore, useHornbillName, useProfile } from "../../../student-store";
 import { useFocusLook, useLookCopy } from "../../../lib/look";
 import { RANKS, WARDROBE, enCounts, mathsCounts, mathsData, ptCounts, wardrobeOpen } from "./data";
+import { useLiveData } from "../../../api/live-data";
 import { HornbillHead, ProgRing } from "./icons";
 import { FOCUS, PHEAD, eye, h2, kb, small, useCard } from "./ui";
 import { useCompact } from "../../../components/compact";
@@ -30,7 +31,9 @@ export interface ProfileTabProps {
 export function ProfileTab({ player, progress, stage, outfit, onWear, onOpenProgress }: ProfileTabProps) {
   const now = STAGE_INFO[stage], next = STAGE_INFO[stage + 1];
   const unlockNext = WARDROBE.find((w) => w.unlockLevel === player.level + 1);
-  const mc = mathsCounts(mathsData(progress, player)), ec = enCounts(progress), pc = ptCounts(progress);
+  /* port slice 6: the learner's own maths numbers in the app; outfits and unlocks are hidden there (P4) */
+  const live = useLiveData();
+  const mc = mathsCounts(live?.maths ?? mathsData(progress, player)), ec = enCounts(progress), pc = ptCounts(progress);
   const card = useCard(), cc = useCompact();
   const HORNBILL_NAME = useHornbillName();
   const focus = useFocusLook(), copy = useLookCopy();
@@ -120,13 +123,13 @@ export function ProfileTab({ player, progress, stage, outfit, onWear, onOpenProg
           </div>
           <p className={small("text-[13px]")}>{outfitsOn ? "Outfits show on your hornbill." : "Outfits are hidden. Anything you unlock still counts."}</p>
           {outfitsOpen ? <div id="me-outfits" className={cc ? "" : "min-h-0 flex-1 overflow-y-auto"}>
-            {wardrobeGrid}
+            {live ? null : wardrobeGrid}
           </div> : null}
         </div>
       ) : (
         <div className={card("left-10 top-[408px] h-[366px] w-[820px]")}>
           <h2 className={h2()}>Wardrobe</h2>
-          {wardrobeGrid}
+          {live ? null : wardrobeGrid}
         </div>
       )}
 

@@ -13,6 +13,16 @@ import {
   studentProfileFromApi,
   type ApiProfile,
 } from "@/living-islands/api/profile";
+import {
+  mathsDataFromApi,
+  streakFromDays,
+  testMonthToApi,
+  type ApiPracticeDays,
+  type ApiPreferences,
+  type ApiProgress,
+} from "@/living-islands/api/progress";
+import type { LiveData, LivePreferencesChange } from "@/living-islands/api/live-data";
+import { updateLearnerPreferences } from "@/lib/api/identity";
 import { StudentSession } from "@/living-islands/lib/student-session";
 import type { LiveApp } from "@/living-islands/live-app";
 import { LivingIslandsPreview } from "@/living-islands/preview/living-islands-preview";
@@ -27,14 +37,20 @@ import { studentStore } from "@/living-islands/student-store";
  */
 export function LivingIslandsApp({
   profile,
+  preferences,
   today,
   home,
   courses,
+  progress,
+  practiceDays,
 }: {
   profile: ApiProfile;
+  preferences: ApiPreferences | null;
   today: string;
   home: LearningHome;
   courses: CourseMap[];
+  progress: ApiProgress;
+  practiceDays: ApiPracticeDays;
 }) {
   const router = useRouter();
   const map = useMemo(() => liveMap(courses, home), [courses, home]);
@@ -50,22 +66,55 @@ export function LivingIslandsApp({
     [home, map.islands, router],
   );
 
+  /* Save on the server, put the saved values in the store, then refetch the
+     page's data so every screen agrees (port slice 6). */
+  const savePreferences = useCallback(
+    async (change: LivePreferencesChange) => {
+      const saved = await updateLearnerPreferences({
+        ...(change.hornbillName !== undefined
+          ? { hornbill_name: change.hornbillName }
+          : {}),
+        ...(change.testMonth !== undefined
+          ? { test_month: testMonthToApi(change.testMonth) }
+          : {}),
+      });
+      studentStore.setProfile(studentProfileFromApi(profile, saved));
+      router.refresh();
+    },
+    [profile, router],
+  );
+
+  const data = useMemo<LiveData>(() => {
+    const days = new Set(practiceDays.days);
+    return {
+      today,
+      maths: mathsDataFromApi(progress, home, map.islands, map.progress.maths),
+      email: profile.email,
+      practiceDays: days,
+      streakDays: streakFromDays(today, days),
+      savePreferences,
+    };
+  }, [home, map, practiceDays, profile.email, progress, savePreferences, today]);
+
   const live = useMemo<LiveApp>(
     () => ({
       progress: map.progress,
       reviewDue: home.unresolved_retry_count,
-      streakDays: 0,
+      streakDays: data.streakDays,
       open,
       supports: (target) => liveSupports(target, map.islands, home),
+      data,
     }),
-    [home, map, open],
+    [data, home, map, open],
   );
 
   return (
     <StudentSession
       studentId={profile.learner_id}
       today={today}
-      onStart={() => studentStore.setProfile(studentProfileFromApi(profile))}
+      onStart={() =>
+        studentStore.setProfile(studentProfileFromApi(profile, preferences))
+      }
       fallback={
         <p role="status" className="p-8 text-center">
           Loading

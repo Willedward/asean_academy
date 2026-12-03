@@ -1,11 +1,15 @@
 /* ------------------------------------------------------------------------------------------------
  * The student's profile from the learning API (port slice 1, 3 Dec 2026). Pure: no React, no fetching.
- * The API knows the name, email and target track today. The hornbill's name, the test month and the look arrive
- * with the learner preferences endpoint (backend extensions §2); until then they take the app's defaults.
+ * Name, email and track come from the profile; the hornbill's name and the test month from the learner's saved
+ * preferences (GET /me preferences, backend extensions §2), with the app's defaults until they save one.
  * ---------------------------------------------------------------------------------------------- */
 import type { components } from "@/lib/api/schema";
 
 import { DEFAULT_TEST_MONTH } from "../lib/dates";
+import { testMonthFromApi } from "./calendar";
+
+/** The saved preferences the profile reads (GET /me preferences); only these two fields matter here. */
+export interface ProfilePreferences { hornbill_name?: string | null; test_month?: string | null }
 import type { StudentProfile, Track } from "../student-store";
 
 export type ApiProfile = components["schemas"]["ProfileResponse"];
@@ -26,14 +30,14 @@ export function displayNameFromApi(profile: Pick<ApiProfile, "display_name" | "e
 }
 
 /** The profile every screen reads (student-store). A signed-in learner never starts from the sample's numbers. */
-export function studentProfileFromApi(profile: ApiProfile): StudentProfile {
+export function studentProfileFromApi(profile: ApiProfile, preferences?: ProfilePreferences | null): StudentProfile {
   const fullName = displayNameFromApi(profile);
   return {
     firstName: fullName.split(/\s+/)[0] ?? fullName,
     fullName,
-    hornbillName: DEFAULT_HORNBILL_NAME,
+    hornbillName: preferences?.hornbill_name?.trim() || DEFAULT_HORNBILL_NAME,
     track: trackFromApi(profile.target_track),
-    testMonth: DEFAULT_TEST_MONTH,
+    testMonth: testMonthFromApi(preferences?.test_month) ?? DEFAULT_TEST_MONTH,
     outfit: null,
     fresh: true,
   };

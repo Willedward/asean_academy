@@ -39,15 +39,15 @@ describe("liveRoute", () => {
   it("lets the shell handle the map and bare words", () => {
     for (const t of ["map", "island:n1", "lesson", "checkpoint", "warm-up", "practise"]) expect(liveRoute(t, islands, home())).toBeNull();
   });
-  it("opens today's pages for Me, English and the readiness check", () => {
-    expect(liveRoute("page:me", islands, home())).toEqual({ href: "/progress" });
-    expect(liveRoute("page:me:progress", islands, home())).toEqual({ href: "/progress" });
+  it("lets the shell open Me, and today's pages for English and the readiness check", () => {
+    expect(liveRoute("page:me", islands, home())).toBeNull();
+    expect(liveRoute("page:me:progress", islands, home())).toBeNull();
     expect(liveRoute("page:me:league", islands, home())).toEqual({ say: COMING_SOON });
     expect(liveRoute("english-lesson:E1:1", islands, home())).toEqual({ href: "/english" });
     expect(liveRoute("readiness", islands, home())).toEqual({ href: "/diagnostics" });
   });
   it("says 'coming' for everything not built yet, never a sample screen", () => {
-    for (const t of ["page:plan", "page:group", "gat-daily", "league", "billing", "tutoring", "quests", "parent-view:report"]) {
+    for (const t of ["page:group", "gat-daily", "league", "billing", "tutoring", "quests", "parent-view:report"]) {
       expect(liveRoute(t, islands, home())).toEqual({ say: COMING_SOON });
     }
   });

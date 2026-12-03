@@ -23,6 +23,8 @@ import { GOLD_BTN, TEAL_BTN, btnOutline } from "../../components/game-ui";
 import { CheckIcon, GlyphIcon, WithGlyph } from "../../components/icons";
 import { playSfx } from "../../lib/sfx";
 import { useFocusLook } from "../../lib/look";
+import { useLiveData } from "../../api/live-data";
+import { planTodayFromApi } from "../../api/calendar";
 
 /* ------------------------------------------------------------------------------------------------
  * The Plan page (prototype v13 plmod.js planPage, with v25.16 regmod.js: the plan covers every subject).
@@ -197,27 +199,33 @@ function FullPlanPage(props: PageProps) {
     if (typeof r === "string") speak(r);
   };
 
+  /* port slice 6: in the app today's state and the current lesson come from the learner's data */
+  const live = useLiveData();
+  const lt = live ? planTodayFromApi(live.maths, live.today, live.practiceDays) : null;
   const x: PlanInput = {
     island: progress.maths.island,
     lessonsDone: progress.maths.lessonsDone,
     englishModule: progress.english.module,
     englishLesson: progress.english.lesson,
     gatDailyDone: progress.gat.dailyDone,
-    gatDailyGot: SAMPLE_GAT_GOT,
+    gatDailyGot: live ? 0 : SAMPLE_GAT_GOT,
     days: pl.days,
     mix: pl.mix,
     test: pl.test,
-    home: SAMPLE_HOME,
-    currentLessonState: SAMPLE_LESSON_STATE,
+    home: lt?.home ?? SAMPLE_HOME,
+    currentLessonState: lt?.currentLessonState ?? SAMPLE_LESSON_STATE,
     reviewed: false,
     mixedDone: false,
-    recheckLessons: SAMPLE_RECHECK,
-    finalCheckOpen: SAMPLE_FINAL_CHECK_OPEN,
+    recheckLessons: live ? null : SAMPLE_RECHECK, /* no recheck in the beta (Q3-3) */
+    finalCheckOpen: live ? false : SAMPLE_FINAL_CHECK_OPEN,
     readiness: rough ? { state: "short", band: BAND[rough.band] } : SAMPLE_READINESS,
   };
 
   useEffect(() => {
-    if (pl.test !== studentStore.get().profile.testMonth) studentStore.setTestMonth(pl.test);
+    if (pl.test !== studentStore.get().profile.testMonth) {
+      studentStore.setTestMonth(pl.test);
+      if (live) void live.savePreferences({ testMonth: pl.test }).catch(() => undefined); /* port slice 6 */
+    }
     if (!pl.set || pl.editing) return;
     const px = { ...x, days: pl.days, mix: pl.mix }, pace = planPace(px);
     /* today's list goes with it, so the map's Today strip shows the same steps as the plan (QA T2-20) */
