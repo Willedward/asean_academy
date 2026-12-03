@@ -137,9 +137,8 @@ test("a learner practises one type, takes a timed set across a reload, and gets 
   await page.getByRole("button", { name: "Finish the test" }).click();
   await page.getByRole("button", { name: "Hand in" }).click();
   await expect(page.getByRole("heading", { name: "1 of 2 marks" })).toBeVisible();
-  const types = page.getByRole("region", { name: "By question type" });
-  await expect(types).toContainText("Shape patterns");
-  await expect(types).toContainText("Number patterns");
+  /* one question of each type: a score by type would show which answer was right */
+  await expect(page.getByRole("region", { name: "By question type" })).toHaveCount(0);
   await page.reload();
   await expect(page.getByRole("heading", { name: "1 of 2 marks" })).toBeVisible();
 

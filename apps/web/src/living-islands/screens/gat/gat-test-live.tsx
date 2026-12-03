@@ -167,12 +167,13 @@ function GatResultLive({ title, result: r, synthetic, onLeave }: { title: string
         {r.retake && <p className={SMALL}>This was a retake, so some questions may have been familiar.</p>}
         {r.timedOut && <p className={SMALL}>Time ran out, so only the answers saved before then were marked.</p>}
       </section>
-      <section className={CARD} aria-label="By question type">
+      {/* a very short test has no type scores: they would show which answers were right */}
+      {r.families.length > 0 && <section className={CARD} aria-label="By question type">
         <h2 className={H2}>By question type, weakest first</h2>
         <ul className="m-0 flex list-none flex-col gap-1 p-0">
           {r.families.map((f) => <li key={f.key} className="flex justify-between gap-3"><span>{f.label}</span><span className="tabular-nums">{f.score} of {f.max}</span></li>)}
         </ul>
-      </section>
+      </section>}
       <div><button type="button" className={kb()} onClick={onLeave}>Back to GAT tests</button></div>
     </Screen>
   );

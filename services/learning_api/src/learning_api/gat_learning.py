@@ -553,6 +553,38 @@ class GatLearningRepository:
         return row["svg"] if row else None
 
 
+# A type score over one or two questions would tell the learner which answers were right.
+MIN_TYPE_QUESTIONS = 3
+MIXED_TYPE = {"type_key": "gat-mixed", "name": "Other puzzle types"}
+
+
+def _fold_small_types(rows: list[dict]) -> list[dict]:
+    """Combine types with too few questions into one row, so no row gives an answer away.
+
+    The combined row also needs enough questions: with one small type left over, the total
+    minus the other rows would still reveal it, so the next smallest type joins it.
+    """
+
+    rows = sorted(rows, key=lambda row: (row["questions"], row["type_key"]))
+    small = [row for row in rows if row["questions"] < MIN_TYPE_QUESTIONS]
+    kept = rows[len(small) :]
+    while small and kept and sum(row["questions"] for row in small) < MIN_TYPE_QUESTIONS:
+        small.append(kept.pop(0))
+    if sum(row["questions"] for row in small + kept) < MIN_TYPE_QUESTIONS:
+        return []  # A form this short gets a total only.
+    if small:
+        kept.append(
+            {
+                **MIXED_TYPE,
+                "score": sum(row["score"] for row in small),
+                "max_score": sum(row["max_score"] for row in small),
+                "questions": sum(row["questions"] for row in small),
+            }
+        )
+    kept.sort(key=lambda row: (row["type_key"] == MIXED_TYPE["type_key"], row["name"]))
+    return [{key: value for key, value in row.items() if key != "questions"} for row in kept]
+
+
 def score_by_type(items: list[dict], answers: dict[int, str]) -> dict:
     """Unanswered and wrong score nothing; there is no negative marking."""
 
@@ -561,8 +593,15 @@ def score_by_type(items: list[dict], answers: dict[int, str]) -> dict:
         question = item["payload"]
         row = types.setdefault(
             item["type_key"],
-            {"type_key": item["type_key"], "name": item["type_name"], "score": 0, "max_score": 0},
+            {
+                "type_key": item["type_key"],
+                "name": item["type_name"],
+                "score": 0,
+                "max_score": 0,
+                "questions": 0,
+            },
         )
+        row["questions"] += 1
         row["max_score"] += question["marks"]
         if answers.get(item["position"]) == question["correct_choice"]:
             row["score"] += question["marks"]
@@ -574,5 +613,5 @@ def score_by_type(items: list[dict], answers: dict[int, str]) -> dict:
         "percentage": round(100 * score / maximum, 2) if maximum else 0,
         "answered": len(answers),
         "unanswered": len(items) - len(answers),
-        "types": sorted(types.values(), key=lambda row: row["name"]),
+        "types": _fold_small_types(list(types.values())),
     }
