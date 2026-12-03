@@ -19,6 +19,7 @@ test("Me shows the learner's own progress and keeps saved preferences; Plan open
   page.on("pageerror", (error) => pageErrors.push(error.message));
 
   await page.goto("/islands");
+  /* let the sign-in redirect settle, or it aborts the next page load */
   await expect(page).toHaveURL(/\/login\?next=/);
   const signIn = await page.request.post("/auth/e2e-session", {
     data: { learner_id: learner.learner_id, email: learner.email },
