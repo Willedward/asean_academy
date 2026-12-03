@@ -14,9 +14,9 @@ export type LiveAnswer = { href: string } | { say: string } | null;
 export const COMING_SOON = "This part is still being built in the new look.";
 
 /** The shell's pages that already read the API. Rail buttons for the others answer through liveRoute. */
-export const LIVE_PAGES: ReadonlySet<string> = new Set(["map", "try-again", "me", "plan", "streak"]);
+export const LIVE_PAGES: ReadonlySet<string> = new Set(["map", "try-again", "me", "plan", "practise", "streak"]);
 /** The Me tabs that read the API (slice 6). Readiness, tutors and badges come with later slices. */
-export const LIVE_ME_TABS: ReadonlySet<string> = new Set(["profile", "progress", "settings"]);
+export const LIVE_ME_TABS: ReadonlySet<string> = new Set(["profile", "progress", "readiness", "settings"]);
 /** What this learner has beyond the standard screens, as the server says. `league`: slice 11. `gat`: timed tests, on the
  *  test routes only (slice 10). */
 export interface LiveExtras { league?: boolean; gat?: boolean }

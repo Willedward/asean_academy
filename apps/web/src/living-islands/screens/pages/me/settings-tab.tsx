@@ -119,14 +119,18 @@ export function SettingsTab({ player, act }: { player: Player; act: (target: str
             <i className={`absolute left-[2px] top-[2px] h-5 w-5 rounded-full border-2 border-ns-dark bg-white [transition:transform_.18s] motion-reduce:[transition:none] ${lite.lite ? "[transform:translateX(22px)]" : ""}`} />
           </button>
         </div>
-        {!live && <><div className={`${REP} mt-auto`}>
+        {live && <div className={`${REP} mt-auto`}>
+          <div><b className="text-[15px] text-ns-ink">Try again</b><span className={small("text-[13px]", "block")}>See questions due today, coming back later and cleared.</span></div>
+          <button className={kb("g")} type="button" onClick={() => act("review-list")}>Open</button>
+        </div>}
+        {!live && <div className={`${REP} mt-auto`}>
           <div><b className="text-[15px] text-ns-ink">Your parent and shared links</b><span className={small("text-[13px]", "block")}>{parentLinksLine(parentState)}</span></div>
           <button className={kb("g")} type="button" onClick={() => act("shared-links")}>Open</button>
-        </div>
+        </div>}
         <div className={REP}>
-          <div><b className="text-[15px] text-ns-ink">Your question reports</b><span className={small("text-[13px]", "block")}>{QUESTION_REPORTS_SENT} sent. See what happened to each one.</span></div>
+          <div><b className="text-[15px] text-ns-ink">Your question reports</b><span className={small("text-[13px]", "block")}>{live ? "See what happened to each report." : `${QUESTION_REPORTS_SENT} sent. See what happened to each one.`}</span></div>
           <button className={kb("g")} type="button" onClick={() => act("question-reports")}>Open</button>
-        </div></>}
+        </div>
       </div>
 
       {naming && <NameSheet onClose={() => setNaming(false)} />}

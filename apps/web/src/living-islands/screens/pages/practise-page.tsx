@@ -17,6 +17,7 @@ import { masteryAt, slipShort, spotOfIslands } from "../review/mastery";
 import { nextBackLine, useTryAgainCounts } from "../../student-store";
 import { CheckIcon } from "../../components/icons";
 import { PAGE_TITLE, SectionLabel } from "../../components/calm/calm";
+import { useLiveData } from "../../api/live-data";
 
 /* ------------------------------------------------------------------------------------------------
  * Practise, by subject (prototype v24 pracInner / pickerInner, extended in v25.14 by psChips, psEnglish,
@@ -207,6 +208,41 @@ const lessonsLabel = (ks: number[]) => (ks.length === 1 ? `Lesson ${ks[0]! + 1}`
 
 /** tab "mocks" opens the page on Full mocks (phase 18). */
 export function PractisePage(props: PageProps & { tab?: string }) {
+  const live = useLiveData();
+  return live ? <PractiseLive props={props} /> : <PractiseSample {...props} />;
+}
+
+function PractiseLive({ props }: { props: PageProps & { tab?: string } }) {
+  const options = [
+    { title: "Try again", detail: "Review questions due today, coming back later and cleared.", target: "review-list" },
+    { title: "Readiness check", detail: "Take or revisit your Mathematics readiness check.", target: "readiness" },
+    { title: "English check", detail: "Take or revisit your English readiness check.", target: "english-readiness" },
+  ];
+  return (
+    <PageFrame layer="pageL" label="Practise">
+      <div className="h-full overflow-y-auto p-5 text-ns-ink md:p-10">
+        <h1 className="text-[32px] font-bold">Practise</h1>
+        <p className="mt-2 text-[16px]">Choose what you want to work on today.</p>
+        <div className="mt-6 grid max-w-[900px] gap-4 md:grid-cols-2">
+          {options.map(({ title, detail, target }) => (
+            <div className="rounded-[18px] border border-[#e4e1d8] bg-white p-5" key={target}>
+              <h2 className="text-[21px] font-bold">{title}</h2>
+              <p className="mt-2 text-[15px]">{detail}</p>
+              <button className="mt-4 min-h-11 rounded-[12px] bg-[#0f3d40] px-5 font-bold text-white" type="button" onClick={() => props.onAction(target)}>Open</button>
+            </div>
+          ))}
+          <div className="rounded-[18px] border border-[#e4e1d8] bg-white p-5">
+            <h2 className="text-[21px] font-bold">Lessons</h2>
+            <p className="mt-2 text-[15px]">Choose an island or English stop to practise what you have learned.</p>
+            <button className="mt-4 min-h-11 rounded-[12px] bg-[#0f3d40] px-5 font-bold text-white" type="button" onClick={() => props.onNavigate("map")}>Open map</button>
+          </div>
+        </div>
+      </div>
+    </PageFrame>
+  );
+}
+
+function PractiseSample(props: PageProps & { tab?: string }) {
   const { map, progress, onAction, onNavigate } = props;
   const tryAgainNow = useTryAgainCounts();
   const [subj, setSubj] = useState<Chip>(props.tab === "mocks" ? "mocks" : props.subject);

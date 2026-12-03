@@ -52,6 +52,14 @@ describe("liveRoute", () => {
     expect(liveRoute("english-lesson:E1:1", islands, home())).toEqual({ href: "/english" });
     expect(liveRoute("readiness", islands, home())).toEqual({ href: "/islands/readiness" });
     expect(liveRoute("final-check", islands, home())).toEqual({ href: "/islands/readiness" });
+    expect(liveRoute("page:me:readiness", islands, home())).toBeNull();
+  });
+  it("keeps English and gated GAT routes when both slices are active", () => {
+    const english = [{ code: "E1", title: "Vocabulary", purpose: "", stage: "", lessons: [], checkpoint: null, done: false }];
+    const extras = { gat: true, league: false };
+    expect(liveRoute("english-lesson:E1", islands, home(), extras, english)).toEqual({ href: "/islands/english/E1" });
+    expect(liveRoute("gat-home", islands, home(), extras, english)).toEqual({ href: "/islands/gat" });
+    expect(liveRoute("league", islands, home(), extras, english)).toEqual({ say: COMING_SOON });
   });
   it("says 'coming' for everything not built yet, never a sample screen", () => {
     for (const t of ["page:group", "gat-daily", "league", "billing", "tutoring", "quests", "parent-view:report"]) {

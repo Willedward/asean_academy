@@ -76,7 +76,13 @@ export function MePage(props: PageProps & { tab?: string; /** phase 22: tells th
   let body: ReactNode;
   if (tab === "progress")
     body = <ProgressTab player={player} progress={progress} subject={subj} onSubject={pickSubject} fresh={subjFresh} readiness={readiness} onTab={setTab} act={act} goMap={goMap} mastery={props.mastery} />;
-  else if (tab === "readiness") body = <ReadinessTab stage={stage} firstName={firstName} shown={readiness} onShowSample={() => setReadiness(true)} act={act} />;
+  else if (tab === "readiness") body = live ? (
+    <div className="rounded-[20px] border border-[#e4e1d8] bg-white p-6 text-ns-ink">
+      <h2 className="text-[22px] font-bold">Readiness check</h2>
+      <p className="mt-3 text-[16px]">Open your readiness check and report.</p>
+      <button className="mt-5 min-h-11 rounded-[12px] bg-[#0f3d40] px-5 font-bold text-white" type="button" onClick={() => act("readiness")}>Open readiness</button>
+    </div>
+  ) : <ReadinessTab stage={stage} firstName={firstName} shown={readiness} onShowSample={() => setReadiness(true)} act={act} />;
   else if (tab === "tutors") body = <TutorsTab act={act} />;
   else if (tab === "badges") body = <BadgesTab act={act} />;
   else if (tab === "league") body = live ? live.league && <LeagueLive league={live.league} /> : <LeagueTab act={act} />;
