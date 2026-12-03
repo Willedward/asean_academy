@@ -39,8 +39,8 @@ describe("StudentSession", () => {
     view.rerender(app("a", "2026-12-04"));
 
     expect(screen.getByLabelText("Answer")).toBe(input);
-    expect(screen.getByLabelText("Answer")).toHaveValue("42");
-    expect(screen.getByText("Day 4, maths")).toBeInTheDocument();
+    expect((screen.getByLabelText("Answer") as HTMLInputElement).value).toBe("42");
+    expect(screen.getByText("Day 4, maths")).toBeTruthy();
     expect(studentStore.get().plan).toEqual(PLAN);
     expect(loadPlan("a")).toEqual(PLAN);
     expect(today().getDate()).toBe(4);
@@ -54,8 +54,8 @@ describe("StudentSession", () => {
 
     view.rerender(app("b", "2026-12-03"));
 
-    expect(await screen.findByLabelText("Answer")).toHaveValue("");
-    expect(screen.getByText("Day 3, no plan")).toBeInTheDocument();
+    expect((await screen.findByLabelText("Answer") as HTMLInputElement).value).toBe("");
+    expect(screen.getByText("Day 3, no plan")).toBeTruthy();
     expect(studentStore.get().plan).toBeNull();
   });
 });
