@@ -8,7 +8,7 @@ import { HornbillPortrait } from "../../components/hornbills";
 import { ISLANDS } from "../../course";
 import { EggBig, ShareSheet, tw } from "./ob-parts";
 import { useCompact } from "../../components/compact";
-import { BAND, compare, islandFor, reasonFor, statusOf, TOPIC_STATUS, topicLabel, tutorsRead, type CompareRow, type FinalResult, type GroupScore, type ReadinessResult } from "./readiness-data";
+import { BAND, compare, islandFor, labelOf, reasonFor, statusOf, TOPIC_STATUS, tutorsRead, type CompareRow, type FinalResult, type GroupScore, type ReadinessResult } from "./readiness-data";
 
 /* ------------------------------------------------------------------------------------------------
  * The readiness reports (prototype newmod.js dgResultHtml, egmod.js egReport and egMeTab).
@@ -40,8 +40,8 @@ function Bars({ groups, level }: { groups: GroupScore[]; level: 1 | 2 }) {
   const cc = useCompact();
   return (
     <>
-      {groups.filter((x) => topicLabel(x.g).level === level).map((x) => {
-        const t = topicLabel(x.g);
+      {groups.filter((x) => labelOf(x).level === level).map((x) => {
+        const t = labelOf(x);
         return (
           <div className={`grid ${cc ? "grid-cols-[minmax(0,1fr)_56px_72px] text-[15px]" : "grid-cols-[250px_1fr_64px] text-[13px]"} items-center gap-2.5`} key={x.g}>
             <span className="min-w-0 leading-tight" title={`${t.code} · ${t.title}`}>{t.code} · {t.title}</span>

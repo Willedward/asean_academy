@@ -3,4 +3,5 @@
 export { FirstVisit, type FirstVisitProps, type FirstVisitResult } from "./first-visit";
 export { ReadinessCheck, type ReadinessCheckProps } from "./readiness-check";
 export { CompareReport, FirstReport, ReadinessTabs } from "./reports";
-export { BAND, scoreFinal, scoreFirst, sampleFinalAnswers, sampleFirstAnswers, type FinalResult, type ReadinessResult } from "./readiness-data";
+export { BAND, type FinalResult, type ReadinessResult } from "./readiness-data";
+export { scoreFinal, scoreFirst, sampleFinalAnswers, sampleFirstAnswers } from "./readiness-sample";

@@ -3,6 +3,11 @@ import "server-only";
 import type { CourseMapResponse, LessonResponse } from "@/lib/api/course";
 import type { CurrentLearnerResponse } from "@/lib/api/identity";
 import type {
+  DiagnosticNext,
+  DiagnosticResult,
+  DiagnosticSession,
+} from "@/lib/api/diagnostics";
+import type {
   EnglishCourseMapResponse,
   EnglishEssayDraftResponse,
   EnglishEssayPromptResponse,
@@ -217,5 +222,31 @@ export async function getServerPracticeSession(
   return getServerJson(
     session,
     `/api/v1/practice-sessions/${encodeURIComponent(sessionId)}`,
+  );
+}
+
+export async function getServerDiagnosticNext(
+  session: VerifiedSession,
+): Promise<DiagnosticNext> {
+  return getServerJson(session, "/api/v1/diagnostics/next");
+}
+
+export async function getServerDiagnosticSession(
+  session: VerifiedSession,
+  sessionId: string,
+): Promise<DiagnosticSession> {
+  return getServerJson(
+    session,
+    `/api/v1/diagnostics/sessions/${encodeURIComponent(sessionId)}`,
+  );
+}
+
+export async function getServerDiagnosticResult(
+  session: VerifiedSession,
+  sessionId: string,
+): Promise<DiagnosticResult> {
+  return getServerJson(
+    session,
+    `/api/v1/diagnostics/sessions/${encodeURIComponent(sessionId)}/result`,
   );
 }

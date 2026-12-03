@@ -3,7 +3,7 @@
 import { useEffect, useRef, type ReactNode } from "react";
 
 import type { Stage } from "../../art/hornbill-art";
-import { AssetContext, Blocks } from "../../components/blocks";
+import { AssetContext, Blocks, type AssetResolver } from "../../components/blocks";
 import { MathsKeys, insertAtCaret } from "../../components/maths-keys";
 import { readsAs } from "../../lib/answer-check";
 import { Buddy, EggBig, ObCard, ObDots, QTop, tw } from "./ob-parts";
@@ -11,11 +11,7 @@ import { HornbillPortrait } from "../../components/hornbills";
 import { useFocusLook } from "../../lib/look";
 import { useCompact } from "../../components/compact";
 import { useStill } from "../../lib/viewport";
-import {
-  FINAL_FORM, FIRST_FORM, diagnosticAsset, emptyAnswers, isAnswered, partMax, scoreFinal, scoreFirst, topicLabel,
-  type Answers, type FinalResult, type ReadinessResult,
-} from "./readiness-data";
-import { SHORT_FORM } from "./short-check";
+import { isAnswered, partMax, topicLabel, type Answers, type CheckForm, type FinalResult, type ReadinessResult } from "./readiness-data";
 
 /* ------------------------------------------------------------------------------------------------
  * One run of a readiness check (prototype newmod.js obRender steps intro/q/review/marking, egmod.js egRender).
@@ -27,6 +23,9 @@ import { SHORT_FORM } from "./short-check";
  * kind "short" (phase 21): the 12-question public check. Its intro and end pages are the public page's own
  * (short-check-flow.tsx); here it only uses the questions and the review, and "Hand in" goes straight to "result"
  * without marking, because nothing about the result shows before sign-up.
+ * Port slice 5: the form, its diagrams and what "Submit" does come in as props, so this file holds no answers. The
+ * preview passes check-sample.ts (bundled forms, browser marking); the app passes the API's form and submits it to
+ * the server, which marks it (`serverMarked`).
  * ---------------------------------------------------------------------------------------------- */
 
 export type CheckKind = "first" | "final" | "short";
@@ -43,8 +42,6 @@ export interface CheckRun {
   final?: FinalResult;
 }
 
-export const formFor = (kind: CheckKind) => (kind === "first" ? FIRST_FORM : kind === "short" ? SHORT_FORM : FINAL_FORM);
-export const newCheckRun = (kind: CheckKind, step: CheckStep = "intro"): CheckRun => ({ step, started: false, n: 0, ans: emptyAnswers(formFor(kind)), share: false });
 
 /* The question paper (prototype .q3 in the #obL layer). MathsKeys, readsAs and Blocks bring their own Tailwind. */
 const PAPER = [
@@ -57,13 +54,6 @@ const FONT_Q = "li-title font-ns font-medium";
 const SKIP = "min-h-[44px] cursor-pointer border-0 bg-transparent px-1.5 py-0 text-[13px] font-extrabold text-[#4e6667] underline underline-offset-3 disabled:cursor-not-allowed disabled:no-underline disabled:opacity-45";
 
 
-/** Marks the answers and moves to "marking" (the timer in CheckFlow then shows the result). */
-export function submitRun(kind: CheckKind, run: CheckRun, first?: ReadinessResult): CheckRun {
-  if (kind === "short") return { ...run, step: "result" };
-  return kind === "first"
-    ? { ...run, step: "marking", first: scoreFirst(run.ans) }
-    : { ...run, step: "marking", first: run.first ?? first, final: scoreFinal(run.ans) };
-}
 
 export interface CheckFlowProps {
   kind: CheckKind;
@@ -82,10 +72,20 @@ export interface CheckFlowProps {
   onScored: (run: CheckRun) => void;
   /** Drawn for step "result". */
   result: ReactNode;
+  /** The questions (preview: check-sample.ts; app: api/readiness.ts formFromApi). */
+  form: CheckForm;
+  /** Diagrams for the questions. */
+  assets: AssetResolver;
+  /** "Submit" on the review step. The preview marks in the browser; the app sends the answers to the server. */
+  onSubmit: () => void;
+  /** The app (port slice 5): the server marks the check. Every question needs an answer before submitting (the
+   *  API's rule), the marking step waits for the server instead of a timer, and a failed submit shows `submitError`. */
+  serverMarked?: boolean;
+  submitError?: string | null;
 }
 
-export function CheckFlow({ kind, run, setRun, stage, egg, dots, dotsOf = 4, onLeave, onScored, result }: CheckFlowProps) {
-  const form = formFor(kind), items = form.items, N = items.length, first = kind === "first", short = kind === "short";
+export function CheckFlow({ kind, run, setRun, stage, egg, dots, dotsOf = 4, onLeave, onScored, result, form, assets, onSubmit, serverMarked, submitError }: CheckFlowProps) {
+  const items = form.items, N = items.length, first = kind === "first", short = kind === "short";
   const name = short ? "Maths check" : first ? "Readiness check" : "Final readiness check";
 
   const still = useStill();
@@ -93,10 +93,10 @@ export function CheckFlow({ kind, run, setRun, stage, egg, dots, dotsOf = 4, onL
   const scored = useRef(onScored);
   scored.current = onScored;
   useEffect(() => {
-    if (run.step !== "marking") return;
+    if (run.step !== "marking" || serverMarked) return; /* the app moves on when the server's result arrives */
     const t = window.setTimeout(() => { const next = { ...run, step: "result" as const }; setRun(next); scored.current(next); }, still ? 0 : first ? 1300 : 1400);
     return () => window.clearTimeout(t);
-  }, [run, setRun, first, still]);
+  }, [run, setRun, first, still, serverMarked]);
   useEffect(() => { if (run.step === "q") (document.getElementById("rcAns0") as HTMLInputElement | null)?.focus({ preventScroll: true }); }, [run.step, run.n]);
 
   const side = (first || short) && egg ? "egg" : "bird";
@@ -123,7 +123,7 @@ export function CheckFlow({ kind, run, setRun, stage, egg, dots, dotsOf = 4, onL
         <h1 className={tw.h1}>{run.started ? "Welcome back! Pick up where you left off" : "First, let's see where you start"}</h1>
         <ul className={tw.rules}>
           <li><b>38 questions</b> across Level 1 and Level 2 maths. About an hour.</li>
-          <li><b>No hints and no timer.</b> Skip any question you can&apos;t do yet.</li>
+          <li><b>No hints and no timer.</b> {serverMarked ? <>Skip and come back, but every question needs an answer before you submit: give your best try.</> : <>Skip any question you can&apos;t do yet.</>}</li>
           <li>Your answers <b>save as you go</b>, so you can stop and come back.</li>
           <li>You get a <b>report</b> that shows where to start. It is not a score for the scholarship.</li>
         </ul>
@@ -151,7 +151,7 @@ export function CheckFlow({ kind, run, setRun, stage, egg, dots, dotsOf = 4, onL
       </ObCard>
     );
   } else if (run.step === "q") {
-    const q = items[run.n]!, t = topicLabel(q.group), vals = run.ans[run.n] ?? [], last = run.n === N - 1;
+    const q = items[run.n]!, t = q.group ? topicLabel(q.group) : null, vals = run.ans[run.n] ?? [], last = run.n === N - 1;
     const setVal = (k: number, v: string) => setRun({ ...run, ans: run.ans.map((a, i) => (i === run.n ? a.map((x, j) => (j === k ? v : x)) : a)) });
     const next = (ans: Answers = run.ans) => setRun(last ? { ...run, ans, step: "review" } : { ...run, ans, n: run.n + 1 });
     const skip = () => next(run.ans.map((a, i) => (i === run.n ? a.map(() => "") : a)));
@@ -171,7 +171,7 @@ export function CheckFlow({ kind, run, setRun, stage, egg, dots, dotsOf = 4, onL
               <span className="text-[15px] text-[#4e6667]">{say}</span>
             </div>
             <div className="flex flex-wrap items-center gap-2">
-              <span className={`${PILL} bg-[#f3ead6] text-[13px]! text-[#4e6667]`}>Level {t.level} · {t.code} · {t.title}</span>
+              {t && <span className={`${PILL} bg-[#f3ead6] text-[13px]! text-[#4e6667]`}>Level {t.level} · {t.code} · {t.title}</span>}
               <span className={`${PILL} text-[13px]! ${q.calc ? "bg-[#e3f2f3] text-ns-ink" : "bg-[#f3ead6] text-[#4e6667]"}`}>{q.calc ? "Calculator allowed" : "No calculator"}</span>
               <span className={`${PILL} bg-[#f3ead6] text-[13px]! text-[#4e6667]`}>{q.marks} mark{q.marks === 1 ? "" : "s"}</span>
             </div>
@@ -206,7 +206,7 @@ export function CheckFlow({ kind, run, setRun, stage, egg, dots, dotsOf = 4, onL
           <Buddy stage={stage} text={say} egg={(first || short) && egg} />
           <div className={PAPER} id="qPaper">
             <div className="flex flex-wrap items-center gap-2">
-              <span className={`${PILL} bg-[#f3ead6] text-[#4e6667]`}>Level {t.level} · {t.code} · {t.title}</span>
+              {t && <span className={`${PILL} bg-[#f3ead6] text-[#4e6667]`}>Level {t.level} · {t.code} · {t.title}</span>}
               <span className={`${PILL} ${q.calc ? "bg-[#e3f2f3] text-ns-ink" : "bg-[#f3ead6] text-[#4e6667]"}`}>{q.calc ? "Calculator allowed" : "No calculator"}</span>
               <span className={`${PILL} bg-[#f3ead6] text-[#4e6667]`}>{q.marks} mark{q.marks === 1 ? "" : "s"}</span>
             </div>
@@ -235,6 +235,9 @@ export function CheckFlow({ kind, run, setRun, stage, egg, dots, dotsOf = 4, onL
     );
   } else if (run.step === "review") {
     const answered = run.ans.filter(isAnswered).length;
+    /* the server needs every part of every question answered */
+    const missing = serverMarked ? run.ans.flatMap((a, k) => (a.every((v) => v.trim() !== "") ? [] : [k])) : [];
+    const blocked = missing.length > 0;
     body = (
       <ObCard side={side} stage={stage}>
         <span className={tw.eye}>{name}</span>
@@ -246,10 +249,13 @@ export function CheckFlow({ kind, run, setRun, stage, egg, dots, dotsOf = 4, onL
             return <button key={k} type="button" className={`h-9 cursor-pointer rounded-[10px] border-2 border-solid text-[14px] font-black ${tw.outline2} ${on ? "border-[#1b7f88] bg-ns-mint-strong text-white" : "border-[#e2d5b8] bg-white text-[#8a928e]"}`} aria-label={`Question ${k + 1}${on ? ", answered" : ", skipped"}`} onClick={() => setRun({ ...run, n: k, step: "q" })}>{k + 1}</button>;
           })}
         </div>
-        <p className={tw.small}>{first || short ? "Skipped questions just count as not yet learned." : "Skipped questions count as not yet learned."} You can&apos;t change answers after you {short ? "hand them in" : "submit"}.</p>
+        {serverMarked
+          ? <p className={tw.small}>{blocked ? `Answer every question before you submit. Still to answer: ${missing.slice(0, 8).map((k) => `Q${k + 1}`).join(", ")}${missing.length > 8 ? ` and ${missing.length - 8} more` : ""}.` : "Every question is answered."} You can&apos;t change answers after you submit.</p>
+          : <p className={tw.small}>{first || short ? "Skipped questions just count as not yet learned." : "Skipped questions count as not yet learned."} You can&apos;t change answers after you {short ? "hand them in" : "submit"}.</p>}
+        {submitError && <p className="m-0 text-[15px] font-extrabold text-[#8a3418]" role="alert">{submitError}</p>}
         <div className={tw.trow}>
-          <button className={tw.kb} type="button" onClick={() => setRun(submitRun(kind, run))}>{short ? "Hand in my answers" : first ? "Submit my answers" : "Submit and compare"}</button>
-          <button className={tw.ghost} type="button" onClick={() => setRun({ ...run, n: 0, step: "q" })}>Go back to the questions</button>
+          <button className={tw.kb} type="button" disabled={blocked} onClick={onSubmit}>{short ? "Hand in my answers" : first ? "Submit my answers" : "Submit and compare"}</button>
+          <button className={tw.ghost} type="button" onClick={() => setRun({ ...run, n: blocked ? missing[0]! : 0, step: "q" })}>{blocked ? `Go to question ${missing[0]! + 1}` : "Go back to the questions"}</button>
         </div>
       </ObCard>
     );
@@ -277,7 +283,7 @@ export function CheckFlow({ kind, run, setRun, stage, egg, dots, dotsOf = 4, onL
   } else body = result;
 
   return (
-    <AssetContext.Provider value={diagnosticAsset}>
+    <AssetContext.Provider value={assets}>
       <div className={run.step === "q" ? "absolute inset-0 bg-[#fffaf0]" : tw.screen}>{body}</div>
     </AssetContext.Provider>
   );
