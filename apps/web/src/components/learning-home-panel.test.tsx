@@ -4,10 +4,12 @@ import { describe, expect, it, vi } from "vitest";
 import type { LearningHomeResponse } from "@/lib/api/progress";
 
 import { LearningHomePanel } from "./learning-home-panel";
+import { testClock } from "@/test/learner-fixtures";
 
 describe("LearningHomePanel", () => {
   it("links to the server-recommended active session", async () => {
     const fixture: LearningHomeResponse = {
+      clock: testClock,
       learner_id: "development-learner",
       courses: [
     {
