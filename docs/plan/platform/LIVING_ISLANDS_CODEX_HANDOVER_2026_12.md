@@ -97,6 +97,8 @@ Slice 10 gives the timed test screen only. Today there are 6 synthetic questions
   ones (server deadline, server marking). See [backend extensions](BACKEND_EXTENSIONS_ARCHITECTURE_2026_12.md) §7.
 - [ ] After approval: author original questions, then human academic and editorial review.
   `living-islands-next/tools/gat-bank` can export the prototype generator's output as draft material.
+- [ ] GAT practice, lessons and "Today's 5" have no backend and are not ported: slice 10 is the timed test
+  only. Build whichever of them the approved plan puts in the December beta.
 - [ ] Make the copy match the real form. The lighthouse card promises "100 questions in 60 minutes".
 - [ ] Replace the test gate for GAT only when the content is approved and published.
 
@@ -174,6 +176,7 @@ The branches are ordinary local git branches, also on GitHub unless noted above.
 ## Decisions William made on 3 December 2026
 
 - **League: January, not December.** Keep it hidden in the December beta. The real streak stays.
+  The paid pilot does not wait for a league week.
 - **GAT: in the December beta.** The blueprint itself is not approved yet, and GAT stays behind its
   test gate until reviewed content is published through the supported workflow.
 - **AI tutor: no parent consent needed.** Don't build a consent check or the prototype's parent switch
@@ -184,7 +187,6 @@ The branches are ordinary local git branches, also on GitHub unless noted above.
 | Decision | Why it matters | Default in the code |
 | --- | --- | --- |
 | **GAT blueprint** | Reasoning types, question counts, timing, difficulty, scoring, practice and lesson scope (checklist step 3). **Blocks GAT for December** | None: real GAT can't be written without it |
-| Does the paid pilot wait for a league week? | The roadmap wants a witnessed league rollover before charging families, and the league is now January | Rule unchanged |
 | League and reward rules, nickname and avatar lists | Needed for January (step 6) | Hidden |
 | Pilot timezone | "Today", streaks and due days. The review daily cap still counts in Asia/Singapore, so pick one | Asia/Jakarta |
 | Secondary 2 island order | Drawn in syllabus order, unlocked in course order | Drawing kept; done islands matched by topic |

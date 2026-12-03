@@ -25,7 +25,7 @@ Updated 1 December 2026, Asia/Singapore. [Planning index](README.md).
   needed for the AI tutor. This overrides the release scope below where they differ.
 - **Release scope** — Maths, English, GAT, leagues, real automated essay feedback and the
   tutor. Late December invited free beta and early January paid pilot are planning targets.
-  The paid gate includes at least 14 meaningful beta days and a witnessed league rollover.
+  The paid gate includes at least 14 meaningful beta days. It no longer waits for a league week (3 December).
   William has 30–40 hours per week. Confirm reviewer and business-owner capacity.
   [Launch roadmap](LAUNCH_EXECUTION_ROADMAP_2026_11_16.md).
 - **Next actions** — William confirms staging and Google sign-in, names reviewers and

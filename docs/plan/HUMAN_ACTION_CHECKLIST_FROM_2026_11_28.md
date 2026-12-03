@@ -15,15 +15,15 @@ accounts at restart. [Project handoff](CURRENT_PROJECT_HANDOFF.md),
 
 **Working target, subject to evidence** — invited free beta in late December 2026, then a small paid pilot in early
 January 2027. Both include Maths, English, GAT, leagues, real automated essay feedback
-and the tutor. Retain the roadmap's 14 meaningful beta days and a witnessed league
-rollover before charging families. William and Alvaro each report 30–40 total hours
+and the tutor. Retain the roadmap's 14 meaningful beta days
+before charging families. William and Alvaro each report 30–40 total hours
 per week, including other work. Use completed work and remaining gates before
 forecasting a date. [Launch roadmap](LAUNCH_EXECUTION_ROADMAP_2026_11_16.md).
 
 **Scope decisions, 3 December 2026 (William):** the league moves to January and is not in the December
 beta. GAT stays in the December beta, so its blueprint in step 3 is now urgent. The AI tutor needs no parent
 consent; essay feedback keeps its guardian consent gate. These override the target above where they differ.
-Still open: whether the paid pilot waits for a witnessed league rollover.
+The paid pilot does not wait for a witnessed league rollover.
 
 ## Human actions in execution order
 
@@ -284,8 +284,8 @@ and editorial decisions separately from publication.
   candidate, content, consent, support coverage, budget and unresolved issues. Invite
   the agreed free cohort only after required evidence passes.
 - [ ] **William, educators and support** log repeat usage, task completion, accessibility,
-  learner/parent feedback, incidents and real cost/latency. Witness a live league
-  rollover and reconcile XP/rank. Review a random 5% of beta essay feedback plus
+  learner/parent feedback, incidents and real cost/latency. When the league
+  launches in January, witness its first rollover and reconcile XP/rank (not a paid-pilot condition). Review a random 5% of beta essay feedback plus
   every appeal/safety flag, as planned. Count at least 14 meaningful beta days before
   paid access. Shift the paid date if the beta is delayed or required evidence is
   incomplete. [Roadmap release gates](LAUNCH_EXECUTION_ROADMAP_2026_11_16.md#11-gates-measurements-and-release-record).

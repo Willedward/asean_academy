@@ -18,7 +18,7 @@ William confirmed:
 - CTO availability after the pause: 30–40 hours/week. Alvaro and reviewers are part-time; their exact committed hours are not yet known.
 - Development resources: one Claude Max subscription, multiple ChatGPT Plus accounts with Codex access, and multiple Claude Pro accounts. Plan for several independent AI work sessions; the exact available seats/limits are checked at restart. This is a development-capacity assumption, not extra human reviewer hours.
 - Target an invited free beta at the end of December, followed by a small paid pilot in early January.
-- **Changed 3 December 2026 (William):** the league moves to January. GAT stays in the December beta. The rest of this plan still describes the original scope.
+- **Changed 3 December 2026 (William):** the league moves to January. GAT stays in the December beta. The paid release no longer waits for a witnessed league rollover. The rest of this plan still describes the original scope.
 - Mathematics, English, GAT, leagues and automated essay marking are all required. They are not optional deferrals in this plan.
 - Start with Indonesia and an Indonesian collecting business/bank account. Keep a practical route for Malaysian/Vietnamese cardholders, without assuming a second payment provider is necessary.
 
@@ -225,7 +225,7 @@ flowchart TD
 - **13 December:** no persisted GAT slice, no actual essay provider candidate, or unknown merchant eligibility prevents treating the January paid target as green.
 - **18 December:** any unapproved promised content, missing guardian process, unsafe provider output or failing release evidence blocks the free cohort. Do not enable drafts for real learners to save the date.
 - **22 December:** founder/friendly-user blockers must be fixed and retested. Holiday coverage must exist. If beta starts later, move the paid date by at least the same amount.
-- **Paid release:** retain at least 14 meaningful beta days and a witnessed league rollover. A quiet holiday cohort without repeat use does not supply that evidence.
+- **Paid release:** retain at least 14 meaningful beta days. The league rollover condition was dropped on 3 December. A quiet holiday cohort without repeat use does not supply that evidence.
 
 ## 7. Work-package acceptance benchmarks for Claude/Codex
 
@@ -429,7 +429,7 @@ The official Indonesia scholarship page could not be read reliably during this a
 
 ### Additional paid-pilot gate
 
-- The free beta supplies at least 14 meaningful days, repeat use and a witnessed league rollover. No unresolved security/data-loss/safeguarding/payment-critical issue; no blocking broken learner journey.
+- The free beta supplies at least 14 meaningful days and repeat use. No unresolved security/data-loss/safeguarding/payment-critical issue; no blocking broken learner journey.
 - Every beta learner is offered all three subjects and receives at least one supervised/observed opportunity to exercise the required flows. Proposed usability target: at least 80% of a minimum 10 observed learners complete the agreed core tasks without CTO intervention; if the sample is smaller, report it and treat conclusions as provisional.
 - Payment success/pending/failure/refund, event replay and account ownership tests pass; the selected bank/gateway route is actually eligible/activated, with agreed access dates, receipts, exceptions and daily reconciliation. A manual-only route needs its own disclosed business decision and support capacity.
 - Plan/customer metrics and cost/expense/FX capture operate from immutable source facts; sales/refunds/fees/payouts/bank balances reconcile; finance capabilities and private exports work; the monthly-close preparer/reviewer and adjustment policy are named. Current micro-SGD usage valuation is not automatically billed IDR expense.
