@@ -58,6 +58,10 @@ async function sit(page: Page, sessions: string, wrongFirst: boolean) {
     await expect(page.getByRole("button", { name: "Hint" })).toHaveCount(0);
     await expect(page.getByRole("button", { name: /tutor/i })).toHaveCount(0);
     await answer(page, sessionId, !(wrongFirst && n === 1), sessions);
+    if (n === 1)
+      await page.screenshot({
+        path: `test-results/living-islands-english-${sessions}.png`,
+      });
     await page.getByRole("button", { name: "Submit answer" }).click();
     if (n === 1) {
       await expect(page.getByText(`Question 2 of ${count}`)).toBeVisible();
@@ -99,7 +103,6 @@ test("a learner passes an English checkpoint and takes the readiness check", asy
   await page.getByRole("tab", { name: /^English/ }).click();
   await page.getByRole("button", { name: "Take the checkpoint" }).first().click();
   await page.waitForURL(/\/islands\/english\/checkpoints\/[0-9a-f-]{36}$/);
-  await page.screenshot({ path: "test-results/living-islands-english-checkpoint.png" });
   await sit(page, "checkpoint-sessions", true);
   await expect(page.getByRole("heading", { name: "Checkpoint passed" })).toBeVisible();
   const score = /(\d+) of (\d+) parts right/.exec(

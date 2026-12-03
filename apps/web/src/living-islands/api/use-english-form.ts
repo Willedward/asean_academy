@@ -1,6 +1,6 @@
 "use client";
 /* ------------------------------------------------------------------------------------------------
- * One English test on the learning API (port slice 7b, 5 Dec 2026): a module checkpoint, the readiness check, or a
+ * One English test on the learning API (port slice 7b, 3 Dec 2026): a module checkpoint, the readiness check, or a
  * mock. They share one loop, modelled on components/english-diagnostic-player.tsx: the server gives one question at
  * a time, each answer is final, and nothing about right or wrong comes back until the end. No hints, no tutor.
  * A reload resumes at the server's next question; a finished session opens on its result.
