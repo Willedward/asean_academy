@@ -4435,6 +4435,9 @@
       "CurrentLearnerResponse": {
         "additionalProperties": false,
         "properties": {
+          "clock": {
+            "$ref": "#/components/schemas/LearnerClockResponse"
+          },
           "enrolments": {
             "items": {
               "$ref": "#/components/schemas/EnrolmentResponse"
@@ -4442,13 +4445,18 @@
             "title": "Enrolments",
             "type": "array"
           },
+          "preferences": {
+            "$ref": "#/components/schemas/LearnerPreferencesResponse"
+          },
           "profile": {
             "$ref": "#/components/schemas/ProfileResponse"
           }
         },
         "required": [
           "profile",
-          "enrolments"
+          "enrolments",
+          "preferences",
+          "clock"
         ],
         "title": "CurrentLearnerResponse",
         "type": "object"
@@ -9747,6 +9755,9 @@
             "title": "Accepted",
             "type": "boolean"
           },
+          "clock": {
+            "$ref": "#/components/schemas/LearnerClockResponse"
+          },
           "enrolments": {
             "items": {
               "$ref": "#/components/schemas/EnrolmentResponse"
@@ -9754,13 +9765,18 @@
             "title": "Enrolments",
             "type": "array"
           },
+          "preferences": {
+            "$ref": "#/components/schemas/LearnerPreferencesResponse"
+          },
           "profile": {
             "$ref": "#/components/schemas/ProfileResponse"
           }
         },
         "required": [
           "profile",
-          "enrolments"
+          "enrolments",
+          "preferences",
+          "clock"
         ],
         "title": "InvitationAcceptanceResponse",
         "type": "object"
@@ -9915,6 +9931,161 @@
         "title": "InvitationResponse",
         "type": "object"
       },
+      "LearnerClockResponse": {
+        "additionalProperties": false,
+        "description": "The server's day for the learner. The browser never decides \"today\".",
+        "properties": {
+          "local_date": {
+            "format": "date",
+            "title": "Local Date",
+            "type": "string"
+          },
+          "policy_key": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Policy Key"
+          },
+          "server_time": {
+            "format": "date-time",
+            "title": "Server Time",
+            "type": "string"
+          },
+          "timezone": {
+            "title": "Timezone",
+            "type": "string"
+          },
+          "week_start": {
+            "format": "date",
+            "title": "Week Start",
+            "type": "string"
+          }
+        },
+        "required": [
+          "server_time",
+          "timezone",
+          "local_date",
+          "week_start",
+          "policy_key"
+        ],
+        "title": "LearnerClockResponse",
+        "type": "object"
+      },
+      "LearnerPreferencesResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "avatar_key": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Avatar Key"
+          },
+          "focus_outfits": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Focus Outfits"
+          },
+          "hornbill_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Hornbill Name"
+          },
+          "league_nickname": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "League Nickname"
+          },
+          "league_nickname_key": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "League Nickname Key"
+          },
+          "look": {
+            "anyOf": [
+              {
+                "enum": [
+                  "explorer",
+                  "focus"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Look"
+          },
+          "test_month": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Test Month"
+          },
+          "updated_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Updated At"
+          }
+        },
+        "required": [
+          "hornbill_name",
+          "look",
+          "focus_outfits",
+          "test_month",
+          "league_nickname_key",
+          "league_nickname",
+          "avatar_key",
+          "updated_at"
+        ],
+        "title": "LearnerPreferencesResponse",
+        "type": "object"
+      },
       "LearningHomeResponse": {
         "additionalProperties": false,
         "properties": {
@@ -9924,6 +10095,9 @@
             },
             "title": "Checkpoints",
             "type": "array"
+          },
+          "clock": {
+            "$ref": "#/components/schemas/LearnerClockResponse"
           },
           "course_key": {
             "title": "Course Key",
@@ -9978,7 +10152,8 @@
           "next_action",
           "unresolved_retry_count",
           "lessons",
-          "checkpoints"
+          "checkpoints",
+          "clock"
         ],
         "title": "LearningHomeResponse",
         "type": "object"
@@ -12251,6 +12426,120 @@
         "title": "RouteReleaseRevision",
         "type": "object"
       },
+      "SafeAvatarOption": {
+        "additionalProperties": false,
+        "properties": {
+          "colour_name": {
+            "title": "Colour Name",
+            "type": "string"
+          },
+          "key": {
+            "title": "Key",
+            "type": "string"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          }
+        },
+        "required": [
+          "key",
+          "label",
+          "colour_name"
+        ],
+        "title": "SafeAvatarOption",
+        "type": "object"
+      },
+      "SafeNameOption": {
+        "additionalProperties": false,
+        "properties": {
+          "key": {
+            "title": "Key",
+            "type": "string"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          }
+        },
+        "required": [
+          "key",
+          "label"
+        ],
+        "title": "SafeNameOption",
+        "type": "object"
+      },
+      "SafeNamesResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "approval_status": {
+            "enum": [
+              "pending_review",
+              "approved"
+            ],
+            "title": "Approval Status",
+            "type": "string"
+          },
+          "avatars": {
+            "items": {
+              "$ref": "#/components/schemas/SafeAvatarOption"
+            },
+            "title": "Avatars",
+            "type": "array"
+          },
+          "nickname": {
+            "$ref": "#/components/schemas/SafeNicknameParts"
+          }
+        },
+        "required": [
+          "approval_status",
+          "nickname",
+          "avatars"
+        ],
+        "title": "SafeNamesResponse",
+        "type": "object"
+      },
+      "SafeNicknameParts": {
+        "additionalProperties": false,
+        "properties": {
+          "adjectives": {
+            "items": {
+              "$ref": "#/components/schemas/SafeNameOption"
+            },
+            "title": "Adjectives",
+            "type": "array"
+          },
+          "animals": {
+            "items": {
+              "$ref": "#/components/schemas/SafeNameOption"
+            },
+            "title": "Animals",
+            "type": "array"
+          },
+          "key_format": {
+            "const": "{adjective}-{animal}-{number}",
+            "title": "Key Format",
+            "type": "string"
+          },
+          "number_max": {
+            "title": "Number Max",
+            "type": "integer"
+          },
+          "number_min": {
+            "title": "Number Min",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "key_format",
+          "adjectives",
+          "animals",
+          "number_min",
+          "number_max"
+        ],
+        "title": "SafeNicknameParts",
+        "type": "object"
+      },
       "SaveDiagnosticResponse": {
         "additionalProperties": false,
         "properties": {
@@ -13803,6 +14092,85 @@
           "expected_edit_revision"
         ],
         "title": "UpdateEnglishEssayDraftRequest",
+        "type": "object"
+      },
+      "UpdateLearnerPreferencesRequest": {
+        "additionalProperties": false,
+        "description": "A partial update: send only the fields to change. Null clears a field.",
+        "properties": {
+          "avatar_key": {
+            "anyOf": [
+              {
+                "maxLength": 40,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Avatar Key"
+          },
+          "focus_outfits": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Focus Outfits"
+          },
+          "hornbill_name": {
+            "anyOf": [
+              {
+                "maxLength": 80,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Hornbill Name"
+          },
+          "league_nickname_key": {
+            "anyOf": [
+              {
+                "maxLength": 80,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "League Nickname Key"
+          },
+          "look": {
+            "anyOf": [
+              {
+                "maxLength": 20,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Look"
+          },
+          "test_month": {
+            "anyOf": [
+              {
+                "maxLength": 20,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Test Month"
+          }
+        },
+        "title": "UpdateLearnerPreferencesRequest",
         "type": "object"
       },
       "UpdateUserRoleRequest": {
@@ -28017,7 +28385,249 @@
             "HTTPBearer": []
           }
         ],
-        "summary": "Get the authenticated learner profile and pinned enrolments",
+        "summary": "Get the authenticated learner profile, enrolments, preferences and server clock",
+        "tags": [
+          "identity"
+        ]
+      }
+    },
+    "/api/v1/me/preferences": {
+      "patch": {
+        "operationId": "updateLearnerPreferences",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateLearnerPreferencesRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LearnerPreferencesResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Request Entity Too Large"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Too Many Requests"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Internal Server Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Change the authenticated learner's own preferences",
+        "tags": [
+          "identity"
+        ]
+      }
+    },
+    "/api/v1/me/safe-names": {
+      "get": {
+        "operationId": "getLearnerSafeNames",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SafeNamesResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Request Entity Too Large"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Too Many Requests"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Internal Server Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "List the league nicknames and avatars a learner may choose from",
         "tags": [
           "identity"
         ]

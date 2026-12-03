@@ -7,6 +7,7 @@ from typing import Annotated, Any, Literal
 from pydantic import Field, StringConstraints
 
 from .contracts import ApiModel
+from .identity_contracts import LearnerClockResponse
 
 ProgressState = Literal[
     "not_started",
@@ -126,3 +127,4 @@ class LearningHomeResponse(ApiModel):
     next_retry_due_at: str | None = None
     lessons: list[LessonProgressResponse]
     checkpoints: list[CheckpointProgressResponse]
+    clock: LearnerClockResponse
