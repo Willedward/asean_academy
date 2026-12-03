@@ -45,6 +45,7 @@ export function LivingIslandsApp({
   progress,
   practiceDays,
   hasLeague,
+  hasGat,
 }: {
   profile: ApiProfile;
   preferences: ApiPreferences | null;
@@ -55,19 +56,21 @@ export function LivingIslandsApp({
   practiceDays: ApiPracticeDays;
   /** The server says this learner has a league (test learners only for now). */
   hasLeague: boolean;
+  /** GAT tests are available (test learners only, port slice 10). */
+  hasGat: boolean;
 }) {
   const router = useRouter();
   const map = useMemo(() => liveMap(courses, home), [courses, home]);
 
   const open = useCallback(
     (target: string) => {
-      const answer = liveRoute(target, map.islands, home, { league: hasLeague });
+      const answer = liveRoute(target, map.islands, home, { league: hasLeague, gat: hasGat });
       if (answer === null) return false;
       if ("say" in answer) return answer.say;
       router.push(answer.href);
       return true;
     },
-    [hasLeague, home, map.islands, router],
+    [hasGat, hasLeague, home, map.islands, router],
   );
 
   /* Save on the server, put the saved values in the store, then refetch the
@@ -107,10 +110,10 @@ export function LivingIslandsApp({
       reviewDue: home.unresolved_retry_count,
       streakDays: data.streakDays,
       open,
-      supports: (target) => liveSupports(target, map.islands, home, { league: hasLeague }),
+      supports: (target) => liveSupports(target, map.islands, home, { league: hasLeague, gat: hasGat }),
       data,
     }),
-    [data, hasLeague, home, map, open],
+    [data, hasGat, hasLeague, home, map, open],
   );
 
   return (

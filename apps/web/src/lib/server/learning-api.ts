@@ -216,3 +216,16 @@ export async function getServerEngagementPreview(
 ): Promise<components["schemas"]["TestEngagementProgress"]> {
   return getServerJson(session, "/api/v1/test/engagement/progress");
 }
+
+/* GAT exists only on the test routes: call these behind lib/server/gat-preview (port slice 10). */
+export async function getServerGatForms(
+  session: VerifiedSession,
+): Promise<components["schemas"]["GatForms"]> {
+  return getServerJson(session, "/api/v1/test/gat/forms");
+}
+
+export async function getServerGatProgress(
+  session: VerifiedSession,
+): Promise<components["schemas"]["GatProgress"]> {
+  return getServerJson(session, "/api/v1/test/gat/progress");
+}

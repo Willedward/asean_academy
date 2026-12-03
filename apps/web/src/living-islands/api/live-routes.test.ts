@@ -62,6 +62,18 @@ describe("the league", () => {
   });
 });
 
+describe("GAT (slice 10)", () => {
+  const ALL = ["gat-home", "rules", "gat-mock:2024", "gat-daily", "gat-lesson:odd", "gat-drill:odd"];
+  it("is still being built for real learners, and never opens the preview's generated puzzles", () => {
+    for (const t of ALL) expect(liveRoute(t, islands, home())).toEqual({ say: COMING_SOON });
+    for (const t of ALL) expect(liveRoute(t, islands, home(), { gat: true })).not.toBeNull();
+  });
+  it("opens the timed tests only when the server has them; the rest has no backend", () => {
+    for (const t of ["gat-home", "rules", "gat-mock:2024"]) expect(liveRoute(t, islands, home(), { gat: true })).toEqual({ href: "/islands/gat" });
+    for (const t of ["gat-daily", "gat-lesson:odd", "gat-drill:odd"]) expect(liveRoute(t, islands, home(), { gat: true })).toEqual({ say: COMING_SOON });
+  });
+});
+
 describe("liveSupports", () => {
   it("only offers links that open something real", () => {
     expect(liveSupports("review", islands, home())).toBe(true);
