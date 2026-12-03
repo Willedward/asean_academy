@@ -18,7 +18,7 @@ const map = { modules: [
   mod("E0", 1, [lesson("E0", 1, "proficient")]),
   mod("E2", 3, [lesson("E2", 1, "not_started", false)]),
 ] } as unknown as ApiEnglishCourseMap;
-const progress = (state = "available") => ({ learner_id: "l", lessons: [], checkpoints: [{ module_code: "E1", state, question_count: 10, passing_percentage: 80 }] }) as unknown as ApiEnglishProgress;
+const progress = (state = "locked") => ({ learner_id: "l", lessons: [], checkpoints: [{ module_code: "E1", state, question_count: 10, passing_percentage: 80 }] }) as unknown as ApiEnglishProgress;
 const stop = (code: string) => MODULES.findIndex((m) => m.code === code);
 
 describe("English modules from the API", () => {
@@ -43,6 +43,11 @@ describe("the harbour on the map", () => {
     expect(region.places.map((p) => p.kind)).not.toContain("board");
     expect(region.hud.actions).toEqual([]);
     expect(region.upNext.primary.target).toBe("english-lesson:E1:2");
+    expect(region.upNext.secondary?.target).toBe("english-readiness");
+  });
+  it("offers a stop's checkpoint first once the server opens it", () => {
+    const region = buildMap(samplePlayer, liveMap([], null, englishProgressFromApi(liveEnglishModules(map, progress("available")))).progress).regions.english;
+    expect(region.upNext).toMatchObject({ title: "Checkpoint · E1 Vocabulary", primary: { label: "Take the checkpoint", target: "english-checkpoint:E1" } });
   });
 });
 
@@ -54,8 +59,16 @@ describe("English buttons", () => {
     expect(englishAnswer("english-lesson:E1:3", ms)).toEqual({ say: "This lesson is still being written." });
     expect(englishAnswer("english-practice:E1", ms)).toEqual({ href: "/islands/english/E1" });
   });
-  it("leaves checkpoints and essays, and a course that did not load, on today's page", () => {
-    expect(liveRoute("english-checkpoint:e1-a", [], null, ms)).toEqual({ href: "/english" });
+  it("opens a checkpoint only when the server has opened it, and the readiness check", () => {
+    const at = (state: string) => englishAnswer("english-checkpoint:E1", liveEnglishModules(map, progress(state)));
+    expect(at("locked")).toEqual({ say: "Learn every lesson at this stop first." });
+    expect(at("available")).toEqual({ href: "/islands/english/checkpoints/start/E1" });
+    expect(at("in_progress")).toEqual({ href: "/islands/english/checkpoints/start/E1" });
+    expect(at("passed")).toMatchObject({ say: expect.stringContaining("passed") });
+    expect(liveRoute("english-readiness", [], null, ms)).toEqual({ href: "/islands/english/readiness" });
+  });
+  it("leaves essays, and a course that did not load, on today's page", () => {
+    expect(liveRoute("english-essay", [], null, ms)).toEqual({ href: "/english" });
     expect(liveRoute("english-lesson:E1:2", [], null)).toEqual({ href: "/english" });
     expect(liveRoute("english-lesson:E1:2", [], null, ms)).toEqual({ href: "/islands/english/lessons/e1-l2" });
   });

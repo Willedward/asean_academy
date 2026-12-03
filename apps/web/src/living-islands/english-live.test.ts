@@ -33,6 +33,13 @@ describe("English routes carry no answers", () => {
   it("reaches the live screens", () => {
     expect(files).toContain("living-islands/screens/english/english-live.tsx");
   });
+  it("keeps the tutor out, and hints and the practice hook out of checkpoints and checks", () => {
+    expect(files.filter((f) => /tutor/i.test(f))).toEqual([]);
+    const tests = [...reach(["checkpoints", "readiness"].flatMap((d) => walk(join(ROUTES, d))))];
+    expect(tests.length).toBeGreaterThan(5);
+    expect(tests.filter((f) => /use-english-practice|english-error-options/.test(f))).toEqual([]);
+    expect(readFileSync(join(SRC, "living-islands/api/use-english-form.ts"), "utf8")).not.toMatch(/revealEnglishHint|classifyEnglishError/);
+  });
   it("never reaches the bundled course or its browser marking", () => {
     expect(files.filter((f) => /english-course|english-marking|english-question|maths-bank|sample-course|answer-check/.test(f))).toEqual([]);
   });

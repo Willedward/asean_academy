@@ -197,7 +197,13 @@ function englishRegion(p: MapProgress["english"]): RegionState {
       title: known ? `${m.code}.${p.lesson} ${known[0]}` : `${m.code}.${p.lesson} · ${m.title}`,
       detail: known ? known[1] : `Lesson ${p.lesson} of ${m.lessons} in ${m.title}.`,
       primary: { label: "Continue", target: `english-lesson:${m.code}:${p.lesson}` },
-      secondary: p.hideWordTools ? undefined : { label: "Open harbour board", target: "board" },
+      secondary: p.hideWordTools ? { label: "English check", target: "english-readiness" } : { label: "Open harbour board", target: "board" },
+      ...(p.checkpoint ? {
+        eyebrow: "Up next · English",
+        title: `Checkpoint · ${m.code} ${m.title}`,
+        detail: `Every lesson at this stop is learned. Pass the checkpoint to finish it.`,
+        primary: { label: "Take the checkpoint", target: `english-checkpoint:${m.code}` },
+      } : {}),
     },
     /* the hornbill stands on the shore of the module you are on */
     hornbill: { x: cx + 34, y: cy - 66, size: 64, face: 1 },

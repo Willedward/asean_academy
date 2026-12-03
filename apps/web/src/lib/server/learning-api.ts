@@ -4,6 +4,7 @@ import type { CourseMapResponse, LessonResponse } from "@/lib/api/course";
 import type { CurrentLearnerResponse } from "@/lib/api/identity";
 import type {
   EnglishCourseMapResponse,
+  EnglishDiagnosticNextResponse,
   EnglishEssayDraftResponse,
   EnglishEssayPromptResponse,
   EnglishLessonResponse,
@@ -162,6 +163,12 @@ export async function getServerEnglishProgress(
   session: VerifiedSession,
 ): Promise<EnglishProgressResponse> {
   return getServerJson(session, "/api/v1/english/progress");
+}
+
+export async function getServerEnglishDiagnosticNext(
+  session: VerifiedSession,
+): Promise<EnglishDiagnosticNextResponse> {
+  return getServerJson(session, "/api/v1/english/diagnostics/next");
 }
 
 export async function getServerCurrentEnglishEssayPrompt(
