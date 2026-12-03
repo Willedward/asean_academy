@@ -12,12 +12,10 @@ Updated 1 December 2026, Asia/Singapore. [Planning index](README.md).
   succeeded in 49 seconds and a repeat took 26 ms at the API. Cold loads can
   still take about a minute on Free compute.
   [Evidence and rollout steps](operations/CONTENT_SYNC_ADMIN_DASHBOARD.md#review-service-reliability--1-december-2026).
-- **Living Islands port** — the beta uses Alvaro's new learner UI (PR #714). The port runs as
-  stacked draft PRs: safety fixes #716, slices 0–6 (#717, #720, #721, #722, #724, #725, #726, #727)
-  and backend extensions #723. Slices 7–12 (English, essays, tutor, GAT, league, cutover) follow.
-  [Porting plan](platform/LIVING_ISLANDS_PORTING_PLAN_2026_12.md),
-  [execution plan](platform/LIVING_ISLANDS_PORT_EXECUTION_2026_12.md),
-  [backend design](platform/BACKEND_EXTENSIONS_ARCHITECTURE_2026_12.md).
+- **Living Islands port** — the beta uses Alvaro's new learner UI. Most slices are built as stacked
+  draft PRs; none are merged or tested together yet. Continue from the
+  [Codex handover](platform/LIVING_ISLANDS_CODEX_HANDOVER_2026_12.md), which lists every branch,
+  what is left, the checks and the open decisions.
 - **Working branch** — `audit/reconcile-2026-11-16` is on GitHub. It contains the local handover
   `5feff105` and integration snapshot `3e6bbade` through merge `2897e8e2`.
   The last verified integration fetch was 28 November. Refresh refs before choosing the release

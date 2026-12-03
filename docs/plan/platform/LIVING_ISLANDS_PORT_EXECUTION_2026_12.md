@@ -99,11 +99,4 @@ lands. Slices 10 and 11 depend on human decisions (GAT blueprint, step 6 reward 
 
 ## Status
 
-| Slice | State |
-| --- | --- |
-| Safety fixes (F-024, F-02 guard) | Draft PR #716 |
-| 0 Foundation | Draft PR #717 (`057832ad`). Web checks, preview tooling and all browser journeys pass locally |
-| 1 Map on real progress | Draft PR #720 (`97d4574f`), stacked on #717. 22 adapter tests; the journey enrols a fresh learner and opens the real first lesson from the map |
-| Backend §1–§6 | In progress on branches `port/be-clock-preferences`, `port/be-review-queue`, `port/be-progress-extensions`; `port/be-mixed-practice` paused |
-| 2–6 wiring plan | Written: [slices 2–6](LIVING_ISLANDS_WIRING_SLICES_2_TO_6.md) |
-| 2–12 | Not started |
+Current status, branches and PRs are in the [Codex handover](LIVING_ISLANDS_CODEX_HANDOVER_2026_12.md).
