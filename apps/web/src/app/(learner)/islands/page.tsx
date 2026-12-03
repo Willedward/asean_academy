@@ -9,8 +9,12 @@ import {
   getServerCourseMap,
   getServerLearningHome,
   getServerReviewQueue,
+  getServerPracticeDays,
+  getServerProgress,
   ServerLearningApiError,
 } from "@/lib/server/learning-api";
+import { learnerHasGat } from "@/lib/server/gat-preview";
+import { learnerHasLeague } from "@/lib/server/league-preview";
 
 import { LivingIslandsApp } from "./islands-app";
 import { pilotDay } from "./pilot-day";
@@ -40,17 +44,42 @@ export default async function LivingIslandsPage() {
         getServerCourseMap(session, courseKey),
       ),
     ),
+    getServerProgress(session),
+    getServerPracticeDays(session),
+    learnerHasLeague(session),
+    learnerHasGat(session),
   ])
-    .then(([home, courses]) => ({ home, courses, error: null }))
-    .catch((error: unknown) => ({ home: null, courses: null, error }));
-  /* port slice 3b: the review queue (active and cleared). Not essential to the map: if it fails the Try again page
-     says it could not load and the map still draws. */
+    .then(([home, courses, progress, practiceDays, hasLeague, hasGat]) => ({
+      home,
+      courses,
+      progress,
+      practiceDays,
+      hasLeague,
+      hasGat,
+      error: null,
+    }))
+    .catch((error: unknown) => ({
+      home: null,
+      courses: null,
+      progress: null,
+      practiceDays: null,
+      hasLeague: false,
+      hasGat: false,
+      error,
+    }));
+  /* The review queue is optional: a failure must not block the map. */
   const [reviewQueue, reviewCleared] = await Promise.all([
     getServerReviewQueue(session).catch(() => null),
     getServerReviewQueue(session, { state: "cleared" }).catch(() => null),
   ]);
 
-  if (result.error || !result.home || !result.courses) {
+  if (
+    result.error ||
+    !result.home ||
+    !result.courses ||
+    !result.progress ||
+    !result.practiceDays
+  ) {
     if (result.error && !(result.error instanceof ServerLearningApiError))
       throw result.error;
     return (
@@ -73,11 +102,16 @@ export default async function LivingIslandsPage() {
   return (
     <LivingIslandsApp
       profile={learner.profile}
-      today={pilotDay()}
+      preferences={learner.preferences}
+      today={result.home.clock?.local_date ?? pilotDay()}
       home={result.home}
       courses={result.courses}
       reviewQueue={reviewQueue}
       reviewCleared={reviewCleared}
+      progress={result.progress}
+      practiceDays={result.practiceDays}
+      hasLeague={result.hasLeague}
+      hasGat={result.hasGat}
     />
   );
 }

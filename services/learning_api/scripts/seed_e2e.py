@@ -32,6 +32,9 @@ LIVING_ISLANDS_PRACTICE_ID = "30000000-0000-4000-8000-000000000009"
 LIVING_ISLANDS_CHECKPOINT_ID = "30000000-0000-4000-8000-000000000011"
 LIVING_ISLANDS_HELP_ID = "30000000-0000-4000-8000-000000000016"
 LIVING_ISLANDS_READINESS_ID = "30000000-0000-4000-8000-000000000010"
+LIVING_ISLANDS_ME_ID = "30000000-0000-4000-8000-000000000012"
+LIVING_ISLANDS_LEAGUE_ID = "30000000-0000-4000-8000-000000000017"
+LIVING_ISLANDS_GAT_ID = "30000000-0000-4000-8000-000000000018"
 
 ACADEMIC_ADMIN_EMAIL = "academic.e2e@example.test"
 CONTENT_ADMIN_EMAIL = "content.e2e@example.test"
@@ -50,6 +53,9 @@ LIVING_ISLANDS_PRACTICE_EMAIL = "living-islands.practice.e2e@example.test"
 LIVING_ISLANDS_CHECKPOINT_EMAIL = "living-islands.checkpoint.e2e@example.test"
 LIVING_ISLANDS_HELP_EMAIL = "living-islands.help.e2e@example.test"
 LIVING_ISLANDS_READINESS_EMAIL = "living-islands.readiness.e2e@example.test"
+LIVING_ISLANDS_ME_EMAIL = "living-islands.me.e2e@example.test"
+LIVING_ISLANDS_LEAGUE_EMAIL = "living-islands.league.e2e@example.test"
+LIVING_ISLANDS_GAT_EMAIL = "living-islands.gat.e2e@example.test"
 
 STUDENT_A_CODE = "e2e-student-a-invitation-2026"
 STUDENT_B_CODE = "e2e-student-b-invitation-2026"
@@ -67,6 +73,9 @@ LIVING_ISLANDS_PRACTICE_CODE = "e2e-living-islands-practice-invitation-2026"
 LIVING_ISLANDS_CHECKPOINT_CODE = "e2e-living-islands-checkpoint-invitation-2026"
 LIVING_ISLANDS_HELP_CODE = "e2e-living-islands-help-invitation-2026"
 LIVING_ISLANDS_READINESS_CODE = "e2e-living-islands-readiness-invitation-2026"
+LIVING_ISLANDS_ME_CODE = "e2e-living-islands-me-invitation-2026"
+LIVING_ISLANDS_LEAGUE_CODE = "e2e-living-islands-league-invitation-2026"
+LIVING_ISLANDS_GAT_CODE = "e2e-living-islands-gat-invitation-2026"
 
 # The review learner starts with one Give up that became due an hour ago. The API
 # trusts database time and has no test clock, so a one-shot seed is the only way to
@@ -163,6 +172,12 @@ def main() -> None:
         (LIVING_ISLANDS_HELP_ID, LIVING_ISLANDS_HELP_EMAIL, LIVING_ISLANDS_HELP_CODE),
         # Owned by apps/web/e2e/living-islands-readiness.spec.ts (Living Islands port slice 5).
         (LIVING_ISLANDS_READINESS_ID, LIVING_ISLANDS_READINESS_EMAIL, LIVING_ISLANDS_READINESS_CODE),
+        # Owned by apps/web/e2e/living-islands-me.spec.ts (Living Islands port slice 6).
+        (LIVING_ISLANDS_ME_ID, LIVING_ISLANDS_ME_EMAIL, LIVING_ISLANDS_ME_CODE),
+        # Owned by apps/web/e2e/living-islands-league.spec.ts (Living Islands port slice 11).
+        (LIVING_ISLANDS_LEAGUE_ID, LIVING_ISLANDS_LEAGUE_EMAIL, LIVING_ISLANDS_LEAGUE_CODE),
+        # Owned by apps/web/e2e/living-islands-gat.spec.ts (Living Islands port slice 10).
+        (LIVING_ISLANDS_GAT_ID, LIVING_ISLANDS_GAT_EMAIL, LIVING_ISLANDS_GAT_CODE),
     )
     with psycopg.connect(database_url) as connection:
         existing = connection.execute(

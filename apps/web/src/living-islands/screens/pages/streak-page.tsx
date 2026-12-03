@@ -11,6 +11,8 @@ import { CheckIcon, SnowflakeIcon } from "../../components/icons";
 import { CompactPage, useCompact } from "../../components/compact";
 import type { PageProps } from "./types";
 import { useFocusLook, useLookCopy } from "../../lib/look";
+import { useLiveData } from "../../api/live-data";
+import { monthOf } from "../../api/calendar";
 
 /* ------------------------------------------------------------------------------------------------
  * The Streak page (prototype v24 streakPage + monthCal + flameSvg; opens from the streak chip in the rail).
@@ -80,8 +82,18 @@ export function StreakPage(props: PageProps & { home?: HomeState }) {
 
   /* phase 35 (plan 4.6, 4.8): Focus says "study days in a row", drops the hornbill and the flame wording */
   const focus = useFocusLook(), copy = useLookCopy();
-  const line = say ?? (lit ? (home === "done" ? "Done today. See you tomorrow!" : focus ? "Just 1 question today keeps it going." : "Just 1 question today keeps the flame alive.") : `New streak, fresh start. Your best (${best} days) is saved.`);
-  const m = STREAK_MONTH;
+  /* port slice 6: in the app this month and the practised days come from the server; freezes and milestones are
+     hidden (P4) */
+  const live = useLiveData();
+  /* slice 11: in the app today's practice comes from the server, and there is no saved best to talk about */
+  const doneToday = live ? live.practiceDays.has(live.today) : home === "done";
+  const line = say ?? (lit ? (doneToday ? "Done today. See you tomorrow!" : focus ? "Just 1 question today keeps it going." : "Just 1 question today keeps the flame alive.") : live ? "Practise today to start a streak." : `New streak, fresh start. Your best (${best} days) is saved.`);
+  const m = live ? monthOf(live.today) : STREAK_MONTH;
+  const liveDay = (d: number): CalDay => {
+    const iso = `${(m as ReturnType<typeof monthOf>).year}-${String((m as ReturnType<typeof monthOf>).month).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
+    const done = !!live?.practiceDays.has(iso);
+    return d > m.today ? "fut" : d === m.today ? (done ? "done tdy" : "tdy") : done ? "done" : "miss";
+  };
   const reach = Math.max(st, best);
   const card = useCard(), cc = useCompact();
 
@@ -102,24 +114,24 @@ export function StreakPage(props: PageProps & { home?: HomeState }) {
           </div>
         </div>
 
-        <div className={card("left-10 top-[466px] h-[120px] w-[560px] items-center", { dir: "flex-row", gap: "gap-[14px]" })}>
+        {!live && <div className={card("left-10 top-[466px] h-[120px] w-[560px] items-center", { dir: "flex-row", gap: "gap-[14px]" })}>
           <span className="flex size-16 flex-none items-center justify-center rounded-full border-3 border-ns-dark bg-[#d6efe9] text-[#1b7f88]" aria-hidden="true"><SnowflakeIcon size={36} /></span>
           <div>
             <h2 className={h2()}>Streak freeze: {freezes} of {FREEZE_MAX}</h2>
             <span className={small()}>Saves your streak on a missed day. Earn one each time you hit your weekly goal. Never sold.</span>
           </div>
-        </div>
+        </div>}
 
         <div className={card("left-[620px] top-[150px] h-[436px] w-[620px]")}>
           <div className="flex items-center justify-between gap-[10px]">
             <h2 className={h2()}>{m.name}</h2>
-            <span className={small()}>Freeze used on the {FREEZE_USED_ON}th</span>
+            {!live && <span className={small()}>Freeze used on the {FREEZE_USED_ON}th</span>}
           </div>
           <div className="grid grid-cols-7 gap-[6px]">
             {["M", "T", "W", "T", "F", "S", "S"].map((d, i) => <span key={"h" + i} className="text-center text-[13px] font-black text-[#4e6667]">{d}</span>)}
             {Array.from({ length: m.lead }, (_, i) => <span key={"b" + i} />)}
             {Array.from({ length: m.days }, (_, i) => {
-              const d = i + 1, k = calDay(d, st, home);
+              const d = i + 1, k = live ? liveDay(d) : calDay(d, st, home);
               /* a non-colour cue too (critique 8 Nov 2026): a tick on practised days, a snowflake on the frozen one */
               const done = k === "done" || k === "done tdy", frz = k === "frz";
               const said = done ? "practised" : frz ? "freeze used" : k === "miss" ? "missed" : k === "fut" ? "" : "not yet";
@@ -139,7 +151,7 @@ export function StreakPage(props: PageProps & { home?: HomeState }) {
           </div>
         </div>
 
-        <div className={card("left-10 top-[602px] h-[172px] w-[1200px]")}>
+        {!live && <div className={card("left-10 top-[602px] h-[172px] w-[1200px]")}>
           <h2 className={h2()}>Milestones</h2>
           <ol className={`relative m-0 grid list-none grid-cols-5 p-0 ${cc ? "gap-1" : "gap-[10px]"}`}>
             {STREAK_MILESTONES.map(([days, reward]) => {
@@ -161,7 +173,7 @@ export function StreakPage(props: PageProps & { home?: HomeState }) {
               );
             })}
           </ol>
-        </div>
+        </div>}
       </>
   );
   if (cc) return (

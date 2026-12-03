@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 
 import { createRetryReviewSession } from "@/lib/api/practice";
 import type { ReviewQueueResponse } from "@/lib/api/review-queue";
+import { liveLeague } from "@/living-islands/api/league";
 import { liveRoute, liveSupports } from "@/living-islands/api/live-routes";
 import {
   dueCount,
@@ -20,6 +21,16 @@ import {
   studentProfileFromApi,
   type ApiProfile,
 } from "@/living-islands/api/profile";
+import {
+  mathsDataFromApi,
+  streakFromDays,
+  testMonthToApi,
+  type ApiPracticeDays,
+  type ApiPreferences,
+  type ApiProgress,
+} from "@/living-islands/api/progress";
+import type { LiveData, LivePreferencesChange } from "@/living-islands/api/live-data";
+import { updateLearnerPreferences } from "@/lib/api/identity";
 import { StudentSession } from "@/living-islands/lib/student-session";
 import type { LiveApp } from "@/living-islands/live-app";
 import { LivingIslandsPreview } from "@/living-islands/preview/living-islands-preview";
@@ -34,19 +45,31 @@ import { studentStore } from "@/living-islands/student-store";
  */
 export function LivingIslandsApp({
   profile,
+  preferences,
   today,
   home,
   courses,
   reviewQueue = null,
   reviewCleared = null,
+  progress,
+  practiceDays,
+  hasLeague,
+  hasGat,
 }: {
   profile: ApiProfile;
+  preferences: ApiPreferences | null;
   today: string;
   home: LearningHome;
   courses: CourseMap[];
   /** The review queue (due and scheduled) and the cleared list; null when they could not be loaded. */
   reviewQueue?: ReviewQueueResponse | null;
   reviewCleared?: ReviewQueueResponse | null;
+  progress: ApiProgress;
+  practiceDays: ApiPracticeDays;
+  /** The server says this learner has a league (test learners only for now). */
+  hasLeague: boolean;
+  /** GAT tests are available (test learners only, port slice 10). */
+  hasGat: boolean;
 }) {
   const router = useRouter();
   const map = useMemo(() => liveMap(courses, home), [courses, home]);
@@ -85,37 +108,71 @@ export function LivingIslandsApp({
         void startReview();
         return true;
       }
-      const answer = liveRoute(target, map.islands, home);
+      const answer = liveRoute(target, map.islands, home, { league: hasLeague, gat: hasGat });
       if (answer === null) return false;
       if ("say" in answer) return answer.say;
       router.push(answer.href);
       return true;
     },
-    [home, map.islands, router, startReview],
+    [hasGat, hasLeague, home, map.islands, router, startReview],
   );
+
+  /* Save on the server, put the saved values in the store, then refetch the
+     page's data so every screen agrees (port slice 6). */
+  const savePreferences = useCallback(
+    async (change: LivePreferencesChange) => {
+      const saved = await updateLearnerPreferences({
+        ...(change.hornbillName !== undefined
+          ? { hornbill_name: change.hornbillName }
+          : {}),
+        ...(change.testMonth !== undefined
+          ? { test_month: testMonthToApi(change.testMonth) }
+          : {}),
+      });
+      studentStore.setProfile(studentProfileFromApi(profile, saved));
+      router.refresh();
+    },
+    [profile, router],
+  );
+
+  const data = useMemo<LiveData>(() => {
+    const days = new Set(practiceDays.days);
+    return {
+      today,
+      maths: mathsDataFromApi(progress, home, map.islands, map.progress.maths),
+      email: profile.email,
+      practiceDays: days,
+      streakDays: streakFromDays(today, days),
+      savePreferences,
+      league: hasLeague ? liveLeague : undefined,
+    };
+  }, [hasLeague, home, map, practiceDays, profile.email, progress, savePreferences, today]);
 
   const live = useMemo<LiveApp>(
     () => ({
       progress: map.progress,
       reviewDue: dueCount(reviewQueue, home.unresolved_retry_count),
-      streakDays: 0,
+      streakDays: data.streakDays,
       open,
-      supports: (target) => liveSupports(target, map.islands, home),
+      supports: (target) => liveSupports(target, map.islands, home, { league: hasLeague, gat: hasGat }),
       review: {
         ...reviewRows,
         start: () => void startReview(),
         starting,
         error: reviewError ?? (reviewQueue ? null : "Your review list could not be loaded. Try again in a moment."),
       },
+      data,
     }),
-    [home, map, open, reviewRows, startReview, starting, reviewError, reviewQueue],
+    [data, hasGat, hasLeague, home, map, open, reviewRows, startReview, starting, reviewError, reviewQueue],
   );
 
   return (
     <StudentSession
       studentId={profile.learner_id}
       today={today}
-      onStart={() => studentStore.setProfile(studentProfileFromApi(profile))}
+      onStart={() =>
+        studentStore.setProfile(studentProfileFromApi(profile, preferences))
+      }
       fallback={
         <p role="status" className="p-8 text-center">
           Loading

@@ -30,6 +30,8 @@ import {
 import { ChipIcon, FlagIcon, ProgRing } from "./icons";
 import { MasteryLegend, MasteryMeter } from "../../../components/mastery-meter";
 import { masteryAt, slipShort, type MasteryLog } from "../../review/mastery";
+import { masteryFromState } from "../../../lib/mastery";
+import { useLiveData } from "../../../api/live-data";
 import { needToPass } from "../../../content/course-summary";
 import { FOCUS, PHEAD, card, eye, h2, kb, pbadge, small } from "./ui";
 import { SCROLL_HINT, useCompact } from "../../../components/compact";
@@ -98,18 +100,23 @@ function PgStat({ eye: label, big, of, small: line, bar }: { eye: string; big: R
 }
 
 export function ProgressTab(props: ProgressTabProps) {
-  const { subject, onSubject } = props;
-  const chips: { key: ProgSubject; label: string; acc: string; fill: string }[] = [
-    { key: "all", label: "All", acc: "#0f3d40", fill: "#0f3d40" },
-    ...(["english", "maths", "patterns"] as Subject[]).map((s) => ({ key: s, label: SUBJECTS[s].label, acc: SUBJECTS[s].accent, fill: SUBJECTS[s].fill })),
-  ];
+  /* port slice 6: in the app only Maths reads the API so far; English and GAT come with their slices */
+  const live = useLiveData();
+  const subject: ProgSubject = live ? "maths" : props.subject;
+  const { onSubject } = props;
+  const chips: { key: ProgSubject; label: string; acc: string; fill: string }[] = live
+    ? [{ key: "maths", label: SUBJECTS.maths.label, acc: SUBJECTS.maths.accent, fill: SUBJECTS.maths.fill }]
+    : [
+      { key: "all", label: "All", acc: "#0f3d40", fill: "#0f3d40" },
+      ...(["english", "maths", "patterns"] as Subject[]).map((s) => ({ key: s, label: SUBJECTS[s].label, acc: SUBJECTS[s].accent, fill: SUBJECTS[s].fill })),
+    ];
   const cc = useCompact();
   const focus = useFocusLook();
   return (
     <>
       {focus && <ReadinessBand readiness={props.readiness} onTab={props.onTab} act={props.act} />}
       <div className="contents" key={subject}>
-        {subject === "english" ? <ProgEnglish {...props} /> : subject === "patterns" ? <ProgPatterns {...props} /> : subject === "all" ? <ProgAll {...props} /> : <ProgMaths {...props} />}
+        {subject === "english" ? <ProgEnglish {...props} /> : subject === "patterns" ? <ProgPatterns {...props} /> : subject === "all" ? <ProgAll {...props} /> : <ProgMaths {...props} subject={subject} />}
       </div>
       <div className={cc ? `order-first -mx-4 flex gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none] ${SCROLL_HINT}` : "absolute right-10 top-[76px] z-[2] flex gap-2"} role="group" aria-label="Subject">
         {chips.map((t) => {
@@ -212,8 +219,10 @@ const NEXT_P = small("text-[13px]", "line-clamp-4"); /* F-057: the guidance is t
 
 function ProgMaths({ player, progress, readiness, fresh, act, goMap, mastery }: ProgressTabProps) {
   /* QA T2-10: Review numbers from the same list as the Review list page and the Practise card */
-  const ta = useTryAgainCounts(), d0 = mathsData(progress, player);
-  const d = ta && !d0.first ? { ...d0, retryTotal: ta.due, scheduled: ta.scheduled, nextDue: ta.due ? "today" : ta.next } : d0;
+  const ta = useTryAgainCounts(), live = useLiveData();
+  /* port slice 6: in the app every number comes from GET /progress and the learning home */
+  const d0 = live?.maths ?? mathsData(progress, player);
+  const d = !live && ta && !d0.first ? { ...d0, retryTotal: ta.due, scheduled: ta.scheduled, nextDue: ta.due ? "today" : ta.next } : d0;
   const c = mathsCounts(d), na = d.next, first = d.first;
   const cur = progress.maths.island, finale = cur >= ISLANDS.length;
   const startIsland = finale ? ISLANDS.length - 1 : cur;
@@ -221,7 +230,7 @@ function ProgMaths({ player, progress, readiness, fresh, act, goMap, mastery }: 
   const [open, setOpen] = useState<Record<number, boolean>>(() => ({ [startIsland]: true }));
   const a = level === 0 ? 0 : 10, b = level === 0 ? 10 : ISLANDS.length;
   const rows = ISLANDS.slice(a, b).map((isl, j) => ({ isl, i: a + j }));
-  const recheck = !first && !finale && ISLANDS[cur]?.level === 1 && progress.maths.lessonsDone > 0 && RECHECK_READY_SAMPLE;
+  const recheck = !live && !first && !finale && ISLANDS[cur]?.level === 1 && progress.maths.lessonsDone > 0 && RECHECK_READY_SAMPLE; /* no recheck in the beta (Q3-3) */
 
   const cc = useCompact();
   const week = useWeek(false);
@@ -270,7 +279,7 @@ function ProgMaths({ player, progress, readiness, fresh, act, goMap, mastery }: 
                     {/* F-057: the second legend (skill meter) folds away */}
                     <li className="py-1"><details className="text-[13px] text-[#4e6667] [&_summary]:min-h-9 [&_summary]:cursor-pointer [&_summary]:font-bold [&_summary]:text-ns-ink"><summary className="flex items-center rounded-[8px] focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-[#0f3d40]">What the colours mean</summary><span className="flex flex-wrap items-center gap-2 pt-1"><b className="text-ns-ink">Skill meter:</b><MasteryLegend /></span></details></li>
                     {ls.map((l) => {
-                      const sm = masteryAt(progress.maths, i, l.k, mastery), slip = slipShort(sm);
+                      const sm = live ? masteryFromState(l.state) : masteryAt(progress.maths, i, l.k, mastery), slip = slipShort(sm);
                       return (
                       <li key={l.k} className={cc ? LESSON_LI_C : LESSON_LI}>
                         <span className={`${PGN} bg-[#f3ead6]`}>{l.position}</span>

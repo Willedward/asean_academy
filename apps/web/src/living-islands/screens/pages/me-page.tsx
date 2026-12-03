@@ -9,6 +9,7 @@ import { HornbillPortrait } from "../../components/hornbills";
 import { PageFrame } from "../../components/page-frame";
 import { CompactPage, SCROLL_HINT, useCompact } from "../../components/compact";
 import { BadgesTab } from "./me/badges-league-tabs";
+import { LeagueLive } from "../league/league-live";
 import { LeagueTab } from "../league/league-screen";
 import { ProfileTab } from "./me/profile-tab";
 import { ProgressTab, type ProgSubject } from "./me/progress-tab";
@@ -18,6 +19,8 @@ import type { PageProps } from "./types";
 import { TutorsTab } from "../tutoring/student-tutors";
 import { PAGE_TITLE } from "../../components/calm/calm";
 import { useTabs } from "./me/ui";
+import { useLiveData } from "../../api/live-data";
+import { liveMeTab } from "../../api/live-routes";
 
 /* ------------------------------------------------------------------------------------------------
  * The Me page (prototype v24/v25 renderPage for "me": title, the tab bar and each tab).
@@ -32,10 +35,13 @@ import { useTabs } from "./me/ui";
  * (opacity plus a 12px rise, 200ms in, 150ms out) and keeps its text while it fades, so no empty pill shows.
  * ---------------------------------------------------------------------------------------------- */
 
-const TABS: [string, string][] = [["profile", "Profile"], ["progress", "Progress"], ["readiness", "Readiness"], ["tutors", "Tutors"], ["badges", "Badges"], ["league", "League"], ["settings", "Settings"]];
+const ALL_TABS: [string, string][] = [["profile", "Profile"], ["progress", "Progress"], ["readiness", "Readiness"], ["tutors", "Tutors"], ["badges", "Badges"], ["league", "League"], ["settings", "Settings"]];
 const TITLE: Record<string, string> = { progress: "Your progress", readiness: "Readiness check", tutors: "Your tutors", badges: "Badges", league: "League", settings: "Settings" };
 
 export function MePage(props: PageProps & { tab?: string; /** phase 22: tells the shell, so the rail shows League on the League tab */ onTab?: (tab: string) => void }) {
+  /* port slice 6: in the app only the tabs that read the API (Profile, Progress, Settings) */
+  const live = useLiveData();
+  const TABS = live ? ALL_TABS.filter(([k]) => liveMeTab(k, { league: !!live.league })) : ALL_TABS;
   const { map, progress, stage } = props;
   const player = map.player;
   const firstName = player.displayName.split(" ")[0] ?? player.displayName;
@@ -73,7 +79,7 @@ export function MePage(props: PageProps & { tab?: string; /** phase 22: tells th
   else if (tab === "readiness") body = <ReadinessTab stage={stage} firstName={firstName} shown={readiness} onShowSample={() => setReadiness(true)} act={act} />;
   else if (tab === "tutors") body = <TutorsTab act={act} />;
   else if (tab === "badges") body = <BadgesTab act={act} />;
-  else if (tab === "league") body = <LeagueTab act={act} />;
+  else if (tab === "league") body = live ? live.league && <LeagueLive league={live.league} /> : <LeagueTab act={act} />;
   else if (tab === "settings") body = <SettingsTab player={player} act={act} />;
   else body = <ProfileTab player={player} progress={progress} stage={stage} outfit={outfit} onWear={(k) => { setOutfit(k); studentStore.setOutfit(k as never); }} onOpenProgress={openProgress} />;
 
