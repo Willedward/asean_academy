@@ -14,8 +14,12 @@ export const COMING_SOON = "This part is still being built in the new look.";
 
 /** The shell's pages that already read the API. Rail buttons for the others answer through liveRoute. */
 export const LIVE_PAGES: ReadonlySet<string> = new Set(["map", "me", "plan", "streak"]); /* me, plan, streak: slice 6 */
-/** The Me tabs that read the API (slice 6). Readiness, tutors, badges and the league come with later slices. */
+/** The Me tabs that read the API (slice 6). Readiness, tutors and badges come with later slices. */
 export const LIVE_ME_TABS: ReadonlySet<string> = new Set(["profile", "progress", "settings"]);
+/** What this learner has beyond the standard screens. `league`: the server says they have one (slice 11). */
+export interface LiveExtras { league?: boolean }
+/** Whether a Me tab can open for this learner. */
+export const liveMeTab = (tab: string, extras: LiveExtras = {}) => LIVE_ME_TABS.has(tab) || (tab === "league" && !!extras.league);
 
 /** Targets the shell works out itself, also in the app: the map, an island, and bare words that become full targets. */
 const SHELL_TARGETS = new Set(["map", "island", "lesson", "notes", "checkpoint", "checkpoint-answers", "new-session", "warm-up", "practise", "retry", "progress", "plan", "streak"]);
@@ -56,17 +60,18 @@ function checkpointAnswer(island: LiveIsland | undefined, home: LearningHome | n
 }
 
 /** The answer for one target. `islands` and `home` come from liveMap() and the learning home. */
-export function liveRoute(target: string, islands: LiveIsland[], home: LearningHome | null): LiveAnswer {
+export function liveRoute(target: string, islands: LiveIsland[], home: LearningHome | null, extras: LiveExtras = {}): LiveAnswer {
   const [what = "", arg, arg2] = target.split(":");
-  /* a page and its tab, e.g. "page:me:league": only Me's progress tab has a page in the app today */
   /* a page, or a Me tab, that does not read the API yet ("page:me:league") */
-  if (what === "page") return arg && LIVE_PAGES.has(arg) && (arg !== "me" || !arg2 || LIVE_ME_TABS.has(arg2)) ? null : { say: COMING_SOON };
+  if (what === "page") return arg && LIVE_PAGES.has(arg) && (arg !== "me" || !arg2 || liveMeTab(arg2, extras)) ? null : { say: COMING_SOON };
   const byKey = (key: string | undefined) => islands.find((i) => i.key === key);
   if ((what === "lesson" || what === "notes" || what === "practise" || what === "retry") && arg && arg2 !== undefined) return lessonAnswer(byKey(arg), Number(arg2) || 0);
   if ((what === "checkpoint" || what === "checkpoint-answers") && arg) return checkpointAnswer(byKey(arg), home);
   /* reviews that are due: the API's own retry session when it is the next action, else the Learn page that lists them */
   if (REVIEW_TARGETS.has(what)) return home?.next_action?.type === "retry_practice" ? { href: home.next_action.href } : { href: "/learn" };
   if (SHELL_TARGETS.has(what)) return null;
+  /* the bare word opens Me > League; "league:promoted" and the like are the preview's demo states */
+  if (target === "league" && extras.league) return null;
   if (TARGET_HREF[what]) return { href: TARGET_HREF[what] };
   if (what.startsWith("english")) return { href: "/english" };
   if (what === "sign-out") return { href: "/learn" };
@@ -74,7 +79,7 @@ export function liveRoute(target: string, islands: LiveIsland[], home: LearningH
 }
 
 /** True when the target opens something real (a page or a shell screen), so a link to it is worth showing. */
-export function liveSupports(target: string, islands: LiveIsland[], home: LearningHome | null): boolean {
-  const answer = liveRoute(target, islands, home);
+export function liveSupports(target: string, islands: LiveIsland[], home: LearningHome | null, extras: LiveExtras = {}): boolean {
+  const answer = liveRoute(target, islands, home, extras);
   return answer === null || "href" in answer;
 }

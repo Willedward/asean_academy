@@ -21,7 +21,7 @@ import { FinalContext } from "../screens/misc/stage-layer";
 import { logSpaced, type MasteryLog } from "../screens/review/mastery";
 import type { HomeState, MapProgress, RegionHud, Subject } from "../types";
 import { DemoMenu, type DemoCommand } from "./demo-menu";
-import { LIVE_ME_TABS, LIVE_PAGES } from "../api/live-routes";
+import { LIVE_PAGES, liveMeTab } from "../api/live-routes";
 import { LiveDataContext } from "../api/live-data";
 import type { LiveApp } from "../live-app";
 import { chestStore } from "../lib/words";
@@ -277,7 +277,7 @@ export function LivingIslandsPreview({ live }: { live?: LiveApp } = {}) {
   const [replay, setReplay] = useState(0);
   const navigate = (key: PageKey, opts?: { tab?: string; subject?: Subject }) => {
     /* port slice 1: a page that does not read the API yet opens the app's own page, or says it is coming */
-    if (live && (!LIVE_PAGES.has(key) || (key === "me" && opts?.tab && !LIVE_ME_TABS.has(opts.tab)))) { const r = live.open(`page:${key}${opts?.tab ? `:${opts.tab}` : ""}`); if (r !== false) { if (typeof r === "string") studentStore.toast(r); return; } }
+    if (live && (!LIVE_PAGES.has(key) || (key === "me" && opts?.tab && !liveMeTab(opts.tab, { league: !!live.data?.league })))) { const r = live.open(`page:${key}${opts?.tab ? `:${opts.tab}` : ""}`); if (r !== false) { if (typeof r === "string") studentStore.toast(r); return; } }
     setPage((p) => ({ key, tab: opts?.tab, subject: opts?.subject, n: p.n + 1 }));
     if (key === "map" && opts?.subject && opts.subject !== subject) setGoTo((g) => ({ subject: opts.subject!, n: (g?.n ?? 0) + 1 }));
   };
@@ -515,7 +515,8 @@ export function LivingIslandsPreview({ live }: { live?: LiveApp } = {}) {
   const compact = isCompact(device);
   const focus = learning || !!overlay;
   const railActive = page.key === "me" && page.tab === "league" ? "league" : page.key === "try-again" ? "practise" : page.key === "reports" || page.key === "shared-links" || page.key === "streak" || page.key === "quests" ? "me" : page.key;
-  const streakLabel = { normal: undefined, first: "Day 1", back: "Best: 12 days", done: "13 days" }[home] ?? (fresh ? "Day 1" : undefined);
+  /* in the app: the learner's own count (they are always "fresh" in the store, so the sample labels don't apply) */
+  const streakLabel = live ? `${streakDays ?? 0} ${streakDays === 1 ? "day" : "days"}` : { normal: undefined, first: "Day 1", back: "Best: 12 days", done: "13 days" }[home] ?? (fresh ? "Day 1" : undefined);
   const fill = (el: ReactNode) => (compact ? <div className="absolute inset-0">{el}</div> : el);
 
   const run = (c: DemoCommand) => {

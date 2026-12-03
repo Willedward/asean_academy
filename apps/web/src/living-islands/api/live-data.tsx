@@ -5,6 +5,7 @@
  * ---------------------------------------------------------------------------------------------- */
 import { createContext, useContext } from "react";
 
+import type { LiveLeague } from "../screens/league/league-view";
 import type { MathsData } from "../screens/pages/me/data";
 
 export interface LivePreferencesChange { hornbillName?: string; testMonth?: string }
@@ -22,6 +23,8 @@ export interface LiveData {
   streakDays: number;
   /** Save the hornbill's name or the test month on the server, then update the screens. */
   savePreferences: (change: LivePreferencesChange) => Promise<void>;
+  /** The league, only when the server says this learner has one (port slice 11: test learners only). */
+  league?: LiveLeague;
 }
 
 export const LiveDataContext = createContext<LiveData | null>(null);

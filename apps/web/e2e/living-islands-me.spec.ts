@@ -35,6 +35,10 @@ test("Me shows the learner's own progress and keeps saved preferences; Plan open
   await page.goto("/islands");
   await expect(page.locator("[data-look]").first()).toBeVisible();
 
+  /* a learner without a league can't reach it: the rail says it is coming (slice 11) */
+  await page.getByRole("button", { name: "League", exact: true }).click();
+  await expect(page.getByText("This part is still being built in the new look.")).toBeVisible();
+
   /* Me from the rail: only the tabs that read the API */
   await page.getByRole("button", { name: "Me", exact: true }).click();
   await expect(page.getByRole("tab", { name: "Profile" })).toBeVisible();
