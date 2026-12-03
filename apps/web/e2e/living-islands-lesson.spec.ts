@@ -59,9 +59,9 @@ test("a learner opens a lesson from the map, saves progress, checks an answer an
   await expect(page.getByRole("button", { name: "AI tutor" })).toHaveCount(0);
   await page.screenshot({ path: "test-results/living-islands-lesson.png" });
 
-  /* Start practice creates a real session; until slice 3 it opens the current practice page */
+  /* Start practice creates a real session and opens the paper in the new UI (slice 3a) */
   await page.getByRole("button", { name: "Start practice" }).click();
-  await page.waitForURL(/\/practice\/[0-9a-f-]+$/);
+  await page.waitForURL(/\/islands\/practice\/[0-9a-f-]+$/);
 
   expect(pageErrors).toEqual([]);
 });

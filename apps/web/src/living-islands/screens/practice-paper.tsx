@@ -23,6 +23,7 @@ import { useFocusLook } from "../lib/look";
 import { studentStore } from "../student-store";
 import { ResultTiles, WeekIslands, clockOf, pctOf, useWeek } from "../components/calm-app/calm-ui";
 import { CheckIcon, CrossIcon } from "../components/icons";
+import type { PracticeLive } from "../api/practice-live";
 
 /* ------------------------------------------------------------------------------------------------
  * The practice paper (prototype v25.28: renderQ, partHtml, qResult; the exam-paper look from the v3 mockup).
@@ -76,15 +77,18 @@ export interface PracticePaperProps {
   /** // NEW (phase 18) mixed practice: where each question comes from (e.g. "N1 · Lesson 2: Factors"), or null for
    *  this lesson's own. Shown as the question's pill. */
   from?: (string | null)[];
+  /** Port slice 3a: a real practice session. The server serves one question at a time and marks every Check (one
+   *  attempt covers all parts); hints and the worked solution come from it. `questions` is then ignored. */
+  live?: PracticeLive;
 }
 
-export function PracticePaper({ questions, mode, pill, stage, xp: xp0, onClose, onFinish, onReport, from }: PracticePaperProps) {
+export function PracticePaper({ questions, mode, pill, stage, xp: xp0, onClose, onFinish, onReport, from, live }: PracticePaperProps) {
   /* phase 19: phone and tablet get the one-column paper (learn-ui PC) and a sticky Check bar */
   const P = usePaper(), compact = useCompact();
   /* phase 21: the free plan counts worked solutions (5 a week) and locks the AI tutor; the full plan changes nothing */
   const free = usePlan().kind === "free", solLeft = useSolutionsLeft();
   const [n, setN] = useState(0);
-  const [ps, setPs] = useState<PartState[]>(() => fresh(questions[0]!));
+  const [ps, setPs] = useState<PartState[]>(() => fresh((live ? live.question : questions[0]) ?? { parts: [] } as unknown as Question));
   const [roll, setRoll] = useState(0);
   /* phone: the part whose answer box was last focused; the docked Check row and keypad act on it */
   const [active, setActive] = useState(0);
@@ -101,8 +105,17 @@ export function PracticePaper({ questions, mode, pill, stage, xp: xp0, onClose, 
   /* pacing (W81): when this question appeared, and whether its first wrong answer was too quick to be a real try */
   const t0 = useRef(Date.now());
   const quick = useRef(false);
-  const q = questions[n]!;
-  const doneQ = ps.every((s) => s.st === "right" || s.st === "shown");
+  const q = (live ? live.question : questions[n]) ?? ({ key: "", title: "", difficulty: 1, calc: false, marks: 0, stem: [], parts: [] } as Question);
+  /* live: the paper's length and where we are come from the session; one question is loaded at a time */
+  const count = live ? live.total : questions.length, at = live ? Math.max(0, live.position - 1) : n;
+  const liveKey = live?.question ? `${live.question.key}:${live.question.revision ?? 0}:${live.position}` : "";
+  /* a new live question: fresh parts (hints already opened before a reload come back with the question) */
+  useEffect(() => {
+    if (!live?.question) return;
+    setPs(fresh(live.question)); setActive(0); t0.current = Date.now(); quick.current = false;
+    paperRef.current?.scrollTo({ top: 0 });
+  }, [liveKey]); // eslint-disable-line react-hooks/exhaustive-deps
+  const doneQ = ps.length > 0 && ps.every((s) => s.st === "right" || s.st === "shown");
 
   useEffect(() => {
     const key = (e: KeyboardEvent) => { if (e.key === "Escape") onClose(); };
@@ -122,7 +135,52 @@ export function PracticePaper({ questions, mode, pill, stage, xp: xp0, onClose, 
     setScores((s) => [...s, { key: q.key, title: q.title, got, max: q.marks, gave: next.some((x) => x.st === "shown"), clean: next.every((x) => x.st === "right" && !x.wrong && !x.clues), secs: (Date.now() - t0.current) / 1000, pace, guess: quick.current }]);
   };
 
+  /* live: one Check marks every part on the server; parts already right are sent again unchanged */
+  const liveCheck = async () => {
+    if (!live || live.busy) return;
+    const open = ps.map((s, k) => ({ s, k })).filter(({ s }) => s.st !== "right" && s.st !== "shown");
+    const blank = open.find(({ s }) => !s.val.trim());
+    if (blank) return setPart(blank.k, (s) => ({ ...s, msg: ["no", "Type your answer first."] }));
+    const r = await live.check(ps.map((s) => s.val));
+    if (!r) return;
+    if (r.formatError) {
+      setPs((all) => all.map((s, k) => (r.parts[k]?.error ? { ...s, msg: ["no", r.parts[k]!.error!] } : s)));
+      return;
+    }
+    const wrongNow = r.parts.some((x) => !x.right);
+    const next = ps.map((s, k): PartState => {
+      if (s.st === "right" || s.st === "shown") return s;
+      if (r.parts[k]?.right) return { ...s, st: "right", fresh: true, msg: null };
+      const wrong = s.wrong + 1;
+      return { ...s, wrong, st: "wrong", msg: ["no", `Not quite. ${live.attempts + 1 >= 2 ? "Try again or take a hint (hints never cost marks), or tap Show me how to see the working." : "Check your working and try again. Hints never cost marks."}`] };
+    });
+    setPs(next);
+    if (wrongNow) { setRoll(0); playSfx("wrong"); setSay((v) => ({ ...v, happy: false, anim: undefined })); return; }
+    playSfx("right"); setRoll((x) => x + 1);
+    setSay({ text: next.every((x) => !x.wrong && !x.clues) ? "Yes! Right first try." : "Yes! You got there.", happy: true, anim: "hop" });
+    finishQ(next);
+  };
+  const liveHint = async () => {
+    if (!live) return;
+    const before = live.hintStage;
+    await live.hint();
+    if (live.hintStage === before && before >= 2) return;
+    setPs((all) => all.map((s) => ({ ...s, clues: s.clues + 1 }))); /* a hint makes this question not "clean" */
+    playSfx("hint");
+    setSay({ text: live.hintStage + 1 >= 2 ? "Last hint. You're close." : "Here's a hint. Hints never cost marks.", happy: false, anim: "hop" });
+  };
+  const liveGiveUp = async () => {
+    if (!live || !live.solutionAvailable) return;
+    if (!(await live.showSolution())) return;
+    const next = ps.map((s): PartState => (s.st === "right" ? s : { ...s, st: "shown", work: 1, msg: null }));
+    setPs(next); setRoll(0);
+    playSfx("showMe");
+    setSay({ text: "No problem. Let's walk through it one line at a time.", happy: false });
+    finishQ(next);
+  };
+
   const check = (k: number) => {
+    if (live) { void liveCheck(); return; }
     const p = q.parts[k]!, st = ps[k]!;
     if (!st.val.trim()) return setPart(k, (s) => ({ ...s, msg: ["no", "Type your answer first."] }));
     if (checkAnswer(p.response, st.val)) {
@@ -164,6 +222,7 @@ export function PracticePaper({ questions, mode, pill, stage, xp: xp0, onClose, 
     finishQ(next);
   };
   const nextQ = () => {
+    if (live) { void live.next(); setChat({ open: false, log: [] }); setSay({ text: "Read the question twice. What is it really asking for?", happy: false }); return; }
     if (n + 1 < questions.length) {
       setN(n + 1); setPs(fresh(questions[n + 1]!)); setActive(0); setChat({ open: chat.open, log: [] });
       setSay({ text: "Read the question twice. What is it really asking for?", happy: false });
@@ -175,6 +234,7 @@ export function PracticePaper({ questions, mode, pill, stage, xp: xp0, onClose, 
     }
   };
 
+  const showResult = result || Boolean(live?.completed);
   const total = scores.reduce((a, s) => a + s.got, 0), max = scores.reduce((a, s) => a + s.max, 0);
   const first = scores.filter((s) => s.clean).length, gave = scores.filter((s) => s.gave).length;
   /* Calm islands: the week row on the result (today counts: they just practised) */
@@ -184,13 +244,14 @@ export function PracticePaper({ questions, mode, pill, stage, xp: xp0, onClose, 
     <div className={P.top}>
       <button className={P.xbtn} type="button" aria-label="Leave practice" onClick={onClose}>{XICON}</button>
       <h1 className={P.topEye}>{labelText}</h1>
-      <div className={P.dots} style={{ gridTemplateColumns: `repeat(${questions.length},1fr)` }} aria-hidden>
-        {questions.map((_, i) => <i key={i} className={P.dot(i < n || (i === n && doneQ) || result ? "on" : i === n ? "now" : "")} />)}
+      <div className={P.dots} style={{ gridTemplateColumns: `repeat(${Math.max(1, count)},1fr)` }} aria-hidden>
+        {Array.from({ length: count }, (_, i) => <i key={i} className={P.dot(i < at || (i === at && doneQ) || showResult ? "on" : i === at ? "now" : "")} />)}
       </div>
-      <span className={P.count} aria-label={`Question ${Math.min(n + 1, questions.length)} of ${questions.length}`}>{result ? questions.length : n + 1} of {questions.length}</span>
+      <span className={P.count} aria-label={`Question ${Math.min(at + 1, count)} of ${count}`}>{showResult ? count : at + 1} of {count}</span>
       <div className={P.roll(roll >= 3)} title="Answers right in a row">{roll >= 3 ? "On a roll!" : "In a row"}{[0, 1, 2, 3, 4].map((i) => <b key={i} className={P.rollDot(i < Math.min(roll, 5))} />)}</div>
-      <span className={P.xp} title="XP"><span>{xp.toLocaleString("en-US")}</span> XP</span>
-      {!result && <button className={P.ask} type="button" aria-pressed={chat.open} onClick={() => { if (planGate("tutor")) return; setChat((c) => ({ ...c, open: !c.open })); }}>{free ? <TutorLockLabel /> : "AI tutor"}</button>}
+      {/* live: XP comes from the engagement API (slice 11); the AI tutor is wired in slice 9 */}
+      {!live && <span className={P.xp} title="XP"><span>{xp.toLocaleString("en-US")}</span> XP</span>}
+      {!showResult && !live && <button className={P.ask} type="button" aria-pressed={chat.open} onClick={() => { if (planGate("tutor")) return; setChat((c) => ({ ...c, open: !c.open })); }}>{free ? <TutorLockLabel /> : "AI tutor"}</button>}
     </div>
   );
   const buddy = (
@@ -200,7 +261,10 @@ export function PracticePaper({ questions, mode, pill, stage, xp: xp0, onClose, 
     </div>
   );
 
-  if (result) {
+  if (live && !live.question && !live.completed) {
+    return <p role="status" className="p-8 text-center">{live.error ?? "Loading"}</p>;
+  }
+  if (showResult) {
     const proficient = max > 0 && total / max >= 0.7 && gave === 0;
     const back = scores.filter((s) => s.gave || !s.clean).length, level = paperLevel(total, max);
     const items: PaperItem[] = scores.map((s) => ({ key: s.key, title: s.title, got: s.got, max: s.max, clean: s.clean, gaveUp: s.gave, guess: s.guess, secs: s.secs }));
@@ -213,18 +277,24 @@ export function PracticePaper({ questions, mode, pill, stage, xp: xp0, onClose, 
             {buddy}
             <div className={P.paper("score")}>
               <div className={P.meta}><span className={P.pill()}>{pill}</span></div>
-              <h2 className={P.big}>{total} / {max} marks</h2>
+              {/* live: the whole paper's result comes from the session (a reload loses this sitting's per-question rows) */}
+              <h2 className={P.big}>{live?.summary ? `${live.summary.correct_count} of ${live.summary.question_count} right` : `${total} / ${max} marks`}</h2>
               {/* Calm islands: three result tiles (questions, accuracy, time) and this week's islands */}
               <ResultTiles compact={compact} className="max-w-[560px]" tiles={[
-                { label: "Questions", value: String(questions.length), note: `${first} right first try` },
-                { label: "Accuracy", value: pctOf(total, max), note: `${total} of ${max} marks` },
+                { label: "Questions", value: String(count), note: live?.summary ? `${live.summary.correct_count} right, ${live.summary.gave_up_count} shown` : `${first} right first try` },
+                live?.summary
+                  ? { label: "Accuracy", value: pctOf(live.summary.correct_count, live.summary.question_count), note: `${total} of ${max} marks this sitting` }
+                  : { label: "Accuracy", value: pctOf(total, max), note: `${total} of ${max} marks` },
                 { label: "Time", ...clockOf(scores.reduce((a, s) => a + s.secs, 0)) },
               ]} />
-              <WeekIslands days={week} compact={compact} />
-              <p>{first} of {questions.length} right first try.{back ? ` ${back} come${back === 1 ? "s" : ""} back tomorrow in Review${gave ? ` (${gave} with the answer shown)` : ""}.` : ""}</p>
+              {/* live: the week row needs the practice-days API (slice 6); the sample week is not shown */}
+              {!live && <WeekIslands days={week} compact={compact} />}
+              {live
+                ? <p>{first} right first try in this sitting.{back ? ` ${back} come${back === 1 ? "s" : ""} back in Review${gave ? ` (${gave} with the answer shown)` : ""}.` : ""}</p>
+                : <p>{first} of {questions.length} right first try.{back ? ` ${back} come${back === 1 ? "s" : ""} back tomorrow in Review${gave ? ` (${gave} with the answer shown)` : ""}.` : ""}</p>}
               <ol className={P.rlist}>
                 {scores.map((s, k) => (
-                  <li key={k} className={P.rli}><span className={P.rn}>{k + 1}</span><span className={P.rt}>{s.title}{from?.[k] ? <em> · {from[k]}</em> : null}</span><em>{s.gave ? "back tomorrow" : s.clean ? "right first try" : "back tomorrow"}{s.guess ? " · quick, maybe a guess" : ""} · {took(s.secs)}</em><span className={P.rm(!s.got)}>{s.got} / {s.max}</span></li>
+                  <li key={k} className={P.rli}><span className={P.rn}>{k + 1}</span><span className={P.rt}>{s.title}{from?.[k] ? <em> · {from[k]}</em> : null}</span><em>{s.gave || !s.clean ? (live ? "back in Review" : "back tomorrow") : "right first try"}{s.guess ? " · quick, maybe a guess" : ""} · {took(s.secs)}</em><span className={P.rm(!s.got)}>{s.got} / {s.max}</span></li>
                 ))}
               </ol>
               {pacing.tips.length > 0 && (
@@ -232,7 +302,7 @@ export function PracticePaper({ questions, mode, pill, stage, xp: xp0, onClose, 
                   <b>Pacing.</b> {pacing.tips.join(" ")}
                 </div>
               )}
-              <p>{mode === "again" ? null : <>Finishing the paper opens the next lesson. {level === "Solid" ? <>Your skill meter for this lesson is now at least <b>Learned</b>.</> : level === "Familiar" ? "Your skill meter moved up a step. Score 80% on a paper to reach Learned." : "Score 80% on a paper to reach Learned on the skill meter."} </>}Practise again any time for fresh questions from the full bank.</p>
+              <p>{live ? "Your progress is saved. The map shows what opens next." : mode === "again" ? null : <>Finishing the paper opens the next lesson. {level === "Solid" ? <>Your skill meter for this lesson is now at least <b>Learned</b>.</> : level === "Familiar" ? "Your skill meter moved up a step. Score 80% on a paper to reach Learned." : "Score 80% on a paper to reach Learned on the skill meter."} </>}{live ? null : "Practise again any time for fresh questions from the full bank."}</p>
               <div className={P.trow}><button className={kb()} type="button" onClick={() => {
                 /* phase 35: Focus marks "lesson done" with a quiet toast, not a show */
                 if (false && focus && mode === "lesson") studentStore.toast(`Lesson done: ${total} of ${max} marks. The next lesson is open.`);
@@ -255,7 +325,7 @@ export function PracticePaper({ questions, mode, pill, stage, xp: xp0, onClose, 
   return (
     <CompactLayer><div className={P.root} data-ui="study">
       <div className={P.q3} role="dialog" aria-modal="true" aria-label="Practice question">
-        {top(`Practice · Q${n + 1} of ${questions.length}`)}
+        {top(`${live?.mode === "retry_review" ? "Review" : "Practice"} · Q${at + 1} of ${count}`)}
         <div className={P.body(chat.open)}>
           {!chat.open && buddy}
           <div className={P.paper("", doneQ)} ref={paperRef}>
@@ -276,7 +346,18 @@ export function PracticePaper({ questions, mode, pill, stage, xp: xp0, onClose, 
               /* "reads as" only while typing and only when it differs from what was typed (not repeated after Check) */
               const shown = st.val && st.st !== "wrong" ? readsAs(st.val) : "";
               const reads = <div id={`${id}-reads`} className={P.reads} dangerouslySetInnerHTML={{ __html: shown && shown !== st.val ? shown : "" }} />;
-              const btns = (
+              /* live: one Check, one hint ladder (2 stages) and one Show me how for the whole question, on its first open part */
+              const liveBtns = live && k === firstOpen ? (
+                <>
+                  <button className={kb("", true)} type="button" disabled={live.busy} onClick={() => void liveCheck()}>{live.busy ? "Checking…" : q.parts.length > 1 ? "Check all parts" : "Check"}</button>
+                  {live.mode !== "checkpoint" && <button className={P.clue} type="button" disabled={live.busy || live.hintStage >= 2} onClick={() => void liveHint()}>{live.hintStage >= 2 ? "No more hints" : `Hint (${live.hintStage + 1} of 2)`}</button>}
+                  {live.mode !== "checkpoint" && <span className="inline-flex flex-col items-start">
+                    <button className={P.ghost} type="button" disabled={live.busy || !live.solutionAvailable} aria-describedby={!live.solutionAvailable ? `qGive${k}` : undefined} onClick={() => void liveGiveUp()}>{!live.solutionAvailable && <Lock size={14} aria-hidden className="mr-1 inline-block align-[-2px]" />}Show me how</button>
+                    {!live.solutionAvailable && <span id={`qGive${k}`} className="px-1.5 text-[13px] font-bold text-[#5f716f]">Opens after 2 tries</span>}
+                  </span>}
+                </>
+              ) : null;
+              const btns = live ? liveBtns : (
                 <>
                   <button className={kb("", true)} type="button" onClick={() => check(k)}>Check{compact && q.parts.length > 1 && p.label ? ` (${p.label})` : ""}</button>
                   {hs.length > 0 && <button className={P.clue} type="button" disabled={st.clues >= hs.length} onClick={() => clue(k)}>{st.clues >= hs.length ? "No more hints" : `Hint (${st.clues + 1} of ${hs.length})` /* audit F-108 */}</button>}
@@ -308,7 +389,7 @@ export function PracticePaper({ questions, mode, pill, stage, xp: xp0, onClose, 
                   </div>
                   {!done && !compact && keys}
                   {!done && reads}
-                  {hs.slice(0, st.clues).map((h, c) => <div key={c} className={cx(P.clueCard, ANIM.rise)}><b>Hint {c + 1}</b><div><Blocks blocks={h.content} /></div></div>)}
+                  {(live ? hs : hs.slice(0, st.clues)).map((h, c) => <div key={c} className={cx(P.clueCard, ANIM.rise)}><b>Hint {c + 1}</b><div><Blocks blocks={h.content} /></div></div>)}
                   <div id={`${id}-msg`} role="status" className="contents">{st.msg && <div className={P.msg(st.msg[0])}>{st.msg[1]}</div>}</div>
                   {free && !done && st.wrong >= 2 && <SolutionsNote left={solLeft} />}
                   {st.st === "shown" && st.noSol && <LockedCard reason="solutions" small />}
@@ -325,12 +406,13 @@ export function PracticePaper({ questions, mode, pill, stage, xp: xp0, onClose, 
                   ) : st.st === "right" && sol.length > 0 ? (
                     <><button className={P.ghostLeft} type="button" onClick={() => { if (!planStore.useSolution()) { showLock("solutions"); return; } setPart(k, (s) => ({ ...s, full: true })); }}>See the worked solution</button>{free && <SolutionsNote left={solLeft} className="ml-1" />}</>
                   ) : null}
-                  {st.st === "right" && <div className={P.stamp}>{marksOf(p).map((m, i) => <span key={i} className={P.stampMark(false, st.fresh, i)}>{m}</span>)}{st.clues > 0 && <small className={P.stampNote}>hint used, full marks</small>}</div>}
+                  {st.st === "right" && <div className={P.stamp}>{(live && !marksOf(p).length ? [`${maxOf(p)}/${maxOf(p)}`] : marksOf(p)).map((m, i) => <span key={i} className={P.stampMark(false, st.fresh, i)}>{m}</span>)}{st.clues > 0 && <small className={P.stampNote}>hint used, full marks</small>}</div>}
                   {st.st === "shown" && <div className={P.stamp}><span className={P.stampMark(true, false)}>0</span><small className={P.stampNote}>shown</small></div>}
                 </div>
               );
             })}
           {dock}
+          {live?.error && <div role="alert" className={P.msg("no")}>{live.error}</div>}
           </div>
           {chat.open && (
             <TutorPanel key={q.key} place="maths-practice" stage={stage} onClose={() => setChat((c) => ({ ...c, open: false }))}
@@ -342,11 +424,11 @@ export function PracticePaper({ questions, mode, pill, stage, xp: xp0, onClose, 
             <div className={P.totalIn}>
               <div>
                 <h3 className={cx(P.totalH, "flex items-center gap-2 [&_svg]:h-5 [&_svg]:w-5", gaveQ && "text-[#9a3a24]")}>{gaveQ ? <CrossIcon /> : <CheckIcon />}{cleanQ ? "Right first try" : gaveQ ? "Shown" : "Got there"} · {thisGot} / {q.marks} mark{q.marks === 1 ? "" : "s"}</h3>
-                <p>{gaveQ ? (ps.some((x) => x.noSol) ? "A new version comes back tomorrow in Review." : "The working is saved in your notes. A new version comes back tomorrow in Review.") : cleanQ ? "Right first try, so it doesn't need to come back for review." : "Full marks. A new version comes back tomorrow to check it stuck."}</p>
+                <p>{live ? (gaveQ ? "It comes back in Review on the server's schedule." : cleanQ ? "Right first try, so it doesn't need to come back for review." : "Full marks. It comes back in Review to check it stuck.") : gaveQ ? (ps.some((x) => x.noSol) ? "A new version comes back tomorrow in Review." : "The working is saved in your notes. A new version comes back tomorrow in Review.") : cleanQ ? "Right first try, so it doesn't need to come back for review." : "Full marks. A new version comes back tomorrow to check it stuck."}</p>
               </div>
               <div className={P.trow}>
                 {onReport && <button className={P.ghost} type="button" onClick={() => onReport(q.key)}>Report a problem</button>}
-                <button className={kb()} type="button" onClick={nextQ}>{n + 1 < questions.length ? "Next question" : "See your paper score"}</button>
+                <button className={kb()} type="button" disabled={live?.busy} onClick={nextQ}>{(live ? live.position < live.total : n + 1 < questions.length) ? "Next question" : "See your paper score"}</button>
               </div>
             </div>
           </div>

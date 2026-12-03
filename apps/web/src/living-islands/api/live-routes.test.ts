@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { COMING_SOON, liveRoute, liveSupports } from "./live-routes";
+import { COMING_SOON, islandsHref, liveRoute, liveSupports } from "./live-routes";
 import type { LearningHome, LiveIsland } from "./maths-map";
 
 const lesson = (n: number, over: Partial<LiveIsland["lessons"][number]> = {}) => ({
@@ -33,7 +33,7 @@ describe("liveRoute", () => {
   });
   it("sends review to the API's retry session when it is due, or to Learn", () => {
     const next = { type: "retry_practice", href: "/practice/s9", title: "", description: "" } as LearningHome["next_action"];
-    expect(liveRoute("review", islands, home(next))).toEqual({ href: "/practice/s9" });
+    expect(liveRoute("review", islands, home(next))).toEqual({ href: "/islands/practice/s9" });
     expect(liveRoute("try-again", islands, home())).toEqual({ href: "/learn" });
   });
   it("lets the shell handle the map and bare words", () => {
@@ -57,5 +57,12 @@ describe("liveSupports", () => {
   it("only offers links that open something real", () => {
     expect(liveSupports("review", islands, home())).toBe(true);
     expect(liveSupports("gat-daily", islands, home())).toBe(false);
+  });
+});
+
+describe("islandsHref", () => {
+  it("opens practice sessions in the new UI and leaves other pages alone", () => {
+    expect(islandsHref("/practice/abc")).toBe("/islands/practice/abc");
+    expect(islandsHref("/checkpoints/abc")).toBe("/checkpoints/abc");
   });
 });

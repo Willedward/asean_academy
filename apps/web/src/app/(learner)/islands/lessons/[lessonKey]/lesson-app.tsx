@@ -54,10 +54,10 @@ function LiveLesson({
     router.push("/islands");
     router.refresh();
   }, [router]);
-  /* slice 3 moves practice into the new UI; until then the current practice page opens */
+  /* port slice 3a: the practice paper opens in the new UI */
   const practise = useCallback(
     (sessionId: string) =>
-      router.push(`/practice/${encodeURIComponent(sessionId)}`),
+      router.push(`/islands/practice/${encodeURIComponent(sessionId)}`),
     [router],
   );
   const { load, warning, live } = useLiveLesson(lesson, practise);
