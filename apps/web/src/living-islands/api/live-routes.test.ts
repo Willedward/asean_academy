@@ -44,7 +44,8 @@ describe("liveRoute", () => {
     expect(liveRoute("page:me:progress", islands, home())).toEqual({ href: "/progress" });
     expect(liveRoute("page:me:league", islands, home())).toEqual({ say: COMING_SOON });
     expect(liveRoute("english-lesson:E1:1", islands, home())).toEqual({ href: "/english" });
-    expect(liveRoute("readiness", islands, home())).toEqual({ href: "/diagnostics" });
+    expect(liveRoute("readiness", islands, home())).toEqual({ href: "/islands/readiness" });
+    expect(liveRoute("final-check", islands, home())).toEqual({ href: "/islands/readiness" });
   });
   it("says 'coming' for everything not built yet, never a sample screen", () => {
     for (const t of ["page:plan", "page:group", "gat-daily", "league", "billing", "tutoring", "quests", "parent-view:report"]) {

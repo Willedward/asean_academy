@@ -14,7 +14,8 @@ import { useEffect, useRef, useState } from "react";
 import type { Stage } from "../../art/hornbill-art";
 import { words, type Lang, type Words } from "../parent/parent-data";
 import { B, Frame, Head, type Dev } from "../signup/signup-parts";
-import { CheckFlow, newCheckRun, type CheckRun } from "./check-flow";
+import { CheckFlow, type CheckRun } from "./check-flow";
+import { newCheckRun, sampleCheck } from "./check-sample";
 import { ObLayer } from "./ob-parts";
 import { isAnswered } from "./readiness-data";
 import { ROUGH_LINE, ROUGH_NOTE, SAVE_HOURS, SHORT_FORM, type ShortResult } from "./short-check";
@@ -55,7 +56,7 @@ export function ShortCheck({ stage, lang: lang0 = "en", onClose, onAction }: {
   if (run.step === "q" || run.step === "review") return (
     <ObLayer study label="Maths check">
       <CheckFlow kind="short" run={run} setRun={setRun} stage={stage} egg
-        onLeave={(why) => (why === "leave" ? setRun({ ...run, step: "intro" }) : onClose())} onScored={() => {}} result={null} />
+        onLeave={(why) => (why === "leave" ? setRun({ ...run, step: "intro" }) : onClose())} onScored={() => {}} result={null}  {...sampleCheck("short", run, setRun)} />
     </ObLayer>
   );
 

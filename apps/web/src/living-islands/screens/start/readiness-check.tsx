@@ -6,9 +6,11 @@ import { SAMPLE_FIRST_NAME } from "../../sample-player";
 
 import type { Stage } from "../../art/hornbill-art";
 import { ISLANDS } from "../../course";
-import { CheckFlow, newCheckRun, submitRun, type CheckRun } from "./check-flow";
+import { CheckFlow, type CheckRun } from "./check-flow";
+import { newCheckRun, sampleCheck, submitRun } from "./check-sample";
 import { ObLayer, ShareSheet, tw } from "./ob-parts";
-import { scoreFirst, sampleFinalAnswers, sampleFirstAnswers, type ReadinessResult } from "./readiness-data";
+import type { ReadinessResult } from "./readiness-data";
+import { scoreFirst, sampleFinalAnswers, sampleFirstAnswers } from "./readiness-sample";
 import { CompareReport, FirstReport, compareShareProps, firstShareProps } from "./reports";
 
 /* ------------------------------------------------------------------------------------------------
@@ -90,7 +92,7 @@ export function ReadinessCheck(props: ReadinessCheckProps) {
 
   return (
     <ObLayer study label={kind === "first" ? "Readiness check" : "Final readiness check"}>
-      <CheckFlow kind={kind} run={run} setRun={setRun} stage={stage} egg={egg} onLeave={onClose} onScored={onScored} result={result} />
+      <CheckFlow kind={kind} run={run} setRun={setRun} stage={stage} egg={egg} onLeave={onClose} onScored={onScored} result={result} {...sampleCheck(kind, run, setRun)} />
       {sheet}
     </ObLayer>
   );

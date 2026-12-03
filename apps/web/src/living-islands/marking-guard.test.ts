@@ -40,7 +40,9 @@ const BROWSER_MARKING_TO_REMOVE = [
   "screens/pages/me/data.ts",
   "screens/review/recheck-quiz.tsx",
   "screens/review/review-data.ts",
-  "screens/start/readiness-data.ts",
+  /* port slice 5: the preview's bundled readiness forms, split out of readiness-data.ts so the app's readiness
+     routes never load them. The app does not import this file; it comes off when the preview stops needing it. */
+  "screens/start/readiness-sample.ts",
   "screens/tutor-source.ts",
 ];
 
