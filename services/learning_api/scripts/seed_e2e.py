@@ -32,6 +32,8 @@ LIVING_ISLANDS_PRACTICE_ID = "30000000-0000-4000-8000-000000000009"
 LIVING_ISLANDS_CHECKPOINT_ID = "30000000-0000-4000-8000-000000000011"
 LIVING_ISLANDS_HELP_ID = "30000000-0000-4000-8000-000000000016"
 LIVING_ISLANDS_READINESS_ID = "30000000-0000-4000-8000-000000000010"
+LIVING_ISLANDS_ENGLISH_ID = "30000000-0000-4000-8000-000000000014"
+LIVING_ISLANDS_ENGLISH_TESTS_ID = "30000000-0000-4000-8000-000000000015"
 LIVING_ISLANDS_ME_ID = "30000000-0000-4000-8000-000000000012"
 LIVING_ISLANDS_LEAGUE_ID = "30000000-0000-4000-8000-000000000017"
 LIVING_ISLANDS_GAT_ID = "30000000-0000-4000-8000-000000000018"
@@ -53,6 +55,8 @@ LIVING_ISLANDS_PRACTICE_EMAIL = "living-islands.practice.e2e@example.test"
 LIVING_ISLANDS_CHECKPOINT_EMAIL = "living-islands.checkpoint.e2e@example.test"
 LIVING_ISLANDS_HELP_EMAIL = "living-islands.help.e2e@example.test"
 LIVING_ISLANDS_READINESS_EMAIL = "living-islands.readiness.e2e@example.test"
+LIVING_ISLANDS_ENGLISH_EMAIL = "living-islands.english.e2e@example.test"
+LIVING_ISLANDS_ENGLISH_TESTS_EMAIL = "living-islands.english-tests.e2e@example.test"
 LIVING_ISLANDS_ME_EMAIL = "living-islands.me.e2e@example.test"
 LIVING_ISLANDS_LEAGUE_EMAIL = "living-islands.league.e2e@example.test"
 LIVING_ISLANDS_GAT_EMAIL = "living-islands.gat.e2e@example.test"
@@ -73,6 +77,8 @@ LIVING_ISLANDS_PRACTICE_CODE = "e2e-living-islands-practice-invitation-2026"
 LIVING_ISLANDS_CHECKPOINT_CODE = "e2e-living-islands-checkpoint-invitation-2026"
 LIVING_ISLANDS_HELP_CODE = "e2e-living-islands-help-invitation-2026"
 LIVING_ISLANDS_READINESS_CODE = "e2e-living-islands-readiness-invitation-2026"
+LIVING_ISLANDS_ENGLISH_CODE = "e2e-living-islands-english-invitation-2026"
+LIVING_ISLANDS_ENGLISH_TESTS_CODE = "e2e-living-islands-english-tests-invitation-2026"
 LIVING_ISLANDS_ME_CODE = "e2e-living-islands-me-invitation-2026"
 LIVING_ISLANDS_LEAGUE_CODE = "e2e-living-islands-league-invitation-2026"
 LIVING_ISLANDS_GAT_CODE = "e2e-living-islands-gat-invitation-2026"
@@ -172,6 +178,14 @@ def main() -> None:
         (LIVING_ISLANDS_HELP_ID, LIVING_ISLANDS_HELP_EMAIL, LIVING_ISLANDS_HELP_CODE),
         # Owned by apps/web/e2e/living-islands-readiness.spec.ts (Living Islands port slice 5).
         (LIVING_ISLANDS_READINESS_ID, LIVING_ISLANDS_READINESS_EMAIL, LIVING_ISLANDS_READINESS_CODE),
+        # Owned by apps/web/e2e/living-islands-english.spec.ts (Living Islands port slice 7a).
+        (LIVING_ISLANDS_ENGLISH_ID, LIVING_ISLANDS_ENGLISH_EMAIL, LIVING_ISLANDS_ENGLISH_CODE),
+        # Owned by apps/web/e2e/living-islands-english-tests.spec.ts (Living Islands port slice 7b).
+        (
+            LIVING_ISLANDS_ENGLISH_TESTS_ID,
+            LIVING_ISLANDS_ENGLISH_TESTS_EMAIL,
+            LIVING_ISLANDS_ENGLISH_TESTS_CODE,
+        ),
         # Owned by apps/web/e2e/living-islands-me.spec.ts (Living Islands port slice 6).
         (LIVING_ISLANDS_ME_ID, LIVING_ISLANDS_ME_EMAIL, LIVING_ISLANDS_ME_CODE),
         # Owned by apps/web/e2e/living-islands-league.spec.ts (Living Islands port slice 11).

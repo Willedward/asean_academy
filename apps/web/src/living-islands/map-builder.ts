@@ -175,8 +175,8 @@ function englishRegion(p: MapProgress["english"]): RegionState {
     const [x, y] = ENGLISH_STOP_ART[i]!.p;
     return { kind: "module", module, hit: { x: x - 70, y: y - 66, w: 140, h: 130 } };
   });
-  places.push({ kind: "chest", hit: { x: 396, y: 670, w: 70, h: 80 }, wordsMet: p.wordsMet, wordsDue: p.wordsDue });
-  places.push({ kind: "board", hit: { x: 560, y: 636, w: 84, h: 110 }, tasks: p.board });
+  if (!p.hideWordTools) places.push({ kind: "chest", hit: { x: 396, y: 670, w: 70, h: 80 }, wordsMet: p.wordsMet, wordsDue: p.wordsDue });
+  if (!p.hideWordTools) places.push({ kind: "board", hit: { x: 560, y: 636, w: 84, h: 110 }, tasks: p.board });
 
   const m = mods[p.module]!, frac = (p.done.length + (p.lesson - 1) / m.lessons) / mods.length;
   const cl = englishModule(m.code)?.lessons.find((l) => l.position === p.lesson);
@@ -190,14 +190,20 @@ function englishRegion(p: MapProgress["english"]): RegionState {
       title: "Harbour town of words",
       progress: frac,
       line: `${p.done.length} of ${mods.length} modules done · ${m.code} ${m.title}, lesson ${p.lesson} of ${m.lessons}`,
-      actions: [{ label: `Word chest · ${p.wordsDue} to review`, target: "words" }],
+      actions: p.hideWordTools ? [] : [{ label: `Word chest · ${p.wordsDue} to review`, target: "words" }],
     },
     upNext: {
       eyebrow: "Up next · English · about 30 min",
       title: known ? `${m.code}.${p.lesson} ${known[0]}` : `${m.code}.${p.lesson} · ${m.title}`,
       detail: known ? known[1] : `Lesson ${p.lesson} of ${m.lessons} in ${m.title}.`,
       primary: { label: "Continue", target: `english-lesson:${m.code}:${p.lesson}` },
-      secondary: { label: "Open harbour board", target: "board" },
+      secondary: p.hideWordTools ? { label: "English check", target: "english-readiness" } : { label: "Open harbour board", target: "board" },
+      ...(p.checkpoint ? {
+        eyebrow: "Up next · English",
+        title: `Checkpoint · ${m.code} ${m.title}`,
+        detail: `Every lesson at this stop is learned. Pass the checkpoint to finish it.`,
+        primary: { label: "Take the checkpoint", target: `english-checkpoint:${m.code}` },
+      } : {}),
     },
     /* the hornbill stands on the shore of the module you are on */
     hornbill: { x: cx + 34, y: cy - 66, size: 64, face: 1 },

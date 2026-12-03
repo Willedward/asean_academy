@@ -6,6 +6,12 @@ import { useRouter } from "next/navigation";
 import { createRetryReviewSession } from "@/lib/api/practice";
 import type { ReviewQueueResponse } from "@/lib/api/review-queue";
 import { liveLeague } from "@/living-islands/api/league";
+import {
+  englishProgressFromApi,
+  liveEnglishModules,
+  type ApiEnglishCourseMap,
+  type ApiEnglishProgress,
+} from "@/living-islands/api/english";
 import { liveRoute, liveSupports } from "@/living-islands/api/live-routes";
 import {
   dueCount,
@@ -55,6 +61,7 @@ export function LivingIslandsApp({
   practiceDays,
   hasLeague,
   hasGat,
+  english,
 }: {
   profile: ApiProfile;
   preferences: ApiPreferences | null;
@@ -70,9 +77,22 @@ export function LivingIslandsApp({
   hasLeague: boolean;
   /** GAT tests are available (test learners only, port slice 10). */
   hasGat: boolean;
+  english: { map: ApiEnglishCourseMap; progress: ApiEnglishProgress } | null;
 }) {
   const router = useRouter();
-  const map = useMemo(() => liveMap(courses, home), [courses, home]);
+  const stops = useMemo(
+    () => (english ? liveEnglishModules(english.map, english.progress) : []),
+    [english],
+  );
+  const map = useMemo(
+    () =>
+      liveMap(
+        courses,
+        home,
+        stops.length ? englishProgressFromApi(stops) : undefined,
+      ),
+    [courses, home, stops],
+  );
 
   /* port slice 3b: Start review opens a retry_review paper for the lesson with the oldest due question */
   const [starting, setStarting] = useState(false);
@@ -108,13 +128,13 @@ export function LivingIslandsApp({
         void startReview();
         return true;
       }
-      const answer = liveRoute(target, map.islands, home, { league: hasLeague, gat: hasGat });
+      const answer = liveRoute(target, map.islands, home, { league: hasLeague, gat: hasGat }, stops);
       if (answer === null) return false;
       if ("say" in answer) return answer.say;
       router.push(answer.href);
       return true;
     },
-    [hasGat, hasLeague, home, map.islands, router, startReview],
+    [hasGat, hasLeague, home, map.islands, router, startReview, stops],
   );
 
   /* Save on the server, put the saved values in the store, then refetch the
@@ -154,7 +174,7 @@ export function LivingIslandsApp({
       reviewDue: dueCount(reviewQueue, home.unresolved_retry_count),
       streakDays: data.streakDays,
       open,
-      supports: (target) => liveSupports(target, map.islands, home, { league: hasLeague, gat: hasGat }),
+      supports: (target) => liveSupports(target, map.islands, home, { league: hasLeague, gat: hasGat }, stops),
       review: {
         ...reviewRows,
         start: () => void startReview(),
@@ -163,7 +183,7 @@ export function LivingIslandsApp({
       },
       data,
     }),
-    [data, hasGat, hasLeague, home, map, open, reviewRows, startReview, starting, reviewError, reviewQueue],
+    [data, hasGat, hasLeague, home, map, open, reviewRows, startReview, starting, reviewError, reviewQueue, stops],
   );
 
   return (

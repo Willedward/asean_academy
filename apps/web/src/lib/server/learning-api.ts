@@ -9,6 +9,7 @@ import type {
 } from "@/lib/api/diagnostics";
 import type {
   EnglishCourseMapResponse,
+  EnglishDiagnosticNextResponse,
   EnglishEssayDraftResponse,
   EnglishEssayPromptResponse,
   EnglishLessonResponse,
@@ -169,6 +170,12 @@ export async function getServerEnglishProgress(
   session: VerifiedSession,
 ): Promise<EnglishProgressResponse> {
   return getServerJson(session, "/api/v1/english/progress");
+}
+
+export async function getServerEnglishDiagnosticNext(
+  session: VerifiedSession,
+): Promise<EnglishDiagnosticNextResponse> {
+  return getServerJson(session, "/api/v1/english/diagnostics/next");
 }
 
 export async function getServerCurrentEnglishEssayPrompt(
