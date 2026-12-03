@@ -131,7 +131,7 @@ export function mathsProgress(islands: LiveIsland[], home: LearningHome | null):
 }
 
 /** English and GAT on the map until their slices read the API: a fresh start, nothing done. */
-export const EMPTY_ENGLISH: MapProgress["english"] = { module: 0, lesson: 1, done: [], wordsMet: 0, wordsDue: 0, board: [] };
+export const EMPTY_ENGLISH: MapProgress["english"] = { module: 0, lesson: 1, done: [], wordsMet: 0, wordsDue: 0, board: [], hideWordTools: true };
 export const EMPTY_GAT: MapProgress["gat"] = { practised: [], dailyDone: false };
 
 export interface LiveMap {
@@ -141,7 +141,7 @@ export interface LiveMap {
 }
 
 /** Everything the map needs from the API responses. */
-export function liveMap(maps: CourseMap[], home: LearningHome | null): LiveMap {
+export function liveMap(maps: CourseMap[], home: LearningHome | null, english: MapProgress["english"] = EMPTY_ENGLISH): LiveMap {
   const { islands, unmatched } = liveIslands(maps, home);
-  return { progress: { maths: mathsProgress(islands, home), english: EMPTY_ENGLISH, gat: EMPTY_GAT }, islands, unmatched };
+  return { progress: { maths: mathsProgress(islands, home), english, gat: EMPTY_GAT }, islands, unmatched };
 }

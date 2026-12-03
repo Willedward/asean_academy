@@ -3,6 +3,12 @@
 import { useCallback, useMemo } from "react";
 import { useRouter } from "next/navigation";
 
+import {
+  englishProgressFromApi,
+  liveEnglishModules,
+  type ApiEnglishCourseMap,
+  type ApiEnglishProgress,
+} from "@/living-islands/api/english";
 import { liveRoute, liveSupports } from "@/living-islands/api/live-routes";
 import {
   liveMap,
@@ -43,6 +49,7 @@ export function LivingIslandsApp({
   courses,
   progress,
   practiceDays,
+  english,
 }: {
   profile: ApiProfile;
   preferences: ApiPreferences | null;
@@ -51,19 +58,32 @@ export function LivingIslandsApp({
   courses: CourseMap[];
   progress: ApiProgress;
   practiceDays: ApiPracticeDays;
+  english: { map: ApiEnglishCourseMap; progress: ApiEnglishProgress } | null;
 }) {
   const router = useRouter();
-  const map = useMemo(() => liveMap(courses, home), [courses, home]);
+  const stops = useMemo(
+    () => (english ? liveEnglishModules(english.map, english.progress) : []),
+    [english],
+  );
+  const map = useMemo(
+    () =>
+      liveMap(
+        courses,
+        home,
+        stops.length ? englishProgressFromApi(stops) : undefined,
+      ),
+    [courses, home, stops],
+  );
 
   const open = useCallback(
     (target: string) => {
-      const answer = liveRoute(target, map.islands, home);
+      const answer = liveRoute(target, map.islands, home, stops);
       if (answer === null) return false;
       if ("say" in answer) return answer.say;
       router.push(answer.href);
       return true;
     },
-    [home, map.islands, router],
+    [home, map.islands, router, stops],
   );
 
   /* Save on the server, put the saved values in the store, then refetch the
@@ -102,10 +122,10 @@ export function LivingIslandsApp({
       reviewDue: home.unresolved_retry_count,
       streakDays: data.streakDays,
       open,
-      supports: (target) => liveSupports(target, map.islands, home),
+      supports: (target) => liveSupports(target, map.islands, home, stops),
       data,
     }),
-    [data, home, map, open],
+    [data, home, map, open, stops],
   );
 
   return (

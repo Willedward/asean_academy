@@ -6,6 +6,7 @@
  *   null      the shell handles it itself (the map, zooming into an island, bare words it turns into full targets)
  * Each later slice removes its targets from here as its screens start reading the API.
  * ---------------------------------------------------------------------------------------------- */
+import { englishAnswer, type LiveEnglishModule } from "./english";
 import type { LearningHome, LiveIsland } from "./maths-map";
 
 export type LiveAnswer = { href: string } | { say: string } | null;
@@ -56,7 +57,7 @@ function checkpointAnswer(island: LiveIsland | undefined, home: LearningHome | n
 }
 
 /** The answer for one target. `islands` and `home` come from liveMap() and the learning home. */
-export function liveRoute(target: string, islands: LiveIsland[], home: LearningHome | null): LiveAnswer {
+export function liveRoute(target: string, islands: LiveIsland[], home: LearningHome | null, english: LiveEnglishModule[] = []): LiveAnswer {
   const [what = "", arg, arg2] = target.split(":");
   /* a page and its tab, e.g. "page:me:league": only Me's progress tab has a page in the app today */
   /* a page, or a Me tab, that does not read the API yet ("page:me:league") */
@@ -68,13 +69,14 @@ export function liveRoute(target: string, islands: LiveIsland[], home: LearningH
   if (REVIEW_TARGETS.has(what)) return home?.next_action?.type === "retry_practice" ? { href: home.next_action.href } : { href: "/learn" };
   if (SHELL_TARGETS.has(what)) return null;
   if (TARGET_HREF[what]) return { href: TARGET_HREF[what] };
-  if (what.startsWith("english")) return { href: "/english" };
+  /* English stops, lessons and practice: slice 7a. Checkpoints, essays and reviews open today's English page. */
+  if (what.startsWith("english")) return (english.length ? englishAnswer(target, english) : null) ?? { href: "/english" };
   if (what === "sign-out") return { href: "/learn" };
   return { say: COMING_SOON };
 }
 
 /** True when the target opens something real (a page or a shell screen), so a link to it is worth showing. */
-export function liveSupports(target: string, islands: LiveIsland[], home: LearningHome | null): boolean {
-  const answer = liveRoute(target, islands, home);
+export function liveSupports(target: string, islands: LiveIsland[], home: LearningHome | null, english: LiveEnglishModule[] = []): boolean {
+  const answer = liveRoute(target, islands, home, english);
   return answer === null || "href" in answer;
 }

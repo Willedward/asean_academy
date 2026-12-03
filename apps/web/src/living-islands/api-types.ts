@@ -77,6 +77,8 @@ export interface MapProgress {
     wordsMet: number;
     wordsDue: number;
     board: { label: string; done: boolean }[];
+    /** The app has no word chest or harbour board yet (port slice 7a), so the map leaves them out. */
+    hideWordTools?: boolean;
   };
   gat: {
     /** Rule ids practised so far. */
