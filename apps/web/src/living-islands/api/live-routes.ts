@@ -47,6 +47,8 @@ const TARGET_HREF: Record<string, string> = {
   "words-review": "/english",
   board: "/english",
   "question-reports": "/islands/reports",
+  "english-mocks": "/islands/english/mocks",
+  "english-essay": "/islands/english/essays",
 };
 
 /** What the hornbill says for each of the API's lock reasons. */
@@ -93,6 +95,8 @@ export function liveRoute(target: string, islands: LiveIsland[], home: LearningH
   if (target === "league" && extras.league) return null;
   if (extras.gat && GAT_TEST_TARGETS.has(what)) return { href: "/islands/gat" };
   if (TARGET_HREF[what]) return { href: TARGET_HREF[what] };
+  if (what === "mock" && (arg === "english" || arg === "essay"))
+    return { href: arg === "english" ? "/islands/english/mocks" : "/islands/english/essays" };
   /* English stops, lessons, practice, checkpoints and the check: slice 7. Essays and reviews open today's English page. */
   if (what.startsWith("english")) return (english.length ? englishAnswer(target, english) : null) ?? { href: "/english" };
   if (what === "sign-out") return { href: "/learn" };

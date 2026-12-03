@@ -9,9 +9,9 @@ import { medalMarkup } from "../pages/me/icons";
 import type { PageProps } from "../pages/types";
 import {
   BADGE_TARGET, REVIEW_XP_PER_MARK, clearedSample, emptyLog,
-  type ListRow, type TryAgainLog,
+  type ListRow, type ReviewPool, type TryAgainLog,
 } from "./retry-rules";
-import { codeOf, samplePool, siblingFor } from "./review-data";
+import type { Question } from "../../content/types";
 import { LADDER_DAYS, LADDER_STEPS, SAMPLE_TEST_DAY, SAMPLE_TODAY, isLadderRow, ladderLaterSample, ladderToday, type LadderItem } from "./spaced-ladder";
 import { TaDots } from "./ta-dots";
 import { CheckIcon } from "../../components/icons";
@@ -43,6 +43,12 @@ export interface TryAgainPageProps extends PageProps {
   testInDays?: number;
   /** Port slice 3b: the learner's real review queue. The sample ladder, XP and the badge are left out. */
   live?: ReviewLive;
+  /** Sample data is supplied only by the preview shell; live pages never import the bundled bank. */
+  preview?: {
+    pool: ReviewPool;
+    codeOf: (island: number) => string;
+    siblingFor: (island: number, lesson: number, question: Question, attempt: number) => Question | null;
+  };
 }
 
 const html = (s: string) => ({ __html: s });
@@ -95,11 +101,12 @@ export function TryAgainPage(props: TryAgainPageProps) {
   const first = m.island === 0 && m.lessonsDone === 0;
 
   const live = props.live;
+  const preview = props.preview;
   const today = SAMPLE_TODAY, testDay = props.testInDays ? today + props.testInDays : SAMPLE_TEST_DAY;
-  const ready: LadderItem[] = useMemo(() => (live || log.done ? [] : ladderToday(m, samplePool, codeOf, siblingFor)), [live, log.done, m]);
-  const later: ListRow[] = useMemo(() => (live ? [] : [...log.later, ...ladderLaterSample(m, samplePool, today, testDay)]), [live, log.later, m, today, testDay]);
+  const ready: LadderItem[] = useMemo(() => (live || !preview || log.done ? [] : ladderToday(m, preview.pool, preview.codeOf, preview.siblingFor)), [live, preview, log.done, m]);
+  const later: ListRow[] = useMemo(() => (live || !preview ? [] : [...log.later, ...ladderLaterSample(m, preview.pool, today, testDay)]), [live, preview, log.later, m, today, testDay]);
   const testLeft = testDay - today;
-  const cleared: ListRow[] = useMemo(() => (live ? [] : [...log.cleared, ...clearedSample(m, samplePool)]), [live, log.cleared, m]);
+  const cleared: ListRow[] = useMemo(() => (live || !preview ? [] : [...log.cleared, ...clearedSample(m, preview.pool)]), [live, preview, log.cleared, m]);
   const xpUp = ready.reduce((a, it) => a + it.q.marks * REVIEW_XP_PER_MARK, 0);
   const cl = cleared.length, tg = BADGE_TARGET;
   /* port slice 3b: counts and rows from the API; the sample ladder above is empty in live mode */

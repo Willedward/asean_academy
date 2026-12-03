@@ -67,8 +67,9 @@ describe("English buttons", () => {
     expect(at("passed")).toMatchObject({ say: expect.stringContaining("passed") });
     expect(liveRoute("english-readiness", [], null, ms)).toEqual({ href: "/islands/english/readiness" });
   });
-  it("leaves essays, and a course that did not load, on today's page", () => {
-    expect(liveRoute("english-essay", [], null, ms)).toEqual({ href: "/english" });
+  it("opens the live essay page, while a course that did not load stays on today's page", () => {
+    expect(liveRoute("english-essay", [], null, ms)).toEqual({ href: "/islands/english/essays" });
+    expect(liveRoute("mock:english", [], null, ms)).toEqual({ href: "/islands/english/mocks" });
     expect(liveRoute("english-lesson:E1:2", [], null)).toEqual({ href: "/english" });
     expect(liveRoute("english-lesson:E1:2", [], null, ms)).toEqual({ href: "/islands/english/lessons/e1-l2" });
   });

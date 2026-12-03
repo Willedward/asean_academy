@@ -660,7 +660,7 @@ export function LivingIslandsPreview({ live }: { live?: LiveApp } = {}) {
           {page.key === "plan" && fill(<PlanPage key={`plan-${page.n}`} {...pageProps} />)}
           {page.key === "practise" && fill(<PractisePage key={`prac-${page.n}`} {...pageProps} tab={page.tab} />)}
           {page.key === "me" && fill(<MePage key={`me-${page.n}`} {...pageProps} tab={page.tab} onTab={meTab} />)}
-          {page.key === "try-again" && fill(<TryAgainPage key={`ta-${page.n}`} {...pageProps} live={live?.review} log={taLog} tab={page.tab === "squeeze" ? "later" : page.tab === "later" || page.tab === "cleared" ? page.tab : undefined} testInDays={page.tab === "squeeze" ? 12 : daysToTest(student.profile.testMonth)} />)}
+          {page.key === "try-again" && fill(<TryAgainPage key={`ta-${page.n}`} {...pageProps} live={live?.review} preview={live ? undefined : { pool: samplePool, codeOf, siblingFor }} log={taLog} tab={page.tab === "squeeze" ? "later" : page.tab === "later" || page.tab === "cleared" ? page.tab : undefined} testInDays={page.tab === "squeeze" ? 12 : daysToTest(student.profile.testMonth)} />)}
           {page.key === "reports" && fill(<ReportsPage key={`rp-${page.n}`} {...pageProps} reports={reports} />)}
           {page.key === "shared-links" && fill(<SharedLinksPage key={`sl-${page.n}`} {...pageProps} />)}
           {page.key === "streak" && fill(<StreakPage key={`st-${page.n}`} {...pageProps} home={fresh ? "first" : home} />)}

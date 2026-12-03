@@ -90,6 +90,16 @@ test("a learner passes an English checkpoint and takes the readiness check", asy
   await page.getByRole("button", { name: "Join the beta course" }).click();
   await page.waitForURL("**/islands/readiness");
 
+  /* Slice 8 uses the live mock actions and essay prompt, never the preview banks. */
+  await page.goto("/islands/english/mocks");
+  await expect(page.getByRole("heading", { name: "Full mocks" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: /Mock A/i })).toBeVisible();
+  await page.goto("/islands/english/essays");
+  await expect(page.getByRole("heading", { name: "Essay practice" })).toBeVisible();
+  await page.getByRole("button", { name: "Write or resume" }).click();
+  await page.waitForURL(/\/islands\/english\/essays\/[0-9a-f-]{36}$/);
+  await expect(page.getByRole("textbox", { name: "Your essay" })).toBeVisible();
+
   /* the checkpoint stays shut until the server has every lesson as learned */
   await page.goto("/islands/english/checkpoints/start/E0");
   await expect(page.getByText(/Learn every lesson at this stop first/)).toBeVisible();

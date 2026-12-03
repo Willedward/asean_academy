@@ -25,6 +25,7 @@ import { words, type Lang } from "../parent/parent-data";
 import { ChildAlone } from "./child-alone";
 import { ParentDashboard } from "./parent-dashboard";
 import { RoughBandCard } from "../start/short-check-flow";
+import { scoreShort } from "../start/short-check";
 import { shortCheckStore, useShortCheck } from "../start/short-check-store";
 import { PrivacyNotice } from "./privacy-notice";
 import { B, ConsentSwitch, Frame, Head, RecordCard, monthNames, type Dev } from "./signup-parts";
@@ -147,7 +148,7 @@ function Flow({ start, lang: lang0, onClose, onChildStart, onAction, today: toda
 
   useEffect(() => { scrollRef.current?.scrollTo({ top: 0 }); setTried(false); }, [step]);
   /* the account exists now: mark the short check's saved answers (nothing about them showed before this) */
-  useEffect(() => { if (step === "done" && shortCheck) shortCheckStore.unlock(); }, [step, shortCheck]);
+  useEffect(() => { if (step === "done" && shortCheck) shortCheckStore.unlock(scoreShort); }, [step, shortCheck]);
   const sc = useShortCheck();
   const rough = shortCheck && step === "done" ? sc.result : null;
   useEffect(() => { if (!toast) return; const t = setTimeout(() => setToast(""), 2800); return () => clearTimeout(t); }, [toast]);

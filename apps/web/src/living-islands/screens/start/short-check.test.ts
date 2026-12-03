@@ -108,7 +108,7 @@ describe("saved before sign-up", () => {
     expect(shortCheckStore.get().result).toBeNull();
     expect(shortCheckStore.saved(3600_000)).not.toBeNull();
     expect(shortCheckStore.saved(25 * 3600_000)).toBeNull();
-    const r = shortCheckStore.unlock(3600_000);
+    const r = shortCheckStore.unlock(scoreShort, 3600_000);
     expect(r?.band).toBe("on_track");
     shortCheckStore.fullCheckDone();
     expect(shortCheckStore.get().fullDone).toBe(true);

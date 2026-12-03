@@ -6,12 +6,13 @@
 import { useSyncExternalStore } from "react";
 
 import type { Answers } from "./readiness-data";
-import { isStillSaved, scoreShort, type ShortResult } from "./short-check";
+import type { ShortResult } from "./short-check";
 import { useStoreSelector, guardWrite, registerStudentStore } from "../../lib/store";
 
 export interface ShortCheckState { answers: Answers | null; savedAt: number | null; result: ShortResult | null; fullDone: boolean }
 
 const EMPTY: ShortCheckState = { answers: null, savedAt: null, result: null, fullDone: false };
+const SAVE_MS = 24 * 3600 * 1000;
 let state: ShortCheckState = EMPTY;
 const subs = new Set<() => void>();
 function set(next: ShortCheckState) { guardWrite("shortCheckStore"); state = next; subs.forEach((f) => f()); }
@@ -24,13 +25,13 @@ export const shortCheckStore = {
   save(answers: Answers, now: number = Date.now()) { set({ answers, savedAt: now, result: null, fullDone: false }); },
   /** Saved answers that are still within the 24 hours. */
   saved(now: number = Date.now()): Answers | null {
-    return state.answers && state.savedAt !== null && isStillSaved(state.savedAt, now) ? state.answers : null;
+    return state.answers && state.savedAt !== null && now - state.savedAt < SAVE_MS ? state.answers : null;
   },
   /** The account exists: mark the saved answers and keep the rough band with the account. */
-  unlock(now: number = Date.now()): ShortResult | null {
+  unlock(score: (answers: Answers) => ShortResult, now: number = Date.now()): ShortResult | null {
     const a = shortCheckStore.saved(now);
     if (!a) return state.result;
-    const result = scoreShort(a);
+    const result = score(a);
     set({ ...state, result });
     return result;
   },

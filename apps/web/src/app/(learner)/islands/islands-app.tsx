@@ -39,7 +39,7 @@ import type { LiveData, LivePreferencesChange } from "@/living-islands/api/live-
 import { updateLearnerPreferences } from "@/lib/api/identity";
 import { StudentSession } from "@/living-islands/lib/student-session";
 import type { LiveApp } from "@/living-islands/live-app";
-import { LivingIslandsPreview } from "@/living-islands/preview/living-islands-preview";
+import { LivingIslandsLive } from "@/living-islands/screens/live-shell";
 import { studentStore } from "@/living-islands/student-store";
 
 /**
@@ -199,7 +199,7 @@ export function LivingIslandsApp({
         </p>
       }
     >
-      <LivingIslandsPreview live={live} />
+      <LivingIslandsLive live={live} />
     </StudentSession>
   );
 }

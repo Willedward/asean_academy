@@ -217,6 +217,8 @@ function PractiseLive({ props }: { props: PageProps & { tab?: string } }) {
     { title: "Try again", detail: "Review questions due today, coming back later and cleared.", target: "review-list" },
     { title: "Readiness check", detail: "Take or revisit your Mathematics readiness check.", target: "readiness" },
     { title: "English check", detail: "Take or revisit your English readiness check.", target: "english-readiness" },
+    { title: "English mocks", detail: "Work through a full English Paper 1 mock, one question at a time.", target: "english-mocks" },
+    { title: "Essay practice", detail: "Write or resume an essay draft and complete a self review.", target: "english-essay" },
   ];
   return (
     <PageFrame layer="pageL" label="Practise">
