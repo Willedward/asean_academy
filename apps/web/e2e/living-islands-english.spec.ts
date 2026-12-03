@@ -89,6 +89,8 @@ test("a learner goes from the English harbour through a lesson to a finished pra
   page.on("pageerror", (error) => pageErrors.push(error.message));
 
   await page.goto("/islands");
+  /* let the sign-in redirect settle, or it aborts the next page load */
+  await expect(page).toHaveURL(/\/login\?next=/);
   await page.waitForURL(/\/login/);
   const signIn = await page.request.post("/auth/e2e-session", {
     data: { learner_id: learner.learner_id, email: learner.email },
