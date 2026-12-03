@@ -18,6 +18,11 @@ import type {
   PracticeDayRange,
   PracticeDaysResponse,
 } from "@/lib/api/progress-history";
+import {
+  reviewQueueQuery,
+  type ReviewQueueFilters,
+  type ReviewQueueResponse,
+} from "@/lib/api/review-queue";
 import type { VerifiedSession } from "@/lib/auth/session";
 import { ensureLearningApiReady } from "@/lib/server/learning-api-readiness";
 
@@ -135,6 +140,16 @@ export async function getServerPracticeDays(
   if (range.to) query.set("to", range.to);
   const suffix = query.size ? `?${query}` : "";
   return getServerJson(session, `/api/v1/progress/practice-days${suffix}`);
+}
+
+export async function getServerReviewQueue(
+  session: VerifiedSession,
+  filters: ReviewQueueFilters = {},
+): Promise<ReviewQueueResponse> {
+  return getServerJson(
+    session,
+    `/api/v1/review-queue${reviewQueueQuery(filters)}`,
+  );
 }
 
 export async function getServerEnglishCourseMap(

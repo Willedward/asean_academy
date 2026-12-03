@@ -1933,6 +1933,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/review-queue": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List the learner's due, scheduled or cleared Mathematics review questions */
+        get: operations["getReviewQueue"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/test/engagement/opt-in": {
         parameters: {
             query?: never;
@@ -6947,6 +6964,99 @@ export interface components {
              * @enum {string}
              */
             status: "in_review" | "resolved" | "dismissed";
+        };
+        /**
+         * ReviewQueueClock
+         * @description The server instant and calendar day every row in the response was computed from.
+         */
+        ReviewQueueClock: {
+            /**
+             * Local Date
+             * Format: date
+             */
+            local_date: string;
+            /**
+             * Server Time
+             * Format: date-time
+             */
+            server_time: string;
+            /** Timezone */
+            timezone: string;
+        };
+        /** ReviewQueueCounts */
+        ReviewQueueCounts: {
+            /** Cleared */
+            cleared: number;
+            /** Due */
+            due: number;
+            /** Scheduled */
+            scheduled: number;
+        };
+        /** ReviewQueueItem */
+        ReviewQueueItem: {
+            /** Cleared At */
+            cleared_at?: string | null;
+            /** Course Key */
+            course_key: string;
+            /** Due At */
+            due_at?: string | null;
+            /** Due In Days */
+            due_in_days?: number | null;
+            /** Interval Days */
+            interval_days?: number | null;
+            /** Lesson Key */
+            lesson_key: string;
+            /** Lesson Title */
+            lesson_title: string;
+            /** Question Key */
+            question_key: string;
+            /** Question Title */
+            question_title: string;
+            /** Reason */
+            reason?: ("gave_up" | "checkpoint_incorrect" | "assisted_correct" | "clean_correct" | "incorrect") | null;
+            /** Review Stage */
+            review_stage: number;
+            /** Stage Count */
+            stage_count: number;
+            /**
+             * State
+             * @enum {string}
+             */
+            state: "due" | "scheduled" | "cleared";
+            /** Step */
+            step: number;
+            /** Unit Key */
+            unit_key: string;
+            /** Unit Title */
+            unit_title: string;
+            /**
+             * Variant Available
+             * @default false
+             */
+            variant_available: boolean;
+        };
+        /** ReviewQueueResponse */
+        ReviewQueueResponse: {
+            clock: components["schemas"]["ReviewQueueClock"];
+            counts: components["schemas"]["ReviewQueueCounts"];
+            /** Course Key */
+            course_key?: string | null;
+            /** Daily Limit */
+            daily_limit: number;
+            /** Items */
+            items: components["schemas"]["ReviewQueueItem"][];
+            /** Learner Id */
+            learner_id: string;
+            /** Next Cursor */
+            next_cursor?: string | null;
+            /** Next Due At */
+            next_due_at?: string | null;
+            /** Remaining Today */
+            remaining_today: number;
+            /** Stage Count */
+            stage_count: number;
+            /** State */
+            state?: ("due" | "scheduled" | "cleared") | null;
         };
         /** RouteReleaseBlocker */
         RouteReleaseBlocker: {
@@ -19932,6 +20042,112 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["ReadinessResponse"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Request Entity Too Large */
+            413: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Too Many Requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+        };
+    };
+    getReviewQueue: {
+        parameters: {
+            query?: {
+                course_key?: string | null;
+                state?: ("due" | "scheduled" | "cleared") | null;
+                cursor?: string | null;
+                limit?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ReviewQueueResponse"];
                 };
             };
             /** @description Bad Request */

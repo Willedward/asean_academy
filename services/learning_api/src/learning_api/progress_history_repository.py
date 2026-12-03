@@ -10,6 +10,7 @@ calendar and the streak always agree.
 from __future__ import annotations
 
 import json
+import os
 import sqlite3
 from collections.abc import Iterable
 from dataclasses import dataclass
@@ -22,10 +23,19 @@ import psycopg
 from psycopg.rows import dict_row
 
 from .engagement_policy import activity_day
+from .learner_clock import DEFAULT_LEARNER_TIMEZONE
+
 
 # The pilot's calendar for learners with no engagement account. Engagement
 # accounts pin their own timezone through their policy.
-PILOT_DEFAULT_TIMEZONE = "Asia/Jakarta"
+def pilot_default_timezone() -> str:
+    """The configured learner timezone (the same setting the shared learner clock uses)."""
+
+    return os.getenv("ASEAN_ACADEMY_LEARNER_TIMEZONE", "").strip() or DEFAULT_LEARNER_TIMEZONE
+
+
+# Kept for callers and tests that read the default directly.
+PILOT_DEFAULT_TIMEZONE = DEFAULT_LEARNER_TIMEZONE
 HISTORY_SESSION_LIMIT = 50
 LESSON_HISTORY_MODES = ("guided_practice", "retry_review")
 
@@ -78,9 +88,9 @@ def _valid_timezone(value: str | None) -> str:
         try:
             ZoneInfo(value)
         except (ZoneInfoNotFoundError, ValueError):
-            return PILOT_DEFAULT_TIMEZONE
+            return pilot_default_timezone()
         return value
-    return PILOT_DEFAULT_TIMEZONE
+    return pilot_default_timezone()
 
 
 def learner_timezone(connection, learner_id: str) -> tuple[str, bool]:
@@ -98,7 +108,7 @@ def learner_timezone(connection, learner_id: str) -> tuple[str, bool]:
         ).fetchone()["relation"]
         is None
     ):
-        return PILOT_DEFAULT_TIMEZONE, False
+        return pilot_default_timezone(), False
     row = connection.execute(
         """
         select policies.payload->>'timezone' as timezone
@@ -109,7 +119,7 @@ def learner_timezone(connection, learner_id: str) -> tuple[str, bool]:
         (learner_id,),
     ).fetchone()
     if row is None:
-        return PILOT_DEFAULT_TIMEZONE, False
+        return pilot_default_timezone(), False
     return _valid_timezone(row["timezone"]), True
 
 
