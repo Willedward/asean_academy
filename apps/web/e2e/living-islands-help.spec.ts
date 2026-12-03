@@ -118,8 +118,7 @@ test("a learner reports a question and asks the tutor in practice; a checkpoint 
     }
   }
   await page.goto("/islands/checkpoints/start/g3-sec1-n1");
-  await page.getByRole("button", { name: "Start checkpoint" }).click();
-  await page.waitForURL(/\/islands\/checkpoints\/[0-9a-f-]{36}$/);
+  await page.waitForURL(/\/islands\/checkpoints\/[0-9a-f-]{36}$/); /* the start page creates the session and redirects */
   await page.getByRole("button", { name: "Start checkpoint" }).click();
   await expect(page.getByText("Checkpoint · Q1 of 8")).toBeVisible();
   await expect(tutorButton).toHaveCount(0);
