@@ -17,15 +17,10 @@
  * ---------------------------------------------------------------------------------------------- */
 import { useEffect, useEffectEvent, useState, type ReactNode } from "react";
 
-import { setToday } from "./dates";
+import { parseServerDay, setToday } from "./dates";
 import { resetStudentStores } from "./student-state";
 
-/** "2026-12-02" as that calendar date (local midnight, so the day never shifts with the device's time zone). */
-export function parseServerDay(day: string): Date {
-  const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(day);
-  if (!m) throw new Error(`StudentSession: today must be YYYY-MM-DD, got "${day}"`);
-  return new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
-}
+export { parseServerDay };
 
 /** Start a student's state: clear every store, then set the server's day. Browser only (both throw on the server). */
 export function startStudentState(today?: string): void {

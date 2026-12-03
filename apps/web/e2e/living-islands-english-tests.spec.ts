@@ -122,8 +122,8 @@ test("a learner passes an English checkpoint and takes the readiness check", asy
 
   /* the map follows the server */
   await page.getByRole("button", { name: "Back to harbour" }).click();
-  await page.waitForURL(/\/islands$/);
-  await page.getByRole("tab", { name: /^English/ }).click();
+  /* back on the harbour, not on the maths map */
+  await page.waitForURL(/\/islands\?subject=english$/);
   await expect(page.getByText(/1 of 10 modules done/).first()).toBeVisible();
 
   /* the readiness check: opening the page does not start one */

@@ -21,6 +21,10 @@ export interface LiveData {
   practiceDays: ReadonlySet<string>;
   /** Days in a row, from the practice days. */
   streakDays: number;
+  /** Review questions due today (the study plan puts them first). */
+  reviewDue: number;
+  /** The learner's islands for the study plan: done ones, the one they are on, then the rest as the course opens them. */
+  islandOrder: number[];
   /** Save the hornbill's name or the test month on the server, then update the screens. */
   savePreferences: (change: LivePreferencesChange) => Promise<void>;
   /** The league, only when the server says this learner has one (port slice 11: test learners only). */

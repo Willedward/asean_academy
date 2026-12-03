@@ -33,7 +33,7 @@ export interface RegionHud {
   /** 0 to 1. */
   progress: number;
   line: string;
-  actions: { label: string; target: "progress" | "plan" | "rules" | "words" }[];
+  actions: { label: string; target: "progress" | "plan" | "rules" | "words" | "english-essay" | "english-mocks" }[];
 }
 
 /** The "Up next" card in the top right of each region. */

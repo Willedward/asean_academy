@@ -1,5 +1,6 @@
 "use client";
 
+import { ENGLISH_HOME } from "@/living-islands/api/english";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 
@@ -79,6 +80,9 @@ function Check({ sessionId }: { sessionId: string }) {
 
   const { session } = t.current;
   const name = NAME[session.purpose];
+  const mock = session.purpose === "mock_a" || session.purpose === "mock_b";
+  /* a mock goes back to the list of mocks, the check to the harbour */
+  const home = mock ? "/islands/english/mocks" : ENGLISH_HOME;
   if (t.finished || !t.question)
     return (
       <EnglishTestResult
@@ -98,7 +102,8 @@ function Check({ sessionId }: { sessionId: string }) {
         onLesson={(key) =>
           go(`/islands/english/lessons/${encodeURIComponent(key)}`)
         }
-        onHarbour={() => go("/islands")}
+        homeLabel={mock ? "Back to the mocks" : "Back to harbour"}
+        onHarbour={() => go(home)}
       />
     );
   return (
@@ -113,7 +118,7 @@ function Check({ sessionId }: { sessionId: string }) {
       onAnswer={t.answer}
       onSubmit={() => void t.submit()}
       onReload={() => void t.reload()}
-      onBack={() => go("/islands")}
+      onBack={() => go(home)}
     />
   );
 }

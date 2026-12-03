@@ -67,6 +67,7 @@ export function SettingsTab({ player, act }: { player: Player; act: (target: str
   const lite = useContext(LiteContext);
   const delIn = useRef<HTMLInputElement>(null);
   const card = useCard();
+  const subOf = (s: (typeof SWITCHES)[number]) => (live && s.key === "sounds" ? "Soft sound effects: right answers, hints and sailing. Off to start." : s.sub);
   useEffect(() => { if (delOpen) delIn.current?.focus(); }, [delOpen]);
 
   return (
@@ -94,8 +95,8 @@ export function SettingsTab({ player, act }: { player: Player; act: (target: str
       </div>
 
       <div className={card("left-[620px] top-[156px] h-[618px] w-[620px]", { gap: "gap-[3px]" })}>
-        <h2 className={h2()}>Game settings</h2>
-        {SWITCHES.filter((s) => !live || (s.key !== "league" && s.key !== "reminder" && s.key !== "pause")).map((s) => {
+        <h2 className={h2()}>{live ? "Sound and motion" : "Game settings"}</h2>
+        {SWITCHES.filter((s) => !live || s.key === "sounds" || s.key === "celebrate").map((s) => {
           /* QA T2-27: Lite mode means no music, so the Music switch is off and can't be turned on */
           const liteMusic = s.key === "music" && lite.lite;
           const leagueOff = s.key === "league" && access !== "on";
@@ -103,7 +104,7 @@ export function SettingsTab({ player, act }: { player: Player; act: (target: str
           return (
             <div key={s.key} className="flex items-center justify-between gap-[14px] rounded-[16px] border-2 border-[#efe4cc] bg-white px-3 py-[5px]">
               {s.key === "league" && !leagueOff && <Avatar id={league.avatar} size={30} />}
-              <div className="flex min-w-0 flex-1 flex-col"><b className="text-[15px] text-ns-ink">{s.label}</b><span className={small("text-[13px]", "leading-[1.3]")}>{liteMusic ? "Off in Lite mode." : leagueOff ? accessLine(access) : s.key === "league" ? `As ${league.nickname}. Others see only that and your points.` : s.sub}</span></div>
+              <div className="flex min-w-0 flex-1 flex-col"><b className="text-[15px] text-ns-ink">{s.label}</b><span className={small("text-[13px]", "leading-[1.3]")}>{liteMusic ? "Off in Lite mode." : leagueOff ? accessLine(access) : s.key === "league" ? `As ${league.nickname}. Others see only that and your points.` : subOf(s)}</span></div>
               {s.key === "league" && !leagueOff && <button type="button" className={kb("g", "sm", "flex-none")} onClick={() => setNaming(true)} aria-label="Change your league name">Change</button>}
               <button type="button" role="switch" aria-checked={on} aria-label={s.label} disabled={liteMusic || leagueOff} onClick={() => flip(s.key)}
                 className={`relative h-[30px] w-[52px] flex-none cursor-pointer rounded-full border-[3px] border-ns-dark p-0 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-[#0f3d40] disabled:cursor-not-allowed disabled:opacity-50 ${on ? "bg-[#2fb5a5]" : "bg-[#e8e3d6]"}`}>
@@ -137,9 +138,12 @@ export function SettingsTab({ player, act }: { player: Player; act: (target: str
       <div className={card(`left-10 w-[560px] ${delOpen ? "top-[380px] z-[2] h-[394px]" : "top-[630px] h-[144px]"}`)}>
         <h2 className={h2()}>Leave</h2>
         <div>
-          <button className={kb("g")} type="button" onClick={() => { setDelOpen(false); act("sign-out"); }}>Sign out</button>
-          <button className={kb("dz")} type="button" onClick={() => { setDelOpen(true); setDelText(""); }}>Delete account</button>
+          {live
+            ? <form action="/auth/signout" method="post"><button className={kb("g")} type="submit">Sign out</button></form>
+            : <button className={kb("g")} type="button" onClick={() => { setDelOpen(false); act("sign-out"); }}>Sign out</button>}
+          {!live && <button className={kb("dz")} type="button" onClick={() => { setDelOpen(true); setDelText(""); }}>Delete account</button>}
         </div>
+        {live && <p className={small()}>To delete your account and your work, message the NextScholar team.</p>}
         {delOpen && (
           <div className="flex flex-col gap-[6px] rounded-[12px] border-2 border-[#e8b7ae] bg-[#fff4f1] px-3 py-2">
             <b>Delete your account?</b>

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useLayoutEffect, useRef, useState, type ReactNode, type RefObject } from "react";
+import { createContext, useContext, useEffect, useLayoutEffect, useRef, useState, type ReactNode, type RefObject } from "react";
 
 import { isCompact, useDevice } from "../lib/viewport";
 
@@ -11,6 +11,10 @@ import { isCompact, useDevice } from "../lib/viewport";
  * both have the same background today.
  * Phone and tablet (useDevice, lib/viewport.ts): no scaling, the page fills the app box and scrolls.
  * ---------------------------------------------------------------------------------------------- */
+
+/** The app (not the preview) on laptop: a page fills its whole panel. The 1280 x 800 layout is scaled to fit inside, so
+ *  nothing is cut off on short or wide screens, and the page background covers what is left. */
+export const FillPageContext = createContext(false);
 
 /** A-12, A-19: every page has an h1 (a hidden one named after the page when the page draws none), and when the page
  *  was opened from the rail or the bottom tabs, focus moves from that tab to the page's h1. */
@@ -39,21 +43,29 @@ function usePageHeading(box: RefObject<HTMLDivElement | null>): boolean {
  *  other pages where students read and track progress; "world" for the Group page's bridge art. */
 export function PageFrame({ layer = "pageL", label, children, ui = "study" }: { layer?: "pageL" | "pracL"; label: string; children: ReactNode; ui?: "study" | "world" }) {
   const device = useDevice();
+  const fill = useContext(FillPageContext);
   const box = useRef<HTMLDivElement>(null);
   const [scale, setScale] = useState(1);
   const needH1 = usePageHeading(box);
   const h1 = needH1 ? <h1 data-page-h1 className="sr-only">{label}</h1> : null;
   useLayoutEffect(() => {
     const el = box.current; if (!el) return;
-    const fit = () => setScale(el.clientWidth / 1280);
+    const fit = () => setScale(stageScale(el.clientWidth, el.clientHeight, fill ? "contain" : "width"));
     fit();
     const ro = new ResizeObserver(fit); ro.observe(el);
     return () => ro.disconnect();
-  }, []);
+  }, [fill]);
   /* phone and tablet: no scaling; the page fills the app and scrolls (each page lays itself out with useDevice) */
   if (isCompact(device)) return (
     <div ref={box} className="relative h-full w-full overflow-y-auto overflow-x-hidden rounded-[20px] bg-[linear-gradient(#d9f2ec,#fffaf0_62%)] font-ns font-bold text-[#0f3d40]">
       <section data-layer={layer} data-ui={ui} data-device={device} className="relative min-h-full animate-[li-pin_.28s_ease-out] motion-reduce:animate-none" aria-label={label}>{h1}{children}</section>
+    </div>
+  );
+  if (fill) return (
+    <div ref={box} className="relative h-full w-full overflow-clip rounded-[20px] font-ns font-bold text-[#0f3d40]">
+      <section data-layer={layer} data-ui={ui} className="absolute inset-0 overflow-hidden bg-[linear-gradient(#d9f2ec,#fffaf0_62%)] animate-[li-pin_.28s_ease-out] motion-reduce:animate-none" aria-label={label}>
+        <div className="absolute top-0 left-1/2" style={{ width: 1280, height: 800, marginLeft: -640 * scale, transform: `scale(${scale})`, transformOrigin: "0 0" }}>{h1}{children}</div>
+      </section>
     </div>
   );
   return (

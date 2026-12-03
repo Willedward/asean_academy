@@ -1,5 +1,6 @@
 "use client";
 
+import { ENGLISH_HOME } from "@/living-islands/api/english";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 
@@ -60,7 +61,7 @@ export function EnglishCheckStart({
         resultLabel={next.result_session_id ? "See my result" : null}
         onStart={() => void start()}
         onResult={() => next.result_session_id && open(next.result_session_id)}
-        onBack={() => router.push("/islands")}
+        onBack={() => router.push(ENGLISH_HOME)}
       />
     </EnglishFrame>
   );

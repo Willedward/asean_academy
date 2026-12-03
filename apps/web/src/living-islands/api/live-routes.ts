@@ -40,12 +40,8 @@ export function islandsHref(href: string): string {
 
 /** Pages of the app as it is today, for buttons whose screen is not ported yet. */
 const TARGET_HREF: Record<string, string> = {
-  progress: "/progress",
   readiness: "/islands/readiness",
   "final-check": "/islands/readiness",
-  words: "/english",
-  "words-review": "/english",
-  board: "/english",
   "question-reports": "/islands/reports",
   "english-mocks": "/islands/english/mocks",
   "english-essay": "/islands/english/essays",
@@ -97,9 +93,8 @@ export function liveRoute(target: string, islands: LiveIsland[], home: LearningH
   if (TARGET_HREF[what]) return { href: TARGET_HREF[what] };
   if (what === "mock" && (arg === "english" || arg === "essay"))
     return { href: arg === "english" ? "/islands/english/mocks" : "/islands/english/essays" };
-  /* English stops, lessons, practice, checkpoints and the check: slice 7. Essays and reviews open today's English page. */
-  if (what.startsWith("english")) return (english.length ? englishAnswer(target, english) : null) ?? { href: "/english" };
-  if (what === "sign-out") return { href: "/learn" };
+  /* English stops, lessons, practice, checkpoints and the check: slice 7. Nothing here leaves the new UI. */
+  if (what.startsWith("english")) return english.length ? englishAnswer(target, english) ?? { say: COMING_SOON } : { say: "English couldn't be loaded. Try again in a moment." };
   return { say: COMING_SOON };
 }
 

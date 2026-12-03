@@ -118,3 +118,6 @@ export function englishAnswer(target: string, modules: LiveEnglishModule[]): { h
   }
   return { href: `/islands/english/${encodeURIComponent(m.code)}` };
 }
+
+/** The map, opened on the English harbour. */
+export const ENGLISH_HOME = "/islands?subject=english";

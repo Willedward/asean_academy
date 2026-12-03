@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 
 import { createRetryReviewSession } from "@/lib/api/practice";
@@ -20,6 +20,7 @@ import {
 } from "@/living-islands/api/review-queue";
 import {
   liveMap,
+  planIslandOrder,
   type CourseMap,
   type LearningHome,
 } from "@/living-islands/api/maths-map";
@@ -37,6 +38,7 @@ import {
 } from "@/living-islands/api/progress";
 import type { LiveData, LivePreferencesChange } from "@/living-islands/api/live-data";
 import { updateLearnerPreferences } from "@/lib/api/identity";
+import { loadPlan, savePlan } from "@/living-islands/lib/saved-plan";
 import { StudentSession } from "@/living-islands/lib/student-session";
 import type { LiveApp } from "@/living-islands/live-app";
 import { LivingIslandsLive } from "@/living-islands/screens/live-shell";
@@ -62,6 +64,7 @@ export function LivingIslandsApp({
   hasLeague,
   hasGat,
   english,
+  openOn,
 }: {
   profile: ApiProfile;
   preferences: ApiPreferences | null;
@@ -78,6 +81,8 @@ export function LivingIslandsApp({
   /** GAT tests are available (test learners only, port slice 10). */
   hasGat: boolean;
   english: { map: ApiEnglishCourseMap; progress: ApiEnglishProgress } | null;
+  /** The subject the map opens on ("/islands?subject=english"). */
+  openOn?: "maths" | "english";
 }) {
   const router = useRouter();
   const stops = useMemo(
@@ -149,12 +154,24 @@ export function LivingIslandsApp({
           ? { test_month: testMonthToApi(change.testMonth) }
           : {}),
       });
-      studentStore.setProfile(studentProfileFromApi(profile, saved));
+      studentStore.updateProfile(studentProfileFromApi(profile, saved));
       router.refresh();
     },
     [profile, router],
   );
 
+  /* The study plan is remembered in this browser, for this learner only
+     (lib/saved-plan.ts); it is put back when their session starts. */
+  useEffect(
+    () =>
+      studentStore.subscribe(() => {
+        const plan = studentStore.get().plan;
+        if (plan?.set) savePlan(profile.learner_id, plan);
+      }),
+    [profile.learner_id],
+  );
+
+  const reviewDue = dueCount(reviewQueue, home.unresolved_retry_count);
   const data = useMemo<LiveData>(() => {
     const days = new Set(practiceDays.days);
     return {
@@ -163,15 +180,17 @@ export function LivingIslandsApp({
       email: profile.email,
       practiceDays: days,
       streakDays: streakFromDays(today, days),
+      reviewDue,
+      islandOrder: planIslandOrder(map.islands, map.progress.maths),
       savePreferences,
       league: hasLeague ? liveLeague : undefined,
     };
-  }, [hasLeague, home, map, practiceDays, profile.email, progress, savePreferences, today]);
+  }, [hasLeague, home, map, practiceDays, profile.email, progress, reviewDue, savePreferences, today]);
 
   const live = useMemo<LiveApp>(
     () => ({
       progress: map.progress,
-      reviewDue: dueCount(reviewQueue, home.unresolved_retry_count),
+      reviewDue,
       streakDays: data.streakDays,
       open,
       supports: (target) => liveSupports(target, map.islands, home, { league: hasLeague, gat: hasGat }, stops),
@@ -183,23 +202,25 @@ export function LivingIslandsApp({
       },
       data,
     }),
-    [data, hasGat, hasLeague, home, map, open, reviewRows, startReview, starting, reviewError, reviewQueue, stops],
+    [data, hasGat, hasLeague, home, map, open, reviewDue, reviewRows, startReview, starting, reviewError, reviewQueue, stops],
   );
 
   return (
     <StudentSession
       studentId={profile.learner_id}
       today={today}
-      onStart={() =>
-        studentStore.setProfile(studentProfileFromApi(profile, preferences))
-      }
+      onStart={() => {
+        studentStore.setProfile(studentProfileFromApi(profile, preferences));
+        const plan = loadPlan(profile.learner_id);
+        if (plan) studentStore.setPlan(plan);
+      }}
       fallback={
         <p role="status" className="p-8 text-center">
           Loading
         </p>
       }
     >
-      <LivingIslandsLive live={live} />
+      <LivingIslandsLive live={live} openOn={openOn} />
     </StudentSession>
   );
 }

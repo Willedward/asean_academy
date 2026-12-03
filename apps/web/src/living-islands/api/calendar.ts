@@ -32,6 +32,9 @@ export function weekFromDays(today: string, days: ReadonlySet<string>, todayDone
   });
 }
 
+/** Mon to Sun of this week: practised that day, as the server recorded (the study plan ticks days off this). */
+export const weekPractised = (today: string, days: ReadonlySet<string>): boolean[] => weekFromDays(today, days).map((d) => d === "done");
+
 export interface MonthLook { name: string; days: number; lead: number; today: number; year: number; month: number }
 const MONTH_NAMES = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 

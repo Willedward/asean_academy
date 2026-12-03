@@ -1,5 +1,6 @@
 "use client";
 
+import { ENGLISH_HOME } from "@/living-islands/api/english";
 import { useRouter } from "next/navigation";
 
 import { englishCheckpointHref } from "@/living-islands/api/english";
@@ -56,7 +57,7 @@ function Checkpoint({ sessionId }: { sessionId: string }) {
         right={session.correct_parts}
         total={session.total_parts}
         moduleCode={session.module_code}
-        onHarbour={() => go("/islands")}
+        onHarbour={() => go(ENGLISH_HOME)}
         onStop={() => go(stopHref)}
         onRetry={() => go(englishCheckpointHref(session.module_code))}
       />

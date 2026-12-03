@@ -35,9 +35,10 @@ test("Me shows the learner's own progress and keeps saved preferences; Plan open
   await page.goto("/islands");
   await expect(page.locator("[data-look]").first()).toBeVisible();
 
-  /* a learner without a league can't reach it: the rail says it is coming (slice 11) */
-  await page.getByRole("button", { name: "League", exact: true }).click();
-  await expect(page.getByText("This part is still being built in the new look.")).toBeVisible();
+  /* nothing that isn't there yet: no League or Group button, no XP or levels */
+  await expect(page.getByRole("button", { name: "League", exact: true })).toHaveCount(0);
+  await expect(page.getByRole("button", { name: "Group", exact: true })).toHaveCount(0);
+  await expect(page.getByText(/\bXP\b|Level 1, /)).toHaveCount(0);
 
   /* Me from the rail: only the tabs that read the API */
   await page.getByRole("button", { name: "Me", exact: true }).click();
@@ -69,9 +70,34 @@ test("Me shows the learner's own progress and keeps saved preferences; Plan open
   await expect(page.getByLabel("Hornbill's name")).toHaveValue("Kenari");
   await expect(page.getByLabel("Selection test")).toHaveValue("March 2027");
 
-  /* Plan opens on the rail, no longer "still being built" */
+  /* the study plan: real dates, nothing the app doesn't have, and it is still there after a lesson and a reload */
   await page.getByRole("button", { name: "Plan", exact: true }).click();
-  await expect(page.getByRole("heading", { name: "Your plan" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Make your study plan" })).toBeVisible();
+  const planPage = page.getByRole("region", { name: "Plan", exact: true });
+  await expect(planPage).not.toContainText(/freeze|Today's 5|puzzle|Recheck|GAT/i);
+  await page.getByRole("radio", { name: /^7/ }).click();
+  await page.getByRole("radio", { name: /^More English/ }).click();
+  await page.getByRole("button", { name: "Make my plan" }).click();
+  await expect(page.getByRole("heading", { name: "This week's plan" })).toBeVisible();
+  const today = (await (await page.request.get("/api/v1/me")).json()).clock.local_date as string;
+  const [, month, day] = today.split("-").map(Number);
+  const monthName = new Date(2026, month! - 1, 1).toLocaleString("en-GB", { month: "long" });
+  await expect(planPage).toContainText(`${day} ${monthName}`);
+  await expect(planPage).not.toContainText(/freeze|Today's 5|puzzle|Recheck|GAT/i);
+  await page.screenshot({ path: "test-results/living-islands-plan.png" });
+  await planPage.getByRole("button", { name: "Start" }).first().click();
+  await page.waitForURL(/\/islands\/lessons\//);
+  await expect(page.getByText(/Video/)).toHaveCount(0);
+  await page.goto("/islands");
+  for (const reload of [false, true]) {
+    if (reload) await page.reload();
+    await page.getByRole("button", { name: "Plan", exact: true }).click();
+    await expect(page.getByRole("heading", { name: "This week's plan" })).toBeVisible();
+    await expect(planPage).toContainText("More English mix");
+  }
+  /* Escape goes back to the map */
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("button", { name: "Map", exact: true })).toHaveAttribute("aria-current", "page");
 
   expect(pageErrors).toEqual([]);
 });

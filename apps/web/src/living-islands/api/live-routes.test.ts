@@ -45,11 +45,11 @@ describe("liveRoute", () => {
   it("lets the shell handle the map and bare words", () => {
     for (const t of ["map", "island:n1", "lesson", "checkpoint", "warm-up", "practise"]) expect(liveRoute(t, islands, home())).toBeNull();
   });
-  it("lets the shell open Me, and today's pages for English and the readiness check", () => {
+  it("lets the shell open Me, says when English did not load, and opens the readiness check", () => {
     expect(liveRoute("page:me", islands, home())).toBeNull();
     expect(liveRoute("page:me:progress", islands, home())).toBeNull();
     expect(liveRoute("page:me:league", islands, home())).toEqual({ say: COMING_SOON });
-    expect(liveRoute("english-lesson:E1:1", islands, home())).toEqual({ href: "/english" });
+    expect(liveRoute("english-lesson:E1:1", islands, home())).toEqual({ say: "English couldn't be loaded. Try again in a moment." });
     expect(liveRoute("readiness", islands, home())).toEqual({ href: "/islands/readiness" });
     expect(liveRoute("final-check", islands, home())).toEqual({ href: "/islands/readiness" });
     expect(liveRoute("page:me:readiness", islands, home())).toBeNull();

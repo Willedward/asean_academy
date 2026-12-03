@@ -28,7 +28,9 @@ import {
 } from "@/lib/api/english";
 
 import { EssayJobPreview } from "./essay-job-preview";
+import { useEssayLearnerView } from "@/components/essay-learner-view";
 import { EnglishEssayMarking } from "./english-essay-marking";
+import { EssayFeedbackStatus } from "./essay-feedback-status";
 
 type ReflectionDraft = {
   selectedBandLevel: number | null;
@@ -58,6 +60,7 @@ function emptyReflections(
 function completedReview(
   review: EnglishEssaySelfReviewResponse,
   completedAt: string,
+  learner: boolean,
 ) {
   return (
     <div
@@ -66,7 +69,7 @@ function completedReview(
       aria-label="Completed self-review"
     >
       <Callout role="status" tone="success" icon={CheckCircle2}>
-        <strong>Your self-review is saved permanently.</strong>
+        <strong>{learner ? "Your review is saved." : "Your self-review is saved permanently."}</strong>
         <span>
           Completed{" "}
           {new Intl.DateTimeFormat("en-SG", {
@@ -74,8 +77,10 @@ function completedReview(
             timeStyle: "short",
             timeZone: "Asia/Singapore",
           }).format(new Date(completedAt))}
-          . It is learner-authored and contains no AI feedback or official
-          score.
+          .{" "}
+          {learner
+            ? "You wrote this review yourself. It isn't a mark."
+            : "It is learner-authored and contains no AI feedback or official score."}
         </span>
       </Callout>
       {review.criterion_reflections.map((reflection) => (
@@ -83,7 +88,7 @@ function completedReview(
           <div className="flex flex-wrap items-start justify-between gap-2">
             <H3>{reflection.criterion_title}</H3>
             <Tag>
-              Descriptor {reflection.selected_band_level}:{" "}
+              {learner ? null : `Descriptor ${reflection.selected_band_level}: `}
               {reflection.selected_band_label}
             </Tag>
           </div>
@@ -122,6 +127,7 @@ function SubmittedEssayCard({
 }: {
   workspace: EnglishEssaySelfReviewWorkspaceResponse;
 }) {
+  const learner = useEssayLearnerView();
   return (
     <Card
       tone="sunken"
@@ -130,11 +136,12 @@ function SubmittedEssayCard({
     >
       <div className="flex flex-wrap items-center justify-between gap-2">
         <H3>Submitted essay</H3>
-        <Tag>Submission {workspace.submission.submission_revision}</Tag>
+        <Tag>{learner ? "Version" : "Submission"} {workspace.submission.submission_revision}</Tag>
       </div>
       <Muted>
-        This is the permanent snapshot you are reviewing, not your current
-        editable draft.
+        {learner
+          ? "This is the version you handed in, not your current draft."
+          : "This is the permanent snapshot you are reviewing, not your current editable draft."}
       </Muted>
       <Divider />
       <p className="m-0 whitespace-pre-wrap text-[15px] leading-7 text-ns-ink">
@@ -151,6 +158,7 @@ export function EnglishEssaySelfReview({
   showSimulation?: boolean;
   submission: EnglishEssaySubmissionResponse;
 }) {
+  const learner = useEssayLearnerView();
   const [workspace, setWorkspace] =
     useState<EnglishEssaySelfReviewWorkspaceResponse | null>(null);
   const [reflections, setReflections] = useState<
@@ -187,12 +195,12 @@ export function EnglishEssaySelfReview({
   }, [submission.submission_id]);
 
   if (busy) {
-    return <Muted>Loading the exact rubric for this submission…</Muted>;
+    return <Muted>{learner ? "Loading your review…" : "Loading the exact rubric for this submission…"}</Muted>;
   }
   if (!workspace || error) {
     return (
       <Callout role="status" tone="amber" icon={AlertTriangle}>
-        <strong>Self-review is temporarily unavailable.</strong>
+        <strong>{learner ? "Your review can't be opened right now." : "Self-review is temporarily unavailable."}</strong>
         <span>{error}</span>
       </Callout>
     );
@@ -206,11 +214,15 @@ export function EnglishEssaySelfReview({
       >
         <SubmittedEssayCard workspace={workspace} />
         <div className="flex flex-col gap-4">
-          {completedReview(completed, completed.completed_at)}
+          {completedReview(completed, completed.completed_at, learner)}
           {showSimulation && (
             <EssayJobPreview submissionId={submission.submission_id} />
           )}
-          <EnglishEssayMarking submissionId={submission.submission_id} />
+          {learner ? (
+            <EssayFeedbackStatus submissionId={submission.submission_id} />
+          ) : (
+            <EnglishEssayMarking submissionId={submission.submission_id} />
+          )}
         </div>
       </div>
     );
@@ -291,11 +303,11 @@ export function EnglishEssaySelfReview({
                     <H3>{criterion.title}</H3>
                     <Muted>{criterion.description}</Muted>
                   </div>
-                  <Tag>{criterion.weight_percent}% instructional emphasis</Tag>
+                  {learner ? null : <Tag>{criterion.weight_percent}% instructional emphasis</Tag>}
                 </div>
                 <fieldset className="flex flex-col gap-2">
                   <legend className="mb-2 text-sm font-semibold text-ns-ink">
-                    Which descriptor best matches this submitted response?
+                    {learner ? "Which of these fits your essay best?" : "Which descriptor best matches this submitted response?"}
                   </legend>
                   {criterion.bands.map((band) => (
                     <label
@@ -386,7 +398,7 @@ export function EnglishEssaySelfReview({
             </label>
             {error ? (
               <Callout role="status" tone="danger" icon={AlertTriangle}>
-                <strong>Self-review was not completed.</strong>
+                <strong>{learner ? "Your review was not saved." : "Self-review was not completed."}</strong>
                 <span>{error}</span>
               </Callout>
             ) : null}
@@ -396,11 +408,18 @@ export function EnglishEssaySelfReview({
               disabled={!complete || busy}
               icon={LockKeyhole}
             >
-              {busy ? "Saving permanent self-review…" : "Complete self-review"}
+              {learner
+                ? busy
+                  ? "Saving…"
+                  : "Save my review"
+                : busy
+                  ? "Saving permanent self-review…"
+                  : "Complete self-review"}
             </Button>
             <Muted className="text-xs">
-              Completion is permanent for this submission. You can create a new
-              essay submission and review that revision separately.
+              {learner
+                ? "You can't change the review after saving it. If you hand in a newer version, you can review that one too."
+                : "Completion is permanent for this submission. You can create a new essay submission and review that revision separately."}
             </Muted>
           </div>
         </div>

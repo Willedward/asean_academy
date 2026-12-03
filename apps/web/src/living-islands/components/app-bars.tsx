@@ -2,7 +2,7 @@ import { CalendarCheck, Map as MapIcon, Target, User, Users } from "lucide-react
 
 import { standingHornbillMarkup, type Stage } from "../art/hornbill-art";
 import type { Player } from "../types";
-import type { RailKey } from "./rail";
+import { liveTabs, type LiveNav, type RailKey } from "./rail";
 import { MusicIcon } from "./icons";
 
 /* ------------------------------------------------------------------------------------------------
@@ -24,7 +24,7 @@ const TABS: { key: RailKey; label: string; Icon: typeof MapIcon }[] = [
   { key: "me", label: "Me", Icon: User },
 ];
 
-export function TopBar({ player, stage, onChip, onMe, streakLabel, streakDim, music, onMusic, wide }: {
+export function TopBar({ player, stage, onChip, onMe, streakLabel, streakDim, music, onMusic, wide, live }: {
   player: Player;
   stage: Stage;
   onChip?: (k: "streak" | "quests") => void;
@@ -37,6 +37,8 @@ export function TopBar({ player, stage, onChip, onMe, streakLabel, streakDim, mu
   onMusic?: () => void;
   /** Tablet: room for the logo. */
   wide?: boolean;
+  /** A real learner: the hornbill's name instead of the level and XP, and the chip opens Me. */
+  live?: LiveNav;
 }) {
   /* Calm islands (Dec 2026): chips with a hairline instead of the thick dark outline */
   const chip = "inline-flex min-h-[44px] flex-none items-center whitespace-nowrap rounded-full border px-3 text-[14px] font-extrabold tabular-nums hover:brightness-95 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-ns-ink";
@@ -57,24 +59,24 @@ export function TopBar({ player, stage, onChip, onMe, streakLabel, streakDim, mu
         </button>
       )}
       {/* the one score (critique 8 Nov 2026): the hornbill's level is its face, level picture plus XP, in one chip */}
-      <button type="button" onClick={() => onChip?.("quests")} aria-label={`Level ${player.level}, ${player.xpTotal.toLocaleString("en-US")} XP, your hornbill. See quests`}
+      <button type="button" onClick={() => (live ? onMe?.() : onChip?.("quests"))} aria-label={live ? `${live.hornbillName}, your hornbill. Open Me` : `Level ${player.level}, ${player.xpTotal.toLocaleString("en-US")} XP, your hornbill. See quests`}
         className="inline-flex min-h-[44px] flex-none items-center gap-1.5 rounded-full border border-[#e4e1d8] bg-[#fbfaf7] py-0.5 pr-3 pl-0.5 hover:bg-[#f6f4ee] focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-ns-ink">
         <svg viewBox="40 20 140 140" width={36} height={36} className="rounded-full border-2 border-[#17796f] bg-[#e6f0ef]" aria-hidden>
           <g dangerouslySetInnerHTML={{ __html: standingHornbillMarkup(stage, "happy") }} />
         </svg>
-        <span className="flex flex-col items-start leading-[1.1]">
+        {live ? <b className="max-w-[120px] truncate text-[14px] font-black text-ns-ink">{live.hornbillName}</b> : <span className="flex flex-col items-start leading-[1.1]">
           <b className="text-[13px] font-black text-ns-ink">Level {player.level}</b>
           <span className="text-[13px] font-extrabold text-ns-ink tabular-nums">{player.xpTotal.toLocaleString("en-US")} XP</span>
-        </span>
+        </span>}
       </button>
     </header>
   );
 }
 
-export function BottomBar({ active, due, onPick }: { active: RailKey; due?: number; onPick?: (k: RailKey) => void }) {
+export function BottomBar({ active, due, onPick, live }: { active: RailKey; due?: number; onPick?: (k: RailKey) => void; live?: LiveNav }) {
   return (
     <nav aria-label="Main" className="flex flex-none items-stretch justify-around gap-1 border-t border-[#e4e1d8] bg-white px-2 pt-1 pb-[max(6px,env(safe-area-inset-bottom,0px))]">
-      {TABS.map(({ key, label, Icon }) => {
+      {liveTabs(TABS, live).map(({ key, label, Icon }) => {
         const on = key === active || (key === "me" && active === "league");
         return (
           <button key={key} type="button" aria-current={on ? "page" : undefined} onClick={() => onPick?.(key)}
