@@ -41,8 +41,13 @@ test("a timed GAT test keeps its deadline and answers across a reload, recovers,
   await page.goto("/islands");
   await expect(page.locator("[data-look]").first()).toBeVisible();
   await page.getByRole("tab", { name: /GAT/ }).click();
-  await page.getByRole("button", { name: "Lighthouse: mock tests" }).click();
-  await page.getByRole("button", { name: /Start a mock/ }).click();
+  /* a tap during the flight between subjects is dropped, so tap until the card shows */
+  const startMock = page.getByRole("button", { name: /Start a mock/ });
+  await expect(async () => {
+    await page.getByRole("button", { name: "Lighthouse: mock tests" }).click();
+    await expect(startMock).toBeVisible({ timeout: 1500 });
+  }).toPass({ timeout: 20_000 });
+  await startMock.click();
   await page.waitForURL("**/islands/gat");
   await expect(page.getByText("It is not a real GAT score.", { exact: false })).toBeVisible();
   /* opening the list starts nothing */
@@ -74,8 +79,8 @@ test("a timed GAT test keeps its deadline and answers across a reload, recovers,
     headers: { "Idempotency-Key": "islands-second-device" },
   });
   expect(change.status()).toBe(200);
-  await page.getByRole("button", { name: "Next" }).click();
-  await page.getByRole("radio", { name: "B Second" }).check({ force: true });
+  await page.getByRole("button", { name: "Next", exact: true }).click();
+  await page.getByRole("radio", { name: "B Second" }).check();
   await expect(page.getByText("Your saved answers have changed.", { exact: false })).toBeVisible();
   await page.getByRole("button", { name: "Load saved answers" }).click();
   await page.getByRole("button", { name: "Question 1, answered" }).click();
