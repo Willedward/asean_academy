@@ -13,6 +13,7 @@ import type {
   LearningHomeResponse,
   ProgressResponse,
 } from "@/lib/api/progress";
+import type { PracticeSessionSummary } from "@/lib/api/practice";
 import type { VerifiedSession } from "@/lib/auth/session";
 import { ensureLearningApiReady } from "@/lib/server/learning-api-readiness";
 
@@ -165,5 +166,15 @@ export async function getServerLesson(
   return getServerJson(
     session,
     `/api/v1/lessons/${encodeURIComponent(lessonKey)}`,
+  );
+}
+
+export async function getServerPracticeSession(
+  session: VerifiedSession,
+  sessionId: string,
+): Promise<PracticeSessionSummary> {
+  return getServerJson(
+    session,
+    `/api/v1/practice-sessions/${encodeURIComponent(sessionId)}`,
   );
 }

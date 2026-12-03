@@ -22,7 +22,7 @@ const REVIEW_TARGETS = new Set(["review", "review-list", "try-again"]);
 
 /** A practice session link from the API ("/practice/<id>") opens the paper in the new UI (port slice 3a). */
 export function islandsHref(href: string): string {
-  return href.startsWith("/practice/") ? `/islands${href}` : href;
+  return href.startsWith("/practice/") || href.startsWith("/checkpoints/") ? `/islands${href}` : href;
 }
 
 /** Pages of the app as it is today, for buttons whose screen is not ported yet. */
@@ -53,11 +53,15 @@ function lessonAnswer(island: LiveIsland | undefined, k: number): LiveAnswer {
 }
 
 function checkpointAnswer(island: LiveIsland | undefined, home: LearningHome | null): LiveAnswer {
-  if (!island?.enrolled || !island.courseKey) return { say: COMING_SOON };
+  if (!island?.enrolled || !island.unitKey) return { say: COMING_SOON };
+  /* port slice 4: the checkpoint runs in the new UI; the server enforces every rule below again */
+  if (island.checkpoint.state === "passed") return { say: "This checkpoint is passed. Every lesson here is at least Learned." };
+  if (island.checkpoint.questions === 0) return { say: "This island's checkpoint questions are still being written." };
   const next = home?.next_action;
-  if (next && (next.type === "start_checkpoint" || next.type === "resume_checkpoint") && next.unit_key === island.unitKey) return { href: next.href };
-  /* the course page lists each unit's checkpoint and says why one is still locked */
-  return { href: `/courses/${island.courseKey}` };
+  if (next?.type === "resume_checkpoint" && next.unit_key === island.unitKey) return { href: islandsHref(next.href) };
+  if (island.checkpoint.state === "in_progress" && island.checkpoint.sessionId) return { href: `/islands/checkpoints/${encodeURIComponent(island.checkpoint.sessionId)}` };
+  if (island.lessonsDone < island.lessons.length) return { say: "Get every lesson on this island to Learned first." };
+  return { href: `/islands/checkpoints/start/${encodeURIComponent(island.unitKey)}` };
 }
 
 /** The answer for one target. `islands` and `home` come from liveMap() and the learning home. */

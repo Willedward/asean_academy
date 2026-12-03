@@ -26,10 +26,18 @@ describe("liveRoute", () => {
     expect(liveRoute("lesson:n1:3", islands, home())).toEqual({ href: "/islands/lessons/g3-sec1-n1-l4" });
     expect(liveRoute("lesson:l2n2:0", islands, home())).toEqual({ say: "This level opens when it is added to your course." });
   });
-  it("opens the checkpoint the API offers, or the course page that explains it", () => {
-    const next = { type: "start_checkpoint", unit_key: "g3-sec1-n1", href: "/checkpoints/new?unit=g3-sec1-n1", title: "", description: "" } as LearningHome["next_action"];
-    expect(liveRoute("checkpoint:n1", islands, home(next))).toEqual({ href: "/checkpoints/new?unit=g3-sec1-n1" });
-    expect(liveRoute("checkpoint:n1", islands, home())).toEqual({ href: "/courses/g3-sec1-math" });
+  it("opens the checkpoint in the new UI once every lesson is Learned, and explains when it can't", () => {
+    expect(liveRoute("checkpoint:n1", islands, home())).toEqual({ say: "Get every lesson on this island to Learned first." });
+    const ready = { ...n1, lessonsDone: n1.lessons.length, checkpoint: { questions: 8, state: "available" as const, sessionId: null } };
+    expect(liveRoute("checkpoint:n1", [ready, l2], home())).toEqual({ href: "/islands/checkpoints/start/g3-sec1-n1" });
+    const resume = { type: "resume_checkpoint", unit_key: "g3-sec1-n1", href: "/checkpoints/s7", title: "", description: "" } as LearningHome["next_action"];
+    expect(liveRoute("checkpoint:n1", [ready, l2], home(resume))).toEqual({ href: "/islands/checkpoints/s7" });
+    const open = { ...ready, checkpoint: { questions: 8, state: "in_progress" as const, sessionId: "s8" } };
+    expect(liveRoute("checkpoint-answers:n1", [open, l2], home())).toEqual({ href: "/islands/checkpoints/s8" });
+    const passed = { ...ready, checkpoint: { questions: 8, state: "passed" as const, sessionId: "s8" } };
+    expect(liveRoute("checkpoint:n1", [passed, l2], home())).toEqual({ say: "This checkpoint is passed. Every lesson here is at least Learned." });
+    const unwritten = { ...ready, checkpoint: { questions: 0, state: null, sessionId: null } };
+    expect(liveRoute("checkpoint:n1", [unwritten, l2], home())).toEqual({ say: "This island's checkpoint questions are still being written." });
   });
   it("sends review to the API's retry session when it is due, or to Learn", () => {
     const next = { type: "retry_practice", href: "/practice/s9", title: "", description: "" } as LearningHome["next_action"];
@@ -61,8 +69,9 @@ describe("liveSupports", () => {
 });
 
 describe("islandsHref", () => {
-  it("opens practice sessions in the new UI and leaves other pages alone", () => {
+  it("opens practice and checkpoint sessions in the new UI and leaves other pages alone", () => {
     expect(islandsHref("/practice/abc")).toBe("/islands/practice/abc");
-    expect(islandsHref("/checkpoints/abc")).toBe("/checkpoints/abc");
+    expect(islandsHref("/checkpoints/abc")).toBe("/islands/checkpoints/abc");
+    expect(islandsHref("/progress")).toBe("/progress");
   });
 });
