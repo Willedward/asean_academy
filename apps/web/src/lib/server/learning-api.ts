@@ -23,6 +23,7 @@ import {
   type ReviewQueueFilters,
   type ReviewQueueResponse,
 } from "@/lib/api/review-queue";
+import type { components } from "@/lib/api/schema";
 import type { VerifiedSession } from "@/lib/auth/session";
 import { ensureLearningApiReady } from "@/lib/server/learning-api-readiness";
 
@@ -207,4 +208,11 @@ export async function getServerLesson(
     session,
     `/api/v1/lessons/${encodeURIComponent(lessonKey)}`,
   );
+}
+
+/** Test-only engagement routes: 404 outside a local test environment. */
+export async function getServerEngagementPreview(
+  session: VerifiedSession,
+): Promise<components["schemas"]["TestEngagementProgress"]> {
+  return getServerJson(session, "/api/v1/test/engagement/progress");
 }

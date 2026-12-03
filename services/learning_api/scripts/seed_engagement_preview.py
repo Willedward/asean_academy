@@ -10,6 +10,8 @@ from learning_api.local_test_database import local_test_database
 
 LEARNER = "40000000-0000-4000-8000-000000000001"
 PEER = "40000000-0000-4000-8000-000000000002"
+# Enrolled by seed_e2e.py: the Living Islands league journey needs a course and a league.
+ENROLLED = "30000000-0000-4000-8000-000000000017"
 
 
 def main():
@@ -27,6 +29,10 @@ def main():
         ):
             connection.execute("insert into auth.users(id,email) values(%s,%s)", (learner, email))
 
+        enrolled = connection.execute(
+            "select 1 from auth.users where id=%s", (ENROLLED,)
+        ).fetchone()
+
     repository = EngagementRepository(url)
     policy = synthetic_policy()
     repository.register_policy(policy)
@@ -34,6 +40,10 @@ def main():
     for learner in (LEARNER, PEER):
         repository.register_account(learner, policy.policy_key)
         repository.register_membership(learner, LEAGUE_KEY)
+
+    if enrolled:  # Off until the journey opts in; no XP, so the other journey's table is unchanged.
+        repository.register_account(ENROLLED, policy.policy_key)
+        repository.register_membership(ENROLLED, LEAGUE_KEY)
 
     repository.set_opt_in(PEER, LEAGUE_KEY, True)
     for learner in (LEARNER, PEER):

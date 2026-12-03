@@ -53,6 +53,15 @@ describe("liveRoute", () => {
   });
 });
 
+describe("the league", () => {
+  it("opens only for a learner who has one, and never its demo states", () => {
+    expect(liveRoute("league", islands, home())).toEqual({ say: COMING_SOON });
+    expect(liveRoute("league", islands, home(), { league: true })).toBeNull();
+    expect(liveRoute("page:me:league", islands, home(), { league: true })).toBeNull();
+    expect(liveRoute("league:promoted", islands, home(), { league: true })).toEqual({ say: COMING_SOON });
+  });
+});
+
 describe("liveSupports", () => {
   it("only offers links that open something real", () => {
     expect(liveSupports("review", islands, home())).toBe(true);

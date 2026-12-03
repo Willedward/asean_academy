@@ -3,6 +3,7 @@
 import { useCallback, useMemo } from "react";
 import { useRouter } from "next/navigation";
 
+import { liveLeague } from "@/living-islands/api/league";
 import { liveRoute, liveSupports } from "@/living-islands/api/live-routes";
 import {
   liveMap,
@@ -43,6 +44,7 @@ export function LivingIslandsApp({
   courses,
   progress,
   practiceDays,
+  hasLeague,
 }: {
   profile: ApiProfile;
   preferences: ApiPreferences | null;
@@ -51,19 +53,21 @@ export function LivingIslandsApp({
   courses: CourseMap[];
   progress: ApiProgress;
   practiceDays: ApiPracticeDays;
+  /** The server says this learner has a league (test learners only for now). */
+  hasLeague: boolean;
 }) {
   const router = useRouter();
   const map = useMemo(() => liveMap(courses, home), [courses, home]);
 
   const open = useCallback(
     (target: string) => {
-      const answer = liveRoute(target, map.islands, home);
+      const answer = liveRoute(target, map.islands, home, { league: hasLeague });
       if (answer === null) return false;
       if ("say" in answer) return answer.say;
       router.push(answer.href);
       return true;
     },
-    [home, map.islands, router],
+    [hasLeague, home, map.islands, router],
   );
 
   /* Save on the server, put the saved values in the store, then refetch the
@@ -93,8 +97,9 @@ export function LivingIslandsApp({
       practiceDays: days,
       streakDays: streakFromDays(today, days),
       savePreferences,
+      league: hasLeague ? liveLeague : undefined,
     };
-  }, [home, map, practiceDays, profile.email, progress, savePreferences, today]);
+  }, [hasLeague, home, map, practiceDays, profile.email, progress, savePreferences, today]);
 
   const live = useMemo<LiveApp>(
     () => ({
@@ -102,10 +107,10 @@ export function LivingIslandsApp({
       reviewDue: home.unresolved_retry_count,
       streakDays: data.streakDays,
       open,
-      supports: (target) => liveSupports(target, map.islands, home),
+      supports: (target) => liveSupports(target, map.islands, home, { league: hasLeague }),
       data,
     }),
-    [data, home, map, open],
+    [data, hasLeague, home, map, open],
   );
 
   return (

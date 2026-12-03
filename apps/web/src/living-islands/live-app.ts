@@ -8,7 +8,7 @@ export interface LiveApp {
   progress: MapProgress;
   /** Review questions waiting today (the API's unresolved retries). */
   reviewDue: number;
-  /** Days practised in a row. 0 until the engagement API is read (port slice 11). */
+  /** Days practised in a row, from the server's practice days (port slices 6 and 11). */
   streakDays: number;
   /**
    * Called before the shell opens anything. false: the shell handles the target itself. true: it was opened

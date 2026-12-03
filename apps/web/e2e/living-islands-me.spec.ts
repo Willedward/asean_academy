@@ -19,6 +19,7 @@ test("Me shows the learner's own progress and keeps saved preferences; Plan open
   page.on("pageerror", (error) => pageErrors.push(error.message));
 
   await page.goto("/islands");
+  await expect(page).toHaveURL(/\/login\?next=/);
   const signIn = await page.request.post("/auth/e2e-session", {
     data: { learner_id: learner.learner_id, email: learner.email },
     headers: { "x-asean-e2e-secret": e2eSecret },
@@ -32,6 +33,10 @@ test("Me shows the learner's own progress and keeps saved preferences; Plan open
 
   await page.goto("/islands");
   await expect(page.locator("[data-look]").first()).toBeVisible();
+
+  /* a learner without a league can't reach it: the rail says it is coming (slice 11) */
+  await page.getByRole("button", { name: "League", exact: true }).click();
+  await expect(page.getByText("This part is still being built in the new look.")).toBeVisible();
 
   /* Me from the rail: only the tabs that read the API */
   await page.getByRole("button", { name: "Me", exact: true }).click();
