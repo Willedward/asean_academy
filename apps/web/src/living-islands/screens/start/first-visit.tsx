@@ -8,7 +8,8 @@ import type { Stage } from "../../art/hornbill-art";
 import { ISLANDS } from "../../course";
 import { useStill } from "../../lib/viewport";
 import { TEST_MONTHS } from "../../lib/dates";
-import { CheckFlow, newCheckRun, type CheckRun } from "./check-flow";
+import { CheckFlow, type CheckRun } from "./check-flow";
+import { newCheckRun, sampleCheck } from "./check-sample";
 import { HatchScene, type HatchPhase } from "./hatch-scene";
 import { ObCard, ObDots, ObLayer, ShareSheet, tw } from "./ob-parts";
 import type { ReadinessResult } from "./readiness-data";
@@ -207,7 +208,7 @@ export function FirstVisit({ stage, onDone, onAction, prefillName, track = "sec1
     ) : null;
     body = (
       <>
-        <CheckFlow kind="first" run={run} setRun={setRun} stage={stage} egg dots dotsOf={of} onLeave={onLeave} onScored={onScored} result={result} />
+        <CheckFlow kind="first" run={run} setRun={setRun} stage={stage} egg dots dotsOf={of} onLeave={onLeave} onScored={onScored} result={result} {...sampleCheck("first", run, setRun)} />
         {r && run.step === "result" && run.share && (
           <ShareSheet {...firstShareProps(r, name)} parent={parent} onClose={() => setRun({ ...run, share: false })} onPreview={onAction ? () => act("parent-view:first") : undefined} />
         )}

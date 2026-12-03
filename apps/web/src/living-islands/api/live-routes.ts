@@ -24,8 +24,8 @@ const REVIEW_TARGETS = new Set(["review", "review-list", "try-again"]);
 const PAGE_HREF: Record<string, string> = { me: "/progress" };
 const TARGET_HREF: Record<string, string> = {
   progress: "/progress",
-  readiness: "/diagnostics",
-  "final-check": "/diagnostics",
+  readiness: "/islands/readiness",
+  "final-check": "/islands/readiness",
   words: "/english",
   "words-review": "/english",
   board: "/english",

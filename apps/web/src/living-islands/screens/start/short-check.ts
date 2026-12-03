@@ -19,7 +19,8 @@
  * In the app: // NEW (a short form key, e.g. g3-sec1-2-math-short-v1, on GET /diagnostics/next for guests, and a
  * guest attempt that is joined to the child's account at sign-up). Answers stay 24 hours on the device (SAVE_HOURS).
  * ---------------------------------------------------------------------------------------------- */
-import { FIRST_FORM, bandOf, marksGot, sampleVals, topicLabel, type Answers, type Band, type CheckForm, type CheckQuestion } from "./readiness-data";
+import { bandOf, topicLabel, type Answers, type Band, type CheckForm, type CheckQuestion } from "./readiness-data";
+import { FIRST_FORM, marksGot, sampleVals } from "./readiness-sample";
 
 /** Indexes into FIRST_FORM.items (each a different topic group). */
 export const SHORT_PICKS = [

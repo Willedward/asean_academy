@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 
-import { FIRST_FORM, emptyAnswers, sampleVals, topicLabel } from "./readiness-data";
+import { emptyAnswers, topicLabel } from "./readiness-data";
+import { FIRST_FORM, sampleVals } from "./readiness-sample";
 import {
   SAMPLE_SHORT_RIGHT, SHORT_FORM, SHORT_PICKS, aboutMinutes, buildShortForm, isStillSaved, sampleShortAnswers, scoreShort, shortMinutes,
 } from "./short-check";
