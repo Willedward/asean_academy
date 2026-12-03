@@ -7,6 +7,8 @@ import { getVerifiedSession } from "@/lib/auth/session";
 import { livingIslandsUiEnabled } from "@/lib/features/living-islands-ui";
 import {
   getServerCourseMap,
+  getServerEnglishCourseMap,
+  getServerEnglishProgress,
   getServerLearningHome,
   getServerPracticeDays,
   getServerProgress,
@@ -43,12 +45,23 @@ export default async function LivingIslandsPage() {
     ),
     getServerProgress(session),
     getServerPracticeDays(session),
+    /* English is a separate course: if it cannot load, the maths map still opens */
+    Promise.all([
+      getServerEnglishCourseMap(session),
+      getServerEnglishProgress(session),
+    ])
+      .then(([map, progress]) => ({ map, progress }))
+      .catch((error: unknown) => {
+        if (error instanceof ServerLearningApiError) return null;
+        throw error;
+      }),
   ])
-    .then(([home, courses, progress, practiceDays]) => ({
+    .then(([home, courses, progress, practiceDays, english]) => ({
       home,
       courses,
       progress,
       practiceDays,
+      english,
       error: null,
     }))
     .catch((error: unknown) => ({
@@ -56,6 +69,7 @@ export default async function LivingIslandsPage() {
       courses: null,
       progress: null,
       practiceDays: null,
+      english: null,
       error,
     }));
 
@@ -94,6 +108,7 @@ export default async function LivingIslandsPage() {
       courses={result.courses}
       progress={result.progress}
       practiceDays={result.practiceDays}
+      english={result.english}
     />
   );
 }
