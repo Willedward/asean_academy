@@ -11,6 +11,7 @@ import { CompactPage, SCROLL_HINT, useCompact } from "../../components/compact";
 import { BadgesTab } from "./me/badges-league-tabs";
 import { LeagueLive } from "../league/league-live";
 import { LeagueTab } from "../league/league-screen";
+import { ProfileLive } from "./me/profile-live";
 import { ProfileTab } from "./me/profile-tab";
 import { ProgressTab, type ProgSubject } from "./me/progress-tab";
 import { ReadinessTab } from "./me/readiness-tab";
@@ -87,6 +88,7 @@ export function MePage(props: PageProps & { tab?: string; /** phase 22: tells th
   else if (tab === "badges") body = <BadgesTab act={act} />;
   else if (tab === "league") body = live ? live.league && <LeagueLive league={live.league} /> : <LeagueTab act={act} />;
   else if (tab === "settings") body = <SettingsTab player={player} act={act} />;
+  else if (live) body = <ProfileLive live={live} player={player} progress={progress} stage={stage} act={act} onProgress={() => setTab("progress")} onMap={(s) => props.onNavigate("map", s ? { subject: s } : undefined)} />;
   else body = <ProfileTab player={player} progress={progress} stage={stage} outfit={outfit} onWear={(k) => { setOutfit(k); studentStore.setOutfit(k as never); }} onOpenProgress={openProgress} />;
 
   const compact = useCompact();

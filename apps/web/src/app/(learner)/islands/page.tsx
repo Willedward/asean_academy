@@ -32,8 +32,9 @@ export const dynamic = "force-dynamic";
  * enrolment. Lessons, practice and the other screens still open the pages of
  * the app as it is today until their slices land.
  */
-export default async function LivingIslandsPage() {
+export default async function LivingIslandsPage({ searchParams }: PageProps<"/islands">) {
   if (!livingIslandsUiEnabled()) notFound();
+  const openOn = (await searchParams).subject === "english" ? "english" : "maths";
 
   const learner = await requireEnrolledLearner("/islands");
   const session = await getVerifiedSession();
@@ -127,6 +128,7 @@ export default async function LivingIslandsPage() {
       hasLeague={result.hasLeague}
       hasGat={result.hasGat}
       english={result.english}
+      openOn={openOn}
     />
   );
 }

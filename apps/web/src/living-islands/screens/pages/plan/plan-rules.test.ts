@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 
-import { DEFAULT_DAYS, englishDays, fmtMins, planPace, planRange, planToday, planWeek, weekChips, whereYouAre, type PlanInput } from "./plan-rules";
+import { ISLANDS } from "../../../course";
+import { DEFAULT_DAYS, englishDays, fmtMins, planPace, planRange, planSeq, planToday, planWeek, todayIndex, weekChips, weekDates, whereYouAre, type PlanInput, type PlanLive } from "./plan-rules";
 
 /* The prototype's sample student: island 3 (N3) lesson 4, E1 lesson 2, 5 study days, April 2027. */
 const base: PlanInput = {
@@ -35,5 +36,46 @@ describe("plan rules", () => {
     expect(englishDays(DEFAULT_DAYS[5], "balanced")).toEqual([1, 3]);
     expect(englishDays(DEFAULT_DAYS[5], "english")).toEqual([0, 2, 4]);
     expect(whereYouAre(base)).toBe("Island 3, lesson 4");
+  });
+});
+
+describe("a real learner's plan", () => {
+  /* Friday 4 December 2026; practised on Tuesday and Wednesday */
+  const live = (over: Partial<PlanLive> = {}): PlanLive => ({ today: new Date(2026, 11, 4), order: ISLANDS.map((_, i) => i), reviewDue: 0, practised: [false, true, true, false, false, false, false], ...over });
+  const input = (over: Partial<PlanInput> = {}): PlanInput => ({
+    island: 1, lessonsDone: 1, englishModule: 1, englishLesson: 2, gatDailyDone: false, gatDailyGot: 0,
+    days: [true, true, true, true, true, false, false], mix: "balanced", test: "April 2027", home: "normal", currentLessonState: "not_started",
+    reviewed: false, mixedDone: false, recheckLessons: null, finalCheckOpen: false, readiness: { state: "none" }, live: live(), ...over,
+  });
+  const text = (x: PlanInput) => { const p = planPace(x), w = planWeek(x, p); return JSON.stringify([planToday(x, p, w), weekChips(x, p, w).chips]); };
+
+  it("counts from the server's day, not the sample's 3 November", () => {
+    expect(todayIndex(input())).toBe(4);
+    expect(planPace(input()).test.days).toBe(127);
+    expect(weekDates(live().today).map((d) => d.getDate())).toEqual([30, 1, 2, 3, 4, 5, 6]);
+  });
+  it("ticks off only days the server recorded, and never guesses which lessons were done", () => {
+    const x = input(), p = planPace(x), w = planWeek(x, p);
+    expect(w.days.map((d) => d.kind)).toEqual(["missed", "past", "past", "missed", "today", "rest", "rest"]);
+    expect(weekChips(x, p, w).chips[1]).toEqual([{ kind: "rv", ok: true, text: "✓ Practised" }]);
+  });
+  it("only plans things the app has", () => {
+    expect(text(input({ live: live({ reviewDue: 3 }) }))).not.toMatch(/Today's 5|puzzle|Recheck|Mixed review|XP/);
+  });
+  it("puts review first only when questions are due", () => {
+    const first = (due: number) => { const x = input({ live: live({ reviewDue: due }) }), p = planPace(x); return planToday(x, p, planWeek(x, p))![0]!; };
+    expect(first(0).title).not.toBe("Review");
+    expect(first(12)).toMatchObject({ title: "Review", done: false, sub: expect.stringContaining("5 questions") });
+  });
+  it("follows the order the course opens islands, with done ones behind the learner", () => {
+    const g2 = ISLANDS.findIndex((i) => i.key === "l2g2"), s2 = ISLANDS.findIndex((i) => i.key === "l2s2"), n2 = ISLANDS.findIndex((i) => i.key === "l2n2");
+    const x = input({ island: s2, lessonsDone: ISLANDS[s2]!.lessons.length - 1, live: live({ order: [g2, s2, n2] }) }), p = planPace(x);
+    expect(p.pos).toBe(ISLANDS[g2]!.lessons.length + 1 + x.lessonsDone);
+    const seq = planSeq(x.live!.order);
+    expect(seq.slice(p.pos, p.pos + 3).map((s) => `${s.t}:${s.i}`)).toEqual([`lesson:${s2}`, `cp:${s2}`, `lesson:${n2}`]);
+  });
+  it("has nothing left when every island the learner is enrolled in is done", () => {
+    const x = input({ island: 10, live: live({ order: [0, 1] }) });
+    expect(planPace(x).rem).toBe(0);
   });
 });

@@ -22,7 +22,9 @@ import { PhoneIslandView } from "./island-view";
 import { isCompact, useDevice, useLite, useStill } from "../lib/viewport";
 import { SINGAPORE_ART } from "../art/region-art";
 import { PracticePaper, type PaperResult } from "./practice-paper";
-import { masteryAt, spotOfIslands, type MasteryLog } from "./review/mastery";
+import { masteryAt, spotOfIslands, type Mastery, type MasteryLog } from "./review/mastery";
+import { masteryFromState } from "../lib/mastery";
+import { useLiveData } from "../api/live-data";
 import { recordCheckpointResult, recordPaperResult } from "./review/session-results";
 import type { TryAgainLog } from "./review/retry-rules";
 
@@ -153,6 +155,7 @@ export function SubjectMap({
   /** A page or layer from the shell is on top of the map: its looping animations pause (perf P-10). */
   covered?: boolean;
 }) {
+  const liveData = useLiveData();
   const [current, setCurrent] = useState<Subject>(map.current);
   /* the tab pill moves as soon as you tap, while the map itself changes behind the clouds */
   const [selected, setSelected] = useState<Subject>(map.current);
@@ -754,6 +757,10 @@ export function SubjectMap({
     if (r && r.width && e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom) playSfx("chirp");
   };
 
+  /* a real learner's meter comes from the lesson's state on the server; the preview works out a sample one */
+  const meterAt = (i: number, k: number): Mastery =>
+    liveData ? masteryFromState(liveData.maths.lessons.find((l) => l.island === i && l.k === k)?.state ?? "not_started") : masteryAt(spotOfIslands(mathsIslands), i, k, masteryLog);
+
   if (compact) {
     const zp = zoom ? map.regions.maths.places[zoom.index] : undefined;
     return (
@@ -763,7 +770,7 @@ export function SubjectMap({
             onPick={(s) => void switchTo(s)} onTap={tap} onAction={act} popup={popup?.place ?? null} onClosePopup={() => setPopup(null)} bubble={bubble} busy={busy} />
         </div>
         {zp && zp.kind === "island" && (
-          <PhoneIslandView key={zoom!.index} island={zp.island} index={zoom!.index} stage={birdStage} mastery={zp.island.lessons.map((_, k) => masteryAt(spotOfIslands(mathsIslands), zoom!.index, k, masteryLog))} onBack={() => void zoomOut()} onAction={act} say={islandSay} checkpointNote={cpNote(zoom!.index)} arrival={replayArrival} />
+          <PhoneIslandView key={zoom!.index} island={zp.island} index={zoom!.index} stage={birdStage} mastery={zp.island.lessons.map((_, k) => meterAt(zoom!.index, k))} onBack={() => void zoomOut()} onAction={act} say={islandSay} checkpointNote={cpNote(zoom!.index)} arrival={replayArrival} />
         )}
         {zp && zp.kind === "finale" && <PhoneFinale key={String(finaleCheer)} stage={birdStage} celebrate={finaleCheer} onBack={() => void zoomOut()} />}
         {sail && <StageBox><SailScene from={sail.from} to={sail.to} stage={birdStage} onToast={setToast} onDone={landed} /></StageBox>}
@@ -791,7 +798,7 @@ export function SubjectMap({
         {zoom && (() => {
           const p = map.regions.maths.places[zoom.index];
           return p && p.kind === "island"
-            ? <IslandView ref={islandRef} island={p.island} index={zoom.index} stage={birdStage} mastery={p.island.lessons.map((_, k) => masteryAt(spotOfIslands(mathsIslands), zoom.index, k, masteryLog))} onBack={() => void zoomOut()} onAction={act} say={islandSay} checkpointNote={cpNote(zoom.index)} arrival={replayArrival} />
+            ? <IslandView ref={islandRef} island={p.island} index={zoom.index} stage={birdStage} mastery={p.island.lessons.map((_, k) => meterAt(zoom.index, k))} onBack={() => void zoomOut()} onAction={act} say={islandSay} checkpointNote={cpNote(zoom.index)} arrival={replayArrival} />
             : p && p.kind === "finale"
               ? <div ref={islandRef} className="absolute inset-0"><FinaleView key={String(finaleCheer)} stage={birdStage} celebrate={finaleCheer} onBack={() => void zoomOut()} /></div>
               : null;

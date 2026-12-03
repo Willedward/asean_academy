@@ -130,6 +130,16 @@ export function mathsProgress(islands: LiveIsland[], home: LearningHome | null):
   return { island: current.index, lessonsDone: current.lessonsDone, done };
 }
 
+/**
+ * The learner's islands for the study plan: done ones first, then the one they are on, then the rest in the order their
+ * course opens them. Islands of a level they are not enrolled in are left out, so the plan never sends them there.
+ */
+export function planIslandOrder(islands: LiveIsland[], at: MapProgress["maths"]): number[] {
+  const mine = islands.filter((i) => i.enrolled).sort((a, b) => a.courseOrder - b.courseOrder);
+  const done = mine.filter((i) => i.done && i.index !== at.island), here = mine.filter((i) => i.index === at.island);
+  return [...done, ...here, ...mine.filter((i) => !i.done && i.index !== at.island)].map((i) => i.index);
+}
+
 /** English and GAT on the map until their slices read the API: a fresh start, nothing done. */
 export const EMPTY_ENGLISH: MapProgress["english"] = { module: 0, lesson: 1, done: [], wordsMet: 0, wordsDue: 0, board: [], hideWordTools: true };
 export const EMPTY_GAT: MapProgress["gat"] = { practised: [], dailyDone: false };

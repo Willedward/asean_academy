@@ -1,3 +1,5 @@
+import { ENGLISH_HOME } from "@/living-islands/api/english";
+
 /** Shown while a test loads, or when it can't. Saved answers stay on the server. */
 export function TestLoading({
   error,
@@ -25,7 +27,7 @@ export function TestLoading({
       >
         Try again
       </button>{" "}
-      <a className="ml-3 underline" href="/islands">
+      <a className="ml-3 underline" href={ENGLISH_HOME}>
         Back to the map
       </a>
     </div>

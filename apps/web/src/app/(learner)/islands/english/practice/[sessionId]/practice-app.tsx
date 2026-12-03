@@ -1,5 +1,6 @@
 "use client";
 
+import { ENGLISH_HOME } from "@/living-islands/api/english";
 import { useRouter } from "next/navigation";
 
 import { englishErrorOptions } from "@/components/english-error-options";
@@ -47,7 +48,7 @@ function Paper({ sessionId }: { sessionId: string }) {
         >
           Try again
         </button>{" "}
-        <a className="ml-3 underline" href="/islands">
+        <a className="ml-3 underline" href={ENGLISH_HOME}>
           Back to the map
         </a>
       </div>
@@ -66,7 +67,7 @@ function Paper({ sessionId }: { sessionId: string }) {
         right={session.correct_count}
         total={session.question_count}
         onLesson={() => go(lessonHref)}
-        onHarbour={() => go("/islands")}
+        onHarbour={() => go(ENGLISH_HOME)}
       />
     );
   }

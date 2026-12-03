@@ -13,6 +13,8 @@ import { KbButton } from "../components/region-cards";
 import type { MathsIsland } from "../types";
 import { MasteryLegend, MasteryMeter, MasteryMeterSvg } from "../components/mastery-meter";
 import { levelWord, nextHint, slipLine, type Mastery } from "./review/mastery";
+import { liveHint } from "../lib/mastery";
+import { useLiveData } from "../api/live-data";
 import { checkpointSize, needToPass } from "../content/course-summary";
 import { bannerViewBox } from "../lib/phone-path";
 import { useDevice, useStill } from "../lib/viewport";
@@ -87,6 +89,8 @@ function StopMarker({ x, y, n, state }: { x: number; y: number; n: number; state
   );
 }
 
+/** For a real learner: the start page gives the server's own question count and pass mark. */
+const CHECKPOINT_LIVE = "Questions from the whole island. One try each, no hints. Pass it to finish the island.";
 /** T3-10: the checkpoint line built from the island's real checkpoint size (G1 has 7, pass with 5). */
 export function checkpointLine(index: number): string {
   const n = checkpointSize(index);
@@ -168,7 +172,7 @@ export const IslandView = forwardRef<HTMLDivElement, IslandViewProps>(function I
   /* Lite mode or reduced motion: the hornbill and ferry jump straight to their place (one switch, lib/viewport useStill) */
   const still = useStill();
   /* phase 21: on the free plan only Lesson 1 opens, and the checkpoint is locked (the full plan changes nothing) */
-  const plan = usePlanKind(), free = plan === "free";
+  const plan = usePlanKind(), free = plan === "free", live = !!useLiveData();
   const [pop, setPop] = useState<Pop | null>(null);
   const [bubble, setBubble] = useState<string | null>(null);
   const hbRef = useRef<SVGGElement>(null);
@@ -298,13 +302,13 @@ export const IslandView = forwardRef<HTMLDivElement, IslandViewProps>(function I
           <button type="button" aria-label="Close" onClick={() => setPop(null)} className="absolute right-2.5 top-2 flex size-8 items-center justify-center border-0 bg-transparent text-xl leading-none text-ns-ink" autoFocus>×</button>
           {pop.kind === "cp" ? (
             cp === "done" ? (
-              <><h3 className="m-0 pr-7 li-title font-ns text-[22px] font-bold leading-[1.15] text-ns-ink">Checkpoint passed</h3><p className="m-0 text-sm text-ns-muted">{CP_DONE}</p><KbButton onClick={() => act(`checkpoint-answers:${island.key}`)}>See my answers</KbButton></>
+              <><h3 className="m-0 pr-7 li-title font-ns text-[22px] font-bold leading-[1.15] text-ns-ink">Checkpoint passed</h3><p className="m-0 text-sm text-ns-muted">{CP_DONE}</p>{!live && <KbButton onClick={() => act(`checkpoint-answers:${island.key}`)}>See my answers</KbButton>}</>
             ) : free ? (
               <><h3 className="m-0 pr-7 li-title font-ns text-[22px] font-bold leading-[1.15] text-ns-ink">{island.code} checkpoint</h3><LockedCard reason="checkpoint" small /></>
             ) : cp === "lock" ? (
               <><h3 className="m-0 pr-7 li-title font-ns text-[22px] font-bold leading-[1.15] text-ns-ink">{island.code} checkpoint</h3><p className="m-0 text-sm text-ns-muted">Finish all {n} lessons on this island to open it.</p><KbButton disabled>Start checkpoint</KbButton></>
             ) : (
-              <><h3 className="m-0 pr-7 li-title font-ns text-[22px] font-bold leading-[1.15] text-ns-ink">{island.code} checkpoint</h3><p className="m-0 text-sm text-ns-muted">{checkpointNote?.text ?? checkpointLine(index)}</p><KbButton onClick={() => act(`checkpoint:${island.key}`)}>{checkpointNote?.button ?? "Start checkpoint"}</KbButton></>
+              <><h3 className="m-0 pr-7 li-title font-ns text-[22px] font-bold leading-[1.15] text-ns-ink">{island.code} checkpoint</h3><p className="m-0 text-sm text-ns-muted">{checkpointNote?.text ?? (live ? CHECKPOINT_LIVE : checkpointLine(index))}</p><KbButton onClick={() => act(`checkpoint:${island.key}`)}>{checkpointNote?.button ?? "Start checkpoint"}</KbButton></>
             )
           ) : (
             <>
@@ -315,7 +319,7 @@ export const IslandView = forwardRef<HTMLDivElement, IslandViewProps>(function I
                 return (
                   <div className="flex flex-col gap-1 rounded-[12px] border-2 border-[#efe4cc] bg-white px-2.5 py-2">
                     <span className="flex items-center gap-2 text-[13px] font-black text-ns-ink">Skill: {levelWord(m.level)}<MasteryMeter m={m} /></span>
-                    <span className={`text-[12px] ${slip ? "font-extrabold text-[#8a3418]" : "text-ns-muted"}`}>{slip ?? nextHint(m)}</span>
+                    <span className={`text-[12px] ${slip ? "font-extrabold text-[#8a3418]" : "text-ns-muted"}`}>{slip ?? (live ? liveHint(m) : nextHint(m))}</span>
                   </div>
                 );
               })()}
@@ -358,7 +362,7 @@ export function arrivalLine(isl: MathsIsland): string {
  * ---------------------------------------------------------------------------------------------- */
 export function PhoneIslandView({ island, index, stage, onBack, onAction, checkpointNote, mastery }: IslandViewProps) {
   const device = useDevice();
-  const plan = usePlanKind(), free = plan === "free";
+  const plan = usePlanKind(), free = plan === "free", live = !!useLiveData();
   const scene = ISLAND_SCENES[index]!, n = island.lessons.length;
   const { done, allDone, cp } = islandProgress(island);
   const islandName = mathsIslandTitle(island.key, island.title);
@@ -434,7 +438,7 @@ export function PhoneIslandView({ island, index, stage, onBack, onAction, checkp
                   </div>
                   {m && st !== "lock" && (
                     <span className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[13px] font-black text-ns-ink">Skill: {levelWord(m.level)} <MasteryMeter m={m} />
-                      <span className={`w-full text-[13px] ${slip ? "font-extrabold text-[#8a3418]" : "font-bold text-[#4e6667]"}`}>{slip ?? nextHint(m)}</span>
+                      <span className={`w-full text-[13px] ${slip ? "font-extrabold text-[#8a3418]" : "font-bold text-[#4e6667]"}`}>{slip ?? (live ? liveHint(m) : nextHint(m))}</span>
                     </span>
                   )}
                   {!lessonOpen(plan, i) && st !== "lock" ? <LockLine reason="lesson" /> : <div className={`flex flex-wrap gap-2 ${kb}`}>
@@ -449,13 +453,13 @@ export function PhoneIslandView({ island, index, stage, onBack, onAction, checkp
 
           <section aria-label="Checkpoint" className={`flex flex-col gap-1.5 rounded-[20px] border-[3px] border-b-[6px] px-4 py-3 ${cp === "lock" ? "border-[#c9d6d1] bg-[#f3f6f2]" : "border-ns-dark bg-[#fffaf0]"}`}>
             {cp === "done" ? (
-              <><b className="li-title font-ns text-[20px] font-bold text-ns-ink">Checkpoint passed</b><p className="m-0 text-[14px] text-[#4e6667]">{CP_DONE}</p><div className={kb}><KbButton onClick={() => onAction(`checkpoint-answers:${island.key}`)}>See my answers</KbButton></div></>
+              <><b className="li-title font-ns text-[20px] font-bold text-ns-ink">Checkpoint passed</b><p className="m-0 text-[14px] text-[#4e6667]">{CP_DONE}</p>{!live && <div className={kb}><KbButton onClick={() => onAction(`checkpoint-answers:${island.key}`)}>See my answers</KbButton></div>}</>
             ) : free ? (
               <><b className="flex items-center gap-1.5 li-title font-ns text-[20px] font-bold text-ns-ink"><LockIcon size={16} />{island.code} checkpoint</b><LockedCard reason="checkpoint" /></>
             ) : cp === "lock" ? (
               <><b className="li-title font-ns text-[20px] font-bold text-[#5d6b68]">{island.code} checkpoint</b><p className="m-0 text-[14px] text-[#4e6667]">Finish all {n} lessons on this island to open it.</p></>
             ) : (
-              <><b className="li-title font-ns text-[20px] font-bold text-ns-ink">{island.code} checkpoint</b><p className="m-0 text-[14px] text-[#4e6667]">{checkpointNote?.text ?? checkpointLine(index)}</p><div className={kb}><KbButton onClick={() => onAction(`checkpoint:${island.key}`)}>{checkpointNote?.button ?? "Start checkpoint"}</KbButton></div></>
+              <><b className="li-title font-ns text-[20px] font-bold text-ns-ink">{island.code} checkpoint</b><p className="m-0 text-[14px] text-[#4e6667]">{checkpointNote?.text ?? (live ? CHECKPOINT_LIVE : checkpointLine(index))}</p><div className={kb}><KbButton onClick={() => onAction(`checkpoint:${island.key}`)}>{checkpointNote?.button ?? "Start checkpoint"}</KbButton></div></>
             )}
           </section>
         </div>

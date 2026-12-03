@@ -198,10 +198,10 @@ function CheckpointLine({ c, act }: { c: CheckpointRow; act: (t: string) => void
   );
 }
 
-const NEXT_BTN: Record<Exclude<NextAction["type"], "course_complete">, string> = {
+export const NEXT_BTN: Record<Exclude<NextAction["type"], "course_complete">, string> = {
   resume_checkpoint: "Resume checkpoint", start_checkpoint: "Start checkpoint", retry_practice: "Practise again", continue_lesson: "Continue lesson", start_lesson: "Start lesson",
 };
-function nextTarget(na: NextAction): string {
+export function nextTarget(na: NextAction): string {
   if (na.type === "course_complete") return "";
   if (!("k" in na)) return `checkpoint:${islandKey(na.island)}`;
   return `${na.type === "retry_practice" ? "retry" : "lesson"}:${islandKey(na.island)}:${na.k}`;

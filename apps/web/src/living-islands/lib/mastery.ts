@@ -108,6 +108,13 @@ export function nextHint(m: Mastery): string {
   }
 }
 
+/** The next step for a real learner, from the server's own rules: learn the lesson, then pass the checkpoint. */
+export function liveHint(m: Mastery): string {
+  if (m.level >= 4) return "Mastered. Questions on it still come back in Try again when you need them.";
+  if (m.level >= 3) return "Learned. Pass the island checkpoint to master it.";
+  return m.level === 0 ? "Start the lesson to begin." : "Keep practising until it says Learned.";
+}
+
 /** The "why it went down" line, or null when it didn't. */
 export function slipLine(m: Mastery): string | null {
   if (m.slipFrom === undefined) return null;

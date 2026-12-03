@@ -32,6 +32,9 @@ export function weekFromDays(today: string, days: ReadonlySet<string>, todayDone
   });
 }
 
+/** Mon to Sun of this week: practised that day, as the server recorded (the study plan ticks days off this). */
+export const weekPractised = (today: string, days: ReadonlySet<string>): boolean[] => weekFromDays(today, days).map((d) => d === "done");
+
 export interface MonthLook { name: string; days: number; lead: number; today: number; year: number; month: number }
 const MONTH_NAMES = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 
@@ -85,6 +88,7 @@ export function planTodayFromApi(maths: MathsData, today: string, days: Readonly
   if (maths.first) return { home: "first", currentLessonState };
   if (days.has(today) && maths.retryTotal === 0) return { home: "done", currentLessonState };
   const last = [...days].filter((d) => d <= today).sort().pop();
-  if (!last || daysBetween(last, today) >= 4) return { home: "back", currentLessonState };
+  /* no practice day yet: a lesson is open but nothing is practised, so they can't have been away */
+  if (last && daysBetween(last, today) >= 4) return { home: "back", currentLessonState };
   return { home: "normal", currentLessonState };
 }

@@ -408,13 +408,14 @@ export function EnglishCheckIntro({ title, message, facts, canStart, busy, error
 
 export interface EnglishSkillScore { name: string; right: number; total: number; pct: number; lessonKey: string; lessonTitle: string }
 
-export function EnglishTestResult({ name, right, total, pct, band, skills, onLesson, onHarbour }: {
+export function EnglishTestResult({ name, right, total, pct, band, skills, homeLabel = "Back to harbour", onLesson, onHarbour }: {
   name: string;
   right: number;
   total: number;
   pct: number | null;
   band: string | null;
   skills: EnglishSkillScore[];
+  homeLabel?: string;
   onLesson: (lessonKey: string) => void;
   onHarbour: () => void;
 }) {
@@ -436,7 +437,7 @@ export function EnglishTestResult({ name, right, total, pct, band, skills, onLes
           </li>
         ))}
       </ul>
-      <div><button type="button" className={kb("", true)} onClick={onHarbour}>Back to harbour</button></div>
+      <div><button type="button" className={kb("", true)} onClick={onHarbour}>{homeLabel}</button></div>
     </Page>
   );
 }

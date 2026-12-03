@@ -157,7 +157,7 @@ function LessonInner({ lesson, position, count, plannedTitle, islandLabel, stage
             {!focus && <span className="flex-none [&_svg]:block"><HornbillPortrait stage={stage} size={compact ? 56 : 72} /></span>}
             <div className="flex flex-col items-start gap-1.5">
               <span className="justify-self-start whitespace-nowrap rounded-full border-2 border-[#9bdccf] bg-[#e3f2f3] px-[9px] py-[3px] text-[11px] font-black text-[#0f3d40]">Still being written</span>
-              <p className="m-0 text-[15px] text-[#4e6667]">The team is writing Level 2 now. Each lesson is checked by a former scholar before it appears here, in the same layout as Level 1.</p>
+              <p className="m-0 text-[15px] text-[#4e6667]">{live ? "The notes for this lesson aren't ready yet." : "The team is writing Level 2 now. Each lesson is checked by a former scholar before it appears here, in the same layout as Level 1."}</p>
             </div>
           </div>
           <div>{!live && onSkip && <button className={kb()} type="button" onClick={onSkip}>Pretend I finished it</button>}<button className={kb("g")} type="button" onClick={onBack}>Back to the island</button></div>
@@ -222,7 +222,7 @@ function LessonInner({ lesson, position, count, plannedTitle, islandLabel, stage
             </div>
           </div>
           <ol className={cx(LC.stones, "m-0 list-none")}>
-            <li><button type="button" className={LC.stone} onClick={() => jump("lvideo")}><span className={L.stoneIcon("bg-[#d6efe9]")}>{IC.video}</span>Video</button></li>
+            {!live && <li><button type="button" className={LC.stone} onClick={() => jump("lvideo")}><span className={L.stoneIcon("bg-[#d6efe9]")}>{IC.video}</span>Video</button></li>}
             {lesson.sections.map((s, i) => {
               const ok = !!done[s.stable_key];
               return <li key={s.stable_key}><button type="button" className={LC.stone} aria-label={`${shortTitle(s.title)} (${label(s)})${ok ? ", done" : ""}`} onClick={() => jump(`ls-${s.stable_key}`)}><span className={L.stoneIcon(ok ? "bg-[#1b7f88] text-white" : "bg-[#f2e6c9]")}>{ok ? <CheckIcon /> : IC[s.type] ?? IC.explanation}</span>{i + 1}. {label(s)}</button></li>;
@@ -239,7 +239,7 @@ function LessonInner({ lesson, position, count, plannedTitle, islandLabel, stage
           <span className={L.small}>{dn} of {total} parts done</span>
         </div>
         <ol className="m-0 flex min-h-0 flex-1 list-none flex-col gap-1 overflow-y-auto p-0">
-          <li><button type="button" className={L.stone} onClick={() => jump("lvideo")}><span className={L.stoneIcon("bg-[#d6efe9]")}>{IC.video}</span><span className={L.stoneText}><b>Video</b><em>Coming soon</em></span></button></li>
+          {!live && <li><button type="button" className={L.stone} onClick={() => jump("lvideo")}><span className={L.stoneIcon("bg-[#d6efe9]")}>{IC.video}</span><span className={L.stoneText}><b>Video</b><em>Coming soon</em></span></button></li>}
           {lesson.sections.map((s) => {
             const ok = !!done[s.stable_key];
             return (
@@ -269,10 +269,10 @@ function LessonInner({ lesson, position, count, plannedTitle, islandLabel, stage
 
         {/* T4-35: no video host yet, so a one-line note instead of a play button that does nothing (T4-05: no
             internal notes on student screens) */}
-        <section className={cx(L.lcard("", false), "flex-none flex-row! items-center gap-3", compact ? "px-4 py-3" : "px-[22px] py-3")} id="lvideo">
+        {!live && <section className={cx(L.lcard("", false), "flex-none flex-row! items-center gap-3", compact ? "px-4 py-3" : "px-[22px] py-3")} id="lvideo">
           <span className={L.stoneIcon("bg-[#d6efe9]")} aria-hidden>{IC.video}</span>
           <p className="m-0 text-[15px] text-[#0f3d40]"><b>Video coming soon.</b> <span className="text-[#4e6667]">A 5 to 8 minute video with captions and a transcript.</span></p>
-        </section>
+        </section>}
 
         {lesson.sections.map((s) => {
           const ok = !!done[s.stable_key];

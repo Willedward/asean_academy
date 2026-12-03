@@ -1,5 +1,6 @@
 "use client";
 
+import { useEssayLearnerView } from "@/components/essay-learner-view";
 import {
   AlertTriangle,
   CheckCircle2,
@@ -61,6 +62,7 @@ export function EnglishEssayFeedbackReport({
   draftId: string;
   currentSubmissionId: string;
 }) {
+  const learner = useEssayLearnerView();
   const [history, setHistory] = useState<EnglishEssayHistoryResponse | null>(
     null,
   );
@@ -155,6 +157,9 @@ export function EnglishEssayFeedbackReport({
   }
 
   const feedback = report?.feedback;
+  /* learners see this section once there is feedback to read; until then the
+     status line under their review says it isn't open yet */
+  if (learner && !feedback) return null;
 
   return (
     <section
@@ -163,8 +168,8 @@ export function EnglishEssayFeedbackReport({
     >
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="flex flex-col gap-1">
-          <Eyebrow>VERSION HISTORY &amp; FEEDBACK</Eyebrow>
-          <H2>Review feedback against the exact submitted essay</H2>
+          <Eyebrow>{learner ? "FEEDBACK" : "VERSION HISTORY & FEEDBACK"}</Eyebrow>
+          <H2>{learner ? "Feedback on the essay you handed in" : "Review feedback against the exact submitted essay"}</H2>
           <Muted>
             Each report stays pinned to one permanent submission, even after you
             continue editing or submit another revision.

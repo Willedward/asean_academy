@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import { ISLANDS } from "../course";
 import { buildMap, mathsTally } from "../map-builder";
 import { samplePlayer } from "../sample-player";
-import { liveIslands, liveMap, mathsProgress, topicOf, type CourseMap, type LearningHome } from "./maths-map";
+import { liveIslands, liveMap, mathsProgress, planIslandOrder, topicOf, type CourseMap, type LearningHome } from "./maths-map";
 
 type Unit = CourseMap["units"][number];
 type LessonState = Unit["lessons"][number]["progress_state"];
@@ -132,6 +132,15 @@ describe("mathsProgress", () => {
     const p = mathsProgress(liveIslands([course("g3-sec1-math", "secondary_1", units)], allPassed).islands, allPassed);
     expect(p.island).toBe(10);
     expect(p.done).toHaveLength(10);
+  });
+
+  it("orders the plan as the course unlocks, where you are first, without levels you are not enrolled in", () => {
+    /* Secondary 2 only: drawn N2 (11th), G2 (15th), S2 (19th), unlocked G2, S2, N2 */
+    const sec2 = course("g3-sec2-math", "secondary_2", [unit("g3-sec2-g2", 1, 5, 5), unit("g3-sec2-s2", 2, 2, 0), unit("g3-sec2-n2", 3, 2, 0)]);
+    const { islands } = liveIslands([sec2], home({}));
+    const at = (island: number) => planIslandOrder(islands, { island, lessonsDone: 0, done: [] }).map((i) => ISLANDS[i]!.key);
+    expect(at(islands.findIndex((i) => i.key === "l2g2"))).toEqual(["l2g2", "l2s2", "l2n2"]);
+    expect(at(islands.findIndex((i) => i.key === "l2n2"))).toEqual(["l2n2", "l2g2", "l2s2"]);
   });
 });
 

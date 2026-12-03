@@ -33,6 +33,13 @@ export function resetToday(): void {
   current = SAMPLE_TODAY_DATE;
 }
 
+/** "2026-12-02" as that calendar date (local midnight, so the day never shifts with the device's time zone). */
+export function parseServerDay(day: string): Date {
+  const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(day);
+  if (!m) throw new Error(`The server's day must be YYYY-MM-DD, got "${day}"`);
+  return new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+}
+
 /** A date as a day number (days since 1 Jan 1970, by its calendar date), the unit the Try again ladder counts in. */
 export function dayOf(d: Date): number {
   return Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 86400000);

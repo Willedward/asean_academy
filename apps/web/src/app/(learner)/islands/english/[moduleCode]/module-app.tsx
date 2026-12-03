@@ -1,5 +1,6 @@
 "use client";
 
+import { ENGLISH_HOME } from "@/living-islands/api/english";
 import { useRouter } from "next/navigation";
 
 import {
@@ -26,7 +27,7 @@ export function ModuleApp({
         module={stop}
         checkpointHref={englishCheckpointHref(stop.code)}
         onBack={() => {
-          router.push("/islands");
+          router.push(ENGLISH_HOME);
           router.refresh();
         }}
         onLesson={(key) =>

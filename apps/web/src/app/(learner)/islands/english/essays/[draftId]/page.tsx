@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
-import { EnglishEssayDraftEditor } from "@/components/english-essay-draft-editor";
 import { requireEnrolledLearner } from "@/lib/auth/learner";
 import { getVerifiedSession } from "@/lib/auth/session";
 import { livingIslandsUiEnabled } from "@/lib/features/living-islands-ui";
@@ -11,6 +10,7 @@ import { getServerEnglishEssayDraft, ServerLearningApiError } from "@/lib/server
 import { pilotDay } from "../../../pilot-day";
 import { EnglishLoadError } from "../../english-error";
 import { EnglishFrame } from "../../english-frame";
+import { EssayDraftLive } from "./essay-draft-live";
 
 export const metadata: Metadata = { title: "Essay draft" };
 export const dynamic = "force-dynamic";
@@ -34,7 +34,7 @@ export default async function EnglishEssayDraftPage({ params }: PageProps<"/isla
       <div className="absolute inset-0 overflow-y-auto bg-[#fffaf0] p-5 text-[#0f3d40]">
         <div className="mx-auto max-w-[1060px]">
           <Link href="/islands/english/essays" className="mb-4 inline-block rounded-lg border border-[#0f3d40] px-4 py-2 font-bold">‹ Essay practice</Link>
-          <EnglishEssayDraftEditor initialDraft={draft} />
+          <EssayDraftLive draft={draft} />
         </div>
       </div>
     </EnglishFrame>
