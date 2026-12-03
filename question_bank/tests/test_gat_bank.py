@@ -13,6 +13,7 @@ from question_bank.gat_bank import (
     GatBankError,
     bank_question_hash,
     load_gat_bank,
+    main,
     question_fingerprint,
     set_fingerprint,
     write_gat_bank,
@@ -190,3 +191,13 @@ def test_generated_bank_schema_matches_the_runtime_contract():
 
 def test_the_authored_bank_is_valid_if_there_is_one():
     load_gat_bank(Path(__file__).resolve().parents[2] / GAT_BANK_PATH)
+
+
+def test_command_line_check_reports_the_sets_and_refuses_a_bad_bank(tmp_path, capsys):
+    source = synthetic_bank()
+    write_gat_bank(tmp_path, source.bank, source.assets)
+    assert main([str(tmp_path)]) == 0
+    assert "Valid: 8 questions" in capsys.readouterr().out
+    next((tmp_path / "assets").glob("*/*.svg")).write_text("<svg/>")
+    assert main([str(tmp_path)]) == 1
+    assert main([str(tmp_path / "missing")]) == 1

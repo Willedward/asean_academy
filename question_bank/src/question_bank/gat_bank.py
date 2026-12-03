@@ -13,6 +13,7 @@ from __future__ import annotations
 import hashlib
 import json
 import re
+import sys
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Annotated, Literal
@@ -387,3 +388,29 @@ def write_gat_bank(root: Path, bank: GatBank, assets: dict[tuple[str, str], str]
         path = root / "assets" / question_key / f"{asset_key}.svg"
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_bytes(source.encode("utf-8"))
+
+
+def main(argv: list[str] | None = None) -> int:
+    """``python -m question_bank.gat_bank <directory>``: check a bank without a database."""
+
+    arguments = sys.argv[1:] if argv is None else argv
+    if len(arguments) != 1:
+        print("Give one bank directory.", file=sys.stderr)
+        return 2
+    try:
+        source = load_gat_bank(Path(arguments[0]))
+    except GatBankError as exc:
+        print(exc, file=sys.stderr)
+        return 1
+    if source is None:
+        print("There is no catalogue.json in that directory.", file=sys.stderr)
+        return 1
+    for item in source.bank.sets:
+        minutes = f", {item.duration_seconds / 60:g} minutes" if item.duration_seconds else ""
+        print(f"{item.status} {item.pool} {item.stable_key}: {len(item.items)} questions{minutes}")
+    print(f"Valid: {len(source.bank.questions)} questions, {len(source.assets)} pictures.")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
