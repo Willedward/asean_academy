@@ -13,6 +13,11 @@ import type {
   LearningHomeResponse,
   ProgressResponse,
 } from "@/lib/api/progress";
+import {
+  reviewQueueQuery,
+  type ReviewQueueFilters,
+  type ReviewQueueResponse,
+} from "@/lib/api/review-queue";
 import type { VerifiedSession } from "@/lib/auth/session";
 import { ensureLearningApiReady } from "@/lib/server/learning-api-readiness";
 
@@ -109,6 +114,16 @@ export async function getServerProgress(
   session: VerifiedSession,
 ): Promise<ProgressResponse> {
   return getServerJson(session, "/api/v1/progress");
+}
+
+export async function getServerReviewQueue(
+  session: VerifiedSession,
+  filters: ReviewQueueFilters = {},
+): Promise<ReviewQueueResponse> {
+  return getServerJson(
+    session,
+    `/api/v1/review-queue${reviewQueueQuery(filters)}`,
+  );
 }
 
 export async function getServerEnglishCourseMap(

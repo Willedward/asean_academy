@@ -56,6 +56,8 @@ from .practice_service import PracticeService
 from .progress_repository import PostgresProgressRepository, SQLiteProgressRepository
 from .progress_service import ProgressService
 from .question_report_repository import PostgresQuestionReportRepository
+from .review_queue import ReviewQueueService
+from .review_queue_repository import PostgresReviewQueueRepository
 from .tutor_provider import provider_for
 from .tutor_repository import PostgresTutorRepository, TutorLimits, TutorRepository
 from .tutor_routing import (
@@ -335,6 +337,43 @@ def progress_service(
 
 
 ProgressServiceDependency = Annotated[ProgressService, Depends(progress_service)]
+
+
+def review_queue_repository(request: Request) -> PostgresReviewQueueRepository:
+    settings = request.app.state.settings
+    if not settings.database_url:
+        raise HTTPException(
+            status_code=503,
+            detail={
+                "code": "review_queue_not_configured",
+                "message": "The review queue requires the PostgreSQL database.",
+            },
+        )
+    repository = getattr(request.app.state, "review_queue_repository", None)
+    if repository is None:
+        repository = PostgresReviewQueueRepository(settings.database_url)
+        request.app.state.review_queue_repository = repository
+    return repository
+
+
+ReviewQueueRepositoryDependency = Annotated[
+    PostgresReviewQueueRepository, Depends(review_queue_repository)
+]
+
+
+def review_queue_service(
+    request: Request,
+    learner: EnrolledLearnerDependency,
+    repository: ReviewQueueRepositoryDependency,
+) -> ReviewQueueService:
+    return ReviewQueueService(
+        request.app.state.course_catalogue,
+        repository,
+        learner.learner_id,
+    )
+
+
+ReviewQueueServiceDependency = Annotated[ReviewQueueService, Depends(review_queue_service)]
 
 
 def practice_service(
