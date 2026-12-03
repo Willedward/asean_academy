@@ -13,20 +13,21 @@ accounts at restart. [Project handoff](CURRENT_PROJECT_HANDOFF.md),
 [Essay rehearsal](evidence/ESSAY_JOB_ORCHESTRATION_2026_11_29.md),
 [Payment foundation](billing/FAKE_PAYMENT_FOUNDATION.md).
 
-**Target** — invited free beta in late December 2026, then a small paid pilot in early
+**Working target, subject to evidence** — invited free beta in late December 2026, then a small paid pilot in early
 January 2027. Both include Maths, English, GAT, leagues, real automated essay feedback
 and the tutor. Retain the roadmap's 14 meaningful beta days and a witnessed league
-rollover before charging families. William has 30–40 hours per week. Confirm Alvaro's
-and each reviewer's availability before forecasting dates. [Launch roadmap](LAUNCH_EXECUTION_ROADMAP_2026_11_16.md).
+rollover before charging families. William and Alvaro each report 30–40 total hours
+per week, including other work. Use completed work and remaining gates before
+forecasting a date. [Launch roadmap](LAUNCH_EXECUTION_ROADMAP_2026_11_16.md).
 
 ## Human actions in execution order
 
-Start with steps 1–2. Steps 3–8 have different owners and can overlap. Begin step 9
+Start with access in step 1, then let steps 2–8 overlap as work becomes ready. Begin step 9
 as soon as reviewer access works and the first batches are stable. Steps 10–13 require
 specific builds or evidence from the engineering section below. Engineering can start
 once the decisions for its own work package are recorded.
 
-For each unchecked action, record the named owner, due date, affected revision or policy,
+For each unchecked action, record the named owner, next checkpoint, affected revision or policy,
 decision and evidence link. Owners other than William are proposed. Keep credentials,
 raw essays, guardian records and bank or customer documents in approved private storage.
 
@@ -48,19 +49,47 @@ raw essays, guardian records and bank or customer documents in approved private 
   [Maths reviewer guide](MATH_REVIEWER_GUIDE.md), [Beta operations](operations/BETA_OPERATIONS.md),
   [Deployment runbook](operations/DEPLOYMENT_AUTOMATION_OBSERVABILITY.md).
 
-### 2. Assign owners, review hours and backups
+**Hosted access rehearsal, 2 December 2026 (William; review release `24c7ada`):**
+The four-item diagnostic packet loaded, a reviewer session opened the packet, and
+an enrolled student account was denied `/admin/content`. A wrong-email attempt
+was rejected without increasing the active-student count; the unused invitation
+was revoked, then its intended email was also denied. The invitation list showed
+the accepted invitation as exhausted `1/1` and the revoked invitation as `0/1`.
+The hosted API reported database, schema and content ready at schema
+`202611020047`; anonymous sign-out redirected to the public `/login` URL.
+Evidence: William's screenshots in the 2 December rehearsal conversation and
+[hotfix PR #709](https://github.com/Willedward/asean_academy/pull/709).
+This closes the access-control rehearsal. Before checking off the actions above,
+record the named reviewer's verified role and assignment handoff, and complete the
+release-owner, production-route, hosting-access, budget, domain and exact-candidate
+report decisions.
 
-- [ ] **William** names Maths, English and GAT academic reviewers, editorial coverage
-  for each subject, an English essay calibrator, an academic administrator for publication,
-  and owners for safeguarding/privacy, business/finance, and support/incidents. Name a
-  backup for deployment, incidents and payment exceptions. Confirm holiday coverage.
-  Put Alvaro's actual assignments and hours in the roster.
-- [ ] **Subject leads** commit weekly hours and time a representative sample early.
-  Use two 26-question Maths batches, one four-question diagnostic batch, two English
-  groups and two lessons as the starting sample. Record time per item and lesson,
-  correction rate and available re-review time. Forecast from the slowest required
-  lane and revisit by **6 December** alongside external provider and payment lead times.
-  [Roadmap capacity model](LAUNCH_EXECUTION_ROADMAP_2026_11_16.md#human-review-is-a-separate-capacity-budget).
+### 2. Run review and ownership as capacity allows
+
+- [ ] **William and Alvaro** pull the next ready Maths, English or GAT review item
+  within the agreed beta scope, assigning the actual reviewer when work begins.
+  Record current-revision academic and editorial decisions, corrections and blockers
+  in the [step 2 working board](STEP_2_OWNER_AND_REVIEW_CAPACITY_ROSTER_2026_12.md)
+  or authoritative review system. Start with the ready Maths packets listed there;
+  continue step 3's content decisions in parallel. Timing is useful when easy to
+  capture, but it is not a prerequisite to progress.
+- [ ] **William** confirms an essay calibrator and publication/safeguarding owner
+  before those features are released. Confirm Alvaro's proposed business/finance
+  and first-response support roles, plus reachable deployment, incident and payment
+  backups before inviting external learners. Record holiday gaps when known.
+- [ ] **William and subject reviewers** check completed work, remaining scope and
+  blockers on **6 December**, then regularly. Make a date forecast only when the
+  observed throughput supports one. Keep the roadmap's
+  [capacity model](LAUNCH_EXECUTION_ROADMAP_2026_11_16.md#human-review-is-a-separate-capacity-budget)
+  as a planning reference, not a weekly quota.
+
+**Step 2 status, 2 December:** William and Alvaro intend an equal share of Maths,
+English, GAT and editorial review as available. Their 30–40 hours each include
+other work. William is proposed for publication, safeguarding/privacy and incident
+leadership; Alvaro is proposed for business/finance and support. Specific packet
+assignments, essay calibration and live-operation backups remain open. Work can
+continue while those are resolved; required review approvals and release safeguards
+still apply.
 
 ### 3. Freeze the beta scope and resolve content decisions
 
