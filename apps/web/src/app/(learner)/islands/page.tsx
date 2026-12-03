@@ -12,6 +12,7 @@ import {
   getServerProgress,
   ServerLearningApiError,
 } from "@/lib/server/learning-api";
+import { learnerHasGat } from "@/lib/server/gat-preview";
 import { learnerHasLeague } from "@/lib/server/league-preview";
 
 import { LivingIslandsApp } from "./islands-app";
@@ -45,13 +46,15 @@ export default async function LivingIslandsPage() {
     getServerProgress(session),
     getServerPracticeDays(session),
     learnerHasLeague(session),
+    learnerHasGat(session),
   ])
-    .then(([home, courses, progress, practiceDays, hasLeague]) => ({
+    .then(([home, courses, progress, practiceDays, hasLeague, hasGat]) => ({
       home,
       courses,
       progress,
       practiceDays,
       hasLeague,
+      hasGat,
       error: null,
     }))
     .catch((error: unknown) => ({
@@ -60,6 +63,7 @@ export default async function LivingIslandsPage() {
       progress: null,
       practiceDays: null,
       hasLeague: false,
+      hasGat: false,
       error,
     }));
 
@@ -99,6 +103,7 @@ export default async function LivingIslandsPage() {
       progress={result.progress}
       practiceDays={result.practiceDays}
       hasLeague={result.hasLeague}
+      hasGat={result.hasGat}
     />
   );
 }
