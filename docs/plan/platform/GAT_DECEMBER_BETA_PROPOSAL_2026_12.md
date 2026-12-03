@@ -39,8 +39,8 @@ seeds per puzzle kind, with 5 choices, gave about 9,500 different puzzles that p
 | Two rules at once | 547 | Complete the picture | 533 |
 | | | Next in the row | 324 |
 
-Counts are what the trial found, not the maximum. "Moving square" and "One rule" run out quickly, so each gets only
-a few places in the bank. Passing the checks means a puzzle has one answer under the generator's rules. It does not
+Counts are what the trial found, not the maximum. A later run with better-spread seeds found more: "Moving square" is the
+only scarce type (72 puzzles), and "Number series" is next (311). Passing the checks means a puzzle has one answer under the generator's rules. It does not
 mean it looks like the real test, or that no student could argue for another answer.
 
 ## Decision needed first: which types match the real test
@@ -77,7 +77,7 @@ Use memories of the format only. Do not copy real test questions.
 | # | Step | Who | Waits for |
 | --- | --- | --- | --- |
 | 1 | Mark the 19 types and answer the four questions above | William and Alvaro | Nothing |
-| 2 | Server support for pictures in questions and choices, type names, sets and rotation, publishing, and access for real students. The test-only gate stays until step 6 | Engineering | Nothing |
+| 2 | **Done 4 December:** pictures, type names, rotating sets, practice, review and publishing, and student access. Off until step 6 | Engineering | Nothing |
 | 3 | Fix any type marked "wrong format" in the generator | Engineering | Step 1 |
 | 4 | Generate the first 150 and the practice set as drafts: text descriptions for every picture, near-duplicates removed, balanced sets | Engineering | Steps 1 to 3 |
 | 5 | Review every question: one clear answer, right format, fair difficulty. At about a minute each, 150 questions is roughly 2½ hours for each reviewer | Two named reviewers | Step 4 |

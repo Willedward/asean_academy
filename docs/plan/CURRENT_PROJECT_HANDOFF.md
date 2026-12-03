@@ -12,10 +12,9 @@ Updated 1 December 2026, Asia/Singapore. [Planning index](README.md).
   succeeded in 49 seconds and a repeat took 26 ms at the API. Cold loads can
   still take about a minute on Free compute.
   [Evidence and rollout steps](operations/CONTENT_SYNC_ADMIN_DASHBOARD.md#review-service-reliability--1-december-2026).
-- **Living Islands port** — the beta uses Alvaro's new learner UI. Most slices are built as stacked
-  draft PRs; none are merged or tested together yet. Continue from the
-  [Codex handover](platform/LIVING_ISLANDS_CODEX_HANDOVER_2026_12.md), which lists every branch,
-  what is left, the checks and the open decisions.
+- **Living Islands port** — the beta's new learner UI is combined and tested in
+  `port/living-islands-integration` (draft PR #735). GAT questions, staging and the switch-on remain.
+  [Handover](platform/LIVING_ISLANDS_CODEX_HANDOVER_2026_12.md).
 - **Working branch** — `audit/reconcile-2026-11-16` is on GitHub. It contains the local handover
   `5feff105` and integration snapshot `3e6bbade` through merge `2897e8e2`.
   The last verified integration fetch was 28 November. Refresh refs before choosing the release
