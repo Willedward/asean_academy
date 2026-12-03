@@ -197,3 +197,13 @@ export function spotOfIslands(islands: { state: string; lessonsDone?: number }[]
 
 /** The short "why it went down" for lists, or null. */
 export const slipShort = (m: Mastery): string | null => (m.slipFrom === undefined ? null : `Down one step: needs another go`);
+
+/**
+ * The meter for a lesson from its server state (port slice 6, P3 mapping): not_started 0 ("Not started");
+ * in_progress and practice_completed 1 ("Started"); proficient 3 ("Learned"); mastered 4 ("Mastered").
+ * Slips, spaced counts and stars have no server source yet, so they stay unset.
+ */
+export function masteryFromState(state: "not_started" | "in_progress" | "practice_completed" | "proficient" | "mastered"): Mastery {
+  const level: LevelN = state === "mastered" ? 4 : state === "proficient" ? 3 : state === "not_started" ? 0 : 1;
+  return { level, peak: level, strongCp: state === "mastered", spaced: 0 };
+}

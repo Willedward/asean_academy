@@ -10,10 +10,11 @@ import { celebrateStore, useCelebrateSetting } from "../../misc/celebrate-store"
 import { LiteContext } from "../../../lib/viewport";
 import { audioContext, soundsStore, useSoundsSetting } from "../../../lib/audio";
 import { playSfx } from "../../../lib/sfx";
-import { studentStore, useTestMonth } from "../../../student-store";
+import { studentStore, useHornbillName, useTestMonth } from "../../../student-store";
 import { leagueStore, useLeague, useLeagueAccess } from "../../league/league-store";
 import { accessLine, showsMe } from "../../league/league-rules";
 import { Avatar, NameSheet } from "../../league/league-screen";
+import { useLiveData } from "../../../api/live-data";
 
 const FLD = "flex flex-col gap-1 text-[13px] font-extrabold text-ns-ink";
 const FIELD = "rounded-[12px] border-2 border-[#e2d5b8] bg-white px-[10px] py-2 text-[15px] text-ns-ink";
@@ -47,7 +48,18 @@ export function SettingsTab({ player, act }: { player: Player; act: (target: str
   const [name, setName] = useState(player.displayName);
   /* the test month lives with the student, so Plan, Try again and the parent's report count to the same day (QA T2-05) */
   const test = useTestMonth() || SELECTION_TEST;
-  const setTest = (m: string) => studentStore.setTestMonth(m);
+  /* port slice 6: in the app the test month and the hornbill's name are saved on the server */
+  const live = useLiveData();
+  const hornbill = useHornbillName();
+  const [birdName, setBirdName] = useState(hornbill);
+  const [saving, setSaving] = useState<"" | "saving" | "saved" | "error">("");
+  const save = async (change: { hornbillName?: string; testMonth?: string }) => {
+    if (!live) return;
+    setSaving("saving");
+    try { await live.savePreferences(change); setSaving("saved"); } catch { setSaving("error"); }
+  };
+  const setTest = (m: string) => { studentStore.setTestMonth(m); void save({ testMonth: m }); };
+  const savedLine = saving === "saving" ? "Saving..." : saving === "saved" ? "Saved." : saving === "error" ? "Could not save. Try again." : null;
   const [delOpen, setDelOpen] = useState(false);
   const parentState = useParentStore();
   const [delText, setDelText] = useState("");
@@ -61,8 +73,18 @@ export function SettingsTab({ player, act }: { player: Player; act: (target: str
     <>
       <div className={card("left-10 top-[156px] h-[458px] w-[560px]")}>
         <h2 className={h2()}>Account</h2>
-        <label className={FLD}><span>Display name</span><input className={INPUT} type="text" value={name} maxLength={30} onChange={(e) => setName(e.target.value)} /></label>
-        <label className={FLD}><span>Google account</span><input className={INPUT} type="text" value={GOOGLE_EMAIL} readOnly /><em className={NOTE}>You sign in with this account. It cannot be changed here.</em></label>
+        <label className={FLD}><span>Display name</span><input className={INPUT} type="text" value={name} maxLength={30} readOnly={!!live} onChange={(e) => setName(e.target.value)} /></label>
+        {live && (
+          <form className={FLD} onSubmit={(e) => { e.preventDefault(); const n = birdName.trim(); if (n) void save({ hornbillName: n }); }}>
+            <label htmlFor="li-hornbill-name">Hornbill&apos;s name</label>
+            <span className="flex gap-2">
+              <input id="li-hornbill-name" className={`${INPUT} min-w-0 flex-1`} type="text" value={birdName} maxLength={24} onChange={(e) => setBirdName(e.target.value)} />
+              <button type="submit" className={kb("g", "sm")} disabled={saving === "saving" || !birdName.trim() || birdName.trim() === hornbill}>Save name</button>
+            </span>
+          </form>
+        )}
+        {live && savedLine && <span role="status" className={NOTE}>{savedLine}</span>}
+        <label className={FLD}><span>Google account</span><input className={INPUT} type="text" value={live?.email ?? GOOGLE_EMAIL} readOnly /><em className={NOTE}>You sign in with this account. It cannot be changed here.</em></label>
         <label className={FLD}><span>Intake</span><input className={INPUT} type="text" value={player.intake} readOnly /><em className={NOTE}>To change your intake, message the NextScholar team. Your progress stays with this course.</em></label>
         <label className={FLD}>
           <span>Selection test</span>
@@ -73,7 +95,7 @@ export function SettingsTab({ player, act }: { player: Player; act: (target: str
 
       <div className={card("left-[620px] top-[156px] h-[618px] w-[620px]", { gap: "gap-[3px]" })}>
         <h2 className={h2()}>Game settings</h2>
-        {SWITCHES.map((s) => {
+        {SWITCHES.filter((s) => !live || (s.key !== "league" && s.key !== "reminder" && s.key !== "pause")).map((s) => {
           /* QA T2-27: Lite mode means no music, so the Music switch is off and can't be turned on */
           const liteMusic = s.key === "music" && lite.lite;
           const leagueOff = s.key === "league" && access !== "on";
@@ -97,14 +119,14 @@ export function SettingsTab({ player, act }: { player: Player; act: (target: str
             <i className={`absolute left-[2px] top-[2px] h-5 w-5 rounded-full border-2 border-ns-dark bg-white [transition:transform_.18s] motion-reduce:[transition:none] ${lite.lite ? "[transform:translateX(22px)]" : ""}`} />
           </button>
         </div>
-        <div className={`${REP} mt-auto`}>
+        {!live && <><div className={`${REP} mt-auto`}>
           <div><b className="text-[15px] text-ns-ink">Your parent and shared links</b><span className={small("text-[13px]", "block")}>{parentLinksLine(parentState)}</span></div>
           <button className={kb("g")} type="button" onClick={() => act("shared-links")}>Open</button>
         </div>
         <div className={REP}>
           <div><b className="text-[15px] text-ns-ink">Your question reports</b><span className={small("text-[13px]", "block")}>{QUESTION_REPORTS_SENT} sent. See what happened to each one.</span></div>
           <button className={kb("g")} type="button" onClick={() => act("question-reports")}>Open</button>
-        </div>
+        </div></>}
       </div>
 
       {naming && <NameSheet onClose={() => setNaming(false)} />}

@@ -16,6 +16,8 @@ import { DISPLAY_NUM } from "../calm/tokens";
 
 import { today } from "../../lib/dates";
 import { useStreakDays } from "../../student-store";
+import { useLiveData } from "../../api/live-data";
+import { weekFromDays } from "../../api/calendar";
 
 const cx = (...c: (string | false | null | undefined)[]) => c.filter(Boolean).join(" ");
 
@@ -230,6 +232,8 @@ export function WeekIslands({ days, title, words = WEEK_EN, compact, className }
  *  audit F-065). `todayDone`: they practised today (true on the end of a round). // NEW: practice days from the API */
 export function useWeek(todayDone: boolean): DayLook[] {
   const streak = useStreakDays();
+  /* port slice 6: in the app the week comes from the server's practice days */
+  const live = useLiveData();
   /* audit F-096: the same array between renders while nothing changed */
-  return useMemo(() => weekFromStreak(streak, todayDone), [streak, todayDone]);
+  return useMemo(() => (live ? weekFromDays(live.today, live.practiceDays, todayDone) : weekFromStreak(streak, todayDone)), [live, streak, todayDone]);
 }

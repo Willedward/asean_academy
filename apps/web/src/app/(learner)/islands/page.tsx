@@ -8,6 +8,8 @@ import { livingIslandsUiEnabled } from "@/lib/features/living-islands-ui";
 import {
   getServerCourseMap,
   getServerLearningHome,
+  getServerPracticeDays,
+  getServerProgress,
   ServerLearningApiError,
 } from "@/lib/server/learning-api";
 
@@ -39,11 +41,31 @@ export default async function LivingIslandsPage() {
         getServerCourseMap(session, courseKey),
       ),
     ),
+    getServerProgress(session),
+    getServerPracticeDays(session),
   ])
-    .then(([home, courses]) => ({ home, courses, error: null }))
-    .catch((error: unknown) => ({ home: null, courses: null, error }));
+    .then(([home, courses, progress, practiceDays]) => ({
+      home,
+      courses,
+      progress,
+      practiceDays,
+      error: null,
+    }))
+    .catch((error: unknown) => ({
+      home: null,
+      courses: null,
+      progress: null,
+      practiceDays: null,
+      error,
+    }));
 
-  if (result.error || !result.home || !result.courses) {
+  if (
+    result.error ||
+    !result.home ||
+    !result.courses ||
+    !result.progress ||
+    !result.practiceDays
+  ) {
     if (result.error && !(result.error instanceof ServerLearningApiError))
       throw result.error;
     return (
@@ -66,9 +88,12 @@ export default async function LivingIslandsPage() {
   return (
     <LivingIslandsApp
       profile={learner.profile}
-      today={pilotDay()}
+      preferences={learner.preferences}
+      today={result.home.clock?.local_date ?? pilotDay()}
       home={result.home}
       courses={result.courses}
+      progress={result.progress}
+      practiceDays={result.practiceDays}
     />
   );
 }

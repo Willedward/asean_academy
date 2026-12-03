@@ -1,6 +1,7 @@
 /* What the app hands the shell when it runs on real data (port slice 1, 3 Dec 2026). The preview passes nothing and
  * keeps its sample student, the Demo menu and the bundled course. */
 import type { MapProgress } from "./api-types";
+import type { LiveData } from "./api/live-data";
 
 export interface LiveApp {
   /** The map's numbers from the learning API (api/maths-map.ts). */
@@ -16,4 +17,6 @@ export interface LiveApp {
   open: (target: string) => boolean | string;
   /** True when the target opens something real, so a link to it is worth showing. */
   supports: (target: string) => boolean;
+  /** The learner's own data for Me, Plan and the streak page (port slice 6). */
+  data?: LiveData;
 }

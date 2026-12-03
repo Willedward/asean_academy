@@ -21,7 +21,8 @@ import { FinalContext } from "../screens/misc/stage-layer";
 import { logSpaced, type MasteryLog } from "../screens/review/mastery";
 import type { HomeState, MapProgress, RegionHud, Subject } from "../types";
 import { DemoMenu, type DemoCommand } from "./demo-menu";
-import { LIVE_PAGES } from "../api/live-routes";
+import { LIVE_ME_TABS, LIVE_PAGES } from "../api/live-routes";
+import { LiveDataContext } from "../api/live-data";
 import type { LiveApp } from "../live-app";
 import { chestStore } from "../lib/words";
 import { essayStore } from "../screens/english/essay-store";
@@ -276,7 +277,7 @@ export function LivingIslandsPreview({ live }: { live?: LiveApp } = {}) {
   const [replay, setReplay] = useState(0);
   const navigate = (key: PageKey, opts?: { tab?: string; subject?: Subject }) => {
     /* port slice 1: a page that does not read the API yet opens the app's own page, or says it is coming */
-    if (live && !LIVE_PAGES.has(key)) { const r = live.open(`page:${key}${opts?.tab ? `:${opts.tab}` : ""}`); if (r !== false) { if (typeof r === "string") studentStore.toast(r); return; } }
+    if (live && (!LIVE_PAGES.has(key) || (key === "me" && opts?.tab && !LIVE_ME_TABS.has(opts.tab)))) { const r = live.open(`page:${key}${opts?.tab ? `:${opts.tab}` : ""}`); if (r !== false) { if (typeof r === "string") studentStore.toast(r); return; } }
     setPage((p) => ({ key, tab: opts?.tab, subject: opts?.subject, n: p.n + 1 }));
     if (key === "map" && opts?.subject && opts.subject !== subject) setGoTo((g) => ({ subject: opts.subject!, n: (g?.n ?? 0) + 1 }));
   };
@@ -412,7 +413,7 @@ export function LivingIslandsPreview({ live }: { live?: LiveApp } = {}) {
 
   /* the streak follows the home state like the prototype: 0 after a break, 13 when today is done */
   const fresh = student.profile.fresh;
-  const streakDays = live ? live.streakDays : home === "back" ? 0 : home === "done" ? 13 : home === "first" || fresh ? 1 : undefined;
+  const streakDays = live ? (live.data?.streakDays ?? live.streakDays) : home === "back" ? 0 : home === "done" ? 13 : home === "first" || fresh ? 1 : undefined;
   /* phase 35: the look (Explorer or Focus) follows the track unless the student picked one; in Focus the hornbill's
      outfit is hidden unless the student turned outfits on (A115, provisional) */
   /* standardized 1 Dec 2026: screens get the Focus version (STUDY_LOOK), the maps the Explorer version (WORLD_LOOK) */
@@ -625,6 +626,7 @@ export function LivingIslandsPreview({ live }: { live?: LiveApp } = {}) {
   ) : null;
 
   return (
+    <LiveDataContext.Provider value={live?.data ?? null}>
     <DeviceContext.Provider value={device}>
     <LookContext.Provider value={look}>
     <TryAgainCountsContext.Provider value={taCounts}>
@@ -860,5 +862,6 @@ export function LivingIslandsPreview({ live }: { live?: LiveApp } = {}) {
     </TryAgainCountsContext.Provider>
     </LookContext.Provider>
     </DeviceContext.Provider>
+    </LiveDataContext.Provider>
   );
 }

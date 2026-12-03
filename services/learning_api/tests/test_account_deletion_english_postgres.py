@@ -30,6 +30,7 @@ from learning_api.english_essay_release import ConsentDecisionRequest
 from learning_api.english_essay_release_repository import PostgresEnglishEssayReleaseRepository
 from learning_api.gat_assessment import GatAssessmentRepository
 from learning_api.identity import AuthenticatedLearner
+from learning_api.learner_preferences_repository import PostgresLearnerPreferencesRepository
 from learning_api.main import create_app
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -244,6 +245,7 @@ def test_deleting_a_learner_removes_every_learner_record():
         source_key="synthetic-completion",
     )
     engagement.reverse(str(learner_id), award["event_id"], reason_code="test_correction")
+    PostgresLearnerPreferencesRepository(url).update(str(learner_id), {"hornbill_name": "Enggi"})
 
     with psycopg.connect(url) as connection:
         before = _rows_by_table(connection, learner_id)
@@ -261,6 +263,7 @@ def test_deleting_a_learner_removes_every_learner_record():
         "engagement_accounts",
         "engagement_xp_events",
         "engagement_memberships",
+        "learner_preferences",
     ):
         assert before[table] > 0, table
 
