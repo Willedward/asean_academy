@@ -48,7 +48,9 @@ from .routers.gat_preview import router as gat_preview_router
 from .routers.identity import router as identity_router
 from .routers.practice import router as practice_router
 from .routers.progress import router as progress_router
+from .routers.progress_history import router as progress_history_router
 from .routers.question_reports import router as question_reports_router
+from .routers.review_queue import router as review_queue_router
 from .routers.tutor import admin_router as tutor_admin_router
 from .routers.tutor import router as tutor_router
 from .routers.tutor_evaluation import router as tutor_evaluation_router
@@ -499,7 +501,9 @@ def create_app(
     application.include_router(diagnostics_router)
     application.include_router(practice_router)
     application.include_router(progress_router)
+    application.include_router(progress_history_router)
     application.include_router(question_reports_router)
+    application.include_router(review_queue_router)
     application.include_router(tutor_router)
     application.include_router(tutor_admin_router)
     application.include_router(tutor_evaluation_router)

@@ -10,6 +10,8 @@ from psycopg.rows import dict_row
 from psycopg.types.json import Jsonb
 
 from .identity import AuthenticatedLearner
+from .learner_clock import DEFAULT_LEARNER_TIMEZONE, clock_from_connection
+from .learner_preferences_repository import read_preferences
 
 
 class IdentityError(ValueError):
@@ -26,9 +28,14 @@ class IdentityRepository(Protocol):
         invitation_code: str,
         display_name: str,
         request_id: str,
+        default_timezone: str = DEFAULT_LEARNER_TIMEZONE,
     ) -> dict: ...
 
     def current_learner(self, learner: AuthenticatedLearner) -> dict: ...
+
+    def current_learner_profile(
+        self, learner: AuthenticatedLearner, default_timezone: str = DEFAULT_LEARNER_TIMEZONE
+    ) -> dict: ...
 
 
 def invitation_digest(code: str) -> str:
@@ -55,7 +62,15 @@ class PostgresIdentityRepository:
         )
 
     @staticmethod
-    def _response(connection, learner: AuthenticatedLearner) -> dict:
+    def _response(
+        connection, learner: AuthenticatedLearner, *, default_timezone: str | None = None
+    ) -> dict:
+        """Profile and enrolments. With a timezone, also the preferences and the clock.
+
+        The enrolment check on every learner request calls this without a timezone, so
+        it stays at two queries.
+        """
+
         learner_id = learner.learner_id
         profile = connection.execute(
             """
@@ -84,7 +99,7 @@ class PostgresIdentityRepository:
             """,
             (learner_id,),
         ).fetchall()
-        return {
+        response = {
             "profile": {
                 "learner_id": str(profile["id"]),
                 "email": profile["email"],
@@ -94,6 +109,10 @@ class PostgresIdentityRepository:
             },
             "enrolments": [dict(row) for row in enrolments],
         }
+        if default_timezone is not None:
+            response["preferences"] = read_preferences(connection, learner_id)
+            response["clock"] = clock_from_connection(connection, learner_id, default_timezone)
+        return response
 
     def accept_invitation(
         self,
@@ -101,6 +120,7 @@ class PostgresIdentityRepository:
         invitation_code: str,
         display_name: str,
         request_id: str,
+        default_timezone: str = DEFAULT_LEARNER_TIMEZONE,
     ) -> dict:
         if not learner.email:
             raise IdentityError(
@@ -171,7 +191,9 @@ class PostgresIdentityRepository:
                     """,
                     (learner.email.strip().casefold(), display_name.strip(), learner.learner_id),
                 )
-                response = self._response(connection, learner)
+                response = self._response(
+                    connection, learner, default_timezone=default_timezone
+                )
                 return {"accepted": True, **response}
             if (
                 invitation["revoked_at"] is not None
@@ -239,10 +261,20 @@ class PostgresIdentityRepository:
                     ),
                 ),
             )
-            response = self._response(connection, learner)
+            response = self._response(connection, learner, default_timezone=default_timezone)
             return {"accepted": True, **response}
 
     def current_learner(self, learner: AuthenticatedLearner) -> dict:
+        return self._current(learner, None)
+
+    def current_learner_profile(
+        self, learner: AuthenticatedLearner, default_timezone: str = DEFAULT_LEARNER_TIMEZONE
+    ) -> dict:
+        """The /me response: profile, enrolments, preferences and the server clock."""
+
+        return self._current(learner, default_timezone)
+
+    def _current(self, learner: AuthenticatedLearner, default_timezone: str | None) -> dict:
         with self._connect() as connection:
             self._set_identity(connection, learner.learner_id)
             if learner.email:
@@ -257,4 +289,4 @@ class PostgresIdentityRepository:
                         learner.email.strip().casefold(),
                     ),
                 )
-            return self._response(connection, learner)
+            return self._response(connection, learner, default_timezone=default_timezone)

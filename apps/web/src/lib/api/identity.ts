@@ -26,3 +26,33 @@ export async function acceptBetaInvitation(
   if (error || !data) throw apiRequestError(error, response.status);
   return data;
 }
+
+export type LearnerClockResponse = components["schemas"]["LearnerClockResponse"];
+export type LearnerPreferencesResponse =
+  components["schemas"]["LearnerPreferencesResponse"];
+export type UpdateLearnerPreferencesRequest =
+  components["schemas"]["UpdateLearnerPreferencesRequest"];
+export type SafeNamesResponse = components["schemas"]["SafeNamesResponse"];
+
+/** Send only the fields to change. `null` clears a field back to its default. */
+export async function updateLearnerPreferences(
+  changes: UpdateLearnerPreferencesRequest,
+  accessToken?: string,
+): Promise<LearnerPreferencesResponse> {
+  const { data, error, response } = await createApiClient(accessToken).PATCH(
+    "/api/v1/me/preferences",
+    { body: changes },
+  );
+  if (error || !data) throw apiRequestError(error, response.status);
+  return data;
+}
+
+export async function getLearnerSafeNames(
+  accessToken?: string,
+): Promise<SafeNamesResponse> {
+  const { data, error, response } = await createApiClient(accessToken).GET(
+    "/api/v1/me/safe-names",
+  );
+  if (error || !data) throw apiRequestError(error, response.status);
+  return data;
+}

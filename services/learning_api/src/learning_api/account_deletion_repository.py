@@ -240,6 +240,7 @@ class PostgresAccountDeletionRepository:
             "engagement_completion_outbox",
             "payment_test_orders",
             "payment_test_entitlements",
+            "learner_preferences",
         )
         for table in owned_tables:
             exists = connection.execute(

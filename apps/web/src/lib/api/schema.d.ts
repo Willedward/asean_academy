@@ -1684,8 +1684,42 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** Get the authenticated learner profile and pinned enrolments */
+        /** Get the authenticated learner profile, enrolments, preferences and server clock */
         get: operations["getCurrentLearner"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/me/preferences": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** Change the authenticated learner's own preferences */
+        patch: operations["updateLearnerPreferences"];
+        trace?: never;
+    };
+    "/api/v1/me/safe-names": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List the league nicknames and avatars a learner may choose from */
+        get: operations["getLearnerSafeNames"];
         put?: never;
         post?: never;
         delete?: never;
@@ -1813,6 +1847,40 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/progress/lessons/{lesson_key}/history": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get the learner's completed practice sessions for one lesson */
+        get: operations["getLessonHistory"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/progress/practice-days": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get the learner's practice days in their calendar, decided by the server */
+        get: operations["getPracticeDays"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/question-reports": {
         parameters: {
             query?: never;
@@ -1857,6 +1925,23 @@ export interface paths {
         };
         /** Check database and schema readiness before receiving traffic */
         get: operations["getReadiness"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/review-queue": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List the learner's due, scheduled or cleared Mathematics review questions */
+        get: operations["getReviewQueue"];
         put?: never;
         post?: never;
         delete?: never;
@@ -3837,8 +3922,10 @@ export interface components {
         };
         /** CurrentLearnerResponse */
         CurrentLearnerResponse: {
+            clock: components["schemas"]["LearnerClockResponse"];
             /** Enrolments */
             enrolments: components["schemas"]["EnrolmentResponse"][];
+            preferences: components["schemas"]["LearnerPreferencesResponse"];
             profile: components["schemas"]["ProfileResponse"];
         };
         /** CurriculumMigrationRequest */
@@ -5878,8 +5965,10 @@ export interface components {
              * @constant
              */
             accepted: true;
+            clock: components["schemas"]["LearnerClockResponse"];
             /** Enrolments */
             enrolments: components["schemas"]["EnrolmentResponse"][];
+            preferences: components["schemas"]["LearnerPreferencesResponse"];
             profile: components["schemas"]["ProfileResponse"];
         };
         /** InvitationCourse */
@@ -5937,10 +6026,55 @@ export interface components {
             /** Use Count */
             use_count: number;
         };
+        /**
+         * LearnerClockResponse
+         * @description The server's day for the learner. The browser never decides "today".
+         */
+        LearnerClockResponse: {
+            /**
+             * Local Date
+             * Format: date
+             */
+            local_date: string;
+            /** Policy Key */
+            policy_key: string | null;
+            /**
+             * Server Time
+             * Format: date-time
+             */
+            server_time: string;
+            /** Timezone */
+            timezone: string;
+            /**
+             * Week Start
+             * Format: date
+             */
+            week_start: string;
+        };
+        /** LearnerPreferencesResponse */
+        LearnerPreferencesResponse: {
+            /** Avatar Key */
+            avatar_key: string | null;
+            /** Focus Outfits */
+            focus_outfits: boolean | null;
+            /** Hornbill Name */
+            hornbill_name: string | null;
+            /** League Nickname */
+            league_nickname: string | null;
+            /** League Nickname Key */
+            league_nickname_key: string | null;
+            /** Look */
+            look: ("explorer" | "focus") | null;
+            /** Test Month */
+            test_month: string | null;
+            /** Updated At */
+            updated_at: string | null;
+        };
         /** LearningHomeResponse */
         LearningHomeResponse: {
             /** Checkpoints */
             checkpoints: components["schemas"]["CheckpointProgressResponse"][];
+            clock: components["schemas"]["LearnerClockResponse"];
             /** Course Key */
             course_key: string;
             /** Courses */
@@ -5959,6 +6093,53 @@ export interface components {
             scheduled_retry_count: number;
             /** Unresolved Retry Count */
             unresolved_retry_count: number;
+        };
+        /** LessonHistoryResponse */
+        LessonHistoryResponse: {
+            /** Course Key */
+            course_key: string;
+            /** Learner Id */
+            learner_id: string;
+            /** Lesson Key */
+            lesson_key: string;
+            /** Lesson Title */
+            lesson_title: string;
+            /**
+             * Progress Word
+             * @enum {string}
+             */
+            progress_word: "Not started" | "Started" | "Learned" | "Mastered";
+            /** Sessions */
+            sessions: components["schemas"]["LessonHistorySessionResponse"][];
+            /**
+             * State
+             * @enum {string}
+             */
+            state: "not_started" | "in_progress" | "practice_completed" | "proficient" | "mastered";
+        };
+        /** LessonHistorySessionResponse */
+        LessonHistorySessionResponse: {
+            /** Completed At */
+            completed_at: string;
+            /** Correct Count */
+            correct_count: number;
+            /** Correct First Try */
+            correct_first_try: number;
+            /** Eventual Correct Percentage */
+            eventual_correct_percentage: number;
+            /** Gave Up Count */
+            gave_up_count: number;
+            /** Hints Used */
+            hints_used: number;
+            /**
+             * Mode
+             * @enum {string}
+             */
+            mode: "guided_practice" | "retry_review";
+            /** Question Count */
+            question_count: number;
+            /** Session Id */
+            session_id: string;
         };
         /** LessonProgressResponse */
         LessonProgressResponse: {
@@ -6148,6 +6329,35 @@ export interface components {
             registered_users: number;
             /** Students */
             students: number;
+        };
+        /** PracticeDaysResponse */
+        PracticeDaysResponse: {
+            /** Days */
+            days: string[];
+            /**
+             * From Date
+             * Format: date
+             */
+            from_date: string;
+            /** Learner Id */
+            learner_id: string;
+            /**
+             * Source
+             * @enum {string}
+             */
+            source: "engagement_streak" | "learning_activity";
+            /** Timezone */
+            timezone: string;
+            /**
+             * To Date
+             * Format: date
+             */
+            to_date: string;
+            /**
+             * Today
+             * Format: date
+             */
+            today: string;
         };
         /** PracticeEntry */
         PracticeEntry: {
@@ -6755,6 +6965,99 @@ export interface components {
              */
             status: "in_review" | "resolved" | "dismissed";
         };
+        /**
+         * ReviewQueueClock
+         * @description The server instant and calendar day every row in the response was computed from.
+         */
+        ReviewQueueClock: {
+            /**
+             * Local Date
+             * Format: date
+             */
+            local_date: string;
+            /**
+             * Server Time
+             * Format: date-time
+             */
+            server_time: string;
+            /** Timezone */
+            timezone: string;
+        };
+        /** ReviewQueueCounts */
+        ReviewQueueCounts: {
+            /** Cleared */
+            cleared: number;
+            /** Due */
+            due: number;
+            /** Scheduled */
+            scheduled: number;
+        };
+        /** ReviewQueueItem */
+        ReviewQueueItem: {
+            /** Cleared At */
+            cleared_at?: string | null;
+            /** Course Key */
+            course_key: string;
+            /** Due At */
+            due_at?: string | null;
+            /** Due In Days */
+            due_in_days?: number | null;
+            /** Interval Days */
+            interval_days?: number | null;
+            /** Lesson Key */
+            lesson_key: string;
+            /** Lesson Title */
+            lesson_title: string;
+            /** Question Key */
+            question_key: string;
+            /** Question Title */
+            question_title: string;
+            /** Reason */
+            reason?: ("gave_up" | "checkpoint_incorrect" | "assisted_correct" | "clean_correct" | "incorrect") | null;
+            /** Review Stage */
+            review_stage: number;
+            /** Stage Count */
+            stage_count: number;
+            /**
+             * State
+             * @enum {string}
+             */
+            state: "due" | "scheduled" | "cleared";
+            /** Step */
+            step: number;
+            /** Unit Key */
+            unit_key: string;
+            /** Unit Title */
+            unit_title: string;
+            /**
+             * Variant Available
+             * @default false
+             */
+            variant_available: boolean;
+        };
+        /** ReviewQueueResponse */
+        ReviewQueueResponse: {
+            clock: components["schemas"]["ReviewQueueClock"];
+            counts: components["schemas"]["ReviewQueueCounts"];
+            /** Course Key */
+            course_key?: string | null;
+            /** Daily Limit */
+            daily_limit: number;
+            /** Items */
+            items: components["schemas"]["ReviewQueueItem"][];
+            /** Learner Id */
+            learner_id: string;
+            /** Next Cursor */
+            next_cursor?: string | null;
+            /** Next Due At */
+            next_due_at?: string | null;
+            /** Remaining Today */
+            remaining_today: number;
+            /** Stage Count */
+            stage_count: number;
+            /** State */
+            state?: ("due" | "scheduled" | "cleared") | null;
+        };
         /** RouteReleaseBlocker */
         RouteReleaseBlocker: {
             /**
@@ -6828,6 +7131,49 @@ export interface components {
             source_status: "draft" | "reviewed" | "published" | "retired";
             /** Stable Key */
             stable_key: string;
+        };
+        /** SafeAvatarOption */
+        SafeAvatarOption: {
+            /** Colour Name */
+            colour_name: string;
+            /** Key */
+            key: string;
+            /** Label */
+            label: string;
+        };
+        /** SafeNameOption */
+        SafeNameOption: {
+            /** Key */
+            key: string;
+            /** Label */
+            label: string;
+        };
+        /** SafeNamesResponse */
+        SafeNamesResponse: {
+            /**
+             * Approval Status
+             * @enum {string}
+             */
+            approval_status: "pending_review" | "approved";
+            /** Avatars */
+            avatars: components["schemas"]["SafeAvatarOption"][];
+            nickname: components["schemas"]["SafeNicknameParts"];
+        };
+        /** SafeNicknameParts */
+        SafeNicknameParts: {
+            /** Adjectives */
+            adjectives: components["schemas"]["SafeNameOption"][];
+            /** Animals */
+            animals: components["schemas"]["SafeNameOption"][];
+            /**
+             * Key Format
+             * @constant
+             */
+            key_format: "{adjective}-{animal}-{number}";
+            /** Number Max */
+            number_max: number;
+            /** Number Min */
+            number_min: number;
         };
         /** SaveDiagnosticResponse */
         SaveDiagnosticResponse: {
@@ -7407,6 +7753,24 @@ export interface components {
             body: string;
             /** Expected Edit Revision */
             expected_edit_revision: number;
+        };
+        /**
+         * UpdateLearnerPreferencesRequest
+         * @description A partial update: send only the fields to change. Null clears a field.
+         */
+        UpdateLearnerPreferencesRequest: {
+            /** Avatar Key */
+            avatar_key?: string | null;
+            /** Focus Outfits */
+            focus_outfits?: boolean | null;
+            /** Hornbill Name */
+            hornbill_name?: string | null;
+            /** League Nickname Key */
+            league_nickname_key?: string | null;
+            /** Look */
+            look?: string | null;
+            /** Test Month */
+            test_month?: string | null;
         };
         /** UpdateUserRoleRequest */
         UpdateUserRoleRequest: {
@@ -18210,6 +18574,212 @@ export interface operations {
             };
         };
     };
+    updateLearnerPreferences: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateLearnerPreferencesRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LearnerPreferencesResponse"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Request Entity Too Large */
+            413: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Too Many Requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+        };
+    };
+    getLearnerSafeNames: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SafeNamesResponse"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Request Entity Too Large */
+            413: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Too Many Requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+        };
+    };
     acceptBetaInvitation: {
         parameters: {
             query?: never;
@@ -18938,6 +19508,215 @@ export interface operations {
             };
         };
     };
+    getLessonHistory: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                lesson_key: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LessonHistoryResponse"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Request Entity Too Large */
+            413: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Too Many Requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+        };
+    };
+    getPracticeDays: {
+        parameters: {
+            query?: {
+                /** @description First local day, inclusive. Defaults to 35 days ending at to. */
+                from?: string | null;
+                /** @description Last local day, inclusive. Defaults to the learner's today. */
+                to?: string | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PracticeDaysResponse"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Request Entity Too Large */
+            413: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Too Many Requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+        };
+    };
     listLearnerQuestionReports: {
         parameters: {
             query?: never;
@@ -19263,6 +20042,112 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["ReadinessResponse"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Request Entity Too Large */
+            413: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Too Many Requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+        };
+    };
+    getReviewQueue: {
+        parameters: {
+            query?: {
+                course_key?: string | null;
+                state?: ("due" | "scheduled" | "cleared") | null;
+                cursor?: string | null;
+                limit?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ReviewQueueResponse"];
                 };
             };
             /** @description Bad Request */
