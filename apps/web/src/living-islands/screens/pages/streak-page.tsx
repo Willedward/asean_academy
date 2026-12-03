@@ -82,10 +82,12 @@ export function StreakPage(props: PageProps & { home?: HomeState }) {
 
   /* phase 35 (plan 4.6, 4.8): Focus says "study days in a row", drops the hornbill and the flame wording */
   const focus = useFocusLook(), copy = useLookCopy();
-  const line = say ?? (lit ? (home === "done" ? "Done today. See you tomorrow!" : focus ? "Just 1 question today keeps it going." : "Just 1 question today keeps the flame alive.") : `New streak, fresh start. Your best (${best} days) is saved.`);
   /* port slice 6: in the app this month and the practised days come from the server; freezes and milestones are
      hidden (P4) */
   const live = useLiveData();
+  /* slice 11: in the app today's practice comes from the server, and there is no saved best to talk about */
+  const doneToday = live ? live.practiceDays.has(live.today) : home === "done";
+  const line = say ?? (lit ? (doneToday ? "Done today. See you tomorrow!" : focus ? "Just 1 question today keeps it going." : "Just 1 question today keeps the flame alive.") : live ? "Practise today to start a streak." : `New streak, fresh start. Your best (${best} days) is saved.`);
   const m = live ? monthOf(live.today) : STREAK_MONTH;
   const liveDay = (d: number): CalDay => {
     const iso = `${(m as ReturnType<typeof monthOf>).year}-${String((m as ReturnType<typeof monthOf>).month).padStart(2, "0")}-${String(d).padStart(2, "0")}`;

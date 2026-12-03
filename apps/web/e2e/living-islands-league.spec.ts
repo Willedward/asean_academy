@@ -37,6 +37,10 @@ test("the league is off until the learner joins, shows only made-up names, and l
   await page.waitForURL("**/diagnostics");
 
   await page.goto("/islands");
+  /* the streak is the learner's own count: nothing practised yet */
+  const chip = page.getByRole("button", { name: "0 days streak" });
+  await chip.click();
+  await expect(page.getByText("Practise today to start a streak.")).toBeVisible();
   await page.getByRole("button", { name: "League", exact: true }).click();
   const join = page.getByRole("button", { name: "Join the league" });
   await expect(join).toBeVisible();
