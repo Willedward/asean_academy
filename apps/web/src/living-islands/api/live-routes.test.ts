@@ -56,7 +56,7 @@ describe("liveRoute", () => {
   });
   it("keeps English and gated GAT routes when both slices are active", () => {
     const english = [{ code: "E1", title: "Vocabulary", purpose: "", stage: "", lessons: [], checkpoint: null, done: false }];
-    const extras = { gat: true, league: false };
+    const extras = { gat: "preview" as const, league: false };
     expect(liveRoute("english-lesson:E1", islands, home(), extras, english)).toEqual({ href: "/islands/english/E1" });
     expect(liveRoute("gat-home", islands, home(), extras, english)).toEqual({ href: "/islands/gat" });
     expect(liveRoute("league", islands, home(), extras, english)).toEqual({ say: COMING_SOON });
@@ -85,11 +85,15 @@ describe("GAT (slice 10)", () => {
   const ALL = ["gat-home", "rules", "gat-mock:2024", "gat-daily", "gat-lesson:odd", "gat-drill:odd"];
   it("is still being built for real learners, and never opens the preview's generated puzzles", () => {
     for (const t of ALL) expect(liveRoute(t, islands, home())).toEqual({ say: COMING_SOON });
-    for (const t of ALL) expect(liveRoute(t, islands, home(), { gat: true })).not.toBeNull();
+    for (const t of ALL) expect(liveRoute(t, islands, home(), { gat: "preview" })).not.toBeNull();
+  });
+  it("opens practice by type from the same page, on the real GAT only", () => {
+    expect(liveRoute("gat-drill:odd", islands, home(), { gat: "live" })).toEqual({ href: "/islands/gat" });
+    for (const t of ["gat-daily", "gat-lesson:odd"]) expect(liveRoute(t, islands, home(), { gat: "live" })).toEqual({ say: COMING_SOON });
   });
   it("opens the timed tests only when the server has them; the rest has no backend", () => {
-    for (const t of ["gat-home", "rules", "gat-mock:2024"]) expect(liveRoute(t, islands, home(), { gat: true })).toEqual({ href: "/islands/gat" });
-    for (const t of ["gat-daily", "gat-lesson:odd", "gat-drill:odd"]) expect(liveRoute(t, islands, home(), { gat: true })).toEqual({ say: COMING_SOON });
+    for (const t of ["gat-home", "rules", "gat-mock:2024"]) expect(liveRoute(t, islands, home(), { gat: "preview" })).toEqual({ href: "/islands/gat" });
+    for (const t of ["gat-daily", "gat-lesson:odd", "gat-drill:odd"]) expect(liveRoute(t, islands, home(), { gat: "preview" })).toEqual({ say: COMING_SOON });
   });
 });
 

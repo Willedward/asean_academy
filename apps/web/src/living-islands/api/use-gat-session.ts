@@ -1,7 +1,7 @@
 "use client";
 /* ------------------------------------------------------------------------------------------------
- * One timed GAT test on the server (port slice 10, 3 Dec 2026). App only, test-only routes.
- * The same rules as components/gat-preview.tsx:
+ * One timed GAT test on the server (port slice 10, 3 Dec 2026). App only. The same rules for the real sets ("live") and
+ * the synthetic test preview: only the paths and the shape of a question differ.
  * - The server holds the deadline. The countdown starts when the request was sent, so it never shows more time than
  *   there is, and a reload cannot add any.
  * - Every choice is saved at once. Until the server confirms it nothing else can change, and Retry sends exactly the
@@ -11,10 +11,16 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 
 import { ApiRequestError } from "@/lib/api/errors";
-import { gatRequest, type GatResult, type GatSaveReceipt, type GatSession } from "@/lib/api/gat-preview";
+import { gatLiveRequest, gatRequest, type GatResult, type GatSaveReceipt, type GatSession, type GatSetResult, type GatSetSession } from "@/lib/api/gat-preview";
 
 import type { GatSessionState } from "../screens/gat/gat-live-view";
-import { gatResultFromApi, gatTestFromApi } from "./gat";
+import { gatResultFromApi, gatSetFromApi, gatSetResultFromApi, gatTestFromApi } from "./gat";
+
+type Session = GatSession | GatSetSession;
+type Result = GatResult | GatSetResult;
+/* each source answers with its own shape, so the field that only one of them has tells them apart */
+const testView = (s: Session) => ("is_retake" in s ? gatSetFromApi(s) : gatTestFromApi(s));
+const resultView = (r: Result) => ("is_retake" in r ? gatSetResultFromApi(r) : gatResultFromApi(r));
 
 type Request = typeof gatRequest;
 interface PendingSave { position: number; choice: string; expected_revision: number; key: string }
@@ -28,9 +34,9 @@ function message(error: unknown): string {
   return "We could not reach the server. Check your connection, then try again.";
 }
 
-export function useGatSession(sessionId: string, request: Request = gatRequest): GatSessionState {
-  const [session, setSession] = useState<GatSession | null>(null);
-  const [result, setResult] = useState<GatResult | null>(null);
+export function useGatSession(sessionId: string, source: "live" | "preview" = "preview", request: Request = source === "live" ? gatLiveRequest : gatRequest): GatSessionState {
+  const [session, setSession] = useState<Session | null>(null);
+  const [result, setResult] = useState<Result | null>(null);
   const [seconds, setSeconds] = useState(0);
   const [busy, setBusy] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -39,13 +45,13 @@ export function useGatSession(sessionId: string, request: Request = gatRequest):
   const [submitting, setSubmitting] = useState(false);
   const inFlight = useRef(false);
   const deadline = useRef(0);
-  const path = `sessions/${encodeURIComponent(sessionId)}`;
+  const path = `${source === "live" ? "test-sessions" : "sessions"}/${encodeURIComponent(sessionId)}`;
 
   const tick = useCallback(() => setSeconds(Math.max(0, Math.ceil((deadline.current - performance.now()) / 1000))), []);
 
   const load = useCallback(async () => {
     const began = performance.now();
-    const value = await request<GatSession>(path);
+    const value = await request<Session>(path);
     deadline.current = began + Math.max(0, Date.parse(value.deadline_at) - Date.parse(value.server_time));
     tick();
     setSession(value);
@@ -94,8 +100,8 @@ export function useGatSession(sessionId: string, request: Request = gatRequest):
   };
 
   return {
-    test: session ? gatTestFromApi(session) : null,
-    result: result ? gatResultFromApi(result) : null,
+    test: session ? testView(session) : null,
+    result: result ? resultView(result) : null,
     seconds, busy, error, conflict, submitting,
     pending: pending ? { position: pending.position, choice: pending.choice } : null,
     choose: (position, choice) => {
@@ -107,7 +113,7 @@ export function useGatSession(sessionId: string, request: Request = gatRequest):
     submit: () => {
       if (pending || inFlight.current) return;
       setSubmitting(true);
-      void run(async () => { setResult(await request<GatResult>(`${path}/submit`, "POST")); setSubmitting(false); });
+      void run(async () => { setResult(await request<Result>(`${path}/submit`, "POST")); setSubmitting(false); });
     },
   };
 }

@@ -32,6 +32,7 @@ describe("the GAT pages carry no answers", () => {
   const files = reach(walk(ROUTES).filter((f) => /\.tsx?$/.test(f)));
   it("reach the live screens", () => {
     expect(files).toContain("living-islands/screens/gat/gat-test-live.tsx");
+    expect(files).toContain("living-islands/screens/gat/gat-practice-live.tsx");
     expect(files).toContain("living-islands/api/use-gat-session.ts");
   });
   it("never reach the puzzle generator, the preview's GAT or a bundled bank", () => {

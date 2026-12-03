@@ -52,6 +52,8 @@ export default defineConfig({
           process.env.E2E_ESSAY_JOB_PREVIEW === "true" ? "true" : "false",
         ASEAN_ACADEMY_ENGAGEMENT_TEST_PREVIEW_ENABLED:
           process.env.E2E_ENGAGEMENT_PREVIEW === "true" ? "true" : "false",
+        // Opens nothing until zz-living-islands-gat-live.spec.ts publishes its synthetic sets.
+        ASEAN_ACADEMY_GAT_ENABLED: "true",
         ASEAN_ACADEMY_GAT_TEST_PREVIEW_ENABLED:
           process.env.E2E_GAT_PREVIEW === "true" ? "true" : "false",
         ASEAN_ACADEMY_REPOSITORY_ROOT: "../..",

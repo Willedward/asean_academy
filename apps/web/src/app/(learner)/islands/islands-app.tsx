@@ -62,7 +62,7 @@ export function LivingIslandsApp({
   progress,
   practiceDays,
   hasLeague,
-  hasGat,
+  gatMode,
   english,
   openOn,
 }: {
@@ -78,8 +78,8 @@ export function LivingIslandsApp({
   practiceDays: ApiPracticeDays;
   /** The server says this learner has a league (test learners only for now). */
   hasLeague: boolean;
-  /** GAT tests are available (test learners only, port slice 10). */
-  hasGat: boolean;
+  /** Which GAT this learner has: the real one, the synthetic test preview, or none yet. */
+  gatMode: "live" | "preview" | null;
   english: { map: ApiEnglishCourseMap; progress: ApiEnglishProgress } | null;
   /** The subject the map opens on ("/islands?subject=english"). */
   openOn?: "maths" | "english";
@@ -133,13 +133,13 @@ export function LivingIslandsApp({
         void startReview();
         return true;
       }
-      const answer = liveRoute(target, map.islands, home, { league: hasLeague, gat: hasGat }, stops);
+      const answer = liveRoute(target, map.islands, home, { league: hasLeague, gat: gatMode }, stops);
       if (answer === null) return false;
       if ("say" in answer) return answer.say;
       router.push(answer.href);
       return true;
     },
-    [hasGat, hasLeague, home, map.islands, router, startReview, stops],
+    [gatMode, hasLeague, home, map.islands, router, startReview, stops],
   );
 
   /* Save on the server, put the saved values in the store, then refetch the
@@ -184,8 +184,9 @@ export function LivingIslandsApp({
       islandOrder: planIslandOrder(map.islands, map.progress.maths),
       savePreferences,
       league: hasLeague ? liveLeague : undefined,
+      gat: gatMode,
     };
-  }, [hasLeague, home, map, practiceDays, profile.email, progress, reviewDue, savePreferences, today]);
+  }, [gatMode, hasLeague, home, map, practiceDays, profile.email, progress, reviewDue, savePreferences, today]);
 
   const live = useMemo<LiveApp>(
     () => ({
@@ -193,7 +194,7 @@ export function LivingIslandsApp({
       reviewDue,
       streakDays: data.streakDays,
       open,
-      supports: (target) => liveSupports(target, map.islands, home, { league: hasLeague, gat: hasGat }, stops),
+      supports: (target) => liveSupports(target, map.islands, home, { league: hasLeague, gat: gatMode }, stops),
       review: {
         ...reviewRows,
         start: () => void startReview(),
@@ -202,7 +203,7 @@ export function LivingIslandsApp({
       },
       data,
     }),
-    [data, hasGat, hasLeague, home, map, open, reviewDue, reviewRows, startReview, starting, reviewError, reviewQueue, stops],
+    [data, gatMode, hasLeague, home, map, open, reviewDue, reviewRows, startReview, starting, reviewError, reviewQueue, stops],
   );
 
   return (

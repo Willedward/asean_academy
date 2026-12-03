@@ -4,33 +4,47 @@ import { notFound } from "next/navigation";
 import { requireEnrolledLearner } from "@/lib/auth/learner";
 import { getVerifiedSession } from "@/lib/auth/session";
 import { livingIslandsUiEnabled } from "@/lib/features/living-islands-ui";
-import { gatPreviewAvailable } from "@/lib/server/gat-preview";
+import { learnerGatMode } from "@/lib/server/gat-preview";
 import {
+  getServerGatAvailability,
   getServerGatForms,
+  getServerGatHistory,
   getServerGatProgress,
   ServerLearningApiError,
 } from "@/lib/server/learning-api";
-import { gatHomeFromApi } from "@/living-islands/api/gat";
+import { gatHomeFromApi, gatLiveHomeFromApi } from "@/living-islands/api/gat";
 
 import { pilotDay } from "../pilot-day";
 import { GatHomeApp } from "./gat-home-app";
 
-export const metadata: Metadata = { title: "GAT tests" };
+export const metadata: Metadata = { title: "GAT" };
 
-/** The GAT tests a test learner can take, and the ones already taken (port slice 10). */
+/** The next GAT test, practice by type, and the tests already taken (port slice 10). */
 export default async function GatHomePage() {
-  if (!livingIslandsUiEnabled() || !gatPreviewAvailable()) notFound();
+  if (!livingIslandsUiEnabled()) notFound();
   const learner = await requireEnrolledLearner("/islands/gat");
   const session = await getVerifiedSession();
   if (!learner || !session) return null;
 
+  const mode = await learnerGatMode(session);
+  if (!mode) notFound();
+
   let home;
   try {
-    const [forms, progress] = await Promise.all([
-      getServerGatForms(session),
-      getServerGatProgress(session),
-    ]);
-    home = gatHomeFromApi(forms, progress);
+    home =
+      mode === "live"
+        ? gatLiveHomeFromApi(
+            ...(await Promise.all([
+              getServerGatAvailability(session),
+              getServerGatHistory(session),
+            ])),
+          )
+        : gatHomeFromApi(
+            ...(await Promise.all([
+              getServerGatForms(session),
+              getServerGatProgress(session),
+            ])),
+          );
   } catch (error) {
     if (!(error instanceof ServerLearningApiError)) throw error;
     if (error.status === 404) notFound();

@@ -1,11 +1,18 @@
 /* What the live GAT screens draw (port slice 10). No API types here, so the preview tooling can check the screens.
- * Nothing in it says which choice is right: the server marks, and only after the test is handed in. */
+ * Nothing in a timed test says which choice is right, also not afterwards: a set can be taken again. Practice gets the
+ * right answer from the server, and only for a question that has been answered. */
 
-export interface GatItemView {
+export interface GatQuestionView {
   position: number;
-  marks: number;
   prompt: string;
-  choices: { key: string; text: string }[];
+  /** The puzzle itself, with a description that does not give the answer away. */
+  picture?: { src: string; alt: string } | null;
+  /** `text` is the choice, or what a screen reader says for its picture. */
+  choices: { key: string; text: string; picture?: string | null }[];
+}
+
+export interface GatItemView extends GatQuestionView {
+  marks: number;
   /** The choice the server has saved, or null. */
   saved: string | null;
 }
@@ -23,6 +30,7 @@ export interface GatResultView {
   answered: number;
   unanswered: number;
   timedOut: boolean;
+  retake?: boolean;
   /** One row per question type, the weakest first. */
   families: { key: string; label: string; score: number; max: number }[];
 }
@@ -49,8 +57,27 @@ export interface GatSessionState {
   submit: () => void;
 }
 
+export interface GatPracticeItemView extends GatQuestionView {
+  marked: { choice: string; correct: boolean; right: string; explanation: string } | null;
+}
+
+export interface GatPracticeState {
+  /** The question type, or null until it has loaded. */
+  title: string | null;
+  items: GatPracticeItemView[];
+  busy: boolean;
+  error: string | null;
+  /** Send one answer. It is final; sending the same one again is safe. */
+  answer: (position: number, choice: string) => void;
+  reload: () => void;
+}
+
 export interface GatHomeView {
-  forms: { key: string; title: string; questions: number; minutes: number; action: "Start" | "Continue" | "See result" }[];
+  /** The made-up questions of the test preview. Every screen says so. */
+  synthetic: boolean;
+  forms: { key: string; title: string; questions: number; minutes: number; action: "Start" | "Continue" | "See result"; note?: string }[];
+  /** Question types to practise, without a clock. */
+  practice: { key: string; label: string; questions: number }[];
   /** This learner's tests, the newest first. */
   sessions: { id: string; label: string; startedOn: string; score: string | null }[];
 }

@@ -266,7 +266,20 @@ export async function getServerEngagementPreview(
   return getServerJson(session, "/api/v1/test/engagement/progress");
 }
 
-/* GAT exists only on the test routes: call these behind lib/server/gat-preview (port slice 10). */
+/** GAT for enrolled learners. Says it is closed unless the API setting is on and sets are published. */
+export async function getServerGatAvailability(
+  session: VerifiedSession,
+): Promise<components["schemas"]["GatAvailability"]> {
+  return getServerJson(session, "/api/v1/gat/availability");
+}
+
+export async function getServerGatHistory(
+  session: VerifiedSession,
+): Promise<components["schemas"]["GatHistory"]> {
+  return getServerJson(session, "/api/v1/gat/test-sessions");
+}
+
+/* The test preview: call these behind lib/server/gat-preview (port slice 10). */
 export async function getServerGatForms(
   session: VerifiedSession,
 ): Promise<components["schemas"]["GatForms"]> {

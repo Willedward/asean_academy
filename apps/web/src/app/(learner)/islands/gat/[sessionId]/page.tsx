@@ -2,8 +2,9 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
 import { requireEnrolledLearner } from "@/lib/auth/learner";
+import { getVerifiedSession } from "@/lib/auth/session";
 import { livingIslandsUiEnabled } from "@/lib/features/living-islands-ui";
-import { gatPreviewAvailable } from "@/lib/server/gat-preview";
+import { learnerGatMode } from "@/lib/server/gat-preview";
 
 import { pilotDay } from "../../pilot-day";
 import { GatTestApp } from "./gat-test-app";
@@ -20,11 +21,14 @@ const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 export default async function GatTestPage({
   params,
 }: PageProps<"/islands/gat/[sessionId]">) {
-  if (!livingIslandsUiEnabled() || !gatPreviewAvailable()) notFound();
+  if (!livingIslandsUiEnabled()) notFound();
   const { sessionId } = await params;
   if (!UUID.test(sessionId)) notFound();
   const learner = await requireEnrolledLearner(`/islands/gat/${sessionId}`);
-  if (!learner) return null;
+  const session = await getVerifiedSession();
+  if (!learner || !session) return null;
+  const mode = await learnerGatMode(session);
+  if (!mode) notFound();
 
   return (
     <GatTestApp
@@ -32,6 +36,7 @@ export default async function GatTestPage({
       studentId={learner.profile.learner_id}
       today={pilotDay()}
       sessionId={sessionId}
+      mode={mode}
     />
   );
 }

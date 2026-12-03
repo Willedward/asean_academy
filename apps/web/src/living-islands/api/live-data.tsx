@@ -29,6 +29,8 @@ export interface LiveData {
   savePreferences: (change: LivePreferencesChange) => Promise<void>;
   /** The league, only when the server says this learner has one (port slice 11: test learners only). */
   league?: LiveLeague;
+  /** Which GAT this learner has: timed sets and practice ("live"), the synthetic tests ("preview"), or none yet. */
+  gat?: "live" | "preview" | null;
 }
 
 export const LiveDataContext = createContext<LiveData | null>(null);

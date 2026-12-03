@@ -15,7 +15,7 @@ import {
   getServerProgress,
   ServerLearningApiError,
 } from "@/lib/server/learning-api";
-import { learnerHasGat } from "@/lib/server/gat-preview";
+import { learnerGatMode } from "@/lib/server/gat-preview";
 import { learnerHasLeague } from "@/lib/server/league-preview";
 
 import { LivingIslandsApp } from "./islands-app";
@@ -50,7 +50,7 @@ export default async function LivingIslandsPage({ searchParams }: PageProps<"/is
     getServerProgress(session),
     getServerPracticeDays(session),
     learnerHasLeague(session),
-    learnerHasGat(session),
+    learnerGatMode(session),
     /* English is a separate course: if it cannot load, the maths map still opens */
     Promise.all([
       getServerEnglishCourseMap(session),
@@ -62,13 +62,13 @@ export default async function LivingIslandsPage({ searchParams }: PageProps<"/is
         throw error;
       }),
   ])
-    .then(([home, courses, progress, practiceDays, hasLeague, hasGat, english]) => ({
+    .then(([home, courses, progress, practiceDays, hasLeague, gatMode, english]) => ({
       home,
       courses,
       progress,
       practiceDays,
       hasLeague,
-      hasGat,
+      gatMode,
       english,
       error: null,
     }))
@@ -78,7 +78,7 @@ export default async function LivingIslandsPage({ searchParams }: PageProps<"/is
       progress: null,
       practiceDays: null,
       hasLeague: false,
-      hasGat: false,
+      gatMode: null,
       english: null,
       error,
     }));
@@ -126,7 +126,7 @@ export default async function LivingIslandsPage({ searchParams }: PageProps<"/is
       progress={result.progress}
       practiceDays={result.practiceDays}
       hasLeague={result.hasLeague}
-      hasGat={result.hasGat}
+      gatMode={result.gatMode}
       english={result.english}
       openOn={openOn}
     />

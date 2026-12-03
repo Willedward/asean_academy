@@ -17,16 +17,16 @@ export const COMING_SOON = "This part is still being built in the new look.";
 export const LIVE_PAGES: ReadonlySet<string> = new Set(["map", "try-again", "me", "plan", "practise", "streak"]);
 /** The Me tabs that read the API (slice 6). Readiness, tutors and badges come with later slices. */
 export const LIVE_ME_TABS: ReadonlySet<string> = new Set(["profile", "progress", "readiness", "settings"]);
-/** What this learner has beyond the standard screens, as the server says. `league`: slice 11. `gat`: timed tests, on the
- *  test routes only (slice 10). */
-export interface LiveExtras { league?: boolean; gat?: boolean }
+/** What this learner has beyond the standard screens, as the server says. `league`: slice 11. `gat`: "live" has
+ *  timed sets and practice by type, "preview" has the synthetic timed tests only (slice 10). */
+export interface LiveExtras { league?: boolean; gat?: "live" | "preview" | null }
 /** Whether a Me tab can open for this learner. */
 export const liveMeTab = (tab: string, extras: LiveExtras = {}) => LIVE_ME_TABS.has(tab) || (tab === "league" && !!extras.league);
 
 /** Targets the shell works out itself, also in the app: the map, an island, and bare words that become full targets. */
 const SHELL_TARGETS = new Set(["map", "island", "lesson", "notes", "checkpoint", "checkpoint-answers", "new-session", "warm-up", "practise", "retry", "progress", "plan", "streak"]);
 
-/** GAT buttons that can open the list of timed tests. Daily puzzles, lessons and drills have no backend. */
+/** GAT buttons that can open the list of timed tests. Daily puzzles and lessons have no backend. */
 const GAT_TEST_TARGETS = new Set(["gat-home", "gat-mock", "rules"]);
 
 /* port slice 3b: the Try again list is a shell page on the real queue; "review" starts a review paper, which the app
@@ -90,6 +90,8 @@ export function liveRoute(target: string, islands: LiveIsland[], home: LearningH
   /* the bare word opens Me > League; "league:promoted" and the like are the preview's demo states */
   if (target === "league" && extras.league) return null;
   if (extras.gat && GAT_TEST_TARGETS.has(what)) return { href: "/islands/gat" };
+  /* practice by type starts from the same page */
+  if (extras.gat === "live" && what === "gat-drill") return { href: "/islands/gat" };
   if (TARGET_HREF[what]) return { href: TARGET_HREF[what] };
   if (what === "mock" && (arg === "english" || arg === "essay"))
     return { href: arg === "english" ? "/islands/english/mocks" : "/islands/english/essays" };

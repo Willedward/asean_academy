@@ -47,7 +47,7 @@ export function LivingIslandsLive({ live, openOn = "maths" }: { live: LiveApp; /
   const [liteOn, setLiteOn] = useState(false);
   const liteAuto = useMemo(() => deviceAsksForLite(), []);
   const sounds = useSoundsSetting();
-  const gatOpen = live.supports("gat-home");
+  const gatOpen = live.supports("gat-home"), gatPractice = live.data?.gat === "live";
   const player = useMemo(() => playerFor(student.profile, { streakDays: live.streakDays }), [student.profile, live.streakDays]);
   const stage = stageForLevel(player.level);
   const map = useMemo(() => {
@@ -56,11 +56,11 @@ export function LivingIslandsLive({ live, openOn = "maths" }: { live: LiveApp; /
     const withTrack = (hud: RegionHud): RegionHud => ({ ...hud, eyebrow: `${hud.eyebrow} · ${track}` });
     const up = base.regions.maths.upNext;
     const english: RegionState = { ...base.regions.english, hud: { ...base.regions.english.hud, actions: [{ label: "Essay practice", target: "english-essay" }, { label: "Full mocks", target: "english-mocks" }] } };
-    /* only the timed tests have a backend: no daily puzzles, lessons or drills */
+    /* no daily puzzles or lessons: they have no backend */
     const gat: RegionState = gatOpen ? {
       ...base.regions.patterns,
-      hud: { ...base.regions.patterns.hud, line: "Timed tests", actions: [{ label: "All timed tests", target: "rules" }] },
-      upNext: { eyebrow: "GAT", title: "Timed tests", detail: "Tests against the clock. Your answers are marked when you finish.", primary: { label: "Open the tests", target: "gat-home" } },
+      hud: { ...base.regions.patterns.hud, line: gatPractice ? "Timed tests and practice" : "Timed tests", actions: [{ label: gatPractice ? "Tests and practice" : "All timed tests", target: "rules" }] },
+      upNext: { eyebrow: "GAT", title: gatPractice ? "Timed tests and practice" : "Timed tests", detail: gatPractice ? "Practise one type of question, or take a test against the clock." : "Tests against the clock. Your answers are marked when you finish.", primary: { label: "Open the tests", target: "gat-home" } },
     } : {
       ...base.regions.patterns,
       hud: { ...base.regions.patterns.hud, line: "Not open yet", actions: [] },
@@ -81,7 +81,7 @@ export function LivingIslandsLive({ live, openOn = "maths" }: { live: LiveApp; /
         },
       },
     };
-  }, [player, live.progress, live.reviewDue, student.profile.track, subject, gatOpen]);
+  }, [player, live.progress, live.reviewDue, student.profile.track, subject, gatOpen, gatPractice]);
   const due = tryAgainCounts(live.reviewDue, []);
   const lite = useMemo(() => ({ lite: liteOn || liteAuto, state: { on: liteOn, auto: liteAuto }, setOn: setLiteOn }), [liteOn, liteAuto]);
 

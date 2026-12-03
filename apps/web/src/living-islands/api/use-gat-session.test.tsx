@@ -2,8 +2,8 @@ import { act, cleanup, renderHook, waitFor } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { ApiRequestError } from "@/lib/api/errors";
-import type { gatRequest, GatForms, GatProgress, GatResult, GatSession } from "@/lib/api/gat-preview";
-import { familyLabel, gatHomeFromApi, gatResultFromApi, gatTestFromApi } from "./gat";
+import type { gatLiveRequest, gatRequest, GatForms, GatProgress, GatResult, GatSession, GatSetResult, GatSetSession } from "@/lib/api/gat-preview";
+import { familyLabel, gatHomeFromApi, gatLiveHomeFromApi, gatResultFromApi, gatTestFromApi } from "./gat";
 import { GAT_NOT_FOUND, useGatSession } from "./use-gat-session";
 
 const result: GatResult = {
@@ -32,7 +32,7 @@ function server(first: GatSession, put: () => Promise<unknown> = async () => ({}
   return { state, request: request as unknown as typeof gatRequest, calls };
 }
 const opened = async (s: ReturnType<typeof server>) => {
-  const h = renderHook(() => useGatSession("s1", s.request));
+  const h = renderHook(() => useGatSession("s1", "preview", s.request));
   await waitFor(() => expect(h.result.current.busy).toBe(false));
   return h;
 };
@@ -111,7 +111,7 @@ describe("useGatSession", () => {
 
   it("says so when the test is not this learner's", async () => {
     const request = vi.fn(async () => { throw new ApiRequestError("x", 404, "gat_session_not_found"); }) as unknown as typeof gatRequest;
-    const h = renderHook(() => useGatSession("s1", request));
+    const h = renderHook(() => useGatSession("s1", "preview", request));
     await waitFor(() => expect(h.result.current.error).toBe(GAT_NOT_FOUND));
     expect(h.result.current.test).toBeNull();
   });
@@ -137,5 +137,42 @@ describe("GAT adapters", () => {
       { id: "a", label: "First test", startedOn: "2 December", score: "2 of 3" },
     ]);
     expect(gatHomeFromApi(forms, progress([taken("c", "practice", true, "2026-12-01T00:00:00Z")])).forms[2]!.action).toBe("Start");
+  });
+});
+
+describe("the real GAT", () => {
+  const set: GatSetSession = {
+    session_id: "s1", title: "Set 1", instructions: "Choose one.", is_retake: false, status: "in_progress", started_at: "2026-12-03T00:00:00Z",
+    server_time: "2026-12-03T00:01:00Z", deadline_at: "2026-12-03T00:10:00Z", expired: false, response_revision: 0, result: null,
+    items: [{ position: 1, prompt: "Which tile?", marks: 1, picture: { url: "/p/1", alt_text: "Nine shapes." }, saved_choice: null, choices: [{ key: "A", text: "One dot", picture_url: "/p/a" }, { key: "B", text: "Two", picture_url: null }] }],
+  };
+  const setResult: GatSetResult = {
+    session_id: "s1", title: "Set 1", is_retake: true, submitted_at: "2026-12-03T00:05:00Z", timed_out: false, score: 1, max_score: 2, percentage: 50, answered: 2, unanswered: 0,
+    types: [{ type_key: "gat-type-a", name: "Shapes", score: 1, max_score: 1 }, { type_key: "gat-type-b", name: "Numbers", score: 0, max_score: 1 }],
+  };
+
+  it("uses the learner routes, with pictures and the server's names for the types", async () => {
+    const calls: string[] = [];
+    const request = (async (path: string, method = "GET") => { calls.push(`${method} ${path}`); return method === "POST" ? setResult : set; }) as typeof gatLiveRequest;
+    const h = renderHook(() => useGatSession("s1", "live", request));
+    await waitFor(() => expect(h.result.current.busy).toBe(false));
+    const item = h.result.current.test!.items[0]!;
+    expect(item.picture).toEqual({ src: "/p/1", alt: "Nine shapes." });
+    expect(item.choices).toEqual([{ key: "A", text: "One dot", picture: "/p/a" }, { key: "B", text: "Two", picture: null }]);
+    act(() => h.result.current.submit());
+    await waitFor(() => expect(h.result.current.result).not.toBeNull());
+    expect(h.result.current.result).toMatchObject({ score: 1, max: 2, retake: true, families: [{ label: "Numbers" }, { label: "Shapes" }] });
+    expect(calls).toEqual(["GET test-sessions/s1", "POST test-sessions/s1/submit"]);
+  });
+
+  it("offers the next set, says when it is a retake, and lists practice by type", () => {
+    const next = { title: "Set 2", question_count: 30, duration_seconds: 1080, is_retake: false };
+    const offer = { available: true, open_session_id: null, sets_total: 5, sets_taken: 1, next_set: next, practice_types: [{ type_key: "gat-type-a", name: "Shapes", question_count: 12 }] };
+    const home = gatLiveHomeFromApi(offer, { sessions: [] });
+    expect(home.forms).toEqual([{ key: "next", title: "Set 2", questions: 30, minutes: 18, action: "Start", note: "1 of 5 tests taken. Each one has different questions." }]);
+    expect(home.practice).toEqual([{ key: "gat-type-a", label: "Shapes", questions: 12 }]);
+    expect(gatLiveHomeFromApi({ ...offer, next_set: { ...next, is_retake: true } }, { sessions: [] }).forms[0]!.note).toMatch(/retake/);
+    const open = { session_id: "s1", title: "Set 1", is_retake: false, status: "in_progress" as const, started_at: "2026-12-03T00:00:00Z", deadline_at: "2026-12-03T00:10:00Z", result: null };
+    expect(gatLiveHomeFromApi(offer, { sessions: [open] }).forms[0]).toMatchObject({ title: "Set 1", action: "Continue" });
   });
 });

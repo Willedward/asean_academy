@@ -46,9 +46,10 @@ const BROWSER_MARKING_TO_REMOVE = [
   "screens/tutor-source.ts",
 ];
 
-/* Files that read only the server's verdict on an attempt (AttemptResponse.correct), never an answer. They match the
+/* Files that read only the server's verdict on an attempt (AttemptResponse.correct; for GAT practice the feedback the
+ * server sends after the answer), never an answer. They match the
  * pattern below by name only; each must stay free of answer fields and bundled banks. */
-const SERVER_VERDICT_READERS = ["api/use-practice-session.ts"];
+const SERVER_VERDICT_READERS = ["api/use-practice-session.ts", "api/gat.ts", "screens/gat/gat-practice-live.tsx"];
 
 const ANSWERS = /canonical_answer|canonicalAnswer|accepted_answers|acceptedAnswers|answerIndex|answerCell|correctIndex|"correct"|\.correct\b|(maths-bank|english-course|sample-course|sample-diagnostic|reserve-questions)\.json/;
 

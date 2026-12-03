@@ -1,19 +1,17 @@
 import { notFound } from "next/navigation";
 
 import { livingIslandsUiEnabled } from "@/lib/features/living-islands-ui";
-import { gatPreviewAvailable } from "@/lib/server/gat-preview";
 
 /* Checked on every request, never at build time. */
 export const dynamic = "force-dynamic";
 
 /**
- * Port slice 10: GAT exists only on the synthetic test routes, so these pages
- * are a 404 unless the test environment, its preview setting and test sign-in
- * are all on. Each page checks again before it reads anything.
+ * The GAT pages of the new UI. Each page asks the server which GAT this learner
+ * has (lib/server/gat-preview.ts) and is a 404 while there is none.
  */
 export default function GatLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
-  if (!livingIslandsUiEnabled() || !gatPreviewAvailable()) notFound();
+  if (!livingIslandsUiEnabled()) notFound();
   return children;
 }
