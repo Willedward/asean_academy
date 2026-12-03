@@ -56,6 +56,7 @@ function home(over: Partial<LearningHome> = {}): LearningHome {
     next_retry_due_at: null,
     scheduled_retry_count: 0,
     unresolved_retry_count: 0,
+    clock: { server_time: "2026-12-03T02:00:00Z", timezone: "Asia/Jakarta", local_date: "2026-12-03", week_start: "2026-11-30", policy_key: null },
     ...over,
   };
 }

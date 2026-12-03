@@ -11,6 +11,7 @@ import type { InvitationAcceptanceResponse } from "@/lib/api/identity";
 import { ApiRequestError } from "@/lib/api/errors";
 
 import { OnboardingForm } from "./onboarding-form";
+import { testClock, testPreferences } from "@/test/learner-fixtures";
 
 const replace = vi.fn();
 const refresh = vi.fn();
@@ -21,6 +22,8 @@ vi.mock("next/navigation", () => ({
 
 const accepted: InvitationAcceptanceResponse = {
   accepted: true,
+  clock: testClock,
+  preferences: testPreferences,
   profile: {
     learner_id: "bd9f63f0-87fb-4b2a-a33b-1d58a18a91cf",
     email: "student@example.test",

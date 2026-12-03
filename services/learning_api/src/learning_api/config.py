@@ -8,8 +8,10 @@ from dataclasses import dataclass
 from pathlib import Path
 from uuid import UUID
 
+from .learner_clock import DEFAULT_LEARNER_TIMEZONE, valid_timezone
+
 DEFAULT_REPOSITORY_ROOT = Path(__file__).resolve().parents[4]
-REQUIRED_SCHEMA_REVISION = "202611260062"
+REQUIRED_SCHEMA_REVISION = "202612030063"
 # Catches a model left over from the other provider; names are otherwise free to change.
 _GEMINI_MODEL_PATTERN = re.compile(r"^gemini-", re.IGNORECASE)
 _OPENAI_MODEL_PATTERN = re.compile(r"^(gpt-|chatgpt-|o\d)", re.IGNORECASE)
@@ -115,6 +117,9 @@ class Settings:
     english_essay_monthly_cost_limit_micros_sgd: int = 4_000_000
     english_essay_academy_monthly_cost_limit_micros_sgd: int = 500_000_000
     english_essay_max_feedback_cost_micros_sgd: int = 1_000_000
+    # The pilot's calendar for learners without an engagement account. Proposed value,
+    # not yet confirmed by William; set ASEAN_ACADEMY_LEARNER_TIMEZONE to change it.
+    learner_timezone: str = DEFAULT_LEARNER_TIMEZONE
 
     @classmethod
     def from_environment(cls) -> Settings:
@@ -167,8 +172,17 @@ class Settings:
             raise RuntimeError("ASEAN_ACADEMY_E2E_AUTH_SECRET is allowed only in test")
         if e2e_auth_secret and len(e2e_auth_secret) < 32:
             raise RuntimeError("ASEAN_ACADEMY_E2E_AUTH_SECRET must contain at least 32 characters")
+        try:
+            learner_timezone = valid_timezone(
+                os.getenv("ASEAN_ACADEMY_LEARNER_TIMEZONE", DEFAULT_LEARNER_TIMEZONE).strip()
+            )
+        except ValueError as exc:
+            raise RuntimeError(
+                "ASEAN_ACADEMY_LEARNER_TIMEZONE must be a valid IANA timezone"
+            ) from exc
         settings = cls(
             environment=environment,
+            learner_timezone=learner_timezone,
             cors_origins=_csv("ASEAN_ACADEMY_CORS_ORIGINS", "http://localhost:3000"),
             log_level=log_level,
             log_format=log_format,

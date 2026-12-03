@@ -13,11 +13,13 @@ export type LiveAnswer = { href: string } | { say: string } | null;
 export const COMING_SOON = "This part is still being built in the new look.";
 
 /** The shell's pages that already read the API. Rail buttons for the others answer through liveRoute. */
-export const LIVE_PAGES: ReadonlySet<string> = new Set(["map"]);
+export const LIVE_PAGES: ReadonlySet<string> = new Set(["map", "try-again"]);
 
 /** Targets the shell works out itself, also in the app: the map, an island, and bare words that become full targets. */
 const SHELL_TARGETS = new Set(["map", "island", "lesson", "notes", "checkpoint", "checkpoint-answers", "new-session", "warm-up", "practise", "retry"]);
 
+/* port slice 3b: the Try again list is a shell page on the real queue; "review" starts a review paper, which the app
+   does itself (islands-app.tsx) because it needs the API */
 const REVIEW_TARGETS = new Set(["review", "review-list", "try-again"]);
 
 /** A practice session link from the API ("/practice/<id>") opens the paper in the new UI (port slice 3a). */
@@ -72,8 +74,7 @@ export function liveRoute(target: string, islands: LiveIsland[], home: LearningH
   const byKey = (key: string | undefined) => islands.find((i) => i.key === key);
   if ((what === "lesson" || what === "notes" || what === "practise" || what === "retry") && arg && arg2 !== undefined) return lessonAnswer(byKey(arg), Number(arg2) || 0);
   if ((what === "checkpoint" || what === "checkpoint-answers") && arg) return checkpointAnswer(byKey(arg), home);
-  /* reviews that are due: the API's own retry session when it is the next action, else the Learn page that lists them */
-  if (REVIEW_TARGETS.has(what)) return home?.next_action?.type === "retry_practice" ? { href: islandsHref(home.next_action.href) } : { href: "/learn" };
+  if (REVIEW_TARGETS.has(what)) return null;
   if (SHELL_TARGETS.has(what)) return null;
   if (TARGET_HREF[what]) return { href: TARGET_HREF[what] };
   if (what.startsWith("english")) return { href: "/english" };

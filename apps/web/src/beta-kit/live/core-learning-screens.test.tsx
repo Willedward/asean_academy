@@ -11,6 +11,7 @@ import {
   CoreCourseMapScreen,
   CoreLearningDashboard,
 } from "./core-learning-screens";
+import { testClock } from "@/test/learner-fixtures";
 
 afterEach(cleanup);
 
@@ -21,6 +22,7 @@ const learner = {
 };
 
 const home: LearningHomeResponse = {
+  clock: testClock,
   learner_id: "learner-1",
   courses: [
     {
