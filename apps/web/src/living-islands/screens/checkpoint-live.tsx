@@ -56,7 +56,7 @@ export interface LiveCheckpointView {
   lock: (values: string[]) => Promise<boolean>;
 }
 
-export function LiveCheckpointScreen({ island, live, stage, onClose, onPassed, onRetake, onReviewLesson }: {
+export function LiveCheckpointScreen({ island, live, stage, onClose, onPassed, onRetake, onReviewLesson, onReport }: {
   island: LiveCheckpointIsland;
   live: LiveCheckpointView;
   stage: Stage;
@@ -66,6 +66,8 @@ export function LiveCheckpointScreen({ island, live, stage, onClose, onPassed, o
   onRetake: () => void;
   /** Open lesson `k` (0-based) of the island. */
   onReviewLesson: (k: number) => void;
+  /** Report the current question (port slice 9). There is never a tutor here. */
+  onReport?: () => void;
 }) {
   const P = usePaper(), still = useStill(), compact = useCompact();
   const { practice } = live;
@@ -176,6 +178,7 @@ export function LiveCheckpointScreen({ island, live, stage, onClose, onPassed, o
           ))}
           {msg && <div className={P.msg("no")} role="alert">{msg}</div>}
           <div className={cx(P.trow, "mt-1", P.bar)}><button className={kb()} type="button" onClick={lock} disabled={practice.busy}>{practice.busy ? "Saving..." : last ? "Lock in and finish" : "Lock in answer"}</button><span>You can&apos;t change it after this.</span></div>
+          {onReport && <button className={cx(P.ghost, "self-start")} type="button" onClick={onReport}>Report a problem</button>}
         </div>
       </div>
     </>);

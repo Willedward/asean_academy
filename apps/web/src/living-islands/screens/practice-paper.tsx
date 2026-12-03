@@ -80,9 +80,12 @@ export interface PracticePaperProps {
   /** Port slice 3a: a real practice session. The server serves one question at a time and marks every Check (one
    *  attempt covers all parts); hints and the worked solution come from it. `questions` is then ignored. */
   live?: PracticeLive;
+  /** Port slice 9: the real AI tutor for the current live question. It stays mounted while the question is shown, so
+   *  closing the panel keeps the chat; it draws nothing while `open` is false. */
+  tutor?: (o: { open: boolean; onClose: () => void }) => ReactNode;
 }
 
-export function PracticePaper({ questions, mode, pill, stage, xp: xp0, onClose, onFinish, onReport, from, live }: PracticePaperProps) {
+export function PracticePaper({ questions, mode, pill, stage, xp: xp0, onClose, onFinish, onReport, from, live, tutor }: PracticePaperProps) {
   /* phase 19: phone and tablet get the one-column paper (learn-ui PC) and a sticky Check bar */
   const P = usePaper(), compact = useCompact();
   /* phase 21: the free plan counts worked solutions (5 a week) and locks the AI tutor; the full plan changes nothing */
@@ -240,6 +243,8 @@ export function PracticePaper({ questions, mode, pill, stage, xp: xp0, onClose, 
   /* Calm islands: the week row on the result (today counts: they just practised) */
   const week = useWeek(true);
 
+  const tutorShown = Boolean(tutor && live && !showResult && (live.mode === "guided_practice" || live.mode === "retry_review") && (chat.open || (live.attempts > 0 && !live.attempt?.right)));
+
   const top = (labelText: string) => (
     <div className={P.top}>
       <button className={P.xbtn} type="button" aria-label="Leave practice" onClick={onClose}>{XICON}</button>
@@ -249,9 +254,11 @@ export function PracticePaper({ questions, mode, pill, stage, xp: xp0, onClose, 
       </div>
       <span className={P.count} aria-label={`Question ${Math.min(at + 1, count)} of ${count}`}>{showResult ? count : at + 1} of {count}</span>
       <div className={P.roll(roll >= 3)} title="Answers right in a row">{roll >= 3 ? "On a roll!" : "In a row"}{[0, 1, 2, 3, 4].map((i) => <b key={i} className={P.rollDot(i < Math.min(roll, 5))} />)}</div>
-      {/* live: XP comes from the engagement API (slice 11); the AI tutor is wired in slice 9 */}
+      {/* live: XP comes from the engagement API (slice 11) */}
       {!live && <span className={P.xp} title="XP"><span>{xp.toLocaleString("en-US")}</span> XP</span>}
       {!showResult && !live && <button className={P.ask} type="button" aria-pressed={chat.open} onClick={() => { if (planGate("tutor")) return; setChat((c) => ({ ...c, open: !c.open })); }}>{free ? <TutorLockLabel /> : "AI tutor"}</button>}
+      {/* live: the tutor opens after a first wrong try, on lesson practice and reviews only (the server checks this too) */}
+      {tutorShown && <button className={P.ask} type="button" aria-pressed={chat.open} onClick={() => setChat((c) => ({ ...c, open: !c.open }))}>AI tutor</button>}
     </div>
   );
   const buddy = (
@@ -413,8 +420,11 @@ export function PracticePaper({ questions, mode, pill, stage, xp: xp0, onClose, 
             })}
           {dock}
           {live?.error && <div role="alert" className={P.msg("no")}>{live.error}</div>}
+          {/* live: a question can be reported before it is finished, when it looks wrong */}
+          {live && onReport && !doneQ && <button className={cx(P.ghost, "self-start")} type="button" onClick={() => onReport(q.key)}>Report a problem</button>}
           </div>
-          {chat.open && (
+          {live && tutor?.({ open: chat.open && tutorShown, onClose: () => setChat((c) => ({ ...c, open: false })) })}
+          {!live && chat.open && (
             <TutorPanel key={q.key} place="maths-practice" stage={stage} onClose={() => setChat((c) => ({ ...c, open: false }))}
               src={mathsTutorSource(q, { wrong: ps.reduce((a, x) => a + x.wrong, 0), clues: ps.reduce((a, x) => a + x.clues, 0), done: doneQ, quick: quick.current, pace, parts: ps.map((x) => ({ wrong: x.wrong, guess: x.guess, done: x.st === "right" || x.st === "shown" })) })} />
           )}
