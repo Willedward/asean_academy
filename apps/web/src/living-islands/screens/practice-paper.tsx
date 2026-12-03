@@ -80,12 +80,14 @@ export interface PracticePaperProps {
   /** Port slice 3a: a real practice session. The server serves one question at a time and marks every Check (one
    *  attempt covers all parts); hints and the worked solution come from it. `questions` is then ignored. */
   live?: PracticeLive;
+  /** The server's schedule for questions on a completed live paper. */
+  reviewReturns?: Record<string, string>;
   /** Port slice 9: the real AI tutor for the current live question. It stays mounted while the question is shown, so
    *  closing the panel keeps the chat; it draws nothing while `open` is false. */
   tutor?: (o: { open: boolean; onClose: () => void }) => ReactNode;
 }
 
-export function PracticePaper({ questions, mode, pill, stage, xp: xp0, onClose, onFinish, onReport, from, live, tutor }: PracticePaperProps) {
+export function PracticePaper({ questions, mode, pill, stage, xp: xp0, onClose, onFinish, onReport, from, live, reviewReturns, tutor }: PracticePaperProps) {
   /* phase 19: phone and tablet get the one-column paper (learn-ui PC) and a sticky Check bar */
   const P = usePaper(), compact = useCompact();
   /* phase 21: the free plan counts worked solutions (5 a week) and locks the AI tutor; the full plan changes nothing */
@@ -301,7 +303,7 @@ export function PracticePaper({ questions, mode, pill, stage, xp: xp0, onClose, 
                 : <p>{first} of {questions.length} right first try.{back ? ` ${back} come${back === 1 ? "s" : ""} back tomorrow in Review${gave ? ` (${gave} with the answer shown)` : ""}.` : ""}</p>}
               <ol className={P.rlist}>
                 {scores.map((s, k) => (
-                  <li key={k} className={P.rli}><span className={P.rn}>{k + 1}</span><span className={P.rt}>{s.title}{from?.[k] ? <em> · {from[k]}</em> : null}</span><em>{s.gave || !s.clean ? (live ? "back in Review" : "back tomorrow") : "right first try"}{s.guess ? " · quick, maybe a guess" : ""} · {took(s.secs)}</em><span className={P.rm(!s.got)}>{s.got} / {s.max}</span></li>
+                  <li key={k} className={P.rli}><span className={P.rn}>{k + 1}</span><span className={P.rt}>{s.title}{from?.[k] ? <em> · {from[k]}</em> : null}</span><em>{s.gave || !s.clean ? (live ? reviewReturns?.[s.key] ? `Review · ${reviewReturns[s.key]}` : "back in Review" : "back tomorrow") : "right first try"}{s.guess ? " · quick, maybe a guess" : ""} · {took(s.secs)}</em><span className={P.rm(!s.got)}>{s.got} / {s.max}</span></li>
                 ))}
               </ol>
               {pacing.tips.length > 0 && (

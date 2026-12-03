@@ -1,10 +1,11 @@
 "use client";
 
-import { useCallback, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 
 import { TutorContent } from "@/components/tutor-content";
 import { createQuestionReport } from "@/lib/api/question-reports";
+import { getReviewQueue } from "@/lib/api/review-queue";
 import { useLiveTutor } from "@/living-islands/api/use-live-tutor";
 import { usePracticeSession } from "@/living-islands/api/use-practice-session";
 import { AssetContext } from "@/living-islands/components/blocks";
@@ -16,6 +17,7 @@ import {
 } from "@/living-islands/screens/misc/report-live";
 import { PracticePaper } from "@/living-islands/screens/practice-paper";
 import { LiveTutorPanel } from "@/living-islands/screens/tutor-panel-live";
+import { whenLabel } from "@/living-islands/api/review-queue";
 
 /** The practice paper on a real session, inside a StudentSession (audit F-024). */
 export function PracticeApp({
@@ -83,8 +85,17 @@ function LivePractice({ sessionId }: { sessionId: string }) {
   const router = useRouter();
   const live = usePracticeSession(sessionId);
   const [report, setReport] = useState<ReportTarget | null>(null);
+  const [reviewReturns, setReviewReturns] = useState<Record<string, string>>({});
   const question = live.question;
   const revision = question?.revision;
+  useEffect(() => {
+    if (!live.completed) return;
+    let active = true;
+    void getReviewQueue({ limit: 100 }).then((queue) => {
+      if (active) setReviewReturns(Object.fromEntries(queue.items.map((item) => [item.question_key, whenLabel(item)])));
+    }).catch(() => { /* The saved result still works if the review queue is temporarily unavailable. */ });
+    return () => { active = false; };
+  }, [live.completed]);
   const back = useCallback(() => {
     router.push("/islands");
     router.refresh();
@@ -108,6 +119,7 @@ function LivePractice({ sessionId }: { sessionId: string }) {
           onClose={back}
           onFinish={back}
           live={live}
+          reviewReturns={reviewReturns}
           onReport={
             question && revision !== undefined
               ? () =>
