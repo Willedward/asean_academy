@@ -1,7 +1,7 @@
 "use client";
 
 import { ISLANDS, MODULES } from "../../course";
-import { GAT_DAILY_MINUTES, GAT_DAILY_NAME } from "../../lib/gat-curriculum";
+import { GAT_DAILY_MINUTES, GAT_DAILY_NAME } from "../../lib/gat-curriculum-data";
 import { englishModule, lessonWritten } from "../../lib/english-index";
 import type { MapProgress } from "../../types";
 import { practiceCount } from "../../content/course-summary";

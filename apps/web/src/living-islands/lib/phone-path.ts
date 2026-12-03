@@ -9,7 +9,7 @@
  * Indexes are positions in region.places, so a tap goes through the same tap() as the desktop map.
  * ---------------------------------------------------------------------------------------------- */
 import type { MapPlace, PlaceState, RegionState } from "../types";
-import { GAT_DAILY_MINUTES } from "./gat-curriculum";
+import { GAT_DAILY_MINUTES } from "./gat-curriculum-data";
 
 /** Where a place sits across the path: -1 left, 0 middle, 1 right. */
 export type PathSide = -1 | 0 | 1;

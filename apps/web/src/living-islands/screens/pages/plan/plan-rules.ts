@@ -11,7 +11,7 @@ import { ISLANDS, MODULES } from "../../../course";
 import { MONTHS, SAMPLE_TODAY_DATE, TEST_MONTHS, daysToTest } from "../../../lib/dates";
 import { checkpointSize } from "../../../content/course-summary";
 import { MIX_LINE } from "../../review/mixed-practice";
-import { GAT_DAILY_MINUTES, GAT_DAILY_NAME } from "../../../lib/gat-curriculum";
+import { GAT_DAILY_MINUTES, GAT_DAILY_NAME } from "../../../lib/gat-curriculum-data";
 
 /** "Today" in the preview: Tuesday 3 November 2026, the same day as the rest of the app (QA T2-20, T3-23).
  *  Dates on the page are counted from it. */

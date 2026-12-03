@@ -1,6 +1,6 @@
 "use client";
 
-import { GAT_REVIEW_NOTE, GAT_UNDER_REVIEW } from "../lib/gat-curriculum";
+import { GAT_REVIEW_NOTE, GAT_UNDER_REVIEW } from "../lib/gat-curriculum-data";
 
 /* ------------------------------------------------------------------------------------------------
  * The "GAT under review" note (G31, QA T3-01). Impeccable critique, 8 Nov 2026 (decided by Alvaro): it says it once,

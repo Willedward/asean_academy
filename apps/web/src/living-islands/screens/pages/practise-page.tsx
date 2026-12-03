@@ -10,7 +10,7 @@ import type { MathsIsland, Subject } from "../../types";
 import type { PageProps } from "./types";
 import { GOLD_BTN, TEAL_BTN, btnOutline } from "../../components/game-ui";
 import { MOCK_CARDS, MOCK_DEVICE_NOTE, MOCK_FORMAT_NOTE } from "../mocks/mock-cards";
-import { GAT_DAILY_MINUTES, GAT_DAILY_NAME } from "../../lib/gat-curriculum";
+import { GAT_DAILY_MINUTES, GAT_DAILY_NAME } from "../../lib/gat-curriculum-data";
 import { GatReviewNote } from "../gat/gat-review-note";
 import { MasteryLegend, MasteryMeter } from "../../components/mastery-meter";
 import { masteryAt, slipShort, spotOfIslands } from "../review/mastery";

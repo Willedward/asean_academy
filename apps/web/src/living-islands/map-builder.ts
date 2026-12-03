@@ -5,7 +5,7 @@
 import { ENGLISH_STOP_ART, GAT_ISLET_ART, MATHS_ISLAND_ART, SINGAPORE_ART } from "./art/region-art";
 import { ISLANDS, MODULES, RULES } from "./course";
 import { englishModule } from "./lib/english-index";
-import { GAT_DAILY_MINUTES, GAT_DAILY_NAME } from "./lib/gat-curriculum";
+import { GAT_DAILY_MINUTES, GAT_DAILY_NAME } from "./lib/gat-curriculum-data";
 import type { EnglishModule, GatRule, HomeState, MapProgress, MathsIsland, Player, Subject } from "./api-types";
 
 /* ================================================================================================

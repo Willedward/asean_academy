@@ -59,7 +59,7 @@ import { isLadderRow, ladderLaterSample, ladderToday } from "../screens/review/s
 import { dayOf, now, today } from "../lib/dates";
 import { codeOf, samplePool, siblingFor } from "../screens/review/review-data";
 import { TryAgainCountsContext, daysToTest, emptySession, playerFor, questsDone, questsWith, studentStore, trackLabel, tryAgainCounts, useStudent, type Session } from "../student-store";
-import { GAT_DAILY_NAME } from "../lib/gat-curriculum";
+import { GAT_DAILY_NAME } from "../lib/gat-curriculum-data";
 import { LayerShell, LeaveAsk, useEscapeBack } from "./layer-shell";
 import { ROUTED, headOf } from "./routes";
 import type { FamilyView } from "../screens/tutoring/family-tutoring";

@@ -1,4 +1,4 @@
-import { GAT_LESSONS } from "./lib/gat-curriculum";
+import { GAT_LESSONS } from "./lib/gat-curriculum-data";
 /* Course content the map is drawn from: maths islands (from the learning API's topic list), English modules
  * (William's English course plan) and the 8 GAT lessons. Progress lives separately (MapProgress). */
 import type { EnglishModule, GatRule, MathsIsland } from "./types";

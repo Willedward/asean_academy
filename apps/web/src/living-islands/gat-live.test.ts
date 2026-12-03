@@ -38,3 +38,11 @@ describe("the GAT pages carry no answers", () => {
     expect(files.filter((f) => /gatgen|gat-curriculum|gat-describe|gat-screen|gat-state|gat-question|gat-lesson|gat-views|puzzle|\.json$/.test(f))).toEqual([]);
   });
 });
+
+describe("the map's GAT labels carry no generated answers", () => {
+  it("uses text-only curriculum data", () => {
+    const files = reach([join(SRC, "living-islands/course.ts")]);
+    expect(files).toContain("living-islands/lib/gat-curriculum-data.ts");
+    expect(files).not.toContain("living-islands/lib/gatgen.ts");
+  });
+});
