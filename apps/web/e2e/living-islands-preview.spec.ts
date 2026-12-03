@@ -34,7 +34,7 @@ test("an enrolled learner's map shows their own progress and opens their real fi
   await page.getByLabel("Name shown in the academy").fill(learner.displayName);
   await page.getByLabel("Beta invitation code").fill(learner.code);
   await page.getByRole("button", { name: "Join the beta course" }).click();
-  await page.waitForURL("**/diagnostics");
+  await page.waitForURL("**/islands/readiness");
 
   await page.goto("/islands");
   /* the map is drawn in the browser only, after StudentSession starts */

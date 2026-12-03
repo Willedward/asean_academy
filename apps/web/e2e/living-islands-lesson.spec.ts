@@ -30,7 +30,7 @@ test("a learner opens a lesson from the map, saves progress, checks an answer an
   await page.getByLabel("Name shown in the academy").fill(learner.displayName);
   await page.getByLabel("Beta invitation code").fill(learner.code);
   await page.getByRole("button", { name: "Join the beta course" }).click();
-  await page.waitForURL("**/diagnostics");
+  await page.waitForURL("**/islands/readiness");
 
   /* from the map: Continue flies into Island 1, the first stop's card starts the lesson in the new UI */
   await page.goto("/islands");

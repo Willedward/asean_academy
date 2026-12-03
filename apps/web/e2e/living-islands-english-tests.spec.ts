@@ -88,7 +88,7 @@ test("a learner passes an English checkpoint and takes the readiness check", asy
   await page.getByLabel("Name shown in the academy").fill(learner.displayName);
   await page.getByLabel("Beta invitation code").fill(learner.code);
   await page.getByRole("button", { name: "Join the beta course" }).click();
-  await page.waitForURL("**/diagnostics");
+  await page.waitForURL("**/islands/readiness");
 
   /* the checkpoint stays shut until the server has every lesson as learned */
   await page.goto("/islands/english/checkpoints/start/E0");

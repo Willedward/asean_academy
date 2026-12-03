@@ -30,7 +30,7 @@ test("Me shows the learner's own progress and keeps saved preferences; Plan open
   await page.getByLabel("Name shown in the academy").fill(learner.displayName);
   await page.getByLabel("Beta invitation code").fill(learner.code);
   await page.getByRole("button", { name: "Join the beta course" }).click();
-  await page.waitForURL("**/diagnostics");
+  await page.waitForURL("**/islands/readiness");
 
   await page.goto("/islands");
   await expect(page.locator("[data-look]").first()).toBeVisible();

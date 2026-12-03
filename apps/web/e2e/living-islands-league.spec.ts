@@ -34,7 +34,7 @@ test("the league is off until the learner joins, shows only made-up names, and l
   await page.getByLabel("Name shown in the academy").fill(learner.displayName);
   await page.getByLabel("Beta invitation code").fill(learner.code);
   await page.getByRole("button", { name: "Join the beta course" }).click();
-  await page.waitForURL("**/diagnostics");
+  await page.waitForURL("**/islands/readiness");
 
   await page.goto("/islands");
   /* the streak is the learner's own count: nothing practised yet */

@@ -55,7 +55,7 @@ test("a learner reports a question and asks the tutor in practice; a checkpoint 
   await page.getByLabel("Name shown in the academy").fill(learner.displayName);
   await page.getByLabel("Beta invitation code").fill(learner.code);
   await page.getByRole("button", { name: "Join the beta course" }).click();
-  await page.waitForURL("**/diagnostics");
+  await page.waitForURL("**/islands/readiness");
 
   /* a numeric question in lesson practice */
   const sessionId = await startSession(page, { lesson_key: "n1-lesson-01", mode: "guided_practice" });

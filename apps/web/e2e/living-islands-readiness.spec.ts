@@ -36,7 +36,7 @@ test("a learner takes the readiness check in the new UI, resumes after a reload 
   await page.getByLabel("Name shown in the academy").fill(learner.displayName);
   await page.getByLabel("Beta invitation code").fill(learner.code);
   await page.getByRole("button", { name: "Join the beta course" }).click();
-  await page.waitForURL("**/diagnostics");
+  await page.waitForURL("**/islands/readiness");
 
   /* the map's readiness link opens the new front door; starting is a button */
   await page.goto("/islands/readiness");

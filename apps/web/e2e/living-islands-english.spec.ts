@@ -31,7 +31,7 @@ test("a learner goes from the English harbour through a lesson to a finished pra
   await page.getByLabel("Name shown in the academy").fill(learner.displayName);
   await page.getByLabel("Beta invitation code").fill(learner.code);
   await page.getByRole("button", { name: "Join the beta course" }).click();
-  await page.waitForURL("**/diagnostics");
+  await page.waitForURL("**/islands/readiness");
 
   /* the harbour shows the learner's own course, without the word chest or board */
   await page.goto("/islands");

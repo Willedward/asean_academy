@@ -32,7 +32,7 @@ test("a due review shows on Try again with its reason and step, is answered in t
   await page.getByLabel("Name shown in the academy").fill(learner.displayName);
   await page.getByLabel("Beta invitation code").fill(learner.code);
   await page.getByRole("button", { name: "Join the beta course" }).click();
-  await page.waitForURL("**/diagnostics");
+  await page.waitForURL("**/islands/readiness");
 
   /* the map's Up next card offers the review; it opens the Try again list */
   await page.goto("/islands");

@@ -35,7 +35,7 @@ test("a timed GAT test keeps its deadline and answers across a reload, recovers,
   await page.getByLabel("Name shown in the academy").fill(learner.displayName);
   await page.getByLabel("Beta invitation code").fill(learner.code);
   await page.getByRole("button", { name: "Join the beta course" }).click();
-  await page.waitForURL("**/diagnostics");
+  await page.waitForURL("**/islands/readiness");
 
   /* from the map: the lighthouse on the GAT atoll */
   await page.goto("/islands");

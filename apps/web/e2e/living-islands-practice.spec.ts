@@ -67,7 +67,7 @@ test("a learner works through a practice paper in the new UI: wrong, hint, right
   await page.getByLabel("Name shown in the academy").fill(learner.displayName);
   await page.getByLabel("Beta invitation code").fill(learner.code);
   await page.getByRole("button", { name: "Join the beta course" }).click();
-  await page.waitForURL("**/diagnostics");
+  await page.waitForURL("**/islands/readiness");
 
   /* Start practice on the lesson opens the paper in the new UI */
   await page.goto("/islands/lessons/n1-lesson-01");

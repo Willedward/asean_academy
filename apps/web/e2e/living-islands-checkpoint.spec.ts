@@ -65,7 +65,7 @@ test("a learner takes an island checkpoint from the map, passes it on the server
   await page.getByLabel("Name shown in the academy").fill(learner.displayName);
   await page.getByLabel("Beta invitation code").fill(learner.code);
   await page.getByRole("button", { name: "Join the beta course" }).click();
-  await page.waitForURL("**/diagnostics");
+  await page.waitForURL("**/islands/readiness");
 
   /* every N1 lesson to Learned (proficient) through the API */
   for (const lessonKey of n1Lessons) await makeProficient(page, lessonKey);
