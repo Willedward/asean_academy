@@ -55,7 +55,7 @@ const walk = (dir: string): string[] => readdirSync(dir).flatMap((n) => {
 
 describe("browser marking is burned down, never added (F-02)", () => {
   const found = walk(here)
-    .filter((p) => /\.(ts|tsx)$/.test(p) && !/\.test\.ts$/.test(p))
+    .filter((p) => /\.(ts|tsx)$/.test(p) && !/\.test\.tsx?$/.test(p)) /* tests never ship to the browser */
     .filter((p) => ANSWERS.test(readFileSync(p, "utf8")))
     .map((p) => relative(here, p).split("\\").join("/"))
     .sort();

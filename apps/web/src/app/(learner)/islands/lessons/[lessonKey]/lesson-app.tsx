@@ -1,0 +1,112 @@
+"use client";
+
+import { useCallback } from "react";
+import { useRouter } from "next/navigation";
+
+import { AssetContext } from "@/living-islands/components/blocks";
+import { LiveFrame } from "@/living-islands/components/live-frame";
+import {
+  assetResolver,
+  lessonFromApi,
+  type ApiLesson,
+} from "@/living-islands/api/content";
+import type { LessonPlace } from "@/living-islands/api/lesson-place";
+import { useLiveLesson } from "@/living-islands/api/use-live-lesson";
+import { StudentSession } from "@/living-islands/lib/student-session";
+import { LessonScreen } from "@/living-islands/screens/lesson-screen";
+
+/** The lesson screen on real data, inside a StudentSession (audit F-024). */
+export function LessonApp({
+  studentId,
+  today,
+  lesson,
+  place,
+}: {
+  studentId: string;
+  today: string;
+  lesson: ApiLesson;
+  place: LessonPlace;
+}) {
+  return (
+    <StudentSession
+      studentId={studentId}
+      today={today}
+      fallback={
+        <p role="status" className="p-8 text-center">
+          Loading
+        </p>
+      }
+    >
+      <LiveLesson lesson={lesson} place={place} />
+    </StudentSession>
+  );
+}
+
+function LiveLesson({
+  lesson,
+  place,
+}: {
+  lesson: ApiLesson;
+  place: LessonPlace;
+}) {
+  const router = useRouter();
+  const back = useCallback(() => {
+    router.push("/islands");
+    router.refresh();
+  }, [router]);
+  /* slice 3 moves practice into the new UI; until then the current practice page opens */
+  const practise = useCallback(
+    (sessionId: string) =>
+      router.push(`/practice/${encodeURIComponent(sessionId)}`),
+    [router],
+  );
+  const { load, warning, live } = useLiveLesson(lesson, practise);
+
+  if (load === "locked") {
+    return (
+      <main id="main-content" className="mx-auto max-w-xl p-8 text-center">
+        <h1 className="text-xl font-bold">This lesson is still locked</h1>
+        <p className="mt-2">
+          Get the lesson before it to Learned first.{" "}
+          <a className="underline" href="/islands">
+            Back to the map
+          </a>
+        </p>
+      </main>
+    );
+  }
+  if (load === "loading")
+    return (
+      <p role="status" className="p-8 text-center">
+        Loading
+      </p>
+    );
+
+  return (
+    <LiveFrame>
+      {warning && (
+        <p
+          role="status"
+          className="absolute left-0 right-0 top-0 z-[30] bg-amber-100 px-4 py-1 text-center text-sm text-amber-950"
+        >
+          {warning}
+        </p>
+      )}
+      <AssetContext.Provider
+        value={assetResolver("lesson", lesson.stable_key, lesson.assets)}
+      >
+        <LessonScreen
+          lesson={lesson.sections.length ? lessonFromApi(lesson) : null}
+          position={place.position}
+          count={place.count}
+          plannedTitle={lesson.title}
+          islandLabel={place.islandLabel}
+          stage={0}
+          onBack={back}
+          onPractice={live.startPractice}
+          live={live}
+        />
+      </AssetContext.Provider>
+    </LiveFrame>
+  );
+}

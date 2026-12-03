@@ -26,6 +26,7 @@ SEC3_REVIEW_ID = "30000000-0000-4000-8000-000000000004"
 SEC3_ONE_INVITATION_ID = "30000000-0000-4000-8000-000000000005"
 SEC3_DIAGNOSTIC_ID = "30000000-0000-4000-8000-000000000006"
 LIVING_ISLANDS_ID = "30000000-0000-4000-8000-000000000007"
+LIVING_ISLANDS_LESSON_ID = "30000000-0000-4000-8000-000000000008"
 
 ACADEMIC_ADMIN_EMAIL = "academic.e2e@example.test"
 CONTENT_ADMIN_EMAIL = "content.e2e@example.test"
@@ -38,6 +39,7 @@ SEC3_REVIEW_EMAIL = "sec3.review.e2e@example.test"
 SEC3_ONE_INVITATION_EMAIL = "sec3.one-invitation.e2e@example.test"
 SEC3_DIAGNOSTIC_EMAIL = "sec3.diagnostic.e2e@example.test"
 LIVING_ISLANDS_EMAIL = "living-islands.e2e@example.test"
+LIVING_ISLANDS_LESSON_EMAIL = "living-islands.lesson.e2e@example.test"
 
 STUDENT_A_CODE = "e2e-student-a-invitation-2026"
 STUDENT_B_CODE = "e2e-student-b-invitation-2026"
@@ -49,6 +51,7 @@ SEC3_REVIEW_CODE = "e2e-sec3-review-invitation-2026"
 SEC3_ONE_INVITATION_CODE = "e2e-sec3-one-invitation-2026"
 SEC3_DIAGNOSTIC_CODE = "e2e-sec3-diagnostic-invitation-2026"
 LIVING_ISLANDS_CODE = "e2e-living-islands-invitation-2026"
+LIVING_ISLANDS_LESSON_CODE = "e2e-living-islands-lesson-invitation-2026"
 
 # The review learner starts with one Give up that became due an hour ago. The API
 # trusts database time and has no test clock, so a one-shot seed is the only way to
@@ -133,6 +136,8 @@ def main() -> None:
         (SEC3_REVIEW_ID, SEC3_REVIEW_EMAIL, SEC3_REVIEW_CODE),
         # Owned by apps/web/e2e/living-islands-preview.spec.ts (Living Islands port).
         (LIVING_ISLANDS_ID, LIVING_ISLANDS_EMAIL, LIVING_ISLANDS_CODE),
+        # Owned by apps/web/e2e/living-islands-lesson.spec.ts (Living Islands port slice 2).
+        (LIVING_ISLANDS_LESSON_ID, LIVING_ISLANDS_LESSON_EMAIL, LIVING_ISLANDS_LESSON_CODE),
     )
     with psycopg.connect(database_url) as connection:
         existing = connection.execute(

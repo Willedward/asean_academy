@@ -1,6 +1,6 @@
 import "server-only";
 
-import type { CourseMapResponse } from "@/lib/api/course";
+import type { CourseMapResponse, LessonResponse } from "@/lib/api/course";
 import type { CurrentLearnerResponse } from "@/lib/api/identity";
 import type {
   EnglishCourseMapResponse,
@@ -155,5 +155,15 @@ export async function getServerEnglishLesson(
   return getServerJson(
     session,
     `/api/v1/english/lessons/${encodeURIComponent(lessonKey)}`,
+  );
+}
+
+export async function getServerLesson(
+  session: VerifiedSession,
+  lessonKey: string,
+): Promise<LessonResponse> {
+  return getServerJson(
+    session,
+    `/api/v1/lessons/${encodeURIComponent(lessonKey)}`,
   );
 }

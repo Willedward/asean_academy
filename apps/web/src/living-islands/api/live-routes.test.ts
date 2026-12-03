@@ -17,13 +17,13 @@ const islands = [n1, l2];
 const home = (next?: LearningHome["next_action"]) => ({ next_action: next ?? { type: "start_lesson", title: "", description: "", href: "/learn", unit_key: null } } as LearningHome);
 
 describe("liveRoute", () => {
-  it("opens the real lesson page for an unlocked lesson", () => {
-    expect(liveRoute("lesson:n1:1", islands, home())).toEqual({ href: "/lessons/g3-sec1-n1-l2" });
-    expect(liveRoute("practise:n1:0", islands, home())).toEqual({ href: "/lessons/g3-sec1-n1-l1" });
+  it("opens an unlocked lesson in the new UI", () => {
+    expect(liveRoute("lesson:n1:1", islands, home())).toEqual({ href: "/islands/lessons/g3-sec1-n1-l2" });
+    expect(liveRoute("practise:n1:0", islands, home())).toEqual({ href: "/islands/lessons/g3-sec1-n1-l1" });
   });
   it("explains locked and not-enrolled lessons, and still opens one whose notes are pending", () => {
     expect(liveRoute("lesson:n1:2", islands, home())).toEqual({ say: "Get the lesson before this one to Learned first." });
-    expect(liveRoute("lesson:n1:3", islands, home())).toEqual({ href: "/lessons/g3-sec1-n1-l4" });
+    expect(liveRoute("lesson:n1:3", islands, home())).toEqual({ href: "/islands/lessons/g3-sec1-n1-l4" });
     expect(liveRoute("lesson:l2n2:0", islands, home())).toEqual({ say: "This level opens when it is added to your course." });
   });
   it("opens the checkpoint the API offers, or the course page that explains it", () => {

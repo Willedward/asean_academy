@@ -7,7 +7,7 @@ import { useRef, useState } from "react";
 import type { Stage } from "../art/hornbill-art";
 import { Blocks } from "../components/blocks";
 import { HornbillPortrait } from "../components/hornbills";
-import type { Lesson, LessonSection } from "../content/types";
+import type { ContentBlock, Lesson, LessonSection } from "../content/types";
 import { checkAnswer, readsAs } from "../lib/answer-check";
 import { playSfx } from "../lib/sfx";
 import { prefersReducedMotion } from "../lib/viewport";
@@ -92,6 +92,26 @@ const LC = {
 const QFB = "min-h-[22px] rounded-[12px] p-0 text-[14px] font-extrabold";
 const CHIP_BG: Record<string, string> = { worked_example: "bg-[#e6f0ef]", active_recall: "bg-[#fdf0d5]", summary: "bg-[#e5f2ee]" };
 
+/** The lesson on real data (port slice 2): progress and marking come from the learning API (api/use-live-lesson.ts).
+ *  Without it the screen runs on the preview's snapshot, as before. */
+export interface LessonLive {
+  /** Sections the server has recorded as done. */
+  done: ReadonlySet<string>;
+  /** Mark a section done or not done on the server. */
+  setCompleted: (sectionKey: string, completed: boolean) => void;
+  /** "Check yourself", marked on the server. `error` is a format problem; `feedback` comes with a right answer. */
+  checkRecall: (sectionKey: string, answer: string) => Promise<{ correct: boolean; error: string | null; feedback: ContentBlock[] }>;
+  /** A save that failed, to show instead of the tip. */
+  saveError: string | null;
+  startPractice: () => void;
+  practiceBusy: boolean;
+  practiceError: string | null;
+  /** Null when practice can start; otherwise why it can't. */
+  practiceUnavailable: string | null;
+  /** Show the "draft notes" pill (development previews only). */
+  showDraftPill: boolean;
+}
+
 export interface LessonScreenProps {
   lesson: Lesson | null;
   /** Lesson number on the island and how many there are. */
@@ -103,20 +123,23 @@ export interface LessonScreenProps {
   stage: Stage;
   onBack: () => void;
   onPractice: () => void;
-  /** Level 2 placeholder: "Pretend I finished it". */
-  onSkip: () => void;
+  /** Level 2 placeholder: "Pretend I finished it". Not offered on real data. */
+  onSkip?: () => void;
+  live?: LessonLive;
 }
 
 export function LessonScreen(props: LessonScreenProps) {
   return <CompactLayer><LessonInner {...props} /></CompactLayer>;
 }
 
-function LessonInner({ lesson, position, count, plannedTitle, islandLabel, stage, onBack, onPractice, onSkip }: LessonScreenProps) {
+function LessonInner({ lesson, position, count, plannedTitle, islandLabel, stage, onBack, onPractice, onSkip, live }: LessonScreenProps) {
   const compact = useCompact();
   const focus = useFocusLook(); /* phase 35 */
-  const [done, setDone] = useState<Record<string, boolean>>({});
+  const [localDone, setDone] = useState<Record<string, boolean>>({});
+  /* port slice 2: on real data the server's record is the only one */
+  const done: Record<string, boolean> = live ? Object.fromEntries([...live.done].map((k) => [k, true])) : localDone;
   const [steps, setSteps] = useState<Record<string, number>>({});
-  const [recall, setRecall] = useState<Record<string, { val: string; ok: boolean; tries: number; msg?: string }>>({});
+  const [recall, setRecall] = useState<Record<string, { val: string; ok: boolean; tries: number; msg?: string; busy?: boolean; feedback?: ContentBlock[] }>>({});
   const mainRef = useRef<HTMLDivElement>(null);
   /** the "Check yourself" part the AI tutor is open on (a lesson place, so the tutor is allowed here) */
   const [tutor, setTutor] = useState<string | null>(null);
@@ -137,7 +160,7 @@ function LessonInner({ lesson, position, count, plannedTitle, islandLabel, stage
               <p className="m-0 text-[15px] text-[#4e6667]">The team is writing Level 2 now. Each lesson is checked by a former scholar before it appears here, in the same layout as Level 1.</p>
             </div>
           </div>
-          <div><button className={kb()} type="button" onClick={onSkip}>Pretend I finished it</button><button className={kb("g")} type="button" onClick={onBack}>Back to the island</button></div>
+          <div>{!live && onSkip && <button className={kb()} type="button" onClick={onSkip}>Pretend I finished it</button>}<button className={kb("g")} type="button" onClick={onBack}>Back to the island</button></div>
         </div>
       </div>
     );
@@ -145,13 +168,30 @@ function LessonInner({ lesson, position, count, plannedTitle, islandLabel, stage
 
   const total = lesson.sections.length, dn = lesson.sections.filter((s) => done[s.stable_key]).length, left = total - dn;
   const jump = (id: string) => document.getElementById(id)?.scrollIntoView({ behavior: prefersReducedMotion() ? "auto" : "smooth", block: "start" });
-  const got = (k: string) => setDone((d) => ({ ...d, [k]: true }));
-  const tip = dn >= total ? "All parts done! Practice is next." : dn ? `${dn} of ${total} done. Nice and steady.` : "Tap Got it when a part makes sense. Just scrolling past doesn't count.";
+  const got = (k: string) => (live ? live.setCompleted(k, true) : setDone((d) => ({ ...d, [k]: true })));
+  const notDone = (k: string) => (live ? live.setCompleted(k, false) : setDone((d) => { const n = { ...d }; delete n[k]; return n; }));
+  const tip = live?.saveError ? live.saveError : dn >= total ? "All parts done! Practice is next." : dn ? `${dn} of ${total} done. Nice and steady.` : "Tap Got it when a part makes sense. Just scrolling past doesn't count.";
   const nPractice = lesson.required_practice ?? 9;
 
   const check = (s: Extract<LessonSection, { type: "active_recall" }>) => {
     const r = recall[s.stable_key] ?? { val: "", ok: false, tries: 0 };
     if (!r.val.trim()) return setRecall((x) => ({ ...x, [s.stable_key]: { ...r, msg: "Type your answer first." } }));
+    if (live) {
+      /* port slice 2: marked on the server; the typed answer stays while it is checked */
+      if (r.busy) return;
+      setRecall((x) => ({ ...x, [s.stable_key]: { ...r, busy: true, msg: undefined } }));
+      void live.checkRecall(s.stable_key, r.val).then(
+        ({ correct: right, error, feedback }) => {
+          if (right) { playSfx("right"); setRecall((x) => ({ ...x, [s.stable_key]: { ...r, ok: true, busy: false, msg: undefined, feedback } })); return; }
+          if (error) { setRecall((x) => ({ ...x, [s.stable_key]: { ...r, busy: false, msg: error } })); return; }
+          playSfx("wrong");
+          const tries = r.tries + 1;
+          setRecall((x) => ({ ...x, [s.stable_key]: { ...r, tries, busy: false, msg: tries > 1 ? "Not yet. Look back at the worked example above, then try again." : "Not quite. Check your working and try again." } }));
+        },
+        () => setRecall((x) => ({ ...x, [s.stable_key]: { ...r, busy: false, msg: "Could not check that. Try again." } })),
+      );
+      return;
+    }
     if (s.response && checkAnswer(s.response, r.val)) { playSfx("right"); setRecall((x) => ({ ...x, [s.stable_key]: { ...r, ok: true, msg: undefined } })); got(s.stable_key); return; }
     playSfx("wrong");
     const tries = r.tries + 1;
@@ -220,7 +260,7 @@ function LessonInner({ lesson, position, count, plannedTitle, islandLabel, stage
       <div className={compact ? LC.main : cx("absolute bottom-0 top-6 flex flex-col gap-4 overflow-y-auto pb-10 pl-0 pr-3 pt-0 scroll-smooth motion-reduce:scroll-auto", tutorS ? "left-6 right-[520px]" : "left-[336px] right-6")} ref={mainRef}>
         <header className="flex flex-col gap-1.5 px-1 pb-0 pt-1">
           {!compact && back}
-          <span className={L.eye}>Lesson {position} of {count} · about {lesson.minutes} min{lesson.status !== "reviewed" && lesson.status !== "published" ? <> · <span className="rounded-[6px] bg-[#f3ead6] px-1.5 py-px normal-case tracking-[0] text-[#4e6667]">draft notes</span></> : null}</span>
+          <span className={L.eye}>Lesson {position} of {count} · about {lesson.minutes} min{lesson.status !== "reviewed" && lesson.status !== "published" && (!live || live.showDraftPill) ? <> · <span className="rounded-[6px] bg-[#f3ead6] px-1.5 py-px normal-case tracking-[0] text-[#4e6667]">draft notes</span></> : null}</span>
           <h1 className={`m-0 ${compact ? "text-[26px]" : "text-[34px]"} max-w-[30ch] leading-[1.12] text-[#0f3d40] [text-wrap:balance]`} style={DISPLAY_TITLE}>{lessonShort(lesson.title)}</h1>
           {lessonShort(lesson.title) !== lesson.title && <p className="m-0 max-w-[68ch] text-[14px] font-semibold text-[#4e6667]">{lesson.title}</p>}
           <p className="m-0 max-w-[68ch] text-[16px] text-[#4e6667]">{lesson.summary}</p>
@@ -263,7 +303,7 @@ function LessonInner({ lesson, position, count, plannedTitle, islandLabel, stage
                 return (
                   <>
                     <div className={L.prompt}><Blocks blocks={s.prompt} className={L.text} /></div>
-                    {r.ok ? <div className="flex flex-wrap items-center gap-3"><div className={cx(QFB, "min-w-0 flex-1 border-l-[3px] border-[#17796f] pl-3 text-[#17796f]")}><Blocks blocks={s.feedback ?? []} /></div><button className={P.ask} type="button" aria-pressed={tutor === s.stable_key} onClick={() => { if (planGate("tutor")) return; openTutor(s.stable_key); }}>{free ? <TutorLockLabel /> : "AI tutor"}</button></div> : (
+                    {r.ok ? <div className="flex flex-wrap items-center gap-3"><div className={cx(QFB, "min-w-0 flex-1 border-l-[3px] border-[#17796f] pl-3 text-[#17796f]")}><Blocks blocks={s.feedback ?? r.feedback ?? []} /></div>{!live && <button className={P.ask} type="button" aria-pressed={tutor === s.stable_key} onClick={() => { if (planGate("tutor")) return; openTutor(s.stable_key); }}>{free ? <TutorLockLabel /> : "AI tutor"}</button>}</div> : (
                       <div className="flex flex-col gap-2">
                         <input className={cx("rounded-[0.75rem] border-[1.5px] bg-white px-3.5 py-2.5 text-[22px] font-extrabold tracking-[.02em] text-[#0f3d40] focus:border-[#1b7f88] focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-[#f2a93b]", r.tries > 0 && !r.ok && !r.msg?.startsWith("Type") ? "border-[#b5462d]" : "border-[#d6d2c6]")} type="text" id={id} aria-invalid={(r.tries > 0 && !r.ok) || undefined} aria-describedby={`${id}-msg`} autoComplete="off" spellCheck={false} placeholder="Type your answer" aria-label="Your answer"
                           value={r.val} onChange={(e) => setVal(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter") check(s); }} />
@@ -271,9 +311,10 @@ function LessonInner({ lesson, position, count, plannedTitle, islandLabel, stage
                         <div className="min-h-[64px] rounded-[0.75rem] bg-[#e6f0ef] px-3.5 py-2"><span>Reads as</span><div className="li-title font-ns text-[22px] text-[#0f3d40] [&_sup]:text-[.6em]" dangerouslySetInnerHTML={{ __html: r.val ? readsAs(r.val) : '<span class="small">Start typing. You will see it here the way you would write it.</span>' }} /></div>
                         <div id={`${id}-msg`} className={cx(QFB, "text-[#9a3a24]")} role="status">{r.msg}</div>
                         <div className={cx("flex flex-wrap items-center gap-3", compact && "sticky bottom-0 z-[2] -mx-4 border-t border-[#e4e1d8] bg-white px-4 py-2")}>
-                          <button className={kb("", false)} type="button" onClick={() => check(s)}>Check</button>
-                          <button className={P.ask} type="button" aria-pressed={tutor === s.stable_key} onClick={() => { if (planGate("tutor")) return; openTutor(s.stable_key); }}>{free ? <TutorLockLabel /> : "AI tutor"}</button>
-                          <span className={L.small}>Hints, not the answer.</span>
+                          <button className={kb("", false)} type="button" disabled={r.busy} onClick={() => check(s)}>{r.busy ? "Checking" : "Check"}</button>
+                          {/* port slice 2: the AI tutor joins the live lesson in slice 9 */}
+                          {!live && <button className={P.ask} type="button" aria-pressed={tutor === s.stable_key} onClick={() => { if (planGate("tutor")) return; openTutor(s.stable_key); }}>{free ? <TutorLockLabel /> : "AI tutor"}</button>}
+                          {!live && <span className={L.small}>Hints, not the answer.</span>}
                         </div>
                       </div>
                     )}
@@ -283,7 +324,7 @@ function LessonInner({ lesson, position, count, plannedTitle, islandLabel, stage
                 <>
                   <Blocks blocks={s.blocks} className={L.text} />
                   {ok
-                    ? <button className={cx("cursor-pointer self-start px-0 py-0.5 text-[13px] font-extrabold text-[#4e6667] underline", compact && "min-h-[44px]")} type="button" onClick={() => setDone((d) => { const n = { ...d }; delete n[s.stable_key]; return n; })}>Mark as not done</button>
+                    ? <button className={cx("cursor-pointer self-start px-0 py-0.5 text-[13px] font-extrabold text-[#4e6667] underline", compact && "min-h-[44px]")} type="button" onClick={() => notDone(s.stable_key)}>Mark as not done</button>
                     : <button className={kb("", false, "self-start")} type="button" onClick={() => got(s.stable_key)}>Got it</button>}
                 </>
               )}
@@ -296,7 +337,10 @@ function LessonInner({ lesson, position, count, plannedTitle, islandLabel, stage
           <h2 className={L.h2}>Ready to practise?</h2>
           <p>{nPractice} exam-style questions, with 2 hints each. Finishing the paper opens the next lesson. Score 60% for <b>Familiar</b> on the skill meter, 80% for <b>Solid</b>.</p>
           {left > 0 && <p>You have {left} part{left === 1 ? "" : "s"} left to read. You can still start now.</p>}
-          <div><button className={kb()} type="button" onClick={onPractice}>Start practice</button></div>
+          {live?.practiceUnavailable
+            ? <p role="status">{live.practiceUnavailable}</p>
+            : <div><button className={kb()} type="button" disabled={live?.practiceBusy} onClick={live ? live.startPractice : onPractice}>{live?.practiceBusy ? "Starting practice" : "Start practice"}</button></div>}
+          {live?.practiceError && <p role="alert" className="text-[#9a3a24]">{live.practiceError}</p>}
         </section>
       </div>
     </div>
