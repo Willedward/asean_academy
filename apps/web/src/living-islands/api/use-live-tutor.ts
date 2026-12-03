@@ -46,8 +46,8 @@ export function tutorView(state: TutorState, now?: Date): Omit<LiveTutorView, "s
   };
 }
 
-export function useLiveTutor(identity: TutorIdentity, open: boolean): LiveTutorView {
-  const { state, ensureSession, send, retry } = useTutor({ ...identity, onSignIn: () => window.location.assign(`/login?next=${encodeURIComponent(window.location.pathname)}`) });
+export function useLiveTutor(identity: TutorIdentity, open: boolean, onSignIn: () => void): LiveTutorView {
+  const { state, ensureSession, send, retry } = useTutor({ ...identity, onSignIn });
   /* the chat starts only when the learner opens it */
   useEffect(() => { if (open) void ensureSession(); }, [open, ensureSession]);
   return { ...tutorView(state), send: (text) => void send(text), retry: () => void retry() };

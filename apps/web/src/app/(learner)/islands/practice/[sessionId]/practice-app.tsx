@@ -56,6 +56,7 @@ function QuestionTutor({
   open: boolean;
   onClose: () => void;
 }) {
+  const router = useRouter();
   const tutor = useLiveTutor(
     {
       practiceSessionId: sessionId,
@@ -63,6 +64,10 @@ function QuestionTutor({
       questionRevision: revision,
     },
     open,
+    () =>
+      router.push(
+        `/login?next=${encodeURIComponent(`/islands/practice/${sessionId}`)}`,
+      ),
   );
   if (!open) return null;
   return (

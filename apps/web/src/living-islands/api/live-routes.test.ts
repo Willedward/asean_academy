@@ -61,6 +61,10 @@ describe("liveRoute", () => {
   });
 });
 
+describe("question reports (slice 9)", () => {
+  it("open the learner's own list", () => expect(liveRoute("question-reports", islands, home())).toEqual({ href: "/islands/reports" }));
+});
+
 describe("liveSupports", () => {
   it("only offers links that open something real", () => {
     expect(liveSupports("review", islands, home())).toBe(true);
