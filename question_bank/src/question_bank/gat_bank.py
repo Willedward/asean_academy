@@ -27,9 +27,7 @@ QUESTION_KIND = "gat_question"
 SET_KIND = "gat_set"
 
 BankChoiceKey = Annotated[str, StringConstraints(pattern=r"^[A-H]$")]
-AssetKey = Annotated[
-    str, StringConstraints(pattern=r"^[a-z0-9]+(?:-[a-z0-9]+)*$", max_length=80)
-]
+AssetKey = Annotated[str, StringConstraints(pattern=r"^[a-z0-9]+(?:-[a-z0-9]+)*$", max_length=80)]
 Sha256 = Annotated[str, StringConstraints(pattern=r"^[0-9a-f]{64}$")]
 ShortText = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=400)]
 AltText = Annotated[str, StringConstraints(strip_whitespace=True, min_length=10, max_length=2000)]
@@ -94,9 +92,7 @@ def _words(value: str) -> str:
 def _mentions(text: str, phrase: str) -> bool:
     """The phrase as whole words, so 4 is found in "2, 4." but not in 45 or 4.5."""
 
-    return bool(
-        re.search(rf"(?<!\w)(?<!\d\.){re.escape(_words(phrase))}(?!\w|\.\d)", _words(text))
-    )
+    return bool(re.search(rf"(?<!\w)(?<!\d\.){re.escape(_words(phrase))}(?!\w|\.\d)", _words(text)))
 
 
 class GatBankQuestion(GatModel):

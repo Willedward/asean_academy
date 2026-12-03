@@ -832,7 +832,11 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** Return an authenticated validated lesson or question diagram */
+        /**
+         * Return an authenticated validated lesson or question diagram
+         * @description GAT pictures live in the database. Learners name their own session and the picture's hash,
+         *     so a URL never says which question of the bank it belongs to.
+         */
         get: operations["getContentAsset"];
         put?: never;
         post?: never;
@@ -1552,6 +1556,143 @@ export interface paths {
         get: operations["getEnglishProgress"];
         put?: never;
         post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/gat/availability": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Availability */
+        get: operations["getGatAvailability"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/gat/practice-sessions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Start Practice */
+        post: operations["startGatPracticeSession"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/gat/practice-sessions/{session_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Practice Session */
+        get: operations["getGatPracticeSession"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/gat/practice-sessions/{session_id}/answers/{position}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Answer Practice */
+        put: operations["answerGatPracticeQuestion"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/gat/test-sessions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** History */
+        get: operations["listGatSetSessions"];
+        put?: never;
+        /** Start Test */
+        post: operations["startGatSetSession"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/gat/test-sessions/{session_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Test Session */
+        get: operations["getGatSetSession"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/gat/test-sessions/{session_id}/responses/{position}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Save Answer */
+        put: operations["saveGatSetAnswer"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/gat/test-sessions/{session_id}/submit": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Submit Test */
+        post: operations["submitGatSetSession"];
         delete?: never;
         options?: never;
         head?: never;
@@ -2946,7 +3087,7 @@ export interface components {
              * Dimension
              * @enum {string}
              */
-            dimension: "mathematics" | "english" | "editorial";
+            dimension: "mathematics" | "english" | "gat" | "editorial";
             /** Notes */
             notes: string;
             /**
@@ -2979,7 +3120,7 @@ export interface components {
              * Content Kind
              * @enum {string}
              */
-            content_kind: "course" | "lesson" | "question" | "english_lesson" | "english_checkpoint_form" | "english_assessment_form" | "english_essay_prompt" | "english_essay_rubric" | "english_passage" | "english_question" | "tutor_grounding";
+            content_kind: "course" | "lesson" | "question" | "english_lesson" | "english_checkpoint_form" | "english_assessment_form" | "english_essay_prompt" | "english_essay_rubric" | "english_passage" | "english_question" | "tutor_grounding" | "gat_question" | "gat_set";
             /** Review Fingerprint */
             review_fingerprint: string;
             /** Source Content Sha256 */
@@ -3265,7 +3406,7 @@ export interface components {
              * Content Kind
              * @enum {string}
              */
-            content_kind: "course" | "lesson" | "question" | "english_lesson" | "english_checkpoint_form" | "english_assessment_form" | "english_essay_prompt" | "english_essay_rubric" | "english_passage" | "english_question" | "tutor_grounding";
+            content_kind: "course" | "lesson" | "question" | "english_lesson" | "english_checkpoint_form" | "english_assessment_form" | "english_essay_prompt" | "english_essay_rubric" | "english_passage" | "english_question" | "tutor_grounding" | "gat_question" | "gat_set";
             /**
              * Created At
              * Format: date-time
@@ -3337,11 +3478,12 @@ export interface components {
              * Content Kind
              * @enum {string}
              */
-            content_kind: "course" | "lesson" | "question" | "english_lesson" | "english_checkpoint_form" | "english_assessment_form" | "english_essay_prompt" | "english_essay_rubric" | "english_passage" | "english_question" | "tutor_grounding";
+            content_kind: "course" | "lesson" | "question" | "english_lesson" | "english_checkpoint_form" | "english_assessment_form" | "english_essay_prompt" | "english_essay_rubric" | "english_passage" | "english_question" | "tutor_grounding" | "gat_question" | "gat_set";
             /** Difficulty */
             difficulty?: number | null;
             editorial_review: components["schemas"]["ContentReviewSummary"] | null;
             english_review: components["schemas"]["ContentReviewSummary"] | null;
+            gat_review?: components["schemas"]["ContentReviewSummary"] | null;
             lifecycle_request: components["schemas"]["ContentLifecycleSummary"] | null;
             mathematics_review: components["schemas"]["ContentReviewSummary"] | null;
             /** Outcome Code */
@@ -3396,7 +3538,7 @@ export interface components {
              * Content Kind
              * @enum {string}
              */
-            content_kind: "course" | "lesson" | "question" | "english_lesson" | "english_checkpoint_form" | "english_assessment_form" | "english_essay_prompt" | "english_essay_rubric" | "english_passage" | "english_question" | "tutor_grounding";
+            content_kind: "course" | "lesson" | "question" | "english_lesson" | "english_checkpoint_form" | "english_assessment_form" | "english_essay_prompt" | "english_essay_rubric" | "english_passage" | "english_question" | "tutor_grounding" | "gat_question" | "gat_set";
             /**
              * Created At
              * Format: date-time
@@ -3411,7 +3553,7 @@ export interface components {
              * Dimension
              * @enum {string}
              */
-            dimension: "mathematics" | "english" | "editorial";
+            dimension: "mathematics" | "english" | "gat" | "editorial";
             /** Notes */
             notes: string;
             /**
@@ -3453,7 +3595,7 @@ export interface components {
              * Dimension
              * @enum {string}
              */
-            dimension: "mathematics" | "english" | "editorial";
+            dimension: "mathematics" | "english" | "gat" | "editorial";
             /** Notes */
             notes: string;
             /** Reviewer Email */
@@ -3474,7 +3616,7 @@ export interface components {
              * Content Kind
              * @enum {string}
              */
-            content_kind: "course" | "lesson" | "question" | "english_lesson" | "english_checkpoint_form" | "english_assessment_form" | "english_essay_prompt" | "english_essay_rubric" | "english_passage" | "english_question" | "tutor_grounding";
+            content_kind: "course" | "lesson" | "question" | "english_lesson" | "english_checkpoint_form" | "english_assessment_form" | "english_essay_prompt" | "english_essay_rubric" | "english_passage" | "english_question" | "tutor_grounding" | "gat_question" | "gat_set";
             /** Review Content */
             review_content: {
                 [key: string]: unknown;
@@ -3511,7 +3653,7 @@ export interface components {
              * Content Kind
              * @enum {string}
              */
-            content_kind: "course" | "lesson" | "question" | "english_lesson" | "english_checkpoint_form" | "english_assessment_form" | "english_essay_prompt" | "english_essay_rubric" | "english_passage" | "english_question" | "tutor_grounding";
+            content_kind: "course" | "lesson" | "question" | "english_lesson" | "english_checkpoint_form" | "english_assessment_form" | "english_essay_prompt" | "english_essay_rubric" | "english_passage" | "english_question" | "tutor_grounding" | "gat_question" | "gat_set";
             /** Public Content */
             public_content: {
                 [key: string]: unknown;
@@ -5630,6 +5772,26 @@ export interface components {
              */
             type: "explanation";
         };
+        /** GatAvailability */
+        GatAvailability: {
+            /** Available */
+            available: boolean;
+            next_set?: components["schemas"]["GatNextSet"] | null;
+            /** Open Session Id */
+            open_session_id?: string | null;
+            /** Practice Types */
+            practice_types?: components["schemas"]["GatPracticeType"][];
+            /**
+             * Sets Taken
+             * @default 0
+             */
+            sets_taken: number;
+            /**
+             * Sets Total
+             * @default 0
+             */
+            sets_total: number;
+        };
         /** GatChoice */
         GatChoice: {
             /** Key */
@@ -5676,6 +5838,153 @@ export interface components {
              * @constant
              */
             release_authorized: false;
+        };
+        /** GatHistory */
+        GatHistory: {
+            /** Sessions */
+            sessions: components["schemas"]["GatHistorySession"][];
+        };
+        /** GatHistorySession */
+        GatHistorySession: {
+            /**
+             * Deadline At
+             * Format: date-time
+             */
+            deadline_at: string;
+            /** Is Retake */
+            is_retake: boolean;
+            result: components["schemas"]["GatTestResult"] | null;
+            /**
+             * Session Id
+             * Format: uuid
+             */
+            session_id: string;
+            /**
+             * Started At
+             * Format: date-time
+             */
+            started_at: string;
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "in_progress" | "submitted";
+            /** Title */
+            title: string;
+        };
+        /** GatLearnerChoice */
+        GatLearnerChoice: {
+            /** Key */
+            key: string;
+            /** Picture Url */
+            picture_url: string | null;
+            /** Text */
+            text: string;
+        };
+        /** GatLearnerPicture */
+        GatLearnerPicture: {
+            /** Alt Text */
+            alt_text: string;
+            /** Url */
+            url: string;
+        };
+        /** GatNextSet */
+        GatNextSet: {
+            /** Duration Seconds */
+            duration_seconds: number;
+            /** Is Retake */
+            is_retake: boolean;
+            /** Question Count */
+            question_count: number;
+            /** Title */
+            title: string;
+        };
+        /** GatPracticeAnswerRequest */
+        GatPracticeAnswerRequest: {
+            /** Choice */
+            choice: string;
+        };
+        /** GatPracticeAnswerResponse */
+        GatPracticeAnswerResponse: {
+            feedback: components["schemas"]["GatPracticeFeedback"];
+            /** Position */
+            position: number;
+            /**
+             * Session Id
+             * Format: uuid
+             */
+            session_id: string;
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "in_progress" | "completed";
+        };
+        /** GatPracticeFeedback */
+        GatPracticeFeedback: {
+            /** Choice */
+            choice: string;
+            /** Correct */
+            correct: boolean;
+            /** Correct Choice */
+            correct_choice: string;
+            /** Explanation */
+            explanation: string;
+        };
+        /** GatPracticeItem */
+        GatPracticeItem: {
+            /** Choices */
+            choices: components["schemas"]["GatLearnerChoice"][];
+            feedback: components["schemas"]["GatPracticeFeedback"] | null;
+            /** Marks */
+            marks: number;
+            picture: components["schemas"]["GatLearnerPicture"] | null;
+            /** Position */
+            position: number;
+            /** Prompt */
+            prompt: string;
+        };
+        /** GatPracticeSession */
+        GatPracticeSession: {
+            /** Completed At */
+            completed_at: string | null;
+            /** Correct Count */
+            correct_count: number;
+            /** Items */
+            items: components["schemas"]["GatPracticeItem"][];
+            /**
+             * Session Id
+             * Format: uuid
+             */
+            session_id: string;
+            /**
+             * Started At
+             * Format: date-time
+             */
+            started_at: string;
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "in_progress" | "completed";
+            /** Type Key */
+            type_key: string;
+            /** Type Name */
+            type_name: string;
+        };
+        /** GatPracticeStartRequest */
+        GatPracticeStartRequest: {
+            /** Type Key */
+            type_key: string;
+        };
+        /** GatPracticeType */
+        GatPracticeType: {
+            /** Name */
+            name: string;
+            /** Question Count */
+            question_count: number;
+            /** Type Key */
+            type_key: string;
         };
         /** GatProgress */
         GatProgress: {
@@ -5874,6 +6183,132 @@ export interface components {
         GatStartRequest: {
             /** Form Key */
             form_key: string;
+        };
+        /** GatTestItem */
+        GatTestItem: {
+            /** Choices */
+            choices: components["schemas"]["GatLearnerChoice"][];
+            /** Marks */
+            marks: number;
+            picture: components["schemas"]["GatLearnerPicture"] | null;
+            /** Position */
+            position: number;
+            /** Prompt */
+            prompt: string;
+            /** Saved Choice */
+            saved_choice: string | null;
+        };
+        /** GatTestResult */
+        GatTestResult: {
+            /** Answered */
+            answered: number;
+            /** Is Retake */
+            is_retake: boolean;
+            /** Max Score */
+            max_score: number;
+            /** Percentage */
+            percentage: number;
+            /** Score */
+            score: number;
+            /**
+             * Session Id
+             * Format: uuid
+             */
+            session_id: string;
+            /**
+             * Submitted At
+             * Format: date-time
+             */
+            submitted_at: string;
+            /** Timed Out */
+            timed_out: boolean;
+            /** Title */
+            title: string;
+            /** Types */
+            types: components["schemas"]["GatTypeScore"][];
+            /** Unanswered */
+            unanswered: number;
+        };
+        /** GatTestSaveReceipt */
+        GatTestSaveReceipt: {
+            /** Position */
+            position: number;
+            /** Response Revision */
+            response_revision: number;
+            /**
+             * Saved
+             * @constant
+             */
+            saved: true;
+            /**
+             * Saved At
+             * Format: date-time
+             */
+            saved_at: string;
+            /**
+             * Session Id
+             * Format: uuid
+             */
+            session_id: string;
+        };
+        /** GatTestSaveRequest */
+        GatTestSaveRequest: {
+            /** Choice */
+            choice: string;
+            /** Expected Revision */
+            expected_revision: number;
+        };
+        /** GatTestSession */
+        GatTestSession: {
+            /**
+             * Deadline At
+             * Format: date-time
+             */
+            deadline_at: string;
+            /** Expired */
+            expired: boolean;
+            /** Instructions */
+            instructions: string;
+            /** Is Retake */
+            is_retake: boolean;
+            /** Items */
+            items: components["schemas"]["GatTestItem"][];
+            /** Response Revision */
+            response_revision: number;
+            result: components["schemas"]["GatTestResult"] | null;
+            /**
+             * Server Time
+             * Format: date-time
+             */
+            server_time: string;
+            /**
+             * Session Id
+             * Format: uuid
+             */
+            session_id: string;
+            /**
+             * Started At
+             * Format: date-time
+             */
+            started_at: string;
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "in_progress" | "submitted";
+            /** Title */
+            title: string;
+        };
+        /** GatTypeScore */
+        GatTypeScore: {
+            /** Max Score */
+            max_score: number;
+            /** Name */
+            name: string;
+            /** Score */
+            score: number;
+            /** Type Key */
+            type_key: string;
         };
         /** GiveUpResponse */
         GiveUpResponse: {
@@ -6848,7 +7283,7 @@ export interface components {
              * Dimension
              * @enum {string}
              */
-            dimension: "mathematics" | "english" | "editorial";
+            dimension: "mathematics" | "english" | "gat" | "editorial";
             /** Notes */
             notes: string;
             /** Review Fingerprint */
@@ -7064,7 +7499,7 @@ export interface components {
              * Content Kind
              * @enum {string}
              */
-            content_kind: "course" | "lesson" | "question" | "english_lesson" | "english_checkpoint_form" | "english_assessment_form" | "english_essay_prompt" | "english_essay_rubric" | "english_passage" | "english_question" | "tutor_grounding";
+            content_kind: "course" | "lesson" | "question" | "english_lesson" | "english_checkpoint_form" | "english_assessment_form" | "english_essay_prompt" | "english_essay_rubric" | "english_passage" | "english_question" | "tutor_grounding" | "gat_question" | "gat_set";
             /** Reasons */
             reasons: string[];
             /** Review Fingerprint */
@@ -7114,7 +7549,7 @@ export interface components {
              * Content Kind
              * @enum {string}
              */
-            content_kind: "course" | "lesson" | "question" | "english_lesson" | "english_checkpoint_form" | "english_assessment_form" | "english_essay_prompt" | "english_essay_rubric" | "english_passage" | "english_question" | "tutor_grounding";
+            content_kind: "course" | "lesson" | "question" | "english_lesson" | "english_checkpoint_form" | "english_assessment_form" | "english_essay_prompt" | "english_essay_rubric" | "english_passage" | "english_question" | "tutor_grounding" | "gat_question" | "gat_set";
             editorial_review: components["schemas"]["ContentReviewSummary"];
             english_review: components["schemas"]["ContentReviewSummary"];
             lifecycle_request: components["schemas"]["ContentLifecycleSummary"] | null;
@@ -8129,7 +8564,7 @@ export interface operations {
     listContentReviewQueue: {
         parameters: {
             query?: {
-                kind?: ("course" | "lesson" | "question" | "english_lesson" | "english_checkpoint_form" | "english_assessment_form" | "english_essay_prompt" | "english_essay_rubric" | "english_passage" | "english_question" | "tutor_grounding") | null;
+                kind?: ("course" | "lesson" | "question" | "english_lesson" | "english_checkpoint_form" | "english_assessment_form" | "english_essay_prompt" | "english_essay_rubric" | "english_passage" | "english_question" | "tutor_grounding" | "gat_question" | "gat_set") | null;
                 source_status?: string | null;
                 review_state?: ("unreviewed" | "partially_approved" | "approved" | "changes_requested" | "publication_requested" | "retirement_requested" | "published" | "retired") | null;
                 search?: string | null;
@@ -8450,7 +8885,7 @@ export interface operations {
     exportContentReviewCorrections: {
         parameters: {
             query?: {
-                kind?: ("course" | "lesson" | "question" | "english_lesson" | "english_checkpoint_form" | "english_assessment_form" | "english_essay_prompt" | "english_essay_rubric" | "english_passage" | "english_question" | "tutor_grounding") | null;
+                kind?: ("course" | "lesson" | "question" | "english_lesson" | "english_checkpoint_form" | "english_assessment_form" | "english_essay_prompt" | "english_essay_rubric" | "english_passage" | "english_question" | "tutor_grounding" | "gat_question" | "gat_set") | null;
                 search?: string | null;
                 batch_id?: string | null;
                 unit_key?: string | null;
@@ -8664,7 +9099,7 @@ export interface operations {
             query?: never;
             header?: never;
             path: {
-                kind: "course" | "lesson" | "question" | "english_lesson" | "english_checkpoint_form" | "english_assessment_form" | "english_essay_prompt" | "english_essay_rubric" | "english_passage" | "english_question" | "tutor_grounding";
+                kind: "course" | "lesson" | "question" | "english_lesson" | "english_checkpoint_form" | "english_assessment_form" | "english_essay_prompt" | "english_essay_rubric" | "english_passage" | "english_question" | "tutor_grounding" | "gat_question" | "gat_set";
                 stable_key: string;
             };
             cookie?: never;
@@ -8772,7 +9207,7 @@ export interface operations {
             query?: never;
             header?: never;
             path: {
-                kind: "course" | "lesson" | "question" | "english_lesson" | "english_checkpoint_form" | "english_assessment_form" | "english_essay_prompt" | "english_essay_rubric" | "english_passage" | "english_question" | "tutor_grounding";
+                kind: "course" | "lesson" | "question" | "english_lesson" | "english_checkpoint_form" | "english_assessment_form" | "english_essay_prompt" | "english_essay_rubric" | "english_passage" | "english_question" | "tutor_grounding" | "gat_question" | "gat_set";
                 stable_key: string;
             };
             cookie?: never;
@@ -8876,7 +9311,7 @@ export interface operations {
             query?: never;
             header?: never;
             path: {
-                kind: "course" | "lesson" | "question" | "english_lesson" | "english_checkpoint_form" | "english_assessment_form" | "english_essay_prompt" | "english_essay_rubric" | "english_passage" | "english_question" | "tutor_grounding";
+                kind: "course" | "lesson" | "question" | "english_lesson" | "english_checkpoint_form" | "english_assessment_form" | "english_essay_prompt" | "english_essay_rubric" | "english_passage" | "english_question" | "tutor_grounding" | "gat_question" | "gat_set";
                 stable_key: string;
             };
             cookie?: never;
@@ -8980,7 +9415,7 @@ export interface operations {
             query?: never;
             header?: never;
             path: {
-                kind: "course" | "lesson" | "question" | "english_lesson" | "english_checkpoint_form" | "english_assessment_form" | "english_essay_prompt" | "english_essay_rubric" | "english_passage" | "english_question" | "tutor_grounding";
+                kind: "course" | "lesson" | "question" | "english_lesson" | "english_checkpoint_form" | "english_assessment_form" | "english_essay_prompt" | "english_essay_rubric" | "english_passage" | "english_question" | "tutor_grounding" | "gat_question" | "gat_set";
                 stable_key: string;
             };
             cookie?: never;
@@ -13058,7 +13493,7 @@ export interface operations {
             query?: never;
             header?: never;
             path: {
-                content_kind: "lesson" | "question";
+                content_kind: "lesson" | "question" | "gat_question" | "gat_test" | "gat_practice";
                 stable_key: string;
                 asset_key: string;
             };
@@ -17661,6 +18096,945 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["EnglishProgressResponse"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Request Entity Too Large */
+            413: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Too Many Requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+        };
+    };
+    getGatAvailability: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GatAvailability"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Request Entity Too Large */
+            413: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Too Many Requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+        };
+    };
+    startGatPracticeSession: {
+        parameters: {
+            query?: never;
+            header: {
+                "Idempotency-Key": string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["GatPracticeStartRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GatPracticeSession"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Request Entity Too Large */
+            413: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Too Many Requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+        };
+    };
+    getGatPracticeSession: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                session_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GatPracticeSession"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Request Entity Too Large */
+            413: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Too Many Requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+        };
+    };
+    answerGatPracticeQuestion: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                session_id: string;
+                position: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["GatPracticeAnswerRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GatPracticeAnswerResponse"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Request Entity Too Large */
+            413: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Too Many Requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+        };
+    };
+    listGatSetSessions: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GatHistory"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Request Entity Too Large */
+            413: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Too Many Requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+        };
+    };
+    startGatSetSession: {
+        parameters: {
+            query?: never;
+            header: {
+                "Idempotency-Key": string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GatTestSession"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Request Entity Too Large */
+            413: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Too Many Requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+        };
+    };
+    getGatSetSession: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                session_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GatTestSession"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Request Entity Too Large */
+            413: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Too Many Requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+        };
+    };
+    saveGatSetAnswer: {
+        parameters: {
+            query?: never;
+            header: {
+                "Idempotency-Key": string;
+            };
+            path: {
+                session_id: string;
+                position: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["GatTestSaveRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GatTestSaveReceipt"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Request Entity Too Large */
+            413: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Too Many Requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+        };
+    };
+    submitGatSetSession: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                session_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GatTestResult"];
                 };
             };
             /** @description Bad Request */

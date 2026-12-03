@@ -25,3 +25,34 @@ Use the validation/import command described in
 [`GAT_ASSESSMENT_FOUNDATION.md`](../../docs/plan/platform/GAT_ASSESSMENT_FOUNDATION.md).
 All assessment data remains server-only and requires an explicit development
 preview opt-in. No GAT learner route or release is enabled by this foundation.
+
+## The real bank: contract v2
+
+`question_bank.gat_bank` ([`schema/bank-v2.schema.json`](schema/bank-v2.schema.json)) adds
+pictures with alt text, 5, 6 or 8 choices, difficulty, question types with learner-facing names,
+generator provenance, and timed or practice sets. Everything above still describes v1, which
+now serves the synthetic preview only.
+
+Authored material goes in `bank/`, which does not exist yet:
+
+```
+bank/catalogue.json                        types and sets
+bank/questions/<question-key>.json         one question each
+bank/assets/<question-key>/<asset>.svg     its pictures
+```
+
+How a set reaches learners:
+
+1. Commit it as `draft`. Staff see every question, picture, alt text, answer and explanation in
+   the content review screen, filtered by the set's key.
+2. An academic administrator records GAT decisions and an editor records editorial ones, on the set
+   and on each question. A change to a question changes its fingerprint and needs new decisions.
+3. An academic administrator requests publication of the set. This is refused while one question
+   is not approved. Questions have no request of their own.
+4. Change the status of the set and its questions to `published` in Git. The importer checks the
+   decisions and the request in the target database: the hosted import refuses without them, and a
+   local one keeps the set as a draft.
+5. Set `ASEAN_ACADEMY_GAT_ENABLED=true` on the API. Without it GAT stays closed even with
+   published sets.
+
+Set sizes and times belong to each set, so a 100-question, 60-minute set needs only content.

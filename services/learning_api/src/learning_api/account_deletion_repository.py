@@ -231,6 +231,10 @@ class PostgresAccountDeletionRepository:
         owned_tables = (
             "gat_sessions",
             "gat_session_keys",
+            "gat_test_sessions",
+            "gat_test_session_keys",
+            "gat_practice_sessions",
+            "gat_practice_session_keys",
             "ai_provider_calls",
             "ai_provider_call_receipts",
             "engagement_accounts",
@@ -256,7 +260,13 @@ class PostgresAccountDeletionRepository:
                     (learner_id,),
                 ).fetchone()["count"]
             )
-        for table in ("gat_responses", "gat_save_keys"):
+        for table, sessions in (
+            ("gat_responses", "gat_sessions"),
+            ("gat_save_keys", "gat_sessions"),
+            ("gat_test_responses", "gat_test_sessions"),
+            ("gat_test_save_keys", "gat_test_sessions"),
+            ("gat_practice_items", "gat_practice_sessions"),
+        ):
             exists = connection.execute(
                 "select to_regclass(%s) as name", ("public." + table,)
             ).fetchone()["name"]
@@ -265,8 +275,10 @@ class PostgresAccountDeletionRepository:
                 if exists is None
                 else connection.execute(
                     sql.SQL("""select count(*) as count from {} records
-                    join gat_sessions sessions on sessions.id=records.session_id
-                    where sessions.student_id=%s""").format(sql.Identifier(table)),
+                    join {} sessions on sessions.id=records.session_id
+                    where sessions.student_id=%s""").format(
+                        sql.Identifier(table), sql.Identifier(sessions)
+                    ),
                     (learner_id,),
                 ).fetchone()["count"]
             )
@@ -453,13 +465,16 @@ class PostgresAccountDeletionRepository:
             connection.execute(
                 "select id from auth.users where id=%s for update", (str(learner_id),)
             )
-            if connection.execute("select to_regclass('public.gat_sessions') as name").fetchone()[
-                "name"
-            ]:
-                connection.execute(
-                    "select id from gat_sessions where student_id=%s order by id for update",
-                    (str(learner_id),),
-                ).fetchall()
+            for table in ("gat_sessions", "gat_test_sessions", "gat_practice_sessions"):
+                if connection.execute(
+                    "select to_regclass(%s) as name", (f"public.{table}",)
+                ).fetchone()["name"]:
+                    connection.execute(
+                        sql.SQL(
+                            "select id from {} where student_id=%s order by id for update"
+                        ).format(sql.Identifier(table)),
+                        (str(learner_id),),
+                    ).fetchall()
             email = student["email"].strip().casefold()
             counts = self._counts(connection, str(learner_id))
             gat_fingerprint = deletion_fingerprint(connection, str(learner_id))

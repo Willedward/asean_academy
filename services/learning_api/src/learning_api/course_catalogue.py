@@ -12,6 +12,7 @@ from question_bank.course_registry import validate_course_registry
 from question_bank.course_validation import validate_course
 from question_bank.english_authoring import question_batch_map, validate_english_authoring
 from question_bank.english_validation import validate_english_foundation
+from question_bank.gat_bank import GAT_BANK_PATH, GatBankError, load_gat_bank
 from question_bank.validation import validate_catalogue
 
 from .course_contracts import (
@@ -102,6 +103,18 @@ class CourseCatalogue:
         from .content_sync import build_expected_content
 
         return build_expected_content(self)
+
+    @_SnapshotProperty
+    def gat_bank_source(self):
+        """The authored GAT bank, or None while there is none. Never sent to learners."""
+        try:
+            return load_gat_bank(self.repository_root / GAT_BANK_PATH)
+        except GatBankError as exc:
+            raise CatalogueError(
+                "gat_bank_invalid",
+                "The GAT bank source failed validation and cannot be reviewed.",
+                503,
+            ) from exc
 
     @_SnapshotProperty
     def review_items(self):

@@ -111,3 +111,64 @@ it("renders protected assessment order and referenced passage content", () => {
     screen.getByText("The river rises after heavy rain."),
   ).toBeInTheDocument();
 });
+
+it("shows a GAT question with its pictures, alt text, answer and explanation", () => {
+  render(
+    <ReviewerPreview
+      preview={preview("gat_question", {
+        stable_key: "gat-q-1",
+        revision: 1,
+        pool: "test",
+        type_name: "Shape patterns",
+        difficulty: 3,
+        prompt: "Which tile completes the pattern?",
+        picture: { asset_key: "puzzle", alt_text: "A grid of nine shapes." },
+        choices: [
+          { key: "A", text: "One dot", picture: { asset_key: "choice-a" } },
+          { key: "B", text: "Two dots", picture: null },
+        ],
+        correct_choice: "B",
+        explanation: "Each row adds one dot.",
+        provenance: { generator: { kind: "synthetic", seed: 7 } },
+      })}
+    />,
+  );
+  expect(
+    screen.getByRole("img", { name: "A grid of nine shapes." }),
+  ).toHaveAttribute(
+    "src",
+    "/api/v1/content-assets/gat_question/gat-q-1/puzzle",
+  );
+  expect(screen.getByRole("img", { name: "One dot" })).toBeInTheDocument();
+  expect(screen.getByText("Read out as: One dot")).toBeInTheDocument();
+  expect(screen.getByText("Right answer: B")).toBeInTheDocument();
+  expect(screen.getByText("Each row adds one dot.")).toBeInTheDocument();
+});
+
+it("shows which questions a GAT set would release", () => {
+  render(
+    <ReviewerPreview
+      preview={preview("gat_set", {
+        title: "Set 1",
+        instructions: "Choose one answer.",
+        pool: "test",
+        rotation: 1,
+        duration_seconds: 1080,
+        items: [{}, {}],
+        review_dependencies: [
+          {
+            stable_key: "gat-q-1",
+            pinned_revision: 2,
+            content: {
+              type_name: "Shape patterns",
+              difficulty: 3,
+              correct_choice: "B",
+            },
+          },
+        ],
+      })}
+    />,
+  );
+  expect(screen.getByText(/2 questions in 18 minutes/)).toBeInTheDocument();
+  expect(screen.getByText("gat-q-1")).toBeInTheDocument();
+});

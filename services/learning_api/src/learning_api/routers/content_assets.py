@@ -5,15 +5,20 @@ from __future__ import annotations
 from typing import Annotated, Literal
 
 from fastapi import APIRouter, HTTPException, Path, Request
-from fastapi.responses import FileResponse
+from fastapi.responses import FileResponse, Response
 
-from ..content_asset_access import authorize_content_asset
+from ..content_asset_access import authorize_content_asset, gat_picture
 from ..course_catalogue import CatalogueError
 from ..dependencies import LearnerDependency
 
 # Synchronous handlers run validation and psycopg work in FastAPI's worker pool,
 # leaving the event loop available for health checks and other requests.
 router = APIRouter(prefix="/api/v1", tags=["content-assets"])
+HEADERS = {
+    "Cache-Control": "private, no-store",
+    "Content-Security-Policy": "default-src 'none'; style-src 'unsafe-inline'",
+    "X-Content-Type-Options": "nosniff",
+}
 
 
 @router.get(
@@ -24,12 +29,27 @@ router = APIRouter(prefix="/api/v1", tags=["content-assets"])
 )
 def content_asset(
     request: Request,
-    content_kind: Literal["lesson", "question"],
+    content_kind: Literal["lesson", "question", "gat_question", "gat_test", "gat_practice"],
     stable_key: Annotated[str, Path(pattern=r"^[a-z0-9-]+$")],
     asset_key: Annotated[str, Path(pattern=r"^[a-z0-9-]+$")],
     _learner: LearnerDependency,
-) -> FileResponse:
+) -> Response:
+    """GAT pictures live in the database. Learners name their own session and the picture's hash,
+    so a URL never says which question of the bank it belongs to."""
     try:
+        if content_kind.startswith("gat_"):
+            return Response(
+                gat_picture(
+                    request.app.state.settings,
+                    _learner,
+                    request.app.state.course_catalogue,
+                    content_kind,
+                    stable_key,
+                    asset_key,
+                ),
+                media_type="image/svg+xml",
+                headers=HEADERS,
+            )
         authorize_content_asset(
             request.app.state.settings, _learner, request.app.state.course_catalogue,
             content_kind, stable_key, asset_key,
@@ -50,9 +70,5 @@ def content_asset(
     return FileResponse(
         path,
         media_type=media_type,
-        headers={
-            "Cache-Control": "private, no-store",
-            "Content-Security-Policy": "default-src 'none'; style-src 'unsafe-inline'",
-            "X-Content-Type-Options": "nosniff",
-        },
+        headers=HEADERS,
     )

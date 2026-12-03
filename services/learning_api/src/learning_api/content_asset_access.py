@@ -2,11 +2,14 @@
 
 from __future__ import annotations
 
+from uuid import UUID
+
 import psycopg
 from question_bank.course_repository import lesson_content_hash
 from question_bank.repository import content_hash
 
 from .course_catalogue import CatalogueError, public_lesson_section
+from .gat_learning import GatLearningRepository
 
 
 def _references(value, asset_key: str) -> bool:
@@ -137,3 +140,34 @@ def authorize_content_asset(settings, learner, catalogue, kind, stable_key, asse
                 if _references(visible, asset_key):
                     return
         _not_found()
+
+
+def gat_picture(settings, learner, catalogue, kind, owner, asset_key) -> str:
+    """Return one GAT picture: staff by question key, learners only through their own session."""
+
+    if not settings.database_url:
+        _not_found()
+    if kind == "gat_question":
+        with psycopg.connect(settings.database_url, connect_timeout=10) as connection:
+            role = connection.execute(
+                "select role::text from profiles where id=%s", (learner.learner_id,)
+            ).fetchone()
+        source = catalogue.gat_bank_source
+        if not role or role[0] not in {"content_admin", "academic_admin"} or source is None:
+            _not_found()
+        svg = source.assets.get((owner, asset_key))
+    else:
+        try:
+            UUID(owner)
+        except ValueError:
+            _not_found()
+        svg = (
+            GatLearningRepository(settings.database_url).picture(
+                learner.learner_id, kind, owner, asset_key
+            )
+            if settings.gat_enabled
+            else None
+        )
+    if svg is None:
+        _not_found()
+    return svg

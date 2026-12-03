@@ -22,8 +22,10 @@ ContentKind = Literal[
     "english_passage",
     "english_question",
     "tutor_grounding",
+    "gat_question",
+    "gat_set",
 ]
-ReviewDimension = Literal["mathematics", "english", "editorial"]
+ReviewDimension = Literal["mathematics", "english", "gat", "editorial"]
 ReviewDecision = Literal["approved", "changes_requested"]
 LifecycleAction = Literal["publish", "retire"]
 ReviewState = Literal[
@@ -74,6 +76,7 @@ class ContentReviewItemResponse(ApiModel):
     review_state: ReviewState
     mathematics_review: ContentReviewSummary | None
     english_review: ContentReviewSummary | None
+    gat_review: ContentReviewSummary | None = None
     editorial_review: ContentReviewSummary | None
     lifecycle_request: ContentLifecycleSummary | None
     blockers: list[str]

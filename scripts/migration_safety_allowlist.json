@@ -105,5 +105,22 @@
       "match": "drop constraint content_lifecycle_requests_item_kind_check",
       "reason": "The same transaction recreates this check with all previously allowed kinds plus protected English assessment forms and essay prompts/rubrics. No rows, approvals or publication decisions are changed."
     }
+  ],
+  "202612040064_gat_bank.sql": [
+    {
+      "category": "drop_object",
+      "match": "alter table content_review_records drop constraint content_review_records_item_kind_check",
+      "reason": "The same transaction recreates this check with every previously allowed value plus the GAT question and set kinds. No rows, approvals or publication decisions are changed."
+    },
+    {
+      "category": "drop_object",
+      "match": "drop constraint content_review_records_dimension_check",
+      "reason": "The same transaction recreates this check with every previously allowed value plus the GAT academic dimension. No rows, approvals or publication decisions are changed."
+    },
+    {
+      "category": "drop_object",
+      "match": "drop constraint content_lifecycle_requests_item_kind_check",
+      "reason": "The same transaction recreates this check with every previously allowed value plus the GAT question and set kinds. No rows, approvals or publication decisions are changed."
+    }
   ]
 }

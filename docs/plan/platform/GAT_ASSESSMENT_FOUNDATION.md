@@ -106,6 +106,14 @@ contracts and `/gat-test` screens for fixed synthetic fixtures. It covers autosa
 expiry, submission and results without enabling academic inventory or live learner access.
 Production eligibility, review/publication and release checks remain separate work.
 
+## Production path — 4 December
+
+Migration 64 and `gat_bank_*`, `gat_test_*` and `gat_practice_*` tables implement items 2 to 5 below in
+software: contract v2, review and publication, rotating timed sets, practice, and account deletion. See
+[`backend_resources/gat/README.md`](../../../backend_resources/gat/README.md) for the release steps.
+There is still no authored GAT question, no recorded approval, and `ASEAN_ACADEMY_GAT_ENABLED`
+defaults to off. The list below is kept as first written.
+
 ## Remaining production integration
 
 1. Agree the educator-owned blueprint: families, item/lesson volume, valid

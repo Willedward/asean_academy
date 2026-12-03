@@ -1975,6 +1975,7 @@
             "enum": [
               "mathematics",
               "english",
+              "gat",
               "editorial"
             ],
             "title": "Dimension",
@@ -2076,7 +2077,9 @@
               "english_essay_rubric",
               "english_passage",
               "english_question",
-              "tutor_grounding"
+              "tutor_grounding",
+              "gat_question",
+              "gat_set"
             ],
             "title": "Content Kind",
             "type": "string"
@@ -2696,7 +2699,9 @@
               "english_essay_rubric",
               "english_passage",
               "english_question",
-              "tutor_grounding"
+              "tutor_grounding",
+              "gat_question",
+              "gat_set"
             ],
             "title": "Content Kind",
             "type": "string"
@@ -2850,7 +2855,9 @@
               "english_essay_rubric",
               "english_passage",
               "english_question",
-              "tutor_grounding"
+              "tutor_grounding",
+              "gat_question",
+              "gat_set"
             ],
             "title": "Content Kind",
             "type": "string"
@@ -2879,6 +2886,16 @@
             ]
           },
           "english_review": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ContentReviewSummary"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "gat_review": {
             "anyOf": [
               {
                 "$ref": "#/components/schemas/ContentReviewSummary"
@@ -3087,7 +3104,9 @@
               "english_essay_rubric",
               "english_passage",
               "english_question",
-              "tutor_grounding"
+              "tutor_grounding",
+              "gat_question",
+              "gat_set"
             ],
             "title": "Content Kind",
             "type": "string"
@@ -3109,6 +3128,7 @@
             "enum": [
               "mathematics",
               "english",
+              "gat",
               "editorial"
             ],
             "title": "Dimension",
@@ -3191,6 +3211,7 @@
             "enum": [
               "mathematics",
               "english",
+              "gat",
               "editorial"
             ],
             "title": "Dimension",
@@ -3252,7 +3273,9 @@
               "english_essay_rubric",
               "english_passage",
               "english_question",
-              "tutor_grounding"
+              "tutor_grounding",
+              "gat_question",
+              "gat_set"
             ],
             "title": "Content Kind",
             "type": "string"
@@ -3352,7 +3375,9 @@
               "english_essay_rubric",
               "english_passage",
               "english_question",
-              "tutor_grounding"
+              "tutor_grounding",
+              "gat_question",
+              "gat_set"
             ],
             "title": "Content Kind",
             "type": "string"
@@ -9023,6 +9048,61 @@
         "title": "ExplanationSection",
         "type": "object"
       },
+      "GatAvailability": {
+        "additionalProperties": false,
+        "properties": {
+          "available": {
+            "title": "Available",
+            "type": "boolean"
+          },
+          "next_set": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/GatNextSet"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "open_session_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Open Session Id"
+          },
+          "practice_types": {
+            "items": {
+              "$ref": "#/components/schemas/GatPracticeType"
+            },
+            "title": "Practice Types",
+            "type": "array"
+          },
+          "sets_taken": {
+            "default": 0,
+            "minimum": 0.0,
+            "title": "Sets Taken",
+            "type": "integer"
+          },
+          "sets_total": {
+            "default": 0,
+            "minimum": 0.0,
+            "title": "Sets Total",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "available"
+        ],
+        "title": "GatAvailability",
+        "type": "object"
+      },
       "GatChoice": {
         "additionalProperties": false,
         "properties": {
@@ -9139,6 +9219,409 @@
           "forms"
         ],
         "title": "GatForms",
+        "type": "object"
+      },
+      "GatHistory": {
+        "additionalProperties": false,
+        "properties": {
+          "sessions": {
+            "items": {
+              "$ref": "#/components/schemas/GatHistorySession"
+            },
+            "title": "Sessions",
+            "type": "array"
+          }
+        },
+        "required": [
+          "sessions"
+        ],
+        "title": "GatHistory",
+        "type": "object"
+      },
+      "GatHistorySession": {
+        "additionalProperties": false,
+        "properties": {
+          "deadline_at": {
+            "format": "date-time",
+            "title": "Deadline At",
+            "type": "string"
+          },
+          "is_retake": {
+            "title": "Is Retake",
+            "type": "boolean"
+          },
+          "result": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/GatTestResult"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "session_id": {
+            "format": "uuid",
+            "title": "Session Id",
+            "type": "string"
+          },
+          "started_at": {
+            "format": "date-time",
+            "title": "Started At",
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "in_progress",
+              "submitted"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          }
+        },
+        "required": [
+          "session_id",
+          "title",
+          "is_retake",
+          "status",
+          "started_at",
+          "deadline_at",
+          "result"
+        ],
+        "title": "GatHistorySession",
+        "type": "object"
+      },
+      "GatLearnerChoice": {
+        "additionalProperties": false,
+        "properties": {
+          "key": {
+            "pattern": "^[A-H]$",
+            "title": "Key",
+            "type": "string"
+          },
+          "picture_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Picture Url"
+          },
+          "text": {
+            "title": "Text",
+            "type": "string"
+          }
+        },
+        "required": [
+          "key",
+          "text",
+          "picture_url"
+        ],
+        "title": "GatLearnerChoice",
+        "type": "object"
+      },
+      "GatLearnerPicture": {
+        "additionalProperties": false,
+        "properties": {
+          "alt_text": {
+            "title": "Alt Text",
+            "type": "string"
+          },
+          "url": {
+            "title": "Url",
+            "type": "string"
+          }
+        },
+        "required": [
+          "url",
+          "alt_text"
+        ],
+        "title": "GatLearnerPicture",
+        "type": "object"
+      },
+      "GatNextSet": {
+        "additionalProperties": false,
+        "properties": {
+          "duration_seconds": {
+            "minimum": 1.0,
+            "title": "Duration Seconds",
+            "type": "integer"
+          },
+          "is_retake": {
+            "title": "Is Retake",
+            "type": "boolean"
+          },
+          "question_count": {
+            "minimum": 1.0,
+            "title": "Question Count",
+            "type": "integer"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          }
+        },
+        "required": [
+          "title",
+          "question_count",
+          "duration_seconds",
+          "is_retake"
+        ],
+        "title": "GatNextSet",
+        "type": "object"
+      },
+      "GatPracticeAnswerRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "choice": {
+            "pattern": "^[A-H]$",
+            "title": "Choice",
+            "type": "string"
+          }
+        },
+        "required": [
+          "choice"
+        ],
+        "title": "GatPracticeAnswerRequest",
+        "type": "object"
+      },
+      "GatPracticeAnswerResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "feedback": {
+            "$ref": "#/components/schemas/GatPracticeFeedback"
+          },
+          "position": {
+            "title": "Position",
+            "type": "integer"
+          },
+          "session_id": {
+            "format": "uuid",
+            "title": "Session Id",
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "in_progress",
+              "completed"
+            ],
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "session_id",
+          "position",
+          "status",
+          "feedback"
+        ],
+        "title": "GatPracticeAnswerResponse",
+        "type": "object"
+      },
+      "GatPracticeFeedback": {
+        "additionalProperties": false,
+        "properties": {
+          "choice": {
+            "pattern": "^[A-H]$",
+            "title": "Choice",
+            "type": "string"
+          },
+          "correct": {
+            "title": "Correct",
+            "type": "boolean"
+          },
+          "correct_choice": {
+            "pattern": "^[A-H]$",
+            "title": "Correct Choice",
+            "type": "string"
+          },
+          "explanation": {
+            "title": "Explanation",
+            "type": "string"
+          }
+        },
+        "required": [
+          "choice",
+          "correct",
+          "correct_choice",
+          "explanation"
+        ],
+        "title": "GatPracticeFeedback",
+        "type": "object"
+      },
+      "GatPracticeItem": {
+        "additionalProperties": false,
+        "properties": {
+          "choices": {
+            "items": {
+              "$ref": "#/components/schemas/GatLearnerChoice"
+            },
+            "title": "Choices",
+            "type": "array"
+          },
+          "feedback": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/GatPracticeFeedback"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "marks": {
+            "minimum": 1.0,
+            "title": "Marks",
+            "type": "integer"
+          },
+          "picture": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/GatLearnerPicture"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "position": {
+            "minimum": 1.0,
+            "title": "Position",
+            "type": "integer"
+          },
+          "prompt": {
+            "title": "Prompt",
+            "type": "string"
+          }
+        },
+        "required": [
+          "position",
+          "prompt",
+          "marks",
+          "picture",
+          "choices",
+          "feedback"
+        ],
+        "title": "GatPracticeItem",
+        "type": "object"
+      },
+      "GatPracticeSession": {
+        "additionalProperties": false,
+        "properties": {
+          "completed_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Completed At"
+          },
+          "correct_count": {
+            "minimum": 0.0,
+            "title": "Correct Count",
+            "type": "integer"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/GatPracticeItem"
+            },
+            "title": "Items",
+            "type": "array"
+          },
+          "session_id": {
+            "format": "uuid",
+            "title": "Session Id",
+            "type": "string"
+          },
+          "started_at": {
+            "format": "date-time",
+            "title": "Started At",
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "in_progress",
+              "completed"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "type_key": {
+            "maxLength": 120,
+            "pattern": "^gat-[a-z0-9]+(?:-[a-z0-9]+)*$",
+            "title": "Type Key",
+            "type": "string"
+          },
+          "type_name": {
+            "title": "Type Name",
+            "type": "string"
+          }
+        },
+        "required": [
+          "session_id",
+          "type_key",
+          "type_name",
+          "status",
+          "started_at",
+          "completed_at",
+          "correct_count",
+          "items"
+        ],
+        "title": "GatPracticeSession",
+        "type": "object"
+      },
+      "GatPracticeStartRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "type_key": {
+            "maxLength": 120,
+            "pattern": "^gat-[a-z0-9]+(?:-[a-z0-9]+)*$",
+            "title": "Type Key",
+            "type": "string"
+          }
+        },
+        "required": [
+          "type_key"
+        ],
+        "title": "GatPracticeStartRequest",
+        "type": "object"
+      },
+      "GatPracticeType": {
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "question_count": {
+            "minimum": 1.0,
+            "title": "Question Count",
+            "type": "integer"
+          },
+          "type_key": {
+            "maxLength": 120,
+            "pattern": "^gat-[a-z0-9]+(?:-[a-z0-9]+)*$",
+            "title": "Type Key",
+            "type": "string"
+          }
+        },
+        "required": [
+          "type_key",
+          "name",
+          "question_count"
+        ],
+        "title": "GatPracticeType",
         "type": "object"
       },
       "GatProgress": {
@@ -9584,6 +10067,317 @@
           "form_key"
         ],
         "title": "GatStartRequest",
+        "type": "object"
+      },
+      "GatTestItem": {
+        "additionalProperties": false,
+        "properties": {
+          "choices": {
+            "items": {
+              "$ref": "#/components/schemas/GatLearnerChoice"
+            },
+            "title": "Choices",
+            "type": "array"
+          },
+          "marks": {
+            "minimum": 1.0,
+            "title": "Marks",
+            "type": "integer"
+          },
+          "picture": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/GatLearnerPicture"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "position": {
+            "minimum": 1.0,
+            "title": "Position",
+            "type": "integer"
+          },
+          "prompt": {
+            "title": "Prompt",
+            "type": "string"
+          },
+          "saved_choice": {
+            "anyOf": [
+              {
+                "pattern": "^[A-H]$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Saved Choice"
+          }
+        },
+        "required": [
+          "position",
+          "prompt",
+          "marks",
+          "picture",
+          "choices",
+          "saved_choice"
+        ],
+        "title": "GatTestItem",
+        "type": "object"
+      },
+      "GatTestResult": {
+        "additionalProperties": false,
+        "properties": {
+          "answered": {
+            "minimum": 0.0,
+            "title": "Answered",
+            "type": "integer"
+          },
+          "is_retake": {
+            "title": "Is Retake",
+            "type": "boolean"
+          },
+          "max_score": {
+            "minimum": 1.0,
+            "title": "Max Score",
+            "type": "integer"
+          },
+          "percentage": {
+            "maximum": 100.0,
+            "minimum": 0.0,
+            "title": "Percentage",
+            "type": "number"
+          },
+          "score": {
+            "minimum": 0.0,
+            "title": "Score",
+            "type": "integer"
+          },
+          "session_id": {
+            "format": "uuid",
+            "title": "Session Id",
+            "type": "string"
+          },
+          "submitted_at": {
+            "format": "date-time",
+            "title": "Submitted At",
+            "type": "string"
+          },
+          "timed_out": {
+            "title": "Timed Out",
+            "type": "boolean"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          },
+          "types": {
+            "items": {
+              "$ref": "#/components/schemas/GatTypeScore"
+            },
+            "title": "Types",
+            "type": "array"
+          },
+          "unanswered": {
+            "minimum": 0.0,
+            "title": "Unanswered",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "session_id",
+          "title",
+          "is_retake",
+          "submitted_at",
+          "timed_out",
+          "score",
+          "max_score",
+          "percentage",
+          "answered",
+          "unanswered",
+          "types"
+        ],
+        "title": "GatTestResult",
+        "type": "object"
+      },
+      "GatTestSaveReceipt": {
+        "additionalProperties": false,
+        "properties": {
+          "position": {
+            "title": "Position",
+            "type": "integer"
+          },
+          "response_revision": {
+            "title": "Response Revision",
+            "type": "integer"
+          },
+          "saved": {
+            "const": true,
+            "title": "Saved",
+            "type": "boolean"
+          },
+          "saved_at": {
+            "format": "date-time",
+            "title": "Saved At",
+            "type": "string"
+          },
+          "session_id": {
+            "format": "uuid",
+            "title": "Session Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "session_id",
+          "position",
+          "saved",
+          "saved_at",
+          "response_revision"
+        ],
+        "title": "GatTestSaveReceipt",
+        "type": "object"
+      },
+      "GatTestSaveRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "choice": {
+            "pattern": "^[A-H]$",
+            "title": "Choice",
+            "type": "string"
+          },
+          "expected_revision": {
+            "minimum": 0.0,
+            "title": "Expected Revision",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "choice",
+          "expected_revision"
+        ],
+        "title": "GatTestSaveRequest",
+        "type": "object"
+      },
+      "GatTestSession": {
+        "additionalProperties": false,
+        "properties": {
+          "deadline_at": {
+            "format": "date-time",
+            "title": "Deadline At",
+            "type": "string"
+          },
+          "expired": {
+            "title": "Expired",
+            "type": "boolean"
+          },
+          "instructions": {
+            "title": "Instructions",
+            "type": "string"
+          },
+          "is_retake": {
+            "title": "Is Retake",
+            "type": "boolean"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/GatTestItem"
+            },
+            "title": "Items",
+            "type": "array"
+          },
+          "response_revision": {
+            "minimum": 0.0,
+            "title": "Response Revision",
+            "type": "integer"
+          },
+          "result": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/GatTestResult"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "server_time": {
+            "format": "date-time",
+            "title": "Server Time",
+            "type": "string"
+          },
+          "session_id": {
+            "format": "uuid",
+            "title": "Session Id",
+            "type": "string"
+          },
+          "started_at": {
+            "format": "date-time",
+            "title": "Started At",
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "in_progress",
+              "submitted"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          }
+        },
+        "required": [
+          "session_id",
+          "title",
+          "instructions",
+          "is_retake",
+          "status",
+          "started_at",
+          "deadline_at",
+          "server_time",
+          "expired",
+          "response_revision",
+          "items",
+          "result"
+        ],
+        "title": "GatTestSession",
+        "type": "object"
+      },
+      "GatTypeScore": {
+        "additionalProperties": false,
+        "properties": {
+          "max_score": {
+            "minimum": 1.0,
+            "title": "Max Score",
+            "type": "integer"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "score": {
+            "minimum": 0.0,
+            "title": "Score",
+            "type": "integer"
+          },
+          "type_key": {
+            "maxLength": 120,
+            "pattern": "^gat-[a-z0-9]+(?:-[a-z0-9]+)*$",
+            "title": "Type Key",
+            "type": "string"
+          }
+        },
+        "required": [
+          "type_key",
+          "name",
+          "score",
+          "max_score"
+        ],
+        "title": "GatTypeScore",
         "type": "object"
       },
       "GiveUpResponse": {
@@ -12124,6 +12918,7 @@
             "enum": [
               "mathematics",
               "english",
+              "gat",
               "editorial"
             ],
             "title": "Dimension",
@@ -12686,7 +13481,9 @@
               "english_essay_rubric",
               "english_passage",
               "english_question",
-              "tutor_grounding"
+              "tutor_grounding",
+              "gat_question",
+              "gat_set"
             ],
             "title": "Content Kind",
             "type": "string"
@@ -12835,7 +13632,9 @@
               "english_essay_rubric",
               "english_passage",
               "english_question",
-              "tutor_grounding"
+              "tutor_grounding",
+              "gat_question",
+              "gat_set"
             ],
             "title": "Content Kind",
             "type": "string"
@@ -15252,7 +16051,9 @@
                     "english_essay_rubric",
                     "english_passage",
                     "english_question",
-                    "tutor_grounding"
+                    "tutor_grounding",
+                    "gat_question",
+                    "gat_set"
                   ],
                   "type": "string"
                 },
@@ -15790,7 +16591,9 @@
                     "english_essay_rubric",
                     "english_passage",
                     "english_question",
-                    "tutor_grounding"
+                    "tutor_grounding",
+                    "gat_question",
+                    "gat_set"
                   ],
                   "type": "string"
                 },
@@ -16157,7 +16960,9 @@
                 "english_essay_rubric",
                 "english_passage",
                 "english_question",
-                "tutor_grounding"
+                "tutor_grounding",
+                "gat_question",
+                "gat_set"
               ],
               "title": "Kind",
               "type": "string"
@@ -16317,7 +17122,9 @@
                 "english_essay_rubric",
                 "english_passage",
                 "english_question",
-                "tutor_grounding"
+                "tutor_grounding",
+                "gat_question",
+                "gat_set"
               ],
               "title": "Kind",
               "type": "string"
@@ -16467,7 +17274,9 @@
                 "english_essay_rubric",
                 "english_passage",
                 "english_question",
-                "tutor_grounding"
+                "tutor_grounding",
+                "gat_question",
+                "gat_set"
               ],
               "title": "Kind",
               "type": "string"
@@ -16617,7 +17426,9 @@
                 "english_essay_rubric",
                 "english_passage",
                 "english_question",
-                "tutor_grounding"
+                "tutor_grounding",
+                "gat_question",
+                "gat_set"
               ],
               "title": "Kind",
               "type": "string"
@@ -21935,6 +22746,7 @@
     },
     "/api/v1/content-assets/{content_kind}/{stable_key}/{asset_key}": {
       "get": {
+        "description": "GAT pictures live in the database. Learners name their own session and the picture's hash,\nso a URL never says which question of the bank it belongs to.",
         "operationId": "getContentAsset",
         "parameters": [
           {
@@ -21944,7 +22756,10 @@
             "schema": {
               "enum": [
                 "lesson",
-                "question"
+                "question",
+                "gat_question",
+                "gat_test",
+                "gat_practice"
               ],
               "title": "Content Kind",
               "type": "string"
@@ -27839,6 +28654,1197 @@
         "summary": "Get authenticated objective-English lesson progress and retry counts",
         "tags": [
           "english"
+        ]
+      }
+    },
+    "/api/v1/gat/availability": {
+      "get": {
+        "operationId": "getGatAvailability",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GatAvailability"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Request Entity Too Large"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Too Many Requests"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Internal Server Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Availability",
+        "tags": [
+          "gat"
+        ]
+      }
+    },
+    "/api/v1/gat/practice-sessions": {
+      "post": {
+        "operationId": "startGatPracticeSession",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "maxLength": 200,
+              "minLength": 1,
+              "title": "Idempotency-Key",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GatPracticeStartRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GatPracticeSession"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Request Entity Too Large"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Too Many Requests"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Internal Server Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Start Practice",
+        "tags": [
+          "gat"
+        ]
+      }
+    },
+    "/api/v1/gat/practice-sessions/{session_id}": {
+      "get": {
+        "operationId": "getGatPracticeSession",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "session_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Session Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GatPracticeSession"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Request Entity Too Large"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Too Many Requests"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Internal Server Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Practice Session",
+        "tags": [
+          "gat"
+        ]
+      }
+    },
+    "/api/v1/gat/practice-sessions/{session_id}/answers/{position}": {
+      "put": {
+        "operationId": "answerGatPracticeQuestion",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "session_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Session Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "position",
+            "required": true,
+            "schema": {
+              "maximum": 1000,
+              "minimum": 1,
+              "title": "Position",
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GatPracticeAnswerRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GatPracticeAnswerResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Request Entity Too Large"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Too Many Requests"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Internal Server Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Answer Practice",
+        "tags": [
+          "gat"
+        ]
+      }
+    },
+    "/api/v1/gat/test-sessions": {
+      "get": {
+        "operationId": "listGatSetSessions",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GatHistory"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Request Entity Too Large"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Too Many Requests"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Internal Server Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "History",
+        "tags": [
+          "gat"
+        ]
+      },
+      "post": {
+        "operationId": "startGatSetSession",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "maxLength": 200,
+              "minLength": 1,
+              "title": "Idempotency-Key",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GatTestSession"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Request Entity Too Large"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Too Many Requests"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Internal Server Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Start Test",
+        "tags": [
+          "gat"
+        ]
+      }
+    },
+    "/api/v1/gat/test-sessions/{session_id}": {
+      "get": {
+        "operationId": "getGatSetSession",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "session_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Session Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GatTestSession"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Request Entity Too Large"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Too Many Requests"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Internal Server Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Test Session",
+        "tags": [
+          "gat"
+        ]
+      }
+    },
+    "/api/v1/gat/test-sessions/{session_id}/responses/{position}": {
+      "put": {
+        "operationId": "saveGatSetAnswer",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "session_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Session Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "position",
+            "required": true,
+            "schema": {
+              "maximum": 1000,
+              "minimum": 1,
+              "title": "Position",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "maxLength": 200,
+              "minLength": 1,
+              "title": "Idempotency-Key",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GatTestSaveRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GatTestSaveReceipt"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Request Entity Too Large"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Too Many Requests"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Internal Server Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Save Answer",
+        "tags": [
+          "gat"
+        ]
+      }
+    },
+    "/api/v1/gat/test-sessions/{session_id}/submit": {
+      "post": {
+        "operationId": "submitGatSetSession",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "session_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Session Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GatTestResult"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Request Entity Too Large"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Too Many Requests"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Internal Server Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Submit Test",
+        "tags": [
+          "gat"
         ]
       }
     },

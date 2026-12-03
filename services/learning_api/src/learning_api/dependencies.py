@@ -906,6 +906,14 @@ LearnerPreferencesWriteRateLimitDependency = Annotated[
     None,
     Depends(_rate_limit_dependency("learner_preferences_write")),
 ]
+GatReadRateLimitDependency = Annotated[
+    None,
+    Depends(_rate_limit_dependency("gat_read")),
+]
+GatWriteRateLimitDependency = Annotated[
+    None,
+    Depends(_rate_limit_dependency("gat_write")),
+]
 AdminWriteRateLimitDependency = Annotated[
     None,
     Depends(_rate_limit_dependency("admin_write")),

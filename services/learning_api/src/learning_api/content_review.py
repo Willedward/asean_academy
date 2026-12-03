@@ -23,6 +23,15 @@ from question_bank.english_models import (
     EnglishObjectiveQuestion,
     EnglishPassage,
 )
+from question_bank.gat_bank import (
+    QUESTION_KIND,
+    SET_KIND,
+    GatBankSource,
+    bank_question_hash,
+    bank_set_hash,
+    question_fingerprint,
+    set_fingerprint,
+)
 from question_bank.practice import public_question
 from question_bank.repository import content_hash
 
@@ -326,7 +335,79 @@ def build_catalogue_review_items(catalogue: CourseCatalogue) -> list[CatalogueRe
     )
     items.extend(_tutor_grounding_review_items(catalogue.repository_root))
     items.extend(_english_review_items(catalogue))
+    items.extend(_gat_review_items(catalogue.gat_bank_source))
     return items
+
+
+def _gat_review_items(source: GatBankSource | None) -> list[CatalogueReviewItem]:
+    """Every question, and every set pinned to the exact question revisions in it."""
+
+    if source is None:
+        return []
+    bank = source.bank
+    questions, names = bank.by_key, bank.type_names
+    items = []
+    for item_set in bank.sets:
+        dependencies = []
+        for position, reference in enumerate(item_set.items, 1):
+            question = questions[reference.question_key]
+            fingerprint = question_fingerprint(question, names[question.type_key])
+            items.append(
+                CatalogueReviewItem(
+                    QUESTION_KIND,
+                    question.stable_key,
+                    question.revision,
+                    bank_question_hash(question),
+                    fingerprint,
+                    f"{names[question.type_key]} ({question.stable_key})",
+                    question.status,
+                    {**question.model_dump(mode="json"), "type_name": names[question.type_key]},
+                    difficulty=question.difficulty,
+                    position=position,
+                    batch_id=item_set.stable_key,
+                    unit_key=question.type_key,
+                )
+            )
+            dependencies.append(
+                {
+                    "kind": QUESTION_KIND,
+                    "stable_key": question.stable_key,
+                    "pinned_revision": question.revision,
+                    "fingerprint": fingerprint,
+                    "content": {
+                        "status": question.status,
+                        "type_name": names[question.type_key],
+                        "difficulty": question.difficulty,
+                        "correct_choice": question.correct_choice,
+                    },
+                }
+            )
+        items.append(
+            CatalogueReviewItem(
+                SET_KIND,
+                item_set.stable_key,
+                item_set.revision,
+                bank_set_hash(item_set, questions),
+                set_fingerprint(item_set, bank),
+                item_set.title,
+                item_set.status,
+                item_set,
+                position=item_set.rotation,
+                batch_id=item_set.stable_key,
+                review_dependencies=tuple(dependencies),
+            )
+        )
+    return items
+
+
+def _subject_dimension(kind: str) -> str:
+    if kind.startswith("english_"):
+        return "english"
+    return "gat" if kind.startswith("gat_") else "mathematics"
+
+
+def _subject_label(dimension: str) -> str:
+    return {"english": "English", "gat": "GAT"}.get(dimension, "Mathematics")
 
 
 def _tutor_grounding_review_items(repository_root: Path) -> list[CatalogueReviewItem]:
@@ -498,26 +579,45 @@ def _serialize_item(item: CatalogueReviewItem, reviews: dict, lifecycle: dict) -
     english = reviews.get((*base, "english"))
     editorial = reviews.get((*base, "editorial"))
     latest_request = lifecycle.get(base)
-    subject_dimension = "english" if item.kind.startswith("english_") else "mathematics"
-    subject_review = english if subject_dimension == "english" else mathematics
+    subject_dimension = _subject_dimension(item.kind)
+    subject_review = reviews.get((*base, subject_dimension))
     decisions = [row["decision"] for row in (subject_review, editorial) if row]
     all_approved = len(decisions) == 2 and all(value == "approved" for value in decisions)
+    # A GAT set is released with its questions, so each one counts at its exact revision.
+    question_reviews = [
+        reviews.get((dependency["kind"], dependency["stable_key"], dependency["fingerprint"], name))
+        for dependency in (item.review_dependencies if item.kind == SET_KIND else ())
+        for name in (subject_dimension, "editorial")
+    ]
+    waiting = sum(
+        any(row is None or row["decision"] != "approved" for row in question_reviews[at : at + 2])
+        for at in range(0, len(question_reviews), 2)
+    )
+    all_approved = all_approved and not waiting
     active_request = latest_request
     if latest_request and latest_request["action"] == "publish":
         if not all_approved:
             active_request = None
         else:
             latest_review_at = max(
-                row["created_at"] for row in (subject_review, editorial) if row is not None
+                row["created_at"]
+                for row in (subject_review, editorial, *question_reviews)
+                if row is not None
             )
             if latest_request["created_at"] < latest_review_at:
                 active_request = None
     blockers = []
     if subject_review is None or subject_review["decision"] != "approved":
-        subject_label = "English" if subject_dimension == "english" else "Mathematics"
+        subject_label = _subject_label(subject_dimension)
         blockers.append(f"{subject_label} approval is required.")
     if editorial is None or editorial["decision"] != "approved":
         blockers.append("Editorial approval is required.")
+    if waiting:
+        blockers.append(
+            f"{waiting} of {len(question_reviews) // 2} questions still need GAT or editorial approval."
+        )
+    if item.kind == QUESTION_KIND and not blockers:
+        blockers.append(f"Questions are released with their set, {item.batch_id}.")
     if item.kind in {"lesson", "english_lesson"} and not item.model.sections:
         blockers.append("The lesson has no learning sections.")
     if item.source_status == "retired":
@@ -563,6 +663,7 @@ def _serialize_item(item: CatalogueReviewItem, reviews: dict, lifecycle: dict) -
         "review_state": state,
         "mathematics_review": _review_summary(mathematics),
         "english_review": _review_summary(english),
+        "gat_review": _review_summary(reviews.get((*base, "gat"))),
         "editorial_review": _review_summary(editorial),
         "lifecycle_request": _lifecycle_summary(active_request),
         "blockers": blockers,
@@ -570,7 +671,8 @@ def _serialize_item(item: CatalogueReviewItem, reviews: dict, lifecycle: dict) -
         and not blockers
         and item.source_status not in {"published", "retired"}
         and not (active_request and active_request["action"] == "publish"),
-        "can_request_retirement": item.source_status == "published"
+        "can_request_retirement": item.kind != QUESTION_KIND
+        and item.source_status == "published"
         and not (active_request and active_request["action"] == "retire"),
     }
 
@@ -628,6 +730,8 @@ def list_review_queue(
         "english_assessment_form": 8,
         "english_essay_prompt": 9,
         "english_essay_rubric": 10,
+        "gat_set": 11,
+        "gat_question": 12,
     }
     items.sort(
         key=lambda item: (
@@ -942,6 +1046,17 @@ def student_preview(catalogue: CourseCatalogue, kind: str, stable_key: str) -> d
             "subject": course.subject,
             "units": [unit.model_dump(mode="json") for unit in course.units],
         }
+    elif kind == QUESTION_KIND:
+        content = {
+            key: item.model[key]
+            for key in ("stable_key", "revision", "prompt", "picture", "choices", "marks")
+        }
+    elif kind == SET_KIND:
+        content = {
+            key: value
+            for key, value in item.model.model_dump(mode="json").items()
+            if key in {"stable_key", "revision", "title", "instructions", "duration_seconds"}
+        } | {"question_count": len(item.model.items)}
     else:
         raise BetaOperationsError(
             "content_preview_unavailable",
@@ -1021,16 +1136,16 @@ def bulk_reviewer_preview(catalogue: CourseCatalogue, body) -> dict:
 
 
 def _assert_review_dimension(item, administrator, dimension):
-    required = "english" if item.kind.startswith("english_") else "mathematics"
+    required = _subject_dimension(item.kind)
     if dimension != "editorial" and dimension != required:
-        label = "English" if required == "english" else "Mathematics"
+        label = _subject_label(required)
         raise BetaOperationsError(
             "content_review_dimension_mismatch",
             f"This item requires {label} or editorial review.",
             422,
         )
     if dimension == required and administrator.role != "academic_admin":
-        label = "English" if required == "english" else "Mathematics"
+        label = _subject_label(required)
         raise BetaOperationsError(
             "academic_review_required",
             f"Only an academic administrator can record {label} review.",
@@ -1257,7 +1372,10 @@ def request_lifecycle(repository, catalogue, administrator, kind, stable_key, bo
             "select email from profiles where id=%s", (administrator.learner_id,)
         ).fetchone()
     instruction = (
-        "Create a new reviewed/published Git revision with unchanged reviewed content, then run the release gate and importer."
+        "Set the same revision of the set and its questions to published or retired in Git, "
+        "then run the release gate and importer. The importer checks this request."
+        if kind == SET_KIND
+        else "Create a new reviewed/published Git revision with unchanged reviewed content, then run the release gate and importer."
         if body.action == "publish"
         else "Create a new retired Git revision, then run the release gate and importer. Historical attempts remain pinned."
     )
@@ -1277,16 +1395,18 @@ def verify_release_workflow(connection, catalogue: CourseCatalogue, *, items=Non
             continue
         checked += 1
         serialized = _serialize_item(item, reviews, lifecycle)
-        subject = "english" if item.kind.startswith("english_") else "mathematics"
+        subject = _subject_dimension(item.kind)
         subject_review = serialized[f"{subject}_review"]
         if subject_review is None or subject_review["decision"] != "approved":
-            failures.append(f"{item.kind}:{item.stable_key} lacks {subject.title()} approval")
+            failures.append(
+                f"{item.kind}:{item.stable_key} lacks {_subject_label(subject)} approval"
+            )
         if (
             serialized["editorial_review"] is None
             or serialized["editorial_review"]["decision"] != "approved"
         ):
             failures.append(f"{item.kind}:{item.stable_key} lacks editorial approval")
-        if item.source_status in {"published", "retired"}:
+        if item.source_status in {"published", "retired"} and item.kind != QUESTION_KIND:
             required_action = "retire" if item.source_status == "retired" else "publish"
             request = serialized["lifecycle_request"]
             if request is None or request["action"] != required_action:

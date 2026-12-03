@@ -7,6 +7,7 @@ import {
   type ContentAsset,
   type ContentBlock,
 } from "@/components/math-content";
+import { GatReviewPreview } from "@/components/gat-review-preview";
 import { Button } from "@/components/ui/button";
 import {
   adminRequest,
@@ -230,14 +231,21 @@ function ReviewDependencies({ preview }: { preview: ContentPreview }) {
     </details>
   ));
 }
-type ReviewDimension = "mathematics" | "english" | "editorial";
+type ReviewDimension = "mathematics" | "english" | "gat" | "editorial";
+const SUBJECT_LABELS = {
+  mathematics: "Mathematics",
+  english: "English",
+  gat: "GAT",
+} as const;
 
 function academicDimension(item: Pick<ContentItem, "content_kind">) {
+  if (item.content_kind.startsWith("gat_")) return "gat";
   return item.content_kind.startsWith("english_") ? "english" : "mathematics";
 }
 
 function dimensionReview(item: ContentItem, dimension: ReviewDimension) {
   if (dimension === "english") return item.english_review;
+  if (dimension === "gat") return item.gat_review;
   if (dimension === "mathematics") return item.mathematics_review;
   return item.editorial_review;
 }
@@ -321,6 +329,8 @@ export function ReviewerPreview({
   onDiagramComment?: (assetKey: string) => void;
 }) {
   const content = preview.review_content;
+  if (preview.content_kind.startsWith("gat_"))
+    return <GatReviewPreview preview={preview} />;
   if (preview.content_kind === "english_essay_prompt") {
     const prompt = content as unknown as {
       title: string;
@@ -805,7 +815,9 @@ function ReviewSummary({ item }: { item: ContentItem }) {
         const review = dimensionReview(item, dimension);
         return (
           <div className="rounded-xl border p-3" key={dimension}>
-            <p className="m-0 font-bold capitalize">{dimension}</p>
+            <p className="m-0 font-bold capitalize">
+              {dimension === "gat" ? "GAT" : dimension}
+            </p>
             {review ? (
               <>
                 <p className="my-1 capitalize">{label(review.decision)}</p>
@@ -852,11 +864,9 @@ function BulkReviewSession({
   scope: "batch" | "unit" | "route";
   scopeKey: string;
 }) {
-  const subjectDimension: ReviewDimension = items.some((item) =>
-    item.content_kind.startsWith("english_"),
-  )
-    ? "english"
-    : "mathematics";
+  const subjects = items.map(academicDimension);
+  const subjectDimension =
+    subjects.find((subject) => subject !== "mathematics") ?? "mathematics";
   const [selected, setSelected] = useState<Set<string>>(
     () => new Set(items.map(itemIdentity)),
   );
@@ -1053,7 +1063,7 @@ function BulkReviewSession({
             value={dimension}
           >
             <option disabled={!academic} value={subjectDimension}>
-              {subjectDimension === "english" ? "English" : "Mathematics"}
+              {SUBJECT_LABELS[subjectDimension]}
             </option>
             <option value="editorial">Editorial</option>
           </select>
@@ -1250,7 +1260,7 @@ function ItemActions({
             value={dimension}
           >
             <option disabled={!academic} value={subjectDimension}>
-              {subjectDimension === "english" ? "English" : "Mathematics"}
+              {SUBJECT_LABELS[subjectDimension]}
             </option>
             <option value="editorial">Editorial</option>
           </select>
@@ -1504,7 +1514,7 @@ export function ContentReviewPanel({ academic }: { academic: boolean }) {
   return (
     <div className="space-y-6">
       <p>
-        Review Mathematics and English content directly from Git-authored
+        Review Mathematics, English and GAT content directly from Git-authored
         sources. Protected previews include answers, explanations, passages and
         tutor calibration material; decisions remain append-only and tied to the
         exact content hash.
@@ -1614,6 +1624,8 @@ export function ContentReviewPanel({ academic }: { academic: boolean }) {
             <option value="english_essay_rubric">English essay rubric</option>
             <option value="english_passage">English passage</option>
             <option value="english_question">English question</option>
+            <option value="gat_set">GAT set</option>
+            <option value="gat_question">GAT question</option>
             <option value="tutor_grounding">Tutor grounding</option>
           </select>
         </label>

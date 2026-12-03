@@ -11,7 +11,7 @@ from uuid import UUID
 from .learner_clock import DEFAULT_LEARNER_TIMEZONE, valid_timezone
 
 DEFAULT_REPOSITORY_ROOT = Path(__file__).resolve().parents[4]
-REQUIRED_SCHEMA_REVISION = "202612030063"
+REQUIRED_SCHEMA_REVISION = "202612040064"
 # Catches a model left over from the other provider; names are otherwise free to change.
 _GEMINI_MODEL_PATTERN = re.compile(r"^gemini-", re.IGNORECASE)
 _OPENAI_MODEL_PATTERN = re.compile(r"^(gpt-|chatgpt-|o\d)", re.IGNORECASE)
@@ -71,6 +71,8 @@ class Settings:
     supabase_anon_key: str | None = None
     supabase_jwt_audience: str = "authenticated"
     e2e_auth_secret: str | None = None
+    # Opens GAT to enrolled learners, and only when published sets exist. Off until William decides.
+    gat_enabled: bool = False
     gat_test_preview_enabled: bool = False
     essay_job_test_preview_enabled: bool = False
     engagement_test_preview_enabled: bool = False
@@ -229,6 +231,7 @@ class Settings:
             engagement_test_preview_enabled=_boolean(
                 "ASEAN_ACADEMY_ENGAGEMENT_TEST_PREVIEW_ENABLED", False
             ),
+            gat_enabled=_boolean("ASEAN_ACADEMY_GAT_ENABLED", False),
             gat_test_preview_enabled=_boolean("ASEAN_ACADEMY_GAT_TEST_PREVIEW_ENABLED", False),
             rate_limits_enabled=_boolean("ASEAN_ACADEMY_RATE_LIMITS_ENABLED", True),
             abuse_hash_secret=os.getenv(

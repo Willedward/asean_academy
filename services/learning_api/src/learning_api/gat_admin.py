@@ -16,6 +16,18 @@ TABLES = (
     "gat_responses",
     "gat_save_keys",
 )
+LEARNER_TABLES = (
+    ("gat_test_sessions", "student_id=%s"),
+    ("gat_test_session_keys", "student_id=%s"),
+    ("gat_test_responses", "session_id in (select id from gat_test_sessions where student_id=%s)"),
+    ("gat_test_save_keys", "session_id in (select id from gat_test_sessions where student_id=%s)"),
+    ("gat_practice_sessions", "student_id=%s"),
+    ("gat_practice_session_keys", "student_id=%s"),
+    (
+        "gat_practice_items",
+        "session_id in (select id from gat_practice_sessions where student_id=%s)",
+    ),
+)
 PURPOSES = ("practice", "baseline", "endline")
 
 
@@ -128,15 +140,20 @@ def deletion_fingerprint(connection, learner_id):
     Source rows are hashed on the server and never returned to the administrator.
     This complements the existing whole-account counts; no new retention policy.
     """
-    if not available(connection):
-        return "gat-absent"
-    digest = hashlib.sha256(b"gat-deletion-snapshot-v1")
-    for table, condition in (
+    preview = (
         ("gat_sessions", "student_id=%s"),
         ("gat_session_keys", "student_id=%s"),
         ("gat_responses", "session_id in (select id from gat_sessions where student_id=%s)"),
         ("gat_save_keys", "session_id in (select id from gat_sessions where student_id=%s)"),
-    ):
+    )
+    learner = connection.execute(
+        "select to_regclass('public.gat_test_sessions') is not null as present"
+    ).fetchone()["present"]
+    tables = (preview if available(connection) else ()) + (LEARNER_TABLES if learner else ())
+    if not tables:
+        return "gat-absent"
+    digest = hashlib.sha256(b"gat-deletion-snapshot-v1")
+    for table, condition in tables:
         # Hash private rows solely for freshness; never include them in a preview/API/log.
         for row in connection.execute(
             f"select to_jsonb(records)::text as value from {table} records where {condition} order by to_jsonb(records)::text",
