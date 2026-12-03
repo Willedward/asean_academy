@@ -44,6 +44,10 @@ const BROWSER_MARKING_TO_REMOVE = [
   "screens/tutor-source.ts",
 ];
 
+/* Files that read only the server's verdict on an attempt (AttemptResponse.correct), never an answer. They match the
+ * pattern below by name only; each must stay free of answer fields and bundled banks. */
+const SERVER_VERDICT_READERS = ["api/use-practice-session.ts"];
+
 const ANSWERS = /canonical_answer|canonicalAnswer|accepted_answers|acceptedAnswers|answerIndex|answerCell|correctIndex|"correct"|\.correct\b|(maths-bank|english-course|sample-course|sample-diagnostic|reserve-questions)\.json/;
 
 const here = resolve(__dirname);
@@ -61,8 +65,12 @@ describe("browser marking is burned down, never added (F-02)", () => {
     .sort();
 
   it("no new file reads answers or a bundled bank", () => {
-    const added = found.filter((f) => !BROWSER_MARKING_TO_REMOVE.includes(f));
+    const added = found.filter((f) => !BROWSER_MARKING_TO_REMOVE.includes(f) && !SERVER_VERDICT_READERS.includes(f));
     expect(added, "mark through the API instead (see the comment at the top of this file)").toEqual([]);
+  });
+  it("server-verdict readers never touch answer fields or a bundled bank", () => {
+    const strict = /canonical_answer|canonicalAnswer|accepted_answers|acceptedAnswers|answerIndex|answerCell|correctIndex|(maths-bank|english-course|sample-course|sample-diagnostic|reserve-questions)\.json|answer-check/;
+    for (const f of SERVER_VERDICT_READERS) expect(strict.test(readFileSync(join(here, f), "utf8")), f).toBe(false);
   });
   it("the list is kept current: files that no longer read answers come off it", () => {
     const stale = BROWSER_MARKING_TO_REMOVE.filter((f) => !found.includes(f));

@@ -20,6 +20,11 @@ const SHELL_TARGETS = new Set(["map", "island", "lesson", "notes", "checkpoint",
 
 const REVIEW_TARGETS = new Set(["review", "review-list", "try-again"]);
 
+/** A practice session link from the API ("/practice/<id>") opens the paper in the new UI (port slice 3a). */
+export function islandsHref(href: string): string {
+  return href.startsWith("/practice/") ? `/islands${href}` : href;
+}
+
 /** Pages of the app as it is today, for buttons whose screen is not ported yet. */
 const PAGE_HREF: Record<string, string> = { me: "/progress" };
 const TARGET_HREF: Record<string, string> = {
@@ -64,7 +69,7 @@ export function liveRoute(target: string, islands: LiveIsland[], home: LearningH
   if ((what === "lesson" || what === "notes" || what === "practise" || what === "retry") && arg && arg2 !== undefined) return lessonAnswer(byKey(arg), Number(arg2) || 0);
   if ((what === "checkpoint" || what === "checkpoint-answers") && arg) return checkpointAnswer(byKey(arg), home);
   /* reviews that are due: the API's own retry session when it is the next action, else the Learn page that lists them */
-  if (REVIEW_TARGETS.has(what)) return home?.next_action?.type === "retry_practice" ? { href: home.next_action.href } : { href: "/learn" };
+  if (REVIEW_TARGETS.has(what)) return home?.next_action?.type === "retry_practice" ? { href: islandsHref(home.next_action.href) } : { href: "/learn" };
   if (SHELL_TARGETS.has(what)) return null;
   if (TARGET_HREF[what]) return { href: TARGET_HREF[what] };
   if (what.startsWith("english")) return { href: "/english" };
