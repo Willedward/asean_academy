@@ -21,6 +21,8 @@ Updated 1 December 2026, Asia/Singapore. [Planning index](README.md).
   The last verified integration fetch was 28 November. Refresh refs before choosing the release
   candidate and reconcile any new integration changes. The pushed checklist checkpoint is
   `c6c07409`. [Reconciliation audit](evidence/REPOSITORY_RECONCILIATION_AUDIT_2026_11_16.md).
+- **Scope change, 3 December** — league in January; GAT stays in the December beta; no parent consent
+  needed for the AI tutor. This overrides the release scope below where they differ.
 - **Release scope** — Maths, English, GAT, leagues, real automated essay feedback and the
   tutor. Late December invited free beta and early January paid pilot are planning targets.
   The paid gate includes at least 14 meaningful beta days and a witnessed league rollover.

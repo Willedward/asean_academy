@@ -20,6 +20,11 @@ rollover before charging families. William and Alvaro each report 30–40 total 
 per week, including other work. Use completed work and remaining gates before
 forecasting a date. [Launch roadmap](LAUNCH_EXECUTION_ROADMAP_2026_11_16.md).
 
+**Scope decisions, 3 December 2026 (William):** the league moves to January and is not in the December
+beta. GAT stays in the December beta, so its blueprint in step 3 is now urgent. The AI tutor needs no parent
+consent; essay feedback keeps its guardian consent gate. These override the target above where they differ.
+Still open: whether the paid pilot waits for a witnessed league rollover.
+
 ## Human actions in execution order
 
 Start with access in step 1, then let steps 2–8 overlap as work becomes ready. Begin step 9
@@ -141,6 +146,8 @@ still apply.
   [Tutor integration and safety outcomes](platform/AI_TUTOR_FRONTEND_BACKEND_HANDOFF.md).
 
 ### 6. Approve production reward and league rules
+
+**Timing:** for January, decided 3 December.
 
 - [ ] **William and the safeguarding/product owner** choose eligible users and cohorts,
   which verified activities earn XP or extend a streak, GAT eligibility, caps,

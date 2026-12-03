@@ -18,6 +18,7 @@ William confirmed:
 - CTO availability after the pause: 30–40 hours/week. Alvaro and reviewers are part-time; their exact committed hours are not yet known.
 - Development resources: one Claude Max subscription, multiple ChatGPT Plus accounts with Codex access, and multiple Claude Pro accounts. Plan for several independent AI work sessions; the exact available seats/limits are checked at restart. This is a development-capacity assumption, not extra human reviewer hours.
 - Target an invited free beta at the end of December, followed by a small paid pilot in early January.
+- **Changed 3 December 2026 (William):** the league moves to January. GAT stays in the December beta. The rest of this plan still describes the original scope.
 - Mathematics, English, GAT, leagues and automated essay marking are all required. They are not optional deferrals in this plan.
 - Start with Indonesia and an Indonesian collecting business/bank account. Keep a practical route for Malaysian/Vietnamese cardholders, without assuming a second payment provider is necessary.
 

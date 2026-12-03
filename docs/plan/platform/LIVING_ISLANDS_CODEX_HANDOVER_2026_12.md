@@ -85,7 +85,22 @@ Then fix what only shows up once combined:
 - [ ] No browser run covers a failed English checkpoint and its retry, or the league and GAT previews switched off.
 - [ ] Phone layouts were barely checked in a browser. Check every ported screen at 390 px.
 
-### 2. Slice 8: English mocks and essays (the last unbuilt screens)
+### 2. GAT for the December beta
+
+Slice 10 gives the timed test screen only. Today there are 6 synthetic questions on test-only routes.
+
+- [ ] **William first:** approve the blueprint (checklist step 3). Prepare a short proposal to react to.
+  The roadmap suggests 60 practice items, 30 baseline, 30 endline and 8 strategy lessons. Don't author
+  real questions before approval.
+- [ ] Can start now: design the contract additions (an image field for questions and choices, names for
+  question types), publication, learner access, and production routes with the same rules as the test
+  ones (server deadline, server marking). See [backend extensions](BACKEND_EXTENSIONS_ARCHITECTURE_2026_12.md) §7.
+- [ ] After approval: author original questions, then human academic and editorial review.
+  `living-islands-next/tools/gat-bank` can export the prototype generator's output as draft material.
+- [ ] Make the copy match the real form. The lighthouse card promises "100 questions in 60 minutes".
+- [ ] Replace the test gate for GAT only when the content is approved and published.
+
+### 3. Slice 8: English mocks and essays (the last unbuilt screens)
 
 Spec: [wiring dossier, slices 7–11](LIVING_ISLANDS_WIRING_SLICES_7_TO_11.md), "Slice 8". Build on 7b,
 whose diagnostic route is meant to be reused for mocks. Essays go up to self-review; live automated
@@ -93,12 +108,12 @@ feedback stays "not released" behind the
 [release gate](../content/english/ENGLISH_ESSAY_LIVE_RELEASE_GATE.md).
 Do not carry over the prototype's promise of human "alumnus" marking in about 3 days: nothing provides it.
 
-### 3. Mixed practice ("Practise again")
+### 4. Mixed practice ("Practise again")
 
 [Backend extensions](BACKEND_EXTENSIONS_ARCHITECTURE_2026_12.md) §5 and §6. Not started:
 `port/be-mixed-practice` has no commits. Ask William whether the beta needs it.
 
-### 4. Slice 12: cutover
+### 5. Slice 12: cutover
 
 - [ ] Delete the bundled banks and sample data from the app build, and empty `marking-guard.test.ts`.
   Some entries stay only because Alvaro's preview uses them, so agree with Alvaro how the preview gets its data.
@@ -119,7 +134,8 @@ Do not carry over the prototype's promise of human "alumnus" marking in about 3 
   `lib/answer-check.ts` `checkAnswer()` or `lib/gatgen.ts` on an app route.
 - **Per-student state is browser only.** Wrap screens in `StudentSession`. Store writes throw on the server.
 - **No tutor, hints or solutions** in checkpoints, diagnostics or mocks.
-- **League and GAT stay unreachable for real learners.** Copy the gate in `lib/server/league-preview.ts`.
+- **The league stays unreachable for real learners until January, and GAT until its content is approved and
+  published.** The gates are `lib/server/league-preview.ts` and `lib/server/gat-preview.ts`.
 - **One copy of the screens**, in `apps/web/src/living-islands`. Alvaro's preview in
   `living-islands-next/preview` builds that same folder, so keep its checks passing.
 - Draft content stays draft. Agents never approve or publish content, and never record a human decision.
@@ -155,15 +171,23 @@ Then set `E2E_DATABASE_URL`, `E2E_GAT_PREVIEW=true`, `E2E_ENGAGEMENT_PREVIEW=tru
 The branches are ordinary local git branches, also on GitHub unless noted above. Their worktrees under
 `/private/tmp/ns-*` can disappear after a restart; `git worktree prune` and a fresh `git worktree add` fix that.
 
+## Decisions William made on 3 December 2026
+
+- **League: January, not December.** Keep it hidden in the December beta. The real streak stays.
+- **GAT: in the December beta.** The blueprint itself is not approved yet, and GAT stays behind its
+  test gate until reviewed content is published through the supported workflow.
+- **AI tutor: no parent consent needed.** Don't build a consent check or the prototype's parent switch
+  for it. This covers the tutor only; automated essay feedback keeps its guardian consent gate.
+
 ## Decisions waiting for William
 
 | Decision | Why it matters | Default in the code |
 | --- | --- | --- |
-| Parent consent for the AI tutor | The prototype has a parent switch, off by default. Nothing records consent, so the live tutor doesn't check it. **Decide before outside learners join** (step 4) | Tutor available |
+| **GAT blueprint** | Reasoning types, question counts, timing, difficulty, scoring, practice and lesson scope (checklist step 3). **Blocks GAT for December** | None: real GAT can't be written without it |
+| Does the paid pilot wait for a league week? | The roadmap wants a witnessed league rollover before charging families, and the league is now January | Rule unchanged |
+| League and reward rules, nickname and avatar lists | Needed for January (step 6) | Hidden |
 | Pilot timezone | "Today", streaks and due days. The review daily cap still counts in Asia/Singapore, so pick one | Asia/Jakarta |
 | Secondary 2 island order | Drawn in syllabus order, unlocked in course order | Drawing kept; done islands matched by topic |
-| League and reward rules, nickname and avatar lists | The league can't go live without them (step 6) | Hidden |
-| GAT blueprint and real content | Only 6 synthetic questions exist. The API also has no image field or question-type names (step 3) | Hidden |
 | Hornbill-name block list | Needs a safeguarding review (step 4) | Starter list |
 | Human essay marking promise | Changes what families are told | Not promised |
 | Skipping readiness-check questions | The server needs every answer | Skipping not allowed |
