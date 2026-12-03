@@ -10158,6 +10158,131 @@
         "title": "LearningHomeResponse",
         "type": "object"
       },
+      "LessonHistoryResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "course_key": {
+            "title": "Course Key",
+            "type": "string"
+          },
+          "learner_id": {
+            "title": "Learner Id",
+            "type": "string"
+          },
+          "lesson_key": {
+            "title": "Lesson Key",
+            "type": "string"
+          },
+          "lesson_title": {
+            "title": "Lesson Title",
+            "type": "string"
+          },
+          "progress_word": {
+            "enum": [
+              "Not started",
+              "Started",
+              "Learned",
+              "Mastered"
+            ],
+            "title": "Progress Word",
+            "type": "string"
+          },
+          "sessions": {
+            "items": {
+              "$ref": "#/components/schemas/LessonHistorySessionResponse"
+            },
+            "title": "Sessions",
+            "type": "array"
+          },
+          "state": {
+            "enum": [
+              "not_started",
+              "in_progress",
+              "practice_completed",
+              "proficient",
+              "mastered"
+            ],
+            "title": "State",
+            "type": "string"
+          }
+        },
+        "required": [
+          "learner_id",
+          "course_key",
+          "lesson_key",
+          "lesson_title",
+          "state",
+          "progress_word",
+          "sessions"
+        ],
+        "title": "LessonHistoryResponse",
+        "type": "object"
+      },
+      "LessonHistorySessionResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "completed_at": {
+            "title": "Completed At",
+            "type": "string"
+          },
+          "correct_count": {
+            "minimum": 0.0,
+            "title": "Correct Count",
+            "type": "integer"
+          },
+          "correct_first_try": {
+            "minimum": 0.0,
+            "title": "Correct First Try",
+            "type": "integer"
+          },
+          "eventual_correct_percentage": {
+            "maximum": 100.0,
+            "minimum": 0.0,
+            "title": "Eventual Correct Percentage",
+            "type": "number"
+          },
+          "gave_up_count": {
+            "minimum": 0.0,
+            "title": "Gave Up Count",
+            "type": "integer"
+          },
+          "hints_used": {
+            "minimum": 0.0,
+            "title": "Hints Used",
+            "type": "integer"
+          },
+          "mode": {
+            "enum": [
+              "guided_practice",
+              "retry_review"
+            ],
+            "title": "Mode",
+            "type": "string"
+          },
+          "question_count": {
+            "minimum": 0.0,
+            "title": "Question Count",
+            "type": "integer"
+          },
+          "session_id": {
+            "title": "Session Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "session_id",
+          "mode",
+          "completed_at",
+          "question_count",
+          "correct_first_try",
+          "correct_count",
+          "gave_up_count",
+          "eventual_correct_percentage",
+          "hints_used"
+        ],
+        "title": "LessonHistorySessionResponse",
+        "type": "object"
+      },
       "LessonProgressResponse": {
         "additionalProperties": false,
         "properties": {
@@ -10692,6 +10817,61 @@
           "current_questions"
         ],
         "title": "OperationalResourceCounts",
+        "type": "object"
+      },
+      "PracticeDaysResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "days": {
+            "items": {
+              "format": "date",
+              "type": "string"
+            },
+            "title": "Days",
+            "type": "array"
+          },
+          "from_date": {
+            "format": "date",
+            "title": "From Date",
+            "type": "string"
+          },
+          "learner_id": {
+            "title": "Learner Id",
+            "type": "string"
+          },
+          "source": {
+            "enum": [
+              "engagement_streak",
+              "learning_activity"
+            ],
+            "title": "Source",
+            "type": "string"
+          },
+          "timezone": {
+            "title": "Timezone",
+            "type": "string"
+          },
+          "to_date": {
+            "format": "date",
+            "title": "To Date",
+            "type": "string"
+          },
+          "today": {
+            "format": "date",
+            "title": "Today",
+            "type": "string"
+          }
+        },
+        "required": [
+          "learner_id",
+          "timezone",
+          "today",
+          "from_date",
+          "to_date",
+          "source",
+          "days"
+        ],
+        "title": "PracticeDaysResponse",
         "type": "object"
       },
       "PracticeEntry": {
@@ -29552,6 +29732,290 @@
           }
         ],
         "summary": "Get authenticated learner progress across the learner's enrolled courses",
+        "tags": [
+          "progress"
+        ]
+      }
+    },
+    "/api/v1/progress/lessons/{lesson_key}/history": {
+      "get": {
+        "operationId": "getLessonHistory",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "lesson_key",
+            "required": true,
+            "schema": {
+              "pattern": "^[ngs][0-9]+-lesson-[0-9]{2,3}$",
+              "title": "Lesson Key",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LessonHistoryResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Request Entity Too Large"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Too Many Requests"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Internal Server Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Get the learner's completed practice sessions for one lesson",
+        "tags": [
+          "progress"
+        ]
+      }
+    },
+    "/api/v1/progress/practice-days": {
+      "get": {
+        "operationId": "getPracticeDays",
+        "parameters": [
+          {
+            "description": "First local day, inclusive. Defaults to 35 days ending at to.",
+            "in": "query",
+            "name": "from",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "format": "date",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "First local day, inclusive. Defaults to 35 days ending at to.",
+              "title": "From"
+            }
+          },
+          {
+            "description": "Last local day, inclusive. Defaults to the learner's today.",
+            "in": "query",
+            "name": "to",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "format": "date",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Last local day, inclusive. Defaults to the learner's today.",
+              "title": "To"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PracticeDaysResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Request Entity Too Large"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Too Many Requests"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Internal Server Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Get the learner's practice days in their calendar, decided by the server",
         "tags": [
           "progress"
         ]

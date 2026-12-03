@@ -13,6 +13,11 @@ import type {
   LearningHomeResponse,
   ProgressResponse,
 } from "@/lib/api/progress";
+import type {
+  LessonHistoryResponse,
+  PracticeDayRange,
+  PracticeDaysResponse,
+} from "@/lib/api/progress-history";
 import type { VerifiedSession } from "@/lib/auth/session";
 import { ensureLearningApiReady } from "@/lib/server/learning-api-readiness";
 
@@ -109,6 +114,27 @@ export async function getServerProgress(
   session: VerifiedSession,
 ): Promise<ProgressResponse> {
   return getServerJson(session, "/api/v1/progress");
+}
+
+export async function getServerLessonHistory(
+  session: VerifiedSession,
+  lessonKey: string,
+): Promise<LessonHistoryResponse> {
+  return getServerJson(
+    session,
+    `/api/v1/progress/lessons/${encodeURIComponent(lessonKey)}/history`,
+  );
+}
+
+export async function getServerPracticeDays(
+  session: VerifiedSession,
+  range: PracticeDayRange = {},
+): Promise<PracticeDaysResponse> {
+  const query = new URLSearchParams();
+  if (range.from) query.set("from", range.from);
+  if (range.to) query.set("to", range.to);
+  const suffix = query.size ? `?${query}` : "";
+  return getServerJson(session, `/api/v1/progress/practice-days${suffix}`);
 }
 
 export async function getServerEnglishCourseMap(
