@@ -344,6 +344,15 @@ def straight_line_given(inputs: dict[str, Any], answers: Sequence[str] = ()) -> 
 def straight_line_ratio(inputs: dict[str, Any], answers: Sequence[str] = ()) -> Diagram:
     first, second = float(inputs["ratio"][0]), float(inputs["ratio"][1])
     smaller, larger, k = _ratio_values(first, second)
+    split_difference = inputs.get("split_difference")
+    if split_difference is not None:
+        split_difference = float(split_difference)
+        _require(
+            0 < split_difference < larger, "The split difference must fit inside the larger angle."
+        )
+        expected_answer = (larger + split_difference) / 2
+    else:
+        expected_answer = max(smaller, larger)
     figure = _line_with_ray(smaller)
     first_label, second_label = _ratio_labels(first, second)
     figure.angle("angle-first", "O", "R", "T", first_label, degrees=round(smaller, 2), radius=56)
@@ -360,8 +369,8 @@ def straight_line_ratio(inputs: dict[str, Any], answers: Sequence[str] = ()) -> 
             f"{first_label} and {second_label}, where k is the size of one ratio part."
         ),
         answers=answers,
-        derived=[smaller, larger, k],
-        findings=_key_findings(max(smaller, larger), answers),
+        derived=[smaller, larger, k, expected_answer],
+        findings=_key_findings(expected_answer, answers),
     )
 
 
