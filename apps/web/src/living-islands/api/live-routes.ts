@@ -42,8 +42,9 @@ function lessonAnswer(island: LiveIsland | undefined, k: number): LiveAnswer {
   const lesson = island.lessons[Math.min(k, island.lessons.length - 1)];
   if (!lesson) return { say: "This lesson is still being written." };
   if (!lesson.unlocked) return { say: LOCK_LINES[lesson.unlockReason ?? ""] ?? "Finish the lesson before it first." };
-  /* a lesson whose notes are not published yet still opens: its page says so and its practice works */
-  return { href: lesson.href };
+  /* port slice 2: the lesson opens in the new UI. One whose notes are not published yet still opens: it says so and
+     its practice works. Practice and retry targets still go to the lesson, which starts the paper. */
+  return { href: `/islands/lessons/${encodeURIComponent(lesson.key)}` };
 }
 
 function checkpointAnswer(island: LiveIsland | undefined, home: LearningHome | null): LiveAnswer {

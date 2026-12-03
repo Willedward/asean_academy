@@ -12,20 +12,12 @@ import {
 } from "@/lib/server/learning-api";
 
 import { LivingIslandsApp } from "./islands-app";
+import { pilotDay } from "./pilot-day";
 
 export const metadata: Metadata = { title: "Living Islands" };
 /* The flag and the sign-in are checked on every request, never at build time. */
 export const dynamic = "force-dynamic";
 
-/** The pilot's calendar day (Asia/Jakarta) until the API sends its own date (backend extensions §1). */
-function pilotDay(now: Date = new Date()): string {
-  return new Intl.DateTimeFormat("en-CA", {
-    timeZone: "Asia/Jakarta",
-    year: "numeric",
-    month: "2-digit",
-    day: "2-digit",
-  }).format(now);
-}
 
 /**
  * The Living Islands learner UI (port slice 1): the map on the signed-in
