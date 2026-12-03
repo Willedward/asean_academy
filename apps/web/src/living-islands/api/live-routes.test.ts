@@ -39,10 +39,8 @@ describe("liveRoute", () => {
     const unwritten = { ...ready, checkpoint: { questions: 0, state: null, sessionId: null } };
     expect(liveRoute("checkpoint:n1", [unwritten, l2], home())).toEqual({ say: "This island's checkpoint questions are still being written." });
   });
-  it("sends review to the API's retry session when it is due, or to Learn", () => {
-    const next = { type: "retry_practice", href: "/practice/s9", title: "", description: "" } as LearningHome["next_action"];
-    expect(liveRoute("review", islands, home(next))).toEqual({ href: "/islands/practice/s9" });
-    expect(liveRoute("try-again", islands, home())).toEqual({ href: "/learn" });
+  it("leaves review to the shell and the app: the Try again page is live, Start review is done by the app", () => {
+    for (const t of ["review", "review-list", "try-again"]) expect(liveRoute(t, islands, home())).toBeNull();
   });
   it("lets the shell handle the map and bare words", () => {
     for (const t of ["map", "island:n1", "lesson", "checkpoint", "warm-up", "practise"]) expect(liveRoute(t, islands, home())).toBeNull();

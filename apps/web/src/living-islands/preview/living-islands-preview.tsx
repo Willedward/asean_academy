@@ -443,7 +443,8 @@ export function LivingIslandsPreview({ live }: { live?: LiveApp } = {}) {
     /* critique 8 Nov 2026: Try again and Today's 5 fold into one quiet "After this" line inside Up next (no Today
        strip or chips, so the gold Continue is the only call to action on the map) */
     const after = [
-      ...(tryAgainDue > 0 ? [{ label: `Review (${tryAgainDue})`, target: "review" }] : []),
+      /* port slice 3b: in the app the link opens the Try again list (why each question is back, its step), which starts the review */
+      ...(tryAgainDue > 0 ? [{ label: `Review (${tryAgainDue})`, target: live ? "try-again" : "review" }] : []),
       ...(!progress.gat.dailyDone ? [{ label: GAT_DAILY_NAME, target: "gat-daily" }] : []),
     ].filter((a) => !live || live.supports(a.target)); /* port slice 1: no links to screens that are not there yet */
     const today = up.today && /lessons/.test(up.today.label)
@@ -656,7 +657,7 @@ export function LivingIslandsPreview({ live }: { live?: LiveApp } = {}) {
           {page.key === "plan" && fill(<PlanPage key={`plan-${page.n}`} {...pageProps} />)}
           {page.key === "practise" && fill(<PractisePage key={`prac-${page.n}`} {...pageProps} tab={page.tab} />)}
           {page.key === "me" && fill(<MePage key={`me-${page.n}`} {...pageProps} tab={page.tab} onTab={meTab} />)}
-          {page.key === "try-again" && fill(<TryAgainPage key={`ta-${page.n}`} {...pageProps} log={taLog} tab={page.tab === "squeeze" ? "later" : page.tab === "later" || page.tab === "cleared" ? page.tab : undefined} testInDays={page.tab === "squeeze" ? 12 : daysToTest(student.profile.testMonth)} />)}
+          {page.key === "try-again" && fill(<TryAgainPage key={`ta-${page.n}`} {...pageProps} live={live?.review} log={taLog} tab={page.tab === "squeeze" ? "later" : page.tab === "later" || page.tab === "cleared" ? page.tab : undefined} testInDays={page.tab === "squeeze" ? 12 : daysToTest(student.profile.testMonth)} />)}
           {page.key === "reports" && fill(<ReportsPage key={`rp-${page.n}`} {...pageProps} reports={reports} />)}
           {page.key === "shared-links" && fill(<SharedLinksPage key={`sl-${page.n}`} {...pageProps} />)}
           {page.key === "streak" && fill(<StreakPage key={`st-${page.n}`} {...pageProps} home={fresh ? "first" : home} />)}

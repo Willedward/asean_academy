@@ -8,6 +8,7 @@ import { livingIslandsUiEnabled } from "@/lib/features/living-islands-ui";
 import {
   getServerCourseMap,
   getServerLearningHome,
+  getServerReviewQueue,
   ServerLearningApiError,
 } from "@/lib/server/learning-api";
 
@@ -42,6 +43,12 @@ export default async function LivingIslandsPage() {
   ])
     .then(([home, courses]) => ({ home, courses, error: null }))
     .catch((error: unknown) => ({ home: null, courses: null, error }));
+  /* port slice 3b: the review queue (active and cleared). Not essential to the map: if it fails the Try again page
+     says it could not load and the map still draws. */
+  const [reviewQueue, reviewCleared] = await Promise.all([
+    getServerReviewQueue(session).catch(() => null),
+    getServerReviewQueue(session, { state: "cleared" }).catch(() => null),
+  ]);
 
   if (result.error || !result.home || !result.courses) {
     if (result.error && !(result.error instanceof ServerLearningApiError))
@@ -69,6 +76,8 @@ export default async function LivingIslandsPage() {
       today={pilotDay()}
       home={result.home}
       courses={result.courses}
+      reviewQueue={reviewQueue}
+      reviewCleared={reviewCleared}
     />
   );
 }

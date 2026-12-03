@@ -26,6 +26,7 @@ SEC3_REVIEW_ID = "30000000-0000-4000-8000-000000000004"
 SEC3_ONE_INVITATION_ID = "30000000-0000-4000-8000-000000000005"
 SEC3_DIAGNOSTIC_ID = "30000000-0000-4000-8000-000000000006"
 LIVING_ISLANDS_ID = "30000000-0000-4000-8000-000000000007"
+LIVING_ISLANDS_REVIEW_ID = "30000000-0000-4000-8000-000000000013"
 LIVING_ISLANDS_LESSON_ID = "30000000-0000-4000-8000-000000000008"
 LIVING_ISLANDS_PRACTICE_ID = "30000000-0000-4000-8000-000000000009"
 LIVING_ISLANDS_CHECKPOINT_ID = "30000000-0000-4000-8000-000000000011"
@@ -41,6 +42,7 @@ SEC3_REVIEW_EMAIL = "sec3.review.e2e@example.test"
 SEC3_ONE_INVITATION_EMAIL = "sec3.one-invitation.e2e@example.test"
 SEC3_DIAGNOSTIC_EMAIL = "sec3.diagnostic.e2e@example.test"
 LIVING_ISLANDS_EMAIL = "living-islands.e2e@example.test"
+LIVING_ISLANDS_REVIEW_EMAIL = "living-islands.review.e2e@example.test"
 LIVING_ISLANDS_LESSON_EMAIL = "living-islands.lesson.e2e@example.test"
 LIVING_ISLANDS_PRACTICE_EMAIL = "living-islands.practice.e2e@example.test"
 LIVING_ISLANDS_CHECKPOINT_EMAIL = "living-islands.checkpoint.e2e@example.test"
@@ -55,6 +57,7 @@ SEC3_REVIEW_CODE = "e2e-sec3-review-invitation-2026"
 SEC3_ONE_INVITATION_CODE = "e2e-sec3-one-invitation-2026"
 SEC3_DIAGNOSTIC_CODE = "e2e-sec3-diagnostic-invitation-2026"
 LIVING_ISLANDS_CODE = "e2e-living-islands-invitation-2026"
+LIVING_ISLANDS_REVIEW_CODE = "e2e-living-islands-review-invitation-2026"
 LIVING_ISLANDS_LESSON_CODE = "e2e-living-islands-lesson-invitation-2026"
 LIVING_ISLANDS_PRACTICE_CODE = "e2e-living-islands-practice-invitation-2026"
 LIVING_ISLANDS_CHECKPOINT_CODE = "e2e-living-islands-checkpoint-invitation-2026"
@@ -142,6 +145,8 @@ def main() -> None:
         (SEC3_REVIEW_ID, SEC3_REVIEW_EMAIL, SEC3_REVIEW_CODE),
         # Owned by apps/web/e2e/living-islands-preview.spec.ts (Living Islands port).
         (LIVING_ISLANDS_ID, LIVING_ISLANDS_EMAIL, LIVING_ISLANDS_CODE),
+        # Owned by apps/web/e2e/living-islands-review.spec.ts (port slice 3b); starts with one due review.
+        (LIVING_ISLANDS_REVIEW_ID, LIVING_ISLANDS_REVIEW_EMAIL, LIVING_ISLANDS_REVIEW_CODE),
         # Owned by apps/web/e2e/living-islands-lesson.spec.ts (Living Islands port slice 2).
         (LIVING_ISLANDS_LESSON_ID, LIVING_ISLANDS_LESSON_EMAIL, LIVING_ISLANDS_LESSON_CODE),
         # Owned by apps/web/e2e/living-islands-practice.spec.ts (Living Islands port slice 3a).
@@ -246,7 +251,24 @@ def main() -> None:
             """,
             (SEC3_REVIEW_ID, SEC3_REVIEW_DUE_QUESTION_KEY),
         ).rowcount
-        if seeded_review != 1:
+        # The same due Give up for the Living Islands review journey's own learner.
+        seeded_review += connection.execute(
+            """
+            insert into question_progress(
+                student_id, question_id, latest_question_version_id, state,
+                attempts_total, incorrect_total, last_attempted_at, due_at,
+                interval_days, review_stage, review_streak, last_resolution
+            )
+            select %s, questions.id, versions.id, 'gave_up',
+                   2, 2, now() - interval '2 days 1 hour', now() - interval '1 hour',
+                   2, 0, 0, 'gave_up'
+            from math_questions questions
+            join math_question_versions versions on versions.question_id = questions.id
+            where questions.stable_key = %s and versions.is_current
+            """,
+            (LIVING_ISLANDS_REVIEW_ID, SEC3_REVIEW_DUE_QUESTION_KEY),
+        ).rowcount
+        if seeded_review != 2:
             raise SystemExit("Import the question catalogue before seeding E2E identities.")
     print(f"Seeded two administrators and {len(students) + 2} invitation-only learners.")
 
