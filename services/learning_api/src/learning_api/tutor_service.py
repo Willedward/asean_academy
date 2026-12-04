@@ -29,6 +29,7 @@ from .tutor_routing import (
     TutorRoutingMode,
     repeated_confusion_count,
 )
+from .tutor_safety import FixedReplyProvider, fixed_reply
 
 
 def select_tutor_mode(
@@ -191,6 +192,9 @@ class TutorService:
             if execution.tier == "premium"
             else self.economy_provider
         )
+        safe_reply = fixed_reply(message)
+        if safe_reply:
+            provider = FixedReplyProvider(safe_reply)
         recorder = CallRecorder(
             self.repository.ai_calls,
             student_id=self.learner_id, tutor_reservation_id=reservation.reservation_id,
