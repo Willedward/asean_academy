@@ -14,18 +14,17 @@ The beta uses Alvaro's new learner UI at `/islands`, off unless `ASEAN_ACADEMY_L
 | Maths: map, lessons, practice, reviews, checkpoints, readiness check | Built and tested together |
 | English: map, lessons, practice, checkpoints, readiness check, mocks, essays to self-review | Built and tested together. Automated essay feedback stays behind its release gate |
 | Me, Plan, practice days, AI maths tutor, question reports | Built and tested together |
-| GAT: rotating timed sets, practice by type, pictures, review and publication, draft generator | Built. Off until sets are published and `ASEAN_ACADEMY_GAT_ENABLED` is on. No real questions exist |
+| GAT: rotating timed sets, practice by type, pictures, review and publication, draft generator | Built. Off until sets are published and `ASEAN_ACADEMY_GAT_ENABLED` is on. 188 draft questions wait for human review |
 | League | January. Test preview only |
 
 Nothing is merged to a release branch and nothing is switched on.
 
 ## What is left, in order
 
-1. **GAT questions.** William and Alvaro mark which of the 19 types match the real test
-   ([plan and sheet](GAT_DECEMBER_BETA_PROPOSAL_2026_12.md)). Then set the types, counts and number of choices in the
-   config for `living-islands-next/tools/gat-bank` (usage in its `DRAFT_BANK.md`), generate the 150 draft questions in
-   5 sets of 30 plus separate practice questions, and hand them to human reviewers. Use at least 3 of a type in a set
-   where possible: smaller types share one line in the result, so a score never gives an answer away.
+1. **GAT questions.** All 19 types are accepted. Batch `b001` (5 tests of 30, and 38 practice questions) is in
+   `backend_resources/gat/bank` as drafts. William and Alvaro are reviewing it ([plan](GAT_DECEMBER_BETA_PROPOSAL_2026_12.md)).
+   Apply their corrections, then they record approvals in Content review and William decides on publication.
+   With 19 types in 30 questions the result shows one combined line, not a score for each type.
 2. **Release route.** `main` is far behind. Agree with William how this branch reaches staging and production. The
    migrations `202612030063` and `202612040064` must run first.
 3. **Staging acceptance** with the flag on: Google sign-in, every journey on a real phone, accessibility, backup and
@@ -95,7 +94,6 @@ The branches are ordinary local git branches, also on GitHub unless noted above.
 
 | Decision | Why it matters | Default in the code |
 | --- | --- | --- |
-| **Which of the 19 GAT types match the real test, and 5 or 6 choices** | Blocks writing real questions | 5 choices; no types chosen |
 | Contact for account deletion requests | The app says to message the team but gives no address. **Needed before outside learners join** | No address shown |
 | Progress totals for a Level 1 learner | Me and the map count all 19 islands, the plan counts only their level | All 19 |
 | League and reward rules, nickname and avatar lists | Needed for January (step 6) | Hidden |

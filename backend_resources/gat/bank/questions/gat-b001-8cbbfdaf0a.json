@@ -1,0 +1,75 @@
+{
+  "stable_key": "gat-b001-8cbbfdaf0a",
+  "revision": 1,
+  "status": "draft",
+  "pool": "test",
+  "type_key": "gat-type-mixop",
+  "difficulty": 5,
+  "prompt": "Which picture fills the gap?",
+  "picture": {
+    "asset_key": "puzzle",
+    "sha256": "cab8e2a95f69d59a606aea4f155416ca85821929cb58964e1b220002650414e7",
+    "alt_text": "A grid with 3 rows of 3 pictures. Row 1: lines from the middle going up, left; slanted lines going up-right, down-left; edges at the bottom | lines from the middle going left; slanted lines going down-right, down-left | lines from the middle going up, left; slanted lines going up-right, down-right, down-left. Row 2: lines from the middle going left; slanted lines going down-left; edges at the right | lines from the middle going up, right, left; slanted lines going up-right; edges at the right, bottom, left | lines from the middle going up, right, left; slanted lines going up-right, down-left; edges at the right. Row 3: lines from the middle going right, down, left | lines from the middle going up, down, left; slanted lines going down-left; edges at the bottom | a gap."
+  },
+  "choices": [
+    {
+      "key": "A",
+      "text": "lines from the middle going up, right, down, left; slanted lines going down-left",
+      "picture": {
+        "asset_key": "choice-a",
+        "sha256": "5fa7b317b1a4ef846a25dd6f737069d330f8b89dffc2ee91da12dbdca3c47a0c"
+      }
+    },
+    {
+      "key": "B",
+      "text": "lines from the middle going right, down, left; slanted lines going down-left",
+      "picture": {
+        "asset_key": "choice-b",
+        "sha256": "42578f4814eb86c021f767a6d1103fb5d946a6e226caa4d4d37cb3de89c9259e"
+      }
+    },
+    {
+      "key": "C",
+      "text": "lines from the middle going up, right, down, left; slanted lines going down-left; edges at the bottom",
+      "picture": {
+        "asset_key": "choice-c",
+        "sha256": "2c6721054dce564ca857bd0e6b749a8dbd3554f6677873560e56be586f0521b2"
+      }
+    },
+    {
+      "key": "D",
+      "text": "lines from the middle going down, left; edges at the bottom",
+      "picture": {
+        "asset_key": "choice-d",
+        "sha256": "b007b5f0db76d44fdca8944f4e65b79ef6bf156940ed77d5bbc181d8f860e0da"
+      }
+    },
+    {
+      "key": "E",
+      "text": "lines from the middle going down, left",
+      "picture": {
+        "asset_key": "choice-e",
+        "sha256": "69abdf73b2330d5e796ea8c75846671000bcbeee181cc71495706e68ae2fa609"
+      }
+    }
+  ],
+  "correct_choice": "A",
+  "explanation": "Two rules at once. The spokes in the middle: keep every line from both pictures (join). The frame: keep only lines in both (keep).\nDo the same with the bottom row.\nThe result has 5 lines.",
+  "marks": 1,
+  "provenance": {
+    "author": "gatgen v5 (2 Nov 2026)",
+    "rights": "original",
+    "source_reference": "apps/web/src/living-islands/lib/gatgen.ts",
+    "generator": {
+      "name": "gatgen",
+      "version": "v5 (2 Nov 2026)",
+      "kind": "mixop",
+      "seed": 130027838,
+      "settings": {
+        "colour": false,
+        "choices": 5,
+        "right_choice": "A"
+      }
+    }
+  }
+}

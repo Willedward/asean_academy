@@ -1,0 +1,75 @@
+{
+  "stable_key": "gat-b001-7acc421a9d",
+  "revision": 1,
+  "status": "draft",
+  "pool": "test",
+  "type_key": "gat-type-halfjoin",
+  "difficulty": 3,
+  "prompt": "Which picture fills the gap?",
+  "picture": {
+    "asset_key": "puzzle",
+    "sha256": "b73bba20b072e8bb05cd531de89beecd3cc068acc5e7e635e14eb2661824632f",
+    "alt_text": "A grid with 3 rows of 3 pictures. Row 1: lines from the middle going right, left; slanted lines going up-right; edges at the right, left | lines from the middle going right, left; slanted lines going up-right, down-left; edges at the right, left | lines from the middle going right, left; slanted lines going up-right; edges at the right, left. Row 2: lines from the middle going left; slanted lines going down-right, down-left, up-left; edges at the right, left | lines from the middle going left; slanted lines going up-right, up-left; edges at the right, left | lines from the middle going left; slanted lines going up-right, down-left, up-left; edges at the right, left. Row 3: slanted lines going up-right, down-right, down-left, up-left | lines from the middle going right; slanted lines going up-right, down-right, down-left; edges at the right | a gap."
+  },
+  "choices": [
+    {
+      "key": "A",
+      "text": "lines from the middle going right; slanted lines going up-right, down-right, down-left, up-left; edges at the right",
+      "picture": {
+        "asset_key": "choice-a",
+        "sha256": "dc29e6349c757e14adb0b80cf0c80c5c9aec0782cfc4d3c1f44e97c7b73a1ac8"
+      }
+    },
+    {
+      "key": "B",
+      "text": "slanted lines going up-right, down-right, down-left",
+      "picture": {
+        "asset_key": "choice-b",
+        "sha256": "0b4237d860617f7efc5e36322a6c769adddadd70ea4dcec5e530a30bd5f95c76"
+      }
+    },
+    {
+      "key": "C",
+      "text": "lines from the middle going right; slanted lines going up-right, down-right, down-left; edges at the right",
+      "picture": {
+        "asset_key": "choice-c",
+        "sha256": "bcf02aeaa16897a578f0a29de8cff5a91552c0e344f02ef648503e587811245d"
+      }
+    },
+    {
+      "key": "D",
+      "text": "lines from the middle going right, down; slanted lines going up-right, down-right, down-left, up-left; edges at the right",
+      "picture": {
+        "asset_key": "choice-d",
+        "sha256": "951ab37fc7112fac6cab63fb590f61db172832e02395d4596e795b692307b8a7"
+      }
+    },
+    {
+      "key": "E",
+      "text": "slanted lines going up-right, down-right, down-left, up-left",
+      "picture": {
+        "asset_key": "choice-e",
+        "sha256": "e56c9f980847254639d6bd3d7cfce63ee93fa94325501db025a79cb9b9dae82e"
+      }
+    }
+  ],
+  "correct_choice": "A",
+  "explanation": "The third picture takes the left half of the first picture and the right half of the second.\nDo the same with the bottom row.\nThe result has 6 lines.",
+  "marks": 1,
+  "provenance": {
+    "author": "gatgen v5 (2 Nov 2026)",
+    "rights": "original",
+    "source_reference": "apps/web/src/living-islands/lib/gatgen.ts",
+    "generator": {
+      "name": "gatgen",
+      "version": "v5 (2 Nov 2026)",
+      "kind": "halfjoin",
+      "seed": 130027838,
+      "settings": {
+        "colour": false,
+        "choices": 5,
+        "right_choice": "A"
+      }
+    }
+  }
+}

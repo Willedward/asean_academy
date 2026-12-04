@@ -27,14 +27,49 @@ const mapSegs = (mask: number, f: (i: number) => number) => { let out = 0; for (
 
 /** Also the same to a learner: other shapes or colours with the same changes, a number row that only starts elsewhere, or a line puzzle that is turned or
  *  mirrored as a whole. */
+function nearKeys(q: Question): string[] {
+  const grid = q.cells;
+  /* join, keep, cancel and the other line rules must not share their given pictures: only the rule would differ */
+  return grid && grid.length === 3 && grid[0]![0]!.segs !== undefined ? [nearKey(q), "given:" + lineKey(grid.flatMap((row) => row.slice(0, 2)))] : [nearKey(q)];
+}
+
+/** Line pictures, the same when all of them are turned or mirrored together. */
+function lineKey(cells: Cell[]): string {
+  const views: string[] = [];
+  let now = cells.map((c) => c.segs ?? 0);
+  for (let turn = 0; turn < 4; turn++) { views.push(now.join(), now.map((m) => mapSegs(m, flipped)).join()); now = now.map((m) => mapSegs(m, turned)); }
+  return views.sort()[0]!;
+}
+
+/** Right, but too easy to copy: the bottom row repeats a row above it, or a row shows one line picture three times. */
+function givesItselfAway(q: Question): boolean {
+  const grid = q.cells;
+  if (!grid || grid.length !== 3) return false;
+  const start = (r: number) => JSON.stringify(grid[r]!.slice(0, 2));
+  if (q.type === "instruct" && (start(2) === start(0) || start(2) === start(1))) return true;
+  return grid[0]![0]!.segs !== undefined && [0, 1].some((r) => new Set(grid[r]!.map((c) => c.segs)).size === 1);
+}
+
+/** Two large shapes side by side run over the edge of their box. */
+const cutOff = (q: Question) => [...(q.cells ?? []).flat(), ...q.options].some((c) => c.count === 2 && c.size === 2);
+
+const SPOKES = 0xff, FRAME = 0xf00, LEFT = (1 << 3) | (1 << 6) | (1 << 7) | (1 << 11), RIGHT = (1 << 1) | (1 << 4) | (1 << 5) | (1 << 9);
+const LINE_RULES: ((a: number, b: number) => number)[] = [(a, b) => a | b, (a, b) => a & b, (a, b) => a ^ b, (a) => a, (_, b) => b, (a, b) => a & ~b, (a, b) => b & ~a, (a, b) => (a & LEFT) | (b & RIGHT), (a, b) => (b & LEFT) | (a & RIGHT)];
+/** A learner may use one rule for the middle and another for the frame, as "Two line rules" asks. No wrong choice may fit the rows that way. */
+function wrongLineChoiceFits(q: Question): boolean {
+  if (q.cells?.length !== 3 || q.answerCell.segs === undefined) return false;
+  const rows = q.cells.map((row) => row.map((c) => c.segs!));
+  return LINE_RULES.some((middle) => LINE_RULES.some((frame) => {
+    const third = (r: number) => (middle(rows[r]![0]!, rows[r]![1]!) & SPOKES) | (frame(rows[r]![0]!, rows[r]![1]!) & FRAME);
+    return third(0) === rows[0]![2] && third(1) === rows[1]![2] && q.options.some((o, i) => i !== q.answerIndex && o.segs === third(2));
+  }));
+}
+
 function nearKey(q: Question): string {
   const cells = (q.cells ?? q.texture?.cells ?? []).flat();
   if (q.type === "number") { const n = cells.map((c) => c.num!); return JSON.stringify(["number", n.slice(1).map((x, i) => x - n[i]!)]); }
   if (cells.some((c) => c.segs !== undefined)) {
-    const all = [...cells, q.answerCell].map((c) => c.segs ?? 0), views: string[] = [];
-    let now = all;
-    for (let turn = 0; turn < 4; turn++) { views.push(now.join(), now.map((m) => mapSegs(m, flipped)).join()); now = now.map((m) => mapSegs(m, turned)); }
-    return q.kind + ":" + views.sort()[0];
+    return q.kind + ":" + lineKey([...cells, q.answerCell]);
   }
   const names = new Map<number, number>(); // shapes in the order they appear; an arrow stays an arrow
   const plain = (c: Cell): unknown => c.patch ? c.patch.map(plain) : c.shape === undefined || c.shape < 0 ? { ...c, pal: undefined } : { ...c, pal: undefined, shape: names.get(c.shape) ?? (names.set(c.shape, names.size), names.size - 1) };
@@ -83,7 +118,7 @@ function prompt(q: Question): string {
 
 /** The worked solution, with the generator's letter for the right choice replaced by its place in this question. */
 function explanation(q: Question, letter: string): string {
-  return q.solution.filter((line) => !/^That is choice [A-H]\.$/.test(line)).map((line) => line.replace(/\s*That is choice [A-H]\.$/, "").replace(/\b([Cc]hoice) [A-H]\b/g, `$1 ${letter}`).replace(/^So [A-H] is\b/, `So ${letter} is`)).join("\n");
+  return q.solution.filter((line) => !/^That is choice [A-H]\.$/.test(line)).map((line) => line.replace(/\s*That is choice [A-H]\.$/, "").replace(/\b([Cc]hoice) [A-H]\b/g, `$1 ${letter}`).replace(/^So [A-H] is\b/, `So ${letter} is`).replace(/\bone shapes\b/g, "one shape")).join("\n");
 }
 
 /* ---------- pictures ---------- */
@@ -128,34 +163,36 @@ if (existingDir) for (const file of readdirSync(join(existingDir, "questions")))
   if (!g || g.name !== "gatgen") continue;
   if (g.version !== GATGEN_VERSION) fail([`${file} was made by gatgen ${g.version}, so ${GATGEN_VERSION} cannot check it for repeats.`]);
   const q = make(g.kind, g.seed, { colour: g.settings.colour, options: g.settings.choices });
-  if (q) { exact.add(exactKey(q)); near.add(nearKey(q)); }
+  if (q) { exact.add(exactKey(q)); nearKeys(q).forEach((k) => near.add(k)); }
 }
 
 /** Neighbouring seeds start the generator almost alike and give the same rule again and again, so the seeds are spread out. */
 const seedAt = (i: number) => parseInt(sha(`gat-draft:${config.first_seed + i}`).slice(0, 7), 16);
 
+const recipe = (q: Question) => q.kind + ":" + q.rules.map((r) => r.attr + "." + r.kind).join("+");
 interface Pick { q: Question; type: string }
 const report: Record<string, unknown>[] = [], test: Pick[] = [], practice: Pick[] = [];
 for (const t of config.types) {
   const family = familyById(t.type), kinds = t.kinds ?? family.kinds, choices = t.choices ?? config.choices, colour = t.colour ?? config.colour;
-  const need = (t.test ?? 0) + (t.practice ?? 0), found: Question[] = [], mine = new Set<string>();
+  const need = (t.test ?? 0) + (t.practice ?? 0), found: Question[] = [], mine = new Set<string>(), mineNear = new Set<string>();
   const n = { refused: 0, repeats: 0, near: 0 };
   for (let i = 0; i < TRIES; i++) {
     const q = make(kinds[i % kinds.length]!, seedAt(i), { colour, options: choices });
     const words = q ? q.options.map((o) => cellText(o, q.colour)) : [];
-    if (!q || check(q).length || q.options.length !== choices || new Set(words).size !== words.length || (q.type === "number" && q.cells![0]!.slice(0, -1).some((c) => c.num === q.answerCell.num))) { n.refused++; continue; }
-    const e = exactKey(q), k = nearKey(q);
+    if (!q || check(q).length || cutOff(q) || givesItselfAway(q) || wrongLineChoiceFits(q) || q.options.length !== choices || new Set(words).size !== words.length || (q.type === "number" && q.cells![0]!.slice(0, -1).some((c) => c.num === q.answerCell.num))) { n.refused++; continue; }
+    const e = exactKey(q);
     if (exact.has(e) || mine.has(e)) { n.repeats++; continue; }
     mine.add(e);
-    if (near.has(k)) { n.near++; continue; }
-    near.add(k); found.push(q);
+    if (nearKeys(q).some((k) => near.has(k) || mineNear.has(k))) { n.near++; continue; }
+    nearKeys(q).forEach((k) => mineNear.add(k)); found.push(q);
   }
   /* a spread of rules: take turns between the different recipes */
   const groups = new Map<string, Question[]>();
-  for (const q of found) { const k = q.kind + ":" + q.rules.map((r) => r.attr + "." + r.kind).join("+"); groups.set(k, [...(groups.get(k) ?? []), q]); }
+  for (const q of found) { const k = recipe(q); groups.set(k, [...(groups.get(k) ?? []), q]); }
   const picked: Question[] = [];
   for (let round = 0; picked.length < need && round < found.length; round++) for (const g of groups.values()) if (g[round] && picked.length < need) picked.push(g[round]!);
-  picked.forEach((q) => exact.add(exactKey(q)));
+  /* only the questions used block later types, so one type's leftovers do not */
+  picked.forEach((q) => { exact.add(exactKey(q)); nearKeys(q).forEach((k) => near.add(k)); });
   const levels = picked.map((q) => bucket(q.difficulty));
   report.push({ type: t.type, name: family.name, asked: need, different_puzzles: found.length, rules: groups.size, refused: n.refused, repeats: n.repeats, near_repeats: n.near, difficulty: [...new Set(levels)].sort().join(",") });
   if (picked.length < need) problems.push(`"${family.name}" (${t.type}): asked for ${need}, but only ${found.length} different puzzles exist with these settings.`);
@@ -173,7 +210,8 @@ const sets: Pick[][] = Array.from({ length: config.test?.sets ?? 0 }, () => []);
 const load = (s: Pick[]) => s.reduce((n, p) => n + p.q.difficulty, 0);
 for (const p of [...test].sort((a, b) => a.type.localeCompare(b.type) || b.q.difficulty - a.q.difficulty || a.q.seed - b.q.seed)) {
   const ofType = (s: Pick[]) => s.filter((x) => x.type === p.type).length;
-  sets.filter((s) => s.length < config.test!.questions).sort((a, b) => ofType(a) - ofType(b) || load(a) - load(b))[0]!.push(p);
+  const ofRecipe = (s: Pick[]) => s.filter((x) => recipe(x.q) === recipe(p.q)).length;
+  sets.filter((s) => s.length < config.test!.questions).sort((a, b) => ofType(a) - ofType(b) || ofRecipe(a) - ofRecipe(b) || load(a) - load(b))[0]!.push(p);
 }
 
 /* ---------- write ---------- */

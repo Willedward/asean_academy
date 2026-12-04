@@ -33,7 +33,8 @@ pictures with alt text, 5, 6 or 8 choices, difficulty, question types with learn
 generator provenance, and timed or practice sets. Everything above still describes v1, which
 now serves the synthetic preview only.
 
-Authored material goes in `bank/`, which does not exist yet:
+Authored material is in `bank/`. Batch `b001` (4 December 2026) has 5 tests of 30 questions and 38 practice
+questions, all `draft` and not yet reviewed by people:
 
 ```
 bank/catalogue.json                        types and sets

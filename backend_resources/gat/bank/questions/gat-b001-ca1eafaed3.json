@@ -1,0 +1,75 @@
+{
+  "stable_key": "gat-b001-ca1eafaed3",
+  "revision": 1,
+  "status": "draft",
+  "pool": "test",
+  "type_key": "gat-type-keep",
+  "difficulty": 4,
+  "prompt": "Which picture fills the gap?",
+  "picture": {
+    "asset_key": "puzzle",
+    "sha256": "eff51ce7da6cc736a9a11bbee66d60d0a491057af51429d65d8c87930b83d359",
+    "alt_text": "A grid with 3 rows of 3 pictures. Row 1: lines from the middle going up, right, down, left; slanted lines going down-right; edges at the left | lines from the middle going right, down; slanted lines going up-right, down-right, up-left | lines from the middle going right, down; slanted lines going down-right. Row 2: lines from the middle going right, down, left; slanted lines going down-right; edges at the right, left | lines from the middle going down; slanted lines going up-right, down-left; edges at the top, right | lines from the middle going down; edges at the right. Row 3: lines from the middle going up, down, left; slanted lines going down-right, down-left; edges at the bottom | lines from the middle going up, right, left | a gap."
+  },
+  "choices": [
+    {
+      "key": "A",
+      "text": "lines from the middle going up, right, down, left; slanted lines going down-right, down-left; edges at the bottom",
+      "picture": {
+        "asset_key": "choice-a",
+        "sha256": "e4a1cf21da012c78fd24a3898df42978a4484c0930825ca195b1e7f8555db223"
+      }
+    },
+    {
+      "key": "B",
+      "text": "lines from the middle going up, right, left",
+      "picture": {
+        "asset_key": "choice-b",
+        "sha256": "f87ea9d2d694ce7e063ab41ec26e29bc63d3e8ef5d7036b25b5b6d12c4097ef4"
+      }
+    },
+    {
+      "key": "C",
+      "text": "lines from the middle going up, down, left; slanted lines going down-right, down-left; edges at the bottom",
+      "picture": {
+        "asset_key": "choice-c",
+        "sha256": "2669b17951db09adc28441e3f47ebc8ae1520c770332c398abed8dd73c3a8adb"
+      }
+    },
+    {
+      "key": "D",
+      "text": "lines from the middle going up, left",
+      "picture": {
+        "asset_key": "choice-d",
+        "sha256": "77fb98685bd7cfa4911f05f0c304957cdeeda7afba53ca92034acd9199587a81"
+      }
+    },
+    {
+      "key": "E",
+      "text": "lines from the middle going up, down, left",
+      "picture": {
+        "asset_key": "choice-e",
+        "sha256": "d2b99c96d461806b1800b168cdc3978b2a2b21ab26e1c174387afeb967783c60"
+      }
+    }
+  ],
+  "correct_choice": "D",
+  "explanation": "In rows 1 and 2, the third picture keeps only the lines that are in both of the first two (Keep the shared part).\nDo the same with the first two pictures in the bottom row.\nThe result has 2 lines.",
+  "marks": 1,
+  "provenance": {
+    "author": "gatgen v5 (2 Nov 2026)",
+    "rights": "original",
+    "source_reference": "apps/web/src/living-islands/lib/gatgen.ts",
+    "generator": {
+      "name": "gatgen",
+      "version": "v5 (2 Nov 2026)",
+      "kind": "keep",
+      "seed": 104426642,
+      "settings": {
+        "colour": false,
+        "choices": 5,
+        "right_choice": "D"
+      }
+    }
+  }
+}

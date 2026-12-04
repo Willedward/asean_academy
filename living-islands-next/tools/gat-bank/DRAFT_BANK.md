@@ -33,11 +33,27 @@ Remove a type from the list to leave it out. The `test` numbers must add up to s
 - The generator's own checks: one right choice, no choice that gives itself away.
 - No repeats: not the same grid, not the same puzzle in other shapes or colours, not a line puzzle
   turned or mirrored, not a number row that only starts elsewhere.
-- Each question is in one set only. Each type is spread over the sets, and the sets are equally hard.
+- Line types never share their given pictures, so Join and Keep cannot show the same grid.
+- In line types, no wrong choice fits by using one rule for the middle and another for the frame.
+- No box with two large shapes, which would be cut off at the edge.
+- No bottom row that repeats a row above it, and no line row with one picture three times.
+- Each question is in one set only. Each type, and each rule inside it, is spread over the sets, and the sets are equally hard.
 - The right choice is in each place equally often.
 - A type with too few different puzzles stops the run, and nothing is written.
 
 A picture's description lists what is shown and never the hidden part.
+
+## Reviewing a draft
+
+```bash
+node tools/gat-bank/review-page.mjs ../backend_resources/gat/bank /tmp/gat-review.html
+```
+
+One file that opens in any browser, without the app. The reviewer answers each question before seeing the marked answer,
+then marks it good or writes the problem, and copies the notes at the end. It holds every answer, so send it only to
+reviewers. The notes are not approvals. Those are recorded in Content review.
+
+Configs already used are in [`batches/`](batches), so a batch can be made again exactly.
 
 ## Adding to a bank
 
