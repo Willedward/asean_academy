@@ -458,10 +458,15 @@ def test_review_roles_and_publication(database):
     )
     assert {"correct_choice", "explanation", "picture", "choices"} <= set(review["review_content"])
     assert review["review_content"]["picture"]["alt_text"]
+    pictures = [c["picture"] for c in review["review_content"]["choices"] if c["picture"]]
+    for drawn in [review["review_content"]["picture"], *pictures]:
+        asset = (questions[0]["stable_key"], drawn["asset_key"])
+        assert drawn["svg"] == source.assets[asset]
     preview = call(
         app, "GET", f"{admin}/gat_question/{questions[0]['stable_key']}/preview", "content_admin"
     )
     assert "correct_choice" not in str(preview) and "Private synthetic" not in str(preview)
+    assert "<svg" not in str(preview)
     picture = f"/api/v1/content-assets/gat_question/{source.bank.questions[0].stable_key}/puzzle"
     assert request(app, "GET", picture, "content_admin").status_code == 200
     assert request(app, "GET", picture, "learner").status_code == 404

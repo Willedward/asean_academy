@@ -63,3 +63,57 @@ test("four-item diagnostic reviewer preview loads its diagrams and can be refres
     page.getByRole("button", { name: "Record 4 reviews" }),
   ).toBeDisabled();
 });
+
+test("a whole GAT test opens as one packet, with its pictures inside it", async ({
+  page,
+}) => {
+  const session = await page.request.post("/auth/e2e-session", {
+    data: {
+      learner_id: "10000000-0000-4000-8000-000000000001",
+      email: "academic.e2e@example.test",
+    },
+    headers: {
+      "x-asean-e2e-secret": "asean-academy-local-e2e-secret-2026-only",
+    },
+  });
+  expect(session.status()).toBe(200);
+  const pictureRequests: string[] = [];
+  page.on("request", (request) => {
+    if (request.url().includes("/content-assets/"))
+      pictureRequests.push(request.url());
+  });
+  await page.goto("/admin/content");
+  await page.getByLabel("Authoring batch").selectOption("gat-b001-set-1");
+  await page.getByRole("button", { name: "Apply filters" }).click();
+  await page
+    .getByRole("button", { name: "Open consolidated reviewer preview" })
+    .click();
+  await expect(
+    page.getByRole("heading", {
+      name: "Consolidated reviewer preview · 31 items",
+    }),
+  ).toBeVisible();
+
+  const pictures = page.locator('img[src^="data:image/svg+xml"]');
+  expect(await pictures.count()).toBeGreaterThan(150);
+  await expect
+    .poll(() =>
+      pictures.evaluateAll((images) =>
+        images.every((image) => {
+          const element = image as HTMLImageElement;
+          return element.complete && element.naturalWidth > 0;
+        }),
+      ),
+    )
+    .toBe(true);
+  expect(pictureRequests).toEqual([]);
+
+  const answer = page.getByText(/^Right answer: /).first();
+  await expect(answer).toBeHidden();
+  await page.getByText(/^Show the right answer/).first().click();
+  await expect(answer).toBeVisible();
+  // Read-only: nothing is recorded.
+  await expect(
+    page.getByRole("button", { name: "Record 31 reviews" }),
+  ).toBeDisabled();
+});

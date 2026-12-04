@@ -1072,10 +1072,29 @@ def student_preview(catalogue: CourseCatalogue, kind: str, stable_key: str) -> d
     }
 
 
-def _reviewer_preview_item(item: CatalogueReviewItem) -> dict:
+def _with_gat_pictures(source: GatBankSource, question: dict) -> dict:
+    """Send pictures inside the packet. A timed set has over 160, too many for separate requests."""
+
+    def filled(picture):
+        if not picture:
+            return picture
+        return {**picture, "svg": source.assets[(question["stable_key"], picture["asset_key"])]}
+
+    return {
+        **question,
+        "picture": filled(question.get("picture")),
+        "choices": [
+            {**choice, "picture": filled(choice.get("picture"))} for choice in question["choices"]
+        ],
+    }
+
+
+def _reviewer_preview_item(catalogue: CourseCatalogue, item: CatalogueReviewItem) -> dict:
     content = (
         item.model.model_dump(mode="json") if hasattr(item.model, "model_dump") else item.model
     )
+    if item.kind == QUESTION_KIND:
+        content = _with_gat_pictures(catalogue.gat_bank_source, content)
     if item.review_dependencies:
         content = {**content, "review_dependencies": list(item.review_dependencies)}
     return {
@@ -1090,7 +1109,7 @@ def _reviewer_preview_item(item: CatalogueReviewItem) -> dict:
 
 def reviewer_preview(catalogue: CourseCatalogue, kind: str, stable_key: str) -> dict:
     """Return protected authoring content, including answers and feedback."""
-    return _reviewer_preview_item(_item(catalogue, kind, stable_key))
+    return _reviewer_preview_item(catalogue, _item(catalogue, kind, stable_key))
 
 
 def _bulk_targets(catalogue: CourseCatalogue, body) -> list[CatalogueReviewItem]:
@@ -1131,7 +1150,7 @@ def bulk_reviewer_preview(catalogue: CourseCatalogue, body) -> dict:
     return {
         "scope": body.scope,
         "scope_key": body.scope_key,
-        "items": [_reviewer_preview_item(item) for item in items],
+        "items": [_reviewer_preview_item(catalogue, item) for item in items],
     }
 
 

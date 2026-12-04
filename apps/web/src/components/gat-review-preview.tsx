@@ -1,7 +1,7 @@
-/* eslint-disable @next/next/no-img-element -- authenticated SVG, no optimiser */
+/* eslint-disable @next/next/no-img-element -- inline SVG, no optimiser */
 import type { ContentPreview } from "@/lib/api/admin-dashboard";
 
-type ReviewPicture = { asset_key: string; alt_text?: string };
+type ReviewPicture = { asset_key: string; alt_text?: string; svg: string };
 type ReviewGatQuestion = {
   stable_key: string;
   revision: number;
@@ -29,8 +29,9 @@ type ReviewGatSet = {
   }[];
 };
 
-const source = (question: string, asset: string) =>
-  `/api/v1/content-assets/gat_question/${encodeURIComponent(question)}/${encodeURIComponent(asset)}`;
+// Pictures come inside the packet. An <img> never runs scripts in an SVG.
+const source = (picture: ReviewPicture) =>
+  `data:image/svg+xml;charset=utf-8,${encodeURIComponent(picture.svg)}`;
 
 function GatQuestionReview({ preview }: { preview: ContentPreview }) {
   const question = preview.review_content as unknown as ReviewGatQuestion;
@@ -51,7 +52,7 @@ function GatQuestionReview({ preview }: { preview: ContentPreview }) {
           <img
             alt={question.picture.alt_text ?? ""}
             className="max-h-96 w-full max-w-lg object-contain"
-            src={source(question.stable_key, question.picture.asset_key)}
+            src={source(question.picture)}
           />
           <figcaption className="text-sm text-slate-700">
             <strong>Read out to learners who cannot see it:</strong>{" "}
@@ -68,7 +69,7 @@ function GatQuestionReview({ preview }: { preview: ContentPreview }) {
                 <img
                   alt={choice.text}
                   className="my-2 h-24 w-24 object-contain"
-                  src={source(question.stable_key, choice.picture.asset_key)}
+                  src={source(choice.picture)}
                 />
                 <span className="text-sm text-slate-700">
                   Read out as: {choice.text}
@@ -80,10 +81,13 @@ function GatQuestionReview({ preview }: { preview: ContentPreview }) {
           </li>
         ))}
       </ol>
-      <div className="rounded-xl border border-amber-200 bg-amber-50 p-4">
-        <p className="m-0 font-bold">Right answer: {question.correct_choice}</p>
+      <details className="rounded-xl border border-amber-200 bg-amber-50 p-4">
+        <summary className="cursor-pointer font-bold">
+          Show the right answer (solve it yourself first)
+        </summary>
+        <p className="font-bold">Right answer: {question.correct_choice}</p>
         <p className="mb-0">{question.explanation}</p>
-      </div>
+      </details>
       <details>
         <summary className="cursor-pointer text-sm font-semibold">
           Where this question came from

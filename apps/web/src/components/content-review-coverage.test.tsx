@@ -1,4 +1,4 @@
-import { cleanup, render, screen } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, expect, it } from "vitest";
 
 import type { ContentPreview } from "@/lib/api/admin-dashboard";
@@ -122,9 +122,17 @@ it("shows a GAT question with its pictures, alt text, answer and explanation", (
         type_name: "Shape patterns",
         difficulty: 3,
         prompt: "Which tile completes the pattern?",
-        picture: { asset_key: "puzzle", alt_text: "A grid of nine shapes." },
+        picture: {
+          asset_key: "puzzle",
+          alt_text: "A grid of nine shapes.",
+          svg: '<svg fill="#fff"/>',
+        },
         choices: [
-          { key: "A", text: "One dot", picture: { asset_key: "choice-a" } },
+          {
+            key: "A",
+            text: "One dot",
+            picture: { asset_key: "choice-a", svg: "<svg/>" },
+          },
           { key: "B", text: "Two dots", picture: null },
         ],
         correct_choice: "B",
@@ -137,11 +145,14 @@ it("shows a GAT question with its pictures, alt text, answer and explanation", (
     screen.getByRole("img", { name: "A grid of nine shapes." }),
   ).toHaveAttribute(
     "src",
-    "/api/v1/content-assets/gat_question/gat-q-1/puzzle",
+    "data:image/svg+xml;charset=utf-8,%3Csvg%20fill%3D%22%23fff%22%2F%3E",
   );
   expect(screen.getByRole("img", { name: "One dot" })).toBeInTheDocument();
   expect(screen.getByText("Read out as: One dot")).toBeInTheDocument();
-  expect(screen.getByText("Right answer: B")).toBeInTheDocument();
+  const answer = screen.getByText("Right answer: B");
+  expect(answer).not.toBeVisible();
+  fireEvent.click(screen.getByText(/^Show the right answer/));
+  expect(answer).toBeVisible();
   expect(screen.getByText("Each row adds one dot.")).toBeInTheDocument();
 });
 
