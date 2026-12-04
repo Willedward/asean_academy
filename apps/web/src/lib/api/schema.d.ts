@@ -3954,6 +3954,12 @@ export interface components {
              * @default 1
              */
             max_uses: number;
+            parent_agreement?: components["schemas"]["ParentAgreement"] | null;
+            /**
+             * Participant
+             * @enum {string}
+             */
+            participant: "student" | "adult";
             /** Target Track */
             target_track?: "sec3-entry" | null;
         };
@@ -4050,6 +4056,15 @@ export interface components {
             invitation_id: string;
             /** Max Uses */
             max_uses: number;
+            /** Parent Agreed On */
+            parent_agreed_on: string | null;
+            /** Parent Notice Version */
+            parent_notice_version: string | null;
+            /**
+             * Participant
+             * @enum {string}
+             */
+            participant: "student" | "adult";
             /** Revoked At */
             revoked_at: string | null;
             /**
@@ -6449,6 +6464,15 @@ export interface components {
             invitation_id: string;
             /** Max Uses */
             max_uses: number;
+            /** Parent Agreed On */
+            parent_agreed_on: string | null;
+            /** Parent Notice Version */
+            parent_notice_version: string | null;
+            /**
+             * Participant
+             * @enum {string}
+             */
+            participant: "student" | "adult";
             /** Revoked At */
             revoked_at: string | null;
             /**
@@ -6764,6 +6788,19 @@ export interface components {
             registered_users: number;
             /** Students */
             students: number;
+        };
+        /**
+         * ParentAgreement
+         * @description What the app needs to know. The parent's reply itself stays in the private folder.
+         */
+        ParentAgreement: {
+            /**
+             * Agreed On
+             * Format: date
+             */
+            agreed_on: string;
+            /** Birth Month */
+            birth_month: string;
         };
         /** PracticeDaysResponse */
         PracticeDaysResponse: {

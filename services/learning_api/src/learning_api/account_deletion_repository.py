@@ -542,6 +542,16 @@ class PostgresAccountDeletionRepository:
                 "select set_config('app.account_deletion_target', %s, true)",
                 (str(learner_id),),
             )
+            # Invitations outlive the account, so they must not keep the address or birth month.
+            connection.execute(
+                """
+                update beta_invitations
+                set email = 'deleted-' || id::text, birth_month = null, parent_agreed_on = null,
+                    parent_notice_version = null, revoked_at = coalesce(revoked_at, now())
+                where lower(btrim(email)) = %s
+                """,
+                (email,),
+            )
             for table in ORDERED_DELETIONS:
                 connection.execute(
                     sql.SQL("delete from {} where student_id = %s").format(sql.Identifier(table)),
