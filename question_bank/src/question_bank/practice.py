@@ -133,6 +133,27 @@ def public_question(question: Question) -> dict:
     }
 
 
+def unlocked_hints_for(question: Question, highest_stage: int) -> list[dict]:
+    """Serialize only the authored hint stages already opened in this owned assignment."""
+    return [
+        {
+            "stage": stage,
+            "parts": [
+                {
+                    "position": part.position,
+                    "content": [
+                        block.model_dump(mode="json")
+                        for block in next(hint for hint in part.hints if hint.stage == stage).content
+                    ],
+                }
+                for part in question.parts
+            ],
+        }
+        for stage in (1, 2)
+        if stage <= highest_stage
+    ]
+
+
 def _canonical_submission(response) -> str:
     if isinstance(response, NumericResponse):
         return response.canonical_answer
@@ -599,6 +620,9 @@ class PracticeEngine:
                 "attempt_count": attempt_count,
                 "highest_hint_stage": pending["highest_hint_stage"],
                 "solution_available": pending["incorrect_attempts"] >= 2,
+                "unlocked_hints": unlocked_hints_for(
+                    question, 0 if scope.get("mode") == "checkpoint" else pending["highest_hint_stage"]
+                ),
                 "question": public_question(question),
             }
 

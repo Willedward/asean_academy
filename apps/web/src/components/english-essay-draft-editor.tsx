@@ -23,6 +23,7 @@ import {
   Tag,
 } from "@/beta-kit/components/ui";
 import { EnglishEssayFeedbackReport } from "@/components/english-essay-feedback-report";
+import { useEssayLearnerView } from "@/components/essay-learner-view";
 import { EnglishEssaySelfReview } from "@/components/english-essay-self-review";
 import {
   createEnglishEssaySubmission,
@@ -62,7 +63,9 @@ function savedLabel(value: string): string {
 
 export function EnglishEssayDraftEditor({
   initialDraft,
+  showSimulation = false,
 }: {
+  showSimulation?: boolean;
   initialDraft: EnglishEssayDraftResponse;
 }) {
   const [body, setBody] = useState(initialDraft.body);
@@ -277,6 +280,7 @@ export function EnglishEssayDraftEditor({
     },
   }[saveState];
   const StatusIcon = status.icon;
+  const learner = useEssayLearnerView();
 
   return (
     <div className="flex flex-col gap-5">
@@ -301,13 +305,17 @@ export function EnglishEssayDraftEditor({
         </Callout>
       ) : null}
       <section className="flex flex-col gap-2">
-        <Eyebrow>EXTENDED WRITING · WORKING DRAFT</Eyebrow>
+        <Eyebrow>{learner ? "ESSAY · YOUR DRAFT" : "EXTENDED WRITING · WORKING DRAFT"}</Eyebrow>
         <H1>{initialDraft.prompt.title}</H1>
         <div className="flex flex-wrap gap-2">
           <Tag>{initialDraft.prompt.time_limit_minutes} minutes</Tag>
           {guidance ? <Tag>About {guidance} words</Tag> : null}
-          <Tag>Submission available</Tag>
-          <Tag tone="amber">AI marking unavailable</Tag>
+          {learner ? null : (
+            <>
+              <Tag>Submission available</Tag>
+              <Tag tone="amber">AI marking unavailable</Tag>
+            </>
+          )}
         </div>
       </section>
       <div className="grid items-start gap-5 lg:grid-cols-[360px_minmax(0,1fr)]">
@@ -324,9 +332,9 @@ export function EnglishEssayDraftEditor({
           </ul>
           <Divider />
           <Muted className="text-sm">
-            The 30-minute timing and word count are preparation guidance based
-            on currently reported test information, not an official scoring
-            rule.
+            {learner
+              ? "The time and word count are a guide to help you practise, not an official rule."
+              : "The 30-minute timing and word count are preparation guidance based on currently reported test information, not an official scoring rule."}
           </Muted>
         </Card>
         <Card className="gap-3">
@@ -363,7 +371,7 @@ export function EnglishEssayDraftEditor({
               role="status"
               className={`ml-auto inline-flex items-center gap-1.5 text-sm font-semibold ${status.tone}`}
             >
-              <StatusIcon size={15} aria-hidden /> {status.text}
+              <StatusIcon size={15} aria-hidden /> {learner && saveState === "saved" ? "Saved" : status.text}
             </span>
           </div>
           {guidance ? (
@@ -401,12 +409,12 @@ export function EnglishEssayDraftEditor({
         <Card className="gap-4">
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div className="flex flex-col gap-1">
-              <Eyebrow>SUBMIT A PERMANENT SNAPSHOT</Eyebrow>
-              <H2>Review your saved revision before submitting</H2>
+              <Eyebrow>{learner ? "HAND IN" : "SUBMIT A PERMANENT SNAPSHOT"}</Eyebrow>
+              <H2>{learner ? "Check your essay, then hand it in" : "Review your saved revision before submitting"}</H2>
               <Muted>
-                Submission preserves the exact essay, prompt and instructional
-                rubric revisions. It does not request AI feedback or create an
-                official score.
+                {learner
+                  ? "We keep this exact version and you review it yourself. It doesn't get a mark. You can keep writing and hand in a newer version later."
+                  : "Submission preserves the exact essay, prompt and instructional rubric revisions. It does not request AI feedback or create an official score."}
               </Muted>
             </div>
             <LockKeyhole className="text-ns-brand" aria-hidden />
@@ -419,17 +427,23 @@ export function EnglishEssayDraftEditor({
             }
           >
             {submissionBusy && !preSubmit
-              ? "Checking saved revision…"
-              : "Review before submitting"}
+              ? learner
+                ? "Checking…"
+                : "Checking saved revision…"
+              : learner
+                ? "Check before handing in"
+                : "Review before submitting"}
           </Button>
           {saveState !== "saved" || body !== lastServerBody ? (
             <Muted className="text-sm">
-              Wait for the latest changes to be saved remotely before reviewing.
+              {learner
+                ? "Wait a moment for your latest changes to save."
+                : "Wait for the latest changes to be saved remotely before reviewing."}
             </Muted>
           ) : null}
           {submissionError ? (
             <Callout role="status" tone="amber" icon={AlertTriangle}>
-              <strong>Submission was not completed.</strong>
+              <strong>{learner ? "Your essay was not handed in." : "Submission was not completed."}</strong>
               <span>{submissionError}</span>
             </Callout>
           ) : null}
@@ -443,14 +457,21 @@ export function EnglishEssayDraftEditor({
               <div className="flex flex-wrap gap-2">
                 <Tag>{preSubmit.word_count} words</Tag>
                 <Tag>{preSubmit.paragraph_count} paragraphs</Tag>
-                <Tag>Draft revision {preSubmit.edit_revision}</Tag>
-                <Tag>
-                  Prompt r{preSubmit.prompt_revision} · Rubric r
-                  {preSubmit.rubric_revision}
-                </Tag>
+                {learner ? null : (
+                  <>
+                    <Tag>Draft revision {preSubmit.edit_revision}</Tag>
+                    <Tag>
+                      Prompt r{preSubmit.prompt_revision} · Rubric r
+                      {preSubmit.rubric_revision}
+                    </Tag>
+                  </>
+                )}
               </div>
               <ul className="m-0 flex list-none flex-col gap-2 p-0">
-                {preSubmit.checks.map((check) => {
+                {preSubmit.checks
+                  /* which prompt and rubric revision is kept matters to staff, not to the learner */
+                  .filter((check) => !learner || !/rubric revision/i.test(check.message))
+                  .map((check) => {
                   const CheckIcon =
                     check.status === "pass"
                       ? CheckCircle2
@@ -488,9 +509,9 @@ export function EnglishEssayDraftEditor({
                       className="mt-1 size-4 accent-ns-brand"
                     />
                     <span>
-                      I understand that this creates a permanent snapshot of
-                      saved draft revision {preSubmit.edit_revision}. I can keep
-                      editing afterward and submit a later revision separately.
+                      {learner
+                        ? "I'm ready to hand in this version. I can't change it afterwards, but I can keep writing and hand in a newer one."
+                        : `I understand that this creates a permanent snapshot of saved draft revision ${preSubmit.edit_revision}. I can keep editing afterward and submit a later revision separately.`}
                     </span>
                   </label>
                   <Button
@@ -499,14 +520,19 @@ export function EnglishEssayDraftEditor({
                     disabled={!confirmed || submissionBusy}
                   >
                     {submissionBusy
-                      ? "Submitting snapshot…"
-                      : "Submit saved revision"}
+                      ? learner
+                        ? "Handing in…"
+                        : "Submitting snapshot…"
+                      : learner
+                        ? "Hand in"
+                        : "Submit saved revision"}
                   </Button>
                 </>
               ) : (
                 <Muted>
-                  Resolve the blocking checks, save the draft, then run the
-                  review again.
+                  {learner
+                    ? "Fix the points marked above, then check again."
+                    : "Resolve the blocking checks, save the draft, then run the review again."}
                 </Muted>
               )}
             </div>
@@ -515,33 +541,40 @@ export function EnglishEssayDraftEditor({
             <>
               <Callout role="status" tone="success" icon={CheckCircle2}>
                 <strong>
-                  Submission revision {submission.submission_revision} is saved
-                  permanently.
+                  {learner
+                    ? `Version ${submission.submission_revision} is handed in and saved.`
+                    : `Submission revision ${submission.submission_revision} is saved permanently.`}
                 </strong>
                 <span>
-                  Draft revision {submission.draft_edit_revision} ·{" "}
+                  {learner
+                    ? null
+                    : `Draft revision ${submission.draft_edit_revision} · `}
                   {submission.word_count} words · Submitted{" "}
                   {savedLabel(submission.submitted_at)}
                 </span>
                 <span>
-                  No AI feedback or official score was generated. You may
-                  continue editing this draft and submit a later revision.
+                  {learner
+                    ? "It has no mark. Review it yourself below, or keep writing and hand in a newer version."
+                    : "No AI feedback or official score was generated. You may continue editing this draft and submit a later revision."}
                 </span>
               </Callout>
               <Divider />
               <div className="flex flex-col gap-1">
-                <Eyebrow>LEARNER SELF-REVIEW</Eyebrow>
+                <Eyebrow>{learner ? "REVIEW YOUR OWN ESSAY" : "LEARNER SELF-REVIEW"}</Eyebrow>
                 <H2>
-                  Review submission {submission.submission_revision} against its
-                  pinned rubric
+                  {learner
+                    ? "How well does it do each job?"
+                    : `Review submission ${submission.submission_revision} against its pinned rubric`}
                 </H2>
                 <Muted>
-                  Your choices and notes are reflective evidence, not marks.
-                  They do not change the submitted essay.
+                  {learner
+                    ? "Your choices and notes are for you. They are not marks and they don't change your essay."
+                    : "Your choices and notes are reflective evidence, not marks. They do not change the submitted essay."}
                 </Muted>
               </div>
               <EnglishEssaySelfReview
                 key={submission.submission_id}
+                showSimulation={showSimulation}
                 submission={submission}
               />
             </>

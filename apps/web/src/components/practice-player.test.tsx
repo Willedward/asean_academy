@@ -124,6 +124,116 @@ afterEach(() => {
 });
 
 describe("PracticePlayer", () => {
+  it.each(["established", "nextscholar"] as const)(
+    "advances after a final wrong checkpoint answer (%s)",
+    async (appearance) => {
+      const checkpoint = {
+        ...current,
+        session: { ...current.session, mode: "checkpoint" as const },
+      };
+      const api = {
+        getNextQuestion: vi.fn(async () => checkpoint),
+        submitAttempt: vi.fn(async () => ({
+          ...correct,
+          correct: false,
+          question_finished: true,
+          parts: correct.parts.map((part) => ({
+            ...part,
+            correct: false,
+            marks_awarded: 0,
+          })),
+          marks_awarded: 0,
+        })),
+        revealHint: vi.fn(
+          async () => ({ stage: 1, parts: [] }) as HintResponse,
+        ),
+        giveUp: vi.fn(
+          async () => ({ status: "gave_up", solution: {} }) as GiveUpResponse,
+        ),
+      };
+      render(
+        <PracticePlayer
+          api={api}
+          appearance={appearance}
+          sessionId={current.session.session_id}
+        />,
+      );
+      fireEvent.change(await screen.findByRole("textbox"), {
+        target: { value: "12" },
+      });
+      fireEvent.click(
+        screen.getByRole("button", { name: "Check final answer" }),
+      );
+      expect(
+        await screen.findByRole("button", { name: "Continue" }),
+      ).toBeEnabled();
+      expect(screen.queryByText("Try again")).not.toBeInTheDocument();
+      expect(
+        screen.queryByRole("button", { name: "Check final answer" }),
+      ).not.toBeInTheDocument();
+      expect(screen.getByRole("textbox")).toBeDisabled();
+    },
+  );
+
+  it.each(["established", "nextscholar"] as const)(
+    "restores opened help and keeps it after a format error (%s)",
+    async (appearance) => {
+      const hint: HintResponse = {
+        stage: 1,
+        parts: [
+          {
+            position: 1,
+            content: [{ type: "text", text: "Previously opened hint." }],
+          },
+        ],
+      };
+      const api = {
+        getNextQuestion: vi.fn(async () => ({
+          ...current,
+          highest_hint_stage: 1,
+          solution_available: true,
+          attempt_count: 2,
+          unlocked_hints: [hint],
+        })),
+        submitAttempt: vi.fn(async () => unreadable),
+        revealHint: vi.fn(async () => hint),
+        giveUp: vi.fn(
+          async () => ({ status: "gave_up", solution: {} }) as GiveUpResponse,
+        ),
+      };
+      render(
+        <PracticePlayer
+          api={api}
+          appearance={appearance}
+          sessionId={current.session.session_id}
+        />,
+      );
+      expect(
+        await screen.findByText("Previously opened hint."),
+      ).toBeInTheDocument();
+      expect(
+        screen.getByRole("button", { name: "Hint 1" }),
+      ).toBeDisabled();
+      expect(
+        screen.getByRole("button", { name: "Hint 2" }),
+      ).toBeEnabled();
+      expect(
+        screen.getByRole("button", { name: "Give up and show solution" }),
+      ).toBeVisible();
+      fireEvent.change(screen.getByRole("textbox"), {
+        target: { value: "bad format" },
+      });
+      fireEvent.click(
+        screen.getByRole("button", { name: "Check final answer" }),
+      );
+      await screen.findByText("Check your answer");
+      expect(
+        screen.getByRole("button", { name: "Give up and show solution" }),
+      ).toBeVisible();
+      expect(api.revealHint).not.toHaveBeenCalled();
+    },
+  );
+
   it("collects a typed final answer and sends it for backend marking", async () => {
     const api = {
       getNextQuestion: vi.fn(async () => current),
@@ -426,9 +536,7 @@ describe("PracticePlayer", () => {
     expect(
       await screen.findByRole("heading", { name: "Check your answer" }),
     ).toBeInTheDocument();
-    expect(
-      screen.getByText(/this check was not counted/),
-    ).toBeInTheDocument();
+    expect(screen.getByText(/this check was not counted/)).toBeInTheDocument();
     expect(
       screen.getByText(
         "Use only prime factors, multiplication, and positive powers.",

@@ -25,7 +25,8 @@ test("a two-course learner completes one cross-year readiness check", async ({
   await page.goto(`/onboarding?code=${learner.sec1Code}`);
   await page.getByLabel("Name shown in the academy").fill(learner.displayName);
   await page.getByRole("button", { name: "Join the beta course" }).click();
-  await page.waitForURL("**/diagnostics");
+  await page.waitForURL("**/islands/readiness");
+  await page.goto("/diagnostics");
   await expect(page.getByRole("link", { name: "Continue to course" })).toBeVisible();
   await page.getByRole("button", { name: "Start readiness check" }).click();
   await page.waitForURL(/\/diagnostics\/[0-9a-f-]+$/);

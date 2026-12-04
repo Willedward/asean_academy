@@ -7,6 +7,7 @@ import {
   type ContentAsset,
   type ContentBlock,
 } from "@/components/math-content";
+import { GatReviewPreview } from "@/components/gat-review-preview";
 import { Button } from "@/components/ui/button";
 import {
   adminRequest,
@@ -196,14 +197,55 @@ type ReviewEnglishCheckpointForm = {
   module_code?: string | null;
   mastery_lesson_keys: string[];
 };
-type ReviewDimension = "mathematics" | "english" | "editorial";
+type ReviewDependency = { kind: string; content: Record<string, unknown> };
+
+function ReviewDependencies({ preview }: { preview: ContentPreview }) {
+  const dependencies = (preview.review_content.review_dependencies ??
+    []) as ReviewDependency[];
+  return dependencies.map((dependency, index) => (
+    <details
+      className="rounded-xl border bg-white p-4"
+      key={`${dependency.kind}-${index}`}
+    >
+      <summary className="cursor-pointer font-semibold">
+        Review dependency: {label(dependency.kind)} ·{" "}
+        {String(dependency.content.title ?? "Exam profile")}
+      </summary>
+      {["english_question", "english_passage", "english_essay_rubric"].includes(
+        dependency.kind,
+      ) ? (
+        <ReviewerPreview
+          preview={{
+            ...preview,
+            content_kind: dependency.kind as ContentPreview["content_kind"],
+            stable_key: String(dependency.content.stable_key),
+            revision: Number(dependency.content.revision),
+            review_content: dependency.content,
+          }}
+        />
+      ) : (
+        <pre className="overflow-x-auto whitespace-pre-wrap text-sm">
+          {JSON.stringify(dependency.content, null, 2)}
+        </pre>
+      )}
+    </details>
+  ));
+}
+type ReviewDimension = "mathematics" | "english" | "gat" | "editorial";
+const SUBJECT_LABELS = {
+  mathematics: "Mathematics",
+  english: "English",
+  gat: "GAT",
+} as const;
 
 function academicDimension(item: Pick<ContentItem, "content_kind">) {
+  if (item.content_kind.startsWith("gat_")) return "gat";
   return item.content_kind.startsWith("english_") ? "english" : "mathematics";
 }
 
 function dimensionReview(item: ContentItem, dimension: ReviewDimension) {
   if (dimension === "english") return item.english_review;
+  if (dimension === "gat") return item.gat_review;
   if (dimension === "mathematics") return item.mathematics_review;
   return item.editorial_review;
 }
@@ -279,7 +321,7 @@ function DiagramReviewReferences({
   );
 }
 
-function ReviewerPreview({
+export function ReviewerPreview({
   preview,
   onDiagramComment,
 }: {
@@ -287,6 +329,77 @@ function ReviewerPreview({
   onDiagramComment?: (assetKey: string) => void;
 }) {
   const content = preview.review_content;
+  if (preview.content_kind.startsWith("gat_"))
+    return <GatReviewPreview preview={preview} />;
+  if (preview.content_kind === "english_essay_prompt") {
+    const prompt = content as unknown as {
+      title: string;
+      prompt_text: string;
+      instructions: string[];
+      time_limit_minutes: number;
+      word_count_guidance?: number | null;
+      word_count_status: string;
+      rubric_key: string;
+      rubric_revision: number;
+    };
+    return (
+      <article className="space-y-4 rounded-2xl border bg-slate-50 p-5">
+        <h3 className="text-xl font-bold">{prompt.title}</h3>
+        <p>{prompt.prompt_text}</p>
+        <ul className="list-disc pl-5">
+          {prompt.instructions.map((instruction) => (
+            <li key={instruction}>{instruction}</li>
+          ))}
+        </ul>
+        <p>
+          {prompt.time_limit_minutes} minutes ·{" "}
+          {prompt.word_count_guidance ?? "No stated"} word count ·{" "}
+          {label(prompt.word_count_status)}
+        </p>
+        <p>
+          Rubric: {prompt.rubric_key} · revision {prompt.rubric_revision}
+        </p>
+        <ReviewDependencies preview={preview} />
+      </article>
+    );
+  }
+  if (preview.content_kind === "english_essay_rubric") {
+    const rubric = content as unknown as {
+      title: string;
+      purpose: string;
+      learner_disclaimer: string;
+      criteria: {
+        criterion_key: string;
+        title: string;
+        description: string;
+        weight_percent: number;
+        bands: { level: number; label: string; descriptor: string }[];
+      }[];
+    };
+    return (
+      <article className="space-y-4 rounded-2xl border bg-slate-50 p-5">
+        <h3 className="text-xl font-bold">{rubric.title}</h3>
+        <p>{rubric.purpose}</p>
+        {rubric.criteria.map((criterion) => (
+          <section key={criterion.criterion_key}>
+            <h4 className="font-bold">
+              {criterion.title} · {criterion.weight_percent}%
+            </h4>
+            <p>{criterion.description}</p>
+            <ol className="list-decimal pl-5">
+              {criterion.bands.map((band) => (
+                <li key={band.level}>
+                  <strong>{band.label}</strong>: {band.descriptor}
+                </li>
+              ))}
+            </ol>
+          </section>
+        ))}
+        <p>{rubric.learner_disclaimer}</p>
+        <ReviewDependencies preview={preview} />
+      </article>
+    );
+  }
   if (preview.content_kind === "english_question") {
     const question = content as unknown as ReviewEnglishQuestion;
     const bankedCloze = question.question_type === "banked_cloze";
@@ -409,13 +522,19 @@ function ReviewerPreview({
       </article>
     );
   }
-  if (preview.content_kind === "english_checkpoint_form") {
+  if (
+    preview.content_kind === "english_checkpoint_form" ||
+    preview.content_kind === "english_assessment_form"
+  ) {
     const form = content as unknown as ReviewEnglishCheckpointForm;
     return (
       <article className="space-y-5 rounded-2xl border border-teal-200 bg-teal-50/40 p-5">
         <div>
           <p className="m-0 text-sm font-semibold uppercase text-teal-700">
-            English checkpoint form · {form.module_code} · revision {form.revision}
+            {preview.content_kind === "english_checkpoint_form"
+              ? `English checkpoint form · ${form.module_code}`
+              : `English assessment form · ${label(form.form_type ?? "assessment")}`}{" "}
+            · revision {form.revision}
           </p>
           <h3 className="mt-1 text-xl font-bold">{form.title}</h3>
           <p>
@@ -428,11 +547,13 @@ function ReviewerPreview({
           <p>{form.mastery_lesson_keys.join(", ")}</p>
           <h4 className="font-bold">Task distribution</h4>
           <ul className="list-disc pl-5">
-            {Object.entries(form.task_part_distribution).map(([task, count]) => (
-              <li key={task}>
-                {label(task)}: {count}
-              </li>
-            ))}
+            {Object.entries(form.task_part_distribution).map(
+              ([task, count]) => (
+                <li key={task}>
+                  {label(task)}: {count}
+                </li>
+              ),
+            )}
           </ul>
           <h4 className="font-bold">Protected question order</h4>
           <ol className="list-decimal pl-5">
@@ -443,6 +564,7 @@ function ReviewerPreview({
             ))}
           </ol>
         </section>
+        <ReviewDependencies preview={preview} />
       </article>
     );
   }
@@ -693,7 +815,9 @@ function ReviewSummary({ item }: { item: ContentItem }) {
         const review = dimensionReview(item, dimension);
         return (
           <div className="rounded-xl border p-3" key={dimension}>
-            <p className="m-0 font-bold capitalize">{dimension}</p>
+            <p className="m-0 font-bold capitalize">
+              {dimension === "gat" ? "GAT" : dimension}
+            </p>
             {review ? (
               <>
                 <p className="my-1 capitalize">{label(review.decision)}</p>
@@ -740,11 +864,9 @@ function BulkReviewSession({
   scope: "batch" | "unit" | "route";
   scopeKey: string;
 }) {
-  const subjectDimension: ReviewDimension = items.some((item) =>
-    item.content_kind.startsWith("english_"),
-  )
-    ? "english"
-    : "mathematics";
+  const subjects = items.map(academicDimension);
+  const subjectDimension =
+    subjects.find((subject) => subject !== "mathematics") ?? "mathematics";
   const [selected, setSelected] = useState<Set<string>>(
     () => new Set(items.map(itemIdentity)),
   );
@@ -941,7 +1063,7 @@ function BulkReviewSession({
             value={dimension}
           >
             <option disabled={!academic} value={subjectDimension}>
-              {subjectDimension === "english" ? "English" : "Mathematics"}
+              {SUBJECT_LABELS[subjectDimension]}
             </option>
             <option value="editorial">Editorial</option>
           </select>
@@ -1138,7 +1260,7 @@ function ItemActions({
             value={dimension}
           >
             <option disabled={!academic} value={subjectDimension}>
-              {subjectDimension === "english" ? "English" : "Mathematics"}
+              {SUBJECT_LABELS[subjectDimension]}
             </option>
             <option value="editorial">Editorial</option>
           </select>
@@ -1392,7 +1514,7 @@ export function ContentReviewPanel({ academic }: { academic: boolean }) {
   return (
     <div className="space-y-6">
       <p>
-        Review Mathematics and English content directly from Git-authored
+        Review Mathematics, English and GAT content directly from Git-authored
         sources. Protected previews include answers, explanations, passages and
         tutor calibration material; decisions remain append-only and tied to the
         exact content hash.
@@ -1495,8 +1617,15 @@ export function ContentReviewPanel({ academic }: { academic: boolean }) {
             <option value="english_checkpoint_form">
               English checkpoint form
             </option>
+            <option value="english_assessment_form">
+              English protected assessment form
+            </option>
+            <option value="english_essay_prompt">English essay prompt</option>
+            <option value="english_essay_rubric">English essay rubric</option>
             <option value="english_passage">English passage</option>
             <option value="english_question">English question</option>
+            <option value="gat_set">GAT set</option>
+            <option value="gat_question">GAT question</option>
             <option value="tutor_grounding">Tutor grounding</option>
           </select>
         </label>
@@ -1510,6 +1639,7 @@ export function ContentReviewPanel({ academic }: { academic: boolean }) {
             }
           >
             <option value="">All</option>
+            <option value="planned">Planned</option>
             <option value="draft">Draft</option>
             <option value="reviewed">Reviewed</option>
             <option value="published">Published</option>
@@ -1590,10 +1720,11 @@ export function ContentReviewPanel({ academic }: { academic: boolean }) {
             </div>
             <p className="mb-0 mt-2 text-sm">
               {activeReleaseManifest.approved_revision_count}/
-              {activeReleaseManifest.expected_item_count} revisions dual-approved ·{" "}
-              {activeReleaseManifest.published_revision_count} published ·{" "}
-              {activeReleaseManifest.publication_request_count} publication requests ·{" "}
-              {activeReleaseManifest.blocked_item_count} blocked.
+              {activeReleaseManifest.expected_item_count} revisions
+              dual-approved · {activeReleaseManifest.published_revision_count}{" "}
+              published · {activeReleaseManifest.publication_request_count}{" "}
+              publication requests · {activeReleaseManifest.blocked_item_count}{" "}
+              blocked.
             </p>
             <p className="mb-0 mt-2 text-sm">
               {activeReleaseManifest.release_ready

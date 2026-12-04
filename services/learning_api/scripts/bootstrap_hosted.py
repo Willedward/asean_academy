@@ -26,7 +26,9 @@ def hosted_database_url(environment: Mapping[str, str]) -> str:
 
 def main() -> None:
     try:
-        result = bootstrap(hosted_database_url(os.environ), apply=True)
+        result = bootstrap(
+            hosted_database_url(os.environ), apply=True, gat_missing_evidence="refuse"
+        )
     except (ValueError, RuntimeError) as exc:
         raise SystemExit(str(exc)) from None
     except psycopg.Error as exc:

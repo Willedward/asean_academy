@@ -8,6 +8,7 @@ from fastapi import APIRouter, HTTPException, Path
 
 from ..course_catalogue import CatalogueError
 from ..dependencies import (
+    LearnerClockDependency,
     LearnerProgressWriteRateLimitDependency,
     ProgressServiceDependency,
 )
@@ -124,5 +125,9 @@ async def progress(service: ProgressServiceDependency) -> ProgressResponse:
     response_model=LearningHomeResponse,
     summary="Get authenticated learner progress and the recommended next action",
 )
-async def learning_home(service: ProgressServiceDependency) -> LearningHomeResponse:
-    return _safe(service.learning_home)
+def learning_home(
+    service: ProgressServiceDependency, clock: LearnerClockDependency
+) -> LearningHomeResponse:
+    # A synchronous handler: the database work runs in the worker pool, not on the event loop.
+    home = _safe(service.learning_home)
+    return {**home, "clock": clock.clock(service.learner_id)}

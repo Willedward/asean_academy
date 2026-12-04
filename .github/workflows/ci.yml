@@ -90,7 +90,33 @@ jobs:
           PY
           fi
           exit "$status"
-      - run: uv run --project services/learning_api pytest scripts/test_smoke_deployment.py scripts/test_deploy_workflows.py
+      - run: uv run --project services/learning_api pytest scripts/test_smoke_deployment.py scripts/test_deploy_workflows.py scripts/test_backup_restore_drill.py scripts/test_restart_evidence.py
+      - name: Check restart links and artifact structure (not current-evidence approval)
+        run: |
+          uv run --project services/learning_api --locked ruff check scripts/check_restart_evidence.py scripts/test_restart_evidence.py
+          uv run --project services/learning_api --locked python scripts/check_restart_evidence.py \
+            --fail-on structural --output-dir "$RUNNER_TEMP/restart-evidence"
+      - name: Upload restart audit including current-evidence blockers
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: restart-evidence-audit
+          path: ${{ runner.temp }}/restart-evidence/
+          if-no-files-found: ignore
+          retention-days: 7
+      - name: Generate cross-subject planning reports (not release approval)
+        run: |
+          for stage in free_beta paid_pilot; do
+            uv run --project services/learning_api --locked python services/learning_api/scripts/launch_readiness.py \
+              --stage "$stage" --english-route full --report-only \
+              --output-dir "$RUNNER_TEMP/launch-readiness/$stage"
+          done
+      - name: Upload cross-subject planning reports
+        uses: actions/upload-artifact@v4
+        with:
+          name: launch-readiness
+          path: ${{ runner.temp }}/launch-readiness/
+          if-no-files-found: error
       - run: uv sync --project question_bank --locked
       - run: uv run --project question_bank question-bank course-registry-validate
       - run: uv run --project question_bank question-bank authoring-validate
@@ -103,7 +129,7 @@ jobs:
     name: Question batch ownership and reviewer evidence
     # Each authoring PR is validated before it enters this named integration branch.
     # The integration PR intentionally combines those already-validated batches.
-    if: github.event_name == 'pull_request' && github.head_ref != 'feature/bulk-question-authoring-pipeline'
+    if: github.event_name == 'pull_request' && github.head_ref != 'feature/bulk-question-authoring-pipeline' && github.head_ref != 'port/living-islands-integration'
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
@@ -181,10 +207,34 @@ jobs:
       - run: uv run --project services/learning_api --locked question-bank course-import-db
       - run: uv run --project services/learning_api --locked question-bank english-import-db
       - run: uv run --project services/learning_api --locked question-bank diagnostic-import-db
-      - name: Run database integration tests (including bootstrap)
-        run: uv run --project services/learning_api --locked pytest services/learning_api/tests -m postgres
+      - name: Prove populated database upgrades and import rollback
+        run: uv run --project services/learning_api --locked pytest -q services/learning_api/tests/test_content_upgrade_postgres.py
         env:
           TEST_DATABASE_URL: postgresql://postgres:postgres@localhost:5432/asean_academy_test
+      - name: Run database integration tests (including bootstrap)
+        run: uv run --project services/learning_api --locked pytest services/learning_api/tests -m postgres --ignore=services/learning_api/tests/test_content_upgrade_postgres.py
+        env:
+          TEST_DATABASE_URL: postgresql://postgres:postgres@localhost:5432/asean_academy_test
+      - name: Generate read-only database planning reports (synthetic CI data)
+        run: |
+          for stage in free_beta paid_pilot; do
+            uv run --project services/learning_api --locked python services/learning_api/scripts/launch_readiness.py \
+              --stage "$stage" --english-route full --database-env DATABASE_URL --report-only \
+              --output-dir "$RUNNER_TEMP/launch-readiness-database/$stage"
+          done
+      - name: Prove read-only test cost extraction (synthetic CI data)
+        run: |
+          uv run --project services/learning_api --locked python services/learning_api/scripts/ai_cost_report.py \
+            --test-mode --database-env DATABASE_URL --source-namespace ci-synthetic-v1 \
+            --environment test --month "$(TZ=Asia/Jakarta date +%Y-%m)" \
+            --output-dir "$RUNNER_TEMP/ai-execution-valuations"
+      - name: Upload database planning observations (not hosted release evidence)
+        uses: actions/upload-artifact@v4
+        with:
+          name: launch-readiness-database
+          path: ${{ runner.temp }}/launch-readiness-database
+          if-no-files-found: error
+          retention-days: 7
       - name: Create empty recovery target
         run: psql -X "$DATABASE_URL" -v ON_ERROR_STOP=1 -c "create database asean_academy_restore"
       - name: Prove PostgreSQL backup and restore integrity
@@ -212,6 +262,9 @@ jobs:
           --health-retries 10
     env:
       E2E_DATABASE_URL: postgresql://postgres:postgres@127.0.0.1:5432/asean_academy_e2e
+      E2E_GAT_PREVIEW: "true"
+      E2E_ENGAGEMENT_PREVIEW: "true"
+      E2E_ESSAY_JOB_PREVIEW: "true"
       NEXT_TELEMETRY_DISABLED: "1"
     steps:
       - uses: actions/checkout@v4
@@ -236,6 +289,8 @@ jobs:
           DATABASE_URL="$E2E_DATABASE_URL" uv run --project services/learning_api --locked question-bank course-import-db
           DATABASE_URL="$E2E_DATABASE_URL" uv run --project services/learning_api --locked question-bank english-import-db
       - run: uv run --project services/learning_api --locked python services/learning_api/scripts/seed_e2e.py
+      - run: TEST_DATABASE_URL="$E2E_DATABASE_URL" uv run --project services/learning_api --locked python services/learning_api/scripts/seed_gat_preview.py
+      - run: TEST_DATABASE_URL="$E2E_DATABASE_URL" uv run --project services/learning_api --locked python services/learning_api/scripts/seed_engagement_preview.py
       - run: pnpm --filter @asean-academy/web exec playwright install --with-deps chromium
       - run: pnpm test:e2e
       - name: Upload browser acceptance evidence

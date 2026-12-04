@@ -155,14 +155,17 @@ def test_hints_are_revealed_in_order(engine):
     session = engine.create_session(question_count=1)
     current = engine.next_question(session["session_id"])
     key = current["question"]["stable_key"]
+    assert current["unlocked_hints"] == []
 
     with pytest.raises(PracticeError, match="hint 1"):
         engine.reveal_hint(session["session_id"], key, 2)
     first = engine.reveal_hint(session["session_id"], key, 1)
+    assert engine.next_question(session["session_id"])["unlocked_hints"] == [first]
     second = engine.reveal_hint(session["session_id"], key, 2)
 
     assert first["stage"] == 1
     assert second["stage"] == 2
+    assert engine.next_question(session["session_id"])["unlocked_hints"] == [first, second]
 
 
 def test_queued_retry_is_selected_in_a_new_session(engine):

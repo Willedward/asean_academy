@@ -13,6 +13,33 @@ vi.mock("@/lib/server/learning-api-readiness", () => ({
 import { GET } from "./route";
 
 describe("learning API proxy", () => {
+  it("never caches authenticated diagrams across sign-out or permission changes", async () => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn().mockResolvedValue(
+        new Response("<svg></svg>", {
+          headers: {
+            "content-type": "image/svg+xml",
+            "cache-control": "public, max-age=3600",
+          },
+        }),
+      ),
+    );
+    const response = await GET(
+      new NextRequest(
+        "http://localhost/api/v1/content-assets/question/q/diagram",
+      ),
+      {
+        params: Promise.resolve({
+          path: ["content-assets", "question", "q", "diagram"],
+        }),
+      },
+    );
+    expect(response.headers.get("cache-control")).toBe("private, no-store");
+    expect(response.headers.get("content-type")).toBe("image/svg+xml");
+    await expect(response.text()).resolves.toBe("<svg></svg>");
+  });
+
   afterEach(() => {
     vi.unstubAllGlobals();
     vi.unstubAllEnvs();

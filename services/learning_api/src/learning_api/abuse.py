@@ -46,6 +46,10 @@ POLICIES = {
     "practice_attempt": RateLimitPolicy("practice_attempt", 120, 10 * 60),
     "practice_support": RateLimitPolicy("practice_support", 60, 10 * 60),
     "learner_progress_write": RateLimitPolicy("learner_progress_write", 120, 10 * 60),
+    "learner_preferences_write": RateLimitPolicy("learner_preferences_write", 30, 10 * 60),
+    # A 100-question test saves and re-reads each answer; pictures are not counted.
+    "gat_read": RateLimitPolicy("gat_read", 400, 10 * 60),
+    "gat_write": RateLimitPolicy("gat_write", 300, 10 * 60),
     "tutor_message": RateLimitPolicy("tutor_message", 20, 10 * 60),
     "admin_write": RateLimitPolicy("admin_write", 30, 10 * 60),
 }

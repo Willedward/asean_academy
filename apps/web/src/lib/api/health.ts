@@ -13,7 +13,7 @@ const healthFixture: HealthResponse = {
   release: {
     sha: "fixture",
     deployment_id: null,
-    required_schema_revision: "202611020047",
+    required_schema_revision: "202611170059",
   },
   dependencies: {
     course_content: "versioned_catalogue",

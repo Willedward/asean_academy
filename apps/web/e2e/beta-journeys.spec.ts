@@ -1,3 +1,4 @@
+import { spawnSync } from "node:child_process";
 import { expect, test, type Page, type TestInfo } from "@playwright/test";
 
 const e2eSecret = "asean-academy-local-e2e-secret-2026-only";
@@ -51,8 +52,14 @@ async function onboard(
 }
 
 async function continueFromReadiness(page: Page) {
-  await page.waitForURL("**/diagnostics");
-  await page.getByRole("link", { name: "Continue to course" }).click();
+  await page.waitForURL(/\/(?:diagnostics|islands\/readiness)$/);
+  if (new URL(page.url()).pathname === "/islands/readiness") {
+    await page.getByRole("button", { name: "Do it later" }).click();
+    await page.waitForURL("**/islands");
+    await page.goto("/learn");
+  } else {
+    await page.getByRole("link", { name: "Continue to course" }).click();
+  }
   await page.waitForURL("**/learn");
   await expect(
     page.getByRole("heading", { name: /^Welcome back, / }),
@@ -113,6 +120,21 @@ test.describe.serial("authenticated beta journeys", () => {
       .fill("e2e-student-a-invitation-2026");
     await page.getByRole("button", { name: "Join the beta course" }).click();
     await continueFromReadiness(page);
+
+    for (const width of [390, 768, 1440]) {
+      await page.setViewportSize({ width, height: 844 });
+      await page.goto("/learn");
+      const skip = page.getByRole("link", { name: "Skip to content" });
+      await expect(page.locator("a[href]").first()).toHaveText("Skip to content");
+      await skip.focus();
+      await expect(skip).toBeFocused();
+      await page.keyboard.press("Enter");
+      await expect(page.locator("main#main-content")).toBeFocused();
+      await expectNoPageOverflow(page);
+      const signOut = page.getByRole("banner").getByRole("button", { name: "Sign out" });
+      if (width < 1024) await expect(signOut).toBeVisible();
+      else await expect(signOut).toBeHidden();
+    }
 
     await page
       .getByRole("link", { name: /Primes and prime factorisation/ })
@@ -212,7 +234,8 @@ test.describe.serial("authenticated beta journeys", () => {
     await expect(lessonProgress).toContainText("In progress");
     await expect(lessonProgress).toContainText("Solutions revealed");
 
-    await page.getByRole("button", { name: "Sign out" }).click();
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.getByRole("banner").getByRole("button", { name: "Sign out" }).click();
     await page.waitForURL("**/login");
     await authenticate(page, identities.studentA);
     await page.goto("/progress");
@@ -334,6 +357,60 @@ test.describe.serial("authenticated beta journeys", () => {
         /learner-authored and contains no AI feedback or official score/,
       ),
     ).toBeVisible();
+
+    if (process.env.E2E_ESSAY_JOB_PREVIEW === "true") {
+      const simulation = page.getByRole("region", {
+        name: "Essay marking simulation",
+      });
+      const runWorker = (scenario: string) =>
+        spawnSync(
+          "uv",
+          [
+            "run",
+            "--project",
+            "../../services/learning_api",
+            "--locked",
+            "python",
+            "../../services/learning_api/scripts/essay_fake_worker.py",
+            "--scenario",
+            scenario,
+          ],
+          {
+            env: {
+              ...process.env,
+              ASEAN_ACADEMY_ENV: "test",
+              TEST_DATABASE_URL: process.env.E2E_DATABASE_URL,
+            },
+            encoding: "utf8",
+          },
+        );
+      await simulation
+        .getByRole("button", { name: "Start simulation" })
+        .click();
+      await expect(simulation).toContainText("Waiting for the test worker.");
+      await page.reload();
+      await expect(simulation).toContainText("Waiting for the test worker.");
+      // The CLI exits 1 when it records a simulated failure.
+      const failed = runWorker("timeout");
+      expect(failed.status).toBe(1);
+      expect(JSON.parse(failed.stdout).failed).toBe(1);
+      await simulation
+        .getByRole("button", { name: "Refresh simulation status" })
+        .click();
+      await simulation
+        .getByRole("button", { name: "Retry simulation" })
+        .click();
+      await expect(simulation).toContainText("Waiting for the test worker.");
+      const succeeded = runWorker("success");
+      expect(succeeded.status).toBe(0);
+      expect(JSON.parse(succeeded.stdout).succeeded).toBe(1);
+      await simulation
+        .getByRole("button", { name: "Refresh simulation status" })
+        .click();
+      await expect(simulation).toContainText(
+        "Simulation complete. No grade was issued.",
+      );
+    }
 
     const fixtureJob = page.waitForResponse(
       (response) =>

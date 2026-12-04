@@ -9,7 +9,7 @@ import {
   Send,
 } from "lucide-react";
 import Link from "next/link";
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 
 import { LivePracticeView } from "@/beta-kit/live/live-practice-view";
 import { MathContent, type ContentBlock } from "@/components/math-content";
@@ -59,16 +59,24 @@ export function PracticePlayer({
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
 
+  const showQuestion = useCallback((response: NextQuestionResponse) => {
+    setCurrent(response);
+    setAnswers({});
+    setAttempt(null);
+    setHints(
+      response.session.mode === "checkpoint"
+        ? []
+        : (response.unlocked_hints ?? []),
+    );
+    setSolution(null);
+    setError(null);
+  }, []);
+
   async function loadQuestion() {
     setBusy(true);
     try {
       const response = await api.getNextQuestion(sessionId);
-      setCurrent(response);
-      setAnswers({});
-      setAttempt(null);
-      setHints([]);
-      setSolution(null);
-      setError(null);
+      showQuestion(response);
     } catch (caught: unknown) {
       setError(
         caught instanceof Error
@@ -86,8 +94,7 @@ export function PracticePlayer({
       .getNextQuestion(sessionId)
       .then((response) => {
         if (active) {
-          setCurrent(response);
-          setError(null);
+          showQuestion(response);
         }
       })
       .catch((caught: unknown) => {
@@ -102,7 +109,7 @@ export function PracticePlayer({
     return () => {
       active = false;
     };
-  }, [api, sessionId]);
+  }, [api, sessionId, showQuestion]);
 
   const question = current?.question;
   const allAnswersPresent = useMemo(
@@ -126,6 +133,20 @@ export function PracticePlayer({
         answers,
       );
       setAttempt(response);
+      setCurrent((existing) =>
+        existing
+          ? {
+              ...existing,
+              attempt_count: Math.max(
+                existing.attempt_count ?? 0,
+                response.attempt_number,
+              ),
+              solution_available: Boolean(
+                existing.solution_available || response.solution_available,
+              ),
+            }
+          : existing,
+      );
       setError(null);
     } catch (caught: unknown) {
       setError(
@@ -269,6 +290,11 @@ export function PracticePlayer({
     );
   }
 
+  const finished = Boolean(attempt?.question_finished || solution);
+  const solutionAvailable = Boolean(
+    attempt?.solution_available || current.solution_available,
+  );
+
   return (
     <article className="space-y-6">
       <Link
@@ -352,7 +378,7 @@ export function PracticePlayer({
                 <input
                   autoComplete="off"
                   className="mt-2 w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-lg outline-none focus:border-teal-600 focus:ring-2 focus:ring-teal-200"
-                  disabled={Boolean(attempt?.correct || solution)}
+                  disabled={finished}
                   id={`answer-${part.position}`}
                   maxLength={500}
                   onChange={(event) =>
@@ -412,14 +438,18 @@ export function PracticePlayer({
               ? "Check your answer"
               : attempt.correct
                 ? "Correct"
-                : "Try again"}
+                : current.session.mode === "checkpoint"
+                  ? "Answer submitted"
+                  : "Try again"}
           </h2>
           <p className="mb-0">
             {attempt.format_error
               ? "An answer could not be read, so this check was not counted. Fix the answer marked below and check again."
               : attempt.correct
                 ? `You earned ${attempt.marks_awarded} of ${attempt.marks_available} marks.`
-                : "That final answer is not correct yet. You can retry or open an authored hint."}
+                : current.session.mode === "checkpoint"
+                  ? "Your answer has been recorded. Continue to the next question."
+                  : "That final answer is not correct yet. You can retry or open an authored hint."}
           </p>
         </section>
       ) : null}
@@ -467,7 +497,7 @@ export function PracticePlayer({
       ) : null}
 
       <div className="flex flex-wrap gap-3">
-        {attempt?.correct || solution ? (
+        {finished ? (
           <Button disabled={busy} onClick={() => void loadQuestion()}>
             Continue
           </Button>
@@ -503,8 +533,7 @@ export function PracticePlayer({
                 </Button>
               </>
             ) : null}
-            {attempt?.solution_available &&
-            current.session.mode !== "checkpoint" ? (
+            {solutionAvailable && current.session.mode !== "checkpoint" ? (
               <Button
                 disabled={busy}
                 onClick={() => void revealSolution()}

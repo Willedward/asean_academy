@@ -14,6 +14,7 @@ from typing import Any, Literal, Protocol
 
 from pydantic import BaseModel, ConfigDict, Field, ValidationError, model_validator
 
+from .ai_call_receipts import CallDispatchDenied, CallEvidence, CallRecorder
 from .english_essay_repository import EnglishEssayError
 
 PROVIDER_FEEDBACK_SCHEMA_VERSION = "english-essay-provider-feedback-v1"
@@ -172,6 +173,15 @@ def validate_provider_feedback(
 class ProviderFeedbackResult:
     output: dict[str, Any]
     actual_cost_micros_sgd: int
+    usage_evidence: CallEvidence | None = None
+
+
+class EssayProviderCallError(RuntimeError):
+    """Safe typed failure with allowlisted usage evidence; no raw supplier payload."""
+
+    def __init__(self, evidence: CallEvidence):
+        super().__init__("Essay provider call failed")
+        self.evidence = evidence
 
 
 class EssayFeedbackProvider(Protocol):
@@ -199,13 +209,98 @@ def process_provider_feedback_attempt(
     )
     if claimed is None:
         return False
+    return process_claimed_provider_feedback_attempt(
+        repository, claimed, provider=provider, request_id=request_id
+    )
+
+
+def process_claimed_provider_feedback_attempt(
+    repository, claimed: dict, *, provider: EssayFeedbackProvider, request_id: str
+) -> bool:
+    """Process an already leased attempt; never retries a provider call automatically."""
+    attempt_id = claimed["attempt_id"]
+    recorder = CallRecorder(
+        repository.ai_calls,
+        student_id=claimed["learner_id"],
+        essay_reservation_id=claimed["reservation_id"],
+        essay_attempt_id=attempt_id,
+        lease_token=claimed["lease_token"],
+        provider_name=claimed["provider_name"],
+        model_name=claimed["model_name"],
+        policy_version=claimed["policy_version"],
+    )
+    # A failed evidence insert prevents dispatch. Keep this outside failure/release handling.
+    try:
+        call_id = recorder.start()
+    except CallDispatchDenied as denied:
+        if denied.reason == "lease_lost":
+            try:
+                repository.fail_and_release(
+                    attempt_id,
+                    lease_token=claimed["lease_token"],
+                    error_code="essay_feedback_worker_lease_expired",
+                    error_message="The worker lease expired; no feedback was published.",
+                    request_id=request_id,
+                )
+            except EnglishEssayError as failure:
+                if failure.code != "essay_feedback_attempt_lease_lost":
+                    raise
+        return False
     try:
         result = provider.generate(claimed)
-        if result.actual_cost_micros_sgd < 0:
+    except Exception as exc:
+        recorder.record(
+            call_id,
+            exc.evidence
+            if isinstance(exc, EssayProviderCallError)
+            else CallEvidence("transport_error"),
+        )
+        result = None
+        provider_failure = exc
+    else:
+        # Preserve returned usage even when the output schema/evidence is unusable.
+        if not isinstance(result, ProviderFeedbackResult):
+            recorder.record(call_id, CallEvidence("response_received"))
+            provider_failure = EnglishEssayError(
+                "essay_feedback_provider_usage_invalid", "Invalid provider result.", 503
+            )
+        else:
+            valid_cost = (
+                type(result.actual_cost_micros_sgd) is int
+                and 0 <= result.actual_cost_micros_sgd <= 2**63 - 1
+            )
+            evidence = result.usage_evidence or CallEvidence(
+                "response_received",
+                (
+                    "synthetic"
+                    if claimed["provider_name"] == "development-fake"
+                    and result.actual_cost_micros_sgd == 0
+                    else "provider_estimate"
+                )
+                if valid_cost
+                else "unknown",
+                cost_micros_sgd=result.actual_cost_micros_sgd if valid_cost else None,
+            )
+            recorder.record(call_id, evidence)
+            provider_failure = None
+    try:
+        if provider_failure:
+            raise provider_failure
+        if (
+            type(result.actual_cost_micros_sgd) is not int
+            or not 0 <= result.actual_cost_micros_sgd <= 2**63 - 1
+        ):
             raise EnglishEssayError(
                 "essay_feedback_provider_usage_invalid",
                 "The feedback provider reported invalid usage.",
                 503,
+            )
+        if (
+            result.usage_evidence
+            and result.usage_evidence.cost_micros_sgd != result.actual_cost_micros_sgd
+        ):
+            raise EnglishEssayError(
+                "essay_feedback_provider_usage_invalid", "Conflicting provider usage.", 503
             )
         validated = validate_provider_feedback(
             result.output,
@@ -222,14 +317,33 @@ def process_provider_feedback_attempt(
             request_id=request_id,
         )
     except Exception as exc:
-        repository.fail_and_release(
-            attempt_id,
-            lease_token=claimed["lease_token"],
-            error_code=(
-                exc.code if isinstance(exc, EnglishEssayError) else "essay_feedback_provider_failed"
-            ),
-            error_message=f"{type(exc).__name__}: {exc}",
-            request_id=request_id,
+        safe_codes = {
+            "essay_feedback_provider_schema_invalid",
+            "essay_feedback_provider_rubric_mismatch",
+            "essay_feedback_provider_coverage_invalid",
+            "essay_feedback_evidence_mismatch",
+            "essay_feedback_prohibited_claim",
+            "essay_feedback_provider_usage_invalid",
+        }
+        code = (
+            exc.code
+            if isinstance(exc, EnglishEssayError) and exc.code in safe_codes
+            else "essay_feedback_provider_timeout"
+            if isinstance(exc, TimeoutError)
+            else "essay_feedback_provider_failed"
         )
+        try:
+            repository.fail_and_release(
+                attempt_id,
+                lease_token=claimed["lease_token"],
+                error_code=code,
+                error_message="Provider feedback could not be completed; no feedback was published.",
+                request_id=request_id,
+            )
+        except EnglishEssayError as failure:
+            # A sweeper/other finaliser already owns the terminal state. Never
+            # release someone else's reservation or run the provider again.
+            if failure.code != "essay_feedback_attempt_lease_lost":
+                raise
         return False
     return True

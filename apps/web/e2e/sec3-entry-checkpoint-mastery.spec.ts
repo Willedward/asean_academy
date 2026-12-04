@@ -151,14 +151,6 @@ test.describe.serial("Sec 3-entry checkpoint, retry and mastery", () => {
   test("a wrong checkpoint answer is final and the player moves on to the next question", async ({
     page,
   }) => {
-    test.fail(
-      true,
-      "Product bug: after a wrong checkpoint answer the player keeps showing " +
-        "'Try again' and an enabled 'Check final answer' button with no " +
-        "Continue control, although the API has already resolved the question " +
-        "as incorrect (finished is attempt.correct || solution in " +
-        "live-practice-view.tsx). The learner can only advance by reloading.",
-    );
     await authenticate(page, learner);
     const sessionId = await openCheckpointFromProgress(
       page,
@@ -208,6 +200,12 @@ test.describe.serial("Sec 3-entry checkpoint, retry and mastery", () => {
     await expect(
       page.getByRole("button", { name: "Continue", exact: true }),
     ).toBeVisible({ timeout: 5_000 });
+    await expect(
+      page.getByRole("button", { name: "Check final answer" }),
+    ).toHaveCount(0);
+    await expect(page.getByText("Try again", { exact: true })).toHaveCount(0);
+    await continueToNext(page);
+    expect((await waitForQuestion(page, sessionId)).position).toBe(2);
   });
 
   test("a failed checkpoint keeps proficiency and queues missed questions for spaced retry", async ({

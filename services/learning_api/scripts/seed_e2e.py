@@ -25,6 +25,20 @@ SEC3_SUPPORT_ID = "30000000-0000-4000-8000-000000000003"
 SEC3_REVIEW_ID = "30000000-0000-4000-8000-000000000004"
 SEC3_ONE_INVITATION_ID = "30000000-0000-4000-8000-000000000005"
 SEC3_DIAGNOSTIC_ID = "30000000-0000-4000-8000-000000000006"
+LIVING_ISLANDS_ID = "30000000-0000-4000-8000-000000000007"
+LIVING_ISLANDS_REVIEW_ID = "30000000-0000-4000-8000-000000000013"
+LIVING_ISLANDS_LESSON_ID = "30000000-0000-4000-8000-000000000008"
+LIVING_ISLANDS_PRACTICE_ID = "30000000-0000-4000-8000-000000000009"
+LIVING_ISLANDS_CHECKPOINT_ID = "30000000-0000-4000-8000-000000000011"
+LIVING_ISLANDS_HELP_ID = "30000000-0000-4000-8000-000000000016"
+LIVING_ISLANDS_READINESS_ID = "30000000-0000-4000-8000-000000000010"
+LIVING_ISLANDS_ENGLISH_ID = "30000000-0000-4000-8000-000000000014"
+LIVING_ISLANDS_ENGLISH_TESTS_ID = "30000000-0000-4000-8000-000000000015"
+LIVING_ISLANDS_ME_ID = "30000000-0000-4000-8000-000000000012"
+LIVING_ISLANDS_LEAGUE_ID = "30000000-0000-4000-8000-000000000017"
+LIVING_ISLANDS_GAT_ID = "30000000-0000-4000-8000-000000000018"
+LIVING_ISLANDS_WRITING_ID = "30000000-0000-4000-8000-000000000019"
+LIVING_ISLANDS_GAT_LIVE_ID = "30000000-0000-4000-8000-000000000020"
 
 ACADEMIC_ADMIN_EMAIL = "academic.e2e@example.test"
 CONTENT_ADMIN_EMAIL = "content.e2e@example.test"
@@ -36,6 +50,20 @@ SEC3_SUPPORT_EMAIL = "sec3.support.e2e@example.test"
 SEC3_REVIEW_EMAIL = "sec3.review.e2e@example.test"
 SEC3_ONE_INVITATION_EMAIL = "sec3.one-invitation.e2e@example.test"
 SEC3_DIAGNOSTIC_EMAIL = "sec3.diagnostic.e2e@example.test"
+LIVING_ISLANDS_EMAIL = "living-islands.e2e@example.test"
+LIVING_ISLANDS_REVIEW_EMAIL = "living-islands.review.e2e@example.test"
+LIVING_ISLANDS_LESSON_EMAIL = "living-islands.lesson.e2e@example.test"
+LIVING_ISLANDS_PRACTICE_EMAIL = "living-islands.practice.e2e@example.test"
+LIVING_ISLANDS_CHECKPOINT_EMAIL = "living-islands.checkpoint.e2e@example.test"
+LIVING_ISLANDS_HELP_EMAIL = "living-islands.help.e2e@example.test"
+LIVING_ISLANDS_READINESS_EMAIL = "living-islands.readiness.e2e@example.test"
+LIVING_ISLANDS_ENGLISH_EMAIL = "living-islands.english.e2e@example.test"
+LIVING_ISLANDS_ENGLISH_TESTS_EMAIL = "living-islands.english-tests.e2e@example.test"
+LIVING_ISLANDS_ME_EMAIL = "living-islands.me.e2e@example.test"
+LIVING_ISLANDS_LEAGUE_EMAIL = "living-islands.league.e2e@example.test"
+LIVING_ISLANDS_GAT_EMAIL = "living-islands.gat.e2e@example.test"
+LIVING_ISLANDS_WRITING_EMAIL = "living-islands.writing.e2e@example.test"
+LIVING_ISLANDS_GAT_LIVE_EMAIL = "living-islands.gat-live.e2e@example.test"
 
 STUDENT_A_CODE = "e2e-student-a-invitation-2026"
 STUDENT_B_CODE = "e2e-student-b-invitation-2026"
@@ -46,6 +74,20 @@ SEC3_SUPPORT_CODE = "e2e-sec3-support-invitation-2026"
 SEC3_REVIEW_CODE = "e2e-sec3-review-invitation-2026"
 SEC3_ONE_INVITATION_CODE = "e2e-sec3-one-invitation-2026"
 SEC3_DIAGNOSTIC_CODE = "e2e-sec3-diagnostic-invitation-2026"
+LIVING_ISLANDS_CODE = "e2e-living-islands-invitation-2026"
+LIVING_ISLANDS_REVIEW_CODE = "e2e-living-islands-review-invitation-2026"
+LIVING_ISLANDS_LESSON_CODE = "e2e-living-islands-lesson-invitation-2026"
+LIVING_ISLANDS_PRACTICE_CODE = "e2e-living-islands-practice-invitation-2026"
+LIVING_ISLANDS_CHECKPOINT_CODE = "e2e-living-islands-checkpoint-invitation-2026"
+LIVING_ISLANDS_HELP_CODE = "e2e-living-islands-help-invitation-2026"
+LIVING_ISLANDS_READINESS_CODE = "e2e-living-islands-readiness-invitation-2026"
+LIVING_ISLANDS_ENGLISH_CODE = "e2e-living-islands-english-invitation-2026"
+LIVING_ISLANDS_ENGLISH_TESTS_CODE = "e2e-living-islands-english-tests-invitation-2026"
+LIVING_ISLANDS_ME_CODE = "e2e-living-islands-me-invitation-2026"
+LIVING_ISLANDS_LEAGUE_CODE = "e2e-living-islands-league-invitation-2026"
+LIVING_ISLANDS_GAT_CODE = "e2e-living-islands-gat-invitation-2026"
+LIVING_ISLANDS_WRITING_CODE = "e2e-living-islands-writing-invitation-2026"
+LIVING_ISLANDS_GAT_LIVE_CODE = "e2e-living-islands-gat-live-invitation-2026"
 
 # The review learner starts with one Give up that became due an hour ago. The API
 # trusts database time and has no test clock, so a one-shot seed is the only way to
@@ -109,6 +151,14 @@ def _publish_diagnostics_for_e2e(connection) -> None:
 
 def main() -> None:
     database_url = _database_url()
+    gat_students = (
+        (
+            ("10000000-0000-4000-8000-000000000003", "gat.learner@example.test"),
+            ("10000000-0000-4000-8000-000000000004", "gat.other@example.test"),
+        )
+        if os.getenv("E2E_GAT_PREVIEW") == "true"
+        else ()
+    )
     identities = (
         (ACADEMIC_ADMIN_ID, ACADEMIC_ADMIN_EMAIL, "academic_admin"),
         (CONTENT_ADMIN_ID, CONTENT_ADMIN_EMAIL, "content_admin"),
@@ -120,14 +170,50 @@ def main() -> None:
         (SEC3_MASTERY_ID, SEC3_MASTERY_EMAIL, SEC3_MASTERY_CODE),
         (SEC3_SUPPORT_ID, SEC3_SUPPORT_EMAIL, SEC3_SUPPORT_CODE),
         (SEC3_REVIEW_ID, SEC3_REVIEW_EMAIL, SEC3_REVIEW_CODE),
+        # Owned by apps/web/e2e/living-islands-preview.spec.ts (Living Islands port).
+        (LIVING_ISLANDS_ID, LIVING_ISLANDS_EMAIL, LIVING_ISLANDS_CODE),
+        # Owned by apps/web/e2e/living-islands-review.spec.ts (port slice 3b); starts with one due review.
+        (LIVING_ISLANDS_REVIEW_ID, LIVING_ISLANDS_REVIEW_EMAIL, LIVING_ISLANDS_REVIEW_CODE),
+        # Owned by apps/web/e2e/living-islands-lesson.spec.ts (Living Islands port slice 2).
+        (LIVING_ISLANDS_LESSON_ID, LIVING_ISLANDS_LESSON_EMAIL, LIVING_ISLANDS_LESSON_CODE),
+        # Owned by apps/web/e2e/living-islands-practice.spec.ts (Living Islands port slice 3a).
+        (LIVING_ISLANDS_PRACTICE_ID, LIVING_ISLANDS_PRACTICE_EMAIL, LIVING_ISLANDS_PRACTICE_CODE),
+        # Owned by apps/web/e2e/living-islands-checkpoint.spec.ts (Living Islands port slice 4).
+        (LIVING_ISLANDS_CHECKPOINT_ID, LIVING_ISLANDS_CHECKPOINT_EMAIL, LIVING_ISLANDS_CHECKPOINT_CODE),
+        # Owned by apps/web/e2e/living-islands-help.spec.ts (Living Islands port slice 9).
+        (LIVING_ISLANDS_HELP_ID, LIVING_ISLANDS_HELP_EMAIL, LIVING_ISLANDS_HELP_CODE),
+        # Owned by apps/web/e2e/living-islands-readiness.spec.ts (Living Islands port slice 5).
+        (LIVING_ISLANDS_READINESS_ID, LIVING_ISLANDS_READINESS_EMAIL, LIVING_ISLANDS_READINESS_CODE),
+        # Owned by apps/web/e2e/living-islands-english.spec.ts (Living Islands port slice 7a).
+        (LIVING_ISLANDS_ENGLISH_ID, LIVING_ISLANDS_ENGLISH_EMAIL, LIVING_ISLANDS_ENGLISH_CODE),
+        # Owned by apps/web/e2e/living-islands-english-tests.spec.ts (Living Islands port slice 7b).
+        (
+            LIVING_ISLANDS_ENGLISH_TESTS_ID,
+            LIVING_ISLANDS_ENGLISH_TESTS_EMAIL,
+            LIVING_ISLANDS_ENGLISH_TESTS_CODE,
+        ),
+        # Owned by apps/web/e2e/living-islands-me.spec.ts (Living Islands port slice 6).
+        (LIVING_ISLANDS_ME_ID, LIVING_ISLANDS_ME_EMAIL, LIVING_ISLANDS_ME_CODE),
+        # Owned by apps/web/e2e/living-islands-league.spec.ts (Living Islands port slice 11).
+        (LIVING_ISLANDS_LEAGUE_ID, LIVING_ISLANDS_LEAGUE_EMAIL, LIVING_ISLANDS_LEAGUE_CODE),
+        # Owned by apps/web/e2e/living-islands-gat.spec.ts (Living Islands port slice 10).
+        (LIVING_ISLANDS_GAT_ID, LIVING_ISLANDS_GAT_EMAIL, LIVING_ISLANDS_GAT_CODE),
+        # Owned by apps/web/e2e/living-islands-writing.spec.ts (Living Islands port slice 8).
+        (LIVING_ISLANDS_WRITING_ID, LIVING_ISLANDS_WRITING_EMAIL, LIVING_ISLANDS_WRITING_CODE),
+        (LIVING_ISLANDS_GAT_LIVE_ID, LIVING_ISLANDS_GAT_LIVE_EMAIL, LIVING_ISLANDS_GAT_LIVE_CODE),
     )
     with psycopg.connect(database_url) as connection:
         existing = connection.execute(
             "select count(*) from auth.users where id = any(%s::uuid[])",
-            ([row[0] for row in (*identities, *students)],),
+            ([row[0] for row in (*identities, *students, *gat_students)],),
         ).fetchone()[0]
         if existing:
             raise SystemExit("The E2E database already contains fixture identities; recreate it.")
+        # Synthetic GAT uses test authentication only, without inventing live enrolment policy.
+        for user_id, email in gat_students:
+            connection.execute(
+                "insert into auth.users(id, email) values (%s, %s)", (user_id, email)
+            )
         sec1_version = _current_course_version(connection, "g3-sec1-math")
         if sec1_version is None:
             raise SystemExit("Import the current course catalogue before seeding E2E identities.")
@@ -213,7 +299,24 @@ def main() -> None:
             """,
             (SEC3_REVIEW_ID, SEC3_REVIEW_DUE_QUESTION_KEY),
         ).rowcount
-        if seeded_review != 1:
+        # The same due Give up for the Living Islands review journey's own learner.
+        seeded_review += connection.execute(
+            """
+            insert into question_progress(
+                student_id, question_id, latest_question_version_id, state,
+                attempts_total, incorrect_total, last_attempted_at, due_at,
+                interval_days, review_stage, review_streak, last_resolution
+            )
+            select %s, questions.id, versions.id, 'gave_up',
+                   2, 2, now() - interval '2 days 1 hour', now() - interval '1 hour',
+                   2, 0, 0, 'gave_up'
+            from math_questions questions
+            join math_question_versions versions on versions.question_id = questions.id
+            where questions.stable_key = %s and versions.is_current
+            """,
+            (LIVING_ISLANDS_REVIEW_ID, SEC3_REVIEW_DUE_QUESTION_KEY),
+        ).rowcount
+        if seeded_review != 2:
             raise SystemExit("Import the question catalogue before seeding E2E identities.")
     print(f"Seeded two administrators and {len(students) + 2} invitation-only learners.")
 

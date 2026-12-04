@@ -212,6 +212,8 @@ def test_wrong_answers_unlock_hints_and_authored_solution(tmp_path, wrong_answer
     ).json()
     key = current["question"]["stable_key"]
 
+    assert current["unlocked_hints"] == []
+
     second_hint_first = request(
         app,
         "POST",
@@ -246,6 +248,9 @@ def test_wrong_answers_unlock_hints_and_authored_solution(tmp_path, wrong_answer
         assert result.json()["format_error"] is False
 
     assert result.json()["solution_available"] is True
+    resumed = request(app, "GET", f"/api/v1/practice-sessions/{session['session_id']}/next").json()
+    assert resumed["unlocked_hints"] == [first_hint.json()]
+    assert resumed["solution_available"] is True
     solution = request(
         app,
         "POST",

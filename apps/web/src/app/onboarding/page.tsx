@@ -18,6 +18,7 @@ import {
   requireVerifiedSession,
 } from "@/lib/auth/session";
 import { betaLearningUiEnabled } from "@/lib/features/beta-learning-ui";
+import { livingIslandsUiEnabled } from "@/lib/features/living-islands-ui";
 import {
   getServerLearner,
   ServerLearningApiError,
@@ -193,7 +194,7 @@ export default async function OnboardingPage({
     : false;
   if (addingCourse && !initialCode) redirect("/learn");
   const initialDisplayName = currentLearner?.profile.display_name ?? "";
-  const redirectTo = addingCourse ? "/learn" : "/diagnostics";
+  const redirectTo = addingCourse ? "/learn" : livingIslandsUiEnabled() ? "/islands/readiness" : "/diagnostics";
 
   if (live) {
     return (

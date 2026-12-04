@@ -183,7 +183,7 @@ export function CoreLearningShell({
       >
         Skip to content
       </a>
-      <aside className="sticky top-0 hidden h-dvh w-[264px] shrink-0 flex-col gap-6 border-r border-ns-line bg-ns-surface px-5 pt-7 pb-6 lg:flex">
+      <aside className="sticky top-0 hidden h-dvh w-[264px] shrink-0 flex-col gap-6 overflow-y-auto border-r border-ns-line bg-ns-surface px-5 pt-7 pb-6 lg:flex">
         <Link href="/learn" className="block px-3.5">
           <Logo height={26} />
         </Link>
@@ -205,6 +205,15 @@ export function CoreLearningShell({
               {learner.displayName}
             </span>
             <Avatar initials={initials(learner.displayName)} size={36} />
+            <form action="/auth/signout" method="post">
+              <button
+                type="submit"
+                aria-label="Sign out"
+                className={cn("inline-flex size-11 items-center justify-center rounded-full hover:bg-ns-sunken", focusRing)}
+              >
+                <LogOut size={20} aria-hidden />
+              </button>
+            </form>
           </div>
         </header>
         <main

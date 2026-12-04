@@ -9,7 +9,7 @@
 
 ## Why this exists
 
-The 19 pre-review audits (`docs/plan/PRE_REVIEW_AUDIT_secondary_*.md`) found serious content
+The 19 pre-review audits (`docs/plan/evidence/content/maths/PRE_REVIEW_AUDIT_secondary_*.md`) found serious content
 defects in banks that passed `validate`, `authoring-validate`, `course-validate` and
 `authoring-pr-check` with zero findings. Their root-cause sections explain why: the validators
 check structure, checksums and that each canonical answer passes the checker, but they never

@@ -1,4 +1,4 @@
-import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { AdminShell } from "./admin-shell";
@@ -111,5 +111,27 @@ describe("AdminShell", () => {
     expect(
       screen.getByRole("button", { name: "Open administrator navigation" }),
     ).toHaveFocus();
+  });
+
+  it("closes an open mobile menu when the viewport becomes desktop width", () => {
+    let listener: ((event: MediaQueryListEvent) => void) | undefined;
+    const media = {
+      addEventListener: vi.fn((_event, callback) => { listener = callback; }),
+      removeEventListener: vi.fn(),
+    };
+    vi.stubGlobal("matchMedia", vi.fn(() => media));
+    const { unmount } = render(
+      <AdminShell identity={{ displayName: "Editor", email: "editor@example.test", role: "content_admin" }}>
+        <h1>Content review</h1>
+      </AdminShell>,
+    );
+    fireEvent.click(screen.getByRole("button", { name: "Open administrator navigation" }));
+    expect(screen.getByRole("button", { name: "Close administrator navigation" })).toHaveAttribute("aria-expanded", "true");
+    expect(listener).toBeDefined();
+    act(() => listener?.({ matches: true } as MediaQueryListEvent));
+    expect(screen.getByRole("button", { name: "Open administrator navigation" })).toHaveAttribute("aria-expanded", "false");
+    unmount();
+    expect(media.removeEventListener).toHaveBeenCalled();
+    vi.unstubAllGlobals();
   });
 });

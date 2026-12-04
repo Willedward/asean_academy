@@ -1,0 +1,7 @@
+/* Keyframes for the Group page (phase 22). Lite mode (.li-lite) stops them like every animation: planks jump to
+ * their place. The confetti is only drawn when Celebrations is on and Lite mode is off (bridge-art.tsx). */
+@keyframes li-group-plank-drop { 0% { transform: translateY(-46px); opacity: 0; } 70% { transform: translateY(3px); opacity: 1; } 100% { transform: none; opacity: 1; } }
+.li-group-plank { animation: li-group-plank-drop .55s cubic-bezier(.3,1.3,.5,1) both; }
+@keyframes li-group-fall { 0% { transform: translateY(0) rotate(0); opacity: 1; } 100% { transform: translateY(820px) rotate(540deg); opacity: .9; } }
+.li-group-confetti { animation: li-group-fall 2.6s linear 3 both; }
+@media (prefers-reduced-motion: reduce) { .li-group-plank, .li-group-confetti { animation: none; } .li-group-confetti { display: none; } }

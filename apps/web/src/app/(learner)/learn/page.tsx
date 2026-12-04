@@ -23,7 +23,7 @@ function EstablishedLearningPage() {
   return (
     <>
       <LearnerHeader />
-      <main className="mx-auto w-full max-w-5xl space-y-8 px-5 py-10 sm:px-8">
+      <main id="main-content" tabIndex={-1} className="mx-auto w-full max-w-5xl space-y-8 px-5 py-10 sm:px-8">
         <LearningHomePanel />
         <EnrolledCourseMaps />
       </main>

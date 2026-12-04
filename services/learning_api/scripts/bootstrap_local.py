@@ -13,6 +13,7 @@ from question_bank.course_repository import CourseImporter
 from question_bank.diagnostic_plan import validate_diagnostic_plan
 from question_bank.diagnostic_repository import DiagnosticFormImporter
 from question_bank.english_repository import EnglishObjectiveImporter
+from question_bank.gat_bank_repository import GatBankImporter
 from run_dev import REPOSITORY_ROOT, _configure_environment
 
 from learning_api.config import Settings
@@ -44,6 +45,14 @@ def import_courses(connection, catalogue, reports):
     DiagnosticFormImporter(connection).import_plan(plan)
 
 
+def import_gat_bank(connection, catalogue, missing_evidence):
+    """Nothing is published without recorded approvals in this same database."""
+    source = catalogue.gat_bank_source
+    if source is None:
+        return None
+    return GatBankImporter(connection).import_all(source, missing_evidence=missing_evidence)
+
+
 def migration_body(path: Path) -> str:
     sql = path.read_text(encoding="utf-8").strip()
     if not re.match(r"^begin;", sql, re.I) or not re.search(r"commit;$", sql, re.I):
@@ -56,7 +65,7 @@ def lock(connection):
     connection.execute("select pg_advisory_xact_lock(20260927, 9)")
 
 
-def bootstrap(database_url: str, *, apply: bool) -> dict:
+def bootstrap(database_url: str, *, apply: bool, gat_missing_evidence: str = "keep_draft") -> dict:
     catalogue = CourseCatalogue(REPOSITORY_ROOT, allow_drafts=True)
     reports = list(catalogue.reports.values())
     english_report = catalogue.english_learner_report
@@ -92,6 +101,7 @@ def bootstrap(database_url: str, *, apply: bool) -> dict:
                     lock(connection)
                     import_courses(connection, catalogue, reports)
                     EnglishObjectiveImporter(connection).import_all(english_report)
+                    import_gat_bank(connection, catalogue, gat_missing_evidence)
                     check_content(connection, catalogue)
                 print("Content import preview passed; transaction rolled back.")
             return {"applied": False, "pending_migrations": len(pending)}
@@ -118,9 +128,10 @@ def bootstrap(database_url: str, *, apply: bool) -> dict:
             lock(connection)
             import_courses(connection, catalogue, reports)
             english_result = EnglishObjectiveImporter(connection).import_all(english_report)
+            gat_result = import_gat_bank(connection, catalogue, gat_missing_evidence)
             result = check_content(connection, catalogue)
         print("Imported and verified content. Enrolments and credentials were not changed.")
-        return {**result, "english": english_result}
+        return {**result, "english": english_result, "gat": gat_result}
 
 
 def main():

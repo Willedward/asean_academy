@@ -1,4 +1,5 @@
 import { defineConfig, devices } from "@playwright/test";
+import { execFileSync } from "node:child_process";
 
 const databaseUrl = process.env.E2E_DATABASE_URL;
 if (!databaseUrl)
@@ -7,6 +8,17 @@ if (!databaseUrl)
 export const e2eSecret = "asean-academy-local-e2e-secret-2026-only";
 
 export default defineConfig({
+  metadata: {
+    contract: "local-browser-candidate-v1",
+    candidate_sha: execFileSync("git", ["rev-parse", "HEAD"], {
+      encoding: "utf8",
+    }).trim(),
+    repository_clean: !execFileSync(
+      "git",
+      ["status", "--porcelain", "--untracked-files=all"],
+      { encoding: "utf8" },
+    ).trim(),
+  },
   testDir: "./e2e",
   fullyParallel: false,
   timeout: 60_000,
@@ -36,6 +48,14 @@ export default defineConfig({
         ASEAN_ACADEMY_DEVELOPMENT_LEARNER_ID: "",
         ASEAN_ACADEMY_E2E_AUTH_SECRET: e2eSecret,
         ASEAN_ACADEMY_ENV: "test",
+        ASEAN_ACADEMY_ESSAY_JOB_TEST_PREVIEW_ENABLED:
+          process.env.E2E_ESSAY_JOB_PREVIEW === "true" ? "true" : "false",
+        ASEAN_ACADEMY_ENGAGEMENT_TEST_PREVIEW_ENABLED:
+          process.env.E2E_ENGAGEMENT_PREVIEW === "true" ? "true" : "false",
+        // Opens nothing until zz-living-islands-gat-live.spec.ts publishes its synthetic sets.
+        ASEAN_ACADEMY_GAT_ENABLED: "true",
+        ASEAN_ACADEMY_GAT_TEST_PREVIEW_ENABLED:
+          process.env.E2E_GAT_PREVIEW === "true" ? "true" : "false",
         ASEAN_ACADEMY_REPOSITORY_ROOT: "../..",
         ASEAN_ACADEMY_TUTOR_ENABLED: "true",
         ASEAN_ACADEMY_TUTOR_PROVIDER: "synthetic",
@@ -48,8 +68,15 @@ export default defineConfig({
       timeout: 60_000,
       env: {
         ASEAN_ACADEMY_BETA_LEARNING_UI: "true",
+        ASEAN_ACADEMY_LIVING_ISLANDS_UI: "true",
         ASEAN_ACADEMY_E2E_AUTH_SECRET: e2eSecret,
         ASEAN_ACADEMY_ENV: "test",
+        ASEAN_ACADEMY_ESSAY_JOB_TEST_PREVIEW_ENABLED:
+          process.env.E2E_ESSAY_JOB_PREVIEW === "true" ? "true" : "false",
+        ASEAN_ACADEMY_ENGAGEMENT_TEST_PREVIEW_ENABLED:
+          process.env.E2E_ENGAGEMENT_PREVIEW === "true" ? "true" : "false",
+        ASEAN_ACADEMY_GAT_TEST_PREVIEW_ENABLED:
+          process.env.E2E_GAT_PREVIEW === "true" ? "true" : "false",
         LEARNING_API_URL: "http://127.0.0.1:8100",
         NEXT_DIST_DIR: ".next-e2e",
         NEXT_PUBLIC_USE_API_FIXTURES: "false",

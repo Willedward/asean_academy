@@ -42,7 +42,8 @@ from ..dependencies import (
 from .admin import _safe
 
 LOGGER = logging.getLogger("learning_api.admin.content")
-# Run blocking validation and database work in FastAPI's worker pool.
+# Synchronous handlers run validation and psycopg work in FastAPI's worker pool,
+# leaving the event loop available for health checks and other requests.
 router = APIRouter(prefix="/api/v1/admin/content", tags=["admin", "content-review"])
 
 
@@ -57,7 +58,7 @@ def review_queue(
     administrator: AdminLearnerDependency,
     repository: AdminAnalyticsRepositoryDependency,
     kind: ContentKind | None = None,
-    source_status: str | None = Query(default=None, pattern="^(draft|reviewed|published|retired)$"),
+    source_status: str | None = Query(default=None, pattern="^(planned|draft|reviewed|published|retired)$"),
     review_state: ReviewState | None = None,
     search: str | None = Query(default=None, min_length=1, max_length=100),
     batch_id: str | None = Query(default=None, pattern=r"^[a-z0-9-]+$"),

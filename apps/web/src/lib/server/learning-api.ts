@@ -1,9 +1,15 @@
 import "server-only";
 
-import type { CourseMapResponse } from "@/lib/api/course";
+import type { CourseMapResponse, LessonResponse } from "@/lib/api/course";
 import type { CurrentLearnerResponse } from "@/lib/api/identity";
 import type {
+  DiagnosticNext,
+  DiagnosticResult,
+  DiagnosticSession,
+} from "@/lib/api/diagnostics";
+import type {
   EnglishCourseMapResponse,
+  EnglishDiagnosticNextResponse,
   EnglishEssayDraftResponse,
   EnglishEssayPromptResponse,
   EnglishLessonResponse,
@@ -13,6 +19,18 @@ import type {
   LearningHomeResponse,
   ProgressResponse,
 } from "@/lib/api/progress";
+import type { PracticeSessionSummary } from "@/lib/api/practice";
+import type {
+  LessonHistoryResponse,
+  PracticeDayRange,
+  PracticeDaysResponse,
+} from "@/lib/api/progress-history";
+import {
+  reviewQueueQuery,
+  type ReviewQueueFilters,
+  type ReviewQueueResponse,
+} from "@/lib/api/review-queue";
+import type { components } from "@/lib/api/schema";
 import type { VerifiedSession } from "@/lib/auth/session";
 import { ensureLearningApiReady } from "@/lib/server/learning-api-readiness";
 
@@ -111,6 +129,37 @@ export async function getServerProgress(
   return getServerJson(session, "/api/v1/progress");
 }
 
+export async function getServerLessonHistory(
+  session: VerifiedSession,
+  lessonKey: string,
+): Promise<LessonHistoryResponse> {
+  return getServerJson(
+    session,
+    `/api/v1/progress/lessons/${encodeURIComponent(lessonKey)}/history`,
+  );
+}
+
+export async function getServerPracticeDays(
+  session: VerifiedSession,
+  range: PracticeDayRange = {},
+): Promise<PracticeDaysResponse> {
+  const query = new URLSearchParams();
+  if (range.from) query.set("from", range.from);
+  if (range.to) query.set("to", range.to);
+  const suffix = query.size ? `?${query}` : "";
+  return getServerJson(session, `/api/v1/progress/practice-days${suffix}`);
+}
+
+export async function getServerReviewQueue(
+  session: VerifiedSession,
+  filters: ReviewQueueFilters = {},
+): Promise<ReviewQueueResponse> {
+  return getServerJson(
+    session,
+    `/api/v1/review-queue${reviewQueueQuery(filters)}`,
+  );
+}
+
 export async function getServerEnglishCourseMap(
   session: VerifiedSession,
 ): Promise<EnglishCourseMapResponse> {
@@ -121,6 +170,12 @@ export async function getServerEnglishProgress(
   session: VerifiedSession,
 ): Promise<EnglishProgressResponse> {
   return getServerJson(session, "/api/v1/english/progress");
+}
+
+export async function getServerEnglishDiagnosticNext(
+  session: VerifiedSession,
+): Promise<EnglishDiagnosticNextResponse> {
+  return getServerJson(session, "/api/v1/english/diagnostics/next");
 }
 
 export async function getServerCurrentEnglishEssayPrompt(
@@ -156,4 +211,83 @@ export async function getServerEnglishLesson(
     session,
     `/api/v1/english/lessons/${encodeURIComponent(lessonKey)}`,
   );
+}
+
+export async function getServerLesson(
+  session: VerifiedSession,
+  lessonKey: string,
+): Promise<LessonResponse> {
+  return getServerJson(
+    session,
+    `/api/v1/lessons/${encodeURIComponent(lessonKey)}`,
+  );
+}
+
+export async function getServerPracticeSession(
+  session: VerifiedSession,
+  sessionId: string,
+): Promise<PracticeSessionSummary> {
+  return getServerJson(
+    session,
+    `/api/v1/practice-sessions/${encodeURIComponent(sessionId)}`,
+  );
+}
+
+export async function getServerDiagnosticNext(
+  session: VerifiedSession,
+): Promise<DiagnosticNext> {
+  return getServerJson(session, "/api/v1/diagnostics/next");
+}
+
+export async function getServerDiagnosticSession(
+  session: VerifiedSession,
+  sessionId: string,
+): Promise<DiagnosticSession> {
+  return getServerJson(
+    session,
+    `/api/v1/diagnostics/sessions/${encodeURIComponent(sessionId)}`,
+  );
+}
+
+export async function getServerDiagnosticResult(
+  session: VerifiedSession,
+  sessionId: string,
+): Promise<DiagnosticResult> {
+  return getServerJson(
+    session,
+    `/api/v1/diagnostics/sessions/${encodeURIComponent(sessionId)}/result`,
+  );
+}
+
+/** Test-only engagement routes: 404 outside a local test environment. */
+export async function getServerEngagementPreview(
+  session: VerifiedSession,
+): Promise<components["schemas"]["TestEngagementProgress"]> {
+  return getServerJson(session, "/api/v1/test/engagement/progress");
+}
+
+/** GAT for enrolled learners. Says it is closed unless the API setting is on and sets are published. */
+export async function getServerGatAvailability(
+  session: VerifiedSession,
+): Promise<components["schemas"]["GatAvailability"]> {
+  return getServerJson(session, "/api/v1/gat/availability");
+}
+
+export async function getServerGatHistory(
+  session: VerifiedSession,
+): Promise<components["schemas"]["GatHistory"]> {
+  return getServerJson(session, "/api/v1/gat/test-sessions");
+}
+
+/* The test preview: call these behind lib/server/gat-preview (port slice 10). */
+export async function getServerGatForms(
+  session: VerifiedSession,
+): Promise<components["schemas"]["GatForms"]> {
+  return getServerJson(session, "/api/v1/test/gat/forms");
+}
+
+export async function getServerGatProgress(
+  session: VerifiedSession,
+): Promise<components["schemas"]["GatProgress"]> {
+  return getServerJson(session, "/api/v1/test/gat/progress");
 }

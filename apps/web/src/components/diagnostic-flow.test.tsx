@@ -377,7 +377,7 @@ describe("diagnostic learner flow", () => {
     ).toBeInTheDocument();
     expect(screen.queryByText(/xp|streak/i)).not.toBeInTheDocument();
     expect(
-      screen.getByRole("link", { name: "Start recommended lesson" }),
+      screen.getByRole("link", { name: "View recommended lesson" }),
     ).toHaveAttribute("href", "/lessons/n1-lesson-01");
   });
 });

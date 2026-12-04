@@ -1,7 +1,7 @@
 /**
  * Learner AI tutor ("Ask the hornbill") API.
  *
- * Contract: docs/plan/AI_TUTOR_FRONTEND_BACKEND_HANDOFF.md. Types come from the
+ * Contract: docs/plan/platform/AI_TUTOR_FRONTEND_BACKEND_HANDOFF.md. Types come from the
  * generated OpenAPI schema; nothing here invents a response shape. The browser
  * only talks to the same-origin /api/v1 gateway, never to a model provider.
  */

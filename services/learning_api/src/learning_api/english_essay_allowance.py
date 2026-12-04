@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from contextlib import nullcontext
 from dataclasses import dataclass
 from datetime import UTC, date, datetime
 from threading import Lock
@@ -426,13 +427,14 @@ class PostgresEssayFeedbackAllowanceRepository:
         model_name: str,
         policy_version: str,
         at: datetime | None = None,
+        connection: psycopg.Connection | None = None,
     ) -> EssayFeedbackReservation:
         if not limits.enabled:
             raise _disabled_error()
         _validate_quote(quote, limits)
         usage_month = _month_start(at)
         reservation_id = str(uuid4())
-        with self._connect() as connection:
+        with (nullcontext(connection) if connection is not None else self._connect()) as connection:
             connection.execute(
                 "select pg_advisory_xact_lock(hashtextextended(%s, 0))",
                 (f"english-essay-feedback:{learner_id}",),

@@ -1,0 +1,491 @@
+{
+  "$defs": {
+    "GatBankChoice": {
+      "additionalProperties": false,
+      "description": "``text`` is what the learner reads, or the picture's accessible name.",
+      "properties": {
+        "key": {
+          "pattern": "^[A-H]$",
+          "title": "Key",
+          "type": "string"
+        },
+        "text": {
+          "maxLength": 400,
+          "minLength": 1,
+          "title": "Text",
+          "type": "string"
+        },
+        "picture": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/GatBankPicture"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "key",
+        "text"
+      ],
+      "title": "GatBankChoice",
+      "type": "object"
+    },
+    "GatBankGenerator": {
+      "additionalProperties": false,
+      "description": "Enough to rebuild a generated question.",
+      "properties": {
+        "name": {
+          "maxLength": 400,
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "version": {
+          "maxLength": 400,
+          "minLength": 1,
+          "title": "Version",
+          "type": "string"
+        },
+        "kind": {
+          "maxLength": 400,
+          "minLength": 1,
+          "title": "Kind",
+          "type": "string"
+        },
+        "seed": {
+          "minimum": 0,
+          "title": "Seed",
+          "type": "integer"
+        },
+        "settings": {
+          "additionalProperties": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "integer"
+              },
+              {
+                "type": "boolean"
+              }
+            ]
+          },
+          "title": "Settings",
+          "type": "object"
+        }
+      },
+      "required": [
+        "name",
+        "version",
+        "kind",
+        "seed",
+        "settings"
+      ],
+      "title": "GatBankGenerator",
+      "type": "object"
+    },
+    "GatBankItemReference": {
+      "additionalProperties": false,
+      "properties": {
+        "question_key": {
+          "maxLength": 120,
+          "pattern": "^gat-[a-z0-9]+(?:-[a-z0-9]+)*$",
+          "title": "Question Key",
+          "type": "string"
+        },
+        "question_revision": {
+          "minimum": 1,
+          "title": "Question Revision",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "question_key",
+        "question_revision"
+      ],
+      "title": "GatBankItemReference",
+      "type": "object"
+    },
+    "GatBankPicture": {
+      "additionalProperties": false,
+      "properties": {
+        "asset_key": {
+          "maxLength": 80,
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+          "title": "Asset Key",
+          "type": "string"
+        },
+        "sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Sha256",
+          "type": "string"
+        }
+      },
+      "required": [
+        "asset_key",
+        "sha256"
+      ],
+      "title": "GatBankPicture",
+      "type": "object"
+    },
+    "GatBankProvenance": {
+      "additionalProperties": false,
+      "properties": {
+        "author": {
+          "maxLength": 400,
+          "minLength": 1,
+          "title": "Author",
+          "type": "string"
+        },
+        "rights": {
+          "enum": [
+            "original",
+            "licensed"
+          ],
+          "title": "Rights",
+          "type": "string"
+        },
+        "source_reference": {
+          "maxLength": 400,
+          "minLength": 1,
+          "title": "Source Reference",
+          "type": "string"
+        },
+        "license_reference": {
+          "anyOf": [
+            {
+              "maxLength": 400,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "License Reference"
+        },
+        "generator": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/GatBankGenerator"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "author",
+        "rights",
+        "source_reference"
+      ],
+      "title": "GatBankProvenance",
+      "type": "object"
+    },
+    "GatBankQuestion": {
+      "additionalProperties": false,
+      "properties": {
+        "stable_key": {
+          "maxLength": 120,
+          "pattern": "^gat-[a-z0-9]+(?:-[a-z0-9]+)*$",
+          "title": "Stable Key",
+          "type": "string"
+        },
+        "revision": {
+          "minimum": 1,
+          "title": "Revision",
+          "type": "integer"
+        },
+        "status": {
+          "default": "draft",
+          "enum": [
+            "draft",
+            "published",
+            "retired"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "pool": {
+          "enum": [
+            "practice",
+            "test"
+          ],
+          "title": "Pool",
+          "type": "string"
+        },
+        "type_key": {
+          "maxLength": 120,
+          "pattern": "^gat-[a-z0-9]+(?:-[a-z0-9]+)*$",
+          "title": "Type Key",
+          "type": "string"
+        },
+        "difficulty": {
+          "maximum": 5,
+          "minimum": 1,
+          "title": "Difficulty",
+          "type": "integer"
+        },
+        "prompt": {
+          "maxLength": 400,
+          "minLength": 1,
+          "title": "Prompt",
+          "type": "string"
+        },
+        "picture": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/GatBankQuestionPicture"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "choices": {
+          "items": {
+            "$ref": "#/$defs/GatBankChoice"
+          },
+          "title": "Choices",
+          "type": "array"
+        },
+        "correct_choice": {
+          "pattern": "^[A-H]$",
+          "title": "Correct Choice",
+          "type": "string"
+        },
+        "explanation": {
+          "maxLength": 8000,
+          "minLength": 1,
+          "title": "Explanation",
+          "type": "string"
+        },
+        "marks": {
+          "default": 1,
+          "maximum": 10,
+          "minimum": 1,
+          "title": "Marks",
+          "type": "integer"
+        },
+        "provenance": {
+          "$ref": "#/$defs/GatBankProvenance"
+        }
+      },
+      "required": [
+        "stable_key",
+        "revision",
+        "pool",
+        "type_key",
+        "difficulty",
+        "prompt",
+        "choices",
+        "correct_choice",
+        "explanation",
+        "provenance"
+      ],
+      "title": "GatBankQuestion",
+      "type": "object"
+    },
+    "GatBankQuestionPicture": {
+      "additionalProperties": false,
+      "properties": {
+        "asset_key": {
+          "maxLength": 80,
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+          "title": "Asset Key",
+          "type": "string"
+        },
+        "sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Sha256",
+          "type": "string"
+        },
+        "alt_text": {
+          "maxLength": 2000,
+          "minLength": 10,
+          "title": "Alt Text",
+          "type": "string"
+        }
+      },
+      "required": [
+        "asset_key",
+        "sha256",
+        "alt_text"
+      ],
+      "title": "GatBankQuestionPicture",
+      "type": "object"
+    },
+    "GatBankSet": {
+      "additionalProperties": false,
+      "description": "A timed test, or a practice collection. Questions are reviewed and released by set.",
+      "properties": {
+        "stable_key": {
+          "maxLength": 120,
+          "pattern": "^gat-[a-z0-9]+(?:-[a-z0-9]+)*$",
+          "title": "Stable Key",
+          "type": "string"
+        },
+        "revision": {
+          "minimum": 1,
+          "title": "Revision",
+          "type": "integer"
+        },
+        "status": {
+          "default": "draft",
+          "enum": [
+            "draft",
+            "published",
+            "retired"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "pool": {
+          "enum": [
+            "practice",
+            "test"
+          ],
+          "title": "Pool",
+          "type": "string"
+        },
+        "title": {
+          "maxLength": 400,
+          "minLength": 1,
+          "title": "Title",
+          "type": "string"
+        },
+        "instructions": {
+          "maxLength": 400,
+          "minLength": 1,
+          "title": "Instructions",
+          "type": "string"
+        },
+        "rotation": {
+          "anyOf": [
+            {
+              "maximum": 1000,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Rotation"
+        },
+        "duration_seconds": {
+          "anyOf": [
+            {
+              "maximum": 28800,
+              "minimum": 60,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Duration Seconds"
+        },
+        "items": {
+          "items": {
+            "$ref": "#/$defs/GatBankItemReference"
+          },
+          "maxItems": 200,
+          "minItems": 1,
+          "title": "Items",
+          "type": "array"
+        }
+      },
+      "required": [
+        "stable_key",
+        "revision",
+        "pool",
+        "title",
+        "instructions",
+        "items"
+      ],
+      "title": "GatBankSet",
+      "type": "object"
+    },
+    "GatBankType": {
+      "additionalProperties": false,
+      "properties": {
+        "key": {
+          "maxLength": 120,
+          "pattern": "^gat-[a-z0-9]+(?:-[a-z0-9]+)*$",
+          "title": "Key",
+          "type": "string"
+        },
+        "name": {
+          "maxLength": 400,
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        }
+      },
+      "required": [
+        "key",
+        "name"
+      ],
+      "title": "GatBankType",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "2.0.0",
+      "default": "2.0.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "subject": {
+      "const": "GAT",
+      "default": "GAT",
+      "title": "Subject",
+      "type": "string"
+    },
+    "types": {
+      "items": {
+        "$ref": "#/$defs/GatBankType"
+      },
+      "minItems": 1,
+      "title": "Types",
+      "type": "array"
+    },
+    "sets": {
+      "items": {
+        "$ref": "#/$defs/GatBankSet"
+      },
+      "minItems": 1,
+      "title": "Sets",
+      "type": "array"
+    },
+    "questions": {
+      "items": {
+        "$ref": "#/$defs/GatBankQuestion"
+      },
+      "minItems": 1,
+      "title": "Questions",
+      "type": "array"
+    }
+  },
+  "required": [
+    "types",
+    "sets",
+    "questions"
+  ],
+  "title": "GatBank",
+  "type": "object"
+}

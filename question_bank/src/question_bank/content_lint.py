@@ -1,6 +1,6 @@
 """Content guardrails for authored questions and lessons.
 
-The pre-review audits (``docs/plan/PRE_REVIEW_AUDIT_secondary_*.md``) found content defects
+The pre-review audits (``docs/plan/evidence/content/maths/PRE_REVIEW_AUDIT_secondary_*.md``) found content defects
 that every structural validator accepted: TAB characters left behind by an unescaped ``\\t``,
 Python ``float`` reprs stored as canonical answers, math-identical questions hidden behind
 different context sentences or encodings, plain-text mathematics, prompts with no task, hints

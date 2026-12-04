@@ -54,7 +54,7 @@ def symbolic_form_message(location: str, verb: str) -> str:
     return (
         f"{location} asks the learner to {verb}, but its symbolic_equivalence response sets no "
         "checker_config.form, so retyping the original expression is marked correct. Set a form "
-        "(see docs/plan/ANSWER_CHECKER_FORM_SETTINGS.md), or \"any\" if every equivalent form "
+        "(see docs/plan/content/maths/ANSWER_CHECKER_FORM_SETTINGS.md), or \"any\" if every equivalent form "
         "is acceptable."
     )
 

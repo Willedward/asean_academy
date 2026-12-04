@@ -1,0 +1,75 @@
+{
+  "stable_key": "gat-b001-0c18573ae3",
+  "revision": 1,
+  "status": "draft",
+  "pool": "test",
+  "type_key": "gat-type-two",
+  "difficulty": 3,
+  "prompt": "Which picture fills the gap?",
+  "picture": {
+    "asset_key": "puzzle",
+    "sha256": "1c49e4e12047f0a0c6b14c936ee9b48af7a04c8392d5db0fdbb8fcd562fd55f3",
+    "alt_text": "A grid with 3 rows of 3 pictures. Row 1: one large white arrow pointing down and to the right | one large black arrow pointing up and to the right | one large grey arrow pointing up and to the left. Row 2: one large black arrow pointing down and to the right | one large grey arrow pointing up and to the right | one large white arrow pointing up and to the left. Row 3: one large grey arrow pointing down and to the right | one large white arrow pointing up and to the right | a gap."
+  },
+  "choices": [
+    {
+      "key": "A",
+      "text": "one large grey arrow pointing down and to the right",
+      "picture": {
+        "asset_key": "choice-a",
+        "sha256": "48f840b49fca39175735cbbd3d7b3d2adb90407099b971a99a147bbd7591528e"
+      }
+    },
+    {
+      "key": "B",
+      "text": "one large grey arrow pointing up and to the left",
+      "picture": {
+        "asset_key": "choice-b",
+        "sha256": "8f5b026251cf33b9d69c7efc02a43edef0f786015a64d33c070bbf3caf0aa1b4"
+      }
+    },
+    {
+      "key": "C",
+      "text": "one large white arrow pointing up and to the left",
+      "picture": {
+        "asset_key": "choice-c",
+        "sha256": "be28168090fca01c661d979fdc52985fc75d382d6d0d62fb23a92a8ca7ceead9"
+      }
+    },
+    {
+      "key": "D",
+      "text": "one large black arrow pointing up and to the left",
+      "picture": {
+        "asset_key": "choice-d",
+        "sha256": "b163132207ba94d373f2b478ad48c96198c5425295f0a2e3d551bc1a176290a7"
+      }
+    },
+    {
+      "key": "E",
+      "text": "one large black arrow pointing down and to the right",
+      "picture": {
+        "asset_key": "choice-e",
+        "sha256": "19f89789468c9eab80d859ca8b4afa6eaacf817f82e6eb9a1a3faeb95944a91e"
+      }
+    }
+  ],
+  "correct_choice": "D",
+  "explanation": "The shading: each row has one white, one grey and one black. So the gap needs black.\nThe direction: the arrow turns 90 degrees anticlockwise each step along a row. So the gap needs an arrow pointing up and to the left.\nEverything else stays the same in every cell.\nThe gap is one large black arrow pointing up and to the left.",
+  "marks": 1,
+  "provenance": {
+    "author": "gatgen v5 (2 Nov 2026)",
+    "rights": "original",
+    "source_reference": "apps/web/src/living-islands/lib/gatgen.ts",
+    "generator": {
+      "name": "gatgen",
+      "version": "v5 (2 Nov 2026)",
+      "kind": "2rule",
+      "seed": 7074475,
+      "settings": {
+        "colour": false,
+        "choices": 5,
+        "right_choice": "D"
+      }
+    }
+  }
+}

@@ -1,0 +1,164 @@
+"use client";
+
+import { useCallback, useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
+
+import { TutorContent } from "@/components/tutor-content";
+import { createQuestionReport } from "@/lib/api/question-reports";
+import { getReviewQueue } from "@/lib/api/review-queue";
+import { useLiveTutor } from "@/living-islands/api/use-live-tutor";
+import { usePracticeSession } from "@/living-islands/api/use-practice-session";
+import { AssetContext } from "@/living-islands/components/blocks";
+import { LiveFrame } from "@/living-islands/components/live-frame";
+import { StudentSession } from "@/living-islands/lib/student-session";
+import {
+  LiveReportSheet,
+  type ReportTarget,
+} from "@/living-islands/screens/misc/report-live";
+import { PracticePaper } from "@/living-islands/screens/practice-paper";
+import { LiveTutorPanel } from "@/living-islands/screens/tutor-panel-live";
+import { whenLabel } from "@/living-islands/api/review-queue";
+
+/** The practice paper on a real session, inside a StudentSession (audit F-024). */
+export function PracticeApp({
+  studentId,
+  today,
+  sessionId,
+}: {
+  studentId: string;
+  today: string;
+  sessionId: string;
+}) {
+  return (
+    <StudentSession
+      studentId={studentId}
+      today={today}
+      fallback={
+        <p role="status" className="p-8 text-center">
+          Loading
+        </p>
+      }
+    >
+      <LivePractice sessionId={sessionId} />
+    </StudentSession>
+  );
+}
+
+/** Keyed by question, so each question has its own conversation. */
+function QuestionTutor({
+  sessionId,
+  questionKey,
+  revision,
+  open,
+  onClose,
+}: {
+  sessionId: string;
+  questionKey: string;
+  revision: number;
+  open: boolean;
+  onClose: () => void;
+}) {
+  const router = useRouter();
+  const tutor = useLiveTutor(
+    {
+      practiceSessionId: sessionId,
+      questionKey,
+      questionRevision: revision,
+    },
+    open,
+    () =>
+      router.push(
+        `/login?next=${encodeURIComponent(`/islands/practice/${sessionId}`)}`,
+      ),
+  );
+  if (!open) return null;
+  return (
+    <LiveTutorPanel
+      tutor={tutor}
+      content={(blocks) => <TutorContent blocks={blocks} />}
+      onClose={onClose}
+    />
+  );
+}
+
+function LivePractice({ sessionId }: { sessionId: string }) {
+  const router = useRouter();
+  const live = usePracticeSession(sessionId);
+  const [report, setReport] = useState<ReportTarget | null>(null);
+  const [reviewReturns, setReviewReturns] = useState<Record<string, string>>({});
+  const question = live.question;
+  const revision = question?.revision;
+  useEffect(() => {
+    if (!live.completed) return;
+    let active = true;
+    void getReviewQueue({ limit: 100 }).then((queue) => {
+      if (active) setReviewReturns(Object.fromEntries(queue.items.map((item) => [item.question_key, whenLabel(item)])));
+    }).catch(() => { /* The saved result still works if the review queue is temporarily unavailable. */ });
+    return () => { active = false; };
+  }, [live.completed]);
+  const back = useCallback(() => {
+    router.push("/islands");
+    router.refresh();
+  }, [router]);
+  if (live.loading)
+    return (
+      <p role="status" className="p-8 text-center">
+        Loading
+      </p>
+    );
+
+  return (
+    <LiveFrame>
+      <AssetContext.Provider value={live.assets}>
+        <PracticePaper
+          questions={[]}
+          mode="lesson"
+          pill={live.mode === "retry_review" ? "Review" : "Practice"}
+          stage={0}
+          xp={0}
+          onClose={back}
+          onFinish={back}
+          live={live}
+          reviewReturns={reviewReturns}
+          onReport={
+            question && revision !== undefined
+              ? () =>
+                  setReport({
+                    key: question.key,
+                    title: question.title,
+                    revision,
+                  })
+              : undefined
+          }
+          tutor={
+            question && revision !== undefined
+              ? (panel) => (
+                  <QuestionTutor
+                    key={`${question.key}:${revision}`}
+                    sessionId={sessionId}
+                    questionKey={question.key}
+                    revision={revision}
+                    {...panel}
+                  />
+                )
+              : undefined
+          }
+        />
+        {report && (
+          <LiveReportSheet
+            question={report}
+            onClose={() => setReport(null)}
+            send={async (r) => {
+              await createQuestionReport({
+                session_id: sessionId,
+                question_key: report.key,
+                question_revision: report.revision,
+                ...r,
+              });
+            }}
+          />
+        )}
+      </AssetContext.Provider>
+    </LiveFrame>
+  );
+}

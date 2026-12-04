@@ -1,0 +1,75 @@
+{
+  "stable_key": "gat-b001-cd1b09175a",
+  "revision": 1,
+  "status": "draft",
+  "pool": "test",
+  "type_key": "gat-type-instruct",
+  "difficulty": 3,
+  "prompt": "Which picture fills the gap?",
+  "picture": {
+    "asset_key": "puzzle",
+    "sha256": "20a4197b89af09c7b59283b49ef0fe39e5ba1498a999935a7d217d2b8e9642e1",
+    "alt_text": "A grid with 3 rows of 3 pictures. Row 1: one large white arrow pointing right | a black and white circle | one large black arrow pointing right. Row 2: two medium white arrows pointing left | a curved arrow going clockwise | two medium white arrows pointing up. Row 3: one medium black arrow pointing left | a black and white circle | a gap."
+  },
+  "choices": [
+    {
+      "key": "A",
+      "text": "one medium white arrow pointing left",
+      "picture": {
+        "asset_key": "choice-a",
+        "sha256": "d786326e90584b4c14d309cd4221c82b2b982eea0fbf4ff9af662697d01e668f"
+      }
+    },
+    {
+      "key": "B",
+      "text": "one medium black arrow pointing right",
+      "picture": {
+        "asset_key": "choice-b",
+        "sha256": "dbf7b779c7d5b6ef40ba9307a661f17c70ce255113242fe5da9e82cc59519e68"
+      }
+    },
+    {
+      "key": "C",
+      "text": "one medium black arrow pointing up",
+      "picture": {
+        "asset_key": "choice-c",
+        "sha256": "fb88f4fc626264a0abf42118c467a49ebd3d626514365779746b545976f13f9b"
+      }
+    },
+    {
+      "key": "D",
+      "text": "one medium black arrow pointing down",
+      "picture": {
+        "asset_key": "choice-d",
+        "sha256": "1e6a465aad9f41f5657038f890e74486333b72470baaeb18edd700c27b2d49e6"
+      }
+    },
+    {
+      "key": "E",
+      "text": "one medium black arrow pointing left",
+      "picture": {
+        "asset_key": "choice-e",
+        "sha256": "f48ec9accb32ccd1d72bbc2f550166f32044d592a0971aed0dee1fef46c782ed"
+      }
+    }
+  ],
+  "correct_choice": "A",
+  "explanation": "The bottom row's instruction is a black and white circle.\nIn the rows above it means: swap black and white.\nDo that to the bottom-left picture: one medium white arrow pointing left.",
+  "marks": 1,
+  "provenance": {
+    "author": "gatgen v5 (2 Nov 2026)",
+    "rights": "original",
+    "source_reference": "apps/web/src/living-islands/lib/gatgen.ts",
+    "generator": {
+      "name": "gatgen",
+      "version": "v5 (2 Nov 2026)",
+      "kind": "instruct",
+      "seed": 266459727,
+      "settings": {
+        "colour": false,
+        "choices": 5,
+        "right_choice": "A"
+      }
+    }
+  }
+}

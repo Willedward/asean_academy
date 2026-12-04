@@ -1,7 +1,7 @@
 # Sample papers
 
 Place the source exam PDFs here; nested directories are supported. This checkout
-did not include the Canberra or Zhonghua PDFs described in `docs/plan/plan.md`.
+did not include the Canberra or Zhonghua PDFs described in `docs/plan/archive/plan.md`.
 
 From the repository root:
 

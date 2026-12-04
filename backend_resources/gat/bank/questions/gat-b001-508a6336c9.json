@@ -1,0 +1,75 @@
+{
+  "stable_key": "gat-b001-508a6336c9",
+  "revision": 1,
+  "status": "draft",
+  "pool": "test",
+  "type_key": "gat-type-addsub",
+  "difficulty": 3,
+  "prompt": "Which picture fills the gap?",
+  "picture": {
+    "asset_key": "puzzle",
+    "sha256": "05750f3a7f0914b3f9af8bc50820b397e6dc8aca9c999617f63c1af139dd6440",
+    "alt_text": "A grid with 3 rows of 3 pictures. Row 1: lines from the middle going up, right; slanted lines going down-left, up-left | lines from the middle going up, right; slanted lines going down-left, up-left; edges at the top | lines from the middle going up, right; slanted lines going up-left; edges at the top. Row 2: slanted lines going up-right, down-left, up-left; edges at the right | slanted lines going up-right, down-left, up-left; edges at the top, right | slanted lines going up-right, up-left; edges at the top, right. Row 3: slanted lines going down-left, up-left; edges at the left | slanted lines going down-left, up-left; edges at the top, left | a gap."
+  },
+  "choices": [
+    {
+      "key": "A",
+      "text": "slanted lines going down-left, up-left; edges at the top, left",
+      "picture": {
+        "asset_key": "choice-a",
+        "sha256": "8ffffcb2b408483799416e2af956750250017241490a9e40f0aca75e6200fe64"
+      }
+    },
+    {
+      "key": "B",
+      "text": "lines from the middle going down; slanted lines going up-left; edges at the top, left",
+      "picture": {
+        "asset_key": "choice-b",
+        "sha256": "c389dcc1f0bf4914f8889393ef34d7a2050926231900c642d88ed0b7d79ed4f2"
+      }
+    },
+    {
+      "key": "C",
+      "text": "slanted lines going down-left, up-left; edges at the left",
+      "picture": {
+        "asset_key": "choice-c",
+        "sha256": "8110e958c1889b2f56c412639f515f972a6ba93a860e7e429dfb20c69b34a7bb"
+      }
+    },
+    {
+      "key": "D",
+      "text": "slanted lines going up-left; edges at the left",
+      "picture": {
+        "asset_key": "choice-d",
+        "sha256": "729b5d9722f003103cf32bfb0460f8400a0cc2ed1ba4697c241cb65dfcd0c78f"
+      }
+    },
+    {
+      "key": "E",
+      "text": "slanted lines going up-left; edges at the top, left",
+      "picture": {
+        "asset_key": "choice-e",
+        "sha256": "622b3d5f76b492a995756b9848d0e6f115feeca8dbfeaea2c82681fa007e53e1"
+      }
+    }
+  ],
+  "correct_choice": "E",
+  "explanation": "Along each row, the top of the frame is added, then the line going down and left is taken away.\nDo the same with the bottom row.\nThe result has 3 lines.",
+  "marks": 1,
+  "provenance": {
+    "author": "gatgen v5 (2 Nov 2026)",
+    "rights": "original",
+    "source_reference": "apps/web/src/living-islands/lib/gatgen.ts",
+    "generator": {
+      "name": "gatgen",
+      "version": "v5 (2 Nov 2026)",
+      "kind": "addsub",
+      "seed": 7074475,
+      "settings": {
+        "colour": false,
+        "choices": 5,
+        "right_choice": "E"
+      }
+    }
+  }
+}

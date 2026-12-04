@@ -101,13 +101,17 @@ export function DiagnosticResultPanel({
       {start ? (
         <section className="rounded-3xl border border-amber-200 bg-amber-50 p-6">
           <p className="mb-2 text-sm font-black uppercase tracking-wide text-amber-800">
-            Start here · {start.topic_code} {start.topic_title}
+            Recommended · {start.topic_code} {start.topic_title}
           </p>
           <h2 className="m-0 text-2xl font-black">{start.lesson_title}</h2>
           <p className="mt-2 text-slate-700">{start.reason}</p>
+          <p className="text-slate-700">
+            Some recommended lessons may require an earlier lesson to be
+            completed first.
+          </p>
           <Button asChild>
             <Link href={`/lessons/${start.lesson_key}`}>
-              Start recommended lesson
+              View recommended lesson
             </Link>
           </Button>
         </section>
@@ -160,7 +164,7 @@ export function DiagnosticResultPanel({
       <div className="flex flex-wrap gap-3">
         <Button asChild>
           <Link href={start ? `/lessons/${start.lesson_key}` : "/learn"}>
-            {start ? "Start my learning plan" : "Continue to your course"}
+            {start ? "View my recommended lesson" : "Continue to your course"}
           </Link>
         </Button>
         <Button asChild variant="outline">

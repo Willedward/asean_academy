@@ -35,7 +35,7 @@ describe("administrator dashboard", () => {
         async (url: string) =>
           new Response(
             JSON.stringify(
-              url.includes("diagnostics")
+              url.includes("gat-progress") ? { learner_id: user.learner_id, available: true, draft_preview_only: true, purposes: [] } : url.includes("diagnostics")
                 ? {
                     learner_id: user.learner_id,
                     history: [],

@@ -8,6 +8,7 @@ import psycopg
 from psycopg.rows import dict_row
 from psycopg.types.json import Jsonb
 
+from . import gat_admin
 from .admin_analytics_contracts import AdminUserRole
 from .admin_repository import BetaOperationsError
 from .identity import AuthenticatedLearner
@@ -280,6 +281,23 @@ class PostgresAdminAnalyticsRepository:
             "english_lessons": [dict(item) for item in english_lessons],
             "english_checkpoints": [dict(item) for item in english_checkpoints],
         }
+
+    def gat_inventory(self) -> dict:
+        with self._connect() as connection:
+            connection.execute("set transaction isolation level repeatable read, read only")
+            connection.execute("set local statement_timeout='10s'")
+            return gat_admin.inventory(connection)
+
+    def gat_progress(self, learner_id: UUID) -> dict:
+        with self._connect() as connection:
+            connection.execute("set transaction isolation level repeatable read, read only")
+            connection.execute("set local statement_timeout='10s'")
+            found = connection.execute(
+                "select id from profiles where id=%s and role='student'", (learner_id,)
+            ).fetchone()
+            if not found:
+                raise BetaOperationsError("student_not_found", "The requested student was not found.", 404)
+            return gat_admin.progress(connection, learner_id)
 
     def overview(self) -> dict:
         with self._connect() as connection:

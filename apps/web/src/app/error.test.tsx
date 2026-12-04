@@ -1,51 +1,25 @@
-import {
-  act,
-  cleanup,
-  fireEvent,
-  render,
-  screen,
-} from "@testing-library/react";
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { afterEach, expect, it, vi } from "vitest";
+import ErrorPage from "./error";
 
-import { ReconnectPage } from "./error";
+afterEach(cleanup);
 
-describe("ReconnectPage", () => {
-  beforeEach(() => {
-    vi.useFakeTimers();
-  });
-
-  afterEach(() => {
-    cleanup();
-    vi.useRealTimers();
-  });
-
-  it("reloads the document when the automatic retry expires", () => {
-    const reloadPage = vi.fn();
-
-    render(
-      <ReconnectPage
-        error={Object.assign(new Error("unavailable"), { digest: "wake-1" })}
-        reloadPage={reloadPage}
-      />,
-    );
-
-    act(() => vi.advanceTimersByTime(10_000));
-
-    expect(reloadPage).toHaveBeenCalledOnce();
-  });
-
-  it("reloads the document when Try now is selected", () => {
-    const reloadPage = vi.fn();
-
-    render(
-      <ReconnectPage
-        error={Object.assign(new Error("unavailable"), { digest: "wake-2" })}
-        reloadPage={reloadPage}
-      />,
-    );
-
-    fireEvent.click(screen.getByRole("button", { name: "Try now" }));
-
-    expect(reloadPage).toHaveBeenCalledOnce();
-  });
+it("offers manual retry and a route back without guessing the cause", () => {
+  const retry = vi.fn();
+  render(
+    <ErrorPage
+      error={Object.assign(new Error("private detail"), { digest: "ref-1" })}
+      retry={retry}
+    />,
+  );
+  expect(
+    screen.getByRole("link", { name: "Back to learning" }),
+  ).toHaveAttribute("href", "/learn");
+  expect(screen.getByText("Diagnostic reference: ref-1")).toBeInTheDocument();
+  expect(
+    screen.queryByText(/private detail|staging API|automatically/i),
+  ).not.toBeInTheDocument();
+  expect(retry).not.toHaveBeenCalled();
+  fireEvent.click(screen.getByRole("button", { name: "Try again" }));
+  expect(retry).toHaveBeenCalledOnce();
 });

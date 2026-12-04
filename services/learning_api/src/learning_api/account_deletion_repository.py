@@ -16,6 +16,7 @@ from psycopg.rows import dict_row
 from psycopg.types.json import Jsonb
 
 from .admin_repository import BetaOperationsError
+from .gat_admin import deletion_fingerprint
 from .identity import AuthenticatedLearner
 
 LOGGER = logging.getLogger(__name__)
@@ -224,7 +225,84 @@ class PostgresAccountDeletionRepository:
             {"learner_id": learner_id},
         ).fetchone()
         assert row is not None
-        return dict(row)
+        counts = dict(row)
+        # Foundations are optional at the core API's schema floor. Include their
+        # records in preview freshness without requiring a migration on old hosts.
+        owned_tables = (
+            "gat_sessions",
+            "gat_session_keys",
+            "gat_test_sessions",
+            "gat_test_session_keys",
+            "gat_practice_sessions",
+            "gat_practice_session_keys",
+            "ai_provider_calls",
+            "ai_provider_call_receipts",
+            "engagement_accounts",
+            "engagement_xp_events",
+            "engagement_memberships",
+            "engagement_delivery_accounts",
+            "engagement_completion_outbox",
+            "payment_test_orders",
+            "payment_test_entitlements",
+            "learner_preferences",
+        )
+        for table in owned_tables:
+            exists = connection.execute(
+                "select to_regclass(%s) as name", ("public." + table,)
+            ).fetchone()["name"]
+            counts[table] = (
+                0
+                if exists is None
+                else connection.execute(
+                    sql.SQL("select count(*) as count from {} where student_id=%s").format(
+                        sql.Identifier(table)
+                    ),
+                    (learner_id,),
+                ).fetchone()["count"]
+            )
+        for table, sessions in (
+            ("gat_responses", "gat_sessions"),
+            ("gat_save_keys", "gat_sessions"),
+            ("gat_test_responses", "gat_test_sessions"),
+            ("gat_test_save_keys", "gat_test_sessions"),
+            ("gat_practice_items", "gat_practice_sessions"),
+        ):
+            exists = connection.execute(
+                "select to_regclass(%s) as name", ("public." + table,)
+            ).fetchone()["name"]
+            counts[table] = (
+                0
+                if exists is None
+                else connection.execute(
+                    sql.SQL("""select count(*) as count from {} records
+                    join {} sessions on sessions.id=records.session_id
+                    where sessions.student_id=%s""").format(
+                        sql.Identifier(table), sql.Identifier(sessions)
+                    ),
+                    (learner_id,),
+                ).fetchone()["count"]
+            )
+        payments_exist = connection.execute(
+            "select to_regclass('public.payment_test_orders') as name"
+        ).fetchone()["name"]
+        counts["payment_test_payer_orders"] = (
+            0
+            if payments_exist is None
+            else connection.execute(
+                "select count(*) as count from payment_test_orders where payer_id=%s", (learner_id,)
+            ).fetchone()["count"]
+        )
+        counts["payment_test_events"] = (
+            0
+            if payments_exist is None
+            else connection.execute(
+                """select count(*) as count from payment_test_events events
+                   join payment_test_orders orders on orders.id=events.order_id
+                   where orders.student_id=%s or orders.payer_id=%s""",
+                (learner_id, learner_id),
+            ).fetchone()["count"]
+        )
+        return counts
 
     def _student(self, connection, learner_id: str, *, lock: bool = False):
         suffix = " for update" if lock else ""
@@ -232,7 +310,8 @@ class PostgresAccountDeletionRepository:
             """
             select id, email, display_name, role::text as role
             from profiles where id = %s
-            """ + suffix,
+            """
+            + suffix,
             (learner_id,),
         ).fetchone()
         if row is None or row["role"] != "student":
@@ -250,12 +329,15 @@ class PostgresAccountDeletionRepository:
             hashlib.sha256,
         ).hexdigest()
 
-    def _snapshot(self, learner_id: str, email: str, counts: dict[str, int]) -> str:
+    def _snapshot(
+        self, learner_id: str, email: str, counts: dict[str, int], gat_fingerprint: str
+    ) -> str:
         value = json.dumps(
             {
                 "learner_id": learner_id,
                 "email": email,
                 "counts": counts,
+                "gat_fingerprint": gat_fingerprint,
             },
             separators=(",", ":"),
             sort_keys=True,
@@ -272,15 +354,11 @@ class PostgresAccountDeletionRepository:
     def _verify(self, token: str) -> dict:
         try:
             encoded, supplied = token.rsplit(".", 1)
-            expected = hmac.new(
-                self.secret, encoded.encode("ascii"), hashlib.sha256
-            ).hexdigest()
+            expected = hmac.new(self.secret, encoded.encode("ascii"), hashlib.sha256).hexdigest()
             if not hmac.compare_digest(supplied, expected):
                 raise ValueError
             padding = "=" * (-len(encoded) % 4)
-            payload = json.loads(
-                base64.urlsafe_b64decode(encoded + padding).decode("utf-8")
-            )
+            payload = json.loads(base64.urlsafe_b64decode(encoded + padding).decode("utf-8"))
             if int(payload["expires_at"]) < int(datetime.now(UTC).timestamp()):
                 raise BetaOperationsError(
                     "deletion_preview_expired",
@@ -299,14 +377,16 @@ class PostgresAccountDeletionRepository:
 
     def preview(self, learner_id: UUID) -> dict:
         with self._connect() as connection:
+            connection.execute("set transaction isolation level repeatable read, read only")
             student = self._student(connection, str(learner_id))
             counts = self._counts(connection, str(learner_id))
+            gat_fingerprint = deletion_fingerprint(connection, str(learner_id))
         email = student["email"].strip().casefold()
         expires_at = datetime.now(UTC) + self.PREVIEW_LIFETIME
         token = self._sign(
             {
                 "learner_id": str(learner_id),
-                "snapshot": self._snapshot(str(learner_id), email, counts),
+                "snapshot": self._snapshot(str(learner_id), email, counts, gat_fingerprint),
                 "expires_at": int(expires_at.timestamp()),
             }
         )
@@ -378,20 +458,45 @@ class PostgresAccountDeletionRepository:
                 "select pg_advisory_xact_lock(hashtextextended(%s, 0))",
                 (f"account-deletion:{learner_id}",),
             )
+            connection.execute(
+                "select pg_advisory_xact_lock(hashtextextended(%s,55))", (str(learner_id),)
+            )
             student = self._student(connection, str(learner_id), lock=True)
+            connection.execute(
+                "select id from auth.users where id=%s for update", (str(learner_id),)
+            )
+            for table in ("gat_sessions", "gat_test_sessions", "gat_practice_sessions"):
+                if connection.execute(
+                    "select to_regclass(%s) as name", (f"public.{table}",)
+                ).fetchone()["name"]:
+                    connection.execute(
+                        sql.SQL(
+                            "select id from {} where student_id=%s order by id for update"
+                        ).format(sql.Identifier(table)),
+                        (str(learner_id),),
+                    ).fetchall()
             email = student["email"].strip().casefold()
             counts = self._counts(connection, str(learner_id))
+            gat_fingerprint = deletion_fingerprint(connection, str(learner_id))
             if not hmac.compare_digest(confirmation_email.strip().casefold(), email):
                 raise BetaOperationsError(
                     "deletion_confirmation_mismatch",
                     "The confirmation email does not match the learner account.",
                     409,
                 )
-            current_snapshot = self._snapshot(str(learner_id), email, counts)
+            current_snapshot = self._snapshot(str(learner_id), email, counts, gat_fingerprint)
             if not hmac.compare_digest(str(payload.get("snapshot", "")), current_snapshot):
                 raise BetaOperationsError(
                     "deletion_preview_stale",
                     "Learner data changed after the preview. Generate a new preview.",
+                    409,
+                )
+            if counts["payment_test_orders"] or counts["payment_test_payer_orders"]:
+                # Test receipts deliberately restrict deletion. Never report a
+                # successful erasure or partially delete unrelated learning data.
+                raise BetaOperationsError(
+                    "deletion_payment_records_present",
+                    "Payment records require operator review before account deletion.",
                     409,
                 )
             target_reference = self._reference("learner", str(learner_id))

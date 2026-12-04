@@ -1,0 +1,75 @@
+{
+  "stable_key": "gat-b001-2c25255add",
+  "revision": 1,
+  "status": "draft",
+  "pool": "test",
+  "type_key": "gat-type-three",
+  "difficulty": 4,
+  "prompt": "Which picture fills the gap?",
+  "picture": {
+    "asset_key": "puzzle",
+    "sha256": "bf379deca2129c6d4d4c079c1e0cf8015c37045eba271f4c017910772d62ff3f",
+    "alt_text": "A grid with 3 rows of 3 pictures. Row 1: eight medium grey circles | six medium black diamonds | four medium white hexagons. Row 2: five medium white hexagons | three medium grey circles | one medium black diamond. Row 3: eight medium black diamonds | six medium white hexagons | a gap."
+  },
+  "choices": [
+    {
+      "key": "A",
+      "text": "eight medium grey hexagons",
+      "picture": {
+        "asset_key": "choice-a",
+        "sha256": "28173d984624cf004fb0c8b9d98f29129068019401071b837c35d75d343f6a2a"
+      }
+    },
+    {
+      "key": "B",
+      "text": "eight medium grey circles",
+      "picture": {
+        "asset_key": "choice-b",
+        "sha256": "39038c8241db83f8f6b62678c439d3a96f8666d0ef0f6ec5ac45273200905785"
+      }
+    },
+    {
+      "key": "C",
+      "text": "four medium grey circles",
+      "picture": {
+        "asset_key": "choice-c",
+        "sha256": "18c98e298430031485e59dee96eca990d5ca9071551377ba4d4735d2ae737d26"
+      }
+    },
+    {
+      "key": "D",
+      "text": "four medium grey diamonds",
+      "picture": {
+        "asset_key": "choice-d",
+        "sha256": "18d35503c083d05608bb33377672981fa72569e6c2f5d820847875cf3dd8432f"
+      }
+    },
+    {
+      "key": "E",
+      "text": "four medium grey hexagons",
+      "picture": {
+        "asset_key": "choice-e",
+        "sha256": "ea718f4dc07417c0f2e2093fd6d1a88f91c446a622a6ed1c14d89564791f8fd4"
+      }
+    }
+  ],
+  "correct_choice": "C",
+  "explanation": "The shape: each row has the same three shapes in a new order. So the gap needs a circle.\nThe shading: each row has one white, one grey and one black. So the gap needs grey.\nThe number of shapes: the number of shapes goes down by 2 along each row. So the gap needs four shapes.\nEverything else stays the same in every cell.\nThe gap is four medium grey circles.",
+  "marks": 1,
+  "provenance": {
+    "author": "gatgen v5 (2 Nov 2026)",
+    "rights": "original",
+    "source_reference": "apps/web/src/living-islands/lib/gatgen.ts",
+    "generator": {
+      "name": "gatgen",
+      "version": "v5 (2 Nov 2026)",
+      "kind": "3rule",
+      "seed": 52837445,
+      "settings": {
+        "colour": false,
+        "choices": 5,
+        "right_choice": "C"
+      }
+    }
+  }
+}

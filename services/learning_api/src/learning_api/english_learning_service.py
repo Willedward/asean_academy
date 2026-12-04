@@ -253,7 +253,8 @@ class EnglishLearningService:
                 for question in questions
             ],
             idempotency_key=idempotency_key,
-            development_drafts=any(question.status != "published" for question in questions),
+            development_drafts=(self.allow_drafts or lesson.status != "published"
+                                or any(question.status != "published" for question in questions)),
         )
 
     def session(self, session_id: str) -> dict:
@@ -319,7 +320,7 @@ class EnglishLearningService:
             questions=[(question.stable_key, question.revision) for question in questions],
             idempotency_key=idempotency_key,
             development_drafts=(
-                selected.status != "published"
+                self.allow_drafts or selected.status != "published"
                 or any(question.status != "published" for question in questions)
             ),
         )

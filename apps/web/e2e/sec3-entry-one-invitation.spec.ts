@@ -20,7 +20,7 @@ test("one Sec 3-entry invitation opens both Mathematics courses", async ({
   await page.goto(`/onboarding?code=${learner.sec1Code}`);
   await page.getByLabel("Name shown in the academy").fill(learner.displayName);
   await page.getByRole("button", { name: "Join the beta course" }).click();
-  await page.waitForURL("**/diagnostics");
+  await page.waitForURL("**/islands/readiness");
 
   const me = await apiGet<Me>(page, "/api/v1/me");
   expect(me.profile.target_track).toBe("sec3-entry");

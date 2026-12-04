@@ -8,6 +8,8 @@ from uuid import UUID, uuid4
 import psycopg
 import pytest
 from psycopg import sql
+from question_bank.gat_models import GatCatalogue
+from question_bank.gat_repository import GatImporter
 from test_english_learning import (
     _completed_essay_self_review,
     complete_diagnostic,
@@ -20,10 +22,15 @@ from test_english_learning import (
 )
 
 from learning_api.account_deletion_repository import PostgresAccountDeletionRepository
+from learning_api.admin_repository import BetaOperationsError
 from learning_api.config import Settings
+from learning_api.engagement_policy import EngagementPolicy
+from learning_api.engagement_repository import EngagementRepository
 from learning_api.english_essay_release import ConsentDecisionRequest
 from learning_api.english_essay_release_repository import PostgresEnglishEssayReleaseRepository
+from learning_api.gat_assessment import GatAssessmentRepository
 from learning_api.identity import AuthenticatedLearner
+from learning_api.learner_preferences_repository import PostgresLearnerPreferencesRepository
 from learning_api.main import create_app
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -61,9 +68,7 @@ def _student_tables(connection) -> list[str]:
 def _rows_by_table(connection, learner_id: UUID) -> dict[str, int]:
     return {
         table: connection.execute(
-            sql.SQL("select count(*) from {} where student_id = %s").format(
-                sql.Identifier(table)
-            ),
+            sql.SQL("select count(*) from {} where student_id = %s").format(sql.Identifier(table)),
             (learner_id,),
         ).fetchone()[0]
         for table in _student_tables(connection)
@@ -191,6 +196,57 @@ def test_deleting_a_learner_removes_every_learner_record():
         f"consent-{learner_id}",
     )
 
+    # The optional foundations must participate in erasure previews and cascade
+    # with the same learner, including an append-only award plus compensation.
+    from test_gat_assessment import synthetic_source
+
+    with psycopg.connect(url) as connection:
+        GatImporter(connection).import_all(GatCatalogue.model_validate(synthetic_source()))
+    gat = GatAssessmentRepository(url, allow_draft_preview=True)
+    session = gat.create_session(str(learner_id), "gat-form-practice", "start")
+    gat.save(
+        str(learner_id),
+        session["session_id"],
+        position=1,
+        choice="A",
+        expected_revision=0,
+        idempotency_key="save",
+    )
+    gat.submit(str(learner_id), session["session_id"])
+    engagement = EngagementRepository(url)
+    policy_key = "test-deletion-" + learner_id.hex
+    engagement.register_policy(
+        EngagementPolicy.model_validate(
+            {
+                "policy_key": policy_key,
+                "timezone": "Asia/Jakarta",
+                "daily_xp_cap": 100,
+                "time_assignment": "server_receipt",
+                "week_boundary": "monday_0000",
+                "rules": [
+                    {
+                        "subject": "maths",
+                        "action": "practice_completed",
+                        "points": 10,
+                        "qualifies_streak": True,
+                    }
+                ],
+            }
+        )
+    )
+    engagement.register_account(str(learner_id), policy_key)
+    engagement.create_league(policy_key, policy_key=policy_key, title="Synthetic erasure cohort")
+    engagement.register_membership(str(learner_id), policy_key)
+    engagement.set_opt_in(str(learner_id), policy_key, True)
+    award = engagement.award(
+        str(learner_id),
+        subject="maths",
+        action="practice_completed",
+        source_key="synthetic-completion",
+    )
+    engagement.reverse(str(learner_id), award["event_id"], reason_code="test_correction")
+    PostgresLearnerPreferencesRepository(url).update(str(learner_id), {"hornbill_name": "Enggi"})
+
     with psycopg.connect(url) as connection:
         before = _rows_by_table(connection, learner_id)
     for table in (
@@ -202,6 +258,12 @@ def test_deleting_a_learner_removes_every_learner_record():
         "english_essay_self_reviews",
         "english_essay_marking_feedback",
         "english_essay_processing_consent_events",
+        "gat_sessions",
+        "gat_session_keys",
+        "engagement_accounts",
+        "engagement_xp_events",
+        "engagement_memberships",
+        "learner_preferences",
     ):
         assert before[table] > 0, table
 
@@ -209,6 +271,22 @@ def test_deleting_a_learner_removes_every_learner_record():
     preview = repository.preview(learner_id)
     for table, count in before.items():
         assert preview["counts"][COUNT_NAMES.get(table, table)] == count, table
+    assert preview["counts"]["gat_responses"] == preview["counts"]["gat_save_keys"] == 1
+
+    engagement.award(
+        str(learner_id), subject="maths", action="practice_completed", source_key="after-preview"
+    )
+    with pytest.raises(BetaOperationsError) as stale:
+        repository.execute(
+            AuthenticatedLearner(str(administrator_id), "academic_admin"),
+            learner_id,
+            preview_token=preview["preview_token"],
+            confirmation_email=email,
+            reason="Synthetic erasure freshness check.",
+            request_id=f"stale-{learner_id}",
+        )
+    assert stale.value.code == "deletion_preview_stale"
+    preview = repository.preview(learner_id)
 
     repository.execute(
         AuthenticatedLearner(str(administrator_id), "academic_admin"),
@@ -221,9 +299,7 @@ def test_deleting_a_learner_removes_every_learner_record():
 
     with psycopg.connect(url) as connection:
         remaining = {
-            table: count
-            for table, count in _rows_by_table(connection, learner_id).items()
-            if count
+            table: count for table, count in _rows_by_table(connection, learner_id).items() if count
         }
         assert remaining == {}
         assert (

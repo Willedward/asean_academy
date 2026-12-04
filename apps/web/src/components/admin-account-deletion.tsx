@@ -36,7 +36,13 @@ function errorMessage(error: unknown): string {
 }
 
 function label(value: string): string {
-  return value.replaceAll("_", " ");
+  const gatLabels: Record<string, string> = {
+    gat_sessions: "GAT assessment sessions",
+    gat_session_keys: "GAT session replay records",
+    gat_responses: "GAT saved answers",
+    gat_save_keys: "GAT answer-save replay records",
+  };
+  return gatLabels[value] ?? value.replaceAll("_", " ");
 }
 
 export function AdminAccountDeletion({
@@ -180,6 +186,11 @@ export function AdminAccountDeletion({
             </p>
           </div>
 
+          <p className="text-sm leading-6">
+            GAT sessions, saved answers and replay records are included in this preview.
+            Imported GAT questions and forms are retained. Saving or submitting GAT work
+            after the preview requires a fresh preview before deletion.
+          </p>
           <dl className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {Object.entries(preview.counts).map(([key, value]) => (
               <div

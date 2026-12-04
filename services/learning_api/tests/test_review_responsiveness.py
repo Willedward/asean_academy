@@ -9,10 +9,10 @@ import pytest
 from learning_api import dependencies
 from learning_api.admin_repository import BetaOperationsError
 from learning_api.config import Settings
-from learning_api.course_catalogue import CatalogueError, CourseCatalogue
+from learning_api.course_catalogue import CatalogueError
 from learning_api.identity import AuthenticatedLearner
 from learning_api.main import create_app
-from learning_api.routers import content_review
+from learning_api.routers import content_assets, content_review
 
 REVISION = {
     "source_revision": 1,
@@ -75,8 +75,8 @@ BASE = "/api/v1/admin/content"
             {**REVISION, "action": "retire", "reason": "Test only retirement"},
         ),
         (
-            CourseCatalogue,
-            "content_asset",
+            content_assets,
+            "authorize_content_asset",
             "GET",
             "/api/v1/content-assets/question/example/diagram",
             None,
@@ -106,7 +106,7 @@ def test_health_and_readiness_respond_before_slow_review_work_finishes(
     def blocked(*args, **kwargs):
         entered.set()
         release.wait(timeout=10)
-        error = CatalogueError if module is CourseCatalogue else BetaOperationsError
+        error = CatalogueError if module is content_assets else BetaOperationsError
         raise error("review_content_invalid", "Synthetic validation failure", 503)
 
     monkeypatch.setattr(module, function, blocked)

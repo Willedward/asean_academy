@@ -41,16 +41,40 @@ from .routers.content_assets import router as content_assets_router
 from .routers.content_review import router as content_review_router
 from .routers.courses import router as courses_router
 from .routers.diagnostics import router as diagnostics_router
+from .routers.engagement_preview import router as engagement_preview_router
 from .routers.english import router as english_router
+from .routers.essay_job_preview import router as essay_job_preview_router
+from .routers.gat import router as gat_router
+from .routers.gat_preview import router as gat_preview_router
 from .routers.identity import router as identity_router
 from .routers.practice import router as practice_router
 from .routers.progress import router as progress_router
+from .routers.progress_history import router as progress_history_router
 from .routers.question_reports import router as question_reports_router
+from .routers.review_queue import router as review_queue_router
 from .routers.tutor import admin_router as tutor_admin_router
 from .routers.tutor import router as tutor_router
 from .routers.tutor_evaluation import router as tutor_evaluation_router
 
 LOGGER = logging.getLogger("learning_api")
+
+
+def _protect_review_cache(request: Request, response) -> None:
+    path = request.url.path
+    if (
+        path == "/api/v1/admin/content"
+        or path.startswith("/api/v1/admin/content/")
+        or path.startswith("/api/v1/admin/gat/")
+        or path.startswith("/api/v1/gat/")
+        or path.startswith("/api/v1/test/gat")
+        or path.startswith("/api/v1/test/engagement/")
+        or path.startswith("/api/v1/test/essay-jobs/")
+        or (
+            path.startswith("/api/v1/admin/students/")
+            and (path.endswith("/gat-progress") or "/deletion/" in path)
+        )
+    ):
+        response.headers["Cache-Control"] = "private, no-store"
 
 
 def _error_response(
@@ -70,11 +94,13 @@ def _error_response(
             details=details,
         )
     )
-    return JSONResponse(
+    response = JSONResponse(
         status_code=status_code,
         content=body.model_dump(mode="json"),
         headers=headers,
     )
+    _protect_review_cache(request, response)
+    return response
 
 
 def create_app(
@@ -170,6 +196,7 @@ def create_app(
             response = await call_next(request)
         response.headers[REQUEST_ID_HEADER] = request.state.request_id
         response.headers[RELEASE_SHA_HEADER] = settings.release_sha
+        _protect_review_cache(request, response)
         duration_ms = round((perf_counter() - started_at) * 1000, 2)
         log = LOGGER.warning if duration_ms >= settings.slow_request_ms else LOGGER.info
         log(
@@ -318,6 +345,9 @@ def create_app(
                                       'content_review_records_item_kind_check'
                                   and pg_get_constraintdef(constraints.oid)
                                       like '%english_checkpoint_form%'
+                                  and pg_get_constraintdef(constraints.oid) like '%english_assessment_form%'
+                                  and pg_get_constraintdef(constraints.oid) like '%english_essay_prompt%'
+                                  and pg_get_constraintdef(constraints.oid) like '%english_essay_rubric%'
                             ) and exists (
                                 select 1
                                 from pg_constraint constraints
@@ -329,6 +359,9 @@ def create_app(
                                       'content_lifecycle_requests_item_kind_check'
                                   and pg_get_constraintdef(constraints.oid)
                                       like '%english_checkpoint_form%'
+                                  and pg_get_constraintdef(constraints.oid) like '%english_assessment_form%'
+                                  and pg_get_constraintdef(constraints.oid) like '%english_essay_prompt%'
+                                  and pg_get_constraintdef(constraints.oid) like '%english_essay_rubric%'
                             ) and exists (
                                 select 1 from pg_enum e join pg_type t on t.oid=e.enumtypid
                                 where t.typname='beta_audit_event_type'
@@ -373,6 +406,18 @@ def create_app(
                                 select 1 from information_schema.tables
                                 where table_schema = 'public'
                                   and table_name = 'english_essay_processing_consent_events'
+                            ) and (
+                                select count(*) = 7 and bool_and(
+                                    not has_any_column_privilege('anon', tables.oid, 'SELECT')
+                                    and not has_any_column_privilege('authenticated', tables.oid, 'SELECT')
+                                ) from pg_class tables
+                                join pg_namespace schemas on schemas.oid=tables.relnamespace
+                                where schemas.nspname='public' and tables.relname in (
+                                    'attempts', 'english_checkpoint_session_questions',
+                                    'english_checkpoint_attempts', 'english_diagnostic_session_questions',
+                                    'english_diagnostic_attempts', 'english_essay_provider_feedback',
+                                    'english_essay_provider_feedback_attempts'
+                                )
                             ) as schema_ready
                         """
                     ).fetchone()
@@ -445,6 +490,10 @@ def create_app(
     async def unexpected_error_contract() -> None:
         raise RuntimeError("private failure detail")
 
+    application.include_router(gat_router)
+    application.include_router(gat_preview_router)
+    application.include_router(engagement_preview_router)
+    application.include_router(essay_job_preview_router)
     application.include_router(identity_router)
     application.include_router(admin_router)
     application.include_router(admin_analytics_router)
@@ -455,7 +504,9 @@ def create_app(
     application.include_router(diagnostics_router)
     application.include_router(practice_router)
     application.include_router(progress_router)
+    application.include_router(progress_history_router)
     application.include_router(question_reports_router)
+    application.include_router(review_queue_router)
     application.include_router(tutor_router)
     application.include_router(tutor_admin_router)
     application.include_router(tutor_evaluation_router)

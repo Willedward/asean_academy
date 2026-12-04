@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "documents": [
+    "docs/plan/CURRENT_PROJECT_HANDOFF.md",
+    "docs/plan/LAUNCH_EXECUTION_ROADMAP_2026_11_16.md",
+    "docs/plan/HUMAN_ACTION_CHECKLIST_FROM_2026_11_28.md",
+    "docs/plan/evidence/ENGLISH_REVIEW_COVERAGE_2026_11_25.md",
+    "docs/plan/billing/AI_USAGE_COST_EXTRACTION_2026_11_25.md",
+    "docs/plan/billing/AI_CALL_RECEIPTS_2026_11_26.md",
+    "docs/plan/evidence/GAT_ADMINISTRATION_2026_11_27.md",
+    "docs/plan/evidence/GAT_TEST_LEARNER_FLOW_2026_11_28.md",
+    "docs/plan/evidence/ENGAGEMENT_TEST_LEARNER_FLOW_2026_11_28.md",
+    "docs/plan/evidence/ESSAY_JOB_ORCHESTRATION_2026_11_29.md",
+    "docs/plan/evidence/STARTUP_READINESS_PERFORMANCE_2026_11_25.md",
+    "docs/plan/evidence/BROWSER_REGRESSION_2026_11_26.md",
+    "docs/plan/evidence/REVIEW_REPORT_PRIVACY_2026_11_26.md",
+    "docs/plan/operations/RESTART_EVIDENCE_CHECK_2026_11_26.md",
+    "docs/plan/billing/BILLING_FINANCE_OPERATIONS_PLAN_2026_11_24.md"
+  ],
+  "required_files": [
+    "docs/plan/evidence/BROWSER_REGRESSION_2026_11_26.json",
+    "docs/plan/evidence/STARTUP_READINESS_PROFILE_2026_11_25.json",
+    "services/learning_api/scripts/launch_readiness.py",
+    "services/learning_api/scripts/profile_readiness.py",
+    "apps/web/playwright.config.ts"
+  ],
+  "evidence": [
+    {
+      "id": "browser",
+      "kind": "browser",
+      "path": "docs/plan/evidence/BROWSER_REGRESSION_2026_11_26.json",
+      "override": "browser-results.json",
+      "max_age_seconds": 259200
+    },
+    {
+      "id": "startup",
+      "kind": "startup",
+      "path": "docs/plan/evidence/STARTUP_READINESS_PROFILE_2026_11_25.json",
+      "override": "startup-profile.json",
+      "max_age_seconds": 259200
+    },
+    {
+      "id": "launch",
+      "kind": "launch",
+      "path": null,
+      "override": "launch-readiness/report.json",
+      "max_age_seconds": 300
+    }
+  ]
+}

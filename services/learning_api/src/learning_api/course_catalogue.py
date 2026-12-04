@@ -12,6 +12,7 @@ from question_bank.course_registry import validate_course_registry
 from question_bank.course_validation import validate_course
 from question_bank.english_authoring import question_batch_map, validate_english_authoring
 from question_bank.english_validation import validate_english_foundation
+from question_bank.gat_bank import GAT_BANK_PATH, GatBankError, load_gat_bank
 from question_bank.validation import validate_catalogue
 
 from .course_contracts import (
@@ -102,6 +103,18 @@ class CourseCatalogue:
         from .content_sync import build_expected_content
 
         return build_expected_content(self)
+
+    @_SnapshotProperty
+    def gat_bank_source(self):
+        """The authored GAT bank, or None while there is none. Never sent to learners."""
+        try:
+            return load_gat_bank(self.repository_root / GAT_BANK_PATH)
+        except GatBankError as exc:
+            raise CatalogueError(
+                "gat_bank_invalid",
+                "The GAT bank source failed validation and cannot be reviewed.",
+                503,
+            ) from exc
 
     @_SnapshotProperty
     def review_items(self):
@@ -312,19 +325,24 @@ class CourseCatalogue:
                 404,
             )
 
+    def asset_model(self, content_kind: str, stable_key: str):
+        """Return the validated source used by asset authorization and resolution."""
+        candidates = (
+            self.review_questions
+            if content_kind == "question"
+            else [lesson for report in self.reports.values() for lesson in report.lessons]
+            if content_kind == "lesson"
+            else []
+        )
+        model = next((item for item in candidates if item.stable_key == stable_key), None)
+        if model is None:
+            raise CatalogueError("content_asset_not_found", "The diagram was not found.", 404)
+        return model
+
     def content_asset(self, content_kind: str, stable_key: str, asset_key: str):
         """Resolve a validated authored image without exposing repository paths."""
+        model = self.asset_model(content_kind, stable_key)
         if content_kind == "question":
-            model = next(
-                (
-                    question
-                    for question in self.review_questions
-                    if question.stable_key == stable_key
-                ),
-                None,
-            )
-            if model is None:
-                raise CatalogueError("content_asset_not_found", "The diagram was not found.", 404)
             version = model.bank_key.rsplit("-v", 1)[-1]
             source_root = (
                 self.repository_root
@@ -334,17 +352,6 @@ class CourseCatalogue:
                 / f"v{version}"
             )
         elif content_kind == "lesson":
-            model = next(
-                (
-                    lesson
-                    for report in self.reports.values()
-                    for lesson in report.lessons
-                    if lesson.stable_key == stable_key
-                ),
-                None,
-            )
-            if model is None:
-                raise CatalogueError("content_asset_not_found", "The diagram was not found.", 404)
             candidates = list(
                 (self.repository_root / COURSE_CATALOGUE_ROOT).glob(f"**/lessons/{stable_key}.json")
             )

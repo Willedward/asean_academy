@@ -524,7 +524,7 @@ export function LiveDiagnosticResult({
           <Card tone="amber" className="gap-5 p-5 lg:p-6">
             <div className="flex flex-wrap items-center gap-2">
               <Tag tone="amber" icon={Target}>
-                START HERE
+                RECOMMENDED
               </Tag>
               <span className="text-[13px] font-semibold text-ns-muted">
                 {levelLabel(start.school_level)} · {start.topic_code} ·{" "}
@@ -534,6 +534,10 @@ export function LiveDiagnosticResult({
             <div className="flex flex-col gap-1.5">
               <H2>{start.lesson_title}</H2>
               <Muted>{start.reason}</Muted>
+              <Muted>
+                Some recommended lessons may require an earlier lesson to be
+                completed first.
+              </Muted>
             </div>
             <ProgressBar
               label={`${start.topic_title} readiness`}
@@ -547,7 +551,7 @@ export function LiveDiagnosticResult({
                 iconRight={ArrowRight}
                 href={`/lessons/${start.lesson_key}`}
               >
-                Start recommended lesson
+                View recommended lesson
               </Button>
             </div>
           </Card>
@@ -666,7 +670,7 @@ export function LiveDiagnosticResult({
           iconRight={ArrowRight}
           href={start ? `/lessons/${start.lesson_key}` : "/learn"}
         >
-          {start ? "Start my learning plan" : "Continue to your course"}
+          {start ? "View my recommended lesson" : "Continue to your course"}
         </Button>
         <Button href="/diagnostics">Readiness overview</Button>
       </div>

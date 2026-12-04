@@ -83,3 +83,6 @@ export async function adminRequest<T>(
   if (!response.ok) throw apiRequestError(data, response.status);
   return data as T;
 }
+
+export type GatInventory = components["schemas"]["AdminGatInventoryResponse"];
+export type GatProgress = components["schemas"]["AdminGatProgressResponse"];

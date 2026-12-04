@@ -98,6 +98,7 @@ class NextQuestionResponse(ApiModel):
     attempt_count: int | None = None
     highest_hint_stage: int | None = None
     solution_available: bool | None = None
+    unlocked_hints: list[HintResponse] = Field(default_factory=list)
     question: PublicQuestionResponse | None = None
 
 

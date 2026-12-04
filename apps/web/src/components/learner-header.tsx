@@ -13,13 +13,16 @@ export async function LearnerHeader() {
 
   return (
     <header className="border-b border-slate-200 bg-white/90 backdrop-blur">
+      <a href="#main-content" className="sr-only z-50 rounded bg-teal-900 px-4 py-2 font-bold text-white focus:not-sr-only focus:fixed focus:left-3 focus:top-3">
+        Skip to content
+      </a>
       <div className="mx-auto flex w-full max-w-5xl flex-wrap items-center justify-between gap-4 px-5 py-4 sm:px-8">
         <Link className="flex items-center gap-3" href="/">
           <Image src="/brand-symbol.svg" width={38} height={38} alt="" priority />
           <span className="font-extrabold tracking-tight">ASEAN Academy</span>
         </Link>
         <div className="flex flex-wrap items-center gap-4">
-          <nav aria-label="Learning navigation" className="flex items-center gap-4">
+          <nav aria-label="Learning navigation" className="flex flex-wrap items-center gap-4">
             <Link className="text-sm font-semibold text-teal-800 underline-offset-4 hover:underline" href="/learn">
               Course map
             </Link>

@@ -16,11 +16,16 @@ ContentKind = Literal[
     "question",
     "english_lesson",
     "english_checkpoint_form",
+    "english_assessment_form",
+    "english_essay_prompt",
+    "english_essay_rubric",
     "english_passage",
     "english_question",
     "tutor_grounding",
+    "gat_question",
+    "gat_set",
 ]
-ReviewDimension = Literal["mathematics", "english", "editorial"]
+ReviewDimension = Literal["mathematics", "english", "gat", "editorial"]
 ReviewDecision = Literal["approved", "changes_requested"]
 LifecycleAction = Literal["publish", "retire"]
 ReviewState = Literal[
@@ -61,7 +66,7 @@ class ContentReviewItemResponse(ApiModel):
     source_content_sha256: str
     review_fingerprint: str
     title: str
-    source_status: Literal["draft", "reviewed", "published", "retired"]
+    source_status: Literal["planned", "draft", "reviewed", "published", "retired"]
     difficulty: int | None = Field(default=None, ge=1, le=5)
     outcome_code: str | None = None
     position: int | None = Field(default=None, ge=1)
@@ -71,6 +76,7 @@ class ContentReviewItemResponse(ApiModel):
     review_state: ReviewState
     mathematics_review: ContentReviewSummary | None
     english_review: ContentReviewSummary | None
+    gat_review: ContentReviewSummary | None = None
     editorial_review: ContentReviewSummary | None
     lifecycle_request: ContentLifecycleSummary | None
     blockers: list[str]

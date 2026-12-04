@@ -1,0 +1,908 @@
+{
+  "base_revision": "8cda66d27b868a800b171f045d0f3bca5cdcf68b",
+  "client_timeout_seconds": 5,
+  "cold_definition": "Process/source-cache cold; operating-system filesystem cache uncontrolled.",
+  "release_authorized": false,
+  "runs": {
+    "after": {
+      "process_cases": [
+        {
+          "case": "test-1",
+          "create_app_ms": 4.65,
+          "final_cumulative_calls": {
+            "content_sync.check_content": 8,
+            "content_sync.content_hash": 15808,
+            "content_sync.course_content_hash": 16,
+            "content_sync.english_question_content_hash": 1712,
+            "content_sync.lesson_content_hash": 696,
+            "course_catalogue.validate_course": 2,
+            "course_catalogue.validate_english_foundation": 1
+          },
+          "first_requests": [
+            {
+              "elapsed_ms": 3431.06,
+              "http_status": 200,
+              "path": "/api/v1/ready",
+              "request_id_matches": true
+            },
+            {
+              "elapsed_ms": 14.01,
+              "http_status": 200,
+              "path": "/api/v1/health",
+              "request_id_matches": true
+            }
+          ],
+          "first_requests_cumulative_calls": {
+            "content_sync.check_content": 1,
+            "content_sync.content_hash": 1976,
+            "content_sync.course_content_hash": 2,
+            "content_sync.english_question_content_hash": 214,
+            "content_sync.lesson_content_hash": 87,
+            "course_catalogue.validate_course": 2,
+            "course_catalogue.validate_english_foundation": 1
+          },
+          "import_ms": 477.51,
+          "startup_calls": {},
+          "startup_until_accepting_ms": 19.26,
+          "warm_concurrent_requests": [
+            {
+              "elapsed_ms": 669.66,
+              "http_status": 200,
+              "path": "/api/v1/ready",
+              "request_id_matches": true
+            },
+            {
+              "elapsed_ms": 668.02,
+              "http_status": 200,
+              "path": "/api/v1/ready",
+              "request_id_matches": true
+            },
+            {
+              "elapsed_ms": 676.27,
+              "http_status": 200,
+              "path": "/api/v1/ready",
+              "request_id_matches": true
+            },
+            {
+              "elapsed_ms": 675.4,
+              "http_status": 200,
+              "path": "/api/v1/ready",
+              "request_id_matches": true
+            },
+            {
+              "elapsed_ms": 3.77,
+              "http_status": 200,
+              "path": "/api/v1/health",
+              "request_id_matches": true
+            }
+          ],
+          "warm_sequential_requests": [
+            [
+              {
+                "elapsed_ms": 179.93,
+                "http_status": 200,
+                "path": "/api/v1/ready",
+                "request_id_matches": true
+              }
+            ],
+            [
+              {
+                "elapsed_ms": 176.96,
+                "http_status": 200,
+                "path": "/api/v1/ready",
+                "request_id_matches": true
+              }
+            ],
+            [
+              {
+                "elapsed_ms": 178.64,
+                "http_status": 200,
+                "path": "/api/v1/ready",
+                "request_id_matches": true
+              }
+            ]
+          ]
+        },
+        {
+          "case": "test-4",
+          "create_app_ms": 4.66,
+          "final_cumulative_calls": {
+            "content_sync.check_content": 11,
+            "content_sync.content_hash": 21736,
+            "content_sync.course_content_hash": 22,
+            "content_sync.english_question_content_hash": 2354,
+            "content_sync.lesson_content_hash": 957,
+            "course_catalogue.validate_course": 2,
+            "course_catalogue.validate_english_foundation": 1
+          },
+          "first_requests": [
+            {
+              "elapsed_ms": 3906.18,
+              "http_status": 200,
+              "path": "/api/v1/ready",
+              "request_id_matches": true
+            },
+            {
+              "elapsed_ms": 3906.63,
+              "http_status": 200,
+              "path": "/api/v1/ready",
+              "request_id_matches": true
+            },
+            {
+              "elapsed_ms": 3907.64,
+              "http_status": 200,
+              "path": "/api/v1/ready",
+              "request_id_matches": true
+            },
+            {
+              "elapsed_ms": 3907.08,
+              "http_status": 200,
+              "path": "/api/v1/ready",
+              "request_id_matches": true
+            },
+            {
+              "elapsed_ms": 15.4,
+              "http_status": 200,
+              "path": "/api/v1/health",
+              "request_id_matches": true
+            }
+          ],
+          "first_requests_cumulative_calls": {
+            "content_sync.check_content": 4,
+            "content_sync.content_hash": 7904,
+            "content_sync.course_content_hash": 8,
+            "content_sync.english_question_content_hash": 856,
+            "content_sync.lesson_content_hash": 348,
+            "course_catalogue.validate_course": 2,
+            "course_catalogue.validate_english_foundation": 1
+          },
+          "import_ms": 479.58,
+          "startup_calls": {},
+          "startup_until_accepting_ms": 19.44,
+          "warm_concurrent_requests": [
+            {
+              "elapsed_ms": 629.02,
+              "http_status": 200,
+              "path": "/api/v1/ready",
+              "request_id_matches": true
+            },
+            {
+              "elapsed_ms": 629.17,
+              "http_status": 200,
+              "path": "/api/v1/ready",
+              "request_id_matches": true
+            },
+            {
+              "elapsed_ms": 629.64,
+              "http_status": 200,
+              "path": "/api/v1/ready",
+              "request_id_matches": true
+            },
+            {
+              "elapsed_ms": 627.85,
+              "http_status": 200,
+              "path": "/api/v1/ready",
+              "request_id_matches": true
+            },
+            {
+              "elapsed_ms": 3.34,
+              "http_status": 200,
+              "path": "/api/v1/health",
+              "request_id_matches": true
+            }
+          ],
+          "warm_sequential_requests": [
+            [
+              {
+                "elapsed_ms": 178.63,
+                "http_status": 200,
+                "path": "/api/v1/ready",
+                "request_id_matches": true
+              }
+            ],
+            [
+              {
+                "elapsed_ms": 178.56,
+                "http_status": 200,
+                "path": "/api/v1/ready",
+                "request_id_matches": true
+              }
+            ],
+            [
+              {
+                "elapsed_ms": 177.78,
+                "http_status": 200,
+                "path": "/api/v1/ready",
+                "request_id_matches": true
+              }
+            ]
+          ]
+        },
+        {
+          "case": "preview-1",
+          "create_app_ms": 4.95,
+          "final_cumulative_calls": {
+            "content_sync.check_content": 9,
+            "content_sync.content_hash": 17784,
+            "content_sync.course_content_hash": 18,
+            "content_sync.english_question_content_hash": 1926,
+            "content_sync.lesson_content_hash": 783,
+            "course_catalogue.validate_course": 2,
+            "course_catalogue.validate_english_foundation": 1
+          },
+          "first_requests": [
+            {
+              "elapsed_ms": 186.45,
+              "http_status": 200,
+              "path": "/api/v1/ready",
+              "request_id_matches": true
+            },
+            {
+              "elapsed_ms": 10.58,
+              "http_status": 200,
+              "path": "/api/v1/health",
+              "request_id_matches": true
+            }
+          ],
+          "first_requests_cumulative_calls": {
+            "content_sync.check_content": 2,
+            "content_sync.content_hash": 3952,
+            "content_sync.course_content_hash": 4,
+            "content_sync.english_question_content_hash": 428,
+            "content_sync.lesson_content_hash": 174,
+            "course_catalogue.validate_course": 2,
+            "course_catalogue.validate_english_foundation": 1
+          },
+          "import_ms": 472.83,
+          "startup_calls": {
+            "content_sync.check_content": 1,
+            "content_sync.content_hash": 1976,
+            "content_sync.course_content_hash": 2,
+            "content_sync.english_question_content_hash": 214,
+            "content_sync.lesson_content_hash": 87,
+            "course_catalogue.validate_course": 2,
+            "course_catalogue.validate_english_foundation": 1
+          },
+          "startup_until_accepting_ms": 3377.23,
+          "warm_concurrent_requests": [
+            {
+              "elapsed_ms": 672.5,
+              "http_status": 200,
+              "path": "/api/v1/ready",
+              "request_id_matches": true
+            },
+            {
+              "elapsed_ms": 675.27,
+              "http_status": 200,
+              "path": "/api/v1/ready",
+              "request_id_matches": true
+            },
+            {
+              "elapsed_ms": 673.8,
+              "http_status": 200,
+              "path": "/api/v1/ready",
+              "request_id_matches": true
+            },
+            {
+              "elapsed_ms": 674.14,
+              "http_status": 200,
+              "path": "/api/v1/ready",
+              "request_id_matches": true
+            },
+            {
+              "elapsed_ms": 3.18,
+              "http_status": 200,
+              "path": "/api/v1/health",
+              "request_id_matches": true
+            }
+          ],
+          "warm_sequential_requests": [
+            [
+              {
+                "elapsed_ms": 177.8,
+                "http_status": 200,
+                "path": "/api/v1/ready",
+                "request_id_matches": true
+              }
+            ],
+            [
+              {
+                "elapsed_ms": 177.26,
+                "http_status": 200,
+                "path": "/api/v1/ready",
+                "request_id_matches": true
+              }
+            ],
+            [
+              {
+                "elapsed_ms": 178.76,
+                "http_status": 200,
+                "path": "/api/v1/ready",
+                "request_id_matches": true
+              }
+            ]
+          ]
+        },
+        {
+          "case": "preview-4",
+          "create_app_ms": 4.89,
+          "final_cumulative_calls": {
+            "content_sync.check_content": 12,
+            "content_sync.content_hash": 23712,
+            "content_sync.course_content_hash": 24,
+            "content_sync.english_question_content_hash": 2568,
+            "content_sync.lesson_content_hash": 1044,
+            "course_catalogue.validate_course": 2,
+            "course_catalogue.validate_english_foundation": 1
+          },
+          "first_requests": [
+            {
+              "elapsed_ms": 688.0,
+              "http_status": 200,
+              "path": "/api/v1/ready",
+              "request_id_matches": true
+            },
+            {
+              "elapsed_ms": 689.71,
+              "http_status": 200,
+              "path": "/api/v1/ready",
+              "request_id_matches": true
+            },
+            {
+              "elapsed_ms": 687.12,
+              "http_status": 200,
+              "path": "/api/v1/ready",
+              "request_id_matches": true
+            },
+            {
+              "elapsed_ms": 694.18,
+              "http_status": 200,
+              "path": "/api/v1/ready",
+              "request_id_matches": true
+            },
+            {
+              "elapsed_ms": 12.92,
+              "http_status": 200,
+              "path": "/api/v1/health",
+              "request_id_matches": true
+            }
+          ],
+          "first_requests_cumulative_calls": {
+            "content_sync.check_content": 5,
+            "content_sync.content_hash": 9880,
+            "content_sync.course_content_hash": 10,
+            "content_sync.english_question_content_hash": 1070,
+            "content_sync.lesson_content_hash": 435,
+            "course_catalogue.validate_course": 2,
+            "course_catalogue.validate_english_foundation": 1
+          },
+          "import_ms": 480.96,
+          "startup_calls": {
+            "content_sync.check_content": 1,
+            "content_sync.content_hash": 1976,
+            "content_sync.course_content_hash": 2,
+            "content_sync.english_question_content_hash": 214,
+            "content_sync.lesson_content_hash": 87,
+            "course_catalogue.validate_course": 2,
+            "course_catalogue.validate_english_foundation": 1
+          },
+          "startup_until_accepting_ms": 3413.69,
+          "warm_concurrent_requests": [
+            {
+              "elapsed_ms": 622.47,
+              "http_status": 200,
+              "path": "/api/v1/ready",
+              "request_id_matches": true
+            },
+            {
+              "elapsed_ms": 614.75,
+              "http_status": 200,
+              "path": "/api/v1/ready",
+              "request_id_matches": true
+            },
+            {
+              "elapsed_ms": 620.42,
+              "http_status": 200,
+              "path": "/api/v1/ready",
+              "request_id_matches": true
+            },
+            {
+              "elapsed_ms": 614.99,
+              "http_status": 200,
+              "path": "/api/v1/ready",
+              "request_id_matches": true
+            },
+            {
+              "elapsed_ms": 3.71,
+              "http_status": 200,
+              "path": "/api/v1/health",
+              "request_id_matches": true
+            }
+          ],
+          "warm_sequential_requests": [
+            [
+              {
+                "elapsed_ms": 172.43,
+                "http_status": 200,
+                "path": "/api/v1/ready",
+                "request_id_matches": true
+              }
+            ],
+            [
+              {
+                "elapsed_ms": 174.04,
+                "http_status": 200,
+                "path": "/api/v1/ready",
+                "request_id_matches": true
+              }
+            ],
+            [
+              {
+                "elapsed_ms": 179.22,
+                "http_status": 200,
+                "path": "/api/v1/ready",
+                "request_id_matches": true
+              }
+            ]
+          ]
+        }
+      ],
+      "python": "3.15.0"
+    },
+    "before": {
+      "process_cases": [
+        {
+          "case": "test-1",
+          "create_app_ms": 4.82,
+          "final_cumulative_calls": {
+            "content_sync.check_content": 8,
+            "content_sync.content_hash": 15808,
+            "content_sync.course_content_hash": 16,
+            "content_sync.english_question_content_hash": 1712,
+            "content_sync.lesson_content_hash": 696,
+            "course_catalogue.validate_course": 2,
+            "course_catalogue.validate_english_foundation": 1
+          },
+          "first_requests": [
+            {
+              "elapsed_ms": 3935.86,
+              "http_status": 200,
+              "path": "/api/v1/ready",
+              "request_id_matches": true
+            },
+            {
+              "elapsed_ms": 16.09,
+              "http_status": 200,
+              "path": "/api/v1/health",
+              "request_id_matches": true
+            }
+          ],
+          "first_requests_cumulative_calls": {
+            "content_sync.check_content": 1,
+            "content_sync.content_hash": 1976,
+            "content_sync.course_content_hash": 2,
+            "content_sync.english_question_content_hash": 214,
+            "content_sync.lesson_content_hash": 87,
+            "course_catalogue.validate_course": 2,
+            "course_catalogue.validate_english_foundation": 1
+          },
+          "import_ms": 540.75,
+          "startup_calls": {},
+          "startup_until_accepting_ms": 60.53,
+          "warm_concurrent_requests": [
+            {
+              "elapsed_ms": 682.5,
+              "http_status": 200,
+              "path": "/api/v1/ready",
+              "request_id_matches": true
+            },
+            {
+              "elapsed_ms": 685.41,
+              "http_status": 200,
+              "path": "/api/v1/ready",
+              "request_id_matches": true
+            },
+            {
+              "elapsed_ms": 682.44,
+              "http_status": 200,
+              "path": "/api/v1/ready",
+              "request_id_matches": true
+            },
+            {
+              "elapsed_ms": 685.69,
+              "http_status": 200,
+              "path": "/api/v1/ready",
+              "request_id_matches": true
+            },
+            {
+              "elapsed_ms": 2.99,
+              "http_status": 200,
+              "path": "/api/v1/health",
+              "request_id_matches": true
+            }
+          ],
+          "warm_sequential_requests": [
+            [
+              {
+                "elapsed_ms": 192.16,
+                "http_status": 200,
+                "path": "/api/v1/ready",
+                "request_id_matches": true
+              }
+            ],
+            [
+              {
+                "elapsed_ms": 205.34,
+                "http_status": 200,
+                "path": "/api/v1/ready",
+                "request_id_matches": true
+              }
+            ],
+            [
+              {
+                "elapsed_ms": 179.24,
+                "http_status": 200,
+                "path": "/api/v1/ready",
+                "request_id_matches": true
+              }
+            ]
+          ]
+        },
+        {
+          "case": "test-4",
+          "create_app_ms": 4.65,
+          "final_cumulative_calls": {
+            "content_sync.check_content": 11,
+            "content_sync.content_hash": 21736,
+            "content_sync.course_content_hash": 22,
+            "content_sync.english_question_content_hash": 2354,
+            "content_sync.lesson_content_hash": 957,
+            "course_catalogue.validate_course": 8,
+            "course_catalogue.validate_english_foundation": 4
+          },
+          "first_requests": [
+            {
+              "elapsed_ms": 5045.56,
+              "error_type": "ReadTimeout",
+              "path": "/api/v1/ready"
+            },
+            {
+              "elapsed_ms": 5033.43,
+              "error_type": "ReadTimeout",
+              "path": "/api/v1/ready"
+            },
+            {
+              "elapsed_ms": 5021.62,
+              "error_type": "ReadTimeout",
+              "path": "/api/v1/ready"
+            },
+            {
+              "elapsed_ms": 5033.14,
+              "error_type": "ReadTimeout",
+              "path": "/api/v1/ready"
+            },
+            {
+              "elapsed_ms": 14.08,
+              "http_status": 200,
+              "path": "/api/v1/health",
+              "request_id_matches": true
+            }
+          ],
+          "first_requests_cumulative_calls": {
+            "content_sync.check_content": 4,
+            "content_sync.content_hash": 7904,
+            "content_sync.course_content_hash": 8,
+            "content_sync.english_question_content_hash": 856,
+            "content_sync.lesson_content_hash": 348,
+            "course_catalogue.validate_course": 8,
+            "course_catalogue.validate_english_foundation": 4
+          },
+          "import_ms": 485.56,
+          "startup_calls": {},
+          "startup_until_accepting_ms": 17.94,
+          "warm_concurrent_requests": [
+            {
+              "elapsed_ms": 651.88,
+              "http_status": 200,
+              "path": "/api/v1/ready",
+              "request_id_matches": true
+            },
+            {
+              "elapsed_ms": 650.56,
+              "http_status": 200,
+              "path": "/api/v1/ready",
+              "request_id_matches": true
+            },
+            {
+              "elapsed_ms": 650.6,
+              "http_status": 200,
+              "path": "/api/v1/ready",
+              "request_id_matches": true
+            },
+            {
+              "elapsed_ms": 652.19,
+              "http_status": 200,
+              "path": "/api/v1/ready",
+              "request_id_matches": true
+            },
+            {
+              "elapsed_ms": 2.97,
+              "http_status": 200,
+              "path": "/api/v1/health",
+              "request_id_matches": true
+            }
+          ],
+          "warm_sequential_requests": [
+            [
+              {
+                "elapsed_ms": 174.45,
+                "http_status": 200,
+                "path": "/api/v1/ready",
+                "request_id_matches": true
+              }
+            ],
+            [
+              {
+                "elapsed_ms": 180.61,
+                "http_status": 200,
+                "path": "/api/v1/ready",
+                "request_id_matches": true
+              }
+            ],
+            [
+              {
+                "elapsed_ms": 186.66,
+                "http_status": 200,
+                "path": "/api/v1/ready",
+                "request_id_matches": true
+              }
+            ]
+          ]
+        },
+        {
+          "case": "preview-1",
+          "create_app_ms": 4.66,
+          "final_cumulative_calls": {
+            "content_sync.check_content": 9,
+            "content_sync.content_hash": 17784,
+            "content_sync.course_content_hash": 18,
+            "content_sync.english_question_content_hash": 1926,
+            "content_sync.lesson_content_hash": 783,
+            "course_catalogue.validate_course": 2,
+            "course_catalogue.validate_english_foundation": 1
+          },
+          "first_requests": [
+            {
+              "elapsed_ms": 188.38,
+              "http_status": 200,
+              "path": "/api/v1/ready",
+              "request_id_matches": true
+            },
+            {
+              "elapsed_ms": 13.65,
+              "http_status": 200,
+              "path": "/api/v1/health",
+              "request_id_matches": true
+            }
+          ],
+          "first_requests_cumulative_calls": {
+            "content_sync.check_content": 2,
+            "content_sync.content_hash": 3952,
+            "content_sync.course_content_hash": 4,
+            "content_sync.english_question_content_hash": 428,
+            "content_sync.lesson_content_hash": 174,
+            "course_catalogue.validate_course": 2,
+            "course_catalogue.validate_english_foundation": 1
+          },
+          "import_ms": 536.46,
+          "startup_calls": {
+            "content_sync.check_content": 1,
+            "content_sync.content_hash": 1976,
+            "content_sync.course_content_hash": 2,
+            "content_sync.english_question_content_hash": 214,
+            "content_sync.lesson_content_hash": 87,
+            "course_catalogue.validate_course": 2,
+            "course_catalogue.validate_english_foundation": 1
+          },
+          "startup_until_accepting_ms": 3570.57,
+          "warm_concurrent_requests": [
+            {
+              "elapsed_ms": 674.41,
+              "http_status": 200,
+              "path": "/api/v1/ready",
+              "request_id_matches": true
+            },
+            {
+              "elapsed_ms": 677.14,
+              "http_status": 200,
+              "path": "/api/v1/ready",
+              "request_id_matches": true
+            },
+            {
+              "elapsed_ms": 673.69,
+              "http_status": 200,
+              "path": "/api/v1/ready",
+              "request_id_matches": true
+            },
+            {
+              "elapsed_ms": 674.52,
+              "http_status": 200,
+              "path": "/api/v1/ready",
+              "request_id_matches": true
+            },
+            {
+              "elapsed_ms": 4.08,
+              "http_status": 200,
+              "path": "/api/v1/health",
+              "request_id_matches": true
+            }
+          ],
+          "warm_sequential_requests": [
+            [
+              {
+                "elapsed_ms": 175.37,
+                "http_status": 200,
+                "path": "/api/v1/ready",
+                "request_id_matches": true
+              }
+            ],
+            [
+              {
+                "elapsed_ms": 178.0,
+                "http_status": 200,
+                "path": "/api/v1/ready",
+                "request_id_matches": true
+              }
+            ],
+            [
+              {
+                "elapsed_ms": 178.24,
+                "http_status": 200,
+                "path": "/api/v1/ready",
+                "request_id_matches": true
+              }
+            ]
+          ]
+        },
+        {
+          "case": "preview-4",
+          "create_app_ms": 4.79,
+          "final_cumulative_calls": {
+            "content_sync.check_content": 12,
+            "content_sync.content_hash": 23712,
+            "content_sync.course_content_hash": 24,
+            "content_sync.english_question_content_hash": 2568,
+            "content_sync.lesson_content_hash": 1044,
+            "course_catalogue.validate_course": 2,
+            "course_catalogue.validate_english_foundation": 1
+          },
+          "first_requests": [
+            {
+              "elapsed_ms": 681.41,
+              "http_status": 200,
+              "path": "/api/v1/ready",
+              "request_id_matches": true
+            },
+            {
+              "elapsed_ms": 689.89,
+              "http_status": 200,
+              "path": "/api/v1/ready",
+              "request_id_matches": true
+            },
+            {
+              "elapsed_ms": 688.6,
+              "http_status": 200,
+              "path": "/api/v1/ready",
+              "request_id_matches": true
+            },
+            {
+              "elapsed_ms": 692.08,
+              "http_status": 200,
+              "path": "/api/v1/ready",
+              "request_id_matches": true
+            },
+            {
+              "elapsed_ms": 13.17,
+              "http_status": 200,
+              "path": "/api/v1/health",
+              "request_id_matches": true
+            }
+          ],
+          "first_requests_cumulative_calls": {
+            "content_sync.check_content": 5,
+            "content_sync.content_hash": 9880,
+            "content_sync.course_content_hash": 10,
+            "content_sync.english_question_content_hash": 1070,
+            "content_sync.lesson_content_hash": 435,
+            "course_catalogue.validate_course": 2,
+            "course_catalogue.validate_english_foundation": 1
+          },
+          "import_ms": 477.96,
+          "startup_calls": {
+            "content_sync.check_content": 1,
+            "content_sync.content_hash": 1976,
+            "content_sync.course_content_hash": 2,
+            "content_sync.english_question_content_hash": 214,
+            "content_sync.lesson_content_hash": 87,
+            "course_catalogue.validate_course": 2,
+            "course_catalogue.validate_english_foundation": 1
+          },
+          "startup_until_accepting_ms": 3417.42,
+          "warm_concurrent_requests": [
+            {
+              "elapsed_ms": 615.35,
+              "http_status": 200,
+              "path": "/api/v1/ready",
+              "request_id_matches": true
+            },
+            {
+              "elapsed_ms": 620.67,
+              "http_status": 200,
+              "path": "/api/v1/ready",
+              "request_id_matches": true
+            },
+            {
+              "elapsed_ms": 614.24,
+              "http_status": 200,
+              "path": "/api/v1/ready",
+              "request_id_matches": true
+            },
+            {
+              "elapsed_ms": 625.23,
+              "http_status": 200,
+              "path": "/api/v1/ready",
+              "request_id_matches": true
+            },
+            {
+              "elapsed_ms": 3.12,
+              "http_status": 200,
+              "path": "/api/v1/health",
+              "request_id_matches": true
+            }
+          ],
+          "warm_sequential_requests": [
+            [
+              {
+                "elapsed_ms": 174.88,
+                "http_status": 200,
+                "path": "/api/v1/ready",
+                "request_id_matches": true
+              }
+            ],
+            [
+              {
+                "elapsed_ms": 176.64,
+                "http_status": 200,
+                "path": "/api/v1/ready",
+                "request_id_matches": true
+              }
+            ],
+            [
+              {
+                "elapsed_ms": 178.76,
+                "http_status": 200,
+                "path": "/api/v1/ready",
+                "request_id_matches": true
+              }
+            ]
+          ]
+        }
+      ],
+      "python": "3.15.0"
+    }
+  },
+  "runtime_source_sha256": {
+    "after": {
+      "content_sync.py": "911e84e11d7dc446045627af1ff85af22c32af831a24c47e8587934f9100dfa9",
+      "course_catalogue.py": "5be5e04be5643a3542a7aa6eea14d18d467e1d438986dad925b3ff93cb858f97",
+      "main.py": "62a2b1ef6cc77cf0148bc65939780e627064259dc82a1d51bfdf0a24ffb30026"
+    },
+    "before": {
+      "content_sync.py": "911e84e11d7dc446045627af1ff85af22c32af831a24c47e8587934f9100dfa9",
+      "course_catalogue.py": "32c71c99f7cd706eb90cdc396b54854773902fc1119b21752d89c583f38d9186",
+      "main.py": "62a2b1ef6cc77cf0148bc65939780e627064259dc82a1d51bfdf0a24ffb30026"
+    }
+  },
+  "scope": "Synthetic loopback PostgreSQL; fresh API process per case; one local before/after sample, not hosted acceptance.",
+  "timing_note": "Instrumented local wall time; concurrent work sums are not exclusive CPU time."
+}

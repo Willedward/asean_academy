@@ -54,6 +54,7 @@ const links: AdminLink[] = [
   { href: "/admin/questions", label: "Question analytics", icon: BarChart3 },
   { href: "/admin/reports", label: "Reports inbox", icon: FileQuestion },
   { href: "/admin/content", label: "Content review", icon: BookOpenCheck },
+  { href: "/admin/gat", label: "GAT inventory", icon: ClipboardList },
   {
     href: "/admin/tutor-evaluation",
     label: "Tutor evaluation",
@@ -216,6 +217,16 @@ export function AdminShell({
     return () => document.removeEventListener("keydown", closeOnEscape);
   }, [open]);
 
+  useEffect(() => {
+    if (!window.matchMedia) return;
+    const desktop = window.matchMedia("(min-width: 1024px)");
+    function closeAtDesktop(event: MediaQueryListEvent) {
+      if (event.matches) setOpen(false);
+    }
+    desktop.addEventListener("change", closeAtDesktop);
+    return () => desktop.removeEventListener("change", closeAtDesktop);
+  }, []);
+
   return (
     <div className="ns-root ns-admin-root min-h-dvh bg-ns-surface font-ns text-ns-ink lg:flex">
       <a
@@ -227,7 +238,7 @@ export function AdminShell({
       >
         Skip to content
       </a>
-      <aside aria-label="Admin sections" className="sticky top-0 hidden h-dvh w-[280px] shrink-0 flex-col border-r border-ns-line bg-ns-surface px-5 py-6 lg:flex">
+      <aside aria-label="Admin sections" className="sticky top-0 hidden h-dvh w-[280px] shrink-0 flex-col overflow-y-auto border-r border-ns-line bg-ns-surface px-5 py-6 lg:flex">
         <Link className="mb-2 block px-3" href="/admin">
           <Logo height={25} />
         </Link>

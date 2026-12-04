@@ -1,6 +1,6 @@
 import type { components } from "./schema";
 import { createApiClient } from "./client";
-import { apiErrorMessage } from "./errors";
+import { apiErrorMessage, apiRequestError } from "./errors";
 
 export type EnglishCourseMapResponse =
   components["schemas"]["EnglishCourseMapResponse"];
@@ -25,6 +25,12 @@ export type EnglishDiagnosticNextQuestionResponse =
   components["schemas"]["EnglishDiagnosticNextQuestionResponse"];
 export type EnglishDiagnosticAttemptResponse =
   components["schemas"]["EnglishDiagnosticAttemptResponse"];
+export type EnglishCheckpointSessionResponse =
+  components["schemas"]["EnglishCheckpointSessionResponse"];
+export type EnglishCheckpointNextQuestionResponse =
+  components["schemas"]["EnglishCheckpointNextQuestionResponse"];
+export type EnglishCheckpointAttemptResponse =
+  components["schemas"]["EnglishCheckpointAttemptResponse"];
 export type EnglishEssayPromptResponse =
   components["schemas"]["EnglishEssayPromptResponse"];
 export type EnglishEssayDraftResponse =
@@ -481,6 +487,69 @@ export async function getEnglishProgress(
   fixtureGuard();
   const { data, error, response } = await createApiClient(accessToken).GET(
     "/api/v1/english/progress",
+  );
+  if (error || !data) throw new Error(apiErrorMessage(error, response.status));
+  return data;
+}
+
+/** Starts the module's checkpoint, or returns the one already in progress. */
+export async function createEnglishCheckpointSession(
+  moduleCode: string,
+): Promise<EnglishCheckpointSessionResponse> {
+  fixtureGuard();
+  const { data, error, response } = await createApiClient().POST(
+    "/api/v1/english/checkpoint-sessions",
+    {
+      params: { header: { "Idempotency-Key": idempotencyKey() } },
+      body: { module_code: moduleCode },
+    },
+  );
+  if (error || !data) throw apiRequestError(error, response.status);
+  return data;
+}
+
+export async function getEnglishCheckpointSession(
+  sessionId: string,
+): Promise<EnglishCheckpointSessionResponse> {
+  fixtureGuard();
+  const { data, error, response } = await createApiClient().GET(
+    "/api/v1/english/checkpoint-sessions/{session_id}",
+    { params: { path: { session_id: sessionId } } },
+  );
+  if (error || !data) throw new Error(apiErrorMessage(error, response.status));
+  return data;
+}
+
+export async function getNextEnglishCheckpointQuestion(
+  sessionId: string,
+): Promise<EnglishCheckpointNextQuestionResponse> {
+  fixtureGuard();
+  const { data, error, response } = await createApiClient().GET(
+    "/api/v1/english/checkpoint-sessions/{session_id}/next",
+    { params: { path: { session_id: sessionId } } },
+  );
+  if (error || !data) throw new Error(apiErrorMessage(error, response.status));
+  return data;
+}
+
+export async function submitEnglishCheckpointAttempt(
+  sessionId: string,
+  questionKey: string,
+  questionRevision: number,
+  answers: EnglishAnswers,
+): Promise<EnglishCheckpointAttemptResponse> {
+  fixtureGuard();
+  const { data, error, response } = await createApiClient().POST(
+    "/api/v1/english/checkpoint-attempts",
+    {
+      params: { header: { "Idempotency-Key": idempotencyKey() } },
+      body: {
+        session_id: sessionId,
+        question_key: questionKey,
+        question_revision: questionRevision,
+        answers,
+      },
+    },
   );
   if (error || !data) throw new Error(apiErrorMessage(error, response.status));
   return data;

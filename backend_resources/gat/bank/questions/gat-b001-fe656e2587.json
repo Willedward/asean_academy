@@ -1,0 +1,75 @@
+{
+  "stable_key": "gat-b001-fe656e2587",
+  "revision": 1,
+  "status": "draft",
+  "pool": "test",
+  "type_key": "gat-type-instruct",
+  "difficulty": 3,
+  "prompt": "Which picture fills the gap?",
+  "picture": {
+    "asset_key": "puzzle",
+    "sha256": "ad0e7b4d98d8391e63d3fb1eaf29e87af7d73f09a064a6b9724d62ec5e1de3c0",
+    "alt_text": "A grid with 3 rows of 3 pictures. Row 1: one large black arrow pointing right | a curved arrow going clockwise | one large black arrow pointing down. Row 2: two medium white arrows pointing right | a mirror line | two medium white arrows pointing left. Row 3: one large white arrow pointing left | a curved arrow going clockwise | a gap."
+  },
+  "choices": [
+    {
+      "key": "A",
+      "text": "one large white arrow pointing down",
+      "picture": {
+        "asset_key": "choice-a",
+        "sha256": "55f1d371b9450b0eadee68fa9bdecf617bc5032f66d1417218dff391409850e2"
+      }
+    },
+    {
+      "key": "B",
+      "text": "one large white arrow pointing up",
+      "picture": {
+        "asset_key": "choice-b",
+        "sha256": "d3bd38e0e106629db84e9db4126bbe81280ce85adaba4b2f5d491cbb1afdd65c"
+      }
+    },
+    {
+      "key": "C",
+      "text": "one large white arrow pointing right",
+      "picture": {
+        "asset_key": "choice-c",
+        "sha256": "6a83efead38af426a953ecaa021a748d5adde76811fa39c4189c58c4210ec7fc"
+      }
+    },
+    {
+      "key": "D",
+      "text": "one large white arrow pointing left",
+      "picture": {
+        "asset_key": "choice-d",
+        "sha256": "4c6bb6346499f376c15005d1a4ee3f532c201142b198e0989b38188beee97ce9"
+      }
+    },
+    {
+      "key": "E",
+      "text": "one large black arrow pointing left",
+      "picture": {
+        "asset_key": "choice-e",
+        "sha256": "7d07e1d6016b807a42be34d4c1b07e3b1bbd5390be297a1cbf65e2058986ae6b"
+      }
+    }
+  ],
+  "correct_choice": "B",
+  "explanation": "The bottom row's instruction is a curved arrow going clockwise.\nIn the rows above it means: turn the picture a quarter turn clockwise.\nDo that to the bottom-left picture: one large white arrow pointing up.",
+  "marks": 1,
+  "provenance": {
+    "author": "gatgen v5 (2 Nov 2026)",
+    "rights": "original",
+    "source_reference": "apps/web/src/living-islands/lib/gatgen.ts",
+    "generator": {
+      "name": "gatgen",
+      "version": "v5 (2 Nov 2026)",
+      "kind": "instruct",
+      "seed": 259366978,
+      "settings": {
+        "colour": false,
+        "choices": 5,
+        "right_choice": "B"
+      }
+    }
+  }
+}

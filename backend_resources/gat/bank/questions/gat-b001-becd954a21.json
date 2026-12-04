@@ -1,0 +1,75 @@
+{
+  "stable_key": "gat-b001-becd954a21",
+  "revision": 1,
+  "status": "draft",
+  "pool": "test",
+  "type_key": "gat-type-instruct",
+  "difficulty": 3,
+  "prompt": "Which picture fills the gap?",
+  "picture": {
+    "asset_key": "puzzle",
+    "sha256": "3da740c26a74585da84ee2c5a9e1b48666a4f83901661c940aba3bd44a080e2e",
+    "alt_text": "A grid with 3 rows of 3 pictures. Row 1: two medium white arrows pointing right | a black and white circle | two medium black arrows pointing right. Row 2: one medium white arrow pointing right | a curved arrow going anticlockwise | one medium white arrow pointing up. Row 3: one large black arrow pointing right | a curved arrow going anticlockwise | a gap."
+  },
+  "choices": [
+    {
+      "key": "A",
+      "text": "one large black arrow pointing left",
+      "picture": {
+        "asset_key": "choice-a",
+        "sha256": "7d07e1d6016b807a42be34d4c1b07e3b1bbd5390be297a1cbf65e2058986ae6b"
+      }
+    },
+    {
+      "key": "B",
+      "text": "one large black arrow pointing up",
+      "picture": {
+        "asset_key": "choice-b",
+        "sha256": "f78473dd832f53336e74f390272dff7cd0e44b37c822bd1af51d1d1624ac7cfa"
+      }
+    },
+    {
+      "key": "C",
+      "text": "one large white arrow pointing right",
+      "picture": {
+        "asset_key": "choice-c",
+        "sha256": "6a83efead38af426a953ecaa021a748d5adde76811fa39c4189c58c4210ec7fc"
+      }
+    },
+    {
+      "key": "D",
+      "text": "one large black arrow pointing down",
+      "picture": {
+        "asset_key": "choice-d",
+        "sha256": "995b829528bc87f03e8d34317f444a81ba2ad06fe4fe4dfa669dfe5ea61cb543"
+      }
+    },
+    {
+      "key": "E",
+      "text": "one large black arrow pointing right",
+      "picture": {
+        "asset_key": "choice-e",
+        "sha256": "840c77c3a0a4213444374c4a5c811895fc8909bbead7b5086af116a80b715100"
+      }
+    }
+  ],
+  "correct_choice": "B",
+  "explanation": "The bottom row's instruction is a curved arrow going anticlockwise.\nIn the rows above it means: turn the picture a quarter turn anticlockwise.\nDo that to the bottom-left picture: one large black arrow pointing up.",
+  "marks": 1,
+  "provenance": {
+    "author": "gatgen v5 (2 Nov 2026)",
+    "rights": "original",
+    "source_reference": "apps/web/src/living-islands/lib/gatgen.ts",
+    "generator": {
+      "name": "gatgen",
+      "version": "v5 (2 Nov 2026)",
+      "kind": "instruct",
+      "seed": 230449252,
+      "settings": {
+        "colour": false,
+        "choices": 5,
+        "right_choice": "B"
+      }
+    }
+  }
+}

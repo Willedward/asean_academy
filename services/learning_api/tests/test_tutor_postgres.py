@@ -102,6 +102,20 @@ def test_postgres_tutor_pins_grounding_and_reconciles_reserved_usage():
             "answer_locked": True,
             "solution_locked": True,
         }
+        other = str(uuid4())
+        for operation in (repository.get_session, repository.grounding, repository.close_session):
+            with pytest.raises(TutorError) as denied:
+                operation(other, session["session_id"])
+            assert denied.value.code == "tutor_session_not_found"
+        with pytest.raises(TutorError) as denied:
+            repository.reserve(other, session["session_id"], limits, request_id="not-owner")
+        assert denied.value.code == "tutor_session_not_found"
+        with pytest.raises(TutorError) as denied:
+            repository.create_session(
+                other, practice_session_id=practice_session_id, question_key="n1-l1-01",
+                question_revision=1, model_policy_version="test-policy-v1",
+            )
+        assert denied.value.code == "tutor_grounding_unavailable"
         grounding = repository.grounding(learner_id, session["session_id"])
         assert 1 <= grounding.question_difficulty <= 5
         assert grounding.answer_lock_state.answer_locked is True
@@ -339,6 +353,10 @@ def test_postgres_tutor_pins_grounding_and_reconciles_reserved_usage():
         unlocked = repository.grounding(learner_id, session["session_id"])
         assert unlocked.answer_lock_state.solution_locked is False
         assert unlocked.unlocked_solution_blocks
+        repository.close_session(learner_id, session["session_id"])
+        with pytest.raises(TutorError) as closed:
+            repository.reserve(learner_id, session["session_id"], limits, request_id="closed")
+        assert closed.value.code == "tutor_session_closed"
     finally:
         with psycopg.connect(database_url) as connection:
             connection.execute(

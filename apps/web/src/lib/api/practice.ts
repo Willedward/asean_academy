@@ -1,14 +1,18 @@
 import type { components } from "./schema";
 import { createApiClient } from "./client";
-import { apiErrorMessage } from "./errors";
+import { apiErrorMessage, apiRequestError } from "./errors";
 
-export type PracticeSessionResponse = components["schemas"]["PracticeSessionResponse"];
-export type PracticeSessionSummary = components["schemas"]["PracticeSessionSummary"];
-export type NextQuestionResponse = components["schemas"]["NextQuestionResponse"];
+export type PracticeSessionResponse =
+  components["schemas"]["PracticeSessionResponse"];
+export type PracticeSessionSummary =
+  components["schemas"]["PracticeSessionSummary"];
+export type NextQuestionResponse =
+  components["schemas"]["NextQuestionResponse"];
 export type AttemptResponse = components["schemas"]["AttemptResponse"];
 export type HintResponse = components["schemas"]["HintResponse"];
 export type GiveUpResponse = components["schemas"]["GiveUpResponse"];
-type CreatePracticeSessionRequest = components["schemas"]["CreatePracticeSessionRequest"];
+type CreatePracticeSessionRequest =
+  components["schemas"]["CreatePracticeSessionRequest"];
 
 function fixtureGuard(): void {
   if (process.env.NEXT_PUBLIC_USE_API_FIXTURES === "true") {
@@ -32,7 +36,7 @@ async function startPracticeSession(
       body,
     },
   );
-  if (error || !data) throw new Error(apiErrorMessage(error, response.status));
+  if (error || !data) throw apiRequestError(error, response.status);
   return data;
 }
 
@@ -101,7 +105,7 @@ export async function getNextQuestion(
     "/api/v1/practice-sessions/{session_id}/next",
     { params: { path: { session_id: sessionId } } },
   );
-  if (error || !data) throw new Error(apiErrorMessage(error, response.status));
+  if (error || !data) throw apiRequestError(error, response.status); /* keeps the code, e.g. question_not_current */
   return data;
 }
 
@@ -125,7 +129,7 @@ export async function submitAttempt(
       },
     },
   );
-  if (error || !data) throw new Error(apiErrorMessage(error, response.status));
+  if (error || !data) throw apiRequestError(error, response.status); /* keeps the code, e.g. question_not_current */
   return data;
 }
 
@@ -148,7 +152,7 @@ export async function revealHint(
       },
     },
   );
-  if (error || !data) throw new Error(apiErrorMessage(error, response.status));
+  if (error || !data) throw apiRequestError(error, response.status); /* keeps the code, e.g. question_not_current */
   return data;
 }
 
@@ -162,6 +166,6 @@ export async function giveUp(
     "/api/v1/practice-sessions/{session_id}/questions/{question_key}/give-up",
     { params: { path: { session_id: sessionId, question_key: questionKey } } },
   );
-  if (error || !data) throw new Error(apiErrorMessage(error, response.status));
+  if (error || !data) throw apiRequestError(error, response.status); /* keeps the code, e.g. question_not_current */
   return data;
 }
