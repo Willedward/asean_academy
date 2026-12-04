@@ -52,3 +52,17 @@ describe("beta kit route gate", () => {
     expect(mocks.updateSession).toHaveBeenCalledWith(request);
   });
 });
+
+describe("new learner design as the default", () => {
+  it("forwards an old address, keeping its query", async () => {
+    vi.stubEnv("ASEAN_ACADEMY_LIVING_ISLANDS_UI", "default");
+    const response = await proxy(
+      new NextRequest("https://academy.example/lessons/n1-lesson-01?from=map"),
+    );
+    expect(response.status).toBe(307);
+    expect(response.headers.get("location")).toBe(
+      "https://academy.example/islands/lessons/n1-lesson-01?from=map",
+    );
+    expect(response.headers.get("cache-control")).toBe("no-store");
+  });
+});

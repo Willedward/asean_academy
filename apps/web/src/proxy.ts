@@ -1,6 +1,7 @@
 import type { NextRequest } from "next/server";
 import { NextResponse } from "next/server";
 
+import { newLearnerPath } from "@/lib/features/living-islands-ui";
 import { updateSession } from "@/lib/supabase/proxy";
 
 function betaKitIsDisabled(request: NextRequest): boolean {
@@ -18,6 +19,17 @@ export async function proxy(request: NextRequest) {
   if (betaKitIsDisabled(request)) {
     return new NextResponse("Not Found", {
       status: 404,
+      headers: { "Cache-Control": "no-store" },
+    });
+  }
+  const newPath =
+    request.method === "GET" ? newLearnerPath(request.nextUrl.pathname) : null;
+  if (newPath) {
+    const url = request.nextUrl.clone();
+    url.pathname = newPath;
+    // Temporary: switching the setting back must bring the old pages back at once.
+    return NextResponse.redirect(url, {
+      status: 307,
       headers: { "Cache-Control": "no-store" },
     });
   }

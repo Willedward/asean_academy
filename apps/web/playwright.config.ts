@@ -68,7 +68,9 @@ export default defineConfig({
       timeout: 60_000,
       env: {
         ASEAN_ACADEMY_BETA_LEARNING_UI: "true",
-        ASEAN_ACADEMY_LIVING_ISLANDS_UI: "true",
+        // "default" also forwards the old pages; most journeys still test those directly.
+        ASEAN_ACADEMY_LIVING_ISLANDS_UI:
+          process.env.E2E_LIVING_ISLANDS_UI ?? "true",
         ASEAN_ACADEMY_E2E_AUTH_SECRET: e2eSecret,
         ASEAN_ACADEMY_ENV: "test",
         ASEAN_ACADEMY_ESSAY_JOB_TEST_PREVIEW_ENABLED:
