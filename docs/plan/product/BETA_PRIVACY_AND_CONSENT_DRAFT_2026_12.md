@@ -3,20 +3,22 @@
 Draft, 4 December 2026. For William and Alvaro to edit and approve. **Not legal advice: an Indonesian privacy
 lawyer should check it before any student under 18 joins.** Text in [square brackets] still needs an answer.
 
-## Decide these first
+## Decisions
 
-| # | Question | Recommendation |
+| # | Question | William, 4 December |
 | --- | --- | --- |
-| 1 | Which AI company runs the tutor? **The beta is set up for Gemini, whose terms don't allow this use** | Move to OpenAI, which the app already supports. See below |
-| 2 | Does a parent agree before the child joins? | Yes: one agreement for the whole app, including the tutor. This would replace the 3 December decision that the tutor needs no parent consent |
-| 3 | What is the youngest age? | 13. OpenAI has stricter rules for under-13s |
-| 4 | Who receives privacy and deletion requests? | One shared email address that both of you can read |
-| 5 | What is the legal name behind NextScholar? | [Company or person's name, and country] |
+| 1 | Which AI company runs the tutor? | Gemini for now, OpenAI later. **Google's terms don't allow Gemini here for under-18s, so the tutor must be off for them until it moves** |
+| 2 | Does a parent agree before the child joins? | Yes, one agreement for the whole app. This replaces the 3 December decision on the tutor |
+| 3 | What is the youngest age? | 12. OpenAI requires a zero data retention setup for under-13s, so keep the tutor off for 12-year-olds until that is arranged |
+| 4 | Who receives privacy and deletion requests? | On hold while William asks Alvaro |
+| 5 | What legal name does the notice show? | The company's name. [Exact registered name and country needed] |
+
+If the tutor is off when the beta starts, remove "The AI tutor" from the notice and the tutor line from the parent agreement.
 
 ### Why Gemini is a problem
 
 [Google's Gemini API terms](https://aistudio.google.com/docs/terms) (effective 23 March 2026) say it must not be used in
-an app "directed towards or is likely to be accessed by individuals under the age of 18". Our learners are about 13 to 15.
+an app "directed towards or is likely to be accessed by individuals under the age of 18". Our learners are about 12 to 15.
 Google Cloud's version appears to have the same rule.
 
 [OpenAI's agreement](https://openai.com/policies/services-agreement/) allows minors only with consent from a parent or
@@ -137,7 +139,7 @@ Keep the replies in a private folder, not in the code repository. Record the ver
 
 ## Before these words are true
 
-- [ ] Change the AI company, or keep the tutor off.
+- [ ] Keep the tutor off for under-18s until it runs on a provider that allows them.
 - [ ] Confirm the paid AI account's training and storage settings, and where messages are handled.
 - [ ] Replace the notice in the Living Islands sign-up preview. It promises a parent dashboard, downloads and consent switches that the beta doesn't have, and an address, `privacy@nextscholar.id`, that nobody has confirmed works.
 - [ ] Show the notice at a public link, on the sign-in page and in Settings.
