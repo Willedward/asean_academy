@@ -25,6 +25,11 @@ beta. GAT stays in the December beta, so its blueprint in step 3 is now urgent. 
 consent; essay feedback keeps its guardian consent gate. These override the target above where they differ.
 The paid pilot does not wait for a witnessed league rollover.
 
+**Scope decisions, 4 December 2026 (William):** AI essay feedback is not in the first beta and is built in parallel,
+so its calibration and consent steps (5 and 10) no longer hold up the beta. Maths, English and GAT keep their
+full scope; the beta does not start with fewer topics. Plans for more questions and new entry levels are in
+[Growing the question bank](content/QUESTION_BANK_EXPANSION_WORKFLOW_2026_12.md).
+
 ## Human actions in execution order
 
 Start with access in step 1, then let steps 2–8 overlap as work becomes ready. Begin step 9
