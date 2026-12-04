@@ -10,7 +10,7 @@ lawyer should check it before any student under 18 joins.** Text in [square brac
 | 1 | Which AI company runs the tutor? | Gemini for now, OpenAI later. **Google's terms don't allow Gemini here for under-18s, so the tutor must be off for them until it moves** |
 | 2 | Does a parent agree before the child joins? | Yes, one agreement for the whole app. This replaces the 3 December decision on the tutor |
 | 3 | What is the youngest age? | 12. OpenAI requires a zero data retention setup for under-13s, so keep the tutor off for 12-year-olds until that is arranged |
-| 4 | Who receives privacy and deletion requests? | On hold while William asks Alvaro |
+| 4 | Who receives privacy and deletion requests? | nextscholar1@gmail.com |
 | 5 | What legal name does the notice show? | The company's name. [Exact registered name and country needed] |
 
 If the tutor is off when the beta starts, remove "The AI tutor" from the notice and the tutor line from the parent agreement.
@@ -66,7 +66,7 @@ Officials have already started enforcing it against large platforms. Ask the law
 > the student's name or email, for one year.
 >
 > **Your choices.** You can ask to see, correct or delete the data, or take back your agreement, at any time. Write to
-> [privacy email] from the parent's email address. If you take back your agreement, the student can no longer use the beta.
+> nextscholar1@gmail.com from the parent's email address. If you take back your agreement, the student can no longer use the beta.
 >
 > **Changes.** If we change how we use data, we will tell you first and ask again when needed.
 
@@ -105,7 +105,7 @@ One of you should read this version aloud and correct anything that sounds unnat
 > singkat bahwa penghapusan telah dilakukan, tanpa nama atau email siswa, selama satu tahun.
 >
 > **Pilihan Anda.** Anda dapat meminta untuk melihat, memperbaiki, atau menghapus data, atau menarik persetujuan, kapan saja.
-> Kirim email ke [email privasi] dari alamat email orang tua. Jika persetujuan ditarik, siswa tidak dapat lagi memakai beta.
+> Kirim email ke nextscholar1@gmail.com dari alamat email orang tua. Jika persetujuan ditarik, siswa tidak dapat lagi memakai beta.
 >
 > **Perubahan.** Jika cara kami memakai data berubah, kami akan memberi tahu Anda terlebih dahulu dan meminta persetujuan lagi bila perlu.
 
@@ -135,7 +135,7 @@ Keep the replies in a private folder, not in the code repository. Record the ver
 | --- | --- |
 | First time the tutor opens | "I'm an AI, not a person. I can make mistakes, so check my maths. Please don't share your phone number, address or other private details." |
 | Same, in Indonesian | "Aku AI, bukan manusia. Aku bisa salah, jadi periksa lagi hitunganku. Jangan bagikan nomor telepon, alamat, atau data pribadi lainnya, ya." |
-| Settings, account deletion | "To delete your account, ask your parent to email [privacy email]." |
+| Settings, account deletion | "To delete your account, ask your parent to email nextscholar1@gmail.com." |
 
 ## Before these words are true
 
