@@ -8,6 +8,7 @@ import sys
 from pathlib import Path
 
 import psycopg
+from psycopg.rows import dict_row
 from question_bank.catalogue_repository import CatalogueImporter
 from question_bank.course_repository import CourseImporter
 from question_bank.diagnostic_plan import validate_diagnostic_plan
@@ -16,7 +17,9 @@ from question_bank.english_repository import EnglishObjectiveImporter
 from question_bank.gat_bank_repository import GatBankImporter
 from run_dev import REPOSITORY_ROOT, _configure_environment
 
+from learning_api.admin_repository import BetaOperationsError
 from learning_api.config import Settings
+from learning_api.content_review import catalogue_review_items, verify_release_workflow
 from learning_api.content_sync import check_content
 from learning_api.course_catalogue import SYLLABUS_PATH, CourseCatalogue
 
@@ -51,6 +54,22 @@ def import_gat_bank(connection, catalogue, missing_evidence):
     if source is None:
         return None
     return GatBankImporter(connection).import_all(source, missing_evidence=missing_evidence)
+
+
+def verify_published(connection, catalogue):
+    """Published content needs recorded approvals in this same database. GAT has its own check."""
+    published = [
+        item
+        for item in catalogue_review_items(catalogue)
+        if item.source_status == "published" and not item.kind.startswith("gat_")
+    ]
+    if not published:
+        return
+    with connection.cursor(row_factory=dict_row) as cursor:
+        try:
+            verify_release_workflow(cursor, catalogue, items=published)
+        except BetaOperationsError as exc:
+            raise ValueError(str(exc)) from None
 
 
 def migration_body(path: Path) -> str:
@@ -126,6 +145,8 @@ def bootstrap(database_url: str, *, apply: bool, gat_missing_evidence: str = "ke
             print(f"Applied {migration.name}")
         with connection.transaction():
             lock(connection)
+            if gat_missing_evidence == "refuse":
+                verify_published(connection, catalogue)
             import_courses(connection, catalogue, reports)
             english_result = EnglishObjectiveImporter(connection).import_all(english_report)
             gat_result = import_gat_bank(connection, catalogue, gat_missing_evidence)

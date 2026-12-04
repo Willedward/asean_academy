@@ -7,6 +7,7 @@ import {
   type ContentAsset,
   type ContentBlock,
 } from "@/components/math-content";
+import { ContentPublicationPanel } from "@/components/content-publication-panel";
 import { GatReviewPreview } from "@/components/gat-review-preview";
 import { Button } from "@/components/ui/button";
 import {
@@ -1519,6 +1520,14 @@ export function ContentReviewPanel({ academic }: { academic: boolean }) {
         tutor calibration material; decisions remain append-only and tied to the
         exact content hash.
       </p>
+      {academic ? (
+        <ContentPublicationPanel
+          onChanged={() => setRevision((value) => value + 1)}
+          request={(body) =>
+            adminRequest("content/bulk-publication-requests", body)
+          }
+        />
+      ) : null}
       <form
         className="grid gap-3 rounded-2xl border bg-white p-4 md:grid-cols-7"
         onSubmit={(event) => {

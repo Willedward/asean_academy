@@ -160,7 +160,7 @@ test.describe.serial("authenticated beta journeys", () => {
       page.getByRole("button", { name: "Mark section incomplete" }),
     ).toBeVisible();
 
-    await page.getByRole("button", { name: "Start draft practice" }).click();
+    await page.getByRole("button", { name: /^Start (draft )?practice/ }).click();
     await page.waitForURL(/\/practice\/[0-9a-f-]+$/);
     await expect(
       page.getByRole("heading", { name: "Prime factorisation of 360" }),
