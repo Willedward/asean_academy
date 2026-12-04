@@ -143,7 +143,7 @@ export function SettingsTab({ player, act }: { player: Player; act: (target: str
             : <button className={kb("g")} type="button" onClick={() => { setDelOpen(false); act("sign-out"); }}>Sign out</button>}
           {!live && <button className={kb("dz")} type="button" onClick={() => { setDelOpen(true); setDelText(""); }}>Delete account</button>}
         </div>
-        {live && <p className={small()}>To delete your account and your work, message the NextScholar team.</p>}
+        {live && <p className={small()}>To delete your account and your work, ask your parent to email <a className="underline" href="mailto:nextscholar1@gmail.com">nextscholar1@gmail.com</a>.</p>}
         {delOpen && (
           <div className="flex flex-col gap-[6px] rounded-[12px] border-2 border-[#e8b7ae] bg-[#fff4f1] px-3 py-2">
             <b>Delete your account?</b>

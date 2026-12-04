@@ -101,9 +101,9 @@ export default async function LivingIslandsPage({ searchParams }: PageProps<"/is
       <main id="main-content" className="mx-auto max-w-xl p-8 text-center">
         <h1 className="text-xl font-bold">We could not load your map</h1>
         <p className="mt-2">
-          Your progress is safe. Try again in a moment, or open{" "}
-          <a className="underline" href="/learn">
-            your lessons
+          Your progress is safe. Wait a moment, then{" "}
+          <a className="underline" href="/islands">
+            try again
           </a>
           .
         </p>
