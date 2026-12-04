@@ -1,0 +1,75 @@
+{
+  "stable_key": "gat-b001-2fc6a9e5bc",
+  "revision": 1,
+  "status": "draft",
+  "pool": "test",
+  "type_key": "gat-type-join",
+  "difficulty": 3,
+  "prompt": "Which picture fills the gap?",
+  "picture": {
+    "asset_key": "puzzle",
+    "sha256": "c16cec11fdf45e86fbb0fd8bb05f3f96b6992eaaf13bc236e78cc160ae270286",
+    "alt_text": "A grid with 3 rows of 3 pictures. Row 1: lines from the middle going up, right, left; edges at the top | lines from the middle going right, left; slanted lines going up-right, up-left | lines from the middle going up, right, left; slanted lines going up-right, up-left; edges at the top. Row 2: lines from the middle going up, right, left; slanted lines going up-right, down-right; edges at the top | slanted lines going up-right, down-right, down-left | lines from the middle going up, right, left; slanted lines going up-right, down-right, down-left; edges at the top. Row 3: lines from the middle going right, left; slanted lines going down-right, down-left; edges at the right | lines from the middle going right, down; slanted lines going down-left, up-left; edges at the left | a gap."
+  },
+  "choices": [
+    {
+      "key": "A",
+      "text": "lines from the middle going right, down, left; slanted lines going down-left, up-left; edges at the right, left",
+      "picture": {
+        "asset_key": "choice-a",
+        "sha256": "e0021b0a1e2a759e35b3a99487f1fe05957560cc00fc69a26c9ec29632cac1bd"
+      }
+    },
+    {
+      "key": "B",
+      "text": "lines from the middle going right; slanted lines going down-left",
+      "picture": {
+        "asset_key": "choice-b",
+        "sha256": "4e0ebaa6352e70024a31705889678b2648c9836851ce92bdc3c6a886618691c5"
+      }
+    },
+    {
+      "key": "C",
+      "text": "lines from the middle going right, down, left; slanted lines going down-right, down-left, up-left; edges at the right, left",
+      "picture": {
+        "asset_key": "choice-c",
+        "sha256": "0fab02296f6b0587be13db425b14dca7ffc2b003a8b7abe2a2509c8e12caf0c6"
+      }
+    },
+    {
+      "key": "D",
+      "text": "lines from the middle going right, left; slanted lines going down-right, down-left; edges at the right",
+      "picture": {
+        "asset_key": "choice-d",
+        "sha256": "32d17fd70ef0ba9e1d39d5e7ea89c488b3e1b458b23529cc264692e3b74fc4ce"
+      }
+    },
+    {
+      "key": "E",
+      "text": "lines from the middle going down, left; slanted lines going down-right, up-left; edges at the right, left",
+      "picture": {
+        "asset_key": "choice-e",
+        "sha256": "dd4dcf7ba828ad244972e941523cd7c8d08d667d538bd04ac8eba901d126a18a"
+      }
+    }
+  ],
+  "correct_choice": "C",
+  "explanation": "In rows 1 and 2, the third picture keeps every line from the first two (Join).\nDo the same with the first two pictures in the bottom row.\nThe result has 8 lines.",
+  "marks": 1,
+  "provenance": {
+    "author": "gatgen v5 (2 Nov 2026)",
+    "rights": "original",
+    "source_reference": "apps/web/src/living-islands/lib/gatgen.ts",
+    "generator": {
+      "name": "gatgen",
+      "version": "v5 (2 Nov 2026)",
+      "kind": "join",
+      "seed": 196156900,
+      "settings": {
+        "colour": false,
+        "choices": 5,
+        "right_choice": "C"
+      }
+    }
+  }
+}

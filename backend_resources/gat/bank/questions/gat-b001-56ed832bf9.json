@@ -1,0 +1,75 @@
+{
+  "stable_key": "gat-b001-56ed832bf9",
+  "revision": 1,
+  "status": "draft",
+  "pool": "practice",
+  "type_key": "gat-type-instruct",
+  "difficulty": 3,
+  "prompt": "Which picture fills the gap?",
+  "picture": {
+    "asset_key": "puzzle",
+    "sha256": "9d59d281de908cd35062b978bb4de516fd0ae2b616bb906f55e4408d62c3bdb8",
+    "alt_text": "A grid with 3 rows of 3 pictures. Row 1: one large white arrow pointing right | a mirror line | one large white arrow pointing left. Row 2: one large white arrow pointing left | a black and white circle | one large black arrow pointing left. Row 3: one large black arrow pointing right | a black and white circle | a gap."
+  },
+  "choices": [
+    {
+      "key": "A",
+      "text": "one large white arrow pointing right",
+      "picture": {
+        "asset_key": "choice-a",
+        "sha256": "6a83efead38af426a953ecaa021a748d5adde76811fa39c4189c58c4210ec7fc"
+      }
+    },
+    {
+      "key": "B",
+      "text": "one large black arrow pointing down",
+      "picture": {
+        "asset_key": "choice-b",
+        "sha256": "995b829528bc87f03e8d34317f444a81ba2ad06fe4fe4dfa669dfe5ea61cb543"
+      }
+    },
+    {
+      "key": "C",
+      "text": "one large black arrow pointing left",
+      "picture": {
+        "asset_key": "choice-c",
+        "sha256": "7d07e1d6016b807a42be34d4c1b07e3b1bbd5390be297a1cbf65e2058986ae6b"
+      }
+    },
+    {
+      "key": "D",
+      "text": "one large black arrow pointing right",
+      "picture": {
+        "asset_key": "choice-d",
+        "sha256": "840c77c3a0a4213444374c4a5c811895fc8909bbead7b5086af116a80b715100"
+      }
+    },
+    {
+      "key": "E",
+      "text": "one large black arrow pointing up",
+      "picture": {
+        "asset_key": "choice-e",
+        "sha256": "f78473dd832f53336e74f390272dff7cd0e44b37c822bd1af51d1d1624ac7cfa"
+      }
+    }
+  ],
+  "correct_choice": "A",
+  "explanation": "The bottom row's instruction is a black and white circle.\nIn the rows above it means: swap black and white.\nDo that to the bottom-left picture: one large white arrow pointing right.",
+  "marks": 1,
+  "provenance": {
+    "author": "gatgen v5 (2 Nov 2026)",
+    "rights": "original",
+    "source_reference": "apps/web/src/living-islands/lib/gatgen.ts",
+    "generator": {
+      "name": "gatgen",
+      "version": "v5 (2 Nov 2026)",
+      "kind": "instruct",
+      "seed": 104426642,
+      "settings": {
+        "colour": false,
+        "choices": 5,
+        "right_choice": "A"
+      }
+    }
+  }
+}

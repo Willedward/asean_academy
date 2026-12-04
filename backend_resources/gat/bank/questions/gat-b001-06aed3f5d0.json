@@ -1,0 +1,75 @@
+{
+  "stable_key": "gat-b001-06aed3f5d0",
+  "revision": 1,
+  "status": "draft",
+  "pool": "test",
+  "type_key": "gat-type-instruct",
+  "difficulty": 3,
+  "prompt": "Which picture fills the gap?",
+  "picture": {
+    "asset_key": "puzzle",
+    "sha256": "01aac76c9ae32af5cf31a42c9b19871fdf5258075585944b0341715c062b3c03",
+    "alt_text": "A grid with 3 rows of 3 pictures. Row 1: one medium white arrow pointing right | a black and white circle | one medium black arrow pointing right. Row 2: one large white arrow pointing left | a curved arrow going clockwise | one large white arrow pointing up. Row 3: one medium white arrow pointing right | a curved arrow going clockwise | a gap."
+  },
+  "choices": [
+    {
+      "key": "A",
+      "text": "one medium white arrow pointing up",
+      "picture": {
+        "asset_key": "choice-a",
+        "sha256": "e03d2844b04222c40467c1eae40ee01a96e37bf664a47e0ca484564c32dcda2f"
+      }
+    },
+    {
+      "key": "B",
+      "text": "one medium white arrow pointing right",
+      "picture": {
+        "asset_key": "choice-b",
+        "sha256": "9ab3ad9ba56fa56e748e6834632b41118b6d39357bd3198fd2fb1f8fd50dfebc"
+      }
+    },
+    {
+      "key": "C",
+      "text": "one medium white arrow pointing down",
+      "picture": {
+        "asset_key": "choice-c",
+        "sha256": "b9ea5b1ccfaf21278e61152de4c7a887cbee33950d4d477352492e866827f90f"
+      }
+    },
+    {
+      "key": "D",
+      "text": "one medium white arrow pointing left",
+      "picture": {
+        "asset_key": "choice-d",
+        "sha256": "d786326e90584b4c14d309cd4221c82b2b982eea0fbf4ff9af662697d01e668f"
+      }
+    },
+    {
+      "key": "E",
+      "text": "one medium black arrow pointing right",
+      "picture": {
+        "asset_key": "choice-e",
+        "sha256": "dbf7b779c7d5b6ef40ba9307a661f17c70ce255113242fe5da9e82cc59519e68"
+      }
+    }
+  ],
+  "correct_choice": "C",
+  "explanation": "The bottom row's instruction is a curved arrow going clockwise.\nIn the rows above it means: turn the picture a quarter turn clockwise.\nDo that to the bottom-left picture: one medium white arrow pointing down.",
+  "marks": 1,
+  "provenance": {
+    "author": "gatgen v5 (2 Nov 2026)",
+    "rights": "original",
+    "source_reference": "apps/web/src/living-islands/lib/gatgen.ts",
+    "generator": {
+      "name": "gatgen",
+      "version": "v5 (2 Nov 2026)",
+      "kind": "instruct",
+      "seed": 196156900,
+      "settings": {
+        "colour": false,
+        "choices": 5,
+        "right_choice": "C"
+      }
+    }
+  }
+}

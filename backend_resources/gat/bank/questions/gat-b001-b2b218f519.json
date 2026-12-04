@@ -1,0 +1,75 @@
+{
+  "stable_key": "gat-b001-b2b218f519",
+  "revision": 1,
+  "status": "draft",
+  "pool": "test",
+  "type_key": "gat-type-cancel",
+  "difficulty": 5,
+  "prompt": "Which picture fills the gap?",
+  "picture": {
+    "asset_key": "puzzle",
+    "sha256": "e9e09ac84284c6756e54973f286c271c60abe481aba4d403bf8cf1f54c66c6d0",
+    "alt_text": "A grid with 3 rows of 3 pictures. Row 1: lines from the middle going left; edges at the top, bottom | lines from the middle going right, down; edges at the bottom, left | lines from the middle going right, down, left; edges at the top, left. Row 2: lines from the middle going left; slanted lines going down-right, down-left, up-left; edges at the right | lines from the middle going up; slanted lines going down-right; edges at the bottom | lines from the middle going up, left; slanted lines going down-left, up-left; edges at the right, bottom. Row 3: lines from the middle going right, down; slanted lines going up-left; edges at the left | lines from the middle going up, right; slanted lines going down-left; edges at the bottom, left | a gap."
+  },
+  "choices": [
+    {
+      "key": "A",
+      "text": "lines from the middle going right, down; slanted lines going up-left; edges at the left",
+      "picture": {
+        "asset_key": "choice-a",
+        "sha256": "775beab095111278d9a94f4e5e56ff511217fbf9e012c07bb3ca0babacf3143a"
+      }
+    },
+    {
+      "key": "B",
+      "text": "lines from the middle going up, down; slanted lines going down-left, up-left; edges at the bottom",
+      "picture": {
+        "asset_key": "choice-b",
+        "sha256": "56ca0ecc338eab2958ab9b98097fe3d01f03912c392f5f4b59ffc2a3ca338db8"
+      }
+    },
+    {
+      "key": "C",
+      "text": "lines from the middle going up, right; slanted lines going down-left; edges at the bottom, left",
+      "picture": {
+        "asset_key": "choice-c",
+        "sha256": "97db354a3ace6f6bf994f2957cf8947ef11367cdcd3b8e73a036555cdfb9bff2"
+      }
+    },
+    {
+      "key": "D",
+      "text": "lines from the middle going up, right, down; slanted lines going down-left, up-left; edges at the bottom, left",
+      "picture": {
+        "asset_key": "choice-d",
+        "sha256": "89c054033a46e3d6947deaa7ed47d1c83c4f120215aadf302c0a78acd59ec741"
+      }
+    },
+    {
+      "key": "E",
+      "text": "lines from the middle going right; edges at the left",
+      "picture": {
+        "asset_key": "choice-e",
+        "sha256": "04af9b2a0aa059764fe6da5485ce4e8ccfc906bfb87efcb7d8e03d28eeea6d75"
+      }
+    }
+  ],
+  "correct_choice": "B",
+  "explanation": "In rows 1 and 2, lines that appear in both of the first two cancel out; the rest stay (Cancel the shared part).\nDo the same with the first two pictures in the bottom row.\nThe result has 5 lines.",
+  "marks": 1,
+  "provenance": {
+    "author": "gatgen v5 (2 Nov 2026)",
+    "rights": "original",
+    "source_reference": "apps/web/src/living-islands/lib/gatgen.ts",
+    "generator": {
+      "name": "gatgen",
+      "version": "v5 (2 Nov 2026)",
+      "kind": "cancel",
+      "seed": 130027838,
+      "settings": {
+        "colour": false,
+        "choices": 5,
+        "right_choice": "B"
+      }
+    }
+  }
+}

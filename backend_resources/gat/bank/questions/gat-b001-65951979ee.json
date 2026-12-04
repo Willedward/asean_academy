@@ -1,0 +1,75 @@
+{
+  "stable_key": "gat-b001-65951979ee",
+  "revision": 1,
+  "status": "draft",
+  "pool": "test",
+  "type_key": "gat-type-addsub",
+  "difficulty": 3,
+  "prompt": "Which picture fills the gap?",
+  "picture": {
+    "asset_key": "puzzle",
+    "sha256": "7158d54baa0ee674ce6fe642b9439fd8589da9b7fb7e3c0d5c4adfc61e89353b",
+    "alt_text": "A grid with 3 rows of 3 pictures. Row 1: lines from the middle going left; slanted lines going down-left; edges at the bottom | lines from the middle going left; slanted lines going down-left; edges at the top, bottom | lines from the middle going left; edges at the top, bottom. Row 2: lines from the middle going left; slanted lines going down-right, down-left | lines from the middle going left; slanted lines going down-right, down-left; edges at the top | lines from the middle going left; slanted lines going down-right; edges at the top. Row 3: slanted lines going down-left; edges at the right | slanted lines going down-left; edges at the top, right | a gap."
+  },
+  "choices": [
+    {
+      "key": "A",
+      "text": "edges at the top, right",
+      "picture": {
+        "asset_key": "choice-a",
+        "sha256": "99b28357d65301f26e92e0524cec6dc948b9d84fd8e2e8212a55039cd26b5372"
+      }
+    },
+    {
+      "key": "B",
+      "text": "edges at the top",
+      "picture": {
+        "asset_key": "choice-b",
+        "sha256": "a271f133e5acbbc0b2c74693a2d1ba176bb6fa72fe8bd80c4e5d4130fa736893"
+      }
+    },
+    {
+      "key": "C",
+      "text": "slanted lines going down-left; edges at the top, right",
+      "picture": {
+        "asset_key": "choice-c",
+        "sha256": "097910a1b7e4ff70c27f082aea70ef1bc91bcd90cdd06d57cfb6412b2b7ed23c"
+      }
+    },
+    {
+      "key": "D",
+      "text": "edges at the right",
+      "picture": {
+        "asset_key": "choice-d",
+        "sha256": "7cc1ac095353869f1b17eb1f8a4bba1c39340b2f3fcd18f8fd6308f96e04bb05"
+      }
+    },
+    {
+      "key": "E",
+      "text": "slanted lines going down-left; edges at the right",
+      "picture": {
+        "asset_key": "choice-e",
+        "sha256": "a2239c65e67841d7986f3d3ef07b7971b6dae9b2830b966d38e151a3d54a9794"
+      }
+    }
+  ],
+  "correct_choice": "A",
+  "explanation": "Along each row, the top of the frame is added, then the line going down and left is taken away.\nDo the same with the bottom row.\nThe result has 2 lines.",
+  "marks": 1,
+  "provenance": {
+    "author": "gatgen v5 (2 Nov 2026)",
+    "rights": "original",
+    "source_reference": "apps/web/src/living-islands/lib/gatgen.ts",
+    "generator": {
+      "name": "gatgen",
+      "version": "v5 (2 Nov 2026)",
+      "kind": "addsub",
+      "seed": 130027838,
+      "settings": {
+        "colour": false,
+        "choices": 5,
+        "right_choice": "A"
+      }
+    }
+  }
+}

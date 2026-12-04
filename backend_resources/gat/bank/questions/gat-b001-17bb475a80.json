@@ -1,0 +1,75 @@
+{
+  "stable_key": "gat-b001-17bb475a80",
+  "revision": 1,
+  "status": "draft",
+  "pool": "test",
+  "type_key": "gat-type-three",
+  "difficulty": 4,
+  "prompt": "Which picture fills the gap?",
+  "picture": {
+    "asset_key": "puzzle",
+    "sha256": "a487d6fcecfa73c1d5829621b2d51184544235a3d0000b90c038fa8972673eb3",
+    "alt_text": "A grid with 3 rows of 3 pictures. Row 1: one large white diamond | one medium black triangle | one small grey circle. Row 2: one large grey circle | one medium white diamond | one small black triangle. Row 3: one large black triangle | one medium grey circle | a gap."
+  },
+  "choices": [
+    {
+      "key": "A",
+      "text": "one small grey diamond",
+      "picture": {
+        "asset_key": "choice-a",
+        "sha256": "a62cf892afcae17817c5335d20c86822d8ddb4d0131cc330209f6b153c929064"
+      }
+    },
+    {
+      "key": "B",
+      "text": "one small black diamond",
+      "picture": {
+        "asset_key": "choice-b",
+        "sha256": "0a18b669816ec8308d1f07201aabd7534663795b594b309bdc708aafa461dede"
+      }
+    },
+    {
+      "key": "C",
+      "text": "one small white diamond",
+      "picture": {
+        "asset_key": "choice-c",
+        "sha256": "e9e3a3f15ecb66011034f1f4dbc072bfd1b853b25c309d89f46d29c2e615d707"
+      }
+    },
+    {
+      "key": "D",
+      "text": "one small grey circle",
+      "picture": {
+        "asset_key": "choice-d",
+        "sha256": "6ca5c28299db99a969a35b516d5e59ffc007daae17cb357a9451cda2065369ce"
+      }
+    },
+    {
+      "key": "E",
+      "text": "one small white circle",
+      "picture": {
+        "asset_key": "choice-e",
+        "sha256": "1687b9115eafd8396730342ec9977556b9c51e7f29100c1ba8ba41c59a12c916"
+      }
+    }
+  ],
+  "correct_choice": "C",
+  "explanation": "The shape: each row has the same three shapes in a new order. So the gap needs a diamond.\nThe size: the shapes get smaller along each row. So the gap needs small.\nThe shading: each row has one white, one grey and one black. So the gap needs white.\nEverything else stays the same in every cell.\nThe gap is one small white diamond.",
+  "marks": 1,
+  "provenance": {
+    "author": "gatgen v5 (2 Nov 2026)",
+    "rights": "original",
+    "source_reference": "apps/web/src/living-islands/lib/gatgen.ts",
+    "generator": {
+      "name": "gatgen",
+      "version": "v5 (2 Nov 2026)",
+      "kind": "3rule",
+      "seed": 152601440,
+      "settings": {
+        "colour": false,
+        "choices": 5,
+        "right_choice": "C"
+      }
+    }
+  }
+}

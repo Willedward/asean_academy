@@ -1,0 +1,75 @@
+{
+  "stable_key": "gat-b001-3240935110",
+  "revision": 1,
+  "status": "draft",
+  "pool": "test",
+  "type_key": "gat-type-picture",
+  "difficulty": 1,
+  "prompt": "Which piece completes the picture?",
+  "picture": {
+    "asset_key": "puzzle",
+    "sha256": "7493eafd4fe8caabb3fa20b59028aceb541fa3edcc867db82bcfd1d039484ba5",
+    "alt_text": "A grid with 5 rows of 5 pictures. Row 1: one medium white diamond | one medium white diamond | one medium white diamond | one medium white diamond | one medium white diamond. Row 2: one medium black circle | one medium black circle | one medium black circle | one medium black circle | one medium black circle. Row 3: one medium grey hexagon | a gap | a gap | one medium grey hexagon | one medium grey hexagon. Row 4: one medium white diamond | a gap | a gap | one medium white diamond | one medium white diamond. Row 5: one medium black circle | one medium black circle | one medium black circle | one medium black circle | one medium black circle."
+  },
+  "choices": [
+    {
+      "key": "A",
+      "text": "top: one medium white diamond, then one medium white diamond; bottom: one medium black circle, then one medium black circle",
+      "picture": {
+        "asset_key": "choice-a",
+        "sha256": "734bd5ae2b5158f5a53d53110c0e80e48e9270e4e18f5c7ff2c28335ec874853"
+      }
+    },
+    {
+      "key": "B",
+      "text": "top: one medium grey hexagon, then one medium black hexagon; bottom: one medium white diamond, then one medium white diamond",
+      "picture": {
+        "asset_key": "choice-b",
+        "sha256": "6fe157b06a1b32bd8242897dbc2d83653283df3dd51b481f6ace6e7376a957c6"
+      }
+    },
+    {
+      "key": "C",
+      "text": "top: one medium grey hexagon, then one medium grey hexagon; bottom: one medium white diamond, then one medium white diamond",
+      "picture": {
+        "asset_key": "choice-c",
+        "sha256": "c7832d514fcc247354353a195cd15b6dd6603d31ad00571ed97b85441a96f457"
+      }
+    },
+    {
+      "key": "D",
+      "text": "top: one medium grey hexagon, then one medium grey hexagon; bottom: one medium white diamond, then one medium black circle",
+      "picture": {
+        "asset_key": "choice-d",
+        "sha256": "81af545a54b08e85f20fa451984da0f9b585f9e03bbc7afc0b5e9f4822f08b1f"
+      }
+    },
+    {
+      "key": "E",
+      "text": "top: one medium white diamond, then one medium white diamond; bottom: one medium grey hexagon, then one medium grey hexagon",
+      "picture": {
+        "asset_key": "choice-e",
+        "sha256": "38f47d976b0ae1aa6d41c3a0eb17283b72c8fb1bef87180368b921f3dd048f7c"
+      }
+    }
+  ],
+  "correct_choice": "C",
+  "explanation": "Each row is one picture, and the rows repeat every 3 rows.\nCarry the pattern into each of the four places in the gap, one at a time.\nThe piece is: top one medium grey hexagon and one medium grey hexagon; bottom one medium white diamond and one medium white diamond.",
+  "marks": 1,
+  "provenance": {
+    "author": "gatgen v5 (2 Nov 2026)",
+    "rights": "original",
+    "source_reference": "apps/web/src/living-islands/lib/gatgen.ts",
+    "generator": {
+      "name": "gatgen",
+      "version": "v5 (2 Nov 2026)",
+      "kind": "texture",
+      "seed": 266459727,
+      "settings": {
+        "colour": false,
+        "choices": 5,
+        "right_choice": "C"
+      }
+    }
+  }
+}
