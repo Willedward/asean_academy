@@ -11,6 +11,7 @@ from ..content_review import (
     list_review_queue,
     record_bulk_reviews,
     record_review,
+    request_bulk_publication,
     request_lifecycle,
     reviewer_preview,
     route_release_manifest,
@@ -21,6 +22,8 @@ from ..content_review_contracts import (
     BulkContentReviewPreviewRequest,
     BulkContentReviewRequest,
     BulkContentReviewResponse,
+    BulkPublicationRequest,
+    BulkPublicationResponse,
     ContentKind,
     ContentLifecycleRequestResponse,
     ContentReviewerPreviewResponse,
@@ -193,6 +196,39 @@ def review_bulk_content(
             "recorded_count": result["recorded_count"],
             "dimension": body.dimension,
             "decision": body.decision,
+        },
+    )
+    return result
+
+
+@router.post(
+    "/bulk-publication-requests",
+    operation_id="requestBulkContentPublication",
+    response_model=BulkPublicationResponse,
+    summary="Count, then request publication of, everything both reviewers approved",
+)
+def bulk_publication_request(
+    body: BulkPublicationRequest,
+    request: Request,
+    administrator: AcademicAdminLearnerDependency,
+    repository: AdminAnalyticsRepositoryDependency,
+    _rate_limit: AdminWriteRateLimitDependency,
+) -> BulkPublicationResponse:
+    result = _safe(
+        lambda: request_bulk_publication(
+            repository,
+            request.app.state.course_catalogue,
+            administrator,
+            body,
+            current_request_id(request),
+        )
+    )
+    LOGGER.info(
+        "bulk_content_publication_requested",
+        extra={
+            "request_id": current_request_id(request),
+            "recorded": result["recorded"],
+            "total": result["total"],
         },
     )
     return result

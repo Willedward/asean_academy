@@ -125,11 +125,25 @@ jobs:
       - run: uv run --project question_bank ruff check question_bank/src question_bank/tests
       - run: uv run --project question_bank pytest question_bank/tests
 
+  publication-pull-request:
+    name: Publication changes status only
+    # A publication spans every batch, so batch ownership cannot apply. Content must stay identical.
+    if: github.event_name == 'pull_request' && startsWith(github.head_ref, 'release/publish-')
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: python3 scripts/check_publication_only.py "$BASE_SHA" "$HEAD_SHA"
+
   authoring-pull-request:
     name: Question batch ownership and reviewer evidence
     # Each authoring PR is validated before it enters this named integration branch.
     # The integration PR intentionally combines those already-validated batches.
-    if: github.event_name == 'pull_request' && github.head_ref != 'feature/bulk-question-authoring-pipeline' && github.head_ref != 'port/living-islands-integration'
+    if: github.event_name == 'pull_request' && github.head_ref != 'feature/bulk-question-authoring-pipeline' && github.head_ref != 'port/living-islands-integration' && !startsWith(github.head_ref, 'release/publish-')
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
