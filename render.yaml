@@ -23,6 +23,9 @@ services:
         value: "true"
       - key: ASEAN_ACADEMY_TUTOR_ENABLED
         value: "true"
+      # Gemini's API terms exclude apps likely to be used by under-18s, so only staff may use it.
+      - key: ASEAN_ACADEMY_TUTOR_AUDIENCE
+        value: staff
       - key: ASEAN_ACADEMY_TUTOR_PROVIDER
         value: gemini
       - key: ASEAN_ACADEMY_TUTOR_GEMINI_MODEL

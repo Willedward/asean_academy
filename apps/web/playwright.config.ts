@@ -57,6 +57,7 @@ export default defineConfig({
         ASEAN_ACADEMY_GAT_TEST_PREVIEW_ENABLED:
           process.env.E2E_GAT_PREVIEW === "true" ? "true" : "false",
         ASEAN_ACADEMY_REPOSITORY_ROOT: "../..",
+        ASEAN_ACADEMY_TUTOR_AUDIENCE: "everyone",
         ASEAN_ACADEMY_TUTOR_ENABLED: "true",
         ASEAN_ACADEMY_TUTOR_PROVIDER: "synthetic",
       },

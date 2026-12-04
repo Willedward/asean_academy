@@ -79,6 +79,7 @@ def application(
     shadow_routing: bool = False,
     routing_cohort: str = "off",
     database_role: str | None = None,
+    audience: str = "everyone",
 ):
     app = create_app(
         Settings(
@@ -89,6 +90,7 @@ def application(
             development_learner_id="development-learner",
             rate_limits_enabled=False,
             tutor_enabled=enabled,
+            tutor_audience=audience,
             tutor_provider="synthetic",
             tutor_daily_message_limit=daily_messages,
             tutor_hybrid_routing_shadow_enabled=shadow_routing,
