@@ -50,6 +50,7 @@ from .english_learning_repository import (
     PostgresEnglishLearningRepository,
 )
 from .english_learning_service import EnglishLearningService
+from .guardian_consent import parent_turned_off
 from .identity import AuthenticatedLearner, AuthenticationError
 from .identity_repository import IdentityError, PostgresIdentityRepository
 from .learner_clock import PostgresLearnerClock, SystemLearnerClock
@@ -652,6 +653,14 @@ def tutor_service(
             detail={
                 "code": "tutor_disabled",
                 "message": "The AI tutor is not enabled. Authored hints and solutions remain available.",
+            },
+        )
+    if settings.database_url and parent_turned_off(settings.database_url, learner.learner_id, "aiTutor"):
+        raise HTTPException(
+            status_code=503,
+            detail={
+                "code": "tutor_disabled",
+                "message": "Your parent has turned the AI tutor off. Hints and solutions still work.",
             },
         )
     repository = tutor_repository(request)

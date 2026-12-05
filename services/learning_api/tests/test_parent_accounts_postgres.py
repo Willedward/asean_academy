@@ -30,7 +30,8 @@ def family():
         connection.execute("insert into profiles(id, email, role) values (%s, %s, 'academic_admin')",
                            (staff, f"{staff}@example.test"))
     app = create_app(Settings(environment="test", cors_origins=(), log_level="INFO", database_url=url,
-                              rate_limits_enabled=False))
+                              rate_limits_enabled=False, tutor_enabled=True, tutor_provider="synthetic",
+                              tutor_audience="everyone"))
     users = {"child": child, "parent": parent, "other": other, "staff": staff}
     roles = {"child": "student", "parent": "authenticated", "other": "authenticated", "staff": "academic_admin"}
 
@@ -109,3 +110,28 @@ def test_consent_export_and_deletion_request(family):
     assert mine["note"] == "We are moving abroad." and mine["status"] == "open"
     assert request(app, "POST", f"/api/v1/admin/deletion-requests/{mine['request_id']}",
                    json={"status": "done"}).status_code == 204
+
+
+def _tutor_code(app):
+    body = {"practice_session_id": str(uuid4()), "question_key": "n1-l1-01", "question_revision": 1}
+    return request(app, "POST", "/api/v1/tutor/sessions", json=body).json().get("error", {}).get("code")
+
+
+@pytest.mark.postgres
+def test_the_tutor_switch_applies_only_once_a_parent_has_linked(family):
+    app, users, as_user, url = family
+    with psycopg.connect(url) as connection:
+        course = connection.execute("select course_id, id from course_versions where is_current limit 1").fetchone()
+        connection.execute("insert into course_enrolments(student_id, course_id, course_version_id) values (%s,%s,%s)",
+                           (users["child"], course[0], course[1]))
+    as_user("child")
+    assert _tutor_code(app) != "tutor_disabled"  # Parents agreed outside the app: nothing is turned off.
+    code = request(app, "POST", "/api/v1/me/parent-link-code").json()["code"]
+    as_user("parent")
+    _link(app, code)  # The AI tutor switch starts off.
+    as_user("child")
+    assert _tutor_code(app) == "tutor_disabled"
+    as_user("parent")
+    request(app, "PUT", f"/api/v1/parent/children/{users['child']}/consents", json={"consents": {"aiTutor": True}})
+    as_user("child")
+    assert _tutor_code(app) != "tutor_disabled"

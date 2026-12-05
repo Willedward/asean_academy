@@ -26,6 +26,7 @@ from .dependencies import (
     AdminWriteRateLimitDependency,
     LearnerDependency,
 )
+from .guardian_consent import parent_turned_off  # noqa: F401 - shared with the tutor check
 
 ConsentKey = Literal["learning", "aiTutor", "recordings", "monthlyReport", "marketing"]
 CONSENT_KEYS: tuple[str, ...] = ("learning", "aiTutor", "recordings", "monthlyReport", "marketing")
