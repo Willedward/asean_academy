@@ -10930,6 +10930,36 @@
             ],
             "title": "Look"
           },
+          "study_days": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "boolean"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Study Days"
+          },
+          "study_mix": {
+            "anyOf": [
+              {
+                "enum": [
+                  "balanced",
+                  "maths",
+                  "english"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Study Mix"
+          },
           "test_month": {
             "anyOf": [
               {
@@ -15538,6 +15568,34 @@
               }
             ],
             "title": "Look"
+          },
+          "study_days": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "boolean"
+                },
+                "maxItems": 7,
+                "minItems": 7,
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Study Days"
+          },
+          "study_mix": {
+            "anyOf": [
+              {
+                "maxLength": 20,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Study Mix"
           },
           "test_month": {
             "anyOf": [

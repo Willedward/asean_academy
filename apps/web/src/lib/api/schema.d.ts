@@ -6524,6 +6524,10 @@ export interface components {
             league_nickname_key: string | null;
             /** Look */
             look: ("explorer" | "focus") | null;
+            /** Study Days */
+            study_days?: boolean[] | null;
+            /** Study Mix */
+            study_mix?: ("balanced" | "maths" | "english") | null;
             /** Test Month */
             test_month: string | null;
             /** Updated At */
@@ -8241,6 +8245,10 @@ export interface components {
             league_nickname_key?: string | null;
             /** Look */
             look?: string | null;
+            /** Study Days */
+            study_days?: boolean[] | null;
+            /** Study Mix */
+            study_mix?: string | null;
             /** Test Month */
             test_month?: string | null;
         };
