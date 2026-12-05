@@ -35,6 +35,7 @@ from .conventions import (
 from .course_catalogue import CourseCatalogue
 from .identity import E2ETokenVerifier, SupabaseTokenVerifier, TokenVerifier
 from .observability import configure_logging
+from .parent_accounts import router as parent_router
 from .routers.admin import router as admin_router
 from .routers.admin_analytics import router as admin_analytics_router
 from .routers.content_assets import router as content_assets_router
@@ -512,6 +513,7 @@ def create_app(
     application.include_router(tutor_admin_router)
     application.include_router(tutor_evaluation_router)
     application.include_router(waitlist_router)
+    application.include_router(parent_router)
 
     return application
 
