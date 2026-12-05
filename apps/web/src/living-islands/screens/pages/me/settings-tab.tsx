@@ -72,7 +72,8 @@ export function SettingsTab({ player, act }: { player: Player; act: (target: str
 
   return (
     <>
-      <div className={card("left-10 top-[156px] h-[458px] w-[560px]")}>
+      {/* The live Account card has more in it, so it takes the full height and Leave moves to the right column. */}
+      <div className={card(live ? "left-10 top-[156px] h-[618px] w-[560px]" : "left-10 top-[156px] h-[458px] w-[560px]")}>
         <h2 className={h2()}>Account</h2>
         <label className={FLD}><span>Display name</span><input className={INPUT} type="text" value={name} maxLength={30} readOnly={!!live} onChange={(e) => setName(e.target.value)} /></label>
         {live && (
@@ -94,7 +95,7 @@ export function SettingsTab({ player, act }: { player: Player; act: (target: str
         </label>
       </div>
 
-      <div className={card("left-[620px] top-[156px] h-[618px] w-[620px]", { gap: "gap-[3px]" })}>
+      <div className={card(live ? "left-[620px] top-[156px] h-[430px] w-[620px]" : "left-[620px] top-[156px] h-[618px] w-[620px]", { gap: "gap-[3px]" })}>
         <h2 className={h2()}>{live ? "Sound and motion" : "Game settings"}</h2>
         {SWITCHES.filter((s) => !live || s.key === "sounds" || s.key === "celebrate").map((s) => {
           /* QA T2-27: Lite mode means no music, so the Music switch is off and can't be turned on */
@@ -136,7 +137,7 @@ export function SettingsTab({ player, act }: { player: Player; act: (target: str
       </div>
 
       {naming && <NameSheet onClose={() => setNaming(false)} />}
-      <div className={card(`left-10 w-[560px] ${delOpen ? "top-[380px] z-[2] h-[394px]" : "top-[630px] h-[144px]"}`)}>
+      <div className={card(live ? "left-[620px] top-[602px] h-[172px] w-[620px]" : `left-10 w-[560px] ${delOpen ? "top-[380px] z-[2] h-[394px]" : "top-[630px] h-[144px]"}`)}>
         <h2 className={h2()}>Leave</h2>
         <div>
           {live

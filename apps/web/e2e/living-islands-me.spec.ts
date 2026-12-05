@@ -46,6 +46,28 @@ test("Me shows the learner's own progress and keeps saved preferences; Plan open
   await expect(page.getByRole("tab", { name: "Badges" })).toHaveCount(0);
   await expect(page.getByRole("tab", { name: "League" })).toHaveCount(0);
 
+  /* nothing covers the title, the tabs or a button, on any tab or size (the readiness card once sat under the tabs) */
+  for (const size of [{ width: 1280, height: 720 }, { width: 1512, height: 860 }, { width: 820, height: 1180 }, { width: 390, height: 844 }]) {
+    await page.setViewportSize(size);
+    for (const name of ["Profile", "Progress", "Readiness", "Settings"]) {
+      await page.getByRole("tab", { name }).click();
+      const panel = page.getByRole("tabpanel");
+      for (const button of await panel.getByRole("button", { disabled: false }).all())
+        await button.click({ trial: true, timeout: 5_000 });
+      const covered = await page.evaluate(() => {
+        const title = document.querySelector("h1")!, box = title.getBoundingClientRect();
+        const top = document.elementFromPoint(box.left + 12, box.top + box.height / 2);
+        return box.top >= 0 && !!top && !title.contains(top) && !top.contains(title);
+      });
+      expect(covered, `${name} covers the title at ${size.width}px`).toBe(false);
+      /* and nothing runs out of its card (the Settings account card once did) */
+      const spilling = await panel.locator(":scope > div").evaluateAll((cards) =>
+        cards.filter((c) => c.scrollHeight > c.clientHeight + 2 || c.scrollWidth > c.clientWidth + 2).map((c) => c.textContent?.slice(0, 40)));
+      expect(spilling, `${name} at ${size.width}px`).toEqual([]);
+    }
+  }
+  await page.setViewportSize({ width: 1280, height: 720 });
+
   /* Progress: the learner's own lessons, all not started yet */
   await page.getByRole("tab", { name: "Progress" }).click();
   await expect(page.getByText("N1 · Numbers and their operations")).toBeVisible();

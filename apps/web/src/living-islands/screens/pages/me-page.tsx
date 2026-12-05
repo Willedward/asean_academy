@@ -19,7 +19,7 @@ import { SettingsTab } from "./me/settings-tab";
 import type { PageProps } from "./types";
 import { TutorsTab } from "../tutoring/student-tutors";
 import { PAGE_TITLE } from "../../components/calm/calm";
-import { useTabs } from "./me/ui";
+import { card, useTabs } from "./me/ui";
 import { useLiveData } from "../../api/live-data";
 import { liveMeTab } from "../../api/live-routes";
 
@@ -74,11 +74,12 @@ export function MePage(props: PageProps & { tab?: string; /** phase 22: tells th
   const openProgress = (s: ProgSubject) => { setSubj(s); setSubjFresh(false); setTab("progress"); };
   const pickSubject = (s: ProgSubject) => { setSubj(s); setSubjFresh(true); };
 
+  const compact = useCompact();
   let body: ReactNode;
   if (tab === "progress")
     body = <ProgressTab player={player} progress={progress} subject={subj} onSubject={pickSubject} fresh={subjFresh} readiness={readiness} onTab={setTab} act={act} goMap={goMap} mastery={props.mastery} />;
   else if (tab === "readiness") body = live ? (
-    <div className="rounded-[20px] border border-[#e4e1d8] bg-white p-6 text-ns-ink">
+    <div className={`${card("left-10 top-[156px] w-[1200px]", { gap: "gap-0", pad: "p-6" }, compact)} items-start text-ns-ink`}>
       <h2 className="text-[22px] font-bold">Readiness check</h2>
       <p className="mt-3 text-[16px]">Open your readiness check and report.</p>
       <button className="mt-5 min-h-11 rounded-[12px] bg-[#0f3d40] px-5 font-bold text-white" type="button" onClick={() => act("readiness")}>Open readiness</button>
@@ -91,7 +92,6 @@ export function MePage(props: PageProps & { tab?: string; /** phase 22: tells th
   else if (live) body = <ProfileLive live={live} player={player} progress={progress} stage={stage} act={act} onProgress={() => setTab("progress")} onMap={(s) => props.onNavigate("map", s ? { subject: s } : undefined)} />;
   else body = <ProfileTab player={player} progress={progress} stage={stage} outfit={outfit} onWear={(k) => { setOutfit(k); studentStore.setOutfit(k as never); }} onOpenProgress={openProgress} />;
 
-  const compact = useCompact();
   /* phone: a tab opened from elsewhere (Me > Tutors) is scrolled into the tab row */
   const tabRow = useRef<HTMLDivElement>(null);
   useEffect(() => {

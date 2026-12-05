@@ -5,6 +5,7 @@ from __future__ import annotations
 import hashlib
 import json
 import re
+from collections import Counter
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
@@ -1403,6 +1404,61 @@ def request_lifecycle(repository, catalogue, administrator, kind, stable_key, bo
         "requester_email": profile["email"],
         "release_instruction": instruction,
     }
+
+
+def request_bulk_publication(repository, catalogue, administrator, body, request_id) -> dict:
+    """Request publication of everything both reviewers approved. Without expected_count, only count."""
+
+    with repository._connect() as connection:
+        connection.execute("select pg_advisory_xact_lock(hashtextextended('content:bulk-publish', 0))")
+        reviews, lifecycle = _snapshot(connection)
+        items = [
+            item
+            for item in catalogue_review_items(catalogue)
+            if item.kind != "tutor_grounding"
+            and _serialize_item(item, reviews, lifecycle)["can_request_publication"]
+        ]
+        counts = dict(sorted(Counter(item.kind for item in items).items()))
+        if body.expected_count is None:
+            return {"recorded": False, "total": len(items), "counts": counts}
+        if body.expected_count != len(items) or not items:
+            raise BetaOperationsError(
+                "bulk_publication_stale",
+                "The approved content changed. Check the new total and confirm again.",
+                409,
+            )
+        with connection.cursor() as cursor:
+            cursor.executemany(
+                """
+                insert into content_lifecycle_requests (
+                    item_kind, stable_key, source_revision, source_content_sha256,
+                    review_fingerprint, action, requested_by, reason, request_id
+                ) values (%s, %s, %s, %s, %s, 'publish', %s, %s, %s)
+                """,
+                [
+                    (item.kind, item.stable_key, item.revision, item.source_hash, item.fingerprint,
+                     administrator.learner_id, body.reason.strip(), request_id)
+                    for item in items
+                ],
+            )
+            cursor.executemany(
+                """
+                insert into beta_audit_events(event_type, actor_user_id, request_id, metadata)
+                values ('content_publication_requested', %s, %s, %s)
+                """,
+                [
+                    (administrator.learner_id, request_id, Jsonb({
+                        "content_kind": item.kind,
+                        "stable_key": item.stable_key,
+                        "source_revision": item.revision,
+                        "review_fingerprint": item.fingerprint,
+                        "action": "publish",
+                        "bulk_size": len(items),
+                    }))
+                    for item in items
+                ],
+            )
+    return {"recorded": True, "total": len(items), "counts": counts}
 
 
 def verify_release_workflow(connection, catalogue: CourseCatalogue, *, items=None) -> dict:

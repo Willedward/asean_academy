@@ -84,6 +84,8 @@ class Settings:
     trust_proxy_headers: bool = False
     max_request_body_bytes: int = 65536
     tutor_enabled: bool = False
+    # "staff" hides the tutor from learners. Deployments must name "everyone" to open it.
+    tutor_audience: str = "everyone"
     tutor_provider: str = "disabled"
     tutor_daily_message_limit: int = 10
     tutor_daily_token_limit: int = 20000
@@ -93,7 +95,7 @@ class Settings:
     tutor_max_output_tokens: int = 1000
     tutor_max_turn_cost_micros_sgd: int = 250_000
     tutor_model_policy_version: str = "math-tutor-policy-v1"
-    tutor_prompt_version: str = "math-tutor-prompt-v3"
+    tutor_prompt_version: str = "math-tutor-prompt-v4"
     tutor_gemini_api_key: str | None = None
     tutor_gemini_model: str = "gemini-3.8-flash"
     tutor_hybrid_routing_enabled: bool = False
@@ -248,6 +250,7 @@ class Settings:
                 "ASEAN_ACADEMY_MAX_REQUEST_BODY_BYTES", 65536
             ),
             tutor_enabled=_boolean("ASEAN_ACADEMY_TUTOR_ENABLED", False),
+            tutor_audience=os.getenv("ASEAN_ACADEMY_TUTOR_AUDIENCE", "staff").strip().lower(),
             tutor_provider=os.getenv("ASEAN_ACADEMY_TUTOR_PROVIDER", "disabled")
             .strip()
             .lower(),
@@ -277,7 +280,7 @@ class Settings:
                 "ASEAN_ACADEMY_TUTOR_MODEL_POLICY_VERSION", "math-tutor-policy-v1"
             ).strip(),
             tutor_prompt_version=os.getenv(
-                "ASEAN_ACADEMY_TUTOR_PROMPT_VERSION", "math-tutor-prompt-v3"
+                "ASEAN_ACADEMY_TUTOR_PROMPT_VERSION", "math-tutor-prompt-v4"
             ).strip(),
             tutor_gemini_api_key=(
                 value if (value := os.getenv("GEMINI_API_KEY", "").strip()) else None
@@ -475,6 +478,8 @@ class Settings:
             settings.tutor_hybrid_routing_enabled
             or settings.tutor_hybrid_routing_shadow_enabled
         )
+        if settings.tutor_audience not in {"staff", "everyone"}:
+            raise RuntimeError("ASEAN_ACADEMY_TUTOR_AUDIENCE must be staff or everyone")
         if settings.tutor_routing_cohort not in {"off", "admins", "all"}:
             raise RuntimeError(
                 "ASEAN_ACADEMY_TUTOR_ROUTING_COHORT must be off, admins, or all"
