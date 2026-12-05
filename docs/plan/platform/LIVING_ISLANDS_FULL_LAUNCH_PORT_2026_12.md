@@ -12,9 +12,9 @@ does not measure progress. This plan counts by feature instead, using the estima
 
 | Feature | Places (approx.) | State | Waiting for |
 | --- | ---: | --- | --- |
-| Waiting list on the landing page | 10 | **Built, switched off** (this branch) | Alvaro's final page wording and price, and approval to publish the page |
+| Waiting list on the landing page | 10 | **Built, switched off** (this branch); kept until invited or 12 months (decided 5 Dec) | Alvaro's final page wording and price, and approval to publish the page |
 | Study plan saved on the account | (beta gap) | **Built** (this branch) | Nothing |
-| Family accounts: parent sign-in, consent switches, parent dashboard, data download and deletion | 32 | Not started | How parents sign in, and what they can see and change (P1) |
+| Family accounts: parent sign-in, consent switches, parent dashboard, data download and deletion requests | 32 | **Core built** (this branch): `/parent`, the child's share-a-code button, consent records, download, deletion requests for staff. Not yet: the monthly report, a staff screen for deletion requests, the switches taking effect (for example the AI tutor switch) | Decided 5 Dec: Google sign-in plus the child's one-time code; parents request deletion, never delete |
 | Monthly parent report | (part of the 32) | Not started | Family accounts; a way to send messages |
 | Guest short check before sign-up | 4 | Not started | Family accounts |
 | Billing and plans | 5 | Practice version only | Payment provider and price ([comparison](https://claude.ai/artifact/JA1u47a3xzJPGPpc7mdsvT)) |
@@ -24,7 +24,7 @@ does not measure progress. This plan counts by feature instead, using the estima
 | Maths full mock with a deadline | 3 | Not started | Whether a maths mock is promised (P5) |
 | Human tutoring | 11 | Not started | Whether you offer it (P6) |
 
-Of about 65 places, 10 are now built. Everything else needs one of the decisions below.
+Of about 65 places, about 30 are now built: the waiting list (10) and the core of family accounts (about 20 of 32). The rest needs one of the decisions below.
 
 ## Why family accounts matter before the paid launch
 
@@ -35,10 +35,8 @@ largest remaining piece, so their decisions come first.
 
 ## Decisions, with suggestions
 
-1. **How parents sign in.** Suggested: their own Google account, like students, then link to the child
-   with a one-time code the child's account shows.
-2. **What parents see.** Suggested: progress and readiness, the consent switches, data download and
-   account deletion. Not the child's essays or tutor messages, unless you decide otherwise.
+1. ~~How parents sign in~~ Decided: their own Google account, then the child's one-time code.
+2. ~~What parents see~~ Decided: progress, readiness, consent switches and data download. Deletion is a request to the team.
 3. **Reward rules for January:** what earns points, streak freezes, and whether there are quests.
 4. **Maths full mock:** promised for the paid launch or not.
 5. **Human tutoring:** offered or not.
