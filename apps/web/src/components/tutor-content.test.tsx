@@ -71,3 +71,25 @@ describe("TutorContent", () => {
     expect(screen.getByText("Identify the second mass")).toBeInTheDocument();
   });
 });
+
+describe("TutorContent diagrams", () => {
+  it("shows a diagram the server allowed, with its description", () => {
+    render(
+      <TutorContent
+        blocks={[
+          { type: "text", content: "Look at the two angles." },
+          { type: "diagram", content: "question/g1-l2-002/angles", alt: "Two angles on a straight line." },
+        ]}
+      />,
+    );
+    expect(screen.getByRole("img", { name: "Two angles on a straight line." })).toHaveAttribute(
+      "src",
+      "/api/v1/content-assets/question/g1-l2-002/angles",
+    );
+  });
+
+  it("ignores anything that is not a known diagram address", () => {
+    render(<TutorContent blocks={[{ type: "diagram", content: "https://example.com/x.png" }]} />);
+    expect(screen.queryByRole("img")).not.toBeInTheDocument();
+  });
+});

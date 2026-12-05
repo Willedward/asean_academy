@@ -14571,6 +14571,18 @@
       "TutorBlock": {
         "additionalProperties": false,
         "properties": {
+          "alt": {
+            "anyOf": [
+              {
+                "maxLength": 2000,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Alt"
+          },
           "content": {
             "maxLength": 4000,
             "minLength": 1,
@@ -14582,7 +14594,8 @@
               "text",
               "inline_math",
               "display_math",
-              "bullets"
+              "bullets",
+              "diagram"
             ],
             "title": "Type",
             "type": "string"

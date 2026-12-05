@@ -7902,13 +7902,15 @@ export interface components {
         };
         /** TutorBlock */
         TutorBlock: {
+            /** Alt */
+            alt?: string | null;
             /** Content */
             content: string;
             /**
              * Type
              * @enum {string}
              */
-            type: "text" | "inline_math" | "display_math" | "bullets";
+            type: "text" | "inline_math" | "display_math" | "bullets" | "diagram";
         };
         /** TutorEvaluationConversationRequest */
         TutorEvaluationConversationRequest: {
