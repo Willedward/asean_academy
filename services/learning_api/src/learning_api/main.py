@@ -35,6 +35,7 @@ from .conventions import (
 from .course_catalogue import CourseCatalogue
 from .identity import E2ETokenVerifier, SupabaseTokenVerifier, TokenVerifier
 from .observability import configure_logging
+from .parent_accounts import router as parent_router
 from .routers.admin import router as admin_router
 from .routers.admin_analytics import router as admin_analytics_router
 from .routers.content_assets import router as content_assets_router
@@ -55,6 +56,7 @@ from .routers.review_queue import router as review_queue_router
 from .routers.tutor import admin_router as tutor_admin_router
 from .routers.tutor import router as tutor_router
 from .routers.tutor_evaluation import router as tutor_evaluation_router
+from .waitlist import router as waitlist_router
 
 LOGGER = logging.getLogger("learning_api")
 
@@ -510,6 +512,8 @@ def create_app(
     application.include_router(tutor_router)
     application.include_router(tutor_admin_router)
     application.include_router(tutor_evaluation_router)
+    application.include_router(waitlist_router)
+    application.include_router(parent_router)
 
     return application
 

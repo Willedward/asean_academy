@@ -50,6 +50,7 @@ from .english_learning_repository import (
     PostgresEnglishLearningRepository,
 )
 from .english_learning_service import EnglishLearningService
+from .guardian_consent import parent_turned_off
 from .identity import AuthenticatedLearner, AuthenticationError
 from .identity_repository import IdentityError, PostgresIdentityRepository
 from .learner_clock import PostgresLearnerClock, SystemLearnerClock
@@ -635,12 +636,31 @@ def tutor_service(
     learner: EnrolledLearnerDependency,
 ) -> TutorService:
     settings = request.app.state.settings
-    if not settings.tutor_enabled:
+    database_role = None
+    if settings.tutor_enabled and (
+        settings.tutor_audience == "staff" or settings.tutor_routing_cohort == "admins"
+    ):
+        role_repository = getattr(
+            request.app.state, "beta_operations_repository", None
+        ) or beta_operations_repository(request)
+        database_role = role_repository.role_for(learner.learner_id)
+    if not settings.tutor_enabled or (
+        settings.tutor_audience == "staff"
+        and database_role not in {"content_admin", "academic_admin"}
+    ):
         raise HTTPException(
             status_code=503,
             detail={
                 "code": "tutor_disabled",
                 "message": "The AI tutor is not enabled. Authored hints and solutions remain available.",
+            },
+        )
+    if settings.database_url and parent_turned_off(settings.database_url, learner.learner_id, "aiTutor"):
+        raise HTTPException(
+            status_code=503,
+            detail={
+                "code": "tutor_disabled",
+                "message": "Your parent has turned the AI tutor off. Hints and solutions still work.",
             },
         )
     repository = tutor_repository(request)
@@ -706,12 +726,6 @@ def tutor_service(
         live_enabled=settings.tutor_hybrid_routing_enabled,
         shadow_enabled=settings.tutor_hybrid_routing_shadow_enabled,
     )
-    database_role = None
-    if settings.tutor_routing_cohort == "admins":
-        role_repository = getattr(
-            request.app.state, "beta_operations_repository", None
-        ) or beta_operations_repository(request)
-        database_role = role_repository.role_for(learner.learner_id)
     repository = _tutor_repository_for_request(repository, settings, database_role)
     routing_mode = resolve_routing_mode(
         configured_mode,

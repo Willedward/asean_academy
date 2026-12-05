@@ -13,11 +13,15 @@ import { requireAdministrator } from "@/lib/auth/admin";
 import { ContentReviewPanel } from "@/components/content-review-panel";
 import { TutorEvaluationPanel } from "@/components/tutor-evaluation-panel";
 import { EnglishEssayReleasePanel } from "@/components/english-essay-release-panel";
+import { AdminWaitlistPanel } from "@/components/admin-waitlist-panel";
+import { AdminDeletionRequestsPanel } from "@/components/admin-deletion-requests-panel";
 
 const viewTitles = new Map([
   ["students", "Students"],
   ["questions", "Question analytics"],
   ["reports", "Reports inbox"],
+  ["waitlist", "Waiting list"],
+  ["deletion-requests", "Deletion requests"],
   ["content", "Content review"],
   ["gat", "GAT inventory"],
   ["tutor-evaluation", "Tutor evaluation"],
@@ -71,6 +75,16 @@ export default async function AdminView({
       description:
         "Review student-raised content concerns and record an auditable learner-visible resolution.",
       content: <ReportsPanel />,
+    },
+    "deletion-requests": {
+      title: "Deletion requests",
+      description: "Requests from parents to delete their child's account. Nothing is deleted until staff do it.",
+      content: <AdminDeletionRequestsPanel />,
+    },
+    waitlist: {
+      title: "Waiting list",
+      description: "Parents who joined from the landing page. Withdrawing an entry erases its name and number.",
+      content: <AdminWaitlistPanel />,
     },
     gat: {
       title: "GAT inventory",

@@ -184,6 +184,18 @@ class CreateLifecycleRequest(ApiModel):
     reason: str = Field(min_length=10, max_length=2000)
 
 
+class BulkPublicationRequest(ApiModel):
+    reason: str = Field(min_length=10, max_length=2000)
+    # Leave out to see the total first. Sending it records the requests.
+    expected_count: int | None = Field(default=None, ge=1)
+
+
+class BulkPublicationResponse(ApiModel):
+    recorded: bool
+    total: int = Field(ge=0)
+    counts: dict[str, int]
+
+
 class ContentLifecycleRequestResponse(ContentLifecycleSummary):
     content_kind: ContentKind
     stable_key: str

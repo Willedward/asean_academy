@@ -33,6 +33,8 @@ export type BulkReviewPreview =
 export type BulkReviewInput = components["schemas"]["BulkContentReviewRequest"];
 export type BulkReviewResponse =
   components["schemas"]["BulkContentReviewResponse"];
+export type BulkPublicationResponse =
+  components["schemas"]["BulkPublicationResponse"];
 export type RouteReleaseManifest =
   components["schemas"]["RouteReleaseManifestResponse"];
 export type EssayFeedbackReleaseEvidence =

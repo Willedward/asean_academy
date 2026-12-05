@@ -79,6 +79,7 @@ def application(
     shadow_routing: bool = False,
     routing_cohort: str = "off",
     database_role: str | None = None,
+    audience: str = "everyone",
 ):
     app = create_app(
         Settings(
@@ -89,6 +90,7 @@ def application(
             development_learner_id="development-learner",
             rate_limits_enabled=False,
             tutor_enabled=enabled,
+            tutor_audience=audience,
             tutor_provider="synthetic",
             tutor_daily_message_limit=daily_messages,
             tutor_hybrid_routing_shadow_enabled=shadow_routing,
@@ -596,7 +598,7 @@ def test_academic_admin_can_read_tutor_routing_status():
         "resolved_mode": "off",
         "cohort": "off",
         "policy_version": "math-tutor-routing-v1",
-        "schema_revision": "202612040065",
+        "schema_revision": "202612050068",
         "economy_provider": "synthetic",
         "economy_model": "synthetic-tutor-v1",
         "premium_provider": None,

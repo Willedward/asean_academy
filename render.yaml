@@ -21,8 +21,14 @@ services:
         value: json
       - key: ASEAN_ACADEMY_RATE_LIMITS_ENABLED
         value: "true"
+      # The landing page's waiting list. Off until the founders approve the page.
+      - key: ASEAN_ACADEMY_WAITLIST_ENABLED
+        value: "false"
       - key: ASEAN_ACADEMY_TUTOR_ENABLED
         value: "true"
+      # Gemini's API terms exclude apps likely to be used by under-18s, so only staff may use it.
+      - key: ASEAN_ACADEMY_TUTOR_AUDIENCE
+        value: staff
       - key: ASEAN_ACADEMY_TUTOR_PROVIDER
         value: gemini
       - key: ASEAN_ACADEMY_TUTOR_GEMINI_MODEL

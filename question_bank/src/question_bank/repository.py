@@ -100,6 +100,21 @@ class QuestionImporter:
                 "update math_question_versions set is_current = (id = %s) where question_id = %s",
                 (existing[0], question_id),
             )
+            # Publishing keeps the revision. Diagnostic forms open only once this date is stored.
+            cursor.execute(
+                """
+                update math_question_versions
+                set provenance = %s::jsonb, reviewed_at = %s, review_notes = %s
+                where id = %s and reviewed_at is distinct from %s
+                """,
+                (
+                    json.dumps(question.model_dump(mode="json")["provenance"]),
+                    question.provenance.reviewed_at,
+                    question.provenance.review_notes,
+                    existing[0],
+                    question.provenance.reviewed_at,
+                ),
+            )
             return {"stable_key": question.stable_key, "status": "unchanged"}
 
         cursor.execute(

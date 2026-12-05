@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 
 import { createRetryReviewSession } from "@/lib/api/practice";
@@ -36,9 +36,13 @@ import {
   type ApiPreferences,
   type ApiProgress,
 } from "@/living-islands/api/progress";
-import type { LiveData, LivePreferencesChange } from "@/living-islands/api/live-data";
+import type {
+  LiveData,
+  LivePreferencesChange,
+  LiveStudyPlan,
+} from "@/living-islands/api/live-data";
 import { updateLearnerPreferences } from "@/lib/api/identity";
-import { loadPlan, savePlan } from "@/living-islands/lib/saved-plan";
+import { loadPlan, planKeyOf, savePlan } from "@/living-islands/lib/saved-plan";
 import { StudentSession } from "@/living-islands/lib/student-session";
 import type { LiveApp } from "@/living-islands/live-app";
 import { LivingIslandsLive } from "@/living-islands/screens/live-shell";
@@ -160,13 +164,24 @@ export function LivingIslandsApp({
     [profile, router],
   );
 
-  /* The study plan is remembered in this browser, for this learner only
-     (lib/saved-plan.ts); it is put back when their session starts. */
+  /* The study plan is saved on the account, so it follows the learner to another
+     device. This browser also keeps today's list (lib/saved-plan.ts). */
+  const savedPlan = useRef(planKeyOf(preferences?.study_days, preferences?.study_mix));
   useEffect(
     () =>
       studentStore.subscribe(() => {
         const plan = studentStore.get().plan;
-        if (plan?.set) savePlan(profile.learner_id, plan);
+        if (!plan?.set) return;
+        savePlan(profile.learner_id, plan);
+        const key = planKeyOf(plan.days, plan.mix);
+        if (!key || key === savedPlan.current) return;
+        savedPlan.current = key;
+        void updateLearnerPreferences({
+          study_days: plan.days,
+          study_mix: plan.mix as LiveStudyPlan["mix"],
+        }).catch(() => {
+          savedPlan.current = null; // try again on the next change
+        });
       }),
     [profile.learner_id],
   );
@@ -212,8 +227,17 @@ export function LivingIslandsApp({
       today={today}
       onStart={() => {
         studentStore.setProfile(studentProfileFromApi(profile, preferences));
-        const plan = loadPlan(profile.learner_id);
-        if (plan) studentStore.setPlan(plan);
+        const local = loadPlan(profile.learner_id);
+        const days = preferences?.study_days;
+        const mix = preferences?.study_mix;
+        // The account decides; this browser's copy adds today's list when it matches.
+        if (days && mix)
+          studentStore.setPlan(
+            local && planKeyOf(local.days, local.mix) === planKeyOf(days, mix)
+              ? local
+              : { days: days.slice(), mix, set: true },
+          );
+        else if (local) studentStore.setPlan(local);
       }}
       fallback={
         <p role="status" className="p-8 text-center">

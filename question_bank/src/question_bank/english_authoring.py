@@ -447,7 +447,7 @@ def export_english_reviewer_batch(root: Path, batch_path: Path, output: Path) ->
 
 
 def _without_review_workflow_metadata(value):
-    if isinstance(value, list):
+    if isinstance(value, list | tuple):
         return [_without_review_workflow_metadata(item) for item in value]
     if not isinstance(value, dict):
         return value

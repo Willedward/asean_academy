@@ -33,3 +33,8 @@ export function savePlan(learnerId: string, plan: SavedPlan): void {
   if (!plan.set) return;
   try { window.localStorage.setItem(planStorageKey(learnerId), JSON.stringify({ version: VERSION, learner: learnerId, days: plan.days, mix: plan.mix })); } catch { /* not remembered */ }
 }
+
+/** Days and mix as one comparable value, or null when there is no complete plan. */
+export function planKeyOf(days: readonly boolean[] | null | undefined, mix: string | null | undefined): string | null {
+  return days && days.length === 7 && mix ? `${days.map((d) => (d ? 1 : 0)).join("")}:${mix}` : null;
+}

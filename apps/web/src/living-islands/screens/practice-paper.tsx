@@ -362,7 +362,7 @@ export function PracticePaper({ questions, mode, pill, stage, xp: xp0, onClose, 
                   {live.mode !== "checkpoint" && <button className={P.clue} type="button" disabled={live.busy || live.hintStage >= 2} onClick={() => void liveHint()}>{live.hintStage >= 2 ? "No more hints" : `Hint (${live.hintStage + 1} of 2)`}</button>}
                   {live.mode !== "checkpoint" && <span className="inline-flex flex-col items-start">
                     <button className={P.ghost} type="button" disabled={live.busy || !live.solutionAvailable} aria-describedby={!live.solutionAvailable ? `qGive${k}` : undefined} onClick={() => void liveGiveUp()}>{!live.solutionAvailable && <Lock size={14} aria-hidden className="mr-1 inline-block align-[-2px]" />}Show me how</button>
-                    {!live.solutionAvailable && <span id={`qGive${k}`} className="px-1.5 text-[13px] font-bold text-[#5f716f]">Opens after 2 tries</span>}
+                    {!live.solutionAvailable && <span id={`qGive${k}`} className="px-1.5 text-[13px] font-bold text-[#5f716f]">{live.attempts >= 1 ? "Opens after 1 more wrong try" : "Opens after 2 wrong tries"}</span>}
                   </span>}
                 </>
               ) : null;
@@ -432,8 +432,9 @@ export function PracticePaper({ questions, mode, pill, stage, xp: xp0, onClose, 
           )}
         </div>
         {doneQ && (
-          <div className={cx(P.total, ANIM.rise)}>
-            <div className={P.totalIn}>
+          /* the bar stops short of an open tutor panel on a computer, so the panel's own box stays usable */
+          <div className={cx(P.total, ANIM.rise, !compact && (live ? chat.open && tutorShown : chat.open) && "right-[520px]")}>
+            <div className={cx(P.totalIn, !compact && (live ? chat.open && tutorShown : chat.open) && "w-auto px-10")}>
               <div>
                 <h3 className={cx(P.totalH, "flex items-center gap-2 [&_svg]:h-5 [&_svg]:w-5", gaveQ && "text-[#9a3a24]")}>{gaveQ ? <CrossIcon /> : <CheckIcon />}{cleanQ ? "Right first try" : gaveQ ? "Shown" : "Got there"} · {thisGot} / {q.marks} mark{q.marks === 1 ? "" : "s"}</h3>
                 <p>{live ? (gaveQ ? "It comes back in Review on the server's schedule." : cleanQ ? "Right first try, so it doesn't need to come back for review." : "Full marks. It comes back in Review to check it stuck.") : gaveQ ? (ps.some((x) => x.noSol) ? "A new version comes back tomorrow in Review." : "The working is saved in your notes. A new version comes back tomorrow in Review.") : cleanQ ? "Right first try, so it doesn't need to come back for review." : "Full marks. A new version comes back tomorrow to check it stuck."}</p>
