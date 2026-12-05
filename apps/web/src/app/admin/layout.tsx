@@ -1,9 +1,22 @@
 import Link from "next/link";
+import localFont from "next/font/local";
+
+import "./admin-calm.css";
 
 import { AdminShell } from "@/beta-kit/live/admin-shell";
 import { Button } from "@/components/ui/button";
 import { requireAdministrator } from "@/lib/auth/admin";
 import { betaLearningUiEnabled } from "@/lib/features/beta-learning-ui";
+
+const fraunces = localFont({
+  src: [
+    { path: "../../living-islands/fonts/fraunces-latin-opsz-normal.woff2", weight: "100 900", style: "normal" },
+    { path: "../../living-islands/fonts/fraunces-latin-opsz-italic.woff2", weight: "100 900", style: "italic" },
+  ],
+  display: "swap",
+  fallback: ["Georgia", "serif"],
+  variable: "--font-display",
+});
 
 function Unavailable() {
   return (
@@ -114,6 +127,7 @@ export default async function AdminLayout({
 
   return (
     <AdminShell
+      fontClass={fraunces.variable}
       identity={{
         displayName,
         email: administrator.profile.email,
