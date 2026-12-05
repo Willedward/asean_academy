@@ -27,6 +27,28 @@ This approach keeps review moving. Publication and external beta commitments
 still need the required approvals, an essay calibrator if essay feedback is in
 scope, and reachable owners and backups for live incidents and payment issues.
 
+## Review split, 5 December 2026
+
+Status from the 4 December backup of the review site: **103 of 2,052 maths questions and 3 of 87 maths lessons are
+fully approved, and nothing in English or GAT yet** (about 2,630 items still need both decisions). Done: the 13 ready
+maths diagnostic batches, `g3-sec1-g1-b002`, and 25 of 26 in `g3-sec1-g1-b001`. Content review shows live progress
+for each batch; anything approved after the backup is not counted here.
+
+Each person owns whole batches and records **both** decisions on them (subject and editorial), so the two never open
+the same batch. Both need the `academic_admin` role for subject decisions. Swap streams if one of you is stronger in a
+subject; keep each stream with one person.
+
+| Order | William | Alvaro |
+| ---: | --- | --- |
+| 1 | `g1-l2-002` revision 3, the last item of `g3-sec1-g1-b001` | English assessment forms (baseline, endline, mocks): unit `english-protected-forms` |
+| 2 | The 6 Sec 1 diagnostics not yet done: `g3-sec1-n1`, `n3`, `n4`, `n5`, `n7`, `g5` `-diagnostic-b001` (24 questions) | English modules in order, E0 to E9: filter by unit `english-e0` to `english-e9` (lessons, questions and passages together, then each module's checkpoint form) |
+| 3 | GAT `gat-b001-set-1` to `set-5`, then the `gat-b001-practice-*` sets | Sec 2 maths in course order: G2, S2, N2, G4, G5, N5, N6, N7, S1, each `b001` to `b004` with its lessons (unit `g3-sec2-…`) |
+| 4 | Sec 1 maths in course order: N1 (unit `g3-sec1-n1`: lessons, 40 earlier questions, `b001` to `b003`), N2 `b001` to `b004` (marked complete in the files but **not approved on the site**), N3, N4, N5, N6, N7, G1 `b003` and `b004`, G5, S1, each with its lessons | English essay prompts and rubric (13 + 1), last: essay feedback is not in the first beta |
+| Size | About 1,280 items | About 1,370 items |
+
+English items are longer to check (passages and multi-part questions), so the item counts are roughly balanced in time.
+The two courses (`g3-sec1-math`, `g3-sec2-math`) are approved by whoever finishes their level last.
+
 ## Working coverage
 
 `Proposed` is a planning suggestion, not confirmation that the person has
