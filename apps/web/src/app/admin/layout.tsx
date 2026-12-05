@@ -34,6 +34,7 @@ function EstablishedAdminLayout({
     ["/admin/tutor-evaluation", "Tutor evaluation"],
     ["/admin/invitations", "Invitations"],
     ["/admin/waitlist", "Waiting list"],
+    ["/admin/deletion-requests", "Deletion requests"],
     ["/admin/audit", "Audit history"],
     ...(academic
       ? ([
