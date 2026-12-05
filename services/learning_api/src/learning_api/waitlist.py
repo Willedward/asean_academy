@@ -24,7 +24,9 @@ LOGGER = logging.getLogger("learning_api.waitlist")
 POLICIES["waitlist_ip"] = RateLimitPolicy("waitlist_ip", 20, 60 * 60, "ip")
 POLICIES["waitlist_number"] = RateLimitPolicy("waitlist_number", 5, 24 * 60 * 60, "waitlist-number")
 # Notice versions the sign-up form may agree to. Add the new date whenever the notice changes.
-NOTICE_VERSIONS = frozenset({"2026-10-30"})
+NOTICE_VERSIONS = frozenset({"2026-12-05"})
+# Sign-ups are kept until invited or for this long, whichever comes first (the notice says 12 months).
+RETENTION_DAYS = 365
 
 
 class WaitlistRequest(ApiModel):
@@ -104,6 +106,16 @@ def _limit(request: Request, policy_key: str, raw: str) -> None:
                             headers={"Retry-After": str(decision.retry_after_seconds)})
 
 
+def _erase_expired(connection) -> None:
+    """Erase contact details the notice says we no longer keep. Runs on every sign-up and list."""
+    connection.execute(
+        """update waitlist_entries set status = 'withdrawn', whatsapp_e164 = null, parent_name = null,
+               updated_at = now()
+           where status = 'queued' and created_at < now() - make_interval(days => %s)""",
+        (RETENTION_DAYS,),
+    )
+
+
 def _number_hash(secret: str, number: str) -> str:
     return hmac.new(secret.encode(), f"waitlist:{number}".encode(), hashlib.sha256).hexdigest()
 
@@ -124,6 +136,7 @@ def join_waitlist(body: WaitlistRequest, request: Request) -> WaitlistResult:
     digest = _number_hash(settings.abuse_hash_secret, body.whatsapp)
     with _connect(request) as connection:
         connection.execute("select pg_advisory_xact_lock(hashtextextended(%s, 0))", (f"waitlist:{digest}",))
+        _erase_expired(connection)
         if connection.execute(
             "select 1 from waitlist_entries where whatsapp_sha256 = %s and status <> 'withdrawn'", (digest,)
         ).fetchone():
@@ -155,6 +168,7 @@ def list_waitlist(request: Request, administrator: AdminLearnerDependency,
                   limit: Annotated[int, Query(ge=1, le=500)] = 200) -> WaitlistList:
     del administrator
     with _connect(request) as connection:
+        _erase_expired(connection)
         rows = connection.execute(
             """select id as entry_id, parent_name, whatsapp_e164 as whatsapp, who, grade, wants_early, lang,
                       source, status, created_at
@@ -171,13 +185,13 @@ def list_waitlist(request: Request, administrator: AdminLearnerDependency,
 
 
 @router.post("/admin/waitlist/{entry_id}/status", operation_id="updateWaitlistEntry", response_model=WaitlistEntry,
-             summary="Mark an entry invited, or withdraw it and erase its contact details")
+             summary="Mark an entry invited or withdrawn. Either erases its name and number")
 def update_waitlist_entry(entry_id: UUID, body: WaitlistStatusRequest, request: Request,
                           administrator: AdminLearnerDependency, _rate_limit: AdminWriteRateLimitDependency) -> WaitlistEntry:
     with _connect(request) as connection:
         row = connection.execute(
-            f"""update waitlist_entries set status = %s, updated_at = now()
-                {", whatsapp_e164 = null, parent_name = null" if body.status == "withdrawn" else ""}
+            """update waitlist_entries set status = %s, updated_at = now()
+                , whatsapp_e164 = null, parent_name = null
                 where id = %s and status <> 'withdrawn'
                 returning id as entry_id, parent_name, whatsapp_e164 as whatsapp, who, grade, wants_early, lang,
                           source, status, created_at""",

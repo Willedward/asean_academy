@@ -21,7 +21,7 @@ def _app(url, **overrides):
 
 def _join(app, **changes):
     body = {"who": "parent", "name": "  Ibu   Sari ", "whatsapp": "+62 812-3456-7890", "grade": "smp7", "early": True,
-            "consentVersion": "2026-10-30", "consentAt": "2026-12-05T09:00:00Z", "lang": "id", "website": "", **changes}
+            "consentVersion": "2026-12-05", "consentAt": "2026-12-05T09:00:00Z", "lang": "id", "website": "", **changes}
     return admin_request(app, "POST", "/api/v1/waitlist", None, json=body)
 
 
@@ -66,3 +66,23 @@ def test_withdrawal_erases_contact_details_and_frees_the_number():
     with psycopg.connect(url) as connection, pytest.raises(psycopg.errors.CheckViolation):
         connection.execute("update waitlist_entries set status = 'queued'")  # Details can't come back.
     assert _join(app, whatsapp=number).json()["status"] == "joined"
+
+
+@pytest.mark.postgres
+def test_details_are_erased_after_twelve_months():
+    url = os.getenv("TEST_DATABASE_URL")
+    if not url:
+        pytest.skip("Requires a disposable database")
+    with psycopg.connect(url) as connection:
+        connection.execute("truncate waitlist_entries cascade")
+    app = _app(url)
+    assert _join(app, early=False, whatsapp="+6281200000010").json()["status"] == "joined"
+    assert _join(app, early=False, whatsapp="+6281200000011").json()["status"] == "joined"
+    with psycopg.connect(url) as connection:
+        connection.execute("update waitlist_entries set created_at = now() - interval '366 days' "
+                           "where whatsapp_e164 = '+6281200000010'")
+    assert _join(app, early=False, whatsapp="+6281200000012").json()["status"] == "joined"  # Any sign-up tidies the list.
+    with psycopg.connect(url) as connection:
+        rows = dict(connection.execute("select whatsapp_sha256, status from waitlist_entries "
+                                       "where parent_name is null").fetchall())
+    assert list(rows.values()) == ["withdrawn"]

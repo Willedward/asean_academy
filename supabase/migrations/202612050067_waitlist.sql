@@ -14,8 +14,8 @@ create table waitlist_entries (
     status text not null default 'queued' check (status in ('queued', 'invited', 'withdrawn')),
     created_at timestamptz not null default now(),
     updated_at timestamptz not null default now(),
-    -- A withdrawn entry keeps no contact details.
-    check ((status = 'withdrawn') = (whatsapp_e164 is null and parent_name is null))
+    -- Only a queued entry keeps contact details: invited and withdrawn entries are erased.
+    check ((status = 'queued') = (whatsapp_e164 is not null and parent_name is not null))
 );
 
 create unique index waitlist_entries_one_active_number on waitlist_entries(whatsapp_sha256)

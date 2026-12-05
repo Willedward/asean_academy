@@ -45,8 +45,8 @@ export function AdminWaitlistPanel({
   return (
     <div className="space-y-4">
       <p className="m-0">
-        {data.total} on the list · {data.early_total} want the early version. Invite them from the Invitations page,
-        after their parent agrees.
+        {data.total} on the list · {data.early_total} want the early version. Invite them from the Invitations page after their parent agrees, then mark them invited here. Details are erased
+        when someone is invited, removed, or 12 months after joining.
       </p>
       {error ? <p className="m-0 text-rose-700" role="alert">{error}</p> : null}
       <div className="overflow-x-auto">
@@ -60,14 +60,14 @@ export function AdminWaitlistPanel({
           <tbody>
             {data.entries.map((entry) => (
               <tr className="border-t" key={entry.entry_id}>
-                <td className="p-2">{entry.parent_name ?? "Withdrawn"}{entry.who === "student" ? " (sent by the student)" : ""}</td>
+                <td className="p-2">{entry.parent_name ?? "Details erased"}{entry.who === "student" ? " (sent by the student)" : ""}</td>
                 <td className="p-2">{entry.whatsapp ?? "—"}</td>
                 <td className="p-2">{GRADES[entry.grade] ?? entry.grade}</td>
                 <td className="p-2">{entry.wants_early ? "Yes" : "No"}</td>
                 <td className="p-2 capitalize">{entry.status}</td>
                 <td className="p-2 text-right">
                   {entry.status === "queued" ? (
-                    <Button onClick={() => void change(entry.entry_id, "invited")} type="button" variant="outline">Mark invited</Button>
+                    <Button onClick={() => void change(entry.entry_id, "invited")} type="button" variant="outline">Invited: erase details</Button>
                   ) : null}{" "}
                   {entry.status !== "withdrawn" ? (
                     confirm === entry.entry_id ? (
