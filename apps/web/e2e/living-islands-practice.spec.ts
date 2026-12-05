@@ -98,17 +98,27 @@ test("a learner works through a practice paper in the new UI: wrong, hint, right
       wrongDone = true;
     } else if (!solutionDone && numeric) {
       /* two wrong tries unlock Show me how; a reload resumes the same question with it still unlocked */
-      for (let i = 0; i < 2; i += 1) {
-        await fill(page, wrongFor(key));
-        await checkButton(page).click();
-        await expect(page.getByText(/^Not quite\./).first()).toBeVisible();
-      }
+      /* with both hints open in between, as a learner might */
+      await fill(page, wrongFor(key));
+      await checkButton(page).click();
+      await expect(page.getByText(/^Not quite\. Check your working/).first()).toBeVisible();
+      await expect(page.getByText("Opens after 1 more wrong try")).toBeVisible();
+      await page.getByRole("button", { name: "Hint (1 of 2)" }).click();
+      await page.getByRole("button", { name: "Hint (2 of 2)" }).click();
+      await fill(page, wrongFor(key));
+      await checkButton(page).click();
+      await expect(page.getByText(/^Not quite\. Try again or take a hint/).first()).toBeVisible();
+      /* it opens straight away, without a reload, and a reload keeps it open */
+      await expect(page.getByRole("button", { name: "Show me how" })).toBeEnabled();
       await page.reload();
       const resumed = await onQuestion(page, sessionId);
       expect(resumed.question?.stable_key).toBe(key);
       resumeDone = true;
+      /* with the tutor open, the result bar after Show me how must not cover its message box */
+      await page.getByRole("button", { name: "AI tutor" }).click();
       await page.getByRole("button", { name: "Show me how" }).click();
       await expect(page.getByText("Worked solution").first()).toBeVisible();
+      await page.getByLabel("Message the tutor").click({ trial: true, timeout: 5_000 });
       solutionDone = true;
     } else {
       await answerRight(page, key);
