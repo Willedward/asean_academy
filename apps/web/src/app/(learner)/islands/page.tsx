@@ -40,6 +40,11 @@ export default async function LivingIslandsPage({ searchParams }: PageProps<"/is
   const session = await getVerifiedSession();
   if (!learner || !session) return null;
 
+  /* The review queue is optional: a failure must not block the map. It loads alongside the rest. */
+  const reviews = Promise.all([
+    getServerReviewQueue(session).catch(() => null),
+    getServerReviewQueue(session, { state: "cleared" }).catch(() => null),
+  ]);
   const result = await Promise.all([
     getServerLearningHome(session),
     Promise.all(
@@ -82,11 +87,7 @@ export default async function LivingIslandsPage({ searchParams }: PageProps<"/is
       english: null,
       error,
     }));
-  /* The review queue is optional: a failure must not block the map. */
-  const [reviewQueue, reviewCleared] = await Promise.all([
-    getServerReviewQueue(session).catch(() => null),
-    getServerReviewQueue(session, { state: "cleared" }).catch(() => null),
-  ]);
+  const [reviewQueue, reviewCleared] = await reviews;
 
   if (
     result.error ||
