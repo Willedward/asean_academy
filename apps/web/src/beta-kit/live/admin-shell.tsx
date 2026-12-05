@@ -31,7 +31,6 @@ import {
 import { cn } from "@/lib/utils";
 
 import { Avatar, focusRing, Tag } from "../components/ui";
-import { Logo } from "../shell/app-shell";
 
 type AdminRole = "content_admin" | "academic_admin";
 
@@ -118,10 +117,10 @@ function Navigation({
             <Link
               aria-current={active ? "page" : undefined}
               className={cn(
-                "flex min-h-11 items-center gap-3 rounded-xl px-3.5 py-2 text-[15px] no-underline",
+                "flex min-h-11 items-center gap-3 rounded-2xl border-[1.5px] px-3.5 py-2 text-[15px] no-underline",
                 active
-                  ? "bg-ns-brand-soft font-bold text-ns-ink"
-                  : "font-medium text-ns-muted hover:bg-ns-sunken",
+                  ? "border-[#f2a93b] bg-[#fdf0d5] font-extrabold text-ns-ink"
+                  : "border-transparent font-semibold text-ns-ink hover:bg-[#f6f4ee]",
                 focusRing,
               )}
               href={href}
@@ -143,7 +142,7 @@ function Account({ identity }: { identity: AdminIdentity }) {
       ? "Academic administrator"
       : "Content administrator";
   return (
-    <div className="rounded-2xl border border-ns-line bg-ns-raised p-4 shadow-ns-sm">
+    <div className="rounded-2xl border border-ns-line bg-[#fbfaf7] p-4">
       <div className="flex min-w-0 items-center gap-3">
         <Avatar initials={initials(identity.displayName)} size={42} />
         <div className="min-w-0 grow">
@@ -189,12 +188,37 @@ function Account({ identity }: { identity: AdminIdentity }) {
   );
 }
 
+/** The learners' mark: two strokes, deep teal and amber. */
+function Mark({ size = 34 }: { size?: number }) {
+  return (
+    <svg viewBox="0 0 40 40" width={size} height={size} aria-hidden>
+      <path d="M8 30 L30 8" stroke="#0f3d40" strokeWidth={6} strokeLinecap="round" />
+      <path d="M16 34 L34 16" stroke="#c87a1e" strokeWidth={6} strokeLinecap="round" />
+    </svg>
+  );
+}
+
+function Brand({ small }: { small?: boolean }) {
+  return (
+    <span className="flex items-center gap-2.5">
+      <Mark size={small ? 28 : 34} />
+      <span className="flex flex-col leading-none">
+        <b className={cn("font-[family-name:var(--font-display)] font-semibold tracking-[-0.01em] text-ns-ink", small ? "text-[19px]" : "text-[22px]")}>NextScholar</b>
+        {small ? null : <span className="mt-1 text-[12px] font-bold text-[#8a6a2c]">Staff</span>}
+      </span>
+    </span>
+  );
+}
+
 export function AdminShell({
   identity,
   children,
+  fontClass,
 }: {
   identity: AdminIdentity;
   children: ReactNode;
+  /** Sets --font-display (Fraunces) for the page titles. */
+  fontClass?: string;
 }) {
   const [open, setOpen] = useState(false);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
@@ -228,7 +252,7 @@ export function AdminShell({
   }, []);
 
   return (
-    <div className="ns-root ns-admin-root min-h-dvh bg-ns-surface font-ns text-ns-ink lg:flex">
+    <div className={cn("ns-root ns-admin-root ns-admin-calm min-h-dvh font-ns text-ns-ink lg:flex", fontClass)}>
       <a
         href="#main-content"
         className={cn(
@@ -238,16 +262,10 @@ export function AdminShell({
       >
         Skip to content
       </a>
-      <aside aria-label="Admin sections" className="sticky top-0 hidden h-dvh w-[280px] shrink-0 flex-col overflow-y-auto border-r border-ns-line bg-ns-surface px-5 py-6 lg:flex">
-        <Link className="mb-2 block px-3" href="/admin">
-          <Logo height={25} />
+      <aside aria-label="Admin sections" className="sticky top-0 hidden h-dvh w-[264px] shrink-0 flex-col overflow-y-auto border-r border-ns-line bg-white px-4 py-5 lg:flex">
+        <Link className={cn("mb-6 block rounded-xl px-2 py-1 no-underline", focusRing)} href="/admin">
+          <Brand />
         </Link>
-        <div className="mb-5 flex items-center gap-2 px-3">
-          <ClipboardList size={17} className="text-ns-amber-text" aria-hidden />
-          <span className="text-xs font-bold tracking-[0.08em] text-ns-muted uppercase">
-            Administration
-          </span>
-        </div>
         <Navigation identity={identity} />
         <div className="mt-auto">
           <Account identity={identity} />
@@ -255,9 +273,9 @@ export function AdminShell({
       </aside>
 
       <div className="min-w-0 grow">
-        <header className="sticky top-0 z-30 flex h-16 items-center justify-between border-b border-ns-line bg-ns-surface px-4 lg:hidden">
-          <Link href="/admin">
-            <Logo height={21} />
+        <header className="sticky top-0 z-30 flex h-16 items-center justify-between border-b border-ns-line bg-white px-4 lg:hidden">
+          <Link className="no-underline" href="/admin">
+            <Brand small />
           </Link>
           <div className="flex min-w-0 items-center gap-2">
             <span className="max-w-24 truncate text-xs font-semibold text-ns-muted sm:max-w-40">
