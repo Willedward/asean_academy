@@ -129,6 +129,16 @@ Send this to the parent, not the student, before the invitation. For a small bet
 
 Keep the replies in a private folder, not in the code repository. Record the version of the notice each parent agreed to.
 
+## Waiting list on the landing page
+
+Decided 5 December 2026. The landing page's own privacy sheet now says this (notice version `2026-12-05`):
+
+> **How long.** Until we invite you, or for 12 months after you join, whichever comes first. Then we delete it from the list.
+>
+> **Berapa lama.** Sampai kami mengundang Anda, atau paling lama 12 bulan sejak Anda mendaftar, mana yang lebih dulu. Setelah itu kami hapus dari daftar.
+
+The app erases the name and number when staff mark someone invited or removed, and automatically after 12 months.
+
 ## 4. Short messages inside the app
 
 | Where | Text |
