@@ -55,6 +55,7 @@ from .routers.review_queue import router as review_queue_router
 from .routers.tutor import admin_router as tutor_admin_router
 from .routers.tutor import router as tutor_router
 from .routers.tutor_evaluation import router as tutor_evaluation_router
+from .waitlist import router as waitlist_router
 
 LOGGER = logging.getLogger("learning_api")
 
@@ -510,6 +511,7 @@ def create_app(
     application.include_router(tutor_router)
     application.include_router(tutor_admin_router)
     application.include_router(tutor_evaluation_router)
+    application.include_router(waitlist_router)
 
     return application
 

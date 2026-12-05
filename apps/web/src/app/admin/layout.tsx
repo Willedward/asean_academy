@@ -33,6 +33,7 @@ function EstablishedAdminLayout({
     ["/admin/gat", "GAT inventory"],
     ["/admin/tutor-evaluation", "Tutor evaluation"],
     ["/admin/invitations", "Invitations"],
+    ["/admin/waitlist", "Waiting list"],
     ["/admin/audit", "Audit history"],
     ...(academic
       ? ([
