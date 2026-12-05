@@ -41,7 +41,7 @@ subject; keep each stream with one person.
 | Order | William | Alvaro |
 | ---: | --- | --- |
 | 1 | `g1-l2-002` revision 3, the last item of `g3-sec1-g1-b001` | English assessment forms (baseline, endline, mocks): unit `english-protected-forms` |
-| 2 | The 6 Sec 1 diagnostics not yet done: `g3-sec1-n1`, `n3`, `n4`, `n5`, `n7`, `g5` `-diagnostic-b001` (24 questions) | English modules in order, E0 to E9: filter by unit `english-e0` to `english-e9` (lessons, questions and passages together, then each module's checkpoint form) |
+| 2 | The 6 Sec 1 starting/final check batches not yet done, 4 questions each: `g3-sec1-n1-diagnostic-b001`, `g3-sec1-n3-diagnostic-b001`, `g3-sec1-n4-diagnostic-b001`, `g3-sec1-n5-diagnostic-b001`, `g3-sec1-n7-diagnostic-b001`, `g3-sec1-g5-diagnostic-b001`. The checks open only when all 19 topics are approved | English modules in order, E0 to E9: filter by unit `english-e0` to `english-e9` (lessons, questions and passages together, then each module's checkpoint form) |
 | 3 | GAT `gat-b001-set-1` to `set-5`, then the `gat-b001-practice-*` sets | Sec 2 maths in course order: G2, S2, N2, G4, G5, N5, N6, N7, S1, each `b001` to `b004` with its lessons (unit `g3-sec2-…`) |
 | 4 | Sec 1 maths in course order: N1 (unit `g3-sec1-n1`: lessons, 40 earlier questions, `b001` to `b003`), N2 `b001` to `b004` (marked complete in the files but **not approved on the site**), N3, N4, N5, N6, N7, G1 `b003` and `b004`, G5, S1, each with its lessons | English essay prompts and rubric (13 + 1), last: essay feedback is not in the first beta |
 | Size | About 1,280 items | About 1,370 items |
