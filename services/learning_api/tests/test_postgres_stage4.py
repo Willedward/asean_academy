@@ -77,8 +77,8 @@ def _seed_learner(connection, learner_id: str, email: str, code: str) -> None:
     connection.execute(
         """
         insert into beta_invitations (
-            token_sha256, email, course_version_id, expires_at
-        ) values (%s, %s, %s, %s)
+            token_sha256, email, course_version_id, expires_at, participant
+        ) values (%s, %s, %s, %s, 'adult')
         """,
         (
             invitation_digest(code),
@@ -1034,7 +1034,7 @@ def test_beta_operations_are_admin_authorized_audited_and_immutable():
 
     created = repository.create_invitation(
         administrator,
-        CreateInvitationRequest(email=f"{uuid4()}@example.test"),
+        CreateInvitationRequest(participant="adult", email=f"{uuid4()}@example.test"),
         "postgres-admin-create",
     )
     assert created["status"] == "active"

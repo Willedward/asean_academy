@@ -112,8 +112,8 @@ def _context(database_url: str) -> dict:
             codes[name] = secrets.token_urlsafe(32)
             connection.execute(
                 """
-                insert into beta_invitations (token_sha256, email, course_version_id, expires_at)
-                values (%s, %s, %s, %s)
+                insert into beta_invitations (token_sha256, email, course_version_id, expires_at, participant)
+                values (%s, %s, %s, %s, 'adult')
                 """,
                 (
                     invitation_digest(codes[name]),
