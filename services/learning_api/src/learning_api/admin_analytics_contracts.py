@@ -206,6 +206,37 @@ class CurriculumMigrationRequest(ApiModel):
     reason: str = Field(min_length=10, max_length=500)
 
 
+class BulkCurriculumLearner(CurriculumPreviewResponse):
+    display_name: str | None
+    email: str | None
+
+
+class BulkCurriculumPreviewResponse(ApiModel):
+    course_key: str
+    target_revision: int
+    learners: list[BulkCurriculumLearner]
+    ready: int = Field(ge=0)
+
+
+class BulkCurriculumMigrationRequest(ApiModel):
+    course_key: str = Field(min_length=1, max_length=80)
+    target_revision: int = Field(ge=1)
+    learner_ids: list[UUID] = Field(min_length=1, max_length=500)
+    reason: str = Field(min_length=10, max_length=500)
+
+
+class BulkCurriculumSkip(ApiModel):
+    learner_id: UUID
+    reason: str
+
+
+class BulkCurriculumMigrationResponse(ApiModel):
+    course_key: str
+    target_revision: int
+    moved: list[UUID]
+    skipped: list[BulkCurriculumSkip]
+
+
 class CurriculumMigrationResponse(ApiModel):
     migrated: bool
     learner_id: UUID
