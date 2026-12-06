@@ -1,34 +1,31 @@
-import { createApiClient } from "./client";
 import { apiRequestError } from "./errors";
 import type { components } from "./schema";
 
-/* Test-only engagement routes (404 outside a local test environment). */
-export type EngagementProgress =
-  components["schemas"]["TestEngagementProgress"];
-export type LeagueStandings = components["schemas"]["TestLeagueStandings"];
+/* The league: the real routes (/api/v1/league) when the league is switched on, or the test-only routes
+   (404 outside a local test environment). Both answer in the same shape. */
+export type LeagueMode = "live" | "preview";
+export type EngagementProgress = components["schemas"]["LeagueProgress"];
+export type LeagueStandings = components["schemas"]["LeagueTable"];
 
-export async function getEngagementProgress(): Promise<EngagementProgress> {
-  const { data, error, response } = await createApiClient().GET(
-    "/api/v1/test/engagement/progress",
-    { cache: "no-store" },
-  );
-  if (error || !data) throw apiRequestError(error, response.status);
-  return data;
+const base = (mode: LeagueMode) => (mode === "live" ? "/api/v1/league" : "/api/v1/test/engagement");
+
+async function call<T>(path: string, init?: RequestInit): Promise<T> {
+  const response = await fetch(path, {
+    ...init,
+    cache: "no-store",
+    headers: { Accept: "application/json", "Content-Type": "application/json", ...init?.headers },
+  });
+  const body = await response.json().catch(() => null);
+  if (!response.ok) throw apiRequestError(body, response.status);
+  return body as T;
 }
 
-export async function getLeagueStandings(): Promise<LeagueStandings> {
-  const { data, error, response } = await createApiClient().GET(
-    "/api/v1/test/engagement/standings",
-    { cache: "no-store" },
-  );
-  if (error || !data) throw apiRequestError(error, response.status);
-  return data;
-}
+export const getEngagementProgress = (mode: LeagueMode = "preview") =>
+  call<EngagementProgress>(`${base(mode)}/progress`);
 
-export async function setLeagueOptIn(optedIn: boolean): Promise<void> {
-  const { data, error, response } = await createApiClient().PUT(
-    "/api/v1/test/engagement/opt-in",
-    { body: { opted_in: optedIn } },
-  );
-  if (error || !data) throw apiRequestError(error, response.status);
+export const getLeagueStandings = (mode: LeagueMode = "preview") =>
+  call<LeagueStandings>(`${base(mode)}/standings`);
+
+export async function setLeagueOptIn(optedIn: boolean, mode: LeagueMode = "preview"): Promise<void> {
+  await call(`${base(mode)}/opt-in`, { method: "PUT", body: JSON.stringify({ opted_in: optedIn }) });
 }

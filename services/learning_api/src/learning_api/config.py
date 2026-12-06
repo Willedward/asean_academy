@@ -77,6 +77,8 @@ class Settings:
     essay_job_test_preview_enabled: bool = False
     engagement_test_preview_enabled: bool = False
     rate_limits_enabled: bool = True
+    # The real league for enrolled learners. Off until the reward rules are approved (January).
+    league_enabled: bool = False
     abuse_hash_secret: str = "development-only-abuse-hash-secret"
     trust_proxy_headers: bool = False
     max_request_body_bytes: int = 65536
@@ -236,6 +238,7 @@ class Settings:
             gat_enabled=_boolean("ASEAN_ACADEMY_GAT_ENABLED", False),
             gat_test_preview_enabled=_boolean("ASEAN_ACADEMY_GAT_TEST_PREVIEW_ENABLED", False),
             rate_limits_enabled=_boolean("ASEAN_ACADEMY_RATE_LIMITS_ENABLED", True),
+            league_enabled=_boolean("ASEAN_ACADEMY_LEAGUE_ENABLED", False),
             abuse_hash_secret=os.getenv(
                 "ASEAN_ACADEMY_ABUSE_HASH_SECRET",
                 "development-only-abuse-hash-secret",
