@@ -113,6 +113,7 @@ export function AdminInvitationsPanel({ api = defaultApi }: { api?: AdminApi }) 
   const [revoking, setRevoking] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [participant, setParticipant] = useState<"student" | "adult">("student");
 
   const load = useCallback(async () => {
     setLoading(true);
@@ -173,10 +174,20 @@ export function AdminInvitationsPanel({ api = defaultApi }: { api?: AdminApi }) 
           ? { target_track: SEC3_ENTRY_TRACK }
           : { course_key: scope }),
         expires_days: Number(form.get("expires_days")),
-        max_uses: Number(form.get("max_uses")),
+        max_uses: participant === "adult" ? Number(form.get("max_uses")) : 1,
+        participant,
+        ...(participant === "student"
+          ? {
+              parent_agreement: {
+                birth_month: String(form.get("birth_month")).trim(),
+                agreed_on: String(form.get("agreed_on")),
+              },
+            }
+          : {}),
       });
       setCreated(result);
       formElement.reset();
+      setParticipant("student");
       await load();
     } catch (caught) {
       setError(errorMessage(caught));
@@ -256,6 +267,33 @@ export function AdminInvitationsPanel({ api = defaultApi }: { api?: AdminApi }) 
               <input className="w-full rounded-xl border border-slate-300 px-4 py-3 outline-none focus:border-teal-600 focus:ring-2 focus:ring-teal-100" id="invitation-email" name="email" placeholder="student@example.com" required type="email" />
             </div>
             <div>
+              <label className="mb-2 block text-sm font-bold" htmlFor="invitation-participant">Who is joining?</label>
+              <select className="w-full rounded-xl border border-slate-300 bg-white px-4 py-3" id="invitation-participant" onChange={(event) => setParticipant(event.target.value as typeof participant)} value={participant}>
+                <option value="student">A student under 18</option>
+                <option value="adult">An adult, 18 or over</option>
+              </select>
+            </div>
+            {participant === "student" ? (
+              <fieldset className="m-0 space-y-4 rounded-xl border border-amber-300 bg-amber-50 p-4">
+                <legend className="px-1 text-sm font-bold">Parent agreement</legend>
+                <div className="grid gap-4 sm:grid-cols-2">
+                  <div>
+                    <label className="mb-2 block text-sm font-bold" htmlFor="birth-month">Student born in (year-month)</label>
+                    <input className="w-full rounded-xl border border-slate-300 px-4 py-3" id="birth-month" name="birth_month" pattern="20[0-9]{2}-(0[1-9]|1[0-2])" placeholder="2012-05" required title="For example 2012-05" type="text" />
+                  </div>
+                  <div>
+                    <label className="mb-2 block text-sm font-bold" htmlFor="agreed-on">Parent agreed on</label>
+                    <input className="w-full rounded-xl border border-slate-300 px-4 py-3" id="agreed-on" name="agreed_on" required type="date" />
+                  </div>
+                </div>
+                <label className="flex items-start gap-3 text-sm">
+                  <input className="mt-1" name="agreement_kept" required type="checkbox" />
+                  <span>The parent or guardian replied themselves, and the reply is saved in the private folder.</span>
+                </label>
+                <p className="m-0 text-xs text-slate-600">Students must be at least 12. Don&apos;t enter the parent&apos;s name or contact details here.</p>
+              </fieldset>
+            ) : null}
+            <div>
               <label className="mb-2 block text-sm font-bold" htmlFor="invitation-course">Course</label>
               <select className="w-full rounded-xl border border-slate-300 bg-white px-4 py-3" defaultValue={SEC3_ENTRY_TRACK} id="invitation-course" name="invitation_scope">
                 <option value={SEC3_ENTRY_TRACK}>Sec 3-entry (Secondary 1 and 2 Mathematics)</option>
@@ -273,7 +311,7 @@ export function AdminInvitationsPanel({ api = defaultApi }: { api?: AdminApi }) 
                   <option value="30">30 days</option>
                 </select>
               </div>
-              <div>
+              <div hidden={participant === "student"}>
                 <label className="mb-2 block text-sm font-bold" htmlFor="max-uses">Usage limit</label>
                 <input className="w-full rounded-xl border border-slate-300 px-4 py-3" defaultValue="1" id="max-uses" max="100" min="1" name="max_uses" required type="number" />
               </div>
@@ -320,19 +358,20 @@ export function AdminInvitationsPanel({ api = defaultApi }: { api?: AdminApi }) 
           tabIndex={0}
         >
           <table className="w-full min-w-3xl border-collapse text-left text-sm">
-            <thead className="bg-slate-50 text-xs uppercase tracking-wide text-slate-500"><tr><th className="px-6 py-3">Student</th><th className="px-6 py-3">Course</th><th className="px-6 py-3">Status</th><th className="px-6 py-3">Usage</th><th className="px-6 py-3">Expires</th><th className="px-6 py-3"><span className="sr-only">Actions</span></th></tr></thead>
+            <thead className="bg-slate-50 text-xs uppercase tracking-wide text-slate-500"><tr><th className="px-6 py-3">Student</th><th className="px-6 py-3">Course</th><th className="px-6 py-3">Joining as</th><th className="px-6 py-3">Status</th><th className="px-6 py-3">Usage</th><th className="px-6 py-3">Expires</th><th className="px-6 py-3"><span className="sr-only">Actions</span></th></tr></thead>
             <tbody>
               {invitations.map((invitation) => (
                 <tr className="border-t border-slate-100" key={invitation.invitation_id}>
                   <td className="px-6 py-4 font-semibold">{invitation.email}</td>
                   <td className="px-6 py-4 text-slate-600">{invitationScope(invitation)}</td>
+                  <td className="px-6 py-4 text-slate-600">{invitation.participant === "adult" ? "Adult" : invitation.parent_agreed_on ? `Student, parent agreed ${invitation.parent_agreed_on}` : "Student, no parent agreement"}</td>
                   <td className="px-6 py-4"><span className={`rounded-full px-2.5 py-1 text-xs font-bold capitalize ${statusClasses[invitation.status]}`}>{invitation.status}</span></td>
                   <td className="px-6 py-4 text-slate-600">{invitation.use_count}/{invitation.max_uses}</td>
                   <td className="px-6 py-4 text-slate-600">{formatDate(invitation.expires_at)}</td>
                   <td className="px-6 py-4 text-right">{invitation.status === "active" ? <Button disabled={revoking === invitation.invitation_id} onClick={() => void revoke(invitation.invitation_id)} type="button" variant="outline">{revoking === invitation.invitation_id ? "Revoking…" : "Revoke"}</Button> : null}</td>
                 </tr>
               ))}
-              {!loading && invitations.length === 0 ? <tr><td className="px-6 py-8 text-center text-slate-500" colSpan={6}>No invitations have been issued.</td></tr> : null}
+              {!loading && invitations.length === 0 ? <tr><td className="px-6 py-8 text-center text-slate-500" colSpan={7}>No invitations have been issued.</td></tr> : null}
             </tbody>
           </table>
         </div>
