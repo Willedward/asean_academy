@@ -19,3 +19,10 @@ export function leaguePreviewEnabled(
     environment.ASEAN_ACADEMY_ENGAGEMENT_TEST_PREVIEW_ENABLED === "true"
   );
 }
+
+/** The real league for enrolled learners (the API has its own matching switch). */
+export function leagueLiveEnabled(
+  environment: Record<string, string | undefined> = process.env,
+): boolean {
+  return environment.ASEAN_ACADEMY_LEAGUE_ENABLED?.trim().toLowerCase() === "true";
+}

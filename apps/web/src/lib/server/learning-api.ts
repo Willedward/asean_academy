@@ -259,6 +259,13 @@ export async function getServerDiagnosticResult(
   );
 }
 
+/** The real league: 404 unless the API switch is on. Opening it joins the learner, opted out. */
+export async function getServerLeagueProgress(
+  session: VerifiedSession,
+): Promise<components["schemas"]["LeagueProgress"]> {
+  return getServerJson(session, "/api/v1/league/progress");
+}
+
 /** Test-only engagement routes: 404 outside a local test environment. */
 export async function getServerEngagementPreview(
   session: VerifiedSession,

@@ -5,7 +5,8 @@ import { useRouter } from "next/navigation";
 
 import { createRetryReviewSession } from "@/lib/api/practice";
 import type { ReviewQueueResponse } from "@/lib/api/review-queue";
-import { liveLeague } from "@/living-islands/api/league";
+import { makeLiveLeague } from "@/living-islands/api/league";
+import type { LeagueMode } from "@/lib/api/engagement-preview";
 import {
   englishProgressFromApi,
   liveEnglishModules,
@@ -62,6 +63,7 @@ export function LivingIslandsApp({
   progress,
   practiceDays,
   hasLeague,
+  leagueMode,
   gatMode,
   english,
   openOn,
@@ -78,6 +80,7 @@ export function LivingIslandsApp({
   practiceDays: ApiPracticeDays;
   /** The server says this learner has a league (test learners only for now). */
   hasLeague: boolean;
+  leagueMode?: LeagueMode | null;
   /** Which GAT this learner has: the real one, the synthetic test preview, or none yet. */
   gatMode: "live" | "preview" | null;
   english: { map: ApiEnglishCourseMap; progress: ApiEnglishProgress } | null;
@@ -183,10 +186,10 @@ export function LivingIslandsApp({
       reviewDue,
       islandOrder: planIslandOrder(map.islands, map.progress.maths),
       savePreferences,
-      league: hasLeague ? liveLeague : undefined,
+      league: hasLeague ? makeLiveLeague(leagueMode ?? "preview") : undefined,
       gat: gatMode,
     };
-  }, [gatMode, hasLeague, home, map, practiceDays, profile.email, progress, reviewDue, savePreferences, today]);
+  }, [gatMode, hasLeague, home, leagueMode, map, practiceDays, profile.email, progress, reviewDue, savePreferences, today]);
 
   const live = useMemo<LiveApp>(
     () => ({
