@@ -1144,7 +1144,7 @@
   },
   {
     "schema_version": "1.0.0",
-    "revision": 2,
+    "revision": 3,
     "stable_key": "n1-l2-023",
     "bank_key": "g3-sec1-n1-v1",
     "curriculum_version": "g3_math_v1_draft",
@@ -1153,15 +1153,10 @@
     "primary_outcome": "1.4",
     "title": "Evaluate powers and roots",
     "difficulty": 2,
-    "calculator_allowed": true,
+    "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
-    "stem": [
-      {
-        "type": "text",
-        "text": "Use a calculator where appropriate."
-      }
-    ],
+    "stem": [],
     "parts": [
       {
         "position": 1,
@@ -1271,7 +1266,7 @@
   },
   {
     "schema_version": "1.0.0",
-    "revision": 3,
+    "revision": 4,
     "stable_key": "n1-l3-021",
     "bank_key": "g3-sec1-n1-v1",
     "curriculum_version": "g3_math_v1_draft",
@@ -1280,13 +1275,13 @@
     "primary_outcome": "1.4",
     "title": "Calculate with large values",
     "difficulty": 3,
-    "calculator_allowed": true,
+    "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
     "stem": [
       {
         "type": "text",
-        "text": "Keep the full calculator display until the final step."
+        "text": "Keep every digit until the final step."
       }
     ],
     "parts": [
@@ -1300,7 +1295,7 @@
           },
           {
             "type": "inline_math",
-            "latex": "\\frac{(6.4\\times 10^{5})-(2.75\\times 10^{4})}{3.2\\times 10^{5}}"
+            "latex": "\\frac{(6.4\\times 10^{5})-(2.4\\times 10^{4})}{3.2\\times 10^{5}}"
           },
           {
             "type": "text",
@@ -1313,8 +1308,8 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "rounded_sf",
-          "canonical_answer": "1.91",
-          "canonical_latex": "1.91",
+          "canonical_answer": "1.93",
+          "canonical_latex": "1.93",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": 3,
@@ -1339,11 +1334,11 @@
               },
               {
                 "type": "inline_math",
-                "latex": "640\\,000-27\\,500"
+                "latex": "640\\,000-24\\,000"
               },
               {
                 "type": "text",
-                "text": ", then divide by 320 000. Keep the full display."
+                "text": ", then divide by 320 000."
               }
             ]
           }
@@ -1354,7 +1349,7 @@
             "content": [
               {
                 "type": "display_math",
-                "latex": "640000-27500=612500"
+                "latex": "640000-24000=616000"
               }
             ],
             "mark_type": "M",
@@ -1365,11 +1360,11 @@
             "content": [
               {
                 "type": "inline_math",
-                "latex": "612500\\div 320000=1.9140625"
+                "latex": "616000\\div 320000=1.925"
               },
               {
                 "type": "text",
-                "text": ", which is 1.91 to 3 significant figures."
+                "text": ", which is 1.93 to 3 significant figures."
               }
             ],
             "mark_type": "A",
@@ -1398,7 +1393,7 @@
   },
   {
     "schema_version": "1.0.0",
-    "revision": 2,
+    "revision": 3,
     "stable_key": "n1-l4-008",
     "bank_key": "g3-sec1-n1-v1",
     "curriculum_version": "g3_math_v1_draft",
@@ -1407,7 +1402,7 @@
     "primary_outcome": "1.4",
     "title": "Use an unrounded intermediate value",
     "difficulty": 4,
-    "calculator_allowed": true,
+    "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
     "stem": [
@@ -1417,11 +1412,11 @@
       },
       {
         "type": "inline_math",
-        "latex": "A=\\frac{2.84^{3}+\\sqrt{51.6}}{0.72}"
+        "latex": "A=\\frac{1.5^{3}+\\sqrt{12.25}}{0.5}"
       },
       {
         "type": "text",
-        "text": ". Use the unrounded value of A in the second calculation."
+        "text": ". Use the exact value of A in the second calculation."
       }
     ],
     "parts": [
@@ -1435,7 +1430,7 @@
           },
           {
             "type": "inline_math",
-            "latex": "100\\frac{A-18}{A+18}"
+            "latex": "100\\frac{A-10}{A+10}"
           },
           {
             "type": "text",
@@ -1448,8 +1443,8 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "rounded_sf",
-          "canonical_answer": "39.79",
-          "canonical_latex": "39.79",
+          "canonical_answer": "15.79",
+          "canonical_latex": "15.79",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": 4,
@@ -1461,7 +1456,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Store the complete value of A in your calculator."
+                "text": "Find A exactly first: work out the cube and the square root, add, then divide by 0.5."
               }
             ]
           },
@@ -1469,8 +1464,28 @@
             "stage": 2,
             "content": [
               {
+                "type": "inline_math",
+                "latex": "1.5^3=3.375"
+              },
+              {
                 "type": "text",
-                "text": "A≈41.79113611; substitute this stored value into the second expression."
+                "text": " and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\sqrt{12.25}=3.5"
+              },
+              {
+                "type": "text",
+                "text": ", so "
+              },
+              {
+                "type": "inline_math",
+                "latex": "A=6.875\\div0.5=13.75"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ]
           }
@@ -1481,7 +1496,7 @@
             "content": [
               {
                 "type": "display_math",
-                "latex": "A=\\frac{2.84^{3}+\\sqrt{51.6}}{0.72}=41.791136"
+                "latex": "A=\\frac{3.375+3.5}{0.5}=13.75"
               }
             ],
             "mark_type": "M",
@@ -1492,7 +1507,7 @@
             "content": [
               {
                 "type": "display_math",
-                "latex": "100\\frac{A-18}{A+18}=39.790406"
+                "latex": "100\\times\\frac{3.75}{23.75}=\\frac{300}{19}=15.789\\ldots"
               }
             ],
             "mark_type": "M",
@@ -1503,7 +1518,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "To 4 significant figures, the answer is 39.79."
+                "text": "To 4 significant figures, the answer is 15.79."
               }
             ],
             "mark_type": "A",

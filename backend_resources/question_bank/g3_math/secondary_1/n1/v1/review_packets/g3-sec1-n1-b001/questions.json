@@ -1089,7 +1089,7 @@
   },
   {
     "schema_version": "1.0.0",
-    "revision": 2,
+    "revision": 3,
     "stable_key": "n1-l1-016",
     "bank_key": "g3-sec1-n1-v1",
     "curriculum_version": "g3_math_v1_draft",
@@ -1098,15 +1098,10 @@
     "primary_outcome": "1.4",
     "title": "Evaluate a decimal expression",
     "difficulty": 1,
-    "calculator_allowed": true,
+    "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
-    "stem": [
-      {
-        "type": "text",
-        "text": "Use a calculator where appropriate."
-      }
-    ],
+    "stem": [],
     "parts": [
       {
         "position": 1,
@@ -1204,22 +1199,22 @@
   },
   {
     "schema_version": "1.0.0",
-    "revision": 2,
+    "revision": 3,
     "stable_key": "n1-l3-014",
     "bank_key": "g3-sec1-n1-v1",
     "curriculum_version": "g3_math_v1_draft",
     "school_level": "secondary_1",
     "topic_code": "N1",
     "primary_outcome": "1.4",
-    "title": "Calculator expression to significant figures",
+    "title": "Expression to significant figures",
     "difficulty": 3,
-    "calculator_allowed": true,
+    "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
     "stem": [
       {
         "type": "text",
-        "text": "Use the full calculator display until the final rounding step."
+        "text": "Keep every digit until the final rounding step."
       }
     ],
     "parts": [
@@ -1233,7 +1228,7 @@
           },
           {
             "type": "inline_math",
-            "latex": "\\sqrt{83.2}+\\frac{17.35}{0.48}"
+            "latex": "\\sqrt{1.44}+\\frac{17.5}{0.6}"
           },
           {
             "type": "text",
@@ -1246,8 +1241,8 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "rounded_sf",
-          "canonical_answer": "45.3",
-          "canonical_latex": "45.3",
+          "canonical_answer": "30.4",
+          "canonical_latex": "30.4",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": 3,
@@ -1259,7 +1254,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Enter the square root and division as separate terms, then add."
+                "text": "Work out the square root and the division separately, then add."
               }
             ]
           },
@@ -1267,8 +1262,20 @@
             "stage": 2,
             "content": [
               {
+                "type": "inline_math",
+                "latex": "\\sqrt{1.44}=1.2"
+              },
+              {
                 "type": "text",
-                "text": "Keep every calculator digit until the end, then look at the fourth significant digit to decide how to round."
+                "text": " and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\frac{17.5}{0.6}=\\frac{175}{6}=29.166\\ldots"
+              },
+              {
+                "type": "text",
+                "text": " Look at the fourth significant digit to decide how to round."
               }
             ]
           }
@@ -1279,7 +1286,7 @@
             "content": [
               {
                 "type": "display_math",
-                "latex": "\\sqrt{83.2}+\\frac{17.35}{0.48}=45.267236"
+                "latex": "\\sqrt{1.44}+\\frac{17.5}{0.6}=1.2+29.166\\ldots=30.366\\ldots"
               }
             ],
             "mark_type": "M",
@@ -1290,7 +1297,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "To 3 significant figures, the value is 45.3"
+                "text": "To 3 significant figures, the value is 30.4"
               }
             ],
             "mark_type": "A",
@@ -1319,7 +1326,7 @@
   },
   {
     "schema_version": "1.0.0",
-    "revision": 2,
+    "revision": 3,
     "stable_key": "n1-l3-015",
     "bank_key": "g3-sec1-n1-v1",
     "curriculum_version": "g3_math_v1_draft",
@@ -1328,7 +1335,7 @@
     "primary_outcome": "1.4",
     "title": "Calculate with standard-form values",
     "difficulty": 3,
-    "calculator_allowed": true,
+    "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
     "stem": [
@@ -1348,7 +1355,7 @@
           },
           {
             "type": "inline_math",
-            "latex": "\\frac{(4.86\\times 10^{7})(3.2\\times 10^{-4})}{7.5\\times 10^{2}}"
+            "latex": "\\frac{(4.9\\times 10^{7})(3\\times 10^{-4})}{4.5\\times 10^{2}}"
           },
           {
             "type": "text",
@@ -1361,8 +1368,8 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "rounded_sf",
-          "canonical_answer": "20.74",
-          "canonical_latex": "20.74",
+          "canonical_answer": "32.67",
+          "canonical_latex": "32.67",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": 4,
@@ -1394,7 +1401,7 @@
             "content": [
               {
                 "type": "display_math",
-                "latex": "(4.86\\times 10^{7})(3.2\\times 10^{-4})=15552"
+                "latex": "(4.9\\times 10^{7})(3\\times 10^{-4})=14.7\\times10^{3}=14700"
               }
             ],
             "mark_type": "M",
@@ -1405,11 +1412,11 @@
             "content": [
               {
                 "type": "inline_math",
-                "latex": "\\frac{15552}{750}=20.736"
+                "latex": "\\frac{14700}{450}=32.666\\ldots"
               },
               {
                 "type": "text",
-                "text": ", so the answer is 20.74"
+                "text": ", so the answer is 32.67"
               }
             ],
             "mark_type": "A",
@@ -1438,7 +1445,7 @@
   },
   {
     "schema_version": "1.0.0",
-    "revision": 3,
+    "revision": 4,
     "stable_key": "n1-l5-002",
     "bank_key": "g3-sec1-n1-v1",
     "curriculum_version": "g3_math_v1_draft",
@@ -1447,7 +1454,7 @@
     "primary_outcome": "1.4",
     "title": "Smallest power above a target",
     "difficulty": 5,
-    "calculator_allowed": true,
+    "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
     "stem": [],
@@ -1458,7 +1465,7 @@
         "prompt": [
           {
             "type": "text",
-            "text": "Use your calculator to find the smallest positive integer "
+            "text": "By repeated multiplication, find the smallest positive integer "
           },
           {
             "type": "inline_math",
@@ -1470,7 +1477,7 @@
           },
           {
             "type": "inline_math",
-            "latex": "1.03^{n}>2"
+            "latex": "1.5^{n}>10"
           },
           {
             "type": "text",
@@ -1483,8 +1490,8 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "24",
-          "canonical_latex": "24",
+          "canonical_answer": "6",
+          "canonical_latex": "6",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
@@ -1496,7 +1503,15 @@
             "content": [
               {
                 "type": "text",
-                "text": "Use trial and improvement on your calculator."
+                "text": "Start with "
+              },
+              {
+                "type": "inline_math",
+                "latex": "1.5^1=1.5"
+              },
+              {
+                "type": "text",
+                "text": " and keep multiplying by 1.5."
               }
             ]
           },
@@ -1504,16 +1519,28 @@
             "stage": 2,
             "content": [
               {
+                "type": "inline_math",
+                "latex": "1.5^2=2.25"
+              },
+              {
                 "type": "text",
-                "text": "Test values of "
+                "text": ", "
               },
               {
                 "type": "inline_math",
-                "latex": "n"
+                "latex": "1.5^3=3.375"
               },
               {
                 "type": "text",
-                "text": " around 20, then adjust until you find the first power above 2."
+                "text": ", "
+              },
+              {
+                "type": "inline_math",
+                "latex": "1.5^4=5.0625"
+              },
+              {
+                "type": "text",
+                "text": ". Continue until the value first passes 10."
               }
             ]
           }
@@ -1524,11 +1551,11 @@
             "content": [
               {
                 "type": "inline_math",
-                "latex": "1.03^{23}=1.97\\ldots"
+                "latex": "1.5^{5}=5.0625\\times1.5=7.59375"
               },
               {
                 "type": "text",
-                "text": ", which is less than 2."
+                "text": ", which is less than 10."
               }
             ],
             "mark_type": "M",
@@ -1539,11 +1566,11 @@
             "content": [
               {
                 "type": "inline_math",
-                "latex": "1.03^{24}=2.03\\ldots"
+                "latex": "1.5^{6}=7.59375\\times1.5=11.390625"
               },
               {
                 "type": "text",
-                "text": ", which is greater than 2."
+                "text": ", which is greater than 10."
               }
             ],
             "mark_type": "M",
@@ -1554,7 +1581,7 @@
             "content": [
               {
                 "type": "inline_math",
-                "latex": "n=24"
+                "latex": "n=6"
               }
             ],
             "mark_type": "A",
