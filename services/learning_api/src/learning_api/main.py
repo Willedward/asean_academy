@@ -15,6 +15,7 @@ from fastapi.responses import JSONResponse
 from psycopg.rows import dict_row
 
 from . import __version__
+from .ai_usage import router as ai_usage_router
 from .config import REQUIRED_SCHEMA_REVISION, Settings
 from .content_sync import ContentSyncError, verify_database_content
 from .contracts import (
@@ -514,6 +515,7 @@ def create_app(
     application.include_router(tutor_evaluation_router)
     application.include_router(league_router)
     application.include_router(league_admin_router)
+    application.include_router(ai_usage_router)
 
     return application
 
