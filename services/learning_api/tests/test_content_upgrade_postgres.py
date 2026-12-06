@@ -15,7 +15,7 @@ from psycopg.conninfo import make_conninfo
 from psycopg.types.json import Jsonb
 from question_bank.catalogue_repository import CatalogueImporter
 from question_bank.course_repository import CourseImporter
-from question_bank.models import Question
+from question_bank.models import NumericResponse, Question
 from question_bank.repository import QuestionImporter
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -71,9 +71,19 @@ def predecessor_database():
             admin.execute(sql.SQL("drop database {} with (force)").format(sql.Identifier(name)))
 
 
+def _uses_exact_surd(question):
+    return any(getattr(part.response, "comparison_mode", None) == "exact_surd" for part in question.parts)
+
+
 def _previous_question(question):
     previous = question.model_copy(deep=True)
-    previous.revision = 1
+    previous.revision = question.revision - 1 if question.stable_key not in UPGRADE_KEYS else 1
+    # The predecessor schema predates exact_surd (migration 69), so its synthetic copy answers in a plain number.
+    for part in previous.parts:
+        if getattr(part.response, "comparison_mode", None) == "exact_surd":
+            part.response = NumericResponse(
+                type="numeric", comparison_mode="exact_numeric", canonical_answer="1", canonical_latex="1"
+            )
     previous.title = "Synthetic predecessor: " + previous.title
     for asset in previous.assets:
         asset.path = asset.path.replace(f"-r{question.revision}.", ".")
@@ -201,6 +211,8 @@ def test_bootstrap_upgrades_populated_predecessor_and_preserves_learner_pins(pre
             if question.stable_key in UPGRADE_KEYS:
                 question = _previous_question(question)
                 prior_questions[question.stable_key] = question
+            elif _uses_exact_surd(question):
+                question = _previous_question(question)
             questions.append(question)
         banks.append((bank.blueprint, questions))
     assert set(prior_questions) == UPGRADE_KEYS
