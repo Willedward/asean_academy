@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
+import { AdminAiUsage } from "@/components/admin-ai-usage";
 import { StudentPanel } from "@/components/admin-dashboard";
 import { requireAdministrator } from "@/lib/auth/admin";
 
@@ -24,6 +25,10 @@ export default async function StudentPage({
         academic={administrator.profile.role === "academic_admin"}
         learnerId={learnerId}
       />
+      <section aria-labelledby="student-ai-usage" className="mt-10">
+        <h2 id="student-ai-usage" className="mb-3 text-2xl font-bold">AI tutor usage</h2>
+        <AdminAiUsage studentId={learnerId} />
+      </section>
     </>
   );
 }

@@ -119,3 +119,30 @@ export async function setLeagueSwitch(enabled: boolean): Promise<LeagueSwitch> {
   if (error || !data) throw apiRequestError(error, response.status);
   return data;
 }
+
+export type AiUsageReport = components["schemas"]["AiUsageReport"];
+export type AiUsageQuery = {
+  grain: "day" | "week" | "month";
+  start?: string;
+  end?: string;
+  feature?: "tutor" | "essay_feedback";
+  student_id?: string;
+};
+
+export async function getAiUsage(query: AiUsageQuery): Promise<AiUsageReport> {
+  const { data, error, response } = await createApiClient().GET(
+    "/api/v1/admin/ai-usage",
+    { params: { query } },
+  );
+  if (error || !data) throw apiRequestError(error, response.status);
+  return data;
+}
+
+export async function getAiUsageCsv(query: AiUsageQuery): Promise<Blob> {
+  const { data, error, response } = await createApiClient().GET(
+    "/api/v1/admin/ai-usage/csv",
+    { params: { query }, parseAs: "blob" },
+  );
+  if (error || !data) throw apiRequestError(error, response.status);
+  return data as Blob;
+}
