@@ -13,6 +13,7 @@ from question_bank.course_validation import validate_course
 from question_bank.english_authoring import question_batch_map, validate_english_authoring
 from question_bank.english_validation import validate_english_foundation
 from question_bank.gat_bank import GAT_BANK_PATH, GatBankError, load_gat_bank
+from question_bank.practice import is_exact_form
 from question_bank.validation import validate_catalogue
 
 from .course_contracts import (
@@ -67,6 +68,7 @@ def public_lesson_section(section) -> dict:
         "title": section.title,
         "prompt": [block.model_dump(mode="json") for block in section.prompt],
         "response_type": section.response.type,
+        "exact_form": is_exact_form(section.response),
     }
 
 

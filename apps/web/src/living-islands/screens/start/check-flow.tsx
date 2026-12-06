@@ -4,14 +4,14 @@ import { useEffect, useRef, type ReactNode } from "react";
 
 import type { Stage } from "../../art/hornbill-art";
 import { AssetContext, Blocks, type AssetResolver } from "../../components/blocks";
-import { MathsKeys, insertAtCaret } from "../../components/maths-keys";
+import { MathsKeys, acceptsExact, insertAtCaret } from "../../components/maths-keys";
 import { readsAs } from "../../lib/answer-check";
 import { Buddy, EggBig, ObCard, ObDots, QTop, tw } from "./ob-parts";
 import { HornbillPortrait } from "../../components/hornbills";
 import { useFocusLook } from "../../lib/look";
 import { useCompact } from "../../components/compact";
 import { useStill } from "../../lib/viewport";
-import { isAnswered, partMax, topicLabel, type Answers, type CheckForm, type FinalResult, type ReadinessResult } from "./readiness-data";
+import { isAnswered, partMax, type Answers, type CheckForm, type FinalResult, type ReadinessResult } from "./readiness-data";
 
 /* ------------------------------------------------------------------------------------------------
  * One run of a readiness check (prototype newmod.js obRender steps intro/q/review/marking, egmod.js egRender).
@@ -151,7 +151,8 @@ export function CheckFlow({ kind, run, setRun, stage, egg, dots, dotsOf = 4, onL
       </ObCard>
     );
   } else if (run.step === "q") {
-    const q = items[run.n]!, t = q.group ? topicLabel(q.group) : null, vals = run.ans[run.n] ?? [], last = run.n === N - 1;
+    /* the topic and its level are not shown while answering (William, 7 Dec 2026): the report names them afterwards */
+    const q = items[run.n]!, vals = run.ans[run.n] ?? [], last = run.n === N - 1;
     const setVal = (k: number, v: string) => setRun({ ...run, ans: run.ans.map((a, i) => (i === run.n ? a.map((x, j) => (j === k ? v : x)) : a)) });
     const next = (ans: Answers = run.ans) => setRun(last ? { ...run, ans, step: "review" } : { ...run, ans, n: run.n + 1 });
     const skip = () => next(run.ans.map((a, i) => (i === run.n ? a.map(() => "") : a)));
@@ -171,7 +172,6 @@ export function CheckFlow({ kind, run, setRun, stage, egg, dots, dotsOf = 4, onL
               <span className="text-[15px] text-[#4e6667]">{say}</span>
             </div>
             <div className="flex flex-wrap items-center gap-2">
-              {t && <span className={`${PILL} bg-[#f3ead6] text-[13px]! text-[#4e6667]`}>Level {t.level} · {t.code} · {t.title}</span>}
               <span className={`${PILL} text-[13px]! ${q.calc ? "bg-[#e3f2f3] text-ns-ink" : "bg-[#f3ead6] text-[#4e6667]"}`}>{q.calc ? "Calculator allowed" : "No calculator"}</span>
               <span className={`${PILL} bg-[#f3ead6] text-[13px]! text-[#4e6667]`}>{q.marks} mark{q.marks === 1 ? "" : "s"}</span>
             </div>
@@ -186,7 +186,7 @@ export function CheckFlow({ kind, run, setRun, stage, egg, dots, dotsOf = 4, onL
                   value={vals[k] ?? ""} onChange={(e) => setVal(k, e.target.value)}
                   onFocus={(e) => { const el = e.currentTarget; window.setTimeout(() => el.scrollIntoView({ block: "center", behavior: "smooth" }), 250); }}
                   onKeyDown={(e) => { if (e.key === "Enter") { e.preventDefault(); const nx = document.getElementById(`rcAns${k + 1}`) as HTMLInputElement | null; if (nx) nx.focus(); else next(); } }} />
-                <div className="overflow-x-auto"><MathsKeys size="lg" onKey={(key) => { const el = document.getElementById(`rcAns${k}`) as HTMLInputElement | null; if (el) setVal(k, insertAtCaret(el, key)); }} /></div>
+                <div className="overflow-x-auto"><MathsKeys exact={acceptsExact(p.response)} size="lg" onKey={(key) => { const el = document.getElementById(`rcAns${k}`) as HTMLInputElement | null; if (el) setVal(k, insertAtCaret(el, key)); }} /></div>
                 {vals[k] ? <div className="min-h-0 text-[15px] text-[#4e6667] empty:hidden" dangerouslySetInnerHTML={{ __html: readsAs(vals[k]!) }} /> : null}
               </div>
             ))}
@@ -206,7 +206,6 @@ export function CheckFlow({ kind, run, setRun, stage, egg, dots, dotsOf = 4, onL
           <Buddy stage={stage} text={say} egg={(first || short) && egg} />
           <div className={PAPER} id="qPaper">
             <div className="flex flex-wrap items-center gap-2">
-              {t && <span className={`${PILL} bg-[#f3ead6] text-[#4e6667]`}>Level {t.level} · {t.code} · {t.title}</span>}
               <span className={`${PILL} ${q.calc ? "bg-[#e3f2f3] text-ns-ink" : "bg-[#f3ead6] text-[#4e6667]"}`}>{q.calc ? "Calculator allowed" : "No calculator"}</span>
               <span className={`${PILL} bg-[#f3ead6] text-[#4e6667]`}>{q.marks} mark{q.marks === 1 ? "" : "s"}</span>
             </div>
@@ -220,7 +219,7 @@ export function CheckFlow({ kind, run, setRun, stage, egg, dots, dotsOf = 4, onL
                   <input className="w-[260px] rounded-[14px] border-2 border-b-4 border-solid border-[#e8dcc3] bg-white px-3.5 py-2 li-title font-ns text-[24px] font-bold text-ns-ink focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-ns-ink" id={`rcAns${k}`} aria-label={`Answer${p.label ? ` to part ${p.label}` : ""}`} placeholder="Your answer" autoComplete="off" spellCheck={false}
                     value={vals[k] ?? ""} onChange={(e) => setVal(k, e.target.value)} onKeyDown={(e) => { if (e.key === "Enter") { e.preventDefault(); next(); } }} />
                 </div>
-                <MathsKeys onKey={(key) => { const el = document.getElementById(`rcAns${k}`) as HTMLInputElement | null; if (el) setVal(k, insertAtCaret(el, key)); }} />
+                <MathsKeys exact={acceptsExact(p.response)} onKey={(key) => { const el = document.getElementById(`rcAns${k}`) as HTMLInputElement | null; if (el) setVal(k, insertAtCaret(el, key)); }} />
                 {vals[k] ? <div className="min-h-0 text-[14px] text-[#4e6667] empty:hidden" dangerouslySetInnerHTML={{ __html: readsAs(vals[k]!) }} /> : null}
               </div>
             ))}

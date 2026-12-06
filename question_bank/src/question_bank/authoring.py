@@ -333,6 +333,7 @@ def build_blueprint(
                 "ordered_numeric_list",
                 "exact_relation",
                 "exact_ratio",
+                "exact_surd",
             ],
             "diagram_formats": ["svg"],
             "math_rendering": ["KaTeX", "MathJax"],

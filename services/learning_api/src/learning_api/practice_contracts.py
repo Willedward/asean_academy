@@ -63,6 +63,10 @@ class QuestionPartResponse(ApiModel):
     marks: int
     response_type: Literal["numeric", "algebraic_expression"]
     input_placeholder: str
+    exact_form: bool = Field(
+        default=False,
+        description="The answer is an exact value that may use square roots and pi; show the root and pi keys.",
+    )
 
 
 class QuestionAssetResponse(ApiModel):

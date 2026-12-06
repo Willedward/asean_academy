@@ -83,6 +83,9 @@ test("a learner works through a practice paper in the new UI: wrong, hint, right
     if (next.status === "completed" || !next.question) break;
     const key = next.question.stable_key;
     await onQuestion(page, sessionId);
+    /* no difficulty or topic while answering (William, 7 Dec 2026) */
+    await expect(page.getByLabel(/^Difficulty \d of 5$/)).toHaveCount(0);
+    await expect(page.getByText(/^Earlier lesson · /)).toHaveCount(0);
     const numeric = isAllNumeric(key);
 
     if (!wrongDone && numeric) {

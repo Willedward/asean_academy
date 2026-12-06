@@ -4361,6 +4361,12 @@ export interface components {
         };
         /** DiagnosticPartResponse */
         DiagnosticPartResponse: {
+            /**
+             * Exact Form
+             * @description The answer is an exact value that may use square roots and pi; show the root and pi keys.
+             * @default false
+             */
+            exact_form: boolean;
             /** Input Placeholder */
             input_placeholder: string;
             /** Label */
@@ -7322,6 +7328,12 @@ export interface components {
         };
         /** PublicActiveRecallSection */
         PublicActiveRecallSection: {
+            /**
+             * Exact Form
+             * @description The answer is an exact value that may use square roots and pi; show the root and pi keys.
+             * @default false
+             */
+            exact_form: boolean;
             /** Position */
             position: number;
             /** Prompt */
@@ -7390,6 +7402,12 @@ export interface components {
         };
         /** QuestionPartResponse */
         QuestionPartResponse: {
+            /**
+             * Exact Form
+             * @description The answer is an exact value that may use square roots and pi; show the root and pi keys.
+             * @default false
+             */
+            exact_form: boolean;
             /** Input Placeholder */
             input_placeholder: string;
             /** Label */
