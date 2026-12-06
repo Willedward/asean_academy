@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "revision": 3,
+  "revision": 4,
   "stable_key": "g5-l4-508",
   "bank_key": "g3-sec2-g5-v1",
   "curriculum_version": "g3_math_v1_draft",
@@ -9,7 +9,7 @@
   "primary_outcome": "5.6",
   "title": "External area of a joined solid",
   "difficulty": 4,
-  "calculator_allowed": true,
+  "calculator_allowed": false,
   "question_type": "structured",
   "status": "draft",
   "stem": [
@@ -29,21 +29,21 @@
       "prompt": [
         {
           "type": "text",
-          "text": "A buoy is painted all over the outside. The buoy's cone of radius 5 cm and slant height 13 cm is joined base-to-base to a hemisphere of radius 5 cm. Find the external surface area in cm², correct to 1 decimal place."
+          "text": "A buoy is painted all over the outside. The buoy's cone of radius 5 cm and slant height 13 cm is joined base-to-base to a hemisphere of radius 5 cm. Find the external surface area in cm². Leave your answer in terms of π."
         }
       ],
       "marks": 4,
       "primary_outcome": "5.6",
       "secondary_outcomes": [],
       "response": {
-        "type": "numeric",
-        "comparison_mode": "rounded_dp",
-        "canonical_answer": "361.3",
-        "canonical_latex": "361.3",
-        "accepted_answers": [],
-        "absolute_tolerance": null,
-        "rounding_precision": 1,
-        "unit": null
+        "type": "algebraic_expression",
+        "comparison_mode": "exact_surd",
+        "canonical_expression": "115\\pi",
+        "canonical_latex": "115\\pi",
+        "variables": [],
+        "domain_constraints": [],
+        "accepted_equivalents": [],
+        "checker_config": {}
       },
       "hints": [
         {
@@ -116,7 +116,7 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "S=361.283\\ldots=361.3\\text{ cm}^2"
+              "latex": "S=115\\pi\\text{ cm}^2"
             }
           ],
           "mark_type": "A",
@@ -131,7 +131,7 @@
       "asset_key": "g5-l4-508-diagram",
       "kind": "geometry",
       "format": "svg",
-      "path": "assets/g5-l4-508-diagram-r3.svg",
+      "path": "assets/g5-l4-508-diagram-r4.svg",
       "alt_text": "Solid made of a cone joined base to base with a hemisphere of radius r = 5 cm. The cone's slant height is l = 13 cm. The joined circular faces are hidden inside the solid. Not drawn to scale.",
       "generation_spec": {
         "renderer": "nextscholar-mensuration-svg-v2",

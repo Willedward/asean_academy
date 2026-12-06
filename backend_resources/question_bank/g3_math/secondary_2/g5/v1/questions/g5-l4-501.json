@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "revision": 3,
+  "revision": 4,
   "stable_key": "g5-l4-501",
   "bank_key": "g3-sec2-g5-v1",
   "curriculum_version": "g3_math_v1_draft",
@@ -9,7 +9,7 @@
   "primary_outcome": "5.6",
   "title": "Volume of a hollow spherical shell",
   "difficulty": 4,
-  "calculator_allowed": true,
+  "calculator_allowed": false,
   "question_type": "structured",
   "status": "draft",
   "stem": [
@@ -29,21 +29,21 @@
       "prompt": [
         {
           "type": "text",
-          "text": "A metal ball is hollow inside. The hollow spherical shell has outer radius 5 cm and inner radius 3 cm. Find the volume of metal in cm³, correct to 1 decimal place."
+          "text": "A metal ball is hollow inside. The hollow spherical shell has outer radius 5 cm and inner radius 3 cm. Find the volume of metal in cm³. Leave your answer in terms of π."
         }
       ],
       "marks": 4,
       "primary_outcome": "5.6",
       "secondary_outcomes": [],
       "response": {
-        "type": "numeric",
-        "comparison_mode": "rounded_dp",
-        "canonical_answer": "410.5",
-        "canonical_latex": "410.5",
-        "accepted_answers": [],
-        "absolute_tolerance": null,
-        "rounding_precision": 1,
-        "unit": null
+        "type": "algebraic_expression",
+        "comparison_mode": "exact_surd",
+        "canonical_expression": "\\frac{392}{3}\\pi",
+        "canonical_latex": "\\frac{392}{3}\\pi",
+        "variables": [],
+        "domain_constraints": [],
+        "accepted_equivalents": [],
+        "checker_config": {}
       },
       "hints": [
         {
@@ -105,7 +105,7 @@
             },
             {
               "type": "display_math",
-              "latex": "V=\\frac{500}{3}\\pi-36\\pi=\\frac{392}{3}\\pi=410.501\\ldots"
+              "latex": "V=\\frac{500}{3}\\pi-36\\pi=\\frac{392}{3}\\pi"
             }
           ],
           "mark_type": "M",
@@ -116,7 +116,7 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "V=410.5\\text{ cm}^3"
+              "latex": "V=\\frac{392}{3}\\pi\\text{ cm}^3"
             }
           ],
           "mark_type": "A",
@@ -131,7 +131,7 @@
       "asset_key": "g5-l4-501-diagram",
       "kind": "geometry",
       "format": "svg",
-      "path": "assets/g5-l4-501-diagram-r3.svg",
+      "path": "assets/g5-l4-501-diagram-r4.svg",
       "alt_text": "Hollow spherical shell: an outer sphere of radius R = 5 cm with a dashed concentric inner sphere of radius r = 3 cm. Not drawn to scale.",
       "generation_spec": {
         "renderer": "nextscholar-mensuration-svg-v2",

@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "revision": 3,
+  "revision": 4,
   "stable_key": "g5-l3-513",
   "bank_key": "g3-sec2-g5-v1",
   "curriculum_version": "g3_math_v1_draft",
@@ -9,7 +9,7 @@
   "primary_outcome": "5.6",
   "title": "Convert a sphere volume",
   "difficulty": 3,
-  "calculator_allowed": true,
+  "calculator_allowed": false,
   "question_type": "structured",
   "status": "draft",
   "stem": [
@@ -29,21 +29,21 @@
       "prompt": [
         {
           "type": "text",
-          "text": "A planetarium model of the Earth is a sphere. The sphere has radius 260 cm. Find its volume in m³, correct to 1 decimal place."
+          "text": "A planetarium model of the Earth is a sphere. The sphere has radius 600 cm. Find its volume in m³. Leave your answer in terms of π."
         }
       ],
       "marks": 3,
       "primary_outcome": "5.6",
       "secondary_outcomes": [],
       "response": {
-        "type": "numeric",
-        "comparison_mode": "rounded_dp",
-        "canonical_answer": "73.6",
-        "canonical_latex": "73.6",
-        "accepted_answers": [],
-        "absolute_tolerance": null,
-        "rounding_precision": 1,
-        "unit": null
+        "type": "algebraic_expression",
+        "comparison_mode": "exact_surd",
+        "canonical_expression": "288\\pi",
+        "canonical_latex": "288\\pi",
+        "variables": [],
+        "domain_constraints": [],
+        "accepted_equivalents": [],
+        "checker_config": {}
       },
       "hints": [
         {
@@ -51,7 +51,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Calculate in cubic centimetres before converting."
+              "text": "Calculate in cubic centimetres before converting, keeping π in your working."
             }
           ]
         },
@@ -75,7 +75,7 @@
             },
             {
               "type": "display_math",
-              "latex": "V=\\frac43\\pi(260)^3=73622176.6\\ldots\\text{ cm}^3"
+              "latex": "V=\\frac43\\pi(600)^3=288000000\\pi\\text{ cm}^3"
             }
           ],
           "mark_type": "M",
@@ -86,11 +86,11 @@
           "content": [
             {
               "type": "text",
-              "text": "There are 1,000,000 cm³ in 1 m³."
+              "text": "There are 1 000 000 cm³ in 1 m³."
             },
             {
               "type": "display_math",
-              "latex": "V=73622176.6\\ldots\\div1\\,000\\,000=73.6222\\ldots\\text{ m}^3"
+              "latex": "V=288000000\\pi\\div1\\,000\\,000=288\\pi\\text{ m}^3"
             }
           ],
           "mark_type": "M",
@@ -101,7 +101,7 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "V=73.6\\text{ m}^3"
+              "latex": "V=288\\pi\\text{ m}^3"
             }
           ],
           "mark_type": "A",
@@ -116,8 +116,8 @@
       "asset_key": "g5-l3-513-diagram",
       "kind": "geometry",
       "format": "svg",
-      "path": "assets/g5-l3-513-diagram-r3.svg",
-      "alt_text": "Sphere with radius r = 260 cm drawn from the centre to the surface. Not drawn to scale.",
+      "path": "assets/g5-l3-513-diagram-r4.svg",
+      "alt_text": "Sphere with radius r = 600 cm drawn from the centre to the surface. Not drawn to scale.",
       "generation_spec": {
         "renderer": "nextscholar-mensuration-svg-v2",
         "diagram_kind": "sphere",
@@ -126,7 +126,7 @@
         "template": "sphere_volume_radius",
         "inputs": {
           "radius": {
-            "value": 260,
+            "value": 600,
             "unit": "cm"
           },
           "answer_unit": "m³"
@@ -134,18 +134,17 @@
         "not_to_scale": true,
         "dimensions": {
           "radius": {
-            "value": 260,
+            "value": 600,
             "unit": "cm"
           },
           "answer_unit": "m³"
         },
         "forbidden_visible_labels": [
-          "73.6",
-          "73.62",
-          "2.6 m",
-          "73622176.6",
-          "73622176.64",
-          "23434666.666667π"
+          "904.8",
+          "904.78",
+          "6 m",
+          "904778684",
+          "288000000π"
         ],
         "unknowns": [],
         "solids": [
@@ -200,7 +199,7 @@
         "right_angles": [],
         "labels": [
           {
-            "text": "r = 260 cm",
+            "text": "r = 600 cm",
             "target": "segment:OE"
           }
         ],
@@ -220,7 +219,7 @@
         ],
         "min_phone_font_px": 13.13
       },
-      "sha256": "fc53da8d108e8e867fbcc2949719d136a04afc0e0916e0c59d7a911a5db42a99",
+      "sha256": "025896c8385c92bc4ee1e58c2a2411b6a4116c84d00d62ae16e2e1f45b27468e",
       "width": 600,
       "height": 460
     }
