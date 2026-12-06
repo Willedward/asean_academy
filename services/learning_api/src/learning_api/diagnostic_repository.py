@@ -433,8 +433,10 @@ class PostgresDiagnosticRepository:
         parts = connection.execute(
             """
             select parts.question_version_id, parts.position, parts.label,
-                   parts.prompt_blocks, parts.marks, parts.response_type
+                   parts.prompt_blocks, parts.marks, parts.response_type,
+                   coalesce(specs.comparison_mode::text = 'exact_surd', false) as exact_form
             from math_question_parts parts
+            left join math_answer_specs specs on specs.question_part_id = parts.id
             join diagnostic_form_items items
               on items.question_version_id = parts.question_version_id
             where items.form_id = %s
@@ -465,6 +467,7 @@ class PostgresDiagnosticRepository:
                     "marks": part["marks"],
                     "response_type": part["response_type"],
                     "input_placeholder": "Enter your final answer",
+                    "exact_form": part["exact_form"],
                 }
             )
         assets_by_version: dict[UUID, list[dict]] = defaultdict(list)
