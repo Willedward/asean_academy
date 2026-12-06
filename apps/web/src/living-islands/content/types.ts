@@ -16,6 +16,8 @@ export interface AnswerSpec {
   canonical_latex?: string;
   unit?: string;
   variables?: string[];
+  /** The answer is exact and may use √ and π (comparison mode exact_surd; the API's exact_form). */
+  exact?: boolean;
 }
 
 export type LessonSection =
@@ -23,7 +25,7 @@ export type LessonSection =
   | { stable_key: string; type: "worked_example"; title: string; prompt: ContentBlock[]; steps: { position: number; content: ContentBlock[] }[]; verification_note?: string }
   /* "Check yourself". From the API there is no `response` or `feedback` (the server marks it and sends the feedback
      with the result); `responseType` says which input to show. The preview's snapshot has all three. */
-  | { stable_key: string; type: "active_recall"; title: string; prompt: ContentBlock[]; response?: AnswerSpec; feedback?: ContentBlock[]; responseType?: "numeric" | "algebraic_expression" };
+  | { stable_key: string; type: "active_recall"; title: string; prompt: ContentBlock[]; response?: AnswerSpec; feedback?: ContentBlock[]; responseType?: "numeric" | "algebraic_expression"; exact?: boolean };
 
 export interface Lesson {
   key: string;

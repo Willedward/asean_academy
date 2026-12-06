@@ -58,6 +58,8 @@ test("a learner takes the readiness check in the new UI, resumes after a reload 
     await expect(
       page.getByText(`Readiness check · Q${k + 1} of ${total}`),
     ).toBeVisible();
+    /* no topic or level while answering (William, 7 Dec 2026); the report names them */
+    await expect(page.getByText(/^Level \d · /)).toHaveCount(0);
     const answers = correctAnswers(items[k]!.question.stable_key);
     const parts = [...items[k]!.question.parts].sort(
       (a, b) => a.position - b.position,
