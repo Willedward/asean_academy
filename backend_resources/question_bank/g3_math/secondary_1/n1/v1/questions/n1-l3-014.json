@@ -1,21 +1,21 @@
 {
   "schema_version": "1.0.0",
-  "revision": 2,
+  "revision": 3,
   "stable_key": "n1-l3-014",
   "bank_key": "g3-sec1-n1-v1",
   "curriculum_version": "g3_math_v1_draft",
   "school_level": "secondary_1",
   "topic_code": "N1",
   "primary_outcome": "1.4",
-  "title": "Calculator expression to significant figures",
+  "title": "Expression to significant figures",
   "difficulty": 3,
-  "calculator_allowed": true,
+  "calculator_allowed": false,
   "question_type": "structured",
   "status": "draft",
   "stem": [
     {
       "type": "text",
-      "text": "Use the full calculator display until the final rounding step."
+      "text": "Keep every digit until the final rounding step."
     }
   ],
   "parts": [
@@ -29,7 +29,7 @@
         },
         {
           "type": "inline_math",
-          "latex": "\\sqrt{83.2}+\\frac{17.35}{0.48}"
+          "latex": "\\sqrt{1.44}+\\frac{17.5}{0.6}"
         },
         {
           "type": "text",
@@ -42,8 +42,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "rounded_sf",
-        "canonical_answer": "45.3",
-        "canonical_latex": "45.3",
+        "canonical_answer": "30.4",
+        "canonical_latex": "30.4",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": 3,
@@ -55,7 +55,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Enter the square root and division as separate terms, then add."
+              "text": "Work out the square root and the division separately, then add."
             }
           ]
         },
@@ -63,8 +63,20 @@
           "stage": 2,
           "content": [
             {
+              "type": "inline_math",
+              "latex": "\\sqrt{1.44}=1.2"
+            },
+            {
               "type": "text",
-              "text": "Keep every calculator digit until the end, then look at the fourth significant digit to decide how to round."
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{17.5}{0.6}=\\frac{175}{6}=29.166\\ldots"
+            },
+            {
+              "type": "text",
+              "text": " Look at the fourth significant digit to decide how to round."
             }
           ]
         }
@@ -75,7 +87,7 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "\\sqrt{83.2}+\\frac{17.35}{0.48}=45.267236"
+              "latex": "\\sqrt{1.44}+\\frac{17.5}{0.6}=1.2+29.166\\ldots=30.366\\ldots"
             }
           ],
           "mark_type": "M",
@@ -86,7 +98,7 @@
           "content": [
             {
               "type": "text",
-              "text": "To 3 significant figures, the value is 45.3"
+              "text": "To 3 significant figures, the value is 30.4"
             }
           ],
           "mark_type": "A",
