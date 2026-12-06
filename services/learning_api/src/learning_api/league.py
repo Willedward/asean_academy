@@ -1,4 +1,4 @@
-"""The real league for enrolled learners, behind ASEAN_ACADEMY_LEAGUE_ENABLED.
+"""The real league for enrolled learners, opened by the staff switch (or ASEAN_ACADEMY_LEAGUE_ENABLED until set).
 
 It uses the engagement foundation unchanged: an append-only XP ledger fed only by verified completions of published
 content, one cohort league per policy, opt-in standings under made-up names, and private progress that stays when a
@@ -7,8 +7,9 @@ learner leaves. Points are delivered when a learner opens the league, so no back
 
 from __future__ import annotations
 
+import logging
 from datetime import date, datetime
-from typing import Annotated
+from typing import Annotated, Literal
 from uuid import UUID
 
 import psycopg
@@ -17,6 +18,8 @@ from pydantic import Field
 
 from .contracts import ApiModel
 from .dependencies import (
+    AdminLearnerDependency,
+    AdminWriteRateLimitDependency,
     EnrolledLearnerDependency,
     LearnerProgressWriteRateLimitDependency,
     PracticeSupportRateLimitDependency,
@@ -25,6 +28,7 @@ from .engagement_delivery import EngagementDeliveryRepository
 from .engagement_policy import EngagementPolicy, XpRule
 from .engagement_repository import EngagementError
 
+LOGGER = logging.getLogger("learning_api.league")
 LEAGUE_KEY = "nextscholar-beta-league"
 LEAGUE_TITLE = "NextScholar league"
 
@@ -141,23 +145,117 @@ class LeagueRepository(EngagementDeliveryRepository):
                     "assigned": membership is not None,
                     "eligible": account["eligible"],
                     "opted_in": opted_in,
-                    "alias": membership["public_alias"] if opted_in and account["eligible"] else None,
+                    "alias": membership["public_alias"]
+                    if opted_in and account["eligible"]
+                    else None,
                 },
             }
 
 
+class LeagueSwitch(ApiModel):
+    enabled: bool
+    source: Literal["staff", "deploy_setting"]
+    updated_at: datetime | None = None
+
+
+class LeagueSwitchUpdate(ApiModel):
+    enabled: bool
+
+
+def read_league_switch(settings) -> LeagueSwitch:
+    """The staff switch wins once set; until then the deploy setting decides."""
+    if not settings.database_url:
+        return LeagueSwitch(enabled=False, source="deploy_setting")
+    with psycopg.connect(settings.database_url) as connection:
+        row = connection.execute(
+            "select enabled, updated_at from feature_switches where switch_key = 'league'"
+        ).fetchone()
+    if row is None:
+        return LeagueSwitch(enabled=settings.league_enabled, source="deploy_setting")
+    return LeagueSwitch(enabled=row[0], source="staff", updated_at=row[1])
+
+
+def write_league_switch(settings, enabled: bool, administrator_id: UUID) -> LeagueSwitch:
+    with psycopg.connect(settings.database_url) as connection:
+        connection.execute(
+            """insert into feature_switches (switch_key, enabled, updated_by) values ('league', %s, %s)
+               on conflict (switch_key) do update
+               set enabled = excluded.enabled, updated_by = excluded.updated_by, updated_at = clock_timestamp()""",
+            (enabled, administrator_id),
+        )
+    return read_league_switch(settings)
+
+
 def league_gate(request: Request) -> None:
     settings = request.app.state.settings
-    if not settings.league_enabled or not settings.database_url:
-        raise HTTPException(404, detail={"code": "league_disabled", "message": "The league is not open yet."})
+    try:
+        enabled = read_league_switch(settings).enabled
+    except psycopg.Error:
+        enabled = False
+    if not enabled:
+        raise HTTPException(
+            404, detail={"code": "league_disabled", "message": "The league is not open yet."}
+        )
 
 
 router = APIRouter(prefix="/api/v1/league", tags=["league"], dependencies=[Depends(league_gate)])
+admin_router = APIRouter(prefix="/api/v1/admin/league-switch", tags=["admin"])
+
+
+def _admin_safe(call):
+    try:
+        return call()
+    except psycopg.Error as exc:
+        raise HTTPException(
+            503,
+            detail={
+                "code": "league_switch_unavailable",
+                "message": "The switch is unavailable. Try again soon.",
+            },
+        ) from exc
+
+
+@admin_router.get(
+    "",
+    response_model=LeagueSwitch,
+    operation_id="getLeagueSwitch",
+    summary="Whether the league is open to students",
+)
+def get_switch(request: Request, administrator: AdminLearnerDependency):
+    del administrator
+    return _admin_safe(lambda: read_league_switch(request.app.state.settings))
+
+
+@admin_router.put(
+    "",
+    response_model=LeagueSwitch,
+    operation_id="setLeagueSwitch",
+    summary="Open or close the league for students, without a redeploy",
+)
+def set_switch(
+    body: LeagueSwitchUpdate,
+    request: Request,
+    administrator: AdminLearnerDependency,
+    _limit: AdminWriteRateLimitDependency,
+):
+    settings = request.app.state.settings
+    if not settings.database_url:
+        raise HTTPException(
+            503,
+            detail={"code": "league_switch_unavailable", "message": "No database is configured."},
+        )
+    result = _admin_safe(
+        lambda: write_league_switch(settings, body.enabled, administrator.learner_id)
+    )
+    LOGGER.info("league_switch_changed", extra={"enabled": body.enabled})
+    return result
 
 
 def repository(request: Request, learner: EnrolledLearnerDependency) -> LeagueRepository:
     settings = request.app.state.settings
-    repo = LeagueRepository(settings.database_url, request.app.state.course_catalogue, settings.learner_timezone)
+    repo = LeagueRepository(
+        settings.database_url, request.app.state.course_catalogue, settings.learner_timezone
+    )
     return _safe(lambda: (repo.join(learner.learner_id), repo.deliver(), repo)[-1])
 
 
@@ -171,24 +269,48 @@ def _safe(call):
         raise HTTPException(exc.status, detail={"code": exc.code, "message": str(exc)}) from exc
     except psycopg.Error as exc:
         raise HTTPException(
-            503, detail={"code": "league_unavailable", "message": "The league is unavailable. Try again soon."}
+            503,
+            detail={
+                "code": "league_unavailable",
+                "message": "The league is unavailable. Try again soon.",
+            },
         ) from exc
 
 
-@router.get("/progress", response_model=LeagueProgress, operation_id="getLeagueProgress",
-            summary="The learner's own points, streak and league membership")
-def progress(learner: EnrolledLearnerDependency, repo: Repository, _limit: PracticeSupportRateLimitDependency):
+@router.get(
+    "/progress",
+    response_model=LeagueProgress,
+    operation_id="getLeagueProgress",
+    summary="The learner's own points, streak and league membership",
+)
+def progress(
+    learner: EnrolledLearnerDependency, repo: Repository, _limit: PracticeSupportRateLimitDependency
+):
     return _safe(lambda: repo.summary(learner.learner_id))
 
 
-@router.put("/opt-in", response_model=LeagueOptInReceipt, operation_id="setLeagueOptIn",
-            summary="Join or leave the league table; private points stay either way")
-def opt_in(body: LeagueOptIn, learner: EnrolledLearnerDependency, repo: Repository,
-           _limit: LearnerProgressWriteRateLimitDependency):
+@router.put(
+    "/opt-in",
+    response_model=LeagueOptInReceipt,
+    operation_id="setLeagueOptIn",
+    summary="Join or leave the league table; private points stay either way",
+)
+def opt_in(
+    body: LeagueOptIn,
+    learner: EnrolledLearnerDependency,
+    repo: Repository,
+    _limit: LearnerProgressWriteRateLimitDependency,
+):
     return _safe(lambda: repo.set_opt_in(learner.learner_id, LEAGUE_KEY, body.opted_in))
 
 
-@router.get("/standings", response_model=LeagueTable, operation_id="getLeagueStandings",
-            summary="This week's table, only for learners who joined it")
-def standings(learner: EnrolledLearnerDependency, repo: Repository, _limit: PracticeSupportRateLimitDependency):
+@router.get(
+    "/standings",
+    response_model=LeagueTable,
+    operation_id="getLeagueStandings",
+    summary="This week's table, only for learners who joined it",
+)
+def standings(
+    learner: EnrolledLearnerDependency, repo: Repository, _limit: PracticeSupportRateLimitDependency
+):
     return _safe(lambda: repo.leaderboard(learner.learner_id, LEAGUE_KEY))

@@ -14,6 +14,7 @@ import {
   Menu,
   Send,
   ShieldCheck,
+  Trophy,
   UserCog,
   Users,
   X,
@@ -60,6 +61,7 @@ const links: AdminLink[] = [
     icon: FlaskConical,
   },
   { href: "/admin/invitations", label: "Invitations", icon: Send },
+  { href: "/admin/league", label: "League", icon: Trophy },
   { href: "/admin/audit", label: "Audit history", icon: History },
   {
     href: "/admin/users",

@@ -69,3 +69,26 @@ def test_the_league_is_closed_unless_switched_on(context):  # noqa: F811
     response = request(app, "GET", "/api/v1/league/progress", "token")
     assert response.status_code == 404
     assert response.json()["error"]["code"] == "league_disabled"
+
+
+def test_the_staff_switch_overrides_the_deploy_setting(context):  # noqa: F811
+    from learning_api.config import Settings
+    from learning_api.league import read_league_switch, write_league_switch
+
+    url = context[0]
+    staff = _student(url)
+    off = Settings(environment="test", cors_origins=(), log_level="INFO", database_url=url, league_enabled=False)
+    on = Settings(environment="test", cors_origins=(), log_level="INFO", database_url=url, league_enabled=True)
+    with psycopg.connect(url) as connection:
+        connection.execute("delete from feature_switches")
+    # Until staff use the switch, the deploy setting decides.
+    assert read_league_switch(off).model_dump() == {"enabled": False, "source": "deploy_setting", "updated_at": None}
+    assert read_league_switch(on).enabled is True
+
+    opened = write_league_switch(off, True, staff)
+    assert (opened.enabled, opened.source) == (True, "staff")
+    assert opened.updated_at is not None
+    assert write_league_switch(on, False, staff).enabled is False  # Staff choice wins over the deploy setting.
+    with psycopg.connect(url) as connection:
+        assert connection.execute("select updated_by::text from feature_switches").fetchone()[0] == staff
+        connection.execute("delete from feature_switches")
