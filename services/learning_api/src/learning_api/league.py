@@ -35,7 +35,7 @@ def league_policy(timezone: str) -> EngagementPolicy:
     return EngagementPolicy(
         policy_key="nextscholar-league-v1",
         timezone=timezone,
-        daily_xp_cap=25,
+        daily_xp_cap=50,
         time_assignment="server_receipt",
         week_boundary="monday_0000",
         rules=[
