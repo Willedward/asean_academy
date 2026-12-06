@@ -34,6 +34,7 @@ from .conventions import (
 )
 from .course_catalogue import CourseCatalogue
 from .identity import E2ETokenVerifier, SupabaseTokenVerifier, TokenVerifier
+from .league import admin_router as league_admin_router
 from .league import router as league_router
 from .observability import configure_logging
 from .routers.admin import router as admin_router
@@ -512,6 +513,7 @@ def create_app(
     application.include_router(tutor_admin_router)
     application.include_router(tutor_evaluation_router)
     application.include_router(league_router)
+    application.include_router(league_admin_router)
 
     return application
 

@@ -100,3 +100,22 @@ export async function executeStudentDeletion(
   if (error || !data) throw apiRequestError(error, response.status);
   return data;
 }
+
+export type LeagueSwitch = components["schemas"]["LeagueSwitch"];
+
+export async function getLeagueSwitch(): Promise<LeagueSwitch> {
+  const { data, error, response } = await createApiClient().GET(
+    "/api/v1/admin/league-switch",
+  );
+  if (error || !data) throw apiRequestError(error, response.status);
+  return data;
+}
+
+export async function setLeagueSwitch(enabled: boolean): Promise<LeagueSwitch> {
+  const { data, error, response } = await createApiClient().PUT(
+    "/api/v1/admin/league-switch",
+    { body: { enabled } },
+  );
+  if (error || !data) throw apiRequestError(error, response.status);
+  return data;
+}
