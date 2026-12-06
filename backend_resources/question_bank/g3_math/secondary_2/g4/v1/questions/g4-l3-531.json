@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "revision": 4,
+  "revision": 5,
   "stable_key": "g4-l3-531",
   "bank_key": "g3-sec2-g4-v1",
   "curriculum_version": "g3_math_v1_draft",
@@ -9,7 +9,7 @@
   "primary_outcome": "4.3",
   "title": "Find an acute angle",
   "difficulty": 3,
-  "calculator_allowed": true,
+  "calculator_allowed": false,
   "question_type": "structured",
   "status": "draft",
   "stem": [
@@ -29,7 +29,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "A model staircase rises at angle θ to the floor. Its right-angled profile has an opposite side of 8 cm and an adjacent side of 15 cm relative to angle θ. Find θ correct to 1 decimal place."
+          "text": "A model staircase rises at angle θ to the floor. Its right-angled profile has a hypotenuse of 16 cm and an opposite side of 8 cm relative to angle θ. Find θ."
         }
       ],
       "marks": 3,
@@ -37,12 +37,12 @@
       "secondary_outcomes": [],
       "response": {
         "type": "numeric",
-        "comparison_mode": "rounded_dp",
-        "canonical_answer": "28.1",
-        "canonical_latex": "28.1^\\circ",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "30",
+        "canonical_latex": "30^\\circ",
         "accepted_answers": [],
         "absolute_tolerance": null,
-        "rounding_precision": 1,
+        "rounding_precision": null,
         "unit": {
           "canonical": "°",
           "accepted": [
@@ -58,7 +58,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Both named sides are relative to "
+              "text": "The two named sides are the opposite side and the hypotenuse relative to "
             },
             {
               "type": "inline_math",
@@ -66,7 +66,7 @@
             },
             {
               "type": "text",
-              "text": ", so use the tangent ratio."
+              "text": ", so use the sine ratio."
             }
           ]
         },
@@ -79,11 +79,11 @@
             },
             {
               "type": "inline_math",
-              "latex": "\\tan\\theta"
+              "latex": "\\sin\\theta"
             },
             {
               "type": "text",
-              "text": " as a fraction using the two given sides, then use the inverse tangent in degree mode."
+              "text": " as a fraction using the two given sides and simplify it. Which special angle has this sine?"
             }
           ]
         }
@@ -94,11 +94,11 @@
           "content": [
             {
               "type": "text",
-              "text": "Relative to θ, the opposite and adjacent sides are given, so use the tangent ratio."
+              "text": "Relative to θ, the opposite side and the hypotenuse are given, so use the sine ratio."
             },
             {
               "type": "display_math",
-              "latex": "\\tan\\theta=\\frac{8}{15}"
+              "latex": "\\sin\\theta=\\frac{8}{16}=\\frac{1}{2}"
             }
           ],
           "mark_type": "M",
@@ -109,7 +109,7 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "\\theta=\\tan^{-1}\\left(\\frac{8}{15}\\right)=28.072\\ldots^\\circ"
+              "latex": "\\sin30^\\circ=\\frac{1}{2}"
             }
           ],
           "mark_type": "M",
@@ -120,7 +120,7 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "\\theta=28.1^\\circ"
+              "latex": "\\theta=30^\\circ"
             }
           ],
           "mark_type": "A",
@@ -135,38 +135,39 @@
       "asset_key": "g4-l3-531-diagram",
       "kind": "geometry",
       "format": "svg",
-      "path": "assets/g4-l3-531-diagram-r4.svg",
-      "alt_text": "Right-angled triangle with the acute angle θ marked. Relative to θ, the opposite side is 8 cm and the adjacent side is 15 cm. Not drawn to scale.",
+      "path": "assets/g4-l3-531-diagram-r5.svg",
+      "alt_text": "Right-angled triangle with the acute angle θ marked. The hypotenuse is 16 cm and the side opposite θ is 8 cm. Not drawn to scale.",
       "generation_spec": {
         "renderer": "nextscholar-right-triangle-svg-v2",
         "diagram_kind": "right_triangle",
         "question_key": "g4-l3-531",
         "outcome": "4.3",
-        "template": "find_angle",
+        "template": "sine_angle",
         "inputs": {
-          "opposite": {
-            "value": 8,
+          "hypotenuse": {
+            "value": 16,
             "unit": "cm"
           },
-          "adjacent": {
-            "value": 15,
+          "opposite": {
+            "value": 8,
             "unit": "cm"
           }
         },
         "not_to_scale": true,
         "dimensions": {
-          "opposite": {
-            "value": 8,
+          "hypotenuse": {
+            "value": 16,
             "unit": "cm"
           },
-          "adjacent": {
-            "value": 15,
+          "opposite": {
+            "value": 8,
             "unit": "cm"
           }
         },
         "forbidden_visible_labels": [
-          "28.1",
-          "28.07"
+          "30",
+          "13.9",
+          "13.86"
         ],
         "unknowns": [
           {
@@ -178,12 +179,12 @@
         "drawn_to_scale": true,
         "viewbox": [
           600.0,
-          368.0
+          384.0
         ],
         "points": {
           "A": [
             120.0,
-            248.0
+            263.85
           ],
           "B": [
             120.0,
@@ -191,7 +192,7 @@
           ],
           "C": [
             480.0,
-            248.0
+            263.85
           ]
         },
         "segments": [
@@ -235,8 +236,8 @@
               "B"
             ],
             "marker_key": "angle-C",
-            "drawn_degrees": 28.07,
-            "degrees": 28.07
+            "drawn_degrees": 30.0,
+            "degrees": 30.0
           }
         ],
         "angle_markers": [
@@ -244,12 +245,12 @@
             "marker_key": "angle-C",
             "center": [
               480.0,
-              248.0
+              263.85
             ],
-            "radius": 49.2,
+            "radius": 46.0,
             "start_ray_point": [
               120.0,
-              248.0
+              263.85
             ],
             "end_ray_point": [
               120.0,
@@ -269,8 +270,8 @@
             "target": "segment:AB"
           },
           {
-            "text": "15 cm",
-            "target": "segment:AC"
+            "text": "16 cm",
+            "target": "segment:BC"
           }
         ],
         "relationships": [
@@ -280,15 +281,15 @@
               "AB",
               "AC"
             ],
-            "value": 0.5333,
+            "value": 0.5774,
             "tolerance": 0.02
           }
         ],
         "min_phone_font_px": 13.13
       },
-      "sha256": "13432bbda14585d25cf46f2f9377a0af95d9d838e3907b90115bff2d4aabf248",
+      "sha256": "67d07897e8a701dbb0dfdec91d768d58dc338f30615d6b3ddfd51805bf87d8df",
       "width": 600,
-      "height": 368
+      "height": 384
     }
   ],
   "provenance": {

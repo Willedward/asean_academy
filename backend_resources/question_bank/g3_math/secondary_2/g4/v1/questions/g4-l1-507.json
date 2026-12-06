@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "revision": 4,
+  "revision": 5,
   "stable_key": "g4-l1-507",
   "bank_key": "g3-sec2-g4-v1",
   "curriculum_version": "g3_math_v1_draft",
@@ -9,7 +9,7 @@
   "primary_outcome": "4.1",
   "title": "Find the hypotenuse",
   "difficulty": 1,
-  "calculator_allowed": true,
+  "calculator_allowed": false,
   "question_type": "structured",
   "status": "draft",
   "stem": [
@@ -29,7 +29,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "A long, thin triangular gusset plate strengthens a bridge model. It has perpendicular sides 24 cm and 143 cm. Calculate the hypotenuse c in centimetres. Enter the numerical value only."
+          "text": "A long, thin triangular gusset plate strengthens a bridge model. It has perpendicular sides 15 cm and 36 cm. Calculate the hypotenuse c in centimetres. Enter the numerical value only."
         }
       ],
       "marks": 1,
@@ -38,8 +38,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "145",
-        "canonical_latex": "145",
+        "canonical_answer": "39",
+        "canonical_latex": "39",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -64,7 +64,7 @@
             },
             {
               "type": "inline_math",
-              "latex": "24^{2}+143^{2}"
+              "latex": "15^{2}+36^{2}"
             },
             {
               "type": "text",
@@ -83,7 +83,7 @@
             },
             {
               "type": "display_math",
-              "latex": "c^2=24^2+143^2=21025,\\quad c=\\sqrt{21025}=145"
+              "latex": "c^2=15^2+36^2=1521,\\quad c=\\sqrt{1521}=39"
             }
           ],
           "mark_type": "A",
@@ -98,8 +98,8 @@
       "asset_key": "g4-l1-507-diagram",
       "kind": "geometry",
       "format": "svg",
-      "path": "assets/g4-l1-507-diagram-r4.svg",
-      "alt_text": "Right-angled triangle with perpendicular sides 24 cm and 143 cm, right angle marked; the hypotenuse is labelled c. Not drawn to scale.",
+      "path": "assets/g4-l1-507-diagram-r5.svg",
+      "alt_text": "Right-angled triangle with perpendicular sides 15 cm and 36 cm, right angle marked; the hypotenuse is labelled c. Not drawn to scale.",
       "generation_spec": {
         "renderer": "nextscholar-right-triangle-svg-v2",
         "diagram_kind": "right_triangle",
@@ -109,11 +109,11 @@
         "inputs": {
           "legs": [
             {
-              "value": 24,
+              "value": 15,
               "unit": "cm"
             },
             {
-              "value": 143,
+              "value": 36,
               "unit": "cm"
             }
           ]
@@ -122,17 +122,17 @@
         "dimensions": {
           "perpendicular_sides": [
             {
-              "value": 24,
+              "value": 15,
               "unit": "cm"
             },
             {
-              "value": 143,
+              "value": 36,
               "unit": "cm"
             }
           ]
         },
         "forbidden_visible_labels": [
-          "145"
+          "39"
         ],
         "unknowns": [
           {
@@ -141,15 +141,15 @@
           }
         ],
         "task": "find_hypotenuse",
-        "drawn_to_scale": false,
+        "drawn_to_scale": true,
         "viewbox": [
           600.0,
-          300.0
+          326.0
         ],
         "points": {
           "A": [
             120.0,
-            136.0
+            206.0
           ],
           "B": [
             120.0,
@@ -157,7 +157,7 @@
           ],
           "C": [
             480.0,
-            136.0
+            206.0
           ]
         },
         "segments": [
@@ -195,11 +195,11 @@
         ],
         "labels": [
           {
-            "text": "24 cm",
+            "text": "15 cm",
             "target": "segment:AB"
           },
           {
-            "text": "143 cm",
+            "text": "36 cm",
             "target": "segment:AC"
           },
           {
@@ -207,12 +207,22 @@
             "target": "segment:BC"
           }
         ],
-        "relationships": [],
+        "relationships": [
+          {
+            "type": "length_ratio",
+            "segments": [
+              "AB",
+              "AC"
+            ],
+            "value": 0.4167,
+            "tolerance": 0.02
+          }
+        ],
         "min_phone_font_px": 13.13
       },
-      "sha256": "f6d17f9c1f6c32987d5d9b5617ba751164d6068d617b47c3322c6ec0e6c193c7",
+      "sha256": "e9d1c6ceca6e262f9b4dad1d284fa0156166e4b2314fb79d3e7721a2074b2281",
       "width": 600,
-      "height": 300
+      "height": 326
     }
   ],
   "provenance": {
@@ -228,6 +238,6 @@
     "authored_by": "OpenAI Codex",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": "Pre-review cleanup: context rewritten, worked steps split by mark, duplicate numbers varied where listed; awaiting Mathematics and editorial review."
+    "review_notes": "Diagram regenerated from the content data with nextscholar-right-triangle-svg-v2; awaiting Mathematics and editorial review."
   }
 }

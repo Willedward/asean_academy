@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "revision": 4,
+  "revision": 5,
   "stable_key": "g4-l4-506",
   "bank_key": "g3-sec2-g4-v1",
   "curriculum_version": "g3_math_v1_draft",
@@ -9,7 +9,7 @@
   "primary_outcome": "4.2",
   "title": "Complete a right-angled specification",
   "difficulty": 4,
-  "calculator_allowed": true,
+  "calculator_allowed": false,
   "question_type": "structured",
   "status": "draft",
   "stem": [
@@ -29,7 +29,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "A solar-panel stand needs a rigid side support. The two shorter sides of a triangular frame for the stand are 20 cm and 99 cm. The angle between them must be 90°. How long must the longest side x be, in centimetres? Enter the numerical value only."
+          "text": "A solar-panel stand needs a rigid side support. The two shorter sides of a triangular frame for the stand are 30 cm and 72 cm. The angle between them must be 90°. How long must the longest side x be, in centimetres? Enter the numerical value only."
         }
       ],
       "marks": 4,
@@ -38,8 +38,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "101",
-        "canonical_latex": "101",
+        "canonical_answer": "78",
+        "canonical_latex": "78",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -64,7 +64,7 @@
             },
             {
               "type": "inline_math",
-              "latex": "x^{2}=20^{2}+99^{2}"
+              "latex": "x^{2}=30^{2}+72^{2}"
             },
             {
               "type": "text",
@@ -94,7 +94,7 @@
             },
             {
               "type": "display_math",
-              "latex": "x^2=20^2+99^2=400+9801=10201"
+              "latex": "x^2=30^2+72^2=900+5184=6084"
             }
           ],
           "mark_type": "M",
@@ -105,7 +105,7 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "x=\\sqrt{10201}"
+              "latex": "x=\\sqrt{6084}"
             }
           ],
           "mark_type": "M",
@@ -116,7 +116,7 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "x=101"
+              "latex": "x=78"
             }
           ],
           "mark_type": "A",
@@ -131,8 +131,8 @@
       "asset_key": "g4-l4-506-diagram",
       "kind": "geometry",
       "format": "svg",
-      "path": "assets/g4-l4-506-diagram-r4.svg",
-      "alt_text": "Triangle with shorter sides 20 cm and 99 cm meeting at a marked right angle; the longest side is labelled x. Not drawn to scale.",
+      "path": "assets/g4-l4-506-diagram-r5.svg",
+      "alt_text": "Triangle with shorter sides 30 cm and 72 cm meeting at a marked right angle; the longest side is labelled x. Not drawn to scale.",
       "generation_spec": {
         "renderer": "nextscholar-right-triangle-svg-v2",
         "diagram_kind": "right_triangle",
@@ -142,11 +142,11 @@
         "inputs": {
           "legs": [
             {
-              "value": 20,
+              "value": 30,
               "unit": "cm"
             },
             {
-              "value": 99,
+              "value": 72,
               "unit": "cm"
             }
           ]
@@ -155,17 +155,17 @@
         "dimensions": {
           "perpendicular_sides": [
             {
-              "value": 20,
+              "value": 30,
               "unit": "cm"
             },
             {
-              "value": 99,
+              "value": 72,
               "unit": "cm"
             }
           ]
         },
         "forbidden_visible_labels": [
-          "101"
+          "78"
         ],
         "unknowns": [
           {
@@ -174,15 +174,15 @@
           }
         ],
         "task": "find_hypotenuse",
-        "drawn_to_scale": false,
+        "drawn_to_scale": true,
         "viewbox": [
           600.0,
-          300.0
+          326.0
         ],
         "points": {
           "A": [
             120.0,
-            136.0
+            206.0
           ],
           "B": [
             120.0,
@@ -190,7 +190,7 @@
           ],
           "C": [
             480.0,
-            136.0
+            206.0
           ]
         },
         "segments": [
@@ -228,11 +228,11 @@
         ],
         "labels": [
           {
-            "text": "20 cm",
+            "text": "30 cm",
             "target": "segment:AB"
           },
           {
-            "text": "99 cm",
+            "text": "72 cm",
             "target": "segment:AC"
           },
           {
@@ -240,12 +240,22 @@
             "target": "segment:BC"
           }
         ],
-        "relationships": [],
+        "relationships": [
+          {
+            "type": "length_ratio",
+            "segments": [
+              "AB",
+              "AC"
+            ],
+            "value": 0.4167,
+            "tolerance": 0.02
+          }
+        ],
         "min_phone_font_px": 13.13
       },
-      "sha256": "899496af3604747b5e0ca6eea81a06ddba1d89f8f520ee68a0da13e64ff3777a",
+      "sha256": "008299d37cb2a3081c8ea651ac0962676278044f6130e6ccefdd2d8825da93c6",
       "width": 600,
-      "height": 300
+      "height": 326
     }
   ],
   "provenance": {

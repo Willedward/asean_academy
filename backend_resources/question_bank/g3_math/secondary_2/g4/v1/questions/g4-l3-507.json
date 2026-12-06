@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "revision": 4,
+  "revision": 5,
   "stable_key": "g4-l3-507",
   "bank_key": "g3-sec2-g4-v1",
   "curriculum_version": "g3_math_v1_draft",
@@ -9,7 +9,7 @@
   "primary_outcome": "4.3",
   "title": "Find an acute angle",
   "difficulty": 3,
-  "calculator_allowed": true,
+  "calculator_allowed": false,
   "question_type": "structured",
   "status": "draft",
   "stem": [
@@ -29,7 +29,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "The frame of a lean-to roof model is a right-angled triangle. It has an opposite side of 45 cm and an adjacent side of 28 cm relative to angle θ, the pitch of the roof. Find θ correct to 1 decimal place."
+          "text": "The frame of a lean-to roof model is a right-angled triangle. It has an opposite side of 45 cm and an adjacent side of 45 cm relative to angle θ, the pitch of the roof. Find θ."
         }
       ],
       "marks": 3,
@@ -37,12 +37,12 @@
       "secondary_outcomes": [],
       "response": {
         "type": "numeric",
-        "comparison_mode": "rounded_dp",
-        "canonical_answer": "58.1",
-        "canonical_latex": "58.1^\\circ",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "45",
+        "canonical_latex": "45^\\circ",
         "accepted_answers": [],
         "absolute_tolerance": null,
-        "rounding_precision": 1,
+        "rounding_precision": null,
         "unit": {
           "canonical": "°",
           "accepted": [
@@ -58,7 +58,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Both named sides are relative to "
+              "text": "The two named sides are the opposite side and the adjacent relative to "
             },
             {
               "type": "inline_math",
@@ -83,7 +83,7 @@
             },
             {
               "type": "text",
-              "text": " as a fraction using the two given sides, then use the inverse tangent in degree mode."
+              "text": " as a fraction using the two given sides and simplify it. Which special angle has this tangent?"
             }
           ]
         }
@@ -94,11 +94,11 @@
           "content": [
             {
               "type": "text",
-              "text": "Relative to θ, the opposite and adjacent sides are given, so use the tangent ratio."
+              "text": "Relative to θ, the opposite side and the adjacent are given, so use the tangent ratio."
             },
             {
               "type": "display_math",
-              "latex": "\\tan\\theta=\\frac{45}{28}"
+              "latex": "\\tan\\theta=\\frac{45}{45}=1"
             }
           ],
           "mark_type": "M",
@@ -109,7 +109,7 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "\\theta=\\tan^{-1}\\left(\\frac{45}{28}\\right)=58.109\\ldots^\\circ"
+              "latex": "\\tan45^\\circ=1"
             }
           ],
           "mark_type": "M",
@@ -120,7 +120,7 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "\\theta=58.1^\\circ"
+              "latex": "\\theta=45^\\circ"
             }
           ],
           "mark_type": "A",
@@ -135,8 +135,8 @@
       "asset_key": "g4-l3-507-diagram",
       "kind": "geometry",
       "format": "svg",
-      "path": "assets/g4-l3-507-diagram-r4.svg",
-      "alt_text": "Right-angled triangle with the acute angle θ marked. Relative to θ, the opposite side is 45 cm and the adjacent side is 28 cm. Not drawn to scale.",
+      "path": "assets/g4-l3-507-diagram-r5.svg",
+      "alt_text": "Right-angled triangle with the acute angle θ marked. Relative to θ, the opposite side is 45 cm and the adjacent side is 45 cm. Not drawn to scale.",
       "generation_spec": {
         "renderer": "nextscholar-right-triangle-svg-v2",
         "diagram_kind": "right_triangle",
@@ -149,7 +149,7 @@
             "unit": "cm"
           },
           "adjacent": {
-            "value": 28,
+            "value": 45,
             "unit": "cm"
           }
         },
@@ -160,13 +160,16 @@
             "unit": "cm"
           },
           "adjacent": {
-            "value": 28,
+            "value": 45,
             "unit": "cm"
           }
         },
-        "forbidden_visible_labels": [
-          "58.1",
-          "58.11"
+        "forbidden_visible_labels": [],
+        "forbidden_label_exemptions": [
+          {
+            "value": "45",
+            "reason": "equals a stated value shown on the diagram"
+          }
         ],
         "unknowns": [
           {
@@ -182,15 +185,15 @@
         ],
         "points": {
           "A": [
-            209.78,
+            155.0,
             346.0
           ],
           "B": [
-            209.78,
+            155.0,
             56.0
           ],
           "C": [
-            390.22,
+            445.0,
             346.0
           ]
         },
@@ -235,24 +238,24 @@
               "B"
             ],
             "marker_key": "angle-C",
-            "drawn_degrees": 58.11,
-            "degrees": 58.11
+            "drawn_degrees": 45.0,
+            "degrees": 45.0
           }
         ],
         "angle_markers": [
           {
             "marker_key": "angle-C",
             "center": [
-              390.22,
+              445.0,
               346.0
             ],
             "radius": 46.0,
             "start_ray_point": [
-              209.78,
+              155.0,
               346.0
             ],
             "end_ray_point": [
-              209.78,
+              155.0,
               56.0
             ],
             "large_arc": 0,
@@ -269,7 +272,7 @@
             "target": "segment:AB"
           },
           {
-            "text": "28 cm",
+            "text": "45 cm",
             "target": "segment:AC"
           }
         ],
@@ -280,13 +283,13 @@
               "AB",
               "AC"
             ],
-            "value": 1.6071,
+            "value": 1.0,
             "tolerance": 0.02
           }
         ],
         "min_phone_font_px": 13.13
       },
-      "sha256": "9ee3e169df76c56a5b4ad23b39d7597c0a268b4581dcebdd117f3cd7d6c11000",
+      "sha256": "f5c6a53b67d0e5eee5d737a29dc4cc1b8cf9e6b8d83c135af5d48eed79f0768c",
       "width": 600,
       "height": 466
     }

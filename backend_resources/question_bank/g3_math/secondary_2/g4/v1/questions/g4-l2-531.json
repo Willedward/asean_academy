@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "revision": 4,
+  "revision": 5,
   "stable_key": "g4-l2-531",
   "bank_key": "g3-sec2-g4-v1",
   "curriculum_version": "g3_math_v1_draft",
@@ -9,7 +9,7 @@
   "primary_outcome": "4.3",
   "title": "Find the vertical height",
   "difficulty": 2,
-  "calculator_allowed": true,
+  "calculator_allowed": false,
   "question_type": "structured",
   "status": "draft",
   "stem": [
@@ -29,21 +29,21 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Students measure a classroom block from a spot on the field. The sight line to the top of the wall makes an angle of 30° with level ground. The horizontal distance is 8 m. Find the vertical height x of the wall in metres, correct to 1 decimal place."
+          "text": "Students measure a classroom block from a spot on the field. The sight line to the top of the wall makes an angle of 30° with level ground. The horizontal distance is 8 m. Find the vertical height x of the wall in metres. Leave your answer in surd form."
         }
       ],
       "marks": 2,
       "primary_outcome": "4.3",
       "secondary_outcomes": [],
       "response": {
-        "type": "numeric",
-        "comparison_mode": "rounded_dp",
-        "canonical_answer": "4.6",
-        "canonical_latex": "4.6",
-        "accepted_answers": [],
-        "absolute_tolerance": null,
-        "rounding_precision": 1,
-        "unit": null
+        "type": "algebraic_expression",
+        "comparison_mode": "exact_surd",
+        "canonical_expression": "\\frac{8\\sqrt{3}}{3}",
+        "canonical_latex": "\\frac{8\\sqrt{3}}{3}",
+        "variables": [],
+        "domain_constraints": [],
+        "accepted_equivalents": [],
+        "checker_config": {}
       },
       "hints": [
         {
@@ -68,7 +68,15 @@
             },
             {
               "type": "text",
-              "text": " and round only the final answer."
+              "text": " with the exact value "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\tan 30^{\\circ}=\\frac{1}{\\sqrt{3}}"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         }
@@ -94,7 +102,7 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "x=8\\tan 30^\\circ=4.619\\ldots=4.6"
+              "latex": "x=8\\tan 30^\\circ=\\frac{8}{\\sqrt{3}}=\\frac{8\\sqrt{3}}{3}"
             }
           ],
           "mark_type": "A",
@@ -109,7 +117,7 @@
       "asset_key": "g4-l2-531-diagram",
       "kind": "geometry",
       "format": "svg",
-      "path": "assets/g4-l2-531-diagram-r4.svg",
+      "path": "assets/g4-l2-531-diagram-r5.svg",
       "alt_text": "Right-angled triangle on level ground. The sight line makes 30° with the ground, the horizontal distance is 8 m and the vertical height is labelled x. Not drawn to scale.",
       "generation_spec": {
         "renderer": "nextscholar-right-triangle-svg-v2",

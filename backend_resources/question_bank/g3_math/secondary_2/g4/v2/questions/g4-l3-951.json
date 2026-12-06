@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "revision": 1,
+  "revision": 2,
   "stable_key": "g4-l3-951",
   "bank_key": "g3-sec2-g4-v2",
   "curriculum_version": "g3_math_v1_draft",
@@ -9,13 +9,13 @@
   "primary_outcome": "4.1",
   "title": "Length of an access ramp",
   "difficulty": 3,
-  "calculator_allowed": true,
+  "calculator_allowed": false,
   "question_type": "structured",
   "status": "draft",
   "stem": [
     {
       "type": "text",
-      "text": "An access ramp rises 1.2 m over a horizontal distance of 6.5 m. The diagram is not drawn to scale."
+      "text": "An access ramp rises 1.2 m over a horizontal distance of 3.5 m. The diagram is not drawn to scale."
     },
     {
       "type": "asset_ref",
@@ -29,7 +29,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Find the ramp length in metres, correct to 2 decimal places."
+          "text": "Find the ramp length in metres."
         }
       ],
       "marks": 3,
@@ -37,12 +37,12 @@
       "secondary_outcomes": [],
       "response": {
         "type": "numeric",
-        "comparison_mode": "rounded_dp",
-        "canonical_answer": "6.61",
-        "canonical_latex": "6.61",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "3.7",
+        "canonical_latex": "3.7",
         "accepted_answers": [],
         "absolute_tolerance": null,
-        "rounding_precision": 2,
+        "rounding_precision": null,
         "unit": null
       },
       "hints": [
@@ -60,7 +60,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Use length² = 6.5² + 1.2²."
+              "text": "Use length² = 3.5² + 1.2²."
             }
           ]
         }
@@ -71,7 +71,7 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "L^2=6.5^2+1.2^2=43.69"
+              "latex": "L^2=3.5^2+1.2^2=12.25+1.44=13.69"
             }
           ],
           "mark_type": "M",
@@ -82,7 +82,7 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "L=\\sqrt{43.69}=6.61\\text{ m}\\text{ (2 d.p.)}"
+              "latex": "L=\\sqrt{13.69}=3.7\\text{ m}"
             }
           ],
           "mark_type": "A",
@@ -97,18 +97,18 @@
       "asset_key": "g4-l3-951-diagram",
       "kind": "geometry",
       "format": "svg",
-      "path": "assets/g4-l3-951-diagram.svg",
-      "alt_text": "A right-angled ramp triangle with horizontal distance 6.5 m and vertical rise 1.2 m.",
+      "path": "assets/g4-l3-951-diagram-r2.svg",
+      "alt_text": "A right-angled ramp triangle with horizontal distance 3.5 m and vertical rise 1.2 m.",
       "generation_spec": {
         "renderer": "hand-authored-svg-v1",
         "diagram_kind": "diagnostic_geometry",
         "question_key": "g4-l3-951",
         "not_to_scale": true,
         "relationships": [
-          "A right-angled ramp triangle with horizontal distance 6.5 m and vertical rise 1.2 m."
+          "A right-angled ramp triangle with horizontal distance 3.5 m and vertical rise 1.2 m."
         ]
       },
-      "sha256": "05ff40513e04d2033871d1925b2ff9a6728c2b6d242d10659c082eb3b80ca1f2",
+      "sha256": "eac6fdf54963fad846074da4ccbc6a0d911d2f313fa09f7cf452f19261c0473c",
       "width": 940,
       "height": 500
     }
