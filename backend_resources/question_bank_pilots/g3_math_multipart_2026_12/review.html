@@ -1,0 +1,2075 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Multi-part Maths Pilot</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<style>
+:root { --bg:#fafaf7; --card:#fff; --text:#1d1d1b; --muted:#6b6b66; --line:#e2e1da; --accent:#2f6f5e; --soft:#eef4f1; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#161716; --card:#202220; --text:#ecece6; --muted:#a3a39b; --line:#353733; --accent:#7cc4ad; --soft:#25302c; } }
+:root[data-theme="dark"] { --bg:#161716; --card:#202220; --text:#ecece6; --muted:#a3a39b; --line:#353733; --accent:#7cc4ad; --soft:#25302c; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--text); font:16px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; }
+main { max-width:1180px; margin:0 auto; padding:24px 16px 64px; }
+h1 { font-size:1.5rem; margin:0 0 8px; }
+h2 { font-size:1.05rem; margin:0 0 12px; color:var(--accent); }
+.small { font-size:.85rem; color:var(--muted); font-weight:normal; }
+.card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:16px; margin:16px 0; }
+.pair { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+@media (max-width:760px) { .pair { grid-template-columns:1fr; } }
+.q { min-width:0; }
+.pair .q:first-child { opacity:.85; border-right:1px dashed var(--line); padding-right:16px; }
+@media (max-width:760px) { .pair .q:first-child { border-right:0; padding-right:0; border-bottom:1px dashed var(--line); padding-bottom:12px; } }
+.qhead { font-weight:600; font-size:.8rem; text-transform:uppercase; letter-spacing:.04em; color:var(--muted); }
+.meta { font-size:.9rem; color:var(--muted); margin-bottom:8px; }
+.part { border-top:1px solid var(--line); padding-top:8px; margin-top:8px; }
+.answer { background:var(--soft); border-radius:6px; padding:4px 8px; }
+.marks { color:var(--muted); font-size:.85rem; white-space:nowrap; }
+details summary { cursor:pointer; color:var(--accent); font-size:.9rem; }
+ol { padding-left:22px; }
+ol.hints li { color:var(--muted); }
+.tex.display { overflow-x:auto; overflow-y:hidden; }
+.katex { font-size:1.05em; }
+</style>
+</head>
+<body>
+<main>
+<h1>Multi-part maths pilot (December 2026)</h1>
+<p class="small">Draft questions for review. Not loaded by the app. Converted questions show the bank version on the left and the new version on the right.</p>
+<p><b>Mixed: 25 questions.</b> level 2: 3, level 3: 18, level 4: 4.<br><span class="small">G1 + N7 (1), G2 + G5 + N7 (1), G4 + N5 + N7 (1), G4 + N6 (1), G5 + G4 + N3 (1), N1 + G5 (1), N2 + G5 (2), N2 + N3 (1), N2 + N4 (1), N4 + N3 (1), N4 + N7 + N2 (1), N5 + G5 (1), N5 + N1 (1), N5 + N7 (1), N5 + N7 + G5 (1), N6 + N7 (2), N7 + G1 (1), N7 + N3 (1), N7 + N3 + N5 (1), S1 + N3 (2), S1 + N3 + N2 (1), S2 + N2 + N7 (1)</span></p>
+<p><b>Converted: 25 questions.</b> level 2: 16, level 3: 9.<br><span class="small">G1 (2), G2 (2), G4 (2), G5 (2), N1 (2), N2 (2), N3 (2), N4 (2), N5 (2), N6 (2), N7 (2), S1 (2), S2 (1)</span></p>
+<section class="card"><h2>mx1-l2-004 <span class="small">Sec 1 &middot; N7 + G1</span></h2><div class="q"><div class="qhead">New question</div>
+<div class="meta">Mixed: triangle angles and a regular polygon &middot; r1 &middot; level 2 &middot; 6 marks</div>
+<p class="stem">The three angles of a triangle are <span class="tex" data-tex="2x^\circ"></span>, <span class="tex" data-tex="3x^\circ"></span> and <span class="tex" data-tex="(x+60)^\circ"></span>.</p>
+<div class="part">
+<p><b>(a)</b> Find the value of <span class="tex" data-tex="x"></span>. <span class="marks">[2]</span></p>
+<p class="answer">Answer: <span class="tex" data-tex="20"></span> <span class="small">(exact_numeric; outcomes 7.4 + 1.4)</span></p>
+<details><summary>Hints and solution</summary><ol class="hints">
+<li>The angles in a triangle add up to <span class="tex" data-tex="180^\circ"></span>.</li>
+<li>Collect the <span class="tex" data-tex="x"></span> terms after forming your equation.</li>
+</ol><ol class="solution">
+<li><div class="tex display" data-tex="2x+3x+x+60=180"></div> <span class="marks">M1</span></li>
+<li><div class="tex display" data-tex="6x=120,\quad x=20"></div> <span class="marks">A1</span></li>
+</ol></details></div>
+<div class="part">
+<p><b>(b)</b> Find the size of the smallest angle of the triangle, in degrees. <span class="marks">[1]</span></p>
+<p class="answer">Answer: <span class="tex" data-tex="40"></span> <span class="small">(exact_numeric; outcomes 7.2 + 1.4)</span></p>
+<details><summary>Hints and solution</summary><ol class="hints">
+<li>Substitute your value of <span class="tex" data-tex="x"></span> into each expression.</li>
+<li>Compare the three angles you get.</li>
+</ol><ol class="solution">
+<li>The angles are <span class="tex" data-tex="40^\circ"></span>, <span class="tex" data-tex="60^\circ"></span> and <span class="tex" data-tex="80^\circ"></span>.<div class="tex display" data-tex="\text{Smallest angle}=40^\circ"></div> <span class="marks">B1</span></li>
+</ol></details></div>
+<div class="part">
+<p><b>(c)</b> A regular polygon has each exterior angle equal to the smallest angle of the triangle. How many sides does the polygon have? <span class="marks">[2]</span></p>
+<p class="answer">Answer: <span class="tex" data-tex="9"></span> <span class="small">(exact_numeric; outcomes 7.2 + 1.6)</span></p>
+<details><summary>Hints and solution</summary><ol class="hints">
+<li>The exterior angles of any convex polygon add up to <span class="tex" data-tex="360^\circ"></span>.</li>
+<li>All the exterior angles of a regular polygon are equal.</li>
+</ol><ol class="solution">
+<li><div class="tex display" data-tex="\text{Number of sides}=\frac{360}{40}"></div> <span class="marks">M1</span></li>
+<li><div class="tex display" data-tex="=9"></div> <span class="marks">A1</span></li>
+</ol></details></div>
+<div class="part">
+<p><b>(d)</b> Find the size of one interior angle of this polygon, in degrees. <span class="marks">[1]</span></p>
+<p class="answer">Answer: <span class="tex" data-tex="140"></span> <span class="small">(exact_numeric; outcomes 7.2 + 1.6)</span></p>
+<details><summary>Hints and solution</summary><ol class="hints">
+<li>An interior angle and its exterior angle lie on a straight line.</li>
+<li>Subtract the exterior angle from <span class="tex" data-tex="180^\circ"></span>.</li>
+</ol><ol class="solution">
+<li><div class="tex display" data-tex="180^\circ-40^\circ=140^\circ"></div> <span class="marks">B1</span></li>
+</ol></details></div>
+</div></section>
+<section class="card"><h2>mx1-l2-007 <span class="small">Sec 1 &middot; N6 + N7</span></h2><div class="q"><div class="qhead">New question</div>
+<div class="meta">Mixed: straight-line graph and equations &middot; r1 &middot; level 2 &middot; 6 marks</div>
+<p class="stem">A straight line L passes through the points <span class="tex" data-tex="A(-2,-1)"></span> and <span class="tex" data-tex="B(4,11)"></span>.</p>
+<div class="part">
+<p><b>(a)</b> Find the gradient of L. <span class="marks">[1]</span></p>
+<p class="answer">Answer: <span class="tex" data-tex="2"></span> <span class="small">(exact_numeric; outcomes 6.5)</span></p>
+<details><summary>Hints and solution</summary><ol class="hints">
+<li>Gradient is the vertical change divided by the horizontal change.</li>
+<li>Subtract the coordinates in the same order for both changes.</li>
+</ol><ol class="solution">
+<li><div class="tex display" data-tex="\frac{11-(-1)}{4-(-2)}=\frac{12}{6}=2"></div> <span class="marks">B1</span></li>
+</ol></details></div>
+<div class="part">
+<p><b>(b)</b> Find an expression for <span class="tex" data-tex="y"></span> in terms of <span class="tex" data-tex="x"></span> for the line L. <span class="marks">[2]</span></p>
+<p class="answer">Answer: <span class="tex" data-tex="2x+3"></span> <span class="small">(symbolic_equivalence; outcomes 6.3 + 7.2)</span></p>
+<details><summary>Hints and solution</summary><ol class="hints">
+<li>The equation has the form <span class="tex" data-tex="y=mx+c"></span>, where <span class="tex" data-tex="m"></span> is the gradient.</li>
+<li>Substitute the coordinates of one point to find <span class="tex" data-tex="c"></span>.</li>
+</ol><ol class="solution">
+<li>Using <span class="tex" data-tex="B(4,11)"></span>: <span class="tex" data-tex="11=2(4)+c"></span>, so <span class="tex" data-tex="c=3"></span>. <span class="marks">M1</span></li>
+<li><div class="tex display" data-tex="y=2x+3"></div> <span class="marks">A1</span></li>
+</ol></details></div>
+<div class="part">
+<p><b>(c)</b> The point <span class="tex" data-tex="C(k,19)"></span> lies on L. Find the value of <span class="tex" data-tex="k"></span>. <span class="marks">[1]</span></p>
+<p class="answer">Answer: <span class="tex" data-tex="8"></span> <span class="small">(exact_numeric; outcomes 6.3 + 7.2)</span></p>
+<details><summary>Hints and solution</summary><ol class="hints">
+<li>The coordinates of C satisfy the equation of L.</li>
+<li>Substitute <span class="tex" data-tex="y=19"></span> and solve for <span class="tex" data-tex="x"></span>.</li>
+</ol><ol class="solution">
+<li><div class="tex display" data-tex="2k+3=19,\quad k=8"></div> <span class="marks">B1</span></li>
+</ol></details></div>
+<div class="part">
+<p><b>(d)</b> L crosses the <span class="tex" data-tex="x"></span>-axis at the point P. Find the <span class="tex" data-tex="x"></span>-coordinate of P. <span class="marks">[2]</span></p>
+<p class="answer">Answer: <span class="tex" data-tex="-\frac{3}{2}"></span> <span class="small">(exact_numeric; outcomes 6.1 + 7.2)</span></p>
+<details><summary>Hints and solution</summary><ol class="hints">
+<li>Every point on the <span class="tex" data-tex="x"></span>-axis has <span class="tex" data-tex="y"></span>-coordinate 0.</li>
+<li>Form an equation using <span class="tex" data-tex="y=0"></span> and solve it.</li>
+</ol><ol class="solution">
+<li><div class="tex display" data-tex="2x+3=0"></div> <span class="marks">M1</span></li>
+<li><div class="tex display" data-tex="x=-\frac{3}{2}"></div> <span class="marks">A1</span></li>
+</ol></details></div>
+</div></section>
+<section class="card"><h2>mx1-l2-010 <span class="small">Sec 1 &middot; S1 + N3</span></h2><div class="q"><div class="qhead">New question</div>
+<div class="meta">Mixed: frequency table and percentages &middot; r1 &middot; level 2 &middot; 6 marks</div>
+<p class="stem">In a class of 25 students, 3 students read 0 books last month, 7 read 1 book, 8 read 2 books, <span class="tex" data-tex="p"></span> read 3 books and 2 read 4 books.</p>
+<div class="part">
+<p><b>(a)</b> Find the value of <span class="tex" data-tex="p"></span>. <span class="marks">[1]</span></p>
+<p class="answer">Answer: <span class="tex" data-tex="5"></span> <span class="small">(exact_numeric; outcomes 1.1)</span></p>
+<details><summary>Hints and solution</summary><ol class="hints">
+<li>The frequencies add up to the number of students.</li>
+<li>Subtract the known frequencies from 25.</li>
+</ol><ol class="solution">
+<li><div class="tex display" data-tex="p=25-(3+7+8+2)=5"></div> <span class="marks">B1</span></li>
+</ol></details></div>
+<div class="part">
+<p><b>(b)</b> What percentage of the students read at least 3 books? <span class="marks">[2]</span></p>
+<p class="answer">Answer: <span class="tex" data-tex="28\%"></span> <span class="small">(exact_numeric; outcomes 1.2 + 3.1)</span></p>
+<details><summary>Hints and solution</summary><ol class="hints">
+<li>At least 3 books means 3 books or 4 books.</li>
+<li>Add those two frequencies and write the total as a percentage of 25.</li>
+</ol><ol class="solution">
+<li><span class="tex" data-tex="5+2=7"></span> students read at least 3 books. <span class="marks">M1</span></li>
+<li><div class="tex display" data-tex="\frac{7}{25}\times 100\%=28\%"></div> <span class="marks">A1</span></li>
+</ol></details></div>
+<div class="part">
+<p><b>(c)</b> The data are shown in a pie chart. Find the angle of the sector for students who read 2 books, in degrees. <span class="marks">[2]</span></p>
+<p class="answer">Answer: <span class="tex" data-tex="115.2"></span> <span class="small">(exact_numeric; outcomes 1.2)</span></p>
+<details><summary>Hints and solution</summary><ol class="hints">
+<li>The 25 students are shown by the full <span class="tex" data-tex="360^\circ"></span>.</li>
+<li>Find the angle for one student first.</li>
+</ol><ol class="solution">
+<li>One student <span class="tex" data-tex="=\frac{360^\circ}{25}=14.4^\circ"></span> <span class="marks">M1</span></li>
+<li><div class="tex display" data-tex="8\times 14.4^\circ=115.2^\circ"></div> <span class="marks">A1</span></li>
+</ol></details></div>
+<div class="part">
+<p><b>(d)</b> Find the total number of books read by the 25 students. <span class="marks">[1]</span></p>
+<p class="answer">Answer: <span class="tex" data-tex="46"></span> <span class="small">(exact_numeric; outcomes 1.1)</span></p>
+<details><summary>Hints and solution</summary><ol class="hints">
+<li>Multiply each number of books by its frequency.</li>
+<li>Add the five products.</li>
+</ol><ol class="solution">
+<li><div class="tex display" data-tex="0(3)+1(7)+2(8)+3(5)+4(2)=46"></div> <span class="marks">B1</span></li>
+</ol></details></div>
+</div></section>
+<section class="card"><h2>mx1-l3-001 <span class="small">Sec 1 &middot; N2 + G5</span></h2><div class="q"><div class="qhead">New question</div>
+<div class="meta">Mixed: ratio and the area of a garden &middot; r1 &middot; level 3 &middot; 5 marks</div>
+<p class="stem">A rectangular garden has a perimeter of 64 m. The ratio of its length to its width is <span class="tex" data-tex="5:3"></span>.</p>
+<div class="part">
+<p><b>(a)</b> Find the length of the garden, in metres. <span class="marks">[2]</span></p>
+<p class="answer">Answer: <span class="tex" data-tex="20"></span> <span class="small">(exact_numeric; outcomes 2.3 + 5.2)</span></p>
+<details><summary>Hints and solution</summary><ol class="hints">
+<li>The length and the width together make up half of the perimeter.</li>
+<li>Split half of the perimeter into <span class="tex" data-tex="5+3"></span> equal parts.</li>
+</ol><ol class="solution">
+<li>Length + width <span class="tex" data-tex="=64\div 2=32"></span> m <span class="marks">M1</span></li>
+<li><div class="tex display" data-tex="\text{Length}=\frac{5}{8}\times 32=20\text{ m}"></div> <span class="marks">A1</span></li>
+</ol></details></div>
+<div class="part">
+<p><b>(b)</b> Find the area of the garden, in square metres. <span class="marks">[1]</span></p>
+<p class="answer">Answer: <span class="tex" data-tex="240"></span> <span class="small">(exact_numeric; outcomes 2.3 + 5.2)</span></p>
+<details><summary>Hints and solution</summary><ol class="hints">
+<li>Find the width first, using the same ratio.</li>
+<li>The area of a rectangle is its length multiplied by its width.</li>
+</ol><ol class="solution">
+<li>Width <span class="tex" data-tex="=32-20=12"></span> m</li>
+<li><div class="tex display" data-tex="\text{Area}=20\times 12=240\text{ m}^2"></div> <span class="marks">B1</span></li>
+</ol></details></div>
+<div class="part">
+<p><b>(c)</b> A straight fence parallel to the width divides the garden into a lawn and a vegetable patch. The areas of the lawn and the vegetable patch are in the ratio <span class="tex" data-tex="3:1"></span>. Find the length of the vegetable patch, in metres. <span class="marks">[2]</span></p>
+<p class="answer">Answer: <span class="tex" data-tex="5"></span> <span class="small">(exact_numeric; outcomes 2.3 + 5.2)</span></p>
+<details><summary>Hints and solution</summary><ol class="hints">
+<li>Find the area of the vegetable patch as a fraction of the whole garden.</li>
+<li>The vegetable patch is a rectangle with the same width as the garden.</li>
+</ol><ol class="solution">
+<li>Area of the vegetable patch <span class="tex" data-tex="=\frac{1}{4}\times 240=60"></span> square metres <span class="marks">M1</span></li>
+<li><div class="tex display" data-tex="\text{Length}=60\div 12=5\text{ m}"></div> <span class="marks">A1</span></li>
+</ol></details></div>
+</div></section>
+<section class="card"><h2>mx1-l3-002 <span class="small">Sec 1 &middot; S1 + N3 + N2</span></h2><div class="q"><div class="qhead">New question</div>
+<div class="meta">Mixed: pie chart, percentages and ratio &middot; r1 &middot; level 3 &middot; 6 marks</div>
+<p class="stem">A pie chart shows how 240 students travel to school. Each student uses exactly one of four ways: bus, walking, MRT or car. The bus sector has an angle of <span class="tex" data-tex="135^\circ"></span>.</p>
+<div class="part">
+<p><b>(a)</b> Find the number of students who travel by bus. <span class="marks">[2]</span></p>
+<p class="answer">Answer: <span class="tex" data-tex="90"></span> <span class="small">(exact_numeric; outcomes 1.2)</span></p>
+<details><summary>Hints and solution</summary><ol class="hints">
+<li>The whole pie chart is <span class="tex" data-tex="360^\circ"></span> and stands for all 240 students.</li>
+<li>Work out the fraction of the circle taken up by the bus sector.</li>
+</ol><ol class="solution">
+<li><span class="tex" data-tex="\frac{135}{360}=\frac{3}{8}"></span> of the students travel by bus. <span class="marks">M1</span></li>
+<li><div class="tex display" data-tex="\frac{3}{8}\times 240=90"></div> <span class="marks">A1</span></li>
+</ol></details></div>
+<div class="part">
+<p><b>(b)</b> 25% of the students walk to school. Find the angle of the walking sector, in degrees. <span class="marks">[1]</span></p>
+<p class="answer">Answer: <span class="tex" data-tex="90"></span> <span class="small">(exact_numeric; outcomes 1.2 + 3.1)</span></p>
+<details><summary>Hints and solution</summary><ol class="hints">
+<li>The same percentage of <span class="tex" data-tex="360^\circ"></span> is used for the walking sector.</li>
+<li>Change 25% to a fraction first.</li>
+</ol><ol class="solution">
+<li><div class="tex display" data-tex="25\%\times 360^\circ=90^\circ"></div> <span class="marks">B1</span></li>
+</ol></details></div>
+<div class="part">
+<p><b>(c)</b> The rest of the students travel by MRT or by car in the ratio <span class="tex" data-tex="4:1"></span>. What percentage of all the students travel by MRT? <span class="marks">[3]</span></p>
+<p class="answer">Answer: <span class="tex" data-tex="30\%"></span> <span class="small">(exact_numeric; outcomes 1.2 + 3.1, 2.3)</span></p>
+<details><summary>Hints and solution</summary><ol class="hints">
+<li>Find how many students walk. Then find how many are left for MRT and car.</li>
+<li>Share the remaining students in the ratio <span class="tex" data-tex="4:1"></span>. Then write the MRT number as a percentage of 240.</li>
+</ol><ol class="solution">
+<li>Walking: <span class="tex" data-tex="\frac{25}{100}\times 240=60"></span> students. MRT and car: <span class="tex" data-tex="240-90-60=90"></span> students. <span class="marks">M1</span></li>
+<li>MRT: <span class="tex" data-tex="\frac{4}{5}\times 90=72"></span> students. <span class="marks">M1</span></li>
+<li><div class="tex display" data-tex="\frac{72}{240}\times 100\%=30\%"></div> <span class="marks">A1</span></li>
+</ol></details></div>
+</div></section>
+<section class="card"><h2>mx1-l3-003 <span class="small">Sec 1 &middot; N5 + N7</span></h2><div class="q"><div class="qhead">New question</div>
+<div class="meta">Mixed: matchstick pattern and equations &middot; r1 &middot; level 3 &middot; 7 marks</div>
+<p class="stem">A sequence of shapes is made with matchsticks. Pattern 1 uses 6 matchsticks, Pattern 2 uses 11 and Pattern 3 uses 16. Each new pattern adds the same number of matchsticks.</p>
+<div class="part">
+<p><b>(a)</b> How many matchsticks are used in Pattern 6? <span class="marks">[1]</span></p>
+<p class="answer">Answer: <span class="tex" data-tex="31"></span> <span class="small">(exact_numeric; outcomes 5.5)</span></p>
+<details><summary>Hints and solution</summary><ol class="hints">
+<li>Find how many matchsticks are added each time.</li>
+<li>Keep adding the same number from Pattern 3 until you reach Pattern 6.</li>
+</ol><ol class="solution">
+<li><div class="tex display" data-tex="16+5+5+5=31"></div> <span class="marks">B1</span></li>
+</ol></details></div>
+<div class="part">
+<p><b>(b)</b> Find an expression, in terms of <span class="tex" data-tex="n"></span>, for the number of matchsticks in Pattern <span class="tex" data-tex="n"></span>. <span class="marks">[2]</span></p>
+<p class="answer">Answer: <span class="tex" data-tex="5n+1"></span> <span class="small">(symbolic_equivalence; outcomes 5.5)</span></p>
+<details><summary>Hints and solution</summary><ol class="hints">
+<li>The number added each time is the coefficient of <span class="tex" data-tex="n"></span>.</li>
+<li>Compare <span class="tex" data-tex="5n"></span> with the actual numbers 6, 11 and 16.</li>
+</ol><ol class="solution">
+<li>Each pattern adds 5 matchsticks, so the expression is <span class="tex" data-tex="5n+c"></span>. <span class="marks">M1</span></li>
+<li>Pattern 1: <span class="tex" data-tex="5(1)+c=6"></span>, so <span class="tex" data-tex="c=1"></span>. The number of matchsticks is <span class="tex" data-tex="5n+1"></span>. <span class="marks">A1</span></li>
+</ol></details></div>
+<div class="part">
+<p><b>(c)</b> Which pattern uses exactly 126 matchsticks? Give the pattern number. <span class="marks">[2]</span></p>
+<p class="answer">Answer: <span class="tex" data-tex="25"></span> <span class="small">(exact_numeric; outcomes 5.5 + 7.2)</span></p>
+<details><summary>Hints and solution</summary><ol class="hints">
+<li>Use your expression from part (b) to form an equation.</li>
+<li>Set the expression equal to 126 and solve for <span class="tex" data-tex="n"></span>.</li>
+</ol><ol class="solution">
+<li><div class="tex display" data-tex="5n+1=126"></div> <span class="marks">M1</span></li>
+<li><div class="tex display" data-tex="5n=125,\quad n=25"></div> <span class="marks">A1</span></li>
+</ol></details></div>
+<div class="part">
+<p><b>(d)</b> Mei has 200 matchsticks. She makes the largest pattern she can, and makes only that one pattern. How many matchsticks are left over? <span class="marks">[2]</span></p>
+<p class="answer">Answer: <span class="tex" data-tex="4"></span> <span class="small">(exact_numeric; outcomes 5.5 + 7.2)</span></p>
+<details><summary>Hints and solution</summary><ol class="hints">
+<li>The pattern number must be a whole number.</li>
+<li>Find the largest whole number <span class="tex" data-tex="n"></span> for which <span class="tex" data-tex="5n+1"></span> is not more than 200.</li>
+</ol><ol class="solution">
+<li><span class="tex" data-tex="5n+1\le 200"></span> gives <span class="tex" data-tex="n\le 39.8"></span>, so the largest pattern is Pattern 39. <span class="marks">M1</span></li>
+<li>Pattern 39 uses <span class="tex" data-tex="5(39)+1=196"></span> matchsticks. Left over: <span class="tex" data-tex="200-196=4"></span> <span class="marks">A1</span></li>
+</ol></details></div>
+</div></section>
+<section class="card"><h2>mx1-l3-005 <span class="small">Sec 1 &middot; N4 + N3</span></h2><div class="q"><div class="qhead">New question</div>
+<div class="meta">Mixed: cycling speed and percentage change &middot; r1 &middot; level 3 &middot; 6 marks</div>
+<p class="stem">Siti cycles 36 km from her home to a park at a constant speed of 18 km/h. She returns home along the same route.</p>
+<div class="part">
+<p><b>(a)</b> Find the time she takes to reach the park, in hours. <span class="marks">[1]</span></p>
+<p class="answer">Answer: <span class="tex" data-tex="2"></span> <span class="small">(exact_numeric; outcomes 4.3)</span></p>
+<details><summary>Hints and solution</summary><ol class="hints">
+<li>Time is distance divided by speed.</li>
+<li>Keep the units in km and km/h so that the time comes out in hours.</li>
+</ol><ol class="solution">
+<li><div class="tex display" data-tex="\text{Time}=\frac{36}{18}=2\text{ h}"></div> <span class="marks">B1</span></li>
+</ol></details></div>
+<div class="part">
+<p><b>(b)</b> On the way back, her speed is 20% lower than on the way there. Find the time she takes to return, in minutes. <span class="marks">[3]</span></p>
+<p class="answer">Answer: <span class="tex" data-tex="150"></span> <span class="small">(exact_numeric; outcomes 4.3 + 3.4)</span></p>
+<details><summary>Hints and solution</summary><ol class="hints">
+<li>Find her new speed first.</li>
+<li>Decrease her speed by 20%, then divide the distance by the new speed.</li>
+</ol><ol class="solution">
+<li><div class="tex display" data-tex="\text{New speed}=0.8\times 18=14.4\text{ km/h}"></div> <span class="marks">M1</span></li>
+<li><div class="tex display" data-tex="\text{Time}=\frac{36}{14.4}=2.5\text{ h}"></div> <span class="marks">M1</span></li>
+<li><div class="tex display" data-tex="2.5\times 60=150\text{ min}"></div> <span class="marks">A1</span></li>
+</ol></details></div>
+<div class="part">
+<p><b>(c)</b> Find her average speed for the whole journey there and back, in km/h. <span class="marks">[2]</span></p>
+<p class="answer">Answer: <span class="tex" data-tex="16"></span> <span class="small">(exact_numeric; outcomes 4.1 + 3.4)</span></p>
+<details><summary>Hints and solution</summary><ol class="hints">
+<li>Average speed uses the total distance and the total time.</li>
+<li>The total distance is 72 km. Add the two times in hours.</li>
+</ol><ol class="solution">
+<li><div class="tex display" data-tex="\text{Total time}=2+2.5=4.5\text{ h}"></div> <span class="marks">M1</span></li>
+<li><div class="tex display" data-tex="\text{Average speed}=\frac{72}{4.5}=16\text{ km/h}"></div> <span class="marks">A1</span></li>
+</ol></details></div>
+</div></section>
+<section class="card"><h2>mx1-l3-006 <span class="small">Sec 1 &middot; N1 + G5</span></h2><div class="q"><div class="qhead">New question</div>
+<div class="meta">Mixed: HCF and square tiles &middot; r1 &middot; level 3 &middot; 6 marks</div>
+<p class="stem">A rectangular board measures 156 cm by 84 cm. It is to be covered exactly by identical square tiles. Each tile has a side length that is a whole number of centimetres. The tiles cannot be cut.</p>
+<div class="part">
+<p><b>(a)</b> Express 156 as a product of its prime factors using index notation. Type powers with ^, for example 2^3. <span class="marks">[1]</span></p>
+<p class="answer">Answer: <span class="tex" data-tex="2^{2}\times 3\times 13"></span> <span class="small">(prime_factorisation; outcomes 1.1)</span></p>
+<details><summary>Hints and solution</summary><ol class="hints">
+<li>Divide by the smallest prime that goes in exactly, and repeat.</li>
+<li>Start with <span class="tex" data-tex="156\div 2"></span>.</li>
+</ol><ol class="solution">
+<li><div class="tex display" data-tex="156=2\times 2\times 3\times 13=2^2\times 3\times 13"></div> <span class="marks">B1</span></li>
+</ol></details></div>
+<div class="part">
+<p><b>(b)</b> Find the largest possible side length of a tile, in cm. <span class="marks">[2]</span></p>
+<p class="answer">Answer: <span class="tex" data-tex="12"></span> <span class="small">(exact_numeric; outcomes 1.2 + 5.2)</span></p>
+<details><summary>Hints and solution</summary><ol class="hints">
+<li>The side length must divide both 156 and 84 exactly.</li>
+<li>Write 84 as a product of prime factors too, and compare the two results.</li>
+</ol><ol class="solution">
+<li><div class="tex display" data-tex="84=2^2\times 3\times 7"></div> <span class="marks">M1</span></li>
+<li><div class="tex display" data-tex="\text{HCF}=2^2\times 3=12\text{ cm}"></div> <span class="marks">A1</span></li>
+</ol></details></div>
+<div class="part">
+<p><b>(c)</b> Find the number of tiles needed when the largest possible tiles are used. <span class="marks">[1]</span></p>
+<p class="answer">Answer: <span class="tex" data-tex="91"></span> <span class="small">(exact_numeric; outcomes 1.2 + 5.2)</span></p>
+<details><summary>Hints and solution</summary><ol class="hints">
+<li>Find how many tiles fit along each side of the board.</li>
+<li>Multiply the number of tiles along the length by the number along the width.</li>
+</ol><ol class="solution">
+<li><div class="tex display" data-tex="\frac{156}{12}\times\frac{84}{12}=13\times 7=91"></div> <span class="marks">B1</span></li>
+</ol></details></div>
+<div class="part">
+<p><b>(d)</b> The tiler uses tiles of side 6 cm instead. How many more tiles are needed than in part (c)? <span class="marks">[2]</span></p>
+<p class="answer">Answer: <span class="tex" data-tex="273"></span> <span class="small">(exact_numeric; outcomes 1.2 + 5.2)</span></p>
+<details><summary>Hints and solution</summary><ol class="hints">
+<li>Find how many 6 cm tiles fit along each side.</li>
+<li>Find the new total, then subtract your answer to part (c).</li>
+</ol><ol class="solution">
+<li><div class="tex display" data-tex="\frac{156}{6}\times\frac{84}{6}=26\times 14=364"></div> <span class="marks">M1</span></li>
+<li><div class="tex display" data-tex="364-91=273"></div> <span class="marks">A1</span></li>
+</ol></details></div>
+</div></section>
+<section class="card"><h2>mx1-l3-008 <span class="small">Sec 1 &middot; N2 + N3</span></h2><div class="q"><div class="qhead">New question</div>
+<div class="meta">Mixed: sharing money in a ratio &middot; r1 &middot; level 3 &middot; 6 marks</div>
+<p class="stem">Aisha and Ben share some money in the ratio <span class="tex" data-tex="5:3"></span>. Aisha receives S$60 more than Ben.</p>
+<div class="part">
+<p><b>(a)</b> Find the total amount of money they share, in dollars. <span class="marks">[2]</span></p>
+<p class="answer">Answer: <span class="tex" data-tex="240"></span> <span class="small">(exact_numeric; outcomes 2.3)</span></p>
+<details><summary>Hints and solution</summary><ol class="hints">
+<li>The difference between their shares is a number of ratio parts.</li>
+<li>Find the value of one part first.</li>
+</ol><ol class="solution">
+<li><span class="tex" data-tex="5-3=2"></span> parts stand for S$60, so 1 part is S$30. <span class="marks">M1</span></li>
+<li><div class="tex display" data-tex="\text{Total}=8\times 30=240"></div> <span class="marks">A1</span></li>
+</ol></details></div>
+<div class="part">
+<p><b>(b)</b> Aisha spends 40% of her share. How much money does she have left, in dollars? <span class="marks">[1]</span></p>
+<p class="answer">Answer: <span class="tex" data-tex="90"></span> <span class="small">(exact_numeric; outcomes 2.3 + 3.4)</span></p>
+<details><summary>Hints and solution</summary><ol class="hints">
+<li>Find Aisha&#x27;s share first.</li>
+<li>She keeps 60% of her share.</li>
+</ol><ol class="solution">
+<li>Aisha&#x27;s share <span class="tex" data-tex="=5\times 30=150"></span></li>
+<li><div class="tex display" data-tex="60\%\times 150=90"></div> <span class="marks">B1</span></li>
+</ol></details></div>
+<div class="part">
+<p><b>(c)</b> Ben then spends some of his money. The ratio of the money Aisha has left to the money Ben has left is now <span class="tex" data-tex="5:4"></span>. How much did Ben spend, in dollars? <span class="marks">[2]</span></p>
+<p class="answer">Answer: <span class="tex" data-tex="18"></span> <span class="small">(exact_numeric; outcomes 2.3)</span></p>
+<details><summary>Hints and solution</summary><ol class="hints">
+<li>The money Aisha has left now stands for 5 parts.</li>
+<li>Find how much Ben has left, then compare it with his share.</li>
+</ol><ol class="solution">
+<li>1 part <span class="tex" data-tex="=90\div 5=18"></span>, so Ben has <span class="tex" data-tex="4\times 18=72"></span> left. <span class="marks">M1</span></li>
+<li>Ben&#x27;s share was <span class="tex" data-tex="3\times 30=90"></span>, so he spent <span class="tex" data-tex="90-72=18"></span> <span class="marks">A1</span></li>
+</ol></details></div>
+<div class="part">
+<p><b>(d)</b> Express the amount Ben spent as a percentage of his share. <span class="marks">[1]</span></p>
+<p class="answer">Answer: <span class="tex" data-tex="20\%"></span> <span class="small">(exact_numeric; outcomes 2.3 + 3.1)</span></p>
+<details><summary>Hints and solution</summary><ol class="hints">
+<li>Use the amount spent in part (c) and Ben&#x27;s share.</li>
+<li>Divide the amount spent by his share and multiply by 100%.</li>
+</ol><ol class="solution">
+<li><div class="tex display" data-tex="\frac{18}{90}\times 100\%=20\%"></div> <span class="marks">B1</span></li>
+</ol></details></div>
+</div></section>
+<section class="card"><h2>mx1-l3-009 <span class="small">Sec 1 &middot; N5 + N7 + G5</span></h2><div class="q"><div class="qhead">New question</div>
+<div class="meta">Mixed: expressions for a rectangle and a trapezium &middot; r1 &middot; level 3 &middot; 6 marks</div>
+<p class="stem">A rectangle has length <span class="tex" data-tex="(2x+3)"></span> cm and width <span class="tex" data-tex="x"></span> cm.</p>
+<div class="part">
+<p><b>(a)</b> Find an expression for the perimeter of the rectangle, in cm. Simplify your answer. <span class="marks">[2]</span></p>
+<p class="answer">Answer: <span class="tex" data-tex="6x+6"></span> <span class="small">(symbolic_equivalence; outcomes 5.4 + 5.7)</span></p>
+<details><summary>Hints and solution</summary><ol class="hints">
+<li>The perimeter is the sum of all four sides.</li>
+<li>Add two lengths and two widths, then collect like terms.</li>
+</ol><ol class="solution">
+<li><div class="tex display" data-tex="2(2x+3)+2x"></div> <span class="marks">M1</span></li>
+<li><div class="tex display" data-tex="=6x+6"></div> <span class="marks">A1</span></li>
+</ol></details></div>
+<div class="part">
+<p><b>(b)</b> The perimeter of the rectangle is 48 cm. Find the value of <span class="tex" data-tex="x"></span>. <span class="marks">[1]</span></p>
+<p class="answer">Answer: <span class="tex" data-tex="7"></span> <span class="small">(exact_numeric; outcomes 5.3 + 7.2)</span></p>
+<details><summary>Hints and solution</summary><ol class="hints">
+<li>Set your expression from part (a) equal to 48.</li>
+<li>Subtract 6 from both sides first.</li>
+</ol><ol class="solution">
+<li><div class="tex display" data-tex="6x+6=48,\quad x=7"></div> <span class="marks">B1</span></li>
+</ol></details></div>
+<div class="part">
+<p><b>(c)</b> Find the area of the rectangle, in square centimetres. <span class="marks">[1]</span></p>
+<p class="answer">Answer: <span class="tex" data-tex="119"></span> <span class="small">(exact_numeric; outcomes 5.3 + 5.2)</span></p>
+<details><summary>Hints and solution</summary><ol class="hints">
+<li>Substitute your value of <span class="tex" data-tex="x"></span> into the length.</li>
+<li>The area of a rectangle is its length multiplied by its width.</li>
+</ol><ol class="solution">
+<li>Length <span class="tex" data-tex="=2(7)+3=17"></span> cm</li>
+<li><div class="tex display" data-tex="\text{Area}=17\times 7=119\text{ cm}^2"></div> <span class="marks">B1</span></li>
+</ol></details></div>
+<div class="part">
+<p><b>(d)</b> A trapezium has parallel sides of <span class="tex" data-tex="x"></span> cm and <span class="tex" data-tex="(x+6)"></span> cm. Its area is equal to the area of the rectangle. Find the height of the trapezium, in cm. <span class="marks">[2]</span></p>
+<p class="answer">Answer: <span class="tex" data-tex="11.9"></span> <span class="small">(exact_numeric; outcomes 5.3 + 5.1)</span></p>
+<details><summary>Hints and solution</summary><ol class="hints">
+<li>The area of a trapezium is half the sum of the parallel sides multiplied by the height.</li>
+<li>Work out the two parallel sides using your value of x.</li>
+</ol><ol class="solution">
+<li><div class="tex display" data-tex="\frac{1}{2}(7+13)h=119"></div> <span class="marks">M1</span></li>
+<li><div class="tex display" data-tex="10h=119,\quad h=11.9\text{ cm}"></div> <span class="marks">A1</span></li>
+</ol></details></div>
+</div></section>
+<section class="card"><h2>mx1-l3-012 <span class="small">Sec 1 &middot; G1 + N7</span></h2><div class="q"><div class="qhead">New question</div>
+<div class="meta">Mixed: parallel lines and an isosceles triangle &middot; r1 &middot; level 3 &middot; 5 marks</div>
+<p class="stem">Lines AB and CD are parallel. A straight line crosses AB at P and CD at Q. Points A and C are on the left of the line PQ, and points B and D are on the right. Angle APQ <span class="tex" data-tex="=(3x+20)^\circ"></span> and angle PQD <span class="tex" data-tex="=(5x-40)^\circ"></span>.</p>
+<div class="part">
+<p><b>(a)</b> Find the value of <span class="tex" data-tex="x"></span>. <span class="marks">[2]</span></p>
+<p class="answer">Answer: <span class="tex" data-tex="30"></span> <span class="small">(exact_numeric; outcomes 1.3 + 7.2)</span></p>
+<details><summary>Hints and solution</summary><ol class="hints">
+<li>Decide how angle APQ and angle PQD are related when AB is parallel to CD.</li>
+<li>These two angles lie on opposite sides of PQ, between the parallel lines.</li>
+</ol><ol class="solution">
+<li>Alternate angles are equal: <span class="tex" data-tex="3x+20=5x-40"></span> <span class="marks">M1</span></li>
+<li><div class="tex display" data-tex="60=2x,\quad x=30"></div> <span class="marks">A1</span></li>
+</ol></details></div>
+<div class="part">
+<p><b>(b)</b> Find the size of angle PQC, in degrees. <span class="marks">[1]</span></p>
+<p class="answer">Answer: <span class="tex" data-tex="70"></span> <span class="small">(exact_numeric; outcomes 1.2)</span></p>
+<details><summary>Hints and solution</summary><ol class="hints">
+<li>Find angle PQD first.</li>
+<li>Angles PQC and PQD lie on the straight line CD.</li>
+</ol><ol class="solution">
+<li>Angle PQD <span class="tex" data-tex="=5(30)-40=110^\circ"></span></li>
+<li><div class="tex display" data-tex="\text{Angle }PQC=180^\circ-110^\circ=70^\circ"></div> <span class="marks">B1</span></li>
+</ol></details></div>
+<div class="part">
+<p><b>(c)</b> R is a point on the line QC, not at Q, such that PR = PQ. Find the size of angle QPR, in degrees. <span class="marks">[2]</span></p>
+<p class="answer">Answer: <span class="tex" data-tex="40"></span> <span class="small">(exact_numeric; outcomes 1.4)</span></p>
+<details><summary>Hints and solution</summary><ol class="hints">
+<li>Triangle PQR is isosceles, so two of its angles are equal.</li>
+<li>Angle PRQ equals angle PQR. Use the angle sum of a triangle.</li>
+</ol><ol class="solution">
+<li>Angle PRQ <span class="tex" data-tex="="></span> angle PQR <span class="tex" data-tex="=70^\circ"></span> <span class="marks">M1</span></li>
+<li><div class="tex display" data-tex="\text{Angle }QPR=180^\circ-70^\circ-70^\circ=40^\circ"></div> <span class="marks">A1</span></li>
+</ol></details></div>
+</div></section>
+<section class="card"><h2>mx1-l4-011 <span class="small">Sec 1 &middot; N4 + N7 + N2</span></h2><div class="q"><div class="qhead">New question</div>
+<div class="meta">Mixed: filling a tank with two taps &middot; r1 &middot; level 4 &middot; 7 marks</div>
+<p class="stem">An empty tank holds 600 litres of water. Tap A fills it at 12 litres per minute. Tap B fills it at 8 litres per minute.</p>
+<div class="part">
+<p><b>(a)</b> How long does tap A alone take to fill the tank, in minutes? <span class="marks">[1]</span></p>
+<p class="answer">Answer: <span class="tex" data-tex="50"></span> <span class="small">(exact_numeric; outcomes 4.1)</span></p>
+<details><summary>Hints and solution</summary><ol class="hints">
+<li>Time is the amount of water divided by the rate.</li>
+<li>Use 600 litres and the rate of tap A.</li>
+</ol><ol class="solution">
+<li><div class="tex display" data-tex="\frac{600}{12}=50\text{ min}"></div> <span class="marks">B1</span></li>
+</ol></details></div>
+<div class="part">
+<p><b>(b)</b> Both taps are turned on together. How long do they take to fill the tank, in minutes? <span class="marks">[1]</span></p>
+<p class="answer">Answer: <span class="tex" data-tex="30"></span> <span class="small">(exact_numeric; outcomes 4.3)</span></p>
+<details><summary>Hints and solution</summary><ol class="hints">
+<li>When both taps run, their rates add.</li>
+<li>Find the combined rate in litres per minute.</li>
+</ol><ol class="solution">
+<li><div class="tex display" data-tex="\frac{600}{12+8}=30\text{ min}"></div> <span class="marks">B1</span></li>
+</ol></details></div>
+<div class="part">
+<p><b>(c)</b> On another day, tap A is turned on alone. Some time later, tap B is also turned on. The tank is full exactly 36 minutes after tap A was turned on. For how many minutes did tap A run alone? <span class="marks">[3]</span></p>
+<p class="answer">Answer: <span class="tex" data-tex="15"></span> <span class="small">(exact_numeric; outcomes 4.3 + 7.4)</span></p>
+<details><summary>Hints and solution</summary><ol class="hints">
+<li>Tap A runs for all 36 minutes. Tap B runs for a shorter time.</li>
+<li>Let tap A run alone for <span class="tex" data-tex="t"></span> minutes. Write the total water from both taps in terms of <span class="tex" data-tex="t"></span>.</li>
+</ol><ol class="solution">
+<li>Tap A gives <span class="tex" data-tex="12\times 36=432"></span> litres. <span class="marks">M1</span></li>
+<li><div class="tex display" data-tex="432+8(36-t)=600"></div> <span class="marks">M1</span></li>
+<li><div class="tex display" data-tex="8(36-t)=168,\quad 36-t=21,\quad t=15"></div> <span class="marks">A1</span></li>
+</ol></details></div>
+<div class="part">
+<p><b>(d)</b> Find the ratio of the water from tap A to the water from tap B in part (c). Give your answer in its simplest form. <span class="marks">[2]</span></p>
+<p class="answer">Answer: <span class="tex" data-tex="18:7"></span> <span class="small">(exact_ratio; outcomes 4.3 + 2.2)</span></p>
+<details><summary>Hints and solution</summary><ol class="hints">
+<li>Tap B supplies whatever tap A does not.</li>
+<li>Write the two volumes as a ratio, then divide both terms by their HCF.</li>
+</ol><ol class="solution">
+<li>Tap B gives <span class="tex" data-tex="600-432=168"></span> litres. <span class="marks">M1</span></li>
+<li><div class="tex display" data-tex="432:168=18:7"></div> <span class="marks">A1</span></li>
+</ol></details></div>
+</div></section>
+<section class="card"><h2>mx2-l3-001 <span class="small">Sec 2 &middot; G4 + N5 + N7</span></h2><div class="q"><div class="qhead">New question</div>
+<div class="meta">Mixed: Pythagoras and a quadratic equation &middot; r1 &middot; level 3 &middot; 8 marks</div>
+<p class="stem">A right-angled triangle has shorter sides of <span class="tex" data-tex="x"></span> cm and <span class="tex" data-tex="(x+7)"></span> cm. Its longest side is 13 cm.</p>
+<div class="part">
+<p><b>(a)</b> Expand and simplify <span class="tex" data-tex="x^2+(x+7)^2"></span>. <span class="marks">[2]</span></p>
+<p class="answer">Answer: <span class="tex" data-tex="2x^{2}+14x+49"></span> <span class="small">(symbolic_equivalence; outcomes 4.1 + 5.9)</span></p>
+<details><summary>Hints and solution</summary><ol class="hints">
+<li>Write <span class="tex" data-tex="(x+7)^2"></span> as <span class="tex" data-tex="(x+7)(x+7)"></span> and multiply out.</li>
+<li>Collect the like terms at the end.</li>
+</ol><ol class="solution">
+<li><div class="tex display" data-tex="(x+7)^2=x^2+14x+49"></div> <span class="marks">M1</span></li>
+<li><div class="tex display" data-tex="x^2+(x+7)^2=2x^2+14x+49"></div> <span class="marks">A1</span></li>
+</ol></details></div>
+<div class="part">
+<p><b>(b)</b> Find the value of <span class="tex" data-tex="x"></span>. <span class="marks">[3]</span></p>
+<p class="answer">Answer: <span class="tex" data-tex="5"></span> <span class="small">(exact_numeric; outcomes 4.1 + 7.9)</span></p>
+<details><summary>Hints and solution</summary><ol class="hints">
+<li>Use Pythagoras&#x27; theorem with the longest side 13 cm.</li>
+<li>Your equation simplifies to a quadratic. Factorise it, and remember that a length is positive.</li>
+</ol><ol class="solution">
+<li><div class="tex display" data-tex="2x^2+14x+49=169"></div> <span class="marks">M1</span></li>
+<li><div class="tex display" data-tex="x^2+7x-60=0,\quad (x+12)(x-5)=0"></div> <span class="marks">M1</span></li>
+<li>Since <span class="tex" data-tex="x&gt;0"></span>, <span class="tex" data-tex="x=5"></span> <span class="marks">A1</span></li>
+</ol></details></div>
+<div class="part">
+<p><b>(c)</b> Find the area of the triangle, in square centimetres. <span class="marks">[1]</span></p>
+<p class="answer">Answer: <span class="tex" data-tex="30"></span> <span class="small">(exact_numeric; outcomes 4.1)</span></p>
+<details><summary>Hints and solution</summary><ol class="hints">
+<li>The two shorter sides are perpendicular to each other.</li>
+<li>Use half of base times height with the two shorter sides.</li>
+</ol><ol class="solution">
+<li><div class="tex display" data-tex="\frac{1}{2}\times 5\times 12=30\text{ cm}^2"></div> <span class="marks">B1</span></li>
+</ol></details></div>
+<div class="part">
+<p><b>(d)</b> Find the perpendicular distance from the right angle to the longest side, in cm. Give your answer as an exact fraction. <span class="marks">[2]</span></p>
+<p class="answer">Answer: <span class="tex" data-tex="\frac{60}{13}"></span> <span class="small">(exact_numeric; outcomes 4.1)</span></p>
+<details><summary>Hints and solution</summary><ol class="hints">
+<li>The longest side can also be used as the base of the triangle.</li>
+<li>Use the area from part (c) with a base of 13 cm.</li>
+</ol><ol class="solution">
+<li><div class="tex display" data-tex="\frac{1}{2}\times 13\times h=30"></div> <span class="marks">M1</span></li>
+<li><div class="tex display" data-tex="h=\frac{60}{13}\text{ cm}"></div> <span class="marks">A1</span></li>
+</ol></details></div>
+</div></section>
+<section class="card"><h2>mx2-l3-003 <span class="small">Sec 2 &middot; S1 + N3</span></h2><div class="q"><div class="qhead">New question</div>
+<div class="meta">Mixed: mean, median and a percentage increase &middot; r1 &middot; level 3 &middot; 6 marks</div>
+<p class="stem">The quiz marks of 8 students are 12, 15, 9, 18, 15, 11, 20 and 12.</p>
+<div class="part">
+<p><b>(a)</b> Find the mean mark. <span class="marks">[1]</span></p>
+<p class="answer">Answer: <span class="tex" data-tex="14"></span> <span class="small">(exact_numeric; outcomes 1.8)</span></p>
+<details><summary>Hints and solution</summary><ol class="hints">
+<li>Add all the marks.</li>
+<li>Divide the total by the number of students.</li>
+</ol><ol class="solution">
+<li><div class="tex display" data-tex="\frac{112}{8}=14"></div> <span class="marks">B1</span></li>
+</ol></details></div>
+<div class="part">
+<p><b>(b)</b> Find the median mark. <span class="marks">[1]</span></p>
+<p class="answer">Answer: <span class="tex" data-tex="13.5"></span> <span class="small">(exact_numeric; outcomes 1.8)</span></p>
+<details><summary>Hints and solution</summary><ol class="hints">
+<li>Arrange the marks in order first.</li>
+<li>With 8 marks, the median is halfway between the 4th and 5th marks.</li>
+</ol><ol class="solution">
+<li>In order: 9, 11, 12, 12, 15, 15, 18, 20</li>
+<li><div class="tex display" data-tex="\frac{12+15}{2}=13.5"></div> <span class="marks">B1</span></li>
+</ol></details></div>
+<div class="part">
+<p><b>(c)</b> Every mark is increased by 25%. Find the new mean mark. <span class="marks">[2]</span></p>
+<p class="answer">Answer: <span class="tex" data-tex="17.5"></span> <span class="small">(exact_numeric; outcomes 1.8 + 3.4)</span></p>
+<details><summary>Hints and solution</summary><ol class="hints">
+<li>If every mark is multiplied by the same number, the mean is multiplied by it too.</li>
+<li>An increase of 25% means multiplying by 1.25.</li>
+</ol><ol class="solution">
+<li><div class="tex display" data-tex="\text{New mean}=1.25\times 14"></div> <span class="marks">M1</span></li>
+<li><div class="tex display" data-tex="=17.5"></div> <span class="marks">A1</span></li>
+</ol></details></div>
+<div class="part">
+<p><b>(d)</b> A ninth student takes the quiz. The mean of all nine original marks, before any increase, is 15. Find the ninth student&#x27;s mark. <span class="marks">[2]</span></p>
+<p class="answer">Answer: <span class="tex" data-tex="23"></span> <span class="small">(exact_numeric; outcomes 1.8)</span></p>
+<details><summary>Hints and solution</summary><ol class="hints">
+<li>Find the total of nine marks with a mean of 15.</li>
+<li>Subtract the total of the first eight marks.</li>
+</ol><ol class="solution">
+<li><div class="tex display" data-tex="9\times 15=135"></div> <span class="marks">M1</span></li>
+<li><div class="tex display" data-tex="135-112=23"></div> <span class="marks">A1</span></li>
+</ol></details></div>
+</div></section>
+<section class="card"><h2>mx2-l3-004 <span class="small">Sec 2 &middot; N2 + N4</span></h2><div class="q"><div class="qhead">New question</div>
+<div class="meta">Mixed: workers, time and inverse proportion &middot; r1 &middot; level 3 &middot; 6 marks</div>
+<p class="stem">6 workers, all working at the same rate, can paint a fence in 10 hours.</p>
+<div class="part">
+<p><b>(a)</b> How long would 4 workers take to paint the fence, in hours? <span class="marks">[1]</span></p>
+<p class="answer">Answer: <span class="tex" data-tex="15"></span> <span class="small">(exact_numeric; outcomes 2.5)</span></p>
+<details><summary>Hints and solution</summary><ol class="hints">
+<li>Fewer workers take more time.</li>
+<li>Find the number of worker-hours the job needs.</li>
+</ol><ol class="solution">
+<li><div class="tex display" data-tex="\frac{6\times 10}{4}=15\text{ h}"></div> <span class="marks">B1</span></li>
+</ol></details></div>
+<div class="part">
+<p><b>(b)</b> The fence must be painted in 8 hours or less. Find the least number of workers needed. <span class="marks">[2]</span></p>
+<p class="answer">Answer: <span class="tex" data-tex="8"></span> <span class="small">(exact_numeric; outcomes 2.5 + 4.3)</span></p>
+<details><summary>Hints and solution</summary><ol class="hints">
+<li>The number of workers must be a whole number.</li>
+<li>Divide the total worker-hours by 8, then decide whether to round up or down.</li>
+</ol><ol class="solution">
+<li><div class="tex display" data-tex="\frac{60}{8}=7.5"></div> <span class="marks">M1</span></li>
+<li>7 workers are not enough, so the least number is 8. <span class="marks">A1</span></li>
+</ol></details></div>
+<div class="part">
+<p><b>(c)</b> 5 workers start painting the fence. After 4 hours, 3 more workers join them. How many more hours do they need to finish the fence? <span class="marks">[3]</span></p>
+<p class="answer">Answer: <span class="tex" data-tex="5"></span> <span class="small">(exact_numeric; outcomes 2.5 + 4.3)</span></p>
+<details><summary>Hints and solution</summary><ol class="hints">
+<li>Work out how much of the job, in worker-hours, is done in the first 4 hours.</li>
+<li>Divide the worker-hours still needed by the new number of workers.</li>
+</ol><ol class="solution">
+<li>Job <span class="tex" data-tex="=6\times 10=60"></span> worker-hours <span class="marks">M1</span></li>
+<li>Done: <span class="tex" data-tex="5\times 4=20"></span>. Left: <span class="tex" data-tex="60-20=40"></span> worker-hours <span class="marks">M1</span></li>
+<li><div class="tex display" data-tex="\frac{40}{8}=5\text{ h}"></div> <span class="marks">A1</span></li>
+</ol></details></div>
+</div></section>
+<section class="card"><h2>mx2-l3-005 <span class="small">Sec 2 &middot; N6 + N7</span></h2><div class="q"><div class="qhead">New question</div>
+<div class="meta">Mixed: a quadratic graph and its equation &middot; r1 &middot; level 3 &middot; 6 marks</div>
+<p class="stem">The graph of <span class="tex" data-tex="y=x^2-2x-8"></span> is drawn.</p>
+<div class="part">
+<p><b>(a)</b> Find the <span class="tex" data-tex="y"></span>-coordinate of the point where the graph crosses the <span class="tex" data-tex="y"></span>-axis. <span class="marks">[1]</span></p>
+<p class="answer">Answer: <span class="tex" data-tex="-8"></span> <span class="small">(exact_numeric; outcomes 6.7)</span></p>
+<details><summary>Hints and solution</summary><ol class="hints">
+<li>On the <span class="tex" data-tex="y"></span>-axis, <span class="tex" data-tex="x=0"></span>.</li>
+<li>Substitute <span class="tex" data-tex="x=0"></span> into the equation.</li>
+</ol><ol class="solution">
+<li><div class="tex display" data-tex="y=0-0-8=-8"></div> <span class="marks">B1</span></li>
+</ol></details></div>
+<div class="part">
+<p><b>(b)</b> Find the <span class="tex" data-tex="x"></span>-coordinates of the points where the graph crosses the <span class="tex" data-tex="x"></span>-axis. Give them in ascending order, separated by a comma. <span class="marks">[2]</span></p>
+<p class="answer">Answer: <span class="tex" data-tex="-2,\;4"></span> <span class="small">(ordered_numeric_list; outcomes 6.7 + 7.9)</span></p>
+<details><summary>Hints and solution</summary><ol class="hints">
+<li>On the <span class="tex" data-tex="x"></span>-axis, <span class="tex" data-tex="y=0"></span>.</li>
+<li>Factorise the quadratic expression.</li>
+</ol><ol class="solution">
+<li><div class="tex display" data-tex="x^2-2x-8=(x+2)(x-4)=0"></div> <span class="marks">M1</span></li>
+<li><div class="tex display" data-tex="x=-2\text{ or }x=4"></div> <span class="marks">A1</span></li>
+</ol></details></div>
+<div class="part">
+<p><b>(c)</b> The graph is symmetrical about a vertical line. Find the <span class="tex" data-tex="x"></span>-value of this line. <span class="marks">[1]</span></p>
+<p class="answer">Answer: <span class="tex" data-tex="1"></span> <span class="small">(exact_numeric; outcomes 6.7)</span></p>
+<details><summary>Hints and solution</summary><ol class="hints">
+<li>The line of symmetry is halfway between the two <span class="tex" data-tex="x"></span>-intercepts.</li>
+<li>Find the mean of your two answers to part (b).</li>
+</ol><ol class="solution">
+<li><div class="tex display" data-tex="x=\frac{-2+4}{2}=1"></div> <span class="marks">B1</span></li>
+</ol></details></div>
+<div class="part">
+<p><b>(d)</b> The horizontal line <span class="tex" data-tex="y=k"></span> touches the graph at exactly one point. Find the value of <span class="tex" data-tex="k"></span>. <span class="marks">[2]</span></p>
+<p class="answer">Answer: <span class="tex" data-tex="-9"></span> <span class="small">(exact_numeric; outcomes 6.7)</span></p>
+<details><summary>Hints and solution</summary><ol class="hints">
+<li>The line touches the graph at its lowest point.</li>
+<li>Substitute your answer to part (c) into the equation of the graph.</li>
+</ol><ol class="solution">
+<li>The minimum point lies on the line <span class="tex" data-tex="x=1"></span>. <span class="marks">M1</span></li>
+<li><div class="tex display" data-tex="k=1^2-2(1)-8=-9"></div> <span class="marks">A1</span></li>
+</ol></details></div>
+</div></section>
+<section class="card"><h2>mx2-l3-007 <span class="small">Sec 2 &middot; G4 + N6</span></h2><div class="q"><div class="qhead">New question</div>
+<div class="meta">Mixed: coordinates and Pythagoras&#x27; theorem &middot; r1 &middot; level 3 &middot; 6 marks</div>
+<p class="stem">The points <span class="tex" data-tex="A(-3,2)"></span>, <span class="tex" data-tex="B(5,8)"></span> and <span class="tex" data-tex="C(5,2)"></span> are plotted on a coordinate grid.</p>
+<div class="part">
+<p><b>(a)</b> Find the gradient of AB. <span class="marks">[1]</span></p>
+<p class="answer">Answer: <span class="tex" data-tex="\frac{3}{4}"></span> <span class="small">(exact_numeric; outcomes 4.1 + 6.5)</span></p>
+<details><summary>Hints and solution</summary><ol class="hints">
+<li>Gradient is the vertical change divided by the horizontal change.</li>
+<li>From A to B, find how far up and how far across you move.</li>
+</ol><ol class="solution">
+<li><div class="tex display" data-tex="\frac{8-2}{5-(-3)}=\frac{6}{8}=\frac{3}{4}"></div> <span class="marks">B1</span></li>
+</ol></details></div>
+<div class="part">
+<p><b>(b)</b> Find the length of AB, in units. <span class="marks">[2]</span></p>
+<p class="answer">Answer: <span class="tex" data-tex="10"></span> <span class="small">(exact_numeric; outcomes 4.1 + 6.1)</span></p>
+<details><summary>Hints and solution</summary><ol class="hints">
+<li>Triangle ABC has a right angle at C.</li>
+<li>Find the lengths AC and BC first.</li>
+</ol><ol class="solution">
+<li><span class="tex" data-tex="AC=8"></span> and <span class="tex" data-tex="BC=6"></span> <span class="marks">M1</span></li>
+<li><div class="tex display" data-tex="AB=\sqrt{8^2+6^2}=\sqrt{100}=10"></div> <span class="marks">A1</span></li>
+</ol></details></div>
+<div class="part">
+<p><b>(c)</b> Find the shortest distance from C to the line AB, in units. <span class="marks">[3]</span></p>
+<p class="answer">Answer: <span class="tex" data-tex="4.8"></span> <span class="small">(exact_numeric; outcomes 4.1)</span></p>
+<details><summary>Hints and solution</summary><ol class="hints">
+<li>Find the area of triangle ABC in two different ways.</li>
+<li>Use AC and BC as base and height first. Then use AB as the base.</li>
+</ol><ol class="solution">
+<li><div class="tex display" data-tex="\text{Area}=\frac{1}{2}\times 8\times 6=24"></div> <span class="marks">M1</span></li>
+<li><div class="tex display" data-tex="\frac{1}{2}\times 10\times h=24"></div> <span class="marks">M1</span></li>
+<li><div class="tex display" data-tex="h=4.8"></div> <span class="marks">A1</span></li>
+</ol></details></div>
+</div></section>
+<section class="card"><h2>mx2-l3-008 <span class="small">Sec 2 &middot; N5 + N1</span></h2><div class="q"><div class="qhead">New question</div>
+<div class="meta">Mixed: difference of two squares &middot; r1 &middot; level 3 &middot; 5 marks</div>
+<div class="part">
+<p><b>(a)</b> Factorise <span class="tex" data-tex="x^2-49"></span>. <span class="marks">[1]</span></p>
+<p class="answer">Answer: <span class="tex" data-tex="(x+7)(x-7)"></span> <span class="small">(symbolic_equivalence; outcomes 5.12)</span></p>
+<details><summary>Hints and solution</summary><ol class="hints">
+<li>49 is a perfect square.</li>
+<li>Write the expression as the difference of two squares.</li>
+</ol><ol class="solution">
+<li><div class="tex display" data-tex="x^2-49=x^2-7^2=(x+7)(x-7)"></div> <span class="marks">B1</span></li>
+</ol></details></div>
+<div class="part">
+<p><b>(b)</b> Without using a calculator, find the value of <span class="tex" data-tex="107^2-93^2"></span>. <span class="marks">[2]</span></p>
+<p class="answer">Answer: <span class="tex" data-tex="2800"></span> <span class="small">(exact_numeric; outcomes 5.12)</span></p>
+<details><summary>Hints and solution</summary><ol class="hints">
+<li>This has the same form as the expression in part (a).</li>
+<li>Find <span class="tex" data-tex="107+93"></span> and <span class="tex" data-tex="107-93"></span>.</li>
+</ol><ol class="solution">
+<li><div class="tex display" data-tex="107^2-93^2=(107+93)(107-93)"></div> <span class="marks">M1</span></li>
+<li><div class="tex display" data-tex="=200\times 14=2800"></div> <span class="marks">A1</span></li>
+</ol></details></div>
+<div class="part">
+<p><b>(c)</b> The number 3599 is the product of two prime numbers. Find the larger of these two primes. <span class="marks">[2]</span></p>
+<p class="answer">Answer: <span class="tex" data-tex="61"></span> <span class="small">(exact_numeric; outcomes 5.12 + 1.1)</span></p>
+<details><summary>Hints and solution</summary><ol class="hints">
+<li>Look for a square number close to 3599.</li>
+<li>Write 3599 as <span class="tex" data-tex="60^2-1^2"></span>.</li>
+</ol><ol class="solution">
+<li><div class="tex display" data-tex="3599=3600-1=60^2-1^2"></div> <span class="marks">M1</span></li>
+<li><div class="tex display" data-tex="=(60+1)(60-1)=61\times 59"></div>The larger prime is 61. <span class="marks">A1</span></li>
+</ol></details></div>
+</div></section>
+<section class="card"><h2>mx2-l3-009 <span class="small">Sec 2 &middot; G5 + G4 + N3</span></h2><div class="q"><div class="qhead">New question</div>
+<div class="meta">Mixed: a cone cut from a cylinder &middot; r1 &middot; level 3 &middot; 6 marks</div>
+<p class="stem">A solid cone has a base radius of 6 cm and a height of 8 cm.</p>
+<div class="part">
+<p><b>(a)</b> Find the slant height of the cone, in cm. <span class="marks">[1]</span></p>
+<p class="answer">Answer: <span class="tex" data-tex="10"></span> <span class="small">(exact_numeric; outcomes 5.6 + 4.1)</span></p>
+<details><summary>Hints and solution</summary><ol class="hints">
+<li>The radius, the height and the slant height form a right-angled triangle.</li>
+<li>The slant height is the longest side of that triangle.</li>
+</ol><ol class="solution">
+<li><div class="tex display" data-tex="l=\sqrt{6^2+8^2}=10\text{ cm}"></div> <span class="marks">B1</span></li>
+</ol></details></div>
+<div class="part">
+<p><b>(b)</b> Find the volume of the cone, in cubic centimetres. Leave your answer in terms of <span class="tex" data-tex="\pi"></span>. <span class="marks">[2]</span></p>
+<p class="answer">Answer: <span class="tex" data-tex="96\pi"></span> <span class="small">(exact_surd; outcomes 5.6)</span></p>
+<details><summary>Hints and solution</summary><ol class="hints">
+<li>The volume of a cone is one third of the base area times the height.</li>
+<li>The base is a circle of radius 6 cm.</li>
+</ol><ol class="solution">
+<li><div class="tex display" data-tex="V=\frac{1}{3}\pi(6^2)(8)"></div> <span class="marks">M1</span></li>
+<li><div class="tex display" data-tex="=96\pi\text{ cm}^3"></div> <span class="marks">A1</span></li>
+</ol></details></div>
+<div class="part">
+<p><b>(c)</b> Find the curved surface area of the cone, in square centimetres. Leave your answer in terms of <span class="tex" data-tex="\pi"></span>. <span class="marks">[1]</span></p>
+<p class="answer">Answer: <span class="tex" data-tex="60\pi"></span> <span class="small">(exact_surd; outcomes 5.6 + 4.1)</span></p>
+<details><summary>Hints and solution</summary><ol class="hints">
+<li>The curved surface area of a cone is <span class="tex" data-tex="\pi r l"></span>.</li>
+<li>Use your slant height from part (a).</li>
+</ol><ol class="solution">
+<li><div class="tex display" data-tex="\pi\times 6\times 10=60\pi\text{ cm}^2"></div> <span class="marks">B1</span></li>
+</ol></details></div>
+<div class="part">
+<p><b>(d)</b> The cone was cut from a solid cylinder with the same base radius and the same height. What percentage of the cylinder was cut away? Give your answer as an exact fraction or a mixed number. <span class="marks">[2]</span></p>
+<p class="answer">Answer: <span class="tex" data-tex="\frac{200}{3}\%"></span> <span class="small">(exact_numeric; outcomes 5.6 + 3.1)</span></p>
+<details><summary>Hints and solution</summary><ol class="hints">
+<li>Find the volume of the cylinder in terms of pi.</li>
+<li>The volume cut away is the volume of the cylinder minus the volume of the cone.</li>
+</ol><ol class="solution">
+<li>Cylinder <span class="tex" data-tex="=\pi(6^2)(8)=288\pi"></span>. Cut away: <span class="tex" data-tex="288\pi-96\pi=192\pi"></span> <span class="marks">M1</span></li>
+<li><div class="tex display" data-tex="\frac{192\pi}{288\pi}\times 100\%=\frac{200}{3}\%"></div> <span class="marks">A1</span></li>
+</ol></details></div>
+</div></section>
+<section class="card"><h2>mx2-l3-010 <span class="small">Sec 2 &middot; N2 + G5</span></h2><div class="q"><div class="qhead">New question</div>
+<div class="meta">Mixed: map scale and the area of a park &middot; r1 &middot; level 3 &middot; 6 marks</div>
+<p class="stem">A map has a scale of <span class="tex" data-tex="1:20\,000"></span>. On the map, a park is a trapezium. Its parallel sides are 3 cm and 5 cm long, and they are 2 cm apart.</p>
+<div class="part">
+<p><b>(a)</b> Find the area of the park on the map, in square centimetres. <span class="marks">[1]</span></p>
+<p class="answer">Answer: <span class="tex" data-tex="8"></span> <span class="small">(exact_numeric; outcomes 2.4 + 5.1)</span></p>
+<details><summary>Hints and solution</summary><ol class="hints">
+<li>The area of a trapezium is half the sum of the parallel sides multiplied by the distance between them.</li>
+<li>Use the three lengths given on the map.</li>
+</ol><ol class="solution">
+<li><div class="tex display" data-tex="\frac{1}{2}(3+5)(2)=8\text{ cm}^2"></div> <span class="marks">B1</span></li>
+</ol></details></div>
+<div class="part">
+<p><b>(b)</b> Find the actual length of the longer parallel side, in metres. <span class="marks">[1]</span></p>
+<p class="answer">Answer: <span class="tex" data-tex="1000"></span> <span class="small">(exact_numeric; outcomes 2.4)</span></p>
+<details><summary>Hints and solution</summary><ol class="hints">
+<li>1 cm on the map stands for <span class="tex" data-tex="20\,000"></span> cm on the ground.</li>
+<li>Change centimetres to metres by dividing by 100.</li>
+</ol><ol class="solution">
+<li><div class="tex display" data-tex="5\times 20000=100000\text{ cm}=1000\text{ m}"></div> <span class="marks">B1</span></li>
+</ol></details></div>
+<div class="part">
+<p><b>(c)</b> Find the actual area of the park, in square kilometres. <span class="marks">[2]</span></p>
+<p class="answer">Answer: <span class="tex" data-tex="0.32"></span> <span class="small">(exact_numeric; outcomes 2.4 + 5.4)</span></p>
+<details><summary>Hints and solution</summary><ol class="hints">
+<li>First find what 1 cm on the map stands for, in kilometres.</li>
+<li>Square that length to find what 1 square centimetre on the map stands for.</li>
+</ol><ol class="solution">
+<li>1 cm stands for 0.2 km, so 1 square centimetre stands for <span class="tex" data-tex="0.2^2=0.04"></span> square kilometres. <span class="marks">M1</span></li>
+<li><div class="tex display" data-tex="8\times 0.04=0.32\text{ km}^2"></div> <span class="marks">A1</span></li>
+</ol></details></div>
+<div class="part">
+<p><b>(d)</b> On a second map, the same park has an area of 2 square centimetres. The scale of this map is <span class="tex" data-tex="1:n"></span>. Find <span class="tex" data-tex="n"></span>. <span class="marks">[2]</span></p>
+<p class="answer">Answer: <span class="tex" data-tex="40000"></span> <span class="small">(exact_numeric; outcomes 2.4 + 5.4)</span></p>
+<details><summary>Hints and solution</summary><ol class="hints">
+<li>Find what 1 square centimetre on the second map stands for.</li>
+<li>Take the square root to find what 1 cm on the second map stands for.</li>
+</ol><ol class="solution">
+<li>1 square centimetre stands for <span class="tex" data-tex="0.32\div 2=0.16"></span> square kilometres, so 1 cm stands for 0.4 km. <span class="marks">M1</span></li>
+<li>0.4 km is 40000 cm, so <span class="tex" data-tex="n=40000"></span> <span class="marks">A1</span></li>
+</ol></details></div>
+</div></section>
+<section class="card"><h2>mx2-l3-012 <span class="small">Sec 2 &middot; S2 + N2 + N7</span></h2><div class="q"><div class="qhead">New question</div>
+<div class="meta">Mixed: beads, ratio and probability &middot; r1 &middot; level 3 &middot; 6 marks</div>
+<p class="stem">A bag contains only red beads and blue beads. The ratio of red beads to blue beads is <span class="tex" data-tex="3:5"></span>.</p>
+<div class="part">
+<p><b>(a)</b> One bead is taken at random. Find the probability that it is red. Give your answer as a fraction in its simplest form. <span class="marks">[1]</span></p>
+<p class="answer">Answer: <span class="tex" data-tex="\frac{3}{8}"></span> <span class="small">(symbolic_equivalence; outcomes 2.2 + 2.3)</span></p>
+<details><summary>Hints and solution</summary><ol class="hints">
+<li>The ratio tells you how many parts of the whole are red.</li>
+<li>There are <span class="tex" data-tex="3+5"></span> parts altogether.</li>
+</ol><ol class="solution">
+<li><div class="tex display" data-tex="P(\text{red})=\frac{3}{3+5}=\frac{3}{8}"></div> <span class="marks">B1</span></li>
+</ol></details></div>
+<div class="part">
+<p><b>(b)</b> There are 40 beads in the bag. Some red beads are added, and the probability of taking a red bead becomes <span class="tex" data-tex="\frac{1}{2}"></span>. How many red beads are added? <span class="marks">[2]</span></p>
+<p class="answer">Answer: <span class="tex" data-tex="10"></span> <span class="small">(exact_numeric; outcomes 2.2 + 2.3)</span></p>
+<details><summary>Hints and solution</summary><ol class="hints">
+<li>Find the numbers of red and blue beads at the start.</li>
+<li>The number of blue beads does not change. A probability of one half means equal numbers of red and blue beads.</li>
+</ol><ol class="solution">
+<li>Red <span class="tex" data-tex="=\frac{3}{8}\times 40=15"></span>, blue <span class="tex" data-tex="=25"></span> <span class="marks">M1</span></li>
+<li>Red must become 25, so <span class="tex" data-tex="25-15=10"></span> red beads are added. <span class="marks">A1</span></li>
+</ol></details></div>
+<div class="part">
+<p><b>(c)</b> Instead, starting again with the 40 beads, <span class="tex" data-tex="x"></span> blue beads are removed. The probability of taking a red bead is then <span class="tex" data-tex="\frac{3}{5}"></span>. Find <span class="tex" data-tex="x"></span>. <span class="marks">[3]</span></p>
+<p class="answer">Answer: <span class="tex" data-tex="15"></span> <span class="small">(exact_numeric; outcomes 2.2 + 7.4)</span></p>
+<details><summary>Hints and solution</summary><ol class="hints">
+<li>The number of red beads stays the same.</li>
+<li>Write the probability as a fraction in terms of <span class="tex" data-tex="x"></span>, then make it equal to <span class="tex" data-tex="\frac{3}{5}"></span>.</li>
+</ol><ol class="solution">
+<li><div class="tex display" data-tex="\frac{15}{40-x}=\frac{3}{5}"></div> <span class="marks">M1</span></li>
+<li><div class="tex display" data-tex="3(40-x)=75"></div> <span class="marks">M1</span></li>
+<li><div class="tex display" data-tex="40-x=25,\quad x=15"></div> <span class="marks">A1</span></li>
+</ol></details></div>
+</div></section>
+<section class="card"><h2>mx2-l3-013 <span class="small">Sec 2 &middot; N5 + G5</span></h2><div class="q"><div class="qhead">New question</div>
+<div class="meta">Mixed: surface area of a cuboid and a formula &middot; r1 &middot; level 3 &middot; 6 marks</div>
+<p class="stem">A cuboid has a square base of side <span class="tex" data-tex="x"></span> cm and a height of <span class="tex" data-tex="h"></span> cm. Its total surface area, <span class="tex" data-tex="S"></span> square centimetres, is given by <span class="tex" data-tex="S=2x^2+4xh"></span>.</p>
+<div class="part">
+<p><b>(a)</b> Make <span class="tex" data-tex="h"></span> the subject of the formula. Give the expression for <span class="tex" data-tex="h"></span> only. <span class="marks">[2]</span></p>
+<p class="answer">Answer: <span class="tex" data-tex="\frac{S-2x^{2}}{4x}"></span> <span class="small">(symbolic_equivalence; outcomes 5.10)</span></p>
+<details><summary>Hints and solution</summary><ol class="hints">
+<li>Move the term without <span class="tex" data-tex="h"></span> to the other side first.</li>
+<li>Then divide both sides by the coefficient of <span class="tex" data-tex="h"></span>.</li>
+</ol><ol class="solution">
+<li><div class="tex display" data-tex="4xh=S-2x^2"></div> <span class="marks">M1</span></li>
+<li><div class="tex display" data-tex="h=\frac{S-2x^2}{4x}"></div> <span class="marks">A1</span></li>
+</ol></details></div>
+<div class="part">
+<p><b>(b)</b> Find <span class="tex" data-tex="h"></span> when <span class="tex" data-tex="S=160"></span> and <span class="tex" data-tex="x=4"></span>. <span class="marks">[1]</span></p>
+<p class="answer">Answer: <span class="tex" data-tex="8"></span> <span class="small">(exact_numeric; outcomes 5.11)</span></p>
+<details><summary>Hints and solution</summary><ol class="hints">
+<li>Substitute into your formula from part (a).</li>
+<li>Work out <span class="tex" data-tex="2x^2"></span> and <span class="tex" data-tex="4x"></span> first.</li>
+</ol><ol class="solution">
+<li><div class="tex display" data-tex="h=\frac{160-2(16)}{16}=\frac{128}{16}=8"></div> <span class="marks">B1</span></li>
+</ol></details></div>
+<div class="part">
+<p><b>(c)</b> A second cuboid with a square base also has a total surface area of 160 square centimetres. Its base has side 8 cm. Find the difference between the volumes of the two cuboids, in cubic centimetres. <span class="marks">[3]</span></p>
+<p class="answer">Answer: <span class="tex" data-tex="64"></span> <span class="small">(exact_numeric; outcomes 5.11 + 5.3)</span></p>
+<details><summary>Hints and solution</summary><ol class="hints">
+<li>Find the height of the second cuboid using the formula.</li>
+<li>The volume of a cuboid is its base area multiplied by its height.</li>
+</ol><ol class="solution">
+<li>Second cuboid: <span class="tex" data-tex="h=\frac{160-128}{32}=1"></span> cm <span class="marks">M1</span></li>
+<li>Volumes: <span class="tex" data-tex="4^2\times 8=128"></span> and <span class="tex" data-tex="8^2\times 1=64"></span> <span class="marks">M1</span></li>
+<li><div class="tex display" data-tex="\text{Difference}=128-64=64\text{ cm}^3"></div> <span class="marks">A1</span></li>
+</ol></details></div>
+</div></section>
+<section class="card"><h2>mx2-l4-002 <span class="small">Sec 2 &middot; G2 + G5 + N7</span></h2><div class="q"><div class="qhead">New question</div>
+<div class="meta">Mixed: enlarging a photo and framing it &middot; r1 &middot; level 4 &middot; 6 marks</div>
+<p class="stem">A rectangular photo measures 15 cm by 10 cm. It is enlarged so that the longer side becomes 24 cm.</p>
+<div class="part">
+<p><b>(a)</b> Find the scale factor of the enlargement. <span class="marks">[1]</span></p>
+<p class="answer">Answer: <span class="tex" data-tex="\frac{8}{5}"></span> <span class="small">(exact_numeric; outcomes 2.4)</span></p>
+<details><summary>Hints and solution</summary><ol class="hints">
+<li>The scale factor is a new length divided by the matching old length.</li>
+<li>Compare the two longer sides.</li>
+</ol><ol class="solution">
+<li><div class="tex display" data-tex="\frac{24}{15}=\frac{8}{5}"></div> <span class="marks">B1</span></li>
+</ol></details></div>
+<div class="part">
+<p><b>(b)</b> Find the area of the enlarged photo, in square centimetres. <span class="marks">[2]</span></p>
+<p class="answer">Answer: <span class="tex" data-tex="384"></span> <span class="small">(exact_numeric; outcomes 2.4 + 5.2)</span></p>
+<details><summary>Hints and solution</summary><ol class="hints">
+<li>Find the shorter side of the enlarged photo first.</li>
+<li>Multiply 10 cm by the scale factor, then find the area of the new rectangle.</li>
+</ol><ol class="solution">
+<li>Shorter side <span class="tex" data-tex="=10\times\frac{8}{5}=16"></span> cm <span class="marks">M1</span></li>
+<li><div class="tex display" data-tex="\text{Area}=24\times 16=384\text{ cm}^2"></div> <span class="marks">A1</span></li>
+</ol></details></div>
+<div class="part">
+<p><b>(c)</b> The enlarged photo is put in a frame. The frame forms a border of the same width, <span class="tex" data-tex="d"></span> cm, all the way round the photo. The photo and frame together cover 560 square centimetres. Find the value of <span class="tex" data-tex="d"></span>. <span class="marks">[3]</span></p>
+<p class="answer">Answer: <span class="tex" data-tex="2"></span> <span class="small">(exact_numeric; outcomes 2.5 + 7.9, 5.2)</span></p>
+<details><summary>Hints and solution</summary><ol class="hints">
+<li>Write the outer length and the outer width in terms of <span class="tex" data-tex="d"></span>.</li>
+<li>Form a quadratic equation, factorise it, and keep the value that makes sense.</li>
+</ol><ol class="solution">
+<li><div class="tex display" data-tex="(24+2d)(16+2d)=560"></div> <span class="marks">M1</span></li>
+<li><div class="tex display" data-tex="4d^2+80d+384=560,\quad d^2+20d-44=0"></div> <span class="marks">M1</span></li>
+<li><div class="tex display" data-tex="(d+22)(d-2)=0,\quad d=2"></div> <span class="marks">A1</span></li>
+</ol></details></div>
+</div></section>
+<section class="card"><h2>mx2-l4-006 <span class="small">Sec 2 &middot; N7 + N3</span></h2><div class="q"><div class="qhead">New question</div>
+<div class="meta">Mixed: café prices and a better deal &middot; r1 &middot; level 4 &middot; 6 marks</div>
+<p class="stem">At a café, 3 coffees and 2 teas cost S$13.40. 2 coffees and 5 teas cost S$15.90.</p>
+<div class="part">
+<p><b>(a)</b> Find the price of one coffee, in dollars. <span class="marks">[3]</span></p>
+<p class="answer">Answer: <span class="tex" data-tex="3.2"></span> <span class="small">(exact_numeric; outcomes 7.10 + 7.8)</span></p>
+<details><summary>Hints and solution</summary><ol class="hints">
+<li>Use two letters for the two prices and write two equations.</li>
+<li>Make the coefficients of one letter the same, then subtract.</li>
+</ol><ol class="solution">
+<li>Let a coffee cost S$<span class="tex" data-tex="c"></span> and a tea cost S$<span class="tex" data-tex="t"></span>. Then <span class="tex" data-tex="3c+2t=13.4"></span> and <span class="tex" data-tex="2c+5t=15.9"></span> <span class="marks">M1</span></li>
+<li><div class="tex display" data-tex="15c+10t=67,\quad 4c+10t=31.8"></div> <span class="marks">M1</span></li>
+<li><div class="tex display" data-tex="11c=35.2,\quad c=3.2"></div> <span class="marks">A1</span></li>
+</ol></details></div>
+<div class="part">
+<p><b>(b)</b> Find the price of one tea, in dollars. <span class="marks">[1]</span></p>
+<p class="answer">Answer: <span class="tex" data-tex="1.9"></span> <span class="small">(exact_numeric; outcomes 7.10 + 7.8)</span></p>
+<details><summary>Hints and solution</summary><ol class="hints">
+<li>Substitute the price of a coffee into one of your equations.</li>
+<li>The first equation is the simpler one to use.</li>
+</ol><ol class="solution">
+<li><div class="tex display" data-tex="9.6+2t=13.4,\quad t=1.9"></div> <span class="marks">B1</span></li>
+</ol></details></div>
+<div class="part">
+<p><b>(c)</b> One week the café offers a choice of two deals. Deal A: 25% off every coffee. Deal B: one free tea for every 4 coffees bought. Jun buys 4 coffees and 1 tea. How much does he save, in dollars, by choosing the better deal instead of the other one? <span class="marks">[2]</span></p>
+<p class="answer">Answer: <span class="tex" data-tex="1.3"></span> <span class="small">(exact_numeric; outcomes 7.10 + 3.4)</span></p>
+<details><summary>Hints and solution</summary><ol class="hints">
+<li>Work out what Jun pays under each deal.</li>
+<li>Under Deal B he pays for the 4 coffees only.</li>
+</ol><ol class="solution">
+<li>Deal A: <span class="tex" data-tex="4\times 0.75\times 3.2+1.9=9.6+1.9=11.5"></span> <span class="marks">M1</span></li>
+<li>Deal B: <span class="tex" data-tex="4\times 3.2=12.8"></span>. Saving: <span class="tex" data-tex="12.8-11.5=1.3"></span> <span class="marks">A1</span></li>
+</ol></details></div>
+</div></section>
+<section class="card"><h2>mx2-l4-011 <span class="small">Sec 2 &middot; N7 + N3 + N5</span></h2><div class="q"><div class="qhead">New question</div>
+<div class="meta">Mixed: phone plans and inequalities &middot; r1 &middot; level 4 &middot; 6 marks</div>
+<p class="stem">Plan A costs S$18 per month plus 12 cents for each minute of calls. Plan B costs S$30 per month with unlimited calls.</p>
+<div class="part">
+<p><b>(a)</b> Find the cost of Plan A for a month with 80 minutes of calls, in dollars. <span class="marks">[1]</span></p>
+<p class="answer">Answer: <span class="tex" data-tex="27.6"></span> <span class="small">(exact_numeric; outcomes 7.6 + 5.3)</span></p>
+<details><summary>Hints and solution</summary><ol class="hints">
+<li>Change 12 cents to dollars first.</li>
+<li>Add the charge for the calls to the monthly fee.</li>
+</ol><ol class="solution">
+<li><div class="tex display" data-tex="18+80\times 0.12=18+9.6=27.6"></div> <span class="marks">B1</span></li>
+</ol></details></div>
+<div class="part">
+<p><b>(b)</b> Find the greatest whole number of minutes of calls for which Plan A costs less than Plan B. <span class="marks">[3]</span></p>
+<p class="answer">Answer: <span class="tex" data-tex="99"></span> <span class="small">(exact_numeric; outcomes 7.6 + 5.4)</span></p>
+<details><summary>Hints and solution</summary><ol class="hints">
+<li>Let <span class="tex" data-tex="m"></span> be the number of minutes and write an inequality.</li>
+<li>Solve your inequality. The answer must be a whole number, and Plan A must be strictly cheaper.</li>
+</ol><ol class="solution">
+<li><div class="tex display" data-tex="18+0.12m&lt;30"></div> <span class="marks">M1</span></li>
+<li><div class="tex display" data-tex="0.12m&lt;12,\quad m&lt;100"></div> <span class="marks">M1</span></li>
+<li>The greatest whole number is 99. <span class="marks">A1</span></li>
+</ol></details></div>
+<div class="part">
+<p><b>(c)</b> The price of Plan B goes up by 10%. Find the least whole number of minutes of calls for which Plan B is now cheaper than Plan A. <span class="marks">[2]</span></p>
+<p class="answer">Answer: <span class="tex" data-tex="126"></span> <span class="small">(exact_numeric; outcomes 7.6 + 3.4)</span></p>
+<details><summary>Hints and solution</summary><ol class="hints">
+<li>Find the new monthly price of Plan B.</li>
+<li>Plan B is cheaper when the cost of Plan A is more than the new price.</li>
+</ol><ol class="solution">
+<li>New price of Plan B <span class="tex" data-tex="=1.1\times 30=33"></span> <span class="marks">M1</span></li>
+<li><span class="tex" data-tex="18+0.12m&gt;33"></span> gives <span class="tex" data-tex="m&gt;125"></span>, so the least whole number is 126. <span class="marks">A1</span></li>
+</ol></details></div>
+</div></section>
+<section class="card"><h2>g1-l2-002 <span class="small">converted &middot; G1</span></h2><div class="pair"><div class="q"><div class="qhead">Old (bank)</div>
+<div class="meta">Algebra on a straight line &middot; r3 &middot; level 2 &middot; 2 marks</div>
+<div class="part">
+<p><b>(1)</b> Adjacent angles on a straight line are <span class="tex" data-tex="3x^\circ"></span> and <span class="tex" data-tex="(2x+40)^\circ"></span>. Find <span class="tex" data-tex="x"></span>. <span class="marks">[2]</span></p>
+<p class="answer">Answer: <span class="tex" data-tex="28"></span> <span class="small">(exact_numeric; outcomes 1.2)</span></p>
+<details><summary>Hints and solution</summary><ol class="hints">
+<li>Their sum is 180°.</li>
+<li>Form and solve <span class="tex" data-tex="3x+2x+40=180"></span>.</li>
+</ol><ol class="solution">
+<li><div class="tex display" data-tex="5x+40=180"></div> <span class="marks">M1</span></li>
+<li><div class="tex display" data-tex="x=28"></div> <span class="marks">A1</span></li>
+</ol></details></div>
+</div><div class="q"><div class="qhead">New (multi-part)</div>
+<div class="meta">Angles on a straight line &middot; r4 &middot; level 2 &middot; 4 marks</div>
+<p class="stem">Two adjacent angles on a straight line are <span class="tex" data-tex="3x^\circ"></span> and <span class="tex" data-tex="(2x+40)^\circ"></span>.</p>
+<div class="part">
+<p><b>(a)</b> Find <span class="tex" data-tex="x"></span>. <span class="marks">[2]</span></p>
+<p class="answer">Answer: <span class="tex" data-tex="28"></span> <span class="small">(exact_numeric; outcomes 1.2)</span></p>
+<details><summary>Hints and solution</summary><ol class="hints">
+<li>Angles on a straight line add up to <span class="tex" data-tex="180^\circ"></span>.</li>
+<li>Collect the <span class="tex" data-tex="x"></span> terms after forming your equation.</li>
+</ol><ol class="solution">
+<li><div class="tex display" data-tex="3x+2x+40=180"></div> <span class="marks">M1</span></li>
+<li><div class="tex display" data-tex="5x=140,\quad x=28"></div> <span class="marks">A1</span></li>
+</ol></details></div>
+<div class="part">
+<p><b>(b)</b> Find the size of the larger of the two angles, in degrees. <span class="marks">[1]</span></p>
+<p class="answer">Answer: <span class="tex" data-tex="96"></span> <span class="small">(exact_numeric; outcomes 1.2)</span></p>
+<details><summary>Hints and solution</summary><ol class="hints">
+<li>Substitute your value of <span class="tex" data-tex="x"></span> into both expressions.</li>
+<li>Compare the two angles.</li>
+</ol><ol class="solution">
+<li>The angles are <span class="tex" data-tex="84^\circ"></span> and <span class="tex" data-tex="96^\circ"></span>.<div class="tex display" data-tex="\text{Larger angle}=96^\circ"></div> <span class="marks">B1</span></li>
+</ol></details></div>
+<div class="part">
+<p><b>(c)</b> The arm between the two angles is extended backwards through the vertex to form a straight line. Find the angle that is vertically opposite the <span class="tex" data-tex="3x^\circ"></span> angle, in degrees. <span class="marks">[1]</span></p>
+<p class="answer">Answer: <span class="tex" data-tex="84"></span> <span class="small">(exact_numeric; outcomes 1.2)</span></p>
+<details><summary>Hints and solution</summary><ol class="hints">
+<li>Vertically opposite angles are equal.</li>
+<li>Work out the value of <span class="tex" data-tex="3x"></span>.</li>
+</ol><ol class="solution">
+<li><div class="tex display" data-tex="3x=3(28)=84^\circ"></div> <span class="marks">B1</span></li>
+</ol></details></div>
+</div></div></section>
+<section class="card"><h2>g1-l2-018 <span class="small">converted &middot; G1</span></h2><div class="pair"><div class="q"><div class="qhead">Old (bank)</div>
+<div class="meta">Four angles at a point &middot; r2 &middot; level 2 &middot; 2 marks</div>
+<div class="part">
+<p><b>(1)</b> Four angles around a point are 105°, 80°, <span class="tex" data-tex="x^\circ"></span> and <span class="tex" data-tex="(x+35)^\circ"></span>. Find <span class="tex" data-tex="x"></span>. <span class="marks">[2]</span></p>
+<p class="answer">Answer: <span class="tex" data-tex="70"></span> <span class="small">(exact_numeric; outcomes 1.2)</span></p>
+<details><summary>Hints and solution</summary><ol class="hints">
+<li>All four angles total 360°.</li>
+<li>Collect the two x-terms after adding the constants.</li>
+</ol><ol class="solution">
+<li><div class="tex display" data-tex="2x+220=360"></div> <span class="marks">M1</span></li>
+<li><div class="tex display" data-tex="x=70"></div> <span class="marks">A1</span></li>
+</ol></details></div>
+</div><div class="q"><div class="qhead">New (multi-part)</div>
+<div class="meta">Angles at a point &middot; r3 &middot; level 2 &middot; 4 marks</div>
+<p class="stem">Four angles meet at a point. They are <span class="tex" data-tex="105^\circ"></span>, <span class="tex" data-tex="80^\circ"></span>, <span class="tex" data-tex="x^\circ"></span> and <span class="tex" data-tex="(x+35)^\circ"></span>.</p>
+<div class="part">
+<p><b>(a)</b> Find <span class="tex" data-tex="x"></span>. <span class="marks">[2]</span></p>
+<p class="answer">Answer: <span class="tex" data-tex="70"></span> <span class="small">(exact_numeric; outcomes 1.2)</span></p>
+<details><summary>Hints and solution</summary><ol class="hints">
+<li>Angles at a point add up to <span class="tex" data-tex="360^\circ"></span>.</li>
+<li>Collect the <span class="tex" data-tex="x"></span> terms after forming your equation.</li>
+</ol><ol class="solution">
+<li><div class="tex display" data-tex="105+80+x+x+35=360"></div> <span class="marks">M1</span></li>
+<li><div class="tex display" data-tex="2x=140,\quad x=70"></div> <span class="marks">A1</span></li>
+</ol></details></div>
+<div class="part">
+<p><b>(b)</b> Find the size of the angle <span class="tex" data-tex="(x+35)^\circ"></span>, in degrees. <span class="marks">[1]</span></p>
+<p class="answer">Answer: <span class="tex" data-tex="105"></span> <span class="small">(exact_numeric; outcomes 1.2)</span></p>
+<details><summary>Hints and solution</summary><ol class="hints">
+<li>Substitute your value of <span class="tex" data-tex="x"></span>.</li>
+<li>Add 35 to your value of <span class="tex" data-tex="x"></span>.</li>
+</ol><ol class="solution">
+<li><div class="tex display" data-tex="70+35=105^\circ"></div> <span class="marks">B1</span></li>
+</ol></details></div>
+<div class="part">
+<p><b>(c)</b> The <span class="tex" data-tex="80^\circ"></span> angle and the <span class="tex" data-tex="x^\circ"></span> angle are next to each other. Find the reflex angle between the two outer arms of these two angles, in degrees. <span class="marks">[1]</span></p>
+<p class="answer">Answer: <span class="tex" data-tex="210"></span> <span class="small">(exact_numeric; outcomes 1.1 + 1.2)</span></p>
+<details><summary>Hints and solution</summary><ol class="hints">
+<li>Add the <span class="tex" data-tex="80^\circ"></span> angle and the <span class="tex" data-tex="x^\circ"></span> angle first.</li>
+<li>A reflex angle and the angle on the other side of the same two arms make a full turn.</li>
+</ol><ol class="solution">
+<li><div class="tex display" data-tex="360^\circ-(80^\circ+70^\circ)=210^\circ"></div> <span class="marks">B1</span></li>
+</ol></details></div>
+</div></div></section>
+<section class="card"><h2>g2-l2-528 <span class="small">converted &middot; G2</span></h2><div class="pair"><div class="q"><div class="qhead">Old (bank)</div>
+<div class="meta">Similar triangles: three-term ratio &middot; r3 &middot; level 2 &middot; 2 marks</div>
+<div class="part">
+<p><b>(1)</b> Triangle S has sides 9 cm, 12 cm and 18 cm. Triangle T is similar to triangle S, and its shortest side is 4 cm. Find the longest side of triangle T, in centimetres. Enter the numerical value only. <span class="marks">[2]</span></p>
+<p class="answer">Answer: <span class="tex" data-tex="8"></span> <span class="small">(exact_numeric; outcomes 2.3)</span></p>
+<details><summary>Hints and solution</summary><ol class="hints">
+<li>Use the ratio between the two shortest sides.</li>
+<li>The scale factor from S to T is <span class="tex" data-tex="\frac{4}{9}"></span>. Apply it to the longest side of S.</li>
+</ol><ol class="solution">
+<li>Find the scale factor from the shortest sides. <div class="tex display" data-tex="k=\frac{4}{9}"></div> <span class="marks">M1</span></li>
+<li>Multiply the longest side by <span class="tex" data-tex="k"></span>: <div class="tex display" data-tex="y=18\times\frac49=8"></div> <span class="marks">A1</span></li>
+</ol></details></div>
+</div><div class="q"><div class="qhead">New (multi-part)</div>
+<div class="meta">Similar triangles: sides and perimeter &middot; r4 &middot; level 2 &middot; 4 marks</div>
+<p class="stem">Triangle S has sides 9 cm, 12 cm and 18 cm. Triangle T is similar to triangle S. The shortest side of triangle T is 4 cm.</p>
+<div class="part">
+<p><b>(a)</b> Find the scale factor from triangle S to triangle T. <span class="marks">[1]</span></p>
+<p class="answer">Answer: <span class="tex" data-tex="\frac{4}{9}"></span> <span class="small">(exact_numeric; outcomes 2.3)</span></p>
+<details><summary>Hints and solution</summary><ol class="hints">
+<li>Compare the shortest sides of the two triangles.</li>
+<li>Divide a length in T by the matching length in S.</li>
+</ol><ol class="solution">
+<li><div class="tex display" data-tex="\frac{4}{9}"></div> <span class="marks">B1</span></li>
+</ol></details></div>
+<div class="part">
+<p><b>(b)</b> Find the longest side of triangle T, in cm. <span class="marks">[1]</span></p>
+<p class="answer">Answer: <span class="tex" data-tex="8"></span> <span class="small">(exact_numeric; outcomes 2.3)</span></p>
+<details><summary>Hints and solution</summary><ol class="hints">
+<li>Matching sides are in the same ratio.</li>
+<li>Multiply the longest side of S by the scale factor.</li>
+</ol><ol class="solution">
+<li><div class="tex display" data-tex="18\times\frac{4}{9}=8\text{ cm}"></div> <span class="marks">B1</span></li>
+</ol></details></div>
+<div class="part">
+<p><b>(c)</b> Find the perimeter of triangle T, in cm. Give your answer as an exact fraction or a mixed number. <span class="marks">[2]</span></p>
+<p class="answer">Answer: <span class="tex" data-tex="\frac{52}{3}"></span> <span class="small">(exact_numeric; outcomes 2.3)</span></p>
+<details><summary>Hints and solution</summary><ol class="hints">
+<li>Find the middle side of triangle T first.</li>
+<li>Add the three sides of triangle T.</li>
+</ol><ol class="solution">
+<li>Middle side <span class="tex" data-tex="=12\times\frac{4}{9}=\frac{16}{3}"></span> cm <span class="marks">M1</span></li>
+<li><div class="tex display" data-tex="\text{Perimeter}=4+\frac{16}{3}+8=\frac{52}{3}\text{ cm}"></div> <span class="marks">A1</span></li>
+</ol></details></div>
+</div></div></section>
+<section class="card"><h2>g2-l3-504 <span class="small">converted &middot; G2</span></h2><div class="pair"><div class="q"><div class="qhead">Old (bank)</div>
+<div class="meta">Area under enlargement &middot; r3 &middot; level 3 &middot; 2 marks</div>
+<div class="part">
+<p><b>(1)</b> A rectangle has area 18 cm². A similar rectangle is formed with linear scale factor 2. Find its area in square centimetres. Enter the numerical value only. <span class="marks">[2]</span></p>
+<p class="answer">Answer: <span class="tex" data-tex="72"></span> <span class="small">(exact_numeric; outcomes 2.2)</span></p>
+<details><summary>Hints and solution</summary><ol class="hints">
+<li>Areas scale by the square of the linear factor.</li>
+<li>Square the linear scale factor, then apply it to the area.</li>
+</ol><ol class="solution">
+<li><div class="tex display" data-tex="A&#x27;=2^2(18)"></div> <span class="marks">M1</span></li>
+<li><div class="tex display" data-tex="A&#x27;=72"></div> <span class="marks">A1</span></li>
+</ol></details></div>
+</div><div class="q"><div class="qhead">New (multi-part)</div>
+<div class="meta">Area and perimeter under enlargement &middot; r4 &middot; level 3 &middot; 4 marks</div>
+<p class="stem">A rectangle has an area of 18 square centimetres. A similar rectangle is formed using a linear scale factor of 2.</p>
+<div class="part">
+<p><b>(a)</b> Find the area of the larger rectangle, in square centimetres. <span class="marks">[2]</span></p>
+<p class="answer">Answer: <span class="tex" data-tex="72"></span> <span class="small">(exact_numeric; outcomes 2.2 + 2.4)</span></p>
+<details><summary>Hints and solution</summary><ol class="hints">
+<li>Think of a 1 cm by 1 cm square enlarged with scale factor 2.</li>
+<li>Both the length and the width are multiplied by the scale factor.</li>
+</ol><ol class="solution">
+<li>Area factor <span class="tex" data-tex="=2^2=4"></span> <span class="marks">M1</span></li>
+<li><div class="tex display" data-tex="18\times 4=72\text{ cm}^2"></div> <span class="marks">A1</span></li>
+</ol></details></div>
+<div class="part">
+<p><b>(b)</b> The length of the smaller rectangle is twice its width. Find the perimeter of the larger rectangle, in cm. <span class="marks">[2]</span></p>
+<p class="answer">Answer: <span class="tex" data-tex="36"></span> <span class="small">(exact_numeric; outcomes 2.2 + 2.4)</span></p>
+<details><summary>Hints and solution</summary><ol class="hints">
+<li>Let the width of the smaller rectangle be <span class="tex" data-tex="w"></span> cm, and write its area in terms of <span class="tex" data-tex="w"></span>.</li>
+<li>Find the sides of the smaller rectangle, then double each one.</li>
+</ol><ol class="solution">
+<li><span class="tex" data-tex="w\times 2w=18"></span>, so <span class="tex" data-tex="w^2=9"></span> and <span class="tex" data-tex="w=3"></span>. The smaller rectangle is 6 cm by 3 cm. <span class="marks">M1</span></li>
+<li>The larger rectangle is 12 cm by 6 cm, so its perimeter is <span class="tex" data-tex="2(12+6)=36"></span> cm. <span class="marks">A1</span></li>
+</ol></details></div>
+</div></div></section>
+<section class="card"><h2>g4-l2-512 <span class="small">converted &middot; G4</span></h2><div class="pair"><div class="q"><div class="qhead">Old (bank)</div>
+<div class="meta">Test whether a triangle is right-angled &middot; r5 &middot; level 2 &middot; 2 marks</div>
+<div class="part">
+<p><b>(1)</b> A triangular support for a hilltop weather station is cut from plywood. It has side lengths 28 cm, 96 cm and 100 cm. Enter 1 if it is right-angled and 0 if it is not. <span class="marks">[2]</span></p>
+<p class="answer">Answer: <span class="tex" data-tex="1"></span> <span class="small">(exact_numeric; outcomes 4.2)</span></p>
+<details><summary>Hints and solution</summary><ol class="hints">
+<li>Treat the longest side as the possible hypotenuse.</li>
+<li>Compare <span class="tex" data-tex="28^{2}+96^{2}"></span> with <span class="tex" data-tex="100^{2}"></span>.</li>
+</ol><ol class="solution">
+<li>Square the two shorter sides and the longest side.<div class="tex display" data-tex="28^2+96^2=10000,\quad 100^2=10000"></div> <span class="marks">M1</span></li>
+<li>The two results are equal, so by the converse of Pythagoras’ theorem the triangle is right-angled, with the right angle opposite the 100 cm side.<div class="tex display" data-tex="\boxed{1}"></div> <span class="marks">A1</span></li>
+</ol></details></div>
+</div><div class="q"><div class="qhead">New (multi-part)</div>
+<div class="meta">Right-angle test and area of a support &middot; r6 &middot; level 2 &middot; 4 marks</div>
+<p class="stem">A triangular support is cut from plywood. Its sides are 28 cm, 96 cm and 100 cm.</p>
+<div class="part">
+<p><b>(a)</b> Find the value of <span class="tex" data-tex="28^2+96^2"></span>. <span class="marks">[2]</span></p>
+<p class="answer">Answer: <span class="tex" data-tex="10000"></span> <span class="small">(exact_numeric; outcomes 4.2)</span></p>
+<details><summary>Hints and solution</summary><ol class="hints">
+<li>Square each number separately.</li>
+<li><span class="tex" data-tex="96^2"></span> can be worked out as <span class="tex" data-tex="(100-4)^2"></span>.</li>
+</ol><ol class="solution">
+<li><div class="tex display" data-tex="28^2+96^2=784+9216"></div> <span class="marks">M1</span></li>
+<li><div class="tex display" data-tex="=10000"></div> <span class="marks">A1</span></li>
+</ol></details></div>
+<div class="part">
+<p><b>(b)</b> Find the area of the support, in square centimetres. <span class="marks">[2]</span></p>
+<p class="answer">Answer: <span class="tex" data-tex="1344"></span> <span class="small">(exact_numeric; outcomes 4.2 + 4.1)</span></p>
+<details><summary>Hints and solution</summary><ol class="hints">
+<li>Compare your answer to part (a) with <span class="tex" data-tex="100^2"></span>. What does this tell you about the triangle?</li>
+<li>Two of the sides meet at a right angle, so use them as the base and the height.</li>
+</ol><ol class="solution">
+<li><span class="tex" data-tex="28^2+96^2=100^2"></span>, so the triangle has a right angle between the 28 cm and 96 cm sides. <span class="marks">M1</span></li>
+<li><div class="tex display" data-tex="\text{Area}=\frac{1}{2}\times 28\times 96=1344\text{ cm}^2"></div> <span class="marks">A1</span></li>
+</ol></details></div>
+</div></div></section>
+<section class="card"><h2>g4-l3-521 <span class="small">converted &middot; G4</span></h2><div class="pair"><div class="q"><div class="qhead">Old (bank)</div>
+<div class="meta">Test whether a triangle is right-angled &middot; r5 &middot; level 3 &middot; 3 marks</div>
+<div class="part">
+<p><b>(1)</b> A triangular warning sign is cut for a wildlife crossing. It has side lengths 8 cm, 15 cm and 0.17 m. Enter 1 if it is right-angled and 0 if it is not. <span class="marks">[3]</span></p>
+<p class="answer">Answer: <span class="tex" data-tex="1"></span> <span class="small">(exact_numeric; outcomes 4.2)</span></p>
+<details><summary>Hints and solution</summary><ol class="hints">
+<li>Write all three sides in the same unit, then treat the longest side as the possible hypotenuse.</li>
+<li>In centimetres, compare <span class="tex" data-tex="8^{2}+15^{2}"></span> with <span class="tex" data-tex="17^{2}"></span>.</li>
+</ol><ol class="solution">
+<li>Write every side in centimetres.<div class="tex display" data-tex="0.17\text{ m}=17\text{ cm}"></div> <span class="marks">M1</span></li>
+<li>Square the two shorter sides and the longest side.<div class="tex display" data-tex="8^2+15^2=289,\quad 17^2=289"></div> <span class="marks">M1</span></li>
+<li>The two results are equal, so by the converse of Pythagoras’ theorem the triangle is right-angled, with the right angle opposite the 17 cm side.<div class="tex display" data-tex="\boxed{1}"></div> <span class="marks">A1</span></li>
+</ol></details></div>
+</div><div class="q"><div class="qhead">New (multi-part)</div>
+<div class="meta">Right-angle test and height of a sign &middot; r6 &middot; level 3 &middot; 5 marks</div>
+<p class="stem">A triangular warning sign has sides 8 cm, 15 cm and 0.17 m.</p>
+<div class="part">
+<p><b>(a)</b> Write the length of the longest side in centimetres. <span class="marks">[1]</span></p>
+<p class="answer">Answer: <span class="tex" data-tex="17"></span> <span class="small">(exact_numeric; outcomes 4.2)</span></p>
+<details><summary>Hints and solution</summary><ol class="hints">
+<li>There are 100 cm in 1 m.</li>
+<li>Multiply the length in metres by 100.</li>
+</ol><ol class="solution">
+<li><div class="tex display" data-tex="0.17\times 100=17\text{ cm}"></div> <span class="marks">B1</span></li>
+</ol></details></div>
+<div class="part">
+<p><b>(b)</b> Find the area of the sign, in square centimetres. <span class="marks">[2]</span></p>
+<p class="answer">Answer: <span class="tex" data-tex="60"></span> <span class="small">(exact_numeric; outcomes 4.2 + 4.1)</span></p>
+<details><summary>Hints and solution</summary><ol class="hints">
+<li>Check whether the square of the longest side equals the sum of the squares of the other two sides.</li>
+<li>If it does, the two shorter sides are at right angles.</li>
+</ol><ol class="solution">
+<li><span class="tex" data-tex="8^2+15^2=64+225=289=17^2"></span>, so the angle between the 8 cm and 15 cm sides is a right angle. <span class="marks">M1</span></li>
+<li><div class="tex display" data-tex="\text{Area}=\frac{1}{2}\times 8\times 15=60\text{ cm}^2"></div> <span class="marks">A1</span></li>
+</ol></details></div>
+<div class="part">
+<p><b>(c)</b> Find the shortest distance from the right-angled corner to the longest side, in cm. Give your answer as an exact fraction. <span class="marks">[2]</span></p>
+<p class="answer">Answer: <span class="tex" data-tex="\frac{120}{17}"></span> <span class="small">(exact_numeric; outcomes 4.2 + 4.1)</span></p>
+<details><summary>Hints and solution</summary><ol class="hints">
+<li>The longest side can also be used as the base of the triangle.</li>
+<li>Use the area from part (b) with a base of 17 cm.</li>
+</ol><ol class="solution">
+<li><div class="tex display" data-tex="\frac{1}{2}\times 17\times h=60"></div> <span class="marks">M1</span></li>
+<li><div class="tex display" data-tex="h=\frac{120}{17}\text{ cm}"></div> <span class="marks">A1</span></li>
+</ol></details></div>
+</div></div></section>
+<section class="card"><h2>g5-l2-008 <span class="small">converted &middot; G5</span></h2><div class="pair"><div class="q"><div class="qhead">Old (bank)</div>
+<div class="meta">Height of a trapezium &middot; r2 &middot; level 2 &middot; 2 marks</div>
+<div class="part">
+<p><b>(1)</b> A trapezium has area 66 cm² and parallel sides 9 cm and 13 cm. Find its height in cm. Enter the numerical value only. <span class="marks">[2]</span></p>
+<p class="answer">Answer: <span class="tex" data-tex="6"></span> <span class="small">(exact_numeric; outcomes 5.1)</span></p>
+<details><summary>Hints and solution</summary><ol class="hints">
+<li>Substitute into <span class="tex" data-tex="A=\frac{1}{2}(a+b)h"></span>.</li>
+<li>The average parallel-side length is 11 cm, so divide 66 by 11.</li>
+</ol><ol class="solution">
+<li><div class="tex display" data-tex="66=\frac12(9+13)h"></div> <span class="marks">M1</span></li>
+<li><div class="tex display" data-tex="h=6"></div> <span class="marks">A1</span></li>
+</ol></details></div>
+</div><div class="q"><div class="qhead">New (multi-part)</div>
+<div class="meta">Height of a trapezium and leftover card &middot; r3 &middot; level 2 &middot; 4 marks</div>
+<p class="stem">A trapezium has an area of 66 square centimetres. Its parallel sides are 9 cm and 13 cm.</p>
+<div class="part">
+<p><b>(a)</b> Find the height of the trapezium, in cm. <span class="marks">[2]</span></p>
+<p class="answer">Answer: <span class="tex" data-tex="6"></span> <span class="small">(exact_numeric; outcomes 5.1)</span></p>
+<details><summary>Hints and solution</summary><ol class="hints">
+<li>The area of a trapezium is half the sum of the parallel sides multiplied by the height.</li>
+<li>Work out half the sum of the parallel sides first.</li>
+</ol><ol class="solution">
+<li><div class="tex display" data-tex="\frac{1}{2}(9+13)h=66"></div> <span class="marks">M1</span></li>
+<li><div class="tex display" data-tex="11h=66,\quad h=6\text{ cm}"></div> <span class="marks">A1</span></li>
+</ol></details></div>
+<div class="part">
+<p><b>(b)</b> The trapezium is cut from a rectangle of card 13 cm long, with the same height as the trapezium. Find the area of card left over, in square centimetres. <span class="marks">[2]</span></p>
+<p class="answer">Answer: <span class="tex" data-tex="12"></span> <span class="small">(exact_numeric; outcomes 5.2 + 5.1)</span></p>
+<details><summary>Hints and solution</summary><ol class="hints">
+<li>Find the area of the rectangle first.</li>
+<li>Subtract the area of the trapezium.</li>
+</ol><ol class="solution">
+<li><div class="tex display" data-tex="\text{Rectangle}=13\times 6=78\text{ cm}^2"></div> <span class="marks">M1</span></li>
+<li><div class="tex display" data-tex="78-66=12\text{ cm}^2"></div> <span class="marks">A1</span></li>
+</ol></details></div>
+</div></div></section>
+<section class="card"><h2>g5-l2-014 <span class="small">converted &middot; G5</span></h2><div class="pair"><div class="q"><div class="qhead">Old (bank)</div>
+<div class="meta">Capacity of a tank in litres &middot; r2 &middot; level 2 &middot; 2 marks</div>
+<div class="part">
+<p><b>(1)</b> A tank consists of a 10 cm by 8 cm by 4 cm cuboid and a 6 cm by 5 cm by 3 cm cuboid joined without overlap. Find its capacity in litres. Enter the numerical value only. <span class="marks">[2]</span></p>
+<p class="answer">Answer: <span class="tex" data-tex="0.41"></span> <span class="small">(exact_numeric; outcomes 5.5)</span></p>
+<details><summary>Hints and solution</summary><ol class="hints">
+<li>Add the volumes of the two cuboids.</li>
+<li>Use 1 litre = 1000 cm³ to convert the total.</li>
+</ol><ol class="solution">
+<li><span class="tex" data-tex="V=10(8)(4)+6(5)(3)=410\text{ cm}^3"></span> <span class="marks">M1</span></li>
+<li><span class="tex" data-tex="410\div1000=0.41"></span> litres <span class="marks">A1</span></li>
+</ol></details></div>
+</div><div class="q"><div class="qhead">New (multi-part)</div>
+<div class="meta">Volume and capacity of a tank &middot; r3 &middot; level 2 &middot; 4 marks</div>
+<p class="stem">A tank is made of a cuboid 10 cm by 8 cm by 4 cm joined, without overlap, to a cuboid 6 cm by 5 cm by 3 cm.</p>
+<div class="part">
+<p><b>(a)</b> Find the volume of the tank, in cubic centimetres. <span class="marks">[2]</span></p>
+<p class="answer">Answer: <span class="tex" data-tex="410"></span> <span class="small">(exact_numeric; outcomes 5.5)</span></p>
+<details><summary>Hints and solution</summary><ol class="hints">
+<li>Find the volume of each cuboid.</li>
+<li>Add the two volumes.</li>
+</ol><ol class="solution">
+<li><div class="tex display" data-tex="10\times 8\times 4=320,\quad 6\times 5\times 3=90"></div> <span class="marks">M1</span></li>
+<li><div class="tex display" data-tex="320+90=410\text{ cm}^3"></div> <span class="marks">A1</span></li>
+</ol></details></div>
+<div class="part">
+<p><b>(b)</b> Find the capacity of the tank, in litres. <span class="marks">[1]</span></p>
+<p class="answer">Answer: <span class="tex" data-tex="0.41"></span> <span class="small">(exact_numeric; outcomes 5.4 + 5.5)</span></p>
+<details><summary>Hints and solution</summary><ol class="hints">
+<li>1 litre is the same as 1000 cubic centimetres.</li>
+<li>Divide the volume in cubic centimetres by 1000.</li>
+</ol><ol class="solution">
+<li><div class="tex display" data-tex="410\div 1000=0.41\text{ litres}"></div> <span class="marks">B1</span></li>
+</ol></details></div>
+<div class="part">
+<p><b>(c)</b> Find the volume of the tank in cubic metres. Give your answer as a decimal. <span class="marks">[1]</span></p>
+<p class="answer">Answer: <span class="tex" data-tex="0.00041"></span> <span class="small">(exact_numeric; outcomes 5.4 + 5.5)</span></p>
+<details><summary>Hints and solution</summary><ol class="hints">
+<li>1 cubic metre is <span class="tex" data-tex="100\times 100\times 100"></span> cubic centimetres.</li>
+<li>Divide the volume in cubic centimetres by one million.</li>
+</ol><ol class="solution">
+<li><div class="tex display" data-tex="410\div 1000000=0.00041\text{ m}^3"></div> <span class="marks">B1</span></li>
+</ol></details></div>
+</div></div></section>
+<section class="card"><h2>n1-l2-020 <span class="small">converted &middot; N1</span></h2><div class="pair"><div class="q"><div class="qhead">Old (bank)</div>
+<div class="meta">Prime factors of 1386 &middot; r4 &middot; level 2 &middot; 2 marks</div>
+<div class="part">
+<p><b>(1)</b> Write 1386 as a product of its prime factors using index notation. Type powers with ^, for example 2^3. <span class="marks">[2]</span></p>
+<p class="answer">Answer: <span class="tex" data-tex="2\times3^2\times7\times11"></span> <span class="small">(prime_factorisation; outcomes 1.1)</span></p>
+<details><summary>Hints and solution</summary><ol class="hints">
+<li>Begin with the smallest prime divisor and continue until every factor is prime.</li>
+<li>After dividing by 2, factor 693 using 3, 7 and 11.</li>
+</ol><ol class="solution">
+<li><div class="tex display" data-tex="1386=2\times 693=2\times 3\times 231"></div> <span class="marks">M1</span></li>
+<li><span class="tex" data-tex="231=3\times 77=3\times 7\times 11"></span>, so <span class="tex" data-tex="1386=2\times 3^{2}\times 7\times 11"></span> <span class="marks">A1</span></li>
+</ol></details></div>
+</div><div class="q"><div class="qhead">New (multi-part)</div>
+<div class="meta">Prime factors, HCF and LCM of 1386 &middot; r5 &middot; level 2 &middot; 5 marks</div>
+<div class="part">
+<p><b>(a)</b> Write 1386 as a product of its prime factors using index notation. Type powers with ^, for example 2^3. <span class="marks">[2]</span></p>
+<p class="answer">Answer: <span class="tex" data-tex="2\times 3^{2}\times 7\times 11"></span> <span class="small">(prime_factorisation; outcomes 1.1)</span></p>
+<details><summary>Hints and solution</summary><ol class="hints">
+<li>Divide by the smallest prime that goes in exactly, and repeat.</li>
+<li>1386 is even, and the digits of 693 add up to a multiple of 9.</li>
+</ol><ol class="solution">
+<li><div class="tex display" data-tex="1386=2\times 693=2\times 3\times 3\times 7\times 11"></div> <span class="marks">M1</span></li>
+<li><div class="tex display" data-tex="=2\times 3^2\times 7\times 11"></div> <span class="marks">A1</span></li>
+</ol></details></div>
+<div class="part">
+<p><b>(b)</b> Find the highest common factor of 1386 and 84. <span class="marks">[2]</span></p>
+<p class="answer">Answer: <span class="tex" data-tex="42"></span> <span class="small">(exact_numeric; outcomes 1.2 + 1.1)</span></p>
+<details><summary>Hints and solution</summary><ol class="hints">
+<li>Write 84 as a product of its prime factors.</li>
+<li>Take each prime that appears in both, with the smaller power.</li>
+</ol><ol class="solution">
+<li><div class="tex display" data-tex="84=2^2\times 3\times 7"></div> <span class="marks">M1</span></li>
+<li><div class="tex display" data-tex="\text{HCF}=2\times 3\times 7=42"></div> <span class="marks">A1</span></li>
+</ol></details></div>
+<div class="part">
+<p><b>(c)</b> Find the lowest common multiple of 1386 and 84. <span class="marks">[1]</span></p>
+<p class="answer">Answer: <span class="tex" data-tex="2772"></span> <span class="small">(exact_numeric; outcomes 1.2 + 1.1)</span></p>
+<details><summary>Hints and solution</summary><ol class="hints">
+<li>Use the same two prime factorisations.</li>
+<li>Take every prime that appears, with the larger power.</li>
+</ol><ol class="solution">
+<li><div class="tex display" data-tex="\text{LCM}=2^2\times 3^2\times 7\times 11=2772"></div> <span class="marks">B1</span></li>
+</ol></details></div>
+</div></div></section>
+<section class="card"><h2>n1-l3-016 <span class="small">converted &middot; N1</span></h2><div class="pair"><div class="q"><div class="qhead">Old (bank)</div>
+<div class="meta">Midpoints on a number line &middot; r3 &middot; level 3 &middot; 2 marks</div>
+<p class="stem">Points P and Q lie at -4.6 and 3.2 respectively on a number line.</p>
+<div class="part">
+<p><b>(1)</b> M is the midpoint of PQ and N is the midpoint of MQ. Find the coordinate of N. <span class="marks">[2]</span></p>
+<p class="answer">Answer: <span class="tex" data-tex="1.25"></span> <span class="small">(exact_numeric; outcomes 1.5)</span></p>
+<details><summary>Hints and solution</summary><ol class="hints">
+<li>Find the coordinate of M first.</li>
+<li>Then find the midpoint of M and Q in the same way.</li>
+</ol><ol class="solution">
+<li><span class="tex" data-tex="M=\frac{-4.6+3.2}{2}=-0.7"></span> <span class="marks">M1</span></li>
+<li><span class="tex" data-tex="N=\frac{-0.7+3.2}{2}=1.25"></span> <span class="marks">A1</span></li>
+</ol></details></div>
+</div><div class="q"><div class="qhead">New (multi-part)</div>
+<div class="meta">Midpoints on a number line &middot; r4 &middot; level 3 &middot; 5 marks</div>
+<p class="stem">Points P and Q lie at <span class="tex" data-tex="-4.6"></span> and <span class="tex" data-tex="3.2"></span> respectively on a number line.</p>
+<div class="part">
+<p><b>(a)</b> M is the midpoint of PQ. Find the number at M. <span class="marks">[2]</span></p>
+<p class="answer">Answer: <span class="tex" data-tex="-0.7"></span> <span class="small">(exact_numeric; outcomes 1.5 + 1.3)</span></p>
+<details><summary>Hints and solution</summary><ol class="hints">
+<li>The midpoint is halfway between P and Q.</li>
+<li>Add the two numbers and halve the result.</li>
+</ol><ol class="solution">
+<li><div class="tex display" data-tex="\frac{-4.6+3.2}{2}=\frac{-1.4}{2}"></div> <span class="marks">M1</span></li>
+<li><div class="tex display" data-tex="=-0.7"></div> <span class="marks">A1</span></li>
+</ol></details></div>
+<div class="part">
+<p><b>(b)</b> N is the midpoint of MQ. Find the number at N. <span class="marks">[1]</span></p>
+<p class="answer">Answer: <span class="tex" data-tex="1.25"></span> <span class="small">(exact_numeric; outcomes 1.5 + 1.3)</span></p>
+<details><summary>Hints and solution</summary><ol class="hints">
+<li>Use M and Q as the two ends now.</li>
+<li>Add the numbers at M and Q, then halve the result.</li>
+</ol><ol class="solution">
+<li><div class="tex display" data-tex="\frac{-0.7+3.2}{2}=1.25"></div> <span class="marks">B1</span></li>
+</ol></details></div>
+<div class="part">
+<p><b>(c)</b> Point R lies on the number line so that Q is the midpoint of NR. Find the number at R. <span class="marks">[2]</span></p>
+<p class="answer">Answer: <span class="tex" data-tex="5.15"></span> <span class="small">(exact_numeric; outcomes 1.5 + 1.3)</span></p>
+<details><summary>Hints and solution</summary><ol class="hints">
+<li>R is the same distance beyond Q as N is before Q.</li>
+<li>Find the distance from N to Q, then add it to the number at Q.</li>
+</ol><ol class="solution">
+<li><div class="tex display" data-tex="NQ=3.2-1.25=1.95"></div> <span class="marks">M1</span></li>
+<li><div class="tex display" data-tex="R=3.2+1.95=5.15"></div> <span class="marks">A1</span></li>
+</ol></details></div>
+</div></div></section>
+<section class="card"><h2>n2-l2-507 <span class="small">converted &middot; N2</span></h2><div class="pair"><div class="q"><div class="qhead">Old (bank)</div>
+<div class="meta">Use a direct proportion equation &middot; r3 &middot; level 2 &middot; 2 marks</div>
+<div class="part">
+<p><b>(1)</b> The variables <span class="tex" data-tex="p"></span> and <span class="tex" data-tex="q"></span> are directly proportional. When <span class="tex" data-tex="p=4"></span>, <span class="tex" data-tex="q=44"></span>. Find <span class="tex" data-tex="q"></span> when <span class="tex" data-tex="p=11"></span>. Enter the numerical value only. <span class="marks">[2]</span></p>
+<p class="answer">Answer: <span class="tex" data-tex="121"></span> <span class="small">(exact_numeric; outcomes 2.5)</span></p>
+<details><summary>Hints and solution</summary><ol class="hints">
+<li>Write <span class="tex" data-tex="q=kp"></span> and use the known pair to find <span class="tex" data-tex="k"></span>.</li>
+<li>The constant is <span class="tex" data-tex="44\div 4"></span>; substitute <span class="tex" data-tex="p=11"></span>.</li>
+</ol><ol class="solution">
+<li><div class="tex display" data-tex="k=\frac{44}{4}=11,\quad q=11(11)=121"></div> <span class="marks">M1</span></li>
+<li><div class="tex display" data-tex="\boxed{121}"></div> <span class="marks">A1</span></li>
+</ol></details></div>
+</div><div class="q"><div class="qhead">New (multi-part)</div>
+<div class="meta">Direct proportion: equation and values &middot; r4 &middot; level 2 &middot; 4 marks</div>
+<p class="stem">The variables <span class="tex" data-tex="p"></span> and <span class="tex" data-tex="q"></span> are directly proportional. When <span class="tex" data-tex="p=4"></span>, <span class="tex" data-tex="q=44"></span>.</p>
+<div class="part">
+<p><b>(a)</b> Find an expression for <span class="tex" data-tex="q"></span> in terms of <span class="tex" data-tex="p"></span>. <span class="marks">[2]</span></p>
+<p class="answer">Answer: <span class="tex" data-tex="11p"></span> <span class="small">(symbolic_equivalence; outcomes 2.5)</span></p>
+<details><summary>Hints and solution</summary><ol class="hints">
+<li>Direct proportion means <span class="tex" data-tex="q=kp"></span> for some constant <span class="tex" data-tex="k"></span>.</li>
+<li>Substitute the given pair of values to find <span class="tex" data-tex="k"></span>.</li>
+</ol><ol class="solution">
+<li><span class="tex" data-tex="44=4k"></span>, so <span class="tex" data-tex="k=11"></span> <span class="marks">M1</span></li>
+<li><div class="tex display" data-tex="q=11p"></div> <span class="marks">A1</span></li>
+</ol></details></div>
+<div class="part">
+<p><b>(b)</b> Find <span class="tex" data-tex="q"></span> when <span class="tex" data-tex="p=11"></span>. <span class="marks">[1]</span></p>
+<p class="answer">Answer: <span class="tex" data-tex="121"></span> <span class="small">(exact_numeric; outcomes 2.5)</span></p>
+<details><summary>Hints and solution</summary><ol class="hints">
+<li>Use your expression from part (a).</li>
+<li>Multiply the constant by the new value of <span class="tex" data-tex="p"></span>.</li>
+</ol><ol class="solution">
+<li><div class="tex display" data-tex="q=11\times 11=121"></div> <span class="marks">B1</span></li>
+</ol></details></div>
+<div class="part">
+<p><b>(c)</b> Find <span class="tex" data-tex="p"></span> when <span class="tex" data-tex="q=165"></span>. <span class="marks">[1]</span></p>
+<p class="answer">Answer: <span class="tex" data-tex="15"></span> <span class="small">(exact_numeric; outcomes 2.5)</span></p>
+<details><summary>Hints and solution</summary><ol class="hints">
+<li>Substitute <span class="tex" data-tex="q=165"></span> into your expression.</li>
+<li>Divide both sides by the constant.</li>
+</ol><ol class="solution">
+<li><div class="tex display" data-tex="11p=165,\quad p=15"></div> <span class="marks">B1</span></li>
+</ol></details></div>
+</div></div></section>
+<section class="card"><h2>n2-l3-506 <span class="small">converted &middot; N2</span></h2><div class="pair"><div class="q"><div class="qhead">Old (bank)</div>
+<div class="meta">Machine-hours for a fixed order &middot; r5 &middot; level 3 &middot; 3 marks</div>
+<div class="part">
+<p><b>(1)</b> A fixed order takes 7 identical machines 11 hours. Assuming continuous operation at equal rates, find the time in hours for 9 machines. Give your answer as an exact fraction, or as a decimal correct to 3 significant figures. <span class="marks">[3]</span></p>
+<p class="answer">Answer: <span class="tex" data-tex="\frac{77}{9}"></span> <span class="small">(exact_numeric; outcomes 2.5)</span></p>
+<details><summary>Hints and solution</summary><ol class="hints">
+<li>The order requires a fixed number of machine-hours.</li>
+<li>Set <span class="tex" data-tex="7\times 11"></span> equal to <span class="tex" data-tex="9\times t"></span>.</li>
+</ol><ol class="solution">
+<li><div class="tex display" data-tex="7(11)=9t\Rightarrow t=\frac{77}{9}"></div> <span class="marks">M2</span></li>
+<li><div class="tex display" data-tex="\boxed{\frac{77}{9}}"></div> <span class="marks">A1</span></li>
+</ol></details></div>
+</div><div class="q"><div class="qhead">New (multi-part)</div>
+<div class="meta">Machine-hours for a fixed order &middot; r6 &middot; level 3 &middot; 4 marks</div>
+<p class="stem">A fixed order takes 7 identical machines 11 hours. All the machines work at the same constant rate.</p>
+<div class="part">
+<p><b>(a)</b> How many hours would 1 machine take to complete the order alone? <span class="marks">[1]</span></p>
+<p class="answer">Answer: <span class="tex" data-tex="77"></span> <span class="small">(exact_numeric; outcomes 2.5)</span></p>
+<details><summary>Hints and solution</summary><ol class="hints">
+<li>With fewer machines, the order takes longer.</li>
+<li>One machine must do the work of all 7 machines.</li>
+</ol><ol class="solution">
+<li><div class="tex display" data-tex="7\times 11=77\text{ h}"></div> <span class="marks">B1</span></li>
+</ol></details></div>
+<div class="part">
+<p><b>(b)</b> Find the time taken by 9 machines, in hours. Give your answer as an exact fraction. <span class="marks">[1]</span></p>
+<p class="answer">Answer: <span class="tex" data-tex="\frac{77}{9}"></span> <span class="small">(exact_numeric; outcomes 2.5)</span></p>
+<details><summary>Hints and solution</summary><ol class="hints">
+<li>Share the work for one machine among 9 machines.</li>
+<li>Divide your answer to part (a) by 9.</li>
+</ol><ol class="solution">
+<li><div class="tex display" data-tex="\frac{77}{9}\text{ h}"></div> <span class="marks">B1</span></li>
+</ol></details></div>
+<div class="part">
+<p><b>(c)</b> The order must be finished in 6 hours or less. Find the least number of machines needed. <span class="marks">[2]</span></p>
+<p class="answer">Answer: <span class="tex" data-tex="13"></span> <span class="small">(exact_numeric; outcomes 2.5)</span></p>
+<details><summary>Hints and solution</summary><ol class="hints">
+<li>The number of machines must be a whole number.</li>
+<li>Divide 77 by 6, then decide whether to round up or down.</li>
+</ol><ol class="solution">
+<li><span class="tex" data-tex="77\div 6"></span> is between 12 and 13. <span class="marks">M1</span></li>
+<li>12 machines are not enough, so the least number is 13. <span class="marks">A1</span></li>
+</ol></details></div>
+</div></div></section>
+<section class="card"><h2>n3-l2-013 <span class="small">converted &middot; N3</span></h2><div class="pair"><div class="q"><div class="qhead">Old (bank)</div>
+<div class="meta">Increasing a town population &middot; r2 &middot; level 2 &middot; 2 marks</div>
+<div class="part">
+<p><b>(1)</b> A town has a population of 3200. Its population increases by 6%. Find the new population. <span class="marks">[2]</span></p>
+<p class="answer">Answer: <span class="tex" data-tex="3392"></span> <span class="small">(exact_numeric; outcomes 3.4)</span></p>
+<details><summary>Hints and solution</summary><ol class="hints">
+<li>Use an increase multiplier of 1.06.</li>
+<li>Multiply 3200 by 1.06.</li>
+</ol><ol class="solution">
+<li><div class="tex display" data-tex="3200\times1.06=3392"></div> <span class="marks">M1</span></li>
+<li><div class="tex display" data-tex="\text{New population}=3392"></div> <span class="marks">A1</span></li>
+</ol></details></div>
+</div><div class="q"><div class="qhead">New (multi-part)</div>
+<div class="meta">Population increase and percentage change &middot; r3 &middot; level 2 &middot; 4 marks</div>
+<p class="stem">A town has a population of 3200.</p>
+<div class="part">
+<p><b>(a)</b> The population increases by 6%. Find the new population. <span class="marks">[2]</span></p>
+<p class="answer">Answer: <span class="tex" data-tex="3392"></span> <span class="small">(exact_numeric; outcomes 3.4)</span></p>
+<details><summary>Hints and solution</summary><ol class="hints">
+<li>Find 6% of 3200 first.</li>
+<li>Add the increase to the original population.</li>
+</ol><ol class="solution">
+<li><div class="tex display" data-tex="6\%\times 3200=192"></div> <span class="marks">M1</span></li>
+<li><div class="tex display" data-tex="3200+192=3392"></div> <span class="marks">A1</span></li>
+</ol></details></div>
+<div class="part">
+<p><b>(b)</b> A few years later, the population is 3600. Find the percentage increase from the original population of 3200. <span class="marks">[2]</span></p>
+<p class="answer">Answer: <span class="tex" data-tex="12.5\%"></span> <span class="small">(exact_numeric; outcomes 3.4 + 3.2)</span></p>
+<details><summary>Hints and solution</summary><ol class="hints">
+<li>Find the increase in population first.</li>
+<li>Write the increase as a percentage of the original population.</li>
+</ol><ol class="solution">
+<li>Increase <span class="tex" data-tex="=3600-3200=400"></span> <span class="marks">M1</span></li>
+<li><div class="tex display" data-tex="\frac{400}{3200}\times 100\%=12.5\%"></div> <span class="marks">A1</span></li>
+</ol></details></div>
+</div></div></section>
+<section class="card"><h2>n3-l3-006 <span class="small">converted &middot; N3</span></h2><div class="pair"><div class="q"><div class="qhead">Old (bank)</div>
+<div class="meta">Budget after two expenses &middot; r3 &middot; level 3 &middot; 3 marks</div>
+<div class="part">
+<p><b>(1)</b> Ravi spends 25% of his money on books. He then spends 40% of the remaining money on a meal and has S$270 left. Find the amount of money he had at first, in dollars. Enter only the number. <span class="marks">[3]</span></p>
+<p class="answer">Answer: <span class="tex" data-tex="600"></span> <span class="small">(exact_numeric; outcomes 3.6)</span></p>
+<details><summary>Hints and solution</summary><ol class="hints">
+<li>Track the fraction of the original amount remaining after each expense.</li>
+<li>After the books, 75% remains; after the meal, 60% of that amount remains.</li>
+</ol><ol class="solution">
+<li><div class="tex display" data-tex="0.75\times0.60=0.45"></div> <span class="marks">M1</span></li>
+<li><div class="tex display" data-tex="0.45x=270"></div> <span class="marks">M1</span></li>
+<li><div class="tex display" data-tex="x=270\div0.45=600"></div> <span class="marks">A1</span></li>
+</ol></details></div>
+</div><div class="q"><div class="qhead">New (multi-part)</div>
+<div class="meta">Budget after two expenses &middot; r4 &middot; level 3 &middot; 5 marks</div>
+<p class="stem">Ravi spends 25% of his money on books. He then spends 40% of the remaining money on a meal. He has S$270 left.</p>
+<div class="part">
+<p><b>(a)</b> What percentage of his original money does he spend on the meal? <span class="marks">[2]</span></p>
+<p class="answer">Answer: <span class="tex" data-tex="30\%"></span> <span class="small">(exact_numeric; outcomes 3.6)</span></p>
+<details><summary>Hints and solution</summary><ol class="hints">
+<li>After buying books, he has 75% of his money left.</li>
+<li>Find 40% of that 75%.</li>
+</ol><ol class="solution">
+<li><div class="tex display" data-tex="\frac{40}{100}\times 75\%"></div> <span class="marks">M1</span></li>
+<li><div class="tex display" data-tex="=30\%"></div> <span class="marks">A1</span></li>
+</ol></details></div>
+<div class="part">
+<p><b>(b)</b> Find the amount of money he had at first, in dollars. <span class="marks">[2]</span></p>
+<p class="answer">Answer: <span class="tex" data-tex="600"></span> <span class="small">(exact_numeric; outcomes 3.5 + 3.6)</span></p>
+<details><summary>Hints and solution</summary><ol class="hints">
+<li>Find what percentage of his original money is left.</li>
+<li>S$270 is that percentage of the original amount.</li>
+</ol><ol class="solution">
+<li>He has <span class="tex" data-tex="100\%-25\%-30\%=45\%"></span> left. <span class="marks">M1</span></li>
+<li><div class="tex display" data-tex="\frac{270}{45}\times 100=600"></div> <span class="marks">A1</span></li>
+</ol></details></div>
+<div class="part">
+<p><b>(c)</b> How much more does he spend on the meal than on books, in dollars? <span class="marks">[1]</span></p>
+<p class="answer">Answer: <span class="tex" data-tex="30"></span> <span class="small">(exact_numeric; outcomes 3.6)</span></p>
+<details><summary>Hints and solution</summary><ol class="hints">
+<li>Use your answers to parts (a) and (b).</li>
+<li>Find the cost of the meal and the cost of the books separately.</li>
+</ol><ol class="solution">
+<li>Meal <span class="tex" data-tex="=180"></span>, books <span class="tex" data-tex="=150"></span>, so the difference is <span class="tex" data-tex="180-150=30"></span> <span class="marks">B1</span></li>
+</ol></details></div>
+</div></div></section>
+<section class="card"><h2>n4-l2-013 <span class="small">converted &middot; N4</span></h2><div class="pair"><div class="q"><div class="qhead">Old (bank)</div>
+<div class="meta">Coach travelling time &middot; r2 &middot; level 2 &middot; 2 marks</div>
+<div class="part">
+<p><b>(1)</b> A coach travels 63 km at a constant speed of 84 km/h. Find the travelling time in minutes. <span class="marks">[2]</span></p>
+<p class="answer">Answer: <span class="tex" data-tex="45\text{ min}"></span> <span class="small">(exact_numeric; outcomes 4.3)</span></p>
+<details><summary>Hints and solution</summary><ol class="hints">
+<li>Time equals distance divided by speed.</li>
+<li>Find <span class="tex" data-tex="\frac{63}{84}"></span> hours, then convert the result to minutes.</li>
+</ol><ol class="solution">
+<li><div class="tex display" data-tex="\text{Time}=\frac{63}{84}=0.75\text{ h}"></div> <span class="marks">M1</span></li>
+<li><div class="tex display" data-tex="0.75\times60=45\text{ min}"></div> <span class="marks">A1</span></li>
+</ol></details></div>
+</div><div class="q"><div class="qhead">New (multi-part)</div>
+<div class="meta">Coach travelling time and return speed &middot; r3 &middot; level 2 &middot; 4 marks</div>
+<p class="stem">A coach travels 63 km at a constant speed of 84 km/h.</p>
+<div class="part">
+<p><b>(a)</b> Find the travelling time, in minutes. <span class="marks">[2]</span></p>
+<p class="answer">Answer: <span class="tex" data-tex="45"></span> <span class="small">(exact_numeric; outcomes 4.3)</span></p>
+<details><summary>Hints and solution</summary><ol class="hints">
+<li>Time is distance divided by speed.</li>
+<li>Your time is in hours. Multiply by 60 to change it to minutes.</li>
+</ol><ol class="solution">
+<li><div class="tex display" data-tex="\frac{63}{84}=\frac{3}{4}\text{ h}"></div> <span class="marks">M1</span></li>
+<li><div class="tex display" data-tex="\frac{3}{4}\times 60=45\text{ min}"></div> <span class="marks">A1</span></li>
+</ol></details></div>
+<div class="part">
+<p><b>(b)</b> The coach returns along the same road in 42 minutes. Find its average speed on the return journey, in km/h. <span class="marks">[2]</span></p>
+<p class="answer">Answer: <span class="tex" data-tex="90"></span> <span class="small">(exact_numeric; outcomes 4.1 + 4.2)</span></p>
+<details><summary>Hints and solution</summary><ol class="hints">
+<li>Change 42 minutes to hours first.</li>
+<li>Divide the distance by the time in hours.</li>
+</ol><ol class="solution">
+<li><div class="tex display" data-tex="42\text{ min}=0.7\text{ h}"></div> <span class="marks">M1</span></li>
+<li><div class="tex display" data-tex="\frac{63}{0.7}=90\text{ km/h}"></div> <span class="marks">A1</span></li>
+</ol></details></div>
+</div></div></section>
+<section class="card"><h2>n4-l3-007 <span class="small">converted &middot; N4</span></h2><div class="pair"><div class="q"><div class="qhead">Old (bank)</div>
+<div class="meta">Two-stage printing output &middot; r2 &middot; level 3 &middot; 3 marks</div>
+<div class="part">
+<p><b>(1)</b> A printer produces 18 pages per minute for 25 minutes. It is then adjusted and produces 24 pages per minute for 15 minutes. Find the total number of pages produced. <span class="marks">[3]</span></p>
+<p class="answer">Answer: <span class="tex" data-tex="810\text{ pages}"></span> <span class="small">(exact_numeric; outcomes 4.3)</span></p>
+<details><summary>Hints and solution</summary><ol class="hints">
+<li>Find the output during each stage separately.</li>
+<li>Calculate 18 times 25 and 24 times 15, then add the results.</li>
+</ol><ol class="solution">
+<li><div class="tex display" data-tex="18\times25=450"></div> <span class="marks">M1</span></li>
+<li><div class="tex display" data-tex="24\times15=360"></div> <span class="marks">M1</span></li>
+<li><div class="tex display" data-tex="450+360=810\text{ pages}"></div> <span class="marks">A1</span></li>
+</ol></details></div>
+</div><div class="q"><div class="qhead">New (multi-part)</div>
+<div class="meta">Two-stage printing output &middot; r3 &middot; level 3 &middot; 4 marks</div>
+<p class="stem">A printer produces 18 pages per minute for 25 minutes. It is then adjusted and produces 24 pages per minute for 15 minutes.</p>
+<div class="part">
+<p><b>(a)</b> Find the number of pages printed in the first 25 minutes. <span class="marks">[1]</span></p>
+<p class="answer">Answer: <span class="tex" data-tex="450"></span> <span class="small">(exact_numeric; outcomes 4.3)</span></p>
+<details><summary>Hints and solution</summary><ol class="hints">
+<li>Pages printed is the rate multiplied by the time.</li>
+<li>Use the rate and the time for the first stage only.</li>
+</ol><ol class="solution">
+<li><div class="tex display" data-tex="18\times 25=450"></div> <span class="marks">B1</span></li>
+</ol></details></div>
+<div class="part">
+<p><b>(b)</b> Find the total number of pages printed. <span class="marks">[1]</span></p>
+<p class="answer">Answer: <span class="tex" data-tex="810"></span> <span class="small">(exact_numeric; outcomes 4.3)</span></p>
+<details><summary>Hints and solution</summary><ol class="hints">
+<li>Find the pages printed in the second stage.</li>
+<li>Add the pages from both stages.</li>
+</ol><ol class="solution">
+<li><div class="tex display" data-tex="450+24\times 15=450+360=810"></div> <span class="marks">B1</span></li>
+</ol></details></div>
+<div class="part">
+<p><b>(c)</b> Find the average printing rate over the whole 40 minutes, in pages per minute. <span class="marks">[2]</span></p>
+<p class="answer">Answer: <span class="tex" data-tex="20.25"></span> <span class="small">(exact_numeric; outcomes 4.1)</span></p>
+<details><summary>Hints and solution</summary><ol class="hints">
+<li>The average rate uses the total pages and the total time.</li>
+<li>Divide your answer to part (b) by the total time.</li>
+</ol><ol class="solution">
+<li><div class="tex display" data-tex="\frac{810}{40}"></div> <span class="marks">M1</span></li>
+<li><div class="tex display" data-tex="=20.25"></div> <span class="marks">A1</span></li>
+</ol></details></div>
+</div></div></section>
+<section class="card"><h2>n5-l2-525 <span class="small">converted &middot; N5</span></h2><div class="pair"><div class="q"><div class="qhead">Old (bank)</div>
+<div class="meta">Trapezium with an unknown height &middot; r4 &middot; level 2 &middot; 2 marks</div>
+<div class="part">
+<p><b>(1)</b> A trapezium (a quadrilateral with one pair of parallel sides) has area <span class="tex" data-tex="A=\frac{1}{2}h(a+b)"></span>. If <span class="tex" data-tex="A=121\text{ cm}^{2}"></span>, <span class="tex" data-tex="a=9\text{ cm}"></span> and <span class="tex" data-tex="b=13\text{ cm}"></span>, find <span class="tex" data-tex="h"></span> in cm. <span class="marks">[2]</span></p>
+<p class="answer">Answer: <span class="tex" data-tex="11"></span> <span class="small">(exact_numeric; outcomes 5.11)</span></p>
+<details><summary>Hints and solution</summary><ol class="hints">
+<li>Substitute the three known values into the formula before rearranging.</li>
+<li>Add the parallel sides first, then use <span class="tex" data-tex="\frac{1}{2}\times22"></span> to write an equation in <span class="tex" data-tex="h"></span>.</li>
+</ol><ol class="solution">
+<li>Substitute the known values. <div class="tex display" data-tex="121=\frac12h(9+13)=11h"></div> <span class="marks">M1</span></li>
+<li>Divide by <span class="tex" data-tex="11"></span>: <div class="tex display" data-tex="h=11"></div> <span class="marks">A1</span></li>
+</ol></details></div>
+</div><div class="q"><div class="qhead">New (multi-part)</div>
+<div class="meta">Subject of the trapezium area formula &middot; r5 &middot; level 2 &middot; 4 marks</div>
+<p class="stem">The area of a trapezium is given by <span class="tex" data-tex="A=\frac{1}{2}h(a+b)"></span>, where <span class="tex" data-tex="a"></span> and <span class="tex" data-tex="b"></span> are the parallel sides and <span class="tex" data-tex="h"></span> is the height.</p>
+<div class="part">
+<p><b>(a)</b> Make <span class="tex" data-tex="h"></span> the subject of the formula. Give the expression for <span class="tex" data-tex="h"></span> only. <span class="marks">[2]</span></p>
+<p class="answer">Answer: <span class="tex" data-tex="\frac{2A}{a+b}"></span> <span class="small">(symbolic_equivalence; outcomes 5.10)</span></p>
+<details><summary>Hints and solution</summary><ol class="hints">
+<li>Multiply both sides by 2 first.</li>
+<li>Then divide both sides by the bracket.</li>
+</ol><ol class="solution">
+<li><div class="tex display" data-tex="2A=h(a+b)"></div> <span class="marks">M1</span></li>
+<li><div class="tex display" data-tex="h=\frac{2A}{a+b}"></div> <span class="marks">A1</span></li>
+</ol></details></div>
+<div class="part">
+<p><b>(b)</b> Find <span class="tex" data-tex="h"></span>, in cm, when <span class="tex" data-tex="A=121\text{ cm}^2"></span>, <span class="tex" data-tex="a=9\text{ cm}"></span> and <span class="tex" data-tex="b=13\text{ cm}"></span>. <span class="marks">[2]</span></p>
+<p class="answer">Answer: <span class="tex" data-tex="11"></span> <span class="small">(exact_numeric; outcomes 5.11)</span></p>
+<details><summary>Hints and solution</summary><ol class="hints">
+<li>Substitute into your formula from part (a).</li>
+<li>Add the parallel sides first.</li>
+</ol><ol class="solution">
+<li><div class="tex display" data-tex="h=\frac{2\times 121}{9+13}"></div> <span class="marks">M1</span></li>
+<li><div class="tex display" data-tex="=\frac{242}{22}=11"></div> <span class="marks">A1</span></li>
+</ol></details></div>
+</div></div></section>
+<section class="card"><h2>n5-l3-012 <span class="small">converted &middot; N5</span></h2><div class="pair"><div class="q"><div class="qhead">Old (bank)</div>
+<div class="meta">Tile pattern &middot; r2 &middot; level 3 &middot; 3 marks</div>
+<div class="part">
+<p><b>(1)</b> Pattern 1 uses 7 tiles, pattern 2 uses 12 tiles and pattern 3 uses 17 tiles. The pattern continues linearly. Find the number of tiles in pattern n. <span class="marks">[3]</span></p>
+<p class="answer">Answer: <span class="tex" data-tex="5n+2"></span> <span class="small">(symbolic_equivalence; outcomes 5.5)</span></p>
+<details><summary>Hints and solution</summary><ol class="hints">
+<li>Find the common difference between consecutive terms.</li>
+<li>Start by writing: <span class="tex" data-tex="5n+c"></span></li>
+</ol><ol class="solution">
+<li><div class="tex display" data-tex="5n+c"></div> <span class="marks">M1</span></li>
+<li><div class="tex display" data-tex="7=5+c"></div> <span class="marks">M1</span></li>
+<li><div class="tex display" data-tex="5n+2"></div> <span class="marks">A1</span></li>
+</ol></details></div>
+</div><div class="q"><div class="qhead">New (multi-part)</div>
+<div class="meta">Tile pattern &middot; r3 &middot; level 3 &middot; 5 marks</div>
+<p class="stem">Pattern 1 uses 7 tiles, Pattern 2 uses 12 tiles and Pattern 3 uses 17 tiles. The pattern continues in the same way.</p>
+<div class="part">
+<p><b>(a)</b> How many tiles are used in Pattern 5? <span class="marks">[1]</span></p>
+<p class="answer">Answer: <span class="tex" data-tex="27"></span> <span class="small">(exact_numeric; outcomes 5.5)</span></p>
+<details><summary>Hints and solution</summary><ol class="hints">
+<li>Find how many tiles are added each time.</li>
+<li>Continue from Pattern 3.</li>
+</ol><ol class="solution">
+<li><div class="tex display" data-tex="17+5+5=27"></div> <span class="marks">B1</span></li>
+</ol></details></div>
+<div class="part">
+<p><b>(b)</b> Find an expression, in terms of <span class="tex" data-tex="n"></span>, for the number of tiles in Pattern <span class="tex" data-tex="n"></span>. <span class="marks">[2]</span></p>
+<p class="answer">Answer: <span class="tex" data-tex="5n+2"></span> <span class="small">(symbolic_equivalence; outcomes 5.5)</span></p>
+<details><summary>Hints and solution</summary><ol class="hints">
+<li>The number added each time is the coefficient of <span class="tex" data-tex="n"></span>.</li>
+<li>Compare <span class="tex" data-tex="5n"></span> with 7, 12 and 17.</li>
+</ol><ol class="solution">
+<li>Each pattern adds 5 tiles, so the expression is <span class="tex" data-tex="5n+c"></span>. <span class="marks">M1</span></li>
+<li>Pattern 1: <span class="tex" data-tex="5+c=7"></span>, so <span class="tex" data-tex="c=2"></span>. The expression is <span class="tex" data-tex="5n+2"></span>. <span class="marks">A1</span></li>
+</ol></details></div>
+<div class="part">
+<p><b>(c)</b> One pattern uses 152 tiles. Which pattern is it? Give the pattern number. <span class="marks">[2]</span></p>
+<p class="answer">Answer: <span class="tex" data-tex="30"></span> <span class="small">(exact_numeric; outcomes 5.5 + 5.3)</span></p>
+<details><summary>Hints and solution</summary><ol class="hints">
+<li>Form an equation using your expression.</li>
+<li>Set your expression equal to 152 and solve.</li>
+</ol><ol class="solution">
+<li><div class="tex display" data-tex="5n+2=152"></div> <span class="marks">M1</span></li>
+<li><div class="tex display" data-tex="5n=150,\quad n=30"></div> <span class="marks">A1</span></li>
+</ol></details></div>
+</div></div></section>
+<section class="card"><h2>n6-l2-007 <span class="small">converted &middot; N6</span></h2><div class="pair"><div class="q"><div class="qhead">Old (bank)</div>
+<div class="meta">Negative gradient from points &middot; r3 &middot; level 2 &middot; 2 marks</div>
+<div class="part">
+<p><b>(1)</b> Find the gradient of the line through <span class="tex" data-tex="(-1,8)"></span> and <span class="tex" data-tex="(3,0)"></span>. <span class="marks">[2]</span></p>
+<p class="answer">Answer: <span class="tex" data-tex="-2"></span> <span class="small">(exact_numeric; outcomes 6.5)</span></p>
+<details><summary>Hints and solution</summary><ol class="hints">
+<li>Keep the subtraction order consistent in numerator and denominator.</li>
+<li>Calculate the change in <span class="tex" data-tex="y"></span> divided by the change in <span class="tex" data-tex="x"></span>.</li>
+</ol><ol class="solution">
+<li><span class="tex" data-tex="m=\frac{0-8}{3-(-1)}"></span> <span class="marks">M1</span></li>
+<li><span class="tex" data-tex="m=\frac{-8}{4}=-2"></span> <span class="marks">A1</span></li>
+</ol></details></div>
+</div><div class="q"><div class="qhead">New (multi-part)</div>
+<div class="meta">Gradient and points on a line &middot; r4 &middot; level 2 &middot; 4 marks</div>
+<p class="stem">A straight line passes through the points <span class="tex" data-tex="(-1,8)"></span> and <span class="tex" data-tex="(3,0)"></span>.</p>
+<div class="part">
+<p><b>(a)</b> Find the gradient of the line. <span class="marks">[2]</span></p>
+<p class="answer">Answer: <span class="tex" data-tex="-2"></span> <span class="small">(exact_numeric; outcomes 6.5)</span></p>
+<details><summary>Hints and solution</summary><ol class="hints">
+<li>Gradient is the change in <span class="tex" data-tex="y"></span> divided by the change in <span class="tex" data-tex="x"></span>.</li>
+<li>Subtract the coordinates in the same order for both changes.</li>
+</ol><ol class="solution">
+<li><div class="tex display" data-tex="\frac{0-8}{3-(-1)}"></div> <span class="marks">M1</span></li>
+<li><div class="tex display" data-tex="=\frac{-8}{4}=-2"></div> <span class="marks">A1</span></li>
+</ol></details></div>
+<div class="part">
+<p><b>(b)</b> Find the <span class="tex" data-tex="y"></span>-coordinate of the point where the line crosses the <span class="tex" data-tex="y"></span>-axis. <span class="marks">[1]</span></p>
+<p class="answer">Answer: <span class="tex" data-tex="6"></span> <span class="small">(exact_numeric; outcomes 6.3 + 6.4)</span></p>
+<details><summary>Hints and solution</summary><ol class="hints">
+<li>Write the equation in the form <span class="tex" data-tex="y=mx+c"></span> using your gradient.</li>
+<li>Substitute one of the given points to find <span class="tex" data-tex="c"></span>.</li>
+</ol><ol class="solution">
+<li><span class="tex" data-tex="0=-2(3)+c"></span>, so <span class="tex" data-tex="c=6"></span> <span class="marks">B1</span></li>
+</ol></details></div>
+<div class="part">
+<p><b>(c)</b> Find the <span class="tex" data-tex="y"></span>-coordinate of the point on the line where <span class="tex" data-tex="x=5"></span>. <span class="marks">[1]</span></p>
+<p class="answer">Answer: <span class="tex" data-tex="-4"></span> <span class="small">(exact_numeric; outcomes 6.3)</span></p>
+<details><summary>Hints and solution</summary><ol class="hints">
+<li>Use the equation of the line.</li>
+<li>Substitute <span class="tex" data-tex="x=5"></span> into your equation.</li>
+</ol><ol class="solution">
+<li><div class="tex display" data-tex="y=-2(5)+6=-4"></div> <span class="marks">B1</span></li>
+</ol></details></div>
+</div></div></section>
+<section class="card"><h2>n6-l2-523 <span class="small">converted &middot; N6</span></h2><div class="pair"><div class="q"><div class="qhead">Old (bank)</div>
+<div class="meta">Use the axis to find the y-value &middot; r4 &middot; level 2 &middot; 2 marks</div>
+<div class="part">
+<p><b>(1)</b> For <span class="tex" data-tex="y=-3x^{2}+6x+1"></span>, the axis is <span class="tex" data-tex="x=1"></span>. Find the y-coordinate of the turning point. <span class="marks">[2]</span></p>
+<p class="answer">Answer: <span class="tex" data-tex="4"></span> <span class="small">(exact_numeric; outcomes 6.7)</span></p>
+<details><summary>Hints and solution</summary><ol class="hints">
+<li>You are given the axis, so you already know the <span class="tex" data-tex="x"></span>-coordinate of the turning point.</li>
+<li>Substitute <span class="tex" data-tex="x=1"></span> into the rule and work out <span class="tex" data-tex="y"></span>.</li>
+</ol><ol class="solution">
+<li>Substitute the axis value <span class="tex" data-tex="x=1"></span>. <div class="tex display" data-tex="y(1)=-3(1)^2+6(1)+1=-3+6+1"></div> <span class="marks">M1</span></li>
+<li>So the <span class="tex" data-tex="y"></span>-coordinate of the turning point is <div class="tex display" data-tex="4"></div> <span class="marks">A1</span></li>
+</ol></details></div>
+</div><div class="q"><div class="qhead">New (multi-part)</div>
+<div class="meta">Points on a quadratic graph &middot; r5 &middot; level 2 &middot; 4 marks</div>
+<p class="stem">The graph of <span class="tex" data-tex="y=-3x^2+6x+1"></span> has its line of symmetry at <span class="tex" data-tex="x=1"></span>.</p>
+<div class="part">
+<p><b>(a)</b> Find the y-coordinate of the turning point. <span class="marks">[2]</span></p>
+<p class="answer">Answer: <span class="tex" data-tex="4"></span> <span class="small">(exact_numeric; outcomes 6.7)</span></p>
+<details><summary>Hints and solution</summary><ol class="hints">
+<li>The turning point lies on the line of symmetry.</li>
+<li>Substitute <span class="tex" data-tex="x=1"></span> into the equation.</li>
+</ol><ol class="solution">
+<li><div class="tex display" data-tex="y=-3(1)^2+6(1)+1"></div> <span class="marks">M1</span></li>
+<li><div class="tex display" data-tex="=4"></div> <span class="marks">A1</span></li>
+</ol></details></div>
+<div class="part">
+<p><b>(b)</b> Find the <span class="tex" data-tex="y"></span>-coordinate of the point where the graph crosses the <span class="tex" data-tex="y"></span>-axis. <span class="marks">[1]</span></p>
+<p class="answer">Answer: <span class="tex" data-tex="1"></span> <span class="small">(exact_numeric; outcomes 6.7 + 6.6)</span></p>
+<details><summary>Hints and solution</summary><ol class="hints">
+<li>On the <span class="tex" data-tex="y"></span>-axis, <span class="tex" data-tex="x=0"></span>.</li>
+<li>Substitute <span class="tex" data-tex="x=0"></span> into the equation.</li>
+</ol><ol class="solution">
+<li><div class="tex display" data-tex="y=-3(0)^2+6(0)+1=1"></div> <span class="marks">B1</span></li>
+</ol></details></div>
+<div class="part">
+<p><b>(c)</b> The point <span class="tex" data-tex="(3,k)"></span> lies on the graph. Find <span class="tex" data-tex="k"></span>. <span class="marks">[1]</span></p>
+<p class="answer">Answer: <span class="tex" data-tex="-8"></span> <span class="small">(exact_numeric; outcomes 6.6)</span></p>
+<details><summary>Hints and solution</summary><ol class="hints">
+<li>Substitute the x-coordinate into the equation.</li>
+<li>Square 3 before multiplying by <span class="tex" data-tex="-3"></span>.</li>
+</ol><ol class="solution">
+<li><div class="tex display" data-tex="k=-3(9)+18+1=-8"></div> <span class="marks">B1</span></li>
+</ol></details></div>
+</div></div></section>
+<section class="card"><h2>n7-l2-007 <span class="small">converted &middot; N7</span></h2><div class="pair"><div class="q"><div class="qhead">Old (bank)</div>
+<div class="meta">Adult tickets in a mixed purchase &middot; r2 &middot; level 2 &middot; 2 marks</div>
+<div class="part">
+<p><b>(1)</b> A child ticket costs S$6 and an adult ticket costs S$10. A family buys two child tickets and <span class="tex" data-tex="x"></span> adult tickets for S$42. Find <span class="tex" data-tex="x"></span>. <span class="marks">[2]</span></p>
+<p class="answer">Answer: <span class="tex" data-tex="3"></span> <span class="small">(exact_numeric; outcomes 7.4)</span></p>
+<details><summary>Hints and solution</summary><ol class="hints">
+<li>Two child tickets cost S$12.</li>
+<li>Form <span class="tex" data-tex="12+10x=42"></span>.</li>
+</ol><ol class="solution">
+<li><div class="tex display" data-tex="12+10x=42"></div> <span class="marks">M1</span></li>
+<li><div class="tex display" data-tex="x=3"></div> <span class="marks">A1</span></li>
+</ol></details></div>
+</div><div class="q"><div class="qhead">New (multi-part)</div>
+<div class="meta">Ticket costs and linear equations &middot; r3 &middot; level 2 &middot; 4 marks</div>
+<p class="stem">A child ticket costs S$6 and an adult ticket costs S$10.</p>
+<div class="part">
+<p><b>(a)</b> A family buys 2 child tickets and <span class="tex" data-tex="x"></span> adult tickets. Find an expression, in terms of <span class="tex" data-tex="x"></span>, for the total cost in dollars. <span class="marks">[1]</span></p>
+<p class="answer">Answer: <span class="tex" data-tex="12+10x"></span> <span class="small">(symbolic_equivalence; outcomes 7.4)</span></p>
+<details><summary>Hints and solution</summary><ol class="hints">
+<li>Find the cost of the 2 child tickets.</li>
+<li>Each adult ticket adds S$10.</li>
+</ol><ol class="solution">
+<li><div class="tex display" data-tex="2\times 6+10x=12+10x"></div> <span class="marks">B1</span></li>
+</ol></details></div>
+<div class="part">
+<p><b>(b)</b> The family pays S$42 in total. Find <span class="tex" data-tex="x"></span>. <span class="marks">[2]</span></p>
+<p class="answer">Answer: <span class="tex" data-tex="3"></span> <span class="small">(exact_numeric; outcomes 7.4 + 7.2)</span></p>
+<details><summary>Hints and solution</summary><ol class="hints">
+<li>Set your expression equal to 42.</li>
+<li>Subtract the cost of the child tickets first.</li>
+</ol><ol class="solution">
+<li><div class="tex display" data-tex="12+10x=42"></div> <span class="marks">M1</span></li>
+<li><div class="tex display" data-tex="10x=30,\quad x=3"></div> <span class="marks">A1</span></li>
+</ol></details></div>
+<div class="part">
+<p><b>(c)</b> Another family buys <span class="tex" data-tex="y"></span> child tickets and 4 adult tickets for S$64. Find <span class="tex" data-tex="y"></span>. <span class="marks">[1]</span></p>
+<p class="answer">Answer: <span class="tex" data-tex="4"></span> <span class="small">(exact_numeric; outcomes 7.4 + 7.2)</span></p>
+<details><summary>Hints and solution</summary><ol class="hints">
+<li>Form an equation for this family.</li>
+<li>The 4 adult tickets cost S$40.</li>
+</ol><ol class="solution">
+<li><div class="tex display" data-tex="6y+40=64,\quad y=4"></div> <span class="marks">B1</span></li>
+</ol></details></div>
+</div></div></section>
+<section class="card"><h2>n7-l3-523 <span class="small">converted &middot; N7</span></h2><div class="pair"><div class="q"><div class="qhead">Old (bank)</div>
+<div class="meta">Flower-show ticket sales &middot; r4 &middot; level 3 &middot; 3 marks</div>
+<div class="part">
+<p><b>(1)</b> An orchid nursery sold 13 tickets to a flower show for S$73, at S$7 for an adult and S$4 for a student. Using two equations, determine how many adult tickets were sold. <span class="marks">[3]</span></p>
+<p class="answer">Answer: <span class="tex" data-tex="7"></span> <span class="small">(exact_numeric; outcomes 7.10)</span></p>
+<details><summary>Hints and solution</summary><ol class="hints">
+<li>Define one variable for each ticket type, then model both the headcount and revenue.</li>
+<li>One equation is <span class="tex" data-tex="x+y=13"></span>. Write a second equation for the total cost, then solve the pair.</li>
+</ol><ol class="solution">
+<li>Let <span class="tex" data-tex="x"></span> be adult tickets and <span class="tex" data-tex="y"></span> be student tickets. <div class="tex display" data-tex="x+y=13,\quad7x+4y=73\Rightarrow7x+4(13-x)=73\Rightarrow3x=21"></div> <span class="marks">M2</span></li>
+<li>So <div class="tex display" data-tex="x=7"></div> Check: <span class="tex" data-tex="7(7)+4(6)=73"></span>. <span class="marks">A1</span></li>
+</ol></details></div>
+</div><div class="q"><div class="qhead">New (multi-part)</div>
+<div class="meta">Flower-show ticket sales &middot; r5 &middot; level 3 &middot; 6 marks</div>
+<p class="stem">An orchid nursery sells adult tickets at S$7 and student tickets at S$4 for a flower show.</p>
+<div class="part">
+<p><b>(a)</b> On the first day it sells 13 tickets for S$73. Find the number of adult tickets sold. <span class="marks">[3]</span></p>
+<p class="answer">Answer: <span class="tex" data-tex="7"></span> <span class="small">(exact_numeric; outcomes 7.10 + 7.8)</span></p>
+<details><summary>Hints and solution</summary><ol class="hints">
+<li>Use two letters for the numbers of adult and student tickets, and write two equations.</li>
+<li>Make the coefficients of one letter equal, then subtract.</li>
+</ol><ol class="solution">
+<li>Let <span class="tex" data-tex="a"></span> adult and <span class="tex" data-tex="s"></span> student tickets be sold: <span class="tex" data-tex="a+s=13"></span> and <span class="tex" data-tex="7a+4s=73"></span> <span class="marks">M1</span></li>
+<li><div class="tex display" data-tex="4a+4s=52,\quad 3a=21"></div> <span class="marks">M1</span></li>
+<li><div class="tex display" data-tex="a=7"></div> <span class="marks">A1</span></li>
+</ol></details></div>
+<div class="part">
+<p><b>(b)</b> Find the number of student tickets sold on the first day. <span class="marks">[1]</span></p>
+<p class="answer">Answer: <span class="tex" data-tex="6"></span> <span class="small">(exact_numeric; outcomes 7.10)</span></p>
+<details><summary>Hints and solution</summary><ol class="hints">
+<li>Use the total number of tickets.</li>
+<li>Subtract the number of adult tickets from 13.</li>
+</ol><ol class="solution">
+<li><div class="tex display" data-tex="s=13-7=6"></div> <span class="marks">B1</span></li>
+</ol></details></div>
+<div class="part">
+<p><b>(c)</b> On the second day it sells 20 tickets for S$110. Find the number of student tickets sold on the second day. <span class="marks">[2]</span></p>
+<p class="answer">Answer: <span class="tex" data-tex="10"></span> <span class="small">(exact_numeric; outcomes 7.10 + 7.8)</span></p>
+<details><summary>Hints and solution</summary><ol class="hints">
+<li>Form two new equations in the same way.</li>
+<li>Eliminate one letter, then use the total number of tickets.</li>
+</ol><ol class="solution">
+<li><span class="tex" data-tex="a+s=20"></span> and <span class="tex" data-tex="7a+4s=110"></span>, so <span class="tex" data-tex="3a=110-80=30"></span> and <span class="tex" data-tex="a=10"></span> <span class="marks">M1</span></li>
+<li><div class="tex display" data-tex="s=20-10=10"></div> <span class="marks">A1</span></li>
+</ol></details></div>
+</div></div></section>
+<section class="card"><h2>s1-l2-010 <span class="small">converted &middot; S1</span></h2><div class="pair"><div class="q"><div class="qhead">Old (bank)</div>
+<div class="meta">Pie-chart sector angle &middot; r2 &middot; level 2 &middot; 2 marks</div>
+<div class="part">
+<p><b>(1)</b> In a survey of 40 students, 12 choose music. Find the angle of the music sector in a pie chart. Enter the numerical value only. <span class="marks">[2]</span></p>
+<p class="answer">Answer: <span class="tex" data-tex="108"></span> <span class="small">(exact_numeric; outcomes 1.2)</span></p>
+<details><summary>Hints and solution</summary><ol class="hints">
+<li>Use the fraction <span class="tex" data-tex="\frac{12}{40}"></span> of a full circle.</li>
+<li>Multiply <span class="tex" data-tex="\frac{12}{40}"></span> by 360°.</li>
+</ol><ol class="solution">
+<li><div class="tex display" data-tex="\frac{12}{40}(360)=108"></div> <span class="marks">A2</span></li>
+</ol></details></div>
+</div><div class="q"><div class="qhead">New (multi-part)</div>
+<div class="meta">Pie-chart angles and percentages &middot; r3 &middot; level 2 &middot; 4 marks</div>
+<p class="stem">In a survey, 40 students each choose one favourite activity. The results are shown in a pie chart.</p>
+<div class="part">
+<p><b>(a)</b> 12 students choose music. Find the angle of the music sector, in degrees. <span class="marks">[1]</span></p>
+<p class="answer">Answer: <span class="tex" data-tex="108"></span> <span class="small">(exact_numeric; outcomes 1.2)</span></p>
+<details><summary>Hints and solution</summary><ol class="hints">
+<li>The whole pie chart is <span class="tex" data-tex="360^\circ"></span> for 40 students.</li>
+<li>Find the fraction of the students who choose music.</li>
+</ol><ol class="solution">
+<li><div class="tex display" data-tex="\frac{12}{40}\times 360^\circ=108^\circ"></div> <span class="marks">B1</span></li>
+</ol></details></div>
+<div class="part">
+<p><b>(b)</b> The sport sector has an angle of <span class="tex" data-tex="81^\circ"></span>. Find the number of students who choose sport. <span class="marks">[2]</span></p>
+<p class="answer">Answer: <span class="tex" data-tex="9"></span> <span class="small">(exact_numeric; outcomes 1.2)</span></p>
+<details><summary>Hints and solution</summary><ol class="hints">
+<li>Find the angle that stands for one student.</li>
+<li>Divide the sport angle by the angle for one student.</li>
+</ol><ol class="solution">
+<li>One student is shown by <span class="tex" data-tex="360^\circ\div 40"></span>, which is 9 degrees. <span class="marks">M1</span></li>
+<li><div class="tex display" data-tex="81\div 9=9"></div> <span class="marks">A1</span></li>
+</ol></details></div>
+<div class="part">
+<p><b>(c)</b> What percentage of the students choose music? <span class="marks">[1]</span></p>
+<p class="answer">Answer: <span class="tex" data-tex="30\%"></span> <span class="small">(exact_numeric; outcomes 1.2)</span></p>
+<details><summary>Hints and solution</summary><ol class="hints">
+<li>Write the number choosing music as a fraction of all the students.</li>
+<li>Multiply the fraction by 100%.</li>
+</ol><ol class="solution">
+<li><div class="tex display" data-tex="\frac{12}{40}\times 100\%=30\%"></div> <span class="marks">B1</span></li>
+</ol></details></div>
+</div></div></section>
+<section class="card"><h2>s1-l3-017 <span class="small">converted &middot; S1</span></h2><div class="pair"><div class="q"><div class="qhead">Old (bank)</div>
+<div class="meta">Grouped journey times &middot; r4 &middot; level 3 &middot; 3 marks</div>
+<div class="part">
+<p><b>(1)</b> Journey times, measured in whole minutes, are 8, 12, 17, 21, 24, 26, 31, 34, 37 and 42. Using intervals 0–14, 15–29 and 30–44, find the frequency in 15–29. Enter the numerical value only. <span class="marks">[3]</span></p>
+<p class="answer">Answer: <span class="tex" data-tex="4"></span> <span class="small">(exact_numeric; outcomes 1.1)</span></p>
+<details><summary>Hints and solution</summary><ol class="hints">
+<li>Identify values from 15 through 29.</li>
+<li>Cross out every time below 15 or above 29, then count the times that are left.</li>
+</ol><ol class="solution">
+<li>The times from 15 to 29 inclusive are 17, 21, 24 and 26. <span class="marks">M2</span></li>
+<li><span class="tex" data-tex="f(15\text{–}29)=4"></span> <span class="marks">A1</span></li>
+</ol></details></div>
+</div><div class="q"><div class="qhead">New (multi-part)</div>
+<div class="meta">Grouped journey times and a pie chart &middot; r5 &middot; level 3 &middot; 5 marks</div>
+<p class="stem">Journey times, measured in whole minutes, are 8, 12, 17, 21, 24, 26, 31, 34, 37 and 42. The times are grouped into the intervals 0–14, 15–29 and 30–44.</p>
+<div class="part">
+<p><b>(a)</b> Find the frequency of the interval 15–29. <span class="marks">[1]</span></p>
+<p class="answer">Answer: <span class="tex" data-tex="4"></span> <span class="small">(exact_numeric; outcomes 1.1)</span></p>
+<details><summary>Hints and solution</summary><ol class="hints">
+<li>Count only the times from 15 to 29 inclusive.</li>
+<li>Check each time in the list in turn.</li>
+</ol><ol class="solution">
+<li>The times 17, 21, 24 and 26 are in 15–29, so the frequency is 4. <span class="marks">B1</span></li>
+</ol></details></div>
+<div class="part">
+<p><b>(b)</b> The grouped data are shown in a pie chart. Find the angle of the sector for the interval 0–14, in degrees. <span class="marks">[2]</span></p>
+<p class="answer">Answer: <span class="tex" data-tex="72"></span> <span class="small">(exact_numeric; outcomes 1.2 + 1.1)</span></p>
+<details><summary>Hints and solution</summary><ol class="hints">
+<li>Find the frequency of the interval 0–14 first.</li>
+<li>Write that frequency as a fraction of all 10 journeys.</li>
+</ol><ol class="solution">
+<li>The times 8 and 12 are in 0–14, so the frequency is 2. <span class="marks">M1</span></li>
+<li><div class="tex display" data-tex="\frac{2}{10}\times 360^\circ=72^\circ"></div> <span class="marks">A1</span></li>
+</ol></details></div>
+<div class="part">
+<p><b>(c)</b> Two more journeys are added to the data. Both times are in the interval 0–14. Find the new angle of the sector for 0–14, in degrees. <span class="marks">[2]</span></p>
+<p class="answer">Answer: <span class="tex" data-tex="120"></span> <span class="small">(exact_numeric; outcomes 1.2 + 1.1)</span></p>
+<details><summary>Hints and solution</summary><ol class="hints">
+<li>Both the frequency of 0–14 and the total number of journeys change.</li>
+<li>Write the new frequency of 0–14 as a fraction of the new total.</li>
+</ol><ol class="solution">
+<li>The new frequency is 4 and the new total is 12. <span class="marks">M1</span></li>
+<li><div class="tex display" data-tex="\frac{4}{12}\times 360^\circ=120^\circ"></div> <span class="marks">A1</span></li>
+</ol></details></div>
+</div></div></section>
+<section class="card"><h2>s2-l2-516 <span class="small">converted &middot; S2</span></h2><div class="pair"><div class="q"><div class="qhead">Old (bank)</div>
+<div class="meta">Probability of choosing a white card &middot; r3 &middot; level 2 &middot; 2 marks</div>
+<div class="part">
+<p><b>(1)</b> A box contains 5 red, 4 blue, 3 yellow and 6 white cards. One card is selected at random. Find the probability that it is white. Give your answer as a fraction in simplest form. <span class="marks">[2]</span></p>
+<p class="answer">Answer: <span class="tex" data-tex="\frac{1}{3}"></span> <span class="small">(symbolic_equivalence; outcomes 2.2)</span></p>
+<details><summary>Hints and solution</summary><ol class="hints">
+<li>Only white cards satisfy the event.</li>
+<li>Use 6 favourable cards out of 18.</li>
+</ol><ol class="solution">
+<li><div class="tex display" data-tex="P=\frac{6}{18}=\frac{1}{3}"></div> <span class="marks">M1</span></li>
+<li><div class="tex display" data-tex="\boxed{\frac{1}{3}}"></div> <span class="marks">A1</span></li>
+</ol></details></div>
+</div><div class="q"><div class="qhead">New (multi-part)</div>
+<div class="meta">Probability with coloured cards &middot; r4 &middot; level 2 &middot; 4 marks</div>
+<p class="stem">A box contains 5 red, 4 blue, 3 yellow and 6 white cards. One card is chosen at random.</p>
+<div class="part">
+<p><b>(a)</b> Find the probability that the card is white. Give your answer as a fraction in its simplest form. <span class="marks">[1]</span></p>
+<p class="answer">Answer: <span class="tex" data-tex="\frac{1}{3}"></span> <span class="small">(symbolic_equivalence; outcomes 2.2)</span></p>
+<details><summary>Hints and solution</summary><ol class="hints">
+<li>Find the total number of cards.</li>
+<li>Write the number of white cards over the total, then simplify.</li>
+</ol><ol class="solution">
+<li><div class="tex display" data-tex="\frac{6}{18}=\frac{1}{3}"></div> <span class="marks">B1</span></li>
+</ol></details></div>
+<div class="part">
+<p><b>(b)</b> Find the probability that the card is not red. Give your answer as a fraction in its simplest form. <span class="marks">[1]</span></p>
+<p class="answer">Answer: <span class="tex" data-tex="\frac{13}{18}"></span> <span class="small">(symbolic_equivalence; outcomes 2.2)</span></p>
+<details><summary>Hints and solution</summary><ol class="hints">
+<li>Cards that are not red are blue, yellow or white.</li>
+<li>Count the cards that are not red, or subtract the probability of red from 1.</li>
+</ol><ol class="solution">
+<li><div class="tex display" data-tex="1-\frac{5}{18}=\frac{13}{18}"></div> <span class="marks">B1</span></li>
+</ol></details></div>
+<div class="part">
+<p><b>(c)</b> 2 more white cards are added to the box. Find the new probability that a card chosen at random is white. Give your answer as a fraction in its simplest form. <span class="marks">[2]</span></p>
+<p class="answer">Answer: <span class="tex" data-tex="\frac{2}{5}"></span> <span class="small">(symbolic_equivalence; outcomes 2.2)</span></p>
+<details><summary>Hints and solution</summary><ol class="hints">
+<li>Both the number of white cards and the total number of cards change.</li>
+<li>Write the new number of white cards over the new total, then simplify.</li>
+</ol><ol class="solution">
+<li>There are now 8 white cards out of 20. <span class="marks">M1</span></li>
+<li><div class="tex display" data-tex="\frac{8}{20}=\frac{2}{5}"></div> <span class="marks">A1</span></li>
+</ol></details></div>
+</div></div></section>
+</main>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  document.querySelectorAll(".tex").forEach(function (el) {
+    try { katex.render(el.dataset.tex, el, { displayMode: el.classList.contains("display"), throwOnError: false }); }
+    catch (e) { el.textContent = el.dataset.tex; }
+  });
+});
+</script>
+</body>
+</html>
