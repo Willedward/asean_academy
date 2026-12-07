@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "revision": 4,
+  "revision": 5,
   "stable_key": "g4-l3-514",
   "bank_key": "g3-sec2-g4-v1",
   "curriculum_version": "g3_math_v1_draft",
@@ -9,7 +9,7 @@
   "primary_outcome": "4.3",
   "title": "Find an acute angle",
   "difficulty": 3,
-  "calculator_allowed": true,
+  "calculator_allowed": false,
   "question_type": "structured",
   "status": "draft",
   "stem": [
@@ -29,7 +29,23 @@
       "prompt": [
         {
           "type": "text",
-          "text": "A skateboard ramp model has an opposite side of 25 cm and an adjacent side of 60 cm relative to angle θ, the angle between the ramp and the floor. Find θ correct to 1 decimal place."
+          "text": "A skateboard ramp model has an opposite side of 15 cm and an adjacent side of 60 cm relative to angle θ, the angle between the ramp and the floor. Use "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\tan 14.0^\\circ\\approx 0.25"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\tan 76.0^\\circ\\approx 4.0"
+        },
+        {
+          "type": "text",
+          "text": ". Find θ correct to 1 decimal place."
         }
       ],
       "marks": 3,
@@ -38,9 +54,11 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "rounded_dp",
-        "canonical_answer": "22.6",
-        "canonical_latex": "22.6^\\circ",
-        "accepted_answers": [],
+        "canonical_answer": "14.0",
+        "canonical_latex": "14.0^\\circ",
+        "accepted_answers": [
+          "14"
+        ],
         "absolute_tolerance": null,
         "rounding_precision": 1,
         "unit": {
@@ -83,7 +101,7 @@
             },
             {
               "type": "text",
-              "text": " as a fraction using the two given sides, then use the inverse tangent in degree mode."
+              "text": " as opposite over adjacent, change it to a decimal, then match it with one of the given values."
             }
           ]
         }
@@ -98,7 +116,7 @@
             },
             {
               "type": "display_math",
-              "latex": "\\tan\\theta=\\frac{25}{60}"
+              "latex": "\\tan\\theta=\\frac{15}{60}=0.25"
             }
           ],
           "mark_type": "M",
@@ -109,7 +127,7 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "\\theta=\\tan^{-1}\\left(\\frac{25}{60}\\right)=22.620\\ldots^\\circ"
+              "latex": "\\tan 14.0^\\circ\\approx 0.25"
             }
           ],
           "mark_type": "M",
@@ -120,7 +138,7 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "\\theta=22.6^\\circ"
+              "latex": "\\theta=14.0^\\circ"
             }
           ],
           "mark_type": "A",
@@ -135,8 +153,8 @@
       "asset_key": "g4-l3-514-diagram",
       "kind": "geometry",
       "format": "svg",
-      "path": "assets/g4-l3-514-diagram-r4.svg",
-      "alt_text": "Right-angled triangle with the acute angle θ marked. Relative to θ, the opposite side is 25 cm and the adjacent side is 60 cm. Not drawn to scale.",
+      "path": "assets/g4-l3-514-diagram-r5.svg",
+      "alt_text": "Right-angled triangle with the acute angle θ marked. Relative to θ, the opposite side is 15 cm and the adjacent side is 60 cm. Not drawn to scale.",
       "generation_spec": {
         "renderer": "nextscholar-right-triangle-svg-v2",
         "diagram_kind": "right_triangle",
@@ -145,7 +163,7 @@
         "template": "find_angle",
         "inputs": {
           "opposite": {
-            "value": 25,
+            "value": 15,
             "unit": "cm"
           },
           "adjacent": {
@@ -156,7 +174,7 @@
         "not_to_scale": true,
         "dimensions": {
           "opposite": {
-            "value": 25,
+            "value": 15,
             "unit": "cm"
           },
           "adjacent": {
@@ -165,8 +183,9 @@
           }
         },
         "forbidden_visible_labels": [
-          "22.6",
-          "22.62"
+          "14.0",
+          "14",
+          "14.04"
         ],
         "unknowns": [
           {
@@ -178,12 +197,12 @@
         "drawn_to_scale": true,
         "viewbox": [
           600.0,
-          326.0
+          300.0
         ],
         "points": {
           "A": [
             120.0,
-            206.0
+            146.0
           ],
           "B": [
             120.0,
@@ -191,7 +210,7 @@
           ],
           "C": [
             480.0,
-            206.0
+            146.0
           ]
         },
         "segments": [
@@ -235,8 +254,8 @@
               "B"
             ],
             "marker_key": "angle-C",
-            "drawn_degrees": 22.62,
-            "degrees": 22.62
+            "drawn_degrees": 14.04,
+            "degrees": 14.04
           }
         ],
         "angle_markers": [
@@ -244,12 +263,12 @@
             "marker_key": "angle-C",
             "center": [
               480.0,
-              206.0
+              146.0
             ],
-            "radius": 61.0,
+            "radius": 98.3,
             "start_ray_point": [
               120.0,
-              206.0
+              146.0
             ],
             "end_ray_point": [
               120.0,
@@ -265,7 +284,7 @@
             "target": "angle:C"
           },
           {
-            "text": "25 cm",
+            "text": "15 cm",
             "target": "segment:AB"
           },
           {
@@ -280,15 +299,15 @@
               "AB",
               "AC"
             ],
-            "value": 0.4167,
+            "value": 0.25,
             "tolerance": 0.02
           }
         ],
         "min_phone_font_px": 13.13
       },
-      "sha256": "f5c4d454f8e645baee59fec8acb9126ed4634543015a7334bf84c84e4ff738a6",
+      "sha256": "08547f51c1fd00fb7fb071de1840b1bb14edb53b8cc8d1a6ccc8e7a22ba33252",
       "width": 600,
-      "height": 326
+      "height": 300
     }
   ],
   "provenance": {
@@ -304,6 +323,6 @@
     "authored_by": "OpenAI Codex",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": "Pre-review cleanup: context rewritten, worked steps split by mark, duplicate numbers varied where listed; awaiting Mathematics and editorial review."
+    "review_notes": "Diagram regenerated from the content data with nextscholar-right-triangle-svg-v2; awaiting Mathematics and editorial review."
   }
 }

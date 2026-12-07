@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "revision": 4,
+  "revision": 5,
   "stable_key": "g5-l2-515",
   "bank_key": "g3-sec2-g5-v1",
   "curriculum_version": "g3_math_v1_draft",
@@ -9,7 +9,7 @@
   "primary_outcome": "5.6",
   "title": "Curved surface area of a cone",
   "difficulty": 2,
-  "calculator_allowed": true,
+  "calculator_allowed": false,
   "question_type": "structured",
   "status": "draft",
   "stem": [
@@ -29,21 +29,21 @@
       "prompt": [
         {
           "type": "text",
-          "text": "The curved surface of a traffic cone is painted orange. The cone has radius 7 cm and slant height 24 cm. Find its curved surface area in cm², correct to 1 decimal place."
+          "text": "The curved surface of a traffic cone is painted orange. The cone has radius 7 cm and slant height 24 cm. Find its curved surface area in cm². Leave your answer in terms of π."
         }
       ],
       "marks": 2,
       "primary_outcome": "5.6",
       "secondary_outcomes": [],
       "response": {
-        "type": "numeric",
-        "comparison_mode": "rounded_dp",
-        "canonical_answer": "527.8",
-        "canonical_latex": "527.8",
-        "accepted_answers": [],
-        "absolute_tolerance": null,
-        "rounding_precision": 1,
-        "unit": null
+        "type": "algebraic_expression",
+        "comparison_mode": "exact_surd",
+        "canonical_expression": "168\\pi",
+        "canonical_latex": "168\\pi",
+        "variables": [],
+        "domain_constraints": [],
+        "accepted_equivalents": [],
+        "checker_config": {}
       },
       "hints": [
         {
@@ -94,7 +94,7 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "A=527.788\\ldots=527.8\\text{ cm}^2"
+              "latex": "A=168\\pi\\text{ cm}^2"
             }
           ],
           "mark_type": "A",
@@ -109,7 +109,7 @@
       "asset_key": "g5-l2-515-diagram",
       "kind": "geometry",
       "format": "svg",
-      "path": "assets/g5-l2-515-diagram-r4.svg",
+      "path": "assets/g5-l2-515-diagram-r5.svg",
       "alt_text": "Cone with base radius r = 7 cm and slant height l = 24 cm marked along the sloping surface from the vertex to the edge of the base. Not drawn to scale.",
       "generation_spec": {
         "renderer": "nextscholar-mensuration-svg-v2",

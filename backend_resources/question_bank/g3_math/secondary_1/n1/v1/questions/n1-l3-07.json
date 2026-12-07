@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "revision": 1,
+  "revision": 2,
   "stable_key": "n1-l3-07",
   "bank_key": "g3-sec1-n1-v1",
   "curriculum_version": "g3_math_v1_draft",
@@ -9,7 +9,7 @@
   "primary_outcome": "1.4",
   "title": "Using a scientific formula",
   "difficulty": 3,
-  "calculator_allowed": true,
+  "calculator_allowed": false,
   "question_type": "structured",
   "status": "draft",
   "stem": [],
@@ -32,7 +32,7 @@
         },
         {
           "type": "inline_math",
-          "latex": "T=2\\pi\\sqrt{\\frac{L}{9.81}}"
+          "latex": "T=2\\pi\\sqrt{\\frac{L}{10}}"
         },
         {
           "type": "text",
@@ -56,11 +56,19 @@
         },
         {
           "type": "inline_math",
-          "latex": "L=1.75"
+          "latex": "L=3.6"
         },
         {
           "type": "text",
-          "text": ". Give your answer to 3 significant figures."
+          "text": ". Leave your answer in terms of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\pi"
+        },
+        {
+          "type": "text",
+          "text": "."
         }
       ],
       "marks": 3,
@@ -69,12 +77,16 @@
         "1.7"
       ],
       "response": {
-        "type": "numeric",
-        "comparison_mode": "rounded_sf",
-        "canonical_answer": "2.65",
-        "canonical_latex": "2.65",
-        "accepted_answers": [],
-        "rounding_precision": 3
+        "type": "algebraic_expression",
+        "comparison_mode": "exact_surd",
+        "canonical_expression": "1.2\\pi",
+        "canonical_latex": "1.2\\pi",
+        "variables": [],
+        "domain_constraints": [],
+        "accepted_equivalents": [
+          "\\frac{6\\pi}{5}"
+        ],
+        "checker_config": {}
       },
       "hints": [
         {
@@ -82,7 +94,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Substitute 1.75 for L and keep π in the calculator."
+              "text": "Substitute 3.6 for L and simplify the fraction under the square root first."
             }
           ]
         },
@@ -91,7 +103,7 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "T=2\\pi\\sqrt{\\frac{1.75}{9.81}}"
+              "latex": "T=2\\pi\\sqrt{\\frac{3.6}{10}}=2\\pi\\sqrt{0.36}"
             }
           ]
         }
@@ -102,7 +114,7 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "T=2\\pi\\sqrt{\\frac{1.75}{9.81}}"
+              "latex": "T=2\\pi\\sqrt{\\frac{3.6}{10}}=2\\pi\\sqrt{0.36}"
             }
           ],
           "mark_type": "M",
@@ -113,7 +125,7 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "T=2.653776\\ldots"
+              "latex": "\\sqrt{0.36}=0.6"
             }
           ],
           "mark_type": "M",
@@ -124,7 +136,7 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "T=2.65\\text{ s (3 s.f.)}"
+              "latex": "T=2\\pi\\times0.6=1.2\\pi\\text{ s}"
             }
           ],
           "mark_type": "A",

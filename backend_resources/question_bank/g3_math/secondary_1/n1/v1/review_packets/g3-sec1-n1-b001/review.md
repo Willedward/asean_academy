@@ -106,7 +106,7 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
 
-## n1-l3-014 — Calculator expression to significant figures
+## n1-l3-014 — Expression to significant figures
 
 [Open this question in the HTML preview](index.html#n1-l3-014)
 

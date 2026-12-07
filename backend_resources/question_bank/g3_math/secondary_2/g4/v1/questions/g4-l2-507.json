@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "revision": 4,
+  "revision": 5,
   "stable_key": "g4-l2-507",
   "bank_key": "g3-sec2-g4-v1",
   "curriculum_version": "g3_math_v1_draft",
@@ -9,7 +9,7 @@
   "primary_outcome": "4.3",
   "title": "Find the vertical height",
   "difficulty": 2,
-  "calculator_allowed": true,
+  "calculator_allowed": false,
   "question_type": "structured",
   "status": "draft",
   "stem": [
@@ -29,21 +29,21 @@
       "prompt": [
         {
           "type": "text",
-          "text": "A forestry student sights the top of a tree from a marker on the ground. The sight line makes an angle of 30° with level ground. The horizontal distance is 15 m. Find the vertical height x of the tree in metres, correct to 1 decimal place."
+          "text": "A forestry student sights the top of a tree from a marker on the ground. The sight line makes an angle of 30° with level ground. The horizontal distance is 15 m. Find the vertical height x of the tree in metres. Leave your answer in surd form."
         }
       ],
       "marks": 2,
       "primary_outcome": "4.3",
       "secondary_outcomes": [],
       "response": {
-        "type": "numeric",
-        "comparison_mode": "rounded_dp",
-        "canonical_answer": "8.7",
-        "canonical_latex": "8.7",
-        "accepted_answers": [],
-        "absolute_tolerance": null,
-        "rounding_precision": 1,
-        "unit": null
+        "type": "algebraic_expression",
+        "comparison_mode": "exact_surd",
+        "canonical_expression": "5\\sqrt{3}",
+        "canonical_latex": "5\\sqrt{3}",
+        "variables": [],
+        "domain_constraints": [],
+        "accepted_equivalents": [],
+        "checker_config": {}
       },
       "hints": [
         {
@@ -68,7 +68,15 @@
             },
             {
               "type": "text",
-              "text": " and round only the final answer."
+              "text": " with the exact value "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\tan 30^{\\circ}=\\frac{1}{\\sqrt{3}}"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         }
@@ -94,7 +102,7 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "x=15\\tan 30^\\circ=8.660\\ldots=8.7"
+              "latex": "x=15\\tan 30^\\circ=\\frac{15}{\\sqrt{3}}=\\frac{15\\sqrt{3}}{3}=5\\sqrt{3}"
             }
           ],
           "mark_type": "A",
@@ -109,7 +117,7 @@
       "asset_key": "g4-l2-507-diagram",
       "kind": "geometry",
       "format": "svg",
-      "path": "assets/g4-l2-507-diagram-r4.svg",
+      "path": "assets/g4-l2-507-diagram-r5.svg",
       "alt_text": "Right-angled triangle on level ground. The sight line makes 30° with the ground, the horizontal distance is 15 m and the vertical height is labelled x. Not drawn to scale.",
       "generation_spec": {
         "renderer": "nextscholar-right-triangle-svg-v2",

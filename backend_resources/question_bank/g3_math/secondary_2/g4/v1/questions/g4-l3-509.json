@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "revision": 4,
+  "revision": 5,
   "stable_key": "g4-l3-509",
   "bank_key": "g3-sec2-g4-v1",
   "curriculum_version": "g3_math_v1_draft",
@@ -9,7 +9,7 @@
   "primary_outcome": "4.1",
   "title": "Diagonal across a rectangular structure",
   "difficulty": 3,
-  "calculator_allowed": true,
+  "calculator_allowed": false,
   "question_type": "structured",
   "status": "draft",
   "stem": [
@@ -29,7 +29,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "A rectangular exhibition hall floor measures 48 m by 55 m. A cable runs straight from one corner to the opposite corner, carrying a string of lights. Find the length d of the cable in metres. Enter the numerical value only."
+          "text": "A rectangular exhibition hall floor measures 32 m by 60 m. A cable runs straight from one corner to the opposite corner, carrying a string of lights. Find the length d of the cable in metres. Enter the numerical value only."
         }
       ],
       "marks": 3,
@@ -38,8 +38,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "73",
-        "canonical_latex": "73",
+        "canonical_answer": "68",
+        "canonical_latex": "68",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -64,7 +64,7 @@
             },
             {
               "type": "inline_math",
-              "latex": "d^{2}=48^{2}+55^{2}"
+              "latex": "d^{2}=32^{2}+60^{2}"
             },
             {
               "type": "text",
@@ -79,7 +79,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Two adjacent sides of the rectangle meet at a right angle, so the diagonal is the hypotenuse of a right-angled triangle with shorter sides 48 m and 55 m."
+              "text": "Two adjacent sides of the rectangle meet at a right angle, so the diagonal is the hypotenuse of a right-angled triangle with shorter sides 32 m and 60 m."
             }
           ],
           "mark_type": "M",
@@ -94,7 +94,7 @@
             },
             {
               "type": "display_math",
-              "latex": "d^2=48^2+55^2=2304+3025=5329"
+              "latex": "d^2=32^2+60^2=1024+3600=4624"
             }
           ],
           "mark_type": "M",
@@ -105,7 +105,7 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "d=\\sqrt{5329}=73"
+              "latex": "d=\\sqrt{4624}=68"
             }
           ],
           "mark_type": "A",
@@ -120,8 +120,8 @@
       "asset_key": "g4-l3-509-diagram",
       "kind": "geometry",
       "format": "svg",
-      "path": "assets/g4-l3-509-diagram-r4.svg",
-      "alt_text": "Rectangle 55 m by 48 m with a cable along the diagonal from one corner to the opposite corner, labelled d. Not drawn to scale.",
+      "path": "assets/g4-l3-509-diagram-r5.svg",
+      "alt_text": "Rectangle 60 m by 32 m with a cable along the diagonal from one corner to the opposite corner, labelled d. Not drawn to scale.",
       "generation_spec": {
         "renderer": "nextscholar-right-triangle-svg-v2",
         "diagram_kind": "right_triangle",
@@ -131,11 +131,11 @@
         "inputs": {
           "sides": [
             {
-              "value": 48,
+              "value": 32,
               "unit": "m"
             },
             {
-              "value": 55,
+              "value": 60,
               "unit": "m"
             }
           ]
@@ -144,17 +144,17 @@
         "dimensions": {
           "sides": [
             {
-              "value": 55,
+              "value": 60,
               "unit": "m"
             },
             {
-              "value": 48,
+              "value": 32,
               "unit": "m"
             }
           ]
         },
         "forbidden_visible_labels": [
-          "73"
+          "68"
         ],
         "unknowns": [
           {
@@ -166,23 +166,23 @@
         "drawn_to_scale": true,
         "viewbox": [
           600.0,
-          446.0
+          379.0
         ],
         "points": {
           "A": [
-            145.31,
-            326.0
+            110.0,
+            258.67
           ],
           "B": [
-            145.31,
+            110.0,
             56.0
           ],
           "C": [
-            454.69,
-            326.0
+            490.0,
+            258.67
           ],
           "D": [
-            454.69,
+            490.0,
             56.0
           ]
         },
@@ -235,11 +235,11 @@
         ],
         "labels": [
           {
-            "text": "48 m",
+            "text": "32 m",
             "target": "segment:AB"
           },
           {
-            "text": "55 m",
+            "text": "60 m",
             "target": "segment:AC"
           },
           {
@@ -268,15 +268,15 @@
               "AB",
               "AC"
             ],
-            "value": 0.8727,
+            "value": 0.5333,
             "tolerance": 0.02
           }
         ],
         "min_phone_font_px": 13.13
       },
-      "sha256": "e2f87a6e7ecd803f246c96849490858e9b87d624801e5fa9f2700674bcec378a",
+      "sha256": "1a79a19959b369236f551ae7633701a6c235a4068db6cfbd1c88370c866aff2a",
       "width": 600,
-      "height": 446
+      "height": 379
     }
   ],
   "provenance": {

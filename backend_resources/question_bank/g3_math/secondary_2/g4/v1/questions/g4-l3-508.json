@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "revision": 4,
+  "revision": 5,
   "stable_key": "g4-l3-508",
   "bank_key": "g3-sec2-g4-v1",
   "curriculum_version": "g3_math_v1_draft",
@@ -9,7 +9,7 @@
   "primary_outcome": "4.3",
   "title": "Find an acute angle",
   "difficulty": 3,
-  "calculator_allowed": true,
+  "calculator_allowed": false,
   "question_type": "structured",
   "status": "draft",
   "stem": [
@@ -29,7 +29,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "A desk stand is shaped like a right-angled triangle, with its sloping top at angle θ to the base. The stand has an opposite side of 55 cm and an adjacent side of 72 cm relative to angle θ. Find θ correct to 1 decimal place."
+          "text": "A desk stand is shaped like a right-angled triangle, with its sloping top at angle θ to the base. The stand has a hypotenuse of 60 cm and an adjacent side of 30 cm relative to angle θ. Find θ."
         }
       ],
       "marks": 3,
@@ -37,12 +37,12 @@
       "secondary_outcomes": [],
       "response": {
         "type": "numeric",
-        "comparison_mode": "rounded_dp",
-        "canonical_answer": "37.4",
-        "canonical_latex": "37.4^\\circ",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "60",
+        "canonical_latex": "60^\\circ",
         "accepted_answers": [],
         "absolute_tolerance": null,
-        "rounding_precision": 1,
+        "rounding_precision": null,
         "unit": {
           "canonical": "°",
           "accepted": [
@@ -58,7 +58,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Both named sides are relative to "
+              "text": "The two named sides are the adjacent side and the hypotenuse relative to "
             },
             {
               "type": "inline_math",
@@ -66,7 +66,7 @@
             },
             {
               "type": "text",
-              "text": ", so use the tangent ratio."
+              "text": ", so use the cosine ratio."
             }
           ]
         },
@@ -79,11 +79,11 @@
             },
             {
               "type": "inline_math",
-              "latex": "\\tan\\theta"
+              "latex": "\\cos\\theta"
             },
             {
               "type": "text",
-              "text": " as a fraction using the two given sides, then use the inverse tangent in degree mode."
+              "text": " as a fraction using the two given sides and simplify it. Which special angle has this cosine?"
             }
           ]
         }
@@ -94,11 +94,11 @@
           "content": [
             {
               "type": "text",
-              "text": "Relative to θ, the opposite and adjacent sides are given, so use the tangent ratio."
+              "text": "Relative to θ, the adjacent side and the hypotenuse are given, so use the cosine ratio."
             },
             {
               "type": "display_math",
-              "latex": "\\tan\\theta=\\frac{55}{72}"
+              "latex": "\\cos\\theta=\\frac{30}{60}=\\frac{1}{2}"
             }
           ],
           "mark_type": "M",
@@ -109,7 +109,7 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "\\theta=\\tan^{-1}\\left(\\frac{55}{72}\\right)=37.376\\ldots^\\circ"
+              "latex": "\\cos60^\\circ=\\frac{1}{2}"
             }
           ],
           "mark_type": "M",
@@ -120,7 +120,7 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "\\theta=37.4^\\circ"
+              "latex": "\\theta=60^\\circ"
             }
           ],
           "mark_type": "A",
@@ -135,38 +135,45 @@
       "asset_key": "g4-l3-508-diagram",
       "kind": "geometry",
       "format": "svg",
-      "path": "assets/g4-l3-508-diagram-r4.svg",
-      "alt_text": "Right-angled triangle with the acute angle θ marked. Relative to θ, the opposite side is 55 cm and the adjacent side is 72 cm. Not drawn to scale.",
+      "path": "assets/g4-l3-508-diagram-r5.svg",
+      "alt_text": "Right-angled triangle with the acute angle θ marked. The hypotenuse is 60 cm and the side adjacent θ is 30 cm. Not drawn to scale.",
       "generation_spec": {
         "renderer": "nextscholar-right-triangle-svg-v2",
         "diagram_kind": "right_triangle",
         "question_key": "g4-l3-508",
         "outcome": "4.3",
-        "template": "find_angle",
+        "template": "cosine_angle",
         "inputs": {
-          "opposite": {
-            "value": 55,
+          "hypotenuse": {
+            "value": 60,
             "unit": "cm"
           },
           "adjacent": {
-            "value": 72,
+            "value": 30,
             "unit": "cm"
           }
         },
         "not_to_scale": true,
         "dimensions": {
-          "opposite": {
-            "value": 55,
+          "hypotenuse": {
+            "value": 60,
             "unit": "cm"
           },
           "adjacent": {
-            "value": 72,
+            "value": 30,
             "unit": "cm"
           }
         },
         "forbidden_visible_labels": [
-          "37.4",
-          "37.38"
+          "52.0",
+          "52",
+          "51.96"
+        ],
+        "forbidden_label_exemptions": [
+          {
+            "value": "60",
+            "reason": "equals a stated value shown on the diagram"
+          }
         ],
         "unknowns": [
           {
@@ -178,20 +185,20 @@
         "drawn_to_scale": true,
         "viewbox": [
           600.0,
-          451.0
+          466.0
         ],
         "points": {
           "A": [
-            120.0,
-            331.0
+            216.28,
+            346.0
           ],
           "B": [
-            120.0,
+            216.28,
             56.0
           ],
           "C": [
-            480.0,
-            331.0
+            383.72,
+            346.0
           ]
         },
         "segments": [
@@ -235,24 +242,24 @@
               "B"
             ],
             "marker_key": "angle-C",
-            "drawn_degrees": 37.38,
-            "degrees": 37.38
+            "drawn_degrees": 60.0,
+            "degrees": 60.0
           }
         ],
         "angle_markers": [
           {
             "marker_key": "angle-C",
             "center": [
-              480.0,
-              331.0
+              383.72,
+              346.0
             ],
             "radius": 46.0,
             "start_ray_point": [
-              120.0,
-              331.0
+              216.28,
+              346.0
             ],
             "end_ray_point": [
-              120.0,
+              216.28,
               56.0
             ],
             "large_arc": 0,
@@ -265,12 +272,12 @@
             "target": "angle:C"
           },
           {
-            "text": "55 cm",
-            "target": "segment:AB"
+            "text": "30 cm",
+            "target": "segment:AC"
           },
           {
-            "text": "72 cm",
-            "target": "segment:AC"
+            "text": "60 cm",
+            "target": "segment:BC"
           }
         ],
         "relationships": [
@@ -280,15 +287,15 @@
               "AB",
               "AC"
             ],
-            "value": 0.7639,
+            "value": 1.7321,
             "tolerance": 0.02
           }
         ],
         "min_phone_font_px": 13.13
       },
-      "sha256": "04dace97693257f3d9c122d374fd0c98238f9827d9ceab5f88ca2f9f72e409e1",
+      "sha256": "58c1eed0fe2387d5dd5467bf9fc5a1fee195c06f966fbf0b1830eda3bffba2fe",
       "width": 600,
-      "height": 451
+      "height": 466
     }
   ],
   "provenance": {
@@ -304,6 +311,6 @@
     "authored_by": "OpenAI Codex",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": "Pre-review cleanup: context rewritten, worked steps split by mark, duplicate numbers varied where listed; awaiting Mathematics and editorial review."
+    "review_notes": "Diagram regenerated from the content data with nextscholar-right-triangle-svg-v2; awaiting Mathematics and editorial review."
   }
 }

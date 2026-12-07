@@ -308,7 +308,7 @@ def build_blueprint(
             for outcome, counts in zip(outcomes, matrix, strict=True)
         ],
         defaults={
-            "calculator_allowed": True,
+            "calculator_allowed": False,
             "question_type": "structured",
             "hints_per_part": 2,
             "hint_policy": {

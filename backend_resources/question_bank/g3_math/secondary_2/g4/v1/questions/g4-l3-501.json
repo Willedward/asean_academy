@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "revision": 4,
+  "revision": 5,
   "stable_key": "g4-l3-501",
   "bank_key": "g3-sec2-g4-v1",
   "curriculum_version": "g3_math_v1_draft",
@@ -9,7 +9,7 @@
   "primary_outcome": "4.1",
   "title": "Diagonal across a rectangular structure",
   "difficulty": 3,
-  "calculator_allowed": true,
+  "calculator_allowed": false,
   "question_type": "structured",
   "status": "draft",
   "stem": [
@@ -29,7 +29,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "A rectangular car park measures 11 m by 60 m. A cable runs straight from one corner to the opposite corner, under the surface, to power the lights. Find the length d of the cable in metres. Enter the numerical value only."
+          "text": "A rectangular car park measures 45 m by 60 m. A cable runs straight from one corner to the opposite corner, under the surface, to power the lights. Find the length d of the cable in metres. Enter the numerical value only."
         }
       ],
       "marks": 3,
@@ -38,8 +38,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "61",
-        "canonical_latex": "61",
+        "canonical_answer": "75",
+        "canonical_latex": "75",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -64,7 +64,7 @@
             },
             {
               "type": "inline_math",
-              "latex": "d^{2}=11^{2}+60^{2}"
+              "latex": "d^{2}=45^{2}+60^{2}"
             },
             {
               "type": "text",
@@ -79,7 +79,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Two adjacent sides of the rectangle meet at a right angle, so the diagonal is the hypotenuse of a right-angled triangle with shorter sides 11 m and 60 m."
+              "text": "Two adjacent sides of the rectangle meet at a right angle, so the diagonal is the hypotenuse of a right-angled triangle with shorter sides 45 m and 60 m."
             }
           ],
           "mark_type": "M",
@@ -94,7 +94,7 @@
             },
             {
               "type": "display_math",
-              "latex": "d^2=11^2+60^2=121+3600=3721"
+              "latex": "d^2=45^2+60^2=2025+3600=5625"
             }
           ],
           "mark_type": "M",
@@ -105,7 +105,7 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "d=\\sqrt{3721}=61"
+              "latex": "d=\\sqrt{5625}=75"
             }
           ],
           "mark_type": "A",
@@ -120,8 +120,8 @@
       "asset_key": "g4-l3-501-diagram",
       "kind": "geometry",
       "format": "svg",
-      "path": "assets/g4-l3-501-diagram-r4.svg",
-      "alt_text": "Rectangle 60 m by 11 m with a cable along the diagonal from one corner to the opposite corner, labelled d. Not drawn to scale.",
+      "path": "assets/g4-l3-501-diagram-r5.svg",
+      "alt_text": "Rectangle 60 m by 45 m with a cable along the diagonal from one corner to the opposite corner, labelled d. Not drawn to scale.",
       "generation_spec": {
         "renderer": "nextscholar-right-triangle-svg-v2",
         "diagram_kind": "right_triangle",
@@ -131,7 +131,7 @@
         "inputs": {
           "sides": [
             {
-              "value": 11,
+              "value": 45,
               "unit": "m"
             },
             {
@@ -148,13 +148,13 @@
               "unit": "m"
             },
             {
-              "value": 11,
+              "value": 45,
               "unit": "m"
             }
           ]
         },
         "forbidden_visible_labels": [
-          "61"
+          "75"
         ],
         "unknowns": [
           {
@@ -163,26 +163,26 @@
           }
         ],
         "task": "find_hypotenuse",
-        "drawn_to_scale": false,
+        "drawn_to_scale": true,
         "viewbox": [
           600.0,
-          300.0
+          446.0
         ],
         "points": {
           "A": [
-            110.0,
-            140.44
+            120.0,
+            326.0
           ],
           "B": [
-            110.0,
+            120.0,
             56.0
           ],
           "C": [
-            490.0,
-            140.44
+            480.0,
+            326.0
           ],
           "D": [
-            490.0,
+            480.0,
             56.0
           ]
         },
@@ -235,7 +235,7 @@
         ],
         "labels": [
           {
-            "text": "11 m",
+            "text": "45 m",
             "target": "segment:AB"
           },
           {
@@ -261,13 +261,22 @@
               "AC",
               "BD"
             ]
+          },
+          {
+            "type": "length_ratio",
+            "segments": [
+              "AB",
+              "AC"
+            ],
+            "value": 0.75,
+            "tolerance": 0.02
           }
         ],
         "min_phone_font_px": 13.13
       },
-      "sha256": "8323c99b3d9fda95ea25c1c4bd49e0480d74c4705f5c39c1f6aa91b63f3871cc",
+      "sha256": "f7ecc4dc652f944d3697745c67299cdb76734b1770437e4ca5e51cbe6bb046e8",
       "width": 600,
-      "height": 300
+      "height": 446
     }
   ],
   "provenance": {
@@ -283,6 +292,6 @@
     "authored_by": "OpenAI Codex",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": "Pre-review cleanup: context rewritten, worked steps split by mark, duplicate numbers varied where listed; awaiting Mathematics and editorial review."
+    "review_notes": "Diagram regenerated from the content data with nextscholar-right-triangle-svg-v2; awaiting Mathematics and editorial review."
   }
 }

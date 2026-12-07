@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "revision": 4,
+  "revision": 5,
   "stable_key": "g4-l4-507",
   "bank_key": "g3-sec2-g4-v1",
   "curriculum_version": "g3_math_v1_draft",
@@ -9,7 +9,7 @@
   "primary_outcome": "4.3",
   "title": "Angle of elevation with observer height",
   "difficulty": 4,
-  "calculator_allowed": true,
+  "calculator_allowed": false,
   "question_type": "structured",
   "status": "draft",
   "stem": [
@@ -29,7 +29,31 @@
       "prompt": [
         {
           "type": "text",
-          "text": "A boy checks the height of his town's water tower. He stands 20 m from a vertical tower on flat ground; the angle of elevation from eye level to the top is 35°, and his eye is 1.6 m above the ground. Calculate the height h of the tower in metres, correct to 1 decimal place."
+          "text": "A boy checks the height of his town's water tower. He stands 20 m from a vertical tower on flat ground; the angle of elevation from eye level to the top is 35°, and his eye is 1.6 m above the ground. Calculate the height h of the tower in metres, correct to 1 decimal place. Use "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\sin 35^\\circ\\approx 0.57"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\cos 35^\\circ\\approx 0.82"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\tan 35^\\circ\\approx 0.70"
+        },
+        {
+          "type": "text",
+          "text": "."
         }
       ],
       "marks": 4,
@@ -68,6 +92,14 @@
             },
             {
               "type": "text",
+              "text": " with "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\tan 35^{\\circ}\\approx 0.70"
+            },
+            {
+              "type": "text",
               "text": " to find the height above eye level, then account for the eye height."
             }
           ]
@@ -94,7 +126,7 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "h-1.6=20\\tan 35^\\circ=14.004\\ldots"
+              "latex": "h-1.6\\approx 20\\times 0.70=14"
             }
           ],
           "mark_type": "M",
@@ -109,7 +141,7 @@
             },
             {
               "type": "display_math",
-              "latex": "h=14.004\\ldots+1.6=15.604\\ldots"
+              "latex": "h\\approx 14+1.6=15.60"
             }
           ],
           "mark_type": "M",
@@ -135,7 +167,7 @@
       "asset_key": "g4-l4-507-diagram",
       "kind": "geometry",
       "format": "svg",
-      "path": "assets/g4-l4-507-diagram-r4.svg",
+      "path": "assets/g4-l4-507-diagram-r5.svg",
       "alt_text": "An observer stands 20 m from a vertical tower of height h on level ground. The observer's eye is 1.6 m above the ground. A dashed eye-level line meets the tower at a right angle, and the angle of elevation from eye level to the top is 35°. Not drawn to scale.",
       "generation_spec": {
         "renderer": "nextscholar-right-triangle-svg-v2",

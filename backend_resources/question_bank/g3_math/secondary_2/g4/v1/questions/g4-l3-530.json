@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "revision": 4,
+  "revision": 5,
   "stable_key": "g4-l3-530",
   "bank_key": "g3-sec2-g4-v1",
   "curriculum_version": "g3_math_v1_draft",
@@ -9,7 +9,7 @@
   "primary_outcome": "4.3",
   "title": "Find an acute angle",
   "difficulty": 3,
-  "calculator_allowed": true,
+  "calculator_allowed": false,
   "question_type": "structured",
   "status": "draft",
   "stem": [
@@ -29,7 +29,23 @@
       "prompt": [
         {
           "type": "text",
-          "text": "On a model of a gentle hill, a straight road climbs at angle θ to the horizontal. The road's right-angled profile has an opposite side of 9 cm and an adjacent side of 40 cm relative to angle θ. Find θ correct to 1 decimal place."
+          "text": "On a model of a gentle hill, a straight road climbs at angle θ to the horizontal. The road's right-angled profile has an opposite side of 8 cm and an adjacent side of 40 cm relative to angle θ. Use "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\tan 11.3^\\circ\\approx 0.2"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\tan 78.7^\\circ\\approx 5.0"
+        },
+        {
+          "type": "text",
+          "text": ". Find θ correct to 1 decimal place."
         }
       ],
       "marks": 3,
@@ -38,8 +54,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "rounded_dp",
-        "canonical_answer": "12.7",
-        "canonical_latex": "12.7^\\circ",
+        "canonical_answer": "11.3",
+        "canonical_latex": "11.3^\\circ",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": 1,
@@ -83,7 +99,7 @@
             },
             {
               "type": "text",
-              "text": " as a fraction using the two given sides, then use the inverse tangent in degree mode."
+              "text": " as opposite over adjacent, change it to a decimal, then match it with one of the given values."
             }
           ]
         }
@@ -98,7 +114,7 @@
             },
             {
               "type": "display_math",
-              "latex": "\\tan\\theta=\\frac{9}{40}"
+              "latex": "\\tan\\theta=\\frac{8}{40}=0.2"
             }
           ],
           "mark_type": "M",
@@ -109,7 +125,7 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "\\theta=\\tan^{-1}\\left(\\frac{9}{40}\\right)=12.680\\ldots^\\circ"
+              "latex": "\\tan 11.3^\\circ\\approx 0.2"
             }
           ],
           "mark_type": "M",
@@ -120,7 +136,7 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "\\theta=12.7^\\circ"
+              "latex": "\\theta=11.3^\\circ"
             }
           ],
           "mark_type": "A",
@@ -135,8 +151,8 @@
       "asset_key": "g4-l3-530-diagram",
       "kind": "geometry",
       "format": "svg",
-      "path": "assets/g4-l3-530-diagram-r4.svg",
-      "alt_text": "Right-angled triangle with the acute angle θ marked. Relative to θ, the opposite side is 9 cm and the adjacent side is 40 cm. Not drawn to scale.",
+      "path": "assets/g4-l3-530-diagram-r5.svg",
+      "alt_text": "Right-angled triangle with the acute angle θ marked. Relative to θ, the opposite side is 8 cm and the adjacent side is 40 cm. Not drawn to scale.",
       "generation_spec": {
         "renderer": "nextscholar-right-triangle-svg-v2",
         "diagram_kind": "right_triangle",
@@ -145,7 +161,7 @@
         "template": "find_angle",
         "inputs": {
           "opposite": {
-            "value": 9,
+            "value": 8,
             "unit": "cm"
           },
           "adjacent": {
@@ -156,7 +172,7 @@
         "not_to_scale": true,
         "dimensions": {
           "opposite": {
-            "value": 9,
+            "value": 8,
             "unit": "cm"
           },
           "adjacent": {
@@ -165,8 +181,8 @@
           }
         },
         "forbidden_visible_labels": [
-          "12.7",
-          "12.68"
+          "11.3",
+          "11.31"
         ],
         "unknowns": [
           {
@@ -183,7 +199,7 @@
         "points": {
           "A": [
             120.0,
-            137.0
+            128.0
           ],
           "B": [
             120.0,
@@ -191,7 +207,7 @@
           ],
           "C": [
             480.0,
-            137.0
+            128.0
           ]
         },
         "segments": [
@@ -235,8 +251,8 @@
               "B"
             ],
             "marker_key": "angle-C",
-            "drawn_degrees": 12.68,
-            "degrees": 12.68
+            "drawn_degrees": 11.31,
+            "degrees": 11.31
           }
         ],
         "angle_markers": [
@@ -244,12 +260,12 @@
             "marker_key": "angle-C",
             "center": [
               480.0,
-              137.0
+              128.0
             ],
-            "radius": 108.8,
+            "radius": 110.0,
             "start_ray_point": [
               120.0,
-              137.0
+              128.0
             ],
             "end_ray_point": [
               120.0,
@@ -265,7 +281,7 @@
             "target": "angle:C"
           },
           {
-            "text": "9 cm",
+            "text": "8 cm",
             "target": "segment:AB"
           },
           {
@@ -280,13 +296,13 @@
               "AB",
               "AC"
             ],
-            "value": 0.225,
+            "value": 0.2,
             "tolerance": 0.02
           }
         ],
         "min_phone_font_px": 13.13
       },
-      "sha256": "ba90eafeff1e4bddf0fe694bb795d74d678544f16e601ee5576d348be32e8c08",
+      "sha256": "c648e368d7cbd8a9f1ee7fd04430b5e779ed4bc31f6142b2a59c2259d375dbf7",
       "width": 600,
       "height": 300
     }

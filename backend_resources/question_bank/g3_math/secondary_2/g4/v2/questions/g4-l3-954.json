@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "revision": 2,
+  "revision": 3,
   "stable_key": "g4-l3-954",
   "bank_key": "g3-sec2-g4-v2",
   "curriculum_version": "g3_math_v1_draft",
@@ -9,7 +9,7 @@
   "primary_outcome": "4.3",
   "title": "Angle of elevation to a marker",
   "difficulty": 3,
-  "calculator_allowed": true,
+  "calculator_allowed": false,
   "question_type": "structured",
   "status": "draft",
   "stem": [
@@ -29,7 +29,23 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Find the angle of elevation, in degrees, correct to 1 decimal place."
+          "text": "Use "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\tan 22.6^\\circ\\approx 0.417"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\tan 67.4^\\circ\\approx 2.40"
+        },
+        {
+          "type": "text",
+          "text": ". Find the angle of elevation, in degrees, correct to 1 decimal place."
         }
       ],
       "marks": 3,
@@ -60,7 +76,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Use tan θ = 10/24, then apply inverse tangent."
+              "text": "Write tan θ = 10/24 as a decimal correct to 3 decimal places, then match it with one of the given values."
             }
           ]
         }
@@ -71,7 +87,7 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "\\tan\\theta=\\frac{10}{24}"
+              "latex": "\\tan\\theta=\\frac{10}{24}=0.4166\\ldots\\approx0.417"
             }
           ],
           "mark_type": "M",
@@ -82,7 +98,7 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "\\theta=\\tan^{-1}\\left(\\frac{10}{24}\\right)=22.6^\\circ\\text{ (1 d.p.)}"
+              "latex": "\\theta=22.6^\\circ\\text{ (1 d.p.)}"
             }
           ],
           "mark_type": "A",
@@ -97,7 +113,7 @@
       "asset_key": "g4-l3-954-diagram",
       "kind": "geometry",
       "format": "svg",
-      "path": "assets/g4-l3-954-diagram-r2.svg",
+      "path": "assets/g4-l3-954-diagram-r3.svg",
       "alt_text": "A right triangle showing a 24 m horizontal distance, a 10 m vertical height and an angle of elevation.",
       "generation_spec": {
         "renderer": "hand-authored-svg-v1",
