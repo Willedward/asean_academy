@@ -18,13 +18,13 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
 
-## g5-l2-008 — Height of a trapezium
+## g5-l2-008 — Height of a trapezium and leftover card
 
 [Open this question in the HTML preview](index.html#g5-l2-008)
 
 - Outcome: `5.1`
 - Difficulty: `2`
-- Marks: `2`
+- Marks: `4`
 - Mathematics decision: `pending`
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
@@ -249,13 +249,13 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
 
-## g5-l2-014 — Capacity of a tank in litres
+## g5-l2-014 — Volume and capacity of a tank
 
 [Open this question in the HTML preview](index.html#g5-l2-014)
 
 - Outcome: `5.5`
 - Difficulty: `2`
-- Marks: `2`
+- Marks: `4`
 - Mathematics decision: `pending`
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._

@@ -269,7 +269,8 @@ def test_all_sec2_g4_g5_questions_and_lessons_regenerate_and_validate(repository
     templates_seen = set()
     for bank in (G4, G5):
         questions = load_questions(repository_root, bank)
-        assert len(questions) == 104
+        # 104 planned questions plus the mixed-topic pilot questions (G4: 2, G5: 1).
+        assert len(questions) == {G4: 106, G5: 105}[bank]
         for question in questions:
             for asset in diagram_assets(question):
                 first = render_question_asset(question, asset)

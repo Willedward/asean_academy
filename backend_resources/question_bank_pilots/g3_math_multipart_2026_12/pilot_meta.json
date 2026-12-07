@@ -1,0 +1,427 @@
+{
+  "description": "Check data for the multi-part pilot. 'topics' lists every topic a mixed question combines (the first is its topic_code). 'wrong_answers' holds one plausible wrong answer per part. 'sources' points each converted question to the bank file it replaces a revision of. The pilot is loaded into the bank for review: each converted file replaces its source bank file (the replaced revision is read from 'replaced_from_commit'), and each mixed question is copied into the bank of its topic_code under the key in 'bank_keys', in that bank's -mixed-b001 batch. Bank copies keep only the secondary outcomes of their own topic and school level, because bank outcome codes are scoped to one topic; the full cross-topic list stays in the pilot file and 'topics'.",
+  "topics": {
+    "mx1-l3-001": [
+      "N2",
+      "G5"
+    ],
+    "mx1-l3-002": [
+      "S1",
+      "N3",
+      "N2"
+    ],
+    "mx1-l3-003": [
+      "N5",
+      "N7"
+    ],
+    "mx1-l2-004": [
+      "N7",
+      "G1"
+    ],
+    "mx1-l3-005": [
+      "N4",
+      "N3"
+    ],
+    "mx1-l3-006": [
+      "N1",
+      "G5"
+    ],
+    "mx1-l2-007": [
+      "N6",
+      "N7"
+    ],
+    "mx1-l3-008": [
+      "N2",
+      "N3"
+    ],
+    "mx1-l3-009": [
+      "N5",
+      "N7",
+      "G5"
+    ],
+    "mx1-l2-010": [
+      "S1",
+      "N3"
+    ],
+    "mx1-l4-011": [
+      "N4",
+      "N7",
+      "N2"
+    ],
+    "mx1-l3-012": [
+      "G1",
+      "N7"
+    ],
+    "mx2-l3-001": [
+      "G4",
+      "N5",
+      "N7"
+    ],
+    "mx2-l4-002": [
+      "G2",
+      "G5",
+      "N7"
+    ],
+    "mx2-l3-003": [
+      "S1",
+      "N3"
+    ],
+    "mx2-l3-004": [
+      "N2",
+      "N4"
+    ],
+    "mx2-l3-005": [
+      "N6",
+      "N7"
+    ],
+    "mx2-l4-006": [
+      "N7",
+      "N3"
+    ],
+    "mx2-l3-007": [
+      "G4",
+      "N6"
+    ],
+    "mx2-l3-008": [
+      "N5",
+      "N1"
+    ],
+    "mx2-l3-009": [
+      "G5",
+      "G4",
+      "N3"
+    ],
+    "mx2-l3-010": [
+      "N2",
+      "G5"
+    ],
+    "mx2-l4-011": [
+      "N7",
+      "N3",
+      "N5"
+    ],
+    "mx2-l3-012": [
+      "S2",
+      "N2",
+      "N7"
+    ],
+    "mx2-l3-013": [
+      "N5",
+      "G5"
+    ]
+  },
+  "sources": {
+    "n1-l3-016": "backend_resources/question_bank/g3_math/secondary_1/n1/v1/questions/n1-l3-016.json",
+    "n1-l2-020": "backend_resources/question_bank/g3_math/secondary_1/n1/v1/questions/n1-l2-020.json",
+    "n2-l2-507": "backend_resources/question_bank/g3_math/secondary_2/n2/v1/questions/n2-l2-507.json",
+    "n2-l3-506": "backend_resources/question_bank/g3_math/secondary_2/n2/v1/questions/n2-l3-506.json",
+    "n3-l2-013": "backend_resources/question_bank/g3_math/secondary_1/n3/v1/questions/n3-l2-013.json",
+    "n3-l3-006": "backend_resources/question_bank/g3_math/secondary_1/n3/v1/questions/n3-l3-006.json",
+    "n4-l2-013": "backend_resources/question_bank/g3_math/secondary_1/n4/v1/questions/n4-l2-013.json",
+    "n4-l3-007": "backend_resources/question_bank/g3_math/secondary_1/n4/v1/questions/n4-l3-007.json",
+    "n5-l3-012": "backend_resources/question_bank/g3_math/secondary_1/n5/v1/questions/n5-l3-012.json",
+    "n5-l2-525": "backend_resources/question_bank/g3_math/secondary_2/n5/v1/questions/n5-l2-525.json",
+    "n6-l2-007": "backend_resources/question_bank/g3_math/secondary_1/n6/v1/questions/n6-l2-007.json",
+    "n6-l2-523": "backend_resources/question_bank/g3_math/secondary_2/n6/v1/questions/n6-l2-523.json",
+    "n7-l2-007": "backend_resources/question_bank/g3_math/secondary_1/n7/v1/questions/n7-l2-007.json",
+    "n7-l3-523": "backend_resources/question_bank/g3_math/secondary_2/n7/v1/questions/n7-l3-523.json",
+    "g1-l2-002": "backend_resources/question_bank/g3_math/secondary_1/g1/v1/questions/g1-l2-002.json",
+    "g1-l2-018": "backend_resources/question_bank/g3_math/secondary_1/g1/v1/questions/g1-l2-018.json",
+    "g2-l2-528": "backend_resources/question_bank/g3_math/secondary_2/g2/v1/questions/g2-l2-528.json",
+    "g2-l3-504": "backend_resources/question_bank/g3_math/secondary_2/g2/v1/questions/g2-l3-504.json",
+    "g4-l2-512": "backend_resources/question_bank/g3_math/secondary_2/g4/v1/questions/g4-l2-512.json",
+    "g4-l3-521": "backend_resources/question_bank/g3_math/secondary_2/g4/v1/questions/g4-l3-521.json",
+    "g5-l2-008": "backend_resources/question_bank/g3_math/secondary_1/g5/v1/questions/g5-l2-008.json",
+    "g5-l2-014": "backend_resources/question_bank/g3_math/secondary_1/g5/v1/questions/g5-l2-014.json",
+    "s1-l2-010": "backend_resources/question_bank/g3_math/secondary_1/s1/v1/questions/s1-l2-010.json",
+    "s1-l3-017": "backend_resources/question_bank/g3_math/secondary_1/s1/v1/questions/s1-l3-017.json",
+    "s2-l2-516": "backend_resources/question_bank/g3_math/secondary_2/s2/v1/questions/s2-l2-516.json"
+  },
+  "replaced_from_commit": "0233d6087dd163e3dbf525b5e851ea26c452980d",
+  "bank_keys": {
+    "mx1-l3-012": "g1-l3-801",
+    "mx1-l3-006": "n1-l3-801",
+    "mx1-l3-001": "n2-l3-801",
+    "mx1-l3-008": "n2-l3-802",
+    "mx1-l3-005": "n4-l3-801",
+    "mx1-l4-011": "n4-l4-802",
+    "mx1-l3-003": "n5-l3-801",
+    "mx1-l3-009": "n5-l3-802",
+    "mx1-l2-007": "n6-l2-801",
+    "mx1-l2-004": "n7-l2-801",
+    "mx1-l2-010": "s1-l2-801",
+    "mx1-l3-002": "s1-l3-802",
+    "mx2-l4-002": "g2-l4-851",
+    "mx2-l3-001": "g4-l3-851",
+    "mx2-l3-007": "g4-l3-852",
+    "mx2-l3-009": "g5-l3-851",
+    "mx2-l3-004": "n2-l3-851",
+    "mx2-l3-010": "n2-l3-852",
+    "mx2-l3-008": "n5-l3-851",
+    "mx2-l3-013": "n5-l3-852",
+    "mx2-l3-005": "n6-l3-851",
+    "mx2-l4-006": "n7-l4-851",
+    "mx2-l4-011": "n7-l4-852",
+    "mx2-l3-003": "s1-l3-851",
+    "mx2-l3-012": "s2-l3-851"
+  },
+  "wrong_answers": {
+    "n1-l3-016": {
+      "a": "3.9",
+      "b": "1.95",
+      "c": "4.45"
+    },
+    "n1-l2-020": {
+      "a": "2*9*7*11",
+      "b": "14",
+      "c": "116424"
+    },
+    "n2-l2-507": {
+      "a": "4p",
+      "b": "44",
+      "c": "1815"
+    },
+    "n2-l3-506": {
+      "a": "11/7",
+      "b": "99/7",
+      "c": "12"
+    },
+    "n3-l2-013": {
+      "a": "192",
+      "b": "100/9"
+    },
+    "n3-l3-006": {
+      "a": "40",
+      "b": "450",
+      "c": "5"
+    },
+    "n4-l2-013": {
+      "a": "0.75",
+      "b": "1.5"
+    },
+    "n4-l3-007": {
+      "a": "43",
+      "b": "1680",
+      "c": "21"
+    },
+    "n5-l3-012": {
+      "a": "22",
+      "b": "5n+7",
+      "c": "31"
+    },
+    "n5-l2-525": {
+      "a": "A/(2(a+b))",
+      "b": "5.5"
+    },
+    "n6-l2-007": {
+      "a": "2",
+      "b": "8",
+      "c": "16"
+    },
+    "n6-l2-523": {
+      "a": "10",
+      "b": "0",
+      "c": "100"
+    },
+    "n7-l2-007": {
+      "a": "16x",
+      "b": "4.2",
+      "c": "24"
+    },
+    "n7-l3-523": {
+      "a": "6",
+      "b": "7",
+      "c": "20"
+    },
+    "g1-l2-002": {
+      "a": "36",
+      "b": "84",
+      "c": "96"
+    },
+    "g1-l2-018": {
+      "a": "80",
+      "b": "35",
+      "c": "150"
+    },
+    "g2-l2-528": {
+      "a": "9/4",
+      "b": "13",
+      "c": "39"
+    },
+    "g2-l3-504": {
+      "a": "36",
+      "b": "18"
+    },
+    "g4-l2-512": {
+      "a": "15376",
+      "b": "2688"
+    },
+    "g4-l3-521": {
+      "a": "1.7",
+      "b": "120",
+      "c": "60/17"
+    },
+    "g5-l2-008": {
+      "a": "3",
+      "b": "144"
+    },
+    "g5-l2-014": {
+      "a": "320",
+      "b": "4.1",
+      "c": "0.041"
+    },
+    "s1-l2-010": {
+      "a": "12",
+      "b": "81",
+      "c": "12"
+    },
+    "s1-l3-017": {
+      "a": "3",
+      "b": "36",
+      "c": "144"
+    },
+    "s2-l2-516": {
+      "a": "6/18",
+      "b": "5/18",
+      "c": "4/9"
+    },
+    "mx1-l3-001": {
+      "a": "12",
+      "b": "200",
+      "c": "15"
+    },
+    "mx1-l3-002": {
+      "a": "135",
+      "b": "60",
+      "c": "72"
+    },
+    "mx1-l3-003": {
+      "a": "36",
+      "b": "n+5",
+      "c": "24",
+      "d": "39"
+    },
+    "mx1-l2-004": {
+      "a": "30",
+      "b": "20",
+      "c": "6",
+      "d": "320"
+    },
+    "mx1-l3-005": {
+      "a": "0.5",
+      "b": "144",
+      "c": "16.2"
+    },
+    "mx1-l3-006": {
+      "a": "4*3*13",
+      "b": "4",
+      "c": "20",
+      "d": "182"
+    },
+    "mx1-l2-007": {
+      "a": "1/2",
+      "b": "2x-3",
+      "c": "41",
+      "d": "3"
+    },
+    "mx1-l3-008": {
+      "a": "150",
+      "b": "60",
+      "c": "72",
+      "d": "25"
+    },
+    "mx1-l3-009": {
+      "a": "3x+3",
+      "b": "8",
+      "c": "24",
+      "d": "5.95"
+    },
+    "mx1-l2-010": {
+      "a": "20",
+      "b": "20",
+      "c": "28.8",
+      "d": "25"
+    },
+    "mx1-l4-011": {
+      "a": "75",
+      "b": "62.5",
+      "c": "21",
+      "d": "3:2"
+    },
+    "mx1-l3-012": {
+      "a": "25",
+      "b": "110",
+      "c": "70"
+    },
+    "mx2-l3-001": {
+      "a": "2x^2+49",
+      "b": "-12",
+      "c": "60",
+      "d": "30/13"
+    },
+    "mx2-l4-002": {
+      "a": "5/8",
+      "b": "240",
+      "c": "-22"
+    },
+    "mx2-l3-003": {
+      "a": "15",
+      "b": "16.5",
+      "c": "39",
+      "d": "15"
+    },
+    "mx2-l3-004": {
+      "a": "20/3",
+      "b": "7",
+      "c": "9"
+    },
+    "mx2-l3-005": {
+      "a": "8",
+      "b": "-4, 2",
+      "c": "-1",
+      "d": "-8"
+    },
+    "mx2-l4-006": {
+      "a": "1.9",
+      "b": "3.8",
+      "c": "1.9"
+    },
+    "mx2-l3-007": {
+      "a": "4/3",
+      "b": "14",
+      "c": "6"
+    },
+    "mx2-l3-008": {
+      "a": "(x-7)^2",
+      "b": "196",
+      "c": "59"
+    },
+    "mx2-l3-009": {
+      "a": "14",
+      "b": "288pi",
+      "c": "48pi",
+      "d": "100/3"
+    },
+    "mx2-l3-010": {
+      "a": "16",
+      "b": "100000",
+      "c": "1.6",
+      "d": "80000"
+    },
+    "mx2-l4-011": {
+      "a": "978",
+      "b": "100",
+      "c": "125"
+    },
+    "mx2-l3-012": {
+      "a": "3/5",
+      "b": "20",
+      "c": "25"
+    },
+    "mx2-l3-013": {
+      "a": "(S-2x^2)/4",
+      "b": "32",
+      "c": "128"
+    }
+  }
+}

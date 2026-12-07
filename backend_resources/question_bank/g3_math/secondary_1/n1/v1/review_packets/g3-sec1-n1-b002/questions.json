@@ -1,14 +1,14 @@
 [
   {
     "schema_version": "1.0.0",
-    "revision": 4,
+    "revision": 5,
     "stable_key": "n1-l2-020",
     "bank_key": "g3-sec1-n1-v1",
     "curriculum_version": "g3_math_v1_draft",
     "school_level": "secondary_1",
     "topic_code": "N1",
     "primary_outcome": "1.1",
-    "title": "Prime factors of 1386",
+    "title": "Prime factors, HCF and LCM of 1386",
     "difficulty": 2,
     "calculator_allowed": false,
     "question_type": "structured",
@@ -17,7 +17,7 @@
     "parts": [
       {
         "position": 1,
-        "label": null,
+        "label": "a",
         "prompt": [
           {
             "type": "text",
@@ -31,7 +31,7 @@
           "type": "algebraic_expression",
           "comparison_mode": "prime_factorisation",
           "canonical_expression": "1386",
-          "canonical_latex": "2\\times3^2\\times7\\times11",
+          "canonical_latex": "2\\times 3^{2}\\times 7\\times 11",
           "variables": [],
           "domain_constraints": [],
           "accepted_equivalents": [],
@@ -47,7 +47,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Begin with the smallest prime divisor and continue until every factor is prime."
+                "text": "Divide by the smallest prime that goes in exactly, and repeat."
               }
             ]
           },
@@ -56,7 +56,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "After dividing by 2, factor 693 using 3, 7 and 11."
+                "text": "1386 is even, and the digits of 693 add up to a multiple of 9."
               }
             ]
           }
@@ -67,7 +67,7 @@
             "content": [
               {
                 "type": "display_math",
-                "latex": "1386=2\\times 693=2\\times 3\\times 231"
+                "latex": "1386=2\\times 693=2\\times 3\\times 3\\times 7\\times 11"
               }
             ],
             "mark_type": "M",
@@ -77,25 +77,144 @@
             "position": 2,
             "content": [
               {
-                "type": "inline_math",
-                "latex": "231=3\\times 77=3\\times 7\\times 11"
-              },
-              {
-                "type": "text",
-                "text": ", so "
-              },
-              {
-                "type": "inline_math",
-                "latex": "1386=2\\times 3^{2}\\times 7\\times 11"
+                "type": "display_math",
+                "latex": "=2\\times 3^2\\times 7\\times 11"
               }
             ],
             "mark_type": "A",
             "mark_value": 1
           }
         ]
+      },
+      {
+        "position": 2,
+        "label": "b",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "Find the highest common factor of 1386 and 84."
+          }
+        ],
+        "marks": 2,
+        "primary_outcome": "1.2",
+        "secondary_outcomes": [
+          "1.1"
+        ],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "42",
+          "canonical_latex": "42",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": null
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Write 84 as a product of its prime factors."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Take each prime that appears in both, with the smaller power."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "display_math",
+                "latex": "84=2^2\\times 3\\times 7"
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "display_math",
+                "latex": "\\text{HCF}=2\\times 3\\times 7=42"
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
+      },
+      {
+        "position": 3,
+        "label": "c",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "Find the lowest common multiple of 1386 and 84."
+          }
+        ],
+        "marks": 1,
+        "primary_outcome": "1.2",
+        "secondary_outcomes": [
+          "1.1"
+        ],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "2772",
+          "canonical_latex": "2772",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": null
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Use the same two prime factorisations."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Take every prime that appears, with the larger power."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "display_math",
+                "latex": "\\text{LCM}=2^2\\times 3^2\\times 7\\times 11=2772"
+              }
+            ],
+            "mark_type": "B",
+            "mark_value": 1
+          }
+        ]
       }
     ],
-    "total_marks": 2,
+    "total_marks": 5,
     "assets": [],
     "provenance": {
       "authoring_method": "original_generated",
@@ -106,11 +225,11 @@
         "backend_resources/sample_papers/2022 Sec 2 Express Math EOY Canberra Secondary with Answers.pdf",
         "backend_resources/sample_papers/Math - Sec2 - SA2 - 2023 - Zhonghua Sec.pdf"
       ],
-      "created_at": "2026-10-16T10:15:00+08:00",
-      "authored_by": "OpenAI Codex",
+      "created_at": "2026-12-07T12:00:00+08:00",
+      "authored_by": "Claude",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": "Awaiting Mathematics and editorial review."
+      "review_notes": null
     }
   },
   {

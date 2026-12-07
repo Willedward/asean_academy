@@ -266,7 +266,7 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 
 - Outcome: `4.3`
 - Difficulty: `3`
-- Marks: `3`
+- Marks: `4`
 - Mathematics decision: `pending`
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._

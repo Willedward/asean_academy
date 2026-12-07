@@ -172,13 +172,13 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
 
-## g4-l3-521 — Test whether a triangle is right-angled
+## g4-l3-521 — Right-angle test and height of a sign
 
 [Open this question in the HTML preview](index.html#g4-l3-521)
 
 - Outcome: `4.2`
 - Difficulty: `3`
-- Marks: `3`
+- Marks: `5`
 - Mathematics decision: `pending`
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._

@@ -1666,7 +1666,7 @@
   },
   {
     "schema_version": "1.0.0",
-    "revision": 2,
+    "revision": 3,
     "stable_key": "n5-l3-012",
     "bank_key": "g3-sec1-n5-v1",
     "curriculum_version": "g3_math_v1_draft",
@@ -1678,18 +1678,95 @@
     "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
-    "stem": [],
+    "stem": [
+      {
+        "type": "text",
+        "text": "Pattern 1 uses 7 tiles, Pattern 2 uses 12 tiles and Pattern 3 uses 17 tiles. The pattern continues in the same way."
+      }
+    ],
     "parts": [
       {
         "position": 1,
-        "label": null,
+        "label": "a",
         "prompt": [
           {
             "type": "text",
-            "text": "Pattern 1 uses 7 tiles, pattern 2 uses 12 tiles and pattern 3 uses 17 tiles. The pattern continues linearly. Find the number of tiles in pattern n."
+            "text": "How many tiles are used in Pattern 5?"
           }
         ],
-        "marks": 3,
+        "marks": 1,
+        "primary_outcome": "5.5",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "27",
+          "canonical_latex": "27",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": null
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Find how many tiles are added each time."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Continue from Pattern 3."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "display_math",
+                "latex": "17+5+5=27"
+              }
+            ],
+            "mark_type": "B",
+            "mark_value": 1
+          }
+        ]
+      },
+      {
+        "position": 2,
+        "label": "b",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "Find an expression, in terms of "
+          },
+          {
+            "type": "inline_math",
+            "latex": "n"
+          },
+          {
+            "type": "text",
+            "text": ", for the number of tiles in Pattern "
+          },
+          {
+            "type": "inline_math",
+            "latex": "n"
+          },
+          {
+            "type": "text",
+            "text": "."
+          }
+        ],
+        "marks": 2,
         "primary_outcome": "5.5",
         "secondary_outcomes": [],
         "response": {
@@ -1710,7 +1787,15 @@
             "content": [
               {
                 "type": "text",
-                "text": "Find the common difference between consecutive terms."
+                "text": "The number added each time is the coefficient of "
+              },
+              {
+                "type": "inline_math",
+                "latex": "n"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ]
           },
@@ -1719,11 +1804,116 @@
             "content": [
               {
                 "type": "text",
-                "text": "Start by writing: "
+                "text": "Compare "
+              },
+              {
+                "type": "inline_math",
+                "latex": "5n"
+              },
+              {
+                "type": "text",
+                "text": " with 7, 12 and 17."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Each pattern adds 5 tiles, so the expression is "
               },
               {
                 "type": "inline_math",
                 "latex": "5n+c"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Pattern 1: "
+              },
+              {
+                "type": "inline_math",
+                "latex": "5+c=7"
+              },
+              {
+                "type": "text",
+                "text": ", so "
+              },
+              {
+                "type": "inline_math",
+                "latex": "c=2"
+              },
+              {
+                "type": "text",
+                "text": ". The expression is "
+              },
+              {
+                "type": "inline_math",
+                "latex": "5n+2"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
+      },
+      {
+        "position": 3,
+        "label": "c",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "One pattern uses 152 tiles. Which pattern is it? Give the pattern number."
+          }
+        ],
+        "marks": 2,
+        "primary_outcome": "5.5",
+        "secondary_outcomes": [
+          "5.3"
+        ],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "30",
+          "canonical_latex": "30",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": null
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Form an equation using your expression."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Set your expression equal to 152 and solve."
               }
             ]
           }
@@ -1734,7 +1924,7 @@
             "content": [
               {
                 "type": "display_math",
-                "latex": "5n+c"
+                "latex": "5n+2=152"
               }
             ],
             "mark_type": "M",
@@ -1745,18 +1935,7 @@
             "content": [
               {
                 "type": "display_math",
-                "latex": "7=5+c"
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 1
-          },
-          {
-            "position": 3,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "5n+2"
+                "latex": "5n=150,\\quad n=30"
               }
             ],
             "mark_type": "A",
@@ -1765,7 +1944,7 @@
         ]
       }
     ],
-    "total_marks": 3,
+    "total_marks": 5,
     "assets": [],
     "provenance": {
       "authoring_method": "original_generated",
@@ -1776,8 +1955,8 @@
         "backend_resources/sample_papers/2022 Sec 2 Express Math EOY Canberra Secondary with Answers.pdf",
         "backend_resources/sample_papers/Math - Sec2 - SA2 - 2023 - Zhonghua Sec.pdf"
       ],
-      "created_at": "2026-10-12T09:00:00Z",
-      "authored_by": "OpenAI Codex",
+      "created_at": "2026-12-07T12:00:00+08:00",
+      "authored_by": "Claude",
       "reviewed_at": null,
       "reviewed_by": null,
       "review_notes": null

@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "revision": 5,
+  "revision": 6,
   "stable_key": "n2-l3-506",
   "bank_key": "g3-sec2-n2-v1",
   "curriculum_version": "g3_math_v1_draft",
@@ -12,18 +12,79 @@
   "calculator_allowed": false,
   "question_type": "structured",
   "status": "draft",
-  "stem": [],
+  "stem": [
+    {
+      "type": "text",
+      "text": "A fixed order takes 7 identical machines 11 hours. All the machines work at the same constant rate."
+    }
+  ],
   "parts": [
     {
       "position": 1,
-      "label": null,
+      "label": "a",
       "prompt": [
         {
           "type": "text",
-          "text": "A fixed order takes 7 identical machines 11 hours. Assuming continuous operation at equal rates, find the time in hours for 9 machines. Give your answer as an exact fraction, or as a decimal correct to 3 significant figures."
+          "text": "How many hours would 1 machine take to complete the order alone?"
         }
       ],
-      "marks": 3,
+      "marks": 1,
+      "primary_outcome": "2.5",
+      "secondary_outcomes": [],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "77",
+        "canonical_latex": "77",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "hints": [
+        {
+          "stage": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "With fewer machines, the order takes longer."
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "One machine must do the work of all 7 machines."
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "display_math",
+              "latex": "7\\times 11=77\\text{ h}"
+            }
+          ],
+          "mark_type": "B",
+          "mark_value": 1
+        }
+      ]
+    },
+    {
+      "position": 2,
+      "label": "b",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Find the time taken by 9 machines, in hours. Give your answer as an exact fraction."
+        }
+      ],
+      "marks": 1,
       "primary_outcome": "2.5",
       "secondary_outcomes": [],
       "response": {
@@ -32,7 +93,7 @@
         "canonical_answer": "77/9",
         "canonical_latex": "\\frac{77}{9}",
         "accepted_answers": [
-          "8.56"
+          "8 5/9"
         ],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -44,7 +105,7 @@
           "content": [
             {
               "type": "text",
-              "text": "The order requires a fixed number of machine-hours."
+              "text": "Share the work for one machine among 9 machines."
             }
           ]
         },
@@ -53,23 +114,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Set "
-            },
-            {
-              "type": "inline_math",
-              "latex": "7\\times 11"
-            },
-            {
-              "type": "text",
-              "text": " equal to "
-            },
-            {
-              "type": "inline_math",
-              "latex": "9\\times t"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": "Divide your answer to part (a) by 9."
             }
           ]
         }
@@ -80,18 +125,78 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "7(11)=9t\\Rightarrow t=\\frac{77}{9}"
+              "latex": "\\frac{77}{9}\\text{ h}"
+            }
+          ],
+          "mark_type": "B",
+          "mark_value": 1
+        }
+      ]
+    },
+    {
+      "position": 3,
+      "label": "c",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "The order must be finished in 6 hours or less. Find the least number of machines needed."
+        }
+      ],
+      "marks": 2,
+      "primary_outcome": "2.5",
+      "secondary_outcomes": [],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "13",
+        "canonical_latex": "13",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "hints": [
+        {
+          "stage": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "The number of machines must be a whole number."
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Divide 77 by 6, then decide whether to round up or down."
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "inline_math",
+              "latex": "77\\div 6"
+            },
+            {
+              "type": "text",
+              "text": " is between 12 and 13."
             }
           ],
           "mark_type": "M",
-          "mark_value": 2
+          "mark_value": 1
         },
         {
           "position": 2,
           "content": [
             {
-              "type": "display_math",
-              "latex": "\\boxed{\\frac{77}{9}}"
+              "type": "text",
+              "text": "12 machines are not enough, so the least number is 13."
             }
           ],
           "mark_type": "A",
@@ -100,7 +205,7 @@
       ]
     }
   ],
-  "total_marks": 3,
+  "total_marks": 4,
   "assets": [],
   "provenance": {
     "authoring_method": "original_generated",
@@ -111,8 +216,8 @@
       "backend_resources/sample_papers/2022 Sec 2 Express Math EOY Canberra Secondary with Answers.pdf",
       "backend_resources/sample_papers/Math - Sec2 - SA2 - 2023 - Zhonghua Sec.pdf"
     ],
-    "created_at": "2026-10-14T04:59:35.965903Z",
-    "authored_by": "OpenAI Codex",
+    "created_at": "2026-12-07T12:00:00+08:00",
+    "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
     "review_notes": null
