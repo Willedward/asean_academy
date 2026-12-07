@@ -492,6 +492,10 @@ def _tokens(text: str, *, exact: bool = False) -> list[_Token]:
                 raise AnswerFormatError(EXPRESSION_MESSAGE)
             tokens.append(_Token("number", match[0]))
         elif character.isascii() and character.isalpha():
+            # In symbolic mode, adjacent letters mean multiplication. Do not silently
+            # read the square-root function as four variables (s*q*r*t).
+            if text[index : index + 4].lower() == "sqrt":
+                raise AnswerFormatError(EXPRESSION_MESSAGE)
             tokens.append(_Token("letter", character))
             index += 1
         elif character in "+-":
