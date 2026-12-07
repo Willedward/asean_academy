@@ -653,39 +653,163 @@
   },
   {
     "schema_version": "1.0.0",
-    "revision": 4,
+    "revision": 5,
     "stable_key": "n5-l2-525",
     "bank_key": "g3-sec2-n5-v1",
     "curriculum_version": "g3_math_v1_draft",
     "school_level": "secondary_2",
     "topic_code": "N5",
     "primary_outcome": "5.11",
-    "title": "Trapezium with an unknown height",
+    "title": "Subject of the trapezium area formula",
     "difficulty": 2,
     "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
-    "stem": [],
+    "stem": [
+      {
+        "type": "text",
+        "text": "The area of a trapezium is given by "
+      },
+      {
+        "type": "inline_math",
+        "latex": "A=\\frac{1}{2}h(a+b)"
+      },
+      {
+        "type": "text",
+        "text": ", where "
+      },
+      {
+        "type": "inline_math",
+        "latex": "a"
+      },
+      {
+        "type": "text",
+        "text": " and "
+      },
+      {
+        "type": "inline_math",
+        "latex": "b"
+      },
+      {
+        "type": "text",
+        "text": " are the parallel sides and "
+      },
+      {
+        "type": "inline_math",
+        "latex": "h"
+      },
+      {
+        "type": "text",
+        "text": " is the height."
+      }
+    ],
     "parts": [
       {
         "position": 1,
-        "label": null,
+        "label": "a",
         "prompt": [
           {
             "type": "text",
-            "text": "A trapezium (a quadrilateral with one pair of parallel sides) has area "
+            "text": "Make "
           },
           {
             "type": "inline_math",
-            "latex": "A=\\frac{1}{2}h(a+b)"
+            "latex": "h"
           },
           {
             "type": "text",
-            "text": ". If "
+            "text": " the subject of the formula. Give the expression for "
           },
           {
             "type": "inline_math",
-            "latex": "A=121\\text{ cm}^{2}"
+            "latex": "h"
+          },
+          {
+            "type": "text",
+            "text": " only."
+          }
+        ],
+        "marks": 2,
+        "primary_outcome": "5.10",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "algebraic_expression",
+          "comparison_mode": "symbolic_equivalence",
+          "canonical_expression": "2A/(a+b)",
+          "canonical_latex": "\\frac{2A}{a+b}",
+          "variables": [
+            "A",
+            "a",
+            "b"
+          ],
+          "domain_constraints": [],
+          "accepted_equivalents": [],
+          "checker_config": {}
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Multiply both sides by 2 first."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Then divide both sides by the bracket."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "display_math",
+                "latex": "2A=h(a+b)"
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "display_math",
+                "latex": "h=\\frac{2A}{a+b}"
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
+      },
+      {
+        "position": 2,
+        "label": "b",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "Find "
+          },
+          {
+            "type": "inline_math",
+            "latex": "h"
+          },
+          {
+            "type": "text",
+            "text": ", in cm, when "
+          },
+          {
+            "type": "inline_math",
+            "latex": "A=121\\text{ cm}^2"
           },
           {
             "type": "text",
@@ -705,15 +829,7 @@
           },
           {
             "type": "text",
-            "text": ", find "
-          },
-          {
-            "type": "inline_math",
-            "latex": "h"
-          },
-          {
-            "type": "text",
-            "text": " in cm."
+            "text": "."
           }
         ],
         "marks": 2,
@@ -735,7 +851,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Substitute the three known values into the formula before rearranging."
+                "text": "Substitute into your formula from part (a)."
               }
             ]
           },
@@ -744,23 +860,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Add the parallel sides first, then use "
-              },
-              {
-                "type": "inline_math",
-                "latex": "\\frac{1}{2}\\times22"
-              },
-              {
-                "type": "text",
-                "text": " to write an equation in "
-              },
-              {
-                "type": "inline_math",
-                "latex": "h"
-              },
-              {
-                "type": "text",
-                "text": "."
+                "text": "Add the parallel sides first."
               }
             ]
           }
@@ -770,12 +870,8 @@
             "position": 1,
             "content": [
               {
-                "type": "text",
-                "text": "Substitute the known values. "
-              },
-              {
                 "type": "display_math",
-                "latex": "121=\\frac12h(9+13)=11h"
+                "latex": "h=\\frac{2\\times 121}{9+13}"
               }
             ],
             "mark_type": "M",
@@ -785,20 +881,8 @@
             "position": 2,
             "content": [
               {
-                "type": "text",
-                "text": "Divide by "
-              },
-              {
-                "type": "inline_math",
-                "latex": "11"
-              },
-              {
-                "type": "text",
-                "text": ": "
-              },
-              {
                 "type": "display_math",
-                "latex": "h=11"
+                "latex": "=\\frac{242}{22}=11"
               }
             ],
             "mark_type": "A",
@@ -807,7 +891,7 @@
         ]
       }
     ],
-    "total_marks": 2,
+    "total_marks": 4,
     "assets": [],
     "provenance": {
       "authoring_method": "original_generated",
@@ -818,11 +902,11 @@
         "backend_resources/sample_papers/2022 Sec 2 Express Math EOY Canberra Secondary with Answers.pdf",
         "backend_resources/sample_papers/Math - Sec2 - SA2 - 2023 - Zhonghua Sec.pdf"
       ],
-      "created_at": "2026-10-14T22:00:00+08:00",
-      "authored_by": "OpenAI Codex",
+      "created_at": "2026-12-07T12:00:00+08:00",
+      "authored_by": "Claude",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": "Awaiting Mathematics and editorial review."
+      "review_notes": null
     }
   },
   {

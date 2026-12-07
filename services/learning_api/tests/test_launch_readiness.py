@@ -22,7 +22,8 @@ def test_real_inventory_is_not_approval(report):
     assert report["release_authorized"] is False
     assert report["snapshots"]["maths"]["questions"] == 1976
     assert report["snapshots"]["maths"]["lessons"] == 87
-    assert report["snapshots"]["maths"]["all_bank_questions"] == 2052
+    # 2,052 planned questions plus 25 review-only mixed-topic pilot questions (not learner-facing).
+    assert report["snapshots"]["maths"]["all_bank_questions"] == 2077
     english = report["snapshots"]["english"]
     assert english["questions"] == 214
     assert english["scored_parts"] == 882

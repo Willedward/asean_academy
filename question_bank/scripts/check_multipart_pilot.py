@@ -4,9 +4,8 @@ Run from the question_bank folder:
 
     uv run python scripts/check_multipart_pilot.py
 
-The pilot lives outside the loaded bank, in
-backend_resources/question_bank_pilots/g3_math_multipart_2026_12/. For every pilot file this
-script:
+The pilot is authored in backend_resources/question_bank_pilots/g3_math_multipart_2026_12/
+and loaded into the bank for review (see pilot_meta.json). For every pilot file this script:
 
 - validates it with ``question_bank.models.Question``. Mixed questions use pilot keys
   (``mx1-l3-001``) and pilot bank keys (``g3-sec1-mixed-pilot``) that the bank patterns do not
@@ -14,7 +13,10 @@ script:
 - checks the pilot rules: part and mark counts, no calculator, draft status, Claude
   authorship, no review fields, no assets, no em dashes, no answer codes, outcome codes that
   exist for the question's topics and school level, and for converted questions a revision one
-  above the bank file it replaces;
+  above the bank file it replaced (read from git at ``replaced_from_commit``);
+- checks the bank copy: a converted file must equal its bank file; a mixed question must have a
+  valid bank copy under its ``bank_keys`` key (same content, own-topic secondary outcomes only),
+  claimed by a ``-mixed-b`` batch and absent from every course pool and the diagnostic plan;
 - runs every single-question content lint check (including the calculator rule);
 - marks each canonical and accepted answer with ``check_answer`` and expects it to be correct,
   and marks one plausible wrong answer per part (from pilot_meta.json) and expects it to be
@@ -29,6 +31,7 @@ from __future__ import annotations
 import html
 import json
 import re
+import subprocess
 import sys
 from collections import Counter
 from pathlib import Path
@@ -41,6 +44,7 @@ REPO = Path(__file__).resolve().parents[2]
 PILOT = REPO / "backend_resources/question_bank_pilots/g3_math_multipart_2026_12"
 BANK = REPO / "backend_resources/question_bank/g3_math"
 CATALOGUE = REPO / "backend_resources/syllabi/g3_math/v1/catalogue.json"
+LEARNER_SOURCES = [REPO / "backend_resources/courses", REPO / "backend_resources/diagnostics"]
 
 MIXED_KEY = re.compile(r"^mx([12])-l([1-5])-([0-9]{3})$")
 CODE_ANSWER = re.compile(r"\benter\s+[0-9]+\s+(?:if|for)\b|\bcode\b", re.IGNORECASE)
@@ -159,11 +163,10 @@ def pilot_rules(document, question, folder, meta, catalogue, bank) -> list[str]:
     else:
         topics = [question.topic_code]
         allowed_levels = ["secondary_1", "secondary_2"]
-        old_path = bank.get(key)
-        if old_path is None:
-            problems.append("no bank question with this key")
+        old = replaced_question(key, meta)
+        if old is None:
+            problems.append("cannot read the replaced bank question from git")
         else:
-            old = json.loads(old_path.read_text())
             if document["revision"] != old["revision"] + 1:
                 problems.append(f"revision should be {old['revision'] + 1}")
             for field in ("bank_key", "topic_code", "school_level", "difficulty"):
@@ -186,6 +189,65 @@ def pilot_rules(document, question, folder, meta, catalogue, bank) -> list[str]:
         unknown = [code for code in part.secondary_outcomes if code not in allowed]
         if unknown:
             problems.append(f"part {part.label} secondary outcomes {unknown} not in its topics")
+    return problems
+
+
+def replaced_question(key: str, meta: dict) -> dict | None:
+    """The bank revision a converted question replaced, read from git."""
+    result = subprocess.run(
+        ["git", "show", f"{meta['replaced_from_commit']}:{meta['sources'][key]}"],
+        cwd=REPO,
+        capture_output=True,
+        text=True,
+    )
+    return json.loads(result.stdout) if result.returncode == 0 else None
+
+
+def learner_source_text() -> str:
+    return "\n".join(
+        path.read_text() for root in LEARNER_SOURCES for path in sorted(root.rglob("*.json"))
+    )
+
+
+def bank_copy_checks(document, folder, meta, catalogue, bank, learner_text) -> list[str]:
+    """Check that the pilot question is loaded into the bank and kept away from learners."""
+    key = document["stable_key"]
+    if folder == "converted":
+        path = REPO / meta["sources"][key]
+        if not path.is_file() or json.loads(path.read_text()) != document:
+            return ["bank file differs from the pilot file"]
+        return []
+    bank_key = meta.get("bank_keys", {}).get(key)
+    if bank_key is None:
+        return ["no bank key in pilot_meta.json bank_keys"]
+    topic, level = document["topic_code"], document["school_level"]
+    root = BANK / level / topic.lower() / "v1"
+    path = root / "questions" / f"{bank_key}.json"
+    if bank.get(bank_key) != path:
+        return [f"bank copy {bank_key} is missing or not in the {topic} {level} bank"]
+    copy = json.loads(path.read_text())
+    problems = []
+    try:
+        Question.model_validate(copy)
+    except ValueError as error:
+        problems.append(f"bank copy {bank_key}: {str(error).splitlines()[0]}")
+    own = catalogue.get(topic, {}).get(level, set())
+    expected = dict(document, stable_key=bank_key, bank_key=f"g3-sec{level[-1]}-{topic.lower()}-v1")
+    expected["parts"] = [
+        dict(part, secondary_outcomes=[c for c in part["secondary_outcomes"] if c in own])
+        for part in document["parts"]
+    ]
+    if copy != expected:
+        problems.append(f"bank copy {bank_key} differs from the pilot file")
+    batches = [
+        batch.stem
+        for batch in sorted((root / "batches").glob("*-mixed-b*.json"))
+        if bank_key in json.loads(batch.read_text())["question_keys"]
+    ]
+    if len(batches) != 1:
+        problems.append(f"bank copy {bank_key} is in {len(batches)} mixed batches (expected 1)")
+    if re.search(rf'"{re.escape(bank_key)}"', learner_text):
+        problems.append(f"bank copy {bank_key} appears in a course or diagnostic source")
     return problems
 
 
@@ -287,12 +349,13 @@ def write_review(entries, meta, bank) -> None:
         if folder == "mixed":
             topics = " + ".join(meta["topics"].get(key, []))
             school = "Sec " + document["school_level"][-1]
+            bank_key = meta.get("bank_keys", {}).get(key, "")
             cards.append(
-                f'<section class="card"><h2>{html.escape(key)} <span class="small">{school} &middot; {html.escape(topics)}</span></h2>'
+                f'<section class="card"><h2>{html.escape(key)} <span class="small">{school} &middot; {html.escape(topics)} &middot; bank key {html.escape(bank_key)}</span></h2>'
                 f"{render_question(document, 'New question')}</section>"
             )
         else:
-            old = json.loads(bank[key].read_text())
+            old = replaced_question(key, meta) or document
             cards.append(
                 f'<section class="card"><h2>{html.escape(key)} <span class="small">converted &middot; {document["topic_code"]}</span></h2>'
                 f'<div class="pair">{render_question(old, "Old (bank)")}{render_question(document, "New (multi-part)")}</div></section>'
@@ -340,7 +403,7 @@ ol.hints li {{ color:var(--muted); }}
 <body>
 <main>
 <h1>Multi-part maths pilot (December 2026)</h1>
-<p class="small">Draft questions for review. Not loaded by the app. Converted questions show the bank version on the left and the new version on the right.</p>
+<p class="small">Draft questions for review, loaded into the bank as drafts (reviewable in the admin content-review page, kept out of every learner pool). Converted questions show the replaced bank version on the left and the new version on the right.</p>
 {summary}
 {cards}
 </main>
@@ -361,6 +424,7 @@ def main() -> int:
     meta = json.loads((PILOT / "pilot_meta.json").read_text())
     catalogue = load_catalogue()
     bank = bank_index()
+    learner_text = learner_source_text()
     entries = []
     failures = 0
     files = sorted((PILOT / "mixed").glob("*.json")) + sorted((PILOT / "converted").glob("*.json"))
@@ -375,6 +439,7 @@ def main() -> int:
             failures += 1
             continue
         problems = pilot_rules(document, question, folder, meta, catalogue, bank)
+        problems += bank_copy_checks(document, folder, meta, catalogue, bank, learner_text)
         problems += [f"lint {f.code} {f.location}: {f.message}" for f in lint_question(question)]
         problems += answer_checks(question, meta["wrong_answers"].get(key, {}))
         for problem in problems:

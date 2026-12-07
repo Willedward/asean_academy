@@ -100,27 +100,32 @@
   },
   {
     "schema_version": "1.0.0",
-    "revision": 2,
+    "revision": 3,
     "stable_key": "g5-l2-008",
     "bank_key": "g3-sec1-g5-v1",
     "curriculum_version": "g3_math_v1_draft",
     "school_level": "secondary_1",
     "topic_code": "G5",
     "primary_outcome": "5.1",
-    "title": "Height of a trapezium",
+    "title": "Height of a trapezium and leftover card",
     "difficulty": 2,
     "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
-    "stem": [],
+    "stem": [
+      {
+        "type": "text",
+        "text": "A trapezium has an area of 66 square centimetres. Its parallel sides are 9 cm and 13 cm."
+      }
+    ],
     "parts": [
       {
         "position": 1,
-        "label": null,
+        "label": "a",
         "prompt": [
           {
             "type": "text",
-            "text": "A trapezium has area 66 cm² and parallel sides 9 cm and 13 cm. Find its height in cm. Enter the numerical value only."
+            "text": "Find the height of the trapezium, in cm."
           }
         ],
         "marks": 2,
@@ -142,15 +147,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Substitute into "
-              },
-              {
-                "type": "inline_math",
-                "latex": "A=\\frac{1}{2}(a+b)h"
-              },
-              {
-                "type": "text",
-                "text": "."
+                "text": "The area of a trapezium is half the sum of the parallel sides multiplied by the height."
               }
             ]
           },
@@ -159,7 +156,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "The average parallel-side length is 11 cm, so divide 66 by 11."
+                "text": "Work out half the sum of the parallel sides first."
               }
             ]
           }
@@ -170,7 +167,7 @@
             "content": [
               {
                 "type": "display_math",
-                "latex": "66=\\frac12(9+13)h"
+                "latex": "\\frac{1}{2}(9+13)h=66"
               }
             ],
             "mark_type": "M",
@@ -181,7 +178,76 @@
             "content": [
               {
                 "type": "display_math",
-                "latex": "h=6"
+                "latex": "11h=66,\\quad h=6\\text{ cm}"
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
+      },
+      {
+        "position": 2,
+        "label": "b",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "The trapezium is cut from a rectangle of card 13 cm long, with the same height as the trapezium. Find the area of card left over, in square centimetres."
+          }
+        ],
+        "marks": 2,
+        "primary_outcome": "5.2",
+        "secondary_outcomes": [
+          "5.1"
+        ],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "12",
+          "canonical_latex": "12",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": null
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Find the area of the rectangle first."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Subtract the area of the trapezium."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "display_math",
+                "latex": "\\text{Rectangle}=13\\times 6=78\\text{ cm}^2"
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "display_math",
+                "latex": "78-66=12\\text{ cm}^2"
               }
             ],
             "mark_type": "A",
@@ -190,7 +256,7 @@
         ]
       }
     ],
-    "total_marks": 2,
+    "total_marks": 4,
     "assets": [],
     "provenance": {
       "authoring_method": "original_generated",
@@ -201,8 +267,8 @@
         "backend_resources/sample_papers/2022 Sec 2 Express Math EOY Canberra Secondary with Answers.pdf",
         "backend_resources/sample_papers/Math - Sec2 - SA2 - 2023 - Zhonghua Sec.pdf"
       ],
-      "created_at": "2026-10-13T11:30:00+08:00",
-      "authored_by": "OpenAI Codex",
+      "created_at": "2026-12-07T12:00:00+08:00",
+      "authored_by": "Claude",
       "reviewed_at": null,
       "reviewed_by": null,
       "review_notes": null
@@ -3481,32 +3547,106 @@
   },
   {
     "schema_version": "1.0.0",
-    "revision": 2,
+    "revision": 3,
     "stable_key": "g5-l2-014",
     "bank_key": "g3-sec1-g5-v1",
     "curriculum_version": "g3_math_v1_draft",
     "school_level": "secondary_1",
     "topic_code": "G5",
     "primary_outcome": "5.5",
-    "title": "Capacity of a tank in litres",
+    "title": "Volume and capacity of a tank",
     "difficulty": 2,
     "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
-    "stem": [],
+    "stem": [
+      {
+        "type": "text",
+        "text": "A tank is made of a cuboid 10 cm by 8 cm by 4 cm joined, without overlap, to a cuboid 6 cm by 5 cm by 3 cm."
+      }
+    ],
     "parts": [
       {
         "position": 1,
-        "label": null,
+        "label": "a",
         "prompt": [
           {
             "type": "text",
-            "text": "A tank consists of a 10 cm by 8 cm by 4 cm cuboid and a 6 cm by 5 cm by 3 cm cuboid joined without overlap. Find its capacity in litres. Enter the numerical value only."
+            "text": "Find the volume of the tank, in cubic centimetres."
           }
         ],
         "marks": 2,
         "primary_outcome": "5.5",
         "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "410",
+          "canonical_latex": "410",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": null
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Find the volume of each cuboid."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Add the two volumes."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "display_math",
+                "latex": "10\\times 8\\times 4=320,\\quad 6\\times 5\\times 3=90"
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "display_math",
+                "latex": "320+90=410\\text{ cm}^3"
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
+      },
+      {
+        "position": 2,
+        "label": "b",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "Find the capacity of the tank, in litres."
+          }
+        ],
+        "marks": 1,
+        "primary_outcome": "5.4",
+        "secondary_outcomes": [
+          "5.5"
+        ],
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
@@ -3523,7 +3663,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Add the volumes of the two cuboids."
+                "text": "1 litre is the same as 1000 cubic centimetres."
               }
             ]
           },
@@ -3532,7 +3672,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Use 1 litre = 1000 cm³ to convert the total."
+                "text": "Divide the volume in cubic centimetres by 1000."
               }
             ]
           }
@@ -3542,32 +3682,83 @@
             "position": 1,
             "content": [
               {
-                "type": "inline_math",
-                "latex": "V=10(8)(4)+6(5)(3)=410\\text{ cm}^3"
+                "type": "display_math",
+                "latex": "410\\div 1000=0.41\\text{ litres}"
               }
             ],
-            "mark_type": "M",
+            "mark_type": "B",
             "mark_value": 1
-          },
+          }
+        ]
+      },
+      {
+        "position": 3,
+        "label": "c",
+        "prompt": [
           {
-            "position": 2,
+            "type": "text",
+            "text": "Find the volume of the tank in cubic metres. Give your answer as a decimal."
+          }
+        ],
+        "marks": 1,
+        "primary_outcome": "5.4",
+        "secondary_outcomes": [
+          "5.5"
+        ],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "0.00041",
+          "canonical_latex": "0.00041",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": null
+        },
+        "hints": [
+          {
+            "stage": 1,
             "content": [
               {
+                "type": "text",
+                "text": "1 cubic metre is "
+              },
+              {
                 "type": "inline_math",
-                "latex": "410\\div1000=0.41"
+                "latex": "100\\times 100\\times 100"
               },
               {
                 "type": "text",
-                "text": " litres"
+                "text": " cubic centimetres."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Divide the volume in cubic centimetres by one million."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "display_math",
+                "latex": "410\\div 1000000=0.00041\\text{ m}^3"
               }
             ],
-            "mark_type": "A",
+            "mark_type": "B",
             "mark_value": 1
           }
         ]
       }
     ],
-    "total_marks": 2,
+    "total_marks": 4,
     "assets": [],
     "provenance": {
       "authoring_method": "original_generated",
@@ -3578,8 +3769,8 @@
         "backend_resources/sample_papers/2022 Sec 2 Express Math EOY Canberra Secondary with Answers.pdf",
         "backend_resources/sample_papers/Math - Sec2 - SA2 - 2023 - Zhonghua Sec.pdf"
       ],
-      "created_at": "2026-10-13T11:30:00+08:00",
-      "authored_by": "OpenAI Codex",
+      "created_at": "2026-12-07T12:00:00+08:00",
+      "authored_by": "Claude",
       "reviewed_at": null,
       "reviewed_by": null,
       "review_notes": null

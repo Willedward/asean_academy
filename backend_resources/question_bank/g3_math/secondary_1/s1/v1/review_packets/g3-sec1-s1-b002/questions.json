@@ -908,30 +908,35 @@
   },
   {
     "schema_version": "1.0.0",
-    "revision": 2,
+    "revision": 3,
     "stable_key": "s1-l2-010",
     "bank_key": "g3-sec1-s1-v1",
     "curriculum_version": "g3_math_v1_draft",
     "school_level": "secondary_1",
     "topic_code": "S1",
     "primary_outcome": "1.2",
-    "title": "Pie-chart sector angle",
+    "title": "Pie-chart angles and percentages",
     "difficulty": 2,
     "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
-    "stem": [],
+    "stem": [
+      {
+        "type": "text",
+        "text": "In a survey, 40 students each choose one favourite activity. The results are shown in a pie chart."
+      }
+    ],
     "parts": [
       {
         "position": 1,
-        "label": null,
+        "label": "a",
         "prompt": [
           {
             "type": "text",
-            "text": "In a survey of 40 students, 12 choose music. Find the angle of the music sector in a pie chart. Enter the numerical value only."
+            "text": "12 students choose music. Find the angle of the music sector, in degrees."
           }
         ],
-        "marks": 2,
+        "marks": 1,
         "primary_outcome": "1.2",
         "secondary_outcomes": [],
         "response": {
@@ -950,15 +955,15 @@
             "content": [
               {
                 "type": "text",
-                "text": "Use the fraction "
+                "text": "The whole pie chart is "
               },
               {
                 "type": "inline_math",
-                "latex": "\\frac{12}{40}"
+                "latex": "360^\\circ"
               },
               {
                 "type": "text",
-                "text": " of a full circle."
+                "text": " for 40 students."
               }
             ]
           },
@@ -967,15 +972,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Multiply "
-              },
-              {
-                "type": "inline_math",
-                "latex": "\\frac{12}{40}"
-              },
-              {
-                "type": "text",
-                "text": " by 360°."
+                "text": "Find the fraction of the students who choose music."
               }
             ]
           }
@@ -986,16 +983,161 @@
             "content": [
               {
                 "type": "display_math",
-                "latex": "\\frac{12}{40}(360)=108"
+                "latex": "\\frac{12}{40}\\times 360^\\circ=108^\\circ"
+              }
+            ],
+            "mark_type": "B",
+            "mark_value": 1
+          }
+        ]
+      },
+      {
+        "position": 2,
+        "label": "b",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "The sport sector has an angle of "
+          },
+          {
+            "type": "inline_math",
+            "latex": "81^\\circ"
+          },
+          {
+            "type": "text",
+            "text": ". Find the number of students who choose sport."
+          }
+        ],
+        "marks": 2,
+        "primary_outcome": "1.2",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "9",
+          "canonical_latex": "9",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": null
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Find the angle that stands for one student."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Divide the sport angle by the angle for one student."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "One student is shown by "
+              },
+              {
+                "type": "inline_math",
+                "latex": "360^\\circ\\div 40"
+              },
+              {
+                "type": "text",
+                "text": ", which is 9 degrees."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "display_math",
+                "latex": "81\\div 9=9"
               }
             ],
             "mark_type": "A",
-            "mark_value": 2
+            "mark_value": 1
+          }
+        ]
+      },
+      {
+        "position": 3,
+        "label": "c",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "What percentage of the students choose music?"
+          }
+        ],
+        "marks": 1,
+        "primary_outcome": "1.2",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "30",
+          "canonical_latex": "30\\%",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": {
+            "canonical": "%",
+            "accepted": [
+              "%"
+            ],
+            "required": false
+          }
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Write the number choosing music as a fraction of all the students."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Multiply the fraction by 100%."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "display_math",
+                "latex": "\\frac{12}{40}\\times 100\\%=30\\%"
+              }
+            ],
+            "mark_type": "B",
+            "mark_value": 1
           }
         ]
       }
     ],
-    "total_marks": 2,
+    "total_marks": 4,
     "assets": [],
     "provenance": {
       "authoring_method": "original_generated",
@@ -1006,8 +1148,8 @@
         "backend_resources/sample_papers/2022 Sec 2 Express Math EOY Canberra Secondary with Answers.pdf",
         "backend_resources/sample_papers/Math - Sec2 - SA2 - 2023 - Zhonghua Sec.pdf"
       ],
-      "created_at": "2026-10-13T16:00:00+08:00",
-      "authored_by": "OpenAI Codex",
+      "created_at": "2026-12-07T12:00:00+08:00",
+      "authored_by": "Claude",
       "reviewed_at": null,
       "reviewed_by": null,
       "review_notes": null

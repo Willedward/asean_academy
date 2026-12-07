@@ -51,13 +51,13 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
 
-## n5-l2-525 — Trapezium with an unknown height
+## n5-l2-525 — Subject of the trapezium area formula
 
 [Open this question in the HTML preview](index.html#n5-l2-525)
 
 - Outcome: `5.11`
 - Difficulty: `2`
-- Marks: `2`
+- Marks: `4`
 - Mathematics decision: `pending`
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._

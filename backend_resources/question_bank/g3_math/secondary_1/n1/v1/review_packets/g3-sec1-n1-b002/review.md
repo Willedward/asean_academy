@@ -7,13 +7,13 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 - Editorial reviewer:
 - Review date:
 
-## n1-l2-020 — Prime factors of 1386
+## n1-l2-020 — Prime factors, HCF and LCM of 1386
 
 [Open this question in the HTML preview](index.html#n1-l2-020)
 
 - Outcome: `1.1`
 - Difficulty: `2`
-- Marks: `2`
+- Marks: `5`
 - Mathematics decision: `pending`
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._

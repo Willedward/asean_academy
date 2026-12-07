@@ -2178,32 +2178,39 @@
   },
   {
     "schema_version": "1.0.0",
-    "revision": 3,
+    "revision": 4,
     "stable_key": "g2-l3-504",
     "bank_key": "g3-sec2-g2-v1",
     "curriculum_version": "g3_math_v1_draft",
     "school_level": "secondary_2",
     "topic_code": "G2",
     "primary_outcome": "2.2",
-    "title": "Area under enlargement",
+    "title": "Area and perimeter under enlargement",
     "difficulty": 3,
     "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
-    "stem": [],
+    "stem": [
+      {
+        "type": "text",
+        "text": "A rectangle has an area of 18 square centimetres. A similar rectangle is formed using a linear scale factor of 2."
+      }
+    ],
     "parts": [
       {
         "position": 1,
-        "label": null,
+        "label": "a",
         "prompt": [
           {
             "type": "text",
-            "text": "A rectangle has area 18 cm². A similar rectangle is formed with linear scale factor 2. Find its area in square centimetres. Enter the numerical value only."
+            "text": "Find the area of the larger rectangle, in square centimetres."
           }
         ],
         "marks": 2,
         "primary_outcome": "2.2",
-        "secondary_outcomes": [],
+        "secondary_outcomes": [
+          "2.4"
+        ],
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
@@ -2220,7 +2227,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Areas scale by the square of the linear factor."
+                "text": "Think of a 1 cm by 1 cm square enlarged with scale factor 2."
               }
             ]
           },
@@ -2229,7 +2236,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Square the linear scale factor, then apply it to the area."
+                "text": "Both the length and the width are multiplied by the scale factor."
               }
             ]
           }
@@ -2239,8 +2246,12 @@
             "position": 1,
             "content": [
               {
-                "type": "display_math",
-                "latex": "A'=2^2(18)"
+                "type": "text",
+                "text": "Area factor "
+              },
+              {
+                "type": "inline_math",
+                "latex": "=2^2=4"
               }
             ],
             "mark_type": "M",
@@ -2251,7 +2262,120 @@
             "content": [
               {
                 "type": "display_math",
-                "latex": "A'=72"
+                "latex": "18\\times 4=72\\text{ cm}^2"
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
+      },
+      {
+        "position": 2,
+        "label": "b",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "The length of the smaller rectangle is twice its width. Find the perimeter of the larger rectangle, in cm."
+          }
+        ],
+        "marks": 2,
+        "primary_outcome": "2.2",
+        "secondary_outcomes": [
+          "2.4"
+        ],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "36",
+          "canonical_latex": "36",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": null
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Let the width of the smaller rectangle be "
+              },
+              {
+                "type": "inline_math",
+                "latex": "w"
+              },
+              {
+                "type": "text",
+                "text": " cm, and write its area in terms of "
+              },
+              {
+                "type": "inline_math",
+                "latex": "w"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Find the sides of the smaller rectangle, then double each one."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "inline_math",
+                "latex": "w\\times 2w=18"
+              },
+              {
+                "type": "text",
+                "text": ", so "
+              },
+              {
+                "type": "inline_math",
+                "latex": "w^2=9"
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "w=3"
+              },
+              {
+                "type": "text",
+                "text": ". The smaller rectangle is 6 cm by 3 cm."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "The larger rectangle is 12 cm by 6 cm, so its perimeter is "
+              },
+              {
+                "type": "inline_math",
+                "latex": "2(12+6)=36"
+              },
+              {
+                "type": "text",
+                "text": " cm."
               }
             ],
             "mark_type": "A",
@@ -2260,7 +2384,7 @@
         ]
       }
     ],
-    "total_marks": 2,
+    "total_marks": 4,
     "assets": [],
     "provenance": {
       "authoring_method": "original_generated",
@@ -2271,8 +2395,8 @@
         "backend_resources/sample_papers/2022 Sec 2 Express Math EOY Canberra Secondary with Answers.pdf",
         "backend_resources/sample_papers/Math - Sec2 - SA2 - 2023 - Zhonghua Sec.pdf"
       ],
-      "created_at": "2026-10-13T20:00:00+08:00",
-      "authored_by": "OpenAI Codex",
+      "created_at": "2026-12-07T12:00:00+08:00",
+      "authored_by": "Claude",
       "reviewed_at": null,
       "reviewed_by": null,
       "review_notes": null

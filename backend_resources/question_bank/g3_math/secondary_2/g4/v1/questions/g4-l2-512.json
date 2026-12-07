@@ -1,26 +1,39 @@
 {
   "schema_version": "1.0.0",
-  "revision": 5,
+  "revision": 6,
   "stable_key": "g4-l2-512",
   "bank_key": "g3-sec2-g4-v1",
   "curriculum_version": "g3_math_v1_draft",
   "school_level": "secondary_2",
   "topic_code": "G4",
   "primary_outcome": "4.2",
-  "title": "Test whether a triangle is right-angled",
+  "title": "Right-angle test and area of a support",
   "difficulty": 2,
   "calculator_allowed": false,
   "question_type": "structured",
   "status": "draft",
-  "stem": [],
+  "stem": [
+    {
+      "type": "text",
+      "text": "A triangular support is cut from plywood. Its sides are 28 cm, 96 cm and 100 cm."
+    }
+  ],
   "parts": [
     {
       "position": 1,
-      "label": null,
+      "label": "a",
       "prompt": [
         {
           "type": "text",
-          "text": "A triangular support for a hilltop weather station is cut from plywood. It has side lengths 28 cm, 96 cm and 100 cm. Enter 1 if it is right-angled and 0 if it is not."
+          "text": "Find the value of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "28^2+96^2"
+        },
+        {
+          "type": "text",
+          "text": "."
         }
       ],
       "marks": 2,
@@ -29,8 +42,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "1",
-        "canonical_latex": "1",
+        "canonical_answer": "10000",
+        "canonical_latex": "10000",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -42,7 +55,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Treat the longest side as the possible hypotenuse."
+              "text": "Square each number separately."
             }
           ]
         },
@@ -50,20 +63,16 @@
           "stage": 2,
           "content": [
             {
-              "type": "text",
-              "text": "Compare "
-            },
-            {
               "type": "inline_math",
-              "latex": "28^{2}+96^{2}"
+              "latex": "96^2"
             },
             {
               "type": "text",
-              "text": " with "
+              "text": " can be worked out as "
             },
             {
               "type": "inline_math",
-              "latex": "100^{2}"
+              "latex": "(100-4)^2"
             },
             {
               "type": "text",
@@ -77,12 +86,8 @@
           "position": 1,
           "content": [
             {
-              "type": "text",
-              "text": "Square the two shorter sides and the longest side."
-            },
-            {
               "type": "display_math",
-              "latex": "28^2+96^2=10000,\\quad 100^2=10000"
+              "latex": "28^2+96^2=784+9216"
             }
           ],
           "mark_type": "M",
@@ -92,12 +97,89 @@
           "position": 2,
           "content": [
             {
+              "type": "display_math",
+              "latex": "=10000"
+            }
+          ],
+          "mark_type": "A",
+          "mark_value": 1
+        }
+      ]
+    },
+    {
+      "position": 2,
+      "label": "b",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Find the area of the support, in square centimetres."
+        }
+      ],
+      "marks": 2,
+      "primary_outcome": "4.2",
+      "secondary_outcomes": [
+        "4.1"
+      ],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "1344",
+        "canonical_latex": "1344",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "hints": [
+        {
+          "stage": 1,
+          "content": [
+            {
               "type": "text",
-              "text": "The two results are equal, so by the converse of Pythagoras’ theorem the triangle is right-angled, with the right angle opposite the 100 cm side."
+              "text": "Compare your answer to part (a) with "
             },
             {
+              "type": "inline_math",
+              "latex": "100^2"
+            },
+            {
+              "type": "text",
+              "text": ". What does this tell you about the triangle?"
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Two of the sides meet at a right angle, so use them as the base and the height."
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "inline_math",
+              "latex": "28^2+96^2=100^2"
+            },
+            {
+              "type": "text",
+              "text": ", so the triangle has a right angle between the 28 cm and 96 cm sides."
+            }
+          ],
+          "mark_type": "M",
+          "mark_value": 1
+        },
+        {
+          "position": 2,
+          "content": [
+            {
               "type": "display_math",
-              "latex": "\\boxed{1}"
+              "latex": "\\text{Area}=\\frac{1}{2}\\times 28\\times 96=1344\\text{ cm}^2"
             }
           ],
           "mark_type": "A",
@@ -106,7 +188,7 @@
       ]
     }
   ],
-  "total_marks": 2,
+  "total_marks": 4,
   "assets": [],
   "provenance": {
     "authoring_method": "original_generated",
@@ -117,10 +199,10 @@
       "backend_resources/sample_papers/2022 Sec 2 Express Math EOY Canberra Secondary with Answers.pdf",
       "backend_resources/sample_papers/Math - Sec2 - SA2 - 2023 - Zhonghua Sec.pdf"
     ],
-    "created_at": "2026-10-14T14:30:00+08:00",
-    "authored_by": "OpenAI Codex",
+    "created_at": "2026-12-07T12:00:00+08:00",
+    "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": "Pre-review cleanup: context rewritten, worked steps split by mark, duplicate numbers varied where listed; awaiting Mathematics and editorial review."
+    "review_notes": null
   }
 }

@@ -1,26 +1,31 @@
 {
   "schema_version": "1.0.0",
-  "revision": 2,
+  "revision": 3,
   "stable_key": "n3-l2-013",
   "bank_key": "g3-sec1-n3-v1",
   "curriculum_version": "g3_math_v1_draft",
   "school_level": "secondary_1",
   "topic_code": "N3",
   "primary_outcome": "3.4",
-  "title": "Increasing a town population",
+  "title": "Population increase and percentage change",
   "difficulty": 2,
   "calculator_allowed": false,
   "question_type": "structured",
   "status": "draft",
-  "stem": [],
+  "stem": [
+    {
+      "type": "text",
+      "text": "A town has a population of 3200."
+    }
+  ],
   "parts": [
     {
       "position": 1,
-      "label": null,
+      "label": "a",
       "prompt": [
         {
           "type": "text",
-          "text": "A town has a population of 3200. Its population increases by 6%. Find the new population."
+          "text": "The population increases by 6%. Find the new population."
         }
       ],
       "marks": 2,
@@ -42,7 +47,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Use an increase multiplier of 1.06."
+              "text": "Find 6% of 3200 first."
             }
           ]
         },
@@ -51,7 +56,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Multiply 3200 by 1.06."
+              "text": "Add the increase to the original population."
             }
           ]
         }
@@ -62,7 +67,7 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "3200\\times1.06=3392"
+              "latex": "6\\%\\times 3200=192"
             }
           ],
           "mark_type": "M",
@@ -73,7 +78,86 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "\\text{New population}=3392"
+              "latex": "3200+192=3392"
+            }
+          ],
+          "mark_type": "A",
+          "mark_value": 1
+        }
+      ]
+    },
+    {
+      "position": 2,
+      "label": "b",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "A few years later, the population is 3600. Find the percentage increase from the original population of 3200."
+        }
+      ],
+      "marks": 2,
+      "primary_outcome": "3.4",
+      "secondary_outcomes": [
+        "3.2"
+      ],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "12.5",
+        "canonical_latex": "12.5\\%",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": {
+          "canonical": "%",
+          "accepted": [
+            "%"
+          ],
+          "required": false
+        }
+      },
+      "hints": [
+        {
+          "stage": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Find the increase in population first."
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Write the increase as a percentage of the original population."
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Increase "
+            },
+            {
+              "type": "inline_math",
+              "latex": "=3600-3200=400"
+            }
+          ],
+          "mark_type": "M",
+          "mark_value": 1
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "display_math",
+              "latex": "\\frac{400}{3200}\\times 100\\%=12.5\\%"
             }
           ],
           "mark_type": "A",
@@ -82,7 +166,7 @@
       ]
     }
   ],
-  "total_marks": 2,
+  "total_marks": 4,
   "assets": [],
   "provenance": {
     "authoring_method": "original_generated",
@@ -93,8 +177,8 @@
       "backend_resources/sample_papers/2022 Sec 2 Express Math EOY Canberra Secondary with Answers.pdf",
       "backend_resources/sample_papers/Math - Sec2 - SA2 - 2023 - Zhonghua Sec.pdf"
     ],
-    "created_at": "2026-10-12T01:00:00Z",
-    "authored_by": "OpenAI Codex",
+    "created_at": "2026-12-07T12:00:00+08:00",
+    "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
     "review_notes": null

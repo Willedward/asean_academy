@@ -2704,27 +2704,32 @@
   },
   {
     "schema_version": "1.0.0",
-    "revision": 2,
+    "revision": 3,
     "stable_key": "n7-l2-007",
     "bank_key": "g3-sec1-n7-v1",
     "curriculum_version": "g3_math_v1_draft",
     "school_level": "secondary_1",
     "topic_code": "N7",
     "primary_outcome": "7.4",
-    "title": "Adult tickets in a mixed purchase",
+    "title": "Ticket costs and linear equations",
     "difficulty": 2,
     "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
-    "stem": [],
+    "stem": [
+      {
+        "type": "text",
+        "text": "A child ticket costs S$6 and an adult ticket costs S$10."
+      }
+    ],
     "parts": [
       {
         "position": 1,
-        "label": null,
+        "label": "a",
         "prompt": [
           {
             "type": "text",
-            "text": "A child ticket costs S$6 and an adult ticket costs S$10. A family buys two child tickets and "
+            "text": "A family buys 2 child tickets and "
           },
           {
             "type": "inline_math",
@@ -2732,7 +2737,73 @@
           },
           {
             "type": "text",
-            "text": " adult tickets for S$42. Find "
+            "text": " adult tickets. Find an expression, in terms of "
+          },
+          {
+            "type": "inline_math",
+            "latex": "x"
+          },
+          {
+            "type": "text",
+            "text": ", for the total cost in dollars."
+          }
+        ],
+        "marks": 1,
+        "primary_outcome": "7.4",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "algebraic_expression",
+          "comparison_mode": "symbolic_equivalence",
+          "canonical_expression": "12+10x",
+          "canonical_latex": "12+10x",
+          "variables": [
+            "x"
+          ],
+          "domain_constraints": [],
+          "accepted_equivalents": [],
+          "checker_config": {}
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Find the cost of the 2 child tickets."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Each adult ticket adds S$10."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "display_math",
+                "latex": "2\\times 6+10x=12+10x"
+              }
+            ],
+            "mark_type": "B",
+            "mark_value": 1
+          }
+        ]
+      },
+      {
+        "position": 2,
+        "label": "b",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "The family pays S$42 in total. Find "
           },
           {
             "type": "inline_math",
@@ -2745,7 +2816,9 @@
         ],
         "marks": 2,
         "primary_outcome": "7.4",
-        "secondary_outcomes": [],
+        "secondary_outcomes": [
+          "7.2"
+        ],
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
@@ -2762,7 +2835,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Two child tickets cost S$12."
+                "text": "Set your expression equal to 42."
               }
             ]
           },
@@ -2771,15 +2844,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Form "
-              },
-              {
-                "type": "inline_math",
-                "latex": "12+10x=42"
-              },
-              {
-                "type": "text",
-                "text": "."
+                "text": "Subtract the cost of the child tickets first."
               }
             ]
           }
@@ -2801,16 +2866,90 @@
             "content": [
               {
                 "type": "display_math",
-                "latex": "x=3"
+                "latex": "10x=30,\\quad x=3"
               }
             ],
             "mark_type": "A",
             "mark_value": 1
           }
         ]
+      },
+      {
+        "position": 3,
+        "label": "c",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "Another family buys "
+          },
+          {
+            "type": "inline_math",
+            "latex": "y"
+          },
+          {
+            "type": "text",
+            "text": " child tickets and 4 adult tickets for S$64. Find "
+          },
+          {
+            "type": "inline_math",
+            "latex": "y"
+          },
+          {
+            "type": "text",
+            "text": "."
+          }
+        ],
+        "marks": 1,
+        "primary_outcome": "7.4",
+        "secondary_outcomes": [
+          "7.2"
+        ],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "4",
+          "canonical_latex": "4",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": null
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Form an equation for this family."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "The 4 adult tickets cost S$40."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "display_math",
+                "latex": "6y+40=64,\\quad y=4"
+              }
+            ],
+            "mark_type": "B",
+            "mark_value": 1
+          }
+        ]
       }
     ],
-    "total_marks": 2,
+    "total_marks": 4,
     "assets": [],
     "provenance": {
       "authoring_method": "original_generated",
@@ -2821,8 +2960,8 @@
         "backend_resources/sample_papers/2022 Sec 2 Express Math EOY Canberra Secondary with Answers.pdf",
         "backend_resources/sample_papers/Math - Sec2 - SA2 - 2023 - Zhonghua Sec.pdf"
       ],
-      "created_at": "2026-10-13T00:30:00+08:00",
-      "authored_by": "OpenAI Codex",
+      "created_at": "2026-12-07T12:00:00+08:00",
+      "authored_by": "Claude",
       "reviewed_at": null,
       "reviewed_by": null,
       "review_notes": null

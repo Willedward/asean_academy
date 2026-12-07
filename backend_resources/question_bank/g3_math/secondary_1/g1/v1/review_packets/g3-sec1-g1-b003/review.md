@@ -62,13 +62,13 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
 
-## g1-l2-018 — Four angles at a point
+## g1-l2-018 — Angles at a point
 
 [Open this question in the HTML preview](index.html#g1-l2-018)
 
 - Outcome: `1.2`
 - Difficulty: `2`
-- Marks: `2`
+- Marks: `4`
 - Mathematics decision: `pending`
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._

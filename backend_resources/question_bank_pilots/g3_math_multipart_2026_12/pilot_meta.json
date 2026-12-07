@@ -1,5 +1,5 @@
 {
-  "description": "Check data for the multi-part pilot. 'topics' lists every topic a mixed question combines (the first is its topic_code). 'wrong_answers' holds one plausible wrong answer per part. 'sources' points each converted question to the bank file it replaces a revision of.",
+  "description": "Check data for the multi-part pilot. 'topics' lists every topic a mixed question combines (the first is its topic_code). 'wrong_answers' holds one plausible wrong answer per part. 'sources' points each converted question to the bank file it replaces a revision of. The pilot is loaded into the bank for review: each converted file replaces its source bank file (the replaced revision is read from 'replaced_from_commit'), and each mixed question is copied into the bank of its topic_code under the key in 'bank_keys', in that bank's -mixed-b001 batch. Bank copies keep only the secondary outcomes of their own topic and school level, because bank outcome codes are scoped to one topic; the full cross-topic list stays in the pilot file and 'topics'.",
   "topics": {
     "mx1-l3-001": [
       "N2",
@@ -136,6 +136,34 @@
     "s1-l2-010": "backend_resources/question_bank/g3_math/secondary_1/s1/v1/questions/s1-l2-010.json",
     "s1-l3-017": "backend_resources/question_bank/g3_math/secondary_1/s1/v1/questions/s1-l3-017.json",
     "s2-l2-516": "backend_resources/question_bank/g3_math/secondary_2/s2/v1/questions/s2-l2-516.json"
+  },
+  "replaced_from_commit": "0233d6087dd163e3dbf525b5e851ea26c452980d",
+  "bank_keys": {
+    "mx1-l3-012": "g1-l3-801",
+    "mx1-l3-006": "n1-l3-801",
+    "mx1-l3-001": "n2-l3-801",
+    "mx1-l3-008": "n2-l3-802",
+    "mx1-l3-005": "n4-l3-801",
+    "mx1-l4-011": "n4-l4-802",
+    "mx1-l3-003": "n5-l3-801",
+    "mx1-l3-009": "n5-l3-802",
+    "mx1-l2-007": "n6-l2-801",
+    "mx1-l2-004": "n7-l2-801",
+    "mx1-l2-010": "s1-l2-801",
+    "mx1-l3-002": "s1-l3-802",
+    "mx2-l4-002": "g2-l4-851",
+    "mx2-l3-001": "g4-l3-851",
+    "mx2-l3-007": "g4-l3-852",
+    "mx2-l3-009": "g5-l3-851",
+    "mx2-l3-004": "n2-l3-851",
+    "mx2-l3-010": "n2-l3-852",
+    "mx2-l3-008": "n5-l3-851",
+    "mx2-l3-013": "n5-l3-852",
+    "mx2-l3-005": "n6-l3-851",
+    "mx2-l4-006": "n7-l4-851",
+    "mx2-l4-011": "n7-l4-852",
+    "mx2-l3-003": "s1-l3-851",
+    "mx2-l3-012": "s2-l3-851"
   },
   "wrong_answers": {
     "n1-l3-016": {

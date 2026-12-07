@@ -31,7 +31,8 @@ def test_repository_readiness_audit_is_report_only_and_evidence_backed(
     )
 
     assert report.valid
-    assert len(report.batches) == 75
+    # 75 planned learning batches plus 17 small mixed-topic pilot batches (December 2026).
+    assert len(report.batches) == 92
     assert all("diagnostic" not in batch.batch_id for batch in report.batches)
 
     assert all(batch.packet_status == "current" for batch in report.batches)
