@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "revision": 3,
+  "revision": 4,
   "stable_key": "er-l4-001",
   "bank_key": "english-er-v1",
   "curriculum_version": "asean_scholarship_english_v1_draft",
@@ -55,21 +55,28 @@
     },
     {
       "position": 2,
-      "prompt": "At what height did the teams hold the sensor?",
+      "prompt": "How many metres above the ground did the teams hold the sensor?",
       "response": {
         "type": "short_text",
-        "canonical_answer": "one metre above the ground",
+        "canonical_answer": "1",
         "accepted_alternatives": [
-          "one metre above ground",
-          "1 metre above the ground",
-          "1 metre above ground",
-          "one metre",
-          "1 metre",
+          "one",
           "1 m",
           "1m",
-          "one meter",
+          "1 metre",
+          "one metre",
           "1 meter",
-          "a metre"
+          "one meter",
+          "a metre",
+          "a meter",
+          "one metre above the ground",
+          "1 metre above the ground",
+          "one meter above the ground",
+          "1 m above the ground",
+          "1m above the ground",
+          "a metre above the ground",
+          "one metre above ground",
+          "1 metre above ground"
         ],
         "normalisation": {
           "unicode_form": "NFKC",
@@ -162,24 +169,32 @@
       "position": 5,
       "prompt": "Which proposal did the town council approve for an immediate trial?",
       "response": {
-        "type": "short_text",
-        "canonical_answer": "a six-week trial of shade sails at the main gate",
-        "accepted_alternatives": [
-          "shade sails at the main gate",
-          "a trial of shade sails at the main gate",
-          "the six-week shade-sail trial at the main gate",
-          "shade sails near the main gate",
-          "shade sails",
-          "shade sails at the gate",
-          "shade sails near the gate"
+        "type": "single_choice",
+        "options": [
+          {
+            "key": "A",
+            "text": "Shade sails at the main gate"
+          },
+          {
+            "key": "B",
+            "text": "New trees beside the sports field"
+          },
+          {
+            "key": "C",
+            "text": "A drinking-water refill point"
+          },
+          {
+            "key": "D",
+            "text": "A covered walkway along the route"
+          }
         ],
-        "normalisation": {
-          "unicode_form": "NFKC",
-          "collapse_whitespace": true,
-          "case_sensitive": false,
-          "strip_terminal_punctuation": true
-        },
-        "rationale": "Paragraph 4 distinguishes the approved shade-sail trial from the postponed tree planting and deferred refill point."
+        "correct_key": "A",
+        "choice_rationales": {
+          "A": "Paragraph 4 says the council approved a six-week trial of shade sails at the main gate.",
+          "B": "Tree planting was postponed until an engineering survey of the drainage pipes.",
+          "C": "The refill point was deferred because of maintenance costs.",
+          "D": "The covered walkway already existed as a measuring point. The students did not propose one."
+        }
       },
       "hint": "Separate the approved proposal from the two proposals that were postponed or deferred.",
       "correct_explanation": "The council approved a six-week trial of shade sails at the main gate."

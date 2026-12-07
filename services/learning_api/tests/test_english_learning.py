@@ -3234,7 +3234,7 @@ def test_e5_4_stated_evidence_group_is_learner_safe_and_marks_exactly():
         "short_text",
         "single_choice",
         "multiple_response",
-        "short_text",
+        "single_choice",
         "single_choice",
     ]
     encoded = json.dumps(question)
@@ -3258,7 +3258,7 @@ def test_e5_4_stated_evidence_group_is_learner_safe_and_marks_exactly():
                 "2": "1 metre above ground.",
                 "3": "C",
                 "4": ["D", "A"],
-                "5": "Shade sails at the main gate.",
+                "5": "A",
                 "6": "A",
             },
         },

@@ -320,61 +320,66 @@
   },
   {
     "schema_version": "1.0.0",
-    "revision": 5,
+    "revision": 6,
     "stable_key": "n5-l3-516",
     "bank_key": "g3-sec2-n5-v1",
     "curriculum_version": "g3_math_v1_draft",
     "school_level": "secondary_2",
     "topic_code": "N5",
     "primary_outcome": "5.10",
-    "title": "Make v the subject of the kinetic energy formula",
+    "title": "Rearrange the kinetic energy formula and find v",
     "difficulty": 3,
     "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
-    "stem": [],
+    "stem": [
+      {
+        "type": "text",
+        "text": "The kinetic energy of a moving object is given by "
+      },
+      {
+        "type": "inline_math",
+        "latex": "E=\\frac{1}{2}mv^{2}"
+      },
+      {
+        "type": "text",
+        "text": ", where "
+      },
+      {
+        "type": "inline_math",
+        "latex": "v>0"
+      },
+      {
+        "type": "text",
+        "text": "."
+      }
+    ],
     "parts": [
       {
         "position": 1,
-        "label": null,
+        "label": "a",
         "prompt": [
           {
             "type": "text",
-            "text": "Given "
+            "text": "Make "
           },
           {
             "type": "inline_math",
-            "latex": "E=\\frac{1}{2}mv^{2}"
+            "latex": "v^{2}"
           },
           {
             "type": "text",
-            "text": " with "
-          },
-          {
-            "type": "inline_math",
-            "latex": "v>0"
-          },
-          {
-            "type": "text",
-            "text": ", make "
-          },
-          {
-            "type": "inline_math",
-            "latex": "v"
-          },
-          {
-            "type": "text",
-            "text": " the subject."
+            "text": " the subject of the formula."
           }
         ],
-        "marks": 3,
+        "marks": 2,
         "primary_outcome": "5.10",
         "secondary_outcomes": [],
         "response": {
           "type": "algebraic_expression",
           "comparison_mode": "symbolic_equivalence",
-          "canonical_expression": "sqrt(2*E/m)",
-          "canonical_latex": "\\sqrt{\\frac{2E}{m}}",
+          "canonical_expression": "2*E/m",
+          "canonical_latex": "\\frac{2E}{m}",
           "variables": [
             "E",
             "m"
@@ -389,15 +394,15 @@
             "content": [
               {
                 "type": "text",
-                "text": "The subject is squared, so isolate "
+                "text": "Undo the "
               },
               {
                 "type": "inline_math",
-                "latex": "v^2"
+                "latex": "\\frac{1}{2}"
               },
               {
                 "type": "text",
-                "text": " first and take the square root last."
+                "text": " first by multiplying both sides by 2."
               }
             ]
           },
@@ -406,15 +411,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Multiply both sides by "
-              },
-              {
-                "type": "inline_math",
-                "latex": "2"
-              },
-              {
-                "type": "text",
-                "text": ", then divide by "
+                "text": "Then divide both sides by "
               },
               {
                 "type": "inline_math",
@@ -422,7 +419,7 @@
               },
               {
                 "type": "text",
-                "text": ", before taking the root."
+                "text": "."
               }
             ]
           }
@@ -433,15 +430,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Multiply by "
-              },
-              {
-                "type": "inline_math",
-                "latex": "2"
-              },
-              {
-                "type": "text",
-                "text": " and divide by "
+                "text": "Multiply by 2, then divide by "
               },
               {
                 "type": "inline_math",
@@ -457,14 +446,91 @@
               }
             ],
             "mark_type": "M",
-            "mark_value": 2
+            "mark_value": 1
           },
           {
             "position": 2,
             "content": [
               {
+                "type": "display_math",
+                "latex": "v^2=\\frac{2E}{m}"
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
+      },
+      {
+        "position": 2,
+        "label": "b",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "Given "
+          },
+          {
+            "type": "inline_math",
+            "latex": "E=75"
+          },
+          {
+            "type": "text",
+            "text": " and "
+          },
+          {
+            "type": "inline_math",
+            "latex": "m=6"
+          },
+          {
+            "type": "text",
+            "text": ", find "
+          },
+          {
+            "type": "inline_math",
+            "latex": "v"
+          },
+          {
+            "type": "text",
+            "text": "."
+          }
+        ],
+        "marks": 1,
+        "primary_outcome": "5.10",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "5",
+          "canonical_latex": "5",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": null
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
                 "type": "text",
-                "text": "Take the positive square root because "
+                "text": "Use your answer to part (a) to find "
+              },
+              {
+                "type": "inline_math",
+                "latex": "v^2"
+              },
+              {
+                "type": "text",
+                "text": " first."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Take the positive square root, because "
               },
               {
                 "type": "inline_math",
@@ -472,11 +538,18 @@
               },
               {
                 "type": "text",
-                "text": ": "
-              },
+                "text": "."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
               {
                 "type": "display_math",
-                "latex": "v=\\sqrt{\\frac{2E}{m}}"
+                "latex": "v^2=\\frac{2\\times75}{6}=25\\Rightarrow v=\\sqrt{25}=5"
               }
             ],
             "mark_type": "A",
