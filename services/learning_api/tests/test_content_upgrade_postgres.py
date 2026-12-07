@@ -212,6 +212,8 @@ def test_bootstrap_upgrades_populated_predecessor_and_preserves_learner_pins(pre
                 question = _previous_question(question)
                 prior_questions[question.stable_key] = question
             elif _uses_exact_surd(question):
+                if question.revision == 1:
+                    continue  # new since the predecessor, so it was not there to upgrade
                 question = _previous_question(question)
             questions.append(question)
         banks.append((bank.blueprint, questions))

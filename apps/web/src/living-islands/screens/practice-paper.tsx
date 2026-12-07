@@ -93,7 +93,7 @@ export function PracticePaper({ questions, mode, pill, stage, xp: xp0, onClose, 
   /* phase 21: the free plan counts worked solutions (5 a week) and locks the AI tutor; the full plan changes nothing */
   const free = usePlan().kind === "free", solLeft = useSolutionsLeft();
   const [n, setN] = useState(0);
-  const [ps, setPs] = useState<PartState[]>(() => fresh((live ? live.question : questions[0]) ?? { parts: [] } as unknown as Question));
+  const [partStates, setPs] = useState<PartState[]>(() => fresh((live ? live.question : questions[0]) ?? { parts: [] } as unknown as Question));
   const [roll, setRoll] = useState(0);
   /* phone: the part whose answer box was last focused; the docked Check row and keypad act on it */
   const [active, setActive] = useState(0);
@@ -120,6 +120,9 @@ export function PracticePaper({ questions, mode, pill, stage, xp: xp0, onClose, 
     setPs(fresh(live.question)); setActive(0); t0.current = Date.now(); quick.current = false;
     paperRef.current?.scrollTo({ top: 0 });
   }, [liveKey]); // eslint-disable-line react-hooks/exhaustive-deps
+  /* the reset above lands one render after a new question arrives, so until then use fresh parts of the right length
+     (a two-part question after a one-part one would otherwise read a part that does not exist yet) */
+  const ps = partStates.length === q.parts.length ? partStates : fresh(q);
   const doneQ = ps.length > 0 && ps.every((s) => s.st === "right" || s.st === "shown");
 
   useEffect(() => {
