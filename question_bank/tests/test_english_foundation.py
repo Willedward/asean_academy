@@ -1680,16 +1680,16 @@ def test_e5_stated_evidence_group_locates_and_preserves_explicit_details(english
         "short_text",
         "single_choice",
         "multiple_response",
-        "short_text",
+        "single_choice",
         "single_choice",
     ]
     assert check_english_answer(question.parts[0].response, "A")["correct"]
     assert check_english_answer(question.parts[1].response, "1 metre above ground.")["correct"]
+    assert check_english_answer(question.parts[1].response, "1")["correct"]
     assert check_english_answer(question.parts[2].response, "C")["correct"]
     assert check_english_answer(question.parts[3].response, ["D", "A"])["correct"]
-    assert check_english_answer(
-        question.parts[4].response, "Shade sails at the main gate."
-    )["correct"]
+    assert check_english_answer(question.parts[4].response, "A")["correct"]
+    assert not check_english_answer(question.parts[4].response, "B")["correct"]
     assert check_english_answer(question.parts[5].response, "A")["correct"]
     assert not check_english_answer(question.parts[5].response, "B")["correct"]
 
@@ -2377,7 +2377,7 @@ def test_stated_evidence_reviewer_export_includes_passage_pin_and_all_answers(
     assert "A cooler route to school" in page
     assert "wet surfaces become temporarily cooler" in page
     assert "<strong>Answer:</strong> A" in page
-    assert "<strong>Answer:</strong> one metre above the ground" in page
+    assert "<strong>Answer:</strong> 1" in page
     assert "<strong>Answer:</strong> C" in page
     assert "<strong>Answer:</strong> A, D" in page
     assert "a six-week trial of shade sails at the main gate" in page

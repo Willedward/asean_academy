@@ -29,7 +29,7 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
 
-## n5-l3-516 — Make v the subject of the kinetic energy formula
+## n5-l3-516 — Rearrange the kinetic energy formula and find v
 
 [Open this question in the HTML preview](index.html#n5-l3-516)
 

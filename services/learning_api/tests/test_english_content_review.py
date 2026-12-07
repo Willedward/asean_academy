@@ -560,14 +560,12 @@ def test_english_reviewer_preview_contains_answers_but_student_preview_does_not(
     assert protected_stated["review_content"]["parts"][0]["response"]["correct_key"] == "A"
     assert protected_stated["review_content"]["parts"][1]["response"][
         "canonical_answer"
-    ] == "one metre above the ground"
+    ] == "1"
     assert protected_stated["review_content"]["parts"][3]["response"]["correct_keys"] == [
         "A",
         "D",
     ]
-    assert protected_stated["review_content"]["parts"][4]["response"][
-        "canonical_answer"
-    ] == "a six-week trial of shade sails at the main gate"
+    assert protected_stated["review_content"]["parts"][4]["response"]["correct_key"] == "A"
     assert protected_stated["review_content"]["parts"][5]["response"]["correct_key"] == "A"
     assert "correct_key" not in str(public_stated["public_content"])
     assert "correct_keys" not in str(public_stated["public_content"])
