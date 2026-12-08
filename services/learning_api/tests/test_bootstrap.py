@@ -14,6 +14,9 @@ from psycopg.conninfo import make_conninfo
 from learning_api.admin_analytics_contracts import ContentStatusResponse
 
 ROOT = Path(__file__).resolve().parents[3]
+BANK_QUESTION_COUNT = sum(
+    1 for _ in (ROOT / "backend_resources/question_bank/g3_math").glob("*/*/v*/questions/*.json")
+)
 sys.path.insert(0, str(ROOT / "services/learning_api/scripts"))
 spec = importlib.util.spec_from_file_location(
     "bootstrap_local", ROOT / "services/learning_api/scripts/bootstrap_local.py"
@@ -57,8 +60,8 @@ def test_bootstrap_preview_apply_and_repeat_are_safe():
         assert bootstrap_module.bootstrap(target, apply=True) == result
         with psycopg.connect(target) as c:
             assert c.execute("select count(*) from profiles").fetchone()[0] == 0
-            # 2,052 planned questions plus 25 review-only mixed-topic pilot drafts.
-            assert c.execute("select count(*) from math_question_versions").fetchone()[0] == 2077
+            # The database must include every authored bank question, including review-only drafts.
+            assert c.execute("select count(*) from math_question_versions").fetchone()[0] == BANK_QUESTION_COUNT
             assert (
                 c.execute("select count(*) from english_objective_question_versions").fetchone()[0]
                 == 214
