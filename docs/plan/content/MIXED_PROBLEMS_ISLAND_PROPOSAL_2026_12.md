@@ -1,6 +1,10 @@
-# Mixed problems islands: proposal for William
+# Mixed problems islands
 
-8 December 2026. This is a design proposal, not a learner release. The 25 pilot mixed questions and the four questions in `g3-sec1-n2-mixed-b002` remain draft and excluded from learner pools.
+8 December 2026. William approved one island at the end of each year, separate progress, and preserved question and review history. Implementation may proceed. Publication and feature activation require separate approval.
+
+The Step 2 branch contains 100 mixed questions and 550 multipart questions among 2,152 total questions including diagnostics (25.56%). The 2,076 learning questions include the same 550 multipart questions (26.49%). New content is draft. Full authoring validation passes with zero errors and 58 warnings. The 489 targeted checks cover canonical answers, plausible wrong answers, content lint, topic/outcome metadata and the agreed counts.
+
+The two island implementations, their practice/checkpoint/mock connections, and integrated browser checks remain outstanding.
 
 ## What learners would see
 
@@ -23,6 +27,6 @@
 3. Connect map, practice, checkpoint, and mock selection. Test both Secondary 1 and Secondary 2 with local disposable learner data, including an existing learner who has completed earlier topic work.
 4. Publish only approved revisions and switch the islands on after William has reviewed the integrated result.
 
-## Decision requested
+## Approved decision
 
-Approve the two dedicated mixed units and their separate progress, with existing mixed question keys mapped or aliased so review history is retained. If William wants mixed work embedded in the final topic island instead, settle that before the registry or UI changes.
+William approved the two dedicated mixed units and their separate progress. Preserve the existing question identities and immutable review and attempt records when integrating the units.

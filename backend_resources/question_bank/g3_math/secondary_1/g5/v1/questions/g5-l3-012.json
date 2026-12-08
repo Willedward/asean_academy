@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "revision": 4,
+  "revision": 5,
   "stable_key": "g5-l3-012",
   "bank_key": "g3-sec1-g5-v1",
   "curriculum_version": "g3_math_v1_draft",
@@ -25,7 +25,7 @@
   "parts": [
     {
       "position": 1,
-      "label": null,
+      "label": "a",
       "prompt": [
         {
           "type": "text",
@@ -89,15 +89,82 @@
           "mark_value": 1
         }
       ]
+    },
+    {
+      "position": 2,
+      "label": "b",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "This prism is filled with water. The water is poured into a tank with a rectangular base measuring 10 cm by 8 cm. Find the depth in cm."
+        }
+      ],
+      "marks": 2,
+      "primary_outcome": "5.3",
+      "secondary_outcomes": [],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "6",
+        "canonical_latex": "6",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "hints": [
+        {
+          "stage": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "The volume transferred stays constant."
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Divide the volume by the product of the tank base dimensions."
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "The volume transferred stays constant."
+            }
+          ],
+          "mark_type": "M",
+          "mark_value": 1
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "display_math",
+              "latex": "480/(10\\times8)=6"
+            }
+          ],
+          "mark_type": "A",
+          "mark_value": 1
+        }
+      ]
     }
   ],
-  "total_marks": 3,
+  "total_marks": 5,
   "assets": [
     {
       "asset_key": "g5-l3-012-diagram",
       "kind": "geometry",
       "format": "svg",
-      "path": "assets/g5-l3-012-diagram-r4.svg",
+      "path": "assets/g5-l3-012-diagram-r5.svg",
       "alt_text": "A prism whose front face is a trapezium with parallel sides 6 cm and 10 cm and dashed perpendicular height 5 cm, with a right angle marked at its foot. The prism is 12 cm long, and hidden edges are dashed. Not drawn to scale.",
       "generation_spec": {
         "renderer": "nextscholar-sec1-mensuration-svg-v1",
@@ -421,7 +488,13 @@
             ]
           }
         ],
-        "min_phone_font_px": 13.13
+        "min_phone_font_px": 13.13,
+        "forbidden_label_exemptions": [
+          {
+            "value": "6",
+            "reason": "The result for a later part numerically equals a given dimension of the original figure. They represent different quantities."
+          }
+        ]
       },
       "sha256": "d69ad09be57899399e7eaf5bca992df9b44a247e58886189bf695d58343038de",
       "width": 600,
@@ -441,6 +514,6 @@
     "authored_by": "OpenAI Codex",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": "Diagram regenerated from the content data with nextscholar-sec1-mensuration-svg-v1; awaiting Mathematics and editorial review."
+    "review_notes": null
   }
 }

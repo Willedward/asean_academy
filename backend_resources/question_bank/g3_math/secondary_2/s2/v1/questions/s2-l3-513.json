@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "revision": 3,
+  "revision": 4,
   "stable_key": "s2-l3-513",
   "bank_key": "g3-sec2-s2-v1",
   "curriculum_version": "g3_math_v1_draft",
@@ -16,7 +16,7 @@
   "parts": [
     {
       "position": 1,
-      "label": null,
+      "label": "a",
       "prompt": [
         {
           "type": "text",
@@ -82,9 +82,80 @@
           "mark_value": 1
         }
       ]
+    },
+    {
+      "position": 2,
+      "label": "b",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "This experiment is repeated 72 times under the same conditions. How many trials are expected to give the outcome described in part (a)?"
+        }
+      ],
+      "marks": 2,
+      "primary_outcome": "2.2",
+      "secondary_outcomes": [],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "20",
+        "canonical_latex": "20",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "hints": [
+        {
+          "stage": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Expected frequency depends on the probability of the outcome."
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Multiply the number of trials by the probability from part (a)."
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Expected frequency depends on the probability of the outcome."
+            },
+            {
+              "type": "inline_math",
+              "latex": "E=n p"
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "mark_type": "A",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "inline_math",
+              "latex": "72(\\frac{5}{18})=20"
+            }
+          ]
+        }
+      ]
     }
   ],
-  "total_marks": 3,
+  "total_marks": 5,
   "assets": [],
   "provenance": {
     "authoring_method": "original_generated",

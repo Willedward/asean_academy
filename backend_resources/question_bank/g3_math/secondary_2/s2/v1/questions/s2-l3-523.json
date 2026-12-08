@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "revision": 4,
+  "revision": 5,
   "stable_key": "s2-l3-523",
   "bank_key": "g3-sec2-s2-v1",
   "curriculum_version": "g3_math_v1_draft",
@@ -16,7 +16,7 @@
   "parts": [
     {
       "position": 1,
-      "label": null,
+      "label": "a",
       "prompt": [
         {
           "type": "text",
@@ -98,9 +98,80 @@
           "mark_value": 1
         }
       ]
+    },
+    {
+      "position": 2,
+      "label": "b",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "In 30 repetitions under identical conditions, how many trials are expected to give an outcome outside the event in part (a)?"
+        }
+      ],
+      "marks": 2,
+      "primary_outcome": "2.2",
+      "secondary_outcomes": [],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "25",
+        "canonical_latex": "25",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "hints": [
+        {
+          "stage": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Find the probability of the complementary event."
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Multiply that probability by the number of trials."
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Find the probability of the complementary event."
+            },
+            {
+              "type": "inline_math",
+              "latex": "1-\\frac{1}{6}=\\frac{5}{6}"
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "mark_type": "A",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "inline_math",
+              "latex": "30(\\frac{5}{6})=25"
+            }
+          ]
+        }
+      ]
     }
   ],
-  "total_marks": 3,
+  "total_marks": 5,
   "assets": [],
   "provenance": {
     "authoring_method": "original_generated",

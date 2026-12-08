@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "revision": 4,
+  "revision": 5,
   "stable_key": "g5-l3-018",
   "bank_key": "g3-sec1-g5-v1",
   "curriculum_version": "g3_math_v1_draft",
@@ -25,7 +25,7 @@
   "parts": [
     {
       "position": 1,
-      "label": null,
+      "label": "a",
       "prompt": [
         {
           "type": "text",
@@ -89,15 +89,82 @@
           "mark_value": 1
         }
       ]
+    },
+    {
+      "position": 2,
+      "label": "b",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "The border is coloured blue. What percentage of the full rectangular frame area is blue? Give the exact numerical percentage."
+        }
+      ],
+      "marks": 2,
+      "primary_outcome": "5.2",
+      "secondary_outcomes": [],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "300/7",
+        "canonical_latex": "\\frac{300}{7}",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "hints": [
+        {
+          "stage": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Use the outside rectangle as the whole."
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Divide the border area by the outside area and multiply by 100."
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Use the outside rectangle as the whole."
+            }
+          ],
+          "mark_type": "M",
+          "mark_value": 1
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "display_math",
+              "latex": "100(120)/(20\\times14)=300/7"
+            }
+          ],
+          "mark_type": "A",
+          "mark_value": 1
+        }
+      ]
     }
   ],
-  "total_marks": 3,
+  "total_marks": 5,
   "assets": [
     {
       "asset_key": "g5-l3-018-diagram",
       "kind": "geometry",
       "format": "svg",
-      "path": "assets/g5-l3-018-diagram-r4.svg",
+      "path": "assets/g5-l3-018-diagram-r5.svg",
       "alt_text": "A rectangular frame 20 cm by 14 cm outside, with a smaller rectangle inside it. The shaded border between them is 2 cm wide, and equal marks show it has the same width on all four sides. Not drawn to scale.",
       "generation_spec": {
         "renderer": "nextscholar-sec1-mensuration-svg-v1",
@@ -139,7 +206,8 @@
           "16",
           "10",
           "280",
-          "160"
+          "160",
+          "300/7"
         ],
         "unknowns": [],
         "drawn_scale": 18.326,
@@ -423,6 +491,6 @@
     "authored_by": "OpenAI Codex",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": "Diagram regenerated from the content data with nextscholar-sec1-mensuration-svg-v1; awaiting Mathematics and editorial review."
+    "review_notes": null
   }
 }

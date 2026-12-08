@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "revision": 3,
+  "revision": 4,
   "stable_key": "n4-l4-013",
   "bank_key": "g3-sec1-n4-v1",
   "curriculum_version": "g3_math_v1_draft",
@@ -16,7 +16,7 @@
   "parts": [
     {
       "position": 1,
-      "label": null,
+      "label": "a",
       "prompt": [
         {
           "type": "text",
@@ -118,9 +118,80 @@
           "mark_value": 1
         }
       ]
+    },
+    {
+      "position": 2,
+      "label": "b",
+      "marks": 2,
+      "prompt": [
+        {
+          "type": "text",
+          "text": "For a further 30 minutes a vehicle maintains the speed found in part (a). How far does it travel in kilometres?"
+        }
+      ],
+      "primary_outcome": "4.1",
+      "secondary_outcomes": [],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "36",
+        "canonical_latex": "36",
+        "unit": null,
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "accepted_answers": []
+      },
+      "hints": [
+        {
+          "stage": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Distance is speed multiplied by elapsed time."
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Express the new interval as a fraction of an hour."
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Distance is speed multiplied by elapsed time."
+            },
+            {
+              "type": "inline_math",
+              "latex": "72\\times 30/60"
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "mark_type": "A",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "inline_math",
+              "latex": "36"
+            }
+          ]
+        }
+      ]
     }
   ],
-  "total_marks": 4,
+  "total_marks": 6,
   "assets": [],
   "provenance": {
     "authoring_method": "original_generated",
@@ -132,7 +203,7 @@
       "backend_resources/sample_papers/Math - Sec2 - SA2 - 2023 - Zhonghua Sec.pdf"
     ],
     "created_at": "2026-10-12T04:47:31.584493Z",
-    "authored_by": "OpenAI Codex",
+    "authored_by": "Codex",
     "reviewed_at": null,
     "reviewed_by": null,
     "review_notes": null
