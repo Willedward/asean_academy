@@ -135,7 +135,7 @@
   },
   {
     "schema_version": "1.0.0",
-    "revision": 5,
+    "revision": 6,
     "stable_key": "n5-l2-517",
     "bank_key": "g3-sec2-n5-v1",
     "curriculum_version": "g3_math_v1_draft",
@@ -305,15 +305,7 @@
         "prompt": [
           {
             "type": "text",
-            "text": "Evaluate your expression from part (a) when "
-          },
-          {
-            "type": "inline_math",
-            "latex": "q=4"
-          },
-          {
-            "type": "text",
-            "text": "."
+            "text": "If the value of q increases by 3, by how much does x increase?"
           }
         ],
         "marks": 2,
@@ -322,8 +314,8 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "11/6",
-          "canonical_latex": "\\frac{11}{6}",
+          "canonical_answer": "2",
+          "canonical_latex": "2",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
@@ -335,7 +327,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Substitute the given values in your expression."
+                "text": "Use the coefficient of q in your expression for x."
               }
             ]
           },
@@ -344,7 +336,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Keep brackets around substituted values and evaluate powers before products."
+                "text": "When you subtract the old expression from the new one, the constant terms cancel."
               }
             ]
           }
@@ -355,11 +347,11 @@
             "content": [
               {
                 "type": "text",
-                "text": "Substitute the given values in your expression."
+                "text": "When you subtract the old expression from the new one, the constant terms cancel."
               },
               {
-                "type": "inline_math",
-                "latex": "(4\\times (4)-5)/6"
+                "type": "display_math",
+                "latex": "\\frac{4\\times3}{6}"
               }
             ],
             "mark_type": "M",
@@ -369,8 +361,8 @@
             "position": 2,
             "content": [
               {
-                "type": "inline_math",
-                "latex": "\\frac{11}{6}"
+                "type": "display_math",
+                "latex": "2"
               }
             ],
             "mark_type": "A",

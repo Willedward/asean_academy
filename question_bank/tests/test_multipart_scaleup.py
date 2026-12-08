@@ -1,5 +1,6 @@
 """Regression checks for the reviewed-pilot-based multipart expansion."""
 import json
+from collections import Counter
 from pathlib import Path
 
 import pytest
@@ -63,9 +64,8 @@ def test_multipart_target_includes_both_years_and_diagnostics():
         for path in BANK.glob("*/*/v1/batches/*-mixed-b*.json")
         for key in json.loads(path.read_text())["question_keys"]
     }
-    assert 100 <= len(mixed_keys) <= 200
-    assert {q.school_level for q in questions if q.stable_key in mixed_keys} == {
-        "secondary_1", "secondary_2"
-    }
+    mixed_by_year = Counter(q.school_level for q in questions if q.stable_key in mixed_keys)
+    assert mixed_by_year == {"secondary_1": 100, "secondary_2": 100}
+    assert len(mixed_keys) == sum(mixed_by_year.values())
     multipart_count = sum(len(q.parts) > 1 for q in questions)
     assert 0.25 <= multipart_count / len(questions) <= 0.30

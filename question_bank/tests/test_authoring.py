@@ -164,15 +164,14 @@ def test_repository_authoring_plan_covers_all_topic_groups(repository_root):
     assert report.blueprint_count == 38
     assert report.learning_blueprint_count == 19
     assert report.diagnostic_blueprint_count == 19
-    # The December 2026 multi-part pilot adds 25 mixed-topic questions in 17 small
-    # review-only -mixed-b001 batches, one per bank; count them apart from planned batches.
+    # Mixed questions have dedicated review packets outside the planned topic batches.
     planned = [batch for batch in report.batch_reports if not batch.manifest.is_mixed]
     mixed = [batch for batch in report.batch_reports if batch.manifest.is_mixed]
     assert len(planned) == 94
     assert {batch.manifest.expected_question_count for batch in planned} == {4, 21, 22, 26}
     assert sum(batch.manifest.expected_question_count for batch in planned) == 2_012
-    assert len(mixed) == 17
-    assert sum(batch.manifest.expected_question_count for batch in mixed) == 25
+    assert len(mixed) == 39
+    assert sum(batch.manifest.expected_question_count for batch in mixed) == 200
     assert report.question_count >= 66
     authored_question_paths = (
         repository_root / "backend_resources/question_bank/g3_math"

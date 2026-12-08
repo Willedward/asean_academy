@@ -1,7 +1,7 @@
 [
   {
     "schema_version": "1.0.0",
-    "revision": 6,
+    "revision": 7,
     "stable_key": "g5-l1-517",
     "bank_key": "g3-sec2-g5-v1",
     "curriculum_version": "g3_math_v1_draft",
@@ -114,7 +114,7 @@
         "prompt": [
           {
             "type": "text",
-            "text": "A second sphere has twice this radius. By what percentage does its surface area exceed that of the original sphere?"
+            "text": "A repair patch covers one twelfth of the football’s surface. The patch area is a multiple of π square centimetres. What is the coefficient of π in its area?"
           }
         ],
         "marks": 2,
@@ -123,8 +123,8 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "300",
-          "canonical_latex": "300",
+          "canonical_answer": "48",
+          "canonical_latex": "48",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
@@ -136,7 +136,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Surface area depends on the square of the radius."
+                "text": "The surface area from part (a) represents the whole football."
               }
             ]
           },
@@ -145,7 +145,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Compare the increase in area with the original area."
+                "text": "Divide the full area coefficient by the number of equal patches that would cover the ball."
               }
             ]
           }
@@ -156,11 +156,11 @@
             "content": [
               {
                 "type": "text",
-                "text": "The area multiplier is the square of the radius multiplier."
+                "text": "Divide the full area coefficient by the number of equal patches that would cover the ball."
               },
               {
-                "type": "inline_math",
-                "latex": "(2^2-1)\\times100"
+                "type": "display_math",
+                "latex": "576\\div12"
               }
             ],
             "mark_type": "M",
@@ -170,8 +170,8 @@
             "position": 2,
             "content": [
               {
-                "type": "inline_math",
-                "latex": "300"
+                "type": "display_math",
+                "latex": "48"
               }
             ],
             "mark_type": "A",
@@ -186,7 +186,7 @@
         "asset_key": "g5-l1-517-diagram",
         "kind": "geometry",
         "format": "svg",
-        "path": "assets/g5-l1-517-diagram-r6.svg",
+        "path": "assets/g5-l1-517-diagram-r7.svg",
         "alt_text": "Sphere with radius r = 12 cm drawn from the centre to the surface. Not drawn to scale.",
         "generation_spec": {
           "renderer": "nextscholar-mensuration-svg-v2",
@@ -209,10 +209,10 @@
           },
           "forbidden_visible_labels": [
             "576",
+            "48",
             "576π",
             "1809.6",
-            "1809.56",
-            "300"
+            "1809.56"
           ],
           "unknowns": [],
           "solids": [
@@ -2044,7 +2044,7 @@
   },
   {
     "schema_version": "1.0.0",
-    "revision": 6,
+    "revision": 7,
     "stable_key": "g5-l2-525",
     "bank_key": "g3-sec2-g5-v1",
     "curriculum_version": "g3_math_v1_draft",
@@ -2152,7 +2152,7 @@
         "prompt": [
           {
             "type": "text",
-            "text": "The pyramid is melted down to form a prism with the same base area. Assuming all material is used, find the prism height in centimetres."
+            "text": "Half the material from the column tip is recast as four identical ornaments with no waste. Find the volume of one ornament in cm³."
           }
         ],
         "marks": 2,
@@ -2161,8 +2161,8 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "6",
-          "canonical_latex": "6",
+          "canonical_answer": "15",
+          "canonical_latex": "15",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
@@ -2174,7 +2174,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "The two solids have the same volume."
+                "text": "First determine the volume available for the four ornaments."
               }
             ]
           },
@@ -2183,7 +2183,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "A prism with this base and the full pyramid height would have three times the required volume."
+                "text": "Share half the original pyramid volume equally among all four ornaments."
               }
             ]
           }
@@ -2194,11 +2194,11 @@
             "content": [
               {
                 "type": "text",
-                "text": "The two solids have the same volume."
+                "text": "Share half the original pyramid volume equally among all four ornaments."
               },
               {
-                "type": "inline_math",
-                "latex": "120\\div 20"
+                "type": "display_math",
+                "latex": "120\\div2\\div4"
               }
             ],
             "mark_type": "M",
@@ -2208,8 +2208,8 @@
             "position": 2,
             "content": [
               {
-                "type": "inline_math",
-                "latex": "6"
+                "type": "display_math",
+                "latex": "15"
               }
             ],
             "mark_type": "A",
@@ -2224,7 +2224,7 @@
         "asset_key": "g5-l2-525-diagram",
         "kind": "geometry",
         "format": "svg",
-        "path": "assets/g5-l2-525-diagram-r6.svg",
+        "path": "assets/g5-l2-525-diagram-r7.svg",
         "alt_text": "Right pyramid on a rectangular base 4 cm by 5 cm. The perpendicular height h = 18 cm runs from the apex to the centre of the base, with the right angle marked. Hidden edges are dashed. Not drawn to scale.",
         "generation_spec": {
           "renderer": "nextscholar-mensuration-svg-v2",
@@ -2267,8 +2267,8 @@
           },
           "forbidden_visible_labels": [
             "120",
-            "20",
-            "6"
+            "15",
+            "20"
           ],
           "unknowns": [],
           "solids": [

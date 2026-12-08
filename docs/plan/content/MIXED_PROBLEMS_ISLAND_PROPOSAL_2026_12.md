@@ -2,7 +2,7 @@
 
 8 December 2026. William approved one island at the end of each year, separate progress, and preserved question and review history. Implementation may proceed. Publication and feature activation require separate approval.
 
-The Step 2 branch contains 100 mixed questions and 550 multipart questions among 2,152 total questions including diagnostics (25.56%). The 2,076 learning questions include the same 550 multipart questions (26.49%). New content is draft. Full authoring validation passes with zero errors and 58 warnings. The 489 targeted checks cover canonical answers, plausible wrong answers, content lint, topic/outcome metadata and the agreed counts.
+The Step 2 branch contains 200 mixed questions, 100 each for Secondary 1 and Secondary 2. Of the 2,176 learning questions, 650 have multiple parts (29.87%). Including diagnostics, 651 of 2,252 questions have multiple parts (28.91%). The latest 100 mixed questions are drafts in ten review packets. All ten packets pass authoring validation with zero warnings. Full-bank validation reports zero errors, zero duplicate matches and 52 existing warnings. All 1,794 question-bank tests pass, including the 589 multipart regression checks. Six earlier draft follow-up parts were revised to resolve near-duplicate warnings, and their review packets were refreshed.
 
 The two island implementations, their practice/checkpoint/mock connections, and integrated browser checks remain outstanding.
 
