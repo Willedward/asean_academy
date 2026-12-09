@@ -207,7 +207,7 @@ def test_wrong_year_access_is_rejected(tmp_path, mixed_catalogue):
 
 
 @pytest.mark.postgres
-def test_postgres_import_and_both_years_resume(tmp_path, mixed_catalogue):
+def test_postgres_import_and_both_years_resume(tmp_path, mixed_catalogue, request):
     import os
     from uuid import uuid4
 
@@ -222,6 +222,22 @@ def test_postgres_import_and_both_years_resume(tmp_path, mixed_catalogue):
     url = os.environ.get("TEST_DATABASE_URL")
     if not url:
         pytest.skip("Requires a disposable migrated PostgreSQL database")
+
+    def restore_catalogue():
+        # Other PostgreSQL tests share this disposable database and use the default-off catalogue.
+        with psycopg.connect(url) as conn:
+            banks = [
+                bank
+                for report in CATALOGUE.reports.values()
+                for bank in report.bank_reports.values()
+            ]
+            CatalogueImporter(conn).import_all(
+                banks[0].catalogue, [(bank.blueprint, bank.questions) for bank in banks]
+            )
+            for report in CATALOGUE.reports.values():
+                CourseImporter(conn).import_all(report.course, report.lessons, report.pools)
+
+    request.addfinalizer(restore_catalogue)
     learner = str(uuid4())
     email = f"mixed-{learner}@example.test"
     with psycopg.connect(url) as conn:
@@ -243,13 +259,13 @@ def test_postgres_import_and_both_years_resume(tmp_path, mixed_catalogue):
             "insert into profiles(id,display_name,email) values(%s,'Mixed local test',%s)",
             (learner, email),
         )
-        conn.execute(
-            """insert into course_enrolments(student_id,course_id,course_version_id)
-            select %s,c.id,v.id from courses c join course_versions v on v.course_id=c.id
-            where c.course_key in ('g3-sec1-math','g3-sec2-math')
-            and v.revision = (select min(earlier.revision) from course_versions earlier where earlier.course_id=c.id)""",
-            (learner,),
-        )
+        for report in CATALOGUE.reports.values():
+            conn.execute(
+                """insert into course_enrolments(student_id,course_id,course_version_id)
+                select %s,c.id,v.id from courses c join course_versions v on v.course_id=c.id
+                where c.course_key=%s and v.revision=%s""",
+                (learner, report.course.stable_key, report.course.revision),
+            )
         # Existing learners keep enrolments pinned to the earlier course revision.
         # Both editions remain alongside their earlier course revisions.
         assert (
