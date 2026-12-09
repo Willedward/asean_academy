@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import hashlib
+import re
 from pathlib import Path
 from typing import Literal
 
@@ -30,9 +31,18 @@ class MixedItem(Model):
 
 
 def mixed_role(key: str) -> Literal["practice", "checkpoint", "mock"]:
-    """Partition by immutable identity, so a later edition cannot recycle an exposed item."""
+    """Partition by immutable identity, so a later edition cannot recycle an exposed item.
+
+    Hard items (difficulty 4 or 5, which the key encodes and the bank validates) never enter island
+    practice: the ones that would have gone there are held for timed mocks, which have almost no
+    other eligible hard questions. Checkpoint and mock buckets are unchanged.
+    """
     bucket = hashlib.sha256(key.encode()).digest()[0] % 5
-    return "mock" if bucket == 0 else "checkpoint" if bucket == 1 else "practice"
+    role = "mock" if bucket == 0 else "checkpoint" if bucket == 1 else "practice"
+    level = re.match(r"^[a-z0-9]+-l(\d)-", key)
+    if role == "practice" and level and int(level.group(1)) >= 4:
+        return "mock"
+    return role
 
 
 class MixedEdition(Model):

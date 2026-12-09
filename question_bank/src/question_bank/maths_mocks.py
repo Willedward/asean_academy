@@ -1,5 +1,6 @@
 """Revision-pinned Sec 3-entry papers. Publication never follows draft-preview settings."""
 
+from pathlib import Path
 from typing import Literal
 
 from pydantic import Field, model_validator
@@ -8,7 +9,7 @@ from .mixed_islands import mixed_role
 from .models import Model
 from .repository import content_hash
 
-FORM_PATH = "backend_resources/courses/g3_math/mocks/sec3-entry-01.json"
+MOCK_DIR = "backend_resources/courses/g3_math/mocks"
 
 
 class MockItem(Model):
@@ -31,6 +32,24 @@ class MathsMockForm(Model):
         if len({item.key for item in self.items}) != len(self.items):
             raise ValueError("A mock cannot repeat a question")
         return self
+
+
+def load_forms(repository_root: Path) -> list[MathsMockForm]:
+    """Every paper, in key order. Papers are separate attempts, so they never share a question."""
+    forms = [
+        MathsMockForm.model_validate_json(path.read_bytes())
+        for path in sorted((Path(repository_root) / MOCK_DIR).glob("*.json"))
+    ]
+    seen_keys, seen_questions = set(), set()
+    for form in forms:
+        if form.stable_key in seen_keys:
+            raise ValueError(f"Duplicate maths mock: {form.stable_key}")
+        seen_keys.add(form.stable_key)
+        questions = {item.key for item in form.items}
+        if questions & seen_questions:
+            raise ValueError(f"Mock papers repeat questions: {sorted(questions & seen_questions)}")
+        seen_questions |= questions
+    return forms
 
 
 def resolve_form(form, catalogue, *, published=True):
