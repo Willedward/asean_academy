@@ -10,9 +10,14 @@ Rules (William, 9 December 2026):
   Secondary 2. No difficulty-1 questions. About 25% difficulty 2, 45% difficulty 3, 30% difficulty 4-5.
   At least two mixed questions per level. Prefer multi-part questions. Spread across topics.
 - No question appears in two papers. No calculator questions.
-- Ordinary questions come only from lesson practice pools (never readiness, checkpoint or adaptive
-  reserve pools). Mixed questions come only from the mock bucket of the immutable partition, and every
-  one used is listed in its year's edition as a mock reservation.
+- Ordinary questions come only from lesson practice pools. Mixed questions come only from the mock
+  bucket of the immutable partition, and every one used is listed in its year's edition as a mock
+  reservation.
+- Hard marks (difficulty 4-5) are about half hard mixed questions and half borrowed hard topic
+  questions: per level and paper, one hard mixed question and 6 marks borrowed. Borrowed questions
+  are difficulty 4-5 and come only from checkpoint or adaptive-reserve topic pools (never readiness,
+  diagnostic or mixed pools), at most two per pool across all papers, spread across topics. Each
+  borrowed item records its pool and stays in it.
 - Each edition: 8 practice and 6 checkpoint questions from their own partition buckets.
 """
 
@@ -26,7 +31,15 @@ from collections import Counter
 from pathlib import Path
 
 from question_bank.course_validation import validate_course
-from question_bank.maths_mocks import MOCK_DIR, MathsMockForm, MockItem, resolve_form
+from question_bank.maths_mocks import (
+    MAX_BORROWED_PER_POOL,
+    MOCK_DIR,
+    MathsMockForm,
+    MockItem,
+    is_borrowable_pool,
+    is_borrowable_question,
+    resolve_form,
+)
 from question_bank.mixed_islands import MixedEdition, MixedItem, mixed_role
 from question_bank.repository import content_hash
 
@@ -39,10 +52,12 @@ PAPERS = 4
 LEVEL_MARKS = 40
 DURATION_SECONDS = 120 * 60
 PRACTICE, CHECKPOINT = 8, 6
-# Per level and paper: two hard mixed (12 marks), one difficulty-3 mixed (6 marks), then ordinary
-# questions for the rest of difficulty 3 and all of difficulty 2.
-HARD_MIXED, MEDIUM_MIXED = 2, 1
-ORDINARY_TARGETS = {3: 12, 2: 10}
+# Per level and paper: one hard mixed question plus borrowed hard questions for the rest of the hard
+# marks, two difficulty-3 mixed questions, then ordinary questions for the rest of difficulty 3 and
+# all of difficulty 2.
+HARD_MIXED, MEDIUM_MIXED = 1, 2
+# Marks per level and paper at difficulty 4-5, 3 and 2 (24, 36 and 20 per paper).
+HARD_MARKS, MEDIUM_MARKS, EASY_MARKS = 12, 18, 10
 INSTRUCTIONS = (
     "120 minutes, 80 marks: about 1 minute 30 seconds per mark. Half the marks are Secondary 1 "
     "and half are Secondary 2. Work on paper and enter your final answer for every part. No "
@@ -96,6 +111,43 @@ def pick_diverse(candidates, count, topics_of, preferred=()):
     return chosen
 
 
+def fill(pool, target, chosen, topics_of, global_use, preference, label, first=lambda q: ()):
+    """Add questions from pool to chosen until exactly target marks, least-covered topics first."""
+    added, remaining = [], target
+    while remaining:
+        seen = Counter(t for q in chosen for t in topics_of(q))
+        fits = [
+            q
+            for q in pool
+            if q.total_marks <= remaining
+            and (
+                q.total_marks == remaining
+                or any(o.total_marks <= remaining - q.total_marks for o in pool if o is not q)
+            )
+        ]
+        if not fits:
+            raise SystemExit(f"{label}: cannot reach {target} marks")
+        best = min(
+            fits,
+            key=lambda q: (
+                *first(q),
+                seen[q.topic_code],
+                global_use[q.topic_code],
+                *preference(q),
+                len(q.parts) == 1,
+                # Leave room for at least one more multi-part question.
+                q.total_marks > max(2, remaining // 2),
+                rank(q.stable_key),
+            ),
+        )
+        pool.remove(best)
+        chosen.append(best)
+        added.append(best)
+        global_use[best.topic_code] += 1
+        remaining -= best.total_marks
+    return added
+
+
 def item(q, links):
     return MixedItem(
         key=q.stable_key, revision=q.revision, sha256=content_hash(q), outcomes=links[q.stable_key]
@@ -111,10 +163,18 @@ def build(catalogue):
     }
     links = mixed_topics()
     protected, practice_pool = set(), set()
-    for report in catalogue.reports.values():
+    borrowed_from, borrowable = {}, {"secondary_1": [], "secondary_2": []}
+    for course_key, report in catalogue.reports.items():
         for pool in report.pools.pools:
             keys = {i.question_key for i in pool.items}
             (practice_pool if pool.type == "lesson_practice" else protected).update(keys)
+            if not is_borrowable_pool(pool):
+                continue
+            for key in sorted(keys):
+                q = questions[key]
+                if is_borrowable_question(q) and key not in report.review_only_keys:
+                    borrowed_from[key] = f"{course_key}/{pool.stable_key}"
+                    borrowable[q.school_level].append(q)
 
     def topics_of(q):
         return list(links.get(q.stable_key, {q.topic_code: q.primary_outcome}))
@@ -126,7 +186,7 @@ def build(catalogue):
         edition_path = next(COURSES.glob(f"{level}/*/v1/mixed/edition.json"))
         old = MixedEdition.model_validate_json(edition_path.read_bytes())
         mixed = sorted(
-            # The 25 pilot questions have no recorded outcome links yet, and links are never guessed.
+            # Only questions with recorded outcome links; links are never guessed.
             (
                 questions[k]
                 for k in report.review_only_keys
@@ -180,49 +240,46 @@ def build(catalogue):
             and not questions[k].calculator_allowed
             and k not in report.review_only_keys
         ]
-        global_use = Counter()
+        global_use, pool_use, borrowed_topics = Counter(), Counter(), Counter()
         for n in range(PAPERS):
             chosen = paper_items[n]
-            for difficulty, target in ORDINARY_TARGETS.items():
+            # Borrowed hard topic questions first, so the ordinary ones fill the other topics.
+            candidates = [
+                q
+                for q in borrowable[level]
+                if all(q not in p for p in papers)
+                and pool_use[borrowed_from[q.stable_key]] < MAX_BORROWED_PER_POOL
+            ]
+            hard_mixed = sum(q.total_marks for q in chosen if q.difficulty >= 4)
+            medium_mixed = sum(q.total_marks for q in chosen if q.difficulty == 3)
+            for q in fill(
+                candidates,
+                HARD_MARKS - hard_mixed,
+                chosen,
+                topics_of,
+                global_use,
+                # Spread across pools, and prefer adaptive reserves over checkpoints.
+                lambda q, pool_use=pool_use: (
+                    pool_use[borrowed_from[q.stable_key]],
+                    "unit-checkpoint" in borrowed_from[q.stable_key],
+                ),
+                f"{level} paper {n + 1} borrowed",
+                # Borrow from a new topic each time, then prefer multi-part: most set-aside hard
+                # questions are single-part.
+                first=lambda q, used=borrowed_topics: (used[q.topic_code], len(q.parts) == 1),
+            ):
+                pool_use[borrowed_from[q.stable_key]] += 1
+                borrowed_topics[q.topic_code] += 1
+            for difficulty, target in ((3, MEDIUM_MARKS - medium_mixed), (2, EASY_MARKS)):
                 pool = [
                     q
                     for q in ordinary
                     if q.difficulty == difficulty and all(q not in p for p in papers)
                 ]
-                remaining = target
-                while remaining:
-                    seen = Counter(t for q in chosen for t in topics_of(q))
-                    fits = [
-                        q
-                        for q in pool
-                        if q.total_marks <= remaining
-                        and (
-                            q.total_marks == remaining
-                            or any(
-                                o.total_marks <= remaining - q.total_marks
-                                for o in pool
-                                if o is not q
-                            )
-                        )
-                    ]
-                    if not fits:
-                        raise SystemExit(f"{level} paper {n + 1}: cannot reach {target} marks")
-                    best = min(
-                        fits,
-                        key=lambda q: (
-                            seen[q.topic_code],
-                            global_use[q.topic_code],
-                            len(q.parts) == 1,
-                            # Leave room for at least one more multi-part question.
-                            q.total_marks > max(2, remaining // 2),
-                            rank(q.stable_key),
-                        ),
-                    )
-                    pool.remove(best)
-                    chosen.append(best)
-                    global_use[best.topic_code] += 1
-                    remaining -= best.total_marks
+                fill(pool, target, chosen, topics_of, global_use, lambda q: (), f"{level} paper {n + 1}")
             papers[n].extend(chosen)
+        if max(pool_use.values(), default=0) > MAX_BORROWED_PER_POOL:
+            raise SystemExit(f"{level}: a pool lends more than {MAX_BORROWED_PER_POOL} questions")
 
         editions[edition_path] = old.model_copy(
             update={
@@ -243,7 +300,12 @@ def build(catalogue):
             duration_seconds=DURATION_SECONDS,
             instructions=INSTRUCTIONS,
             items=[
-                MockItem(key=q.stable_key, revision=q.revision, sha256=content_hash(q))
+                MockItem(
+                    key=q.stable_key,
+                    revision=q.revision,
+                    sha256=content_hash(q),
+                    borrowed_from=borrowed_from.get(q.stable_key),
+                )
                 for q in chosen
             ],
         )
@@ -252,7 +314,8 @@ def build(catalogue):
 
 
 def dump(model) -> str:
-    return json.dumps(model.model_dump(mode="json"), indent=2) + "\n"
+    # Only borrowed mock items carry a pool; leave the field out elsewhere.
+    return json.dumps(model.model_dump(mode="json", exclude_none=True), indent=2) + "\n"
 
 
 def summary(catalogue, forms) -> str:
@@ -266,11 +329,13 @@ def summary(catalogue, forms) -> str:
         for q in qs:
             diff["4-5" if q.difficulty >= 4 else str(q.difficulty)] += q.total_marks
         mixed = sum(is_mixed_key(q.stable_key) for q in qs)
+        borrowed = [i.borrowed_from.split("/")[1] for i in form.items if i.borrowed_from]
         lines.append(
             f"{path.name}: {len(qs)} questions, {sum(marks.values())} marks "
             f"(S1 {marks['secondary_1']}, S2 {marks['secondary_2']}); difficulty marks "
             f"d2 {diff['2']}, d3 {diff['3']}, d4-5 {diff['4-5']}; mixed {mixed}; "
-            f"multi-part {sum(len(q.parts) > 1 for q in qs)}"
+            f"multi-part {sum(len(q.parts) > 1 for q in qs)}; borrowed {len(borrowed)} "
+            f"({', '.join(borrowed)})"
         )
     return "\n".join(lines)
 
