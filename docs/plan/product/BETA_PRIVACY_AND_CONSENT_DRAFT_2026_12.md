@@ -7,15 +7,19 @@ lawyer should check it before any student under 18 joins.** Text in [square brac
 
 | # | Question | William, 4 December |
 | --- | --- | --- |
-| 1 | Which AI company runs the tutor? | Gemini for now, OpenAI later. **Google's terms don't allow Gemini here for under-18s, so the tutor must be off for them until it moves** |
+| 1 | Which AI company runs the tutor? | Gemini (Google) for now, OpenAI later. **9 December: the tutor stays on for all students, including under-18s. William says he has an agreement with Google that allows this use.** |
 | 2 | Does a parent agree before the child joins? | Yes, one agreement for the whole app. This replaces the 3 December decision on the tutor |
 | 3 | What is the youngest age? | 12. OpenAI requires a zero data retention setup for under-13s, so keep the tutor off for 12-year-olds until that is arranged |
 | 4 | Who receives privacy and deletion requests? | nextscholar1@gmail.com |
-| 5 | What legal name does the notice show? | The company's name. [Exact registered name and country needed] |
+| 5 | What legal name does the notice show? | **NextScholar** (William, 9 December) |
+| 6 | How long is beta data kept after the beta ends? | Up to 90 days. Confirmed by William, 9 December |
 
-If the tutor is off when the beta starts, remove "The AI tutor" from the notice and the tutor line from the parent agreement.
+The tutor is on for the beta, so the notice and parent agreement keep their tutor lines.
 
-### Why Gemini is a problem
+### Gemini and under-18s (resolved 9 December)
+
+William reports an agreement with Google that allows the tutor to be used by our students. Keep a written copy of that agreement on file. The background below explains why it was needed.
+
 
 [Google's Gemini API terms](https://aistudio.google.com/docs/terms) (effective 23 March 2026) say it must not be used in
 an app "directed towards or is likely to be accessed by individuals under the age of 18". Our learners are about 12 to 15.
@@ -39,7 +43,7 @@ Officials have already started enforcing it against large platforms. Ask the law
 > Updated [date]
 >
 > **Who we are.** NextScholar helps students prepare for the ASEAN Scholarship Secondary 3 entry tests. It is run by
-> [legal name]. NextScholar is not part of, or approved by, Singapore's Ministry of Education.
+> NextScholar. NextScholar is not part of, or approved by, Singapore's Ministry of Education.
 >
 > **What we keep**
 > - The student's name and email address from Google sign-in. We never see the Google password.
@@ -52,12 +56,12 @@ Officials have already started enforcing it against large platforms. Ask the law
 > We do not sell data or show adverts.
 >
 > **The AI tutor.** When a student asks the tutor for help, we send their message, the maths question, their latest answer
-> and recent tutor messages to [AI company], which writes the reply. We do not send their name or email.
-> [AI company] does not use this to train its models. The tutor can make mistakes, so students should not share private
+> and recent tutor messages to Google (Gemini), which writes the reply. We do not send their name or email.
+> Google (Gemini) does not use this to train its models. The tutor can make mistakes, so students should not share private
 > details with it. It is not a person, and nobody watches the chat live.
 >
 > **Who can see it.** The student, and the NextScholar team members who need it to run the beta. The companies that host
-> our app and database also handle it for us. They are [confirmed list: Supabase, Render, Google sign-in, AI company].
+> our app and database also handle it for us. They are [confirmed list: Supabase, Render, Google sign-in, Google (Gemini)].
 >
 > **Where it is kept.** In Singapore. AI messages may be handled in [country].
 >
@@ -78,7 +82,7 @@ One of you should read this version aloud and correct anything that sounds unnat
 > Diperbarui [tanggal]
 >
 > **Siapa kami.** NextScholar membantu siswa bersiap menghadapi tes masuk Secondary 3 Beasiswa ASEAN. Aplikasi ini dikelola
-> oleh [nama resmi]. NextScholar bukan bagian dari Kementerian Pendidikan Singapura dan tidak disahkan olehnya.
+> oleh NextScholar. NextScholar bukan bagian dari Kementerian Pendidikan Singapura dan tidak disahkan olehnya.
 >
 > **Data yang kami simpan**
 > - Nama dan alamat email siswa dari akun Google. Kami tidak pernah melihat kata sandi Google.
@@ -91,12 +95,12 @@ One of you should read this version aloud and correct anything that sounds unnat
 > masalah, dan menjaga keamanan aplikasi. Kami tidak menjual data dan tidak menampilkan iklan.
 >
 > **Tutor AI.** Saat siswa meminta bantuan tutor, kami mengirim pesannya, soal matematika, jawaban terakhirnya, dan pesan tutor
-> sebelumnya kepada [perusahaan AI] yang menulis balasan. Kami tidak mengirim nama atau email siswa. [Perusahaan AI] tidak
+> sebelumnya kepada Google (Gemini) yang menulis balasan. Kami tidak mengirim nama atau email siswa. Google (Gemini) tidak
 > memakainya untuk melatih model mereka. Tutor bisa salah, dan siswa sebaiknya tidak membagikan data pribadi kepadanya.
 > Tutor bukan manusia, dan tidak ada orang yang memantau percakapan secara langsung.
 >
 > **Siapa yang dapat melihatnya.** Siswa, dan anggota tim NextScholar yang memerlukannya untuk menjalankan beta. Perusahaan
-> penyedia aplikasi dan basis data juga memprosesnya untuk kami, yaitu [daftar yang sudah dipastikan: Supabase, Render, login Google, perusahaan AI].
+> penyedia aplikasi dan basis data juga memprosesnya untuk kami, yaitu [daftar yang sudah dipastikan: Supabase, Render, login Google, Google (Gemini)].
 >
 > **Di mana data disimpan.** Di Singapura. Pesan AI dapat diproses di [negara].
 >
@@ -116,14 +120,14 @@ Send this to the parent, not the student, before the invitation. For a small bet
 > **English**
 > I am the parent or legal guardian of [student's name], born in [month and year].
 > - [ ] I have read the privacy notice, and I agree that my child may use the NextScholar beta and that NextScholar may use their data as described.
-> - [ ] I understand that the beta includes an AI tutor, that it can make mistakes, and that my child's messages to it are sent to [AI company].
+> - [ ] I understand that the beta includes an AI tutor, that it can make mistakes, and that my child's messages to it are sent to Google (Gemini).
 >
 > Parent's name, email, phone number and date.
 
 > **Bahasa Indonesia**
 > Saya adalah orang tua atau wali sah dari [nama siswa], yang lahir pada [bulan dan tahun].
 > - [ ] Saya sudah membaca pemberitahuan privasi. Saya mengizinkan anak saya memakai beta NextScholar dan mengizinkan NextScholar memakai datanya seperti dijelaskan.
-> - [ ] Saya memahami bahwa beta ini memiliki tutor AI, bahwa tutor bisa salah, dan bahwa pesan anak saya dikirim kepada [perusahaan AI].
+> - [ ] Saya memahami bahwa beta ini memiliki tutor AI, bahwa tutor bisa salah, dan bahwa pesan anak saya dikirim kepada Google (Gemini).
 >
 > Nama orang tua, email, nomor telepon, dan tanggal.
 
@@ -149,7 +153,7 @@ The app erases the name and number when staff mark someone invited or removed, a
 
 ## Before these words are true
 
-- [ ] Keep the tutor off for under-18s until it runs on a provider that allows them.
+- [ ] Keep a written copy of Google's agreement allowing the tutor for under-18s.
 - [ ] Confirm the paid AI account's training and storage settings, and where messages are handled.
 - [ ] Replace the notice in the Living Islands sign-up preview. It promises a parent dashboard, downloads and consent switches that the beta doesn't have, and an address, `privacy@nextscholar.id`, that nobody has confirmed works.
 - [ ] Show the notice at a public link, on the sign-in page and in Settings.
