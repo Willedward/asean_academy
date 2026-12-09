@@ -111,3 +111,9 @@ TEST_DATABASE_URL=postgresql://postgres@127.0.0.1:55432/ns_mixed_islands_test \
 
 The mock test creates and drops its own temporary database on that local server. It checks draft/flag gates, both-year enrolment, stale pins, reserved-role selection, concurrent start/idempotency, resume after source changes, cross-account access, snapshot immutability, timeout/late saves, grading, redaction, private storage, erasure and review dependencies. Merging, applying hosted migrations, publishing content and enabling either feature still require William's approval.
 
+
+## Review-site preview — 9 December 2026
+
+William approved showing the draft islands and mocks on the staff review site so he and Alvaro can walk through them before approval. Where draft content is allowed (`ASEAN_ACADEMY_ALLOW_DRAFT_CONTENT=true`, which production refuses at start-up), a draft mixed edition enters the course, draft mock papers are served, and the mock enrolment check accepts draft course versions. `render.yaml` turns `ASEAN_ACADEMY_MIXED_ISLANDS_ENABLED` and `ASEAN_ACADEMY_MATHS_MOCKS_ENABLED` on for the review API only. Production still needs published, reviewed content and its own approval to switch on.
+
+The review deploy imports the new course revisions (Sec 1 revision 37, Sec 2 revision 26) without moving anyone's enrolment. An existing review account sees the island after an administrator moves it to the latest course version.

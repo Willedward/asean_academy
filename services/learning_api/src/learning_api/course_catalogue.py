@@ -95,7 +95,7 @@ class CourseCatalogue:
             if self.mixed_islands_enabled:
                 from question_bank.mixed_islands import attach_mixed_island
                 try:
-                    attach_mixed_island(report, course_path.parent)
+                    attach_mixed_island(report, course_path.parent, allow_drafts=self.allow_drafts)
                 except ValueError as exc:
                     raise CatalogueError("mixed_content_invalid", "The mixed island content is unavailable.", 503) from exc
             reports[report.course.stable_key] = report
