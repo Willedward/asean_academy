@@ -9,6 +9,7 @@ import { CSheet, SCROLL_HINT, useCompact } from "../../components/compact";
 import type { MathsIsland, Subject } from "../../types";
 import type { PageProps } from "./types";
 import { GOLD_BTN, TEAL_BTN, btnOutline } from "../../components/game-ui";
+import { MathsMockLink } from "../mocks/maths-mock-live";
 import { MOCK_CARDS, MOCK_DEVICE_NOTE, MOCK_FORMAT_NOTE } from "../mocks/mock-cards";
 import { GAT_DAILY_MINUTES, GAT_DAILY_NAME } from "../../lib/gat-curriculum-data";
 import { GatReviewNote } from "../gat/gat-review-note";
@@ -227,6 +228,7 @@ function PractiseLive({ props, gat }: { props: PageProps & { tab?: string }; gat
         <h1 className="text-[32px] font-bold">Practise</h1>
         <p className="mt-2 text-[16px]">Choose what you want to work on today.</p>
         <div className="mt-6 grid gap-4 md:grid-cols-2 in-[.pv-desk]:grid-cols-3">
+          <MathsMockLink />
           {options.map(({ title, detail, target }) => (
             <div className="rounded-[18px] border border-[#e4e1d8] bg-white p-5" key={target}>
               <h2 className="text-[21px] font-bold">{title}</h2>

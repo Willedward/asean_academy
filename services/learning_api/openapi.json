@@ -2158,6 +2158,8 @@
           "content_kind": {
             "enum": [
               "course",
+              "mixed_island",
+              "maths_mock",
               "lesson",
               "question",
               "english_lesson",
@@ -2836,6 +2838,8 @@
           "content_kind": {
             "enum": [
               "course",
+              "mixed_island",
+              "maths_mock",
               "lesson",
               "question",
               "english_lesson",
@@ -2992,6 +2996,8 @@
           "content_kind": {
             "enum": [
               "course",
+              "mixed_island",
+              "maths_mock",
               "lesson",
               "question",
               "english_lesson",
@@ -3241,6 +3247,8 @@
           "content_kind": {
             "enum": [
               "course",
+              "mixed_island",
+              "maths_mock",
               "lesson",
               "question",
               "english_lesson",
@@ -3410,6 +3418,8 @@
           "content_kind": {
             "enum": [
               "course",
+              "mixed_island",
+              "maths_mock",
               "lesson",
               "question",
               "english_lesson",
@@ -3512,6 +3522,8 @@
           "content_kind": {
             "enum": [
               "course",
+              "mixed_island",
+              "maths_mock",
               "lesson",
               "question",
               "english_lesson",
@@ -4366,7 +4378,7 @@
           "lesson_key": {
             "anyOf": [
               {
-                "pattern": "^[ngs][0-9]+-lesson-[0-9]{2,3}$",
+                "pattern": "^(?:[ngs][0-9]+|mixed[12])-lesson-[0-9]{2,3}$",
                 "type": "string"
               },
               {
@@ -11834,6 +11846,323 @@
         "title": "LessonSectionProgressResponse",
         "type": "object"
       },
+      "MockAsset": {
+        "additionalProperties": false,
+        "properties": {
+          "alt_text": {
+            "title": "Alt Text",
+            "type": "string"
+          },
+          "asset_key": {
+            "title": "Asset Key",
+            "type": "string"
+          },
+          "height": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Height"
+          },
+          "width": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Width"
+          }
+        },
+        "required": [
+          "asset_key",
+          "alt_text",
+          "width",
+          "height"
+        ],
+        "title": "MockAsset",
+        "type": "object"
+      },
+      "MockAvailability": {
+        "additionalProperties": false,
+        "properties": {
+          "available": {
+            "title": "Available",
+            "type": "boolean"
+          },
+          "papers": {
+            "items": {
+              "$ref": "#/components/schemas/MockPaperSummary"
+            },
+            "title": "Papers",
+            "type": "array"
+          }
+        },
+        "required": [
+          "available",
+          "papers"
+        ],
+        "title": "MockAvailability",
+        "type": "object"
+      },
+      "MockHistoryItem": {
+        "additionalProperties": false,
+        "properties": {
+          "result": {
+            "$ref": "#/components/schemas/MockResult"
+          },
+          "session_id": {
+            "format": "uuid",
+            "title": "Session Id",
+            "type": "string"
+          },
+          "started_at": {
+            "format": "date-time",
+            "title": "Started At",
+            "type": "string"
+          }
+        },
+        "required": [
+          "session_id",
+          "started_at",
+          "result"
+        ],
+        "title": "MockHistoryItem",
+        "type": "object"
+      },
+      "MockPaperSummary": {
+        "additionalProperties": false,
+        "properties": {
+          "available": {
+            "title": "Available",
+            "type": "boolean"
+          },
+          "duration_seconds": {
+            "title": "Duration Seconds",
+            "type": "integer"
+          },
+          "history": {
+            "items": {
+              "$ref": "#/components/schemas/MockHistoryItem"
+            },
+            "title": "History",
+            "type": "array"
+          },
+          "marks": {
+            "title": "Marks",
+            "type": "integer"
+          },
+          "open_session_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Open Session Id"
+          },
+          "paper_key": {
+            "title": "Paper Key",
+            "type": "string"
+          },
+          "question_count": {
+            "title": "Question Count",
+            "type": "integer"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          }
+        },
+        "required": [
+          "paper_key",
+          "title",
+          "available",
+          "question_count",
+          "marks",
+          "duration_seconds",
+          "history"
+        ],
+        "title": "MockPaperSummary",
+        "type": "object"
+      },
+      "MockQuestion": {
+        "additionalProperties": false,
+        "properties": {
+          "assets": {
+            "items": {
+              "$ref": "#/components/schemas/MockAsset"
+            },
+            "title": "Assets",
+            "type": "array"
+          },
+          "parts": {
+            "items": {
+              "$ref": "#/components/schemas/QuestionPartResponse"
+            },
+            "title": "Parts",
+            "type": "array"
+          },
+          "stem": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "title": "Stem",
+            "type": "array"
+          },
+          "total_marks": {
+            "title": "Total Marks",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "stem",
+          "parts",
+          "total_marks",
+          "assets"
+        ],
+        "title": "MockQuestion",
+        "type": "object"
+      },
+      "MockResult": {
+        "additionalProperties": false,
+        "properties": {
+          "expired": {
+            "title": "Expired",
+            "type": "boolean"
+          },
+          "marks_available": {
+            "title": "Marks Available",
+            "type": "integer"
+          },
+          "marks_awarded": {
+            "title": "Marks Awarded",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "marks_awarded",
+          "marks_available",
+          "expired"
+        ],
+        "title": "MockResult",
+        "type": "object"
+      },
+      "MockSavedAnswer": {
+        "additionalProperties": false,
+        "properties": {
+          "answers": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "title": "Answers",
+            "type": "object"
+          },
+          "flagged": {
+            "title": "Flagged",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "answers",
+          "flagged"
+        ],
+        "title": "MockSavedAnswer",
+        "type": "object"
+      },
+      "MockSession": {
+        "additionalProperties": false,
+        "properties": {
+          "answers": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/MockSavedAnswer"
+            },
+            "title": "Answers",
+            "type": "object"
+          },
+          "deadline_at": {
+            "format": "date-time",
+            "title": "Deadline At",
+            "type": "string"
+          },
+          "instructions": {
+            "title": "Instructions",
+            "type": "string"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/MockQuestion"
+            },
+            "title": "Items",
+            "type": "array"
+          },
+          "paper_key": {
+            "title": "Paper Key",
+            "type": "string"
+          },
+          "response_revision": {
+            "title": "Response Revision",
+            "type": "integer"
+          },
+          "result": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/MockResult"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "server_time": {
+            "format": "date-time",
+            "title": "Server Time",
+            "type": "string"
+          },
+          "session_id": {
+            "format": "uuid",
+            "title": "Session Id",
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "in_progress",
+              "submitted"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          }
+        },
+        "required": [
+          "session_id",
+          "paper_key",
+          "title",
+          "instructions",
+          "status",
+          "deadline_at",
+          "server_time",
+          "response_revision",
+          "items",
+          "answers",
+          "result"
+        ],
+        "title": "MockSession",
+        "type": "object"
+      },
       "NextActionResponse": {
         "additionalProperties": false,
         "properties": {
@@ -13954,6 +14283,8 @@
           "content_kind": {
             "enum": [
               "course",
+              "mixed_island",
+              "maths_mock",
               "lesson",
               "question",
               "english_lesson",
@@ -14105,6 +14436,8 @@
           "content_kind": {
             "enum": [
               "course",
+              "mixed_island",
+              "maths_mock",
               "lesson",
               "question",
               "english_lesson",
@@ -14295,6 +14628,36 @@
         "title": "SafeNicknameParts",
         "type": "object"
       },
+      "SaveAnswer": {
+        "additionalProperties": false,
+        "properties": {
+          "answers": {
+            "additionalProperties": {
+              "maxLength": 500,
+              "type": "string"
+            },
+            "maxProperties": 20,
+            "title": "Answers",
+            "type": "object"
+          },
+          "expected_revision": {
+            "minimum": 0.0,
+            "title": "Expected Revision",
+            "type": "integer"
+          },
+          "flagged": {
+            "default": false,
+            "title": "Flagged",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "answers",
+          "expected_revision"
+        ],
+        "title": "SaveAnswer",
+        "type": "object"
+      },
       "SaveDiagnosticResponse": {
         "additionalProperties": false,
         "properties": {
@@ -14447,6 +14810,21 @@
           "parts"
         ],
         "title": "SolutionResponse",
+        "type": "object"
+      },
+      "StartMock": {
+        "additionalProperties": false,
+        "properties": {
+          "paper_key": {
+            "pattern": "^[a-z0-9-]{1,80}$",
+            "title": "Paper Key",
+            "type": "string"
+          }
+        },
+        "required": [
+          "paper_key"
+        ],
+        "title": "StartMock",
         "type": "object"
       },
       "StudentUsage": {
@@ -17103,6 +17481,8 @@
                 {
                   "enum": [
                     "course",
+                    "mixed_island",
+                    "maths_mock",
                     "lesson",
                     "question",
                     "english_lesson",
@@ -17770,6 +18150,8 @@
                 {
                   "enum": [
                     "course",
+                    "mixed_island",
+                    "maths_mock",
                     "lesson",
                     "question",
                     "english_lesson",
@@ -18139,6 +18521,8 @@
             "schema": {
               "enum": [
                 "course",
+                "mixed_island",
+                "maths_mock",
                 "lesson",
                 "question",
                 "english_lesson",
@@ -18301,6 +18685,8 @@
             "schema": {
               "enum": [
                 "course",
+                "mixed_island",
+                "maths_mock",
                 "lesson",
                 "question",
                 "english_lesson",
@@ -18453,6 +18839,8 @@
             "schema": {
               "enum": [
                 "course",
+                "mixed_island",
+                "maths_mock",
                 "lesson",
                 "question",
                 "english_lesson",
@@ -18605,6 +18993,8 @@
             "schema": {
               "enum": [
                 "course",
+                "mixed_island",
+                "maths_mock",
                 "lesson",
                 "question",
                 "english_lesson",
@@ -24187,7 +24577,8 @@
                 "question",
                 "gat_question",
                 "gat_test",
-                "gat_practice"
+                "gat_practice",
+                "maths_mock"
               ],
               "title": "Content Kind",
               "type": "string"
@@ -31998,7 +32389,7 @@
             "name": "lesson_key",
             "required": true,
             "schema": {
-              "pattern": "^[ngs][0-9]+-lesson-[0-9]{2,3}$",
+              "pattern": "^(?:[ngs][0-9]+|mixed[12])-lesson-[0-9]{2,3}$",
               "title": "Lesson Key",
               "type": "string"
             }
@@ -32126,7 +32517,7 @@
             "name": "lesson_key",
             "required": true,
             "schema": {
-              "pattern": "^[ngs][0-9]+-lesson-[0-9]{2,3}$",
+              "pattern": "^(?:[ngs][0-9]+|mixed[12])-lesson-[0-9]{2,3}$",
               "title": "Lesson Key",
               "type": "string"
             }
@@ -32274,7 +32665,7 @@
             "name": "lesson_key",
             "required": true,
             "schema": {
-              "pattern": "^[ngs][0-9]+-lesson-[0-9]{2,3}$",
+              "pattern": "^(?:[ngs][0-9]+|mixed[12])-lesson-[0-9]{2,3}$",
               "title": "Lesson Key",
               "type": "string"
             }
@@ -32422,7 +32813,7 @@
             "name": "lesson_key",
             "required": true,
             "schema": {
-              "pattern": "^[ngs][0-9]+-lesson-[0-9]{2,3}$",
+              "pattern": "^(?:[ngs][0-9]+|mixed[12])-lesson-[0-9]{2,3}$",
               "title": "Lesson Key",
               "type": "string"
             }
@@ -32538,6 +32929,664 @@
         "summary": "Idempotently start a lesson for the authenticated learner",
         "tags": [
           "progress"
+        ]
+      }
+    },
+    "/api/v1/maths-mocks/availability": {
+      "get": {
+        "operationId": "getMathsMockAvailability",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MockAvailability"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Request Entity Too Large"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Too Many Requests"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Internal Server Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Availability",
+        "tags": [
+          "maths-mocks"
+        ]
+      }
+    },
+    "/api/v1/maths-mocks/sessions": {
+      "post": {
+        "operationId": "startMathsMock",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "maxLength": 200,
+              "minLength": 1,
+              "title": "Idempotency-Key",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/StartMock"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MockSession"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Request Entity Too Large"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Too Many Requests"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Internal Server Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Start",
+        "tags": [
+          "maths-mocks"
+        ]
+      }
+    },
+    "/api/v1/maths-mocks/sessions/{session_id}": {
+      "get": {
+        "operationId": "getMathsMock",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "session_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Session Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MockSession"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Request Entity Too Large"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Too Many Requests"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Internal Server Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Session",
+        "tags": [
+          "maths-mocks"
+        ]
+      }
+    },
+    "/api/v1/maths-mocks/sessions/{session_id}/responses/{position}": {
+      "put": {
+        "operationId": "saveMathsMockAnswer",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "session_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Session Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "position",
+            "required": true,
+            "schema": {
+              "title": "Position",
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SaveAnswer"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MockSession"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Request Entity Too Large"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Too Many Requests"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Internal Server Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Save",
+        "tags": [
+          "maths-mocks"
+        ]
+      }
+    },
+    "/api/v1/maths-mocks/sessions/{session_id}/submit": {
+      "post": {
+        "operationId": "submitMathsMock",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "session_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Session Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MockSession"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Request Entity Too Large"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Too Many Requests"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Internal Server Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Submit",
+        "tags": [
+          "maths-mocks"
         ]
       }
     },
@@ -33832,7 +34881,7 @@
             "name": "lesson_key",
             "required": true,
             "schema": {
-              "pattern": "^[ngs][0-9]+-lesson-[0-9]{2,3}$",
+              "pattern": "^(?:[ngs][0-9]+|mixed[12])-lesson-[0-9]{2,3}$",
               "title": "Lesson Key",
               "type": "string"
             }

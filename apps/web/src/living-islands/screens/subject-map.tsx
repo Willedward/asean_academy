@@ -1,4 +1,5 @@
 "use client";
+import { MixedIslandsLayer, useMixedMarks, type MixedMark } from "../components/mixed-island";
 
 import { planGate } from "../billing/plan-store";
 import { memo, useCallback, useEffect, useEffectEvent, useImperativeHandle, useLayoutEffect, useRef, useState, type PointerEvent as ReactPointerEvent, type ReactNode, type Ref } from "react";
@@ -72,8 +73,8 @@ function flyClass(stage: FlightStage, left: boolean, bird: number) {
 
 /** One region of the map: its art, its tap targets and the standing hornbill. Memoised, so the flight, the clouds
  * and the card fades don't re-render the art (perf P-08). */
-const RegionStrip = memo(function RegionStrip({ s, current, places, dusk, leg, legMoving, spot, birdStage, restHidden, mood, label, onTap, onHover, restRef }: {
-  s: Subject; current: boolean; places: MapPlace[]; dusk: boolean; leg: number; legMoving: boolean; spot: HornbillSpot; birdStage: Stage;
+const RegionStrip = memo(function RegionStrip({ s, current, places, dusk, leg, legMoving, spot, birdStage, restHidden, mood, label, mixed, onTap, onHover, restRef }: {
+  s: Subject; current: boolean; places: MapPlace[]; dusk: boolean; leg: number; legMoving: boolean; spot: HornbillSpot; birdStage: Stage; mixed?: MixedMark[];
   restHidden: boolean; mood: StandMood; label?: string;
   onTap: (p: MapPlace) => void; onHover: (p: MapPlace | null) => void; restRef: (s: Subject, el: SVGGElement | null) => void;
 }) {
@@ -89,6 +90,7 @@ const RegionStrip = memo(function RegionStrip({ s, current, places, dusk, leg, l
           <RegionArt subject={s} places={places} dusk={dusk} />
         </div>
         <MemoHotspots places={places} onTap={onTap} onHover={onHover} />
+        {mixed && <MixedIslandsLayer marks={mixed} />}
         <StandingHornbill ref={(el) => restRef(s, el)} stage={birdStage} spot={spot} hidden={restHidden} mood={mood} label={label} />
       </div>
     </div>
@@ -156,6 +158,7 @@ export function SubjectMap({
   covered?: boolean;
 }) {
   const liveData = useLiveData();
+  const mixedMarks = useMixedMarks(map);
   const [current, setCurrent] = useState<Subject>(map.current);
   /* the tab pill moves as soon as you tap, while the map itself changes behind the clouds */
   const [selected, setSelected] = useState<Subject>(map.current);
@@ -788,9 +791,10 @@ export function SubjectMap({
     );
   }
 
+  const mapHeight = STAGE_H;
   return (
-    <div ref={boxRef} className="li-sea-bg relative w-full overflow-clip rounded-[20px] bg-[#a8e0d7]" style={{ aspectRatio: `${STAGE_W} / ${STAGE_H}` }}>
-      <div ref={stageRef} className="li-stage" style={{ transform: `scale(${scale})` }}
+    <div ref={boxRef} className="li-sea-bg relative w-full overflow-clip rounded-[20px] bg-[#a8e0d7]" style={{ aspectRatio: `${STAGE_W} / ${mapHeight}` }}>
+      <div ref={stageRef} className="li-stage" style={{ transform: `scale(${scale})`, height: mapHeight }}
         onPointerDownCapture={(e) => { wake(); chirpIfBird(e); }}>
         {/* the zoomed-in island sits under the map; the map fades away on top of it while both move.
             Inert while a lesson, practice paper or checkpoint covers it, so Tab can't reach its buttons (QA T1-05). */}
@@ -832,6 +836,7 @@ export function SubjectMap({
               restHidden={restHidden === "all" || restHidden === s}
               mood={mood}
               label={s === current ? birdLabel : undefined}
+              mixed={s === "maths" ? mixedMarks : undefined}
               onTap={onTapStable}
               onHover={onHoverStable}
               restRef={setRestRef}

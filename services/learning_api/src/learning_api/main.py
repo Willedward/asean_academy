@@ -50,6 +50,7 @@ from .routers.essay_job_preview import router as essay_job_preview_router
 from .routers.gat import router as gat_router
 from .routers.gat_preview import router as gat_preview_router
 from .routers.identity import router as identity_router
+from .routers.maths_mocks import router as maths_mocks_router
 from .routers.practice import router as practice_router
 from .routers.progress import router as progress_router
 from .routers.progress_history import router as progress_history_router
@@ -69,6 +70,7 @@ def _protect_review_cache(request: Request, response) -> None:
         or path.startswith("/api/v1/admin/content/")
         or path.startswith("/api/v1/admin/gat/")
         or path.startswith("/api/v1/gat/")
+        or path.startswith("/api/v1/maths-mocks/")
         or path.startswith("/api/v1/test/gat")
         or path.startswith("/api/v1/test/engagement/")
         or path.startswith("/api/v1/test/essay-jobs/")
@@ -159,6 +161,7 @@ def create_app(
     application.state.course_catalogue = CourseCatalogue(
         settings.repository_root,
         allow_drafts=settings.allow_draft_content,
+        mixed_islands_enabled=settings.mixed_islands_enabled,
     )
     application.add_middleware(
         CORSMiddleware,
@@ -493,6 +496,7 @@ def create_app(
     async def unexpected_error_contract() -> None:
         raise RuntimeError("private failure detail")
 
+    application.include_router(maths_mocks_router)
     application.include_router(gat_router)
     application.include_router(gat_preview_router)
     application.include_router(engagement_preview_router)

@@ -45,7 +45,7 @@ export const KEPT = "Could not check. Your answer is kept. Try again.";
 /** Part positions in the order the screen shows them (questionFromApi sorts parts by position). */
 const positionsOf = (current: NextQuestionResponse | null) => [...(current?.question?.parts ?? [])].sort((a, b) => a.position - b.position).map((p) => p.position);
 
-export function usePracticeSession(sessionId: string, api: PracticeApi = defaultPracticeApi): PracticeLive & { loading: boolean; assets: AssetResolver } {
+export function usePracticeSession(sessionId: string, api: PracticeApi = defaultPracticeApi): PracticeLive & { loading: boolean; assets: AssetResolver; lessonKey: string | null } {
   const [current, setCurrent] = useState<NextQuestionResponse | null>(null);
   const [attempt, setAttempt] = useState<AttemptResponse | null>(null);
   const [hints, setHints] = useState<HintResponse[]>([]);
@@ -151,6 +151,7 @@ export function usePracticeSession(sessionId: string, api: PracticeApi = default
 
   return {
     loading,
+    lessonKey: current?.session.lesson_key ?? null,
     assets,
     question,
     position: current?.position ?? (current?.session.resolved_count ?? 0) + 1,

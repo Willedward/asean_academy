@@ -4,7 +4,7 @@
 
 The Step 2 branch contains 200 mixed questions, 100 each for Secondary 1 and Secondary 2. Of the 2,176 learning questions, 650 have multiple parts (29.87%). Including diagnostics, 651 of 2,252 questions have multiple parts (28.91%). The latest 100 mixed questions are drafts in ten review packets. All ten packets pass authoring validation with zero warnings. Full-bank validation reports zero errors, zero duplicate matches and 52 existing warnings. All 1,794 question-bank tests pass, including the 589 multipart regression checks. Six earlier draft follow-up parts were revised to resolve near-duplicate warnings, and their review packets were refreshed.
 
-The two island implementations, their practice/checkpoint/mock connections, and integrated browser checks remain outstanding.
+The two island implementations now connect the map, worked example, practice, checkpoint, resume and separate mastery. They are prepared on `feature/mixed-problems-islands` for review; neither edition is published and the server switch remains off by default. The live maths mock now consumes the reserved mixed questions from both years; its paper remains a draft and its independent server switch defaults off.
 
 ## What learners would see
 
@@ -30,3 +30,84 @@ The two island implementations, their practice/checkpoint/mock connections, and 
 ## Approved decision
 
 William approved the two dedicated mixed units and their separate progress. Preserve the existing question identities and immutable review and attempt records when integrating the units.
+
+
+## Implementation and release boundary — 9 December 2026
+
+The stable units are `g3-sec1-mixed` and `g3-sec2-mixed`, with lessons `mixed1-lesson-01` and `mixed2-lesson-01`. Existing questions keep their original keys, revisions, banks and review fingerprints. The composed courses use new revisions (37 and 26); the importer retains earlier revisions. Completing mixed practice or a checkpoint changes only mixed progress.
+
+Each draft first edition selects **8 practice questions, 6 checkpoint questions and 12 mock reservations** from that year's linked mixed questions (the 25 pilot questions without recorded outcome links are not used). The remaining questions stay available for later reviewed editions. A deterministic partition of immutable question keys keeps practice, checkpoint and mock roles separate across editions. Since 9 December, hard keys (difficulty 4–5) that would have fallen in the practice bucket are held for mocks instead, because ordinary practice has almost no eligible hard questions; checkpoint and mock buckets are unchanged. Every selected item pins its source revision, content hash and contributing topic/outcome pairs. `question_bank/scripts/build_maths_mocks.py` regenerates both editions and the four mock papers; `--check` fails if any file is out of date, and `question_bank/tests/test_maths_mock_papers.py` runs it. The question-bank source files themselves are unchanged.
+
+Each worked-example lesson now has two calculator-free cross-topic examples: Secondary 1 adds ratio then percentage ($240 shared 5 : 3, Ali spends 30% of $150, $105 left); Secondary 2 adds a pair of linear equations then probability (20 counters, 4 more red than blue, P(blue) = 8/20 = 2/5).
+
+**On the map** each island is drawn as a real island at the end of its level's path (M1 after Data, M2 after Probability), in the islands' own style, with a signpost landmark, a short sea path from the level's last island, and the same badge, padlock, mist, pulse, done flag and name tag as the topic islands. On phones it is one more place at the end of the level's path. The old text card is gone. The island page uses the Living Islands shell (rail on laptop, top and bottom bars on phone), cream page, Fraunces title, cards and game buttons, and no longer links to the mock.
+
+Each `mixed/edition.json` and its worked-example lesson appear in Content review. Publication requires the edition's mathematics and editorial decisions plus the linked lesson/question decisions. The release verifier also requires published dependencies. `ASEAN_ACADEMY_MIXED_ISLANDS_ENABLED` defaults to false, and even when true an island is absent until the edition, lesson and assigned practice/checkpoint questions are published. The existing draft-preview setting does not bypass that check.
+
+Before any live release, obtain William's approval for merging, applying migration `202612080071`, publishing the reviewed first editions and enabling the server switch. Use the normal reviewed-content publication/import workflow. Existing learners retain their old course pins until an administrator previews and approves the course-revision transition; finish active sessions first. The transition now checks compatibility only within the year being updated, preserving progress in the other year. This PR performs none of those live actions. It is stacked on `content/step2-maths-complete` so the 200-question authoring work can be reviewed separately.
+
+## Repeatable local checks
+
+Use a **new disposable local PostgreSQL database ending in `_test`**. The fixture rejects remote hosts and never changes authored source statuses. It publishes copies in memory and creates a synthetic learner; do not use a real learner database.
+
+From the repository root, after installing the locked Python and web dependencies:
+
+```sh
+export TEST_DATABASE_URL=postgresql://postgres@127.0.0.1:55432/ns_mixed_islands_test
+DATABASE_URL="$TEST_DATABASE_URL" bash scripts/validate_migrations.sh
+uv run --project services/learning_api python services/learning_api/tests/mixed_islands_fixture.py --prepare
+uv run --project services/learning_api python services/learning_api/tests/mixed_islands_fixture.py --serve
+```
+
+The migration script above is for a fresh database only. In another terminal, start the web app from `apps/web`:
+
+```sh
+ASEAN_ACADEMY_ENV=test \
+ASEAN_ACADEMY_E2E_AUTH_SECRET=asean-academy-local-e2e-secret-2026-only \
+ASEAN_ACADEMY_LIVING_ISLANDS_UI=true \
+ASEAN_ACADEMY_BETA_LEARNING_UI=true \
+LEARNING_API_URL=http://127.0.0.1:8105 \
+corepack pnpm exec next dev --webpack --hostname 127.0.0.1 --port 3105
+```
+
+Run the four browser journeys from `apps/web` (set `MIXED_E2E_SHOTS=<dir>` to also save screenshots at both widths):
+
+```sh
+MIXED_E2E_FIXTURE=/tmp/mixed-islands-fixture.json corepack pnpm exec playwright test --config=playwright.mixed.config.ts
+```
+
+Run `--prepare` again before repeating the journeys, so the learner begins with fresh progress. The browser test covers map entry, reading completion, multipart practice, checkpoint unlock, refresh/resume and independent mastery; Secondary 2 runs at phone width. It also guards the mobile multipart Check button after focusing the last answer.
+
+Backend checks from the repository root:
+
+```sh
+uv run --project services/learning_api pytest services/learning_api/tests/test_mixed_islands.py services/learning_api/tests/test_two_course_learner.py
+```
+
+With `TEST_DATABASE_URL` set, the PostgreSQL test imports earlier and composed course revisions twice and verifies both years' saved sessions. Without it, that one database test skips. Other tests cover default-off behavior, unpublished editions, stale question pins, role separation, review dependencies, wrong-year access, answer redaction and unchanged topic progress.
+
+
+Local validation, 9 December rework: 1,104 web tests (161 files); 692 non-PostgreSQL API tests passed (226 environment-dependent skips); 23 mixed, mock and two-course PostgreSQL tests on a disposable `_test` database; 1,801 question-bank tests; all four question-bank validators (authoring: 0 errors, the same 52 existing warnings). All four Chromium journeys passed (Secondary 1 island and paper 1 at 1280 px, Secondary 2 island and paper 2 at 390 px). TypeScript, ESLint, Ruff and the production build passed. Hosted deployment and student enablement have not been tested or performed.
+
+
+## Maths mocks — 9 December 2026
+
+Mocks open from **Practise only** (`/islands/maths/mocks`); no island links to them. The page lists every paper with its marks, an open attempt to resume, and marks-only history. One attempt per paper can be open at a time, so a learner can start or resume any paper. `ASEAN_ACADEMY_MATHS_MOCKS_ENABLED=false` is independent of the island switch. Both active, published maths course enrolments are required. The list, paper and result screens use the same Living Islands shell as the island page.
+
+`backend_resources/courses/g3_math/mocks/sec3-entry-01.json` to `-04.json` are **four draft papers for academic/editorial review**, generated by the script above. Each is 120 minutes and exactly 80 marks (1 min 30 s per mark): 40 marks Secondary 1 and 40 Secondary 2; no difficulty-1 questions; 20 marks at difficulty 2, 36 at difficulty 3 and 24 at difficulty 4–5; three mixed questions per level (two hard, one difficulty 3); 18 to 20 questions, of which 13 to 15 are multi-part; topics spread within each level. No question appears in two papers. The hard marks come entirely from mock-reserved mixed questions. No questions or answer specifications were rewritten.
+
+Ordinary practice items may recur in mocks. Mixed questions use the immutable mock partition, must be listed in their edition's mock reservations, and cannot come from practice/checkpoints. Readiness, checkpoint and adaptive-reserve questions are excluded. Content review lists each paper as its own `maths_mock` item, requiring mathematics and editorial approval of the paper and every exact pinned question; the publication script and release verifier cover all four. Changing a pin invalidates the paper's approvals.
+
+Migration `202612090072_maths_mocks.sql` adds private session snapshots (with `paper_key`) and idempotency keys. The server stores question/diagram snapshots, marks final answers, owns the deadline, rejects stale saves, and isolates sessions by learner. Submissions are immutable. Results do not create practice attempts, alter mastery, award XP or add Try again entries. Learner payloads contain no answer specs, hints, solutions, topic/difficulty labels or question-bank identities. Mock evidence participates in account erasure.
+
+The local browser fixture publishes **in-memory copies only** and exports each paper's answers to its local test file. The journeys enter from Practise, check all four papers are listed, complete paper 1 at 1280 px and paper 2 at 390 px with flag/answer/deadline preserved across reload, verify 80/80, the result after reload, and the paper's marks-only history.
+
+For focused backend checks:
+
+```sh
+TEST_DATABASE_URL=postgresql://postgres@127.0.0.1:55432/ns_mixed_islands_test \
+  uv run --project services/learning_api pytest services/learning_api/tests/test_maths_mocks.py
+```
+
+The mock test creates and drops its own temporary database on that local server. It checks draft/flag gates, both-year enrolment, stale pins, reserved-role selection, concurrent start/idempotency, resume after source changes, cross-account access, snapshot immutability, timeout/late saves, grading, redaction, private storage, erasure and review dependencies. Merging, applying hosted migrations, publishing content and enabling either feature still require William's approval.
+

@@ -35,7 +35,9 @@ def preview_transition(connection, learner_id, course_key, target_revision):
     incompatible = connection.execute("""
         select distinct l.lesson_key
         from learner_lesson_progress p join course_lessons l on l.id=p.lesson_id
-        where p.student_id=%s and not exists (
+        where p.student_id=%s
+          and l.unit_id in (select id from course_units where course_id=%s)
+          and not exists (
             select 1 from unit_version_lessons mapping
             join unit_versions unit on unit.id=mapping.unit_version_id
             where unit.course_version_id=%s and mapping.lesson_version_id=p.lesson_version_id
@@ -46,12 +48,14 @@ def preview_transition(connection, learner_id, course_key, target_revision):
         join lesson_sections s on s.id=p.lesson_section_id
         join lesson_versions v on v.id=s.lesson_version_id
         join course_lessons l on l.id=v.lesson_id
-        where p.student_id=%s and not exists (
+        where p.student_id=%s
+          and l.unit_id in (select id from course_units where course_id=%s)
+          and not exists (
             select 1 from unit_version_lessons mapping
             join unit_versions unit on unit.id=mapping.unit_version_id
             where unit.course_version_id=%s and mapping.lesson_version_id=v.id
         )
-    """, (learner_id, target["id"], learner_id, target["id"])).fetchall()
+    """, (learner_id, enrolment["course_id"], target["id"], learner_id, enrolment["course_id"], target["id"])).fetchall()
     blockers = []
     if enrolment["status"] != "active":
         blockers.append("Only an active enrolment can move.")
