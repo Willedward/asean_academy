@@ -13,6 +13,7 @@ import { requireAdministrator } from "@/lib/auth/admin";
 import { ContentReviewPanel } from "@/components/content-review-panel";
 import { TutorEvaluationPanel } from "@/components/tutor-evaluation-panel";
 import { EnglishEssayReleasePanel } from "@/components/english-essay-release-panel";
+import { EssayMarkingPanel } from "@/components/essay-marking-panel";
 
 const viewTitles = new Map([
   ["students", "Students"],
@@ -24,6 +25,7 @@ const viewTitles = new Map([
   ["users", "Users & roles"],
   ["operations", "System status"],
   ["essay-feedback", "Essay feedback gate"],
+  ["essay-marking", "Essay marking"],
   ["audit", "Audit history"],
 ]);
 
@@ -114,6 +116,12 @@ export default async function AdminView({
       description:
         "Inspect bounded calibration evidence, privacy and safeguarding checks, explicit release decisions, and opaque learner-consent records.",
       content: <EnglishEssayReleasePanel />,
+    },
+    "essay-marking": {
+      title: "Essay marking",
+      description:
+        "Hand-mark private sample essays against the instructional rubric. Your marks anchor the essay-feedback calibration gate; compare with other markers only after saving your own.",
+      content: <EssayMarkingPanel />,
     },
     audit: {
       title: "Audit history",

@@ -52,6 +52,16 @@ export type ReleaseDecision =
 export type ConsentDecisionInput =
   components["schemas"]["ConsentDecisionRequest"];
 export type ConsentDecision = components["schemas"]["ConsentDecisionResponse"];
+export type EssayMarkingSampleList =
+  components["schemas"]["EssayMarkingSampleListResponse"];
+export type EssayMarkingSampleSummary =
+  components["schemas"]["EssayMarkingSampleSummary"];
+export type EssayMarkingSample =
+  components["schemas"]["EssayMarkingSampleResponse"];
+export type EssayMark = components["schemas"]["EssayMark"];
+export type SaveEssayMarkInput = components["schemas"]["SaveEssayMarkRequest"];
+export type EssayMarkComparison =
+  components["schemas"]["EssayMarkComparisonResponse"];
 
 const INVALID_RESPONSE_MESSAGE =
   "The learning service timed out or restarted. Please try again.";
