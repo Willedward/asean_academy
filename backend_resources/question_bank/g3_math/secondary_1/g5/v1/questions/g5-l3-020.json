@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "revision": 5,
+  "revision": 6,
   "stable_key": "g5-l3-020",
   "bank_key": "g3-sec1-g5-v1",
   "curriculum_version": "g3_math_v1_draft",
@@ -25,7 +25,7 @@
   "parts": [
     {
       "position": 1,
-      "label": null,
+      "label": "a",
       "prompt": [
         {
           "type": "text",
@@ -105,15 +105,82 @@
           "mark_value": 1
         }
       ]
+    },
+    {
+      "position": 2,
+      "label": "b",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "A flat circular lid of the same radius is added. Find the area of sheet material in cm² needed for the container and lid together."
+        }
+      ],
+      "marks": 2,
+      "primary_outcome": "5.3",
+      "secondary_outcomes": [],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "660",
+        "canonical_latex": "660",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "hints": [
+        {
+          "stage": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Count one extra circular face."
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Use the circle area formula for the lid and add it once."
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Count one extra circular face."
+            }
+          ],
+          "mark_type": "M",
+          "mark_value": 1
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "display_math",
+              "latex": "506+(22/7)7^2=660"
+            }
+          ],
+          "mark_type": "A",
+          "mark_value": 1
+        }
+      ]
     }
   ],
-  "total_marks": 3,
+  "total_marks": 5,
   "assets": [
     {
       "asset_key": "g5-l3-020-diagram",
       "kind": "geometry",
       "format": "svg",
-      "path": "assets/g5-l3-020-diagram-r5.svg",
+      "path": "assets/g5-l3-020-diagram-r6.svg",
       "alt_text": "A cylinder that is open at the top, with radius 7 cm and height 8 cm. The inside of the rim is shaded, and the far half of the base is dashed. Not drawn to scale.",
       "generation_spec": {
         "renderer": "nextscholar-sec1-mensuration-svg-v1",
@@ -145,7 +212,8 @@
         "forbidden_visible_labels": [
           "506",
           "154",
-          "352"
+          "352",
+          "660"
         ],
         "unknowns": [],
         "drawn_scale": 21.4286,
@@ -340,6 +408,6 @@
     "authored_by": "OpenAI Codex",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": "Diagram regenerated from the content data with nextscholar-sec1-mensuration-svg-v1; awaiting Mathematics and editorial review."
+    "review_notes": null
   }
 }

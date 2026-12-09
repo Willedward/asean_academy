@@ -248,7 +248,7 @@ def test_symbolic_equivalence_compares_algebraic_fractions_exactly():
         ("3y+6", "letter x"),
         ("x3+6", "number before a letter"),
         ("3,5x", "decimal point"),
-        ("sqrt(x)", "letter x"),
+        ("sqrt(x)", "expression"),
         ("3/2x", "brackets to show what is divided"),
         ("x^-1", "whole numbers"),
         ("x^2^3", "power of a power"),
@@ -259,6 +259,14 @@ def test_malformed_symbolic_answers_return_format_errors(answer, message):
     result = check_answer(symbolic("3*x+6", ["x"]), answer)
     assert result["correct"] is False
     assert message in result["error"].lower() or message in result["error"], result
+
+
+@pytest.mark.parametrize("answer", ["sqrt", "sqrt(2)", "sqrt2", "SQRT(2)"])
+def test_symbolic_equivalence_does_not_read_sqrt_as_four_variables(answer):
+    spec = symbolic("s*q*r*t", ["s", "q", "r", "t"])
+    assert passes(spec, "s*q*r*t")
+    result = check_answer(spec, answer)
+    assert result == {"correct": False, "error": checking.EXPRESSION_MESSAGE}
 
 
 # ---------------------------------------------------------------------------
