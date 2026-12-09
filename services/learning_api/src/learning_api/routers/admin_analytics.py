@@ -16,6 +16,9 @@ from ..admin_analytics_contracts import (
     AdminStudentListResponse,
     AdminUserListResponse,
     AdminUserRoleResponse,
+    BulkCurriculumMigrationRequest,
+    BulkCurriculumMigrationResponse,
+    BulkCurriculumPreviewResponse,
     ContentStatusResponse,
     CurriculumMigrationRequest,
     CurriculumMigrationResponse,
@@ -25,7 +28,7 @@ from ..admin_analytics_contracts import (
 from ..admin_repository import BetaOperationsError
 from ..content_sync import verify_database_content
 from ..conventions import current_request_id
-from ..curriculum_admin import migrate, preview_transition
+from ..curriculum_admin import bulk_migrate, bulk_preview, migrate, preview_transition
 from ..dependencies import (
     AcademicAdminLearnerDependency,
     AdminAnalyticsRepositoryDependency,
@@ -182,6 +185,26 @@ async def migrate_curriculum(learner_id: UUID, body: CurriculumMigrationRequest,
                              _rate_limit: AdminWriteRateLimitDependency):
     return _safe(lambda: migrate(repository, administrator, learner_id, body,
                                 current_request_id(request), request.app.state.course_catalogue))
+
+
+@router.get("/courses/{course_key}/curriculum-migrations", operation_id="previewBulkCurriculumMigration",
+            response_model=BulkCurriculumPreviewResponse,
+            summary="Everyone on an older course revision, and whether each can move now")
+def preview_bulk_curriculum(course_key: str, request: Request,
+                            administrator: AcademicAdminLearnerDependency,
+                            repository: AdminAnalyticsRepositoryDependency):
+    return _safe(lambda: bulk_preview(repository, request.app.state.course_catalogue, course_key))
+
+
+@router.post("/courses/curriculum-migrations", operation_id="bulkMigrateCurriculum",
+             response_model=BulkCurriculumMigrationResponse,
+             summary="Move the chosen learners; each is checked again and moved on its own")
+def bulk_migrate_curriculum(body: BulkCurriculumMigrationRequest, request: Request,
+                            administrator: AcademicAdminLearnerDependency,
+                            repository: AdminAnalyticsRepositoryDependency,
+                            _rate_limit: AdminWriteRateLimitDependency):
+    return _safe(lambda: bulk_migrate(repository, administrator, body, current_request_id(request),
+                                      request.app.state.course_catalogue))
 
 
 @router.get("/gat/inventory", operation_id="getAdminGatInventory",

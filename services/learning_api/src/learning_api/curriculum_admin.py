@@ -99,3 +99,59 @@ def migrate(repository, administrator, learner_id: UUID, body, request_id, catal
             "target_hash": body.target_hash,
         })))
     return {"migrated": True, "learner_id": learner_id, "course_revision": body.target_revision}
+
+
+def bulk_preview(repository, catalogue, course_key: str) -> dict:
+    """Everyone on an older revision of a course, and whether each can move now."""
+    report = catalogue.reports.get(course_key)
+    if report is None:
+        raise BetaOperationsError("course_not_found", "The course was not found.", 404)
+    target_revision = report.course.revision
+    with repository._connect() as connection:
+        learners = connection.execute("""
+            select e.student_id, p.display_name, p.email
+            from course_enrolments e join courses c on c.id=e.course_id
+            join course_versions v on v.id=e.course_version_id
+            left join profiles p on p.id=e.student_id
+            where c.course_key=%s and e.status='active' and v.revision < %s
+            order by p.email nulls last, e.student_id
+        """, (course_key, target_revision)).fetchall()
+        rows = []
+        for learner in learners:
+            preview, _ = preview_transition(connection, learner["student_id"], course_key, target_revision)
+            rows.append({**preview, "display_name": learner["display_name"], "email": learner["email"]})
+        connection.rollback()  # preview_transition locks rows; nothing was changed.
+    return {
+        "course_key": course_key,
+        "target_revision": target_revision,
+        "learners": rows,
+        "ready": sum(row["allowed"] for row in rows),
+    }
+
+
+def bulk_migrate(repository, administrator, body, request_id, catalogue) -> dict:
+    """Move each ready learner in their own transaction. One refusal never stops the rest."""
+    from .admin_analytics_contracts import CurriculumMigrationRequest
+
+    preview = bulk_preview(repository, catalogue, body.course_key)
+    if preview["target_revision"] != body.target_revision:
+        raise BetaOperationsError("migration_preview_stale", "The course changed. Preview again.", 409)
+    chosen = {str(learner_id) for learner_id in body.learner_ids}
+    moved, skipped = [], []
+    for row in preview["learners"]:
+        if str(row["learner_id"]) not in chosen:
+            continue
+        chosen.discard(str(row["learner_id"]))
+        if not row["allowed"]:
+            skipped.append({"learner_id": row["learner_id"], "reason": " ".join(row["blockers"])})
+            continue
+        try:
+            migrate(repository, administrator, row["learner_id"], CurriculumMigrationRequest(
+                course_key=body.course_key, from_revision=row["from_revision"],
+                target_revision=body.target_revision, target_hash=row["target_hash"], reason=body.reason,
+            ), request_id, catalogue)
+            moved.append(row["learner_id"])
+        except BetaOperationsError as exc:
+            skipped.append({"learner_id": row["learner_id"], "reason": str(exc)})
+    skipped += [{"learner_id": learner_id, "reason": "Already on this revision or not enrolled."} for learner_id in sorted(chosen)]
+    return {"course_key": body.course_key, "target_revision": body.target_revision, "moved": moved, "skipped": skipped}
