@@ -7093,11 +7093,8 @@ export interface components {
         MockAvailability: {
             /** Available */
             available: boolean;
-            /** History */
-            history: components["schemas"]["MockHistoryItem"][];
-            /** Open Session Id */
-            open_session_id?: string | null;
-            paper?: components["schemas"]["MockPaperSummary"] | null;
+            /** Papers */
+            papers: components["schemas"]["MockPaperSummary"][];
         };
         /** MockHistoryItem */
         MockHistoryItem: {
@@ -7115,10 +7112,18 @@ export interface components {
         };
         /** MockPaperSummary */
         MockPaperSummary: {
+            /** Available */
+            available: boolean;
             /** Duration Seconds */
             duration_seconds: number;
+            /** History */
+            history: components["schemas"]["MockHistoryItem"][];
             /** Marks */
             marks: number;
+            /** Open Session Id */
+            open_session_id?: string | null;
+            /** Paper Key */
+            paper_key: string;
             /** Question Count */
             question_count: number;
             /** Title */
@@ -7170,6 +7175,8 @@ export interface components {
             instructions: string;
             /** Items */
             items: components["schemas"]["MockQuestion"][];
+            /** Paper Key */
+            paper_key: string;
             /** Response Revision */
             response_revision: number;
             result: components["schemas"]["MockResult"] | null;
@@ -8197,6 +8204,11 @@ export interface components {
             revision: number;
             /** Stable Key */
             stable_key: string;
+        };
+        /** StartMock */
+        StartMock: {
+            /** Paper Key */
+            paper_key: string;
         };
         /** StudentUsage */
         StudentUsage: {
@@ -21440,7 +21452,11 @@ export interface operations {
             path?: never;
             cookie?: never;
         };
-        requestBody?: never;
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["StartMock"];
+            };
+        };
         responses: {
             /** @description Successful Response */
             201: {

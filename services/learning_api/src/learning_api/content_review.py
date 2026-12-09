@@ -360,10 +360,9 @@ def build_catalogue_review_items(catalogue: CourseCatalogue) -> list[CatalogueRe
                 review_fingerprint(lesson), lesson.title, lesson.status, lesson,
                 position=lesson.position, unit_key=lesson.unit_key,
             ))
-    from question_bank.maths_mocks import FORM_PATH, MathsMockForm, resolve_form
-    form_path = catalogue.repository_root / FORM_PATH
-    if form_path.exists():
-        form = MathsMockForm.model_validate_json(form_path.read_bytes())
+    from question_bank.maths_mocks import load_forms, resolve_form
+    # Each paper is reviewed and published on its own, pinned to its exact question revisions.
+    for form in load_forms(catalogue.repository_root):
         questions = resolve_form(form, catalogue, published=False)
         dependencies = tuple({"kind": "question", "stable_key": q.stable_key,
                               "fingerprint": review_fingerprint(q), "content": q.model_dump(mode="json")}

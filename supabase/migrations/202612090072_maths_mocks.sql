@@ -2,6 +2,7 @@ begin;
 create table maths_mock_sessions (
     id uuid primary key,
     student_id uuid not null references profiles(id) on delete cascade,
+    paper_key text not null check (paper_key ~ '^[a-z0-9-]{1,80}$'),
     snapshot jsonb not null,
     started_at timestamptz not null,
     deadline_at timestamptz not null check (deadline_at > started_at),
@@ -12,8 +13,9 @@ create table maths_mock_sessions (
     result jsonb,
     check ((status='submitted') = (submitted_at is not null and result is not null))
 );
-create unique index maths_mock_one_open on maths_mock_sessions(student_id) where status='in_progress';
-create index maths_mock_history on maths_mock_sessions(student_id,started_at desc);
+-- One open attempt per paper; a learner may have different papers in progress.
+create unique index maths_mock_one_open on maths_mock_sessions(student_id,paper_key) where status='in_progress';
+create index maths_mock_history on maths_mock_sessions(student_id,paper_key,started_at desc);
 create table maths_mock_start_keys (
     student_id uuid not null references profiles(id) on delete cascade,
     request_key text not null,
@@ -22,7 +24,8 @@ create table maths_mock_start_keys (
 );
 create function protect_maths_mock_snapshot() returns trigger language plpgsql as $$
 begin
-    if new.id <> old.id or new.student_id <> old.student_id or new.snapshot <> old.snapshot
+    if new.id <> old.id or new.student_id <> old.student_id or new.paper_key <> old.paper_key
+       or new.snapshot <> old.snapshot
        or new.started_at <> old.started_at or new.deadline_at <> old.deadline_at
        or (old.status='submitted' and new is distinct from old) then
         raise exception 'Maths mock snapshots and submitted results are immutable';

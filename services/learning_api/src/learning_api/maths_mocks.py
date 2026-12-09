@@ -10,7 +10,7 @@ import psycopg
 from psycopg.rows import dict_row
 from psycopg.types.json import Jsonb
 from question_bank.checking import check_answer
-from question_bank.maths_mocks import FORM_PATH, MathsMockForm, resolve_form
+from question_bank.maths_mocks import load_forms, resolve_form
 from question_bank.models import Question
 from question_bank.practice import public_question
 
@@ -21,9 +21,16 @@ class MockError(RuntimeError):
         self.status = status
 
 
-def load_paper(catalogue):
-    form = MathsMockForm.model_validate_json((catalogue.repository_root / FORM_PATH).read_bytes())
-    return form, resolve_form(form, catalogue)
+def load_papers(catalogue):
+    """Every paper with its published questions; a paper that is not published has none."""
+    return [(form, resolve_form(form, catalogue)) for form in load_forms(catalogue.repository_root)]
+
+
+def load_paper(catalogue, paper_key):
+    for form, questions in load_papers(catalogue):
+        if form.stable_key == paper_key:
+            return form, questions
+    raise MockError("This maths mock was not found.", 404)
 
 
 def snapshot(form, questions, catalogue):
@@ -129,6 +136,7 @@ class MathsMockRepository:
         form = row["snapshot"]["form"]
         return {
             "session_id": str(row["id"]),
+            "paper_key": row["paper_key"],
             "title": form["title"],
             "instructions": form["instructions"],
             "status": row["status"],
@@ -143,39 +151,46 @@ class MathsMockRepository:
     def availability(self, learner):
         with self.connect() as connection:
             if not self.enrolled(connection, learner):
-                return {"available": False, "history": []}
+                return {"available": False, "papers": []}
             rows = connection.execute(
                 """select * from maths_mock_sessions where student_id=%s
-                order by started_at desc limit 20 for update""",
+                order by started_at desc limit 200 for update""",
                 (learner,),
             ).fetchall()
             rows = [self.finish(connection, row) for row in rows]
-            form, questions = load_paper(self.catalogue)
-            return {
-                "available": bool(questions),
-                "open_session_id": next(
-                    (str(r["id"]) for r in rows if r["status"] == "in_progress"), None
-                ),
-                "paper": {
-                    "title": form.title,
-                    "question_count": len(questions),
-                    "marks": sum(q.total_marks for q in questions),
-                    "duration_seconds": form.duration_seconds,
-                }
-                if questions
-                else None,
-                "history": [
+            papers = []
+            for form, questions in load_papers(self.catalogue):
+                own = [r for r in rows if r["paper_key"] == form.stable_key]
+                open_id = next((str(r["id"]) for r in own if r["status"] == "in_progress"), None)
+                if not questions and not own:
+                    continue
+                papers.append(
                     {
-                        "session_id": str(r["id"]),
-                        "started_at": r["started_at"],
-                        "result": r["result"],
+                        "paper_key": form.stable_key,
+                        "title": form.title,
+                        "available": bool(questions),
+                        "question_count": len(questions),
+                        "marks": sum(q.total_marks for q in questions),
+                        "duration_seconds": form.duration_seconds,
+                        "open_session_id": open_id,
+                        # Marks only: no topics, questions or answers leave the paper.
+                        "history": [
+                            {
+                                "session_id": str(r["id"]),
+                                "started_at": r["started_at"],
+                                "result": r["result"],
+                            }
+                            for r in own
+                            if r["result"]
+                        ],
                     }
-                    for r in rows
-                    if r["result"]
-                ],
+                )
+            return {
+                "available": any(p["available"] or p["open_session_id"] for p in papers),
+                "papers": papers,
             }
 
-    def start(self, learner, key):
+    def start(self, learner, key, paper_key):
         with self.connect() as connection:
             connection.execute(
                 "select pg_advisory_xact_lock(hashtextextended(%s, 73))", (str(learner),)
@@ -189,27 +204,31 @@ class MathsMockRepository:
             ).fetchone()
             if old:
                 row = self.finish(connection, self.owned(connection, learner, old["session_id"]))
+                if row["paper_key"] != paper_key:
+                    raise MockError("This request was already used for another paper.", 409)
                 return self.public(connection, row)
             row = connection.execute(
                 """select * from maths_mock_sessions
-                where student_id=%s and status='in_progress' for update""",
-                (learner,),
+                where student_id=%s and paper_key=%s and status='in_progress' for update""",
+                (learner, paper_key),
             ).fetchone()
             if row:
                 # An expired open paper is returned as a result, not silently replaced by a new attempt.
                 row = self.finish(connection, row)
             else:
-                form, questions = load_paper(self.catalogue)
+                form, questions = load_paper(self.catalogue, paper_key)
                 if not questions:
                     raise MockError("This maths mock is not published yet.", 404)
                 paper = snapshot(form, questions, self.catalogue)
                 now = self.now(connection)
                 row = connection.execute(
                     """insert into maths_mock_sessions
-                    (id,student_id,snapshot,started_at,deadline_at) values(%s,%s,%s,%s,%s) returning *""",
+                    (id,student_id,paper_key,snapshot,started_at,deadline_at)
+                    values(%s,%s,%s,%s,%s,%s) returning *""",
                     (
                         uuid4(),
                         learner,
+                        paper_key,
                         Jsonb(paper),
                         now,
                         now + timedelta(seconds=form.duration_seconds),

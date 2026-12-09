@@ -35,6 +35,7 @@ class MockResult(ApiModel):
 
 class MockSession(ApiModel):
     session_id: UUID
+    paper_key: str
     title: str
     instructions: str
     status: Literal["in_progress", "submitted"]
@@ -46,21 +47,23 @@ class MockSession(ApiModel):
     result: MockResult | None
 
 
-class MockPaperSummary(ApiModel):
-    title: str
-    question_count: int
-    marks: int
-    duration_seconds: int
-
-
 class MockHistoryItem(ApiModel):
     session_id: UUID
     started_at: datetime
     result: MockResult
 
 
+class MockPaperSummary(ApiModel):
+    paper_key: str
+    title: str
+    available: bool
+    question_count: int
+    marks: int
+    duration_seconds: int
+    open_session_id: UUID | None = None
+    history: list[MockHistoryItem]
+
+
 class MockAvailability(ApiModel):
     available: bool
-    open_session_id: UUID | None = None
-    paper: MockPaperSummary | None = None
-    history: list[MockHistoryItem]
+    papers: list[MockPaperSummary]

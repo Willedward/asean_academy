@@ -11896,39 +11896,17 @@
             "title": "Available",
             "type": "boolean"
           },
-          "history": {
+          "papers": {
             "items": {
-              "$ref": "#/components/schemas/MockHistoryItem"
+              "$ref": "#/components/schemas/MockPaperSummary"
             },
-            "title": "History",
+            "title": "Papers",
             "type": "array"
-          },
-          "open_session_id": {
-            "anyOf": [
-              {
-                "format": "uuid",
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Open Session Id"
-          },
-          "paper": {
-            "anyOf": [
-              {
-                "$ref": "#/components/schemas/MockPaperSummary"
-              },
-              {
-                "type": "null"
-              }
-            ]
           }
         },
         "required": [
           "available",
-          "history"
+          "papers"
         ],
         "title": "MockAvailability",
         "type": "object"
@@ -11961,13 +11939,40 @@
       "MockPaperSummary": {
         "additionalProperties": false,
         "properties": {
+          "available": {
+            "title": "Available",
+            "type": "boolean"
+          },
           "duration_seconds": {
             "title": "Duration Seconds",
             "type": "integer"
           },
+          "history": {
+            "items": {
+              "$ref": "#/components/schemas/MockHistoryItem"
+            },
+            "title": "History",
+            "type": "array"
+          },
           "marks": {
             "title": "Marks",
             "type": "integer"
+          },
+          "open_session_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Open Session Id"
+          },
+          "paper_key": {
+            "title": "Paper Key",
+            "type": "string"
           },
           "question_count": {
             "title": "Question Count",
@@ -11979,10 +11984,13 @@
           }
         },
         "required": [
+          "paper_key",
           "title",
+          "available",
           "question_count",
           "marks",
-          "duration_seconds"
+          "duration_seconds",
+          "history"
         ],
         "title": "MockPaperSummary",
         "type": "object"
@@ -12098,6 +12106,10 @@
             "title": "Items",
             "type": "array"
           },
+          "paper_key": {
+            "title": "Paper Key",
+            "type": "string"
+          },
           "response_revision": {
             "title": "Response Revision",
             "type": "integer"
@@ -12137,6 +12149,7 @@
         },
         "required": [
           "session_id",
+          "paper_key",
           "title",
           "instructions",
           "status",
@@ -14797,6 +14810,21 @@
           "parts"
         ],
         "title": "SolutionResponse",
+        "type": "object"
+      },
+      "StartMock": {
+        "additionalProperties": false,
+        "properties": {
+          "paper_key": {
+            "pattern": "^[a-z0-9-]{1,80}$",
+            "title": "Paper Key",
+            "type": "string"
+          }
+        },
+        "required": [
+          "paper_key"
+        ],
+        "title": "StartMock",
         "type": "object"
       },
       "StudentUsage": {
@@ -33036,6 +33064,16 @@
             }
           }
         ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/StartMock"
+              }
+            }
+          },
+          "required": true
+        },
         "responses": {
           "201": {
             "content": {

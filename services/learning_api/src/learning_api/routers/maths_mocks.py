@@ -19,6 +19,10 @@ from ..maths_mocks import MathsMockRepository, MockError
 router = APIRouter(prefix="/api/v1/maths-mocks", tags=["maths-mocks"])
 
 
+class StartMock(ApiModel):
+    paper_key: str = Field(pattern=r"^[a-z0-9-]{1,80}$")
+
+
 class SaveAnswer(ApiModel):
     answers: dict[str, Annotated[str, Field(max_length=500)]] = Field(max_length=20)
     flagged: bool = False
@@ -63,7 +67,7 @@ def availability(request: Request, learner: EnrolledLearnerDependency):
         not request.app.state.settings.maths_mocks_enabled
         or not request.app.state.settings.database_url
     ):
-        return {"available": False, "history": []}
+        return {"available": False, "papers": []}
     return safe(lambda: repository(request).availability(learner.learner_id))
 
 
@@ -71,12 +75,13 @@ def availability(request: Request, learner: EnrolledLearnerDependency):
     "/sessions", response_model=MockSession, operation_id="startMathsMock", status_code=201
 )
 def start(
+    body: StartMock,
     learner: EnrolledLearnerDependency,
     repo: Repository,
     idempotency_key: Key,
     _limit: PracticeSessionRateLimitDependency,
 ):
-    return safe(lambda: repo.start(learner.learner_id, idempotency_key))
+    return safe(lambda: repo.start(learner.learner_id, idempotency_key, body.paper_key))
 
 
 @router.get("/sessions/{session_id}", response_model=MockSession, operation_id="getMathsMock")

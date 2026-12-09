@@ -12,7 +12,7 @@ import psycopg
 import pytest
 from psycopg import sql
 from psycopg.conninfo import make_conninfo
-from question_bank.maths_mocks import FORM_PATH, MathsMockForm, MockItem, resolve_form
+from question_bank.maths_mocks import MockItem, load_forms, resolve_form
 from question_bank.practice import solution_for
 from question_bank.repository import content_hash
 from test_mixed_islands import CATALOGUE, ROOT, request
@@ -21,11 +21,21 @@ from learning_api.config import Settings
 from learning_api.dependencies import current_learner, enrolled_learner
 from learning_api.identity import AuthenticatedLearner
 from learning_api.main import create_app
-from learning_api.maths_mocks import MathsMockRepository, MockError, load_paper, snapshot
+from learning_api.maths_mocks import MathsMockRepository, MockError, load_papers, snapshot
+
+PAPER = "maths-sec3-mock-01"
 
 
-def published_paper(catalogue):
-    form = MathsMockForm.model_validate_json((ROOT / FORM_PATH).read_bytes())
+def published_papers(catalogue):
+    """Published in-memory copies of every paper; the authored files stay drafts."""
+    return [publish(form, catalogue) for form in load_forms(ROOT)]
+
+
+def published_paper(catalogue, key=PAPER):
+    return next(p for p in published_papers(catalogue) if p[0].stable_key == key)
+
+
+def publish(form, catalogue):
     questions = resolve_form(form, catalogue, published=False)
     return form.model_copy(update={"status": "published"}), [
         q.model_copy(
@@ -43,19 +53,28 @@ def published_paper(catalogue):
     ]
 
 
-def test_form_is_closed_and_references_both_years_without_protected_items():
-    form, questions = load_paper(CATALOGUE)
-    assert not questions  # allow_drafts=True does not open mocks
-    selected = resolve_form(form, CATALOGUE, published=False)
-    assert len(selected) == 33
-    assert Counter(q.school_level for q in selected) == {"secondary_1": 8, "secondary_2": 25}
-    assert len({q.stable_key for q in selected}) == 33
-    assert (
-        sum(
-            q.stable_key in r.review_only_keys for r in CATALOGUE.reports.values() for q in selected
+def test_forms_are_closed_and_reference_both_years_without_protected_items():
+    papers = load_papers(CATALOGUE)
+    assert len(papers) == 4
+    assert not any(questions for _, questions in papers)  # allow_drafts=True does not open mocks
+    keys = []
+    for form, _ in papers:
+        selected = resolve_form(form, CATALOGUE, published=False)
+        keys += [q.stable_key for q in selected]
+        marks = Counter()
+        for q in selected:
+            marks[q.school_level] += q.total_marks
+        assert marks == {"secondary_1": 40, "secondary_2": 40}
+        assert (
+            sum(
+                q.stable_key in r.review_only_keys
+                for r in CATALOGUE.reports.values()
+                for q in selected
+            )
+            == 6
         )
-        == 8
-    )
+    assert len(keys) == len(set(keys))
+    form = papers[0][0]
     with pytest.raises(ValueError, match="Mock pin changed"):
         resolve_form(
             form.model_copy(update={"items": [form.items[0].model_copy(update={"revision": 999})]}),
@@ -90,7 +109,7 @@ def database():
     parent = os.getenv("TEST_DATABASE_URL")
     if not parent:
         pytest.skip("Requires disposable PostgreSQL")
-    name = "maths_mock_test_" + uuid4().hex
+    name = "maths_mock_" + uuid4().hex + "_test"
     url = make_conninfo(parent, dbname=name)
     with psycopg.connect(parent, autocommit=True) as admin:
         admin.execute(sql.SQL("create database {}").format(sql.Identifier(name)))
@@ -146,8 +165,8 @@ def learner(url, years=(1, 2)):
 
 @pytest.fixture
 def repo(database, monkeypatch):
-    paper = published_paper(CATALOGUE)
-    monkeypatch.setattr("learning_api.maths_mocks.load_paper", lambda catalogue: paper)
+    papers = published_papers(CATALOGUE)
+    monkeypatch.setattr("learning_api.maths_mocks.load_papers", lambda catalogue: papers)
     return MathsMockRepository(database, CATALOGUE)
 
 
@@ -156,16 +175,25 @@ def test_owned_resume_marking_idempotency_and_no_progress_changes(repo):
     person = learner(repo.database_url)
     other = learner(repo.database_url)
     key = str(uuid4())
-    session = repo.start(person, key)
+    _, questions = published_paper(CATALOGUE)
+    count = len(questions)
+    session = repo.start(person, key, PAPER)
     sid = session["session_id"]
-    assert len(session["items"]) == 33
-    assert repo.start(person, key)["session_id"] == sid
-    assert repo.start(person, str(uuid4()))["session_id"] == sid
+    assert session["paper_key"] == PAPER
+    assert len(session["items"]) == count
+    assert repo.start(person, key, PAPER)["session_id"] == sid
+    assert repo.start(person, str(uuid4()), PAPER)["session_id"] == sid
+    with pytest.raises(MockError, match="another paper"):
+        repo.start(person, key, "maths-sec3-mock-02")
+    # A different paper is a separate attempt, open at the same time.
+    second = repo.start(person, str(uuid4()), "maths-sec3-mock-02")
+    assert second["session_id"] != sid and second["paper_key"] == "maths-sec3-mock-02"
+    with pytest.raises(MockError, match="not found"):
+        repo.start(person, str(uuid4()), "maths-sec3-mock-99")
     with pytest.raises(MockError, match="not found"):
         repo.session(other, sid)
     with pytest.raises(MockError, match="Both maths years"):
-        repo.start(learner(repo.database_url, (1,)), str(uuid4()))
-    _, questions = published_paper(CATALOGUE)
+        repo.start(learner(repo.database_url, (1,)), str(uuid4()), PAPER)
     revision = 0
     for pos, q in enumerate(questions, 1):
         answers = {str(p["position"]): p["canonical_answer"] for p in solution_for(q)["parts"]}
@@ -176,7 +204,9 @@ def test_owned_resume_marking_idempotency_and_no_progress_changes(repo):
     assert resumed["deadline_at"] == session["deadline_at"]
     assert resumed["answers"]["1"]["flagged"]
     assert (
-        repo.save(person, sid, 33, resumed["answers"]["33"]["answers"], False, revision - 1)[
+        repo.save(
+            person, sid, count, resumed["answers"][str(count)]["answers"], False, revision - 1
+        )[
             "response_revision"
         ]
         == revision
@@ -187,8 +217,16 @@ def test_owned_resume_marking_idempotency_and_no_progress_changes(repo):
     assert result["result"]["marks_awarded"] == sum(q.total_marks for q in questions)
     assert not result["items"] and not result["answers"]
     assert repo.session(person, sid, submit=True)["result"] == result["result"]
-    assert repo.start(person, key)["result"] == result["result"]
+    assert repo.start(person, key, PAPER)["result"] == result["result"]
     assert repo.save(person, sid, 1, {"1": "0"}, False, revision)["result"] == result["result"]
+    listing = repo.availability(person)
+    assert listing["available"] and len(listing["papers"]) == 4
+    first, other_paper = listing["papers"][0], listing["papers"][1]
+    assert first["paper_key"] == PAPER and first["marks"] == 80
+    assert first["open_session_id"] is None
+    assert [h["result"] for h in first["history"]] == [result["result"]]
+    assert other_paper["open_session_id"] == second["session_id"] and not other_paper["history"]
+    assert "stable_key" not in json.dumps(listing, default=str)
     with psycopg.connect(repo.database_url) as conn:
         assert (
             conn.execute(
@@ -203,8 +241,13 @@ def test_owned_resume_marking_idempotency_and_no_progress_changes(repo):
 @pytest.mark.postgres
 def test_timeout_snapshot_assets_and_concurrent_start(repo, monkeypatch):
     person = learner(repo.database_url)
+    paper = next(
+        form.stable_key
+        for form, questions in published_papers(CATALOGUE)
+        if any(q.assets for q in questions)
+    )
     with ThreadPoolExecutor(max_workers=2) as pool:
-        sessions = list(pool.map(lambda _: repo.start(person, str(uuid4())), range(2)))
+        sessions = list(pool.map(lambda _: repo.start(person, str(uuid4()), paper), range(2)))
     assert sessions[0]["session_id"] == sessions[1]["session_id"]
     session = sessions[0]
     sid = session["session_id"]
@@ -214,7 +257,7 @@ def test_timeout_snapshot_assets_and_concurrent_start(repo, monkeypatch):
     with pytest.raises(MockError):
         repo.asset(learner(repo.database_url), sid, asset)
     monkeypatch.setattr(
-        "learning_api.maths_mocks.load_paper",
+        "learning_api.maths_mocks.load_papers",
         lambda _: (_ for _ in ()).throw(ValueError("changed catalogue")),
     )
     assert repo.session(person, sid)["items"] == session["items"]  # Resume reads original snapshot
@@ -249,10 +292,23 @@ def test_api_feature_gate_save_validation_and_cache(repo):
     app.dependency_overrides[enrolled_learner] = lambda: identity
     app.dependency_overrides[current_learner] = lambda: identity
     app.state.course_catalogue = CATALOGUE
-    start = request(
+    missing = request(
         app, "POST", "/api/v1/maths-mocks/sessions", headers={"Idempotency-Key": str(uuid4())}
     )
+    assert missing.status_code == 422
+    listing = request(app, "GET", "/api/v1/maths-mocks/availability")
+    assert [p["paper_key"] for p in listing.json()["papers"]] == [
+        f"maths-sec3-mock-0{n}" for n in range(1, 5)
+    ]
+    start = request(
+        app,
+        "POST",
+        "/api/v1/maths-mocks/sessions",
+        headers={"Idempotency-Key": str(uuid4())},
+        json={"paper_key": "maths-sec3-mock-03"},
+    )
     assert start.status_code == 201, start.text
+    assert start.json()["paper_key"] == "maths-sec3-mock-03"
     assert start.headers["cache-control"] == "private, no-store"
     session = start.json()
     sid = session["session_id"]
@@ -283,8 +339,10 @@ def test_mock_review_requires_both_dimensions_on_every_pinned_question():
 
     from learning_api.content_review import _serialize_item, catalogue_review_items
 
-    item = next(i for i in catalogue_review_items(CATALOGUE) if i.kind == "maths_mock")
-    assert len(item.review_dependencies) == 33
+    mocks = [i for i in catalogue_review_items(CATALOGUE) if i.kind == "maths_mock"]
+    assert [i.stable_key for i in mocks] == [f"maths-sec3-mock-0{n}" for n in range(1, 5)]
+    item = mocks[0]
+    assert len(item.review_dependencies) == len(published_paper(CATALOGUE)[1])
     now = datetime(2026, 12, 9, tzinfo=UTC)
     reviews = {}
     for kind, key, fingerprint in [(item.kind, item.stable_key, item.fingerprint)] + [
@@ -309,7 +367,7 @@ def test_mock_review_requires_both_dimensions_on_every_pinned_question():
 @pytest.mark.postgres
 def test_mock_storage_is_private_and_account_erasure_cascades(repo):
     person = learner(repo.database_url)
-    repo.start(person, str(uuid4()))
+    repo.start(person, str(uuid4()), PAPER)
     with psycopg.connect(repo.database_url) as conn:
         for role in ("anon", "authenticated"):
             for table in ("maths_mock_sessions", "maths_mock_start_keys"):
@@ -335,7 +393,7 @@ def test_publication_gate_opens_only_valid_roles_and_exact_pins():
     for report in catalogue.reports.values():
         for bank in report.bank_reports.values():
             bank.questions = [published.get(q.stable_key, q) for q in bank.questions]
-    assert len(resolve_form(form, catalogue)) == 33
+    assert len(resolve_form(form, catalogue)) == len(questions)
     report = catalogue.reports["g3-sec1-math"]
     source = next(
         (ROOT / "backend_resources/courses/g3_math/secondary_1").glob("*/v1/mixed/edition.json")

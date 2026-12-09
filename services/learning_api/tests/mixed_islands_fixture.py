@@ -17,7 +17,7 @@ from question_bank.catalogue_repository import CatalogueImporter
 from question_bank.course_repository import CourseImporter
 from question_bank.english_repository import EnglishObjectiveImporter
 from question_bank.practice import solution_for
-from test_maths_mocks import published_paper
+from test_maths_mocks import published_papers
 from test_mixed_islands import ROOT, build_mixed_catalogue
 
 from learning_api.config import Settings
@@ -41,7 +41,7 @@ def main():
         catalogue = build_mixed_catalogue(Path(directory))
         for report in catalogue.reports.values():
             report.course = report.course.model_copy(update={"status": "published"})
-        mock_form, mock_questions = published_paper(catalogue)
+        papers = published_papers(catalogue)
         if args.prepare:
             learner = str(uuid4())
             email = f"mixed-{learner}@example.test"
@@ -70,14 +70,20 @@ def main():
                     {
                         "id": learner,
                         "email": email,
-                        "mock_answers": [
-                            {
-                                str(part["position"]): part["canonical_answer"]
-                                for part in solution_for(q)["parts"]
-                            }
-                            for q in mock_questions
-                        ],
-                        "mock_marks": sum(q.total_marks for q in mock_questions),
+                        "mock_answers": {
+                            form.stable_key: [
+                                {
+                                    str(part["position"]): part["canonical_answer"]
+                                    for part in solution_for(q)["parts"]
+                                }
+                                for q in questions
+                            ]
+                            for form, questions in papers
+                        },
+                        "mock_marks": {
+                            form.stable_key: sum(q.total_marks for q in questions)
+                            for form, questions in papers
+                        },
                         "answers": {
                             q.stable_key: {
                                 str(p["position"]): p["canonical_answer"]
@@ -102,7 +108,7 @@ def main():
             from learning_api import maths_mocks
 
             # This local-only fixture supplies published copies; authored files remain drafts.
-            maths_mocks.load_paper = lambda _: (mock_form, mock_questions)
+            maths_mocks.load_papers = lambda _: papers
 
             app = create_app(
                 Settings(
