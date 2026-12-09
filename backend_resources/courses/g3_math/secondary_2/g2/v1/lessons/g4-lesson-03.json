@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "revision": 3,
+  "revision": 4,
   "course_key": "g3-sec2-math",
   "unit_key": "g3-sec2-g4",
   "status": "draft",
@@ -67,11 +67,11 @@
       "stable_key": "g4-43-example-side",
       "position": 3,
       "type": "worked_example",
-      "title": "Worked example: calculate a side",
+      "title": "Worked example: calculate a side with a special angle",
       "prompt": [
         {
           "type": "text",
-          "text": "A ramp makes a 28° angle with horizontal ground and has horizontal length 7.5 m. Find its vertical rise correct to 2 decimal places."
+          "text": "A ramp makes a 30° angle with horizontal ground and has horizontal length 6 m. Find its vertical rise. Leave your answer in surd form."
         }
       ],
       "steps": [
@@ -80,11 +80,11 @@
           "content": [
             {
               "type": "text",
-              "text": "The rise is opposite and 7.5 m is adjacent."
+              "text": "The rise is opposite and 6 m is adjacent. "
             },
             {
               "type": "display_math",
-              "latex": "\\tan28^\\circ=\\frac{h}{7.5}"
+              "latex": "\\tan30^\\circ=\\frac{h}{6}"
             }
           ]
         },
@@ -92,8 +92,20 @@
           "position": 2,
           "content": [
             {
+              "type": "text",
+              "text": "Use the exact value  "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\tan30^\\circ=\\frac{1}{\\sqrt3}"
+            },
+            {
+              "type": "text",
+              "text": " . "
+            },
+            {
               "type": "display_math",
-              "latex": "h=7.5\\tan28^\\circ=3.99\\text{ m}"
+              "latex": "h=6\\tan30^\\circ=\\frac{6}{\\sqrt3}=\\frac{6\\sqrt3}{3}=2\\sqrt3\\text{ m}"
             }
           ]
         }
@@ -108,11 +120,15 @@
       "prompt": [
         {
           "type": "text",
-          "text": "A 6 m ladder leans against a vertical wall and makes an angle of 70° with the horizontal ground. Find the height the ladder reaches up the wall, correct to 2 decimal places."
+          "text": "A 6 m ladder leans against a vertical wall and makes an angle of 70° with the horizontal ground. Given that  "
         },
         {
-          "type": "asset_ref",
-          "asset_key": "g4-lesson-03-sine"
+          "type": "inline_math",
+          "latex": "\\sin70^\\circ\\approx0.94"
+        },
+        {
+          "type": "text",
+          "text": " , find the height the ladder reaches up the wall, correct to 1 decimal place."
         }
       ],
       "steps": [
@@ -134,7 +150,7 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "h=6\\sin70^\\circ=5.638\\ldots=5.64\\text{ m}"
+              "latex": "h=6\\sin70^\\circ\\approx6\\times0.94=5.64\\approx5.6\\text{ m}"
             }
           ]
         }
@@ -145,15 +161,11 @@
       "stable_key": "g4-43-example-angle",
       "position": 5,
       "type": "worked_example",
-      "title": "Worked example: calculate an angle with inverse cosine",
+      "title": "Worked example: find an angle from its cosine",
       "prompt": [
         {
           "type": "text",
-          "text": "A 7 m ladder leans against a vertical wall. Its foot is 2 m from the wall on horizontal ground. Find the angle θ between the ladder and the ground, correct to 1 decimal place."
-        },
-        {
-          "type": "asset_ref",
-          "asset_key": "g4-lesson-03-cosine"
+          "text": "An 8 m ladder leans against a vertical wall. Its foot is 4 m from the wall on horizontal ground. Find the angle θ between the ladder and the ground."
         }
       ],
       "steps": [
@@ -162,11 +174,11 @@
           "content": [
             {
               "type": "text",
-              "text": "Relative to θ, the 2 m distance along the ground is adjacent and the 7 m ladder is the hypotenuse, so use cosine."
+              "text": "Relative to θ, the 4 m distance along the ground is adjacent and the 8 m ladder is the hypotenuse, so use cosine. "
             },
             {
               "type": "display_math",
-              "latex": "\\cos\\theta=\\frac{2}{7}"
+              "latex": "\\cos\\theta=\\frac{4}{8}=\\frac12"
             }
           ]
         },
@@ -174,13 +186,17 @@
           "position": 2,
           "content": [
             {
+              "type": "text",
+              "text": "Recall the special angle whose cosine is one half. "
+            },
+            {
               "type": "display_math",
-              "latex": "\\theta=\\cos^{-1}\\left(\\frac{2}{7}\\right)=73.398\\ldots^\\circ=73.4^\\circ"
+              "latex": "\\cos60^\\circ=\\frac12,\\qquad\\theta=60^\\circ"
             }
           ]
         }
       ],
-      "verification_note": "Check in degree mode: cos 73.4° ≈ 0.286, and 2 ÷ 7 ≈ 0.286. The angle is steep because the foot of the ladder is close to the wall."
+      "verification_note": "Check: the foot is half the ladder length from the wall, which matches cos 60° = 1/2. The angle is fairly steep because the foot is close to the wall."
     },
     {
       "stable_key": "g4-43-elevation",
@@ -198,15 +214,59 @@
       "stable_key": "g4-43-precision",
       "position": 7,
       "type": "explanation",
-      "title": "Calculator and precision checks",
+      "title": "Exact values and precision checks",
       "blocks": [
         {
           "type": "text",
-          "text": "Use degree mode for school geometry. Keep full calculator values through intermediate steps and round the final answer to the requested decimal places or significant figures. An acute angle must lie between 0° and 90°."
+          "text": "Learn the exact values  "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\sin30^\\circ=\\cos60^\\circ=\\frac12"
         },
         {
           "type": "text",
-          "text": "Check the direction of change: a larger angle with the same adjacent length gives a greater opposite height. The hypotenuse must remain longer than either shorter side."
+          "text": " ,  "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\sin60^\\circ=\\cos30^\\circ=\\frac{\\sqrt3}{2}"
+        },
+        {
+          "type": "text",
+          "text": " ,  "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\sin45^\\circ=\\cos45^\\circ=\\frac{\\sqrt2}{2}"
+        },
+        {
+          "type": "text",
+          "text": " ,  "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\tan45^\\circ=1"
+        },
+        {
+          "type": "text",
+          "text": " ,  "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\tan60^\\circ=\\sqrt3"
+        },
+        {
+          "type": "text",
+          "text": "  and  "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\tan30^\\circ=\\frac{1}{\\sqrt3}"
+        },
+        {
+          "type": "text",
+          "text": " . For other angles the question gives the value to use, such as sin 70° ≈ 0.94. Keep exact values such as √3 through intermediate steps and round only the final answer to the requested decimal places or significant figures. An acute angle must lie between 0° and 90°. Check the direction of change: a larger angle with the same adjacent length gives a greater opposite height. The hypotenuse must remain longer than either shorter side."
         }
       ]
     },
@@ -278,7 +338,7 @@
         },
         {
           "type": "text",
-          "text": "Use inverse trigonometry for an angle, work in degree mode, delay rounding, include observer height when needed and check the result against the diagram."
+          "text": "Use the exact values for 30°, 45° and 60° or the value given in the question, delay rounding, include observer height when needed and check the result against the diagram."
         }
       ]
     }
@@ -288,7 +348,7 @@
       "asset_key": "g4-lesson-03-trigonometry",
       "kind": "geometry",
       "format": "svg",
-      "path": "assets/g4-lesson-03-trigonometry-r3.svg",
+      "path": "assets/g4-lesson-03-trigonometry-r4.svg",
       "alt_text": "Right-angled triangle with the acute angle θ marked at the base. The side opposite θ is labelled opposite, the side next to θ is labelled adjacent and the side opposite the right angle is labelled hypotenuse, with sin θ = opposite ÷ hypotenuse, cos θ = adjacent ÷ hypotenuse and tan θ = opposite ÷ adjacent.",
       "generation_spec": {
         "renderer": "nextscholar-right-triangle-svg-v2",
@@ -431,7 +491,7 @@
       "asset_key": "g4-lesson-03-sine",
       "kind": "geometry",
       "format": "svg",
-      "path": "assets/g4-lesson-03-sine-r3.svg",
+      "path": "assets/g4-lesson-03-sine-r4.svg",
       "alt_text": "Right-angled triangle with hypotenuse 6 m and a marked acute angle of 70°. The side opposite that angle is labelled h. Not drawn to scale.",
       "generation_spec": {
         "renderer": "nextscholar-right-triangle-svg-v2",
@@ -586,8 +646,8 @@
       "asset_key": "g4-lesson-03-cosine",
       "kind": "geometry",
       "format": "svg",
-      "path": "assets/g4-lesson-03-cosine-r3.svg",
-      "alt_text": "Right-angled triangle with the acute angle θ marked. The hypotenuse is 7 m and the side adjacent θ is 2 m. Not drawn to scale.",
+      "path": "assets/g4-lesson-03-cosine-r4.svg",
+      "alt_text": "Right-angled triangle with the acute angle θ marked. The hypotenuse is 8 m and the side adjacent θ is 4 m. Not drawn to scale.",
       "generation_spec": {
         "renderer": "nextscholar-right-triangle-svg-v2",
         "diagram_kind": "right_triangle",
@@ -595,30 +655,29 @@
         "template": "cosine_angle",
         "inputs": {
           "adjacent": {
-            "value": 2,
+            "value": 4,
             "unit": "m"
           },
           "hypotenuse": {
-            "value": 7,
+            "value": 8,
             "unit": "m"
           }
         },
         "not_to_scale": true,
         "dimensions": {
           "hypotenuse": {
-            "value": 7,
+            "value": 8,
             "unit": "m"
           },
           "adjacent": {
-            "value": 2,
+            "value": 4,
             "unit": "m"
           }
         },
         "forbidden_visible_labels": [
-          "73.4",
-          "73.40",
-          "6.7",
-          "6.71"
+          "60",
+          "6.9",
+          "6.93"
         ],
         "unknowns": [
           {
@@ -634,15 +693,15 @@
         ],
         "points": {
           "A": [
-            256.77,
+            216.28,
             346.0
           ],
           "B": [
-            256.77,
+            216.28,
             56.0
           ],
           "C": [
-            343.23,
+            383.72,
             346.0
           ]
         },
@@ -687,24 +746,24 @@
               "B"
             ],
             "marker_key": "angle-C",
-            "drawn_degrees": 73.4,
-            "degrees": 73.4
+            "drawn_degrees": 60.0,
+            "degrees": 60.0
           }
         ],
         "angle_markers": [
           {
             "marker_key": "angle-C",
             "center": [
-              343.23,
+              383.72,
               346.0
             ],
             "radius": 46.0,
             "start_ray_point": [
-              256.77,
+              216.28,
               346.0
             ],
             "end_ray_point": [
-              256.77,
+              216.28,
               56.0
             ],
             "large_arc": 0,
@@ -717,11 +776,11 @@
             "target": "angle:C"
           },
           {
-            "text": "2 m",
+            "text": "4 m",
             "target": "segment:AC"
           },
           {
-            "text": "7 m",
+            "text": "8 m",
             "target": "segment:BC"
           }
         ],
@@ -732,13 +791,13 @@
               "AB",
               "AC"
             ],
-            "value": 3.3541,
+            "value": 1.7321,
             "tolerance": 0.02
           }
         ],
         "min_phone_font_px": 13.13
       },
-      "sha256": "d50f8e16ab09c03a18c7d9312b9f50ca2ee4e264b111a4a64a2320b79310dbe5",
+      "sha256": "f1b72f7d66d790d8cf1a8c3a43581c5bb815bc95e161f31edbe58c04cdc3794a",
       "width": 600,
       "height": 466
     }

@@ -1,0 +1,364 @@
+{
+  "schema_version": "1.0.0",
+  "revision": 1,
+  "stable_key": "n5-l3-852",
+  "bank_key": "g3-sec2-n5-v1",
+  "curriculum_version": "g3_math_v1_draft",
+  "school_level": "secondary_2",
+  "topic_code": "N5",
+  "primary_outcome": "5.10",
+  "title": "Mixed: surface area of a cuboid and a formula",
+  "difficulty": 3,
+  "calculator_allowed": false,
+  "question_type": "structured",
+  "status": "draft",
+  "stem": [
+    {
+      "type": "text",
+      "text": "A cuboid has a square base of side "
+    },
+    {
+      "type": "inline_math",
+      "latex": "x"
+    },
+    {
+      "type": "text",
+      "text": " cm and a height of "
+    },
+    {
+      "type": "inline_math",
+      "latex": "h"
+    },
+    {
+      "type": "text",
+      "text": " cm. Its total surface area, "
+    },
+    {
+      "type": "inline_math",
+      "latex": "S"
+    },
+    {
+      "type": "text",
+      "text": " square centimetres, is given by "
+    },
+    {
+      "type": "inline_math",
+      "latex": "S=2x^2+4xh"
+    },
+    {
+      "type": "text",
+      "text": "."
+    }
+  ],
+  "parts": [
+    {
+      "position": 1,
+      "label": "a",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Make "
+        },
+        {
+          "type": "inline_math",
+          "latex": "h"
+        },
+        {
+          "type": "text",
+          "text": " the subject of the formula. Give the expression for "
+        },
+        {
+          "type": "inline_math",
+          "latex": "h"
+        },
+        {
+          "type": "text",
+          "text": " only."
+        }
+      ],
+      "marks": 2,
+      "primary_outcome": "5.10",
+      "secondary_outcomes": [],
+      "response": {
+        "type": "algebraic_expression",
+        "comparison_mode": "symbolic_equivalence",
+        "canonical_expression": "(S-2x^2)/(4x)",
+        "canonical_latex": "\\frac{S-2x^{2}}{4x}",
+        "variables": [
+          "S",
+          "x"
+        ],
+        "domain_constraints": [],
+        "accepted_equivalents": [],
+        "checker_config": {}
+      },
+      "hints": [
+        {
+          "stage": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Move the term without "
+            },
+            {
+              "type": "inline_math",
+              "latex": "h"
+            },
+            {
+              "type": "text",
+              "text": " to the other side first."
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Then divide both sides by the coefficient of "
+            },
+            {
+              "type": "inline_math",
+              "latex": "h"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "display_math",
+              "latex": "4xh=S-2x^2"
+            }
+          ],
+          "mark_type": "M",
+          "mark_value": 1
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "display_math",
+              "latex": "h=\\frac{S-2x^2}{4x}"
+            }
+          ],
+          "mark_type": "A",
+          "mark_value": 1
+        }
+      ]
+    },
+    {
+      "position": 2,
+      "label": "b",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Find "
+        },
+        {
+          "type": "inline_math",
+          "latex": "h"
+        },
+        {
+          "type": "text",
+          "text": " when "
+        },
+        {
+          "type": "inline_math",
+          "latex": "S=160"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x=4"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ],
+      "marks": 1,
+      "primary_outcome": "5.11",
+      "secondary_outcomes": [],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "8",
+        "canonical_latex": "8",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "hints": [
+        {
+          "stage": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Substitute into your formula from part (a)."
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Work out "
+            },
+            {
+              "type": "inline_math",
+              "latex": "2x^2"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "4x"
+            },
+            {
+              "type": "text",
+              "text": " first."
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "display_math",
+              "latex": "h=\\frac{160-2(16)}{16}=\\frac{128}{16}=8"
+            }
+          ],
+          "mark_type": "B",
+          "mark_value": 1
+        }
+      ]
+    },
+    {
+      "position": 3,
+      "label": "c",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "A second cuboid with a square base also has a total surface area of 160 square centimetres. Its base has side 8 cm. Find the difference between the volumes of the two cuboids, in cubic centimetres."
+        }
+      ],
+      "marks": 3,
+      "primary_outcome": "5.11",
+      "secondary_outcomes": [],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "64",
+        "canonical_latex": "64",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "hints": [
+        {
+          "stage": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Find the height of the second cuboid using the formula."
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "The volume of a cuboid is its base area multiplied by its height."
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Second cuboid: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "h=\\frac{160-128}{32}=1"
+            },
+            {
+              "type": "text",
+              "text": " cm"
+            }
+          ],
+          "mark_type": "M",
+          "mark_value": 1
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Volumes: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "4^2\\times 8=128"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "8^2\\times 1=64"
+            }
+          ],
+          "mark_type": "M",
+          "mark_value": 1
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "display_math",
+              "latex": "\\text{Difference}=128-64=64\\text{ cm}^3"
+            }
+          ],
+          "mark_type": "A",
+          "mark_value": 1
+        }
+      ]
+    }
+  ],
+  "total_marks": 6,
+  "assets": [],
+  "provenance": {
+    "authoring_method": "original_generated",
+    "style_references": [
+      "Style comparison with Singapore Sec 1 and Sec 2 school papers (December 2026); no text copied"
+    ],
+    "created_at": "2026-12-07T12:00:00+08:00",
+    "authored_by": "Claude",
+    "reviewed_at": null,
+    "reviewed_by": null,
+    "review_notes": null
+  }
+}

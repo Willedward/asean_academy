@@ -56,8 +56,6 @@ export const P = {
   bigIntro: `m-0 ${TITLE_FONT} text-[36px] font-semibold leading-[1.1] text-[#0f3d40]`,
   meta: "flex flex-wrap items-center gap-2",
   pill: (calc = false) => cx("rounded-full px-2.5 py-[3px] text-[13px] font-black uppercase tracking-[.05em]", calc ? "bg-[#e3f2f3] text-[#0f3d40]" : "bg-[#f3ead6] text-[#4e6667]"),
-  diff: "ml-auto inline-flex gap-[3px]",
-  diffDot: (on: boolean) => cx("h-2 w-2 rounded-full", on ? "bg-[#0f3d40]" : "bg-[#e4e1d8]"),
   stem: `${TITLE_F} text-[24px] font-medium leading-[1.3]`,
   part: "relative flex flex-col gap-2 border-t-2 border-dashed border-[#f3ead6] pb-3 pt-2.5",
   lab: `absolute -left-[46px] top-3 w-[30px] text-center ${TITLE_FONT} text-[20px] font-semibold text-[#4e6667]`,

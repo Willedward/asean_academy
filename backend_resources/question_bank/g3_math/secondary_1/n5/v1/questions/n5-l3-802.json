@@ -1,0 +1,359 @@
+{
+  "schema_version": "1.0.0",
+  "revision": 1,
+  "stable_key": "n5-l3-802",
+  "bank_key": "g3-sec1-n5-v1",
+  "curriculum_version": "g3_math_v1_draft",
+  "school_level": "secondary_1",
+  "topic_code": "N5",
+  "primary_outcome": "5.4",
+  "title": "Mixed: expressions for a rectangle and a trapezium",
+  "difficulty": 3,
+  "calculator_allowed": false,
+  "question_type": "structured",
+  "status": "draft",
+  "stem": [
+    {
+      "type": "text",
+      "text": "A rectangle has length "
+    },
+    {
+      "type": "inline_math",
+      "latex": "(2x+3)"
+    },
+    {
+      "type": "text",
+      "text": " cm and width "
+    },
+    {
+      "type": "inline_math",
+      "latex": "x"
+    },
+    {
+      "type": "text",
+      "text": " cm."
+    }
+  ],
+  "parts": [
+    {
+      "position": 1,
+      "label": "a",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Find an expression for the perimeter of the rectangle, in cm. Simplify your answer."
+        }
+      ],
+      "marks": 2,
+      "primary_outcome": "5.4",
+      "secondary_outcomes": [
+        "5.7"
+      ],
+      "response": {
+        "type": "algebraic_expression",
+        "comparison_mode": "symbolic_equivalence",
+        "canonical_expression": "6x+6",
+        "canonical_latex": "6x+6",
+        "variables": [
+          "x"
+        ],
+        "domain_constraints": [],
+        "accepted_equivalents": [],
+        "checker_config": {
+          "form": "expanded"
+        }
+      },
+      "hints": [
+        {
+          "stage": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "The perimeter is the sum of all four sides."
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Add two lengths and two widths, then collect like terms."
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "display_math",
+              "latex": "2(2x+3)+2x"
+            }
+          ],
+          "mark_type": "M",
+          "mark_value": 1
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "display_math",
+              "latex": "=6x+6"
+            }
+          ],
+          "mark_type": "A",
+          "mark_value": 1
+        }
+      ]
+    },
+    {
+      "position": 2,
+      "label": "b",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "The perimeter of the rectangle is 48 cm. Find the value of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ],
+      "marks": 1,
+      "primary_outcome": "5.3",
+      "secondary_outcomes": [],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "7",
+        "canonical_latex": "7",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "hints": [
+        {
+          "stage": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Set your expression from part (a) equal to 48."
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Subtract 6 from both sides first."
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "display_math",
+              "latex": "6x+6=48,\\quad x=7"
+            }
+          ],
+          "mark_type": "B",
+          "mark_value": 1
+        }
+      ]
+    },
+    {
+      "position": 3,
+      "label": "c",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Find the area of the rectangle, in square centimetres."
+        }
+      ],
+      "marks": 1,
+      "primary_outcome": "5.3",
+      "secondary_outcomes": [
+        "5.2"
+      ],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "119",
+        "canonical_latex": "119",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "hints": [
+        {
+          "stage": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Substitute your value of "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x"
+            },
+            {
+              "type": "text",
+              "text": " into the length."
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "The area of a rectangle is its length multiplied by its width."
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Length "
+            },
+            {
+              "type": "inline_math",
+              "latex": "=2(7)+3=17"
+            },
+            {
+              "type": "text",
+              "text": " cm"
+            }
+          ],
+          "mark_type": null,
+          "mark_value": 0
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "display_math",
+              "latex": "\\text{Area}=17\\times 7=119\\text{ cm}^2"
+            }
+          ],
+          "mark_type": "B",
+          "mark_value": 1
+        }
+      ]
+    },
+    {
+      "position": 4,
+      "label": "d",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "A trapezium has parallel sides of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": " cm and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(x+6)"
+        },
+        {
+          "type": "text",
+          "text": " cm. Its area is equal to the area of the rectangle. Find the height of the trapezium, in cm."
+        }
+      ],
+      "marks": 2,
+      "primary_outcome": "5.3",
+      "secondary_outcomes": [
+        "5.1"
+      ],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "11.9",
+        "canonical_latex": "11.9",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "hints": [
+        {
+          "stage": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "The area of a trapezium is half the sum of the parallel sides multiplied by the height."
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Work out the two parallel sides using your value of x."
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "display_math",
+              "latex": "\\frac{1}{2}(7+13)h=119"
+            }
+          ],
+          "mark_type": "M",
+          "mark_value": 1
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "display_math",
+              "latex": "10h=119,\\quad h=11.9\\text{ cm}"
+            }
+          ],
+          "mark_type": "A",
+          "mark_value": 1
+        }
+      ]
+    }
+  ],
+  "total_marks": 6,
+  "assets": [],
+  "provenance": {
+    "authoring_method": "original_generated",
+    "style_references": [
+      "Style comparison with Singapore Sec 1 and Sec 2 school papers (December 2026); no text copied"
+    ],
+    "created_at": "2026-12-07T12:00:00+08:00",
+    "authored_by": "Claude",
+    "reviewed_at": null,
+    "reviewed_by": null,
+    "review_notes": null
+  }
+}

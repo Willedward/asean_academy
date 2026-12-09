@@ -344,7 +344,7 @@ export async function completeGuidedPracticeCorrectly(page: Page) {
 
 export async function startLessonPractice(page: Page, lessonKey: string) {
   await page.goto(`/lessons/${lessonKey}`);
-  await page.getByRole("button", { name: "Start draft practice" }).click();
+  await page.getByRole("button", { name: /^Start (draft )?practice/ }).click();
   await page.waitForURL(/\/practice\/[0-9a-f-]{36}$/);
   return sessionIdFromUrl(page);
 }

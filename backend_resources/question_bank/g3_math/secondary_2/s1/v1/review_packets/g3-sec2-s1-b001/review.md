@@ -178,7 +178,7 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 
 - Outcome: `1.8`
 - Difficulty: `2`
-- Marks: `2`
+- Marks: `4`
 - Mathematics decision: `pending`
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
@@ -222,7 +222,7 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 
 - Outcome: `1.8`
 - Difficulty: `2`
-- Marks: `2`
+- Marks: `4`
 - Mathematics decision: `pending`
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._

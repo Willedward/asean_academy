@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "revision": 1,
+  "revision": 3,
   "stable_key": "n4-l3-007",
   "bank_key": "g3-sec1-n4-v1",
   "curriculum_version": "g3_math_v1_draft",
@@ -9,28 +9,33 @@
   "primary_outcome": "4.3",
   "title": "Two-stage printing output",
   "difficulty": 3,
-  "calculator_allowed": true,
+  "calculator_allowed": false,
   "question_type": "structured",
   "status": "draft",
-  "stem": [],
+  "stem": [
+    {
+      "type": "text",
+      "text": "A printer produces 18 pages per minute for 25 minutes. It is then adjusted and produces 24 pages per minute for 15 minutes."
+    }
+  ],
   "parts": [
     {
       "position": 1,
-      "label": null,
+      "label": "a",
       "prompt": [
         {
           "type": "text",
-          "text": "A printer produces 18 pages per minute for 25 minutes. It is then adjusted and produces 24 pages per minute for 15 minutes. Find the total number of pages produced."
+          "text": "Find the number of pages printed in the first 25 minutes."
         }
       ],
-      "marks": 3,
+      "marks": 1,
       "primary_outcome": "4.3",
       "secondary_outcomes": [],
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "810",
-        "canonical_latex": "810\\text{ pages}",
+        "canonical_answer": "450",
+        "canonical_latex": "450",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -42,7 +47,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Find the output during each stage separately."
+              "text": "Pages printed is the rate multiplied by the time."
             }
           ]
         },
@@ -51,7 +56,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Calculate 18 times 25 and 24 times 15, then add the results."
+              "text": "Use the rate and the time for the first stage only."
             }
           ]
         }
@@ -62,7 +67,119 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "18\\times25=450"
+              "latex": "18\\times 25=450"
+            }
+          ],
+          "mark_type": "B",
+          "mark_value": 1
+        }
+      ]
+    },
+    {
+      "position": 2,
+      "label": "b",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Find the total number of pages printed."
+        }
+      ],
+      "marks": 1,
+      "primary_outcome": "4.3",
+      "secondary_outcomes": [],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "810",
+        "canonical_latex": "810",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "hints": [
+        {
+          "stage": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Find the pages printed in the second stage."
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Add the pages from both stages."
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "display_math",
+              "latex": "450+24\\times 15=450+360=810"
+            }
+          ],
+          "mark_type": "B",
+          "mark_value": 1
+        }
+      ]
+    },
+    {
+      "position": 3,
+      "label": "c",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Find the average printing rate over the whole 40 minutes, in pages per minute."
+        }
+      ],
+      "marks": 2,
+      "primary_outcome": "4.1",
+      "secondary_outcomes": [],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "20.25",
+        "canonical_latex": "20.25",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "hints": [
+        {
+          "stage": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "The average rate uses the total pages and the total time."
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Divide your answer to part (b) by the total time."
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "display_math",
+              "latex": "\\frac{810}{40}"
             }
           ],
           "mark_type": "M",
@@ -73,18 +190,7 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "24\\times15=360"
-            }
-          ],
-          "mark_type": "M",
-          "mark_value": 1
-        },
-        {
-          "position": 3,
-          "content": [
-            {
-              "type": "display_math",
-              "latex": "450+360=810\\text{ pages}"
+              "latex": "=20.25"
             }
           ],
           "mark_type": "A",
@@ -93,7 +199,7 @@
       ]
     }
   ],
-  "total_marks": 3,
+  "total_marks": 4,
   "assets": [],
   "provenance": {
     "authoring_method": "original_generated",
@@ -104,8 +210,8 @@
       "backend_resources/sample_papers/2022 Sec 2 Express Math EOY Canberra Secondary with Answers.pdf",
       "backend_resources/sample_papers/Math - Sec2 - SA2 - 2023 - Zhonghua Sec.pdf"
     ],
-    "created_at": "2026-10-12T01:23:34.602648Z",
-    "authored_by": "OpenAI Codex",
+    "created_at": "2026-12-07T12:00:00+08:00",
+    "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
     "review_notes": null

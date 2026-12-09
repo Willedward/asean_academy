@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "revision": 2,
+  "revision": 4,
   "stable_key": "n5-l3-028",
   "bank_key": "g3-sec1-n5-v1",
   "curriculum_version": "g3_math_v1_draft",
@@ -16,11 +16,11 @@
   "parts": [
     {
       "position": 1,
-      "label": null,
+      "label": "a",
       "prompt": [
         {
           "type": "text",
-          "text": "A chain of n identical triangles has perimeter values 3, 5, 7, 9, ... units for n = 1, 2, 3, 4. Find the perimeter for n triangles."
+          "text": "A chain of n identical triangles is made from matchsticks. The numbers of matchsticks needed are 3, 5, 7, 9, ... for n = 1, 2, 3, 4. Find the number of matchsticks needed for n triangles."
         }
       ],
       "marks": 3,
@@ -97,9 +97,88 @@
           "mark_value": 1
         }
       ]
+    },
+    {
+      "position": 2,
+      "label": "b",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Using the rule from part (a), find the signed change in output when "
+        },
+        {
+          "type": "inline_math",
+          "latex": "n"
+        },
+        {
+          "type": "text",
+          "text": " increases from 5 to 7."
+        }
+      ],
+      "marks": 2,
+      "primary_outcome": "5.5",
+      "secondary_outcomes": [],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "4",
+        "canonical_latex": "4",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "hints": [
+        {
+          "stage": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Find the output at each input separately."
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Subtract the earlier output from the later one and keep the sign."
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Find the output at each input separately."
+            },
+            {
+              "type": "inline_math",
+              "latex": "f(5)=2(5)+1=11"
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "mark_type": "A",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "inline_math",
+              "latex": "f(7)-f(5)=15-(11)=4"
+            }
+          ]
+        }
+      ]
     }
   ],
-  "total_marks": 3,
+  "total_marks": 5,
   "assets": [],
   "provenance": {
     "authoring_method": "original_generated",

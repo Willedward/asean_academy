@@ -162,7 +162,8 @@ def test_converse_items_are_text_only_and_nothing_else_in_g4_is(repository_root)
         question = json.loads(path.read_text(encoding="utf-8"))
         if text_only_reason(question):
             refused.append(question)
-    assert len(refused) == 28
+    # 26, not 28: the multi-part pilot rewrote g4-l2-512 and g4-l3-521 without answer codes.
+    assert len(refused) == 26
     for question in refused:
         assert question["primary_outcome"] == "4.2"
         assert "Enter 1 if it is right-angled" in question["parts"][0]["prompt"][0]["text"]
@@ -171,8 +172,9 @@ def test_converse_items_are_text_only_and_nothing_else_in_g4_is(repository_root)
 def test_audit_decisions_match_the_questions(repository_root):
     bank = repository_root / G4
     audit = json.loads((bank / "diagram_audit.json").read_text(encoding="utf-8"))
-    assert audit["audited_question_count"] == 104
-    assert len(audit["decisions"]) == 104
+    # 104 planned questions plus the December 2026 mixed-topic pilot question(s) (-mixed-b001).
+    assert audit["audited_question_count"] == 106
+    assert len(audit["decisions"]) == 106
     for decision in audit["decisions"]:
         assets = load(bank, decision["question_key"])["assets"]
         if decision["decision"] == "diagram_added":

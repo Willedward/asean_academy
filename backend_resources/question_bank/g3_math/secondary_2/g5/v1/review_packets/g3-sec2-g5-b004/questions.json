@@ -1,7 +1,7 @@
 [
   {
     "schema_version": "1.0.0",
-    "revision": 4,
+    "revision": 7,
     "stable_key": "g5-l1-517",
     "bank_key": "g3-sec2-g5-v1",
     "curriculum_version": "g3_math_v1_draft",
@@ -10,7 +10,7 @@
     "primary_outcome": "5.6",
     "title": "Surface area of a sphere",
     "difficulty": 1,
-    "calculator_allowed": true,
+    "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
     "stem": [
@@ -26,7 +26,7 @@
     "parts": [
       {
         "position": 1,
-        "label": null,
+        "label": "a",
         "prompt": [
           {
             "type": "text",
@@ -107,15 +107,86 @@
             "mark_value": 1
           }
         ]
+      },
+      {
+        "position": 2,
+        "label": "b",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "A repair patch covers one twelfth of the football’s surface. The patch area is a multiple of π square centimetres. What is the coefficient of π in its area?"
+          }
+        ],
+        "marks": 2,
+        "primary_outcome": "5.6",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "48",
+          "canonical_latex": "48",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": null
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "The surface area from part (a) represents the whole football."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Divide the full area coefficient by the number of equal patches that would cover the ball."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Divide the full area coefficient by the number of equal patches that would cover the ball."
+              },
+              {
+                "type": "display_math",
+                "latex": "576\\div12"
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "display_math",
+                "latex": "48"
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
       }
     ],
-    "total_marks": 1,
+    "total_marks": 3,
     "assets": [
       {
         "asset_key": "g5-l1-517-diagram",
         "kind": "geometry",
         "format": "svg",
-        "path": "assets/g5-l1-517-diagram-r4.svg",
+        "path": "assets/g5-l1-517-diagram-r7.svg",
         "alt_text": "Sphere with radius r = 12 cm drawn from the centre to the surface. Not drawn to scale.",
         "generation_spec": {
           "renderer": "nextscholar-mensuration-svg-v2",
@@ -138,6 +209,7 @@
           },
           "forbidden_visible_labels": [
             "576",
+            "48",
             "576π",
             "1809.6",
             "1809.56"
@@ -230,15 +302,15 @@
         "backend_resources/sample_papers/Math - Sec2 - SA2 - 2023 - Zhonghua Sec.pdf"
       ],
       "created_at": "2026-10-14T19:00:00+08:00",
-      "authored_by": "OpenAI Codex",
+      "authored_by": "Codex",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": "Diagram regenerated from the content data with nextscholar-mensuration-svg-v2; awaiting Mathematics and editorial review."
+      "review_notes": null
     }
   },
   {
     "schema_version": "1.0.0",
-    "revision": 4,
+    "revision": 6,
     "stable_key": "g5-l1-518",
     "bank_key": "g3-sec2-g5-v1",
     "curriculum_version": "g3_math_v1_draft",
@@ -247,7 +319,7 @@
     "primary_outcome": "5.6",
     "title": "Curved area of a hemisphere",
     "difficulty": 1,
-    "calculator_allowed": true,
+    "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
     "stem": [
@@ -263,7 +335,7 @@
     "parts": [
       {
         "position": 1,
-        "label": null,
+        "label": "a",
         "prompt": [
           {
             "type": "text",
@@ -336,15 +408,86 @@
             "mark_value": 1
           }
         ]
+      },
+      {
+        "position": 2,
+        "label": "b",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "A circular disc closes the flat face of this hemisphere. Its new total surface area is a multiple of π square centimetres. Find that multiple."
+          }
+        ],
+        "marks": 2,
+        "primary_outcome": "5.6",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "147",
+          "canonical_latex": "147",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": null
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Add the circular face to the curved surface."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "The coefficient of the disc area is the square of the radius."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Add the circular face to the curved surface."
+              },
+              {
+                "type": "inline_math",
+                "latex": "98+7^2"
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "inline_math",
+                "latex": "147"
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
       }
     ],
-    "total_marks": 1,
+    "total_marks": 3,
     "assets": [
       {
         "asset_key": "g5-l1-518-diagram",
         "kind": "geometry",
         "format": "svg",
-        "path": "assets/g5-l1-518-diagram-r4.svg",
+        "path": "assets/g5-l1-518-diagram-r6.svg",
         "alt_text": "Open hemisphere (a bowl) with radius r = 7 cm drawn from the centre of the rim to its edge. Not drawn to scale.",
         "generation_spec": {
           "renderer": "nextscholar-mensuration-svg-v2",
@@ -370,7 +513,8 @@
             "98",
             "98π",
             "307.9",
-            "307.88"
+            "307.88",
+            "147"
           ],
           "unknowns": [],
           "solids": [
@@ -456,15 +600,15 @@
         "backend_resources/sample_papers/Math - Sec2 - SA2 - 2023 - Zhonghua Sec.pdf"
       ],
       "created_at": "2026-10-14T19:00:00+08:00",
-      "authored_by": "OpenAI Codex",
+      "authored_by": "Codex",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": "Diagram regenerated from the content data with nextscholar-mensuration-svg-v2; awaiting Mathematics and editorial review."
+      "review_notes": null
     }
   },
   {
     "schema_version": "1.0.0",
-    "revision": 4,
+    "revision": 6,
     "stable_key": "g5-l1-519",
     "bank_key": "g3-sec2-g5-v1",
     "curriculum_version": "g3_math_v1_draft",
@@ -473,7 +617,7 @@
     "primary_outcome": "5.6",
     "title": "Volume of a pyramid",
     "difficulty": 1,
-    "calculator_allowed": true,
+    "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
     "stem": [
@@ -489,7 +633,7 @@
     "parts": [
       {
         "position": 1,
-        "label": null,
+        "label": "a",
         "prompt": [
           {
             "type": "text",
@@ -554,15 +698,86 @@
             "mark_value": 1
           }
         ]
+      },
+      {
+        "position": 2,
+        "label": "b",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "The pyramid is melted down to form a prism with the same base area. Assuming all material is used, find the prism height in centimetres."
+          }
+        ],
+        "marks": 2,
+        "primary_outcome": "5.6",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "3",
+          "canonical_latex": "3",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": null
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "The two solids have the same volume."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "A prism with this base and the full pyramid height would have three times the required volume."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "The two solids have the same volume."
+              },
+              {
+                "type": "inline_math",
+                "latex": "60\\div 20"
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "inline_math",
+                "latex": "3"
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
       }
     ],
-    "total_marks": 1,
+    "total_marks": 3,
     "assets": [
       {
         "asset_key": "g5-l1-519-diagram",
         "kind": "geometry",
         "format": "svg",
-        "path": "assets/g5-l1-519-diagram-r4.svg",
+        "path": "assets/g5-l1-519-diagram-r6.svg",
         "alt_text": "Pyramid with base area 20 cm² and perpendicular height h = 9 cm from the apex to the centre of the base, right angle marked. Hidden edges are dashed. Not drawn to scale.",
         "generation_spec": {
           "renderer": "nextscholar-mensuration-svg-v2",
@@ -592,7 +807,8 @@
             }
           },
           "forbidden_visible_labels": [
-            "60"
+            "60",
+            "3"
           ],
           "unknowns": [],
           "solids": [
@@ -812,15 +1028,15 @@
         "backend_resources/sample_papers/Math - Sec2 - SA2 - 2023 - Zhonghua Sec.pdf"
       ],
       "created_at": "2026-10-14T19:00:00+08:00",
-      "authored_by": "OpenAI Codex",
+      "authored_by": "Codex",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": "Diagram regenerated from the content data with nextscholar-mensuration-svg-v2; awaiting Mathematics and editorial review."
+      "review_notes": null
     }
   },
   {
     "schema_version": "1.0.0",
-    "revision": 4,
+    "revision": 6,
     "stable_key": "g5-l1-520",
     "bank_key": "g3-sec2-g5-v1",
     "curriculum_version": "g3_math_v1_draft",
@@ -829,7 +1045,7 @@
     "primary_outcome": "5.6",
     "title": "Rectangular pyramid volume",
     "difficulty": 1,
-    "calculator_allowed": true,
+    "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
     "stem": [
@@ -845,7 +1061,7 @@
     "parts": [
       {
         "position": 1,
-        "label": null,
+        "label": "a",
         "prompt": [
           {
             "type": "text",
@@ -918,15 +1134,86 @@
             "mark_value": 1
           }
         ]
+      },
+      {
+        "position": 2,
+        "label": "b",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "The pyramid is melted down to form a prism with the same base area. Assuming all material is used, find the prism height in centimetres."
+          }
+        ],
+        "marks": 2,
+        "primary_outcome": "5.6",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "11/3",
+          "canonical_latex": "\\frac{11}{3}",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": null
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "The two solids have the same volume."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "A prism with this base and the full pyramid height would have three times the required volume."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "The two solids have the same volume."
+              },
+              {
+                "type": "inline_math",
+                "latex": "110\\div 30"
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "inline_math",
+                "latex": "\\frac{11}{3}"
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
       }
     ],
-    "total_marks": 1,
+    "total_marks": 3,
     "assets": [
       {
         "asset_key": "g5-l1-520-diagram",
         "kind": "geometry",
         "format": "svg",
-        "path": "assets/g5-l1-520-diagram-r4.svg",
+        "path": "assets/g5-l1-520-diagram-r6.svg",
         "alt_text": "Right pyramid on a rectangular base 5 cm by 6 cm. The perpendicular height h = 11 cm runs from the apex to the centre of the base, with the right angle marked. Hidden edges are dashed. Not drawn to scale.",
         "generation_spec": {
           "renderer": "nextscholar-mensuration-svg-v2",
@@ -969,7 +1256,8 @@
           },
           "forbidden_visible_labels": [
             "110",
-            "30"
+            "30",
+            "11/3"
           ],
           "unknowns": [],
           "solids": [
@@ -1193,15 +1481,15 @@
         "backend_resources/sample_papers/Math - Sec2 - SA2 - 2023 - Zhonghua Sec.pdf"
       ],
       "created_at": "2026-10-14T19:00:00+08:00",
-      "authored_by": "OpenAI Codex",
+      "authored_by": "Codex",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": "Diagram regenerated from the content data with nextscholar-mensuration-svg-v2; awaiting Mathematics and editorial review."
+      "review_notes": null
     }
   },
   {
     "schema_version": "1.0.0",
-    "revision": 4,
+    "revision": 6,
     "stable_key": "g5-l1-521",
     "bank_key": "g3-sec2-g5-v1",
     "curriculum_version": "g3_math_v1_draft",
@@ -1210,7 +1498,7 @@
     "primary_outcome": "5.6",
     "title": "Surface area of a sphere",
     "difficulty": 1,
-    "calculator_allowed": true,
+    "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
     "stem": [
@@ -1226,7 +1514,7 @@
     "parts": [
       {
         "position": 1,
-        "label": null,
+        "label": "a",
         "prompt": [
           {
             "type": "text",
@@ -1307,15 +1595,86 @@
             "mark_value": 1
           }
         ]
+      },
+      {
+        "position": 2,
+        "label": "b",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "A second sphere has twice this radius. By what percentage does its surface area exceed that of the original sphere?"
+          }
+        ],
+        "marks": 2,
+        "primary_outcome": "5.6",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "300",
+          "canonical_latex": "300",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": null
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Surface area depends on the square of the radius."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Compare the increase in area with the original area."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "The area multiplier is the square of the radius multiplier."
+              },
+              {
+                "type": "inline_math",
+                "latex": "(2^2-1)\\times100"
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "inline_math",
+                "latex": "300"
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
       }
     ],
-    "total_marks": 1,
+    "total_marks": 3,
     "assets": [
       {
         "asset_key": "g5-l1-521-diagram",
         "kind": "geometry",
         "format": "svg",
-        "path": "assets/g5-l1-521-diagram-r4.svg",
+        "path": "assets/g5-l1-521-diagram-r6.svg",
         "alt_text": "Sphere with radius r = 8 cm drawn from the centre to the surface. Not drawn to scale.",
         "generation_spec": {
           "renderer": "nextscholar-mensuration-svg-v2",
@@ -1340,7 +1699,8 @@
             "256",
             "256π",
             "804.2",
-            "804.25"
+            "804.25",
+            "300"
           ],
           "unknowns": [],
           "solids": [
@@ -1430,15 +1790,15 @@
         "backend_resources/sample_papers/Math - Sec2 - SA2 - 2023 - Zhonghua Sec.pdf"
       ],
       "created_at": "2026-10-14T19:00:00+08:00",
-      "authored_by": "OpenAI Codex",
+      "authored_by": "Codex",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": "Diagram regenerated from the content data with nextscholar-mensuration-svg-v2; awaiting Mathematics and editorial review."
+      "review_notes": null
     }
   },
   {
     "schema_version": "1.0.0",
-    "revision": 4,
+    "revision": 5,
     "stable_key": "g5-l2-524",
     "bank_key": "g3-sec2-g5-v1",
     "curriculum_version": "g3_math_v1_draft",
@@ -1447,7 +1807,7 @@
     "primary_outcome": "5.6",
     "title": "Sphere volume from diameter",
     "difficulty": 2,
-    "calculator_allowed": true,
+    "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
     "stem": [
@@ -1467,21 +1827,21 @@
         "prompt": [
           {
             "type": "text",
-            "text": "A beach ball is blown up until it is firm. The spherical ball has diameter 24 cm. Find its volume in cm³, correct to 1 decimal place."
+            "text": "A beach ball is blown up until it is firm. The spherical ball has diameter 24 cm. Find its volume in cm³. Leave your answer in terms of π."
           }
         ],
         "marks": 2,
         "primary_outcome": "5.6",
         "secondary_outcomes": [],
         "response": {
-          "type": "numeric",
-          "comparison_mode": "rounded_dp",
-          "canonical_answer": "7238.2",
-          "canonical_latex": "7238.2",
-          "accepted_answers": [],
-          "absolute_tolerance": null,
-          "rounding_precision": 1,
-          "unit": null
+          "type": "algebraic_expression",
+          "comparison_mode": "exact_surd",
+          "canonical_expression": "2304\\pi",
+          "canonical_latex": "2304\\pi",
+          "variables": [],
+          "domain_constraints": [],
+          "accepted_equivalents": [],
+          "checker_config": {}
         },
         "hints": [
           {
@@ -1532,7 +1892,7 @@
             "content": [
               {
                 "type": "display_math",
-                "latex": "V=7238.229\\ldots=7238.2\\text{ cm}^3"
+                "latex": "V=2304\\pi\\text{ cm}^3"
               }
             ],
             "mark_type": "A",
@@ -1547,7 +1907,7 @@
         "asset_key": "g5-l2-524-diagram",
         "kind": "geometry",
         "format": "svg",
-        "path": "assets/g5-l2-524-diagram-r4.svg",
+        "path": "assets/g5-l2-524-diagram-r5.svg",
         "alt_text": "Sphere with a full diameter d = 24 cm drawn through the centre from one side of the surface to the other. Not drawn to scale.",
         "generation_spec": {
           "renderer": "nextscholar-mensuration-svg-v2",
@@ -1684,7 +2044,7 @@
   },
   {
     "schema_version": "1.0.0",
-    "revision": 4,
+    "revision": 7,
     "stable_key": "g5-l2-525",
     "bank_key": "g3-sec2-g5-v1",
     "curriculum_version": "g3_math_v1_draft",
@@ -1693,7 +2053,7 @@
     "primary_outcome": "5.6",
     "title": "Rectangular pyramid volume",
     "difficulty": 2,
-    "calculator_allowed": true,
+    "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
     "stem": [
@@ -1709,7 +2069,7 @@
     "parts": [
       {
         "position": 1,
-        "label": null,
+        "label": "a",
         "prompt": [
           {
             "type": "text",
@@ -1785,15 +2145,86 @@
             "mark_value": 1
           }
         ]
+      },
+      {
+        "position": 2,
+        "label": "b",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "Half the material from the column tip is recast as four identical ornaments with no waste. Find the volume of one ornament in cm³."
+          }
+        ],
+        "marks": 2,
+        "primary_outcome": "5.6",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "15",
+          "canonical_latex": "15",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": null
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "First determine the volume available for the four ornaments."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Share half the original pyramid volume equally among all four ornaments."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Share half the original pyramid volume equally among all four ornaments."
+              },
+              {
+                "type": "display_math",
+                "latex": "120\\div2\\div4"
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "display_math",
+                "latex": "15"
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
       }
     ],
-    "total_marks": 2,
+    "total_marks": 4,
     "assets": [
       {
         "asset_key": "g5-l2-525-diagram",
         "kind": "geometry",
         "format": "svg",
-        "path": "assets/g5-l2-525-diagram-r4.svg",
+        "path": "assets/g5-l2-525-diagram-r7.svg",
         "alt_text": "Right pyramid on a rectangular base 4 cm by 5 cm. The perpendicular height h = 18 cm runs from the apex to the centre of the base, with the right angle marked. Hidden edges are dashed. Not drawn to scale.",
         "generation_spec": {
           "renderer": "nextscholar-mensuration-svg-v2",
@@ -1836,6 +2267,7 @@
           },
           "forbidden_visible_labels": [
             "120",
+            "15",
             "20"
           ],
           "unknowns": [],
@@ -2060,15 +2492,15 @@
         "backend_resources/sample_papers/Math - Sec2 - SA2 - 2023 - Zhonghua Sec.pdf"
       ],
       "created_at": "2026-10-14T19:00:00+08:00",
-      "authored_by": "OpenAI Codex",
+      "authored_by": "Codex",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": "Pre-review cleanup: context rewritten, worked steps split by mark, duplicate dimensions varied where listed; awaiting Mathematics and editorial review."
+      "review_notes": null
     }
   },
   {
     "schema_version": "1.0.0",
-    "revision": 4,
+    "revision": 5,
     "stable_key": "g5-l2-526",
     "bank_key": "g3-sec2-g5-v1",
     "curriculum_version": "g3_math_v1_draft",
@@ -2077,7 +2509,7 @@
     "primary_outcome": "5.6",
     "title": "Cone volume",
     "difficulty": 2,
-    "calculator_allowed": true,
+    "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
     "stem": [
@@ -2097,21 +2529,21 @@
         "prompt": [
           {
             "type": "text",
-            "text": "A shallow dish filled with sauce is shaped as a cone. The cone has radius 8 cm and perpendicular height 6 cm. Find its volume in cm³, correct to 1 decimal place."
+            "text": "A shallow dish filled with sauce is shaped as a cone. The cone has radius 8 cm and perpendicular height 6 cm. Find its volume in cm³. Leave your answer in terms of π."
           }
         ],
         "marks": 2,
         "primary_outcome": "5.6",
         "secondary_outcomes": [],
         "response": {
-          "type": "numeric",
-          "comparison_mode": "rounded_dp",
-          "canonical_answer": "402.1",
-          "canonical_latex": "402.1",
-          "accepted_answers": [],
-          "absolute_tolerance": null,
-          "rounding_precision": 1,
-          "unit": null
+          "type": "algebraic_expression",
+          "comparison_mode": "exact_surd",
+          "canonical_expression": "128\\pi",
+          "canonical_latex": "128\\pi",
+          "variables": [],
+          "domain_constraints": [],
+          "accepted_equivalents": [],
+          "checker_config": {}
         },
         "hints": [
           {
@@ -2136,7 +2568,7 @@
               },
               {
                 "type": "text",
-                "text": ", then round only the final answer."
+                "text": "; leave π in your answer."
               }
             ]
           }
@@ -2162,7 +2594,7 @@
             "content": [
               {
                 "type": "display_math",
-                "latex": "V=402.124\\ldots=402.1\\text{ cm}^3"
+                "latex": "V=128\\pi\\text{ cm}^3"
               }
             ],
             "mark_type": "A",
@@ -2177,7 +2609,7 @@
         "asset_key": "g5-l2-526-diagram",
         "kind": "geometry",
         "format": "svg",
-        "path": "assets/g5-l2-526-diagram-r4.svg",
+        "path": "assets/g5-l2-526-diagram-r5.svg",
         "alt_text": "Cone with base radius r = 8 cm and perpendicular height h = 6 cm from the vertex to the centre of the base, right angle marked. The hidden half of the base is dashed. Not drawn to scale.",
         "generation_spec": {
           "renderer": "nextscholar-mensuration-svg-v2",
@@ -2382,7 +2814,7 @@
   },
   {
     "schema_version": "1.0.0",
-    "revision": 4,
+    "revision": 5,
     "stable_key": "g5-l2-527",
     "bank_key": "g3-sec2-g5-v1",
     "curriculum_version": "g3_math_v1_draft",
@@ -2391,7 +2823,7 @@
     "primary_outcome": "5.6",
     "title": "Curved surface area of a cone",
     "difficulty": 2,
-    "calculator_allowed": true,
+    "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
     "stem": [
@@ -2411,21 +2843,21 @@
         "prompt": [
           {
             "type": "text",
-            "text": "Canvas covers the sloping surface of a wide tent model. The tent is a cone, and the cone has radius 15 cm and slant height 17 cm. Find its curved surface area in cm², correct to 1 decimal place."
+            "text": "Canvas covers the sloping surface of a wide tent model. The tent is a cone, and the cone has radius 15 cm and slant height 17 cm. Find its curved surface area in cm². Leave your answer in terms of π."
           }
         ],
         "marks": 2,
         "primary_outcome": "5.6",
         "secondary_outcomes": [],
         "response": {
-          "type": "numeric",
-          "comparison_mode": "rounded_dp",
-          "canonical_answer": "801.1",
-          "canonical_latex": "801.1",
-          "accepted_answers": [],
-          "absolute_tolerance": null,
-          "rounding_precision": 1,
-          "unit": null
+          "type": "algebraic_expression",
+          "comparison_mode": "exact_surd",
+          "canonical_expression": "255\\pi",
+          "canonical_latex": "255\\pi",
+          "variables": [],
+          "domain_constraints": [],
+          "accepted_equivalents": [],
+          "checker_config": {}
         },
         "hints": [
           {
@@ -2476,7 +2908,7 @@
             "content": [
               {
                 "type": "display_math",
-                "latex": "A=801.106\\ldots=801.1\\text{ cm}^2"
+                "latex": "A=255\\pi\\text{ cm}^2"
               }
             ],
             "mark_type": "A",
@@ -2491,7 +2923,7 @@
         "asset_key": "g5-l2-527-diagram",
         "kind": "geometry",
         "format": "svg",
-        "path": "assets/g5-l2-527-diagram-r4.svg",
+        "path": "assets/g5-l2-527-diagram-r5.svg",
         "alt_text": "Cone with base radius r = 15 cm and slant height l = 17 cm marked along the sloping surface from the vertex to the edge of the base. Not drawn to scale.",
         "generation_spec": {
           "renderer": "nextscholar-mensuration-svg-v2",
@@ -2669,7 +3101,7 @@
   },
   {
     "schema_version": "1.0.0",
-    "revision": 4,
+    "revision": 5,
     "stable_key": "g5-l2-528",
     "bank_key": "g3-sec2-g5-v1",
     "curriculum_version": "g3_math_v1_draft",
@@ -2678,7 +3110,7 @@
     "primary_outcome": "5.6",
     "title": "Sphere volume from diameter",
     "difficulty": 2,
-    "calculator_allowed": true,
+    "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
     "stem": [
@@ -2698,21 +3130,21 @@
         "prompt": [
           {
             "type": "text",
-            "text": "A clay pot for storing rice is round. The spherical pot has diameter 18 cm. Find its volume in cm³, correct to 1 decimal place."
+            "text": "A clay pot for storing rice is round. The spherical pot has diameter 18 cm. Find its volume in cm³. Leave your answer in terms of π."
           }
         ],
         "marks": 2,
         "primary_outcome": "5.6",
         "secondary_outcomes": [],
         "response": {
-          "type": "numeric",
-          "comparison_mode": "rounded_dp",
-          "canonical_answer": "3053.6",
-          "canonical_latex": "3053.6",
-          "accepted_answers": [],
-          "absolute_tolerance": null,
-          "rounding_precision": 1,
-          "unit": null
+          "type": "algebraic_expression",
+          "comparison_mode": "exact_surd",
+          "canonical_expression": "972\\pi",
+          "canonical_latex": "972\\pi",
+          "variables": [],
+          "domain_constraints": [],
+          "accepted_equivalents": [],
+          "checker_config": {}
         },
         "hints": [
           {
@@ -2763,7 +3195,7 @@
             "content": [
               {
                 "type": "display_math",
-                "latex": "V=3053.628\\ldots=3053.6\\text{ cm}^3"
+                "latex": "V=972\\pi\\text{ cm}^3"
               }
             ],
             "mark_type": "A",
@@ -2778,7 +3210,7 @@
         "asset_key": "g5-l2-528-diagram",
         "kind": "geometry",
         "format": "svg",
-        "path": "assets/g5-l2-528-diagram-r4.svg",
+        "path": "assets/g5-l2-528-diagram-r5.svg",
         "alt_text": "Sphere with a full diameter d = 18 cm drawn through the centre from one side of the surface to the other. Not drawn to scale.",
         "generation_spec": {
           "renderer": "nextscholar-mensuration-svg-v2",
@@ -2915,7 +3347,7 @@
   },
   {
     "schema_version": "1.0.0",
-    "revision": 4,
+    "revision": 6,
     "stable_key": "g5-l2-529",
     "bank_key": "g3-sec2-g5-v1",
     "curriculum_version": "g3_math_v1_draft",
@@ -2924,7 +3356,7 @@
     "primary_outcome": "5.6",
     "title": "Rectangular pyramid volume",
     "difficulty": 2,
-    "calculator_allowed": true,
+    "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
     "stem": [
@@ -2940,7 +3372,7 @@
     "parts": [
       {
         "position": 1,
-        "label": null,
+        "label": "a",
         "prompt": [
           {
             "type": "text",
@@ -3016,15 +3448,86 @@
             "mark_value": 1
           }
         ]
+      },
+      {
+        "position": 2,
+        "label": "b",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "The pyramid is melted down to form a prism with the same base area. Assuming all material is used, find the prism height in centimetres."
+          }
+        ],
+        "marks": 2,
+        "primary_outcome": "5.6",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "5",
+          "canonical_latex": "5",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": null
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "The two solids have the same volume."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "A prism with this base and the full pyramid height would have three times the required volume."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "The two solids have the same volume."
+              },
+              {
+                "type": "inline_math",
+                "latex": "280\\div 56"
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "inline_math",
+                "latex": "5"
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
       }
     ],
-    "total_marks": 2,
+    "total_marks": 4,
     "assets": [
       {
         "asset_key": "g5-l2-529-diagram",
         "kind": "geometry",
         "format": "svg",
-        "path": "assets/g5-l2-529-diagram-r4.svg",
+        "path": "assets/g5-l2-529-diagram-r6.svg",
         "alt_text": "Right pyramid on a rectangular base 8 cm by 7 cm. The perpendicular height h = 15 cm runs from the apex to the centre of the base, with the right angle marked. Hidden edges are dashed. Not drawn to scale.",
         "generation_spec": {
           "renderer": "nextscholar-mensuration-svg-v2",
@@ -3067,7 +3570,8 @@
           },
           "forbidden_visible_labels": [
             "280",
-            "56"
+            "56",
+            "5"
           ],
           "unknowns": [],
           "solids": [
@@ -3291,15 +3795,15 @@
         "backend_resources/sample_papers/Math - Sec2 - SA2 - 2023 - Zhonghua Sec.pdf"
       ],
       "created_at": "2026-10-14T19:00:00+08:00",
-      "authored_by": "OpenAI Codex",
+      "authored_by": "Codex",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": "Pre-review cleanup: context rewritten, worked steps split by mark, duplicate dimensions varied where listed; awaiting Mathematics and editorial review."
+      "review_notes": null
     }
   },
   {
     "schema_version": "1.0.0",
-    "revision": 4,
+    "revision": 5,
     "stable_key": "g5-l2-530",
     "bank_key": "g3-sec2-g5-v1",
     "curriculum_version": "g3_math_v1_draft",
@@ -3308,7 +3812,7 @@
     "primary_outcome": "5.6",
     "title": "Cone volume",
     "difficulty": 2,
-    "calculator_allowed": true,
+    "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
     "stem": [
@@ -3328,21 +3832,21 @@
         "prompt": [
           {
             "type": "text",
-            "text": "A toy set includes a solid wooden cone. The cone has radius 5 cm and perpendicular height 12 cm. Find its volume in cm³, correct to 1 decimal place."
+            "text": "A toy set includes a solid wooden cone. The cone has radius 5 cm and perpendicular height 12 cm. Find its volume in cm³. Leave your answer in terms of π."
           }
         ],
         "marks": 2,
         "primary_outcome": "5.6",
         "secondary_outcomes": [],
         "response": {
-          "type": "numeric",
-          "comparison_mode": "rounded_dp",
-          "canonical_answer": "314.2",
-          "canonical_latex": "314.2",
-          "accepted_answers": [],
-          "absolute_tolerance": null,
-          "rounding_precision": 1,
-          "unit": null
+          "type": "algebraic_expression",
+          "comparison_mode": "exact_surd",
+          "canonical_expression": "100\\pi",
+          "canonical_latex": "100\\pi",
+          "variables": [],
+          "domain_constraints": [],
+          "accepted_equivalents": [],
+          "checker_config": {}
         },
         "hints": [
           {
@@ -3367,7 +3871,7 @@
               },
               {
                 "type": "text",
-                "text": ", then round only the final answer."
+                "text": "; leave π in your answer."
               }
             ]
           }
@@ -3393,7 +3897,7 @@
             "content": [
               {
                 "type": "display_math",
-                "latex": "V=314.159\\ldots=314.2\\text{ cm}^3"
+                "latex": "V=100\\pi\\text{ cm}^3"
               }
             ],
             "mark_type": "A",
@@ -3408,7 +3912,7 @@
         "asset_key": "g5-l2-530-diagram",
         "kind": "geometry",
         "format": "svg",
-        "path": "assets/g5-l2-530-diagram-r4.svg",
+        "path": "assets/g5-l2-530-diagram-r5.svg",
         "alt_text": "Cone with base radius r = 5 cm and perpendicular height h = 12 cm from the vertex to the centre of the base, right angle marked. The hidden half of the base is dashed. Not drawn to scale.",
         "generation_spec": {
           "renderer": "nextscholar-mensuration-svg-v2",
@@ -3613,7 +4117,7 @@
   },
   {
     "schema_version": "1.0.0",
-    "revision": 4,
+    "revision": 5,
     "stable_key": "g5-l2-531",
     "bank_key": "g3-sec2-g5-v1",
     "curriculum_version": "g3_math_v1_draft",
@@ -3622,7 +4126,7 @@
     "primary_outcome": "5.6",
     "title": "Curved surface area of a cone",
     "difficulty": 2,
-    "calculator_allowed": true,
+    "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
     "stem": [
@@ -3642,21 +4146,21 @@
         "prompt": [
           {
             "type": "text",
-            "text": "A spire on a model building is shaped as a cone. The cone has radius 10 cm and slant height 26 cm. Find its curved surface area in cm², correct to 1 decimal place."
+            "text": "A spire on a model building is shaped as a cone. The cone has radius 10 cm and slant height 26 cm. Find its curved surface area in cm². Leave your answer in terms of π."
           }
         ],
         "marks": 2,
         "primary_outcome": "5.6",
         "secondary_outcomes": [],
         "response": {
-          "type": "numeric",
-          "comparison_mode": "rounded_dp",
-          "canonical_answer": "816.8",
-          "canonical_latex": "816.8",
-          "accepted_answers": [],
-          "absolute_tolerance": null,
-          "rounding_precision": 1,
-          "unit": null
+          "type": "algebraic_expression",
+          "comparison_mode": "exact_surd",
+          "canonical_expression": "260\\pi",
+          "canonical_latex": "260\\pi",
+          "variables": [],
+          "domain_constraints": [],
+          "accepted_equivalents": [],
+          "checker_config": {}
         },
         "hints": [
           {
@@ -3707,7 +4211,7 @@
             "content": [
               {
                 "type": "display_math",
-                "latex": "A=816.814\\ldots=816.8\\text{ cm}^2"
+                "latex": "A=260\\pi\\text{ cm}^2"
               }
             ],
             "mark_type": "A",
@@ -3722,7 +4226,7 @@
         "asset_key": "g5-l2-531-diagram",
         "kind": "geometry",
         "format": "svg",
-        "path": "assets/g5-l2-531-diagram-r4.svg",
+        "path": "assets/g5-l2-531-diagram-r5.svg",
         "alt_text": "Cone with base radius r = 10 cm and slant height l = 26 cm marked along the sloping surface from the vertex to the edge of the base. Not drawn to scale.",
         "generation_spec": {
           "renderer": "nextscholar-mensuration-svg-v2",
@@ -3900,7 +4404,7 @@
   },
   {
     "schema_version": "1.0.0",
-    "revision": 4,
+    "revision": 5,
     "stable_key": "g5-l3-525",
     "bank_key": "g3-sec2-g5-v1",
     "curriculum_version": "g3_math_v1_draft",
@@ -3909,7 +4413,7 @@
     "primary_outcome": "5.6",
     "title": "Convert a sphere volume",
     "difficulty": 3,
-    "calculator_allowed": true,
+    "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
     "stem": [
@@ -3929,21 +4433,21 @@
         "prompt": [
           {
             "type": "text",
-            "text": "A rainwater tank is shaped as a sphere, measured on the inside. The sphere has radius 80 cm. Find its volume in m³, correct to 1 decimal place."
+            "text": "A rainwater tank is shaped as a sphere, measured on the inside. The sphere has radius 60 cm. Find its volume in m³. Leave your answer in terms of π."
           }
         ],
         "marks": 3,
         "primary_outcome": "5.6",
         "secondary_outcomes": [],
         "response": {
-          "type": "numeric",
-          "comparison_mode": "rounded_dp",
-          "canonical_answer": "2.1",
-          "canonical_latex": "2.1",
-          "accepted_answers": [],
-          "absolute_tolerance": null,
-          "rounding_precision": 1,
-          "unit": null
+          "type": "algebraic_expression",
+          "comparison_mode": "exact_surd",
+          "canonical_expression": "0.288\\pi",
+          "canonical_latex": "0.288\\pi",
+          "variables": [],
+          "domain_constraints": [],
+          "accepted_equivalents": [],
+          "checker_config": {}
         },
         "hints": [
           {
@@ -3951,7 +4455,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Calculate in cubic centimetres before converting."
+                "text": "Calculate in cubic centimetres before converting, keeping π in your working."
               }
             ]
           },
@@ -3975,7 +4479,7 @@
               },
               {
                 "type": "display_math",
-                "latex": "V=\\frac43\\pi(80)^3=2144660.6\\ldots\\text{ cm}^3"
+                "latex": "V=\\frac43\\pi(60)^3=288000\\pi\\text{ cm}^3"
               }
             ],
             "mark_type": "M",
@@ -3990,7 +4494,7 @@
               },
               {
                 "type": "display_math",
-                "latex": "V=2144660.6\\ldots\\div1\\,000\\,000=2.1447\\ldots\\text{ m}^3"
+                "latex": "V=288000\\pi\\div1\\,000\\,000=0.288\\pi\\text{ m}^3"
               }
             ],
             "mark_type": "M",
@@ -4001,7 +4505,7 @@
             "content": [
               {
                 "type": "display_math",
-                "latex": "V=2.1\\text{ m}^3"
+                "latex": "V=0.288\\pi\\text{ m}^3"
               }
             ],
             "mark_type": "A",
@@ -4016,8 +4520,8 @@
         "asset_key": "g5-l3-525-diagram",
         "kind": "geometry",
         "format": "svg",
-        "path": "assets/g5-l3-525-diagram-r4.svg",
-        "alt_text": "Sphere with radius r = 80 cm drawn from the centre to the surface. Not drawn to scale.",
+        "path": "assets/g5-l3-525-diagram-r5.svg",
+        "alt_text": "Sphere with radius r = 60 cm drawn from the centre to the surface. Not drawn to scale.",
         "generation_spec": {
           "renderer": "nextscholar-mensuration-svg-v2",
           "diagram_kind": "sphere",
@@ -4026,7 +4530,7 @@
           "template": "sphere_volume_radius",
           "inputs": {
             "radius": {
-              "value": 80,
+              "value": 60,
               "unit": "cm"
             },
             "answer_unit": "m³"
@@ -4034,18 +4538,18 @@
           "not_to_scale": true,
           "dimensions": {
             "radius": {
-              "value": 80,
+              "value": 60,
               "unit": "cm"
             },
             "answer_unit": "m³"
           },
           "forbidden_visible_labels": [
-            "2.1",
-            "2.14",
-            "0.8 m",
-            "2144660.6",
-            "2144660.58",
-            "682666.666667π"
+            "0.9",
+            "0.90",
+            "0.6 m",
+            "904778.7",
+            "904778.68",
+            "288000π"
           ],
           "unknowns": [],
           "solids": [
@@ -4100,7 +4604,7 @@
           "right_angles": [],
           "labels": [
             {
-              "text": "r = 80 cm",
+              "text": "r = 60 cm",
               "target": "segment:OE"
             }
           ],
@@ -4120,7 +4624,7 @@
           ],
           "min_phone_font_px": 13.13
         },
-        "sha256": "4d4ecabd2f02063789e4a1a67def4da0c313e61c43b89531d0d2af1e5283e15d",
+        "sha256": "25bc35bd74cc47c271ba66d6f6fe4bb058ae9a16cf90ad7ec5d2b61e8276f73e",
         "width": 600,
         "height": 460
       }
@@ -4143,7 +4647,7 @@
   },
   {
     "schema_version": "1.0.0",
-    "revision": 4,
+    "revision": 5,
     "stable_key": "g5-l3-526",
     "bank_key": "g3-sec2-g5-v1",
     "curriculum_version": "g3_math_v1_draft",
@@ -4152,7 +4656,7 @@
     "primary_outcome": "5.6",
     "title": "Total surface area of a cone",
     "difficulty": 3,
-    "calculator_allowed": true,
+    "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
     "stem": [
@@ -4172,21 +4676,21 @@
         "prompt": [
           {
             "type": "text",
-            "text": "A museum transport display includes a solid cone. The closed cone has radius 8 cm and perpendicular height 15 cm. Find its total surface area in cm², correct to 1 decimal place."
+            "text": "A museum transport display includes a solid cone. The closed cone has radius 8 cm and perpendicular height 15 cm. Find its total surface area in cm². Leave your answer in terms of π."
           }
         ],
         "marks": 3,
         "primary_outcome": "5.6",
         "secondary_outcomes": [],
         "response": {
-          "type": "numeric",
-          "comparison_mode": "rounded_dp",
-          "canonical_answer": "628.3",
-          "canonical_latex": "628.3",
-          "accepted_answers": [],
-          "absolute_tolerance": null,
-          "rounding_precision": 1,
-          "unit": null
+          "type": "algebraic_expression",
+          "comparison_mode": "exact_surd",
+          "canonical_expression": "200\\pi",
+          "canonical_latex": "200\\pi",
+          "variables": [],
+          "domain_constraints": [],
+          "accepted_equivalents": [],
+          "checker_config": {}
         },
         "hints": [
           {
@@ -4268,7 +4772,7 @@
             "content": [
               {
                 "type": "display_math",
-                "latex": "S=628.319\\ldots=628.3\\text{ cm}^2"
+                "latex": "S=200\\pi\\text{ cm}^2"
               }
             ],
             "mark_type": "A",
@@ -4283,7 +4787,7 @@
         "asset_key": "g5-l3-526-diagram",
         "kind": "geometry",
         "format": "svg",
-        "path": "assets/g5-l3-526-diagram-r4.svg",
+        "path": "assets/g5-l3-526-diagram-r5.svg",
         "alt_text": "Closed cone with base radius r = 8 cm and perpendicular height h = 15 cm from the vertex to the centre of the base, right angle marked. The slant edge is drawn but not labelled. Not drawn to scale.",
         "generation_spec": {
           "renderer": "nextscholar-mensuration-svg-v2",
@@ -4494,7 +4998,7 @@
   },
   {
     "schema_version": "1.0.0",
-    "revision": 4,
+    "revision": 6,
     "stable_key": "g5-l3-527",
     "bank_key": "g3-sec2-g5-v1",
     "curriculum_version": "g3_math_v1_draft",
@@ -4503,7 +5007,7 @@
     "primary_outcome": "5.6",
     "title": "Find a pyramid’s height",
     "difficulty": 3,
-    "calculator_allowed": true,
+    "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
     "stem": [
@@ -4519,7 +5023,7 @@
     "parts": [
       {
         "position": 1,
-        "label": null,
+        "label": "a",
         "prompt": [
           {
             "type": "text",
@@ -4618,15 +5122,86 @@
             "mark_value": 1
           }
         ]
+      },
+      {
+        "position": 2,
+        "label": "b",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "The same material is reshaped into a pyramid with the same height and twice the original base length. What must its new base width be, in centimetres?"
+          }
+        ],
+        "marks": 2,
+        "primary_outcome": "5.6",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "5/2",
+          "canonical_latex": "\\frac{5}{2}",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": null
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Keep the product of base area and height fixed."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Recover the new width from the original volume and the doubled length."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Keep the product of base area and height fixed."
+              },
+              {
+                "type": "inline_math",
+                "latex": "3(150)/(15\\times 12)"
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "inline_math",
+                "latex": "\\frac{5}{2}"
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
       }
     ],
-    "total_marks": 3,
+    "total_marks": 5,
     "assets": [
       {
         "asset_key": "g5-l3-527-diagram",
         "kind": "geometry",
         "format": "svg",
-        "path": "assets/g5-l3-527-diagram-r4.svg",
+        "path": "assets/g5-l3-527-diagram-r6.svg",
         "alt_text": "Rectangular-based pyramid with base 6 cm by 5 cm and volume 150 cm³. The perpendicular height h runs from the apex to the centre of the base, with the right angle marked. Not drawn to scale.",
         "generation_spec": {
           "renderer": "nextscholar-mensuration-svg-v2",
@@ -4669,7 +5244,8 @@
           },
           "forbidden_visible_labels": [
             "15",
-            "30"
+            "30",
+            "5/2"
           ],
           "unknowns": [
             {
@@ -4885,15 +5461,15 @@
         "backend_resources/sample_papers/Math - Sec2 - SA2 - 2023 - Zhonghua Sec.pdf"
       ],
       "created_at": "2026-10-14T19:00:00+08:00",
-      "authored_by": "OpenAI Codex",
+      "authored_by": "Codex",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": "Pre-review cleanup: context rewritten, worked steps split by mark, duplicate dimensions varied where listed; awaiting Mathematics and editorial review."
+      "review_notes": null
     }
   },
   {
     "schema_version": "1.0.0",
-    "revision": 3,
+    "revision": 4,
     "stable_key": "g5-l3-528",
     "bank_key": "g3-sec2-g5-v1",
     "curriculum_version": "g3_math_v1_draft",
@@ -4902,7 +5478,7 @@
     "primary_outcome": "5.6",
     "title": "Volume of a cone joined to a hemisphere",
     "difficulty": 3,
-    "calculator_allowed": true,
+    "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
     "stem": [
@@ -4922,21 +5498,21 @@
         "prompt": [
           {
             "type": "text",
-            "text": "A model space capsule is formed by joining a cone of radius 9 cm and height 12 cm to a hemisphere of the same radius, with 12 cm the perpendicular height of the cone. Find its total volume in cm³, correct to 1 decimal place."
+            "text": "A model space capsule is formed by joining a cone of radius 9 cm and height 12 cm to a hemisphere of the same radius, with 12 cm the perpendicular height of the cone. Find its total volume in cm³. Leave your answer in terms of π."
           }
         ],
         "marks": 3,
         "primary_outcome": "5.6",
         "secondary_outcomes": [],
         "response": {
-          "type": "numeric",
-          "comparison_mode": "rounded_dp",
-          "canonical_answer": "2544.7",
-          "canonical_latex": "2544.7",
-          "accepted_answers": [],
-          "absolute_tolerance": null,
-          "rounding_precision": 1,
-          "unit": null
+          "type": "algebraic_expression",
+          "comparison_mode": "exact_surd",
+          "canonical_expression": "810\\pi",
+          "canonical_latex": "810\\pi",
+          "variables": [],
+          "domain_constraints": [],
+          "accepted_equivalents": [],
+          "checker_config": {}
         },
         "hints": [
           {
@@ -4998,7 +5574,7 @@
               },
               {
                 "type": "display_math",
-                "latex": "V=810\\pi=2544.690\\ldots=2544.7\\text{ cm}^3"
+                "latex": "V=810\\pi\\text{ cm}^3"
               }
             ],
             "mark_type": "A",
@@ -5013,7 +5589,7 @@
         "asset_key": "g5-l3-528-diagram",
         "kind": "geometry",
         "format": "svg",
-        "path": "assets/g5-l3-528-diagram-r3.svg",
+        "path": "assets/g5-l3-528-diagram-r4.svg",
         "alt_text": "Solid made of a cone joined to a hemisphere of the same radius r = 9 cm. The cone's perpendicular height is h = 12 cm. The joining circle's hidden half is dashed. Not drawn to scale.",
         "generation_spec": {
           "renderer": "nextscholar-mensuration-svg-v2",
@@ -5268,7 +5844,7 @@
   },
   {
     "schema_version": "1.0.0",
-    "revision": 3,
+    "revision": 4,
     "stable_key": "g5-l3-529",
     "bank_key": "g3-sec2-g5-v1",
     "curriculum_version": "g3_math_v1_draft",
@@ -5277,7 +5853,7 @@
     "primary_outcome": "5.6",
     "title": "Convert a sphere volume",
     "difficulty": 3,
-    "calculator_allowed": true,
+    "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
     "stem": [
@@ -5297,21 +5873,21 @@
         "prompt": [
           {
             "type": "text",
-            "text": "A storage tank at a water-treatment plant is a sphere, measured on the inside. The sphere has radius 350 cm. Find its volume in m³, correct to 1 decimal place."
+            "text": "A storage tank at a water-treatment plant is a sphere, measured on the inside. The sphere has radius 450 cm. Find its volume in m³. Leave your answer in terms of π."
           }
         ],
         "marks": 3,
         "primary_outcome": "5.6",
         "secondary_outcomes": [],
         "response": {
-          "type": "numeric",
-          "comparison_mode": "rounded_dp",
-          "canonical_answer": "179.6",
-          "canonical_latex": "179.6",
-          "accepted_answers": [],
-          "absolute_tolerance": null,
-          "rounding_precision": 1,
-          "unit": null
+          "type": "algebraic_expression",
+          "comparison_mode": "exact_surd",
+          "canonical_expression": "121.5\\pi",
+          "canonical_latex": "121.5\\pi",
+          "variables": [],
+          "domain_constraints": [],
+          "accepted_equivalents": [],
+          "checker_config": {}
         },
         "hints": [
           {
@@ -5319,7 +5895,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Calculate in cubic centimetres before converting."
+                "text": "Calculate in cubic centimetres before converting, keeping π in your working."
               }
             ]
           },
@@ -5343,7 +5919,7 @@
               },
               {
                 "type": "display_math",
-                "latex": "V=\\frac43\\pi(350)^3=179594380.0\\ldots\\text{ cm}^3"
+                "latex": "V=\\frac43\\pi(450)^3=121500000\\pi\\text{ cm}^3"
               }
             ],
             "mark_type": "M",
@@ -5354,11 +5930,11 @@
             "content": [
               {
                 "type": "text",
-                "text": "There are 1,000,000 cm³ in 1 m³."
+                "text": "There are 1 000 000 cm³ in 1 m³."
               },
               {
                 "type": "display_math",
-                "latex": "V=179594380.0\\ldots\\div1\\,000\\,000=179.5944\\ldots\\text{ m}^3"
+                "latex": "V=121500000\\pi\\div1\\,000\\,000=121.5\\pi\\text{ m}^3"
               }
             ],
             "mark_type": "M",
@@ -5369,7 +5945,7 @@
             "content": [
               {
                 "type": "display_math",
-                "latex": "V=179.6\\text{ m}^3"
+                "latex": "V=121.5\\pi\\text{ m}^3"
               }
             ],
             "mark_type": "A",
@@ -5384,8 +5960,8 @@
         "asset_key": "g5-l3-529-diagram",
         "kind": "geometry",
         "format": "svg",
-        "path": "assets/g5-l3-529-diagram-r3.svg",
-        "alt_text": "Sphere with radius r = 350 cm drawn from the centre to the surface. Not drawn to scale.",
+        "path": "assets/g5-l3-529-diagram-r4.svg",
+        "alt_text": "Sphere with radius r = 450 cm drawn from the centre to the surface. Not drawn to scale.",
         "generation_spec": {
           "renderer": "nextscholar-mensuration-svg-v2",
           "diagram_kind": "sphere",
@@ -5394,7 +5970,7 @@
           "template": "sphere_volume_radius",
           "inputs": {
             "radius": {
-              "value": 350,
+              "value": 450,
               "unit": "cm"
             },
             "answer_unit": "m³"
@@ -5402,17 +5978,18 @@
           "not_to_scale": true,
           "dimensions": {
             "radius": {
-              "value": 350,
+              "value": 450,
               "unit": "cm"
             },
             "answer_unit": "m³"
           },
           "forbidden_visible_labels": [
-            "179.6",
-            "179.59",
-            "3.5 m",
-            "179594380",
-            "57166666.666667π"
+            "381.7",
+            "381.70",
+            "4.5 m",
+            "381703507.4",
+            "381703507.41",
+            "121500000π"
           ],
           "unknowns": [],
           "solids": [
@@ -5467,7 +6044,7 @@
           "right_angles": [],
           "labels": [
             {
-              "text": "r = 350 cm",
+              "text": "r = 450 cm",
               "target": "segment:OE"
             }
           ],
@@ -5487,7 +6064,7 @@
           ],
           "min_phone_font_px": 13.13
         },
-        "sha256": "a5476e1183b2ed8c4fb4292fe66522d81fc78e9aa28a9ca853acdf987a8f284f",
+        "sha256": "dd7b04d65e1109e4c25913eef09b5b895ec45acfe5cac64050b46664df604044",
         "width": 600,
         "height": 460
       }
@@ -5510,7 +6087,7 @@
   },
   {
     "schema_version": "1.0.0",
-    "revision": 4,
+    "revision": 5,
     "stable_key": "g5-l3-530",
     "bank_key": "g3-sec2-g5-v1",
     "curriculum_version": "g3_math_v1_draft",
@@ -5519,7 +6096,7 @@
     "primary_outcome": "5.6",
     "title": "Total surface area of a cone",
     "difficulty": 3,
-    "calculator_allowed": true,
+    "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
     "stem": [
@@ -5539,21 +6116,21 @@
         "prompt": [
           {
             "type": "text",
-            "text": "A solid cone is wrapped completely in gold foil. The closed cone has radius 10 cm and perpendicular height 24 cm. Find its total surface area in cm², correct to 1 decimal place, to give the area of foil."
+            "text": "A solid cone is wrapped completely in gold foil. The closed cone has radius 10 cm and perpendicular height 24 cm. Find its total surface area in cm², to give the area of foil. Leave your answer in terms of π."
           }
         ],
         "marks": 3,
         "primary_outcome": "5.6",
         "secondary_outcomes": [],
         "response": {
-          "type": "numeric",
-          "comparison_mode": "rounded_dp",
-          "canonical_answer": "1131.0",
-          "canonical_latex": "1131.0",
-          "accepted_answers": [],
-          "absolute_tolerance": null,
-          "rounding_precision": 1,
-          "unit": null
+          "type": "algebraic_expression",
+          "comparison_mode": "exact_surd",
+          "canonical_expression": "360\\pi",
+          "canonical_latex": "360\\pi",
+          "variables": [],
+          "domain_constraints": [],
+          "accepted_equivalents": [],
+          "checker_config": {}
         },
         "hints": [
           {
@@ -5635,7 +6212,7 @@
             "content": [
               {
                 "type": "display_math",
-                "latex": "S=1130.973\\ldots=1131.0\\text{ cm}^2"
+                "latex": "S=360\\pi\\text{ cm}^2"
               }
             ],
             "mark_type": "A",
@@ -5650,7 +6227,7 @@
         "asset_key": "g5-l3-530-diagram",
         "kind": "geometry",
         "format": "svg",
-        "path": "assets/g5-l3-530-diagram-r4.svg",
+        "path": "assets/g5-l3-530-diagram-r5.svg",
         "alt_text": "Closed cone with base radius r = 10 cm and perpendicular height h = 24 cm from the vertex to the centre of the base, right angle marked. The slant edge is drawn but not labelled. Not drawn to scale.",
         "generation_spec": {
           "renderer": "nextscholar-mensuration-svg-v2",
@@ -5862,7 +6439,7 @@
   },
   {
     "schema_version": "1.0.0",
-    "revision": 4,
+    "revision": 6,
     "stable_key": "g5-l3-531",
     "bank_key": "g3-sec2-g5-v1",
     "curriculum_version": "g3_math_v1_draft",
@@ -5871,7 +6448,7 @@
     "primary_outcome": "5.6",
     "title": "Find a pyramid’s height",
     "difficulty": 3,
-    "calculator_allowed": true,
+    "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
     "stem": [
@@ -5887,7 +6464,7 @@
     "parts": [
       {
         "position": 1,
-        "label": null,
+        "label": "a",
         "prompt": [
           {
             "type": "text",
@@ -5986,15 +6563,86 @@
             "mark_value": 1
           }
         ]
+      },
+      {
+        "position": 2,
+        "label": "b",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "The same material is reshaped into a pyramid with the same height and twice the original base length. What must its new base width be, in centimetres?"
+          }
+        ],
+        "marks": 2,
+        "primary_outcome": "5.6",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "7/2",
+          "canonical_latex": "\\frac{7}{2}",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": null
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Keep the product of base area and height fixed."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Recover the new width from the original volume and the doubled length."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Keep the product of base area and height fixed."
+              },
+              {
+                "type": "inline_math",
+                "latex": "3(280)/(12\\times 20)"
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "inline_math",
+                "latex": "\\frac{7}{2}"
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
       }
     ],
-    "total_marks": 3,
+    "total_marks": 5,
     "assets": [
       {
         "asset_key": "g5-l3-531-diagram",
         "kind": "geometry",
         "format": "svg",
-        "path": "assets/g5-l3-531-diagram-r4.svg",
+        "path": "assets/g5-l3-531-diagram-r6.svg",
         "alt_text": "Rectangular-based pyramid with base 10 cm by 7 cm and volume 280 cm³. The perpendicular height h runs from the apex to the centre of the base, with the right angle marked. Not drawn to scale.",
         "generation_spec": {
           "renderer": "nextscholar-mensuration-svg-v2",
@@ -6037,7 +6685,8 @@
           },
           "forbidden_visible_labels": [
             "12",
-            "70"
+            "70",
+            "7/2"
           ],
           "unknowns": [
             {
@@ -6253,15 +6902,15 @@
         "backend_resources/sample_papers/Math - Sec2 - SA2 - 2023 - Zhonghua Sec.pdf"
       ],
       "created_at": "2026-10-14T19:00:00+08:00",
-      "authored_by": "OpenAI Codex",
+      "authored_by": "Codex",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": "Pre-review cleanup: context rewritten, worked steps split by mark, duplicate dimensions varied where listed; awaiting Mathematics and editorial review."
+      "review_notes": null
     }
   },
   {
     "schema_version": "1.0.0",
-    "revision": 3,
+    "revision": 4,
     "stable_key": "g5-l4-513",
     "bank_key": "g3-sec2-g5-v1",
     "curriculum_version": "g3_math_v1_draft",
@@ -6270,7 +6919,7 @@
     "primary_outcome": "5.6",
     "title": "Percentage change in sphere volume",
     "difficulty": 4,
-    "calculator_allowed": true,
+    "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
     "stem": [
@@ -6408,7 +7057,7 @@
         "asset_key": "g5-l4-513-diagram",
         "kind": "geometry",
         "format": "svg",
-        "path": "assets/g5-l4-513-diagram-r3.svg",
+        "path": "assets/g5-l4-513-diagram-r4.svg",
         "alt_text": "Two spheres side by side: the original with radius r, and the enlarged sphere with radius R, which is r increased by 10%. Not drawn to scale.",
         "generation_spec": {
           "renderer": "nextscholar-mensuration-svg-v2",
@@ -6585,7 +7234,7 @@
   },
   {
     "schema_version": "1.0.0",
-    "revision": 4,
+    "revision": 5,
     "stable_key": "g5-l4-514",
     "bank_key": "g3-sec2-g5-v1",
     "curriculum_version": "g3_math_v1_draft",
@@ -6594,7 +7243,7 @@
     "primary_outcome": "5.6",
     "title": "Liquid depth in a similar cone",
     "difficulty": 4,
-    "calculator_allowed": true,
+    "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
     "stem": [
@@ -6728,7 +7377,7 @@
         "asset_key": "g5-l4-514-diagram",
         "kind": "geometry",
         "format": "svg",
-        "path": "assets/g5-l4-514-diagram-r4.svg",
+        "path": "assets/g5-l4-514-diagram-r5.svg",
         "alt_text": "Conical container held with its vertex pointing down, height h = 21 cm. Liquid fills 0.296296 of the volume and forms a smaller cone at the tip; its depth is marked but not given. Not drawn to scale.",
         "generation_spec": {
           "renderer": "nextscholar-mensuration-svg-v2",
@@ -6983,7 +7632,7 @@
   },
   {
     "schema_version": "1.0.0",
-    "revision": 3,
+    "revision": 4,
     "stable_key": "g5-l4-515",
     "bank_key": "g3-sec2-g5-v1",
     "curriculum_version": "g3_math_v1_draft",
@@ -6992,7 +7641,7 @@
     "primary_outcome": "5.6",
     "title": "External area of a joined solid",
     "difficulty": 4,
-    "calculator_allowed": true,
+    "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
     "stem": [
@@ -7012,21 +7661,21 @@
         "prompt": [
           {
             "type": "text",
-            "text": "A pendant lamp is covered in coloured film. Its cone of radius 6 cm and slant height 10 cm is joined base-to-base to a hemisphere of radius 6 cm. Find the external surface area in cm², correct to 1 decimal place."
+            "text": "A pendant lamp is covered in coloured film. Its cone of radius 6 cm and slant height 10 cm is joined base-to-base to a hemisphere of radius 6 cm. Find the external surface area in cm². Leave your answer in terms of π."
           }
         ],
         "marks": 4,
         "primary_outcome": "5.6",
         "secondary_outcomes": [],
         "response": {
-          "type": "numeric",
-          "comparison_mode": "rounded_dp",
-          "canonical_answer": "414.7",
-          "canonical_latex": "414.7",
-          "accepted_answers": [],
-          "absolute_tolerance": null,
-          "rounding_precision": 1,
-          "unit": null
+          "type": "algebraic_expression",
+          "comparison_mode": "exact_surd",
+          "canonical_expression": "132\\pi",
+          "canonical_latex": "132\\pi",
+          "variables": [],
+          "domain_constraints": [],
+          "accepted_equivalents": [],
+          "checker_config": {}
         },
         "hints": [
           {
@@ -7099,7 +7748,7 @@
             "content": [
               {
                 "type": "display_math",
-                "latex": "S=414.690\\ldots=414.7\\text{ cm}^2"
+                "latex": "S=132\\pi\\text{ cm}^2"
               }
             ],
             "mark_type": "A",
@@ -7114,7 +7763,7 @@
         "asset_key": "g5-l4-515-diagram",
         "kind": "geometry",
         "format": "svg",
-        "path": "assets/g5-l4-515-diagram-r3.svg",
+        "path": "assets/g5-l4-515-diagram-r4.svg",
         "alt_text": "Solid made of a cone joined base to base with a hemisphere of radius r = 6 cm. The cone's slant height is l = 10 cm. The joined circular faces are hidden inside the solid. Not drawn to scale.",
         "generation_spec": {
           "renderer": "nextscholar-mensuration-svg-v2",
@@ -7343,7 +7992,7 @@
   },
   {
     "schema_version": "1.0.0",
-    "revision": 3,
+    "revision": 4,
     "stable_key": "g5-l4-516",
     "bank_key": "g3-sec2-g5-v1",
     "curriculum_version": "g3_math_v1_draft",
@@ -7352,7 +8001,7 @@
     "primary_outcome": "5.6",
     "title": "Volume of a hollow spherical shell",
     "difficulty": 4,
-    "calculator_allowed": true,
+    "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
     "stem": [
@@ -7372,21 +8021,21 @@
         "prompt": [
           {
             "type": "text",
-            "text": "A chocolate egg is modelled as a round shell of chocolate. The hollow spherical shell has outer radius 6 cm and inner radius 4 cm. Find the volume of chocolate in cm³, correct to 1 decimal place."
+            "text": "A chocolate egg is modelled as a round shell of chocolate. The hollow spherical shell has outer radius 6 cm and inner radius 4 cm. Find the volume of chocolate in cm³. Leave your answer in terms of π."
           }
         ],
         "marks": 4,
         "primary_outcome": "5.6",
         "secondary_outcomes": [],
         "response": {
-          "type": "numeric",
-          "comparison_mode": "rounded_dp",
-          "canonical_answer": "636.7",
-          "canonical_latex": "636.7",
-          "accepted_answers": [],
-          "absolute_tolerance": null,
-          "rounding_precision": 1,
-          "unit": null
+          "type": "algebraic_expression",
+          "comparison_mode": "exact_surd",
+          "canonical_expression": "\\frac{608}{3}\\pi",
+          "canonical_latex": "\\frac{608}{3}\\pi",
+          "variables": [],
+          "domain_constraints": [],
+          "accepted_equivalents": [],
+          "checker_config": {}
         },
         "hints": [
           {
@@ -7448,7 +8097,7 @@
               },
               {
                 "type": "display_math",
-                "latex": "V=288\\pi-\\frac{256}{3}\\pi=\\frac{608}{3}\\pi=636.696\\ldots"
+                "latex": "V=288\\pi-\\frac{256}{3}\\pi=\\frac{608}{3}\\pi"
               }
             ],
             "mark_type": "M",
@@ -7459,7 +8108,7 @@
             "content": [
               {
                 "type": "display_math",
-                "latex": "V=636.7\\text{ cm}^3"
+                "latex": "V=\\frac{608}{3}\\pi\\text{ cm}^3"
               }
             ],
             "mark_type": "A",
@@ -7474,7 +8123,7 @@
         "asset_key": "g5-l4-516-diagram",
         "kind": "geometry",
         "format": "svg",
-        "path": "assets/g5-l4-516-diagram-r3.svg",
+        "path": "assets/g5-l4-516-diagram-r4.svg",
         "alt_text": "Hollow spherical shell: an outer sphere of radius R = 6 cm with a dashed concentric inner sphere of radius r = 4 cm. Not drawn to scale.",
         "generation_spec": {
           "renderer": "nextscholar-mensuration-svg-v2",
@@ -7658,7 +8307,7 @@
   },
   {
     "schema_version": "1.0.0",
-    "revision": 4,
+    "revision": 5,
     "stable_key": "g5-l5-504",
     "bank_key": "g3-sec2-g5-v1",
     "curriculum_version": "g3_math_v1_draft",
@@ -7667,7 +8316,7 @@
     "primary_outcome": "5.6",
     "title": "Pyramid with a volume constraint",
     "difficulty": 5,
-    "calculator_allowed": true,
+    "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
     "stem": [
@@ -7800,7 +8449,7 @@
         "asset_key": "g5-l5-504-diagram",
         "kind": "geometry",
         "format": "svg",
-        "path": "assets/g5-l5-504-diagram-r4.svg",
+        "path": "assets/g5-l5-504-diagram-r5.svg",
         "alt_text": "Two separate square-based pyramids with the same volume. The first has base side 12 cm and perpendicular height 9 cm. The second has base side 6 cm and perpendicular height h. Each height runs from the apex to the centre of the base. Not drawn to scale.",
         "generation_spec": {
           "renderer": "nextscholar-mensuration-svg-v2",
@@ -8259,7 +8908,7 @@
   },
   {
     "schema_version": "1.0.0",
-    "revision": 4,
+    "revision": 5,
     "stable_key": "g5-l5-505",
     "bank_key": "g3-sec2-g5-v1",
     "curriculum_version": "g3_math_v1_draft",
@@ -8268,7 +8917,7 @@
     "primary_outcome": "5.6",
     "title": "Core removed from a sphere",
     "difficulty": 5,
-    "calculator_allowed": true,
+    "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
     "stem": [
@@ -8433,7 +9082,7 @@
         "asset_key": "g5-l5-505-diagram",
         "kind": "geometry",
         "format": "svg",
-        "path": "assets/g5-l5-505-diagram-r4.svg",
+        "path": "assets/g5-l5-505-diagram-r5.svg",
         "alt_text": "Sphere of radius R = 6 cm with a dashed concentric spherical core of radius r = 3 cm removed. Not drawn to scale.",
         "generation_spec": {
           "renderer": "nextscholar-mensuration-svg-v2",

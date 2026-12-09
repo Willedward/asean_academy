@@ -359,6 +359,24 @@ def test_all_questions_are_allocated_once(repository_root, course_bank_root):
     assert len(set(allocated)) == 1040
 
 
+def test_mixed_topic_pilot_questions_stay_out_of_learner_pools(
+    repository_root, course_bank_root, tmp_path
+):
+    """Questions in a -mixed-b batch are review-only: unpooled is fine, pooled is an error."""
+    source = repository_root / "backend_resources/courses/g3_math/secondary_1/n1/v1"
+    assert validate_course(source, course_bank_root).valid
+    course_root = tmp_path / "course"
+    shutil.copytree(source, course_root)
+    pool_path = course_root / "question_pools/n2.json"
+    payload = json.loads(pool_path.read_text())
+    payload["pools"][0]["items"][-1]["question_key"] = "n2-l3-801"
+    pool_path.write_text(json.dumps(payload))
+
+    report = validate_course(course_root, course_bank_root)
+
+    assert "pool_contains_review_only_question" in {issue.code for issue in report.errors}
+
+
 def test_lesson_required_practice_must_match_its_pool(
     repository_root, course_bank_root, tmp_path
 ):

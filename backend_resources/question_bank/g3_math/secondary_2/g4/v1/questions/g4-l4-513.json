@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "revision": 4,
+  "revision": 6,
   "stable_key": "g4-l4-513",
   "bank_key": "g3-sec2-g4-v1",
   "curriculum_version": "g3_math_v1_draft",
@@ -9,7 +9,7 @@
   "primary_outcome": "4.1",
   "title": "Cable with fastening allowance",
   "difficulty": 4,
-  "calculator_allowed": true,
+  "calculator_allowed": false,
   "question_type": "structured",
   "status": "draft",
   "stem": [
@@ -25,11 +25,11 @@
   "parts": [
     {
       "position": 1,
-      "label": null,
+      "label": "a",
       "prompt": [
         {
           "type": "text",
-          "text": "For a radio mast, a support cable must reach from the top of a 28 m vertical post to an anchor 45 m from its base. Another 2 m is required for fastening. Find the total cable length in metres. Enter the numerical value only."
+          "text": "For a radio mast, a support cable must reach from the top of a 27 m vertical post to an anchor 36 m from its base. Another 2 m is required for fastening. Find the total cable length in metres. Enter the numerical value only."
         }
       ],
       "marks": 4,
@@ -38,8 +38,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "55",
-        "canonical_latex": "55",
+        "canonical_answer": "47",
+        "canonical_latex": "47",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -72,7 +72,7 @@
             },
             {
               "type": "inline_math",
-              "latex": "c^{2}=28^{2}+45^{2}"
+              "latex": "c^{2}=27^{2}+36^{2}"
             },
             {
               "type": "text",
@@ -99,7 +99,7 @@
             },
             {
               "type": "display_math",
-              "latex": "c^2=28^2+45^2=784+2025=2809"
+              "latex": "c^2=27^2+36^2=729+1296=2025"
             }
           ],
           "mark_type": "M",
@@ -110,7 +110,7 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "c=\\sqrt{2809}=53\\text{ m}"
+              "latex": "c=\\sqrt{2025}=45\\text{ m}"
             }
           ],
           "mark_type": "M",
@@ -125,7 +125,7 @@
             },
             {
               "type": "display_math",
-              "latex": "53+2"
+              "latex": "45+2"
             }
           ],
           "mark_type": "M",
@@ -136,23 +136,90 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "\\text{total length}=55\\text{ m}"
+              "latex": "\\text{total length}=47\\text{ m}"
             }
           ],
           "mark_type": "A",
           "mark_value": 1
         }
       ]
+    },
+    {
+      "position": 2,
+      "label": "b",
+      "marks": 2,
+      "prompt": [
+        {
+          "type": "text",
+          "text": "What percentage of the total cut length is used for fastening? Give an exact fraction if necessary."
+        }
+      ],
+      "primary_outcome": "4.1",
+      "secondary_outcomes": [],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "200/47",
+        "canonical_latex": "\\frac{200}{47}",
+        "unit": null,
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "accepted_answers": []
+      },
+      "hints": [
+        {
+          "stage": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Identify the fastening portion and the complete cut length."
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Express the portion as a fraction of the complete length, then convert to a percentage."
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "inline_math",
+              "latex": "\\frac{2}{47}\\times100"
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "mark_type": "A",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "inline_math",
+              "latex": "\\frac{200}{47}"
+            }
+          ]
+        }
+      ]
     }
   ],
-  "total_marks": 4,
+  "total_marks": 6,
   "assets": [
     {
       "asset_key": "g4-l4-513-diagram",
       "kind": "geometry",
       "format": "svg",
-      "path": "assets/g4-l4-513-diagram-r4.svg",
-      "alt_text": "Vertical post 28 m high with a cable c from its top to an anchor 45 m from its base, right angle marked at the base. A further 2 m of cable is shown beyond the anchor for fastening. Not drawn to scale.",
+      "path": "assets/g4-l4-513-diagram-r6.svg",
+      "alt_text": "Vertical post 27 m high with a cable c from its top to an anchor 36 m from its base, right angle marked at the base. A further 2 m of cable is shown beyond the anchor for fastening. Not drawn to scale.",
       "generation_spec": {
         "renderer": "nextscholar-right-triangle-svg-v2",
         "diagram_kind": "right_triangle",
@@ -161,11 +228,11 @@
         "template": "cable_allowance",
         "inputs": {
           "post": {
-            "value": 28,
+            "value": 27,
             "unit": "m"
           },
           "anchor_distance": {
-            "value": 45,
+            "value": 36,
             "unit": "m"
           },
           "allowance": {
@@ -176,11 +243,11 @@
         "not_to_scale": true,
         "dimensions": {
           "post": {
-            "value": 28,
+            "value": 27,
             "unit": "m"
           },
           "anchor_distance": {
-            "value": 45,
+            "value": 36,
             "unit": "m"
           },
           "allowance": {
@@ -189,8 +256,9 @@
           }
         },
         "forbidden_visible_labels": [
-          "55",
-          "53"
+          "47",
+          "45",
+          "200/47"
         ],
         "unknowns": [
           {
@@ -202,12 +270,12 @@
         "drawn_to_scale": true,
         "viewbox": [
           600.0,
-          390.0
+          432.0
         ],
         "points": {
           "A": [
             110.0,
-            259.83
+            301.69
           ],
           "B": [
             110.0,
@@ -215,11 +283,11 @@
           ],
           "C": [
             437.59,
-            259.83
+            301.69
           ],
           "E": [
             490.0,
-            259.83
+            301.69
           ]
         },
         "segments": [
@@ -264,11 +332,11 @@
         ],
         "labels": [
           {
-            "text": "28 m",
+            "text": "27 m",
             "target": "segment:AB"
           },
           {
-            "text": "45 m",
+            "text": "36 m",
             "target": "segment:AC"
           },
           {
@@ -287,7 +355,7 @@
               "AB",
               "AC"
             ],
-            "value": 0.6222,
+            "value": 0.75,
             "tolerance": 0.02
           },
           {
@@ -301,9 +369,9 @@
         ],
         "min_phone_font_px": 13.13
       },
-      "sha256": "c1ac820ab988afc63bbc5d5efaae1eca1a0851356824dd62887a1ee725ed9368",
+      "sha256": "00d2cacc8b33af96586244f637ff2d1983bd6fbc2ae8928b315eef82b6af648b",
       "width": 600,
-      "height": 390
+      "height": 432
     }
   ],
   "provenance": {
@@ -316,9 +384,9 @@
       "backend_resources/sample_papers/Math - Sec2 - SA2 - 2023 - Zhonghua Sec.pdf"
     ],
     "created_at": "2026-10-14T14:30:00+08:00",
-    "authored_by": "OpenAI Codex",
+    "authored_by": "Codex",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": "Pre-review cleanup: context rewritten, worked steps split by mark, duplicate numbers varied where listed; awaiting Mathematics and editorial review."
+    "review_notes": null
   }
 }

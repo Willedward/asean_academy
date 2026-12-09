@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "revision": 4,
+  "revision": 5,
   "stable_key": "g4-l2-522",
   "bank_key": "g3-sec2-g4-v1",
   "curriculum_version": "g3_math_v1_draft",
@@ -9,7 +9,7 @@
   "primary_outcome": "4.3",
   "title": "Find the vertical height",
   "difficulty": 2,
-  "calculator_allowed": true,
+  "calculator_allowed": false,
   "question_type": "structured",
   "status": "draft",
   "stem": [
@@ -29,7 +29,31 @@
       "prompt": [
         {
           "type": "text",
-          "text": "A street lamp is viewed from a point on the pavement. The sight line to the lamp makes an angle of 40° with level ground. The horizontal distance is 6 m. Find the vertical height x of the lamp in metres, correct to 1 decimal place."
+          "text": "A street lamp is viewed from a point on the pavement. The sight line to the lamp makes an angle of 40° with level ground. The horizontal distance is 6 m. Find the vertical height x of the lamp in metres, correct to 1 decimal place. Use "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\sin 40^\\circ\\approx 0.64"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\cos 40^\\circ\\approx 0.77"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\tan 40^\\circ\\approx 0.84"
+        },
+        {
+          "type": "text",
+          "text": "."
         }
       ],
       "marks": 2,
@@ -40,7 +64,9 @@
         "comparison_mode": "rounded_dp",
         "canonical_answer": "5.0",
         "canonical_latex": "5.0",
-        "accepted_answers": [],
+        "accepted_answers": [
+          "5"
+        ],
         "absolute_tolerance": null,
         "rounding_precision": 1,
         "unit": null
@@ -51,7 +77,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Relative to the given angle, identify the vertical side as opposite and the horizontal side as adjacent."
+              "text": "Relative to the given angle, identify the vertical side as opposite and the horizontal side as adjacent. Only one of the three values is needed."
             }
           ]
         },
@@ -68,7 +94,15 @@
             },
             {
               "type": "text",
-              "text": " and round only the final answer."
+              "text": " with "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\tan 40^{\\circ}\\approx 0.84"
+            },
+            {
+              "type": "text",
+              "text": ", and round only the final answer."
             }
           ]
         }
@@ -94,7 +128,7 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "x=6\\tan 40^\\circ=5.035\\ldots=5.0"
+              "latex": "x=6\\tan 40^\\circ\\approx 6\\times 0.84=5.04=5.0"
             }
           ],
           "mark_type": "A",
@@ -109,7 +143,7 @@
       "asset_key": "g4-l2-522-diagram",
       "kind": "geometry",
       "format": "svg",
-      "path": "assets/g4-l2-522-diagram-r4.svg",
+      "path": "assets/g4-l2-522-diagram-r5.svg",
       "alt_text": "Right-angled triangle on level ground. The sight line makes 40° with the ground, the horizontal distance is 6 m and the vertical height is labelled x. Not drawn to scale.",
       "generation_spec": {
         "renderer": "nextscholar-right-triangle-svg-v2",

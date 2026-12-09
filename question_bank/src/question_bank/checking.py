@@ -3,7 +3,9 @@
 Learner input is untrusted. Nothing in this module evaluates code. Numbers are read
 with anchored regular expressions. Algebraic answers are read by a small
 recursive-descent parser whose only output is an exact polynomial, or a quotient of
-two exact polynomials, with rational coefficients. Input length, bracket nesting,
+two exact polynomials, with rational coefficients. Exact answers with square roots
+and pi (``exact_surd``) use the same parser and become a quotient of two exact sums of
+terms c * sqrt(k) * pi^p, with c rational and k square-free. Input length, bracket nesting,
 powers, polynomial size and coefficient size are all bounded. Every malformed input
 raises ``AnswerFormatError``, which ``check_answer`` reports as a normal format error.
 """
@@ -32,6 +34,9 @@ MAX_SCIENTIFIC_EXPONENT = 50
 MAX_PRIME_BASE = 10**9
 MAX_PRIME_POWER = 64
 MAX_PRIME_PRODUCT_BITS = 4096
+MAX_RADICAND = 10**12
+MAX_RADICAND_BITS = 256
+_TRIAL_DIVISION_LIMIT = 10**4
 
 EMPTY_MESSAGE = "Enter an answer before checking."
 TOO_LONG_MESSAGE = f"Answers can be at most {MAX_ANSWER_LENGTH} characters long."
@@ -50,6 +55,20 @@ POWER_MESSAGE = f"Powers must be whole numbers from 0 to {MAX_EXPONENT}."
 POWER_OF_POWER_MESSAGE = "Use brackets for a power of a power, for example (x^2)^3."
 DIVIDE_BY_ZERO_MESSAGE = "This answer divides by zero."
 CONFIGURATION_MESSAGE = "This question's answer cannot be checked automatically. Please report it."
+EXACT_MESSAGE = (
+    "Enter an exact answer using numbers, \u221a (or sqrt), \u03c0 (or pi), + - * / ^ and brackets."
+)
+ROOT_INDEX_MESSAGE = "Only square roots can be used in this answer."
+ROOT_CONTENT_MESSAGE = (
+    "Take the square root of a number, for example \u221a50 or \u221a(3/4), not of another root or \u03c0."
+)
+NEGATIVE_ROOT_MESSAGE = "A square root of a negative number has no real value."
+EXACT_NUMBER_PLACEMENT_MESSAGE = (
+    "Write a number before \u221a or \u03c0 (2\u03c0, not \u03c02), and use * between two numbers."
+)
+EXACT_AMBIGUOUS_DIVISION_MESSAGE = (
+    "Use brackets to show what is divided, for example 1/(2\u221a3) or (1/2)\u221a3."
+)
 
 
 class AnswerFormatError(ValueError):
@@ -411,23 +430,57 @@ _CLOSE_BRACKETS = set(_OPEN_BRACKETS.values())
 _MULTIPLY_SIGNS = {"*", "×", "·", "⋅", "∙", "✕"}
 _DIVIDE_SIGNS = {"/", "÷", "∕", "⁄"}
 _LATEX_COMMANDS = {r"\times": "*", r"\cdot": "*", r"\div": "/"}
+# Extra LaTeX read only by the exact_surd checker: kind of token, or None to skip it.
+_EXACT_LATEX_COMMANDS = (
+    (r"\sqrt", "sqrt"),
+    (r"\dfrac", "frac"),
+    (r"\tfrac", "frac"),
+    (r"\frac", "frac"),
+    (r"\pi", "pi"),
+    (r"\left", None),
+    (r"\right", None),
+    (r"\,", None),
+    (r"\;", None),
+    (r"\!", None),
+    (r"\ ", None),
+)
 _NUMBER_TOKEN = re.compile(r"[0-9]+(?:\.[0-9]+)?|\.[0-9]+")
 _ASCII_DIGITS = frozenset("0123456789")
 
 
 @dataclass(frozen=True)
 class _Token:
-    kind: str  # number, letter, operator, power, open, close, end
+    kind: str  # number, letter, operator, power, open, close, end; exact only: sqrt, pi, frac
     text: str
 
 
-def _tokens(text: str) -> list[_Token]:
+def _root_token(text: str, index: int) -> _Token:
+    """A square-root token; a root index such as sqrt[3] or \\sqrt[3]{8} is refused."""
+
+    if text[index:].lstrip().startswith("["):
+        raise AnswerFormatError(ROOT_INDEX_MESSAGE)
+    return _Token("sqrt", "sqrt")
+
+
+def _tokens(text: str, *, exact: bool = False) -> list[_Token]:
     tokens: list[_Token] = []
     index = 0
     while index < len(text):
         character = text[index]
         if character == " ":
             index += 1
+        elif exact and character in {"\u221a", "\u03c0"}:
+            index += 1
+            tokens.append(_root_token(text, index) if character == "\u221a" else _Token("pi", "pi"))
+        elif exact and character.isascii() and character.isalpha():
+            if text[index : index + 4].lower() == "sqrt":
+                index += 4
+                tokens.append(_root_token(text, index))
+            elif text[index : index + 2].lower() == "pi":
+                index += 2
+                tokens.append(_Token("pi", "pi"))
+            else:
+                raise AnswerFormatError(EXACT_MESSAGE)
         elif character in _ASCII_DIGITS or (
             character == "." and text[index + 1 : index + 2] in _ASCII_DIGITS
         ):
@@ -439,6 +492,10 @@ def _tokens(text: str) -> list[_Token]:
                 raise AnswerFormatError(EXPRESSION_MESSAGE)
             tokens.append(_Token("number", match[0]))
         elif character.isascii() and character.isalpha():
+            # In symbolic mode, adjacent letters mean multiplication. Do not silently
+            # read the square-root function as four variables (s*q*r*t).
+            if text[index : index + 4].lower() == "sqrt":
+                raise AnswerFormatError(EXPRESSION_MESSAGE)
             tokens.append(_Token("letter", character))
             index += 1
         elif character in "+-":
@@ -474,20 +531,34 @@ def _tokens(text: str) -> list[_Token]:
                     index += len(command)
                     break
             else:
-                raise AnswerFormatError(EXPRESSION_MESSAGE)
+                if not exact:
+                    raise AnswerFormatError(EXPRESSION_MESSAGE)
+                for command, kind in _EXACT_LATEX_COMMANDS:
+                    following = text[index + len(command) : index + len(command) + 1]
+                    if text.startswith(command, index) and not (
+                        command[-1].isalpha() and following.isalpha()
+                    ):
+                        index += len(command)
+                        if kind == "sqrt":
+                            tokens.append(_root_token(text, index))
+                        elif kind is not None:
+                            tokens.append(_Token(kind, kind))
+                        break
+                else:
+                    raise AnswerFormatError(EXACT_MESSAGE)
         elif character == "=":
             raise AnswerFormatError(EQUALS_MESSAGE)
         elif character == ",":
             raise AnswerFormatError(COMMA_MESSAGE)
         else:
-            raise AnswerFormatError(EXPRESSION_MESSAGE)
+            raise AnswerFormatError(EXACT_MESSAGE if exact else EXPRESSION_MESSAGE)
     tokens.append(_Token("end", ""))
     return tokens
 
 
 @dataclass(frozen=True)
 class _Node:
-    kind: str  # number, letter, neg, add, sub, mul, div, pow, group
+    kind: str  # number, letter, neg, add, sub, mul, div, pow, group; exact only: sqrt, pi
     children: tuple["_Node", ...] = ()
     value: Fraction | None = None
     name: str = ""
@@ -501,17 +572,21 @@ class _Parser:
     term       := factor (("*" | "/") [sign] factor | factor)*   (juxtaposition multiplies)
     factor     := atom ["^" whole-number]
     atom       := number | letter | "(" expression ")"
+    (exact_surd only, instead of letters)
+    atom       := ... | "pi" | "sqrt" atom | "\\frac" atom atom
 
     A single letter is one variable, so ``ab`` means a times b. A number may not follow
     a letter, a bracket or another number without an explicit ``*``. A division that is
     followed by juxtaposition (``3/2a``) is rejected as ambiguous.
     """
 
-    def __init__(self, tokens: list[_Token], letters: frozenset[str]):
+    def __init__(self, tokens: list[_Token], letters: frozenset[str], *, exact: bool = False):
         self.tokens = tokens
         self.index = 0
         self.depth = 0
         self.letters = letters
+        self.exact = exact
+        self.expression_message = EXACT_MESSAGE if exact else EXPRESSION_MESSAGE
 
     def peek(self) -> _Token:
         return self.tokens[self.index]
@@ -528,7 +603,7 @@ class _Parser:
         if token.kind == "close":
             raise AnswerFormatError(BRACKET_MESSAGE)
         if token.kind != "end":
-            raise AnswerFormatError(EXPRESSION_MESSAGE)
+            raise AnswerFormatError(self.expression_message)
         return node
 
     def signed_term(self) -> _Node:
@@ -568,12 +643,16 @@ class _Parser:
                 right = self.signed_factor()
                 node = _Node("mul" if token.text == "*" else "div", (node, right))
                 after_division = token.text == "/"
-            elif token.kind in {"letter", "open"}:
+            elif token.kind in {"letter", "open", "sqrt", "pi", "frac"}:
                 if after_division:
-                    raise AnswerFormatError(AMBIGUOUS_DIVISION_MESSAGE)
+                    raise AnswerFormatError(
+                        EXACT_AMBIGUOUS_DIVISION_MESSAGE if self.exact else AMBIGUOUS_DIVISION_MESSAGE
+                    )
                 node = _Node("mul", (node, self.factor()))
             elif token.kind == "number":
-                raise AnswerFormatError(NUMBER_PLACEMENT_MESSAGE)
+                raise AnswerFormatError(
+                    EXACT_NUMBER_PLACEMENT_MESSAGE if self.exact else NUMBER_PLACEMENT_MESSAGE
+                )
             else:
                 return node
 
@@ -619,9 +698,29 @@ class _Parser:
                 raise AnswerFormatError(BRACKET_MESSAGE)
             self.depth -= 1
             return _Node("group", (inner,))
+        if token.kind == "pi":
+            return _Node("pi")
+        if token.kind in {"sqrt", "frac"}:
+            # A root or fraction counts as a level of nesting, so roots of roots stay bounded.
+            self.depth += 1
+            if self.depth > MAX_NESTING_DEPTH:
+                raise AnswerFormatError(NESTING_MESSAGE)
+            if token.kind == "sqrt":
+                if self.peek().kind in {"end", "operator", "close", "power"}:
+                    raise AnswerFormatError(EXACT_MESSAGE)
+                node = _Node("sqrt", (self.atom(),))
+            else:
+                if self.peek().kind != "open":
+                    raise AnswerFormatError(EXACT_MESSAGE)
+                numerator = self.atom()
+                if self.peek().kind != "open":
+                    raise AnswerFormatError(EXACT_MESSAGE)
+                node = _Node("group", (_Node("div", (numerator, self.atom())),))
+            self.depth -= 1
+            return node
         if token.kind == "close" or (token.kind == "end" and self.depth):
             raise AnswerFormatError(BRACKET_MESSAGE)
-        raise AnswerFormatError(EXPRESSION_MESSAGE)
+        raise AnswerFormatError(self.expression_message)
 
 
 def _letters_message(letters: frozenset[str]) -> str:
@@ -633,13 +732,13 @@ def _letters_message(letters: frozenset[str]) -> str:
     return f"Use only the letters {', '.join(names[:-1])} and {names[-1]}."
 
 
-def _parse_expression(text: str, letters: frozenset[str]) -> _Node:
+def _parse_expression(text: str, letters: frozenset[str], *, exact: bool = False) -> _Node:
     cleaned = _normalise(text)
     if not cleaned:
-        raise AnswerFormatError(EXPRESSION_MESSAGE)
+        raise AnswerFormatError(EXACT_MESSAGE if exact else EXPRESSION_MESSAGE)
     if len(cleaned) > MAX_ANSWER_LENGTH:
         raise AnswerFormatError(TOO_LONG_MESSAGE)
-    return _Parser(_tokens(cleaned), letters).parse()
+    return _Parser(_tokens(cleaned, exact=exact), letters, exact=exact).parse()
 
 
 # ---------------------------------------------------------------------------
@@ -788,6 +887,205 @@ def _equivalent(left: Rational, right: Rational) -> bool:
 
 def _degree(polynomial: Polynomial) -> int:
     return max((sum(power for _, power in monomial) for monomial in polynomial), default=0)
+
+
+# ---------------------------------------------------------------------------
+# Exact arithmetic with square roots and pi (exact_surd)
+# ---------------------------------------------------------------------------
+# A value is a sum of terms c * sqrt(k) * pi^p, stored as {(k, p): c} with k square-free,
+# p >= 0 and c a non-zero rational. Square roots of distinct square-free integers are
+# linearly independent over the rationals and pi is transcendental, so two sums are equal
+# exactly when their dictionaries are equal. A quotient of two sums is compared by
+# cross-multiplication, so rationalised and unrationalised forms are equal without
+# rationalising anything.
+
+Surd = tuple[int, int]
+ExactSum = dict[Surd, Fraction]
+ExactValue = tuple[ExactSum, ExactSum]
+
+_EXACT_ONE: ExactSum = {(1, 0): Fraction(1)}
+
+
+def _exact_bounded(value: ExactSum) -> ExactSum:
+    if len(value) > MAX_TERMS:
+        raise AnswerFormatError(TOO_LARGE_MESSAGE)
+    for (radicand, pi_power), coefficient in value.items():
+        if (
+            radicand.bit_length() > MAX_RADICAND_BITS
+            or pi_power > MAX_DEGREE
+            or coefficient.numerator.bit_length() > MAX_COEFFICIENT_BITS
+            or coefficient.denominator.bit_length() > MAX_COEFFICIENT_BITS
+        ):
+            raise AnswerFormatError(TOO_LARGE_MESSAGE)
+    return value
+
+
+def _exact_add(left: ExactSum, right: ExactSum, sign: int = 1) -> ExactSum:
+    result = dict(left)
+    for surd, coefficient in right.items():
+        total = result.get(surd, 0) + sign * coefficient
+        if total:
+            result[surd] = total
+        else:
+            result.pop(surd, None)
+    return _exact_bounded(result)
+
+
+def _exact_multiply(
+    left: ExactSum, right: ExactSum, budget: _Budget | None = None, *, bounded: bool = True
+) -> ExactSum:
+    if budget is not None:
+        budget.spend(len(left) * len(right))
+    result: ExactSum = {}
+    for (left_radicand, left_pi), left_coefficient in left.items():
+        for (right_radicand, right_pi), right_coefficient in right.items():
+            # sqrt(a) * sqrt(b) = g * sqrt((a/g) * (b/g)) for square-free a, b and g = gcd(a, b).
+            common = gcd(left_radicand, right_radicand)
+            surd = (
+                (left_radicand // common) * (right_radicand // common),
+                left_pi + right_pi,
+            )
+            total = result.get(surd, 0) + left_coefficient * right_coefficient * common
+            if total:
+                result[surd] = total
+            else:
+                result.pop(surd, None)
+    return _exact_bounded(result) if bounded else result
+
+
+def _exact_scale(value: ExactSum, factor: Fraction) -> ExactSum:
+    return _exact_bounded({surd: coefficient * factor for surd, coefficient in value.items()})
+
+
+def _exact_rational(value: ExactSum) -> Fraction | None:
+    """The value as a rational number, or None when it has a square root or pi."""
+
+    if not value:
+        return Fraction(0)
+    if set(value) == {(1, 0)}:
+        return value[(1, 0)]
+    return None
+
+
+def _exact_fold(numerator: ExactSum, denominator: ExactSum) -> ExactValue:
+    rational = _exact_rational(denominator)
+    if rational is not None:
+        return _exact_scale(numerator, 1 / rational), _EXACT_ONE
+    return numerator, denominator
+
+
+def _split_square(value: int, budget: _Budget) -> tuple[int, int]:
+    """Write a whole number as outside^2 * inside with inside square-free.
+
+    Trial division runs up to 10^4. What remains then has no factor up to 10^4 and is at
+    most 10^12, so it is a prime, a product of two primes, or a prime squared.
+    """
+
+    if value > MAX_RADICAND:
+        raise AnswerFormatError(TOO_LARGE_MESSAGE)
+    outside, inside, divisor = 1, 1, 2
+    while divisor * divisor <= value and divisor <= _TRIAL_DIVISION_LIMIT:
+        count = 0
+        while value % divisor == 0:
+            value //= divisor
+            count += 1
+        outside *= divisor ** (count // 2)
+        if count % 2:
+            inside *= divisor
+        divisor += 1
+    budget.spend(divisor // 100)
+    root = isqrt(value)
+    if value > 1 and root * root == value:
+        outside *= root
+    else:
+        inside *= value
+    return outside, inside
+
+
+def _exact_square_root(radicand: ExactValue, budget: _Budget) -> ExactSum:
+    numerator, denominator = (_exact_rational(part) for part in radicand)
+    if numerator is None or denominator is None:
+        raise AnswerFormatError(ROOT_CONTENT_MESSAGE)
+    value = numerator / denominator
+    if value < 0:
+        raise AnswerFormatError(NEGATIVE_ROOT_MESSAGE)
+    if not value:
+        return {}
+    # sqrt(a/b) = sqrt(a*b) / b
+    outside, inside = _split_square(value.numerator * value.denominator, budget)
+    return _exact_bounded({(inside, 0): Fraction(outside, value.denominator)})
+
+
+def _evaluate_exact(node: _Node, budget: _Budget | None = None) -> ExactValue:
+    budget = budget or _Budget()
+    kind = node.kind
+    if kind == "number":
+        return (_exact_bounded({(1, 0): node.value}) if node.value else {}), _EXACT_ONE
+    if kind == "pi":
+        return {(1, 1): Fraction(1)}, _EXACT_ONE
+    if kind == "sqrt":
+        return _exact_square_root(_evaluate_exact(node.children[0], budget), budget), _EXACT_ONE
+    if kind == "group":
+        return _evaluate_exact(node.children[0], budget)
+    if kind == "neg":
+        numerator, denominator = _evaluate_exact(node.children[0], budget)
+        return _exact_scale(numerator, Fraction(-1)), denominator
+    if kind == "pow":
+        base = _evaluate_exact(node.children[0], budget)
+        if node.exponent == 0 and not base[0]:
+            raise AnswerFormatError(POWER_MESSAGE)
+        numerator, denominator = _EXACT_ONE, _EXACT_ONE
+        for _ in range(node.exponent):
+            numerator = _exact_multiply(numerator, base[0], budget)
+            denominator = _exact_multiply(denominator, base[1], budget)
+        return _exact_fold(numerator, denominator)
+    if kind == "letter":
+        raise AnswerFormatError(EXACT_MESSAGE)
+    left_numerator, left_denominator = _evaluate_exact(node.children[0], budget)
+    right_numerator, right_denominator = _evaluate_exact(node.children[1], budget)
+    if kind in {"add", "sub"}:
+        sign = 1 if kind == "add" else -1
+        if left_denominator == right_denominator:
+            return _exact_add(left_numerator, right_numerator, sign), left_denominator
+        numerator = _exact_add(
+            _exact_multiply(left_numerator, right_denominator, budget),
+            _exact_multiply(right_numerator, left_denominator, budget),
+            sign,
+        )
+        return numerator, _exact_multiply(left_denominator, right_denominator, budget)
+    if kind == "mul":
+        return _exact_fold(
+            _exact_multiply(left_numerator, right_numerator, budget),
+            _exact_multiply(left_denominator, right_denominator, budget),
+        )
+    if kind == "div":
+        if not right_numerator:
+            raise AnswerFormatError(DIVIDE_BY_ZERO_MESSAGE)
+        return _exact_fold(
+            _exact_multiply(left_numerator, right_denominator, budget),
+            _exact_multiply(left_denominator, right_numerator, budget),
+        )
+    raise AssertionError(f"Unknown expression node {kind}")
+
+
+def _exact_equivalent(left: ExactValue, right: ExactValue) -> bool:
+    """Exact equality of two quotients of exact sums, by cross-multiplication."""
+
+    return _exact_multiply(left[0], right[1], bounded=False) == _exact_multiply(
+        right[0], left[1], bounded=False
+    )
+
+
+def _read_exact(text: str) -> ExactValue:
+    return _evaluate_exact(_parse_expression(text, frozenset(), exact=True))
+
+
+def _check_exact_surd(spec: AlgebraicResponse, answer: str) -> bool:
+    value = _read_exact(answer)
+    return any(
+        _exact_equivalent(value, _configured(_read_exact, target))
+        for target in (spec.canonical_expression, *spec.accepted_equivalents)
+    )
 
 
 # ---------------------------------------------------------------------------
@@ -1145,6 +1443,8 @@ def _check_expression(spec: AlgebraicResponse, answer: str) -> bool:
         return True
     if spec.comparison_mode == "symbolic_equivalence":
         return _check_symbolic(spec, answer)
+    if spec.comparison_mode == "exact_surd":
+        return _check_exact_surd(spec, answer)
     if spec.comparison_mode == "prime_factorisation":
         expected = _configured(_read_number, spec.canonical_expression).value
         return (

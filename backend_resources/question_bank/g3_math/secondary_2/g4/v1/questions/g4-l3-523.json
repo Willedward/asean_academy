@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "revision": 4,
+  "revision": 5,
   "stable_key": "g4-l3-523",
   "bank_key": "g3-sec2-g4-v1",
   "curriculum_version": "g3_math_v1_draft",
@@ -9,7 +9,7 @@
   "primary_outcome": "4.3",
   "title": "Find an acute angle",
   "difficulty": 3,
-  "calculator_allowed": true,
+  "calculator_allowed": false,
   "question_type": "structured",
   "status": "draft",
   "stem": [
@@ -29,7 +29,23 @@
       "prompt": [
         {
           "type": "text",
-          "text": "A sloping drainage channel model drops steadily towards an outlet. Its right-angled profile has an opposite side of 33 cm and an adjacent side of 56 cm relative to angle θ. Find θ correct to 1 decimal place."
+          "text": "A sloping drainage channel model drops steadily towards an outlet. Its right-angled profile has an opposite side of 24 cm and an adjacent side of 60 cm relative to angle θ. Use "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\tan 21.8^\\circ\\approx 0.4"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\tan 68.2^\\circ\\approx 2.5"
+        },
+        {
+          "type": "text",
+          "text": ". Find θ correct to 1 decimal place."
         }
       ],
       "marks": 3,
@@ -38,8 +54,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "rounded_dp",
-        "canonical_answer": "30.5",
-        "canonical_latex": "30.5^\\circ",
+        "canonical_answer": "21.8",
+        "canonical_latex": "21.8^\\circ",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": 1,
@@ -83,7 +99,7 @@
             },
             {
               "type": "text",
-              "text": " as a fraction using the two given sides, then use the inverse tangent in degree mode."
+              "text": " as opposite over adjacent, change it to a decimal, then match it with one of the given values."
             }
           ]
         }
@@ -98,7 +114,7 @@
             },
             {
               "type": "display_math",
-              "latex": "\\tan\\theta=\\frac{33}{56}"
+              "latex": "\\tan\\theta=\\frac{24}{60}=0.4"
             }
           ],
           "mark_type": "M",
@@ -109,7 +125,7 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "\\theta=\\tan^{-1}\\left(\\frac{33}{56}\\right)=30.510\\ldots^\\circ"
+              "latex": "\\tan 21.8^\\circ\\approx 0.4"
             }
           ],
           "mark_type": "M",
@@ -120,7 +136,7 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "\\theta=30.5^\\circ"
+              "latex": "\\theta=21.8^\\circ"
             }
           ],
           "mark_type": "A",
@@ -135,8 +151,8 @@
       "asset_key": "g4-l3-523-diagram",
       "kind": "geometry",
       "format": "svg",
-      "path": "assets/g4-l3-523-diagram-r4.svg",
-      "alt_text": "Right-angled triangle with the acute angle θ marked. Relative to θ, the opposite side is 33 cm and the adjacent side is 56 cm. Not drawn to scale.",
+      "path": "assets/g4-l3-523-diagram-r5.svg",
+      "alt_text": "Right-angled triangle with the acute angle θ marked. Relative to θ, the opposite side is 24 cm and the adjacent side is 60 cm. Not drawn to scale.",
       "generation_spec": {
         "renderer": "nextscholar-right-triangle-svg-v2",
         "diagram_kind": "right_triangle",
@@ -145,28 +161,28 @@
         "template": "find_angle",
         "inputs": {
           "opposite": {
-            "value": 33,
+            "value": 24,
             "unit": "cm"
           },
           "adjacent": {
-            "value": 56,
+            "value": 60,
             "unit": "cm"
           }
         },
         "not_to_scale": true,
         "dimensions": {
           "opposite": {
-            "value": 33,
+            "value": 24,
             "unit": "cm"
           },
           "adjacent": {
-            "value": 56,
+            "value": 60,
             "unit": "cm"
           }
         },
         "forbidden_visible_labels": [
-          "30.5",
-          "30.51"
+          "21.8",
+          "21.80"
         ],
         "unknowns": [
           {
@@ -178,12 +194,12 @@
         "drawn_to_scale": true,
         "viewbox": [
           600.0,
-          388.0
+          320.0
         ],
         "points": {
           "A": [
             120.0,
-            268.14
+            200.0
           ],
           "B": [
             120.0,
@@ -191,7 +207,7 @@
           ],
           "C": [
             480.0,
-            268.14
+            200.0
           ]
         },
         "segments": [
@@ -235,8 +251,8 @@
               "B"
             ],
             "marker_key": "angle-C",
-            "drawn_degrees": 30.51,
-            "degrees": 30.51
+            "drawn_degrees": 21.8,
+            "degrees": 21.8
           }
         ],
         "angle_markers": [
@@ -244,12 +260,12 @@
             "marker_key": "angle-C",
             "center": [
               480.0,
-              268.14
+              200.0
             ],
-            "radius": 46.0,
+            "radius": 63.3,
             "start_ray_point": [
               120.0,
-              268.14
+              200.0
             ],
             "end_ray_point": [
               120.0,
@@ -265,11 +281,11 @@
             "target": "angle:C"
           },
           {
-            "text": "33 cm",
+            "text": "24 cm",
             "target": "segment:AB"
           },
           {
-            "text": "56 cm",
+            "text": "60 cm",
             "target": "segment:AC"
           }
         ],
@@ -280,15 +296,15 @@
               "AB",
               "AC"
             ],
-            "value": 0.5893,
+            "value": 0.4,
             "tolerance": 0.02
           }
         ],
         "min_phone_font_px": 13.13
       },
-      "sha256": "8d8bbd955f21d4a104018855dcdb1abb524418447d76391553caa54dbdb258c7",
+      "sha256": "c7484263840018332047b72f34822c44e2d5e7fe6dd045d071496da4ba0fedef",
       "width": 600,
-      "height": 388
+      "height": 320
     }
   ],
   "provenance": {

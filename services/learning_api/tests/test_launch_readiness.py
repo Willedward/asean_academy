@@ -8,6 +8,9 @@ import pytest
 from learning_api import launch_readiness as readiness
 
 ROOT = Path(__file__).resolve().parents[3]
+BANK_QUESTION_COUNT = sum(
+    1 for _ in (ROOT / "backend_resources/question_bank/g3_math").glob("*/*/v*/questions/*.json")
+)
 
 
 @pytest.fixture(scope="module")
@@ -22,7 +25,8 @@ def test_real_inventory_is_not_approval(report):
     assert report["release_authorized"] is False
     assert report["snapshots"]["maths"]["questions"] == 1976
     assert report["snapshots"]["maths"]["lessons"] == 87
-    assert report["snapshots"]["maths"]["all_bank_questions"] == 2052
+    # Review-only mixed questions belong to the bank inventory, not the learner pool.
+    assert report["snapshots"]["maths"]["all_bank_questions"] == BANK_QUESTION_COUNT
     english = report["snapshots"]["english"]
     assert english["questions"] == 214
     assert english["scored_parts"] == 882

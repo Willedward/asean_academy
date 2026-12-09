@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "revision": 4,
+  "revision": 5,
   "stable_key": "g4-l2-513",
   "bank_key": "g3-sec2-g4-v1",
   "curriculum_version": "g3_math_v1_draft",
@@ -9,7 +9,7 @@
   "primary_outcome": "4.3",
   "title": "Find the vertical height",
   "difficulty": 2,
-  "calculator_allowed": true,
+  "calculator_allowed": false,
   "question_type": "structured",
   "status": "draft",
   "stem": [
@@ -29,7 +29,35 @@
       "prompt": [
         {
           "type": "text",
-          "text": "From a point on the ground, an engineer sights the top of a radio mast. The sight line makes an angle of 65° with level ground. The horizontal distance is 9 m. Find the vertical height x of the mast in metres, correct to 1 decimal place."
+          "text": "From a point on the ground, an engineer sights the top of a radio mast. The sight line makes an angle of 65° with level ground. The horizontal distance is 9 m. Find the vertical height x of the mast in metres, correct to 1 decimal place. "
+        },
+        {
+          "type": "text",
+          "text": "Use "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\sin 65^\\circ\\approx 0.91"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\cos 65^\\circ\\approx 0.42"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\tan 65^\\circ\\approx 2.14"
+        },
+        {
+          "type": "text",
+          "text": "."
         }
       ],
       "marks": 2,
@@ -51,7 +79,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Relative to the given angle, identify the vertical side as opposite and the horizontal side as adjacent."
+              "text": "Relative to the given angle, identify the vertical side as opposite and the horizontal side as adjacent. Only one of the three values is needed."
             }
           ]
         },
@@ -68,7 +96,15 @@
             },
             {
               "type": "text",
-              "text": " and round only the final answer."
+              "text": " with "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\tan 65^{\\circ}\\approx 2.14"
+            },
+            {
+              "type": "text",
+              "text": ", and round only the final answer."
             }
           ]
         }
@@ -94,7 +130,7 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "x=9\\tan 65^\\circ=19.301\\ldots=19.3"
+              "latex": "x=9\\tan 65^\\circ\\approx 9\\times 2.14=19.26=19.3"
             }
           ],
           "mark_type": "A",
@@ -109,7 +145,7 @@
       "asset_key": "g4-l2-513-diagram",
       "kind": "geometry",
       "format": "svg",
-      "path": "assets/g4-l2-513-diagram-r4.svg",
+      "path": "assets/g4-l2-513-diagram-r5.svg",
       "alt_text": "Right-angled triangle on level ground. The sight line makes 65° with the ground, the horizontal distance is 9 m and the vertical height is labelled x. Not drawn to scale.",
       "generation_spec": {
         "renderer": "nextscholar-right-triangle-svg-v2",

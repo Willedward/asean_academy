@@ -39,8 +39,15 @@ def _response_placeholder(response) -> str:
         "prime_factorisation": "Enter a product of prime factors",
         "ordered_numeric_list": "Enter values in the required order",
         "exact_relation": "Enter the complete inequality or relation",
+        "exact_surd": "Enter an exact answer, using \u221a or \u03c0 if needed",
     }
     return modes.get(response.comparison_mode, "Enter a mathematical expression")
+
+
+def is_exact_form(response) -> bool:
+    """Whether the answer is an exact value that may use square roots and pi."""
+
+    return getattr(response, "comparison_mode", None) == "exact_surd"
 
 
 # Unreadable submissions allowed per question before the next one counts as incorrect.
@@ -115,6 +122,7 @@ def public_question(question: Question) -> dict:
                 "marks": part.marks,
                 "response_type": part.response.type,
                 "input_placeholder": _response_placeholder(part.response),
+                "exact_form": is_exact_form(part.response),
             }
             for part in question.parts
         ],

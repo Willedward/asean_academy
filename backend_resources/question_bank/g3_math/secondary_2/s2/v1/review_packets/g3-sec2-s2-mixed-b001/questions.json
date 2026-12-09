@@ -1,0 +1,325 @@
+[
+  {
+    "schema_version": "1.0.0",
+    "revision": 2,
+    "stable_key": "s2-l3-851",
+    "bank_key": "g3-sec2-s2-v1",
+    "curriculum_version": "g3_math_v1_draft",
+    "school_level": "secondary_2",
+    "topic_code": "S2",
+    "primary_outcome": "2.2",
+    "title": "Mixed: beads, ratio and probability",
+    "difficulty": 3,
+    "calculator_allowed": false,
+    "question_type": "structured",
+    "status": "draft",
+    "stem": [
+      {
+        "type": "text",
+        "text": "A bag contains only red beads and blue beads. The ratio of red beads to blue beads is "
+      },
+      {
+        "type": "inline_math",
+        "latex": "4:7"
+      },
+      {
+        "type": "text",
+        "text": "."
+      }
+    ],
+    "parts": [
+      {
+        "position": 1,
+        "label": "a",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "One bead is taken at random. Find the probability that it is blue. Give your answer as a fraction in its simplest form."
+          }
+        ],
+        "marks": 1,
+        "primary_outcome": "2.2",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "algebraic_expression",
+          "comparison_mode": "symbolic_equivalence",
+          "canonical_expression": "7/11",
+          "canonical_latex": "\\frac{7}{11}",
+          "variables": [],
+          "domain_constraints": [],
+          "accepted_equivalents": [],
+          "checker_config": {
+            "form": "simplest_fraction"
+          }
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "The ratio tells you how many parts of the whole are blue."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "There are "
+              },
+              {
+                "type": "inline_math",
+                "latex": "4+7"
+              },
+              {
+                "type": "text",
+                "text": " parts altogether."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "display_math",
+                "latex": "P(\\text{blue})=\\frac{7}{4+7}=\\frac{7}{11}"
+              }
+            ],
+            "mark_type": "B",
+            "mark_value": 1
+          }
+        ]
+      },
+      {
+        "position": 2,
+        "label": "b",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "There are 55 beads in the bag. Some red beads are added, and the probability of taking a red bead becomes "
+          },
+          {
+            "type": "inline_math",
+            "latex": "\\frac{1}{2}"
+          },
+          {
+            "type": "text",
+            "text": ". How many red beads are added?"
+          }
+        ],
+        "marks": 2,
+        "primary_outcome": "2.2",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "15",
+          "canonical_latex": "15",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": null
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Find the numbers of red and blue beads at the start."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "The number of blue beads does not change. A probability of one half means equal numbers of red and blue beads."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Red "
+              },
+              {
+                "type": "inline_math",
+                "latex": "=\\frac{4}{11}\\times 55=20"
+              },
+              {
+                "type": "text",
+                "text": ", blue "
+              },
+              {
+                "type": "inline_math",
+                "latex": "35"
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Red must become 35, so "
+              },
+              {
+                "type": "inline_math",
+                "latex": "35-20=15"
+              },
+              {
+                "type": "text",
+                "text": " red beads are added."
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
+      },
+      {
+        "position": 3,
+        "label": "c",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "Instead, starting again with the 55 beads, "
+          },
+          {
+            "type": "inline_math",
+            "latex": "x"
+          },
+          {
+            "type": "text",
+            "text": " blue beads are removed. The probability of taking a red bead is then "
+          },
+          {
+            "type": "inline_math",
+            "latex": "\\frac{2}{3}"
+          },
+          {
+            "type": "text",
+            "text": ". Find "
+          },
+          {
+            "type": "inline_math",
+            "latex": "x"
+          },
+          {
+            "type": "text",
+            "text": "."
+          }
+        ],
+        "marks": 3,
+        "primary_outcome": "2.2",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "25",
+          "canonical_latex": "25",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": null
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "The number of red beads stays the same."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Write the probability as a fraction in terms of "
+              },
+              {
+                "type": "inline_math",
+                "latex": "x"
+              },
+              {
+                "type": "text",
+                "text": ", then make it equal to "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\frac{2}{3}"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "display_math",
+                "latex": "\\frac{20}{55-x}=\\frac{2}{3}"
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "display_math",
+                "latex": "2(55-x)=60"
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 3,
+            "content": [
+              {
+                "type": "display_math",
+                "latex": "55-x=30,\\quad x=25"
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
+      }
+    ],
+    "total_marks": 6,
+    "assets": [],
+    "provenance": {
+      "authoring_method": "original_generated",
+      "style_references": [
+        "Style comparison with Singapore Sec 1 and Sec 2 school papers (December 2026); no text copied"
+      ],
+      "created_at": "2026-12-07T12:00:00+08:00",
+      "authored_by": "Claude",
+      "reviewed_at": null,
+      "reviewed_by": null,
+      "review_notes": null
+    }
+  }
+]

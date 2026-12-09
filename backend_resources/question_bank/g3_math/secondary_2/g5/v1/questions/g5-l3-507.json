@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "revision": 3,
+  "revision": 4,
   "stable_key": "g5-l3-507",
   "bank_key": "g3-sec2-g5-v1",
   "curriculum_version": "g3_math_v1_draft",
@@ -9,7 +9,7 @@
   "primary_outcome": "5.6",
   "title": "Convert a sphere volume",
   "difficulty": 3,
-  "calculator_allowed": true,
+  "calculator_allowed": false,
   "question_type": "structured",
   "status": "draft",
   "stem": [
@@ -29,21 +29,21 @@
       "prompt": [
         {
           "type": "text",
-          "text": "A large gas holder is shaped as a sphere. The sphere has radius 200 cm. Find its volume in m³, correct to 1 decimal place."
+          "text": "A large gas holder is shaped as a sphere. The sphere has radius 200 cm. Find its volume in m³. Leave your answer in terms of π."
         }
       ],
       "marks": 3,
       "primary_outcome": "5.6",
       "secondary_outcomes": [],
       "response": {
-        "type": "numeric",
-        "comparison_mode": "rounded_dp",
-        "canonical_answer": "33.5",
-        "canonical_latex": "33.5",
-        "accepted_answers": [],
-        "absolute_tolerance": null,
-        "rounding_precision": 1,
-        "unit": null
+        "type": "algebraic_expression",
+        "comparison_mode": "exact_surd",
+        "canonical_expression": "\\frac{32}{3}\\pi",
+        "canonical_latex": "\\frac{32}{3}\\pi",
+        "variables": [],
+        "domain_constraints": [],
+        "accepted_equivalents": [],
+        "checker_config": {}
       },
       "hints": [
         {
@@ -51,7 +51,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Calculate in cubic centimetres before converting."
+              "text": "Calculate in cubic centimetres before converting, keeping π in your working."
             }
           ]
         },
@@ -75,7 +75,7 @@
             },
             {
               "type": "display_math",
-              "latex": "V=\\frac43\\pi(200)^3=33510321.6\\ldots\\text{ cm}^3"
+              "latex": "V=\\frac43\\pi(200)^3=\\frac{32000000}{3}\\pi\\text{ cm}^3"
             }
           ],
           "mark_type": "M",
@@ -86,11 +86,11 @@
           "content": [
             {
               "type": "text",
-              "text": "There are 1,000,000 cm³ in 1 m³."
+              "text": "There are 1 000 000 cm³ in 1 m³."
             },
             {
               "type": "display_math",
-              "latex": "V=33510321.6\\ldots\\div1\\,000\\,000=33.5103\\ldots\\text{ m}^3"
+              "latex": "V=\\frac{32000000}{3}\\pi\\div1\\,000\\,000=\\frac{32}{3}\\pi\\text{ m}^3"
             }
           ],
           "mark_type": "M",
@@ -101,7 +101,7 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "V=33.5\\text{ m}^3"
+              "latex": "V=\\frac{32}{3}\\pi\\text{ m}^3"
             }
           ],
           "mark_type": "A",
@@ -116,7 +116,7 @@
       "asset_key": "g5-l3-507-diagram",
       "kind": "geometry",
       "format": "svg",
-      "path": "assets/g5-l3-507-diagram-r3.svg",
+      "path": "assets/g5-l3-507-diagram-r4.svg",
       "alt_text": "Sphere with radius r = 200 cm drawn from the centre to the surface. Not drawn to scale.",
       "generation_spec": {
         "renderer": "nextscholar-mensuration-svg-v2",

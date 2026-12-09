@@ -45,8 +45,11 @@ class SendTutorMessageRequest(ApiModel):
 
 
 class TutorBlock(ApiModel):
-    type: Literal["text", "inline_math", "display_math", "bullets"]
+    type: Literal["text", "inline_math", "display_math", "bullets", "diagram"]
+    # For a diagram: "question/<question key>/<asset key>" or "lesson/<lesson key>/<asset key>", set by the server.
     content: str = Field(min_length=1, max_length=4000)
+    # The diagram's description, for screen readers. Only on diagram blocks.
+    alt: str | None = Field(default=None, max_length=2000)
 
 
 class TutorMessageResponse(ApiModel):

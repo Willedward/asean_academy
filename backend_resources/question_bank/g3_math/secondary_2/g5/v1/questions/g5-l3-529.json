@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "revision": 3,
+  "revision": 4,
   "stable_key": "g5-l3-529",
   "bank_key": "g3-sec2-g5-v1",
   "curriculum_version": "g3_math_v1_draft",
@@ -9,7 +9,7 @@
   "primary_outcome": "5.6",
   "title": "Convert a sphere volume",
   "difficulty": 3,
-  "calculator_allowed": true,
+  "calculator_allowed": false,
   "question_type": "structured",
   "status": "draft",
   "stem": [
@@ -29,21 +29,21 @@
       "prompt": [
         {
           "type": "text",
-          "text": "A storage tank at a water-treatment plant is a sphere, measured on the inside. The sphere has radius 350 cm. Find its volume in m³, correct to 1 decimal place."
+          "text": "A storage tank at a water-treatment plant is a sphere, measured on the inside. The sphere has radius 450 cm. Find its volume in m³. Leave your answer in terms of π."
         }
       ],
       "marks": 3,
       "primary_outcome": "5.6",
       "secondary_outcomes": [],
       "response": {
-        "type": "numeric",
-        "comparison_mode": "rounded_dp",
-        "canonical_answer": "179.6",
-        "canonical_latex": "179.6",
-        "accepted_answers": [],
-        "absolute_tolerance": null,
-        "rounding_precision": 1,
-        "unit": null
+        "type": "algebraic_expression",
+        "comparison_mode": "exact_surd",
+        "canonical_expression": "121.5\\pi",
+        "canonical_latex": "121.5\\pi",
+        "variables": [],
+        "domain_constraints": [],
+        "accepted_equivalents": [],
+        "checker_config": {}
       },
       "hints": [
         {
@@ -51,7 +51,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Calculate in cubic centimetres before converting."
+              "text": "Calculate in cubic centimetres before converting, keeping π in your working."
             }
           ]
         },
@@ -75,7 +75,7 @@
             },
             {
               "type": "display_math",
-              "latex": "V=\\frac43\\pi(350)^3=179594380.0\\ldots\\text{ cm}^3"
+              "latex": "V=\\frac43\\pi(450)^3=121500000\\pi\\text{ cm}^3"
             }
           ],
           "mark_type": "M",
@@ -86,11 +86,11 @@
           "content": [
             {
               "type": "text",
-              "text": "There are 1,000,000 cm³ in 1 m³."
+              "text": "There are 1 000 000 cm³ in 1 m³."
             },
             {
               "type": "display_math",
-              "latex": "V=179594380.0\\ldots\\div1\\,000\\,000=179.5944\\ldots\\text{ m}^3"
+              "latex": "V=121500000\\pi\\div1\\,000\\,000=121.5\\pi\\text{ m}^3"
             }
           ],
           "mark_type": "M",
@@ -101,7 +101,7 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "V=179.6\\text{ m}^3"
+              "latex": "V=121.5\\pi\\text{ m}^3"
             }
           ],
           "mark_type": "A",
@@ -116,8 +116,8 @@
       "asset_key": "g5-l3-529-diagram",
       "kind": "geometry",
       "format": "svg",
-      "path": "assets/g5-l3-529-diagram-r3.svg",
-      "alt_text": "Sphere with radius r = 350 cm drawn from the centre to the surface. Not drawn to scale.",
+      "path": "assets/g5-l3-529-diagram-r4.svg",
+      "alt_text": "Sphere with radius r = 450 cm drawn from the centre to the surface. Not drawn to scale.",
       "generation_spec": {
         "renderer": "nextscholar-mensuration-svg-v2",
         "diagram_kind": "sphere",
@@ -126,7 +126,7 @@
         "template": "sphere_volume_radius",
         "inputs": {
           "radius": {
-            "value": 350,
+            "value": 450,
             "unit": "cm"
           },
           "answer_unit": "m³"
@@ -134,17 +134,18 @@
         "not_to_scale": true,
         "dimensions": {
           "radius": {
-            "value": 350,
+            "value": 450,
             "unit": "cm"
           },
           "answer_unit": "m³"
         },
         "forbidden_visible_labels": [
-          "179.6",
-          "179.59",
-          "3.5 m",
-          "179594380",
-          "57166666.666667π"
+          "381.7",
+          "381.70",
+          "4.5 m",
+          "381703507.4",
+          "381703507.41",
+          "121500000π"
         ],
         "unknowns": [],
         "solids": [
@@ -199,7 +200,7 @@
         "right_angles": [],
         "labels": [
           {
-            "text": "r = 350 cm",
+            "text": "r = 450 cm",
             "target": "segment:OE"
           }
         ],
@@ -219,7 +220,7 @@
         ],
         "min_phone_font_px": 13.13
       },
-      "sha256": "a5476e1183b2ed8c4fb4292fe66522d81fc78e9aa28a9ca853acdf987a8f284f",
+      "sha256": "dd7b04d65e1109e4c25913eef09b5b895ec45acfe5cac64050b46664df604044",
       "width": 600,
       "height": 460
     }

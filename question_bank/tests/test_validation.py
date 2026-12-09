@@ -17,7 +17,8 @@ def test_authored_n1_bank_is_a_valid_complete_draft(bank_root):
     report = validate_bank(bank_root)
 
     assert report.valid
-    assert len(report.questions) == 104
+    # 104 planned questions plus one mixed-topic pilot question, n1-l3-801.
+    assert len(report.questions) == 105
     assert {question.difficulty for question in report.questions} == {1, 2, 3, 4, 5}
     assert not report.errors
     assert not structural_warnings(report)
@@ -27,7 +28,7 @@ def test_unreviewed_draft_cannot_be_published(bank_root):
     report = validate_bank(bank_root, publish=True)
 
     assert not report.valid
-    assert len([issue for issue in report.errors if issue.code == "review_required"]) == 104
+    assert len([issue for issue in report.errors if issue.code == "review_required"]) == 105
 
 
 def test_changed_assets_use_a_revisioned_storage_path():
@@ -123,14 +124,16 @@ def test_blueprint_totals_remain_consistent(bank_root):
         for level in (1, 2, 3, 4, 5)
     }
 
+    # The standard 104-question target plus a level-3 allowance for the mixed-topic pilot
+    # question n1-l3-801.
     assert totals == blueprint["difficulty_distribution"] == {
         "1": 21,
         "2": 31,
-        "3": 31,
+        "3": 32,
         "4": 16,
         "5": 5,
     }
-    assert sum(row["total"] for row in blueprint["outcome_distribution"]) == 104
+    assert sum(row["total"] for row in blueprint["outcome_distribution"]) == 105
 
 
 def test_question_angle_diagram_rays_must_match_the_declared_classification(

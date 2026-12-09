@@ -164,14 +164,14 @@ def test_repository_authoring_plan_covers_all_topic_groups(repository_root):
     assert report.blueprint_count == 38
     assert report.learning_blueprint_count == 19
     assert report.diagnostic_blueprint_count == 19
-    assert len(report.batch_reports) == 94
-    assert {batch.manifest.expected_question_count for batch in report.batch_reports} == {
-        4,
-        21,
-        22,
-        26,
-    }
-    assert sum(batch.manifest.expected_question_count for batch in report.batch_reports) == 2_012
+    # Mixed questions have dedicated review packets outside the planned topic batches.
+    planned = [batch for batch in report.batch_reports if not batch.manifest.is_mixed]
+    mixed = [batch for batch in report.batch_reports if batch.manifest.is_mixed]
+    assert len(planned) == 94
+    assert {batch.manifest.expected_question_count for batch in planned} == {4, 21, 22, 26}
+    assert sum(batch.manifest.expected_question_count for batch in planned) == 2_012
+    assert len(mixed) == 39
+    assert sum(batch.manifest.expected_question_count for batch in mixed) == 200
     assert report.question_count >= 66
     authored_question_paths = (
         repository_root / "backend_resources/question_bank/g3_math"
@@ -348,6 +348,44 @@ def test_manifest_rejects_batches_outside_reviewable_size():
 
     with pytest.raises(ValidationError):
         QuestionBatchManifest.model_validate(payload)
+
+
+def test_mixed_topic_batches_may_be_small_but_not_large():
+    payload = {
+        "batch_id": "g3-sec1-n2-mixed-b001",
+        "bank_key": "g3-sec1-n2-v1",
+        "curriculum_version": "g3_math_v1_draft",
+        "school_level": "secondary_1",
+        "topic_code": "N2",
+        "status": "planned",
+        "created_at": "2026-12-07T00:00:00Z",
+        "generator": {
+            "provider": "unassigned",
+            "model": "unassigned",
+            "generator_version": "unassigned",
+            "prompt_version": "math-multipart-pilot-v1",
+        },
+        "source_references": [
+            {"path": "syllabus.json", "sha256": "0" * 64, "role": "syllabus"}
+        ],
+        "allocation": [{"outcome_code": "2.3", "difficulty": 3, "count": 2}],
+        "expected_question_count": 2,
+        "question_keys": ["n2-l3-801", "n2-l3-802"],
+    }
+    assert QuestionBatchManifest.model_validate(payload).is_mixed
+
+    large = dict(
+        payload,
+        allocation=[{"outcome_code": "2.3", "difficulty": 3, "count": 11}],
+        expected_question_count=11,
+        question_keys=[f"n2-l3-{number}" for number in range(801, 812)],
+    )
+    with pytest.raises(ValidationError):
+        QuestionBatchManifest.model_validate(large)
+
+    ordinary = dict(payload, batch_id="g3-sec1-n2-b009")
+    with pytest.raises(ValidationError):
+        QuestionBatchManifest.model_validate(ordinary)
 
 
 def test_number_variants_are_reported_as_near_duplicate_templates(bank_root):

@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "revision": 4,
+  "revision": 6,
   "stable_key": "g4-l3-506",
   "bank_key": "g3-sec2-g4-v1",
   "curriculum_version": "g3_math_v1_draft",
@@ -9,7 +9,7 @@
   "primary_outcome": "4.3",
   "title": "Find an acute angle",
   "difficulty": 3,
-  "calculator_allowed": true,
+  "calculator_allowed": false,
   "question_type": "structured",
   "status": "draft",
   "stem": [
@@ -25,11 +25,11 @@
   "parts": [
     {
       "position": 1,
-      "label": null,
+      "label": "a",
       "prompt": [
         {
           "type": "text",
-          "text": "A right-angled support bracket is fixed to a wall. It has an opposite side of 48 cm and an adjacent side of 55 cm relative to angle θ. Find θ correct to 1 decimal place."
+          "text": "A right-angled support bracket is fixed to a wall. It has a hypotenuse of 50 cm and an opposite side of 25 cm relative to angle θ. Find θ."
         }
       ],
       "marks": 3,
@@ -37,12 +37,12 @@
       "secondary_outcomes": [],
       "response": {
         "type": "numeric",
-        "comparison_mode": "rounded_dp",
-        "canonical_answer": "41.1",
-        "canonical_latex": "41.1^\\circ",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "30",
+        "canonical_latex": "30^\\circ",
         "accepted_answers": [],
         "absolute_tolerance": null,
-        "rounding_precision": 1,
+        "rounding_precision": null,
         "unit": {
           "canonical": "°",
           "accepted": [
@@ -58,7 +58,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Both named sides are relative to "
+              "text": "The two named sides are the opposite side and the hypotenuse relative to "
             },
             {
               "type": "inline_math",
@@ -66,7 +66,7 @@
             },
             {
               "type": "text",
-              "text": ", so use the tangent ratio."
+              "text": ", so use the sine ratio."
             }
           ]
         },
@@ -79,11 +79,11 @@
             },
             {
               "type": "inline_math",
-              "latex": "\\tan\\theta"
+              "latex": "\\sin\\theta"
             },
             {
               "type": "text",
-              "text": " as a fraction using the two given sides, then use the inverse tangent in degree mode."
+              "text": " as a fraction using the two given sides and simplify it. Which special angle has this sine?"
             }
           ]
         }
@@ -94,11 +94,11 @@
           "content": [
             {
               "type": "text",
-              "text": "Relative to θ, the opposite and adjacent sides are given, so use the tangent ratio."
+              "text": "Relative to θ, the opposite side and the hypotenuse are given, so use the sine ratio."
             },
             {
               "type": "display_math",
-              "latex": "\\tan\\theta=\\frac{48}{55}"
+              "latex": "\\sin\\theta=\\frac{25}{50}=\\frac{1}{2}"
             }
           ],
           "mark_type": "M",
@@ -109,7 +109,7 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "\\theta=\\tan^{-1}\\left(\\frac{48}{55}\\right)=41.112\\ldots^\\circ"
+              "latex": "\\sin30^\\circ=\\frac{1}{2}"
             }
           ],
           "mark_type": "M",
@@ -120,53 +120,125 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "\\theta=41.1^\\circ"
+              "latex": "\\theta=30^\\circ"
             }
           ],
           "mark_type": "A",
           "mark_value": 1
         }
       ]
+    },
+    {
+      "position": 2,
+      "label": "b",
+      "marks": 2,
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Find the angle in degrees between the hypotenuse and the bisector of the other acute angle at that other vertex."
+        }
+      ],
+      "primary_outcome": "4.3",
+      "secondary_outcomes": [],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "30",
+        "canonical_latex": "30",
+        "unit": null,
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "accepted_answers": []
+      },
+      "hints": [
+        {
+          "stage": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "The two acute angles of a right triangle are complementary."
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Bisect the angle remaining after subtracting the angle in part (a) from 90 degrees."
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "The two acute angles of a right triangle are complementary."
+            },
+            {
+              "type": "inline_math",
+              "latex": "(90-30)/2"
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "mark_type": "A",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "inline_math",
+              "latex": "30"
+            }
+          ]
+        }
+      ]
     }
   ],
-  "total_marks": 3,
+  "total_marks": 5,
   "assets": [
     {
       "asset_key": "g4-l3-506-diagram",
       "kind": "geometry",
       "format": "svg",
-      "path": "assets/g4-l3-506-diagram-r4.svg",
-      "alt_text": "Right-angled triangle with the acute angle θ marked. Relative to θ, the opposite side is 48 cm and the adjacent side is 55 cm. Not drawn to scale.",
+      "path": "assets/g4-l3-506-diagram-r6.svg",
+      "alt_text": "Right-angled triangle with the acute angle θ marked. The hypotenuse is 50 cm and the side opposite θ is 25 cm. Not drawn to scale.",
       "generation_spec": {
         "renderer": "nextscholar-right-triangle-svg-v2",
         "diagram_kind": "right_triangle",
         "question_key": "g4-l3-506",
         "outcome": "4.3",
-        "template": "find_angle",
+        "template": "sine_angle",
         "inputs": {
-          "opposite": {
-            "value": 48,
+          "hypotenuse": {
+            "value": 50,
             "unit": "cm"
           },
-          "adjacent": {
-            "value": 55,
+          "opposite": {
+            "value": 25,
             "unit": "cm"
           }
         },
         "not_to_scale": true,
         "dimensions": {
-          "opposite": {
-            "value": 48,
+          "hypotenuse": {
+            "value": 50,
             "unit": "cm"
           },
-          "adjacent": {
-            "value": 55,
+          "opposite": {
+            "value": 25,
             "unit": "cm"
           }
         },
         "forbidden_visible_labels": [
-          "41.1",
-          "41.11"
+          "30",
+          "43.3",
+          "43.30"
         ],
         "unknowns": [
           {
@@ -178,20 +250,20 @@
         "drawn_to_scale": true,
         "viewbox": [
           600.0,
-          466.0
+          384.0
         ],
         "points": {
           "A": [
-            133.85,
-            346.0
+            120.0,
+            263.85
           ],
           "B": [
-            133.85,
+            120.0,
             56.0
           ],
           "C": [
-            466.15,
-            346.0
+            480.0,
+            263.85
           ]
         },
         "segments": [
@@ -235,24 +307,24 @@
               "B"
             ],
             "marker_key": "angle-C",
-            "drawn_degrees": 41.11,
-            "degrees": 41.11
+            "drawn_degrees": 30.0,
+            "degrees": 30.0
           }
         ],
         "angle_markers": [
           {
             "marker_key": "angle-C",
             "center": [
-              466.15,
-              346.0
+              480.0,
+              263.85
             ],
             "radius": 46.0,
             "start_ray_point": [
-              133.85,
-              346.0
+              120.0,
+              263.85
             ],
             "end_ray_point": [
-              133.85,
+              120.0,
               56.0
             ],
             "large_arc": 0,
@@ -265,12 +337,12 @@
             "target": "angle:C"
           },
           {
-            "text": "48 cm",
+            "text": "25 cm",
             "target": "segment:AB"
           },
           {
-            "text": "55 cm",
-            "target": "segment:AC"
+            "text": "50 cm",
+            "target": "segment:BC"
           }
         ],
         "relationships": [
@@ -280,15 +352,15 @@
               "AB",
               "AC"
             ],
-            "value": 0.8727,
+            "value": 0.5774,
             "tolerance": 0.02
           }
         ],
         "min_phone_font_px": 13.13
       },
-      "sha256": "772eaed29d404b79c3a38f698a84363e9f9e9b570395ac4ef63583718e8c82f0",
+      "sha256": "05bf85418943d7c34a77f253bdf760948926368aa297c3fb3468295b8c3eaeb2",
       "width": 600,
-      "height": 466
+      "height": 384
     }
   ],
   "provenance": {
@@ -301,9 +373,9 @@
       "backend_resources/sample_papers/Math - Sec2 - SA2 - 2023 - Zhonghua Sec.pdf"
     ],
     "created_at": "2026-10-14T14:30:00+08:00",
-    "authored_by": "OpenAI Codex",
+    "authored_by": "Codex",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": "Pre-review cleanup: context rewritten, worked steps split by mark, duplicate numbers varied where listed; awaiting Mathematics and editorial review."
+    "review_notes": null
   }
 }

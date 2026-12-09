@@ -90,3 +90,20 @@ def test_writer_creates_the_same_plan(repository_root, tmp_path):
 
     assert json.loads(output.read_text()) == plan.model_dump(mode="json")
     assert output.read_bytes() == tracked.read_bytes()
+
+
+def test_each_plan_slot_names_the_skill_its_question_tests(repository_root):
+    plan = json.loads(
+        (
+            repository_root
+            / "backend_resources/diagnostics/g3_math/secondary_1_2/v1/plan.json"
+        ).read_text()
+    )
+    bank = repository_root / "backend_resources/question_bank/g3_math"
+    for form in plan["forms"]:
+        for item in form["items"]:
+            level, topic = item["school_level"], item["topic_code"].lower()
+            question = json.loads(
+                (bank / level / topic / "v2/questions" / f"{item['stable_key']}.json").read_text()
+            )
+            assert question["primary_outcome"] == item["outcome_code"], item["stable_key"]

@@ -160,6 +160,20 @@ _RIGHT_TRIANGLE_PATTERNS: list[
         lambda m: {"opposite": _q(m[1], m[2]), "adjacent": _q(m[3], m[4])},
     ),
     (
+        "sine_angle",
+        re.compile(
+            rf"hypotenuse of {NUM}{UNIT} and an opposite side of {NUM}{UNIT} relative to angle θ"
+        ),
+        lambda m: {"hypotenuse": _q(m[1], m[2]), "opposite": _q(m[3], m[4])},
+    ),
+    (
+        "cosine_angle",
+        re.compile(
+            rf"hypotenuse of {NUM}{UNIT} and an adjacent side of {NUM}{UNIT} relative to angle θ"
+        ),
+        lambda m: {"hypotenuse": _q(m[1], m[2]), "adjacent": _q(m[3], m[4])},
+    ),
+    (
         "cable_allowance",
         re.compile(
             rf"top of a {NUM}{UNIT} vertical post to an anchor {NUM}{UNIT} from its base\. Another {NUM}{UNIT} is required for fastening"

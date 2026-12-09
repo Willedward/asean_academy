@@ -15,6 +15,7 @@ from fastapi.responses import JSONResponse
 from psycopg.rows import dict_row
 
 from . import __version__
+from .ai_usage import router as ai_usage_router
 from .config import REQUIRED_SCHEMA_REVISION, Settings
 from .content_sync import ContentSyncError, verify_database_content
 from .contracts import (
@@ -34,6 +35,8 @@ from .conventions import (
 )
 from .course_catalogue import CourseCatalogue
 from .identity import E2ETokenVerifier, SupabaseTokenVerifier, TokenVerifier
+from .league import admin_router as league_admin_router
+from .league import router as league_router
 from .observability import configure_logging
 from .routers.admin import router as admin_router
 from .routers.admin_analytics import router as admin_analytics_router
@@ -510,6 +513,9 @@ def create_app(
     application.include_router(tutor_router)
     application.include_router(tutor_admin_router)
     application.include_router(tutor_evaluation_router)
+    application.include_router(league_router)
+    application.include_router(league_admin_router)
+    application.include_router(ai_usage_router)
 
     return application
 

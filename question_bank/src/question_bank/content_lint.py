@@ -108,6 +108,14 @@ CHECKS: dict[str, CheckSpec] = {
             "numerical equality in the solution is false, or a 1/0 decision contradicts the "
             "two values the solution compares.",
         ),
+        CheckSpec(
+            "content_calculator_required",
+            "Calculator allowed or required in G3 Mathematics",
+            "A G3 Mathematics question marked calculator_allowed, or question or lesson text "
+            "that tells the learner to use a calculator, its display or its value of pi, or to "
+            "take pi as 3.14. The Sec 3-entry test bans calculators, so every item must be "
+            "solvable by hand; 'without a calculator' and pi = 22/7 are allowed.",
+        ),
     )
 }
 CONTENT_LINT_CODES = frozenset(CHECKS)
@@ -645,7 +653,7 @@ def _tokens(expression: str) -> list[tuple[str, str]]:
         if match is None or match.end() == index:
             if expression[index:].strip() == "":
                 break
-            raise _EvaluationError(f"Unsupported token at {expression[index:index + 10]!r}")
+            raise _EvaluationError(f"Unsupported token at {expression[index : index + 10]!r}")
         kind = match.lastgroup
         tokens.append((kind, match.group(kind)))
         index = match.end()
@@ -1052,7 +1060,9 @@ def _asked_variables(prompt_plain: str) -> set[str]:
     variables = set()
     for match in _ASKED_VARIABLE.finditer(prompt_plain):
         letter = match.group(1)
-        if letter.lower() == "a" and re.search(r"\b[Aa]\s+[a-z]{2,}", prompt_plain[match.start(1) :]):
+        if letter.lower() == "a" and re.search(
+            r"\b[Aa]\s+[a-z]{2,}", prompt_plain[match.start(1) :]
+        ):
             continue
         variables.add(letter)
     return variables
@@ -1088,8 +1098,7 @@ def hint_answer_findings(question: Question) -> list[ContentFinding]:
                     )
                     if expression in hint_expression:
                         reason = (
-                            f"contains the canonical expression "
-                            f"{response.canonical_expression!r}"
+                            f"contains the canonical expression {response.canonical_expression!r}"
                         )
             if reason:
                 findings.append(
@@ -1202,7 +1211,9 @@ def _side_value(side: str) -> tuple[Number | None, str, str]:
     unit = ""
     match = _TEXT_GROUP.search(side)
     if match:
-        unit = re.sub(r"\s+", " ", side[match.start() :].replace("\u27e8", "").replace("\u27e9", ""))
+        unit = re.sub(
+            r"\s+", " ", side[match.start() :].replace("\u27e8", "").replace("\u27e9", "")
+        )
         side = side[: match.start()].strip()
     literal = side.rstrip("%").strip()
     value = try_evaluate(literal)
@@ -1556,9 +1567,7 @@ _CONCEPT_WORDS = (
 )
 _CONCEPT = re.compile(r"\b(" + "|".join(_CONCEPT_WORDS) + r")s?\b", re.IGNORECASE)
 _SENTENCE_SPLIT = re.compile(r"(?<=[.!?])\s+(?=[A-Z(])|\n+")
-_UNIT_AFTER_NUMBER = re.compile(
-    r"(?<=\d)\s*(?:mm|cm|km|m|kg|g|ml|l|s|h|min|hr)\b(?:\s*\^\s*[23])?"
-)
+_UNIT_AFTER_NUMBER = re.compile(r"(?<=\d)\s*(?:mm|cm|km|m|kg|g|ml|l|s|h|min|hr)\b(?:\s*\^\s*[23])?")
 _CODE_SENTENCE = re.compile(
     r"\bcodes?\b|\benter\s+[01]\s+if\b|\b0\s+if\b|\benter\s+1\s+or\s+0\b", re.IGNORECASE
 )
@@ -1599,9 +1608,9 @@ def _prompt_plain(blocks) -> str:
 
 
 def _is_math_sentence(sentence: str) -> bool:
-    return re.search(
-        r"\d|(?<![A-Za-z])[a-z](?![A-Za-z])\s*[=+*/^<>-]|[=+*/^<>]", sentence
-    ) is not None
+    return (
+        re.search(r"\d|(?<![A-Za-z])[a-z](?![A-Za-z])\s*[=+*/^<>-]|[=+*/^<>]", sentence) is not None
+    )
 
 
 def _answer_key(response) -> str | None:
@@ -1866,9 +1875,86 @@ def _figure_prompt_locations(question: Question, blocks) -> list[str]:
     if not has_geometry_figure(question):
         return []
     return [
-        location
-        for location, _ in blocks
-        if location.startswith("stem[") or ".prompt[" in location
+        location for location, _ in blocks if location.startswith("stem[") or ".prompt[" in location
+    ]
+
+
+_CALCULATOR = re.compile(r"calculator", re.IGNORECASE)
+_NO_CALCULATOR = re.compile(
+    r"(?:without|no|not)\s+(?:using\s+|use\s+|needing\s+|need\s+)?(?:of\s+)?(?:a\s+|any\s+|the\s+|your\s+)?$"
+    r"|non-$",
+    re.IGNORECASE,
+)
+_PI_AS_DECIMAL = re.compile(r"(?:π|\\pi)\s*(?:=|≈|\\approx|is)\s*3\.14", re.IGNORECASE)
+
+
+def _is_g3_mathematics(key: str) -> bool:
+    return key.startswith("g3-")
+
+
+def calculator_text_messages(texts: Iterable[tuple[str, str]]) -> list[str]:
+    """Text that asks for a calculator, its display or value of pi, or pi as 3.14."""
+
+    messages = []
+    for location, text in texts:
+        for match in _CALCULATOR.finditer(text):
+            if _NO_CALCULATOR.search(text[max(0, match.start() - 30) : match.start()]):
+                continue
+            excerpt = text[max(0, match.start() - 30) : match.end() + 20].strip()
+            messages.append(f"{location} mentions a calculator: '{excerpt}'")
+            break
+        if _PI_AS_DECIMAL.search(text):
+            messages.append(
+                f"{location} takes pi as 3.14; leave answers in terms of pi or use 22/7"
+            )
+    return messages
+
+
+# Approved before the no-calculator rule. Only the legacy label differs and students never see it;
+# relabelling would reset the approvals, so William kept them (7 Dec 2026). Their text is still checked.
+_APPROVED_LEGACY_CALCULATOR_LABEL = frozenset(
+    {
+        "n2-l3-006",
+        "n2-l3-007",
+        "n2-l3-008",
+        "n2-l3-024",
+        "n2-l3-025",
+        "n2-l3-026",
+        "n2-l3-028",
+        "n2-l4-001",
+        "n2-l4-002",
+        "n2-l4-004",
+        "n2-l4-005",
+        "n2-l4-008",
+        "n2-l4-013",
+        "n2-l4-014",
+        "n2-l4-015",
+        "n2-l5-001",
+        "n2-l5-002",
+        "n2-l5-003",
+        "n2-l5-004",
+        "n2-l5-005",
+    }
+)
+
+
+def calculator_findings(question: Question) -> list[ContentFinding]:
+    """G3 Mathematics is assessed without a calculator (Sec 3-entry test)."""
+
+    if not _is_g3_mathematics(question.bank_key):
+        return []
+    messages = []
+    if question.calculator_allowed and question.stable_key not in _APPROVED_LEGACY_CALCULATOR_LABEL:
+        messages.append(
+            "calculator_allowed is true; G3 Mathematics questions must be solvable by hand"
+        )
+    messages += calculator_text_messages(
+        (location, _block_text(block)) for location, block in _question_text_blocks(question)
+    )
+    if not messages:
+        return []
+    return [
+        ContentFinding("content_calculator_required", question.stable_key, "", _summarise(messages))
     ]
 
 
@@ -1900,6 +1986,7 @@ def lint_question(question: Question) -> list[ContentFinding]:
     )
     findings += hint_answer_findings(question)
     findings += answer_solution_findings(question)
+    findings += calculator_findings(question)
     return findings
 
 
@@ -1952,6 +2039,24 @@ def lint_lesson(lesson) -> list[ContentFinding]:
         ],
         lesson.stable_key,
     )
+    if _is_g3_mathematics(lesson.course_key):
+        messages = calculator_text_messages(
+            [(location, _block_text(block)) for location, block in blocks]
+            + [
+                (f"sections[{index}].verification_note", section.verification_note)
+                for index, section in enumerate(lesson.sections)
+                if getattr(section, "verification_note", None)
+            ]
+        )
+        if messages:
+            findings.append(
+                ContentFinding(
+                    "content_calculator_required",
+                    lesson.stable_key,
+                    "",
+                    _summarise(messages),
+                )
+            )
     return findings
 
 

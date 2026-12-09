@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "revision": 3,
+  "revision": 4,
   "stable_key": "n1-l5-002",
   "bank_key": "g3-sec1-n1-v1",
   "curriculum_version": "g3_math_v1_draft",
@@ -9,7 +9,7 @@
   "primary_outcome": "1.4",
   "title": "Smallest power above a target",
   "difficulty": 5,
-  "calculator_allowed": true,
+  "calculator_allowed": false,
   "question_type": "structured",
   "status": "draft",
   "stem": [],
@@ -20,7 +20,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Use your calculator to find the smallest positive integer "
+          "text": "By repeated multiplication, find the smallest positive integer "
         },
         {
           "type": "inline_math",
@@ -32,7 +32,7 @@
         },
         {
           "type": "inline_math",
-          "latex": "1.03^{n}>2"
+          "latex": "1.5^{n}>10"
         },
         {
           "type": "text",
@@ -45,8 +45,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "24",
-        "canonical_latex": "24",
+        "canonical_answer": "6",
+        "canonical_latex": "6",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -58,7 +58,15 @@
           "content": [
             {
               "type": "text",
-              "text": "Use trial and improvement on your calculator."
+              "text": "Start with "
+            },
+            {
+              "type": "inline_math",
+              "latex": "1.5^1=1.5"
+            },
+            {
+              "type": "text",
+              "text": " and keep multiplying by 1.5."
             }
           ]
         },
@@ -66,16 +74,28 @@
           "stage": 2,
           "content": [
             {
+              "type": "inline_math",
+              "latex": "1.5^2=2.25"
+            },
+            {
               "type": "text",
-              "text": "Test values of "
+              "text": ", "
             },
             {
               "type": "inline_math",
-              "latex": "n"
+              "latex": "1.5^3=3.375"
             },
             {
               "type": "text",
-              "text": " around 20, then adjust until you find the first power above 2."
+              "text": ", "
+            },
+            {
+              "type": "inline_math",
+              "latex": "1.5^4=5.0625"
+            },
+            {
+              "type": "text",
+              "text": ". Continue until the value first passes 10."
             }
           ]
         }
@@ -86,11 +106,11 @@
           "content": [
             {
               "type": "inline_math",
-              "latex": "1.03^{23}=1.97\\ldots"
+              "latex": "1.5^{5}=5.0625\\times1.5=7.59375"
             },
             {
               "type": "text",
-              "text": ", which is less than 2."
+              "text": ", which is less than 10."
             }
           ],
           "mark_type": "M",
@@ -101,11 +121,11 @@
           "content": [
             {
               "type": "inline_math",
-              "latex": "1.03^{24}=2.03\\ldots"
+              "latex": "1.5^{6}=7.59375\\times1.5=11.390625"
             },
             {
               "type": "text",
-              "text": ", which is greater than 2."
+              "text": ", which is greater than 10."
             }
           ],
           "mark_type": "M",
@@ -116,7 +136,7 @@
           "content": [
             {
               "type": "inline_math",
-              "latex": "n=24"
+              "latex": "n=6"
             }
           ],
           "mark_type": "A",

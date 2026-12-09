@@ -11,7 +11,7 @@ from uuid import UUID
 from .learner_clock import DEFAULT_LEARNER_TIMEZONE, valid_timezone
 
 DEFAULT_REPOSITORY_ROOT = Path(__file__).resolve().parents[4]
-REQUIRED_SCHEMA_REVISION = "202612040065"
+REQUIRED_SCHEMA_REVISION = "202612090073"
 # Catches a model left over from the other provider; names are otherwise free to change.
 _GEMINI_MODEL_PATTERN = re.compile(r"^gemini-", re.IGNORECASE)
 _OPENAI_MODEL_PATTERN = re.compile(r"^(gpt-|chatgpt-|o\d)", re.IGNORECASE)
@@ -77,10 +77,14 @@ class Settings:
     essay_job_test_preview_enabled: bool = False
     engagement_test_preview_enabled: bool = False
     rate_limits_enabled: bool = True
+    # The real league for enrolled learners. Off until the reward rules are approved (January).
+    league_enabled: bool = False
     abuse_hash_secret: str = "development-only-abuse-hash-secret"
     trust_proxy_headers: bool = False
     max_request_body_bytes: int = 65536
     tutor_enabled: bool = False
+    # "staff" hides the tutor from learners. Deployments must name "everyone" to open it.
+    tutor_audience: str = "everyone"
     tutor_provider: str = "disabled"
     tutor_daily_message_limit: int = 10
     tutor_daily_token_limit: int = 20000
@@ -90,7 +94,7 @@ class Settings:
     tutor_max_output_tokens: int = 1000
     tutor_max_turn_cost_micros_sgd: int = 250_000
     tutor_model_policy_version: str = "math-tutor-policy-v1"
-    tutor_prompt_version: str = "math-tutor-prompt-v3"
+    tutor_prompt_version: str = "math-tutor-prompt-v5"
     tutor_gemini_api_key: str | None = None
     tutor_gemini_model: str = "gemini-3.8-flash"
     tutor_hybrid_routing_enabled: bool = False
@@ -234,6 +238,7 @@ class Settings:
             gat_enabled=_boolean("ASEAN_ACADEMY_GAT_ENABLED", False),
             gat_test_preview_enabled=_boolean("ASEAN_ACADEMY_GAT_TEST_PREVIEW_ENABLED", False),
             rate_limits_enabled=_boolean("ASEAN_ACADEMY_RATE_LIMITS_ENABLED", True),
+            league_enabled=_boolean("ASEAN_ACADEMY_LEAGUE_ENABLED", False),
             abuse_hash_secret=os.getenv(
                 "ASEAN_ACADEMY_ABUSE_HASH_SECRET",
                 "development-only-abuse-hash-secret",
@@ -243,6 +248,7 @@ class Settings:
                 "ASEAN_ACADEMY_MAX_REQUEST_BODY_BYTES", 65536
             ),
             tutor_enabled=_boolean("ASEAN_ACADEMY_TUTOR_ENABLED", False),
+            tutor_audience=os.getenv("ASEAN_ACADEMY_TUTOR_AUDIENCE", "staff").strip().lower(),
             tutor_provider=os.getenv("ASEAN_ACADEMY_TUTOR_PROVIDER", "disabled")
             .strip()
             .lower(),
@@ -272,7 +278,7 @@ class Settings:
                 "ASEAN_ACADEMY_TUTOR_MODEL_POLICY_VERSION", "math-tutor-policy-v1"
             ).strip(),
             tutor_prompt_version=os.getenv(
-                "ASEAN_ACADEMY_TUTOR_PROMPT_VERSION", "math-tutor-prompt-v3"
+                "ASEAN_ACADEMY_TUTOR_PROMPT_VERSION", "math-tutor-prompt-v5"
             ).strip(),
             tutor_gemini_api_key=(
                 value if (value := os.getenv("GEMINI_API_KEY", "").strip()) else None
@@ -470,6 +476,8 @@ class Settings:
             settings.tutor_hybrid_routing_enabled
             or settings.tutor_hybrid_routing_shadow_enabled
         )
+        if settings.tutor_audience not in {"staff", "everyone"}:
+            raise RuntimeError("ASEAN_ACADEMY_TUTOR_AUDIENCE must be staff or everyone")
         if settings.tutor_routing_cohort not in {"off", "admins", "all"}:
             raise RuntimeError(
                 "ASEAN_ACADEMY_TUTOR_ROUTING_COHORT must be off, admins, or all"

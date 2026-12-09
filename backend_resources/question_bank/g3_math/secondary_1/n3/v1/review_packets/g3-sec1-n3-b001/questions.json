@@ -409,7 +409,7 @@
   },
   {
     "schema_version": "1.0.0",
-    "revision": 1,
+    "revision": 2,
     "stable_key": "n3-l4-001",
     "bank_key": "g3-sec1-n3-v1",
     "curriculum_version": "g3_math_v1_draft",
@@ -418,7 +418,7 @@
     "primary_outcome": "3.1",
     "title": "Water poured from a container",
     "difficulty": 4,
-    "calculator_allowed": true,
+    "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
     "stem": [],
@@ -1349,7 +1349,7 @@
   },
   {
     "schema_version": "1.0.0",
-    "revision": 1,
+    "revision": 2,
     "stable_key": "n3-l4-003",
     "bank_key": "g3-sec1-n3-v1",
     "curriculum_version": "g3_math_v1_draft",
@@ -1358,7 +1358,7 @@
     "primary_outcome": "3.3",
     "title": "One share compared with another",
     "difficulty": 4,
-    "calculator_allowed": true,
+    "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
     "stem": [],
@@ -1676,7 +1676,7 @@
   },
   {
     "schema_version": "1.0.0",
-    "revision": 2,
+    "revision": 3,
     "stable_key": "n3-l3-004",
     "bank_key": "g3-sec1-n3-v1",
     "curriculum_version": "g3_math_v1_draft",
@@ -1685,7 +1685,7 @@
     "primary_outcome": "3.4",
     "title": "Successive price changes",
     "difficulty": 3,
-    "calculator_allowed": true,
+    "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
     "stem": [],
@@ -1778,7 +1778,7 @@
   },
   {
     "schema_version": "1.0.0",
-    "revision": 3,
+    "revision": 4,
     "stable_key": "n3-l4-004",
     "bank_key": "g3-sec1-n3-v1",
     "curriculum_version": "g3_math_v1_draft",
@@ -1787,7 +1787,7 @@
     "primary_outcome": "3.4",
     "title": "Pass rate and cohort size",
     "difficulty": 4,
-    "calculator_allowed": true,
+    "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
     "stem": [
@@ -2061,7 +2061,7 @@
   },
   {
     "schema_version": "1.0.0",
-    "revision": 2,
+    "revision": 3,
     "stable_key": "n3-l2-008",
     "bank_key": "g3-sec1-n3-v1",
     "curriculum_version": "g3_math_v1_draft",
@@ -2070,7 +2070,7 @@
     "primary_outcome": "3.5",
     "title": "Salary before an increase",
     "difficulty": 2,
-    "calculator_allowed": true,
+    "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
     "stem": [],
@@ -2163,7 +2163,7 @@
   },
   {
     "schema_version": "1.0.0",
-    "revision": 2,
+    "revision": 3,
     "stable_key": "n3-l3-005",
     "bank_key": "g3-sec1-n3-v1",
     "curriculum_version": "g3_math_v1_draft",
@@ -2172,7 +2172,7 @@
     "primary_outcome": "3.5",
     "title": "Price before GST",
     "difficulty": 3,
-    "calculator_allowed": true,
+    "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
     "stem": [],
@@ -2276,7 +2276,7 @@
   },
   {
     "schema_version": "1.0.0",
-    "revision": 2,
+    "revision": 3,
     "stable_key": "n3-l4-005",
     "bank_key": "g3-sec1-n3-v1",
     "curriculum_version": "g3_math_v1_draft",
@@ -2285,7 +2285,7 @@
     "primary_outcome": "3.5",
     "title": "List price before discount and GST",
     "difficulty": 4,
-    "calculator_allowed": true,
+    "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
     "stem": [],
@@ -2582,7 +2582,7 @@
   },
   {
     "schema_version": "1.0.0",
-    "revision": 2,
+    "revision": 4,
     "stable_key": "n3-l3-006",
     "bank_key": "g3-sec1-n3-v1",
     "curriculum_version": "g3_math_v1_draft",
@@ -2591,23 +2591,103 @@
     "primary_outcome": "3.6",
     "title": "Budget after two expenses",
     "difficulty": 3,
-    "calculator_allowed": true,
+    "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
-    "stem": [],
+    "stem": [
+      {
+        "type": "text",
+        "text": "Ravi spends 25% of his money on books. He then spends 40% of the remaining money on a meal. He has S$270 left."
+      }
+    ],
     "parts": [
       {
         "position": 1,
-        "label": null,
+        "label": "a",
         "prompt": [
           {
             "type": "text",
-            "text": "Ravi spends 25% of his money on books. He then spends 40% of the remaining money on a meal and has S$270 left. Find the amount of money he had at first, in dollars. Enter only the number."
+            "text": "What percentage of his original money does he spend on the meal?"
           }
         ],
-        "marks": 3,
+        "marks": 2,
         "primary_outcome": "3.6",
         "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "30",
+          "canonical_latex": "30\\%",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": {
+            "canonical": "%",
+            "accepted": [
+              "%"
+            ],
+            "required": false
+          }
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "After buying books, he has 75% of his money left."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Find 40% of that 75%."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "display_math",
+                "latex": "\\frac{40}{100}\\times 75\\%"
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "display_math",
+                "latex": "=30\\%"
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
+      },
+      {
+        "position": 2,
+        "label": "b",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "Find the amount of money he had at first, in dollars."
+          }
+        ],
+        "marks": 2,
+        "primary_outcome": "3.5",
+        "secondary_outcomes": [
+          "3.6"
+        ],
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
@@ -2624,7 +2704,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Track the fraction of the original amount remaining after each expense."
+                "text": "Find what percentage of his original money is left."
               }
             ]
           },
@@ -2633,7 +2713,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "After the books, 75% remains; after the meal, 60% of that amount remains."
+                "text": "S$270 is that percentage of the original amount."
               }
             ]
           }
@@ -2643,8 +2723,16 @@
             "position": 1,
             "content": [
               {
-                "type": "display_math",
-                "latex": "0.75\\times0.60=0.45"
+                "type": "text",
+                "text": "He has "
+              },
+              {
+                "type": "inline_math",
+                "latex": "100\\%-25\\%-30\\%=45\\%"
+              },
+              {
+                "type": "text",
+                "text": " left."
               }
             ],
             "mark_type": "M",
@@ -2655,27 +2743,92 @@
             "content": [
               {
                 "type": "display_math",
-                "latex": "0.45x=270"
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 1
-          },
-          {
-            "position": 3,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "x=270\\div0.45=600"
+                "latex": "\\frac{270}{45}\\times 100=600"
               }
             ],
             "mark_type": "A",
             "mark_value": 1
           }
         ]
+      },
+      {
+        "position": 3,
+        "label": "c",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "How much more does he spend on the meal than on books, in dollars?"
+          }
+        ],
+        "marks": 1,
+        "primary_outcome": "3.6",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "30",
+          "canonical_latex": "30",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": null
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Use your answers to parts (a) and (b)."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Find the cost of the meal and the cost of the books separately."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Meal "
+              },
+              {
+                "type": "inline_math",
+                "latex": "=180"
+              },
+              {
+                "type": "text",
+                "text": ", books "
+              },
+              {
+                "type": "inline_math",
+                "latex": "=150"
+              },
+              {
+                "type": "text",
+                "text": ", so the difference is "
+              },
+              {
+                "type": "inline_math",
+                "latex": "180-150=30"
+              }
+            ],
+            "mark_type": "B",
+            "mark_value": 1
+          }
+        ]
       }
     ],
-    "total_marks": 3,
+    "total_marks": 5,
     "assets": [],
     "provenance": {
       "authoring_method": "original_generated",
@@ -2686,8 +2839,8 @@
         "backend_resources/sample_papers/2022 Sec 2 Express Math EOY Canberra Secondary with Answers.pdf",
         "backend_resources/sample_papers/Math - Sec2 - SA2 - 2023 - Zhonghua Sec.pdf"
       ],
-      "created_at": "2026-10-12T00:30:00Z",
-      "authored_by": "OpenAI Codex",
+      "created_at": "2026-12-07T12:00:00+08:00",
+      "authored_by": "Claude",
       "reviewed_at": null,
       "reviewed_by": null,
       "review_notes": null
@@ -2695,7 +2848,7 @@
   },
   {
     "schema_version": "1.0.0",
-    "revision": 1,
+    "revision": 2,
     "stable_key": "n3-l4-006",
     "bank_key": "g3-sec1-n3-v1",
     "curriculum_version": "g3_math_v1_draft",
@@ -2704,7 +2857,7 @@
     "primary_outcome": "3.6",
     "title": "Profit after a discount",
     "difficulty": 4,
-    "calculator_allowed": true,
+    "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
     "stem": [],

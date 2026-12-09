@@ -363,7 +363,15 @@ def export_english_reviewer_batch(root: Path, batch_path: Path, output: Path) ->
                 f"**Instructions:** {question.instructions}",
                 "",
                 *(
-                    [f"**Passage: {passage.title}**", "", *passage.paragraphs, ""]
+                    [
+                        f"**Passage: {passage.title}**",
+                        "",
+                        *[
+                            f"{index}. {paragraph}"
+                            for index, paragraph in enumerate(passage.paragraphs, 1)
+                        ],
+                        "",
+                    ]
                     if passage is not None
                     else []
                 ),
@@ -405,7 +413,8 @@ def export_english_reviewer_batch(root: Path, batch_path: Path, output: Path) ->
         passage_html = ""
         if passage is not None:
             paragraphs = "".join(
-                f"<p>{html.escape(paragraph)}</p>" for paragraph in passage.paragraphs
+                f"<p><span class='paragraph-number'>{index}.</span> {html.escape(paragraph)}</p>"
+                for index, paragraph in enumerate(passage.paragraphs, 1)
             )
             passage_html = (
                 f"<section class='passage'><h3>{html.escape(passage.title)}</h3>"
@@ -447,7 +456,7 @@ def export_english_reviewer_batch(root: Path, batch_path: Path, output: Path) ->
 
 
 def _without_review_workflow_metadata(value):
-    if isinstance(value, list):
+    if isinstance(value, list | tuple):
         return [_without_review_workflow_metadata(item) for item in value]
     if not isinstance(value, dict):
         return value
@@ -494,7 +503,8 @@ def _route_question_html(question, passages) -> str:
     passage_html = ""
     if passage is not None:
         paragraphs = "".join(
-            f"<p>{html.escape(paragraph)}</p>" for paragraph in passage.paragraphs
+            f"<p><span class='paragraph-number'>{index}.</span> {html.escape(paragraph)}</p>"
+            for index, paragraph in enumerate(passage.paragraphs, 1)
         )
         passage_html = (
             f"<section class='passage'><h4>{html.escape(passage.title)}</h4>"

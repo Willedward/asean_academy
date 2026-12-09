@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "revision": 4,
+  "revision": 6,
   "stable_key": "g5-l1-519",
   "bank_key": "g3-sec2-g5-v1",
   "curriculum_version": "g3_math_v1_draft",
@@ -9,7 +9,7 @@
   "primary_outcome": "5.6",
   "title": "Volume of a pyramid",
   "difficulty": 1,
-  "calculator_allowed": true,
+  "calculator_allowed": false,
   "question_type": "structured",
   "status": "draft",
   "stem": [
@@ -25,7 +25,7 @@
   "parts": [
     {
       "position": 1,
-      "label": null,
+      "label": "a",
       "prompt": [
         {
           "type": "text",
@@ -90,15 +90,86 @@
           "mark_value": 1
         }
       ]
+    },
+    {
+      "position": 2,
+      "label": "b",
+      "marks": 2,
+      "prompt": [
+        {
+          "type": "text",
+          "text": "The pyramid is melted down to form a prism with the same base area. Assuming all material is used, find the prism height in centimetres."
+        }
+      ],
+      "primary_outcome": "5.6",
+      "secondary_outcomes": [],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "3",
+        "canonical_latex": "3",
+        "unit": null,
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "accepted_answers": []
+      },
+      "hints": [
+        {
+          "stage": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "The two solids have the same volume."
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "A prism with this base and the full pyramid height would have three times the required volume."
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "The two solids have the same volume."
+            },
+            {
+              "type": "inline_math",
+              "latex": "60\\div 20"
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "mark_type": "A",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "inline_math",
+              "latex": "3"
+            }
+          ]
+        }
+      ]
     }
   ],
-  "total_marks": 1,
+  "total_marks": 3,
   "assets": [
     {
       "asset_key": "g5-l1-519-diagram",
       "kind": "geometry",
       "format": "svg",
-      "path": "assets/g5-l1-519-diagram-r4.svg",
+      "path": "assets/g5-l1-519-diagram-r6.svg",
       "alt_text": "Pyramid with base area 20 cm² and perpendicular height h = 9 cm from the apex to the centre of the base, right angle marked. Hidden edges are dashed. Not drawn to scale.",
       "generation_spec": {
         "renderer": "nextscholar-mensuration-svg-v2",
@@ -128,7 +199,8 @@
           }
         },
         "forbidden_visible_labels": [
-          "60"
+          "60",
+          "3"
         ],
         "unknowns": [],
         "solids": [
@@ -348,9 +420,9 @@
       "backend_resources/sample_papers/Math - Sec2 - SA2 - 2023 - Zhonghua Sec.pdf"
     ],
     "created_at": "2026-10-14T19:00:00+08:00",
-    "authored_by": "OpenAI Codex",
+    "authored_by": "Codex",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": "Diagram regenerated from the content data with nextscholar-mensuration-svg-v2; awaiting Mathematics and editorial review."
+    "review_notes": null
   }
 }

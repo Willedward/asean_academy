@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "revision": 3,
+  "revision": 4,
   "stable_key": "n1-lesson-04",
   "course_key": "g3-sec1-math",
   "unit_key": "g3-sec1-n1",
@@ -25,11 +25,11 @@
       "stable_key": "calculator-entry",
       "position": 1,
       "type": "explanation",
-      "title": "Translate the written expression before pressing keys",
+      "title": "Translate the written expression before you calculate",
       "blocks": [
         {
           "type": "text",
-          "text": "A calculator follows the mathematical structure you enter, not the structure you intended. Read the entire expression first and identify fraction bars, brackets, powers and roots. Use brackets to preserve a grouped numerator, denominator or exponent. For example, "
+          "text": "Work out the structure of an expression before you calculate. Read the entire expression first and identify fraction bars, brackets, powers and roots. A fraction bar groups its whole numerator and its whole denominator, as if each had brackets. For example,  "
         },
         {
           "type": "inline_math",
@@ -37,15 +37,15 @@
         },
         {
           "type": "text",
-          "text": " must be entered as "
+          "text": "  means  "
         },
         {
           "type": "inline_math",
-          "latex": "(3+5)\\div(2^3)"
+          "latex": "(3+5)\\div(2^3)=8\\div8=1"
         },
         {
           "type": "text",
-          "text": ", not as 3 + 5 ÷ 2³. When a calculator has a fraction template, move deliberately between the numerator and denominator before continuing."
+          "text": " , not 3 + 5 ÷ 2³. Work out powers and roots first, then multiplication and division, then addition and subtraction."
         }
       ]
     },
@@ -53,27 +53,19 @@
       "stable_key": "calculator-precision",
       "position": 2,
       "type": "explanation",
-      "title": "Keep full precision until the final answer",
+      "title": "Keep exact values until the final answer",
       "blocks": [
         {
           "type": "text",
-          "text": "Intermediate rounding can move the final result away from the correct value. Store or reuse the calculator's full displayed value, then round once to the accuracy requested. If a display uses scientific notation, "
+          "text": "Intermediate rounding can move the final result away from the correct value. Keep fractions, exact decimals and roots through the working, then round once to the accuracy requested. For example, keep  "
         },
         {
           "type": "inline_math",
-          "latex": "4.72\\text{E}5"
+          "latex": "\\frac{17}{6}"
         },
         {
           "type": "text",
-          "text": " means "
-        },
-        {
-          "type": "inline_math",
-          "latex": "4.72\\times10^5"
-        },
-        {
-          "type": "text",
-          "text": ". Check whether the question wants an exact value, a decimal, or a stated number of decimal places or significant figures."
+          "text": "  as a fraction or as 2.8333… rather than writing 2.8. Check whether the question wants an exact value, a decimal, or a stated number of decimal places or significant figures."
         }
       ]
     },
@@ -81,11 +73,11 @@
       "stable_key": "calculator-estimation",
       "position": 3,
       "type": "explanation",
-      "title": "Estimate independently to catch entry errors",
+      "title": "Estimate independently to catch errors",
       "blocks": [
         {
           "type": "text",
-          "text": "Before accepting a calculator result, estimate its sign and size. Round awkward values to nearby convenient numbers and use the operation structure. A positive quantity divided by a number close to 2 should be about half as large. A square root of a number between 81 and 100 must lie between 9 and 10. Estimation catches missing brackets, misplaced decimal points and incorrect negative signs."
+          "text": "Before accepting a result, estimate its sign and size. Round awkward values to nearby convenient numbers and use the operation structure. A positive quantity divided by a number close to 2 should be about half as large. A square root of a number between 81 and 100 must lie between 9 and 10. Estimation catches missing brackets, misplaced decimal points and incorrect negative signs."
         }
       ]
     },
@@ -153,15 +145,7 @@
         },
         {
           "type": "text",
-          "text": ". Then adjust the result so that the first number is between 1 and 10. A calculator display such as 4.72E5 means "
-        },
-        {
-          "type": "inline_math",
-          "latex": "4.72\\times10^5"
-        },
-        {
-          "type": "text",
-          "text": "."
+          "text": ". Then adjust the result so that the first number is between 1 and 10."
         }
       ]
     },
@@ -169,7 +153,7 @@
       "stable_key": "calculator-brackets-example",
       "position": 5,
       "type": "worked_example",
-      "title": "Worked example: enter a multi-step expression",
+      "title": "Worked example: evaluate a multi-step expression",
       "prompt": [
         {
           "type": "text",
@@ -235,15 +219,15 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Calculate "
+          "text": "Calculate  "
         },
         {
           "type": "inline_math",
-          "latex": "\\frac{17}{6}+\\sqrt{5}"
+          "latex": "\\frac{17}{6}+\\sqrt{2.25}"
         },
         {
           "type": "text",
-          "text": " and give the answer to three decimal places."
+          "text": "  and give the answer to three decimal places."
         }
       ],
       "steps": [
@@ -252,11 +236,11 @@
           "content": [
             {
               "type": "text",
-              "text": "Enter the complete expression and keep the full calculator display."
+              "text": "Keep the exact value of the fraction while you work. "
             },
             {
               "type": "display_math",
-              "latex": "\\frac{17}{6}+\\sqrt5=5.069401310\\ldots"
+              "latex": "\\frac{17}{6}=2.8333\\ldots,\\qquad\\sqrt{2.25}=1.5"
             }
           ]
         },
@@ -265,16 +249,16 @@
           "content": [
             {
               "type": "text",
-              "text": "For three decimal places, inspect the fourth decimal digit."
+              "text": "Add, then round once at the end. For three decimal places, inspect the fourth decimal digit. "
             },
             {
               "type": "display_math",
-              "latex": "5.069401310\\ldots\\approx5.069"
+              "latex": "2.8333\\ldots+1.5=4.3333\\ldots\\approx4.333"
             }
           ]
         }
       ],
-      "verification_note": "The fourth decimal digit is 4, so the third decimal digit remains unchanged. Rounding each term first could give a different result."
+      "verification_note": "The fourth decimal digit is 3, so the third decimal digit stays the same. Rounding 17/6 to 2.8 first would give 4.3, which is not accurate to three decimal places."
     },
     {
       "stable_key": "standard-form-example",
@@ -369,7 +353,7 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Identify the expression's structure before entering it, use brackets around grouped numerators and denominators, check powers and roots carefully, retain the full internal value, round only at the end, and compare the result with an independent estimate."
+          "text": "Identify the expression's structure before calculating, treat grouped numerators and denominators as single values, work out powers and roots carefully, keep exact values, round only at the end, and compare the result with an independent estimate."
         }
       ]
     }

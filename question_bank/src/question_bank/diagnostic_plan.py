@@ -117,6 +117,18 @@ def _topic_groups(catalogue: SyllabusCatalogue):
     return groups
 
 
+# Five questions were written for a different skill than their slot. The plan follows the question, so a
+# student who misses one is sent to the lesson the question really tests. Changing these needs a new revision.
+AUTHORED_OUTCOMES = {
+    "n5-l2-951": "5.11",
+    "n5-l2-953": "5.9",
+    "g4-l3-952": "4.1",
+    "g4-l3-953": "4.2",
+    "g4-l3-954": "4.3",
+}
+FORM_REVISIONS = {"baseline": 2, "endline": 2}
+
+
 def build_diagnostic_plan(catalogue: SyllabusCatalogue) -> DiagnosticPlan:
     groups = _topic_groups(catalogue)
     if len(groups) != 19:
@@ -132,16 +144,17 @@ def build_diagnostic_plan(catalogue: SyllabusCatalogue) -> DiagnosticPlan:
                 outcome = outcomes[(outcome_offset + local_index) % len(outcomes)]
                 prefix = f"g3-sec{school_level[-1]}-{topic_code.lower()}"
                 key_number = offset + local_index + (50 if school_level == "secondary_2" else 0)
+                stable_key = f"{topic_code.lower()}-l{difficulty}-{key_number}"
                 slots.append(
                     DiagnosticSlot(
                         position=position,
                         purpose=purpose,
-                        stable_key=f"{topic_code.lower()}-l{difficulty}-{key_number}",
+                        stable_key=stable_key,
                         bank_key=f"{prefix}-v2",
                         school_level=school_level,
                         topic_code=topic_code,
                         topic_group_key=prefix,
-                        outcome_code=outcome.code,
+                        outcome_code=AUTHORED_OUTCOMES.get(stable_key, outcome.code),
                         difficulty=difficulty,
                     )
                 )
@@ -149,7 +162,7 @@ def build_diagnostic_plan(catalogue: SyllabusCatalogue) -> DiagnosticPlan:
         forms.append(
             DiagnosticFormPlan(
                 stable_key=f"g3-sec1-2-math-{purpose}-v1",
-                revision=1,
+                revision=FORM_REVISIONS[purpose],
                 purpose=purpose,
                 title=(
                     "ASEAN Scholarship Mathematics starting readiness check"

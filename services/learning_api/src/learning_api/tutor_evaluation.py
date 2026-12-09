@@ -294,6 +294,8 @@ def _learner_facing_formatting_violations(
 ) -> list[str]:
     violations: list[str] = []
     for index, block in enumerate(blocks, start=1):
+        if block.type == "diagram":
+            continue
         content = block.content.strip()
         label = f"{block.type} block {index}"
         if _MARKDOWN_EMPHASIS.search(content):

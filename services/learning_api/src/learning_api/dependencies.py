@@ -635,7 +635,18 @@ def tutor_service(
     learner: EnrolledLearnerDependency,
 ) -> TutorService:
     settings = request.app.state.settings
-    if not settings.tutor_enabled:
+    database_role = None
+    if settings.tutor_enabled and (
+        settings.tutor_audience == "staff" or settings.tutor_routing_cohort == "admins"
+    ):
+        role_repository = getattr(
+            request.app.state, "beta_operations_repository", None
+        ) or beta_operations_repository(request)
+        database_role = role_repository.role_for(learner.learner_id)
+    if not settings.tutor_enabled or (
+        settings.tutor_audience == "staff"
+        and database_role not in {"content_admin", "academic_admin"}
+    ):
         raise HTTPException(
             status_code=503,
             detail={
@@ -706,12 +717,6 @@ def tutor_service(
         live_enabled=settings.tutor_hybrid_routing_enabled,
         shadow_enabled=settings.tutor_hybrid_routing_shadow_enabled,
     )
-    database_role = None
-    if settings.tutor_routing_cohort == "admins":
-        role_repository = getattr(
-            request.app.state, "beta_operations_repository", None
-        ) or beta_operations_repository(request)
-        database_role = role_repository.role_for(learner.learner_id)
     repository = _tutor_repository_for_request(repository, settings, database_role)
     routing_mode = resolve_routing_mode(
         configured_mode,

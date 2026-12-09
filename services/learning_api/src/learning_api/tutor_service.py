@@ -29,6 +29,7 @@ from .tutor_routing import (
     TutorRoutingMode,
     repeated_confusion_count,
 )
+from .tutor_safety import FixedReplyProvider, fixed_reply
 
 
 def select_tutor_mode(
@@ -79,6 +80,26 @@ def select_tutor_mode(
     ):
         return "diagnose_misconception"
     return "socratic_prompt"
+
+
+def resolve_diagrams(blocks: tuple[TutorBlock, ...], allowed: tuple[dict, ...]) -> tuple[TutorBlock, ...]:
+    """Keep at most one diagram, and only one the learner can already see. Anything else is dropped."""
+    by_key = {item["asset_key"]: item for item in allowed}
+    kept: list[TutorBlock] = []
+    shown = False
+    for block in blocks:
+        if block.type != "diagram":
+            kept.append(block)
+            continue
+        item = by_key.get(block.content.strip())
+        if item is None or shown:
+            continue
+        shown = True
+        kept.append(TutorBlock(type="diagram", content=f"{item['kind']}/{item['owner']}/{item['asset_key']}",
+                               alt=item["description"]))
+    if not any(block.type != "diagram" for block in kept):
+        kept.insert(0, TutorBlock(type="text", content="Look at this diagram from your question."))
+    return tuple(kept)
 
 
 class TutorService:
@@ -184,6 +205,7 @@ class TutorService:
             solution_locked=grounding.answer_lock_state.solution_locked,
             prompt_version=self.prompt_version,
             max_output_tokens=route_max_output_tokens,
+            diagrams=grounding.diagrams,
         )
         request = fit_request_to_input_budget(request, self.limits.max_input_tokens)
         provider = (
@@ -191,6 +213,9 @@ class TutorService:
             if execution.tier == "premium"
             else self.economy_provider
         )
+        safe_reply = fixed_reply(message)
+        if safe_reply:
+            provider = FixedReplyProvider(safe_reply)
         recorder = CallRecorder(
             self.repository.ai_calls,
             student_id=self.learner_id, tutor_reservation_id=reservation.reservation_id,
@@ -252,7 +277,7 @@ class TutorService:
             self.limits,
             request_id=request_id,
         )
-        blocks = generated.blocks
+        blocks = resolve_diagrams(generated.blocks, grounding.diagrams)
         safety_outcome = "accepted"
         suggested_replies = list(generated.suggested_replies[:4])
         next_action = generated.recommended_next_action
