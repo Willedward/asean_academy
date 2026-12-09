@@ -24,10 +24,10 @@ MAX_DIAGNOSTIC_LONGEST_KEY_SHARE = 0.5
 DIAGNOSTIC_POOLS = {"baseline_diagnostic", "endline_diagnostic", "protected_reserve"}
 DIAGNOSTIC_FORM_TYPES = {"baseline", "endline", "endline_reserve"}
 LESSON_COPY_WORDS = 8
-# Level review rule 5: diagnostic and mock passages per task type, in words (whitespace-separated).
+# December handover targets for diagnostic and mock passages, in whitespace-separated words.
 PASSAGE_LENGTH_FORM_TYPES = DIAGNOSTIC_FORM_TYPES | {"mock"}
 DIAGNOSTIC_PASSAGE_WORDS = {
-    "reading_comprehension": (300, 450),
+    "reading_comprehension": (550, 750),
     "banked_cloze": (150, 250),
     "open_cloze": (150, 250),
 }

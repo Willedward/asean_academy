@@ -30,7 +30,7 @@ def test_report_covers_the_three_diagnostic_forms_in_order(report):
         assert form["vocabulary"]["targets"] == 15
         assert form["cloze_answers"]["targets"] == 16
         reading = [p["words"] for p in form["passages"]["items"] if p["task"] == "reading_comprehension"]
-        assert len(reading) == 2 and all(300 <= words <= 450 for words in reading)
+        assert len(reading) == 2 and all(550 <= words <= 750 for words in reading)
         assert sum(form["keys"]["single_choice"].values()) == form["options"]["single_choice_parts"]
     assert report["corpus_documents"] > 1000
 
