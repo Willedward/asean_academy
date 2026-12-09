@@ -72,6 +72,8 @@ class Settings:
     supabase_jwt_audience: str = "authenticated"
     e2e_auth_secret: str | None = None
     # Opens GAT to enrolled learners, and only when published sets exist. Off until William decides.
+    maths_mocks_enabled: bool = False
+    mixed_islands_enabled: bool = False
     gat_enabled: bool = False
     gat_test_preview_enabled: bool = False
     essay_job_test_preview_enabled: bool = False
@@ -238,6 +240,8 @@ class Settings:
             engagement_test_preview_enabled=_boolean(
                 "ASEAN_ACADEMY_ENGAGEMENT_TEST_PREVIEW_ENABLED", False
             ),
+            maths_mocks_enabled=_boolean("ASEAN_ACADEMY_MATHS_MOCKS_ENABLED", False),
+            mixed_islands_enabled=_boolean("ASEAN_ACADEMY_MIXED_ISLANDS_ENABLED", False),
             gat_enabled=_boolean("ASEAN_ACADEMY_GAT_ENABLED", False),
             gat_test_preview_enabled=_boolean("ASEAN_ACADEMY_GAT_TEST_PREVIEW_ENABLED", False),
             rate_limits_enabled=_boolean("ASEAN_ACADEMY_RATE_LIMITS_ENABLED", True),

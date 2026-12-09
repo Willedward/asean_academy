@@ -11,12 +11,13 @@ from pydantic import Field, model_validator
 from .models import (
     OUTCOME_PATTERN,
     QUESTION_KEY_PATTERN,
-    TOPIC_PATTERN,
     Asset,
     ContentBlock,
     Model,
     Response,
 )
+
+LESSON_KEY_PATTERN = r"^(?:[ngs][0-9]+|mixed[12])-lesson-[0-9]{2,3}$"
 
 COURSE_SCHEMA_VERSION = "1.0.0"
 ContentStatus = Literal["draft", "reviewed", "published", "retired"]
@@ -50,7 +51,7 @@ class MasteryPolicy(Model):
 
 
 class CourseLessonReference(Model):
-    stable_key: str = Field(pattern=r"^[ngs][0-9]+-lesson-[0-9]{2,3}$")
+    stable_key: str = Field(pattern=LESSON_KEY_PATTERN)
     position: int = Field(ge=1)
     title: str = Field(min_length=1, max_length=160)
     outcomes: list[str] = Field(min_length=1)
@@ -68,7 +69,7 @@ class CourseLessonReference(Model):
 class CourseUnit(Model):
     stable_key: str = Field(pattern=r"^[a-z0-9-]+$")
     position: int = Field(ge=1)
-    topic_code: str = Field(pattern=TOPIC_PATTERN)
+    topic_code: str = Field(pattern=r"^(?:[NGS][0-9]+|MIXED)$")
     title: str = Field(min_length=1, max_length=160)
     checkpoint_question_count: int = Field(ge=1, le=40)
     lessons: list[CourseLessonReference] = Field(min_length=1)
@@ -97,6 +98,7 @@ class Course(Model):
     description: str = Field(min_length=1)
     mastery_policies: list[MasteryPolicy] = Field(min_length=1)
     units: list[CourseUnit] = Field(min_length=1)
+    mixed_edition: dict | None = Field(default=None, exclude_if=lambda value: value is None)
     question_allocation_counts: dict[Literal["lesson_practice", "unit_checkpoint", "adaptive_reserve"], int]
     provenance: CourseProvenance
 
@@ -192,7 +194,7 @@ def _section_blocks(section):
 class Lesson(Model):
     schema_version: Literal["1.0.0"] = COURSE_SCHEMA_VERSION
     revision: int = Field(ge=1)
-    stable_key: str = Field(pattern=r"^[ngs][0-9]+-lesson-[0-9]{2,3}$")
+    stable_key: str = Field(pattern=LESSON_KEY_PATTERN)
     course_key: str = Field(pattern=r"^[a-z0-9-]+$")
     unit_key: str = Field(pattern=r"^[a-z0-9-]+$")
     position: int = Field(ge=1)
@@ -200,6 +202,7 @@ class Lesson(Model):
     title: str = Field(min_length=1, max_length=160)
     summary: str = Field(min_length=1)
     outcomes: list[str] = Field(min_length=1)
+    outcome_topics: dict[str, str] = Field(default_factory=dict, exclude_if=lambda value: not value)
     prerequisite_lessons: list[str]
     estimated_minutes: int = Field(ge=1, le=180)
     objectives: list[str] = Field(min_length=1)
@@ -243,6 +246,7 @@ class Lesson(Model):
 
 
 class QuestionPoolItem(Model):
+    source_bank: str | None = Field(default=None, exclude_if=lambda value: value is None)
     position: int = Field(ge=1)
     question_key: str = Field(pattern=QUESTION_KEY_PATTERN)
     stage: PoolStage
@@ -252,7 +256,7 @@ class QuestionPoolItem(Model):
 class QuestionPool(Model):
     stable_key: str = Field(pattern=r"^[a-z0-9-]+$")
     type: PoolType
-    lesson_key: str | None = Field(default=None, pattern=r"^[ngs][0-9]+-lesson-[0-9]{2,3}$")
+    lesson_key: str | None = Field(default=None, pattern=LESSON_KEY_PATTERN)
     expected_question_count: int = Field(ge=1, le=40)
     items: list[QuestionPoolItem] = Field(min_length=1)
 
@@ -282,7 +286,7 @@ class QuestionPools(Model):
     schema_version: Literal["1.0.0"] = COURSE_SCHEMA_VERSION
     course_key: str = Field(pattern=r"^[a-z0-9-]+$")
     unit_key: str = Field(pattern=r"^[a-z0-9-]+$")
-    bank_key: str = Field(pattern=r"^g3-sec[12]-[ngs][0-9]+-v[0-9]+$")
+    bank_key: str = Field(pattern=r"^g3-sec[12]-(?:[ngs][0-9]+|mixed)-v[0-9]+$")
     pools: list[QuestionPool] = Field(min_length=1)
 
     @model_validator(mode="after")

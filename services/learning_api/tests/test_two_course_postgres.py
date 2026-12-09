@@ -319,10 +319,11 @@ def test_learner_with_two_enrolments_practises_and_progresses_in_both():
     assert [item["course_key"] for item in first["enrolments"]] == [SEC1]
     # Before the second acceptance, Secondary 2 is refused and progress covers one course.
     refused = _request(app, "POST", "/api/v1/lessons/g5-lesson-06/start", "learner")
-    assert refused.status_code == 409
-    assert refused.json()["error"]["code"] == "course_revision_update_required"
+    assert refused.status_code == 404
+    assert refused.json()["error"]["code"] == "course_not_found"
     refused_session = _create_session(app, "learner", "refused", lesson_key="g5-lesson-06")
-    assert refused_session.status_code == 409
+    assert refused_session.status_code == 404
+    assert refused_session.json()["error"]["code"] == "course_not_found"
     single = _request(app, "GET", "/api/v1/progress", "learner").json()
     assert [course["course_key"] for course in single["courses"]] == [SEC1]
     assert len(single["lessons"]) == 52

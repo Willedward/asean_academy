@@ -481,7 +481,7 @@ def test_review_roles_and_publication(database):
     decide(questions[0], "gat", "academic_admin")
     waiting = queue("gat_set")[0]
     assert not waiting["can_request_publication"]
-    assert any("1 of 2 questions" in text for text in waiting["blockers"])
+    assert "1 of 2 dependencies still need GAT or editorial approval." in waiting["blockers"]
     ask(item_set, "academic_admin", 409)
 
     decide(questions[0], "editorial", "content_admin")

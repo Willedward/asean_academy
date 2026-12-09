@@ -360,7 +360,7 @@ export function PracticePaper({ questions, mode, pill, stage, xp: xp0, onClose, 
               const shown = st.val && st.st !== "wrong" ? readsAs(st.val) : "";
               const reads = <div id={`${id}-reads`} className={P.reads} dangerouslySetInnerHTML={{ __html: shown && shown !== st.val ? shown : "" }} />;
               /* live: one Check, one hint ladder (2 stages) and one Show me how for the whole question, on its first open part */
-              const liveBtns = live && k === firstOpen ? (
+              const liveBtns = live && k === (compact ? dockK : firstOpen) ? (
                 <>
                   <button className={kb("", true)} type="button" disabled={live.busy} onClick={() => void liveCheck()}>{live.busy ? "Checking…" : q.parts.length > 1 ? "Check all parts" : "Check"}</button>
                   {live.mode !== "checkpoint" && <button className={P.clue} type="button" disabled={live.busy || live.hintStage >= 2} onClick={() => void liveHint()}>{live.hintStage >= 2 ? "No more hints" : `Hint (${live.hintStage + 1} of 2)`}</button>}

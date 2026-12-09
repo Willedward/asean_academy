@@ -97,9 +97,10 @@ function LivePractice({ sessionId }: { sessionId: string }) {
     return () => { active = false; };
   }, [live.completed]);
   const back = useCallback(() => {
-    router.push("/islands");
+    const year = /^mixed([12])-/.exec(live.lessonKey ?? "")?.[1];
+    router.push(year ? `/islands/mixed/${year}` : "/islands");
     router.refresh();
-  }, [router]);
+  }, [router, live.lessonKey]);
   if (live.loading)
     return (
       <p role="status" className="p-8 text-center">

@@ -803,7 +803,7 @@
       "type": "integer"
     },
     "stable_key": {
-      "pattern": "^[ngs][0-9]+-lesson-[0-9]{2,3}$",
+      "pattern": "^(?:[ngs][0-9]+|mixed[12])-lesson-[0-9]{2,3}$",
       "title": "Stable Key",
       "type": "string"
     },
@@ -850,6 +850,13 @@
       "minItems": 1,
       "title": "Outcomes",
       "type": "array"
+    },
+    "outcome_topics": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "title": "Outcome Topics",
+      "type": "object"
     },
     "prerequisite_lessons": {
       "items": {

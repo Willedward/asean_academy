@@ -51,9 +51,10 @@ function LiveLesson({
 }) {
   const router = useRouter();
   const back = useCallback(() => {
-    router.push("/islands");
+    const year = /^mixed([12])-/.exec(lesson.stable_key)?.[1];
+    router.push(year ? `/islands/mixed/${year}` : "/islands");
     router.refresh();
-  }, [router]);
+  }, [router, lesson.stable_key]);
   /* port slice 3a: the practice paper opens in the new UI */
   const practise = useCallback(
     (sessionId: string) =>

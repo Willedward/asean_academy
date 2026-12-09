@@ -229,6 +229,8 @@ class PostgresAccountDeletionRepository:
         # Foundations are optional at the core API's schema floor. Include their
         # records in preview freshness without requiring a migration on old hosts.
         owned_tables = (
+            "maths_mock_sessions",
+            "maths_mock_start_keys",
             "gat_sessions",
             "gat_session_keys",
             "gat_test_sessions",
@@ -245,6 +247,10 @@ class PostgresAccountDeletionRepository:
             "payment_test_orders",
             "payment_test_entitlements",
             "learner_preferences",
+            "guardian_link_codes",
+            "guardian_links",
+            "guardian_consent_events",
+            "guardian_deletion_requests",
         )
         for table in owned_tables:
             exists = connection.execute(
@@ -461,11 +467,12 @@ class PostgresAccountDeletionRepository:
             connection.execute(
                 "select pg_advisory_xact_lock(hashtextextended(%s,55))", (str(learner_id),)
             )
+            connection.execute("select pg_advisory_xact_lock(hashtextextended(%s,73))", (str(learner_id),))
             student = self._student(connection, str(learner_id), lock=True)
             connection.execute(
                 "select id from auth.users where id=%s for update", (str(learner_id),)
             )
-            for table in ("gat_sessions", "gat_test_sessions", "gat_practice_sessions"):
+            for table in ("gat_sessions", "gat_test_sessions", "gat_practice_sessions", "maths_mock_sessions"):
                 if connection.execute(
                     "select to_regclass(%s) as name", (f"public.{table}",)
                 ).fetchone()["name"]:
