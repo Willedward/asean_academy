@@ -108,7 +108,7 @@ export function MathContent({
   blocks,
 }: {
   assets?: ContentAsset[];
-  assetScope?: { kind: "lesson" | "question"; stableKey: string };
+  assetScope?: { kind: "lesson" | "question" | "maths_mock"; stableKey: string };
   blocks: ContentBlock[];
 }) {
   const assetByKey = new Map(assets.map((asset) => [asset.asset_key, asset]));

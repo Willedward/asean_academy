@@ -13,6 +13,7 @@ from .contracts import ApiModel
 ContentKind = Literal[
     "course",
     "mixed_island",
+    "maths_mock",
     "lesson",
     "question",
     "english_lesson",

@@ -784,6 +784,9 @@ export function ReviewerPreview({
       </article>
     );
   }
+  if (preview.content_kind === "maths_mock") {
+    return <article className="space-y-4 rounded-2xl border p-5"><h3 className="text-xl font-bold">{String(content.title)}</h3><p>{Number(content.duration_seconds) / 60} minutes</p><p>{String(content.instructions)}</p><p>Review every pinned question before requesting publication of this paper.</p><ol className="list-decimal pl-5">{(content.items as { key: string; revision: number }[]).map((item) => <li key={item.key}>{item.key} · revision {item.revision}</li>)}</ol></article>;
+  }
   if (preview.content_kind === "mixed_island") {
     return (
       <article className="space-y-4 rounded-2xl border bg-slate-50 p-5">
@@ -1648,6 +1651,7 @@ export function ContentReviewPanel({ academic }: { academic: boolean }) {
             <option value="english_passage">English passage</option>
             <option value="english_question">English question</option>
             <option value="gat_set">GAT set</option>
+            <option value="maths_mock">Maths mock</option>
             <option value="mixed_island">Mixed island</option>
             <option value="gat_question">GAT question</option>
             <option value="tutor_grounding">Tutor grounding</option>

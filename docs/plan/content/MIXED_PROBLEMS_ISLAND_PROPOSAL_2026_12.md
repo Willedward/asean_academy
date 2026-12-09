@@ -4,7 +4,7 @@
 
 The Step 2 branch contains 200 mixed questions, 100 each for Secondary 1 and Secondary 2. Of the 2,176 learning questions, 650 have multiple parts (29.87%). Including diagnostics, 651 of 2,252 questions have multiple parts (28.91%). The latest 100 mixed questions are drafts in ten review packets. All ten packets pass authoring validation with zero warnings. Full-bank validation reports zero errors, zero duplicate matches and 52 existing warnings. All 1,794 question-bank tests pass, including the 589 multipart regression checks. Six earlier draft follow-up parts were revised to resolve near-duplicate warnings, and their review packets were refreshed.
 
-The two island implementations now connect the map, worked example, practice, checkpoint, resume and separate mastery. They are prepared on `feature/mixed-problems-islands` for review; neither edition is published and the server switch remains off by default. Mock questions are reserved separately; a live mathematics mock runner is outside this island change.
+The two island implementations now connect the map, worked example, practice, checkpoint, resume and separate mastery. They are prepared on `feature/mixed-problems-islands` for review; neither edition is published and the server switch remains off by default. The live maths mock now consumes the reserved mixed questions from both years; its paper remains a draft and its independent server switch defaults off.
 
 ## What learners would see
 
@@ -66,7 +66,7 @@ LEARNING_API_URL=http://127.0.0.1:8105 \
 corepack pnpm exec next dev --webpack --hostname 127.0.0.1 --port 3105
 ```
 
-Run the two browser journeys from `apps/web`:
+Run the four browser journeys from `apps/web`:
 
 ```sh
 MIXED_E2E_FIXTURE=/tmp/mixed-islands-fixture.json corepack pnpm exec playwright test --config=playwright.mixed.config.ts
@@ -84,3 +84,27 @@ With `TEST_DATABASE_URL` set, the PostgreSQL test imports earlier and composed c
 
 
 Local validation for this implementation: 1,099 web tests passed; 688 API tests passed (222 environment-dependent skips); all 10 mixed-island checks passed with the disposable PostgreSQL database, including a follow-up check of old enrolment pins and preserved progress in both years. The 24 course-domain checks passed after regenerating their JSON schemas. Both Chromium learner journeys passed, including Secondary 2 at 390px width. TypeScript, ESLint, Ruff, migration safety and the webpack production build passed. Hosted deployment and student enablement have not been tested or performed.
+
+
+## Maths mock connection — 9 December 2026
+
+The live `/islands/maths/mocks` page is linked from both Mixed problems islands and Practise only when the API reports an available paper or a resumable attempt. `ASEAN_ACADEMY_MATHS_MOCKS_ENABLED=false` is independent of the island switch. Both active, published maths course enrolments are required for this Sec 3-entry paper.
+
+`backend_resources/courses/g3_math/mocks/sec3-entry-01.json` is a **draft paper for academic/editorial review**, not a published or officially calibrated test. It pins 33 existing questions: 8 from Secondary 1 and 25 from Secondary 2, including all eight mock reservations from the two first mixed editions. Its current total is 151 marks and its proposed duration is 120 minutes. The UI reports those actual figures. The older preview's difficulty/100-mark approximation is not claimed for this paper; the current ordinary practice allocation has very few difficulty-4 and no difficulty-5 items. Review pacing and balance before publication. No questions or answer specifications were rewritten to fill the paper.
+
+Ordinary practice items may recur in mocks, as the existing maths-mock design allows. Mixed questions use the immutable mock partition and cannot come from practice/checkpoints. Readiness, checkpoint and adaptive-reserve questions are excluded. Content review's new `maths_mock` kind requires mathematics and editorial approval of the paper and every exact pinned question. The existing publication script and release verifier include the new kind; changing a pin invalidates the paper's approvals.
+
+Migration `202612090072_maths_mocks.sql` adds private session snapshots and idempotency keys. The server stores question/diagram snapshots, marks final answers, owns the deadline, rejects stale saves, and isolates sessions by learner. Submissions are immutable. Results do not create practice attempts, alter mastery, award XP or add Try again entries. Learner payloads contain no answer specs, hints, solutions, topic/difficulty labels or question-bank identities. Diagrams are session-owned, hash-pinned snapshots and expire with the paper. Mock evidence participates in account-erasure preview counts/freshness and cascades on erasure.
+
+The local browser fixture publishes **in-memory copies only** and uses a disposable loopback database. It additionally exports mock answers to its local test file, never to the learner bundle. The two extra journeys complete all 33 questions from each island, preserve answers/flags/deadline across reload, verify the full score and results reload, and check phone overflow. The source paper, editions, lessons and questions remain unchanged drafts until separately approved.
+
+For focused backend checks:
+
+```sh
+TEST_DATABASE_URL=postgresql://postgres@127.0.0.1:55432/ns_mixed_islands_test \
+  uv run --project services/learning_api pytest services/learning_api/tests/test_maths_mocks.py
+```
+
+The mock test creates and drops its own temporary database on that local server. It checks draft/flag gates, both-year enrolment, stale pins, reserved-role selection, concurrent start/idempotency, resume after source changes, cross-account access, snapshot immutability, timeout/late saves, grading, redaction, private storage, erasure and review dependencies. Merging, applying hosted migrations, publishing content and enabling either feature still require William's approval.
+
+Mock-connection validation: 1,099 web tests and the full 691-test non-PostgreSQL API run passed. All eight focused mock tests and five two-course PostgreSQL regressions passed (13 total), alongside the earlier erasure/publication checks. The 611 targeted multipart/course-domain tests passed. Both complete mock browser journeys passed, including Secondary 2 at 390px width. TypeScript, ESLint, Ruff, migration safety and the production webpack build passed. The two outdated cross-course HTTP assertions and inherited domain lint failures from the earlier PR head are corrected here. These results are local; fresh GitHub CI must be checked on the pushed commit.

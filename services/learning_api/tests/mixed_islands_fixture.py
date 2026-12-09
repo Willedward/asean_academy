@@ -17,6 +17,7 @@ from question_bank.catalogue_repository import CatalogueImporter
 from question_bank.course_repository import CourseImporter
 from question_bank.english_repository import EnglishObjectiveImporter
 from question_bank.practice import solution_for
+from test_maths_mocks import published_paper
 from test_mixed_islands import ROOT, build_mixed_catalogue
 
 from learning_api.config import Settings
@@ -38,6 +39,9 @@ def main():
         parser.error("Use a disposable loopback PostgreSQL database named *_test")
     with TemporaryDirectory(prefix="mixed-islands-") as directory:
         catalogue = build_mixed_catalogue(Path(directory))
+        for report in catalogue.reports.values():
+            report.course = report.course.model_copy(update={"status": "published"})
+        mock_form, mock_questions = published_paper(catalogue)
         if args.prepare:
             learner = str(uuid4())
             email = f"mixed-{learner}@example.test"
@@ -66,6 +70,14 @@ def main():
                     {
                         "id": learner,
                         "email": email,
+                        "mock_answers": [
+                            {
+                                str(part["position"]): part["canonical_answer"]
+                                for part in solution_for(q)["parts"]
+                            }
+                            for q in mock_questions
+                        ],
+                        "mock_marks": sum(q.total_marks for q in mock_questions),
                         "answers": {
                             q.stable_key: {
                                 str(p["position"]): p["canonical_answer"]
@@ -87,6 +99,11 @@ def main():
         else:
             import uvicorn
 
+            from learning_api import maths_mocks
+
+            # This local-only fixture supplies published copies; authored files remain drafts.
+            maths_mocks.load_paper = lambda _: (mock_form, mock_questions)
+
             app = create_app(
                 Settings(
                     environment="test",
@@ -97,6 +114,7 @@ def main():
                     database_url=url,
                     e2e_auth_secret="asean-academy-local-e2e-secret-2026-only",
                     mixed_islands_enabled=True,
+                    maths_mocks_enabled=True,
                 )
             )
             app.state.course_catalogue = catalogue

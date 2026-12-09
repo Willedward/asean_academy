@@ -18,8 +18,7 @@ BANK = RESOURCES / "question_bank/g3_math"
 def _records():
     for folder in ("question_bank_conversion_checks", "question_bank_mixed_metadata"):
         for path in sorted((RESOURCES / folder).glob("*.json")):
-            for key, record in json.loads(path.read_text())["questions"].items():
-                yield key, record
+            yield from json.loads(path.read_text())["questions"].items()
 
 
 RECORDS = list(_records())
@@ -51,7 +50,7 @@ def test_multipart_answers_and_review_metadata(key, record):
         levels = ["secondary_1"]
         if question.school_level == "secondary_2":
             levels.append("secondary_2")
-        for topic_code, outcome in zip(topics, outcomes):
+        for topic_code, outcome in zip(topics, outcomes, strict=True):
             topic = catalogue.topic(topic_code)
             assert topic is not None
             assert any(outcome in topic.outcome_codes(level) for level in levels)

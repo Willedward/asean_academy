@@ -34,6 +34,7 @@ REVIEWER = "NextScholar content review"
 MATHS, COURSES = "backend_resources/question_bank/g3_math", "backend_resources/courses/g3_math"
 ENGLISH, GAT = "backend_resources/english/v1", "backend_resources/gat/bank"
 FOLDERS = {
+    "maths_mock": f"{COURSES}/mocks/*.json",
     "mixed_island": f"{COURSES}/*/*/v*/mixed/edition.json",
     "question": f"{MATHS}/*/*/v*/questions/*.json",
     "lesson": f"{COURSES}/*/*/v*/lessons/*.json",

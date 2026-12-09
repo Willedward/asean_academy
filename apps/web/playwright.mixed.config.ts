@@ -3,7 +3,7 @@ import { defineConfig } from "@playwright/test";
 // Separately started, loopback-only disposable fixture; see the mixed-islands proposal.
 export default defineConfig({
   testDir: "./e2e",
-  testMatch: "mixed-islands.spec.ts",
+  testMatch: ["mixed-islands.spec.ts", "maths-mocks.spec.ts"],
   workers: 1,
   retries: 0,
   reporter: "list",

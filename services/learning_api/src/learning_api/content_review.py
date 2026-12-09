@@ -360,6 +360,17 @@ def build_catalogue_review_items(catalogue: CourseCatalogue) -> list[CatalogueRe
                 review_fingerprint(lesson), lesson.title, lesson.status, lesson,
                 position=lesson.position, unit_key=lesson.unit_key,
             ))
+    from question_bank.maths_mocks import FORM_PATH, MathsMockForm, resolve_form
+    form_path = catalogue.repository_root / FORM_PATH
+    if form_path.exists():
+        form = MathsMockForm.model_validate_json(form_path.read_bytes())
+        questions = resolve_form(form, catalogue, published=False)
+        dependencies = tuple({"kind": "question", "stable_key": q.stable_key,
+                              "fingerprint": review_fingerprint(q), "content": q.model_dump(mode="json")}
+                             for q in questions)
+        items.append(CatalogueReviewItem("maths_mock", form.stable_key, form.revision,
+            review_fingerprint(form), review_fingerprint(form), form.title, form.status, form,
+            review_dependencies=dependencies))
     items.extend(_tutor_grounding_review_items(catalogue.repository_root))
     items.extend(_english_review_items(catalogue))
     items.extend(_gat_review_items(catalogue.gat_bank_source))
@@ -613,7 +624,7 @@ def _serialize_item(item: CatalogueReviewItem, reviews: dict, lifecycle: dict) -
     # A GAT set is released with its questions, so each one counts at its exact revision.
     question_reviews = [
         reviews.get((dependency["kind"], dependency["stable_key"], dependency["fingerprint"], name))
-        for dependency in (item.review_dependencies if item.kind in {SET_KIND, "mixed_island"} else ())
+        for dependency in (item.review_dependencies if item.kind in {SET_KIND, "mixed_island", "maths_mock"} else ())
         for name in (subject_dimension, "editorial")
     ]
     waiting = sum(
@@ -641,7 +652,7 @@ def _serialize_item(item: CatalogueReviewItem, reviews: dict, lifecycle: dict) -
         blockers.append("Editorial approval is required.")
     if waiting:
         blockers.append(
-            f"{waiting} of {len(question_reviews) // 2} questions still need GAT or editorial approval."
+            f"{waiting} of {len(question_reviews) // 2} dependencies still need {_subject_label(subject_dimension)} or editorial approval."
         )
     if item.kind == QUESTION_KIND and not blockers:
         blockers.append(f"Questions are released with their set, {item.batch_id}.")
@@ -760,6 +771,7 @@ def list_review_queue(
         "gat_set": 11,
         "gat_question": 12,
         "mixed_island": 13,
+        "maths_mock": 14,
     }
     items.sort(
         key=lambda item: (
@@ -1063,6 +1075,8 @@ def student_preview(catalogue: CourseCatalogue, kind: str, stable_key: str) -> d
             "sections": [public_lesson_section(section) for section in lesson.sections],
             "assets": [asset.model_dump(mode="json") for asset in lesson.assets],
         }
+    elif kind == "maths_mock":
+        content = item.model.model_dump(mode="json")
     elif kind == "mixed_island":
         content = item.model.model_dump(mode="json", exclude={"practice", "checkpoint", "mock"})
     elif kind == "course":

@@ -29,7 +29,7 @@ HEADERS = {
 )
 def content_asset(
     request: Request,
-    content_kind: Literal["lesson", "question", "gat_question", "gat_test", "gat_practice"],
+    content_kind: Literal["lesson", "question", "gat_question", "gat_test", "gat_practice", "maths_mock"],
     stable_key: Annotated[str, Path(pattern=r"^[a-z0-9-]+$")],
     asset_key: Annotated[str, Path(pattern=r"^[a-z0-9-]+$")],
     _learner: LearnerDependency,
@@ -37,6 +37,16 @@ def content_asset(
     """GAT pictures live in the database. Learners name their own session and the picture's hash,
     so a URL never says which question of the bank it belongs to."""
     try:
+        if content_kind == "maths_mock":
+            from uuid import UUID
+
+            from .maths_mocks import repository, safe
+            try:
+                owner = UUID(stable_key)
+            except ValueError as exc:
+                raise HTTPException(404) from exc
+            data, media_type = safe(lambda: repository(request).asset(_learner.learner_id, owner, asset_key))
+            return Response(data, media_type=media_type, headers=HEADERS)
         if content_kind.startswith("gat_"):
             return Response(
                 gat_picture(

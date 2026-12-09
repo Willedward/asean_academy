@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { MathsMockLink } from "@/living-islands/screens/mocks/maths-mock-live";
 import { notFound } from "next/navigation";
 import { requireEnrolledLearner } from "@/lib/auth/learner";
 import { getVerifiedSession } from "@/lib/auth/session";
@@ -92,6 +93,7 @@ export default async function MixedIslandPage({
           <p>Complete the practice to open the checkpoint.</p>
         )}
       </section>
+      <MathsMockLink />
     </main>
   );
 }
