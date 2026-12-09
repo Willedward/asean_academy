@@ -1,4 +1,5 @@
 "use client";
+import { MixedIslandLink } from "../components/mixed-island-link";
 
 import { ClipboardList, Package, Timer, Waves } from "lucide-react";
 import { useEffect, useLayoutEffect, useRef, type ReactNode } from "react";
@@ -273,6 +274,7 @@ export function PhoneMap({ map, current, selected, tabProgress, hud, stage, asle
                     </div>
                   ))}
                 </div>
+                {current === "maths" && <MixedIslandLink year={s.key === "l1" ? 1 : 2} />}
               </section>
             );
           })}

@@ -3271,7 +3271,7 @@ export interface components {
              * Content Kind
              * @enum {string}
              */
-            content_kind: "course" | "lesson" | "question" | "english_lesson" | "english_checkpoint_form" | "english_assessment_form" | "english_essay_prompt" | "english_essay_rubric" | "english_passage" | "english_question" | "tutor_grounding" | "gat_question" | "gat_set";
+            content_kind: "course" | "mixed_island" | "lesson" | "question" | "english_lesson" | "english_checkpoint_form" | "english_assessment_form" | "english_essay_prompt" | "english_essay_rubric" | "english_passage" | "english_question" | "tutor_grounding" | "gat_question" | "gat_set";
             /** Review Fingerprint */
             review_fingerprint: string;
             /** Source Content Sha256 */
@@ -3575,7 +3575,7 @@ export interface components {
              * Content Kind
              * @enum {string}
              */
-            content_kind: "course" | "lesson" | "question" | "english_lesson" | "english_checkpoint_form" | "english_assessment_form" | "english_essay_prompt" | "english_essay_rubric" | "english_passage" | "english_question" | "tutor_grounding" | "gat_question" | "gat_set";
+            content_kind: "course" | "mixed_island" | "lesson" | "question" | "english_lesson" | "english_checkpoint_form" | "english_assessment_form" | "english_essay_prompt" | "english_essay_rubric" | "english_passage" | "english_question" | "tutor_grounding" | "gat_question" | "gat_set";
             /**
              * Created At
              * Format: date-time
@@ -3647,7 +3647,7 @@ export interface components {
              * Content Kind
              * @enum {string}
              */
-            content_kind: "course" | "lesson" | "question" | "english_lesson" | "english_checkpoint_form" | "english_assessment_form" | "english_essay_prompt" | "english_essay_rubric" | "english_passage" | "english_question" | "tutor_grounding" | "gat_question" | "gat_set";
+            content_kind: "course" | "mixed_island" | "lesson" | "question" | "english_lesson" | "english_checkpoint_form" | "english_assessment_form" | "english_essay_prompt" | "english_essay_rubric" | "english_passage" | "english_question" | "tutor_grounding" | "gat_question" | "gat_set";
             /** Difficulty */
             difficulty?: number | null;
             editorial_review: components["schemas"]["ContentReviewSummary"] | null;
@@ -3707,7 +3707,7 @@ export interface components {
              * Content Kind
              * @enum {string}
              */
-            content_kind: "course" | "lesson" | "question" | "english_lesson" | "english_checkpoint_form" | "english_assessment_form" | "english_essay_prompt" | "english_essay_rubric" | "english_passage" | "english_question" | "tutor_grounding" | "gat_question" | "gat_set";
+            content_kind: "course" | "mixed_island" | "lesson" | "question" | "english_lesson" | "english_checkpoint_form" | "english_assessment_form" | "english_essay_prompt" | "english_essay_rubric" | "english_passage" | "english_question" | "tutor_grounding" | "gat_question" | "gat_set";
             /**
              * Created At
              * Format: date-time
@@ -3785,7 +3785,7 @@ export interface components {
              * Content Kind
              * @enum {string}
              */
-            content_kind: "course" | "lesson" | "question" | "english_lesson" | "english_checkpoint_form" | "english_assessment_form" | "english_essay_prompt" | "english_essay_rubric" | "english_passage" | "english_question" | "tutor_grounding" | "gat_question" | "gat_set";
+            content_kind: "course" | "mixed_island" | "lesson" | "question" | "english_lesson" | "english_checkpoint_form" | "english_assessment_form" | "english_essay_prompt" | "english_essay_rubric" | "english_passage" | "english_question" | "tutor_grounding" | "gat_question" | "gat_set";
             /** Review Content */
             review_content: {
                 [key: string]: unknown;
@@ -3822,7 +3822,7 @@ export interface components {
              * Content Kind
              * @enum {string}
              */
-            content_kind: "course" | "lesson" | "question" | "english_lesson" | "english_checkpoint_form" | "english_assessment_form" | "english_essay_prompt" | "english_essay_rubric" | "english_passage" | "english_question" | "tutor_grounding" | "gat_question" | "gat_set";
+            content_kind: "course" | "mixed_island" | "lesson" | "question" | "english_lesson" | "english_checkpoint_form" | "english_assessment_form" | "english_essay_prompt" | "english_essay_rubric" | "english_passage" | "english_question" | "tutor_grounding" | "gat_question" | "gat_set";
             /** Public Content */
             public_content: {
                 [key: string]: unknown;
@@ -7813,7 +7813,7 @@ export interface components {
              * Content Kind
              * @enum {string}
              */
-            content_kind: "course" | "lesson" | "question" | "english_lesson" | "english_checkpoint_form" | "english_assessment_form" | "english_essay_prompt" | "english_essay_rubric" | "english_passage" | "english_question" | "tutor_grounding" | "gat_question" | "gat_set";
+            content_kind: "course" | "mixed_island" | "lesson" | "question" | "english_lesson" | "english_checkpoint_form" | "english_assessment_form" | "english_essay_prompt" | "english_essay_rubric" | "english_passage" | "english_question" | "tutor_grounding" | "gat_question" | "gat_set";
             /** Reasons */
             reasons: string[];
             /** Review Fingerprint */
@@ -7863,7 +7863,7 @@ export interface components {
              * Content Kind
              * @enum {string}
              */
-            content_kind: "course" | "lesson" | "question" | "english_lesson" | "english_checkpoint_form" | "english_assessment_form" | "english_essay_prompt" | "english_essay_rubric" | "english_passage" | "english_question" | "tutor_grounding" | "gat_question" | "gat_set";
+            content_kind: "course" | "mixed_island" | "lesson" | "question" | "english_lesson" | "english_checkpoint_form" | "english_assessment_form" | "english_essay_prompt" | "english_essay_rubric" | "english_passage" | "english_question" | "tutor_grounding" | "gat_question" | "gat_set";
             editorial_review: components["schemas"]["ContentReviewSummary"];
             english_review: components["schemas"]["ContentReviewSummary"];
             lifecycle_request: components["schemas"]["ContentLifecycleSummary"] | null;
@@ -9217,7 +9217,7 @@ export interface operations {
     listContentReviewQueue: {
         parameters: {
             query?: {
-                kind?: ("course" | "lesson" | "question" | "english_lesson" | "english_checkpoint_form" | "english_assessment_form" | "english_essay_prompt" | "english_essay_rubric" | "english_passage" | "english_question" | "tutor_grounding" | "gat_question" | "gat_set") | null;
+                kind?: ("course" | "mixed_island" | "lesson" | "question" | "english_lesson" | "english_checkpoint_form" | "english_assessment_form" | "english_essay_prompt" | "english_essay_rubric" | "english_passage" | "english_question" | "tutor_grounding" | "gat_question" | "gat_set") | null;
                 source_status?: string | null;
                 review_state?: ("unreviewed" | "partially_approved" | "approved" | "changes_requested" | "publication_requested" | "retirement_requested" | "published" | "retired") | null;
                 search?: string | null;
@@ -9643,7 +9643,7 @@ export interface operations {
     exportContentReviewCorrections: {
         parameters: {
             query?: {
-                kind?: ("course" | "lesson" | "question" | "english_lesson" | "english_checkpoint_form" | "english_assessment_form" | "english_essay_prompt" | "english_essay_rubric" | "english_passage" | "english_question" | "tutor_grounding" | "gat_question" | "gat_set") | null;
+                kind?: ("course" | "mixed_island" | "lesson" | "question" | "english_lesson" | "english_checkpoint_form" | "english_assessment_form" | "english_essay_prompt" | "english_essay_rubric" | "english_passage" | "english_question" | "tutor_grounding" | "gat_question" | "gat_set") | null;
                 search?: string | null;
                 batch_id?: string | null;
                 unit_key?: string | null;
@@ -9857,7 +9857,7 @@ export interface operations {
             query?: never;
             header?: never;
             path: {
-                kind: "course" | "lesson" | "question" | "english_lesson" | "english_checkpoint_form" | "english_assessment_form" | "english_essay_prompt" | "english_essay_rubric" | "english_passage" | "english_question" | "tutor_grounding" | "gat_question" | "gat_set";
+                kind: "course" | "mixed_island" | "lesson" | "question" | "english_lesson" | "english_checkpoint_form" | "english_assessment_form" | "english_essay_prompt" | "english_essay_rubric" | "english_passage" | "english_question" | "tutor_grounding" | "gat_question" | "gat_set";
                 stable_key: string;
             };
             cookie?: never;
@@ -9965,7 +9965,7 @@ export interface operations {
             query?: never;
             header?: never;
             path: {
-                kind: "course" | "lesson" | "question" | "english_lesson" | "english_checkpoint_form" | "english_assessment_form" | "english_essay_prompt" | "english_essay_rubric" | "english_passage" | "english_question" | "tutor_grounding" | "gat_question" | "gat_set";
+                kind: "course" | "mixed_island" | "lesson" | "question" | "english_lesson" | "english_checkpoint_form" | "english_assessment_form" | "english_essay_prompt" | "english_essay_rubric" | "english_passage" | "english_question" | "tutor_grounding" | "gat_question" | "gat_set";
                 stable_key: string;
             };
             cookie?: never;
@@ -10069,7 +10069,7 @@ export interface operations {
             query?: never;
             header?: never;
             path: {
-                kind: "course" | "lesson" | "question" | "english_lesson" | "english_checkpoint_form" | "english_assessment_form" | "english_essay_prompt" | "english_essay_rubric" | "english_passage" | "english_question" | "tutor_grounding" | "gat_question" | "gat_set";
+                kind: "course" | "mixed_island" | "lesson" | "question" | "english_lesson" | "english_checkpoint_form" | "english_assessment_form" | "english_essay_prompt" | "english_essay_rubric" | "english_passage" | "english_question" | "tutor_grounding" | "gat_question" | "gat_set";
                 stable_key: string;
             };
             cookie?: never;
@@ -10173,7 +10173,7 @@ export interface operations {
             query?: never;
             header?: never;
             path: {
-                kind: "course" | "lesson" | "question" | "english_lesson" | "english_checkpoint_form" | "english_assessment_form" | "english_essay_prompt" | "english_essay_rubric" | "english_passage" | "english_question" | "tutor_grounding" | "gat_question" | "gat_set";
+                kind: "course" | "mixed_island" | "lesson" | "question" | "english_lesson" | "english_checkpoint_form" | "english_assessment_form" | "english_essay_prompt" | "english_essay_rubric" | "english_passage" | "english_question" | "tutor_grounding" | "gat_question" | "gat_set";
                 stable_key: string;
             };
             cookie?: never;

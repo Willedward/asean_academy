@@ -179,6 +179,13 @@ export function LivingIslandsApp({
     const days = new Set(practiceDays.days);
     return {
       today,
+      mixedIslands: courses.flatMap((course) => course.units
+        .filter((unit) => unit.stable_key.endsWith("-mixed"))
+        .map((unit) => ({
+          year: course.school_level === "secondary_1" ? 1 : 2,
+          lessonKey: unit.lessons[0]!.stable_key,
+          state: progress.checkpoints.find((cp) => cp.unit_key === unit.stable_key)?.state ?? "locked",
+        }))),
       maths: mathsDataFromApi(progress, home, map.islands, map.progress.maths),
       email: profile.email,
       practiceDays: days,
@@ -189,7 +196,7 @@ export function LivingIslandsApp({
       league: hasLeague ? makeLiveLeague(leagueMode ?? "preview") : undefined,
       gat: gatMode,
     };
-  }, [gatMode, hasLeague, home, leagueMode, map, practiceDays, profile.email, progress, reviewDue, savePreferences, today]);
+  }, [courses, gatMode, hasLeague, home, leagueMode, map, practiceDays, profile.email, progress, reviewDue, savePreferences, today]);
 
   const live = useMemo<LiveApp>(
     () => ({

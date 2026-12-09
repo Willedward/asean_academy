@@ -85,7 +85,8 @@ def lock(connection):
 
 
 def bootstrap(database_url: str, *, apply: bool, gat_missing_evidence: str = "keep_draft") -> dict:
-    catalogue = CourseCatalogue(REPOSITORY_ROOT, allow_drafts=True)
+    catalogue = CourseCatalogue(REPOSITORY_ROOT, allow_drafts=True,
+                                mixed_islands_enabled=Settings.from_environment().mixed_islands_enabled)
     reports = list(catalogue.reports.values())
     english_report = catalogue.english_learner_report
     directory = REPOSITORY_ROOT / "supabase/migrations"

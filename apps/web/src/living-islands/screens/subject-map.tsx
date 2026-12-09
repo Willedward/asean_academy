@@ -1,4 +1,5 @@
 "use client";
+import { MixedIslandLink } from "../components/mixed-island-link";
 
 import { planGate } from "../billing/plan-store";
 import { memo, useCallback, useEffect, useEffectEvent, useImperativeHandle, useLayoutEffect, useRef, useState, type PointerEvent as ReactPointerEvent, type ReactNode, type Ref } from "react";
@@ -788,9 +789,11 @@ export function SubjectMap({
     );
   }
 
+  const hasMixedIsland = current === "maths" && !!liveData?.mixedIslands?.some((item) => item.year === leg + 1);
+  const mapHeight = STAGE_H + (hasMixedIsland && !zoom ? 120 : 0);
   return (
-    <div ref={boxRef} className="li-sea-bg relative w-full overflow-clip rounded-[20px] bg-[#a8e0d7]" style={{ aspectRatio: `${STAGE_W} / ${STAGE_H}` }}>
-      <div ref={stageRef} className="li-stage" style={{ transform: `scale(${scale})` }}
+    <div ref={boxRef} className="li-sea-bg relative w-full overflow-clip rounded-[20px] bg-[#a8e0d7]" style={{ aspectRatio: `${STAGE_W} / ${mapHeight}` }}>
+      <div ref={stageRef} className="li-stage" style={{ transform: `scale(${scale})`, height: mapHeight }}
         onPointerDownCapture={(e) => { wake(); chirpIfBird(e); }}>
         {/* the zoomed-in island sits under the map; the map fades away on top of it while both move.
             Inert while a lesson, practice paper or checkpoint covers it, so Tab can't reach its buttons (QA T1-05). */}
@@ -850,6 +853,7 @@ export function SubjectMap({
             ? <button type="button" className="li-legbtn right-3" onClick={() => goLeg(1)}>Level 2 ›</button>
             : <button type="button" className="li-legbtn left-3" onClick={() => goLeg(0)}>‹ Level 1</button>
         )}
+        {hasMixedIsland && !zoom && <div className="absolute inset-x-6 z-10" style={{ top: STAGE_H + 8 }}><MixedIslandLink year={leg + 1} /></div>}
         {tip && <MapTip text={tip.text} x={tip.x} y={tip.y} />}
         {popup && <MapPopup place={popup.place} at={popup.at} onClose={() => setPopup(null)} onAction={act} />}
         {bubble && <HornbillBubble text={bubble} x={bubbleAt.x} y={bubbleAt.y} />}

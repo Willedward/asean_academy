@@ -13,6 +13,7 @@ export interface LivePreferencesChange { hornbillName?: string; testMonth?: stri
 export interface LiveData {
   /** The server's calendar day, YYYY-MM-DD. */
   today: string;
+  mixedIslands?: { year: number; state: string; lessonKey: string }[];
   /** The Me page's maths numbers (api/progress.ts mathsDataFromApi). */
   maths: MathsData;
   /** The learner's email (the Google account they sign in with). */

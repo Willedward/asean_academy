@@ -41,6 +41,7 @@ class ProgressService:
         report = self.catalogue.report_for_unit(unit_key)
         if report is None:
             raise ProgressError("unit_not_found", "The requested unit was not found.", 404)
+        self.assert_course_access(report.course.stable_key)
         unit = next(
             candidate for candidate in report.course.units if candidate.stable_key == unit_key
         )
@@ -66,6 +67,10 @@ class ProgressService:
         for report in self.catalogue.reports.values():
             for question in report.questions:
                 if question.stable_key not in unresolved:
+                    continue
+                mixed_lesson = getattr(report, "mixed_placements", {}).get(question.stable_key)
+                if mixed_lesson:
+                    counts[mixed_lesson] += 1
                     continue
                 manifest = next(
                     (
@@ -103,10 +108,16 @@ class ProgressService:
                     counts[lesson.stable_key] += 1
         return counts
 
+    def assert_course_access(self, course_key: str) -> None:
+        active = self.repository.active_course_keys(self.learner_id)
+        if active and course_key not in active:
+            raise ProgressError("course_not_found", "The requested course was not found.", 404)
+
     def assert_lesson_unlocked(self, lesson_key: str) -> None:
         lesson = self._authored_lesson_model(lesson_key)
         if lesson is None:
             raise ProgressError("lesson_not_found", "The requested lesson was not found.", 404)
+        self.assert_course_access(lesson.course_key)
         records = self._lesson_records()
         if any(
             records.get(key) is None

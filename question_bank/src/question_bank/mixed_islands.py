@@ -1,0 +1,176 @@
+"""Compose an explicitly released year-end island from original, revision-pinned bank items."""
+
+from __future__ import annotations
+
+import hashlib
+from pathlib import Path
+from typing import Literal
+
+from pydantic import Field, model_validator
+
+from .course_models import (
+    CourseLessonReference,
+    CourseUnit,
+    Lesson,
+    QuestionPool,
+    QuestionPoolCollection,
+    QuestionPoolItem,
+    QuestionPools,
+)
+from .models import Model
+from .repository import content_hash
+
+
+class MixedItem(Model):
+    key: str
+    revision: int = Field(ge=1)
+    sha256: str = Field(pattern=r"^[0-9a-f]{64}$")
+    # Codes are scoped to their topic. Keep the pairs together.
+    outcomes: dict[str, str] = Field(min_length=2, max_length=3)
+
+
+def mixed_role(key: str) -> Literal["practice", "checkpoint", "mock"]:
+    """Partition by immutable identity, so a later edition cannot recycle an exposed item."""
+    bucket = hashlib.sha256(key.encode()).digest()[0] % 5
+    return "mock" if bucket == 0 else "checkpoint" if bucket == 1 else "practice"
+
+
+class MixedEdition(Model):
+    stable_key: str
+    revision: int = Field(ge=1)
+    status: Literal["draft", "reviewed", "published", "retired"] = "draft"
+    title: str = "Mixed problems"
+    course_revision: int = Field(ge=1)
+    practice: list[MixedItem] = Field(min_length=1, max_length=20)
+    checkpoint: list[MixedItem] = Field(min_length=1, max_length=40)
+    mock: list[MixedItem] = Field(default_factory=list)
+
+    @model_validator(mode="after")
+    def roles_are_disjoint(self):
+        seen = set()
+        for role in ("practice", "checkpoint", "mock"):
+            for item in getattr(self, role):
+                if item.key in seen or mixed_role(item.key) != role:
+                    raise ValueError(f"{item.key} cannot be allocated to {role}")
+                seen.add(item.key)
+        return self
+
+
+def attach_mixed_island(report, course_root: Path) -> None:
+    """Only a complete published edition enters the course. Ordinary draft preview never qualifies."""
+    source = course_root / "mixed"
+    if not source.is_dir():
+        return
+    course = report.course
+    year = course.school_level[-1]
+    lesson = Lesson.model_validate_json((source / f"mixed{year}-lesson-01.json").read_bytes())
+    edition = MixedEdition.model_validate_json((source / "edition.json").read_bytes())
+    unit_key = f"g3-sec{year}-mixed"
+    if edition.stable_key != unit_key:
+        raise ValueError("Mixed edition belongs to a different island")
+    if (lesson.unit_key, lesson.course_key, lesson.stable_key) != (
+        unit_key,
+        course.stable_key,
+        f"mixed{year}-lesson-01",
+    ):
+        raise ValueError("Mixed lesson belongs to a different island")
+    if set(lesson.outcome_topics) != set(lesson.outcomes):
+        raise ValueError("Every mixed lesson outcome needs a topic")
+    banks = {q.stable_key: q for bank in report.bank_reports.values() for q in bank.questions}
+    syllabus = next(iter(report.bank_reports.values())).catalogue
+
+    def validate_outcome(topic, code):
+        subject = syllabus.topic(topic)
+        if subject is None or code not in (
+            subject.outcome_codes(course.school_level)
+            | (subject.outcome_codes("secondary_1") if year == "2" else set())
+        ):
+            raise ValueError(f"Unknown {course.school_level} mixed outcome {topic} {code}")
+
+    for code, topic in lesson.outcome_topics.items():
+        validate_outcome(topic, code)
+    selected = edition.practice + edition.checkpoint
+    for item in selected + edition.mock:
+        q = banks.get(item.key)
+        if (
+            q is None
+            or q.stable_key not in report.review_only_keys
+            or q.school_level != course.school_level
+        ):
+            raise ValueError(f"{item.key} is outside this year's mixed bank")
+        if q.revision != item.revision or content_hash(q) != item.sha256:
+            raise ValueError(f"{item.key} differs from the pinned mixed edition")
+        if item.outcomes.get(q.topic_code) != q.primary_outcome:
+            raise ValueError(f"{item.key} has the wrong primary outcome")
+        for topic, code in item.outcomes.items():
+            validate_outcome(topic, code)
+    if (
+        edition.status != "published"
+        or lesson.status != "published"
+        or any(banks[i.key].status != "published" for i in selected)
+    ):
+        return
+    if edition.course_revision <= course.revision:
+        raise ValueError("The mixed edition requires a new immutable course revision")
+
+    pools = []
+    for role, items in (
+        ("lesson_practice", edition.practice),
+        ("unit_checkpoint", edition.checkpoint),
+    ):
+        practice = role == "lesson_practice"
+        pools.append(
+            QuestionPool(
+                stable_key=f"{unit_key}-{role.replace('_', '-')}",
+                type=role,
+                lesson_key=lesson.stable_key if practice else None,
+                expected_question_count=len(items),
+                items=[
+                    QuestionPoolItem(
+                        position=index,
+                        question_key=item.key,
+                        source_bank=banks[item.key].bank_key,
+                        stage="independent" if practice else "checkpoint",
+                    )
+                    for index, item in enumerate(items, 1)
+                ],
+            )
+        )
+    manifest = QuestionPools(
+        course_key=course.stable_key, unit_key=unit_key, bank_key=f"{unit_key}-v1", pools=pools
+    )
+    unit = CourseUnit(
+        stable_key=unit_key,
+        position=len(course.units) + 1,
+        topic_code="MIXED",
+        title="Mixed problems",
+        checkpoint_question_count=len(edition.checkpoint),
+        lessons=[
+            CourseLessonReference(
+                stable_key=lesson.stable_key,
+                position=1,
+                title=lesson.title,
+                outcomes=lesson.outcomes,
+                required_practice_count=len(edition.practice),
+            )
+        ],
+    )
+    counts = dict(course.question_allocation_counts)
+    for pool in pools:
+        counts[pool.type] += len(pool.items)
+    report.pools = QuestionPoolCollection(manifests=[*report.pools.manifests, manifest])
+    report.course = course.model_copy(
+        update={
+            "revision": edition.course_revision,
+            "units": [*course.units, unit],
+            "question_allocation_counts": counts,
+            "mixed_edition": edition.model_dump(exclude={"status"}),
+        }
+    )
+    report.lessons.append(lesson)
+    report.review_only_keys.difference_update(item.key for item in selected)
+    report.mixed_placements = {item.key: lesson.stable_key for item in selected}
+    report.mixed_outcomes = {item.key: item.outcomes for item in selected}
+    report.mixed_mock_questions = [
+        banks[item.key] for item in edition.mock if banks[item.key].status == "published"
+    ]

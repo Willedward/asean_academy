@@ -59,9 +59,9 @@ function LiveCheckpoint({
   const question = live.practice.question;
   const revision = question?.revision;
   const back = useCallback(() => {
-    router.push("/islands");
+    router.push(place.unitKey.endsWith("-mixed") ? `/islands/mixed/${place.courseKey.includes("sec1") ? 1 : 2}` : "/islands");
     router.refresh();
-  }, [router]);
+  }, [place.courseKey, place.unitKey, router]);
   const retake = useCallback(async () => {
     const id = await live.retake();
     if (id) router.push(`/islands/checkpoints/${encodeURIComponent(id)}`);
@@ -74,7 +74,7 @@ function LiveCheckpoint({
         {passed ? (
           <IslandMastered
             live
-            n={place.n}
+            n={place.index < 0 ? undefined : place.n}
             code={place.code}
             title={place.title}
             lessons={place.lessons.length}

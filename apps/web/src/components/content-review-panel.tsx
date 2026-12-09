@@ -784,6 +784,20 @@ export function ReviewerPreview({
       </article>
     );
   }
+  if (preview.content_kind === "mixed_island") {
+    return (
+      <article className="space-y-4 rounded-2xl border bg-slate-50 p-5">
+        <h3 className="text-xl font-bold">{String(content.title)}</h3>
+        <p>Year-end mixed island. Approve the linked lesson and every selected question before requesting publication.</p>
+        {(["practice", "checkpoint", "mock"] as const).map((role) => (
+          <section key={role}>
+            <h4 className="font-bold capitalize">{role === "mock" ? "Reserved for mocks" : role}</h4>
+            <ul>{(content[role] as { key: string; revision: number }[]).map((item) => <li key={item.key}>{item.key} · revision {item.revision}</li>)}</ul>
+          </section>
+        ))}
+      </article>
+    );
+  }
   const course = content as unknown as ReviewCourse;
   return (
     <article className="space-y-4 rounded-2xl border bg-slate-50 p-5">
@@ -1634,6 +1648,7 @@ export function ContentReviewPanel({ academic }: { academic: boolean }) {
             <option value="english_passage">English passage</option>
             <option value="english_question">English question</option>
             <option value="gat_set">GAT set</option>
+            <option value="mixed_island">Mixed island</option>
             <option value="gat_question">GAT question</option>
             <option value="tutor_grounding">Tutor grounding</option>
           </select>

@@ -159,6 +159,7 @@ def create_app(
     application.state.course_catalogue = CourseCatalogue(
         settings.repository_root,
         allow_drafts=settings.allow_draft_content,
+        mixed_islands_enabled=settings.mixed_islands_enabled,
     )
     application.add_middleware(
         CORSMiddleware,

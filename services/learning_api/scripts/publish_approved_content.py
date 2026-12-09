@@ -34,6 +34,7 @@ REVIEWER = "NextScholar content review"
 MATHS, COURSES = "backend_resources/question_bank/g3_math", "backend_resources/courses/g3_math"
 ENGLISH, GAT = "backend_resources/english/v1", "backend_resources/gat/bank"
 FOLDERS = {
+    "mixed_island": f"{COURSES}/*/*/v*/mixed/edition.json",
     "question": f"{MATHS}/*/*/v*/questions/*.json",
     "lesson": f"{COURSES}/*/*/v*/lessons/*.json",
     "course": f"{COURSES}/*/*/v*/course.json",
@@ -83,7 +84,10 @@ class Files:
 
 def _index(root: Path, kind: str) -> dict[tuple[str, int], Path]:
     found = {}
-    for path in root.glob(FOLDERS[kind]):
+    paths = list(root.glob(FOLDERS[kind]))
+    if kind == "lesson":
+        paths.extend(root.glob(f"{COURSES}/*/*/v*/mixed/*-lesson-01.json"))
+    for path in paths:
         data = json.loads(path.read_text(encoding="utf-8"))
         found[(data.get("stable_key") or data["form_key"], data["revision"])] = path
     return found
