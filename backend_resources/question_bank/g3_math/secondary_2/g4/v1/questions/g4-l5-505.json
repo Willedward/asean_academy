@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "revision": 4,
+  "revision": 5,
   "stable_key": "g4-l5-505",
   "bank_key": "g3-sec2-g4-v1",
   "curriculum_version": "g3_math_v1_draft",
@@ -9,7 +9,7 @@
   "primary_outcome": "4.3",
   "title": "Two-position angle-of-elevation problem",
   "difficulty": 5,
-  "calculator_allowed": true,
+  "calculator_allowed": false,
   "question_type": "structured",
   "status": "draft",
   "stem": [
@@ -29,21 +29,21 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Two observation points on level ground are 20 m apart and lie on a straight line with the foot of a vertical mast. The angles of elevation to its top are 35° at the farther point and 50° at the nearer point. Find the height h of the mast in metres, correct to 1 decimal place."
+          "text": "Two observation points on level ground are 20 m apart and lie on a straight line with the foot of a vertical mast. The angles of elevation to its top are 30° at the farther point and 60° at the nearer point. Find the height h of the mast in metres. Leave your answer in surd form."
         }
       ],
       "marks": 5,
       "primary_outcome": "4.3",
       "secondary_outcomes": [],
       "response": {
-        "type": "numeric",
-        "comparison_mode": "rounded_dp",
-        "canonical_answer": "34.0",
-        "canonical_latex": "34.0",
-        "accepted_answers": [],
-        "absolute_tolerance": null,
-        "rounding_precision": 1,
-        "unit": null
+        "type": "algebraic_expression",
+        "comparison_mode": "exact_surd",
+        "canonical_expression": "10\\sqrt{3}",
+        "canonical_latex": "10\\sqrt{3}",
+        "variables": [],
+        "domain_constraints": [],
+        "accepted_equivalents": [],
+        "checker_config": {}
       },
       "hints": [
         {
@@ -80,7 +80,7 @@
             },
             {
               "type": "inline_math",
-              "latex": "h=x \\tan 50^{\\circ}"
+              "latex": "h=x\\tan 60^{\\circ}=\\sqrt{3}x"
             },
             {
               "type": "text",
@@ -88,7 +88,7 @@
             },
             {
               "type": "inline_math",
-              "latex": "h=(x+20) \\tan 35^{\\circ}"
+              "latex": "h=(x+20)\\tan 30^{\\circ}=\\frac{x+20}{\\sqrt{3}}"
             },
             {
               "type": "text",
@@ -111,11 +111,11 @@
           "content": [
             {
               "type": "text",
-              "text": "From the nearer point, h is opposite the 50° angle and x is adjacent."
+              "text": "From the nearer point, h is opposite the 60° angle and x is adjacent."
             },
             {
               "type": "display_math",
-              "latex": "h=x\\tan50^\\circ"
+              "latex": "h=x\\tan60^\\circ=\\sqrt{3}\\,x"
             }
           ],
           "mark_type": "M",
@@ -130,7 +130,7 @@
             },
             {
               "type": "display_math",
-              "latex": "h=(x+20)\\tan35^\\circ"
+              "latex": "h=(x+20)\\tan30^\\circ=\\frac{x+20}{\\sqrt{3}}"
             }
           ],
           "mark_type": "M",
@@ -141,11 +141,19 @@
           "content": [
             {
               "type": "text",
-              "text": "Equate the two expressions and solve for x."
+              "text": "Equate the two expressions and multiply both sides by "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\sqrt{3}"
+            },
+            {
+              "type": "text",
+              "text": "."
             },
             {
               "type": "display_math",
-              "latex": "x\\tan50^\\circ=(x+20)\\tan35^\\circ\\Rightarrow x=\\frac{20\\tan35^\\circ}{\\tan50^\\circ-\\tan35^\\circ}=28.490\\ldots"
+              "latex": "3x=x+20\\Rightarrow x=10"
             }
           ],
           "mark_type": "M",
@@ -156,7 +164,7 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "h=x\\tan50^\\circ=33.953\\ldots"
+              "latex": "h=\\sqrt{3}\\times10"
             }
           ],
           "mark_type": "M",
@@ -167,7 +175,7 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "h=34.0\\text{ m}"
+              "latex": "h=10\\sqrt{3}\\text{ m}"
             }
           ],
           "mark_type": "A",
@@ -182,8 +190,8 @@
       "asset_key": "g4-l5-505-diagram",
       "kind": "geometry",
       "format": "svg",
-      "path": "assets/g4-l5-505-diagram-r4.svg",
-      "alt_text": "A vertical mast of height h stands on level ground. Two observation points on the same line as the mast are 20 m apart; the nearer point is x from the mast. The angle of elevation of the top is 35° from the farther point and 50° from the nearer point. Not drawn to scale.",
+      "path": "assets/g4-l5-505-diagram-r5.svg",
+      "alt_text": "A vertical mast of height h stands on level ground. Two observation points on the same line as the mast are 20 m apart; the nearer point is x from the mast. The angle of elevation of the top is 30° from the farther point and 60° from the nearer point. Not drawn to scale.",
       "generation_spec": {
         "renderer": "nextscholar-right-triangle-svg-v2",
         "diagram_kind": "right_triangle",
@@ -195,8 +203,8 @@
             "value": 20,
             "unit": "m"
           },
-          "far_angle": 35,
-          "near_angle": 50
+          "far_angle": 30,
+          "near_angle": 60
         },
         "not_to_scale": true,
         "dimensions": {
@@ -204,15 +212,13 @@
             "value": 20,
             "unit": "m"
           },
-          "far_angle_degrees": 35.0,
-          "near_angle_degrees": 50.0
+          "far_angle_degrees": 30.0,
+          "near_angle_degrees": 60.0
         },
         "forbidden_visible_labels": [
-          "34.0",
-          "34",
-          "33.95",
-          "28.5",
-          "28.49"
+          "17.3",
+          "17.32",
+          "10"
         ],
         "unknowns": [
           {
@@ -228,23 +234,23 @@
         "drawn_to_scale": true,
         "viewbox": [
           600.0,
-          460.0
+          434.0
         ],
         "points": {
           "F": [
-            100.06,
-            330.0
+            80.0,
+            304.03
           ],
           "N": [
-            264.99,
-            330.0
+            373.33,
+            304.03
           ],
           "T": [
-            499.94,
-            330.0
+            520.0,
+            304.03
           ],
           "Q": [
-            499.94,
+            520.0,
             50.0
           ]
         },
@@ -303,8 +309,8 @@
               "Q"
             ],
             "marker_key": "angle-F",
-            "drawn_degrees": 35.0,
-            "degrees": 35.0
+            "drawn_degrees": 30.0,
+            "degrees": 30.0
           },
           {
             "vertex": "N",
@@ -313,24 +319,24 @@
               "Q"
             ],
             "marker_key": "angle-N",
-            "drawn_degrees": 50.0,
-            "degrees": 50.0
+            "drawn_degrees": 60.0,
+            "degrees": 60.0
           }
         ],
         "angle_markers": [
           {
             "marker_key": "angle-F",
             "center": [
-              100.06,
-              330.0
+              80.0,
+              304.03
             ],
             "radius": 60.0,
             "start_ray_point": [
-              264.99,
-              330.0
+              373.33,
+              304.03
             ],
             "end_ray_point": [
-              499.94,
+              520.0,
               50.0
             ],
             "large_arc": 0,
@@ -339,16 +345,16 @@
           {
             "marker_key": "angle-N",
             "center": [
-              264.99,
-              330.0
+              373.33,
+              304.03
             ],
             "radius": 46.0,
             "start_ray_point": [
-              499.94,
-              330.0
+              520.0,
+              304.03
             ],
             "end_ray_point": [
-              499.94,
+              520.0,
               50.0
             ],
             "large_arc": 0,
@@ -357,11 +363,11 @@
         ],
         "labels": [
           {
-            "text": "35°",
+            "text": "30°",
             "target": "angle:F"
           },
           {
-            "text": "50°",
+            "text": "60°",
             "target": "angle:N"
           },
           {
@@ -392,15 +398,15 @@
               "FN",
               "NT"
             ],
-            "value": 0.702,
+            "value": 2.0,
             "tolerance": 0.02
           }
         ],
         "min_phone_font_px": 13.13
       },
-      "sha256": "b006b3b39a83a59103832994eb2efdb0edce3d4daf721bf3250751d41dccca77",
+      "sha256": "177ee674195b18e9ac7f4445099033b58824be5f733844a1611d49da5913645f",
       "width": 600,
-      "height": 460
+      "height": 434
     }
   ],
   "provenance": {
@@ -416,6 +422,6 @@
     "authored_by": "OpenAI Codex",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": "Pre-review cleanup: context rewritten, worked steps split by mark, duplicate numbers varied where listed; awaiting Mathematics and editorial review."
+    "review_notes": "Diagram regenerated from the content data with nextscholar-right-triangle-svg-v2; awaiting Mathematics and editorial review."
   }
 }

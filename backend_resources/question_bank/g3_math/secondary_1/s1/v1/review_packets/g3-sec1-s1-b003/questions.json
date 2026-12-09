@@ -274,30 +274,35 @@
   },
   {
     "schema_version": "1.0.0",
-    "revision": 3,
+    "revision": 5,
     "stable_key": "s1-l3-017",
     "bank_key": "g3-sec1-s1-v1",
     "curriculum_version": "g3_math_v1_draft",
     "school_level": "secondary_1",
     "topic_code": "S1",
     "primary_outcome": "1.1",
-    "title": "Grouped journey times",
+    "title": "Grouped journey times and a pie chart",
     "difficulty": 3,
-    "calculator_allowed": true,
+    "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
-    "stem": [],
+    "stem": [
+      {
+        "type": "text",
+        "text": "Journey times, measured in whole minutes, are 8, 12, 17, 21, 24, 26, 31, 34, 37 and 42. The times are grouped into the intervals 0–14, 15–29 and 30–44."
+      }
+    ],
     "parts": [
       {
         "position": 1,
-        "label": null,
+        "label": "a",
         "prompt": [
           {
             "type": "text",
-            "text": "Journey times, measured in whole minutes, are 8, 12, 17, 21, 24, 26, 31, 34, 37 and 42. Using intervals 0–14, 15–29 and 30–44, find the frequency in 15–29. Enter the numerical value only."
+            "text": "Find the frequency of the interval 15–29."
           }
         ],
-        "marks": 3,
+        "marks": 1,
         "primary_outcome": "1.1",
         "secondary_outcomes": [],
         "response": {
@@ -316,7 +321,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Identify values from 15 through 29."
+                "text": "Count only the times from 15 to 29 inclusive."
               }
             ]
           },
@@ -325,7 +330,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Cross out every time below 15 or above 29, then count the times that are left."
+                "text": "Check each time in the list in turn."
               }
             ]
           }
@@ -336,18 +341,145 @@
             "content": [
               {
                 "type": "text",
-                "text": "The times from 15 to 29 inclusive are 17, 21, 24 and 26."
+                "text": "The times 17, 21, 24 and 26 are in 15–29, so the frequency is 4."
+              }
+            ],
+            "mark_type": "B",
+            "mark_value": 1
+          }
+        ]
+      },
+      {
+        "position": 2,
+        "label": "b",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "The grouped data are shown in a pie chart. Find the angle of the sector for the interval 0–14, in degrees."
+          }
+        ],
+        "marks": 2,
+        "primary_outcome": "1.2",
+        "secondary_outcomes": [
+          "1.1"
+        ],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "72",
+          "canonical_latex": "72",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": null
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Find the frequency of the interval 0–14 first."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Write that frequency as a fraction of all 10 journeys."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "The times 8 and 12 are in 0–14, so the frequency is 2."
               }
             ],
             "mark_type": "M",
-            "mark_value": 2
+            "mark_value": 1
           },
           {
             "position": 2,
             "content": [
               {
-                "type": "inline_math",
-                "latex": "f(15\\text{–}29)=4"
+                "type": "display_math",
+                "latex": "\\frac{2}{10}\\times 360^\\circ=72^\\circ"
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
+      },
+      {
+        "position": 3,
+        "label": "c",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "Two more journeys are added to the data. Both times are in the interval 0–14. Find the new angle of the sector for 0–14, in degrees."
+          }
+        ],
+        "marks": 2,
+        "primary_outcome": "1.2",
+        "secondary_outcomes": [
+          "1.1"
+        ],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "120",
+          "canonical_latex": "120",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": null
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Both the frequency of 0–14 and the total number of journeys change."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Write the new frequency of 0–14 as a fraction of the new total."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "The new frequency is 4 and the new total is 12."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "display_math",
+                "latex": "\\frac{4}{12}\\times 360^\\circ=120^\\circ"
               }
             ],
             "mark_type": "A",
@@ -356,7 +488,7 @@
         ]
       }
     ],
-    "total_marks": 3,
+    "total_marks": 5,
     "assets": [],
     "provenance": {
       "authoring_method": "original_generated",
@@ -367,8 +499,8 @@
         "backend_resources/sample_papers/2022 Sec 2 Express Math EOY Canberra Secondary with Answers.pdf",
         "backend_resources/sample_papers/Math - Sec2 - SA2 - 2023 - Zhonghua Sec.pdf"
       ],
-      "created_at": "2026-10-13T16:00:00+08:00",
-      "authored_by": "OpenAI Codex",
+      "created_at": "2026-12-07T12:00:00+08:00",
+      "authored_by": "Claude",
       "reviewed_at": null,
       "reviewed_by": null,
       "review_notes": null
@@ -376,7 +508,7 @@
   },
   {
     "schema_version": "1.0.0",
-    "revision": 2,
+    "revision": 3,
     "stable_key": "s1-l3-018",
     "bank_key": "g3-sec1-s1-v1",
     "curriculum_version": "g3_math_v1_draft",
@@ -385,7 +517,7 @@
     "primary_outcome": "1.1",
     "title": "Linked missing categories",
     "difficulty": 3,
-    "calculator_allowed": true,
+    "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
     "stem": [],
@@ -502,7 +634,7 @@
   },
   {
     "schema_version": "1.0.0",
-    "revision": 2,
+    "revision": 3,
     "stable_key": "s1-l4-009",
     "bank_key": "g3-sec1-s1-v1",
     "curriculum_version": "g3_math_v1_draft",
@@ -511,7 +643,7 @@
     "primary_outcome": "1.1",
     "title": "Algebraic category frequencies",
     "difficulty": 4,
-    "calculator_allowed": true,
+    "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
     "stem": [],
@@ -1443,7 +1575,7 @@
   },
   {
     "schema_version": "1.0.0",
-    "revision": 2,
+    "revision": 3,
     "stable_key": "s1-l3-019",
     "bank_key": "g3-sec1-s1-v1",
     "curriculum_version": "g3_math_v1_draft",
@@ -1452,7 +1584,7 @@
     "primary_outcome": "1.2",
     "title": "Line-graph average change",
     "difficulty": 3,
-    "calculator_allowed": true,
+    "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
     "stem": [
@@ -1540,7 +1672,7 @@
         "asset_key": "s1-l3-019-diagram",
         "kind": "chart",
         "format": "svg",
-        "path": "assets/s1-l3-019-diagram-r2.svg",
+        "path": "assets/s1-l3-019-diagram-r3.svg",
         "alt_text": "Line graph with Week 1: 30, Week 4: 54.",
         "generation_spec": {
           "renderer": "nextscholar-data-chart-svg-v1",
@@ -1715,7 +1847,7 @@
   },
   {
     "schema_version": "1.0.0",
-    "revision": 3,
+    "revision": 4,
     "stable_key": "s1-l3-020",
     "bank_key": "g3-sec1-s1-v1",
     "curriculum_version": "g3_math_v1_draft",
@@ -1724,7 +1856,7 @@
     "primary_outcome": "1.2",
     "title": "Missing bar from a total",
     "difficulty": 3,
-    "calculator_allowed": true,
+    "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
     "stem": [
@@ -1812,7 +1944,7 @@
         "asset_key": "s1-l3-020-diagram",
         "kind": "chart",
         "format": "svg",
-        "path": "assets/s1-l3-020-diagram-r3.svg",
+        "path": "assets/s1-l3-020-diagram-r4.svg",
         "alt_text": "Bar chart with A: 18, B: 25, C: 31 and D unknown.",
         "generation_spec": {
           "renderer": "nextscholar-data-chart-svg-v1",
@@ -2014,7 +2146,7 @@
   },
   {
     "schema_version": "1.0.0",
-    "revision": 3,
+    "revision": 4,
     "stable_key": "s1-l4-010",
     "bank_key": "g3-sec1-s1-v1",
     "curriculum_version": "g3_math_v1_draft",
@@ -2023,7 +2155,7 @@
     "primary_outcome": "1.2",
     "title": "Line graph with missing checkpoint",
     "difficulty": 4,
-    "calculator_allowed": true,
+    "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
     "stem": [
@@ -2111,7 +2243,7 @@
         "asset_key": "s1-l4-010-diagram",
         "kind": "chart",
         "format": "svg",
-        "path": "assets/s1-l4-010-diagram-r3.svg",
+        "path": "assets/s1-l4-010-diagram-r4.svg",
         "alt_text": "Line graph with Day 2: 24, Day 5: 63.",
         "generation_spec": {
           "renderer": "nextscholar-data-chart-svg-v1",
@@ -2551,7 +2683,7 @@
   },
   {
     "schema_version": "1.0.0",
-    "revision": 3,
+    "revision": 4,
     "stable_key": "s1-l3-021",
     "bank_key": "g3-sec1-s1-v1",
     "curriculum_version": "g3_math_v1_draft",
@@ -2560,7 +2692,7 @@
     "primary_outcome": "1.3",
     "title": "Avoid fractional symbols",
     "difficulty": 3,
-    "calculator_allowed": true,
+    "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
     "stem": [],
@@ -2646,7 +2778,7 @@
   },
   {
     "schema_version": "1.0.0",
-    "revision": 3,
+    "revision": 4,
     "stable_key": "s1-l3-022",
     "bank_key": "g3-sec1-s1-v1",
     "curriculum_version": "g3_math_v1_draft",
@@ -2655,7 +2787,7 @@
     "primary_outcome": "1.3",
     "title": "Exact lap and heart-rate records",
     "difficulty": 3,
-    "calculator_allowed": true,
+    "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
     "stem": [],
@@ -2741,7 +2873,7 @@
   },
   {
     "schema_version": "1.0.0",
-    "revision": 3,
+    "revision": 4,
     "stable_key": "s1-l4-011",
     "bank_key": "g3-sec1-s1-v1",
     "curriculum_version": "g3_math_v1_draft",
@@ -2750,7 +2882,7 @@
     "primary_outcome": "1.3",
     "title": "Category comparison without area bias",
     "difficulty": 4,
-    "calculator_allowed": true,
+    "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
     "stem": [],
@@ -3227,7 +3359,7 @@
   },
   {
     "schema_version": "1.0.0",
-    "revision": 3,
+    "revision": 4,
     "stable_key": "s1-l3-023",
     "bank_key": "g3-sec1-s1-v1",
     "curriculum_version": "g3_math_v1_draft",
@@ -3236,7 +3368,7 @@
     "primary_outcome": "1.4",
     "title": "Hidden decline in endpoints",
     "difficulty": 3,
-    "calculator_allowed": true,
+    "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
     "stem": [],
@@ -3345,7 +3477,7 @@
   },
   {
     "schema_version": "1.0.0",
-    "revision": 3,
+    "revision": 4,
     "stable_key": "s1-l4-012",
     "bank_key": "g3-sec1-s1-v1",
     "curriculum_version": "g3_math_v1_draft",
@@ -3354,7 +3486,7 @@
     "primary_outcome": "1.4",
     "title": "Quantify selective reporting",
     "difficulty": 4,
-    "calculator_allowed": true,
+    "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
     "stem": [],
@@ -3468,7 +3600,7 @@
   },
   {
     "schema_version": "1.0.0",
-    "revision": 2,
+    "revision": 3,
     "stable_key": "s1-l5-003",
     "bank_key": "g3-sec1-s1-v1",
     "curriculum_version": "g3_math_v1_draft",
@@ -3477,7 +3609,7 @@
     "primary_outcome": "1.4",
     "title": "Combined axis and icon distortion",
     "difficulty": 5,
-    "calculator_allowed": true,
+    "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
     "stem": [],

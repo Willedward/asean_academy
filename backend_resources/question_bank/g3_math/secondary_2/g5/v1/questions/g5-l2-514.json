@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "revision": 4,
+  "revision": 5,
   "stable_key": "g5-l2-514",
   "bank_key": "g3-sec2-g5-v1",
   "curriculum_version": "g3_math_v1_draft",
@@ -9,7 +9,7 @@
   "primary_outcome": "5.6",
   "title": "Cone volume",
   "difficulty": 2,
-  "calculator_allowed": true,
+  "calculator_allowed": false,
   "question_type": "structured",
   "status": "draft",
   "stem": [
@@ -29,21 +29,21 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Grain in a model granary forms a heap shaped like a cone. The cone has radius 8 cm and perpendicular height 12 cm. Find its volume in cm³, correct to 1 decimal place."
+          "text": "Grain in a model granary forms a heap shaped like a cone. The cone has radius 8 cm and perpendicular height 12 cm. Find its volume in cm³. Leave your answer in terms of π."
         }
       ],
       "marks": 2,
       "primary_outcome": "5.6",
       "secondary_outcomes": [],
       "response": {
-        "type": "numeric",
-        "comparison_mode": "rounded_dp",
-        "canonical_answer": "804.2",
-        "canonical_latex": "804.2",
-        "accepted_answers": [],
-        "absolute_tolerance": null,
-        "rounding_precision": 1,
-        "unit": null
+        "type": "algebraic_expression",
+        "comparison_mode": "exact_surd",
+        "canonical_expression": "256\\pi",
+        "canonical_latex": "256\\pi",
+        "variables": [],
+        "domain_constraints": [],
+        "accepted_equivalents": [],
+        "checker_config": {}
       },
       "hints": [
         {
@@ -68,7 +68,7 @@
             },
             {
               "type": "text",
-              "text": ", then round only the final answer."
+              "text": "; leave π in your answer."
             }
           ]
         }
@@ -94,7 +94,7 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "V=804.248\\ldots=804.2\\text{ cm}^3"
+              "latex": "V=256\\pi\\text{ cm}^3"
             }
           ],
           "mark_type": "A",
@@ -109,7 +109,7 @@
       "asset_key": "g5-l2-514-diagram",
       "kind": "geometry",
       "format": "svg",
-      "path": "assets/g5-l2-514-diagram-r4.svg",
+      "path": "assets/g5-l2-514-diagram-r5.svg",
       "alt_text": "Cone with base radius r = 8 cm and perpendicular height h = 12 cm from the vertex to the centre of the base, right angle marked. The hidden half of the base is dashed. Not drawn to scale.",
       "generation_spec": {
         "renderer": "nextscholar-mensuration-svg-v2",

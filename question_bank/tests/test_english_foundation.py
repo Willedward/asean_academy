@@ -1680,16 +1680,16 @@ def test_e5_stated_evidence_group_locates_and_preserves_explicit_details(english
         "short_text",
         "single_choice",
         "multiple_response",
-        "short_text",
+        "single_choice",
         "single_choice",
     ]
     assert check_english_answer(question.parts[0].response, "A")["correct"]
     assert check_english_answer(question.parts[1].response, "1 metre above ground.")["correct"]
+    assert check_english_answer(question.parts[1].response, "1")["correct"]
     assert check_english_answer(question.parts[2].response, "C")["correct"]
     assert check_english_answer(question.parts[3].response, ["D", "A"])["correct"]
-    assert check_english_answer(
-        question.parts[4].response, "Shade sails at the main gate."
-    )["correct"]
+    assert check_english_answer(question.parts[4].response, "A")["correct"]
+    assert not check_english_answer(question.parts[4].response, "B")["correct"]
     assert check_english_answer(question.parts[5].response, "A")["correct"]
     assert not check_english_answer(question.parts[5].response, "B")["correct"]
 
@@ -2377,7 +2377,7 @@ def test_stated_evidence_reviewer_export_includes_passage_pin_and_all_answers(
     assert "A cooler route to school" in page
     assert "wet surfaces become temporarily cooler" in page
     assert "<strong>Answer:</strong> A" in page
-    assert "<strong>Answer:</strong> one metre above the ground" in page
+    assert "<strong>Answer:</strong> 1" in page
     assert "<strong>Answer:</strong> C" in page
     assert "<strong>Answer:</strong> A, D" in page
     assert "a six-week trial of shade sails at the main gate" in page
@@ -2932,7 +2932,7 @@ def test_every_diagnostic_passage_meets_the_length_range(english_root):
 
     reading = [words for (kind, _), words in counts.items() if kind == "reading_comprehension"]
     cloze = [words for (kind, _), words in counts.items() if kind != "reading_comprehension"]
-    assert len(reading) == 6 and all(300 <= words <= 450 for words in reading)
+    assert len(reading) == 6 and all(550 <= words <= 750 for words in reading)
     assert len(cloze) == 6 and all(150 <= words <= 250 for words in cloze)
     assert not [
         finding
@@ -2958,7 +2958,7 @@ def test_every_mock_passage_meets_the_length_range(english_root):
             words = passage_word_count(by_revision[(ref.stable_key, ref.revision)])
             target = reading if by_key[key].question_type == "reading_comprehension" else cloze
             target.append(words)
-    assert len(reading) == 4 and all(300 <= words <= 450 for words in reading)
+    assert len(reading) == 4 and all(550 <= words <= 750 for words in reading)
     assert len(cloze) == 4 and all(150 <= words <= 250 for words in cloze)
 
 
@@ -3218,3 +3218,23 @@ def test_runtime_validation_skips_the_slow_content_checks(english_root, monkeypa
 
     assert validate_english_authoring(english_root, content_checks=False).valid
 
+
+def test_extended_reading_passages_and_numbered_review_packet(english_root, tmp_path):
+    legacy = (
+        "english-passage-baseline-cooling-roofs",
+        "english-passage-endline-mangrove-walkway",
+        "english-passage-reserve-reusable-bowls",
+    )
+    for key in legacy:
+        passage = json.loads((english_root / "passages" / f"{key}.json").read_text())
+        assert 550 <= len(" ".join(passage["paragraphs"]).split()) <= 750
+
+    output = tmp_path / "extended-reading"
+    export_english_reviewer_batch(
+        english_root,
+        english_root / "authoring/batches/english-er-b010.json",
+        output,
+    )
+    page = (output / "index.html").read_text()
+    assert "<span class='paragraph-number'>1.</span>" in page
+    assert "<span class='paragraph-number'>3.</span>" in page

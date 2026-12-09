@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "revision": 4,
+  "revision": 5,
   "stable_key": "g4-l5-504",
   "bank_key": "g3-sec2-g4-v1",
   "curriculum_version": "g3_math_v1_draft",
@@ -9,7 +9,7 @@
   "primary_outcome": "4.1",
   "title": "Composite diagonal route",
   "difficulty": 5,
-  "calculator_allowed": true,
+  "calculator_allowed": false,
   "question_type": "structured",
   "status": "draft",
   "stem": [
@@ -29,7 +29,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "A delivery robot in a warehouse crosses a rectangular floor 24 m by 70 m diagonally, then continues 30 m along a straight corridor to the loading bay. Find the length of the complete route in metres. Enter the numerical value only."
+          "text": "A delivery robot in a warehouse crosses a rectangular floor 21 m by 72 m diagonally, then continues 30 m along a straight corridor to the loading bay. Find the length of the complete route in metres. Enter the numerical value only."
         }
       ],
       "marks": 5,
@@ -38,8 +38,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "104",
-        "canonical_latex": "104",
+        "canonical_answer": "105",
+        "canonical_latex": "105",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -71,7 +71,7 @@
           "content": [
             {
               "type": "text",
-              "text": "The diagonal d is the hypotenuse of a right-angled triangle with shorter sides 24 m and 70 m."
+              "text": "The diagonal d is the hypotenuse of a right-angled triangle with shorter sides 21 m and 72 m."
             }
           ],
           "mark_type": "M",
@@ -82,7 +82,7 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "d^2=24^2+70^2=576+4900=5476"
+              "latex": "d^2=21^2+72^2=441+5184=5625"
             }
           ],
           "mark_type": "M",
@@ -93,7 +93,7 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "d=\\sqrt{5476}=74\\text{ m}"
+              "latex": "d=\\sqrt{5625}=75\\text{ m}"
             }
           ],
           "mark_type": "M",
@@ -108,7 +108,7 @@
             },
             {
               "type": "display_math",
-              "latex": "74+30"
+              "latex": "75+30"
             }
           ],
           "mark_type": "M",
@@ -119,7 +119,7 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "\\text{route length}=104\\text{ m}"
+              "latex": "\\text{route length}=105\\text{ m}"
             }
           ],
           "mark_type": "A",
@@ -134,8 +134,8 @@
       "asset_key": "g4-l5-504-diagram",
       "kind": "geometry",
       "format": "svg",
-      "path": "assets/g4-l5-504-diagram-r4.svg",
-      "alt_text": "Rectangular floor 70 m by 24 m. The route crosses the floor along the diagonal d, then continues 30 m along a straight corridor. Not drawn to scale.",
+      "path": "assets/g4-l5-504-diagram-r5.svg",
+      "alt_text": "Rectangular floor 72 m by 21 m. The route crosses the floor along the diagonal d, then continues 30 m along a straight corridor. Not drawn to scale.",
       "generation_spec": {
         "renderer": "nextscholar-right-triangle-svg-v2",
         "diagram_kind": "right_triangle",
@@ -145,11 +145,11 @@
         "inputs": {
           "floor": [
             {
-              "value": 24,
+              "value": 21,
               "unit": "m"
             },
             {
-              "value": 70,
+              "value": 72,
               "unit": "m"
             }
           ],
@@ -162,11 +162,11 @@
         "dimensions": {
           "floor": [
             {
-              "value": 70,
+              "value": 72,
               "unit": "m"
             },
             {
-              "value": 24,
+              "value": 21,
               "unit": "m"
             }
           ],
@@ -176,8 +176,8 @@
           }
         },
         "forbidden_visible_labels": [
-          "104",
-          "74"
+          "105",
+          "75"
         ],
         "unknowns": [
           {
@@ -194,18 +194,18 @@
         "points": {
           "A": [
             65.0,
-            172.8
+            156.76
           ],
           "B": [
             65.0,
             60.0
           ],
           "C": [
-            394.0,
-            172.8
+            396.76,
+            156.76
           ],
           "D": [
-            394.0,
+            396.76,
             60.0
           ],
           "E": [
@@ -269,11 +269,11 @@
         ],
         "labels": [
           {
-            "text": "70 m",
+            "text": "72 m",
             "target": "segment:AC"
           },
           {
-            "text": "24 m",
+            "text": "21 m",
             "target": "segment:CD"
           },
           {
@@ -307,7 +307,7 @@
               "CD",
               "AC"
             ],
-            "value": 0.3429,
+            "value": 0.2917,
             "tolerance": 0.02
           },
           {
@@ -316,13 +316,13 @@
               "DE",
               "AC"
             ],
-            "value": 0.4286,
+            "value": 0.4167,
             "tolerance": 0.02
           }
         ],
         "min_phone_font_px": 13.13
       },
-      "sha256": "420f3992dc99cc9ed913933eeef0ad42e9b3fca32517967c172006dd01229701",
+      "sha256": "640fea601cbf29a42507a18bcd61fb82ef1d226cc9172416875563afa36edbd0",
       "width": 600,
       "height": 300
     }

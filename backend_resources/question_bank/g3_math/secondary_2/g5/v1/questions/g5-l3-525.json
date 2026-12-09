@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "revision": 4,
+  "revision": 5,
   "stable_key": "g5-l3-525",
   "bank_key": "g3-sec2-g5-v1",
   "curriculum_version": "g3_math_v1_draft",
@@ -9,7 +9,7 @@
   "primary_outcome": "5.6",
   "title": "Convert a sphere volume",
   "difficulty": 3,
-  "calculator_allowed": true,
+  "calculator_allowed": false,
   "question_type": "structured",
   "status": "draft",
   "stem": [
@@ -29,21 +29,21 @@
       "prompt": [
         {
           "type": "text",
-          "text": "A rainwater tank is shaped as a sphere, measured on the inside. The sphere has radius 80 cm. Find its volume in m³, correct to 1 decimal place."
+          "text": "A rainwater tank is shaped as a sphere, measured on the inside. The sphere has radius 60 cm. Find its volume in m³. Leave your answer in terms of π."
         }
       ],
       "marks": 3,
       "primary_outcome": "5.6",
       "secondary_outcomes": [],
       "response": {
-        "type": "numeric",
-        "comparison_mode": "rounded_dp",
-        "canonical_answer": "2.1",
-        "canonical_latex": "2.1",
-        "accepted_answers": [],
-        "absolute_tolerance": null,
-        "rounding_precision": 1,
-        "unit": null
+        "type": "algebraic_expression",
+        "comparison_mode": "exact_surd",
+        "canonical_expression": "0.288\\pi",
+        "canonical_latex": "0.288\\pi",
+        "variables": [],
+        "domain_constraints": [],
+        "accepted_equivalents": [],
+        "checker_config": {}
       },
       "hints": [
         {
@@ -51,7 +51,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Calculate in cubic centimetres before converting."
+              "text": "Calculate in cubic centimetres before converting, keeping π in your working."
             }
           ]
         },
@@ -75,7 +75,7 @@
             },
             {
               "type": "display_math",
-              "latex": "V=\\frac43\\pi(80)^3=2144660.6\\ldots\\text{ cm}^3"
+              "latex": "V=\\frac43\\pi(60)^3=288000\\pi\\text{ cm}^3"
             }
           ],
           "mark_type": "M",
@@ -90,7 +90,7 @@
             },
             {
               "type": "display_math",
-              "latex": "V=2144660.6\\ldots\\div1\\,000\\,000=2.1447\\ldots\\text{ m}^3"
+              "latex": "V=288000\\pi\\div1\\,000\\,000=0.288\\pi\\text{ m}^3"
             }
           ],
           "mark_type": "M",
@@ -101,7 +101,7 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "V=2.1\\text{ m}^3"
+              "latex": "V=0.288\\pi\\text{ m}^3"
             }
           ],
           "mark_type": "A",
@@ -116,8 +116,8 @@
       "asset_key": "g5-l3-525-diagram",
       "kind": "geometry",
       "format": "svg",
-      "path": "assets/g5-l3-525-diagram-r4.svg",
-      "alt_text": "Sphere with radius r = 80 cm drawn from the centre to the surface. Not drawn to scale.",
+      "path": "assets/g5-l3-525-diagram-r5.svg",
+      "alt_text": "Sphere with radius r = 60 cm drawn from the centre to the surface. Not drawn to scale.",
       "generation_spec": {
         "renderer": "nextscholar-mensuration-svg-v2",
         "diagram_kind": "sphere",
@@ -126,7 +126,7 @@
         "template": "sphere_volume_radius",
         "inputs": {
           "radius": {
-            "value": 80,
+            "value": 60,
             "unit": "cm"
           },
           "answer_unit": "m³"
@@ -134,18 +134,18 @@
         "not_to_scale": true,
         "dimensions": {
           "radius": {
-            "value": 80,
+            "value": 60,
             "unit": "cm"
           },
           "answer_unit": "m³"
         },
         "forbidden_visible_labels": [
-          "2.1",
-          "2.14",
-          "0.8 m",
-          "2144660.6",
-          "2144660.58",
-          "682666.666667π"
+          "0.9",
+          "0.90",
+          "0.6 m",
+          "904778.7",
+          "904778.68",
+          "288000π"
         ],
         "unknowns": [],
         "solids": [
@@ -200,7 +200,7 @@
         "right_angles": [],
         "labels": [
           {
-            "text": "r = 80 cm",
+            "text": "r = 60 cm",
             "target": "segment:OE"
           }
         ],
@@ -220,7 +220,7 @@
         ],
         "min_phone_font_px": 13.13
       },
-      "sha256": "4d4ecabd2f02063789e4a1a67def4da0c313e61c43b89531d0d2af1e5283e15d",
+      "sha256": "25bc35bd74cc47c271ba66d6f6fe4bb058ae9a16cf90ad7ec5d2b61e8276f73e",
       "width": 600,
       "height": 460
     }

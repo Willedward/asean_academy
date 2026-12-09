@@ -657,7 +657,7 @@
   },
   {
     "schema_version": "1.0.0",
-    "revision": 2,
+    "revision": 3,
     "stable_key": "s2-l3-524",
     "bank_key": "g3-sec2-s2-v1",
     "curriculum_version": "g3_math_v1_draft",
@@ -666,7 +666,7 @@
     "primary_outcome": "2.1",
     "title": "Difference from fair expectation",
     "difficulty": 3,
-    "calculator_allowed": true,
+    "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
     "stem": [],
@@ -759,7 +759,7 @@
   },
   {
     "schema_version": "1.0.0",
-    "revision": 1,
+    "revision": 2,
     "stable_key": "s2-l3-525",
     "bank_key": "g3-sec2-s2-v1",
     "curriculum_version": "g3_math_v1_draft",
@@ -768,7 +768,7 @@
     "primary_outcome": "2.1",
     "title": "Spinner result below expectation",
     "difficulty": 3,
-    "calculator_allowed": true,
+    "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
     "stem": [],
@@ -861,7 +861,7 @@
   },
   {
     "schema_version": "1.0.0",
-    "revision": 2,
+    "revision": 3,
     "stable_key": "s2-l3-526",
     "bank_key": "g3-sec2-s2-v1",
     "curriculum_version": "g3_math_v1_draft",
@@ -870,7 +870,7 @@
     "primary_outcome": "2.1",
     "title": "Probability outside two categories",
     "difficulty": 3,
-    "calculator_allowed": true,
+    "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
     "stem": [],
@@ -963,7 +963,7 @@
   },
   {
     "schema_version": "1.0.0",
-    "revision": 3,
+    "revision": 5,
     "stable_key": "s2-l3-527",
     "bank_key": "g3-sec2-s2-v1",
     "curriculum_version": "g3_math_v1_draft",
@@ -972,14 +972,14 @@
     "primary_outcome": "2.1",
     "title": "Remaining sector probability",
     "difficulty": 3,
-    "calculator_allowed": true,
+    "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
     "stem": [],
     "parts": [
       {
         "position": 1,
-        "label": null,
+        "label": "a",
         "prompt": [
           {
             "type": "text",
@@ -1069,9 +1069,80 @@
             "mark_value": 1
           }
         ]
+      },
+      {
+        "position": 2,
+        "label": "b",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "How many repetitions under the same conditions would give an expected frequency of 9 for the event in part (a)?"
+          }
+        ],
+        "marks": 2,
+        "primary_outcome": "2.1",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "36",
+          "canonical_latex": "36",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": null
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "The expected frequency is a fraction of the trial count."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Divide the expected frequency by the event probability."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "The expected frequency is a fraction of the trial count."
+              },
+              {
+                "type": "inline_math",
+                "latex": "n p=9"
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "inline_math",
+                "latex": "n=9\\div \\frac{1}{4}=36"
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
       }
     ],
-    "total_marks": 3,
+    "total_marks": 5,
     "assets": [],
     "provenance": {
       "authoring_method": "original_generated",
@@ -1091,7 +1162,7 @@
   },
   {
     "schema_version": "1.0.0",
-    "revision": 1,
+    "revision": 2,
     "stable_key": "s2-l4-513",
     "bank_key": "g3-sec2-s2-v1",
     "curriculum_version": "g3_math_v1_draft",
@@ -1100,7 +1171,7 @@
     "primary_outcome": "2.1",
     "title": "Equal expected counts",
     "difficulty": 4,
-    "calculator_allowed": true,
+    "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
     "stem": [],
@@ -1193,7 +1264,7 @@
   },
   {
     "schema_version": "1.0.0",
-    "revision": 3,
+    "revision": 5,
     "stable_key": "s2-l4-514",
     "bank_key": "g3-sec2-s2-v1",
     "curriculum_version": "g3_math_v1_draft",
@@ -1202,14 +1273,14 @@
     "primary_outcome": "2.1",
     "title": "Probability after extra trials",
     "difficulty": 4,
-    "calculator_allowed": true,
+    "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
     "stem": [],
     "parts": [
       {
         "position": 1,
-        "label": null,
+        "label": "a",
         "prompt": [
           {
             "type": "text",
@@ -1283,9 +1354,80 @@
             "mark_value": 1
           }
         ]
+      },
+      {
+        "position": 2,
+        "label": "b",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "In 100 repetitions under identical conditions, how many trials are expected to give an outcome outside the event in part (a)?"
+          }
+        ],
+        "marks": 2,
+        "primary_outcome": "2.1",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "55",
+          "canonical_latex": "55",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": null
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Find the probability of the complementary event."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Multiply that probability by the number of trials."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Find the probability of the complementary event."
+              },
+              {
+                "type": "inline_math",
+                "latex": "1-\\frac{9}{20}=\\frac{11}{20}"
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "inline_math",
+                "latex": "100(\\frac{11}{20})=55"
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
       }
     ],
-    "total_marks": 4,
+    "total_marks": 6,
     "assets": [],
     "provenance": {
       "authoring_method": "original_generated",
@@ -1305,7 +1447,7 @@
   },
   {
     "schema_version": "1.0.0",
-    "revision": 2,
+    "revision": 3,
     "stable_key": "s2-l5-504",
     "bank_key": "g3-sec2-s2-v1",
     "curriculum_version": "g3_math_v1_draft",
@@ -1314,7 +1456,7 @@
     "primary_outcome": "2.1",
     "title": "Recovering an omitted trial group",
     "difficulty": 5,
-    "calculator_allowed": true,
+    "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
     "stem": [],
@@ -1641,7 +1783,7 @@
   },
   {
     "schema_version": "1.0.0",
-    "revision": 3,
+    "revision": 4,
     "stable_key": "s2-l2-528",
     "bank_key": "g3-sec2-s2-v1",
     "curriculum_version": "g3_math_v1_draft",
@@ -1657,7 +1799,7 @@
     "parts": [
       {
         "position": 1,
-        "label": null,
+        "label": "a",
         "prompt": [
           {
             "type": "text",
@@ -1723,9 +1865,80 @@
             "mark_value": 1
           }
         ]
+      },
+      {
+        "position": 2,
+        "label": "b",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "This experiment is repeated 40 times under the same conditions. How many trials are expected to give the outcome described in part (a)?"
+          }
+        ],
+        "marks": 2,
+        "primary_outcome": "2.2",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "30",
+          "canonical_latex": "30",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": null
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Expected frequency depends on the probability of the outcome."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Multiply the number of trials by the probability from part (a)."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Expected frequency depends on the probability of the outcome."
+              },
+              {
+                "type": "inline_math",
+                "latex": "E=n p"
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "inline_math",
+                "latex": "40(\\frac{3}{4})=30"
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
       }
     ],
-    "total_marks": 2,
+    "total_marks": 4,
     "assets": [],
     "provenance": {
       "authoring_method": "original_generated",
@@ -1745,7 +1958,7 @@
   },
   {
     "schema_version": "1.0.0",
-    "revision": 2,
+    "revision": 3,
     "stable_key": "s2-l2-529",
     "bank_key": "g3-sec2-s2-v1",
     "curriculum_version": "g3_math_v1_draft",
@@ -1761,7 +1974,7 @@
     "parts": [
       {
         "position": 1,
-        "label": null,
+        "label": "a",
         "prompt": [
           {
             "type": "text",
@@ -1827,9 +2040,80 @@
             "mark_value": 1
           }
         ]
+      },
+      {
+        "position": 2,
+        "label": "b",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "In 44 repetitions under identical conditions, how many trials are expected to give an outcome outside the event in part (a)?"
+          }
+        ],
+        "marks": 2,
+        "primary_outcome": "2.2",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "33",
+          "canonical_latex": "33",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": null
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Find the probability of the complementary event."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Multiply that probability by the number of trials."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Find the probability of the complementary event."
+              },
+              {
+                "type": "inline_math",
+                "latex": "1-\\frac{1}{4}=\\frac{3}{4}"
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "inline_math",
+                "latex": "44(\\frac{3}{4})=33"
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
       }
     ],
-    "total_marks": 2,
+    "total_marks": 4,
     "assets": [],
     "provenance": {
       "authoring_method": "original_generated",
@@ -1849,7 +2133,7 @@
   },
   {
     "schema_version": "1.0.0",
-    "revision": 3,
+    "revision": 4,
     "stable_key": "s2-l2-530",
     "bank_key": "g3-sec2-s2-v1",
     "curriculum_version": "g3_math_v1_draft",
@@ -1865,7 +2149,7 @@
     "parts": [
       {
         "position": 1,
-        "label": null,
+        "label": "a",
         "prompt": [
           {
             "type": "text",
@@ -1931,9 +2215,80 @@
             "mark_value": 1
           }
         ]
+      },
+      {
+        "position": 2,
+        "label": "b",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "How many repetitions under the same conditions would give an expected frequency of 36 for the event in part (a)?"
+          }
+        ],
+        "marks": 2,
+        "primary_outcome": "2.2",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "120",
+          "canonical_latex": "120",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": null
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "The expected frequency is a fraction of the trial count."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Divide the expected frequency by the event probability."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "The expected frequency is a fraction of the trial count."
+              },
+              {
+                "type": "inline_math",
+                "latex": "n p=36"
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "inline_math",
+                "latex": "n=36\\div \\frac{3}{10}=120"
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
       }
     ],
-    "total_marks": 2,
+    "total_marks": 4,
     "assets": [],
     "provenance": {
       "authoring_method": "original_generated",
@@ -1953,7 +2308,7 @@
   },
   {
     "schema_version": "1.0.0",
-    "revision": 2,
+    "revision": 3,
     "stable_key": "s2-l2-531",
     "bank_key": "g3-sec2-s2-v1",
     "curriculum_version": "g3_math_v1_draft",
@@ -1969,7 +2324,7 @@
     "parts": [
       {
         "position": 1,
-        "label": null,
+        "label": "a",
         "prompt": [
           {
             "type": "text",
@@ -2035,9 +2390,80 @@
             "mark_value": 1
           }
         ]
+      },
+      {
+        "position": 2,
+        "label": "b",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "This experiment is repeated 8 times under the same conditions. How many trials are expected to give the outcome described in part (a)?"
+          }
+        ],
+        "marks": 2,
+        "primary_outcome": "2.2",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "4",
+          "canonical_latex": "4",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": null
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Expected frequency depends on the probability of the outcome."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Multiply the number of trials by the probability from part (a)."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Expected frequency depends on the probability of the outcome."
+              },
+              {
+                "type": "inline_math",
+                "latex": "E=n p"
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "inline_math",
+                "latex": "8(\\frac{1}{2})=4"
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
       }
     ],
-    "total_marks": 2,
+    "total_marks": 4,
     "assets": [],
     "provenance": {
       "authoring_method": "original_generated",
@@ -2057,7 +2483,7 @@
   },
   {
     "schema_version": "1.0.0",
-    "revision": 3,
+    "revision": 5,
     "stable_key": "s2-l3-528",
     "bank_key": "g3-sec2-s2-v1",
     "curriculum_version": "g3_math_v1_draft",
@@ -2066,14 +2492,14 @@
     "primary_outcome": "2.2",
     "title": "Same parity",
     "difficulty": 3,
-    "calculator_allowed": true,
+    "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
     "stem": [],
     "parts": [
       {
         "position": 1,
-        "label": null,
+        "label": "a",
         "prompt": [
           {
             "type": "text",
@@ -2143,9 +2569,80 @@
             "mark_value": 1
           }
         ]
+      },
+      {
+        "position": 2,
+        "label": "b",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "This experiment is repeated 90 times under the same conditions. How many trials are expected to give the outcome described in part (a)?"
+          }
+        ],
+        "marks": 2,
+        "primary_outcome": "2.2",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "40",
+          "canonical_latex": "40",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": null
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Expected frequency depends on the probability of the outcome."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Multiply the number of trials by the probability from part (a)."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Expected frequency depends on the probability of the outcome."
+              },
+              {
+                "type": "inline_math",
+                "latex": "E=n p"
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "inline_math",
+                "latex": "90(\\frac{4}{9})=40"
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
       }
     ],
-    "total_marks": 3,
+    "total_marks": 5,
     "assets": [],
     "provenance": {
       "authoring_method": "original_generated",
@@ -2165,7 +2662,7 @@
   },
   {
     "schema_version": "1.0.0",
-    "revision": 3,
+    "revision": 5,
     "stable_key": "s2-l3-529",
     "bank_key": "g3-sec2-s2-v1",
     "curriculum_version": "g3_math_v1_draft",
@@ -2174,14 +2671,14 @@
     "primary_outcome": "2.2",
     "title": "Sum is prime",
     "difficulty": 3,
-    "calculator_allowed": true,
+    "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
     "stem": [],
     "parts": [
       {
         "position": 1,
-        "label": null,
+        "label": "a",
         "prompt": [
           {
             "type": "text",
@@ -2251,9 +2748,80 @@
             "mark_value": 1
           }
         ]
+      },
+      {
+        "position": 2,
+        "label": "b",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "In 176 repetitions under identical conditions, how many trials are expected to give an outcome outside the event in part (a)?"
+          }
+        ],
+        "marks": 2,
+        "primary_outcome": "2.2",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "77",
+          "canonical_latex": "77",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": null
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Find the probability of the complementary event."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Multiply that probability by the number of trials."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Find the probability of the complementary event."
+              },
+              {
+                "type": "inline_math",
+                "latex": "1-\\frac{9}{16}=\\frac{7}{16}"
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "inline_math",
+                "latex": "176(\\frac{7}{16})=77"
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
       }
     ],
-    "total_marks": 3,
+    "total_marks": 5,
     "assets": [],
     "provenance": {
       "authoring_method": "original_generated",
@@ -2273,7 +2841,7 @@
   },
   {
     "schema_version": "1.0.0",
-    "revision": 3,
+    "revision": 5,
     "stable_key": "s2-l3-530",
     "bank_key": "g3-sec2-s2-v1",
     "curriculum_version": "g3_math_v1_draft",
@@ -2282,14 +2850,14 @@
     "primary_outcome": "2.2",
     "title": "Product above ten",
     "difficulty": 3,
-    "calculator_allowed": true,
+    "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
     "stem": [],
     "parts": [
       {
         "position": 1,
-        "label": null,
+        "label": "a",
         "prompt": [
           {
             "type": "text",
@@ -2359,9 +2927,80 @@
             "mark_value": 1
           }
         ]
+      },
+      {
+        "position": 2,
+        "label": "b",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "How many repetitions under the same conditions would give an expected frequency of 96 for the event in part (a)?"
+          }
+        ],
+        "marks": 2,
+        "primary_outcome": "2.2",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "300",
+          "canonical_latex": "300",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": null
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "The expected frequency is a fraction of the trial count."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Divide the expected frequency by the event probability."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "The expected frequency is a fraction of the trial count."
+              },
+              {
+                "type": "inline_math",
+                "latex": "n p=96"
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "inline_math",
+                "latex": "n=96\\div \\frac{8}{25}=300"
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
       }
     ],
-    "total_marks": 3,
+    "total_marks": 5,
     "assets": [],
     "provenance": {
       "authoring_method": "original_generated",
@@ -2381,7 +3020,7 @@
   },
   {
     "schema_version": "1.0.0",
-    "revision": 3,
+    "revision": 5,
     "stable_key": "s2-l3-531",
     "bank_key": "g3-sec2-s2-v1",
     "curriculum_version": "g3_math_v1_draft",
@@ -2390,14 +3029,14 @@
     "primary_outcome": "2.2",
     "title": "No repeated colour",
     "difficulty": 3,
-    "calculator_allowed": true,
+    "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
     "stem": [],
     "parts": [
       {
         "position": 1,
-        "label": null,
+        "label": "a",
         "prompt": [
           {
             "type": "text",
@@ -2463,9 +3102,80 @@
             "mark_value": 1
           }
         ]
+      },
+      {
+        "position": 2,
+        "label": "b",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "This experiment is repeated 20 times under the same conditions. How many trials are expected to give the outcome described in part (a)?"
+          }
+        ],
+        "marks": 2,
+        "primary_outcome": "2.2",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "16",
+          "canonical_latex": "16",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": null
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Expected frequency depends on the probability of the outcome."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Multiply the number of trials by the probability from part (a)."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Expected frequency depends on the probability of the outcome."
+              },
+              {
+                "type": "inline_math",
+                "latex": "E=n p"
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "inline_math",
+                "latex": "20(\\frac{4}{5})=16"
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
       }
     ],
-    "total_marks": 3,
+    "total_marks": 5,
     "assets": [],
     "provenance": {
       "authoring_method": "original_generated",
@@ -2485,7 +3195,7 @@
   },
   {
     "schema_version": "1.0.0",
-    "revision": 4,
+    "revision": 6,
     "stable_key": "s2-l4-515",
     "bank_key": "g3-sec2-s2-v1",
     "curriculum_version": "g3_math_v1_draft",
@@ -2494,14 +3204,14 @@
     "primary_outcome": "2.2",
     "title": "Exactly one selected vowel",
     "difficulty": 4,
-    "calculator_allowed": true,
+    "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
     "stem": [],
     "parts": [
       {
         "position": 1,
-        "label": null,
+        "label": "a",
         "prompt": [
           {
             "type": "text",
@@ -2571,9 +3281,80 @@
             "mark_value": 1
           }
         ]
+      },
+      {
+        "position": 2,
+        "label": "b",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "How many repetitions under the same conditions would give an expected frequency of 18 for the event in part (a)?"
+          }
+        ],
+        "marks": 2,
+        "primary_outcome": "2.2",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "60",
+          "canonical_latex": "60",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": null
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "The expected frequency is a fraction of the trial count."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Divide the expected frequency by the event probability."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "The expected frequency is a fraction of the trial count."
+              },
+              {
+                "type": "inline_math",
+                "latex": "n p=18"
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "inline_math",
+                "latex": "n=18\\div \\frac{3}{10}=60"
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
       }
     ],
-    "total_marks": 4,
+    "total_marks": 6,
     "assets": [],
     "provenance": {
       "authoring_method": "original_generated",
@@ -2593,7 +3374,7 @@
   },
   {
     "schema_version": "1.0.0",
-    "revision": 2,
+    "revision": 4,
     "stable_key": "s2-l4-516",
     "bank_key": "g3-sec2-s2-v1",
     "curriculum_version": "g3_math_v1_draft",
@@ -2602,14 +3383,14 @@
     "primary_outcome": "2.2",
     "title": "Matching or total seven",
     "difficulty": 4,
-    "calculator_allowed": true,
+    "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
     "stem": [],
     "parts": [
       {
         "position": 1,
-        "label": null,
+        "label": "a",
         "prompt": [
           {
             "type": "text",
@@ -2675,9 +3456,80 @@
             "mark_value": 1
           }
         ]
+      },
+      {
+        "position": 2,
+        "label": "b",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "This experiment is repeated 21 times under the same conditions. How many trials are expected to give the outcome described in part (a)?"
+          }
+        ],
+        "marks": 2,
+        "primary_outcome": "2.2",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "7",
+          "canonical_latex": "7",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": null
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Expected frequency depends on the probability of the outcome."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Multiply the number of trials by the probability from part (a)."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Expected frequency depends on the probability of the outcome."
+              },
+              {
+                "type": "inline_math",
+                "latex": "E=n p"
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "inline_math",
+                "latex": "21(\\frac{1}{3})=7"
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
       }
     ],
-    "total_marks": 4,
+    "total_marks": 6,
     "assets": [],
     "provenance": {
       "authoring_method": "original_generated",
@@ -2697,7 +3549,7 @@
   },
   {
     "schema_version": "1.0.0",
-    "revision": 3,
+    "revision": 5,
     "stable_key": "s2-l5-505",
     "bank_key": "g3-sec2-s2-v1",
     "curriculum_version": "g3_math_v1_draft",
@@ -2706,14 +3558,14 @@
     "primary_outcome": "2.2",
     "title": "At least two equal results",
     "difficulty": 5,
-    "calculator_allowed": true,
+    "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
     "stem": [],
     "parts": [
       {
         "position": 1,
-        "label": null,
+        "label": "a",
         "prompt": [
           {
             "type": "text",
@@ -2783,9 +3635,80 @@
             "mark_value": 1
           }
         ]
+      },
+      {
+        "position": 2,
+        "label": "b",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "In 45 repetitions under identical conditions, how many trials are expected to give an outcome outside the event in part (a)?"
+          }
+        ],
+        "marks": 2,
+        "primary_outcome": "2.2",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "10",
+          "canonical_latex": "10",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": null
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Find the probability of the complementary event."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Multiply that probability by the number of trials."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Find the probability of the complementary event."
+              },
+              {
+                "type": "inline_math",
+                "latex": "1-\\frac{7}{9}=\\frac{2}{9}"
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "inline_math",
+                "latex": "45(\\frac{2}{9})=10"
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
       }
     ],
-    "total_marks": 5,
+    "total_marks": 7,
     "assets": [],
     "provenance": {
       "authoring_method": "original_generated",

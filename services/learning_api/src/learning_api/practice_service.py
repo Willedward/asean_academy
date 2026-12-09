@@ -181,6 +181,8 @@ class PracticeService:
                 if candidate.type == "adaptive_reserve"
                 for item in candidate.items
             ]
+            if lesson.unit_key.endswith("-mixed"):
+                lesson_keys = [item.question_key for candidate in manifest.pools for item in candidate.items]
             if isinstance(self.engine, PostgresPracticeEngine):
                 assignments = self.engine.retry_assignments(lesson_keys, reserve_keys)
                 ordered_keys = [item["served_key"] for item in assignments]

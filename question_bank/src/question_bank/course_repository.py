@@ -349,7 +349,8 @@ class CourseImporter:
                 lesson_version_ids = {}
                 unit_version_ids = {}
                 for unit in course.units:
-                    topic_id = self._topic_id(cursor, curriculum_id, unit.topic_code)
+                    topic_id = (None if unit.topic_code == "MIXED" else
+                                self._topic_id(cursor, curriculum_id, unit.topic_code))
                     cursor.execute(
                         """
                         insert into course_units (course_id, unit_key, topic_id)
@@ -501,7 +502,10 @@ class CourseImporter:
                 (
                     lesson_version_id,
                     self._outcome_id(
-                        cursor, topic_id, course.school_level, code
+                        cursor, (topic_id if topic_id is not None else self._topic_id(
+                            cursor, self._curriculum_id(cursor, course.curriculum_version),
+                            lesson.outcome_topics[code],
+                        )), course.school_level, code
                     ),
                     position,
                 ),
@@ -589,7 +593,7 @@ class CourseImporter:
 
             for item in pool.items:
                 question_id = self._question_id(
-                    cursor, pools.bank_key, item.question_key
+                    cursor, item.source_bank or pools.bank_key, item.question_key
                 )
                 cursor.execute(
                     f"""

@@ -100,27 +100,32 @@
   },
   {
     "schema_version": "1.0.0",
-    "revision": 2,
+    "revision": 3,
     "stable_key": "g5-l2-008",
     "bank_key": "g3-sec1-g5-v1",
     "curriculum_version": "g3_math_v1_draft",
     "school_level": "secondary_1",
     "topic_code": "G5",
     "primary_outcome": "5.1",
-    "title": "Height of a trapezium",
+    "title": "Height of a trapezium and leftover card",
     "difficulty": 2,
     "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
-    "stem": [],
+    "stem": [
+      {
+        "type": "text",
+        "text": "A trapezium has an area of 66 square centimetres. Its parallel sides are 9 cm and 13 cm."
+      }
+    ],
     "parts": [
       {
         "position": 1,
-        "label": null,
+        "label": "a",
         "prompt": [
           {
             "type": "text",
-            "text": "A trapezium has area 66 cm² and parallel sides 9 cm and 13 cm. Find its height in cm. Enter the numerical value only."
+            "text": "Find the height of the trapezium, in cm."
           }
         ],
         "marks": 2,
@@ -142,15 +147,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Substitute into "
-              },
-              {
-                "type": "inline_math",
-                "latex": "A=\\frac{1}{2}(a+b)h"
-              },
-              {
-                "type": "text",
-                "text": "."
+                "text": "The area of a trapezium is half the sum of the parallel sides multiplied by the height."
               }
             ]
           },
@@ -159,7 +156,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "The average parallel-side length is 11 cm, so divide 66 by 11."
+                "text": "Work out half the sum of the parallel sides first."
               }
             ]
           }
@@ -170,7 +167,7 @@
             "content": [
               {
                 "type": "display_math",
-                "latex": "66=\\frac12(9+13)h"
+                "latex": "\\frac{1}{2}(9+13)h=66"
               }
             ],
             "mark_type": "M",
@@ -181,7 +178,76 @@
             "content": [
               {
                 "type": "display_math",
-                "latex": "h=6"
+                "latex": "11h=66,\\quad h=6\\text{ cm}"
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
+      },
+      {
+        "position": 2,
+        "label": "b",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "The trapezium is cut from a rectangle of card 13 cm long, with the same height as the trapezium. Find the area of card left over, in square centimetres."
+          }
+        ],
+        "marks": 2,
+        "primary_outcome": "5.2",
+        "secondary_outcomes": [
+          "5.1"
+        ],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "12",
+          "canonical_latex": "12",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": null
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Find the area of the rectangle first."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Subtract the area of the trapezium."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "display_math",
+                "latex": "\\text{Rectangle}=13\\times 6=78\\text{ cm}^2"
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "display_math",
+                "latex": "78-66=12\\text{ cm}^2"
               }
             ],
             "mark_type": "A",
@@ -190,7 +256,7 @@
         ]
       }
     ],
-    "total_marks": 2,
+    "total_marks": 4,
     "assets": [],
     "provenance": {
       "authoring_method": "original_generated",
@@ -201,8 +267,8 @@
         "backend_resources/sample_papers/2022 Sec 2 Express Math EOY Canberra Secondary with Answers.pdf",
         "backend_resources/sample_papers/Math - Sec2 - SA2 - 2023 - Zhonghua Sec.pdf"
       ],
-      "created_at": "2026-10-13T11:30:00+08:00",
-      "authored_by": "OpenAI Codex",
+      "created_at": "2026-12-07T12:00:00+08:00",
+      "authored_by": "Claude",
       "reviewed_at": null,
       "reviewed_by": null,
       "review_notes": null
@@ -320,7 +386,7 @@
   },
   {
     "schema_version": "1.0.0",
-    "revision": 2,
+    "revision": 4,
     "stable_key": "g5-l3-009",
     "bank_key": "g3-sec1-g5-v1",
     "curriculum_version": "g3_math_v1_draft",
@@ -329,14 +395,14 @@
     "primary_outcome": "5.1",
     "title": "Equal-area quadrilaterals",
     "difficulty": 3,
-    "calculator_allowed": true,
+    "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
     "stem": [],
     "parts": [
       {
         "position": 1,
-        "label": null,
+        "label": "a",
         "prompt": [
           {
             "type": "text",
@@ -419,9 +485,76 @@
             "mark_value": 1
           }
         ]
+      },
+      {
+        "position": 2,
+        "label": "b",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "The trapezium is extended by increasing only its longer parallel side by 4 cm. What is its new area in cm²?"
+          }
+        ],
+        "marks": 2,
+        "primary_outcome": "5.1",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "140",
+          "canonical_latex": "140",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": null
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Keep the height and the shorter parallel side fixed."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Use the trapezium formula again with the longer side extended."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Keep the height and the shorter parallel side fixed."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "display_math",
+                "latex": "(10+26+4)7/2=140"
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
       }
     ],
-    "total_marks": 3,
+    "total_marks": 5,
     "assets": [],
     "provenance": {
       "authoring_method": "original_generated",
@@ -441,7 +574,7 @@
   },
   {
     "schema_version": "1.0.0",
-    "revision": 2,
+    "revision": 4,
     "stable_key": "g5-l4-005",
     "bank_key": "g3-sec1-g5-v1",
     "curriculum_version": "g3_math_v1_draft",
@@ -450,7 +583,7 @@
     "primary_outcome": "5.1",
     "title": "Algebraic trapezium side",
     "difficulty": 4,
-    "calculator_allowed": true,
+    "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
     "stem": [],
@@ -477,7 +610,7 @@
           },
           {
             "type": "text",
-            "text": ". Its area equals that of a 20 cm by 10 cm parallelogram. Find "
+            "text": ". Its area equals that of a parallelogram with base 20 cm and perpendicular height 10 cm. Find "
           },
           {
             "type": "inline_math",
@@ -1123,7 +1256,7 @@
   },
   {
     "schema_version": "1.0.0",
-    "revision": 3,
+    "revision": 5,
     "stable_key": "g5-l3-010",
     "bank_key": "g3-sec1-g5-v1",
     "curriculum_version": "g3_math_v1_draft",
@@ -1132,14 +1265,14 @@
     "primary_outcome": "5.2",
     "title": "Side of a rectangular cut-out",
     "difficulty": 3,
-    "calculator_allowed": true,
+    "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
     "stem": [],
     "parts": [
       {
         "position": 1,
-        "label": null,
+        "label": "a",
         "prompt": [
           {
             "type": "text",
@@ -1203,9 +1336,76 @@
             "mark_value": 1
           }
         ]
+      },
+      {
+        "position": 2,
+        "label": "b",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "A strip is fitted along all four edges of the rectangular cut-out. How many centimetres of strip are needed?"
+          }
+        ],
+        "marks": 2,
+        "primary_outcome": "5.2",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "28",
+          "canonical_latex": "28",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": null
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Use the dimensions of the opening to find its perimeter."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Double the sum of the two cut-out dimensions."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Use the dimensions of the opening to find its perimeter."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "display_math",
+                "latex": "2(6+8)=28"
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
       }
     ],
-    "total_marks": 3,
+    "total_marks": 5,
     "assets": [],
     "provenance": {
       "authoring_method": "original_generated",
@@ -1225,7 +1425,7 @@
   },
   {
     "schema_version": "1.0.0",
-    "revision": 2,
+    "revision": 4,
     "stable_key": "g5-l3-011",
     "bank_key": "g3-sec1-g5-v1",
     "curriculum_version": "g3_math_v1_draft",
@@ -1234,7 +1434,7 @@
     "primary_outcome": "5.2",
     "title": "Perimeter of joined rectangles",
     "difficulty": 3,
-    "calculator_allowed": true,
+    "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
     "stem": [
@@ -1250,7 +1450,7 @@
     "parts": [
       {
         "position": 1,
-        "label": null,
+        "label": "a",
         "prompt": [
           {
             "type": "text",
@@ -1325,15 +1525,82 @@
             "mark_value": 1
           }
         ]
+      },
+      {
+        "position": 2,
+        "label": "b",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "A cord follows the outside perimeter once and needs an extra 10% of that length for tying. Find the total cord length in centimetres."
+          }
+        ],
+        "marks": 2,
+        "primary_outcome": "5.2",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "48.4",
+          "canonical_latex": "48.4",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": null
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Add the tying allowance after finding the outside perimeter."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Multiply the outside perimeter by 1.1."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Add the tying allowance after finding the outside perimeter."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "display_math",
+                "latex": "44+4.4=48.4"
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
       }
     ],
-    "total_marks": 3,
+    "total_marks": 5,
     "assets": [
       {
         "asset_key": "g5-l3-011-diagram",
         "kind": "geometry",
         "format": "svg",
-        "path": "assets/g5-l3-011-diagram-r2.svg",
+        "path": "assets/g5-l3-011-diagram-r4.svg",
         "alt_text": "A rectangle 9 cm by 7 cm joined to a smaller rectangle 6 cm by 5 cm. The whole 5 cm edge of the smaller rectangle lies along a side of the larger one, and that shared edge is dashed. Not drawn to scale.",
         "generation_spec": {
           "renderer": "nextscholar-sec1-mensuration-svg-v1",
@@ -1381,7 +1648,8 @@
           "forbidden_visible_labels": [
             "44",
             "32",
-            "22"
+            "22",
+            "48.4"
           ],
           "unknowns": [],
           "drawn_scale": 26.9307,
@@ -1596,12 +1864,12 @@
       "authored_by": "OpenAI Codex",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": "Diagram regenerated from the content data with nextscholar-sec1-mensuration-svg-v1; awaiting Mathematics and editorial review."
+      "review_notes": null
     }
   },
   {
     "schema_version": "1.0.0",
-    "revision": 3,
+    "revision": 4,
     "stable_key": "g5-l5-002",
     "bank_key": "g3-sec1-g5-v1",
     "curriculum_version": "g3_math_v1_draft",
@@ -1610,7 +1878,7 @@
     "primary_outcome": "5.2",
     "title": "Perimeter from a composite area",
     "difficulty": 5,
-    "calculator_allowed": true,
+    "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
     "stem": [
@@ -1720,7 +1988,7 @@
         "asset_key": "g5-l5-002-diagram",
         "kind": "geometry",
         "format": "svg",
-        "path": "assets/g5-l5-002-diagram-r3.svg",
+        "path": "assets/g5-l5-002-diagram-r4.svg",
         "alt_text": "A rectangle x cm by 8 cm joined to a rectangle (x − 2) cm by 5 cm. The whole 5 cm edge of the second rectangle lies along a side of the first, and that shared edge is dashed. Not drawn to scale.",
         "generation_spec": {
           "renderer": "nextscholar-sec1-mensuration-svg-v1",
@@ -2084,7 +2352,7 @@
   },
   {
     "schema_version": "1.0.0",
-    "revision": 3,
+    "revision": 4,
     "stable_key": "g5-l2-012",
     "bank_key": "g3-sec1-g5-v1",
     "curriculum_version": "g3_math_v1_draft",
@@ -2093,7 +2361,7 @@
     "primary_outcome": "5.3",
     "title": "Total surface of a cylinder",
     "difficulty": 2,
-    "calculator_allowed": true,
+    "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
     "stem": [],
@@ -2202,7 +2470,7 @@
   },
   {
     "schema_version": "1.0.0",
-    "revision": 3,
+    "revision": 5,
     "stable_key": "g5-l3-012",
     "bank_key": "g3-sec1-g5-v1",
     "curriculum_version": "g3_math_v1_draft",
@@ -2211,7 +2479,7 @@
     "primary_outcome": "5.3",
     "title": "Volume of a trapezoidal prism",
     "difficulty": 3,
-    "calculator_allowed": true,
+    "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
     "stem": [
@@ -2227,7 +2495,7 @@
     "parts": [
       {
         "position": 1,
-        "label": null,
+        "label": "a",
         "prompt": [
           {
             "type": "text",
@@ -2291,15 +2559,82 @@
             "mark_value": 1
           }
         ]
+      },
+      {
+        "position": 2,
+        "label": "b",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "This prism is filled with water. The water is poured into a tank with a rectangular base measuring 10 cm by 8 cm. Find the depth in cm."
+          }
+        ],
+        "marks": 2,
+        "primary_outcome": "5.3",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "6",
+          "canonical_latex": "6",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": null
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "The volume transferred stays constant."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Divide the volume by the product of the tank base dimensions."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "The volume transferred stays constant."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "display_math",
+                "latex": "480/(10\\times8)=6"
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
       }
     ],
-    "total_marks": 3,
+    "total_marks": 5,
     "assets": [
       {
         "asset_key": "g5-l3-012-diagram",
         "kind": "geometry",
         "format": "svg",
-        "path": "assets/g5-l3-012-diagram-r3.svg",
+        "path": "assets/g5-l3-012-diagram-r5.svg",
         "alt_text": "A prism whose front face is a trapezium with parallel sides 6 cm and 10 cm and dashed perpendicular height 5 cm, with a right angle marked at its foot. The prism is 12 cm long, and hidden edges are dashed. Not drawn to scale.",
         "generation_spec": {
           "renderer": "nextscholar-sec1-mensuration-svg-v1",
@@ -2623,7 +2958,13 @@
               ]
             }
           ],
-          "min_phone_font_px": 13.13
+          "min_phone_font_px": 13.13,
+          "forbidden_label_exemptions": [
+            {
+              "value": "6",
+              "reason": "The result for a later part numerically equals a given dimension of the original figure. They represent different quantities."
+            }
+          ]
         },
         "sha256": "d69ad09be57899399e7eaf5bca992df9b44a247e58886189bf695d58343038de",
         "width": 600,
@@ -2643,12 +2984,12 @@
       "authored_by": "OpenAI Codex",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": "Diagram regenerated from the content data with nextscholar-sec1-mensuration-svg-v1; awaiting Mathematics and editorial review."
+      "review_notes": null
     }
   },
   {
     "schema_version": "1.0.0",
-    "revision": 3,
+    "revision": 5,
     "stable_key": "g5-l3-013",
     "bank_key": "g3-sec1-g5-v1",
     "curriculum_version": "g3_math_v1_draft",
@@ -2657,14 +2998,14 @@
     "primary_outcome": "5.3",
     "title": "Painted cuboid faces",
     "difficulty": 3,
-    "calculator_allowed": true,
+    "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
     "stem": [],
     "parts": [
       {
         "position": 1,
-        "label": null,
+        "label": "a",
         "prompt": [
           {
             "type": "text",
@@ -2728,9 +3069,76 @@
             "mark_value": 1
           }
         ]
+      },
+      {
+        "position": 2,
+        "label": "b",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "The cuboid will stand on its 12 cm by 8 cm face, which will be left unpainted. Find the revised cost in dollars."
+          }
+        ],
+        "marks": 2,
+        "primary_outcome": "5.3",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "74",
+          "canonical_latex": "74",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": null
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Deduct the cost of painting the base from the original bill."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Multiply the base area by the price per square centimetre before subtracting."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Deduct the cost of painting the base from the original bill."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "display_math",
+                "latex": "98-12(8)(0.25)=74"
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
       }
     ],
-    "total_marks": 3,
+    "total_marks": 5,
     "assets": [],
     "provenance": {
       "authoring_method": "original_generated",
@@ -2750,7 +3158,7 @@
   },
   {
     "schema_version": "1.0.0",
-    "revision": 2,
+    "revision": 3,
     "stable_key": "g5-l4-006",
     "bank_key": "g3-sec1-g5-v1",
     "curriculum_version": "g3_math_v1_draft",
@@ -2759,7 +3167,7 @@
     "primary_outcome": "5.3",
     "title": "Cylinder with equal volume",
     "difficulty": 4,
-    "calculator_allowed": true,
+    "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
     "stem": [],
@@ -3076,7 +3484,7 @@
   },
   {
     "schema_version": "1.0.0",
-    "revision": 3,
+    "revision": 5,
     "stable_key": "g5-l3-014",
     "bank_key": "g3-sec1-g5-v1",
     "curriculum_version": "g3_math_v1_draft",
@@ -3085,14 +3493,14 @@
     "primary_outcome": "5.4",
     "title": "Combined volume in cubic metres",
     "difficulty": 3,
-    "calculator_allowed": true,
+    "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
     "stem": [],
     "parts": [
       {
         "position": 1,
-        "label": null,
+        "label": "a",
         "prompt": [
           {
             "type": "text",
@@ -3156,9 +3564,76 @@
             "mark_value": 1
           }
         ]
+      },
+      {
+        "position": 2,
+        "label": "b",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "The two containers are full of water. Their contents are shared equally among five tanks. Find the water volume in each tank in litres."
+          }
+        ],
+        "marks": 2,
+        "primary_outcome": "5.4",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "170",
+          "canonical_latex": "170",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": null
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Convert the combined cubic metres to litres before sharing."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Change cubic metres to litres, then divide by the number of tanks."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Convert the combined cubic metres to litres before sharing."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "display_math",
+                "latex": "0.85(1000)/5=170"
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
       }
     ],
-    "total_marks": 3,
+    "total_marks": 5,
     "assets": [],
     "provenance": {
       "authoring_method": "original_generated",
@@ -3178,7 +3653,7 @@
   },
   {
     "schema_version": "1.0.0",
-    "revision": 3,
+    "revision": 5,
     "stable_key": "g5-l3-015",
     "bank_key": "g3-sec1-g5-v1",
     "curriculum_version": "g3_math_v1_draft",
@@ -3187,14 +3662,14 @@
     "primary_outcome": "5.4",
     "title": "Cost from an area conversion",
     "difficulty": 3,
-    "calculator_allowed": true,
+    "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
     "stem": [],
     "parts": [
       {
         "position": 1,
-        "label": null,
+        "label": "a",
         "prompt": [
           {
             "type": "text",
@@ -3258,9 +3733,76 @@
             "mark_value": 1
           }
         ]
+      },
+      {
+        "position": 2,
+        "label": "b",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "A supplier offers a flat installation charge of S$60 in addition to the flooring cost. What is the effective cost per square metre including installation, in dollars?"
+          }
+        ],
+        "marks": 2,
+        "primary_outcome": "5.4",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "82/3",
+          "canonical_latex": "\\frac{82}{3}",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": null
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Divide the entire bill by the floor area in square metres."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Add the installation charge before dividing by the number of square metres."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Divide the entire bill by the floor area in square metres."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "display_math",
+                "latex": "(432+60)/18=82/3"
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
       }
     ],
-    "total_marks": 3,
+    "total_marks": 5,
     "assets": [],
     "provenance": {
       "authoring_method": "original_generated",
@@ -3280,7 +3822,7 @@
   },
   {
     "schema_version": "1.0.0",
-    "revision": 3,
+    "revision": 4,
     "stable_key": "g5-l4-007",
     "bank_key": "g3-sec1-g5-v1",
     "curriculum_version": "g3_math_v1_draft",
@@ -3289,7 +3831,7 @@
     "primary_outcome": "5.4",
     "title": "Unknown tank height",
     "difficulty": 4,
-    "calculator_allowed": true,
+    "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
     "stem": [],
@@ -3481,32 +4023,106 @@
   },
   {
     "schema_version": "1.0.0",
-    "revision": 2,
+    "revision": 3,
     "stable_key": "g5-l2-014",
     "bank_key": "g3-sec1-g5-v1",
     "curriculum_version": "g3_math_v1_draft",
     "school_level": "secondary_1",
     "topic_code": "G5",
     "primary_outcome": "5.5",
-    "title": "Capacity of a tank in litres",
+    "title": "Volume and capacity of a tank",
     "difficulty": 2,
     "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
-    "stem": [],
+    "stem": [
+      {
+        "type": "text",
+        "text": "A tank is made of a cuboid 10 cm by 8 cm by 4 cm joined, without overlap, to a cuboid 6 cm by 5 cm by 3 cm."
+      }
+    ],
     "parts": [
       {
         "position": 1,
-        "label": null,
+        "label": "a",
         "prompt": [
           {
             "type": "text",
-            "text": "A tank consists of a 10 cm by 8 cm by 4 cm cuboid and a 6 cm by 5 cm by 3 cm cuboid joined without overlap. Find its capacity in litres. Enter the numerical value only."
+            "text": "Find the volume of the tank, in cubic centimetres."
           }
         ],
         "marks": 2,
         "primary_outcome": "5.5",
         "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "410",
+          "canonical_latex": "410",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": null
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Find the volume of each cuboid."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Add the two volumes."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "display_math",
+                "latex": "10\\times 8\\times 4=320,\\quad 6\\times 5\\times 3=90"
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "display_math",
+                "latex": "320+90=410\\text{ cm}^3"
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
+      },
+      {
+        "position": 2,
+        "label": "b",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "Find the capacity of the tank, in litres."
+          }
+        ],
+        "marks": 1,
+        "primary_outcome": "5.4",
+        "secondary_outcomes": [
+          "5.5"
+        ],
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
@@ -3523,7 +4139,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Add the volumes of the two cuboids."
+                "text": "1 litre is the same as 1000 cubic centimetres."
               }
             ]
           },
@@ -3532,7 +4148,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Use 1 litre = 1000 cm³ to convert the total."
+                "text": "Divide the volume in cubic centimetres by 1000."
               }
             ]
           }
@@ -3542,32 +4158,83 @@
             "position": 1,
             "content": [
               {
-                "type": "inline_math",
-                "latex": "V=10(8)(4)+6(5)(3)=410\\text{ cm}^3"
+                "type": "display_math",
+                "latex": "410\\div 1000=0.41\\text{ litres}"
               }
             ],
-            "mark_type": "M",
+            "mark_type": "B",
             "mark_value": 1
-          },
+          }
+        ]
+      },
+      {
+        "position": 3,
+        "label": "c",
+        "prompt": [
           {
-            "position": 2,
+            "type": "text",
+            "text": "Find the volume of the tank in cubic metres. Give your answer as a decimal."
+          }
+        ],
+        "marks": 1,
+        "primary_outcome": "5.4",
+        "secondary_outcomes": [
+          "5.5"
+        ],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "0.00041",
+          "canonical_latex": "0.00041",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": null
+        },
+        "hints": [
+          {
+            "stage": 1,
             "content": [
               {
+                "type": "text",
+                "text": "1 cubic metre is "
+              },
+              {
                 "type": "inline_math",
-                "latex": "410\\div1000=0.41"
+                "latex": "100\\times 100\\times 100"
               },
               {
                 "type": "text",
-                "text": " litres"
+                "text": " cubic centimetres."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Divide the volume in cubic centimetres by one million."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "display_math",
+                "latex": "410\\div 1000000=0.00041\\text{ m}^3"
               }
             ],
-            "mark_type": "A",
+            "mark_type": "B",
             "mark_value": 1
           }
         ]
       }
     ],
-    "total_marks": 2,
+    "total_marks": 4,
     "assets": [],
     "provenance": {
       "authoring_method": "original_generated",
@@ -3578,8 +4245,8 @@
         "backend_resources/sample_papers/2022 Sec 2 Express Math EOY Canberra Secondary with Answers.pdf",
         "backend_resources/sample_papers/Math - Sec2 - SA2 - 2023 - Zhonghua Sec.pdf"
       ],
-      "created_at": "2026-10-13T11:30:00+08:00",
-      "authored_by": "OpenAI Codex",
+      "created_at": "2026-12-07T12:00:00+08:00",
+      "authored_by": "Claude",
       "reviewed_at": null,
       "reviewed_by": null,
       "review_notes": null
@@ -3705,7 +4372,7 @@
   },
   {
     "schema_version": "1.0.0",
-    "revision": 4,
+    "revision": 6,
     "stable_key": "g5-l3-016",
     "bank_key": "g3-sec1-g5-v1",
     "curriculum_version": "g3_math_v1_draft",
@@ -3714,7 +4381,7 @@
     "primary_outcome": "5.5",
     "title": "Surface area of a step solid",
     "difficulty": 3,
-    "calculator_allowed": true,
+    "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
     "stem": [
@@ -3730,7 +4397,7 @@
     "parts": [
       {
         "position": 1,
-        "label": null,
+        "label": "a",
         "prompt": [
           {
             "type": "text",
@@ -3805,15 +4472,82 @@
             "mark_value": 1
           }
         ]
+      },
+      {
+        "position": 2,
+        "label": "b",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "The step solid rests on its 8 cm by 6 cm face. Only surfaces accessible from outside while it rests there can be painted. What area can be painted, in cm²?"
+          }
+        ],
+        "marks": 2,
+        "primary_outcome": "5.5",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "160",
+          "canonical_latex": "160",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": null
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Deduct the face in contact with the table."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Find the area resting on the table using its length and width."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Deduct the face in contact with the table."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "display_math",
+                "latex": "208-8(6)=160"
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
       }
     ],
-    "total_marks": 3,
+    "total_marks": 5,
     "assets": [
       {
         "asset_key": "g5-l3-016-diagram",
         "kind": "geometry",
         "format": "svg",
-        "path": "assets/g5-l3-016-diagram-r4.svg",
+        "path": "assets/g5-l3-016-diagram-r6.svg",
         "alt_text": "A cuboid with edges 8 cm, 6 cm and 3 cm, with a smaller cuboid with edges 4 cm, 3 cm and 2 cm attached on its top face. Hidden edges are dashed. Not drawn to scale.",
         "generation_spec": {
           "renderer": "nextscholar-sec1-mensuration-svg-v1",
@@ -3878,7 +4612,8 @@
             "208",
             "180",
             "52",
-            "12"
+            "12",
+            "160"
           ],
           "unknowns": [],
           "drawn_scale": 38.6289,
@@ -4337,12 +5072,12 @@
       "authored_by": "OpenAI Codex",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": "Diagram regenerated from the content data with nextscholar-sec1-mensuration-svg-v1; awaiting Mathematics and editorial review."
+      "review_notes": null
     }
   },
   {
     "schema_version": "1.0.0",
-    "revision": 4,
+    "revision": 5,
     "stable_key": "g5-l4-008",
     "bank_key": "g3-sec1-g5-v1",
     "curriculum_version": "g3_math_v1_draft",
@@ -4351,7 +5086,7 @@
     "primary_outcome": "5.5",
     "title": "Cylinder removed from a cuboid",
     "difficulty": 4,
-    "calculator_allowed": true,
+    "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
     "stem": [
@@ -4447,7 +5182,7 @@
         "asset_key": "g5-l4-008-diagram",
         "kind": "geometry",
         "format": "svg",
-        "path": "assets/g5-l4-008-diagram-r4.svg",
+        "path": "assets/g5-l4-008-diagram-r5.svg",
         "alt_text": "A cuboid with edges 14 cm, 14 cm and height 10 cm. A cylindrical hole of radius 3.5 cm opens on the top face and passes straight down through the solid. The hole's far rim and sides are dashed. Not drawn to scale.",
         "generation_spec": {
           "renderer": "nextscholar-sec1-mensuration-svg-v1",

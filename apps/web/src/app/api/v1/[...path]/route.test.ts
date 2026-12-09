@@ -40,6 +40,28 @@ describe("learning API proxy", () => {
     await expect(response.text()).resolves.toBe("<svg></svg>");
   });
 
+  it("passes staff CSV downloads through with their file name", async () => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn().mockResolvedValue(
+        new Response("section,period_start\n", {
+          headers: {
+            "content-type": "text/csv; charset=utf-8",
+            "content-disposition": 'attachment; filename="ai-usage.csv"',
+          },
+        }),
+      ),
+    );
+    const response = await GET(
+      new NextRequest("http://localhost/api/v1/admin/ai-usage/csv"),
+      { params: Promise.resolve({ path: ["admin", "ai-usage", "csv"] }) },
+    );
+    expect(response.status).toBe(200);
+    expect(response.headers.get("content-disposition")).toContain("ai-usage.csv");
+    expect(response.headers.get("cache-control")).toBe("private, no-store");
+    await expect(response.text()).resolves.toBe("section,period_start\n");
+  });
+
   afterEach(() => {
     vi.unstubAllGlobals();
     vi.unstubAllEnvs();

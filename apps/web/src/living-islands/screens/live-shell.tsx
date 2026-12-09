@@ -37,12 +37,12 @@ const SEA: Record<Subject, string> = {
 };
 const isSubject = (s: string | undefined): s is Subject => s === "maths" || s === "english" || s === "patterns";
 
-export function LivingIslandsLive({ live, openOn = "maths" }: { live: LiveApp; /** The subject the map opens on. */ openOn?: Subject }) {
+export function LivingIslandsLive({ live, openOn = "maths", openPage }: { live: LiveApp; /** The subject the map opens on. */ openOn?: Subject; /** A page to open instead of the map. */ openPage?: "plan" | "practise" | "me" }) {
   const student = useStudent();
   const [appRef, device] = useMeasuredDevice<HTMLDivElement>();
   const compact = isCompact(device);
   const [subject, setSubject] = useState<Subject>(openOn);
-  const [page, setPage] = useState<{ key: PageKey; tab?: string; subject?: Subject; n: number }>({ key: "map", n: 0 });
+  const [page, setPage] = useState<{ key: PageKey; tab?: string; subject?: Subject; n: number }>({ key: openPage ?? "map", n: 0 });
   const [goTo, setGoTo] = useState<{ subject: Subject; n: number }>();
   const [liteOn, setLiteOn] = useState(false);
   const liteAuto = useMemo(() => deviceAsksForLite(), []);

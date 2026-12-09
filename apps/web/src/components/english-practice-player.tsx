@@ -443,10 +443,7 @@ export function EnglishPracticePlayer({
               </H1>
             </div>
           </div>
-          <div className="flex gap-2">
-            <Tag>Difficulty {question.difficulty}</Tag>
-            <Tag tone="brand">{question.outcome_code}</Tag>
-          </div>
+          {/* no difficulty or outcome while answering (William, 7 Dec 2026) */}
         </div>
         <Steps
           done={Math.max(0, position - 1)}

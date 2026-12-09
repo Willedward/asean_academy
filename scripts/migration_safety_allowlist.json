@@ -51,6 +51,13 @@
       "reason": "A named response-mode constraint that adds exact_ratio is created and validated before the original constraint is removed; every previously allowed response and comparison mode remains valid."
     }
   ],
+  "202612070070_exact_surd_answer_constraint.sql": [
+    {
+      "category": "drop_object",
+      "match": "drop constraint math_answer_specs_response_mode_check",
+      "reason": "A named response-mode constraint that adds exact_surd is created and validated before the previous one is removed; every previously allowed response and comparison mode remains valid."
+    }
+  ],
   "202610190029_english_content_review.sql": [
     {
       "category": "drop_object",
@@ -121,6 +128,30 @@
       "category": "drop_object",
       "match": "drop constraint content_lifecycle_requests_item_kind_check",
       "reason": "The same transaction recreates this check with every previously allowed value plus the GAT question and set kinds. No rows, approvals or publication decisions are changed."
+    }
+  ],
+  "202612080071_mixed_course_units.sql": [
+    {
+      "category": "drop_object",
+      "match": "alter table content_review_records drop constraint content_review_records_item_kind_check",
+      "reason": "Recreate the same constraint with the existing kinds and mixed_island in the same transaction."
+    },
+    {
+      "category": "drop_object",
+      "match": "alter table content_lifecycle_requests drop constraint content_lifecycle_requests_item_kind_check",
+      "reason": "Recreate the same constraint with the existing kinds and mixed_island in the same transaction."
+    }
+  ],
+  "202612090072_maths_mocks.sql": [
+    {
+      "category": "drop_object",
+      "match": "alter table content_review_records drop constraint content_review_records_item_kind_check",
+      "reason": "Expand the existing content-kind check to include maths_mock in the same transaction; preserve every existing row and allowed kind."
+    },
+    {
+      "category": "drop_object",
+      "match": "alter table content_lifecycle_requests drop constraint content_lifecycle_requests_item_kind_check",
+      "reason": "Expand the existing content-kind check to include maths_mock in the same transaction; preserve every existing row and allowed kind."
     }
   ]
 }

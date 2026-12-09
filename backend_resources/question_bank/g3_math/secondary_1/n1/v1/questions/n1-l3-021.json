@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "revision": 3,
+  "revision": 4,
   "stable_key": "n1-l3-021",
   "bank_key": "g3-sec1-n1-v1",
   "curriculum_version": "g3_math_v1_draft",
@@ -9,13 +9,13 @@
   "primary_outcome": "1.4",
   "title": "Calculate with large values",
   "difficulty": 3,
-  "calculator_allowed": true,
+  "calculator_allowed": false,
   "question_type": "structured",
   "status": "draft",
   "stem": [
     {
       "type": "text",
-      "text": "Keep the full calculator display until the final step."
+      "text": "Keep every digit until the final step."
     }
   ],
   "parts": [
@@ -29,7 +29,7 @@
         },
         {
           "type": "inline_math",
-          "latex": "\\frac{(6.4\\times 10^{5})-(2.75\\times 10^{4})}{3.2\\times 10^{5}}"
+          "latex": "\\frac{(6.4\\times 10^{5})-(2.4\\times 10^{4})}{3.2\\times 10^{5}}"
         },
         {
           "type": "text",
@@ -42,8 +42,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "rounded_sf",
-        "canonical_answer": "1.91",
-        "canonical_latex": "1.91",
+        "canonical_answer": "1.93",
+        "canonical_latex": "1.93",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": 3,
@@ -68,11 +68,11 @@
             },
             {
               "type": "inline_math",
-              "latex": "640\\,000-27\\,500"
+              "latex": "640\\,000-24\\,000"
             },
             {
               "type": "text",
-              "text": ", then divide by 320 000. Keep the full display."
+              "text": ", then divide by 320 000."
             }
           ]
         }
@@ -83,7 +83,7 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "640000-27500=612500"
+              "latex": "640000-24000=616000"
             }
           ],
           "mark_type": "M",
@@ -94,11 +94,11 @@
           "content": [
             {
               "type": "inline_math",
-              "latex": "612500\\div 320000=1.9140625"
+              "latex": "616000\\div 320000=1.925"
             },
             {
               "type": "text",
-              "text": ", which is 1.91 to 3 significant figures."
+              "text": ", which is 1.93 to 3 significant figures."
             }
           ],
           "mark_type": "A",

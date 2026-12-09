@@ -1,42 +1,47 @@
 {
   "schema_version": "1.0.0",
-  "revision": 3,
+  "revision": 4,
   "stable_key": "n6-l2-007",
   "bank_key": "g3-sec1-n6-v1",
   "curriculum_version": "g3_math_v1_draft",
   "school_level": "secondary_1",
   "topic_code": "N6",
   "primary_outcome": "6.5",
-  "title": "Negative gradient from points",
+  "title": "Gradient and points on a line",
   "difficulty": 2,
   "calculator_allowed": false,
   "question_type": "structured",
   "status": "draft",
-  "stem": [],
+  "stem": [
+    {
+      "type": "text",
+      "text": "A straight line passes through the points "
+    },
+    {
+      "type": "inline_math",
+      "latex": "(-1,8)"
+    },
+    {
+      "type": "text",
+      "text": " and "
+    },
+    {
+      "type": "inline_math",
+      "latex": "(3,0)"
+    },
+    {
+      "type": "text",
+      "text": "."
+    }
+  ],
   "parts": [
     {
       "position": 1,
-      "label": null,
+      "label": "a",
       "prompt": [
         {
           "type": "text",
-          "text": "Find the gradient of the line through "
-        },
-        {
-          "type": "inline_math",
-          "latex": "(-1,8)"
-        },
-        {
-          "type": "text",
-          "text": " and "
-        },
-        {
-          "type": "inline_math",
-          "latex": "(3,0)"
-        },
-        {
-          "type": "text",
-          "text": "."
+          "text": "Find the gradient of the line."
         }
       ],
       "marks": 2,
@@ -58,16 +63,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Keep the subtraction order consistent in numerator and denominator."
-            }
-          ]
-        },
-        {
-          "stage": 2,
-          "content": [
-            {
-              "type": "text",
-              "text": "Calculate the change in "
+              "text": "Gradient is the change in "
             },
             {
               "type": "inline_math",
@@ -86,6 +82,15 @@
               "text": "."
             }
           ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Subtract the coordinates in the same order for both changes."
+            }
+          ]
         }
       ],
       "solution": [
@@ -93,8 +98,8 @@
           "position": 1,
           "content": [
             {
-              "type": "inline_math",
-              "latex": "m=\\frac{0-8}{3-(-1)}"
+              "type": "display_math",
+              "latex": "\\frac{0-8}{3-(-1)}"
             }
           ],
           "mark_type": "M",
@@ -104,17 +109,195 @@
           "position": 2,
           "content": [
             {
-              "type": "inline_math",
-              "latex": "m=\\frac{-8}{4}=-2"
+              "type": "display_math",
+              "latex": "=\\frac{-8}{4}=-2"
             }
           ],
           "mark_type": "A",
           "mark_value": 1
         }
       ]
+    },
+    {
+      "position": 2,
+      "label": "b",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Find the "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": "-coordinate of the point where the line crosses the "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": "-axis."
+        }
+      ],
+      "marks": 1,
+      "primary_outcome": "6.3",
+      "secondary_outcomes": [
+        "6.4"
+      ],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "6",
+        "canonical_latex": "6",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "hints": [
+        {
+          "stage": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Write the equation in the form "
+            },
+            {
+              "type": "inline_math",
+              "latex": "y=mx+c"
+            },
+            {
+              "type": "text",
+              "text": " using your gradient."
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Substitute one of the given points to find "
+            },
+            {
+              "type": "inline_math",
+              "latex": "c"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "inline_math",
+              "latex": "0=-2(3)+c"
+            },
+            {
+              "type": "text",
+              "text": ", so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "c=6"
+            }
+          ],
+          "mark_type": "B",
+          "mark_value": 1
+        }
+      ]
+    },
+    {
+      "position": 3,
+      "label": "c",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Find the "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": "-coordinate of the point on the line where "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x=5"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ],
+      "marks": 1,
+      "primary_outcome": "6.3",
+      "secondary_outcomes": [],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "-4",
+        "canonical_latex": "-4",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "hints": [
+        {
+          "stage": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Use the equation of the line."
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Substitute "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x=5"
+            },
+            {
+              "type": "text",
+              "text": " into your equation."
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "display_math",
+              "latex": "y=-2(5)+6=-4"
+            }
+          ],
+          "mark_type": "B",
+          "mark_value": 1
+        }
+      ]
     }
   ],
-  "total_marks": 2,
+  "total_marks": 4,
   "assets": [],
   "provenance": {
     "authoring_method": "original_generated",
@@ -125,8 +308,8 @@
       "backend_resources/sample_papers/2022 Sec 2 Express Math EOY Canberra Secondary with Answers.pdf",
       "backend_resources/sample_papers/Math - Sec2 - SA2 - 2023 - Zhonghua Sec.pdf"
     ],
-    "created_at": "2026-10-12T12:00:00Z",
-    "authored_by": "OpenAI Codex",
+    "created_at": "2026-12-07T12:00:00+08:00",
+    "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
     "review_notes": null

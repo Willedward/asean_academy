@@ -50,7 +50,7 @@ export function questionFromApi(
       label: p.label ?? null,
       prompt: blocksOf(p.prompt),
       marks: p.marks,
-      response: { type: p.response_type, comparison_mode: SERVER_MARKED },
+      response: { type: p.response_type, comparison_mode: SERVER_MARKED, ...(p.exact_form ? { exact: true } : {}) },
       placeholder: p.input_placeholder,
       ...(hints.length ? { hints } : {}),
       ...(solved ? { solution: solved.steps.map((step, i) => ({ position: i + 1, content: stepBlocks(step) })) } : {}),
@@ -84,7 +84,7 @@ function sectionFromApi(s: ApiSection): LessonSection {
         ...(s.verification_note ? { verification_note: s.verification_note } : {}),
       };
     case "active_recall":
-      return { stable_key: s.stable_key, type: "active_recall", title: s.title, prompt: blocksOf(s.prompt), responseType: s.response_type };
+      return { stable_key: s.stable_key, type: "active_recall", title: s.title, prompt: blocksOf(s.prompt), responseType: s.response_type, ...(s.exact_form ? { exact: true } : {}) };
   }
 }
 

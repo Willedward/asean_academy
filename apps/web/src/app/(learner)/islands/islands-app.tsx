@@ -5,7 +5,8 @@ import { useRouter } from "next/navigation";
 
 import { createRetryReviewSession } from "@/lib/api/practice";
 import type { ReviewQueueResponse } from "@/lib/api/review-queue";
-import { liveLeague } from "@/living-islands/api/league";
+import { makeLiveLeague } from "@/living-islands/api/league";
+import type { LeagueMode } from "@/lib/api/engagement-preview";
 import {
   englishProgressFromApi,
   liveEnglishModules,
@@ -62,9 +63,11 @@ export function LivingIslandsApp({
   progress,
   practiceDays,
   hasLeague,
+  leagueMode,
   gatMode,
   english,
   openOn,
+  openPage,
 }: {
   profile: ApiProfile;
   preferences: ApiPreferences | null;
@@ -78,11 +81,14 @@ export function LivingIslandsApp({
   practiceDays: ApiPracticeDays;
   /** The server says this learner has a league (test learners only for now). */
   hasLeague: boolean;
+  leagueMode?: LeagueMode | null;
   /** Which GAT this learner has: the real one, the synthetic test preview, or none yet. */
   gatMode: "live" | "preview" | null;
   english: { map: ApiEnglishCourseMap; progress: ApiEnglishProgress } | null;
   /** The subject the map opens on ("/islands?subject=english"). */
   openOn?: "maths" | "english";
+  /** A shell page to open instead of the map ("/islands?page=practise"). */
+  openPage?: "plan" | "practise" | "me";
 }) {
   const router = useRouter();
   const stops = useMemo(
@@ -176,6 +182,15 @@ export function LivingIslandsApp({
     const days = new Set(practiceDays.days);
     return {
       today,
+      mixedIslands: courses.flatMap((course) => course.units
+        .filter((unit) => unit.stable_key.endsWith("-mixed"))
+        .map((unit) => ({
+          year: course.school_level === "secondary_1" ? 1 : 2,
+          lessonKey: unit.lessons[0]!.stable_key,
+          unlocked: unit.lessons[0]!.unlocked,
+          lessonState: unit.lessons[0]!.progress_state,
+          state: progress.checkpoints.find((cp) => cp.unit_key === unit.stable_key)?.state ?? "locked",
+        }))),
       maths: mathsDataFromApi(progress, home, map.islands, map.progress.maths),
       email: profile.email,
       practiceDays: days,
@@ -183,10 +198,10 @@ export function LivingIslandsApp({
       reviewDue,
       islandOrder: planIslandOrder(map.islands, map.progress.maths),
       savePreferences,
-      league: hasLeague ? liveLeague : undefined,
+      league: hasLeague ? makeLiveLeague(leagueMode ?? "preview") : undefined,
       gat: gatMode,
     };
-  }, [gatMode, hasLeague, home, map, practiceDays, profile.email, progress, reviewDue, savePreferences, today]);
+  }, [courses, gatMode, hasLeague, home, leagueMode, map, practiceDays, profile.email, progress, reviewDue, savePreferences, today]);
 
   const live = useMemo<LiveApp>(
     () => ({
@@ -221,7 +236,7 @@ export function LivingIslandsApp({
         </p>
       }
     >
-      <LivingIslandsLive live={live} openOn={openOn} />
+      <LivingIslandsLive live={live} openOn={openOn} openPage={openPage} />
     </StudentSession>
   );
 }

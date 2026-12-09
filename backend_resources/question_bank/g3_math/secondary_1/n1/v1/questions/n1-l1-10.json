@@ -1,15 +1,15 @@
 {
   "schema_version": "1.0.0",
-  "revision": 1,
+  "revision": 2,
   "stable_key": "n1-l1-10",
   "bank_key": "g3-sec1-n1-v1",
   "curriculum_version": "g3_math_v1_draft",
   "school_level": "secondary_1",
   "topic_code": "N1",
   "primary_outcome": "1.4",
-  "title": "Calculator evaluation",
+  "title": "Evaluate a root and a power",
   "difficulty": 1,
-  "calculator_allowed": true,
+  "calculator_allowed": false,
   "question_type": "structured",
   "status": "draft",
   "stem": [],
@@ -20,15 +20,15 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Use a calculator to evaluate "
+          "text": "Evaluate "
         },
         {
           "type": "inline_math",
-          "latex": "\\sqrt{58.4}+3.17^2"
+          "latex": "\\sqrt{6.25}+1.2^3"
         },
         {
           "type": "text",
-          "text": ". Give your answer to 3 decimal places."
+          "text": ". Give your answer to 2 decimal places."
         }
       ],
       "marks": 2,
@@ -39,10 +39,12 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "rounded_dp",
-        "canonical_answer": "17.691",
-        "canonical_latex": "17.691",
+        "canonical_answer": "4.23",
+        "canonical_latex": "4.23",
         "accepted_answers": [],
-        "rounding_precision": 3
+        "absolute_tolerance": null,
+        "rounding_precision": 2,
+        "unit": null
       },
       "hints": [
         {
@@ -50,7 +52,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Enter the entire expression into the calculator before rounding."
+              "text": "Work out the square root and the cube separately, then add."
             }
           ]
         },
@@ -58,8 +60,28 @@
           "stage": 2,
           "content": [
             {
+              "type": "inline_math",
+              "latex": "2.5^2=6.25"
+            },
+            {
               "type": "text",
-              "text": "Keep the unrounded display and inspect the fourth decimal digit."
+              "text": ", so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\sqrt{6.25}=2.5"
+            },
+            {
+              "type": "text",
+              "text": ". Then "
+            },
+            {
+              "type": "inline_math",
+              "latex": "1.2^3=1.44\\times1.2=1.728"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         }
@@ -70,7 +92,7 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "\\sqrt{58.4}+3.17^2=17.690889\\ldots"
+              "latex": "\\sqrt{6.25}+1.2^3=2.5+1.728=4.228"
             }
           ],
           "mark_type": "M",
@@ -81,7 +103,7 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "17.691\\text{ (3 d.p.)}"
+              "latex": "4.23\\text{ (2 d.p.)}"
             }
           ],
           "mark_type": "A",

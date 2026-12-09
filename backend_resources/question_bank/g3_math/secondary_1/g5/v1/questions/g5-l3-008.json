@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "revision": 5,
+  "revision": 7,
   "stable_key": "g5-l3-008",
   "bank_key": "g3-sec1-g5-v1",
   "curriculum_version": "g3_math_v1_draft",
@@ -9,7 +9,7 @@
   "primary_outcome": "5.5",
   "title": "Exposed area of joined cubes",
   "difficulty": 3,
-  "calculator_allowed": true,
+  "calculator_allowed": false,
   "question_type": "structured",
   "status": "draft",
   "stem": [
@@ -25,7 +25,7 @@
   "parts": [
     {
       "position": 1,
-      "label": null,
+      "label": "a",
       "prompt": [
         {
           "type": "text",
@@ -89,15 +89,82 @@
           "mark_value": 1
         }
       ]
+    },
+    {
+      "position": 2,
+      "label": "b",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "A third identical cube is attached to one exposed square face. Find the new exposed area in cm²."
+        }
+      ],
+      "marks": 2,
+      "primary_outcome": "5.5",
+      "secondary_outcomes": [],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "224",
+        "canonical_latex": "224",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "hints": [
+        {
+          "stage": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "The shared face disappears and five faces of the added cube are exposed."
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Count how many exposed faces are gained and lost at the join."
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "The shared face disappears and five faces of the added cube are exposed."
+            }
+          ],
+          "mark_type": "M",
+          "mark_value": 1
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "display_math",
+              "latex": "160+(5-1)4^2=224"
+            }
+          ],
+          "mark_type": "A",
+          "mark_value": 1
+        }
+      ]
     }
   ],
-  "total_marks": 3,
+  "total_marks": 5,
   "assets": [
     {
       "asset_key": "g5-l3-008-diagram",
       "kind": "geometry",
       "format": "svg",
-      "path": "assets/g5-l3-008-diagram-r5.svg",
+      "path": "assets/g5-l3-008-diagram-r7.svg",
       "alt_text": "Two equal cubes of side 4 cm joined face to face to make one long block. The shared face is shaded, the four marked edges are equal, and hidden edges are dashed. Not drawn to scale.",
       "generation_spec": {
         "renderer": "nextscholar-sec1-mensuration-svg-v1",
@@ -122,7 +189,8 @@
           "160",
           "16",
           "96",
-          "192"
+          "192",
+          "224"
         ],
         "unknowns": [],
         "drawn_scale": 43.5761,
@@ -427,6 +495,6 @@
     "authored_by": "OpenAI Codex",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": "Diagram regenerated from the content data with nextscholar-sec1-mensuration-svg-v1; awaiting Mathematics and editorial review."
+    "review_notes": null
   }
 }

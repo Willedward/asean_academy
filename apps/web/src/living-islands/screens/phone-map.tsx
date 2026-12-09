@@ -1,4 +1,5 @@
 "use client";
+import { MixedPathNode, useMixedMarks } from "../components/mixed-island";
 
 import { ClipboardList, Package, Timer, Waves } from "lucide-react";
 import { useEffect, useLayoutEffect, useRef, type ReactNode } from "react";
@@ -11,7 +12,7 @@ import { AfterThis, QuickLink } from "../components/region-cards";
 import { GOLD_BTN } from "../components/game-ui";
 import { ThinBar, WeekIslands, useWeek } from "../components/calm-app/calm-ui";
 import { SubjectTabs } from "../components/subject-tabs";
-import { nodeSub, nodeTitle, phonePath, placeState, type PathNode } from "../lib/phone-path";
+import { nodeSub, nodeTitle, phonePath, placeState, sideAt, type PathNode } from "../lib/phone-path";
 import { useDevice, useLite } from "../lib/viewport";
 import { WORLD_LOOK } from "../lib/look";
 import { ENGLISH_STOP_BODY, GAT_ISLET_BODY, MATHS_ISLAND_BODY } from "../art/world-look";
@@ -204,6 +205,7 @@ export function PhoneMap({ map, current, selected, tabProgress, hud, stage, asle
   const device = useDevice(), lite = useLite(), wide = device === "tablet";
   const SEA_NOW = WORLD_LOOK === "focus" ? SEA_FOCUS : SEA; /* standardized: maps are Explorer */
   const region = map.regions[current], path = phonePath(region), next = region.upNext;
+  const mixedMarks = useMixedMarks(map);
   const scroller = useRef<HTMLDivElement>(null);
   const hereRef = useRef<HTMLButtonElement | null>(null);
   const dusk = current === "maths" && map.home === "done";
@@ -260,18 +262,25 @@ export function PhoneMap({ map, current, selected, tabProgress, hud, stage, asle
           {path.sections.map((s) => {
             const hereAt = s.nodes.findIndex((n) => n.here);
             const allDone = s.nodes.every((n) => placeState(n.place) === "done");
+            /* the level's Mixed problems island, one more place at the end of its path */
+            const mixed = current === "maths" ? mixedMarks.find((m) => m.year === (s.key === "l1" ? 1 : 2)) : undefined;
             return (
               <section key={s.key} aria-label={s.title} className="flex flex-col gap-2">
                 {(path.sections.length > 1 || current !== "maths") && (
                   <h3 className="m-0 self-center rounded-full border-2 border-ns-dark bg-ns-dark px-3.5 py-1 text-[13px] font-black uppercase tracking-[0.06em] text-[#fffaf0]">{s.title}</h3>
                 )}
-                <div className="relative" style={{ height: s.nodes.length * ROW }}>
+                <div className="relative" style={{ height: (s.nodes.length + (mixed ? 1 : 0)) * ROW }}>
                   <Route row={ROW} nodes={s.nodes} hereAt={allDone ? s.nodes.length : hereAt < 0 ? (placeState(s.nodes[0]!.place) === "done" ? s.nodes.length : 0) : hereAt} />
                   {s.nodes.map((n, i) => (
                     <div key={n.index} className="absolute inset-x-0" style={{ top: i * ROW }}>
                       <PathNodeButton node={n} stage={stage} asleep={asleep} wide={wide} onTap={onTap} nodeRef={n.here ? (el) => { hereRef.current = el; } : undefined} />
                     </div>
                   ))}
+                  {mixed && (
+                    <div className="absolute inset-x-0" style={{ top: s.nodes.length * ROW }}>
+                      <MixedPathNode mark={mixed} side={sideAt(s.nodes.length)} wide={wide} badge={Badge} />
+                    </div>
+                  )}
                 </div>
               </section>
             );

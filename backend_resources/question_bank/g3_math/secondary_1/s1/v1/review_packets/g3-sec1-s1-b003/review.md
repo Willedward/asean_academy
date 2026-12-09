@@ -40,13 +40,13 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
 
-## s1-l3-017 — Grouped journey times
+## s1-l3-017 — Grouped journey times and a pie chart
 
 [Open this question in the HTML preview](index.html#s1-l3-017)
 
 - Outcome: `1.1`
 - Difficulty: `3`
-- Marks: `3`
+- Marks: `5`
 - Mathematics decision: `pending`
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._

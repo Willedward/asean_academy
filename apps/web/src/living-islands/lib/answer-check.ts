@@ -123,7 +123,8 @@ export function checkAnswer(r: AnswerSpec, v: string): boolean {
 /** The answer as the student would write it on paper (the "Reads as" line). Returns safe HTML. */
 export function readsAs(v: string): string {
   const esc = (t: string) => t.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
-  let t = esc(v).replace(/\*/g, "×").replace(/(\d|\))\s*x\s*(?=\d|\()/gi, "$1 × ").replace(/-/g, "−");
+  /* an exact answer may spell the root and pi out (sqrt(2), 3pi); they read as √ and π */
+  let t = esc(v).replace(/(?<![a-z])sqrt/gi, "√").replace(/(?<![a-z])pi(?![a-z])/gi, "π").replace(/\*/g, "×").replace(/(\d|\))\s*x\s*(?=\d|\()/gi, "$1 × ").replace(/-/g, "−");
   t = t.replace(/\^\s*\(([^)]*)\)/g, "<sup>$1</sup>").replace(/\^\s*([0-9a-z]+)/gi, "<sup>$1</sup>");
   /* Tailwind classes: an overline for roots, a stacked fraction (same look as screens/learn-ui.ts FRAC) */
   t = t.replace(/√\s*\(([^)]*)\)/g, '√<span class="border-t-2 border-current px-[2px]">$1</span>')

@@ -42,7 +42,9 @@ from .validation import (
 
 BATCH_SCHEMA_VERSION = "1.0.0"
 HOUSE_RULES_SCHEMA_VERSION = "1.0.0"
-BATCH_ID_PATTERN = r"^g3-sec[12]-[ngs][0-9]+(?:-diagnostic)?-b[0-9]{3}$"
+# A "-mixed" batch holds a few multi-topic questions added to the bank of their main topic
+# (the December 2026 multi-part pilot), so it may be smaller than a normal learning batch.
+BATCH_ID_PATTERN = r"^g3-sec[12]-[ngs][0-9]+(?:-diagnostic|-mixed)?-b[0-9]{3}$"
 DEFAULT_DIFFICULTY_DISTRIBUTION = {"1": 21, "2": 31, "3": 31, "4": 16, "5": 5}
 DEFAULT_STYLE_REFERENCES = [
     "backend_resources/sample_papers/TMS 2023 1E Math P2 (QP).pdf",
@@ -92,7 +94,7 @@ class QuestionBatchManifest(Model):
     generator: GeneratorMetadata
     source_references: list[SourceReference] = Field(min_length=1)
     allocation: list[BatchAllocation] = Field(min_length=1)
-    expected_question_count: int = Field(ge=4, le=30)
+    expected_question_count: int = Field(ge=1, le=30)
     question_keys: list[str] = Field(default_factory=list)
     review: ReviewState = Field(default_factory=ReviewState)
 
@@ -101,16 +103,19 @@ class QuestionBatchManifest(Model):
         expected_prefix = f"g3-sec{self.school_level[-1]}-{self.topic_code.lower()}"
         if not self.bank_key.startswith(f"{expected_prefix}-v"):
             raise ValueError("Batch bank_key must match school_level and topic_code")
-        expected_batch_prefix = (
-            f"{expected_prefix}-diagnostic-b"
+        expected_batch_prefixes = (
+            (f"{expected_prefix}-diagnostic-b",)
             if self.bank_role == "diagnostic"
-            else f"{expected_prefix}-b"
+            else (f"{expected_prefix}-b", f"{expected_prefix}-mixed-b")
         )
-        if not self.batch_id.startswith(expected_batch_prefix):
+        if not self.batch_id.startswith(expected_batch_prefixes):
             raise ValueError("batch_id must match school_level, topic_code and bank_role")
         if self.bank_role == "diagnostic" and self.expected_question_count != 4:
             raise ValueError("A diagnostic batch must contain exactly four questions")
-        if self.bank_role == "learning" and not 20 <= self.expected_question_count <= 30:
+        if self.is_mixed:
+            if self.expected_question_count > 10:
+                raise ValueError("A mixed-topic batch must contain 1–10 questions")
+        elif self.bank_role == "learning" and not 20 <= self.expected_question_count <= 30:
             raise ValueError("A learning batch must contain 20–30 questions")
         cells = [(item.outcome_code, item.difficulty) for item in self.allocation]
         if len(cells) != len(set(cells)):
@@ -132,6 +137,12 @@ class QuestionBatchManifest(Model):
         ):
             raise ValueError("An approved batch requires both review approvals")
         return self
+
+
+    @property
+    def is_mixed(self) -> bool:
+        """True for a small batch of multi-topic questions (see BATCH_ID_PATTERN)."""
+        return "-mixed-b" in self.batch_id
 
 
 class HouseRules(Model):
@@ -245,6 +256,18 @@ def load_manifest(path: Path) -> QuestionBatchManifest:
     return QuestionBatchManifest.model_validate_json(path.read_text())
 
 
+def mixed_batch_question_keys(bank_root: Path) -> set[str]:
+    """Question keys claimed by the bank's mixed-topic batches.
+
+    Mixed-topic questions are kept for review only: they must stay out of every learner
+    question pool until a later decision says how learners meet them.
+    """
+    keys: set[str] = set()
+    for path in sorted((bank_root / "batches").glob("*-mixed-b*.json")):
+        keys.update(load_manifest(path).question_keys)
+    return keys
+
+
 def write_authoring_schemas(output: Path) -> None:
     from .collaboration import BatchClaimRegistry
 
@@ -308,7 +331,7 @@ def build_blueprint(
             for outcome, counts in zip(outcomes, matrix, strict=True)
         ],
         defaults={
-            "calculator_allowed": True,
+            "calculator_allowed": False,
             "question_type": "structured",
             "hints_per_part": 2,
             "hint_policy": {
@@ -333,6 +356,7 @@ def build_blueprint(
                 "ordered_numeric_list",
                 "exact_relation",
                 "exact_ratio",
+                "exact_surd",
             ],
             "diagram_formats": ["svg"],
             "math_rendering": ["KaTeX", "MathJax"],

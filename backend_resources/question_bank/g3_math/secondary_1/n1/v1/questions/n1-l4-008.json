@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "revision": 2,
+  "revision": 3,
   "stable_key": "n1-l4-008",
   "bank_key": "g3-sec1-n1-v1",
   "curriculum_version": "g3_math_v1_draft",
@@ -9,7 +9,7 @@
   "primary_outcome": "1.4",
   "title": "Use an unrounded intermediate value",
   "difficulty": 4,
-  "calculator_allowed": true,
+  "calculator_allowed": false,
   "question_type": "structured",
   "status": "draft",
   "stem": [
@@ -19,11 +19,11 @@
     },
     {
       "type": "inline_math",
-      "latex": "A=\\frac{2.84^{3}+\\sqrt{51.6}}{0.72}"
+      "latex": "A=\\frac{1.5^{3}+\\sqrt{12.25}}{0.5}"
     },
     {
       "type": "text",
-      "text": ". Use the unrounded value of A in the second calculation."
+      "text": ". Use the exact value of A in the second calculation."
     }
   ],
   "parts": [
@@ -37,7 +37,7 @@
         },
         {
           "type": "inline_math",
-          "latex": "100\\frac{A-18}{A+18}"
+          "latex": "100\\frac{A-10}{A+10}"
         },
         {
           "type": "text",
@@ -50,8 +50,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "rounded_sf",
-        "canonical_answer": "39.79",
-        "canonical_latex": "39.79",
+        "canonical_answer": "15.79",
+        "canonical_latex": "15.79",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": 4,
@@ -63,7 +63,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Store the complete value of A in your calculator."
+              "text": "Find A exactly first: work out the cube and the square root, add, then divide by 0.5."
             }
           ]
         },
@@ -71,8 +71,28 @@
           "stage": 2,
           "content": [
             {
+              "type": "inline_math",
+              "latex": "1.5^3=3.375"
+            },
+            {
               "type": "text",
-              "text": "A≈41.79113611; substitute this stored value into the second expression."
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\sqrt{12.25}=3.5"
+            },
+            {
+              "type": "text",
+              "text": ", so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "A=6.875\\div0.5=13.75"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         }
@@ -83,7 +103,7 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "A=\\frac{2.84^{3}+\\sqrt{51.6}}{0.72}=41.791136"
+              "latex": "A=\\frac{3.375+3.5}{0.5}=13.75"
             }
           ],
           "mark_type": "M",
@@ -94,7 +114,7 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "100\\frac{A-18}{A+18}=39.790406"
+              "latex": "100\\times\\frac{3.75}{23.75}=\\frac{300}{19}=15.789\\ldots"
             }
           ],
           "mark_type": "M",
@@ -105,7 +125,7 @@
           "content": [
             {
               "type": "text",
-              "text": "To 4 significant figures, the answer is 39.79."
+              "text": "To 4 significant figures, the answer is 15.79."
             }
           ],
           "mark_type": "A",

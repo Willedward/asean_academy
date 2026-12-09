@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "revision": 1,
+  "revision": 3,
   "stable_key": "n4-l1-013",
   "bank_key": "g3-sec1-n4-v1",
   "curriculum_version": "g3_math_v1_draft",
@@ -16,11 +16,11 @@
   "parts": [
     {
       "position": 1,
-      "label": null,
+      "label": "a",
       "prompt": [
         {
           "type": "text",
-          "text": "A swimmer completes 200 m in 100 seconds. Find the swimmer's average speed in metres per second."
+          "text": "A swimmer completes 200 m in 160 seconds. Find the swimmer's average speed in metres per second."
         }
       ],
       "marks": 1,
@@ -29,8 +29,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "2",
-        "canonical_latex": "2\\text{ m/s}",
+        "canonical_answer": "1.25",
+        "canonical_latex": "1.25\\text{ m/s}",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -51,7 +51,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Divide 200 m by 100 s."
+              "text": "Divide 200 m by 160 s."
             }
           ]
         }
@@ -62,16 +62,87 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "\\frac{200}{100}=2\\text{ m/s}"
+              "latex": "\\frac{200}{160}=1.25\\text{ m/s}"
             }
           ],
           "mark_type": "B",
           "mark_value": 1
         }
       ]
+    },
+    {
+      "position": 2,
+      "label": "b",
+      "marks": 2,
+      "prompt": [
+        {
+          "type": "text",
+          "text": "At the speed in part (a), how many metres are covered during a further 21 seconds?"
+        }
+      ],
+      "primary_outcome": "4.1",
+      "secondary_outcomes": [],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "105/4",
+        "canonical_latex": "\\frac{105}{4}",
+        "unit": null,
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "accepted_answers": []
+      },
+      "hints": [
+        {
+          "stage": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Use the metres travelled in one second."
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "The speed and duration already use the same time unit."
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Use the metres travelled in one second."
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{5}{4}\\times 21"
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "mark_type": "A",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "inline_math",
+              "latex": "\\frac{105}{4}"
+            }
+          ]
+        }
+      ]
     }
   ],
-  "total_marks": 1,
+  "total_marks": 3,
   "assets": [],
   "provenance": {
     "authoring_method": "original_generated",
@@ -83,7 +154,7 @@
       "backend_resources/sample_papers/Math - Sec2 - SA2 - 2023 - Zhonghua Sec.pdf"
     ],
     "created_at": "2026-10-12T04:28:30.210410Z",
-    "authored_by": "OpenAI Codex",
+    "authored_by": "Codex",
     "reviewed_at": null,
     "reviewed_by": null,
     "review_notes": null

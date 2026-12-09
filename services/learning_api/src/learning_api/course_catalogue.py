@@ -13,6 +13,7 @@ from question_bank.course_validation import validate_course
 from question_bank.english_authoring import question_batch_map, validate_english_authoring
 from question_bank.english_validation import validate_english_foundation
 from question_bank.gat_bank import GAT_BANK_PATH, GatBankError, load_gat_bank
+from question_bank.practice import is_exact_form
 from question_bank.validation import validate_catalogue
 
 from .course_contracts import (
@@ -67,13 +68,15 @@ def public_lesson_section(section) -> dict:
         "title": section.title,
         "prompt": [block.model_dump(mode="json") for block in section.prompt],
         "response_type": section.response.type,
+        "exact_form": is_exact_form(section.response),
     }
 
 
 class CourseCatalogue:
-    def __init__(self, repository_root: Path, *, allow_drafts: bool):
+    def __init__(self, repository_root: Path, *, allow_drafts: bool, mixed_islands_enabled: bool = False):
         self.repository_root = repository_root.resolve()
         self.allow_drafts = allow_drafts
+        self.mixed_islands_enabled = mixed_islands_enabled
         self._snapshot_lock = RLock()
 
     @_SnapshotProperty
@@ -89,6 +92,12 @@ class CourseCatalogue:
                     "temporarily unavailable.",
                     503,
                 )
+            if self.mixed_islands_enabled:
+                from question_bank.mixed_islands import attach_mixed_island
+                try:
+                    attach_mixed_island(report, course_path.parent)
+                except ValueError as exc:
+                    raise CatalogueError("mixed_content_invalid", "The mixed island content is unavailable.", 503) from exc
             reports[report.course.stable_key] = report
         if not reports:
             raise CatalogueError(
@@ -291,6 +300,20 @@ class CourseCatalogue:
                         lessons=lessons,
                     )
                 )
+            report = self.reports.get(course.stable_key)
+            for mixed_unit in (report.course.units if report else []):
+                if mixed_unit.topic_code != "MIXED":
+                    continue
+                lesson = next(item for item in report.lessons if item.unit_key == mixed_unit.stable_key)
+                units.append(CourseRegistryUnitResponse(
+                    stable_key=mixed_unit.stable_key, position=mixed_unit.position,
+                    syllabus_position=mixed_unit.position, topic_code="MIXED", title=mixed_unit.title,
+                    strand="Mixed problems", content_status=lesson.status, available=True,
+                    lessons=[CourseRegistryLessonResponse(
+                        stable_key=lesson.stable_key, position=1, title=lesson.title, outcomes=lesson.outcomes,
+                        content_status=lesson.status, available=True, href=f"/lessons/{lesson.stable_key}",
+                    )],
+                ))
             courses.append(
                 CourseRegistryCourseResponse(
                     stable_key=course.stable_key,
@@ -311,8 +334,8 @@ class CourseCatalogue:
             subject=registry.subject,
             content_status=registry.status,
             course_count=len(registry.courses),
-            topic_group_count=registry.topic_group_count,
-            lesson_count=registry.lesson_count,
+            topic_group_count=sum(len(item.units) for item in courses),
+            lesson_count=sum(len(unit.lessons) for item in courses for unit in item.units),
             outcome_count=registry.outcome_count,
             courses=courses,
         )

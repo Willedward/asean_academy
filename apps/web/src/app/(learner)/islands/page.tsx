@@ -16,7 +16,7 @@ import {
   ServerLearningApiError,
 } from "@/lib/server/learning-api";
 import { learnerGatMode } from "@/lib/server/gat-preview";
-import { learnerHasLeague } from "@/lib/server/league-preview";
+import { learnerLeagueMode } from "@/lib/server/league-preview";
 
 import { LivingIslandsApp } from "./islands-app";
 import { pilotDay } from "./pilot-day";
@@ -34,12 +34,20 @@ export const dynamic = "force-dynamic";
  */
 export default async function LivingIslandsPage({ searchParams }: PageProps<"/islands">) {
   if (!livingIslandsUiEnabled()) notFound();
-  const openOn = (await searchParams).subject === "english" ? "english" : "maths";
+  const query = await searchParams;
+  const openOn = query.subject === "english" ? "english" : "maths";
+  /* "/islands?page=practise": standalone screens (mocks, mixed islands) link back to a page of the shell */
+  const openPage = typeof query.page === "string" && ["plan", "practise", "me"].includes(query.page) ? (query.page as "plan" | "practise" | "me") : undefined;
 
   const learner = await requireEnrolledLearner("/islands");
   const session = await getVerifiedSession();
   if (!learner || !session) return null;
 
+  /* The review queue is optional: a failure must not block the map. It loads alongside the rest. */
+  const reviews = Promise.all([
+    getServerReviewQueue(session).catch(() => null),
+    getServerReviewQueue(session, { state: "cleared" }).catch(() => null),
+  ]);
   const result = await Promise.all([
     getServerLearningHome(session),
     Promise.all(
@@ -49,7 +57,7 @@ export default async function LivingIslandsPage({ searchParams }: PageProps<"/is
     ),
     getServerProgress(session),
     getServerPracticeDays(session),
-    learnerHasLeague(session),
+    learnerLeagueMode(session),
     learnerGatMode(session),
     /* English is a separate course: if it cannot load, the maths map still opens */
     Promise.all([
@@ -62,12 +70,13 @@ export default async function LivingIslandsPage({ searchParams }: PageProps<"/is
         throw error;
       }),
   ])
-    .then(([home, courses, progress, practiceDays, hasLeague, gatMode, english]) => ({
+    .then(([home, courses, progress, practiceDays, leagueMode, gatMode, english]) => ({
+      hasLeague: leagueMode !== null,
+      leagueMode,
       home,
       courses,
       progress,
       practiceDays,
-      hasLeague,
       gatMode,
       english,
       error: null,
@@ -78,15 +87,12 @@ export default async function LivingIslandsPage({ searchParams }: PageProps<"/is
       progress: null,
       practiceDays: null,
       hasLeague: false,
+      leagueMode: null,
       gatMode: null,
       english: null,
       error,
     }));
-  /* The review queue is optional: a failure must not block the map. */
-  const [reviewQueue, reviewCleared] = await Promise.all([
-    getServerReviewQueue(session).catch(() => null),
-    getServerReviewQueue(session, { state: "cleared" }).catch(() => null),
-  ]);
+  const [reviewQueue, reviewCleared] = await reviews;
 
   if (
     result.error ||
@@ -126,9 +132,11 @@ export default async function LivingIslandsPage({ searchParams }: PageProps<"/is
       progress={result.progress}
       practiceDays={result.practiceDays}
       hasLeague={result.hasLeague}
+      leagueMode={result.leagueMode}
       gatMode={result.gatMode}
       english={result.english}
       openOn={openOn}
+      openPage={openPage}
     />
   );
 }

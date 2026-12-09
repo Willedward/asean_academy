@@ -603,7 +603,7 @@
   },
   {
     "schema_version": "1.0.0",
-    "revision": 5,
+    "revision": 6,
     "stable_key": "g2-l3-501",
     "bank_key": "g3-sec2-g2-v1",
     "curriculum_version": "g3_math_v1_draft",
@@ -612,7 +612,7 @@
     "primary_outcome": "2.1",
     "title": "Congruent sides equation",
     "difficulty": 3,
-    "calculator_allowed": true,
+    "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
     "stem": [
@@ -727,7 +727,7 @@
         "asset_key": "g2-l3-501-diagram",
         "kind": "geometry",
         "format": "svg",
-        "path": "assets/g2-l3-501-diagram-r5.svg",
+        "path": "assets/g2-l3-501-diagram-r6.svg",
         "alt_text": "Two triangles ABC and PQR, with PQR turned upside down. AB is marked (2x + 3) cm and PQ is marked 17 cm. AB and PQ have one tick, BC and QR have two ticks, and CA and RP have three ticks. Not drawn to scale.",
         "generation_spec": {
           "renderer": "nextscholar-similarity-svg-v1",
@@ -936,7 +936,7 @@
   },
   {
     "schema_version": "1.0.0",
-    "revision": 3,
+    "revision": 4,
     "stable_key": "g2-l3-502",
     "bank_key": "g3-sec2-g2-v1",
     "curriculum_version": "g3_math_v1_draft",
@@ -945,7 +945,7 @@
     "primary_outcome": "2.1",
     "title": "Corresponding angles of congruent triangles",
     "difficulty": 3,
-    "calculator_allowed": true,
+    "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
     "stem": [],
@@ -1042,7 +1042,7 @@
   },
   {
     "schema_version": "1.0.0",
-    "revision": 5,
+    "revision": 6,
     "stable_key": "g2-l5-501",
     "bank_key": "g3-sec2-g2-v1",
     "curriculum_version": "g3_math_v1_draft",
@@ -1051,7 +1051,7 @@
     "primary_outcome": "2.1",
     "title": "Congruent pentagon synthesis",
     "difficulty": 5,
-    "calculator_allowed": true,
+    "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
     "stem": [
@@ -1169,7 +1169,7 @@
         "asset_key": "g2-l5-501-diagram",
         "kind": "geometry",
         "format": "svg",
-        "path": "assets/g2-l5-501-diagram-r5.svg",
+        "path": "assets/g2-l5-501-diagram-r6.svg",
         "alt_text": "Two pentagons, the second turned upside down below the first. The sides of the first are marked (3x + 2) cm, 12 cm, 15 cm, 17 cm and 18 cm. One side of the second is marked (5x − 10) cm. These two sides correspond, and each has one tick. Not drawn to scale.",
         "generation_spec": {
           "renderer": "nextscholar-similarity-svg-v1",
@@ -1896,7 +1896,7 @@
   },
   {
     "schema_version": "1.0.0",
-    "revision": 5,
+    "revision": 6,
     "stable_key": "g2-l3-503",
     "bank_key": "g3-sec2-g2-v1",
     "curriculum_version": "g3_math_v1_draft",
@@ -1905,7 +1905,7 @@
     "primary_outcome": "2.2",
     "title": "Similar-triangle perimeter",
     "difficulty": 3,
-    "calculator_allowed": true,
+    "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
     "stem": [
@@ -1993,7 +1993,7 @@
         "asset_key": "g2-l3-503-diagram",
         "kind": "geometry",
         "format": "svg",
-        "path": "assets/g2-l3-503-diagram-r5.svg",
+        "path": "assets/g2-l3-503-diagram-r6.svg",
         "alt_text": "Two similar triangles, with an arrow marked × 3 from the smaller to the larger. The smaller is marked perimeter 24 cm and the larger is marked perimeter p. Not drawn to scale.",
         "generation_spec": {
           "renderer": "nextscholar-similarity-svg-v1",
@@ -2178,32 +2178,39 @@
   },
   {
     "schema_version": "1.0.0",
-    "revision": 2,
+    "revision": 4,
     "stable_key": "g2-l3-504",
     "bank_key": "g3-sec2-g2-v1",
     "curriculum_version": "g3_math_v1_draft",
     "school_level": "secondary_2",
     "topic_code": "G2",
     "primary_outcome": "2.2",
-    "title": "Area under enlargement",
+    "title": "Area and perimeter under enlargement",
     "difficulty": 3,
-    "calculator_allowed": true,
+    "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
-    "stem": [],
+    "stem": [
+      {
+        "type": "text",
+        "text": "A rectangle has an area of 18 square centimetres. A similar rectangle is formed using a linear scale factor of 2."
+      }
+    ],
     "parts": [
       {
         "position": 1,
-        "label": null,
+        "label": "a",
         "prompt": [
           {
             "type": "text",
-            "text": "A rectangle has area 18 cm². A similar rectangle is formed with linear scale factor 2. Find its area in square centimetres. Enter the numerical value only."
+            "text": "Find the area of the larger rectangle, in square centimetres."
           }
         ],
         "marks": 2,
         "primary_outcome": "2.2",
-        "secondary_outcomes": [],
+        "secondary_outcomes": [
+          "2.4"
+        ],
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
@@ -2220,7 +2227,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Areas scale by the square of the linear factor."
+                "text": "Think of a 1 cm by 1 cm square enlarged with scale factor 2."
               }
             ]
           },
@@ -2229,7 +2236,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Square the linear scale factor, then apply it to the area."
+                "text": "Both the length and the width are multiplied by the scale factor."
               }
             ]
           }
@@ -2239,8 +2246,12 @@
             "position": 1,
             "content": [
               {
-                "type": "display_math",
-                "latex": "A'=2^2(18)"
+                "type": "text",
+                "text": "Area factor "
+              },
+              {
+                "type": "inline_math",
+                "latex": "=2^2=4"
               }
             ],
             "mark_type": "M",
@@ -2251,7 +2262,120 @@
             "content": [
               {
                 "type": "display_math",
-                "latex": "A'=72"
+                "latex": "18\\times 4=72\\text{ cm}^2"
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
+      },
+      {
+        "position": 2,
+        "label": "b",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "The length of the smaller rectangle is twice its width. Find the perimeter of the larger rectangle, in cm."
+          }
+        ],
+        "marks": 2,
+        "primary_outcome": "2.2",
+        "secondary_outcomes": [
+          "2.4"
+        ],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "36",
+          "canonical_latex": "36",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": null
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Let the width of the smaller rectangle be "
+              },
+              {
+                "type": "inline_math",
+                "latex": "w"
+              },
+              {
+                "type": "text",
+                "text": " cm, and write its area in terms of "
+              },
+              {
+                "type": "inline_math",
+                "latex": "w"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Find the sides of the smaller rectangle, then double each one."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "inline_math",
+                "latex": "w\\times 2w=18"
+              },
+              {
+                "type": "text",
+                "text": ", so "
+              },
+              {
+                "type": "inline_math",
+                "latex": "w^2=9"
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "w=3"
+              },
+              {
+                "type": "text",
+                "text": ". The smaller rectangle is 6 cm by 3 cm."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "The larger rectangle is 12 cm by 6 cm, so its perimeter is "
+              },
+              {
+                "type": "inline_math",
+                "latex": "2(12+6)=36"
+              },
+              {
+                "type": "text",
+                "text": " cm."
               }
             ],
             "mark_type": "A",
@@ -2260,7 +2384,7 @@
         ]
       }
     ],
-    "total_marks": 2,
+    "total_marks": 4,
     "assets": [],
     "provenance": {
       "authoring_method": "original_generated",
@@ -2271,8 +2395,8 @@
         "backend_resources/sample_papers/2022 Sec 2 Express Math EOY Canberra Secondary with Answers.pdf",
         "backend_resources/sample_papers/Math - Sec2 - SA2 - 2023 - Zhonghua Sec.pdf"
       ],
-      "created_at": "2026-10-13T20:00:00+08:00",
-      "authored_by": "OpenAI Codex",
+      "created_at": "2026-12-07T12:00:00+08:00",
+      "authored_by": "Claude",
       "reviewed_at": null,
       "reviewed_by": null,
       "review_notes": null
@@ -2280,7 +2404,7 @@
   },
   {
     "schema_version": "1.0.0",
-    "revision": 3,
+    "revision": 5,
     "stable_key": "g2-l4-501",
     "bank_key": "g3-sec2-g2-v1",
     "curriculum_version": "g3_math_v1_draft",
@@ -2289,7 +2413,7 @@
     "primary_outcome": "2.2",
     "title": "Two-stage scaling: find the second factor",
     "difficulty": 4,
-    "calculator_allowed": true,
+    "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
     "stem": [],
@@ -2300,7 +2424,7 @@
         "prompt": [
           {
             "type": "text",
-            "text": "A logo has an original side of 10 cm. It is enlarged by scale factor 3, and the enlarged copy is then scaled so that the final side is 15 cm. Find the scale factor of the second step. Give your answer in centimetres. Enter the numerical value only."
+            "text": "A logo has an original side of 10 cm. It is enlarged by scale factor 3, and the enlarged copy is then scaled so that the final side is 15 cm. Find the scale factor of the second step. Enter the numerical value only."
           }
         ],
         "marks": 3,
@@ -2311,7 +2435,9 @@
           "comparison_mode": "exact_numeric",
           "canonical_answer": "0.5",
           "canonical_latex": "0.5",
-          "accepted_answers": [],
+          "accepted_answers": [
+            "1/2"
+          ],
           "absolute_tolerance": null,
           "rounding_precision": null,
           "unit": null
@@ -2883,7 +3009,7 @@
   },
   {
     "schema_version": "1.0.0",
-    "revision": 4,
+    "revision": 5,
     "stable_key": "g2-l3-505",
     "bank_key": "g3-sec2-g2-v1",
     "curriculum_version": "g3_math_v1_draft",
@@ -2892,7 +3018,7 @@
     "primary_outcome": "2.3",
     "title": "Angle expression in similar triangles",
     "difficulty": 3,
-    "calculator_allowed": true,
+    "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
     "stem": [
@@ -2999,7 +3125,7 @@
         "asset_key": "g2-l3-505-diagram",
         "kind": "geometry",
         "format": "svg",
-        "path": "assets/g2-l3-505-diagram-r4.svg",
+        "path": "assets/g2-l3-505-diagram-r5.svg",
         "alt_text": "Two similar triangles in the same position, the second larger. The top angle of the first is marked (3x + 5)° and the top angle of the second is marked (5x − 35)°, each with one arc. Not drawn to scale.",
         "generation_spec": {
           "renderer": "nextscholar-similarity-svg-v1",
@@ -3233,7 +3359,7 @@
   },
   {
     "schema_version": "1.0.0",
-    "revision": 2,
+    "revision": 3,
     "stable_key": "g2-l3-506",
     "bank_key": "g3-sec2-g2-v1",
     "curriculum_version": "g3_math_v1_draft",
@@ -3242,7 +3368,7 @@
     "primary_outcome": "2.3",
     "title": "Proportional sides with x",
     "difficulty": 3,
-    "calculator_allowed": true,
+    "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
     "stem": [],
@@ -3370,7 +3496,7 @@
   },
   {
     "schema_version": "1.0.0",
-    "revision": 3,
+    "revision": 4,
     "stable_key": "g2-l4-502",
     "bank_key": "g3-sec2-g2-v1",
     "curriculum_version": "g3_math_v1_draft",
@@ -3379,7 +3505,7 @@
     "primary_outcome": "2.3",
     "title": "Coupled angle similarity",
     "difficulty": 4,
-    "calculator_allowed": true,
+    "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
     "stem": [],
@@ -4050,7 +4176,7 @@
   },
   {
     "schema_version": "1.0.0",
-    "revision": 4,
+    "revision": 5,
     "stable_key": "g2-l3-507",
     "bank_key": "g3-sec2-g2-v1",
     "curriculum_version": "g3_math_v1_draft",
@@ -4059,7 +4185,7 @@
     "primary_outcome": "2.4",
     "title": "Centre-to-image distance",
     "difficulty": 3,
-    "calculator_allowed": true,
+    "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
     "stem": [
@@ -4147,7 +4273,7 @@
         "asset_key": "g2-l3-507-diagram",
         "kind": "geometry",
         "format": "svg",
-        "path": "assets/g2-l3-507-diagram-r4.svg",
+        "path": "assets/g2-l3-507-diagram-r5.svg",
         "alt_text": "A straight line from the centre O through A to its image A′. OA is marked 5 cm and the whole distance OA′ is marked d. A caption reads scale factor 3. Not drawn to scale.",
         "generation_spec": {
           "renderer": "nextscholar-similarity-svg-v1",
@@ -4308,7 +4434,7 @@
   },
   {
     "schema_version": "1.0.0",
-    "revision": 3,
+    "revision": 4,
     "stable_key": "g2-l4-503",
     "bank_key": "g3-sec2-g2-v1",
     "curriculum_version": "g3_math_v1_draft",
@@ -4317,7 +4443,7 @@
     "primary_outcome": "2.4",
     "title": "Centre of enlargement on a line",
     "difficulty": 4,
-    "calculator_allowed": true,
+    "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
     "stem": [
@@ -4440,7 +4566,7 @@
         "asset_key": "g2-l4-503-diagram",
         "kind": "geometry",
         "format": "svg",
-        "path": "assets/g2-l4-503-diagram-r3.svg",
+        "path": "assets/g2-l4-503-diagram-r4.svg",
         "alt_text": "Coordinate axes x and y with a unit grid and origin O. Points A(2, 3) and A′(8, 9) are plotted on one straight line, which continues past A. The centre of enlargement is not plotted. A caption reads scale factor 3. Not drawn to scale.",
         "generation_spec": {
           "renderer": "nextscholar-similarity-svg-v1",
@@ -5453,7 +5579,7 @@
   },
   {
     "schema_version": "1.0.0",
-    "revision": 4,
+    "revision": 5,
     "stable_key": "g2-l3-508",
     "bank_key": "g3-sec2-g2-v1",
     "curriculum_version": "g3_math_v1_draft",
@@ -5462,7 +5588,7 @@
     "primary_outcome": "2.5",
     "title": "Scale model perimeter",
     "difficulty": 3,
-    "calculator_allowed": true,
+    "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
     "stem": [
@@ -5561,7 +5687,7 @@
         "asset_key": "g2-l3-508-diagram",
         "kind": "geometry",
         "format": "svg",
-        "path": "assets/g2-l3-508-diagram-r4.svg",
+        "path": "assets/g2-l3-508-diagram-r5.svg",
         "alt_text": "A rectangle labelled garden, marked 24 m and 15 m. An arrow marked 1 : 300 points down to a smaller similar rectangle labelled model. The sides of the model are not marked, and it is marked perimeter p. Not drawn to scale.",
         "generation_spec": {
           "renderer": "nextscholar-similarity-svg-v1",
@@ -5800,7 +5926,7 @@
   },
   {
     "schema_version": "1.0.0",
-    "revision": 2,
+    "revision": 3,
     "stable_key": "g2-l4-504",
     "bank_key": "g3-sec2-g2-v1",
     "curriculum_version": "g3_math_v1_draft",
@@ -5809,7 +5935,7 @@
     "primary_outcome": "2.5",
     "title": "Nested model scales",
     "difficulty": 4,
-    "calculator_allowed": true,
+    "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
     "stem": [],

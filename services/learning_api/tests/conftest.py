@@ -32,6 +32,8 @@ def wrong_answer(response) -> str:
         return f"1001 {operator} 1002"
     if mode == "exact_ratio":
         return ":".join(["97", "89", "83"][: response.checker_config["terms"]])
+    if mode == "exact_surd":
+        return "1001\u221a1009"
     raise AssertionError(f"No well-formed wrong answer is defined for {mode}")
 
 

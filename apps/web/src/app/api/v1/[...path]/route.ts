@@ -15,6 +15,7 @@ const FORWARDED_REQUEST_HEADERS = [
   "x-request-id",
 ] as const;
 const FORWARDED_RESPONSE_HEADERS = [
+  "content-disposition",
   "content-type",
   "content-security-policy",
   "retry-after",
@@ -144,7 +145,9 @@ async function forward(
   const contentType = upstream.headers.get("content-type")?.toLowerCase() ?? "";
   if (
     !contentType.includes("application/json") &&
-    !contentType.startsWith("image/")
+    !contentType.startsWith("image/") &&
+    // Staff CSV downloads (Admin > Tutor usage).
+    !contentType.startsWith("text/csv")
   ) {
     return invalidUpstreamResponse(
       upstream,

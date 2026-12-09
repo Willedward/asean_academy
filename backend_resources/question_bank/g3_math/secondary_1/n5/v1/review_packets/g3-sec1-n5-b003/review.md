@@ -24,7 +24,7 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 
 - Outcome: `5.1`
 - Difficulty: `2`
-- Marks: `2`
+- Marks: `4`
 - Mathematics decision: `pending`
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
@@ -35,7 +35,7 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 
 - Outcome: `5.1`
 - Difficulty: `3`
-- Marks: `3`
+- Marks: `5`
 - Mathematics decision: `pending`
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
@@ -57,7 +57,7 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 
 - Outcome: `5.2`
 - Difficulty: `2`
-- Marks: `2`
+- Marks: `4`
 - Mathematics decision: `pending`
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
@@ -68,7 +68,7 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 
 - Outcome: `5.2`
 - Difficulty: `3`
-- Marks: `3`
+- Marks: `5`
 - Mathematics decision: `pending`
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
@@ -123,7 +123,7 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 
 - Outcome: `5.4`
 - Difficulty: `2`
-- Marks: `2`
+- Marks: `4`
 - Mathematics decision: `pending`
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
@@ -134,7 +134,7 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 
 - Outcome: `5.4`
 - Difficulty: `3`
-- Marks: `3`
+- Marks: `5`
 - Mathematics decision: `pending`
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
@@ -145,7 +145,7 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 
 - Outcome: `5.4`
 - Difficulty: `4`
-- Marks: `3`
+- Marks: `5`
 - Mathematics decision: `pending`
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
@@ -167,7 +167,7 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 
 - Outcome: `5.5`
 - Difficulty: `3`
-- Marks: `3`
+- Marks: `5`
 - Mathematics decision: `pending`
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
@@ -178,7 +178,7 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 
 - Outcome: `5.5`
 - Difficulty: `4`
-- Marks: `3`
+- Marks: `5`
 - Mathematics decision: `pending`
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
@@ -200,7 +200,7 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 
 - Outcome: `5.6`
 - Difficulty: `2`
-- Marks: `2`
+- Marks: `4`
 - Mathematics decision: `pending`
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
@@ -211,7 +211,7 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 
 - Outcome: `5.6`
 - Difficulty: `3`
-- Marks: `3`
+- Marks: `5`
 - Mathematics decision: `pending`
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
@@ -233,7 +233,7 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 
 - Outcome: `5.7`
 - Difficulty: `2`
-- Marks: `2`
+- Marks: `4`
 - Mathematics decision: `pending`
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
@@ -244,7 +244,7 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 
 - Outcome: `5.7`
 - Difficulty: `3`
-- Marks: `3`
+- Marks: `5`
 - Mathematics decision: `pending`
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
@@ -255,7 +255,7 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 
 - Outcome: `5.7`
 - Difficulty: `5`
-- Marks: `3`
+- Marks: `5`
 - Mathematics decision: `pending`
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
@@ -266,7 +266,7 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 
 - Outcome: `5.8`
 - Difficulty: `2`
-- Marks: `2`
+- Marks: `4`
 - Mathematics decision: `pending`
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
@@ -277,7 +277,7 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 
 - Outcome: `5.8`
 - Difficulty: `3`
-- Marks: `3`
+- Marks: `5`
 - Mathematics decision: `pending`
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
@@ -288,7 +288,7 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 
 - Outcome: `5.8`
 - Difficulty: `4`
-- Marks: `3`
+- Marks: `5`
 - Mathematics decision: `pending`
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._

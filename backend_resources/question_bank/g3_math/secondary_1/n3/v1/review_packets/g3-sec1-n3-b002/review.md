@@ -161,13 +161,13 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
 
-## n3-l2-013 — Increasing a town population
+## n3-l2-013 — Population increase and percentage change
 
 [Open this question in the HTML preview](index.html#n3-l2-013)
 
 - Outcome: `3.4`
 - Difficulty: `2`
-- Marks: `2`
+- Marks: `4`
 - Mathematics decision: `pending`
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._

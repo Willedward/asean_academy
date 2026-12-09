@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "revision": 4,
+  "revision": 6,
   "stable_key": "g4-l3-517",
   "bank_key": "g3-sec2-g4-v1",
   "curriculum_version": "g3_math_v1_draft",
@@ -9,7 +9,7 @@
   "primary_outcome": "4.1",
   "title": "Diagonal across a rectangular structure",
   "difficulty": 3,
-  "calculator_allowed": true,
+  "calculator_allowed": false,
   "question_type": "structured",
   "status": "draft",
   "stem": [
@@ -25,11 +25,11 @@
   "parts": [
     {
       "position": 1,
-      "label": null,
+      "label": "a",
       "prompt": [
         {
           "type": "text",
-          "text": "A long rectangular strip of farmland measures 15 m by 112 m. A cable runs straight from one corner to the opposite corner to an irrigation pump. Find the length d of the cable in metres. Enter the numerical value only."
+          "text": "A long rectangular strip of farmland measures 16 m by 63 m. A cable runs straight from one corner to the opposite corner to an irrigation pump. Find the length d of the cable in metres. Enter the numerical value only."
         }
       ],
       "marks": 3,
@@ -38,8 +38,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "113",
-        "canonical_latex": "113",
+        "canonical_answer": "65",
+        "canonical_latex": "65",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -64,7 +64,7 @@
             },
             {
               "type": "inline_math",
-              "latex": "d^{2}=15^{2}+112^{2}"
+              "latex": "d^{2}=16^{2}+63^{2}"
             },
             {
               "type": "text",
@@ -79,7 +79,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Two adjacent sides of the rectangle meet at a right angle, so the diagonal is the hypotenuse of a right-angled triangle with shorter sides 15 m and 112 m."
+              "text": "Two adjacent sides of the rectangle meet at a right angle, so the diagonal is the hypotenuse of a right-angled triangle with shorter sides 16 m and 63 m."
             }
           ],
           "mark_type": "M",
@@ -94,7 +94,7 @@
             },
             {
               "type": "display_math",
-              "latex": "d^2=15^2+112^2=225+12544=12769"
+              "latex": "d^2=16^2+63^2=256+3969=4225"
             }
           ],
           "mark_type": "M",
@@ -105,23 +105,94 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "d=\\sqrt{12769}=113"
+              "latex": "d=\\sqrt{4225}=65"
             }
           ],
           "mark_type": "A",
           "mark_value": 1
         }
       ]
+    },
+    {
+      "position": 2,
+      "label": "b",
+      "marks": 2,
+      "prompt": [
+        {
+          "type": "text",
+          "text": "How much shorter, in metres, is travelling along the diagonal or hypotenuse than following the two perpendicular sides?"
+        }
+      ],
+      "primary_outcome": "4.1",
+      "secondary_outcomes": [],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "14",
+        "canonical_latex": "14",
+        "unit": null,
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "accepted_answers": []
+      },
+      "hints": [
+        {
+          "stage": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Compare the two possible route lengths."
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Add the perpendicular sides before subtracting the straight route."
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Compare the two possible route lengths."
+            },
+            {
+              "type": "inline_math",
+              "latex": "16+63-65"
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "mark_type": "A",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "inline_math",
+              "latex": "14"
+            }
+          ]
+        }
+      ]
     }
   ],
-  "total_marks": 3,
+  "total_marks": 5,
   "assets": [
     {
       "asset_key": "g4-l3-517-diagram",
       "kind": "geometry",
       "format": "svg",
-      "path": "assets/g4-l3-517-diagram-r4.svg",
-      "alt_text": "Rectangle 112 m by 15 m with a cable along the diagonal from one corner to the opposite corner, labelled d. Not drawn to scale.",
+      "path": "assets/g4-l3-517-diagram-r6.svg",
+      "alt_text": "Rectangle 63 m by 16 m with a cable along the diagonal from one corner to the opposite corner, labelled d. Not drawn to scale.",
       "generation_spec": {
         "renderer": "nextscholar-right-triangle-svg-v2",
         "diagram_kind": "right_triangle",
@@ -131,11 +202,11 @@
         "inputs": {
           "sides": [
             {
-              "value": 15,
+              "value": 16,
               "unit": "m"
             },
             {
-              "value": 112,
+              "value": 63,
               "unit": "m"
             }
           ]
@@ -144,17 +215,18 @@
         "dimensions": {
           "sides": [
             {
-              "value": 112,
+              "value": 63,
               "unit": "m"
             },
             {
-              "value": 15,
+              "value": 16,
               "unit": "m"
             }
           ]
         },
         "forbidden_visible_labels": [
-          "113"
+          "65",
+          "14"
         ],
         "unknowns": [
           {
@@ -163,7 +235,7 @@
           }
         ],
         "task": "find_hypotenuse",
-        "drawn_to_scale": false,
+        "drawn_to_scale": true,
         "viewbox": [
           600.0,
           300.0
@@ -171,7 +243,7 @@
         "points": {
           "A": [
             110.0,
-            140.44
+            152.51
           ],
           "B": [
             110.0,
@@ -179,7 +251,7 @@
           ],
           "C": [
             490.0,
-            140.44
+            152.51
           ],
           "D": [
             490.0,
@@ -235,11 +307,11 @@
         ],
         "labels": [
           {
-            "text": "15 m",
+            "text": "16 m",
             "target": "segment:AB"
           },
           {
-            "text": "112 m",
+            "text": "63 m",
             "target": "segment:AC"
           },
           {
@@ -261,11 +333,20 @@
               "AC",
               "BD"
             ]
+          },
+          {
+            "type": "length_ratio",
+            "segments": [
+              "AB",
+              "AC"
+            ],
+            "value": 0.254,
+            "tolerance": 0.02
           }
         ],
         "min_phone_font_px": 13.13
       },
-      "sha256": "f6f9b552c4d91219ee27e0a36894092e05e3f92d2434745d6493853f3ba70eed",
+      "sha256": "7eb4fc8cfcb16ef6b7be56a87363e0aad8ae0f40c851231a3ac69797a93ed4ea",
       "width": 600,
       "height": 300
     }
@@ -280,9 +361,9 @@
       "backend_resources/sample_papers/Math - Sec2 - SA2 - 2023 - Zhonghua Sec.pdf"
     ],
     "created_at": "2026-10-14T14:30:00+08:00",
-    "authored_by": "OpenAI Codex",
+    "authored_by": "Codex",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": "Diagram regenerated from the content data with nextscholar-right-triangle-svg-v2; awaiting Mathematics and editorial review."
+    "review_notes": null
   }
 }
