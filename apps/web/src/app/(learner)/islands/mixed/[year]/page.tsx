@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { MathsMockLink } from "@/living-islands/screens/mocks/maths-mock-live";
 import { notFound } from "next/navigation";
 import { requireEnrolledLearner } from "@/lib/auth/learner";
 import { getVerifiedSession } from "@/lib/auth/session";
@@ -9,9 +8,21 @@ import {
   getServerProgress,
   ServerLearningApiError,
 } from "@/lib/server/learning-api";
+import { RouteShell } from "@/living-islands/components/route-shell";
+import { RS } from "@/living-islands/components/route-shell-styles";
+
+import { pilotDay } from "../../pilot-day";
 
 export const dynamic = "force-dynamic";
 export const metadata = { title: "Mixed problems" };
+
+const LESSON_STATE: Record<string, string> = {
+  not_started: "Not started",
+  in_progress: "In progress",
+  practice_completed: "Practice done",
+  proficient: "Practice done",
+  mastered: "Mastered",
+};
 
 export default async function MixedIslandPage({
   params,
@@ -47,53 +58,82 @@ export default async function MixedIslandPage({
     checkpoint?.last_session_id && checkpoint.state === "in_progress"
       ? `/islands/checkpoints/${checkpoint.last_session_id}`
       : `/islands/checkpoints/start/${unit.stable_key}`;
+  const practised = ["practice_completed", "proficient", "mastered"].includes(
+    lesson.progress_state,
+  );
   return (
-    <main
-      id="main-content"
-      className="mx-auto max-w-3xl space-y-6 p-6 text-[#0f3d40]"
+    <RouteShell
+      studentId={learner.profile.learner_id}
+      today={learner.clock?.local_date ?? pilotDay()}
     >
-      <Link href="/islands" className="underline">
-        Back to the map
-      </Link>
-      <p>Secondary {year} · Final island</p>
-      <h1 className="text-3xl font-bold">Mixed problems</h1>
-      <p>Bring together what you have learned across this year’s topics.</p>
-      <section className="space-y-3 rounded-3xl border p-6">
-        <h2 className="text-xl font-bold">{lesson.title}</h2>
-        <p>{lesson.summary}</p>
-        <p>
-          {lesson.progress_state === "mastered"
-            ? "Mastered"
-            : lesson.progress_state === "proficient"
-              ? "Practice complete"
-              : "Worked example and practice"}
-        </p>
-        <Link
-          className="inline-block rounded-xl bg-[#007f78] px-5 py-3 font-bold text-white"
-          href={`/islands/lessons/${lesson.stable_key}`}
-        >
-          Open lesson and practice
+      <div className={RS.page}>
+        <Link href="/islands" className={RS.back}>
+          ‹ Back to the map
         </Link>
-      </section>
-      <section className="space-y-3 rounded-3xl border p-6">
-        <h2 className="text-xl font-bold">Checkpoint</h2>
-        <p>{unit.checkpoint_question_count} mixed questions</p>
-        {checkpoint?.state === "passed" ? (
-          <p role="status">Mixed problems mastered</p>
-        ) : checkpoint?.available || checkpoint?.state === "in_progress" ? (
+        <div className="flex flex-col gap-1">
+          <p className={RS.eyebrow}>
+            Secondary {year} · Final island · M{year}
+          </p>
+          <h1 className={RS.title}>Mixed problems</h1>
+          <p className={RS.lead}>
+            Bring together what you have learned across this year’s topics. Each
+            question links two or three topics in parts.
+          </p>
+        </div>
+        <section className={RS.card} aria-labelledby="mixed-lesson">
+          <span className={practised ? RS.done : RS.chip}>
+            Lesson · {LESSON_STATE[lesson.progress_state] ?? "Not started"}
+          </span>
+          <h2 id="mixed-lesson" className={RS.h2}>
+            {lesson.title}
+          </h2>
+          <p className={RS.text}>{lesson.summary}</p>
+          <p className={RS.small}>
+            Worked examples, then {lesson.required_practice_count} practice
+            questions · about {lesson.estimated_minutes} min to read
+          </p>
           <Link
-            className="inline-block rounded-xl bg-[#007f78] px-5 py-3 font-bold text-white"
-            href={checkpointHref}
+            className={RS.primary}
+            href={`/islands/lessons/${lesson.stable_key}`}
           >
-            {checkpoint.state === "in_progress"
-              ? "Resume checkpoint"
-              : "Start checkpoint"}
+            {practised ? "Open lesson and practice" : "Start the lesson"}
           </Link>
-        ) : (
-          <p>Complete the practice to open the checkpoint.</p>
-        )}
-      </section>
-      <MathsMockLink />
-    </main>
+        </section>
+        <section className={RS.sea} aria-labelledby="mixed-checkpoint">
+          <span className={RS.chipOnSea}>
+            Checkpoint ·{" "}
+            {checkpoint?.state === "passed"
+              ? "Passed"
+              : checkpoint?.state === "in_progress"
+                ? "In progress"
+                : checkpoint?.available
+                  ? "Ready"
+                  : "Locked"}
+          </span>
+          <h2 id="mixed-checkpoint" className={RS.h2}>
+            Checkpoint
+          </h2>
+          <p className={RS.text}>
+            {unit.checkpoint_question_count} mixed questions. Passing it masters
+            this island; your topic islands keep their own progress.
+          </p>
+          {checkpoint?.state === "passed" ? (
+            <p role="status" className={RS.text}>
+              Mixed problems mastered
+            </p>
+          ) : checkpoint?.available || checkpoint?.state === "in_progress" ? (
+            <Link className={RS.teal} href={checkpointHref}>
+              {checkpoint.state === "in_progress"
+                ? "Resume checkpoint"
+                : "Start checkpoint"}
+            </Link>
+          ) : (
+            <p className={RS.small}>
+              Complete the practice to open the checkpoint.
+            </p>
+          )}
+        </section>
+      </div>
+    </RouteShell>
   );
 }

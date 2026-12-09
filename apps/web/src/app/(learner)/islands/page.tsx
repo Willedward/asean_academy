@@ -34,7 +34,10 @@ export const dynamic = "force-dynamic";
  */
 export default async function LivingIslandsPage({ searchParams }: PageProps<"/islands">) {
   if (!livingIslandsUiEnabled()) notFound();
-  const openOn = (await searchParams).subject === "english" ? "english" : "maths";
+  const query = await searchParams;
+  const openOn = query.subject === "english" ? "english" : "maths";
+  /* "/islands?page=practise": standalone screens (mocks, mixed islands) link back to a page of the shell */
+  const openPage = typeof query.page === "string" && ["plan", "practise", "me"].includes(query.page) ? (query.page as "plan" | "practise" | "me") : undefined;
 
   const learner = await requireEnrolledLearner("/islands");
   const session = await getVerifiedSession();
@@ -133,6 +136,7 @@ export default async function LivingIslandsPage({ searchParams }: PageProps<"/is
       gatMode={result.gatMode}
       english={result.english}
       openOn={openOn}
+      openPage={openPage}
     />
   );
 }

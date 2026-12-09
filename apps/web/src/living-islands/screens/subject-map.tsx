@@ -1,5 +1,5 @@
 "use client";
-import { MixedIslandLink } from "../components/mixed-island-link";
+import { MixedIslandsLayer, useMixedMarks, type MixedMark } from "../components/mixed-island";
 
 import { planGate } from "../billing/plan-store";
 import { memo, useCallback, useEffect, useEffectEvent, useImperativeHandle, useLayoutEffect, useRef, useState, type PointerEvent as ReactPointerEvent, type ReactNode, type Ref } from "react";
@@ -73,8 +73,8 @@ function flyClass(stage: FlightStage, left: boolean, bird: number) {
 
 /** One region of the map: its art, its tap targets and the standing hornbill. Memoised, so the flight, the clouds
  * and the card fades don't re-render the art (perf P-08). */
-const RegionStrip = memo(function RegionStrip({ s, current, places, dusk, leg, legMoving, spot, birdStage, restHidden, mood, label, onTap, onHover, restRef }: {
-  s: Subject; current: boolean; places: MapPlace[]; dusk: boolean; leg: number; legMoving: boolean; spot: HornbillSpot; birdStage: Stage;
+const RegionStrip = memo(function RegionStrip({ s, current, places, dusk, leg, legMoving, spot, birdStage, restHidden, mood, label, mixed, onTap, onHover, restRef }: {
+  s: Subject; current: boolean; places: MapPlace[]; dusk: boolean; leg: number; legMoving: boolean; spot: HornbillSpot; birdStage: Stage; mixed?: MixedMark[];
   restHidden: boolean; mood: StandMood; label?: string;
   onTap: (p: MapPlace) => void; onHover: (p: MapPlace | null) => void; restRef: (s: Subject, el: SVGGElement | null) => void;
 }) {
@@ -90,6 +90,7 @@ const RegionStrip = memo(function RegionStrip({ s, current, places, dusk, leg, l
           <RegionArt subject={s} places={places} dusk={dusk} />
         </div>
         <MemoHotspots places={places} onTap={onTap} onHover={onHover} />
+        {mixed && <MixedIslandsLayer marks={mixed} />}
         <StandingHornbill ref={(el) => restRef(s, el)} stage={birdStage} spot={spot} hidden={restHidden} mood={mood} label={label} />
       </div>
     </div>
@@ -157,6 +158,7 @@ export function SubjectMap({
   covered?: boolean;
 }) {
   const liveData = useLiveData();
+  const mixedMarks = useMixedMarks(map);
   const [current, setCurrent] = useState<Subject>(map.current);
   /* the tab pill moves as soon as you tap, while the map itself changes behind the clouds */
   const [selected, setSelected] = useState<Subject>(map.current);
@@ -789,8 +791,7 @@ export function SubjectMap({
     );
   }
 
-  const hasMixedIsland = current === "maths" && !!liveData?.mixedIslands?.some((item) => item.year === leg + 1);
-  const mapHeight = STAGE_H + (hasMixedIsland && !zoom ? 120 : 0);
+  const mapHeight = STAGE_H;
   return (
     <div ref={boxRef} className="li-sea-bg relative w-full overflow-clip rounded-[20px] bg-[#a8e0d7]" style={{ aspectRatio: `${STAGE_W} / ${mapHeight}` }}>
       <div ref={stageRef} className="li-stage" style={{ transform: `scale(${scale})`, height: mapHeight }}
@@ -835,6 +836,7 @@ export function SubjectMap({
               restHidden={restHidden === "all" || restHidden === s}
               mood={mood}
               label={s === current ? birdLabel : undefined}
+              mixed={s === "maths" ? mixedMarks : undefined}
               onTap={onTapStable}
               onHover={onHoverStable}
               restRef={setRestRef}
@@ -853,7 +855,6 @@ export function SubjectMap({
             ? <button type="button" className="li-legbtn right-3" onClick={() => goLeg(1)}>Level 2 ›</button>
             : <button type="button" className="li-legbtn left-3" onClick={() => goLeg(0)}>‹ Level 1</button>
         )}
-        {hasMixedIsland && !zoom && <div className="absolute inset-x-6 z-10" style={{ top: STAGE_H + 8 }}><MixedIslandLink year={leg + 1} /></div>}
         {tip && <MapTip text={tip.text} x={tip.x} y={tip.y} />}
         {popup && <MapPopup place={popup.place} at={popup.at} onClose={() => setPopup(null)} onAction={act} />}
         {bubble && <HornbillBubble text={bubble} x={bubbleAt.x} y={bubbleAt.y} />}

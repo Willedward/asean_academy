@@ -8,6 +8,8 @@ import {
   type ContentBlock,
 } from "@/components/math-content";
 
+import { RS } from "../../components/route-shell-styles";
+
 type Result = {
   marks_awarded: number;
   marks_available: number;
@@ -29,6 +31,7 @@ type Item = {
 };
 type Session = {
   session_id: string;
+  paper_key: string;
   title: string;
   instructions: string;
   status: string;
@@ -39,20 +42,18 @@ type Session = {
   answers: Record<string, Saved>;
   result: Result | null;
 };
-type Availability = {
+type Paper = {
+  paper_key: string;
+  title: string;
   available: boolean;
+  question_count: number;
+  marks: number;
+  duration_seconds: number;
   open_session_id?: string | null;
-  paper?: {
-    title: string;
-    question_count: number;
-    marks: number;
-    duration_seconds: number;
-  };
   history: { session_id: string; started_at: string; result: Result }[];
 };
+type Availability = { available: boolean; papers: Paper[] };
 const EMPTY: Saved = { answers: {}, flagged: false };
-const BUTTON =
-  "min-h-11 rounded-xl border border-[#0f3d40] px-4 py-2 font-semibold disabled:opacity-50";
 
 async function api<T>(
   path: string,
@@ -79,29 +80,40 @@ async function api<T>(
   return data as T;
 }
 
-/** Shared entry for each year's island and the live Practise page; absent while closed. */
+const clock = (seconds: number) =>
+  `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`;
+
+/** The entry on the live Practise page; absent while mocks are closed. Never shown on an island. */
 export function MathsMockLink() {
-  const [available, setAvailable] = useState(false);
+  const [papers, setPapers] = useState<Paper[] | null>(null);
   useEffect(() => {
     let active = true;
     api<Availability>("/availability")
       .then((data) => {
-        if (active) setAvailable(data.available || !!data.open_session_id);
+        if (active && data.available) setPapers(data.papers);
       })
       .catch(() => {});
     return () => {
       active = false;
     };
   }, []);
-  if (!available) return null;
+  if (!papers?.length) return null;
+  const open = papers.filter((p) => p.open_session_id).length;
   return (
-    <section className="space-y-3 rounded-3xl border bg-white p-6">
-      <h2 className="text-xl font-bold">Maths mock: Sec 3 entry</h2>
-      <p>A timed paper covering both years, including mixed problems.</p>
-      <Link className={`${BUTTON} inline-block`} href="/islands/maths/mocks">
-        Open maths mock
+    <div className="rounded-[18px] border border-[#e4e1d8] bg-white p-5">
+      <h2 className="text-[21px] font-bold">Maths mocks</h2>
+      <p className="mt-2 text-[15px]">
+        {papers.length} timed Sec 3-entry papers covering both years, including
+        mixed problems.
+        {open ? ` ${open} in progress.` : ""}
+      </p>
+      <Link
+        className="mt-4 inline-flex min-h-11 items-center rounded-[12px] bg-[#0f3d40] px-5 font-bold text-white"
+        href="/islands/maths/mocks"
+      >
+        Open maths mocks
       </Link>
-    </section>
+    </div>
   );
 }
 
@@ -116,7 +128,7 @@ export function MathsMockLive() {
   const [confirm, setConfirm] = useState(false);
   const [seconds, setSeconds] = useState(0);
   const busyRef = useRef(false);
-  const startKey = useRef<string | null>(null);
+  const startKeys = useRef<Record<string, string>>({});
 
   const receive = useCallback((next: Session, at = 1) => {
     setSession(next);
@@ -209,33 +221,55 @@ export function MathsMockLive() {
       receive(next, at);
     });
   }
+  const openSession = (id: string) =>
+    void run(async () =>
+      receive(await api<Session>(`/sessions/${encodeURIComponent(id)}`)),
+    );
+  const start = (paper: string) =>
+    void run(async () => {
+      startKeys.current[paper] ??= crypto.randomUUID();
+      receive(
+        await api<Session>(
+          "/sessions",
+          "POST",
+          { paper_key: paper },
+          startKeys.current[paper],
+        ),
+      );
+    });
   const item = session?.items[position - 1];
   const scope = session
     ? { kind: "maths_mock" as const, stableKey: session.session_id }
     : undefined;
+  const isAnswered = (index: number) =>
+    !!session?.items[index]?.parts.every((part) =>
+      session.answers[String(index + 1)]?.answers[
+        String(part.position)
+      ]?.trim(),
+    );
   const answered =
-    session?.items.filter((q, index) =>
-      q.parts.every((part) =>
-        session.answers[String(index + 1)]?.answers[
-          String(part.position)
-        ]?.trim(),
-      ),
-    ).length ?? 0;
+    session?.items.filter((_, index) => isAnswered(index)).length ?? 0;
+  const lowTime = seconds > 0 && seconds <= 300;
 
   return (
-    <main
-      id="main-content"
-      className="mx-auto max-w-4xl space-y-6 p-4 text-[#0f3d40] sm:p-8"
-    >
-      <Link href="/islands" className="underline">
-        Back to the map
-      </Link>
-      <h1 className="text-3xl font-bold">Maths mock: Sec 3 entry</h1>
+    <div className={RS.page}>
+      {!session?.status || session.status !== "in_progress" ? (
+        <a
+          href={session ? "/islands/maths/mocks" : "/islands?page=practise"}
+          className={RS.back}
+        >
+          ‹ Back to {session ? "maths mocks" : "Practise"}
+        </a>
+      ) : null}
       {error && (
-        <div role="alert" className="space-y-2 rounded-xl bg-red-50 p-4">
-          <p>{error}</p>
+        <div
+          role="alert"
+          className="flex flex-col gap-2 rounded-[1rem] border border-[#f0c4b4] bg-[#fbe4dc] px-4 py-3 text-[#8a3418]"
+        >
+          <p className="m-0">{error}</p>
           <button
-            className={BUTTON}
+            type="button"
+            className={RS.quiet}
             disabled={busy}
             onClick={() => void load()}
           >
@@ -243,187 +277,232 @@ export function MathsMockLive() {
           </button>
         </div>
       )}
+      {!session && (
+        <div className="flex flex-col gap-1">
+          <p className={RS.eyebrow}>Practise · Sec 3 entry</p>
+          <h1 className={RS.title}>Maths mocks</h1>
+          <p className={RS.lead}>
+            Four timed papers. Each is 120 minutes and 80 marks, half Secondary 1
+            and half Secondary 2, with easy, mixed and hard questions.
+          </p>
+        </div>
+      )}
       {!session && !availability && !error && (
-        <p role="status">Loading maths mocks…</p>
+        <p role="status" className={RS.small}>
+          Loading maths mocks…
+        </p>
       )}
       {!session && availability && (
-        <section className="space-y-4 rounded-3xl border bg-white p-6">
-          {availability.paper && (
-            <>
-              <h2 className="text-xl font-bold">{availability.paper.title}</h2>
-              <p>
-                {availability.paper.question_count} questions ·{" "}
-                {availability.paper.marks} marks ·{" "}
-                {availability.paper.duration_seconds / 60} minutes
-              </p>
-              <p>
-                Use paper for working and enter final answers for every part. No
-                calculator, hints or tutor. The timer continues if you leave.
-                Some ordinary practice questions may appear again.
-              </p>
-              <p>
-                Results score final answers only; written working is not marked.
-                This practice format follows past candidates’ reports.
-              </p>
-            </>
+        <>
+          {availability.papers.length === 0 && (
+            <section className={RS.card}>
+              <p className={RS.text}>Maths mocks are not open yet.</p>
+            </section>
           )}
-          {availability.open_session_id ? (
-            <button
-              className={BUTTON}
-              disabled={busy}
-              onClick={() =>
-                void run(async () =>
-                  receive(
-                    await api<Session>(
-                      `/sessions/${availability.open_session_id}`,
-                    ),
-                  ),
-                )
-              }
-            >
-              Resume maths mock
-            </button>
-          ) : availability.available ? (
-            <button
-              className={BUTTON}
-              disabled={busy}
-              onClick={() =>
-                void run(async () => {
-                  startKey.current ??= crypto.randomUUID();
-                  receive(
-                    await api<Session>(
-                      "/sessions",
-                      "POST",
-                      undefined,
-                      startKey.current,
-                    ),
-                  );
-                })
-              }
-            >
-              Start timed mock
-            </button>
-          ) : (
-            <p>Maths mocks are not open yet.</p>
-          )}
-          {availability.history.length > 0 && (
-            <>
-              <h2 className="text-xl font-bold">Previous attempts</h2>
-              <ul className="space-y-2">
-                {availability.history.map((attempt) => (
-                  <li key={attempt.session_id}>
+          <ul
+            aria-label="Maths mock papers"
+            className="m-0 grid list-none gap-4 p-0 md:grid-cols-2"
+          >
+            {availability.papers.map((paper) => {
+              const best = paper.history.reduce<Result | null>(
+                (top, attempt) =>
+                  !top || attempt.result.marks_awarded > top.marks_awarded
+                    ? attempt.result
+                    : top,
+                null,
+              );
+              return (
+                <li key={paper.paper_key} className={RS.card}>
+                  <span className={paper.open_session_id ? RS.chip : best ? RS.done : RS.chip}>
+                    {paper.open_session_id
+                      ? "In progress"
+                      : best
+                        ? `Best ${best.marks_awarded} / ${best.marks_available}`
+                        : "Not started"}
+                  </span>
+                  <h2 className={RS.h2}>{paper.title}</h2>
+                  <p className={RS.small}>
+                    {paper.question_count} questions · {paper.marks} marks ·{" "}
+                    {paper.duration_seconds / 60} minutes
+                  </p>
+                  {paper.open_session_id ? (
                     <button
-                      className={`${BUTTON} text-left`}
+                      type="button"
+                      className={RS.primary}
                       disabled={busy}
-                      onClick={() =>
-                        void run(async () =>
-                          receive(
-                            await api<Session>(
-                              `/sessions/${attempt.session_id}`,
-                            ),
-                          ),
-                        )
-                      }
+                      onClick={() => openSession(paper.open_session_id!)}
                     >
-                      {new Date(attempt.started_at).toLocaleDateString()} ·{" "}
-                      {attempt.result.marks_awarded}/
-                      {attempt.result.marks_available} marks
+                      Resume {paper.title.split(":")[0]}
                     </button>
-                  </li>
-                ))}
-              </ul>
-            </>
-          )}
-        </section>
+                  ) : paper.available ? (
+                    <button
+                      type="button"
+                      className={RS.primary}
+                      disabled={busy}
+                      onClick={() => start(paper.paper_key)}
+                    >
+                      Start {paper.title.split(":")[0]}
+                    </button>
+                  ) : (
+                    <p className={RS.small}>This paper is closed.</p>
+                  )}
+                  {paper.history.length > 0 && (
+                    <div className="flex flex-col gap-1.5 border-t border-[#e4e1d8] pt-2.5">
+                      <h3 className="m-0 text-[13px] font-extrabold text-[#4e6667]">
+                        Past attempts
+                      </h3>
+                      <ul className="m-0 flex list-none flex-col gap-1 p-0">
+                        {paper.history.map((attempt) => (
+                          <li key={attempt.session_id}>
+                            <button
+                              type="button"
+                              className="flex min-h-11 w-full cursor-pointer items-center justify-between gap-2 rounded-[12px] bg-[#fbfaf7] px-3 text-left text-[14px] font-bold text-[#0f3d40] hover:bg-[#f6f4ee] focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-ns-ink"
+                              disabled={busy}
+                              onClick={() => openSession(attempt.session_id)}
+                            >
+                              <span>
+                                {new Date(attempt.started_at).toLocaleDateString()}
+                              </span>
+                              <span>
+                                {attempt.result.marks_awarded} /{" "}
+                                {attempt.result.marks_available} marks
+                              </span>
+                            </button>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
+                </li>
+              );
+            })}
+          </ul>
+          <section className={RS.sea}>
+            <h2 className={RS.h2}>Before you start</h2>
+            <p className={RS.text}>
+              Use paper for working and enter the final answer for every part.
+              No calculator, hints or tutor. The timer keeps running if you
+              leave, and you can resume where you stopped. Only final answers
+              are marked; your working is not. Results do not change your
+              lessons, checkpoints or plan.
+            </p>
+          </section>
+        </>
       )}
       {session?.result && (
-        <section
-          className="space-y-4 rounded-3xl border bg-white p-6"
-          aria-label="Mock result"
-        >
-          <h2 className="text-2xl font-bold">
+        <section className={RS.card} aria-label="Mock result">
+          <p className={RS.eyebrow}>{session.title}</p>
+          <h1 className={`${RS.title}`}>
             {session.result.expired ? "Time is up" : "Mock complete"}
-          </h2>
-          <p className="text-2xl">
-            {session.result.marks_awarded} / {session.result.marks_available}{" "}
-            marks
+          </h1>
+          <p className="li-display m-0 text-[44px] leading-none text-[#0f3d40]">
+            {session.result.marks_awarded}
+            <span className="text-[24px] text-[#4e6667]">
+              {" "}
+              / {session.result.marks_available} marks
+            </span>
           </p>
-          <p>
+          <p className={RS.text}>
             Final answers scored. Your written working has not been marked. This
             result does not change lesson mastery, checkpoints, your plan or Try
             again.
           </p>
-          <Link href="/islands/mixed/1" className="block underline">
-            Secondary 1 Mixed problems
-          </Link>
-          <Link href="/islands/mixed/2" className="block underline">
-            Secondary 2 Mixed problems
-          </Link>
-          <a href="/islands/maths/mocks" className="block underline">
-            Back to maths mocks
-          </a>
+          <div className="flex flex-wrap gap-2.5">
+            <a href="/islands/maths/mocks" className={RS.primary}>
+              Back to maths mocks
+            </a>
+            <a href="/islands?page=practise" className={RS.quiet}>
+              Back to Practise
+            </a>
+          </div>
         </section>
       )}
       {session?.status === "in_progress" && item && (
         <>
-          <div className="flex flex-wrap justify-between gap-2 rounded-xl bg-[#e5f1ef] p-4">
-            <p aria-label="Time remaining">
-              {Math.floor(seconds / 60)}:{String(seconds % 60).padStart(2, "0")}{" "}
-              remaining
-            </p>
-            <p>
-              {answered}/{session.items.length} questions saved with all parts
-              answered
+          <div className="sticky top-0 z-10 -mx-4 flex flex-wrap items-center justify-between gap-2 border-b border-[#e4e1d8] bg-[#fffaf0]/95 px-4 py-2.5 md:-mx-8 md:px-8">
+            <div className="flex min-w-0 flex-col">
+              <p className={RS.eyebrow}>{session.title}</p>
+              <p className="m-0 text-[14px] font-bold text-[#4e6667]">
+                {answered} of {session.items.length} questions fully answered
+              </p>
+            </div>
+            <p
+              aria-label="Time remaining"
+              className={`m-0 rounded-full px-3.5 py-1.5 text-[18px] font-black tabular-nums ${lowTime ? "bg-[#fbe4dc] text-[#8a3418]" : "bg-[#e6f0ef] text-[#0f3d40]"}`}
+            >
+              {clock(seconds)} remaining
             </p>
           </div>
-          <p className="text-sm">
-            {session.instructions} Save your answer before leaving this page.
-          </p>
-          <nav aria-label="Questions" className="flex flex-wrap gap-2">
-            {session.items.map((_, index) => (
-              <button
-                className={BUTTON}
-                disabled={busy}
-                key={index}
-                aria-current={position === index + 1 ? "step" : undefined}
-                onClick={() => move(index + 1)}
-              >
-                {index + 1}
-                {session.answers[String(index + 1)]?.flagged ? " ⚑" : ""}
-              </button>
-            ))}
+          <nav
+            aria-label="Questions"
+            className="flex flex-wrap gap-1.5"
+          >
+            {session.items.map((_, index) => {
+              const current = position === index + 1;
+              const flagged = session.answers[String(index + 1)]?.flagged;
+              return (
+                <button
+                  type="button"
+                  disabled={busy}
+                  key={index}
+                  aria-current={current ? "step" : undefined}
+                  aria-label={`Question ${index + 1}${isAnswered(index) ? ", answered" : ""}${flagged ? ", flagged" : ""}`}
+                  onClick={() => move(index + 1)}
+                  className={`relative flex size-11 cursor-pointer items-center justify-center rounded-full border-2 text-[14px] font-black focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-ns-ink ${current ? "border-ns-dark bg-[#f2a93b] text-ns-ink" : isAnswered(index) ? "border-[#17796f] bg-[#e6f0ef] text-[#17796f]" : "border-[#e2d5b8] bg-white text-[#0f3d40]"}`}
+                >
+                  {index + 1}
+                  {flagged ? (
+                    <span
+                      aria-hidden="true"
+                      className="absolute -top-1 -right-1 size-3.5 rounded-full border-2 border-white bg-[#b5462d]"
+                    />
+                  ) : null}
+                </button>
+              );
+            })}
           </nav>
-          <section className="space-y-5 rounded-3xl border bg-white p-5 sm:p-8">
-            <h2 className="text-2xl font-bold">
-              Question {position} of {session.items.length}
-            </h2>
-            <p>{item.total_marks} marks</p>
-            <div>
+          <section
+            className={`${RS.card} gap-4 px-5 py-5 md:px-7`}
+            aria-labelledby="mock-question"
+          >
+            <div className="flex flex-wrap items-baseline justify-between gap-2">
+              <h2 id="mock-question" className={RS.h2}>
+                Question {position} of {session.items.length}
+              </h2>
+              <span className={RS.chip}>{item.total_marks} marks</span>
+            </div>
+            <div className="rounded-[0.75rem] border-l-[3px] border-[#1b7f88] bg-[#fbfaf7] px-3.5 py-2.5 text-[16px] leading-[1.6]">
               <MathContent
                 blocks={item.stem}
                 assets={item.assets}
                 assetScope={scope}
               />
             </div>
-            <fieldset disabled={busy} className="space-y-5">
+            <fieldset disabled={busy} className="m-0 flex flex-col gap-4 border-0 p-0">
               {item.parts.map((part) => (
-                <div className="space-y-2" key={part.position}>
-                  <div>
+                <div className="flex flex-col gap-2" key={part.position}>
+                  <div className="text-[16px] leading-[1.6]">
                     <strong>{part.label} </strong>
                     <MathContent
                       blocks={part.prompt}
                       assets={item.assets}
                       assetScope={scope}
                     />
-                    <span> ({part.marks} marks)</span>
+                    <span className="text-[14px] text-[#4e6667]">
+                      {" "}
+                      ({part.marks} {part.marks === 1 ? "mark" : "marks"})
+                    </span>
                   </div>
-                  <label className="block" htmlFor={`answer-${part.position}`}>
+                  <label
+                    className="text-[14px] font-extrabold text-[#0f3d40]"
+                    htmlFor={`answer-${part.position}`}
+                  >
                     Answer {part.label || part.position}
                     {part.exact_form ? " (exact form)" : ""}
                   </label>
                   <input
                     id={`answer-${part.position}`}
-                    className="min-h-12 w-full rounded-xl border border-[#819b99] px-4"
+                    className="min-h-12 w-full rounded-[12px] border-2 border-[#e2d5b8] bg-white px-4 text-[16px] text-[#0f3d40] focus-visible:border-[#1b7f88] focus-visible:outline-3 focus-visible:outline-offset-1 focus-visible:outline-[#9bdccf]"
                     maxLength={500}
                     value={draft.answers[String(part.position)] ?? ""}
                     placeholder={part.input_placeholder}
@@ -440,9 +519,10 @@ export function MathsMockLive() {
                   />
                 </div>
               ))}
-              <label className="flex min-h-11 items-center gap-3">
+              <label className="flex min-h-11 items-center gap-3 text-[15px] font-bold">
                 <input
                   type="checkbox"
+                  className="size-5 accent-[#b5462d]"
                   checked={draft.flagged}
                   onChange={(event) => {
                     setDraft({ ...draft, flagged: event.target.checked });
@@ -452,19 +532,21 @@ export function MathsMockLive() {
                 Flag to revisit
               </label>
             </fieldset>
-            <p role="status">
+            <p role="status" className={RS.small}>
               {busy ? "Saving…" : dirty ? "Unsaved changes" : "Saved"}
             </p>
-            <div className="flex flex-wrap gap-3">
+            <div className="flex flex-wrap gap-2.5">
               <button
-                className={BUTTON}
+                type="button"
+                className={RS.quiet}
                 disabled={busy || position === 1}
                 onClick={() => move(position - 1)}
               >
                 Previous
               </button>
               <button
-                className={`${BUTTON} bg-[#0f3d40] text-white`}
+                type="button"
+                className={RS.teal}
                 disabled={busy}
                 onClick={() =>
                   void run(async () => {
@@ -475,7 +557,8 @@ export function MathsMockLive() {
                 Save answer
               </button>
               <button
-                className={BUTTON}
+                type="button"
+                className={RS.primary}
                 disabled={busy || position === session.items.length}
                 onClick={() => move(position + 1)}
               >
@@ -483,52 +566,57 @@ export function MathsMockLive() {
               </button>
             </div>
           </section>
+          <p className={RS.small}>
+            {session.instructions} Save your answer before leaving this page.
+          </p>
           {!confirm ? (
             <button
-              className={BUTTON}
+              type="button"
+              className={RS.quiet}
               disabled={busy}
               onClick={() => setConfirm(true)}
             >
               Finish mock
             </button>
           ) : (
-            <section
-              aria-label="Confirm submission"
-              className="space-y-3 rounded-xl border p-5"
-            >
-              <p>
+            <section aria-label="Confirm submission" className={RS.sea}>
+              <p className={RS.text}>
                 Submit all saved answers? Unanswered parts receive zero marks.
                 You cannot change answers afterwards.
               </p>
-              <button
-                className={`${BUTTON} mr-3 bg-[#0f3d40] text-white`}
-                disabled={busy}
-                onClick={() =>
-                  void run(async () => {
-                    const current = await save();
-                    receive(
-                      await api<Session>(
-                        `/sessions/${current.session_id}/submit`,
-                        "POST",
-                      ),
-                    );
-                    setConfirm(false);
-                  })
-                }
-              >
-                Submit mock
-              </button>
-              <button
-                className={BUTTON}
-                disabled={busy}
-                onClick={() => setConfirm(false)}
-              >
-                Keep working
-              </button>
+              <div className="flex flex-wrap gap-2.5">
+                <button
+                  type="button"
+                  className={RS.primary}
+                  disabled={busy}
+                  onClick={() =>
+                    void run(async () => {
+                      const current = await save();
+                      receive(
+                        await api<Session>(
+                          `/sessions/${current.session_id}/submit`,
+                          "POST",
+                        ),
+                      );
+                      setConfirm(false);
+                    })
+                  }
+                >
+                  Submit mock
+                </button>
+                <button
+                  type="button"
+                  className={RS.quiet}
+                  disabled={busy}
+                  onClick={() => setConfirm(false)}
+                >
+                  Keep working
+                </button>
+              </div>
             </section>
           )}
         </>
       )}
-    </main>
+    </div>
   );
 }
