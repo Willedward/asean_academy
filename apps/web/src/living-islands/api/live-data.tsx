@@ -13,6 +13,9 @@ export interface LivePreferencesChange { hornbillName?: string; testMonth?: stri
 export interface LiveData {
   /** The server's calendar day, YYYY-MM-DD. */
   today: string;
+  /** The Mixed problems islands the server has for this learner. `state` is the checkpoint's; `unlocked` and
+   *  `lessonState` are the worked-example lesson's. */
+  mixedIslands?: { year: number; state: string; lessonKey: string; unlocked: boolean; lessonState: string }[];
   /** The Me page's maths numbers (api/progress.ts mathsDataFromApi). */
   maths: MathsData;
   /** The learner's email (the Google account they sign in with). */

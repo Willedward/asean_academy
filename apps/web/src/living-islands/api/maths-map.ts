@@ -78,7 +78,7 @@ export function liveIslands(maps: CourseMap[], home: LearningHome | null): { isl
   let order = 0;
   for (const map of ordered) {
     const level = levelOf(map.school_level);
-    for (const unit of [...map.units].sort((a, b) => a.position - b.position)) {
+    for (const unit of [...map.units].filter((u) => !u.stable_key.endsWith("-mixed")).sort((a, b) => a.position - b.position)) {
       const index = ISLANDS.findIndex((isl) => isl.level === level && isl.code === topicOf(unit.stable_key));
       if (index < 0) { unmatched.push(unit.stable_key); continue; }
       const lessons: LiveLesson[] = [...unit.lessons].sort((a, b) => a.position - b.position).map((l) => ({

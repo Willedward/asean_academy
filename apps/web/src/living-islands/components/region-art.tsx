@@ -41,7 +41,7 @@ function Tag({ x, y, text, sub, cur }: { x: number; y: number; text: string; sub
 
 
 /* ---------------- maths ---------------- */
-type MiniState = "done" | "cur" | "lock";
+export type MiniState = "done" | "cur" | "lock";
 const mini = (s: PlaceState): MiniState => (s === "done" ? "done" : s === "current" ? "cur" : "lock");
 
 /** A small padlock (cream body, dark outline) for a locked badge. */
@@ -55,10 +55,17 @@ function MiniLock({ x, y }: { x: number; y: number }) {
 }
 
 function IslandOverlay({ i, st }: { i: number; st: MiniState }) {
-  const a = MATHS_ISLAND_ART[i]!, { cx, cy, W, H } = a;
+  const a = MATHS_ISLAND_ART[i]!;
+  return <IslandMarks cx={a.cx} cy={a.cy} W={a.W} H={a.H} label={a.label} badge={String(i + 1)} st={st} />;
+}
+
+/** The progress marks on a maths island: done flag, mist when locked, pulse when current, the numbered (or ticked)
+ *  badge with a padlock when locked, and the name tag. Shared by the 19 topic islands and the Mixed problems islands.
+ *  "open" (Mixed problems only) is a cream badge: you can go there, but it is not where you are. */
+export function IslandMarks({ cx, cy, W, H, label, badge, st }: { cx: number; cy: number; W: number; H: number; label: string; badge: string; st: MiniState | "open" }) {
   const by = r1(cy + H * 0.36);
-  const top = st === "done" ? C.teal : st === "cur" ? C.gold : C.lock, bot = st === "done" ? C.tealD : st === "cur" ? C.goldD : C.lockD;
-  const fx = r1(cx + W * 0.3), w = 18 + a.label.length * 7.6, ly = r1(cy + H * 0.5 + 24);
+  const top = st === "done" ? C.teal : st === "cur" ? C.gold : st === "open" ? C.cream : C.lock, bot = st === "done" ? C.tealD : st === "cur" ? C.goldD : st === "open" ? C.sandD : C.lockD;
+  const fx = r1(cx + W * 0.3), w = 18 + label.length * 7.6, ly = r1(cy + H * 0.5 + 24);
   return (
     <>
       {st === "done" && (
@@ -79,12 +86,12 @@ function IslandOverlay({ i, st }: { i: number; st: MiniState }) {
       <circle className="li-badge" cx={cx} cy={by} r={15} fill={top} stroke={D} strokeWidth={3} />
       {st === "done"
         ? <path d={`M${cx - 6} ${by} L ${cx - 1.5} ${by + 5} L ${cx + 7} ${by - 5}`} stroke="#fff" strokeWidth={3.5} fill="none" strokeLinecap="round" strokeLinejoin="round" />
-        : <T x={cx} y={by + 5} fill={st === "cur" ? C.ink : C.muted} size={15}>{i + 1}</T>}
+        : <T x={cx} y={by + 5} fill={st === "lock" ? C.muted : C.ink} size={badge.length > 2 ? 12 : 15}>{badge}</T>}
       {/* A-15: locked is not shown by grey alone; a small padlock sits on the badge */}
       {st === "lock" && <MiniLock x={cx + 12} y={by + 8} />}
       <g className="li-label" transform={`translate(${cx} ${ly})`} opacity={st === "lock" ? 0.7 : undefined}>
         <rect x={r1(-w / 2)} y={-12} width={r1(w)} height={23} rx={7} fill={C.cream} stroke={D} strokeWidth={2.5} />
-        <T x={0} y={5}>{a.label}</T>
+        <T x={0} y={5}>{label}</T>
       </g>
     </>
   );

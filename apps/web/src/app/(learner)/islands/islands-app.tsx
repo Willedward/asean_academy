@@ -67,6 +67,7 @@ export function LivingIslandsApp({
   gatMode,
   english,
   openOn,
+  openPage,
 }: {
   profile: ApiProfile;
   preferences: ApiPreferences | null;
@@ -86,6 +87,8 @@ export function LivingIslandsApp({
   english: { map: ApiEnglishCourseMap; progress: ApiEnglishProgress } | null;
   /** The subject the map opens on ("/islands?subject=english"). */
   openOn?: "maths" | "english";
+  /** A shell page to open instead of the map ("/islands?page=practise"). */
+  openPage?: "plan" | "practise" | "me";
 }) {
   const router = useRouter();
   const stops = useMemo(
@@ -179,6 +182,15 @@ export function LivingIslandsApp({
     const days = new Set(practiceDays.days);
     return {
       today,
+      mixedIslands: courses.flatMap((course) => course.units
+        .filter((unit) => unit.stable_key.endsWith("-mixed"))
+        .map((unit) => ({
+          year: course.school_level === "secondary_1" ? 1 : 2,
+          lessonKey: unit.lessons[0]!.stable_key,
+          unlocked: unit.lessons[0]!.unlocked,
+          lessonState: unit.lessons[0]!.progress_state,
+          state: progress.checkpoints.find((cp) => cp.unit_key === unit.stable_key)?.state ?? "locked",
+        }))),
       maths: mathsDataFromApi(progress, home, map.islands, map.progress.maths),
       email: profile.email,
       practiceDays: days,
@@ -189,7 +201,7 @@ export function LivingIslandsApp({
       league: hasLeague ? makeLiveLeague(leagueMode ?? "preview") : undefined,
       gat: gatMode,
     };
-  }, [gatMode, hasLeague, home, leagueMode, map, practiceDays, profile.email, progress, reviewDue, savePreferences, today]);
+  }, [courses, gatMode, hasLeague, home, leagueMode, map, practiceDays, profile.email, progress, reviewDue, savePreferences, today]);
 
   const live = useMemo<LiveApp>(
     () => ({
@@ -224,7 +236,7 @@ export function LivingIslandsApp({
         </p>
       }
     >
-      <LivingIslandsLive live={live} openOn={openOn} />
+      <LivingIslandsLive live={live} openOn={openOn} openPage={openPage} />
     </StudentSession>
   );
 }

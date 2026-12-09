@@ -5,14 +5,13 @@ from __future__ import annotations
 from typing import Annotated, Any, Literal
 
 from pydantic import Field, StringConstraints, model_validator
+from question_bank.course_models import LESSON_KEY_PATTERN
 from question_bank.models import QUESTION_KEY_PATTERN
 
 from .contracts import ApiModel
 
 PracticeMode = Literal["guided_practice", "retry_review", "checkpoint"]
 PracticeStage = Literal["guided", "independent", "challenge", "checkpoint", "adaptive"]
-
-LESSON_KEY_PATTERN = r"^[ngs][0-9]+-lesson-[0-9]{2,3}$"
 
 
 class CreatePracticeSessionRequest(ApiModel):

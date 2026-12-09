@@ -1938,6 +1938,91 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/maths-mocks/availability": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Availability */
+        get: operations["getMathsMockAvailability"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/maths-mocks/sessions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Start */
+        post: operations["startMathsMock"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/maths-mocks/sessions/{session_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Session */
+        get: operations["getMathsMock"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/maths-mocks/sessions/{session_id}/responses/{position}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Save */
+        put: operations["saveMathsMockAnswer"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/maths-mocks/sessions/{session_id}/submit": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Submit */
+        post: operations["submitMathsMock"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/me": {
         parameters: {
             query?: never;
@@ -3271,7 +3356,7 @@ export interface components {
              * Content Kind
              * @enum {string}
              */
-            content_kind: "course" | "lesson" | "question" | "english_lesson" | "english_checkpoint_form" | "english_assessment_form" | "english_essay_prompt" | "english_essay_rubric" | "english_passage" | "english_question" | "tutor_grounding" | "gat_question" | "gat_set";
+            content_kind: "course" | "mixed_island" | "maths_mock" | "lesson" | "question" | "english_lesson" | "english_checkpoint_form" | "english_assessment_form" | "english_essay_prompt" | "english_essay_rubric" | "english_passage" | "english_question" | "tutor_grounding" | "gat_question" | "gat_set";
             /** Review Fingerprint */
             review_fingerprint: string;
             /** Source Content Sha256 */
@@ -3575,7 +3660,7 @@ export interface components {
              * Content Kind
              * @enum {string}
              */
-            content_kind: "course" | "lesson" | "question" | "english_lesson" | "english_checkpoint_form" | "english_assessment_form" | "english_essay_prompt" | "english_essay_rubric" | "english_passage" | "english_question" | "tutor_grounding" | "gat_question" | "gat_set";
+            content_kind: "course" | "mixed_island" | "maths_mock" | "lesson" | "question" | "english_lesson" | "english_checkpoint_form" | "english_assessment_form" | "english_essay_prompt" | "english_essay_rubric" | "english_passage" | "english_question" | "tutor_grounding" | "gat_question" | "gat_set";
             /**
              * Created At
              * Format: date-time
@@ -3647,7 +3732,7 @@ export interface components {
              * Content Kind
              * @enum {string}
              */
-            content_kind: "course" | "lesson" | "question" | "english_lesson" | "english_checkpoint_form" | "english_assessment_form" | "english_essay_prompt" | "english_essay_rubric" | "english_passage" | "english_question" | "tutor_grounding" | "gat_question" | "gat_set";
+            content_kind: "course" | "mixed_island" | "maths_mock" | "lesson" | "question" | "english_lesson" | "english_checkpoint_form" | "english_assessment_form" | "english_essay_prompt" | "english_essay_rubric" | "english_passage" | "english_question" | "tutor_grounding" | "gat_question" | "gat_set";
             /** Difficulty */
             difficulty?: number | null;
             editorial_review: components["schemas"]["ContentReviewSummary"] | null;
@@ -3707,7 +3792,7 @@ export interface components {
              * Content Kind
              * @enum {string}
              */
-            content_kind: "course" | "lesson" | "question" | "english_lesson" | "english_checkpoint_form" | "english_assessment_form" | "english_essay_prompt" | "english_essay_rubric" | "english_passage" | "english_question" | "tutor_grounding" | "gat_question" | "gat_set";
+            content_kind: "course" | "mixed_island" | "maths_mock" | "lesson" | "question" | "english_lesson" | "english_checkpoint_form" | "english_assessment_form" | "english_essay_prompt" | "english_essay_rubric" | "english_passage" | "english_question" | "tutor_grounding" | "gat_question" | "gat_set";
             /**
              * Created At
              * Format: date-time
@@ -3785,7 +3870,7 @@ export interface components {
              * Content Kind
              * @enum {string}
              */
-            content_kind: "course" | "lesson" | "question" | "english_lesson" | "english_checkpoint_form" | "english_assessment_form" | "english_essay_prompt" | "english_essay_rubric" | "english_passage" | "english_question" | "tutor_grounding" | "gat_question" | "gat_set";
+            content_kind: "course" | "mixed_island" | "maths_mock" | "lesson" | "question" | "english_lesson" | "english_checkpoint_form" | "english_assessment_form" | "english_essay_prompt" | "english_essay_rubric" | "english_passage" | "english_question" | "tutor_grounding" | "gat_question" | "gat_set";
             /** Review Content */
             review_content: {
                 [key: string]: unknown;
@@ -3822,7 +3907,7 @@ export interface components {
              * Content Kind
              * @enum {string}
              */
-            content_kind: "course" | "lesson" | "question" | "english_lesson" | "english_checkpoint_form" | "english_assessment_form" | "english_essay_prompt" | "english_essay_rubric" | "english_passage" | "english_question" | "tutor_grounding" | "gat_question" | "gat_set";
+            content_kind: "course" | "mixed_island" | "maths_mock" | "lesson" | "question" | "english_lesson" | "english_checkpoint_form" | "english_assessment_form" | "english_essay_prompt" | "english_essay_rubric" | "english_passage" | "english_question" | "tutor_grounding" | "gat_question" | "gat_set";
             /** Public Content */
             public_content: {
                 [key: string]: unknown;
@@ -7017,6 +7102,126 @@ export interface components {
             /** Total Sections */
             total_sections: number;
         };
+        /** MockAsset */
+        MockAsset: {
+            /** Alt Text */
+            alt_text: string;
+            /** Asset Key */
+            asset_key: string;
+            /** Height */
+            height: number | null;
+            /** Width */
+            width: number | null;
+        };
+        /** MockAvailability */
+        MockAvailability: {
+            /** Available */
+            available: boolean;
+            /** Papers */
+            papers: components["schemas"]["MockPaperSummary"][];
+        };
+        /** MockHistoryItem */
+        MockHistoryItem: {
+            result: components["schemas"]["MockResult"];
+            /**
+             * Session Id
+             * Format: uuid
+             */
+            session_id: string;
+            /**
+             * Started At
+             * Format: date-time
+             */
+            started_at: string;
+        };
+        /** MockPaperSummary */
+        MockPaperSummary: {
+            /** Available */
+            available: boolean;
+            /** Duration Seconds */
+            duration_seconds: number;
+            /** History */
+            history: components["schemas"]["MockHistoryItem"][];
+            /** Marks */
+            marks: number;
+            /** Open Session Id */
+            open_session_id?: string | null;
+            /** Paper Key */
+            paper_key: string;
+            /** Question Count */
+            question_count: number;
+            /** Title */
+            title: string;
+        };
+        /** MockQuestion */
+        MockQuestion: {
+            /** Assets */
+            assets: components["schemas"]["MockAsset"][];
+            /** Parts */
+            parts: components["schemas"]["QuestionPartResponse"][];
+            /** Stem */
+            stem: {
+                [key: string]: unknown;
+            }[];
+            /** Total Marks */
+            total_marks: number;
+        };
+        /** MockResult */
+        MockResult: {
+            /** Expired */
+            expired: boolean;
+            /** Marks Available */
+            marks_available: number;
+            /** Marks Awarded */
+            marks_awarded: number;
+        };
+        /** MockSavedAnswer */
+        MockSavedAnswer: {
+            /** Answers */
+            answers: {
+                [key: string]: string;
+            };
+            /** Flagged */
+            flagged: boolean;
+        };
+        /** MockSession */
+        MockSession: {
+            /** Answers */
+            answers: {
+                [key: string]: components["schemas"]["MockSavedAnswer"];
+            };
+            /**
+             * Deadline At
+             * Format: date-time
+             */
+            deadline_at: string;
+            /** Instructions */
+            instructions: string;
+            /** Items */
+            items: components["schemas"]["MockQuestion"][];
+            /** Paper Key */
+            paper_key: string;
+            /** Response Revision */
+            response_revision: number;
+            result: components["schemas"]["MockResult"] | null;
+            /**
+             * Server Time
+             * Format: date-time
+             */
+            server_time: string;
+            /**
+             * Session Id
+             * Format: uuid
+             */
+            session_id: string;
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "in_progress" | "submitted";
+            /** Title */
+            title: string;
+        };
         /** NextActionResponse */
         NextActionResponse: {
             /** Description */
@@ -7850,7 +8055,7 @@ export interface components {
              * Content Kind
              * @enum {string}
              */
-            content_kind: "course" | "lesson" | "question" | "english_lesson" | "english_checkpoint_form" | "english_assessment_form" | "english_essay_prompt" | "english_essay_rubric" | "english_passage" | "english_question" | "tutor_grounding" | "gat_question" | "gat_set";
+            content_kind: "course" | "mixed_island" | "maths_mock" | "lesson" | "question" | "english_lesson" | "english_checkpoint_form" | "english_assessment_form" | "english_essay_prompt" | "english_essay_rubric" | "english_passage" | "english_question" | "tutor_grounding" | "gat_question" | "gat_set";
             /** Reasons */
             reasons: string[];
             /** Review Fingerprint */
@@ -7900,7 +8105,7 @@ export interface components {
              * Content Kind
              * @enum {string}
              */
-            content_kind: "course" | "lesson" | "question" | "english_lesson" | "english_checkpoint_form" | "english_assessment_form" | "english_essay_prompt" | "english_essay_rubric" | "english_passage" | "english_question" | "tutor_grounding" | "gat_question" | "gat_set";
+            content_kind: "course" | "mixed_island" | "maths_mock" | "lesson" | "question" | "english_lesson" | "english_checkpoint_form" | "english_assessment_form" | "english_essay_prompt" | "english_essay_rubric" | "english_passage" | "english_question" | "tutor_grounding" | "gat_question" | "gat_set";
             editorial_review: components["schemas"]["ContentReviewSummary"];
             english_review: components["schemas"]["ContentReviewSummary"];
             lifecycle_request: components["schemas"]["ContentLifecycleSummary"] | null;
@@ -7960,6 +8165,20 @@ export interface components {
             number_max: number;
             /** Number Min */
             number_min: number;
+        };
+        /** SaveAnswer */
+        SaveAnswer: {
+            /** Answers */
+            answers: {
+                [key: string]: string;
+            };
+            /** Expected Revision */
+            expected_revision: number;
+            /**
+             * Flagged
+             * @default false
+             */
+            flagged: boolean;
         };
         /** SaveDiagnosticResponse */
         SaveDiagnosticResponse: {
@@ -8022,6 +8241,11 @@ export interface components {
             revision: number;
             /** Stable Key */
             stable_key: string;
+        };
+        /** StartMock */
+        StartMock: {
+            /** Paper Key */
+            paper_key: string;
         };
         /** StudentUsage */
         StudentUsage: {
@@ -9254,7 +9478,7 @@ export interface operations {
     listContentReviewQueue: {
         parameters: {
             query?: {
-                kind?: ("course" | "lesson" | "question" | "english_lesson" | "english_checkpoint_form" | "english_assessment_form" | "english_essay_prompt" | "english_essay_rubric" | "english_passage" | "english_question" | "tutor_grounding" | "gat_question" | "gat_set") | null;
+                kind?: ("course" | "mixed_island" | "maths_mock" | "lesson" | "question" | "english_lesson" | "english_checkpoint_form" | "english_assessment_form" | "english_essay_prompt" | "english_essay_rubric" | "english_passage" | "english_question" | "tutor_grounding" | "gat_question" | "gat_set") | null;
                 source_status?: string | null;
                 review_state?: ("unreviewed" | "partially_approved" | "approved" | "changes_requested" | "publication_requested" | "retirement_requested" | "published" | "retired") | null;
                 search?: string | null;
@@ -9680,7 +9904,7 @@ export interface operations {
     exportContentReviewCorrections: {
         parameters: {
             query?: {
-                kind?: ("course" | "lesson" | "question" | "english_lesson" | "english_checkpoint_form" | "english_assessment_form" | "english_essay_prompt" | "english_essay_rubric" | "english_passage" | "english_question" | "tutor_grounding" | "gat_question" | "gat_set") | null;
+                kind?: ("course" | "mixed_island" | "maths_mock" | "lesson" | "question" | "english_lesson" | "english_checkpoint_form" | "english_assessment_form" | "english_essay_prompt" | "english_essay_rubric" | "english_passage" | "english_question" | "tutor_grounding" | "gat_question" | "gat_set") | null;
                 search?: string | null;
                 batch_id?: string | null;
                 unit_key?: string | null;
@@ -9894,7 +10118,7 @@ export interface operations {
             query?: never;
             header?: never;
             path: {
-                kind: "course" | "lesson" | "question" | "english_lesson" | "english_checkpoint_form" | "english_assessment_form" | "english_essay_prompt" | "english_essay_rubric" | "english_passage" | "english_question" | "tutor_grounding" | "gat_question" | "gat_set";
+                kind: "course" | "mixed_island" | "maths_mock" | "lesson" | "question" | "english_lesson" | "english_checkpoint_form" | "english_assessment_form" | "english_essay_prompt" | "english_essay_rubric" | "english_passage" | "english_question" | "tutor_grounding" | "gat_question" | "gat_set";
                 stable_key: string;
             };
             cookie?: never;
@@ -10002,7 +10226,7 @@ export interface operations {
             query?: never;
             header?: never;
             path: {
-                kind: "course" | "lesson" | "question" | "english_lesson" | "english_checkpoint_form" | "english_assessment_form" | "english_essay_prompt" | "english_essay_rubric" | "english_passage" | "english_question" | "tutor_grounding" | "gat_question" | "gat_set";
+                kind: "course" | "mixed_island" | "maths_mock" | "lesson" | "question" | "english_lesson" | "english_checkpoint_form" | "english_assessment_form" | "english_essay_prompt" | "english_essay_rubric" | "english_passage" | "english_question" | "tutor_grounding" | "gat_question" | "gat_set";
                 stable_key: string;
             };
             cookie?: never;
@@ -10106,7 +10330,7 @@ export interface operations {
             query?: never;
             header?: never;
             path: {
-                kind: "course" | "lesson" | "question" | "english_lesson" | "english_checkpoint_form" | "english_assessment_form" | "english_essay_prompt" | "english_essay_rubric" | "english_passage" | "english_question" | "tutor_grounding" | "gat_question" | "gat_set";
+                kind: "course" | "mixed_island" | "maths_mock" | "lesson" | "question" | "english_lesson" | "english_checkpoint_form" | "english_assessment_form" | "english_essay_prompt" | "english_essay_rubric" | "english_passage" | "english_question" | "tutor_grounding" | "gat_question" | "gat_set";
                 stable_key: string;
             };
             cookie?: never;
@@ -10210,7 +10434,7 @@ export interface operations {
             query?: never;
             header?: never;
             path: {
-                kind: "course" | "lesson" | "question" | "english_lesson" | "english_checkpoint_form" | "english_assessment_form" | "english_essay_prompt" | "english_essay_rubric" | "english_passage" | "english_question" | "tutor_grounding" | "gat_question" | "gat_set";
+                kind: "course" | "mixed_island" | "maths_mock" | "lesson" | "question" | "english_lesson" | "english_checkpoint_form" | "english_assessment_form" | "english_essay_prompt" | "english_essay_rubric" | "english_passage" | "english_question" | "tutor_grounding" | "gat_question" | "gat_set";
                 stable_key: string;
             };
             cookie?: never;
@@ -14494,7 +14718,7 @@ export interface operations {
             query?: never;
             header?: never;
             path: {
-                content_kind: "lesson" | "question" | "gat_question" | "gat_test" | "gat_practice";
+                content_kind: "lesson" | "question" | "gat_question" | "gat_test" | "gat_practice" | "maths_mock";
                 stable_key: string;
                 asset_key: string;
             };
@@ -21070,6 +21294,528 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["LessonProgressResponse"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Request Entity Too Large */
+            413: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Too Many Requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+        };
+    };
+    getMathsMockAvailability: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MockAvailability"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Request Entity Too Large */
+            413: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Too Many Requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+        };
+    };
+    startMathsMock: {
+        parameters: {
+            query?: never;
+            header: {
+                "Idempotency-Key": string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["StartMock"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MockSession"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Request Entity Too Large */
+            413: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Too Many Requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+        };
+    };
+    getMathsMock: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                session_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MockSession"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Request Entity Too Large */
+            413: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Too Many Requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+        };
+    };
+    saveMathsMockAnswer: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                session_id: string;
+                position: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SaveAnswer"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MockSession"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Request Entity Too Large */
+            413: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Too Many Requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+        };
+    };
+    submitMathsMock: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                session_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MockSession"];
                 };
             };
             /** @description Bad Request */

@@ -288,7 +288,8 @@ def catalogue_review_items(catalogue: CourseCatalogue) -> list[CatalogueReviewIt
 
 def build_catalogue_review_items(catalogue: CourseCatalogue) -> list[CatalogueReviewItem]:
     items = []
-    for report in catalogue.reports.values():
+    source_catalogue = CourseCatalogue(catalogue.repository_root, allow_drafts=True) if catalogue.mixed_islands_enabled else catalogue
+    for report in source_catalogue.reports.values():
         course = report.course
         items.append(
             CatalogueReviewItem(
@@ -334,6 +335,41 @@ def build_catalogue_review_items(catalogue: CourseCatalogue) -> list[CatalogueRe
         )
         for question in catalogue.review_questions
     )
+    from question_bank.course_models import Lesson
+    from question_bank.mixed_islands import MixedEdition
+    for path in sorted((catalogue.repository_root / "backend_resources/courses/g3_math").glob("**/mixed/edition.json")):
+        edition = MixedEdition.model_validate_json(path.read_bytes())
+        lesson_path = next(path.parent.glob("*-lesson-01.json"))
+        lesson = Lesson.model_validate_json(lesson_path.read_bytes())
+        question_items = {item.stable_key: item for item in items if item.kind == "question"}
+        dependencies = [{"kind": "lesson", "stable_key": lesson.stable_key,
+                         "fingerprint": review_fingerprint(lesson), "content": lesson.model_dump(mode="json")}]
+        for selected in edition.practice + edition.checkpoint + edition.mock:
+            question = question_items[selected.key]
+            dependencies.append({"kind": "question", "stable_key": selected.key,
+                                 "fingerprint": question.fingerprint, "content": question.model.model_dump(mode="json")})
+        items.append(CatalogueReviewItem(
+            "mixed_island", edition.stable_key, edition.revision,
+            review_fingerprint(edition), review_fingerprint(edition, lesson),
+            edition.title, edition.status, edition, unit_key=edition.stable_key,
+            review_dependencies=tuple(dependencies),
+        ))
+        if not any(item.kind == "lesson" and item.stable_key == lesson.stable_key for item in items):
+            items.append(CatalogueReviewItem(
+                "lesson", lesson.stable_key, lesson.revision, lesson_content_hash(lesson),
+                review_fingerprint(lesson), lesson.title, lesson.status, lesson,
+                position=lesson.position, unit_key=lesson.unit_key,
+            ))
+    from question_bank.maths_mocks import load_forms, resolve_form
+    # Each paper is reviewed and published on its own, pinned to its exact question revisions.
+    for form in load_forms(catalogue.repository_root):
+        questions = resolve_form(form, catalogue, published=False)
+        dependencies = tuple({"kind": "question", "stable_key": q.stable_key,
+                              "fingerprint": review_fingerprint(q), "content": q.model_dump(mode="json")}
+                             for q in questions)
+        items.append(CatalogueReviewItem("maths_mock", form.stable_key, form.revision,
+            review_fingerprint(form), review_fingerprint(form), form.title, form.status, form,
+            review_dependencies=dependencies))
     items.extend(_tutor_grounding_review_items(catalogue.repository_root))
     items.extend(_english_review_items(catalogue))
     items.extend(_gat_review_items(catalogue.gat_bank_source))
@@ -587,7 +623,7 @@ def _serialize_item(item: CatalogueReviewItem, reviews: dict, lifecycle: dict) -
     # A GAT set is released with its questions, so each one counts at its exact revision.
     question_reviews = [
         reviews.get((dependency["kind"], dependency["stable_key"], dependency["fingerprint"], name))
-        for dependency in (item.review_dependencies if item.kind == SET_KIND else ())
+        for dependency in (item.review_dependencies if item.kind in {SET_KIND, "mixed_island", "maths_mock"} else ())
         for name in (subject_dimension, "editorial")
     ]
     waiting = sum(
@@ -615,7 +651,7 @@ def _serialize_item(item: CatalogueReviewItem, reviews: dict, lifecycle: dict) -
         blockers.append("Editorial approval is required.")
     if waiting:
         blockers.append(
-            f"{waiting} of {len(question_reviews) // 2} questions still need GAT or editorial approval."
+            f"{waiting} of {len(question_reviews) // 2} dependencies still need {_subject_label(subject_dimension)} or editorial approval."
         )
     if item.kind == QUESTION_KIND and not blockers:
         blockers.append(f"Questions are released with their set, {item.batch_id}.")
@@ -733,6 +769,8 @@ def list_review_queue(
         "english_essay_rubric": 10,
         "gat_set": 11,
         "gat_question": 12,
+        "mixed_island": 13,
+        "maths_mock": 14,
     }
     items.sort(
         key=lambda item: (
@@ -1036,6 +1074,10 @@ def student_preview(catalogue: CourseCatalogue, kind: str, stable_key: str) -> d
             "sections": [public_lesson_section(section) for section in lesson.sections],
             "assets": [asset.model_dump(mode="json") for asset in lesson.assets],
         }
+    elif kind == "maths_mock":
+        content = item.model.model_dump(mode="json")
+    elif kind == "mixed_island":
+        content = item.model.model_dump(mode="json", exclude={"practice", "checkpoint", "mock"})
     elif kind == "course":
         course = item.model
         content = {

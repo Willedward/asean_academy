@@ -239,7 +239,7 @@ export function LiveCheckpointScreen({ island, live, stage, onClose, onPassed, o
             : <>
                 {weak > -1 && <button className={kb()} type="button" onClick={() => onReviewLesson(weak)}>Practise lesson {weak + 1} first</button>}
                 <button className={kb(weak > -1 ? "g" : "")} type="button" onClick={onRetake}>Retake the checkpoint</button>
-                <button className={P.ghost} type="button" onClick={onClose}>Back to Island {island.n}</button>
+                <button className={P.ghost} type="button" onClick={onClose}>{island.code === "MIXED" ? "Back to Mixed problems" : `Back to Island ${island.n}`}</button>
               </>}
         </div>
         {live.rows.length > 0 && (
