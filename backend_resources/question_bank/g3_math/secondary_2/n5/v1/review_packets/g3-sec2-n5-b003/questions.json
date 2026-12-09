@@ -135,7 +135,7 @@
   },
   {
     "schema_version": "1.0.0",
-    "revision": 4,
+    "revision": 6,
     "stable_key": "n5-l2-517",
     "bank_key": "g3-sec2-n5-v1",
     "curriculum_version": "g3_math_v1_draft",
@@ -151,7 +151,7 @@
     "parts": [
       {
         "position": 1,
-        "label": null,
+        "label": "a",
         "prompt": [
           {
             "type": "text",
@@ -298,9 +298,80 @@
             "mark_value": 1
           }
         ]
+      },
+      {
+        "position": 2,
+        "label": "b",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "If the value of q increases by 3, by how much does x increase?"
+          }
+        ],
+        "marks": 2,
+        "primary_outcome": "5.10",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "2",
+          "canonical_latex": "2",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": null
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Use the coefficient of q in your expression for x."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "When you subtract the old expression from the new one, the constant terms cancel."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "When you subtract the old expression from the new one, the constant terms cancel."
+              },
+              {
+                "type": "display_math",
+                "latex": "\\frac{4\\times3}{6}"
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "display_math",
+                "latex": "2"
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
       }
     ],
-    "total_marks": 2,
+    "total_marks": 4,
     "assets": [],
     "provenance": {
       "authoring_method": "original_generated",
@@ -315,66 +386,71 @@
       "authored_by": "OpenAI Codex",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": "Awaiting Mathematics and editorial review."
+      "review_notes": null
     }
   },
   {
     "schema_version": "1.0.0",
-    "revision": 4,
+    "revision": 6,
     "stable_key": "n5-l3-516",
     "bank_key": "g3-sec2-n5-v1",
     "curriculum_version": "g3_math_v1_draft",
     "school_level": "secondary_2",
     "topic_code": "N5",
     "primary_outcome": "5.10",
-    "title": "Make v the subject of the kinetic energy formula",
+    "title": "Rearrange the kinetic energy formula and find v",
     "difficulty": 3,
-    "calculator_allowed": true,
+    "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
-    "stem": [],
+    "stem": [
+      {
+        "type": "text",
+        "text": "The kinetic energy of a moving object is given by "
+      },
+      {
+        "type": "inline_math",
+        "latex": "E=\\frac{1}{2}mv^{2}"
+      },
+      {
+        "type": "text",
+        "text": ", where "
+      },
+      {
+        "type": "inline_math",
+        "latex": "v>0"
+      },
+      {
+        "type": "text",
+        "text": "."
+      }
+    ],
     "parts": [
       {
         "position": 1,
-        "label": null,
+        "label": "a",
         "prompt": [
           {
             "type": "text",
-            "text": "Given "
+            "text": "Make "
           },
           {
             "type": "inline_math",
-            "latex": "E=\\frac{1}{2}mv^{2}"
+            "latex": "v^{2}"
           },
           {
             "type": "text",
-            "text": " with "
-          },
-          {
-            "type": "inline_math",
-            "latex": "v>0"
-          },
-          {
-            "type": "text",
-            "text": ", make "
-          },
-          {
-            "type": "inline_math",
-            "latex": "v"
-          },
-          {
-            "type": "text",
-            "text": " the subject."
+            "text": " the subject of the formula."
           }
         ],
-        "marks": 3,
+        "marks": 2,
         "primary_outcome": "5.10",
         "secondary_outcomes": [],
         "response": {
           "type": "algebraic_expression",
           "comparison_mode": "symbolic_equivalence",
-          "canonical_expression": "sqrt(2*E/m)",
-          "canonical_latex": "\\sqrt{\\frac{2E}{m}}",
+          "canonical_expression": "2*E/m",
+          "canonical_latex": "\\frac{2E}{m}",
           "variables": [
             "E",
             "m"
@@ -389,15 +465,15 @@
             "content": [
               {
                 "type": "text",
-                "text": "The subject is squared, so isolate "
+                "text": "Undo the "
               },
               {
                 "type": "inline_math",
-                "latex": "v^2"
+                "latex": "\\frac{1}{2}"
               },
               {
                 "type": "text",
-                "text": " first and take the square root last."
+                "text": " first by multiplying both sides by 2."
               }
             ]
           },
@@ -406,15 +482,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Multiply both sides by "
-              },
-              {
-                "type": "inline_math",
-                "latex": "2"
-              },
-              {
-                "type": "text",
-                "text": ", then divide by "
+                "text": "Then divide both sides by "
               },
               {
                 "type": "inline_math",
@@ -422,7 +490,7 @@
               },
               {
                 "type": "text",
-                "text": ", before taking the root."
+                "text": "."
               }
             ]
           }
@@ -433,15 +501,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Multiply by "
-              },
-              {
-                "type": "inline_math",
-                "latex": "2"
-              },
-              {
-                "type": "text",
-                "text": " and divide by "
+                "text": "Multiply by 2, then divide by "
               },
               {
                 "type": "inline_math",
@@ -457,14 +517,91 @@
               }
             ],
             "mark_type": "M",
-            "mark_value": 2
+            "mark_value": 1
           },
           {
             "position": 2,
             "content": [
               {
+                "type": "display_math",
+                "latex": "v^2=\\frac{2E}{m}"
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
+      },
+      {
+        "position": 2,
+        "label": "b",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "Given "
+          },
+          {
+            "type": "inline_math",
+            "latex": "E=75"
+          },
+          {
+            "type": "text",
+            "text": " and "
+          },
+          {
+            "type": "inline_math",
+            "latex": "m=6"
+          },
+          {
+            "type": "text",
+            "text": ", find "
+          },
+          {
+            "type": "inline_math",
+            "latex": "v"
+          },
+          {
+            "type": "text",
+            "text": "."
+          }
+        ],
+        "marks": 1,
+        "primary_outcome": "5.10",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "5",
+          "canonical_latex": "5",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": null
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
                 "type": "text",
-                "text": "Take the positive square root because "
+                "text": "Use your answer to part (a) to find "
+              },
+              {
+                "type": "inline_math",
+                "latex": "v^2"
+              },
+              {
+                "type": "text",
+                "text": " first."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Take the positive square root, because "
               },
               {
                 "type": "inline_math",
@@ -472,11 +609,18 @@
               },
               {
                 "type": "text",
-                "text": ": "
-              },
+                "text": "."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
               {
                 "type": "display_math",
-                "latex": "v=\\sqrt{\\frac{2E}{m}}"
+                "latex": "v^2=\\frac{2\\times75}{6}=25\\Rightarrow v=\\sqrt{25}=5"
               }
             ],
             "mark_type": "A",
@@ -818,7 +962,7 @@
   },
   {
     "schema_version": "1.0.0",
-    "revision": 4,
+    "revision": 5,
     "stable_key": "n5-l3-517",
     "bank_key": "g3-sec2-n5-v1",
     "curriculum_version": "g3_math_v1_draft",
@@ -827,7 +971,7 @@
     "primary_outcome": "5.11",
     "title": "Braking car: a negative acceleration",
     "difficulty": 3,
-    "calculator_allowed": true,
+    "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
     "stem": [],
@@ -1477,7 +1621,7 @@
   },
   {
     "schema_version": "1.0.0",
-    "revision": 4,
+    "revision": 5,
     "stable_key": "n5-l4-510",
     "bank_key": "g3-sec2-n5-v1",
     "curriculum_version": "g3_math_v1_draft",
@@ -1486,7 +1630,7 @@
     "primary_outcome": "5.11",
     "title": "Find v from an energy formula",
     "difficulty": 4,
-    "calculator_allowed": true,
+    "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
     "stem": [],
@@ -1675,7 +1819,7 @@
   },
   {
     "schema_version": "1.0.0",
-    "revision": 4,
+    "revision": 5,
     "stable_key": "n5-l2-520",
     "bank_key": "g3-sec2-n5-v1",
     "curriculum_version": "g3_math_v1_draft",
@@ -1691,7 +1835,7 @@
     "parts": [
       {
         "position": 1,
-        "label": null,
+        "label": "a",
         "prompt": [
           {
             "type": "text",
@@ -1807,9 +1951,88 @@
             "mark_value": 1
           }
         ]
+      },
+      {
+        "position": 2,
+        "label": "b",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "Evaluate your expression from part (a) when "
+          },
+          {
+            "type": "inline_math",
+            "latex": "x=2"
+          },
+          {
+            "type": "text",
+            "text": "."
+          }
+        ],
+        "marks": 2,
+        "primary_outcome": "5.14",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "-27",
+          "canonical_latex": "-27",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": null
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Substitute the given values in your expression."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Keep brackets around substituted values and evaluate powers before products."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Substitute the given values in your expression."
+              },
+              {
+                "type": "inline_math",
+                "latex": "((2)+7)\\times ((2)-5)"
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "inline_math",
+                "latex": "-27"
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
       }
     ],
-    "total_marks": 2,
+    "total_marks": 4,
     "assets": [],
     "provenance": {
       "authoring_method": "original_generated",
@@ -1824,12 +2047,12 @@
       "authored_by": "OpenAI Codex",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": "Awaiting Mathematics and editorial review."
+      "review_notes": null
     }
   },
   {
     "schema_version": "1.0.0",
-    "revision": 4,
+    "revision": 6,
     "stable_key": "n5-l3-519",
     "bank_key": "g3-sec2-n5-v1",
     "curriculum_version": "g3_math_v1_draft",
@@ -1838,14 +2061,14 @@
     "primary_outcome": "5.13",
     "title": "Grouping terms in x, y and k",
     "difficulty": 3,
-    "calculator_allowed": true,
+    "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
     "stem": [],
     "parts": [
       {
         "position": 1,
-        "label": null,
+        "label": "a",
         "prompt": [
           {
             "type": "text",
@@ -1963,9 +2186,88 @@
             "mark_value": 1
           }
         ]
+      },
+      {
+        "position": 2,
+        "label": "b",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "Evaluate your expression from part (a) when "
+          },
+          {
+            "type": "inline_math",
+            "latex": "k=6,\\quad x=3,\\quad y=5"
+          },
+          {
+            "type": "text",
+            "text": "."
+          }
+        ],
+        "marks": 2,
+        "primary_outcome": "5.13",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "168",
+          "canonical_latex": "168",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": null
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Substitute the given values in your expression."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Keep brackets around substituted values and evaluate powers before products."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Substitute the given values in your expression."
+              },
+              {
+                "type": "inline_math",
+                "latex": "3\\times ((3)+(5))\\times (1+(6))"
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "inline_math",
+                "latex": "168"
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
       }
     ],
-    "total_marks": 3,
+    "total_marks": 5,
     "assets": [],
     "provenance": {
       "authoring_method": "original_generated",
@@ -1980,12 +2282,12 @@
       "authored_by": "OpenAI Codex",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": "Awaiting Mathematics and editorial review."
+      "review_notes": null
     }
   },
   {
     "schema_version": "1.0.0",
-    "revision": 4,
+    "revision": 6,
     "stable_key": "n5-l4-511",
     "bank_key": "g3-sec2-n5-v1",
     "curriculum_version": "g3_math_v1_draft",
@@ -1994,14 +2296,14 @@
     "primary_outcome": "5.12",
     "title": "Factorise a difference of two squares with a bracket",
     "difficulty": 4,
-    "calculator_allowed": true,
+    "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
     "stem": [],
     "parts": [
       {
         "position": 1,
-        "label": null,
+        "label": "a",
         "prompt": [
           {
             "type": "text",
@@ -2133,9 +2435,88 @@
             "mark_value": 1
           }
         ]
+      },
+      {
+        "position": 2,
+        "label": "b",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "Evaluate your expression from part (a) when "
+          },
+          {
+            "type": "inline_math",
+            "latex": "x=3"
+          },
+          {
+            "type": "text",
+            "text": "."
+          }
+        ],
+        "marks": 2,
+        "primary_outcome": "5.12",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "36",
+          "canonical_latex": "36",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": null
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Substitute the given values in your expression."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Evaluate each factor before multiplying."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Substitute the given values in your expression."
+              },
+              {
+                "type": "inline_math",
+                "latex": "3\\times ((3)+3)\\times ((3)-1)"
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "inline_math",
+                "latex": "36"
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
       }
     ],
-    "total_marks": 4,
+    "total_marks": 6,
     "assets": [],
     "provenance": {
       "authoring_method": "original_generated",
@@ -2150,7 +2531,7 @@
       "authored_by": "OpenAI Codex",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": "Awaiting Mathematics and editorial review."
+      "review_notes": null
     }
   },
   {
@@ -2290,7 +2671,7 @@
   },
   {
     "schema_version": "1.0.0",
-    "revision": 4,
+    "revision": 6,
     "stable_key": "n5-l3-520",
     "bank_key": "g3-sec2-n5-v1",
     "curriculum_version": "g3_math_v1_draft",
@@ -2299,14 +2680,14 @@
     "primary_outcome": "5.14",
     "title": "Factorise a non-monic quadratic",
     "difficulty": 3,
-    "calculator_allowed": true,
+    "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
     "stem": [],
     "parts": [
       {
         "position": 1,
-        "label": null,
+        "label": "a",
         "prompt": [
           {
             "type": "text",
@@ -2438,9 +2819,88 @@
             "mark_value": 1
           }
         ]
+      },
+      {
+        "position": 2,
+        "label": "b",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "Evaluate your expression from part (a) when "
+          },
+          {
+            "type": "inline_math",
+            "latex": "x=2"
+          },
+          {
+            "type": "text",
+            "text": "."
+          }
+        ],
+        "marks": 2,
+        "primary_outcome": "5.14",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "180",
+          "canonical_latex": "180",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": null
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Substitute the given values in your expression."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Evaluate each factor before multiplying."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Substitute the given values in your expression."
+              },
+              {
+                "type": "inline_math",
+                "latex": "9\\times ((2)+2)\\times ((2)+3)"
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "inline_math",
+                "latex": "180"
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
       }
     ],
-    "total_marks": 3,
+    "total_marks": 5,
     "assets": [],
     "provenance": {
       "authoring_method": "original_generated",
@@ -2455,12 +2915,12 @@
       "authored_by": "OpenAI Codex",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": "Awaiting Mathematics and editorial review."
+      "review_notes": null
     }
   },
   {
     "schema_version": "1.0.0",
-    "revision": 4,
+    "revision": 6,
     "stable_key": "n5-l4-512",
     "bank_key": "g3-sec2-n5-v1",
     "curriculum_version": "g3_math_v1_draft",
@@ -2469,14 +2929,14 @@
     "primary_outcome": "5.13",
     "title": "Group terms with a negative common factor",
     "difficulty": 4,
-    "calculator_allowed": true,
+    "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
     "stem": [],
     "parts": [
       {
         "position": 1,
-        "label": null,
+        "label": "a",
         "prompt": [
           {
             "type": "text",
@@ -2593,9 +3053,88 @@
             "mark_value": 1
           }
         ]
+      },
+      {
+        "position": 2,
+        "label": "b",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "Evaluate your expression from part (a) when "
+          },
+          {
+            "type": "inline_math",
+            "latex": "x=4,\\quad y=6"
+          },
+          {
+            "type": "text",
+            "text": "."
+          }
+        ],
+        "marks": 2,
+        "primary_outcome": "5.13",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "80",
+          "canonical_latex": "80",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": null
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Substitute the given values in your expression."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Evaluate each factor before multiplying."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Substitute the given values in your expression."
+              },
+              {
+                "type": "inline_math",
+                "latex": "(2\\times (4)-3)\\times (3\\times (6)-2)"
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "inline_math",
+                "latex": "80"
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
       }
     ],
-    "total_marks": 4,
+    "total_marks": 6,
     "assets": [],
     "provenance": {
       "authoring_method": "original_generated",
@@ -2610,7 +3149,7 @@
       "authored_by": "OpenAI Codex",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": "Awaiting Mathematics and editorial review."
+      "review_notes": null
     }
   },
   {
@@ -2853,7 +3392,7 @@
   },
   {
     "schema_version": "1.0.0",
-    "revision": 4,
+    "revision": 5,
     "stable_key": "n5-l3-521",
     "bank_key": "g3-sec2-n5-v1",
     "curriculum_version": "g3_math_v1_draft",
@@ -2862,7 +3401,7 @@
     "primary_outcome": "5.15",
     "title": "Divide algebraic fractions with a repeated bracket",
     "difficulty": 3,
-    "calculator_allowed": true,
+    "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
     "stem": [],
@@ -3294,7 +3833,7 @@
   },
   {
     "schema_version": "1.0.0",
-    "revision": 4,
+    "revision": 5,
     "stable_key": "n5-l3-522",
     "bank_key": "g3-sec2-n5-v1",
     "curriculum_version": "g3_math_v1_draft",
@@ -3303,7 +3842,7 @@
     "primary_outcome": "5.16",
     "title": "Add fractions with a quadratic denominator",
     "difficulty": 3,
-    "calculator_allowed": true,
+    "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
     "stem": [],
@@ -3443,7 +3982,7 @@
   },
   {
     "schema_version": "1.0.0",
-    "revision": 4,
+    "revision": 5,
     "stable_key": "n5-l5-503",
     "bank_key": "g3-sec2-n5-v1",
     "curriculum_version": "g3_math_v1_draft",
@@ -3452,7 +3991,7 @@
     "primary_outcome": "5.15",
     "title": "Divide fractions with a difference of squares",
     "difficulty": 5,
-    "calculator_allowed": true,
+    "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
     "stem": [],
@@ -3608,7 +4147,7 @@
   },
   {
     "schema_version": "1.0.0",
-    "revision": 4,
+    "revision": 5,
     "stable_key": "n5-l2-523",
     "bank_key": "g3-sec2-n5-v1",
     "curriculum_version": "g3_math_v1_draft",
@@ -3624,7 +4163,7 @@
     "parts": [
       {
         "position": 1,
-        "label": null,
+        "label": "a",
         "prompt": [
           {
             "type": "text",
@@ -3748,9 +4287,88 @@
             "mark_value": 1
           }
         ]
+      },
+      {
+        "position": 2,
+        "label": "b",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "Evaluate your expression from part (a) when "
+          },
+          {
+            "type": "inline_math",
+            "latex": "x=5"
+          },
+          {
+            "type": "text",
+            "text": "."
+          }
+        ],
+        "marks": 2,
+        "primary_outcome": "5.9",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "-7",
+          "canonical_latex": "-7",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": null
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Substitute the given values in your expression."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Keep brackets around substituted values and evaluate powers before products."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Substitute the given values in your expression."
+              },
+              {
+                "type": "inline_math",
+                "latex": "(5)^2-4\\times (5)-12"
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "inline_math",
+                "latex": "-7"
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
       }
     ],
-    "total_marks": 2,
+    "total_marks": 4,
     "assets": [],
     "provenance": {
       "authoring_method": "original_generated",
@@ -3765,12 +4383,12 @@
       "authored_by": "OpenAI Codex",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": "Awaiting Mathematics and editorial review."
+      "review_notes": null
     }
   },
   {
     "schema_version": "1.0.0",
-    "revision": 4,
+    "revision": 6,
     "stable_key": "n5-l3-523",
     "bank_key": "g3-sec2-n5-v1",
     "curriculum_version": "g3_math_v1_draft",
@@ -3779,14 +4397,14 @@
     "primary_outcome": "5.9",
     "title": "Multiply brackets that have coefficients",
     "difficulty": 3,
-    "calculator_allowed": true,
+    "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
     "stem": [],
     "parts": [
       {
         "position": 1,
-        "label": null,
+        "label": "a",
         "prompt": [
           {
             "type": "text",
@@ -3902,9 +4520,88 @@
             "mark_value": 1
           }
         ]
+      },
+      {
+        "position": 2,
+        "label": "b",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "Evaluate your expression from part (a) when "
+          },
+          {
+            "type": "inline_math",
+            "latex": "x=5"
+          },
+          {
+            "type": "text",
+            "text": "."
+          }
+        ],
+        "marks": 2,
+        "primary_outcome": "5.9",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "231",
+          "canonical_latex": "231",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": null
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Substitute the given values in your expression."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Keep brackets around substituted values and evaluate powers before products."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Substitute the given values in your expression."
+              },
+              {
+                "type": "inline_math",
+                "latex": "12(5)^2-13(5)-4"
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "inline_math",
+                "latex": "231"
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
       }
     ],
-    "total_marks": 3,
+    "total_marks": 5,
     "assets": [],
     "provenance": {
       "authoring_method": "original_generated",
@@ -3919,12 +4616,12 @@
       "authored_by": "OpenAI Codex",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": "Awaiting Mathematics and editorial review."
+      "review_notes": null
     }
   },
   {
     "schema_version": "1.0.0",
-    "revision": 4,
+    "revision": 5,
     "stable_key": "n5-l4-513",
     "bank_key": "g3-sec2-n5-v1",
     "curriculum_version": "g3_math_v1_draft",
@@ -3933,7 +4630,7 @@
     "primary_outcome": "5.16",
     "title": "Difference with a squared denominator",
     "difficulty": 4,
-    "calculator_allowed": true,
+    "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
     "stem": [],

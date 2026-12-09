@@ -25,8 +25,6 @@ export const E = {
   /** the composition prompt, set apart like an exam box */
   taskBox: "rounded-[16px] border-2 border-[#efe4cc] border-l-[6px] border-l-[#e07a5f] bg-[#fffaf0] px-4 py-3 text-[16px] leading-[1.55]",
   report: `ml-auto inline-flex min-h-9 cursor-pointer items-center gap-1.5 rounded-[10px] px-2 text-[12px] font-extrabold text-[#4e6667] underline underline-offset-3 hover:bg-[#f3ead6] ${FOCUS} [&_svg]:h-4 [&_svg]:w-4`,
-  diff: "inline-flex gap-[3px]",
-  diffDot: (on: boolean) => cx("h-[9px] w-[9px] rounded-full border-2 border-ns-dark", on ? "bg-[#e07a5f]" : "bg-[#e8e3d6]"),
 
   part: "relative flex flex-col gap-2 border-t-2 border-dashed border-[#f3ead6] pt-3 pb-1 first:border-t-0 first:pt-0",
   partActive: "before:absolute before:-left-3 before:top-3 before:bottom-1 before:w-1 before:rounded-full before:bg-[#e07a5f] before:content-[''] first:before:top-0",

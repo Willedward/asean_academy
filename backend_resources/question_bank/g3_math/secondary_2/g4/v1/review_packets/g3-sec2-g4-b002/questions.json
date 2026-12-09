@@ -1,7 +1,7 @@
 [
   {
     "schema_version": "1.0.0",
-    "revision": 4,
+    "revision": 6,
     "stable_key": "g4-l1-507",
     "bank_key": "g3-sec2-g4-v1",
     "curriculum_version": "g3_math_v1_draft",
@@ -10,7 +10,7 @@
     "primary_outcome": "4.1",
     "title": "Find the hypotenuse",
     "difficulty": 1,
-    "calculator_allowed": true,
+    "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
     "stem": [
@@ -26,11 +26,11 @@
     "parts": [
       {
         "position": 1,
-        "label": null,
+        "label": "a",
         "prompt": [
           {
             "type": "text",
-            "text": "A long, thin triangular gusset plate strengthens a bridge model. It has perpendicular sides 24 cm and 143 cm. Calculate the hypotenuse c in centimetres. Enter the numerical value only."
+            "text": "A long, thin triangular gusset plate strengthens a bridge model. It has perpendicular sides 15 cm and 36 cm. Calculate the hypotenuse c in centimetres. Enter the numerical value only."
           }
         ],
         "marks": 1,
@@ -39,8 +39,8 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "145",
-          "canonical_latex": "145",
+          "canonical_answer": "39",
+          "canonical_latex": "39",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
@@ -65,7 +65,7 @@
               },
               {
                 "type": "inline_math",
-                "latex": "24^{2}+143^{2}"
+                "latex": "15^{2}+36^{2}"
               },
               {
                 "type": "text",
@@ -84,7 +84,78 @@
               },
               {
                 "type": "display_math",
-                "latex": "c^2=24^2+143^2=21025,\\quad c=\\sqrt{21025}=145"
+                "latex": "c^2=15^2+36^2=1521,\\quad c=\\sqrt{1521}=39"
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
+      },
+      {
+        "position": 2,
+        "label": "b",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "How much shorter, in centimetres, is travelling along the diagonal or hypotenuse than following the two perpendicular sides?"
+          }
+        ],
+        "marks": 2,
+        "primary_outcome": "4.1",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "12",
+          "canonical_latex": "12",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": null
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Compare the two possible route lengths."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Add the perpendicular sides before subtracting the straight route."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Compare the two possible route lengths."
+              },
+              {
+                "type": "inline_math",
+                "latex": "15+36-39"
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "inline_math",
+                "latex": "12"
               }
             ],
             "mark_type": "A",
@@ -93,14 +164,14 @@
         ]
       }
     ],
-    "total_marks": 1,
+    "total_marks": 3,
     "assets": [
       {
         "asset_key": "g4-l1-507-diagram",
         "kind": "geometry",
         "format": "svg",
-        "path": "assets/g4-l1-507-diagram-r4.svg",
-        "alt_text": "Right-angled triangle with perpendicular sides 24 cm and 143 cm, right angle marked; the hypotenuse is labelled c. Not drawn to scale.",
+        "path": "assets/g4-l1-507-diagram-r6.svg",
+        "alt_text": "Right-angled triangle with perpendicular sides 15 cm and 36 cm, right angle marked; the hypotenuse is labelled c. Not drawn to scale.",
         "generation_spec": {
           "renderer": "nextscholar-right-triangle-svg-v2",
           "diagram_kind": "right_triangle",
@@ -110,11 +181,11 @@
           "inputs": {
             "legs": [
               {
-                "value": 24,
+                "value": 15,
                 "unit": "cm"
               },
               {
-                "value": 143,
+                "value": 36,
                 "unit": "cm"
               }
             ]
@@ -123,17 +194,18 @@
           "dimensions": {
             "perpendicular_sides": [
               {
-                "value": 24,
+                "value": 15,
                 "unit": "cm"
               },
               {
-                "value": 143,
+                "value": 36,
                 "unit": "cm"
               }
             ]
           },
           "forbidden_visible_labels": [
-            "145"
+            "39",
+            "12"
           ],
           "unknowns": [
             {
@@ -142,15 +214,15 @@
             }
           ],
           "task": "find_hypotenuse",
-          "drawn_to_scale": false,
+          "drawn_to_scale": true,
           "viewbox": [
             600.0,
-            300.0
+            326.0
           ],
           "points": {
             "A": [
               120.0,
-              136.0
+              206.0
             ],
             "B": [
               120.0,
@@ -158,7 +230,7 @@
             ],
             "C": [
               480.0,
-              136.0
+              206.0
             ]
           },
           "segments": [
@@ -196,11 +268,11 @@
           ],
           "labels": [
             {
-              "text": "24 cm",
+              "text": "15 cm",
               "target": "segment:AB"
             },
             {
-              "text": "143 cm",
+              "text": "36 cm",
               "target": "segment:AC"
             },
             {
@@ -208,12 +280,22 @@
               "target": "segment:BC"
             }
           ],
-          "relationships": [],
+          "relationships": [
+            {
+              "type": "length_ratio",
+              "segments": [
+                "AB",
+                "AC"
+              ],
+              "value": 0.4167,
+              "tolerance": 0.02
+            }
+          ],
           "min_phone_font_px": 13.13
         },
-        "sha256": "f6d17f9c1f6c32987d5d9b5617ba751164d6068d617b47c3322c6ec0e6c193c7",
+        "sha256": "e9d1c6ceca6e262f9b4dad1d284fa0156166e4b2314fb79d3e7721a2074b2281",
         "width": 600,
-        "height": 300
+        "height": 326
       }
     ],
     "provenance": {
@@ -226,15 +308,15 @@
         "backend_resources/sample_papers/Math - Sec2 - SA2 - 2023 - Zhonghua Sec.pdf"
       ],
       "created_at": "2026-10-14T14:30:00+08:00",
-      "authored_by": "OpenAI Codex",
+      "authored_by": "Codex",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": "Pre-review cleanup: context rewritten, worked steps split by mark, duplicate numbers varied where listed; awaiting Mathematics and editorial review."
+      "review_notes": null
     }
   },
   {
     "schema_version": "1.0.0",
-    "revision": 4,
+    "revision": 6,
     "stable_key": "g4-l1-508",
     "bank_key": "g3-sec2-g4-v1",
     "curriculum_version": "g3_math_v1_draft",
@@ -243,7 +325,7 @@
     "primary_outcome": "4.1",
     "title": "Find the hypotenuse",
     "difficulty": 1,
-    "calculator_allowed": true,
+    "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
     "stem": [
@@ -259,7 +341,7 @@
     "parts": [
       {
         "position": 1,
-        "label": null,
+        "label": "a",
         "prompt": [
           {
             "type": "text",
@@ -324,15 +406,86 @@
             "mark_value": 1
           }
         ]
+      },
+      {
+        "position": 2,
+        "label": "b",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "How much shorter, in centimetres, is travelling along the diagonal or hypotenuse than following the two perpendicular sides?"
+          }
+        ],
+        "marks": 2,
+        "primary_outcome": "4.1",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "18",
+          "canonical_latex": "18",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": null
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Compare the two possible route lengths."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Add the perpendicular sides before subtracting the straight route."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Compare the two possible route lengths."
+              },
+              {
+                "type": "inline_math",
+                "latex": "21+72-75"
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "inline_math",
+                "latex": "18"
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
       }
     ],
-    "total_marks": 1,
+    "total_marks": 3,
     "assets": [
       {
         "asset_key": "g4-l1-508-diagram",
         "kind": "geometry",
         "format": "svg",
-        "path": "assets/g4-l1-508-diagram-r4.svg",
+        "path": "assets/g4-l1-508-diagram-r6.svg",
         "alt_text": "Right-angled triangle with perpendicular sides 21 cm and 72 cm, right angle marked; the hypotenuse is labelled c. Not drawn to scale.",
         "generation_spec": {
           "renderer": "nextscholar-right-triangle-svg-v2",
@@ -366,7 +519,8 @@
             ]
           },
           "forbidden_visible_labels": [
-            "75"
+            "75",
+            "18"
           ],
           "unknowns": [
             {
@@ -469,15 +623,15 @@
         "backend_resources/sample_papers/Math - Sec2 - SA2 - 2023 - Zhonghua Sec.pdf"
       ],
       "created_at": "2026-10-14T14:30:00+08:00",
-      "authored_by": "OpenAI Codex",
+      "authored_by": "Codex",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": "Diagram regenerated from the content data with nextscholar-right-triangle-svg-v2; awaiting Mathematics and editorial review."
+      "review_notes": null
     }
   },
   {
     "schema_version": "1.0.0",
-    "revision": 4,
+    "revision": 6,
     "stable_key": "g4-l2-508",
     "bank_key": "g3-sec2-g4-v1",
     "curriculum_version": "g3_math_v1_draft",
@@ -486,7 +640,7 @@
     "primary_outcome": "4.1",
     "title": "Find a missing perpendicular side",
     "difficulty": 2,
-    "calculator_allowed": true,
+    "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
     "stem": [
@@ -502,7 +656,7 @@
     "parts": [
       {
         "position": 1,
-        "label": null,
+        "label": "a",
         "prompt": [
           {
             "type": "text",
@@ -578,15 +732,86 @@
             "mark_value": 1
           }
         ]
+      },
+      {
+        "position": 2,
+        "label": "b",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "Find the area of the right triangle, in square metres."
+          }
+        ],
+        "marks": 2,
+        "primary_outcome": "4.1",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "180",
+          "canonical_latex": "180",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": null
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Use its two perpendicular sides as base and height."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "The hypotenuse is opposite the right angle."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Use its two perpendicular sides as base and height."
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\tfrac12(40)(9)"
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "inline_math",
+                "latex": "180"
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
       }
     ],
-    "total_marks": 2,
+    "total_marks": 4,
     "assets": [
       {
         "asset_key": "g4-l2-508-diagram",
         "kind": "geometry",
         "format": "svg",
-        "path": "assets/g4-l2-508-diagram-r4.svg",
+        "path": "assets/g4-l2-508-diagram-r6.svg",
         "alt_text": "Right-angled triangle with hypotenuse 41 m and one perpendicular side 9 m, right angle marked; the other perpendicular side is labelled b. Not drawn to scale.",
         "generation_spec": {
           "renderer": "nextscholar-right-triangle-svg-v2",
@@ -616,7 +841,8 @@
             }
           },
           "forbidden_visible_labels": [
-            "40"
+            "40",
+            "180"
           ],
           "unknowns": [
             {
@@ -719,15 +945,15 @@
         "backend_resources/sample_papers/Math - Sec2 - SA2 - 2023 - Zhonghua Sec.pdf"
       ],
       "created_at": "2026-10-14T14:30:00+08:00",
-      "authored_by": "OpenAI Codex",
+      "authored_by": "Codex",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": "Pre-review cleanup: context rewritten, worked steps split by mark, duplicate numbers varied where listed; awaiting Mathematics and editorial review."
+      "review_notes": null
     }
   },
   {
     "schema_version": "1.0.0",
-    "revision": 4,
+    "revision": 6,
     "stable_key": "g4-l2-509",
     "bank_key": "g3-sec2-g4-v1",
     "curriculum_version": "g3_math_v1_draft",
@@ -736,7 +962,7 @@
     "primary_outcome": "4.1",
     "title": "Find a missing perpendicular side",
     "difficulty": 2,
-    "calculator_allowed": true,
+    "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
     "stem": [
@@ -752,7 +978,7 @@
     "parts": [
       {
         "position": 1,
-        "label": null,
+        "label": "a",
         "prompt": [
           {
             "type": "text",
@@ -828,15 +1054,86 @@
             "mark_value": 1
           }
         ]
+      },
+      {
+        "position": 2,
+        "label": "b",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "Find the area of the right triangle, in square metres."
+          }
+        ],
+        "marks": 2,
+        "primary_outcome": "4.1",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "210",
+          "canonical_latex": "210",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": null
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Use its two perpendicular sides as base and height."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "The hypotenuse is opposite the right angle."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Use its two perpendicular sides as base and height."
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\tfrac12(35)(12)"
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "inline_math",
+                "latex": "210"
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
       }
     ],
-    "total_marks": 2,
+    "total_marks": 4,
     "assets": [
       {
         "asset_key": "g4-l2-509-diagram",
         "kind": "geometry",
         "format": "svg",
-        "path": "assets/g4-l2-509-diagram-r4.svg",
+        "path": "assets/g4-l2-509-diagram-r6.svg",
         "alt_text": "Right-angled triangle with hypotenuse 37 m and one perpendicular side 12 m, right angle marked; the other perpendicular side is labelled b. Not drawn to scale.",
         "generation_spec": {
           "renderer": "nextscholar-right-triangle-svg-v2",
@@ -866,7 +1163,8 @@
             }
           },
           "forbidden_visible_labels": [
-            "35"
+            "35",
+            "210"
           ],
           "unknowns": [
             {
@@ -969,15 +1267,15 @@
         "backend_resources/sample_papers/Math - Sec2 - SA2 - 2023 - Zhonghua Sec.pdf"
       ],
       "created_at": "2026-10-14T14:30:00+08:00",
-      "authored_by": "OpenAI Codex",
+      "authored_by": "Codex",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": "Pre-review cleanup: context rewritten, worked steps split by mark, duplicate numbers varied where listed; awaiting Mathematics and editorial review."
+      "review_notes": null
     }
   },
   {
     "schema_version": "1.0.0",
-    "revision": 4,
+    "revision": 6,
     "stable_key": "g4-l2-510",
     "bank_key": "g3-sec2-g4-v1",
     "curriculum_version": "g3_math_v1_draft",
@@ -986,7 +1284,7 @@
     "primary_outcome": "4.1",
     "title": "Find a missing perpendicular side",
     "difficulty": 2,
-    "calculator_allowed": true,
+    "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
     "stem": [
@@ -1002,7 +1300,7 @@
     "parts": [
       {
         "position": 1,
-        "label": null,
+        "label": "a",
         "prompt": [
           {
             "type": "text",
@@ -1078,15 +1376,86 @@
             "mark_value": 1
           }
         ]
+      },
+      {
+        "position": 2,
+        "label": "b",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "Find the area of the right triangle, in square metres."
+          }
+        ],
+        "marks": 2,
+        "primary_outcome": "4.1",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "240",
+          "canonical_latex": "240",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": null
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Use its two perpendicular sides as base and height."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "The hypotenuse is opposite the right angle."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Use its two perpendicular sides as base and height."
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\tfrac12(30)(16)"
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "inline_math",
+                "latex": "240"
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
       }
     ],
-    "total_marks": 2,
+    "total_marks": 4,
     "assets": [
       {
         "asset_key": "g4-l2-510-diagram",
         "kind": "geometry",
         "format": "svg",
-        "path": "assets/g4-l2-510-diagram-r4.svg",
+        "path": "assets/g4-l2-510-diagram-r6.svg",
         "alt_text": "Right-angled triangle with hypotenuse 34 m and one perpendicular side 16 m, right angle marked; the other perpendicular side is labelled b. Not drawn to scale.",
         "generation_spec": {
           "renderer": "nextscholar-right-triangle-svg-v2",
@@ -1116,7 +1485,8 @@
             }
           },
           "forbidden_visible_labels": [
-            "30"
+            "30",
+            "240"
           ],
           "unknowns": [
             {
@@ -1219,15 +1589,15 @@
         "backend_resources/sample_papers/Math - Sec2 - SA2 - 2023 - Zhonghua Sec.pdf"
       ],
       "created_at": "2026-10-14T14:30:00+08:00",
-      "authored_by": "OpenAI Codex",
+      "authored_by": "Codex",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": "Pre-review cleanup: context rewritten, worked steps split by mark, duplicate numbers varied where listed; awaiting Mathematics and editorial review."
+      "review_notes": null
     }
   },
   {
     "schema_version": "1.0.0",
-    "revision": 4,
+    "revision": 6,
     "stable_key": "g4-l3-509",
     "bank_key": "g3-sec2-g4-v1",
     "curriculum_version": "g3_math_v1_draft",
@@ -1236,7 +1606,7 @@
     "primary_outcome": "4.1",
     "title": "Diagonal across a rectangular structure",
     "difficulty": 3,
-    "calculator_allowed": true,
+    "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
     "stem": [
@@ -1252,11 +1622,11 @@
     "parts": [
       {
         "position": 1,
-        "label": null,
+        "label": "a",
         "prompt": [
           {
             "type": "text",
-            "text": "A rectangular exhibition hall floor measures 48 m by 55 m. A cable runs straight from one corner to the opposite corner, carrying a string of lights. Find the length d of the cable in metres. Enter the numerical value only."
+            "text": "A rectangular exhibition hall floor measures 32 m by 60 m. A cable runs straight from one corner to the opposite corner, carrying a string of lights. Find the length d of the cable in metres. Enter the numerical value only."
           }
         ],
         "marks": 3,
@@ -1265,8 +1635,8 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "73",
-          "canonical_latex": "73",
+          "canonical_answer": "68",
+          "canonical_latex": "68",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
@@ -1291,7 +1661,7 @@
               },
               {
                 "type": "inline_math",
-                "latex": "d^{2}=48^{2}+55^{2}"
+                "latex": "d^{2}=32^{2}+60^{2}"
               },
               {
                 "type": "text",
@@ -1306,7 +1676,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Two adjacent sides of the rectangle meet at a right angle, so the diagonal is the hypotenuse of a right-angled triangle with shorter sides 48 m and 55 m."
+                "text": "Two adjacent sides of the rectangle meet at a right angle, so the diagonal is the hypotenuse of a right-angled triangle with shorter sides 32 m and 60 m."
               }
             ],
             "mark_type": "M",
@@ -1321,7 +1691,7 @@
               },
               {
                 "type": "display_math",
-                "latex": "d^2=48^2+55^2=2304+3025=5329"
+                "latex": "d^2=32^2+60^2=1024+3600=4624"
               }
             ],
             "mark_type": "M",
@@ -1332,7 +1702,78 @@
             "content": [
               {
                 "type": "display_math",
-                "latex": "d=\\sqrt{5329}=73"
+                "latex": "d=\\sqrt{4624}=68"
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
+      },
+      {
+        "position": 2,
+        "label": "b",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "How much shorter, in metres, is travelling along the diagonal or hypotenuse than following the two perpendicular sides?"
+          }
+        ],
+        "marks": 2,
+        "primary_outcome": "4.1",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "24",
+          "canonical_latex": "24",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": null
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Compare the two possible route lengths."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Add the perpendicular sides before subtracting the straight route."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Compare the two possible route lengths."
+              },
+              {
+                "type": "inline_math",
+                "latex": "32+60-68"
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "inline_math",
+                "latex": "24"
               }
             ],
             "mark_type": "A",
@@ -1341,14 +1782,14 @@
         ]
       }
     ],
-    "total_marks": 3,
+    "total_marks": 5,
     "assets": [
       {
         "asset_key": "g4-l3-509-diagram",
         "kind": "geometry",
         "format": "svg",
-        "path": "assets/g4-l3-509-diagram-r4.svg",
-        "alt_text": "Rectangle 55 m by 48 m with a cable along the diagonal from one corner to the opposite corner, labelled d. Not drawn to scale.",
+        "path": "assets/g4-l3-509-diagram-r6.svg",
+        "alt_text": "Rectangle 60 m by 32 m with a cable along the diagonal from one corner to the opposite corner, labelled d. Not drawn to scale.",
         "generation_spec": {
           "renderer": "nextscholar-right-triangle-svg-v2",
           "diagram_kind": "right_triangle",
@@ -1358,11 +1799,11 @@
           "inputs": {
             "sides": [
               {
-                "value": 48,
+                "value": 32,
                 "unit": "m"
               },
               {
-                "value": 55,
+                "value": 60,
                 "unit": "m"
               }
             ]
@@ -1371,17 +1812,18 @@
           "dimensions": {
             "sides": [
               {
-                "value": 55,
+                "value": 60,
                 "unit": "m"
               },
               {
-                "value": 48,
+                "value": 32,
                 "unit": "m"
               }
             ]
           },
           "forbidden_visible_labels": [
-            "73"
+            "68",
+            "24"
           ],
           "unknowns": [
             {
@@ -1393,23 +1835,23 @@
           "drawn_to_scale": true,
           "viewbox": [
             600.0,
-            446.0
+            379.0
           ],
           "points": {
             "A": [
-              145.31,
-              326.0
+              110.0,
+              258.67
             ],
             "B": [
-              145.31,
+              110.0,
               56.0
             ],
             "C": [
-              454.69,
-              326.0
+              490.0,
+              258.67
             ],
             "D": [
-              454.69,
+              490.0,
               56.0
             ]
           },
@@ -1462,11 +1904,11 @@
           ],
           "labels": [
             {
-              "text": "48 m",
+              "text": "32 m",
               "target": "segment:AB"
             },
             {
-              "text": "55 m",
+              "text": "60 m",
               "target": "segment:AC"
             },
             {
@@ -1495,15 +1937,15 @@
                 "AB",
                 "AC"
               ],
-              "value": 0.8727,
+              "value": 0.5333,
               "tolerance": 0.02
             }
           ],
           "min_phone_font_px": 13.13
         },
-        "sha256": "e2f87a6e7ecd803f246c96849490858e9b87d624801e5fa9f2700674bcec378a",
+        "sha256": "1a79a19959b369236f551ae7633701a6c235a4068db6cfbd1c88370c866aff2a",
         "width": 600,
-        "height": 446
+        "height": 379
       }
     ],
     "provenance": {
@@ -1516,15 +1958,15 @@
         "backend_resources/sample_papers/Math - Sec2 - SA2 - 2023 - Zhonghua Sec.pdf"
       ],
       "created_at": "2026-10-14T14:30:00+08:00",
-      "authored_by": "OpenAI Codex",
+      "authored_by": "Codex",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": "Diagram regenerated from the content data with nextscholar-right-triangle-svg-v2; awaiting Mathematics and editorial review."
+      "review_notes": null
     }
   },
   {
     "schema_version": "1.0.0",
-    "revision": 4,
+    "revision": 6,
     "stable_key": "g4-l3-510",
     "bank_key": "g3-sec2-g4-v1",
     "curriculum_version": "g3_math_v1_draft",
@@ -1533,7 +1975,7 @@
     "primary_outcome": "4.1",
     "title": "Diagonal across a rectangular structure",
     "difficulty": 3,
-    "calculator_allowed": true,
+    "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
     "stem": [
@@ -1549,11 +1991,11 @@
     "parts": [
       {
         "position": 1,
-        "label": null,
+        "label": "a",
         "prompt": [
           {
             "type": "text",
-            "text": "A rectangular fish pond measures 28 m by 45 m. A cable runs straight from one corner to the opposite corner to hold a floating pump in place. Find the length d of the cable in metres. Enter the numerical value only."
+            "text": "A rectangular fish pond measures 21 m by 28 m. A cable runs straight from one corner to the opposite corner to hold a floating pump in place. Find the length d of the cable in metres. Enter the numerical value only."
           }
         ],
         "marks": 3,
@@ -1562,8 +2004,8 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "53",
-          "canonical_latex": "53",
+          "canonical_answer": "35",
+          "canonical_latex": "35",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
@@ -1588,7 +2030,7 @@
               },
               {
                 "type": "inline_math",
-                "latex": "d^{2}=28^{2}+45^{2}"
+                "latex": "d^{2}=21^{2}+28^{2}"
               },
               {
                 "type": "text",
@@ -1603,7 +2045,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Two adjacent sides of the rectangle meet at a right angle, so the diagonal is the hypotenuse of a right-angled triangle with shorter sides 28 m and 45 m."
+                "text": "Two adjacent sides of the rectangle meet at a right angle, so the diagonal is the hypotenuse of a right-angled triangle with shorter sides 21 m and 28 m."
               }
             ],
             "mark_type": "M",
@@ -1618,7 +2060,7 @@
               },
               {
                 "type": "display_math",
-                "latex": "d^2=28^2+45^2=784+2025=2809"
+                "latex": "d^2=21^2+28^2=441+784=1225"
               }
             ],
             "mark_type": "M",
@@ -1629,7 +2071,78 @@
             "content": [
               {
                 "type": "display_math",
-                "latex": "d=\\sqrt{2809}=53"
+                "latex": "d=\\sqrt{1225}=35"
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
+      },
+      {
+        "position": 2,
+        "label": "b",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "How much shorter, in metres, is travelling along the diagonal or hypotenuse than following the two perpendicular sides?"
+          }
+        ],
+        "marks": 2,
+        "primary_outcome": "4.1",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "14",
+          "canonical_latex": "14",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": null
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Compare the two possible route lengths."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Add the perpendicular sides before subtracting the straight route."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Compare the two possible route lengths."
+              },
+              {
+                "type": "inline_math",
+                "latex": "21+28-35"
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "inline_math",
+                "latex": "14"
               }
             ],
             "mark_type": "A",
@@ -1638,14 +2151,14 @@
         ]
       }
     ],
-    "total_marks": 3,
+    "total_marks": 5,
     "assets": [
       {
         "asset_key": "g4-l3-510-diagram",
         "kind": "geometry",
         "format": "svg",
-        "path": "assets/g4-l3-510-diagram-r4.svg",
-        "alt_text": "Rectangle 45 m by 28 m with a cable along the diagonal from one corner to the opposite corner, labelled d. Not drawn to scale.",
+        "path": "assets/g4-l3-510-diagram-r6.svg",
+        "alt_text": "Rectangle 28 m by 21 m with a cable along the diagonal from one corner to the opposite corner, labelled d. Not drawn to scale.",
         "generation_spec": {
           "renderer": "nextscholar-right-triangle-svg-v2",
           "diagram_kind": "right_triangle",
@@ -1655,11 +2168,11 @@
           "inputs": {
             "sides": [
               {
-                "value": 28,
+                "value": 21,
                 "unit": "m"
               },
               {
-                "value": 45,
+                "value": 28,
                 "unit": "m"
               }
             ]
@@ -1668,17 +2181,18 @@
           "dimensions": {
             "sides": [
               {
-                "value": 45,
+                "value": 28,
                 "unit": "m"
               },
               {
-                "value": 28,
+                "value": 21,
                 "unit": "m"
               }
             ]
           },
           "forbidden_visible_labels": [
-            "53"
+            "35",
+            "14"
           ],
           "unknowns": [
             {
@@ -1690,23 +2204,23 @@
           "drawn_to_scale": true,
           "viewbox": [
             600.0,
-            412.0
+            446.0
           ],
           "points": {
             "A": [
-              110.0,
-              292.44
+              120.0,
+              326.0
             ],
             "B": [
-              110.0,
+              120.0,
               56.0
             ],
             "C": [
-              490.0,
-              292.44
+              480.0,
+              326.0
             ],
             "D": [
-              490.0,
+              480.0,
               56.0
             ]
           },
@@ -1759,11 +2273,11 @@
           ],
           "labels": [
             {
-              "text": "28 m",
+              "text": "21 m",
               "target": "segment:AB"
             },
             {
-              "text": "45 m",
+              "text": "28 m",
               "target": "segment:AC"
             },
             {
@@ -1792,15 +2306,15 @@
                 "AB",
                 "AC"
               ],
-              "value": 0.6222,
+              "value": 0.75,
               "tolerance": 0.02
             }
           ],
           "min_phone_font_px": 13.13
         },
-        "sha256": "331372a393d1c13060408a64a2d5cde5ccfac7819b9cf3617563c4ce0c9bbcbb",
+        "sha256": "b4e6e9f21f3bbcfc9ad83cf95e13ae21cfc27f8fa5820c2a5deb28b824f0be28",
         "width": 600,
-        "height": 412
+        "height": 446
       }
     ],
     "provenance": {
@@ -1813,15 +2327,15 @@
         "backend_resources/sample_papers/Math - Sec2 - SA2 - 2023 - Zhonghua Sec.pdf"
       ],
       "created_at": "2026-10-14T14:30:00+08:00",
-      "authored_by": "OpenAI Codex",
+      "authored_by": "Codex",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": "Pre-review cleanup: context rewritten, worked steps split by mark, duplicate numbers varied where listed; awaiting Mathematics and editorial review."
+      "review_notes": null
     }
   },
   {
     "schema_version": "1.0.0",
-    "revision": 4,
+    "revision": 6,
     "stable_key": "g4-l4-505",
     "bank_key": "g3-sec2-g4-v1",
     "curriculum_version": "g3_math_v1_draft",
@@ -1830,7 +2344,7 @@
     "primary_outcome": "4.1",
     "title": "Cable with fastening allowance",
     "difficulty": 4,
-    "calculator_allowed": true,
+    "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
     "stem": [
@@ -1846,7 +2360,7 @@
     "parts": [
       {
         "position": 1,
-        "label": null,
+        "label": "a",
         "prompt": [
           {
             "type": "text",
@@ -1964,15 +2478,82 @@
             "mark_value": 1
           }
         ]
+      },
+      {
+        "position": 2,
+        "label": "b",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "What percentage of the total cut length is used for fastening? Give an exact fraction if necessary."
+          }
+        ],
+        "marks": 2,
+        "primary_outcome": "4.1",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "200/67",
+          "canonical_latex": "\\frac{200}{67}",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": null
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Identify the fastening portion and the complete cut length."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Express the portion as a fraction of the complete length, then convert to a percentage."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "inline_math",
+                "latex": "\\frac{2}{67}\\times100"
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "inline_math",
+                "latex": "\\frac{200}{67}"
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
       }
     ],
-    "total_marks": 4,
+    "total_marks": 6,
     "assets": [
       {
         "asset_key": "g4-l4-505-diagram",
         "kind": "geometry",
         "format": "svg",
-        "path": "assets/g4-l4-505-diagram-r4.svg",
+        "path": "assets/g4-l4-505-diagram-r6.svg",
         "alt_text": "Vertical post 16 m high with a cable c from its top to an anchor 63 m from its base, right angle marked at the base. A further 2 m of cable is shown beyond the anchor for fastening. Not drawn to scale.",
         "generation_spec": {
           "renderer": "nextscholar-right-triangle-svg-v2",
@@ -2011,7 +2592,8 @@
           },
           "forbidden_visible_labels": [
             "67",
-            "65"
+            "65",
+            "200/67"
           ],
           "unknowns": [
             {
@@ -2137,15 +2719,15 @@
         "backend_resources/sample_papers/Math - Sec2 - SA2 - 2023 - Zhonghua Sec.pdf"
       ],
       "created_at": "2026-10-14T14:30:00+08:00",
-      "authored_by": "OpenAI Codex",
+      "authored_by": "Codex",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": "Pre-review cleanup: context rewritten, worked steps split by mark, duplicate numbers varied where listed; awaiting Mathematics and editorial review."
+      "review_notes": null
     }
   },
   {
     "schema_version": "1.0.0",
-    "revision": 4,
+    "revision": 5,
     "stable_key": "g4-l5-502",
     "bank_key": "g3-sec2-g4-v1",
     "curriculum_version": "g3_math_v1_draft",
@@ -2154,7 +2736,7 @@
     "primary_outcome": "4.1",
     "title": "Composite diagonal route",
     "difficulty": 5,
-    "calculator_allowed": true,
+    "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
     "stem": [
@@ -2174,7 +2756,7 @@
         "prompt": [
           {
             "type": "text",
-            "text": "A cleaner crosses a rectangular floor 40 m by 42 m diagonally, then continues 40 m along a straight corridor to a storeroom. Find the length of the complete route in metres. Enter the numerical value only."
+            "text": "A cleaner crosses a rectangular floor 40 m by 30 m diagonally, then continues 40 m along a straight corridor to a storeroom. Find the length of the complete route in metres. Enter the numerical value only."
           }
         ],
         "marks": 5,
@@ -2183,8 +2765,8 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "98",
-          "canonical_latex": "98",
+          "canonical_answer": "90",
+          "canonical_latex": "90",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
@@ -2216,7 +2798,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "The diagonal d is the hypotenuse of a right-angled triangle with shorter sides 40 m and 42 m."
+                "text": "The diagonal d is the hypotenuse of a right-angled triangle with shorter sides 40 m and 30 m."
               }
             ],
             "mark_type": "M",
@@ -2227,7 +2809,7 @@
             "content": [
               {
                 "type": "display_math",
-                "latex": "d^2=40^2+42^2=1600+1764=3364"
+                "latex": "d^2=40^2+30^2=1600+900=2500"
               }
             ],
             "mark_type": "M",
@@ -2238,7 +2820,7 @@
             "content": [
               {
                 "type": "display_math",
-                "latex": "d=\\sqrt{3364}=58\\text{ m}"
+                "latex": "d=\\sqrt{2500}=50\\text{ m}"
               }
             ],
             "mark_type": "M",
@@ -2253,7 +2835,7 @@
               },
               {
                 "type": "display_math",
-                "latex": "58+40"
+                "latex": "50+40"
               }
             ],
             "mark_type": "M",
@@ -2264,7 +2846,7 @@
             "content": [
               {
                 "type": "display_math",
-                "latex": "\\text{route length}=98\\text{ m}"
+                "latex": "\\text{route length}=90\\text{ m}"
               }
             ],
             "mark_type": "A",
@@ -2279,8 +2861,8 @@
         "asset_key": "g4-l5-502-diagram",
         "kind": "geometry",
         "format": "svg",
-        "path": "assets/g4-l5-502-diagram-r4.svg",
-        "alt_text": "Rectangular floor 42 m by 40 m. The route crosses the floor along the diagonal d, then continues 40 m along a straight corridor. Not drawn to scale.",
+        "path": "assets/g4-l5-502-diagram-r5.svg",
+        "alt_text": "Rectangular floor 40 m by 30 m. The route crosses the floor along the diagonal d, then continues 40 m along a straight corridor. Not drawn to scale.",
         "generation_spec": {
           "renderer": "nextscholar-right-triangle-svg-v2",
           "diagram_kind": "right_triangle",
@@ -2294,7 +2876,7 @@
                 "unit": "m"
               },
               {
-                "value": 42,
+                "value": 30,
                 "unit": "m"
               }
             ],
@@ -2307,11 +2889,11 @@
           "dimensions": {
             "floor": [
               {
-                "value": 42,
+                "value": 40,
                 "unit": "m"
               },
               {
-                "value": 40,
+                "value": 30,
                 "unit": "m"
               }
             ],
@@ -2321,8 +2903,8 @@
             }
           },
           "forbidden_visible_labels": [
-            "98",
-            "58"
+            "90",
+            "50"
           ],
           "unknowns": [
             {
@@ -2334,23 +2916,23 @@
           "drawn_to_scale": true,
           "viewbox": [
             600.0,
-            409.0
+            356.0
           ],
           "points": {
             "A": [
               65.0,
-              289.27
+              236.25
             ],
             "B": [
               65.0,
               60.0
             ],
             "C": [
-              305.73,
-              289.27
+              300.0,
+              236.25
             ],
             "D": [
-              305.73,
+              300.0,
               60.0
             ],
             "E": [
@@ -2414,11 +2996,11 @@
           ],
           "labels": [
             {
-              "text": "42 m",
+              "text": "40 m",
               "target": "segment:AC"
             },
             {
-              "text": "40 m",
+              "text": "30 m",
               "target": "segment:CD"
             },
             {
@@ -2452,7 +3034,7 @@
                 "CD",
                 "AC"
               ],
-              "value": 0.9524,
+              "value": 0.75,
               "tolerance": 0.02
             },
             {
@@ -2461,15 +3043,15 @@
                 "DE",
                 "AC"
               ],
-              "value": 0.9524,
+              "value": 1.0,
               "tolerance": 0.02
             }
           ],
           "min_phone_font_px": 13.13
         },
-        "sha256": "30d5bc5719e8077831e4f00dc3b5cc73d325ba2bb4bb8be11b5b2cf65c3ffd8e",
+        "sha256": "c53c2a078e748c93dc26ee6e100acedb1222fbfa6ae96392b8f8b6db3f3837f9",
         "width": 600,
-        "height": 409
+        "height": 356
       }
     ],
     "provenance": {
@@ -2485,12 +3067,12 @@
       "authored_by": "OpenAI Codex",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": "Pre-review cleanup: context rewritten, worked steps split by mark, duplicate numbers varied where listed; awaiting Mathematics and editorial review."
+      "review_notes": "Diagram regenerated from the content data with nextscholar-right-triangle-svg-v2; awaiting Mathematics and editorial review."
     }
   },
   {
     "schema_version": "1.0.0",
-    "revision": 4,
+    "revision": 6,
     "stable_key": "g4-l1-509",
     "bank_key": "g3-sec2-g4-v1",
     "curriculum_version": "g3_math_v1_draft",
@@ -2499,7 +3081,7 @@
     "primary_outcome": "4.2",
     "title": "Test whether a triangle is right-angled",
     "difficulty": 1,
-    "calculator_allowed": true,
+    "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
     "stem": [],
@@ -2576,7 +3158,7 @@
               },
               {
                 "type": "text",
-                "text": "5329 is not equal to 5476, so by the converse of Pythagoras’ theorem the triangle is not right-angled."
+                "text": "5329 is not equal to 5476. If the triangle were right-angled, the two results would be equal by Pythagoras’ theorem. They are not equal, so the triangle is not right-angled."
               },
               {
                 "type": "display_math",
@@ -2609,7 +3191,7 @@
   },
   {
     "schema_version": "1.0.0",
-    "revision": 4,
+    "revision": 5,
     "stable_key": "g4-l1-510",
     "bank_key": "g3-sec2-g4-v1",
     "curriculum_version": "g3_math_v1_draft",
@@ -2618,7 +3200,7 @@
     "primary_outcome": "4.2",
     "title": "Test whether a triangle is right-angled",
     "difficulty": 1,
-    "calculator_allowed": true,
+    "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
     "stem": [],
@@ -2728,7 +3310,7 @@
   },
   {
     "schema_version": "1.0.0",
-    "revision": 4,
+    "revision": 6,
     "stable_key": "g4-l2-511",
     "bank_key": "g3-sec2-g4-v1",
     "curriculum_version": "g3_math_v1_draft",
@@ -2737,7 +3319,7 @@
     "primary_outcome": "4.2",
     "title": "Test whether a triangle is right-angled",
     "difficulty": 2,
-    "calculator_allowed": true,
+    "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
     "stem": [],
@@ -2821,7 +3403,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "9409 is not equal to 9604, so by the converse of Pythagoras’ theorem the triangle is not right-angled."
+                "text": "9409 is not equal to 9604. If the triangle were right-angled, the two results would be equal by Pythagoras’ theorem. They are not equal, so the triangle is not right-angled."
               },
               {
                 "type": "display_math",
@@ -2854,27 +3436,40 @@
   },
   {
     "schema_version": "1.0.0",
-    "revision": 4,
+    "revision": 6,
     "stable_key": "g4-l2-512",
     "bank_key": "g3-sec2-g4-v1",
     "curriculum_version": "g3_math_v1_draft",
     "school_level": "secondary_2",
     "topic_code": "G4",
     "primary_outcome": "4.2",
-    "title": "Test whether a triangle is right-angled",
+    "title": "Right-angle test and area of a support",
     "difficulty": 2,
-    "calculator_allowed": true,
+    "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
-    "stem": [],
+    "stem": [
+      {
+        "type": "text",
+        "text": "A triangular support is cut from plywood. Its sides are 28 cm, 96 cm and 100 cm."
+      }
+    ],
     "parts": [
       {
         "position": 1,
-        "label": null,
+        "label": "a",
         "prompt": [
           {
             "type": "text",
-            "text": "A triangular support for a hilltop weather station is cut from plywood. It has side lengths 28 cm, 96 cm and 100 cm. Enter 1 if it is right-angled and 0 if it is not."
+            "text": "Find the value of "
+          },
+          {
+            "type": "inline_math",
+            "latex": "28^2+96^2"
+          },
+          {
+            "type": "text",
+            "text": "."
           }
         ],
         "marks": 2,
@@ -2883,8 +3478,8 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "1",
-          "canonical_latex": "1",
+          "canonical_answer": "10000",
+          "canonical_latex": "10000",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
@@ -2896,7 +3491,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Treat the longest side as the possible hypotenuse."
+                "text": "Square each number separately."
               }
             ]
           },
@@ -2904,20 +3499,16 @@
             "stage": 2,
             "content": [
               {
-                "type": "text",
-                "text": "Compare "
-              },
-              {
                 "type": "inline_math",
-                "latex": "28^{2}+96^{2}"
+                "latex": "96^2"
               },
               {
                 "type": "text",
-                "text": " with "
+                "text": " can be worked out as "
               },
               {
                 "type": "inline_math",
-                "latex": "100^{2}"
+                "latex": "(100-4)^2"
               },
               {
                 "type": "text",
@@ -2931,12 +3522,8 @@
             "position": 1,
             "content": [
               {
-                "type": "text",
-                "text": "Square the two shorter sides and the longest side."
-              },
-              {
                 "type": "display_math",
-                "latex": "28^2+96^2=10000,\\quad 100^2=10000"
+                "latex": "28^2+96^2=784+9216"
               }
             ],
             "mark_type": "M",
@@ -2946,12 +3533,89 @@
             "position": 2,
             "content": [
               {
+                "type": "display_math",
+                "latex": "=10000"
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
+      },
+      {
+        "position": 2,
+        "label": "b",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "Find the area of the support, in square centimetres."
+          }
+        ],
+        "marks": 2,
+        "primary_outcome": "4.2",
+        "secondary_outcomes": [
+          "4.1"
+        ],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "1344",
+          "canonical_latex": "1344",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": null
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
                 "type": "text",
-                "text": "The two results are equal, so by the converse of Pythagoras’ theorem the triangle is right-angled, with the right angle opposite the 100 cm side."
+                "text": "Compare your answer to part (a) with "
               },
               {
+                "type": "inline_math",
+                "latex": "100^2"
+              },
+              {
+                "type": "text",
+                "text": ". What does this tell you about the triangle?"
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Two of the sides meet at a right angle, so use them as the base and the height."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "inline_math",
+                "latex": "28^2+96^2=100^2"
+              },
+              {
+                "type": "text",
+                "text": ", so the triangle has a right angle between the 28 cm and 96 cm sides."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
                 "type": "display_math",
-                "latex": "\\boxed{1}"
+                "latex": "\\text{Area}=\\frac{1}{2}\\times 28\\times 96=1344\\text{ cm}^2"
               }
             ],
             "mark_type": "A",
@@ -2960,7 +3624,7 @@
         ]
       }
     ],
-    "total_marks": 2,
+    "total_marks": 4,
     "assets": [],
     "provenance": {
       "authoring_method": "original_generated",
@@ -2971,16 +3635,16 @@
         "backend_resources/sample_papers/2022 Sec 2 Express Math EOY Canberra Secondary with Answers.pdf",
         "backend_resources/sample_papers/Math - Sec2 - SA2 - 2023 - Zhonghua Sec.pdf"
       ],
-      "created_at": "2026-10-14T14:30:00+08:00",
-      "authored_by": "OpenAI Codex",
+      "created_at": "2026-12-07T12:00:00+08:00",
+      "authored_by": "Claude",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": "Pre-review cleanup: context rewritten, worked steps split by mark, duplicate numbers varied where listed; awaiting Mathematics and editorial review."
+      "review_notes": null
     }
   },
   {
     "schema_version": "1.0.0",
-    "revision": 4,
+    "revision": 6,
     "stable_key": "g4-l3-511",
     "bank_key": "g3-sec2-g4-v1",
     "curriculum_version": "g3_math_v1_draft",
@@ -2989,7 +3653,7 @@
     "primary_outcome": "4.2",
     "title": "Test whether a triangle is right-angled",
     "difficulty": 3,
-    "calculator_allowed": true,
+    "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
     "stem": [],
@@ -3088,7 +3752,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "2500 is not equal to 3600, so by the converse of Pythagoras’ theorem the triangle is not right-angled."
+                "text": "2500 is not equal to 3600. If the triangle were right-angled, the two results would be equal by Pythagoras’ theorem. They are not equal, so the triangle is not right-angled."
               },
               {
                 "type": "display_math",
@@ -3121,7 +3785,7 @@
   },
   {
     "schema_version": "1.0.0",
-    "revision": 4,
+    "revision": 5,
     "stable_key": "g4-l3-512",
     "bank_key": "g3-sec2-g4-v1",
     "curriculum_version": "g3_math_v1_draft",
@@ -3130,7 +3794,7 @@
     "primary_outcome": "4.2",
     "title": "Test whether a triangle is right-angled",
     "difficulty": 3,
-    "calculator_allowed": true,
+    "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
     "stem": [],
@@ -3262,7 +3926,7 @@
   },
   {
     "schema_version": "1.0.0",
-    "revision": 4,
+    "revision": 5,
     "stable_key": "g4-l3-513",
     "bank_key": "g3-sec2-g4-v1",
     "curriculum_version": "g3_math_v1_draft",
@@ -3271,7 +3935,7 @@
     "primary_outcome": "4.2",
     "title": "Test whether a triangle is right-angled",
     "difficulty": 3,
-    "calculator_allowed": true,
+    "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
     "stem": [],
@@ -3403,7 +4067,7 @@
   },
   {
     "schema_version": "1.0.0",
-    "revision": 4,
+    "revision": 5,
     "stable_key": "g4-l4-506",
     "bank_key": "g3-sec2-g4-v1",
     "curriculum_version": "g3_math_v1_draft",
@@ -3412,7 +4076,7 @@
     "primary_outcome": "4.2",
     "title": "Complete a right-angled specification",
     "difficulty": 4,
-    "calculator_allowed": true,
+    "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
     "stem": [
@@ -3432,7 +4096,7 @@
         "prompt": [
           {
             "type": "text",
-            "text": "A solar-panel stand needs a rigid side support. The two shorter sides of a triangular frame for the stand are 20 cm and 99 cm. The angle between them must be 90°. How long must the longest side x be, in centimetres? Enter the numerical value only."
+            "text": "A solar-panel stand needs a rigid side support. The two shorter sides of a triangular frame for the stand are 30 cm and 72 cm. The angle between them must be 90°. How long must the longest side x be, in centimetres? Enter the numerical value only."
           }
         ],
         "marks": 4,
@@ -3441,8 +4105,8 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "101",
-          "canonical_latex": "101",
+          "canonical_answer": "78",
+          "canonical_latex": "78",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
@@ -3467,7 +4131,7 @@
               },
               {
                 "type": "inline_math",
-                "latex": "x^{2}=20^{2}+99^{2}"
+                "latex": "x^{2}=30^{2}+72^{2}"
               },
               {
                 "type": "text",
@@ -3497,7 +4161,7 @@
               },
               {
                 "type": "display_math",
-                "latex": "x^2=20^2+99^2=400+9801=10201"
+                "latex": "x^2=30^2+72^2=900+5184=6084"
               }
             ],
             "mark_type": "M",
@@ -3508,7 +4172,7 @@
             "content": [
               {
                 "type": "display_math",
-                "latex": "x=\\sqrt{10201}"
+                "latex": "x=\\sqrt{6084}"
               }
             ],
             "mark_type": "M",
@@ -3519,7 +4183,7 @@
             "content": [
               {
                 "type": "display_math",
-                "latex": "x=101"
+                "latex": "x=78"
               }
             ],
             "mark_type": "A",
@@ -3534,8 +4198,8 @@
         "asset_key": "g4-l4-506-diagram",
         "kind": "geometry",
         "format": "svg",
-        "path": "assets/g4-l4-506-diagram-r4.svg",
-        "alt_text": "Triangle with shorter sides 20 cm and 99 cm meeting at a marked right angle; the longest side is labelled x. Not drawn to scale.",
+        "path": "assets/g4-l4-506-diagram-r5.svg",
+        "alt_text": "Triangle with shorter sides 30 cm and 72 cm meeting at a marked right angle; the longest side is labelled x. Not drawn to scale.",
         "generation_spec": {
           "renderer": "nextscholar-right-triangle-svg-v2",
           "diagram_kind": "right_triangle",
@@ -3545,11 +4209,11 @@
           "inputs": {
             "legs": [
               {
-                "value": 20,
+                "value": 30,
                 "unit": "cm"
               },
               {
-                "value": 99,
+                "value": 72,
                 "unit": "cm"
               }
             ]
@@ -3558,17 +4222,17 @@
           "dimensions": {
             "perpendicular_sides": [
               {
-                "value": 20,
+                "value": 30,
                 "unit": "cm"
               },
               {
-                "value": 99,
+                "value": 72,
                 "unit": "cm"
               }
             ]
           },
           "forbidden_visible_labels": [
-            "101"
+            "78"
           ],
           "unknowns": [
             {
@@ -3577,15 +4241,15 @@
             }
           ],
           "task": "find_hypotenuse",
-          "drawn_to_scale": false,
+          "drawn_to_scale": true,
           "viewbox": [
             600.0,
-            300.0
+            326.0
           ],
           "points": {
             "A": [
               120.0,
-              136.0
+              206.0
             ],
             "B": [
               120.0,
@@ -3593,7 +4257,7 @@
             ],
             "C": [
               480.0,
-              136.0
+              206.0
             ]
           },
           "segments": [
@@ -3631,11 +4295,11 @@
           ],
           "labels": [
             {
-              "text": "20 cm",
+              "text": "30 cm",
               "target": "segment:AB"
             },
             {
-              "text": "99 cm",
+              "text": "72 cm",
               "target": "segment:AC"
             },
             {
@@ -3643,12 +4307,22 @@
               "target": "segment:BC"
             }
           ],
-          "relationships": [],
+          "relationships": [
+            {
+              "type": "length_ratio",
+              "segments": [
+                "AB",
+                "AC"
+              ],
+              "value": 0.4167,
+              "tolerance": 0.02
+            }
+          ],
           "min_phone_font_px": 13.13
         },
-        "sha256": "899496af3604747b5e0ca6eea81a06ddba1d89f8f520ee68a0da13e64ff3777a",
+        "sha256": "008299d37cb2a3081c8ea651ac0962676278044f6130e6ccefdd2d8825da93c6",
         "width": 600,
-        "height": 300
+        "height": 326
       }
     ],
     "provenance": {
@@ -3669,7 +4343,7 @@
   },
   {
     "schema_version": "1.0.0",
-    "revision": 4,
+    "revision": 5,
     "stable_key": "g4-l5-503",
     "bank_key": "g3-sec2-g4-v1",
     "curriculum_version": "g3_math_v1_draft",
@@ -3678,7 +4352,7 @@
     "primary_outcome": "4.2",
     "title": "Use perimeter and verify a right angle",
     "difficulty": 5,
-    "calculator_allowed": true,
+    "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
     "stem": [
@@ -3815,7 +4489,7 @@
         "asset_key": "g4-l5-503-diagram",
         "kind": "geometry",
         "format": "svg",
-        "path": "assets/g4-l5-503-diagram-r4.svg",
+        "path": "assets/g4-l5-503-diagram-r5.svg",
         "alt_text": "Triangle with perimeter 126 m. Two sides are 28 m and 45 m; the third side is labelled x. No angle is marked. Not drawn to scale.",
         "generation_spec": {
           "renderer": "nextscholar-right-triangle-svg-v2",
@@ -3977,7 +4651,7 @@
   },
   {
     "schema_version": "1.0.0",
-    "revision": 4,
+    "revision": 6,
     "stable_key": "g4-l1-511",
     "bank_key": "g3-sec2-g4-v1",
     "curriculum_version": "g3_math_v1_draft",
@@ -3986,7 +4660,7 @@
     "primary_outcome": "4.3",
     "title": "Find the adjacent side",
     "difficulty": 1,
-    "calculator_allowed": true,
+    "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
     "stem": [
@@ -4002,7 +4676,7 @@
     "parts": [
       {
         "position": 1,
-        "label": null,
+        "label": "a",
         "prompt": [
           {
             "type": "text",
@@ -4067,15 +4741,86 @@
             "mark_value": 1
           }
         ]
+      },
+      {
+        "position": 2,
+        "label": "b",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "Find the area of the right triangle in square metres."
+          }
+        ],
+        "marks": 2,
+        "primary_outcome": "4.3",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "32",
+          "canonical_latex": "32",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": null
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Use the adjacent and opposite legs."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "A triangle takes up half a rectangle with the same base and height."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Use the adjacent and opposite legs."
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\tfrac12(8)(8)"
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "inline_math",
+                "latex": "32"
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
       }
     ],
-    "total_marks": 1,
+    "total_marks": 3,
     "assets": [
       {
         "asset_key": "g4-l1-511-diagram",
         "kind": "geometry",
         "format": "svg",
-        "path": "assets/g4-l1-511-diagram-r4.svg",
+        "path": "assets/g4-l1-511-diagram-r6.svg",
         "alt_text": "Right-angled triangle with a marked acute angle of 45°. The side opposite that angle is 8 m and the adjacent side is labelled x. Not drawn to scale.",
         "generation_spec": {
           "renderer": "nextscholar-right-triangle-svg-v2",
@@ -4098,7 +4843,9 @@
               "unit": "m"
             }
           },
-          "forbidden_visible_labels": [],
+          "forbidden_visible_labels": [
+            "32"
+          ],
           "forbidden_label_exemptions": [
             {
               "value": "8",
@@ -4238,15 +4985,15 @@
         "backend_resources/sample_papers/Math - Sec2 - SA2 - 2023 - Zhonghua Sec.pdf"
       ],
       "created_at": "2026-10-14T14:30:00+08:00",
-      "authored_by": "OpenAI Codex",
+      "authored_by": "Codex",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": "Pre-review cleanup: context rewritten, worked steps split by mark, duplicate numbers varied where listed; awaiting Mathematics and editorial review."
+      "review_notes": null
     }
   },
   {
     "schema_version": "1.0.0",
-    "revision": 4,
+    "revision": 5,
     "stable_key": "g4-l2-513",
     "bank_key": "g3-sec2-g4-v1",
     "curriculum_version": "g3_math_v1_draft",
@@ -4255,7 +5002,7 @@
     "primary_outcome": "4.3",
     "title": "Find the vertical height",
     "difficulty": 2,
-    "calculator_allowed": true,
+    "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
     "stem": [
@@ -4275,7 +5022,35 @@
         "prompt": [
           {
             "type": "text",
-            "text": "From a point on the ground, an engineer sights the top of a radio mast. The sight line makes an angle of 65° with level ground. The horizontal distance is 9 m. Find the vertical height x of the mast in metres, correct to 1 decimal place."
+            "text": "From a point on the ground, an engineer sights the top of a radio mast. The sight line makes an angle of 65° with level ground. The horizontal distance is 9 m. Find the vertical height x of the mast in metres, correct to 1 decimal place. "
+          },
+          {
+            "type": "text",
+            "text": "Use "
+          },
+          {
+            "type": "inline_math",
+            "latex": "\\sin 65^\\circ\\approx 0.91"
+          },
+          {
+            "type": "text",
+            "text": ", "
+          },
+          {
+            "type": "inline_math",
+            "latex": "\\cos 65^\\circ\\approx 0.42"
+          },
+          {
+            "type": "text",
+            "text": " and "
+          },
+          {
+            "type": "inline_math",
+            "latex": "\\tan 65^\\circ\\approx 2.14"
+          },
+          {
+            "type": "text",
+            "text": "."
           }
         ],
         "marks": 2,
@@ -4297,7 +5072,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Relative to the given angle, identify the vertical side as opposite and the horizontal side as adjacent."
+                "text": "Relative to the given angle, identify the vertical side as opposite and the horizontal side as adjacent. Only one of the three values is needed."
               }
             ]
           },
@@ -4314,7 +5089,15 @@
               },
               {
                 "type": "text",
-                "text": " and round only the final answer."
+                "text": " with "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\tan 65^{\\circ}\\approx 2.14"
+              },
+              {
+                "type": "text",
+                "text": ", and round only the final answer."
               }
             ]
           }
@@ -4340,7 +5123,7 @@
             "content": [
               {
                 "type": "display_math",
-                "latex": "x=9\\tan 65^\\circ=19.301\\ldots=19.3"
+                "latex": "x=9\\tan 65^\\circ\\approx 9\\times 2.14=19.26=19.3"
               }
             ],
             "mark_type": "A",
@@ -4355,7 +5138,7 @@
         "asset_key": "g4-l2-513-diagram",
         "kind": "geometry",
         "format": "svg",
-        "path": "assets/g4-l2-513-diagram-r4.svg",
+        "path": "assets/g4-l2-513-diagram-r5.svg",
         "alt_text": "Right-angled triangle on level ground. The sight line makes 65° with the ground, the horizontal distance is 9 m and the vertical height is labelled x. Not drawn to scale.",
         "generation_spec": {
           "renderer": "nextscholar-right-triangle-svg-v2",
@@ -4527,7 +5310,7 @@
   },
   {
     "schema_version": "1.0.0",
-    "revision": 4,
+    "revision": 5,
     "stable_key": "g4-l2-514",
     "bank_key": "g3-sec2-g4-v1",
     "curriculum_version": "g3_math_v1_draft",
@@ -4536,7 +5319,7 @@
     "primary_outcome": "4.3",
     "title": "Find the vertical height",
     "difficulty": 2,
-    "calculator_allowed": true,
+    "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
     "stem": [
@@ -4556,7 +5339,31 @@
         "prompt": [
           {
             "type": "text",
-            "text": "A drone camera resting on the ground is aimed at the top of a water tower. Its sight line makes an angle of 50° with level ground. The horizontal distance is 16 m. Find the vertical height x of the water tower in metres, correct to 1 decimal place."
+            "text": "A drone camera resting on the ground is aimed at the top of a water tower. Its sight line makes an angle of 50° with level ground. The horizontal distance is 20 m. Find the vertical height x of the water tower in metres, correct to 1 decimal place. Use "
+          },
+          {
+            "type": "inline_math",
+            "latex": "\\sin 50^\\circ\\approx 0.77"
+          },
+          {
+            "type": "text",
+            "text": ", "
+          },
+          {
+            "type": "inline_math",
+            "latex": "\\cos 50^\\circ\\approx 0.64"
+          },
+          {
+            "type": "text",
+            "text": " and "
+          },
+          {
+            "type": "inline_math",
+            "latex": "\\tan 50^\\circ\\approx 1.19"
+          },
+          {
+            "type": "text",
+            "text": "."
           }
         ],
         "marks": 2,
@@ -4565,8 +5372,8 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "rounded_dp",
-          "canonical_answer": "19.1",
-          "canonical_latex": "19.1",
+          "canonical_answer": "23.8",
+          "canonical_latex": "23.8",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": 1,
@@ -4578,7 +5385,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Relative to the given angle, identify the vertical side as opposite and the horizontal side as adjacent."
+                "text": "Relative to the given angle, identify the vertical side as opposite and the horizontal side as adjacent. Only one of the three values is needed."
               }
             ]
           },
@@ -4591,11 +5398,19 @@
               },
               {
                 "type": "inline_math",
-                "latex": "\\tan 50^{\\circ}=\\frac{x}{16}"
+                "latex": "\\tan 50^{\\circ}=\\frac{x}{20}"
               },
               {
                 "type": "text",
-                "text": " and round only the final answer."
+                "text": " with "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\tan 50^{\\circ}\\approx 1.19"
+              },
+              {
+                "type": "text",
+                "text": ", and round only the final answer."
               }
             ]
           }
@@ -4606,11 +5421,11 @@
             "content": [
               {
                 "type": "text",
-                "text": "Relative to the 50° angle, x is opposite and the 16 m distance is adjacent, so use the tangent ratio."
+                "text": "Relative to the 50° angle, x is opposite and the 20 m distance is adjacent, so use the tangent ratio."
               },
               {
                 "type": "display_math",
-                "latex": "\\tan 50^\\circ=\\frac{x}{16}"
+                "latex": "\\tan 50^\\circ=\\frac{x}{20}"
               }
             ],
             "mark_type": "M",
@@ -4621,7 +5436,7 @@
             "content": [
               {
                 "type": "display_math",
-                "latex": "x=16\\tan 50^\\circ=19.068\\ldots=19.1"
+                "latex": "x=20\\tan 50^\\circ\\approx 20\\times 1.19=23.8=23.8"
               }
             ],
             "mark_type": "A",
@@ -4636,8 +5451,8 @@
         "asset_key": "g4-l2-514-diagram",
         "kind": "geometry",
         "format": "svg",
-        "path": "assets/g4-l2-514-diagram-r4.svg",
-        "alt_text": "Right-angled triangle on level ground. The sight line makes 50° with the ground, the horizontal distance is 16 m and the vertical height is labelled x. Not drawn to scale.",
+        "path": "assets/g4-l2-514-diagram-r5.svg",
+        "alt_text": "Right-angled triangle on level ground. The sight line makes 50° with the ground, the horizontal distance is 20 m and the vertical height is labelled x. Not drawn to scale.",
         "generation_spec": {
           "renderer": "nextscholar-right-triangle-svg-v2",
           "diagram_kind": "right_triangle",
@@ -4647,7 +5462,7 @@
           "inputs": {
             "angle": 50,
             "adjacent": {
-              "value": 16,
+              "value": 20,
               "unit": "m"
             }
           },
@@ -4655,13 +5470,13 @@
           "dimensions": {
             "angle_degrees": 50.0,
             "adjacent": {
-              "value": 16,
+              "value": 20,
               "unit": "m"
             }
           },
           "forbidden_visible_labels": [
-            "19.1",
-            "19.07"
+            "23.8",
+            "23.84"
           ],
           "unknowns": [
             {
@@ -4764,7 +5579,7 @@
               "target": "segment:AB"
             },
             {
-              "text": "16 m",
+              "text": "20 m",
               "target": "segment:AC"
             },
             {
@@ -4785,7 +5600,7 @@
           ],
           "min_phone_font_px": 13.13
         },
-        "sha256": "35dc767286585ff6b02ea6300edcb6d629ff289ef8c1658698b2cd2c88388437",
+        "sha256": "f69aaaa8f5406f220671af9446d60bbeae4499121b2cfb1f7221c6e5a497aaad",
         "width": 600,
         "height": 466
       }
@@ -4803,12 +5618,12 @@
       "authored_by": "OpenAI Codex",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": "Pre-review cleanup: context rewritten, worked steps split by mark, duplicate numbers varied where listed; awaiting Mathematics and editorial review."
+      "review_notes": "Diagram regenerated from the content data with nextscholar-right-triangle-svg-v2; awaiting Mathematics and editorial review."
     }
   },
   {
     "schema_version": "1.0.0",
-    "revision": 4,
+    "revision": 5,
     "stable_key": "g4-l2-515",
     "bank_key": "g3-sec2-g4-v1",
     "curriculum_version": "g3_math_v1_draft",
@@ -4817,7 +5632,7 @@
     "primary_outcome": "4.3",
     "title": "Find the vertical height",
     "difficulty": 2,
-    "calculator_allowed": true,
+    "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
     "stem": [
@@ -4837,7 +5652,31 @@
         "prompt": [
           {
             "type": "text",
-            "text": "A marker on the ground is used to check the height of a clock tower. The sight line to the top of the tower makes an angle of 55° with level ground. The horizontal distance is 17 m. Find the vertical height x of the clock tower in metres, correct to 1 decimal place."
+            "text": "A marker on the ground is used to check the height of a clock tower. The sight line to the top of the tower makes an angle of 55° with level ground. The horizontal distance is 17 m. Find the vertical height x of the clock tower in metres, correct to 1 decimal place. Use "
+          },
+          {
+            "type": "inline_math",
+            "latex": "\\sin 55^\\circ\\approx 0.82"
+          },
+          {
+            "type": "text",
+            "text": ", "
+          },
+          {
+            "type": "inline_math",
+            "latex": "\\cos 55^\\circ\\approx 0.57"
+          },
+          {
+            "type": "text",
+            "text": " and "
+          },
+          {
+            "type": "inline_math",
+            "latex": "\\tan 55^\\circ\\approx 1.43"
+          },
+          {
+            "type": "text",
+            "text": "."
           }
         ],
         "marks": 2,
@@ -4859,7 +5698,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Relative to the given angle, identify the vertical side as opposite and the horizontal side as adjacent."
+                "text": "Relative to the given angle, identify the vertical side as opposite and the horizontal side as adjacent. Only one of the three values is needed."
               }
             ]
           },
@@ -4876,7 +5715,15 @@
               },
               {
                 "type": "text",
-                "text": " and round only the final answer."
+                "text": " with "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\tan 55^{\\circ}\\approx 1.43"
+              },
+              {
+                "type": "text",
+                "text": ", and round only the final answer."
               }
             ]
           }
@@ -4902,7 +5749,7 @@
             "content": [
               {
                 "type": "display_math",
-                "latex": "x=17\\tan 55^\\circ=24.279\\ldots=24.3"
+                "latex": "x=17\\tan 55^\\circ\\approx 17\\times 1.43=24.31=24.3"
               }
             ],
             "mark_type": "A",
@@ -4917,7 +5764,7 @@
         "asset_key": "g4-l2-515-diagram",
         "kind": "geometry",
         "format": "svg",
-        "path": "assets/g4-l2-515-diagram-r4.svg",
+        "path": "assets/g4-l2-515-diagram-r5.svg",
         "alt_text": "Right-angled triangle on level ground. The sight line makes 55° with the ground, the horizontal distance is 17 m and the vertical height is labelled x. Not drawn to scale.",
         "generation_spec": {
           "renderer": "nextscholar-right-triangle-svg-v2",
@@ -5089,7 +5936,7 @@
   },
   {
     "schema_version": "1.0.0",
-    "revision": 4,
+    "revision": 5,
     "stable_key": "g4-l3-514",
     "bank_key": "g3-sec2-g4-v1",
     "curriculum_version": "g3_math_v1_draft",
@@ -5098,7 +5945,7 @@
     "primary_outcome": "4.3",
     "title": "Find an acute angle",
     "difficulty": 3,
-    "calculator_allowed": true,
+    "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
     "stem": [
@@ -5118,7 +5965,23 @@
         "prompt": [
           {
             "type": "text",
-            "text": "A skateboard ramp model has an opposite side of 25 cm and an adjacent side of 60 cm relative to angle θ, the angle between the ramp and the floor. Find θ correct to 1 decimal place."
+            "text": "A skateboard ramp model has an opposite side of 15 cm and an adjacent side of 60 cm relative to angle θ, the angle between the ramp and the floor. Use "
+          },
+          {
+            "type": "inline_math",
+            "latex": "\\tan 14.0^\\circ\\approx 0.25"
+          },
+          {
+            "type": "text",
+            "text": " and "
+          },
+          {
+            "type": "inline_math",
+            "latex": "\\tan 76.0^\\circ\\approx 4.0"
+          },
+          {
+            "type": "text",
+            "text": ". Find θ correct to 1 decimal place."
           }
         ],
         "marks": 3,
@@ -5127,9 +5990,11 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "rounded_dp",
-          "canonical_answer": "22.6",
-          "canonical_latex": "22.6^\\circ",
-          "accepted_answers": [],
+          "canonical_answer": "14.0",
+          "canonical_latex": "14.0^\\circ",
+          "accepted_answers": [
+            "14"
+          ],
           "absolute_tolerance": null,
           "rounding_precision": 1,
           "unit": {
@@ -5172,7 +6037,7 @@
               },
               {
                 "type": "text",
-                "text": " as a fraction using the two given sides, then use the inverse tangent in degree mode."
+                "text": " as opposite over adjacent, change it to a decimal, then match it with one of the given values."
               }
             ]
           }
@@ -5187,7 +6052,7 @@
               },
               {
                 "type": "display_math",
-                "latex": "\\tan\\theta=\\frac{25}{60}"
+                "latex": "\\tan\\theta=\\frac{15}{60}=0.25"
               }
             ],
             "mark_type": "M",
@@ -5198,7 +6063,7 @@
             "content": [
               {
                 "type": "display_math",
-                "latex": "\\theta=\\tan^{-1}\\left(\\frac{25}{60}\\right)=22.620\\ldots^\\circ"
+                "latex": "\\tan 14.0^\\circ\\approx 0.25"
               }
             ],
             "mark_type": "M",
@@ -5209,7 +6074,7 @@
             "content": [
               {
                 "type": "display_math",
-                "latex": "\\theta=22.6^\\circ"
+                "latex": "\\theta=14.0^\\circ"
               }
             ],
             "mark_type": "A",
@@ -5224,8 +6089,8 @@
         "asset_key": "g4-l3-514-diagram",
         "kind": "geometry",
         "format": "svg",
-        "path": "assets/g4-l3-514-diagram-r4.svg",
-        "alt_text": "Right-angled triangle with the acute angle θ marked. Relative to θ, the opposite side is 25 cm and the adjacent side is 60 cm. Not drawn to scale.",
+        "path": "assets/g4-l3-514-diagram-r5.svg",
+        "alt_text": "Right-angled triangle with the acute angle θ marked. Relative to θ, the opposite side is 15 cm and the adjacent side is 60 cm. Not drawn to scale.",
         "generation_spec": {
           "renderer": "nextscholar-right-triangle-svg-v2",
           "diagram_kind": "right_triangle",
@@ -5234,7 +6099,7 @@
           "template": "find_angle",
           "inputs": {
             "opposite": {
-              "value": 25,
+              "value": 15,
               "unit": "cm"
             },
             "adjacent": {
@@ -5245,7 +6110,7 @@
           "not_to_scale": true,
           "dimensions": {
             "opposite": {
-              "value": 25,
+              "value": 15,
               "unit": "cm"
             },
             "adjacent": {
@@ -5254,8 +6119,9 @@
             }
           },
           "forbidden_visible_labels": [
-            "22.6",
-            "22.62"
+            "14.0",
+            "14",
+            "14.04"
           ],
           "unknowns": [
             {
@@ -5267,12 +6133,12 @@
           "drawn_to_scale": true,
           "viewbox": [
             600.0,
-            326.0
+            300.0
           ],
           "points": {
             "A": [
               120.0,
-              206.0
+              146.0
             ],
             "B": [
               120.0,
@@ -5280,7 +6146,7 @@
             ],
             "C": [
               480.0,
-              206.0
+              146.0
             ]
           },
           "segments": [
@@ -5324,8 +6190,8 @@
                 "B"
               ],
               "marker_key": "angle-C",
-              "drawn_degrees": 22.62,
-              "degrees": 22.62
+              "drawn_degrees": 14.04,
+              "degrees": 14.04
             }
           ],
           "angle_markers": [
@@ -5333,12 +6199,12 @@
               "marker_key": "angle-C",
               "center": [
                 480.0,
-                206.0
+                146.0
               ],
-              "radius": 61.0,
+              "radius": 98.3,
               "start_ray_point": [
                 120.0,
-                206.0
+                146.0
               ],
               "end_ray_point": [
                 120.0,
@@ -5354,7 +6220,7 @@
               "target": "angle:C"
             },
             {
-              "text": "25 cm",
+              "text": "15 cm",
               "target": "segment:AB"
             },
             {
@@ -5369,15 +6235,15 @@
                 "AB",
                 "AC"
               ],
-              "value": 0.4167,
+              "value": 0.25,
               "tolerance": 0.02
             }
           ],
           "min_phone_font_px": 13.13
         },
-        "sha256": "f5c4d454f8e645baee59fec8acb9126ed4634543015a7334bf84c84e4ff738a6",
+        "sha256": "08547f51c1fd00fb7fb071de1840b1bb14edb53b8cc8d1a6ccc8e7a22ba33252",
         "width": 600,
-        "height": 326
+        "height": 300
       }
     ],
     "provenance": {
@@ -5393,12 +6259,12 @@
       "authored_by": "OpenAI Codex",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": "Pre-review cleanup: context rewritten, worked steps split by mark, duplicate numbers varied where listed; awaiting Mathematics and editorial review."
+      "review_notes": "Diagram regenerated from the content data with nextscholar-right-triangle-svg-v2; awaiting Mathematics and editorial review."
     }
   },
   {
     "schema_version": "1.0.0",
-    "revision": 4,
+    "revision": 5,
     "stable_key": "g4-l3-515",
     "bank_key": "g3-sec2-g4-v1",
     "curriculum_version": "g3_math_v1_draft",
@@ -5407,7 +6273,7 @@
     "primary_outcome": "4.3",
     "title": "Find an acute angle",
     "difficulty": 3,
-    "calculator_allowed": true,
+    "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
     "stem": [
@@ -5427,7 +6293,23 @@
         "prompt": [
           {
             "type": "text",
-            "text": "In a garden-shed roof truss, the rafter makes angle θ with the horizontal tie beam. The right-angled truss has an opposite side of 40 cm and an adjacent side of 42 cm relative to angle θ. Find θ correct to 1 decimal place."
+            "text": "In a garden-shed roof truss, the rafter makes angle θ with the horizontal tie beam. The right-angled truss has an opposite side of 30 cm and an adjacent side of 40 cm relative to angle θ. Use "
+          },
+          {
+            "type": "inline_math",
+            "latex": "\\tan 36.9^\\circ\\approx 0.75"
+          },
+          {
+            "type": "text",
+            "text": " and "
+          },
+          {
+            "type": "inline_math",
+            "latex": "\\tan 53.1^\\circ\\approx 1.33"
+          },
+          {
+            "type": "text",
+            "text": ". Find θ correct to 1 decimal place."
           }
         ],
         "marks": 3,
@@ -5436,8 +6318,8 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "rounded_dp",
-          "canonical_answer": "43.6",
-          "canonical_latex": "43.6^\\circ",
+          "canonical_answer": "36.9",
+          "canonical_latex": "36.9^\\circ",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": 1,
@@ -5481,7 +6363,7 @@
               },
               {
                 "type": "text",
-                "text": " as a fraction using the two given sides, then use the inverse tangent in degree mode."
+                "text": " as opposite over adjacent, change it to a decimal, then match it with one of the given values."
               }
             ]
           }
@@ -5496,7 +6378,7 @@
               },
               {
                 "type": "display_math",
-                "latex": "\\tan\\theta=\\frac{40}{42}"
+                "latex": "\\tan\\theta=\\frac{30}{40}=0.75"
               }
             ],
             "mark_type": "M",
@@ -5507,7 +6389,7 @@
             "content": [
               {
                 "type": "display_math",
-                "latex": "\\theta=\\tan^{-1}\\left(\\frac{40}{42}\\right)=43.603\\ldots^\\circ"
+                "latex": "\\tan 36.9^\\circ\\approx 0.75"
               }
             ],
             "mark_type": "M",
@@ -5518,7 +6400,7 @@
             "content": [
               {
                 "type": "display_math",
-                "latex": "\\theta=43.6^\\circ"
+                "latex": "\\theta=36.9^\\circ"
               }
             ],
             "mark_type": "A",
@@ -5533,8 +6415,8 @@
         "asset_key": "g4-l3-515-diagram",
         "kind": "geometry",
         "format": "svg",
-        "path": "assets/g4-l3-515-diagram-r4.svg",
-        "alt_text": "Right-angled triangle with the acute angle θ marked. Relative to θ, the opposite side is 40 cm and the adjacent side is 42 cm. Not drawn to scale.",
+        "path": "assets/g4-l3-515-diagram-r5.svg",
+        "alt_text": "Right-angled triangle with the acute angle θ marked. Relative to θ, the opposite side is 30 cm and the adjacent side is 40 cm. Not drawn to scale.",
         "generation_spec": {
           "renderer": "nextscholar-right-triangle-svg-v2",
           "diagram_kind": "right_triangle",
@@ -5543,28 +6425,28 @@
           "template": "find_angle",
           "inputs": {
             "opposite": {
-              "value": 40,
+              "value": 30,
               "unit": "cm"
             },
             "adjacent": {
-              "value": 42,
+              "value": 40,
               "unit": "cm"
             }
           },
           "not_to_scale": true,
           "dimensions": {
             "opposite": {
-              "value": 40,
+              "value": 30,
               "unit": "cm"
             },
             "adjacent": {
-              "value": 42,
+              "value": 40,
               "unit": "cm"
             }
           },
           "forbidden_visible_labels": [
-            "43.6",
-            "43.60"
+            "36.9",
+            "36.87"
           ],
           "unknowns": [
             {
@@ -5576,20 +6458,20 @@
           "drawn_to_scale": true,
           "viewbox": [
             600.0,
-            466.0
+            446.0
           ],
           "points": {
             "A": [
-              147.75,
-              346.0
+              120.0,
+              326.0
             ],
             "B": [
-              147.75,
+              120.0,
               56.0
             ],
             "C": [
-              452.25,
-              346.0
+              480.0,
+              326.0
             ]
           },
           "segments": [
@@ -5633,24 +6515,24 @@
                 "B"
               ],
               "marker_key": "angle-C",
-              "drawn_degrees": 43.6,
-              "degrees": 43.6
+              "drawn_degrees": 36.87,
+              "degrees": 36.87
             }
           ],
           "angle_markers": [
             {
               "marker_key": "angle-C",
               "center": [
-                452.25,
-                346.0
+                480.0,
+                326.0
               ],
               "radius": 46.0,
               "start_ray_point": [
-                147.75,
-                346.0
+                120.0,
+                326.0
               ],
               "end_ray_point": [
-                147.75,
+                120.0,
                 56.0
               ],
               "large_arc": 0,
@@ -5663,11 +6545,11 @@
               "target": "angle:C"
             },
             {
-              "text": "40 cm",
+              "text": "30 cm",
               "target": "segment:AB"
             },
             {
-              "text": "42 cm",
+              "text": "40 cm",
               "target": "segment:AC"
             }
           ],
@@ -5678,15 +6560,15 @@
                 "AB",
                 "AC"
               ],
-              "value": 0.9524,
+              "value": 0.75,
               "tolerance": 0.02
             }
           ],
           "min_phone_font_px": 13.13
         },
-        "sha256": "89c4545e6ab5e2ef1c0eefde432829ff7525614dd5bf215b441a56bc1c38ff70",
+        "sha256": "dd0aa0fac053e7027a585af33b67731af3ce278dbb4c7247252d770a5dc412eb",
         "width": 600,
-        "height": 466
+        "height": 446
       }
     ],
     "provenance": {
@@ -5702,12 +6584,12 @@
       "authored_by": "OpenAI Codex",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": "Pre-review cleanup: context rewritten, worked steps split by mark, duplicate numbers varied where listed; awaiting Mathematics and editorial review."
+      "review_notes": "Diagram regenerated from the content data with nextscholar-right-triangle-svg-v2; awaiting Mathematics and editorial review."
     }
   },
   {
     "schema_version": "1.0.0",
-    "revision": 4,
+    "revision": 5,
     "stable_key": "g4-l4-507",
     "bank_key": "g3-sec2-g4-v1",
     "curriculum_version": "g3_math_v1_draft",
@@ -5716,7 +6598,7 @@
     "primary_outcome": "4.3",
     "title": "Angle of elevation with observer height",
     "difficulty": 4,
-    "calculator_allowed": true,
+    "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
     "stem": [
@@ -5736,7 +6618,31 @@
         "prompt": [
           {
             "type": "text",
-            "text": "A boy checks the height of his town's water tower. He stands 20 m from a vertical tower on flat ground; the angle of elevation from eye level to the top is 35°, and his eye is 1.6 m above the ground. Calculate the height h of the tower in metres, correct to 1 decimal place."
+            "text": "A boy checks the height of his town's water tower. He stands 20 m from a vertical tower on flat ground; the angle of elevation from eye level to the top is 35°, and his eye is 1.6 m above the ground. Calculate the height h of the tower in metres, correct to 1 decimal place. Use "
+          },
+          {
+            "type": "inline_math",
+            "latex": "\\sin 35^\\circ\\approx 0.57"
+          },
+          {
+            "type": "text",
+            "text": ", "
+          },
+          {
+            "type": "inline_math",
+            "latex": "\\cos 35^\\circ\\approx 0.82"
+          },
+          {
+            "type": "text",
+            "text": " and "
+          },
+          {
+            "type": "inline_math",
+            "latex": "\\tan 35^\\circ\\approx 0.70"
+          },
+          {
+            "type": "text",
+            "text": "."
           }
         ],
         "marks": 4,
@@ -5775,6 +6681,14 @@
               },
               {
                 "type": "text",
+                "text": " with "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\tan 35^{\\circ}\\approx 0.70"
+              },
+              {
+                "type": "text",
                 "text": " to find the height above eye level, then account for the eye height."
               }
             ]
@@ -5801,7 +6715,7 @@
             "content": [
               {
                 "type": "display_math",
-                "latex": "h-1.6=20\\tan 35^\\circ=14.004\\ldots"
+                "latex": "h-1.6\\approx 20\\times 0.70=14"
               }
             ],
             "mark_type": "M",
@@ -5816,7 +6730,7 @@
               },
               {
                 "type": "display_math",
-                "latex": "h=14.004\\ldots+1.6=15.604\\ldots"
+                "latex": "h\\approx 14+1.6=15.60"
               }
             ],
             "mark_type": "M",
@@ -5842,7 +6756,7 @@
         "asset_key": "g4-l4-507-diagram",
         "kind": "geometry",
         "format": "svg",
-        "path": "assets/g4-l4-507-diagram-r4.svg",
+        "path": "assets/g4-l4-507-diagram-r5.svg",
         "alt_text": "An observer stands 20 m from a vertical tower of height h on level ground. The observer's eye is 1.6 m above the ground. A dashed eye-level line meets the tower at a right angle, and the angle of elevation from eye level to the top is 35°. Not drawn to scale.",
         "generation_spec": {
           "renderer": "nextscholar-right-triangle-svg-v2",
@@ -6062,7 +6976,7 @@
   },
   {
     "schema_version": "1.0.0",
-    "revision": 4,
+    "revision": 5,
     "stable_key": "g4-l4-508",
     "bank_key": "g3-sec2-g4-v1",
     "curriculum_version": "g3_math_v1_draft",
@@ -6071,7 +6985,7 @@
     "primary_outcome": "4.3",
     "title": "Angle of elevation with observer height",
     "difficulty": 4,
-    "calculator_allowed": true,
+    "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
     "stem": [
@@ -6091,7 +7005,31 @@
         "prompt": [
           {
             "type": "text",
-            "text": "A surveyor measuring a clock tower stands 21 m from a vertical tower on level ground. The angle of elevation from eye level to the top is 40°, and her eye is 1.6 m above the ground. Find the height h of the clock tower in metres, correct to 1 decimal place."
+            "text": "A surveyor measuring a clock tower stands 21 m from a vertical tower on level ground. The angle of elevation from eye level to the top is 40°, and her eye is 1.6 m above the ground. Find the height h of the clock tower in metres, correct to 1 decimal place. Use "
+          },
+          {
+            "type": "inline_math",
+            "latex": "\\sin 40^\\circ\\approx 0.64"
+          },
+          {
+            "type": "text",
+            "text": ", "
+          },
+          {
+            "type": "inline_math",
+            "latex": "\\cos 40^\\circ\\approx 0.77"
+          },
+          {
+            "type": "text",
+            "text": " and "
+          },
+          {
+            "type": "inline_math",
+            "latex": "\\tan 40^\\circ\\approx 0.84"
+          },
+          {
+            "type": "text",
+            "text": "."
           }
         ],
         "marks": 4,
@@ -6130,6 +7068,14 @@
               },
               {
                 "type": "text",
+                "text": " with "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\tan 40^{\\circ}\\approx 0.84"
+              },
+              {
+                "type": "text",
                 "text": " to find the height above eye level, then account for the eye height."
               }
             ]
@@ -6156,7 +7102,7 @@
             "content": [
               {
                 "type": "display_math",
-                "latex": "h-1.6=21\\tan 40^\\circ=17.621\\ldots"
+                "latex": "h-1.6\\approx 21\\times 0.84=17.64"
               }
             ],
             "mark_type": "M",
@@ -6171,7 +7117,7 @@
               },
               {
                 "type": "display_math",
-                "latex": "h=17.621\\ldots+1.6=19.221\\ldots"
+                "latex": "h\\approx 17.64+1.6=19.24"
               }
             ],
             "mark_type": "M",
@@ -6197,7 +7143,7 @@
         "asset_key": "g4-l4-508-diagram",
         "kind": "geometry",
         "format": "svg",
-        "path": "assets/g4-l4-508-diagram-r4.svg",
+        "path": "assets/g4-l4-508-diagram-r5.svg",
         "alt_text": "An observer stands 21 m from a vertical tower of height h on level ground. The observer's eye is 1.6 m above the ground. A dashed eye-level line meets the tower at a right angle, and the angle of elevation from eye level to the top is 40°. Not drawn to scale.",
         "generation_spec": {
           "renderer": "nextscholar-right-triangle-svg-v2",

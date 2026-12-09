@@ -164,11 +164,15 @@ def test_tall_cone_on_a_hemisphere_keeps_its_proportion():
 def test_audit_decisions_match_the_questions(repository_root):
     bank = repository_root / G5
     audit = json.loads((bank / "diagram_audit.json").read_text(encoding="utf-8"))
-    assert audit["audited_question_count"] == 104
-    assert len(audit["decisions"]) == 104
+    # 104 planned questions plus the December 2026 mixed-topic pilot question(s) (-mixed-b001).
+    assert audit["audited_question_count"] == 105
+    assert len(audit["decisions"]) == 105
     for decision in audit["decisions"]:
         path = bank / "questions" / f"{decision['question_key']}.json"
         assets = json.loads(path.read_text(encoding="utf-8"))["assets"]
+        if decision["question_key"] == "g5-l3-851":  # text-only mixed-topic pilot question
+            assert decision["decision"] == "text_sufficient" and assets == []
+            continue
         assert decision["decision"] == "diagram_added"
         assert [asset["asset_key"] for asset in assets] == [decision["asset_key"]]
 

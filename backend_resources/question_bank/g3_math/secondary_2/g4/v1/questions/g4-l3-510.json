@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "revision": 4,
+  "revision": 6,
   "stable_key": "g4-l3-510",
   "bank_key": "g3-sec2-g4-v1",
   "curriculum_version": "g3_math_v1_draft",
@@ -9,7 +9,7 @@
   "primary_outcome": "4.1",
   "title": "Diagonal across a rectangular structure",
   "difficulty": 3,
-  "calculator_allowed": true,
+  "calculator_allowed": false,
   "question_type": "structured",
   "status": "draft",
   "stem": [
@@ -25,11 +25,11 @@
   "parts": [
     {
       "position": 1,
-      "label": null,
+      "label": "a",
       "prompt": [
         {
           "type": "text",
-          "text": "A rectangular fish pond measures 28 m by 45 m. A cable runs straight from one corner to the opposite corner to hold a floating pump in place. Find the length d of the cable in metres. Enter the numerical value only."
+          "text": "A rectangular fish pond measures 21 m by 28 m. A cable runs straight from one corner to the opposite corner to hold a floating pump in place. Find the length d of the cable in metres. Enter the numerical value only."
         }
       ],
       "marks": 3,
@@ -38,8 +38,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "53",
-        "canonical_latex": "53",
+        "canonical_answer": "35",
+        "canonical_latex": "35",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -64,7 +64,7 @@
             },
             {
               "type": "inline_math",
-              "latex": "d^{2}=28^{2}+45^{2}"
+              "latex": "d^{2}=21^{2}+28^{2}"
             },
             {
               "type": "text",
@@ -79,7 +79,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Two adjacent sides of the rectangle meet at a right angle, so the diagonal is the hypotenuse of a right-angled triangle with shorter sides 28 m and 45 m."
+              "text": "Two adjacent sides of the rectangle meet at a right angle, so the diagonal is the hypotenuse of a right-angled triangle with shorter sides 21 m and 28 m."
             }
           ],
           "mark_type": "M",
@@ -94,7 +94,7 @@
             },
             {
               "type": "display_math",
-              "latex": "d^2=28^2+45^2=784+2025=2809"
+              "latex": "d^2=21^2+28^2=441+784=1225"
             }
           ],
           "mark_type": "M",
@@ -105,23 +105,94 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "d=\\sqrt{2809}=53"
+              "latex": "d=\\sqrt{1225}=35"
             }
           ],
           "mark_type": "A",
           "mark_value": 1
         }
       ]
+    },
+    {
+      "position": 2,
+      "label": "b",
+      "marks": 2,
+      "prompt": [
+        {
+          "type": "text",
+          "text": "How much shorter, in metres, is travelling along the diagonal or hypotenuse than following the two perpendicular sides?"
+        }
+      ],
+      "primary_outcome": "4.1",
+      "secondary_outcomes": [],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "14",
+        "canonical_latex": "14",
+        "unit": null,
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "accepted_answers": []
+      },
+      "hints": [
+        {
+          "stage": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Compare the two possible route lengths."
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Add the perpendicular sides before subtracting the straight route."
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Compare the two possible route lengths."
+            },
+            {
+              "type": "inline_math",
+              "latex": "21+28-35"
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "mark_type": "A",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "inline_math",
+              "latex": "14"
+            }
+          ]
+        }
+      ]
     }
   ],
-  "total_marks": 3,
+  "total_marks": 5,
   "assets": [
     {
       "asset_key": "g4-l3-510-diagram",
       "kind": "geometry",
       "format": "svg",
-      "path": "assets/g4-l3-510-diagram-r4.svg",
-      "alt_text": "Rectangle 45 m by 28 m with a cable along the diagonal from one corner to the opposite corner, labelled d. Not drawn to scale.",
+      "path": "assets/g4-l3-510-diagram-r6.svg",
+      "alt_text": "Rectangle 28 m by 21 m with a cable along the diagonal from one corner to the opposite corner, labelled d. Not drawn to scale.",
       "generation_spec": {
         "renderer": "nextscholar-right-triangle-svg-v2",
         "diagram_kind": "right_triangle",
@@ -131,11 +202,11 @@
         "inputs": {
           "sides": [
             {
-              "value": 28,
+              "value": 21,
               "unit": "m"
             },
             {
-              "value": 45,
+              "value": 28,
               "unit": "m"
             }
           ]
@@ -144,17 +215,18 @@
         "dimensions": {
           "sides": [
             {
-              "value": 45,
+              "value": 28,
               "unit": "m"
             },
             {
-              "value": 28,
+              "value": 21,
               "unit": "m"
             }
           ]
         },
         "forbidden_visible_labels": [
-          "53"
+          "35",
+          "14"
         ],
         "unknowns": [
           {
@@ -166,23 +238,23 @@
         "drawn_to_scale": true,
         "viewbox": [
           600.0,
-          412.0
+          446.0
         ],
         "points": {
           "A": [
-            110.0,
-            292.44
+            120.0,
+            326.0
           ],
           "B": [
-            110.0,
+            120.0,
             56.0
           ],
           "C": [
-            490.0,
-            292.44
+            480.0,
+            326.0
           ],
           "D": [
-            490.0,
+            480.0,
             56.0
           ]
         },
@@ -235,11 +307,11 @@
         ],
         "labels": [
           {
-            "text": "28 m",
+            "text": "21 m",
             "target": "segment:AB"
           },
           {
-            "text": "45 m",
+            "text": "28 m",
             "target": "segment:AC"
           },
           {
@@ -268,15 +340,15 @@
               "AB",
               "AC"
             ],
-            "value": 0.6222,
+            "value": 0.75,
             "tolerance": 0.02
           }
         ],
         "min_phone_font_px": 13.13
       },
-      "sha256": "331372a393d1c13060408a64a2d5cde5ccfac7819b9cf3617563c4ce0c9bbcbb",
+      "sha256": "b4e6e9f21f3bbcfc9ad83cf95e13ae21cfc27f8fa5820c2a5deb28b824f0be28",
       "width": 600,
-      "height": 412
+      "height": 446
     }
   ],
   "provenance": {
@@ -289,9 +361,9 @@
       "backend_resources/sample_papers/Math - Sec2 - SA2 - 2023 - Zhonghua Sec.pdf"
     ],
     "created_at": "2026-10-14T14:30:00+08:00",
-    "authored_by": "OpenAI Codex",
+    "authored_by": "Codex",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": "Pre-review cleanup: context rewritten, worked steps split by mark, duplicate numbers varied where listed; awaiting Mathematics and editorial review."
+    "review_notes": null
   }
 }

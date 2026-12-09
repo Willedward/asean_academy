@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "revision": 1,
+  "revision": 3,
   "stable_key": "n2-l2-028",
   "bank_key": "g3-sec1-n2-v1",
   "curriculum_version": "g3_math_v1_draft",
@@ -16,7 +16,7 @@
   "parts": [
     {
       "position": 1,
-      "label": null,
+      "label": "a",
       "prompt": [
         {
           "type": "text",
@@ -85,9 +85,80 @@
           "mark_value": 1
         }
       ]
+    },
+    {
+      "position": 2,
+      "label": "b",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Red and blue counters are in the ratio from part (a), in that order. There are 21 blue counters. How many red counters must be added for the colours to be equally numerous?"
+        }
+      ],
+      "marks": 2,
+      "primary_outcome": "2.2",
+      "secondary_outcomes": [],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "7",
+        "canonical_latex": "7",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "hints": [
+        {
+          "stage": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Use the blue count to find the value of one ratio share."
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Work out how many red counters are present, then compare this with the target count."
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Work out how many red counters are present, then compare this with the target count."
+            },
+            {
+              "type": "display_math",
+              "latex": "21-2\\times(21\\div3)"
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "mark_type": "A",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "display_math",
+              "latex": "7"
+            }
+          ]
+        }
+      ]
     }
   ],
-  "total_marks": 2,
+  "total_marks": 4,
   "assets": [],
   "provenance": {
     "authoring_method": "original_generated",

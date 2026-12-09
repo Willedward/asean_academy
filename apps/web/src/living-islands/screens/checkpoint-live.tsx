@@ -15,7 +15,7 @@ import { useEffect, useState } from "react";
 import { type Stage } from "../art/hornbill-art";
 import { Blocks } from "../components/blocks";
 import { HornbillPortrait } from "../components/hornbills";
-import { MathsKeys, insertAtCaret } from "../components/maths-keys";
+import { MathsKeys, acceptsExact, insertAtCaret } from "../components/maths-keys";
 import { ResultTiles, pctOf } from "../components/calm-app/calm-ui";
 import { CheckIcon, CrossIcon } from "../components/icons";
 import type { Question, QuestionPart } from "../content/types";
@@ -172,7 +172,7 @@ export function LiveCheckpointScreen({ island, live, stage, onClose, onPassed, o
                 <input className={P.ans()} id={`cpAns${k}`} aria-label={`Answer${p.label ? ` to part ${p.label}` : ""}`} placeholder={p.placeholder || "Your answer"} autoComplete="off" spellCheck={false}
                   value={values[k] ?? ""} disabled={practice.busy} onChange={(e) => setVal(k, e.target.value)} onKeyDown={(e) => { if (e.key === "Enter") { e.preventDefault(); lock(); } }} />
               </div>
-              <MathsKeys onKey={(key) => { const el = document.getElementById(`cpAns${k}`) as HTMLInputElement | null; if (el) setVal(k, insertAtCaret(el, key)); }} />
+              <MathsKeys exact={acceptsExact(p.response)} onKey={(key) => { const el = document.getElementById(`cpAns${k}`) as HTMLInputElement | null; if (el) setVal(k, insertAtCaret(el, key)); }} />
               {values[k] && readsAs(values[k]!) !== values[k] && <div className={P.reads} dangerouslySetInnerHTML={{ __html: readsAs(values[k]!) }} />}
             </div>
           ))}

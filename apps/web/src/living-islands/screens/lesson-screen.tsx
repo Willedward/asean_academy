@@ -11,7 +11,7 @@ import type { ContentBlock, Lesson, LessonSection } from "../content/types";
 import { checkAnswer, readsAs } from "../lib/answer-check";
 import { playSfx } from "../lib/sfx";
 import { prefersReducedMotion } from "../lib/viewport";
-import { MathsKeys, insertAtCaret } from "../components/maths-keys";
+import { MathsKeys, acceptsExact, insertAtCaret } from "../components/maths-keys";
 import { SCROLL_HINT } from "../components/compact";
 import { CompactLayer } from "./compact-layer";
 import { cx, kb, P, useCompact } from "./learn-ui";
@@ -307,7 +307,7 @@ function LessonInner({ lesson, position, count, plannedTitle, islandLabel, stage
                       <div className="flex flex-col gap-2">
                         <input className={cx("rounded-[0.75rem] border-[1.5px] bg-white px-3.5 py-2.5 text-[22px] font-extrabold tracking-[.02em] text-[#0f3d40] focus:border-[#1b7f88] focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-[#f2a93b]", r.tries > 0 && !r.ok && !r.msg?.startsWith("Type") ? "border-[#b5462d]" : "border-[#d6d2c6]")} type="text" id={id} aria-invalid={(r.tries > 0 && !r.ok) || undefined} aria-describedby={`${id}-msg`} autoComplete="off" spellCheck={false} placeholder="Type your answer" aria-label="Your answer"
                           value={r.val} onChange={(e) => setVal(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter") check(s); }} />
-                        <MathsKeys size="lg" onKey={(k) => { const el = document.getElementById(id) as HTMLInputElement | null; if (el) setVal(insertAtCaret(el, k)); }} />
+                        <MathsKeys size="lg" exact={acceptsExact(s.response) || Boolean(s.exact)} onKey={(k) => { const el = document.getElementById(id) as HTMLInputElement | null; if (el) setVal(insertAtCaret(el, k)); }} />
                         <div className="min-h-[64px] rounded-[0.75rem] bg-[#e6f0ef] px-3.5 py-2"><span>Reads as</span><div className="li-title font-ns text-[22px] text-[#0f3d40] [&_sup]:text-[.6em]" dangerouslySetInnerHTML={{ __html: r.val ? readsAs(r.val) : '<span class="small">Start typing. You will see it here the way you would write it.</span>' }} /></div>
                         <div id={`${id}-msg`} className={cx(QFB, "text-[#9a3a24]")} role="status">{r.msg}</div>
                         <div className={cx("flex flex-wrap items-center gap-3", compact && "sticky bottom-0 z-[2] -mx-4 border-t border-[#e4e1d8] bg-white px-4 py-2")}>

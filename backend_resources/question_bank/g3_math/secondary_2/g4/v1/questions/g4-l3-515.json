@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "revision": 4,
+  "revision": 5,
   "stable_key": "g4-l3-515",
   "bank_key": "g3-sec2-g4-v1",
   "curriculum_version": "g3_math_v1_draft",
@@ -9,7 +9,7 @@
   "primary_outcome": "4.3",
   "title": "Find an acute angle",
   "difficulty": 3,
-  "calculator_allowed": true,
+  "calculator_allowed": false,
   "question_type": "structured",
   "status": "draft",
   "stem": [
@@ -29,7 +29,23 @@
       "prompt": [
         {
           "type": "text",
-          "text": "In a garden-shed roof truss, the rafter makes angle θ with the horizontal tie beam. The right-angled truss has an opposite side of 40 cm and an adjacent side of 42 cm relative to angle θ. Find θ correct to 1 decimal place."
+          "text": "In a garden-shed roof truss, the rafter makes angle θ with the horizontal tie beam. The right-angled truss has an opposite side of 30 cm and an adjacent side of 40 cm relative to angle θ. Use "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\tan 36.9^\\circ\\approx 0.75"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\tan 53.1^\\circ\\approx 1.33"
+        },
+        {
+          "type": "text",
+          "text": ". Find θ correct to 1 decimal place."
         }
       ],
       "marks": 3,
@@ -38,8 +54,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "rounded_dp",
-        "canonical_answer": "43.6",
-        "canonical_latex": "43.6^\\circ",
+        "canonical_answer": "36.9",
+        "canonical_latex": "36.9^\\circ",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": 1,
@@ -83,7 +99,7 @@
             },
             {
               "type": "text",
-              "text": " as a fraction using the two given sides, then use the inverse tangent in degree mode."
+              "text": " as opposite over adjacent, change it to a decimal, then match it with one of the given values."
             }
           ]
         }
@@ -98,7 +114,7 @@
             },
             {
               "type": "display_math",
-              "latex": "\\tan\\theta=\\frac{40}{42}"
+              "latex": "\\tan\\theta=\\frac{30}{40}=0.75"
             }
           ],
           "mark_type": "M",
@@ -109,7 +125,7 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "\\theta=\\tan^{-1}\\left(\\frac{40}{42}\\right)=43.603\\ldots^\\circ"
+              "latex": "\\tan 36.9^\\circ\\approx 0.75"
             }
           ],
           "mark_type": "M",
@@ -120,7 +136,7 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "\\theta=43.6^\\circ"
+              "latex": "\\theta=36.9^\\circ"
             }
           ],
           "mark_type": "A",
@@ -135,8 +151,8 @@
       "asset_key": "g4-l3-515-diagram",
       "kind": "geometry",
       "format": "svg",
-      "path": "assets/g4-l3-515-diagram-r4.svg",
-      "alt_text": "Right-angled triangle with the acute angle θ marked. Relative to θ, the opposite side is 40 cm and the adjacent side is 42 cm. Not drawn to scale.",
+      "path": "assets/g4-l3-515-diagram-r5.svg",
+      "alt_text": "Right-angled triangle with the acute angle θ marked. Relative to θ, the opposite side is 30 cm and the adjacent side is 40 cm. Not drawn to scale.",
       "generation_spec": {
         "renderer": "nextscholar-right-triangle-svg-v2",
         "diagram_kind": "right_triangle",
@@ -145,28 +161,28 @@
         "template": "find_angle",
         "inputs": {
           "opposite": {
-            "value": 40,
+            "value": 30,
             "unit": "cm"
           },
           "adjacent": {
-            "value": 42,
+            "value": 40,
             "unit": "cm"
           }
         },
         "not_to_scale": true,
         "dimensions": {
           "opposite": {
-            "value": 40,
+            "value": 30,
             "unit": "cm"
           },
           "adjacent": {
-            "value": 42,
+            "value": 40,
             "unit": "cm"
           }
         },
         "forbidden_visible_labels": [
-          "43.6",
-          "43.60"
+          "36.9",
+          "36.87"
         ],
         "unknowns": [
           {
@@ -178,20 +194,20 @@
         "drawn_to_scale": true,
         "viewbox": [
           600.0,
-          466.0
+          446.0
         ],
         "points": {
           "A": [
-            147.75,
-            346.0
+            120.0,
+            326.0
           ],
           "B": [
-            147.75,
+            120.0,
             56.0
           ],
           "C": [
-            452.25,
-            346.0
+            480.0,
+            326.0
           ]
         },
         "segments": [
@@ -235,24 +251,24 @@
               "B"
             ],
             "marker_key": "angle-C",
-            "drawn_degrees": 43.6,
-            "degrees": 43.6
+            "drawn_degrees": 36.87,
+            "degrees": 36.87
           }
         ],
         "angle_markers": [
           {
             "marker_key": "angle-C",
             "center": [
-              452.25,
-              346.0
+              480.0,
+              326.0
             ],
             "radius": 46.0,
             "start_ray_point": [
-              147.75,
-              346.0
+              120.0,
+              326.0
             ],
             "end_ray_point": [
-              147.75,
+              120.0,
               56.0
             ],
             "large_arc": 0,
@@ -265,11 +281,11 @@
             "target": "angle:C"
           },
           {
-            "text": "40 cm",
+            "text": "30 cm",
             "target": "segment:AB"
           },
           {
-            "text": "42 cm",
+            "text": "40 cm",
             "target": "segment:AC"
           }
         ],
@@ -280,15 +296,15 @@
               "AB",
               "AC"
             ],
-            "value": 0.9524,
+            "value": 0.75,
             "tolerance": 0.02
           }
         ],
         "min_phone_font_px": 13.13
       },
-      "sha256": "89c4545e6ab5e2ef1c0eefde432829ff7525614dd5bf215b441a56bc1c38ff70",
+      "sha256": "dd0aa0fac053e7027a585af33b67731af3ce278dbb4c7247252d770a5dc412eb",
       "width": 600,
-      "height": 466
+      "height": 446
     }
   ],
   "provenance": {
@@ -304,6 +320,6 @@
     "authored_by": "OpenAI Codex",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": "Pre-review cleanup: context rewritten, worked steps split by mark, duplicate numbers varied where listed; awaiting Mathematics and editorial review."
+    "review_notes": "Diagram regenerated from the content data with nextscholar-right-triangle-svg-v2; awaiting Mathematics and editorial review."
   }
 }

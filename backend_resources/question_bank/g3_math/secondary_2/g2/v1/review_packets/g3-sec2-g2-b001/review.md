@@ -106,13 +106,13 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
 
-## g2-l3-504 — Area under enlargement
+## g2-l3-504 — Area and perimeter under enlargement
 
 [Open this question in the HTML preview](index.html#g2-l3-504)
 
 - Outcome: `2.2`
 - Difficulty: `3`
-- Marks: `2`
+- Marks: `4`
 - Mathematics decision: `pending`
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._

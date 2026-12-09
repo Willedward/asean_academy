@@ -42,6 +42,8 @@ def wrong_answer(response):
         return f"1001 {response.checker_config['allowed_operators'][0]} 1002"
     if mode == "exact_ratio":
         return ":".join(["97", "89", "83"][: response.checker_config["terms"]])
+    if mode == "exact_surd":
+        return "1001\\sqrt{2}"
     raise AssertionError(f"No well-formed wrong answer is defined for {mode}")
 
 
@@ -98,7 +100,8 @@ def test_public_question_hides_answers_and_solution(engine):
     assert "canonical_answer" not in encoded
     assert "canonical_expression" not in encoded
     assert '"solution"' not in encoded
-    assert current["question"]["revision"] == 1
+    key = current["question"]["stable_key"]
+    assert current["question"]["revision"] == engine.questions[key].revision
     assert current["session"]["development_drafts"] is True
 
 

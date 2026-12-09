@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "revision": 4,
+  "revision": 5,
   "stable_key": "g4-l5-502",
   "bank_key": "g3-sec2-g4-v1",
   "curriculum_version": "g3_math_v1_draft",
@@ -9,7 +9,7 @@
   "primary_outcome": "4.1",
   "title": "Composite diagonal route",
   "difficulty": 5,
-  "calculator_allowed": true,
+  "calculator_allowed": false,
   "question_type": "structured",
   "status": "draft",
   "stem": [
@@ -29,7 +29,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "A cleaner crosses a rectangular floor 40 m by 42 m diagonally, then continues 40 m along a straight corridor to a storeroom. Find the length of the complete route in metres. Enter the numerical value only."
+          "text": "A cleaner crosses a rectangular floor 40 m by 30 m diagonally, then continues 40 m along a straight corridor to a storeroom. Find the length of the complete route in metres. Enter the numerical value only."
         }
       ],
       "marks": 5,
@@ -38,8 +38,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "98",
-        "canonical_latex": "98",
+        "canonical_answer": "90",
+        "canonical_latex": "90",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -71,7 +71,7 @@
           "content": [
             {
               "type": "text",
-              "text": "The diagonal d is the hypotenuse of a right-angled triangle with shorter sides 40 m and 42 m."
+              "text": "The diagonal d is the hypotenuse of a right-angled triangle with shorter sides 40 m and 30 m."
             }
           ],
           "mark_type": "M",
@@ -82,7 +82,7 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "d^2=40^2+42^2=1600+1764=3364"
+              "latex": "d^2=40^2+30^2=1600+900=2500"
             }
           ],
           "mark_type": "M",
@@ -93,7 +93,7 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "d=\\sqrt{3364}=58\\text{ m}"
+              "latex": "d=\\sqrt{2500}=50\\text{ m}"
             }
           ],
           "mark_type": "M",
@@ -108,7 +108,7 @@
             },
             {
               "type": "display_math",
-              "latex": "58+40"
+              "latex": "50+40"
             }
           ],
           "mark_type": "M",
@@ -119,7 +119,7 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "\\text{route length}=98\\text{ m}"
+              "latex": "\\text{route length}=90\\text{ m}"
             }
           ],
           "mark_type": "A",
@@ -134,8 +134,8 @@
       "asset_key": "g4-l5-502-diagram",
       "kind": "geometry",
       "format": "svg",
-      "path": "assets/g4-l5-502-diagram-r4.svg",
-      "alt_text": "Rectangular floor 42 m by 40 m. The route crosses the floor along the diagonal d, then continues 40 m along a straight corridor. Not drawn to scale.",
+      "path": "assets/g4-l5-502-diagram-r5.svg",
+      "alt_text": "Rectangular floor 40 m by 30 m. The route crosses the floor along the diagonal d, then continues 40 m along a straight corridor. Not drawn to scale.",
       "generation_spec": {
         "renderer": "nextscholar-right-triangle-svg-v2",
         "diagram_kind": "right_triangle",
@@ -149,7 +149,7 @@
               "unit": "m"
             },
             {
-              "value": 42,
+              "value": 30,
               "unit": "m"
             }
           ],
@@ -162,11 +162,11 @@
         "dimensions": {
           "floor": [
             {
-              "value": 42,
+              "value": 40,
               "unit": "m"
             },
             {
-              "value": 40,
+              "value": 30,
               "unit": "m"
             }
           ],
@@ -176,8 +176,8 @@
           }
         },
         "forbidden_visible_labels": [
-          "98",
-          "58"
+          "90",
+          "50"
         ],
         "unknowns": [
           {
@@ -189,23 +189,23 @@
         "drawn_to_scale": true,
         "viewbox": [
           600.0,
-          409.0
+          356.0
         ],
         "points": {
           "A": [
             65.0,
-            289.27
+            236.25
           ],
           "B": [
             65.0,
             60.0
           ],
           "C": [
-            305.73,
-            289.27
+            300.0,
+            236.25
           ],
           "D": [
-            305.73,
+            300.0,
             60.0
           ],
           "E": [
@@ -269,11 +269,11 @@
         ],
         "labels": [
           {
-            "text": "42 m",
+            "text": "40 m",
             "target": "segment:AC"
           },
           {
-            "text": "40 m",
+            "text": "30 m",
             "target": "segment:CD"
           },
           {
@@ -307,7 +307,7 @@
               "CD",
               "AC"
             ],
-            "value": 0.9524,
+            "value": 0.75,
             "tolerance": 0.02
           },
           {
@@ -316,15 +316,15 @@
               "DE",
               "AC"
             ],
-            "value": 0.9524,
+            "value": 1.0,
             "tolerance": 0.02
           }
         ],
         "min_phone_font_px": 13.13
       },
-      "sha256": "30d5bc5719e8077831e4f00dc3b5cc73d325ba2bb4bb8be11b5b2cf65c3ffd8e",
+      "sha256": "c53c2a078e748c93dc26ee6e100acedb1222fbfa6ae96392b8f8b6db3f3837f9",
       "width": 600,
-      "height": 409
+      "height": 356
     }
   ],
   "provenance": {
@@ -340,6 +340,6 @@
     "authored_by": "OpenAI Codex",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": "Pre-review cleanup: context rewritten, worked steps split by mark, duplicate numbers varied where listed; awaiting Mathematics and editorial review."
+    "review_notes": "Diagram regenerated from the content data with nextscholar-right-triangle-svg-v2; awaiting Mathematics and editorial review."
   }
 }

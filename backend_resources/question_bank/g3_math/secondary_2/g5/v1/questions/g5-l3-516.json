@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "revision": 3,
+  "revision": 4,
   "stable_key": "g5-l3-516",
   "bank_key": "g3-sec2-g5-v1",
   "curriculum_version": "g3_math_v1_draft",
@@ -9,7 +9,7 @@
   "primary_outcome": "5.6",
   "title": "Volume of a cone joined to a hemisphere",
   "difficulty": 3,
-  "calculator_allowed": true,
+  "calculator_allowed": false,
   "question_type": "structured",
   "status": "draft",
   "stem": [
@@ -29,21 +29,21 @@
       "prompt": [
         {
           "type": "text",
-          "text": "A marker buoy is a solid formed by joining a cone of radius 6 cm and height 10 cm to a hemisphere of the same radius. The cone's perpendicular height is 10 cm. Find the volume of the buoy in cm³, correct to 1 decimal place."
+          "text": "A marker buoy is a solid formed by joining a cone of radius 6 cm and height 10 cm to a hemisphere of the same radius. The cone's perpendicular height is 10 cm. Find the volume of the buoy in cm³. Leave your answer in terms of π."
         }
       ],
       "marks": 3,
       "primary_outcome": "5.6",
       "secondary_outcomes": [],
       "response": {
-        "type": "numeric",
-        "comparison_mode": "rounded_dp",
-        "canonical_answer": "829.4",
-        "canonical_latex": "829.4",
-        "accepted_answers": [],
-        "absolute_tolerance": null,
-        "rounding_precision": 1,
-        "unit": null
+        "type": "algebraic_expression",
+        "comparison_mode": "exact_surd",
+        "canonical_expression": "264\\pi",
+        "canonical_latex": "264\\pi",
+        "variables": [],
+        "domain_constraints": [],
+        "accepted_equivalents": [],
+        "checker_config": {}
       },
       "hints": [
         {
@@ -105,7 +105,7 @@
             },
             {
               "type": "display_math",
-              "latex": "V=264\\pi=829.380\\ldots=829.4\\text{ cm}^3"
+              "latex": "V=264\\pi\\text{ cm}^3"
             }
           ],
           "mark_type": "A",
@@ -120,7 +120,7 @@
       "asset_key": "g5-l3-516-diagram",
       "kind": "geometry",
       "format": "svg",
-      "path": "assets/g5-l3-516-diagram-r3.svg",
+      "path": "assets/g5-l3-516-diagram-r4.svg",
       "alt_text": "Solid made of a cone joined to a hemisphere of the same radius r = 6 cm. The cone's perpendicular height is h = 10 cm. The joining circle's hidden half is dashed. Not drawn to scale.",
       "generation_spec": {
         "renderer": "nextscholar-mensuration-svg-v2",

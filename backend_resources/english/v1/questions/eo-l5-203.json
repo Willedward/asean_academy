@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "revision": 1,
+  "revision": 2,
   "stable_key": "eo-l5-203",
   "bank_key": "english-eo-v1",
   "curriculum_version": "asean_scholarship_english_v1_draft",
@@ -14,8 +14,8 @@
   "status": "draft",
   "passage_ref": {
     "stable_key": "english-passage-diagnostic-v2-reserve-library-heat",
-    "revision": 1,
-    "content_sha256": "d175f25a132b24bbbbce4a82b81ed67ef8e002b5549a0b32fbc0691b47ae2a25"
+    "revision": 2,
+    "content_sha256": "3023b66fa23fbe89456bcdde706be8d960a1d2a1dd1184939a92bc9ce53d5c91"
   },
   "instructions": "Read the complete passage and enter exactly one word in each gap. Complete all eight gaps without feedback.",
   "parts": [
@@ -62,20 +62,18 @@
       "prompt": "Gap 3: write one word.",
       "response": {
         "type": "short_text",
-        "canonical_answer": "instead",
-        "accepted_alternatives": [
-          "rather"
-        ],
+        "canonical_answer": "of",
+        "accepted_alternatives": [],
         "normalisation": {
           "unicode_form": "NFKC",
           "collapse_whitespace": true,
           "case_sensitive": false,
           "strip_terminal_punctuation": true
         },
-        "rationale": "“instead” completes the grammar and meaning of gap 3."
+        "rationale": "“Instead of” is followed by an -ing verb: instead of deleting them."
       },
       "hint": "Protected reserve: no hint is available.",
-      "correct_explanation": "“instead” completes the grammar and meaning of gap 3."
+      "correct_explanation": "“Instead of” is followed by an -ing verb: instead of deleting them."
     },
     {
       "position": 4,
@@ -84,8 +82,11 @@
         "type": "short_text",
         "canonical_answer": "but",
         "accepted_alternatives": [
+          "yet",
           "although",
-          "yet"
+          "though",
+          "while",
+          "whilst"
         ],
         "normalisation": {
           "unicode_form": "NFKC",
@@ -104,7 +105,9 @@
       "response": {
         "type": "short_text",
         "canonical_answer": "when",
-        "accepted_alternatives": [],
+        "accepted_alternatives": [
+          "how"
+        ],
         "normalisation": {
           "unicode_form": "NFKC",
           "collapse_whitespace": true,
@@ -143,7 +146,8 @@
         "type": "short_text",
         "canonical_answer": "against",
         "accepted_alternatives": [
-          "with"
+          "with",
+          "to"
         ],
         "normalisation": {
           "unicode_form": "NFKC",

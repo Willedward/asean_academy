@@ -464,7 +464,7 @@
   },
   {
     "schema_version": "1.0.0",
-    "revision": 3,
+    "revision": 4,
     "stable_key": "n1-l3-025",
     "bank_key": "g3-sec1-n1-v1",
     "curriculum_version": "g3_math_v1_draft",
@@ -511,7 +511,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "The greatest possible piece length is the highest common factor of 168 and 252."
+                "text": "The greatest possible piece length is the highest common factor of 96 and 120."
               }
             ]
           },
@@ -998,7 +998,7 @@
   },
   {
     "schema_version": "1.0.0",
-    "revision": 2,
+    "revision": 3,
     "stable_key": "n1-l1-021",
     "bank_key": "g3-sec1-n1-v1",
     "curriculum_version": "g3_math_v1_draft",
@@ -1007,7 +1007,7 @@
     "primary_outcome": "1.4",
     "title": "Evaluate a decimal square",
     "difficulty": 1,
-    "calculator_allowed": true,
+    "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
     "stem": [],
@@ -1101,7 +1101,7 @@
   },
   {
     "schema_version": "1.0.0",
-    "revision": 2,
+    "revision": 3,
     "stable_key": "n1-l2-029",
     "bank_key": "g3-sec1-n1-v1",
     "curriculum_version": "g3_math_v1_draft",
@@ -1110,7 +1110,7 @@
     "primary_outcome": "1.4",
     "title": "Combine a root and a square",
     "difficulty": 2,
-    "calculator_allowed": true,
+    "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
     "stem": [],
@@ -1212,7 +1212,7 @@
   },
   {
     "schema_version": "1.0.0",
-    "revision": 2,
+    "revision": 3,
     "stable_key": "n1-l3-026",
     "bank_key": "g3-sec1-n1-v1",
     "curriculum_version": "g3_math_v1_draft",
@@ -1221,7 +1221,7 @@
     "primary_outcome": "1.4",
     "title": "Evaluate a standard-form quotient",
     "difficulty": 3,
-    "calculator_allowed": true,
+    "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
     "stem": [],
@@ -1322,7 +1322,7 @@
   },
   {
     "schema_version": "1.0.0",
-    "revision": 3,
+    "revision": 4,
     "stable_key": "n1-l4-015",
     "bank_key": "g3-sec1-n1-v1",
     "curriculum_version": "g3_math_v1_draft",
@@ -1331,7 +1331,7 @@
     "primary_outcome": "1.4",
     "title": "Subtract from an unrounded value",
     "difficulty": 4,
-    "calculator_allowed": true,
+    "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
     "stem": [
@@ -1341,11 +1341,11 @@
       },
       {
         "type": "inline_math",
-        "latex": "B=\\frac{\\sqrt{92.4}+6.15^{2}}{2.8-0.35}"
+        "latex": "B=\\frac{\\sqrt{0.81}+2.4^{2}}{1.6-0.4}"
       },
       {
         "type": "text",
-        "text": ". Use the unrounded value of "
+        "text": ". Use the exact value of "
       },
       {
         "type": "inline_math",
@@ -1380,8 +1380,8 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "rounded_sf",
-          "canonical_answer": "-32.5",
-          "canonical_latex": "-32.5",
+          "canonical_answer": "-46.3",
+          "canonical_latex": "-46.3",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": 3,
@@ -1393,7 +1393,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Store "
+                "text": "Work out the numerator and the denominator of "
               },
               {
                 "type": "inline_math",
@@ -1401,7 +1401,7 @@
               },
               {
                 "type": "text",
-                "text": " using the complete numerator and denominator."
+                "text": " separately before dividing."
               }
             ]
           },
@@ -1409,24 +1409,36 @@
             "stage": 2,
             "content": [
               {
+                "type": "inline_math",
+                "latex": "\\sqrt{0.81}=0.9"
+              },
+              {
                 "type": "text",
-                "text": "Subtract "
+                "text": ", "
               },
               {
                 "type": "inline_math",
-                "latex": "7.2^{2}"
+                "latex": "2.4^2=5.76"
               },
               {
                 "type": "text",
-                "text": " from the stored value of "
+                "text": " and "
               },
               {
                 "type": "inline_math",
-                "latex": "B"
+                "latex": "1.6-0.4=1.2"
               },
               {
                 "type": "text",
-                "text": " on your calculator."
+                "text": ". Then subtract "
+              },
+              {
+                "type": "inline_math",
+                "latex": "7.2^{2}=51.84"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ]
           }
@@ -1437,7 +1449,7 @@
             "content": [
               {
                 "type": "inline_math",
-                "latex": "B=\\frac{\\sqrt{92.4}+6.15^{2}}{2.8-0.35}=19.361221"
+                "latex": "B=\\frac{0.9+5.76}{1.2}=\\frac{6.66}{1.2}=5.55"
               }
             ],
             "mark_type": "M",
@@ -1448,7 +1460,7 @@
             "content": [
               {
                 "type": "inline_math",
-                "latex": "B-51.84=-32.478779"
+                "latex": "B-51.84=5.55-51.84=-46.29"
               }
             ],
             "mark_type": "M",
@@ -1459,7 +1471,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "To 3 significant figures, the answer is -32.5."
+                "text": "To 3 significant figures, the answer is -46.3."
               }
             ],
             "mark_type": "A",

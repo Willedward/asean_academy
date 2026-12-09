@@ -1,36 +1,41 @@
 {
   "schema_version": "1.0.0",
-  "revision": 4,
+  "revision": 6,
   "stable_key": "g4-l3-521",
   "bank_key": "g3-sec2-g4-v1",
   "curriculum_version": "g3_math_v1_draft",
   "school_level": "secondary_2",
   "topic_code": "G4",
   "primary_outcome": "4.2",
-  "title": "Test whether a triangle is right-angled",
+  "title": "Right-angle test and height of a sign",
   "difficulty": 3,
-  "calculator_allowed": true,
+  "calculator_allowed": false,
   "question_type": "structured",
   "status": "draft",
-  "stem": [],
+  "stem": [
+    {
+      "type": "text",
+      "text": "A triangular warning sign has sides 8 cm, 15 cm and 0.17 m."
+    }
+  ],
   "parts": [
     {
       "position": 1,
-      "label": null,
+      "label": "a",
       "prompt": [
         {
           "type": "text",
-          "text": "A triangular warning sign is cut for a wildlife crossing. It has side lengths 8 cm, 15 cm and 0.17 m. Enter 1 if it is right-angled and 0 if it is not."
+          "text": "Write the length of the longest side in centimetres."
         }
       ],
-      "marks": 3,
+      "marks": 1,
       "primary_outcome": "4.2",
       "secondary_outcomes": [],
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "1",
-        "canonical_latex": "1",
+        "canonical_answer": "17",
+        "canonical_latex": "17",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -42,7 +47,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Write all three sides in the same unit, then treat the longest side as the possible hypotenuse."
+              "text": "There are 100 cm in 1 m."
             }
           ]
         },
@@ -51,23 +56,7 @@
           "content": [
             {
               "type": "text",
-              "text": "In centimetres, compare "
-            },
-            {
-              "type": "inline_math",
-              "latex": "8^{2}+15^{2}"
-            },
-            {
-              "type": "text",
-              "text": " with "
-            },
-            {
-              "type": "inline_math",
-              "latex": "17^{2}"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": "Multiply the length in metres by 100."
             }
           ]
         }
@@ -77,12 +66,70 @@
           "position": 1,
           "content": [
             {
+              "type": "display_math",
+              "latex": "0.17\\times 100=17\\text{ cm}"
+            }
+          ],
+          "mark_type": "B",
+          "mark_value": 1
+        }
+      ]
+    },
+    {
+      "position": 2,
+      "label": "b",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Find the area of the sign, in square centimetres."
+        }
+      ],
+      "marks": 2,
+      "primary_outcome": "4.2",
+      "secondary_outcomes": [
+        "4.1"
+      ],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "60",
+        "canonical_latex": "60",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "hints": [
+        {
+          "stage": 1,
+          "content": [
+            {
               "type": "text",
-              "text": "Write every side in centimetres."
+              "text": "Check whether the square of the longest side equals the sum of the squares of the other two sides."
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "If it does, the two shorter sides are at right angles."
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "inline_math",
+              "latex": "8^2+15^2=64+225=289=17^2"
             },
             {
-              "type": "display_math",
-              "latex": "0.17\\text{ m}=17\\text{ cm}"
+              "type": "text",
+              "text": ", so the angle between the 8 cm and 15 cm sides is a right angle."
             }
           ],
           "mark_type": "M",
@@ -92,27 +139,79 @@
           "position": 2,
           "content": [
             {
+              "type": "display_math",
+              "latex": "\\text{Area}=\\frac{1}{2}\\times 8\\times 15=60\\text{ cm}^2"
+            }
+          ],
+          "mark_type": "A",
+          "mark_value": 1
+        }
+      ]
+    },
+    {
+      "position": 3,
+      "label": "c",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Find the shortest distance from the right-angled corner to the longest side, in cm. Give your answer as an exact fraction."
+        }
+      ],
+      "marks": 2,
+      "primary_outcome": "4.2",
+      "secondary_outcomes": [
+        "4.1"
+      ],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "120/17",
+        "canonical_latex": "\\frac{120}{17}",
+        "accepted_answers": [
+          "7 1/17"
+        ],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "hints": [
+        {
+          "stage": 1,
+          "content": [
+            {
               "type": "text",
-              "text": "Square the two shorter sides and the longest side."
-            },
+              "text": "The longest side can also be used as the base of the triangle."
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Use the area from part (b) with a base of 17 cm."
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "content": [
             {
               "type": "display_math",
-              "latex": "8^2+15^2=289,\\quad 17^2=289"
+              "latex": "\\frac{1}{2}\\times 17\\times h=60"
             }
           ],
           "mark_type": "M",
           "mark_value": 1
         },
         {
-          "position": 3,
+          "position": 2,
           "content": [
             {
-              "type": "text",
-              "text": "The two results are equal, so by the converse of Pythagoras’ theorem the triangle is right-angled, with the right angle opposite the 17 cm side."
-            },
-            {
               "type": "display_math",
-              "latex": "\\boxed{1}"
+              "latex": "h=\\frac{120}{17}\\text{ cm}"
             }
           ],
           "mark_type": "A",
@@ -121,7 +220,7 @@
       ]
     }
   ],
-  "total_marks": 3,
+  "total_marks": 5,
   "assets": [],
   "provenance": {
     "authoring_method": "original_generated",
@@ -132,10 +231,10 @@
       "backend_resources/sample_papers/2022 Sec 2 Express Math EOY Canberra Secondary with Answers.pdf",
       "backend_resources/sample_papers/Math - Sec2 - SA2 - 2023 - Zhonghua Sec.pdf"
     ],
-    "created_at": "2026-10-14T14:30:00+08:00",
-    "authored_by": "OpenAI Codex",
+    "created_at": "2026-12-07T12:00:00+08:00",
+    "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": "Pre-review cleanup: context rewritten, worked steps split by mark, duplicate numbers varied where listed; awaiting Mathematics and editorial review."
+    "review_notes": null
   }
 }

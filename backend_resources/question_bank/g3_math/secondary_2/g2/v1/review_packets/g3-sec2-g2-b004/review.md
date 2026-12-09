@@ -139,13 +139,13 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
 
-## g2-l2-528 — Similar triangles: three-term ratio
+## g2-l2-528 — Similar triangles: sides and perimeter
 
 [Open this question in the HTML preview](index.html#g2-l2-528)
 
 - Outcome: `2.3`
 - Difficulty: `2`
-- Marks: `2`
+- Marks: `4`
 - Mathematics decision: `pending`
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._

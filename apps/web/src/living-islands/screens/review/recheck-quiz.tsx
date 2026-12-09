@@ -5,7 +5,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { type Stage } from "../../art/hornbill-art";
 import { AssetContext, Blocks } from "../../components/blocks";
 import { HornbillPortrait } from "../../components/hornbills";
-import { MathsKeys, insertAtCaret } from "../../components/maths-keys";
+import { MathsKeys, acceptsExact, insertAtCaret } from "../../components/maths-keys";
 import { ISLANDS } from "../../course";
 import type { Question, QuestionPart } from "../../content/types";
 import { checkAnswer, readsAs, sampleAnswer } from "../../lib/answer-check";
@@ -226,7 +226,7 @@ export function RecheckQuiz({ island, stage, xp, onClose, onFinish, lessons, day
               </div>
               {!checked && (
                 <>
-                  <MathsKeys onKey={(key) => { const el = document.getElementById(`qAns${k}`) as HTMLInputElement | null; if (el) setVal(k, insertAtCaret(el, key)); }} />
+                  <MathsKeys exact={acceptsExact(p.response)} onKey={(key) => { const el = document.getElementById(`qAns${k}`) as HTMLInputElement | null; if (el) setVal(k, insertAtCaret(el, key)); }} />
                   <div id={`qAns${k}-reads`} className={P.reads} dangerouslySetInnerHTML={{ __html: vals[k] ? readsAs(vals[k]!) : "" }} />
                 </>
               )}
