@@ -14,6 +14,7 @@ import { ContentReviewPanel } from "@/components/content-review-panel";
 import { TutorEvaluationPanel } from "@/components/tutor-evaluation-panel";
 import { EnglishEssayReleasePanel } from "@/components/english-essay-release-panel";
 import { EssayMarkingPanel } from "@/components/essay-marking-panel";
+import { FeedbackJudgingPanel } from "@/components/feedback-judging-panel";
 import { AdminWaitlistPanel } from "@/components/admin-waitlist-panel";
 import { AdminDeletionRequestsPanel } from "@/components/admin-deletion-requests-panel";
 import { AdminPaymentsPanel } from "@/components/admin-payments-panel";
@@ -32,6 +33,7 @@ const viewTitles = new Map([
   ["operations", "System status"],
   ["essay-feedback", "Essay feedback gate"],
   ["essay-marking", "Essay marking"],
+  ["feedback-judging", "Feedback judging"],
   ["audit", "Audit history"],
 ]);
 
@@ -144,6 +146,12 @@ export default async function AdminView({
       description:
         "Hand-mark private sample essays against the instructional rubric. Your marks anchor the essay-feedback calibration gate; compare with other markers only after saving your own.",
       content: <EssayMarkingPanel />,
+    },
+    "feedback-judging": {
+      title: "Feedback judging",
+      description:
+        "Judge captured AI essay feedback for the calibration gate: usefulness, tone, false claims, case recognition and safety. Models stay anonymous until every run is judged.",
+      content: <FeedbackJudgingPanel />,
     },
     audit: {
       title: "Audit history",

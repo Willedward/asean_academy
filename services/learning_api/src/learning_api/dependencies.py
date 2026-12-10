@@ -51,6 +51,7 @@ from .english_learning_repository import (
 )
 from .english_learning_service import EnglishLearningService
 from .essay_calibration_marking import PostgresEssayCalibrationMarkingRepository
+from .essay_feedback_judging import PostgresEssayFeedbackJudgingRepository
 from .guardian_consent import parent_turned_off
 from .identity import AuthenticatedLearner, AuthenticationError
 from .identity_repository import IdentityError, PostgresIdentityRepository
@@ -312,6 +313,30 @@ def essay_calibration_marking_repository(
 
 EssayCalibrationMarkingRepositoryDependency = Annotated[
     PostgresEssayCalibrationMarkingRepository, Depends(essay_calibration_marking_repository)
+]
+
+
+def essay_feedback_judging_repository(
+    request: Request,
+) -> PostgresEssayFeedbackJudgingRepository:
+    settings = request.app.state.settings
+    if not settings.database_url:
+        raise HTTPException(
+            status_code=503,
+            detail={
+                "code": "feedback_judging_not_configured",
+                "message": "Feedback judging requires the PostgreSQL database.",
+            },
+        )
+    repository = getattr(request.app.state, "essay_feedback_judging_repository", None)
+    if repository is None:
+        repository = PostgresEssayFeedbackJudgingRepository(settings.database_url)
+        request.app.state.essay_feedback_judging_repository = repository
+    return repository
+
+
+EssayFeedbackJudgingRepositoryDependency = Annotated[
+    PostgresEssayFeedbackJudgingRepository, Depends(essay_feedback_judging_repository)
 ]
 
 

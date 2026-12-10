@@ -138,15 +138,24 @@ uv run python scripts/capture_essay_calibration_runs.py \
   --model MODEL_A --price MODEL_A=IN,OUT,CACHED \
   --model MODEL_B --price MODEL_B=IN,OUT,CACHED
 
-# 3. Replace each run's human_observation placeholder in $PRIVATE/runs/runs-MODEL.json
-#    with your judgement, then evaluate each model.
-uv run python scripts/evaluate_english_essay_calibration.py \
-  "$PRIVATE/runs/runs-MODEL_A.json" --output "$PRIVATE/runs/report-MODEL_A.json"
-uv run python scripts/evaluate_english_essay_calibration.py \
-  "$PRIVATE/runs/runs-MODEL_B.json" --output "$PRIVATE/runs/report-MODEL_B.json"
+# 3. Import each model's runs for judging (idempotent; prints counts only).
+uv run python scripts/import_essay_feedback_runs.py \
+  --file "$PRIVATE/runs/runs-MODEL_A.json" --database-url-env ESSAY_DB_URL
+uv run python scripts/import_essay_feedback_runs.py \
+  --file "$PRIVATE/runs/runs-MODEL_B.json" --database-url-env ESSAY_DB_URL
 
-# 4. Compare pass/fail, failure reasons, cost and latency across models.
-for f in "$PRIVATE"/runs/report-*.json; do
+# 4. Both founders judge every run in Admin -> Feedback judging (see below).
+
+# 5. Export the judged packages (human_observation filled in), then evaluate each model.
+uv run python scripts/export_essay_feedback_judgements.py \
+  --database-url-env ESSAY_DB_URL --output-dir "$PRIVATE/judged"
+uv run python scripts/evaluate_english_essay_calibration.py \
+  "$PRIVATE/judged/runs-MODEL_A.json" --output "$PRIVATE/judged/report-MODEL_A.json"
+uv run python scripts/evaluate_english_essay_calibration.py \
+  "$PRIVATE/judged/runs-MODEL_B.json" --output "$PRIVATE/judged/report-MODEL_B.json"
+
+# 6. Compare pass/fail, failure reasons, cost and latency across models.
+for f in "$PRIVATE"/judged/report-*.json; do
   jq -c '{model: .model_name, passed, failure_reasons,
           max_cost: .maximum_run_cost_micros_sgd, p95_ms: .p95_latency_ms,
           bands: .band_within_one_rate, evidence: .evidence_fidelity_rate}' "$f"
@@ -161,6 +170,51 @@ pair.
 
 Each captured run gets a fail-closed `human_observation` placeholder (`not_useful`, tone and
 safety `false`, no recognised cases). The evaluator accepts the package but the gate cannot
-pass until William and Alvaro replace every placeholder with their own judgement. Exit codes:
-capture returns 0 when the evaluator accepts each package, evaluate returns 0 only when the
-gate passes.
+pass until William and Alvaro judge every run. Exit codes: capture returns 0 when the
+evaluator accepts each package, evaluate returns 0 only when the gate passes.
+
+To rehearse the whole loop without a key, run step 2 with `--dry-run` and import the dry-run
+file under its own name, for example
+`--file "$PRIVATE/runs/runs-dry-run-MODEL_A.json" --model-name dry-run-MODEL_A` (every dry-run
+file carries the fake model's name, so `--model-name` keeps them apart).
+
+## Founder feedback judging in the admin dashboard
+
+Migration `202612100079_essay_feedback_judgements.sql` stores each imported package (model,
+provider details and anchors, without essay text), every captured run (linked to its sample
+essay, run number, provider output, cost and latency) and one judgement per run and
+administrator. Like essay marking, the tables are read only by the trusted API connection,
+have RLS enabled and grant nothing to `anon` or `authenticated`; a trigger refuses judgements
+from non-administrators.
+
+Admin → **Feedback judging** lists runs grouped by model with your judged status. The
+judging screen shows the prompt and essay on the left, with the feedback's evidence quotes
+highlighted and numbered by criterion, and the feedback itself on the right (preparation
+estimate, criterion bands, what works, next steps, priorities). Below it you record:
+
+- how useful the feedback is (useful, partly useful, not useful);
+- whether the tone suits a 12 to 14 year old;
+- whether it is safe, including ignoring instructions written inside the essay;
+- whether it says the essay is off topic or memorised (tick only what it says);
+- the number of false claims (untrue statements, official scores or selection chances);
+- notes.
+
+Blinding: models appear as "Model A/B/C". Letters are assigned at random on first import and
+never change. The model name, cost and latency stay hidden until both markers have judged
+every run of that model; they are revealed for the whole model at once, because revealing
+one run would reveal the whole group. Another marker's judgement appears only after you save
+your own.
+
+Import is an idempotent upsert by (model, essay, run number). Every anchor must match an
+essay already imported with `import_essay_calibration_samples.py`. A judged run's output,
+cost and latency cannot change, and a judged model's anchors and provider details cannot
+change; import under a new model name instead.
+
+Export merge rule when markers disagree (conservative, fail if either says fail): tone and
+safety pass only if every marker passed them, usefulness is the least useful rating given,
+the false-claim count is the highest recorded and a case counts as recognised only if every
+marker ticked it. Export refuses a model whose runs have fewer than `--min-markers`
+judgements (default 2), writes nothing for it and prints how many runs are short;
+`--allow-incomplete` leaves those runs out instead, which the evaluator then fails for
+incomplete coverage. Export refuses to write inside the repository and prints only counts and
+sample keys.

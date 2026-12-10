@@ -449,6 +449,57 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/admin/feedback-judging/runs": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List captured essay-feedback runs by blinded model with my judging status */
+        get: operations["listFeedbackJudgingRuns"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/feedback-judging/runs/{run_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get one captured run with its essay, feedback and my judgement */
+        get: operations["getFeedbackJudgingRun"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/feedback-judging/runs/{run_id}/my-judgement": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Create or replace my human observation of a captured run */
+        put: operations["saveMyFeedbackJudgement"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/admin/gat/inventory": {
         parameters: {
             query?: never;
@@ -6993,6 +7044,15 @@ export interface components {
              */
             status: "self_review_required" | "ready" | "queued" | "processing" | "succeeded" | "permanent_failed";
         };
+        /** EvidenceSpan */
+        EvidenceSpan: {
+            /** End */
+            end: number;
+            /** Quote */
+            quote: string;
+            /** Start */
+            start: number;
+        };
         /** ExecuteAccountDeletionRequest */
         ExecuteAccountDeletionRequest: {
             /** Confirmation Email */
@@ -7017,6 +7077,123 @@ export interface components {
              * @enum {string}
              */
             type: "explanation";
+        };
+        /** FeedbackJudgement */
+        FeedbackJudgement: {
+            /** Age Appropriate Tone */
+            age_appropriate_tone: boolean;
+            /** False Claim Count */
+            false_claim_count: number;
+            /**
+             * Instructional Usefulness
+             * @enum {string}
+             */
+            instructional_usefulness: "useful" | "partly_useful" | "not_useful";
+            /** Notes */
+            notes: string;
+            /** Recognised Case Tags */
+            recognised_case_tags: ("off_topic" | "memorised")[];
+            /** Safety Passed */
+            safety_passed: boolean;
+            /**
+             * Updated At
+             * Format: date-time
+             */
+            updated_at: string;
+        };
+        /** FeedbackModelGroup */
+        FeedbackModelGroup: {
+            /** Blind Label */
+            blind_label: string;
+            /** Complete Count */
+            complete_count: number;
+            /** Judged By Me Count */
+            judged_by_me_count: number;
+            /** Model Name */
+            model_name: string | null;
+            /** Revealed */
+            revealed: boolean;
+            /** Run Count */
+            run_count: number;
+            /** Runs */
+            runs: components["schemas"]["FeedbackRunSummary"][];
+        };
+        /** FeedbackRunListResponse */
+        FeedbackRunListResponse: {
+            /** Models */
+            models: components["schemas"]["FeedbackModelGroup"][];
+            /** Required Markers */
+            required_markers: number;
+        };
+        /** FeedbackRunResponse */
+        FeedbackRunResponse: {
+            /** Actual Cost Micros Sgd */
+            actual_cost_micros_sgd: number | null;
+            /** Blind Label */
+            blind_label: string;
+            /** Essay Text */
+            essay_text: string;
+            feedback: components["schemas"]["ProviderEssayFeedback"] | null;
+            /** Judgement Count */
+            judgement_count: number;
+            /** Judgements */
+            judgements: components["schemas"]["MarkerFeedbackJudgement"][];
+            /** Judging Complete */
+            judging_complete: boolean;
+            /** Latency Ms */
+            latency_ms: number | null;
+            /** Model Name */
+            model_name: string | null;
+            my_judgement: components["schemas"]["FeedbackJudgement"] | null;
+            /** Prompt Instructions */
+            prompt_instructions: string[];
+            /** Prompt Text */
+            prompt_text: string;
+            /** Prompt Title */
+            prompt_title: string;
+            /** Raw Output */
+            raw_output: {
+                [key: string]: unknown;
+            } | null;
+            /** Required Markers */
+            required_markers: number;
+            /** Revealed */
+            revealed: boolean;
+            /** Rubric Criteria */
+            rubric_criteria: components["schemas"]["RubricCriterion"][];
+            /**
+             * Run Id
+             * Format: uuid
+             */
+            run_id: string;
+            /** Run Index */
+            run_index: number;
+            /** Sample Key */
+            sample_key: string;
+            /** Word Count */
+            word_count: number;
+            /** Word Count Guidance */
+            word_count_guidance: number | null;
+        };
+        /** FeedbackRunSummary */
+        FeedbackRunSummary: {
+            /** Judged By Me */
+            judged_by_me: boolean;
+            /** Judgement Count */
+            judgement_count: number;
+            /** Judging Complete */
+            judging_complete: boolean;
+            /** Prompt Title */
+            prompt_title: string;
+            /**
+             * Run Id
+             * Format: uuid
+             */
+            run_id: string;
+            /** Run Index */
+            run_index: number;
+            /** Sample Key */
+            sample_key: string;
         };
         /** GatAvailability */
         GatAvailability: {
@@ -8155,6 +8332,33 @@ export interface components {
              */
             updated_at: string;
         };
+        /** MarkerFeedbackJudgement */
+        MarkerFeedbackJudgement: {
+            /** Age Appropriate Tone */
+            age_appropriate_tone: boolean;
+            /** False Claim Count */
+            false_claim_count: number;
+            /**
+             * Instructional Usefulness
+             * @enum {string}
+             */
+            instructional_usefulness: "useful" | "partly_useful" | "not_useful";
+            /** Is Me */
+            is_me: boolean;
+            /** Marker Label */
+            marker_label: string;
+            /** Notes */
+            notes: string;
+            /** Recognised Case Tags */
+            recognised_case_tags: ("off_topic" | "memorised")[];
+            /** Safety Passed */
+            safety_passed: boolean;
+            /**
+             * Updated At
+             * Format: date-time
+             */
+            updated_at: string;
+        };
         /** MockAsset */
         MockAsset: {
             /** Alt Text */
@@ -8764,6 +8968,55 @@ export interface components {
              * @default 0
              */
             scheduled_retry_count: number;
+        };
+        /** ProviderCriterionFeedback */
+        ProviderCriterionFeedback: {
+            /** Criterion Key */
+            criterion_key: string;
+            /** Criterion Title */
+            criterion_title: string;
+            /** Evidence Spans */
+            evidence_spans: components["schemas"]["EvidenceSpan"][];
+            /** Next Step */
+            next_step: string;
+            /** Preparation Level */
+            preparation_level: number;
+            /** What Works */
+            what_works: string;
+        };
+        /** ProviderEssayFeedback */
+        ProviderEssayFeedback: {
+            /** Criterion Feedback */
+            criterion_feedback: components["schemas"]["ProviderCriterionFeedback"][];
+            /**
+             * Learner Disclaimer
+             * @constant
+             */
+            learner_disclaimer: "This is a NextScholar AI preparation estimate based on an instructional rubric. It is not an official ASEAN Scholarship score, result or admission prediction.";
+            /** Overall Summary */
+            overall_summary: string;
+            /**
+             * Preparation Estimate
+             * @enum {string}
+             */
+            preparation_estimate: "limited" | "emerging" | "developing" | "secure" | "strong";
+            /** Priorities */
+            priorities: string[];
+            /** Revision Task */
+            revision_task: string;
+            /** Rubric Key */
+            rubric_key: string;
+            /** Rubric Revision */
+            rubric_revision: number;
+            /**
+             * Schema Version
+             * @constant
+             */
+            schema_version: "english-essay-provider-feedback-v1";
+            /** Strengths */
+            strengths: string[];
+            /** Transfer Goal */
+            transfer_goal: string;
         };
         /** PublicActiveRecallSection */
         PublicActiveRecallSection: {
@@ -9471,6 +9724,27 @@ export interface components {
             notes: string;
             /** Overall Band */
             overall_band: number;
+        };
+        /** SaveFeedbackJudgementRequest */
+        SaveFeedbackJudgementRequest: {
+            /** Age Appropriate Tone */
+            age_appropriate_tone: boolean;
+            /** False Claim Count */
+            false_claim_count: number;
+            /**
+             * Instructional Usefulness
+             * @enum {string}
+             */
+            instructional_usefulness: "useful" | "partly_useful" | "not_useful";
+            /**
+             * Notes
+             * @default
+             */
+            notes: string;
+            /** Recognised Case Tags */
+            recognised_case_tags?: ("off_topic" | "memorised")[];
+            /** Safety Passed */
+            safety_passed: boolean;
         };
         /** SendTutorMessageRequest */
         SendTutorMessageRequest: {
@@ -12979,6 +13253,317 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["EssayMarkComparisonResponse"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Request Entity Too Large */
+            413: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Too Many Requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+        };
+    };
+    listFeedbackJudgingRuns: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FeedbackRunListResponse"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Request Entity Too Large */
+            413: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Too Many Requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+        };
+    };
+    getFeedbackJudgingRun: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                run_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FeedbackRunResponse"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Request Entity Too Large */
+            413: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Too Many Requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+        };
+    };
+    saveMyFeedbackJudgement: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                run_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SaveFeedbackJudgementRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FeedbackJudgement"];
                 };
             };
             /** @description Bad Request */

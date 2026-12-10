@@ -33,6 +33,7 @@ from ..dependencies import (
     BetaOperationsRepositoryDependency,
     EnglishEssayReleaseRepositoryDependency,
     EssayCalibrationMarkingRepositoryDependency,
+    EssayFeedbackJudgingRepositoryDependency,
 )
 from ..english_essay_release import (
     CalibrationEvidenceResponse,
@@ -53,6 +54,13 @@ from ..essay_calibration_marking import (
     EssayMarkingSampleListResponse,
     EssayMarkingSampleResponse,
     SaveEssayMarkRequest,
+)
+from ..essay_feedback_judging import (
+    FeedbackJudgement,
+    FeedbackJudgingError,
+    FeedbackRunListResponse,
+    FeedbackRunResponse,
+    SaveFeedbackJudgementRequest,
 )
 
 LOGGER = logging.getLogger("learning_api.admin")
@@ -83,6 +91,16 @@ def _marking_safe(call):
     try:
         return call()
     except EssayMarkingError as exc:
+        raise HTTPException(
+            status_code=exc.status,
+            detail={"code": exc.code, "message": str(exc)},
+        ) from exc
+
+
+def _judging_safe(call):
+    try:
+        return call()
+    except FeedbackJudgingError as exc:
         raise HTTPException(
             status_code=exc.status,
             detail={"code": exc.code, "message": str(exc)},
@@ -475,4 +493,53 @@ def save_essay_mark_resolution(
 ) -> EssayMarkComparisonResponse:
     return _marking_safe(
         lambda: repository.save_resolution(sample_id, administrator.learner_id, body)
+    )
+
+
+# Feedback judging: founders judge captured candidate essay feedback for the calibration
+# gate. Model names, cost and latency stay blind until every run of a model is judged.
+
+
+@router.get(
+    "/feedback-judging/runs",
+    operation_id="listFeedbackJudgingRuns",
+    response_model=FeedbackRunListResponse,
+    summary="List captured essay-feedback runs by blinded model with my judging status",
+)
+def list_feedback_judging_runs(
+    administrator: AdminLearnerDependency,
+    repository: EssayFeedbackJudgingRepositoryDependency,
+) -> FeedbackRunListResponse:
+    return _judging_safe(lambda: repository.list_runs(administrator.learner_id))
+
+
+@router.get(
+    "/feedback-judging/runs/{run_id}",
+    operation_id="getFeedbackJudgingRun",
+    response_model=FeedbackRunResponse,
+    summary="Get one captured run with its essay, feedback and my judgement",
+)
+def get_feedback_judging_run(
+    run_id: UUID,
+    administrator: AdminLearnerDependency,
+    repository: EssayFeedbackJudgingRepositoryDependency,
+) -> FeedbackRunResponse:
+    return _judging_safe(lambda: repository.get_run(run_id, administrator.learner_id))
+
+
+@router.put(
+    "/feedback-judging/runs/{run_id}/my-judgement",
+    operation_id="saveMyFeedbackJudgement",
+    response_model=FeedbackJudgement,
+    summary="Create or replace my human observation of a captured run",
+)
+def save_my_feedback_judgement(
+    run_id: UUID,
+    body: SaveFeedbackJudgementRequest,
+    administrator: AdminLearnerDependency,
+    repository: EssayFeedbackJudgingRepositoryDependency,
+    _rate_limit: AdminWriteRateLimitDependency,
+) -> FeedbackJudgement:
+    return _judging_safe(
+        lambda: repository.save_judgement(run_id, administrator.learner_id, body)
     )

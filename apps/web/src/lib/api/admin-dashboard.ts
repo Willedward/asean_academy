@@ -62,6 +62,11 @@ export type EssayMark = components["schemas"]["EssayMark"];
 export type SaveEssayMarkInput = components["schemas"]["SaveEssayMarkRequest"];
 export type EssayMarkComparison =
   components["schemas"]["EssayMarkComparisonResponse"];
+export type FeedbackRunList = components["schemas"]["FeedbackRunListResponse"];
+export type FeedbackRun = components["schemas"]["FeedbackRunResponse"];
+export type FeedbackJudgement = components["schemas"]["FeedbackJudgement"];
+export type SaveFeedbackJudgementInput =
+  components["schemas"]["SaveFeedbackJudgementRequest"];
 
 const INVALID_RESPONSE_MESSAGE =
   "The learning service timed out or restarted. Please try again.";

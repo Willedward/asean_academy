@@ -8,8 +8,9 @@ package per model, with ``candidate_runs`` filled, in exactly the format
 
 Each run's ``human_observation`` is a fail-closed placeholder (not useful, tone and safety not
 yet confirmed). William and Alvaro must replace those with their own judgements before the
-gate can pass; the evaluator scores schema, evidence, band alignment, stability, cost and
-latency without them.
+gate can pass (import with ``import_essay_feedback_runs.py``, judge in Admin -> Feedback
+judging, export with ``export_essay_feedback_judgements.py``); the evaluator scores schema,
+evidence, band alignment, stability, cost and latency without them.
 
 Outputs contain private essays and model text, so they are written outside the repository.
 Only a short privacy-safe summary is printed. ``--dry-run`` uses the offline fake provider and
