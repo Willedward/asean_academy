@@ -11,7 +11,7 @@ from uuid import UUID
 from .learner_clock import DEFAULT_LEARNER_TIMEZONE, valid_timezone
 
 DEFAULT_REPOSITORY_ROOT = Path(__file__).resolve().parents[4]
-REQUIRED_SCHEMA_REVISION = "202612090077"
+REQUIRED_SCHEMA_REVISION = "202612100078"
 # Catches a model left over from the other provider; names are otherwise free to change.
 _GEMINI_MODEL_PATTERN = re.compile(r"^gemini-", re.IGNORECASE)
 _OPENAI_MODEL_PATTERN = re.compile(r"^(gpt-|chatgpt-|o\d)", re.IGNORECASE)
@@ -84,6 +84,8 @@ class Settings:
     waitlist_early_capacity: int = 30
     # The real league for enrolled learners. Off until the reward rules are approved (January).
     league_enabled: bool = False
+    # The paywall. Off: learner access is unchanged. On: students need paid or free-beta access.
+    paid_access_enabled: bool = False
     abuse_hash_secret: str = "development-only-abuse-hash-secret"
     trust_proxy_headers: bool = False
     max_request_body_bytes: int = 65536
@@ -248,6 +250,7 @@ class Settings:
             waitlist_enabled=_boolean("ASEAN_ACADEMY_WAITLIST_ENABLED", False),
             waitlist_early_capacity=_positive_integer("ASEAN_ACADEMY_WAITLIST_EARLY_CAPACITY", 30),
             league_enabled=_boolean("ASEAN_ACADEMY_LEAGUE_ENABLED", False),
+            paid_access_enabled=_boolean("ASEAN_ACADEMY_PAID_ACCESS_ENABLED", False),
             abuse_hash_secret=os.getenv(
                 "ASEAN_ACADEMY_ABUSE_HASH_SECRET",
                 "development-only-abuse-hash-secret",

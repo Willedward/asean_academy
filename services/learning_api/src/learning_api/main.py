@@ -37,6 +37,8 @@ from .course_catalogue import CourseCatalogue
 from .identity import E2ETokenVerifier, SupabaseTokenVerifier, TokenVerifier
 from .league import admin_router as league_admin_router
 from .league import router as league_router
+from .manual_payments import UPLOAD_BODY_LIMIT_BYTES, UPLOAD_PATHS
+from .manual_payments import router as payments_router
 from .observability import configure_logging
 from .parent_accounts import router as parent_router
 from .routers.admin import router as admin_router
@@ -181,6 +183,12 @@ def create_app(
         ],
     )
 
+    def _body_limit(path: str) -> int:
+        # Payment screenshots and the QRIS image are the only large bodies.
+        if path in UPLOAD_PATHS:
+            return max(settings.max_request_body_bytes, UPLOAD_BODY_LIMIT_BYTES)
+        return settings.max_request_body_bytes
+
     @application.middleware("http")
     async def request_context(request: Request, call_next):
         request.state.request_id = request_id_from(request.headers.get(REQUEST_ID_HEADER))
@@ -191,14 +199,14 @@ def create_app(
             and request.url.path.startswith("/api/v1/")
             and content_length
             and content_length.isdecimal()
-            and int(content_length) > settings.max_request_body_bytes
+            and int(content_length) > _body_limit(request.url.path)
         ):
             response = _error_response(
                 request,
                 status_code=status.HTTP_413_CONTENT_TOO_LARGE,
                 code="request_too_large",
                 message="The request body is too large.",
-                details={"max_bytes": settings.max_request_body_bytes},
+                details={"max_bytes": _body_limit(request.url.path)},
             )
         else:
             response = await call_next(request)
@@ -521,6 +529,7 @@ def create_app(
     application.include_router(tutor_evaluation_router)
     application.include_router(waitlist_router)
     application.include_router(parent_router)
+    application.include_router(payments_router)
     application.include_router(league_router)
     application.include_router(league_admin_router)
     application.include_router(ai_usage_router)

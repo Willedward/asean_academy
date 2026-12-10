@@ -8,6 +8,7 @@ from typing import Literal
 from pydantic import Field
 
 from .contracts import ApiModel
+from .paid_access import AccessView
 
 
 class AcceptInvitationRequest(ApiModel):
@@ -99,6 +100,8 @@ class CurrentLearnerResponse(ApiModel):
     enrolments: list[EnrolmentResponse]
     preferences: LearnerPreferencesResponse
     clock: LearnerClockResponse
+    # Only while the paywall is on; absent otherwise.
+    access: AccessView | None = None
 
 
 class InvitationAcceptanceResponse(CurrentLearnerResponse):

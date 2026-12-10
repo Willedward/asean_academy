@@ -56,6 +56,7 @@ from .identity import AuthenticatedLearner, AuthenticationError
 from .identity_repository import IdentityError, PostgresIdentityRepository
 from .learner_clock import PostgresLearnerClock, SystemLearnerClock
 from .learner_preferences_repository import PostgresLearnerPreferencesRepository
+from .paid_access import learner_access
 from .practice_service import PracticeService
 from .progress_repository import PostgresProgressRepository, SQLiteProgressRepository
 from .progress_service import ProgressService
@@ -374,6 +375,18 @@ def enrolled_learner(
             detail={
                 "code": "active_enrolment_required",
                 "message": "An active course enrolment is required.",
+            },
+        )
+    settings = request.app.state.settings
+    # The paywall. Off by default, and then nothing here changes.
+    if settings.paid_access_enabled and not learner_access(
+        settings.database_url, learner.learner_id, current["profile"]["role"], settings.learner_timezone
+    ).allowed:
+        raise HTTPException(
+            status_code=403,
+            detail={
+                "code": "subscription_required",
+                "message": "Ask your parent to subscribe to keep learning.",
             },
         )
     return learner

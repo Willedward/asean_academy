@@ -97,6 +97,7 @@ describe("AdminInvitationsPanel", () => {
       expires_days: 14,
       max_uses: 1,
       participant: "student",
+      free_beta: true,
       parent_agreement: { birth_month: "2012-05", agreed_on: "2026-12-04" },
     });
     expect(api.listInvitations).toHaveBeenCalledTimes(2);

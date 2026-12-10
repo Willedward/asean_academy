@@ -102,95 +102,108 @@ class PostgresBetaOperationsRepository:
         body: CreateInvitationRequest,
         request_id: str,
     ) -> dict:
-        agreement = body.parent_agreement
-        raw_code = secrets.token_urlsafe(32)
-        expires_at = datetime.now(UTC) + timedelta(days=body.expires_days)
         with self._connect() as connection:
-            versions = connection.execute(
-                """
-                select versions.id, versions.revision, courses.course_key
-                from course_versions versions
-                join courses on courses.id = versions.course_id
-                where courses.course_key = any(%s) and versions.is_current
-                order by courses.course_key
-                """,
-                (list(body.course_keys),),
-            ).fetchall()
-            if len(versions) != len(body.course_keys):
-                raise BetaOperationsError(
-                    "course_not_found",
-                    "The requested current course revision was not found.",
-                    404,
-                )
-            version = versions[0]
-            row = connection.execute(
-                f"""
-                insert into beta_invitations (
-                    token_sha256, email, course_version_id, target_track, max_uses,
-                    expires_at, created_by, participant, birth_month, parent_agreed_on,
-                    parent_notice_version
-                ) values (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
-                returning id as invitation_id, email, target_track, participant,
-                          parent_agreed_on, parent_notice_version, max_uses, use_count,
-                          expires_at, revoked_at, created_by, created_at,
-                          {self._status_sql('beta_invitations')} as status
-                """,
-                (
-                    invitation_digest(raw_code),
-                    body.email,
-                    version["id"],
-                    body.target_track,
-                    body.max_uses,
-                    expires_at,
-                    administrator.learner_id,
-                    body.participant,
-                    f"{agreement.birth_month}-01" if agreement else None,
-                    agreement.agreed_on if agreement else None,
-                    PRIVACY_NOTICE_VERSION if agreement else None,
-                ),
-            ).fetchone()
-            assert row is not None
-            for additional in versions[1:]:
-                connection.execute(
-                    """
-                    insert into beta_invitation_additional_courses (
-                        invitation_id, course_version_id
-                    ) values (%s, %s)
-                    """,
-                    (row["invitation_id"], additional["id"]),
-                )
+            return self.insert_invitation(connection, administrator, body, request_id)
+
+    def insert_invitation(
+        self,
+        connection,
+        administrator: AuthenticatedLearner,
+        body: CreateInvitationRequest,
+        request_id: str,
+        *,
+        raw_code: str | None = None,
+    ) -> dict:
+        """Create an invitation inside the caller's transaction. Approved payments use this too."""
+        agreement = body.parent_agreement
+        raw_code = raw_code or secrets.token_urlsafe(32)
+        expires_at = datetime.now(UTC) + timedelta(days=body.expires_days)
+        versions = connection.execute(
+            """
+            select versions.id, versions.revision, courses.course_key
+            from course_versions versions
+            join courses on courses.id = versions.course_id
+            where courses.course_key = any(%s) and versions.is_current
+            order by courses.course_key
+            """,
+            (list(body.course_keys),),
+        ).fetchall()
+        if len(versions) != len(body.course_keys):
+            raise BetaOperationsError(
+                "course_not_found",
+                "The requested current course revision was not found.",
+                404,
+            )
+        version = versions[0]
+        row = connection.execute(
+            f"""
+            insert into beta_invitations (
+                token_sha256, email, course_version_id, target_track, max_uses,
+                expires_at, created_by, participant, birth_month, parent_agreed_on,
+                parent_notice_version, free_beta
+            ) values (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
+            returning id as invitation_id, email, target_track, participant,
+                      parent_agreed_on, parent_notice_version, max_uses, use_count,
+                      expires_at, revoked_at, created_by, created_at,
+                      {self._status_sql('beta_invitations')} as status
+            """,
+            (
+                invitation_digest(raw_code),
+                body.email,
+                version["id"],
+                body.target_track,
+                body.max_uses,
+                expires_at,
+                administrator.learner_id,
+                body.participant,
+                f"{agreement.birth_month}-01" if agreement else None,
+                agreement.agreed_on if agreement else None,
+                PRIVACY_NOTICE_VERSION if agreement else None,
+                body.free_beta,
+            ),
+        ).fetchone()
+        assert row is not None
+        for additional in versions[1:]:
             connection.execute(
                 """
-                insert into beta_audit_events (
-                    event_type, actor_user_id, invitation_id, request_id, metadata
-                ) values ('invitation_created', %s, %s, %s, %s::jsonb)
+                insert into beta_invitation_additional_courses (
+                    invitation_id, course_version_id
+                ) values (%s, %s)
                 """,
-                (
-                    administrator.learner_id,
-                    row["invitation_id"],
-                    request_id,
-                    Jsonb(
-                        {
-                            "course_key": version["course_key"],
-                            "course_revision": version["revision"],
-                            "course_keys": [item["course_key"] for item in versions],
-                            "target_track": body.target_track,
-                            "participant": body.participant,
-                            "max_uses": body.max_uses,
-                            "expires_days": body.expires_days,
-                        }
-                    ),
-                ),
+                (row["invitation_id"], additional["id"]),
             )
-            invitation = {
-                **dict(row),
-                "course_key": version["course_key"],
-                "course_revision": version["revision"],
-                "courses": [
-                    {"course_key": item["course_key"], "course_revision": item["revision"]}
-                    for item in versions
-                ],
-            }
+        connection.execute(
+            """
+            insert into beta_audit_events (
+                event_type, actor_user_id, invitation_id, request_id, metadata
+            ) values ('invitation_created', %s, %s, %s, %s::jsonb)
+            """,
+            (
+                administrator.learner_id,
+                row["invitation_id"],
+                request_id,
+                Jsonb(
+                    {
+                        "course_key": version["course_key"],
+                        "course_revision": version["revision"],
+                        "course_keys": [item["course_key"] for item in versions],
+                        "target_track": body.target_track,
+                        "participant": body.participant,
+                        "max_uses": body.max_uses,
+                        "expires_days": body.expires_days,
+                    }
+                ),
+            ),
+        )
+        invitation = {
+            **dict(row),
+            "course_key": version["course_key"],
+            "course_revision": version["revision"],
+            "courses": [
+                {"course_key": item["course_key"], "course_revision": item["revision"]}
+                for item in versions
+            ],
+        }
         return {**self._serialize(invitation), "invitation_code": raw_code}
 
     def list_invitations(

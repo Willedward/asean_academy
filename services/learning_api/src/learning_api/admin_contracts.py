@@ -24,6 +24,14 @@ MINIMUM_AGE_YEARS = 12
 PRIVACY_NOTICE_VERSION = "draft-2026-12-04"
 
 
+def normalize_invitation_email(value: str) -> str:
+    """Invitations, and payments for a child, compare emails in this form."""
+    normalized = value.strip().casefold()
+    if not re.fullmatch(r"[^\s@]+@[^\s@]+\.[^\s@]+", normalized):
+        raise ValueError("Enter a valid email address.")
+    return normalized
+
+
 class ParentAgreement(ApiModel):
     """What the app needs to know. The parent's reply itself stays in the private folder."""
 
@@ -57,14 +65,13 @@ class CreateInvitationRequest(ApiModel):
     target_track: InvitationTrack | None = None
     expires_days: int = Field(default=14, ge=1, le=90)
     max_uses: int = Field(default=1, ge=1, le=100)
+    # Free beta testers need no payment until the beta end date (Admin > Payments).
+    free_beta: bool = True
 
     @field_validator("email")
     @classmethod
     def normalize_email(cls, value: str) -> str:
-        normalized = value.strip().casefold()
-        if not re.fullmatch(r"[^\s@]+@[^\s@]+\.[^\s@]+", normalized):
-            raise ValueError("Enter a valid email address.")
-        return normalized
+        return normalize_invitation_email(value)
 
     @field_validator("course_key")
     @classmethod

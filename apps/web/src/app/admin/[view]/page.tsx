@@ -16,6 +16,7 @@ import { EnglishEssayReleasePanel } from "@/components/english-essay-release-pan
 import { EssayMarkingPanel } from "@/components/essay-marking-panel";
 import { AdminWaitlistPanel } from "@/components/admin-waitlist-panel";
 import { AdminDeletionRequestsPanel } from "@/components/admin-deletion-requests-panel";
+import { AdminPaymentsPanel } from "@/components/admin-payments-panel";
 
 const viewTitles = new Map([
   ["students", "Students"],
@@ -23,6 +24,7 @@ const viewTitles = new Map([
   ["reports", "Reports inbox"],
   ["waitlist", "Waiting list"],
   ["deletion-requests", "Deletion requests"],
+  ["payments", "Payments"],
   ["content", "Content review"],
   ["gat", "GAT inventory"],
   ["tutor-evaluation", "Tutor evaluation"],
@@ -82,6 +84,12 @@ export default async function AdminView({
       title: "Deletion requests",
       description: "Requests from parents to delete their child's account. Nothing is deleted until staff do it.",
       content: <AdminDeletionRequestsPanel />,
+    },
+    payments: {
+      title: "Payments",
+      description:
+        "Check each QRIS screenshot against the bank app, then approve or reject. Approval gives the child access, or an invitation if they have no account yet.",
+      content: <AdminPaymentsPanel />,
     },
     waitlist: {
       title: "Waiting list",
