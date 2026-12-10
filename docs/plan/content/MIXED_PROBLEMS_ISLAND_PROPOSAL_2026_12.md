@@ -127,3 +127,9 @@ The mock test creates and drops its own temporary database on that local server.
 
 
 Local validation, 9 December borrowing and pilot links: 1,828 question-bank tests; all four validators (authoring: 0 errors, the same 52 warnings); 692 non-PostgreSQL API tests (226 environment-dependent skips); the 23 mock, mixed and two-course PostgreSQL tests on a disposable `_test` database; `build_maths_mocks.py --check` passes. No web or API contract changes.
+
+## Review-site preview — 9 December 2026
+
+William approved showing the draft islands and mocks on the staff review site so he and Alvaro can walk through them before approval. Where draft content is allowed (`ASEAN_ACADEMY_ALLOW_DRAFT_CONTENT=true`, which production refuses at start-up), a draft mixed edition enters the course, draft mock papers are served, and the mock enrolment check accepts draft course versions. `render.yaml` turns `ASEAN_ACADEMY_MIXED_ISLANDS_ENABLED` and `ASEAN_ACADEMY_MATHS_MOCKS_ENABLED` on for the review API only. Production still needs published, reviewed content and its own approval to switch on.
+
+The review deploy imports the new course revisions (Sec 1 revision 37, Sec 2 revision 26) without moving anyone's enrolment. An existing review account sees the island after an administrator moves it to the latest course version.

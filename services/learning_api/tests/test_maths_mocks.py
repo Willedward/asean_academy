@@ -56,7 +56,12 @@ def publish(form, catalogue):
 def test_forms_are_closed_and_reference_both_years_without_protected_items():
     papers = load_papers(CATALOGUE)
     assert len(papers) == 4
-    assert not any(questions for _, questions in papers)  # allow_drafts=True does not open mocks
+    # The review site allows drafts, so reviewers can sit the draft papers.
+    assert all(questions for _, questions in papers)
+    from learning_api.course_catalogue import CourseCatalogue
+
+    published_only = CourseCatalogue(ROOT, allow_drafts=False)
+    assert not any(questions for _, questions in load_papers(published_only))
     keys = []
     for form, _ in papers:
         selected = resolve_form(form, CATALOGUE, published=False)
