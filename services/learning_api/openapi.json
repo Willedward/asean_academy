@@ -2408,6 +2408,45 @@
         "title": "BandComparison",
         "type": "object"
       },
+      "BatchReviewProgress": {
+        "additionalProperties": false,
+        "properties": {
+          "accepted": {
+            "title": "Accepted",
+            "type": "integer"
+          },
+          "batch_id": {
+            "title": "Batch Id",
+            "type": "string"
+          },
+          "progress": {
+            "enum": [
+              "none",
+              "partial",
+              "complete"
+            ],
+            "title": "Progress",
+            "type": "string"
+          },
+          "reviewed": {
+            "title": "Reviewed",
+            "type": "integer"
+          },
+          "total": {
+            "title": "Total",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "batch_id",
+          "total",
+          "accepted",
+          "reviewed",
+          "progress"
+        ],
+        "title": "BatchReviewProgress",
+        "type": "object"
+      },
       "BetaOperationsSummaryResponse": {
         "additionalProperties": false,
         "properties": {
@@ -3796,6 +3835,14 @@
               "type": "string"
             },
             "title": "Batch Ids",
+            "type": "array"
+          },
+          "batch_progress": {
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/BatchReviewProgress"
+            },
+            "title": "Batch Progress",
             "type": "array"
           },
           "items": {
@@ -20718,6 +20765,27 @@
                 }
               ],
               "title": "Route Key"
+            }
+          },
+          {
+            "in": "query",
+            "name": "batch_progress",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "none",
+                    "partial",
+                    "complete"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Batch Progress"
             }
           },
           {
