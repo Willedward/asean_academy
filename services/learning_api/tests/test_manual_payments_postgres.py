@@ -58,7 +58,12 @@ def world():
         connection.execute("delete from payment_screenshots")
         connection.execute("delete from payment_access_grants")
         connection.execute("update payment_admin_events set payment_request_id = null, plan_id = null")
+        # Invitations earlier runs made for the fixed test emails.
+        invitations = [row[0] for row in connection.execute(
+            "select invitation_id from payment_requests where invitation_id is not null")]
         connection.execute("delete from payment_requests")
+        connection.execute("""update beta_invitations set email = 'old-' || id::text, revoked_at = coalesce(revoked_at, now())
+                              where id = any(%s)""", (invitations,))
         connection.execute("delete from payment_plans")
         connection.execute("""update payment_settings set qris_image = null, qris_media_type = null,
                               qris_sha256 = null, beta_ends_on = null, overseas_enabled = false,
@@ -121,6 +126,7 @@ def access(url, student_id, now=None):
 
 def test_new_child_is_invited_through_the_existing_invitation_path(world):
     app, url = world["app"], world["url"]
+    kid_email = f"new.kid.{uuid4().hex[:8]}@example.test"
     options = request(app, "GET", "/api/v1/payments/options").json()
     assert options["payments_open"] and {p["kind"] for p in options["plans"]} == {"monthly", "until_test"}
     assert request(app, "GET", "/api/v1/payments/qris-image").content == PNG
@@ -128,9 +134,9 @@ def test_new_child_is_invited_through_the_existing_invitation_path(world):
     mismatch = request(app, "POST", "/api/v1/payments",
                        json=form(world["monthly"], "kid@example.test", child_email_confirm="kld@example.test"))
     assert mismatch.status_code == 422
-    token = submit(app, form(world["monthly"], "  New.Kid@Example.TEST "))
+    token = submit(app, form(world["monthly"], f"  {kid_email.upper()} "))
     view = status(app, token).json()
-    assert view["status"] == "awaiting_approval" and view["child_email"] == "new.kid@example.test"
+    assert view["status"] == "awaiting_approval" and view["child_email"] == kid_email
     assert view["amount_idr"] == 299000 and view["onboarding_code"] is None
 
     approved = request(app, "POST", f"/api/v1/admin/payments/{payment_id(url, token)}/approve").json()
@@ -139,9 +145,8 @@ def test_new_child_is_invited_through_the_existing_invitation_path(world):
     code = status(app, token).json()["onboarding_code"]
     assert code == approved["onboarding_code"]
     with psycopg.connect(url, row_factory=dict_row) as connection:
-        invitation = connection.execute("select * from beta_invitations where email = 'new.kid@example.test'").fetchone()
-        grant = connection.execute("select * from payment_access_grants where child_email = 'new.kid@example.test'"
-                                   ).fetchone()
+        invitation = connection.execute("select * from beta_invitations where email = %s", (kid_email,)).fetchone()
+        grant = connection.execute("select * from payment_access_grants where child_email = %s", (kid_email,)).fetchone()
     assert invitation["token_sha256"] == hashlib.sha256(code.encode()).hexdigest()
     assert invitation["free_beta"] is False and invitation["participant"] == "student"
     assert str(invitation["birth_month"]) == "2012-05-01" and grant["student_id"] is None
@@ -149,9 +154,9 @@ def test_new_child_is_invited_through_the_existing_invitation_path(world):
     # The child signs up with the usual onboarding link; the grant follows their email.
     kid = uuid4()
     with psycopg.connect(url) as connection:
-        connection.execute("insert into auth.users(id, email) values (%s, 'new.kid@example.test')", (kid,))
+        connection.execute("insert into auth.users(id, email) values (%s, %s)", (kid, kid_email))
     app.dependency_overrides[current_learner] = lambda: AuthenticatedLearner(
-        str(kid), "authenticated", "new.kid@example.test")
+        str(kid), "authenticated", kid_email)
     accepted = request(app, "POST", "/api/v1/onboarding/accept-invitation",
                        json={"invitation_code": code, "display_name": "Kid"})
     assert accepted.status_code == 200, accepted.text
