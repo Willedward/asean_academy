@@ -176,6 +176,7 @@ export function AdminInvitationsPanel({ api = defaultApi }: { api?: AdminApi }) 
         expires_days: Number(form.get("expires_days")),
         max_uses: participant === "adult" ? Number(form.get("max_uses")) : 1,
         participant,
+        free_beta: form.get("free_beta") === "on",
         ...(participant === "student"
           ? {
               parent_agreement: {
@@ -293,6 +294,10 @@ export function AdminInvitationsPanel({ api = defaultApi }: { api?: AdminApi }) 
                 <p className="m-0 text-xs text-slate-600">Students must be at least 12. Don&apos;t enter the parent&apos;s name or contact details here.</p>
               </fieldset>
             ) : null}
+            <label className="flex items-start gap-3 text-sm">
+              <input className="mt-1" defaultChecked name="free_beta" type="checkbox" />
+              <span>Free beta tester: no payment needed until the beta end date (Admin › Payments). Untick for a paying family.</span>
+            </label>
             <div>
               <label className="mb-2 block text-sm font-bold" htmlFor="invitation-course">Course</label>
               <select className="w-full rounded-xl border border-slate-300 bg-white px-4 py-3" defaultValue={SEC3_ENTRY_TRACK} id="invitation-course" name="invitation_scope">

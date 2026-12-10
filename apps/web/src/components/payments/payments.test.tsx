@@ -1,0 +1,149 @@
+import { fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { afterEach, describe, expect, it, vi } from "vitest";
+
+import { AdminPaymentsPanel } from "@/components/admin-payments-panel";
+import { amountDigits, rupiah } from "@/lib/api/payments";
+
+import { PayForm } from "./pay-form";
+import { isRenewalDue, PayStatus } from "./pay-status";
+import { RenewalReminder } from "./renewal-reminder";
+
+function respond(routes: Record<string, unknown>) {
+  const fetchMock = vi.fn(async (input: RequestInfo | URL) => {
+    const path = String(input).replace(/^\/api\/v1\//, "");
+    const body = routes[path];
+    return new Response(JSON.stringify(body ?? { error: { message: "missing" } }), {
+      status: body === undefined ? 404 : 200,
+      headers: { "content-type": "application/json" },
+    });
+  });
+  vi.stubGlobal("fetch", fetchMock);
+  return fetchMock;
+}
+
+const plan = { plan_id: "p1", kind: "monthly", label: "Monthly", price_idr: 299000, test_date: null };
+const approved = {
+  reference: "NSP-ABC234", status: "approved", plan_kind: "monthly", plan_label: "Monthly", test_date: null,
+  amount_idr: 299000, child_email: "kid@example.com", parent_name: "Ibu Rahma", created_at: "2026-12-10T01:00:00Z",
+  submitted_at: "2026-12-10T01:00:00Z", decided_at: "2026-12-10T05:00:00Z", rejection_reason: null,
+  access_starts_at: "2026-12-10T05:00:00Z", access_ends_at: "2027-01-10T05:00:00Z", onboarding_code: "abc123",
+};
+
+afterEach(() => {
+  vi.unstubAllGlobals();
+  window.location.hash = "";
+});
+
+describe("money", () => {
+  it("shows rupiah with dots and gives plain digits to type", () => {
+    expect(rupiah(299000)).toBe("Rp 299.000");
+    expect(amountDigits(299000)).toBe("299000");
+  });
+});
+
+describe("PayForm", () => {
+  it("says payments are not open without a QRIS image", async () => {
+    respond({ "payments/options": { payments_open: false, qris_version: null, plans: [], notice_version: "x" } });
+    render(<PayForm />);
+    expect(await screen.findByText("Payments aren't open yet")).toBeInTheDocument();
+  });
+
+  it("shows the QRIS code and the exact amount for the chosen plan", async () => {
+    respond({ "payments/options": { payments_open: true, qris_version: "abc", plans: [plan], notice_version: "x" } });
+    render(<PayForm />);
+    expect(await screen.findByTestId("pay-amount")).toHaveTextContent("Rp 299.000");
+    expect(screen.getByAltText("NextScholar QRIS code")).toHaveAttribute("src", "/api/v1/payments/qris-image?v=abc");
+    expect(screen.getByRole("button", { name: "I've paid" })).toBeInTheDocument();
+  });
+
+  it("refuses two different child emails before sending anything", async () => {
+    const fetchMock = respond({ "payments/options": { payments_open: true, qris_version: "a", plans: [plan], notice_version: "x" } });
+    const { container } = render(<PayForm />);
+    await screen.findByTestId("pay-amount");
+    fireEvent.change(screen.getByLabelText(/Your child's email/), { target: { value: "kid@example.com" } });
+    fireEvent.change(screen.getByLabelText(/Type your child's email again/), { target: { value: "kld@example.com" } });
+    fireEvent.submit(container.querySelector("form")!);
+    expect(await screen.findByRole("alert")).toHaveTextContent("do not match");
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe("PayStatus", () => {
+  it("shows a payment confirmation, not a tax invoice, with the child's sign-up link", async () => {
+    respond({ "payments/status": approved });
+    render(<PayStatus initialToken={"t".repeat(43)} />);
+    expect(await screen.findByRole("heading", { name: "Payment confirmation" })).toBeInTheDocument();
+    expect(screen.getByText("NSP-ABC234")).toBeInTheDocument();
+    expect(screen.getByText(/not a tax invoice/)).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Copy sign-up link" })).toBeInTheDocument();
+  });
+
+  it("shows the rejection reason and lets the parent send a new screenshot", async () => {
+    respond({ "payments/status": { ...approved, status: "rejected", decided_at: null, rejection_reason: "Amount is wrong.", onboarding_code: null } });
+    render(<PayStatus initialToken={"t".repeat(43)} />);
+    expect(await screen.findByText("Amount is wrong.")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Send new screenshot" })).toBeInTheDocument();
+  });
+
+  it("reads the token from the link's fragment", async () => {
+    window.location.hash = "#t=fragment-token-value-123456";
+    const fetchMock = respond({ "payments/status": { ...approved, status: "awaiting_approval", decided_at: null } });
+    render(<PayStatus />);
+    expect(await screen.findByText("We're checking your payment")).toBeInTheDocument();
+    expect(JSON.parse(String(fetchMock.mock.calls[0]?.[1]?.body))).toEqual({ token: "fragment-token-value-123456" });
+  });
+
+  it("is due for renewal in the last seven days", () => {
+    const ends = Date.parse(approved.access_ends_at);
+    expect(isRenewalDue(approved as never, ends - 8 * 86_400_000)).toBe(false);
+    expect(isRenewalDue(approved as never, ends - 6 * 86_400_000)).toBe(true);
+  });
+});
+
+describe("RenewalReminder", () => {
+  it("shows only when access is about to end", () => {
+    const { rerender } = render(<RenewalReminder access={{ allowed: true, source: "paid", ends_at: "2027-01-10T05:00:00Z", renewal_due: false }} />);
+    expect(screen.queryByTestId("renewal-reminder")).toBeNull();
+    rerender(<RenewalReminder access={{ allowed: true, source: "paid", ends_at: "2027-01-10T05:00:00Z", renewal_due: true }} />);
+    expect(screen.getByTestId("renewal-reminder")).toHaveTextContent("10 Jan 2027");
+    rerender(<RenewalReminder access={null} />);
+    expect(screen.queryByTestId("renewal-reminder")).toBeNull();
+  });
+});
+
+describe("AdminPaymentsPanel", () => {
+  const payment = {
+    payment_id: "id1", reference: "NSP-ABC234", status: "awaiting_approval", child_email: "kid@example.com",
+    parent_name: "Ibu Rahma", parent_whatsapp: "+6281234567890", plan_kind: "monthly", plan_label: "Monthly",
+    test_date: null, amount_idr: 299000, birth_month: "2012-05", parent_agreed_on: "2026-12-10", has_account: false,
+    student_name: null, invitation_status: null, onboarding_code: null, created_at: "2026-12-10T01:00:00Z",
+    submitted_at: "2026-12-10T01:00:00Z", decided_at: null, decided_by_email: null, rejection_reason: null,
+    admin_note: null, screenshot_count: 1, duplicate_screenshot: true, other_pending_for_email: true,
+    access_starts_at: null, access_ends_at: null, access_revoked_at: null,
+  };
+
+  it("shows the queue with flags, parent details and the staff-only screenshot, and approves", async () => {
+    const fetchMock = respond({
+      "admin/payments?status=awaiting_approval": { payments: [payment] },
+      "admin/payment-settings": { plans: [], beta_ends_on: null, qris_set: false, qris_updated_at: null },
+      "admin/payments/id1/approve": { ...payment, status: "approved" },
+    });
+    render(<AdminPaymentsPanel />);
+    expect(await screen.findByText("Same screenshot as another payment")).toBeInTheDocument();
+    expect(screen.getByText("Another pending payment for this child")).toBeInTheDocument();
+    expect(screen.getByText("+6281234567890")).toHaveAttribute("href", "https://wa.me/6281234567890");
+    expect(screen.getByAltText("Payment screenshot for NSP-ABC234")).toHaveAttribute("src", "/api/v1/admin/payments/id1/screenshot");
+    fireEvent.click(screen.getByRole("button", { name: "Approve" }));
+    await waitFor(() => expect(fetchMock.mock.calls.some(([url]) => String(url).endsWith("/approve"))).toBe(true));
+  });
+
+  it("asks for a reason before rejecting", async () => {
+    respond({
+      "admin/payments?status=awaiting_approval": { payments: [payment] },
+      "admin/payment-settings": { plans: [], beta_ends_on: null, qris_set: false, qris_updated_at: null },
+    });
+    render(<AdminPaymentsPanel />);
+    fireEvent.click(await screen.findByRole("button", { name: "Reject" }));
+    expect(screen.getByLabelText("Reason the parent will see")).toBeRequired();
+  });
+});

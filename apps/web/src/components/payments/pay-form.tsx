@@ -1,0 +1,208 @@
+"use client";
+
+import { type FormEvent, useEffect, useState } from "react";
+
+import { B, Logo } from "@/living-islands/screens/signup/signup-parts";
+import {
+  amountDigits,
+  formatDate,
+  paymentCall,
+  type PaymentOptions,
+  readImage,
+  rupiah,
+  type SubmissionResult,
+} from "@/lib/api/payments";
+
+/** Where the parent's private status link points. The token stays in the fragment, so no server logs it. */
+export function statusLink(token: string): string {
+  return `/pay/status#t=${encodeURIComponent(token)}`;
+}
+
+export function CopyButton({ text, label }: { text: string; label: string }) {
+  const [copied, setCopied] = useState(false);
+  return (
+    <button
+      className={B.btnG}
+      type="button"
+      onClick={() => {
+        void navigator.clipboard?.writeText(text).then(() => {
+          setCopied(true);
+          setTimeout(() => setCopied(false), 2000);
+        });
+      }}
+    >
+      {copied ? "Copied" : label}
+    </button>
+  );
+}
+
+function today(): string {
+  const now = new Date();
+  return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
+}
+
+/** The public payment page: pick a plan, pay the QRIS code, send the details and the screenshot. No sign-in. */
+export function PayForm({ onSubmitted }: { onSubmitted?: (result: SubmissionResult) => void }) {
+  const [options, setOptions] = useState<PaymentOptions | null>(null);
+  const [planId, setPlanId] = useState<string | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
+
+  useEffect(() => {
+    let gone = false;
+    paymentCall<PaymentOptions>("payments/options").then(
+      (result) => {
+        if (gone) return;
+        setOptions(result);
+        if (result.plans.length === 1) setPlanId(result.plans[0]?.plan_id ?? null);
+      },
+      (caught: unknown) => { if (!gone) setError(caught instanceof Error ? caught.message : String(caught)); },
+    );
+    return () => { gone = true; };
+  }, []);
+
+  const plan = options?.plans.find((item) => item.plan_id === planId) ?? null;
+
+  async function submit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (!plan) return setError("Choose a plan first.");
+    const form = new FormData(event.currentTarget);
+    const childEmail = String(form.get("child_email") ?? "").trim();
+    if (childEmail.toLowerCase() !== String(form.get("child_email_confirm") ?? "").trim().toLowerCase()) {
+      return setError("The two email addresses do not match.");
+    }
+    const file = form.get("screenshot");
+    if (!(file instanceof File) || !file.size) return setError("Add the screenshot of your payment.");
+    setBusy(true);
+    setError(null);
+    try {
+      const screenshot = await readImage(file);
+      if (typeof screenshot === "string") throw new Error(screenshot);
+      const result = await paymentCall<SubmissionResult>("payments", {
+        plan_id: plan.plan_id,
+        child_email: childEmail,
+        child_email_confirm: String(form.get("child_email_confirm") ?? ""),
+        parent_name: String(form.get("parent_name") ?? ""),
+        parent_whatsapp: String(form.get("parent_whatsapp") ?? ""),
+        parent_agreement: { birth_month: String(form.get("birth_month") ?? ""), agreed_on: today() },
+        agreed_privacy: form.get("agreed_privacy") === "on",
+        agreed_tutor: form.get("agreed_tutor") === "on",
+        screenshot,
+        website: String(form.get("website") ?? ""),
+      });
+      if (onSubmitted) onSubmitted(result);
+      else window.location.assign(statusLink(result.status_token));
+    } catch (caught) {
+      setError(caught instanceof Error ? caught.message : String(caught));
+      setBusy(false);
+    }
+  }
+
+  return (
+    <main className={B.main}>
+      <Logo />
+      <h1 className={B.h1}>Subscribe to NextScholar</h1>
+      {error && <p className={B.err} role="alert">{error}</p>}
+      {!options && !error && <p role="status">Loading…</p>}
+      {options && !options.payments_open && (
+        <section className={B.card}>
+          <h2 className={B.h2}>Payments aren&apos;t open yet</h2>
+          <p>We will tell you when you can subscribe. Questions: nextscholar1@gmail.com</p>
+        </section>
+      )}
+      {options?.payments_open && (
+        <>
+          <section className={B.card} aria-labelledby="pay-plan">
+            <h2 className={B.h2} id="pay-plan">1. Choose a plan</h2>
+            <div className="flex flex-col gap-2" role="radiogroup" aria-labelledby="pay-plan">
+              {options.plans.map((item) => (
+                <button
+                  aria-checked={item.plan_id === planId}
+                  className={B.pick}
+                  key={item.plan_id}
+                  onClick={() => setPlanId(item.plan_id)}
+                  role="radio"
+                  type="button"
+                >
+                  <b>{item.label} · {rupiah(item.price_idr)}</b>
+                  <small>
+                    {item.kind === "monthly"
+                      ? "One month of access from the day we approve your payment."
+                      : `Access until the test on ${formatDate(item.test_date)}.`}
+                  </small>
+                </button>
+              ))}
+            </div>
+          </section>
+
+          {plan && (
+            <section className={B.card} aria-labelledby="pay-qris">
+              <h2 className={B.h2} id="pay-qris">2. Pay with QRIS</h2>
+              {/* eslint-disable-next-line @next/next/no-img-element -- served by the API, not a static asset */}
+              <img
+                alt="NextScholar QRIS code"
+                className="mx-auto block w-full max-w-[320px] rounded-[12px] border border-[#e4e1d8]"
+                src={`/api/v1/payments/qris-image?v=${options.qris_version ?? ""}`}
+              />
+              <div className={B.soft}>
+                <p>Type exactly this amount</p>
+                <p className="text-[34px]! font-bold! leading-tight! tracking-[-0.01em]" data-testid="pay-amount">
+                  {rupiah(plan.price_idr)}
+                </p>
+                <div className={B.row}><CopyButton label="Copy amount" text={amountDigits(plan.price_idr)} /></div>
+              </div>
+              <ol className="m-0 flex list-decimal flex-col gap-1 pl-5 text-[15px] leading-[1.5]">
+                <li>Open your bank or e-wallet app and scan the code.</li>
+                <li>Type the amount above, then pay.</li>
+                <li>Take a screenshot of the success screen. It should show the time and the transaction number.</li>
+              </ol>
+            </section>
+          )}
+
+          {plan && (
+            <section className={B.card} aria-labelledby="pay-details">
+              <h2 className={B.h2} id="pay-details">3. Tell us who it&apos;s for</h2>
+              <form className="flex flex-col gap-3" onSubmit={(event) => void submit(event)}>
+                <label className={B.fld}>Your child&apos;s email (the Google account they will sign in with)
+                  <input autoCapitalize="none" autoComplete="off" className={B.input} inputMode="email" maxLength={320} name="child_email" required type="email" />
+                </label>
+                <label className={B.fld}>Type your child&apos;s email again
+                  <input autoCapitalize="none" autoComplete="off" className={B.input} inputMode="email" maxLength={320} name="child_email_confirm" required type="email" />
+                </label>
+                <label className={B.fld}>Your name
+                  <input autoComplete="name" className={B.input} maxLength={80} name="parent_name" required />
+                </label>
+                <label className={B.fld}>Your WhatsApp number
+                  <input autoComplete="tel" className={B.input} inputMode="tel" maxLength={24} name="parent_whatsapp" placeholder="+6281234567890" required />
+                </label>
+                <fieldset className="m-0 flex flex-col gap-3 rounded-[16px] border border-[#e4e1d8] p-4">
+                  <legend className="px-1 text-[15px] font-bold">Parent agreement</legend>
+                  <label className={B.fld}>I am the parent or legal guardian of this child, who was born in
+                    <input className={B.input} name="birth_month" pattern="20[0-9]{2}-(0[1-9]|1[0-2])" placeholder="2012-05" required type="month" />
+                  </label>
+                  <label className="flex items-start gap-3 text-[15px] leading-[1.45]">
+                    <input className="mt-1 size-5 flex-none" name="agreed_privacy" required type="checkbox" />
+                    <span>I have read the privacy notice, and I agree that my child may use the NextScholar beta and that NextScholar may use their data as described.</span>
+                  </label>
+                  <label className="flex items-start gap-3 text-[15px] leading-[1.45]">
+                    <input className="mt-1 size-5 flex-none" name="agreed_tutor" required type="checkbox" />
+                    <span>I understand that the beta includes an AI tutor, that it can make mistakes, and that my child&apos;s messages to it are sent to Google (Gemini).</span>
+                  </label>
+                  <p className={B.fine}>Students must be at least 12.</p>
+                </fieldset>
+                <label className={B.fld}>Screenshot of your payment (JPEG, PNG or WebP, up to 2 MB)
+                  <input accept="image/jpeg,image/png,image/webp" className={B.input} name="screenshot" required type="file" />
+                </label>
+                {/* People never see this; forms that fill it in are ignored. */}
+                <input aria-hidden="true" autoComplete="off" className="hidden" name="website" tabIndex={-1} />
+                <button className={B.btnWide} disabled={busy} type="submit">{busy ? "Sending…" : "I've paid"}</button>
+                <p className={B.fine}>Only the NextScholar team sees your screenshot. We delete it 90 days after we check it.</p>
+              </form>
+            </section>
+          )}
+        </>
+      )}
+      <p className={B.fine}>Questions or problems: nextscholar1@gmail.com</p>
+    </main>
+  );
+}
