@@ -4052,6 +4052,22 @@ export interface components {
             /** Title */
             title: string;
         };
+        /** BatchReviewProgress */
+        BatchReviewProgress: {
+            /** Accepted */
+            accepted: number;
+            /** Batch Id */
+            batch_id: string;
+            /**
+             * Progress
+             * @enum {string}
+             */
+            progress: "none" | "partial" | "complete";
+            /** Reviewed */
+            reviewed: number;
+            /** Total */
+            total: number;
+        };
         /** BetaOperationsSummaryResponse */
         BetaOperationsSummaryResponse: {
             /** Active Students */
@@ -4599,6 +4615,11 @@ export interface components {
         ContentReviewQueueResponse: {
             /** Batch Ids */
             batch_ids: string[];
+            /**
+             * Batch Progress
+             * @default []
+             */
+            batch_progress: components["schemas"]["BatchReviewProgress"][];
             /** Items */
             items: components["schemas"]["ContentReviewItemResponse"][];
             /** Limit */
@@ -11143,6 +11164,7 @@ export interface operations {
                 batch_id?: string | null;
                 unit_key?: string | null;
                 route_key?: string | null;
+                batch_progress?: ("none" | "partial" | "complete") | null;
                 limit?: number;
                 offset?: number;
             };

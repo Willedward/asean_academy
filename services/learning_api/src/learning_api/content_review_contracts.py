@@ -86,9 +86,21 @@ class ContentReviewItemResponse(ApiModel):
     can_request_retirement: bool
 
 
+BatchProgress = Literal["none", "partial", "complete"]
+
+
+class BatchReviewProgress(ApiModel):
+    batch_id: str
+    total: int
+    accepted: int
+    reviewed: int
+    progress: BatchProgress
+
+
 class ContentReviewQueueResponse(ApiModel):
     items: list[ContentReviewItemResponse]
     batch_ids: list[str]
+    batch_progress: list[BatchReviewProgress] = []
     unit_keys: list[str]
     route_keys: list[str]
     total: int
