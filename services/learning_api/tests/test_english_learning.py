@@ -1594,7 +1594,7 @@ def test_e6_checkpoint_sequences_task_decoding_and_planning_without_answer_leak(
         app,
         session_id,
         first,
-        {"1": "B", "2": ["A", "C", "D"], "3": "C"},
+        {"1": "D", "2": ["A", "C", "D"], "3": "C"},
         "e6-checkpoint-first-group",
     )
     assert first_attempt.status_code == 200, first_attempt.text
@@ -1638,7 +1638,7 @@ def test_failed_e6_checkpoint_retake_uses_two_disjoint_form_b_groups():
         app,
         session_id,
         first,
-        {"1": "D", "2": ["B", "E"], "3": "B"},
+        {"1": "B", "2": ["B", "E"], "3": "B"},
         "e6-checkpoint-fail-first",
     )
     assert first_attempt.status_code == 200, first_attempt.text
@@ -1671,7 +1671,7 @@ def test_failed_e6_checkpoint_retake_uses_two_disjoint_form_b_groups():
         app,
         retry_id,
         retry_first,
-        {"1": "B", "2": "A", "3": "A"},
+        {"1": "D", "2": "A", "3": "A"},
         "e6-checkpoint-retry-first",
     )
     assert retry_first_attempt.status_code == 200, retry_first_attempt.text
@@ -2079,7 +2079,7 @@ def test_full_e1_1_journey_marks_deterministically_and_retries_failed_exit_ticke
     assert created.json()["question_count"] == 6
     assert created.json()["development_drafts"] is True
     session_id = created.json()["session_id"]
-    correct_keys = ["B", "A", "A", "A", "A"]
+    correct_keys = ["D", "D", "D", "D", "D"]
 
     for number, answer in enumerate(correct_keys, 1):
         current = request(
@@ -2166,7 +2166,7 @@ def test_full_e1_2_word_family_journey_is_learner_safe_and_uses_fresh_retry():
     assert created.json()["question_count"] == 6
     session_id = created.json()["session_id"]
 
-    for number, answer in enumerate(["B", "B", "B", "C", "C"], 1):
+    for number, answer in enumerate(["D", "D", "D", "C", "C"], 1):
         current = request(
             app,
             "GET",
@@ -2463,7 +2463,7 @@ def test_hint_use_is_recorded_and_prevents_exit_ticket_proficiency():
     app = application()
     created = create_session(app, "e1-hint-guided")
     session_id = created.json()["session_id"]
-    for number, answer in enumerate(["B", "A", "A", "A", "A"], 1):
+    for number, answer in enumerate(["D", "D", "D", "D", "D"], 1):
         question = request(
             app,
             "GET",
@@ -2485,7 +2485,7 @@ def test_hint_use_is_recorded_and_prevents_exit_ticket_proficiency():
     assert hint.status_code == 200, hint.text
     assert hint.json()["hint_used"] is True
 
-    answered = submit(app, session_id, exit_ticket, "A", "e1-hinted-exit")
+    answered = submit(app, session_id, exit_ticket, "D", "e1-hinted-exit")
     assert answered.status_code == 200, answered.text
     assert answered.json()["correct"] is True
     assert answered.json()["hint_used"] is True
@@ -2514,7 +2514,7 @@ def test_e2_1_grammar_journey_marks_boundaries_and_agreement_deterministically()
     assert created.status_code == 201, created.text
     assert created.json()["question_count"] == 6
     session_id = created.json()["session_id"]
-    answers: list[str | list[str]] = ["B", "A", "B", "C", ["B", "A"], "A"]
+    answers: list[str | list[str]] = ["D", "A", "D", "C", ["B", "A"], "A"]
     expected_types = [
         "grammar_usage",
         "grammar_usage",
@@ -3064,7 +3064,7 @@ def test_e5_1_reading_group_is_learner_safe_and_marks_mixed_responses():
                 "2": "B",
                 "3": "Retain.",
                 "4": "B",
-                "5": "A",
+                "5": "C",
                 "6": ["D", "A"],
             },
         },
@@ -3126,10 +3126,10 @@ def test_e5_2_reference_chain_group_is_learner_safe_and_marks_exactly():
             "question_key": question["stable_key"],
             "question_revision": question["revision"],
             "answers": {
-                "1": "A",
+                "1": "D",
                 "2": "The coastal ecologist.",
-                "3": "A",
-                "4": "A",
+                "3": "C",
+                "4": "D",
                 "5": "C",
                 "6": ["D", "A"],
             },
@@ -3194,7 +3194,7 @@ def test_e5_3_context_synonym_group_is_learner_safe_and_marks_exactly():
             "answers": {
                 "1": "B",
                 "2": "Cryptic.",
-                "3": "A",
+                "3": "C",
                 "4": "C",
                 "5": "CORROBORATED",
                 "6": ["D", "A"],
@@ -3254,7 +3254,7 @@ def test_e5_4_stated_evidence_group_is_learner_safe_and_marks_exactly():
             "question_key": question["stable_key"],
             "question_revision": question["revision"],
             "answers": {
-                "1": "A",
+                "1": "D",
                 "2": "1 metre above ground.",
                 "3": "C",
                 "4": ["D", "A"],
@@ -3494,12 +3494,12 @@ def test_e6_1_composition_task_analysis_is_learner_safe_and_marks_exactly():
             "question_key": question["stable_key"],
             "question_revision": question["revision"],
             "answers": {
-                "1": "B",
+                "1": "D",
                 "2": "C",
-                "3": "B",
+                "3": "D",
                 "4": ["D", "A", "C"],
                 "5": "D",
-                "6": "B",
+                "6": "D",
             },
         },
     )
@@ -3555,12 +3555,12 @@ def test_e6_2_idea_generation_is_learner_safe_and_marks_exactly():
             "question_key": question["stable_key"],
             "question_revision": question["revision"],
             "answers": {
-                "1": "B",
-                "2": "B",
+                "1": "D",
+                "2": "D",
                 "3": ["C", "A", "B"],
                 "4": "C",
                 "5": "C",
-                "6": "B",
+                "6": "D",
             },
         },
     )
@@ -3799,10 +3799,10 @@ def test_e7_1_paragraph_purpose_is_learner_safe_and_marks_exactly():
             "question_key": question["stable_key"],
             "question_revision": question["revision"],
             "answers": {
-                "1": "B",
+                "1": "D",
                 "2": ["C", "A", "B"],
                 "3": "C",
-                "4": "B",
+                "4": "D",
                 "5": "C",
                 "6": "A",
             },
@@ -3862,7 +3862,7 @@ def test_e7_2_develop_with_specifics_is_learner_safe_and_marks_exactly():
             "answers": {
                 "1": "C",
                 "2": ["C", "A", "B"],
-                "3": "B",
+                "3": "D",
                 "4": "A",
                 "5": "C",
                 "6": "A",
@@ -4105,10 +4105,10 @@ def test_e8_1_precise_vocabulary_is_learner_safe_and_marks_exactly():
             "question_revision": question["revision"],
             "answers": {
                 "1": ["E", "A", "C"],
-                "2": "B",
+                "2": "D",
                 "3": "C",
                 "4": "A",
-                "5": "B",
+                "5": "D",
                 "6": "C",
             },
         },
@@ -4166,9 +4166,9 @@ def test_e8_2_sentence_variety_is_learner_safe_and_marks_exactly():
             "question_revision": question["revision"],
             "answers": {
                 "1": "A",
-                "2": "B",
+                "2": "C",
                 "3": "C",
-                "4": "B",
+                "4": "D",
                 "5": ["F", "A", "D"],
                 "6": "B",
             },
@@ -4409,12 +4409,12 @@ def test_e9_1_reflective_writing_is_learner_safe_and_marks_exactly():
             "question_key": question["stable_key"],
             "question_revision": question["revision"],
             "answers": {
-                "1": "B",
+                "1": "D",
                 "2": ["C", "A", "B"],
                 "3": "C",
-                "4": "B",
+                "4": "D",
                 "5": "C",
-                "6": "B",
+                "6": "D",
             },
         },
     )
