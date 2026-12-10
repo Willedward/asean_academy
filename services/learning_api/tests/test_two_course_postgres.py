@@ -48,8 +48,8 @@ def _invite(connection, email: str, course_key: str) -> str:
     assert version is not None, f"Import {course_key} before running PostgreSQL tests"
     connection.execute(
         """
-        insert into beta_invitations (token_sha256, email, course_version_id, expires_at)
-        values (%s, %s, %s, %s)
+        insert into beta_invitations (token_sha256, email, course_version_id, expires_at, participant)
+        values (%s, %s, %s, %s, 'adult')
         """,
         (invitation_digest(code), email, version[0], datetime.now(UTC) + timedelta(hours=1)),
     )
@@ -167,7 +167,7 @@ def _track_setup(database_url: str, invited_email: str, learner_id: str):
         "POST",
         "/api/v1/admin/invitations",
         "admin",
-        json={"email": invited_email, "target_track": "sec3-entry"},
+        json={"participant": "adult", "email": invited_email, "target_track": "sec3-entry"},
     )
     assert created.status_code == 201, created.text
     return app, created.json()

@@ -22,7 +22,8 @@ const FORWARDED_RESPONSE_HEADERS = [
   "x-content-type-options",
   "x-request-id",
 ] as const;
-const PUBLIC_PATHS = new Set(["health"]);
+// The landing page posts sign-ups before anyone has an account.
+const PUBLIC_PATHS = new Set(["health", "waitlist"]);
 
 type Context = { params: Promise<{ path: string[] }> };
 

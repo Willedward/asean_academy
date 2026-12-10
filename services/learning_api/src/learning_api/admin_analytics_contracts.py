@@ -11,6 +11,8 @@ from pydantic import Field
 from .contracts import ApiModel
 
 AdminUserRole = Literal["student", "content_admin", "academic_admin"]
+# Parents link to a child themselves; staff cannot give this role.
+ListedUserRole = Literal["student", "content_admin", "academic_admin", "guardian"]
 AdminEnrolmentStatus = Literal["active", "completed", "withdrawn", "not_enrolled"]
 
 
@@ -149,7 +151,7 @@ class AdminUserRoleResponse(ApiModel):
     learner_id: UUID
     email: str
     display_name: str | None
-    role: AdminUserRole
+    role: ListedUserRole
     updated_at: datetime
 
 

@@ -121,6 +121,7 @@ export function SettingsTab({ player, act }: { player: Player; act: (target: str
             <i className={`absolute left-[2px] top-[2px] h-5 w-5 rounded-full border-2 border-ns-dark bg-white [transition:transform_.18s] motion-reduce:[transition:none] ${lite.lite ? "[transform:translateX(22px)]" : ""}`} />
           </button>
         </div>
+        {live && <ParentCodeRow />}
         {live && <div className={`${REP} mt-auto`}>
           <div><b className="text-[15px] text-ns-ink">Try again</b><span className={small("text-[13px]", "block")}>See questions due today, coming back later and cleared.</span></div>
           <button className={kb("g")} type="button" onClick={() => act("review-list")}>Open</button>
@@ -158,5 +159,30 @@ export function SettingsTab({ player, act }: { player: Player; act: (target: str
         )}
       </div>
     </>
+  );
+}
+
+/** A one-time code the student gives a parent, who enters it on the parent page to link. */
+function ParentCodeRow() {
+  const [code, setCode] = useState<{ code: string; expires_at: string } | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  const share = async () => {
+    setError(null);
+    try {
+      const response = await fetch("/api/v1/me/parent-link-code", { method: "POST", cache: "no-store", headers: { Accept: "application/json" } });
+      if (!response.ok) throw new Error("No code right now. Try again in a moment.");
+      setCode(await response.json());
+    } catch (caught) { setError(caught instanceof Error ? caught.message : String(caught)); }
+  };
+  return (
+    <div className={REP}>
+      <div>
+        <b className="text-[15px] text-ns-ink">Your parent</b>
+        <span className={small("text-[13px]", "block")}>
+          {code ? <>Ask your parent to open <b>/parent</b> on this site and enter <b className="tracking-wide">{code.code}</b>. It works once, for 24 hours.</> : error ?? "Share a code so your parent can see your progress."}
+        </span>
+      </div>
+      <button className={kb("g")} type="button" onClick={() => void share()}>{code ? "New code" : "Share a code"}</button>
+    </div>
   );
 }

@@ -82,8 +82,12 @@ class MixedEdition(Model):
         return self
 
 
-def attach_mixed_island(report, course_root: Path) -> None:
-    """Only a complete published edition enters the course. Ordinary draft preview never qualifies."""
+def attach_mixed_island(report, course_root: Path, *, allow_drafts: bool = False) -> None:
+    """Only a complete published edition enters the course.
+
+    ``allow_drafts`` is for the staff review site only (draft content is refused in production):
+    it lets reviewers walk through a draft edition before it is approved.
+    """
     source = course_root / "mixed"
     if not source.is_dir():
         return
@@ -130,7 +134,7 @@ def attach_mixed_island(report, course_root: Path) -> None:
             raise ValueError(f"{item.key} has the wrong primary outcome")
         for topic, code in item.outcomes.items():
             validate_outcome(topic, code)
-    if (
+    if not allow_drafts and (
         edition.status != "published"
         or lesson.status != "published"
         or any(banks[i.key].status != "published" for i in selected)
@@ -198,5 +202,7 @@ def attach_mixed_island(report, course_root: Path) -> None:
     report.mixed_placements = {item.key: lesson.stable_key for item in selected}
     report.mixed_outcomes = {item.key: item.outcomes for item in selected}
     report.mixed_mock_questions = [
-        banks[item.key] for item in edition.mock if banks[item.key].status == "published"
+        banks[item.key]
+        for item in edition.mock
+        if allow_drafts or banks[item.key].status == "published"
     ]

@@ -21,9 +21,18 @@ services:
         value: json
       - key: ASEAN_ACADEMY_RATE_LIMITS_ENABLED
         value: "true"
+      # The landing page's waiting list. Off until the founders approve the page.
+      - key: ASEAN_ACADEMY_WAITLIST_ENABLED
+        value: "false"
       # Starting value for the real league until staff use the switch in the admin dashboard (Admin > League).
       - key: ASEAN_ACADEMY_LEAGUE_ENABLED
         value: "false"
+      # Review site only: lets William and Alvaro walk through the draft Mixed problems islands
+      # and maths mocks before approval. Production refuses draft content.
+      - key: ASEAN_ACADEMY_MIXED_ISLANDS_ENABLED
+        value: "true"
+      - key: ASEAN_ACADEMY_MATHS_MOCKS_ENABLED
+        value: "true"
       - key: ASEAN_ACADEMY_TUTOR_ENABLED
         value: "true"
       # Gemini's API terms exclude apps likely to be used by under-18s, so only staff may use it.
