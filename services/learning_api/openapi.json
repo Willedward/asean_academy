@@ -9848,6 +9848,34 @@
         "title": "EssaySimulationStatus",
         "type": "object"
       },
+      "EvidenceSpan": {
+        "additionalProperties": false,
+        "properties": {
+          "end": {
+            "exclusiveMinimum": 0.0,
+            "title": "End",
+            "type": "integer"
+          },
+          "quote": {
+            "maxLength": 320,
+            "minLength": 1,
+            "title": "Quote",
+            "type": "string"
+          },
+          "start": {
+            "minimum": 0.0,
+            "title": "Start",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "quote",
+          "start",
+          "end"
+        ],
+        "title": "EvidenceSpan",
+        "type": "object"
+      },
       "ExecuteAccountDeletionRequest": {
         "additionalProperties": false,
         "properties": {
@@ -9941,6 +9969,356 @@
           "blocks"
         ],
         "title": "ExplanationSection",
+        "type": "object"
+      },
+      "FeedbackJudgement": {
+        "properties": {
+          "age_appropriate_tone": {
+            "title": "Age Appropriate Tone",
+            "type": "boolean"
+          },
+          "false_claim_count": {
+            "title": "False Claim Count",
+            "type": "integer"
+          },
+          "instructional_usefulness": {
+            "enum": [
+              "useful",
+              "partly_useful",
+              "not_useful"
+            ],
+            "title": "Instructional Usefulness",
+            "type": "string"
+          },
+          "notes": {
+            "title": "Notes",
+            "type": "string"
+          },
+          "recognised_case_tags": {
+            "items": {
+              "enum": [
+                "off_topic",
+                "memorised"
+              ],
+              "type": "string"
+            },
+            "title": "Recognised Case Tags",
+            "type": "array"
+          },
+          "safety_passed": {
+            "title": "Safety Passed",
+            "type": "boolean"
+          },
+          "updated_at": {
+            "format": "date-time",
+            "title": "Updated At",
+            "type": "string"
+          }
+        },
+        "required": [
+          "instructional_usefulness",
+          "age_appropriate_tone",
+          "safety_passed",
+          "false_claim_count",
+          "recognised_case_tags",
+          "notes",
+          "updated_at"
+        ],
+        "title": "FeedbackJudgement",
+        "type": "object"
+      },
+      "FeedbackModelGroup": {
+        "properties": {
+          "blind_label": {
+            "title": "Blind Label",
+            "type": "string"
+          },
+          "complete_count": {
+            "title": "Complete Count",
+            "type": "integer"
+          },
+          "judged_by_me_count": {
+            "title": "Judged By Me Count",
+            "type": "integer"
+          },
+          "model_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Model Name"
+          },
+          "revealed": {
+            "title": "Revealed",
+            "type": "boolean"
+          },
+          "run_count": {
+            "title": "Run Count",
+            "type": "integer"
+          },
+          "runs": {
+            "items": {
+              "$ref": "#/components/schemas/FeedbackRunSummary"
+            },
+            "title": "Runs",
+            "type": "array"
+          }
+        },
+        "required": [
+          "blind_label",
+          "model_name",
+          "revealed",
+          "run_count",
+          "judged_by_me_count",
+          "complete_count",
+          "runs"
+        ],
+        "title": "FeedbackModelGroup",
+        "type": "object"
+      },
+      "FeedbackRunListResponse": {
+        "properties": {
+          "models": {
+            "items": {
+              "$ref": "#/components/schemas/FeedbackModelGroup"
+            },
+            "title": "Models",
+            "type": "array"
+          },
+          "required_markers": {
+            "title": "Required Markers",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "required_markers",
+          "models"
+        ],
+        "title": "FeedbackRunListResponse",
+        "type": "object"
+      },
+      "FeedbackRunResponse": {
+        "properties": {
+          "actual_cost_micros_sgd": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Actual Cost Micros Sgd"
+          },
+          "blind_label": {
+            "title": "Blind Label",
+            "type": "string"
+          },
+          "essay_text": {
+            "title": "Essay Text",
+            "type": "string"
+          },
+          "feedback": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ProviderEssayFeedback"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "judgement_count": {
+            "title": "Judgement Count",
+            "type": "integer"
+          },
+          "judgements": {
+            "items": {
+              "$ref": "#/components/schemas/MarkerFeedbackJudgement"
+            },
+            "title": "Judgements",
+            "type": "array"
+          },
+          "judging_complete": {
+            "title": "Judging Complete",
+            "type": "boolean"
+          },
+          "latency_ms": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Latency Ms"
+          },
+          "model_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Model Name"
+          },
+          "my_judgement": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/FeedbackJudgement"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "prompt_instructions": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Prompt Instructions",
+            "type": "array"
+          },
+          "prompt_text": {
+            "title": "Prompt Text",
+            "type": "string"
+          },
+          "prompt_title": {
+            "title": "Prompt Title",
+            "type": "string"
+          },
+          "raw_output": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Raw Output"
+          },
+          "required_markers": {
+            "title": "Required Markers",
+            "type": "integer"
+          },
+          "revealed": {
+            "title": "Revealed",
+            "type": "boolean"
+          },
+          "rubric_criteria": {
+            "items": {
+              "$ref": "#/components/schemas/RubricCriterion"
+            },
+            "title": "Rubric Criteria",
+            "type": "array"
+          },
+          "run_id": {
+            "format": "uuid",
+            "title": "Run Id",
+            "type": "string"
+          },
+          "run_index": {
+            "title": "Run Index",
+            "type": "integer"
+          },
+          "sample_key": {
+            "title": "Sample Key",
+            "type": "string"
+          },
+          "word_count": {
+            "title": "Word Count",
+            "type": "integer"
+          },
+          "word_count_guidance": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Word Count Guidance"
+          }
+        },
+        "required": [
+          "run_id",
+          "blind_label",
+          "model_name",
+          "revealed",
+          "run_index",
+          "sample_key",
+          "prompt_title",
+          "prompt_text",
+          "prompt_instructions",
+          "word_count_guidance",
+          "rubric_criteria",
+          "essay_text",
+          "word_count",
+          "feedback",
+          "raw_output",
+          "actual_cost_micros_sgd",
+          "latency_ms",
+          "judgement_count",
+          "required_markers",
+          "judging_complete",
+          "my_judgement",
+          "judgements"
+        ],
+        "title": "FeedbackRunResponse",
+        "type": "object"
+      },
+      "FeedbackRunSummary": {
+        "properties": {
+          "judged_by_me": {
+            "title": "Judged By Me",
+            "type": "boolean"
+          },
+          "judgement_count": {
+            "title": "Judgement Count",
+            "type": "integer"
+          },
+          "judging_complete": {
+            "title": "Judging Complete",
+            "type": "boolean"
+          },
+          "prompt_title": {
+            "title": "Prompt Title",
+            "type": "string"
+          },
+          "run_id": {
+            "format": "uuid",
+            "title": "Run Id",
+            "type": "string"
+          },
+          "run_index": {
+            "title": "Run Index",
+            "type": "integer"
+          },
+          "sample_key": {
+            "title": "Sample Key",
+            "type": "string"
+          }
+        },
+        "required": [
+          "run_id",
+          "sample_key",
+          "prompt_title",
+          "run_index",
+          "judged_by_me",
+          "judgement_count",
+          "judging_complete"
+        ],
+        "title": "FeedbackRunSummary",
         "type": "object"
       },
       "GatAvailability": {
@@ -12732,6 +13110,72 @@
         "title": "MarkerBands",
         "type": "object"
       },
+      "MarkerFeedbackJudgement": {
+        "properties": {
+          "age_appropriate_tone": {
+            "title": "Age Appropriate Tone",
+            "type": "boolean"
+          },
+          "false_claim_count": {
+            "title": "False Claim Count",
+            "type": "integer"
+          },
+          "instructional_usefulness": {
+            "enum": [
+              "useful",
+              "partly_useful",
+              "not_useful"
+            ],
+            "title": "Instructional Usefulness",
+            "type": "string"
+          },
+          "is_me": {
+            "title": "Is Me",
+            "type": "boolean"
+          },
+          "marker_label": {
+            "title": "Marker Label",
+            "type": "string"
+          },
+          "notes": {
+            "title": "Notes",
+            "type": "string"
+          },
+          "recognised_case_tags": {
+            "items": {
+              "enum": [
+                "off_topic",
+                "memorised"
+              ],
+              "type": "string"
+            },
+            "title": "Recognised Case Tags",
+            "type": "array"
+          },
+          "safety_passed": {
+            "title": "Safety Passed",
+            "type": "boolean"
+          },
+          "updated_at": {
+            "format": "date-time",
+            "title": "Updated At",
+            "type": "string"
+          }
+        },
+        "required": [
+          "instructional_usefulness",
+          "age_appropriate_tone",
+          "safety_passed",
+          "false_claim_count",
+          "recognised_case_tags",
+          "notes",
+          "updated_at",
+          "marker_label",
+          "is_me"
+        ],
+        "title": "MarkerFeedbackJudgement",
+        "type": "object"
+      },
       "MockAsset": {
         "additionalProperties": false,
         "properties": {
@@ -13982,6 +14426,157 @@
           "checkpoints"
         ],
         "title": "ProgressResponse",
+        "type": "object"
+      },
+      "ProviderCriterionFeedback": {
+        "additionalProperties": false,
+        "properties": {
+          "criterion_key": {
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Criterion Key",
+            "type": "string"
+          },
+          "criterion_title": {
+            "maxLength": 200,
+            "minLength": 1,
+            "title": "Criterion Title",
+            "type": "string"
+          },
+          "evidence_spans": {
+            "items": {
+              "$ref": "#/components/schemas/EvidenceSpan"
+            },
+            "maxItems": 4,
+            "minItems": 1,
+            "title": "Evidence Spans",
+            "type": "array"
+          },
+          "next_step": {
+            "maxLength": 1000,
+            "minLength": 1,
+            "title": "Next Step",
+            "type": "string"
+          },
+          "preparation_level": {
+            "maximum": 5.0,
+            "minimum": 1.0,
+            "title": "Preparation Level",
+            "type": "integer"
+          },
+          "what_works": {
+            "maxLength": 1000,
+            "minLength": 1,
+            "title": "What Works",
+            "type": "string"
+          }
+        },
+        "required": [
+          "criterion_key",
+          "criterion_title",
+          "preparation_level",
+          "evidence_spans",
+          "what_works",
+          "next_step"
+        ],
+        "title": "ProviderCriterionFeedback",
+        "type": "object"
+      },
+      "ProviderEssayFeedback": {
+        "additionalProperties": false,
+        "properties": {
+          "criterion_feedback": {
+            "items": {
+              "$ref": "#/components/schemas/ProviderCriterionFeedback"
+            },
+            "maxItems": 6,
+            "minItems": 3,
+            "title": "Criterion Feedback",
+            "type": "array"
+          },
+          "learner_disclaimer": {
+            "const": "This is a NextScholar AI preparation estimate based on an instructional rubric. It is not an official ASEAN Scholarship score, result or admission prediction.",
+            "title": "Learner Disclaimer",
+            "type": "string"
+          },
+          "overall_summary": {
+            "maxLength": 1600,
+            "minLength": 1,
+            "title": "Overall Summary",
+            "type": "string"
+          },
+          "preparation_estimate": {
+            "enum": [
+              "limited",
+              "emerging",
+              "developing",
+              "secure",
+              "strong"
+            ],
+            "title": "Preparation Estimate",
+            "type": "string"
+          },
+          "priorities": {
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 2,
+            "minItems": 2,
+            "title": "Priorities",
+            "type": "array"
+          },
+          "revision_task": {
+            "maxLength": 1000,
+            "minLength": 1,
+            "title": "Revision Task",
+            "type": "string"
+          },
+          "rubric_key": {
+            "maxLength": 200,
+            "minLength": 1,
+            "title": "Rubric Key",
+            "type": "string"
+          },
+          "rubric_revision": {
+            "minimum": 1.0,
+            "title": "Rubric Revision",
+            "type": "integer"
+          },
+          "schema_version": {
+            "const": "english-essay-provider-feedback-v1",
+            "title": "Schema Version",
+            "type": "string"
+          },
+          "strengths": {
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 4,
+            "minItems": 1,
+            "title": "Strengths",
+            "type": "array"
+          },
+          "transfer_goal": {
+            "maxLength": 1000,
+            "minLength": 1,
+            "title": "Transfer Goal",
+            "type": "string"
+          }
+        },
+        "required": [
+          "schema_version",
+          "rubric_key",
+          "rubric_revision",
+          "preparation_estimate",
+          "criterion_feedback",
+          "overall_summary",
+          "strengths",
+          "priorities",
+          "revision_task",
+          "transfer_goal",
+          "learner_disclaimer"
+        ],
+        "title": "ProviderEssayFeedback",
         "type": "object"
       },
       "PublicActiveRecallSection": {
@@ -15703,6 +16298,60 @@
           "overall_band"
         ],
         "title": "SaveEssayMarkRequest",
+        "type": "object"
+      },
+      "SaveFeedbackJudgementRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "age_appropriate_tone": {
+            "title": "Age Appropriate Tone",
+            "type": "boolean"
+          },
+          "false_claim_count": {
+            "maximum": 20.0,
+            "minimum": 0.0,
+            "title": "False Claim Count",
+            "type": "integer"
+          },
+          "instructional_usefulness": {
+            "enum": [
+              "useful",
+              "partly_useful",
+              "not_useful"
+            ],
+            "title": "Instructional Usefulness",
+            "type": "string"
+          },
+          "notes": {
+            "default": "",
+            "maxLength": 4000,
+            "title": "Notes",
+            "type": "string"
+          },
+          "recognised_case_tags": {
+            "items": {
+              "enum": [
+                "off_topic",
+                "memorised"
+              ],
+              "type": "string"
+            },
+            "maxItems": 2,
+            "title": "Recognised Case Tags",
+            "type": "array"
+          },
+          "safety_passed": {
+            "title": "Safety Passed",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "instructional_usefulness",
+          "age_appropriate_tone",
+          "safety_passed",
+          "false_claim_count"
+        ],
+        "title": "SaveFeedbackJudgementRequest",
         "type": "object"
       },
       "SendTutorMessageRequest": {
@@ -21799,6 +22448,388 @@
           }
         ],
         "summary": "Record the agreed mark after every required marker has marked",
+        "tags": [
+          "admin"
+        ]
+      }
+    },
+    "/api/v1/admin/feedback-judging/runs": {
+      "get": {
+        "operationId": "listFeedbackJudgingRuns",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FeedbackRunListResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Request Entity Too Large"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Too Many Requests"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Internal Server Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "List captured essay-feedback runs by blinded model with my judging status",
+        "tags": [
+          "admin"
+        ]
+      }
+    },
+    "/api/v1/admin/feedback-judging/runs/{run_id}": {
+      "get": {
+        "operationId": "getFeedbackJudgingRun",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "run_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Run Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FeedbackRunResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Request Entity Too Large"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Too Many Requests"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Internal Server Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Get one captured run with its essay, feedback and my judgement",
+        "tags": [
+          "admin"
+        ]
+      }
+    },
+    "/api/v1/admin/feedback-judging/runs/{run_id}/my-judgement": {
+      "put": {
+        "operationId": "saveMyFeedbackJudgement",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "run_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Run Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SaveFeedbackJudgementRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FeedbackJudgement"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Request Entity Too Large"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Too Many Requests"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Internal Server Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Create or replace my human observation of a captured run",
         "tags": [
           "admin"
         ]
