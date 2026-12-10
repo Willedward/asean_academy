@@ -53,6 +53,12 @@ def _non_negative_integer(name: str, default: int) -> int:
     return value
 
 
+def _optional_non_negative_integer(name: str) -> int | None:
+    if not os.getenv(name, "").strip():
+        return None
+    return _non_negative_integer(name, 0)
+
+
 @dataclass(frozen=True, slots=True)
 class Settings:
     environment: str
@@ -128,6 +134,16 @@ class Settings:
     english_essay_monthly_cost_limit_micros_sgd: int = 4_000_000
     english_essay_academy_monthly_cost_limit_micros_sgd: int = 500_000_000
     english_essay_max_feedback_cost_micros_sgd: int = 1_000_000
+    # OpenAI essay-feedback adapter. Inert unless english_essay_provider_name == "openai".
+    english_essay_openai_api_key: str | None = None
+    english_essay_fallback_model_name: str | None = None
+    english_essay_input_cost_per_million_micros_sgd: int = 0
+    english_essay_cached_input_cost_per_million_micros_sgd: int | None = None
+    english_essay_output_cost_per_million_micros_sgd: int = 0
+    english_essay_fallback_input_cost_per_million_micros_sgd: int | None = None
+    english_essay_fallback_output_cost_per_million_micros_sgd: int | None = None
+    english_essay_max_output_tokens: int = 3000
+    english_essay_provider_timeout_seconds: int = 45
     # The pilot's calendar for learners without an engagement account. Proposed value,
     # not yet confirmed by William; set ASEAN_ACADEMY_LEARNER_TIMEZONE to change it.
     learner_timezone: str = DEFAULT_LEARNER_TIMEZONE
@@ -383,6 +399,35 @@ class Settings:
                 "ASEAN_ACADEMY_ENGLISH_ESSAY_MAX_FEEDBACK_COST_MICROS_SGD",
                 1_000_000,
             ),
+            english_essay_openai_api_key=(
+                value if (value := os.getenv("OPENAI_API_KEY", "").strip()) else None
+            ),
+            english_essay_fallback_model_name=(
+                value
+                if (value := os.getenv("ASEAN_ACADEMY_ENGLISH_ESSAY_FALLBACK_MODEL_NAME", "").strip())
+                else None
+            ),
+            english_essay_input_cost_per_million_micros_sgd=_non_negative_integer(
+                "ASEAN_ACADEMY_ENGLISH_ESSAY_INPUT_COST_PER_MILLION_MICROS_SGD", 0
+            ),
+            english_essay_cached_input_cost_per_million_micros_sgd=_optional_non_negative_integer(
+                "ASEAN_ACADEMY_ENGLISH_ESSAY_CACHED_INPUT_COST_PER_MILLION_MICROS_SGD"
+            ),
+            english_essay_output_cost_per_million_micros_sgd=_non_negative_integer(
+                "ASEAN_ACADEMY_ENGLISH_ESSAY_OUTPUT_COST_PER_MILLION_MICROS_SGD", 0
+            ),
+            english_essay_fallback_input_cost_per_million_micros_sgd=_optional_non_negative_integer(
+                "ASEAN_ACADEMY_ENGLISH_ESSAY_FALLBACK_INPUT_COST_PER_MILLION_MICROS_SGD"
+            ),
+            english_essay_fallback_output_cost_per_million_micros_sgd=_optional_non_negative_integer(
+                "ASEAN_ACADEMY_ENGLISH_ESSAY_FALLBACK_OUTPUT_COST_PER_MILLION_MICROS_SGD"
+            ),
+            english_essay_max_output_tokens=_positive_integer(
+                "ASEAN_ACADEMY_ENGLISH_ESSAY_MAX_OUTPUT_TOKENS", 3000
+            ),
+            english_essay_provider_timeout_seconds=_positive_integer(
+                "ASEAN_ACADEMY_ENGLISH_ESSAY_PROVIDER_TIMEOUT_SECONDS", 45
+            ),
         )
         if environment in {"preview", "production"}:
             if not settings.supabase_url:
@@ -419,6 +464,18 @@ class Settings:
         ):
             raise RuntimeError(
                 "Live English essay feedback requires PostgreSQL and an explicit provider/model identity"
+            )
+        if (
+            settings.english_essay_feedback_enabled
+            and settings.english_essay_provider_name == "openai"
+            and not settings.english_essay_openai_api_key
+        ):
+            raise RuntimeError("OpenAI essay feedback requires OPENAI_API_KEY")
+        if settings.english_essay_max_output_tokens > 32_000:
+            raise RuntimeError("ASEAN_ACADEMY_ENGLISH_ESSAY_MAX_OUTPUT_TOKENS must be at most 32000")
+        if settings.english_essay_provider_timeout_seconds > 300:
+            raise RuntimeError(
+                "ASEAN_ACADEMY_ENGLISH_ESSAY_PROVIDER_TIMEOUT_SECONDS must be at most 300"
             )
         if settings.tutor_provider not in {"disabled", "synthetic", "gemini", "openai"}:
             raise RuntimeError(

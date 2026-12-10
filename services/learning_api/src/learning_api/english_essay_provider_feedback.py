@@ -174,6 +174,9 @@ class ProviderFeedbackResult:
     output: dict[str, Any]
     actual_cost_micros_sgd: int
     usage_evidence: CallEvidence | None = None
+    # The model that produced ``output`` when it differs from the attempt's model
+    # (for example a validation fallback). Informational; never learner-facing.
+    model_name: str | None = None
 
 
 class EssayProviderCallError(RuntimeError):

@@ -91,3 +91,76 @@ Import is an idempotent upsert by `sample_key`; a marked essay's text, prompt an
 cannot change. Export uses the agreed mark when recorded, otherwise the rounded-half-up mean,
 and skips unresolved essays with fewer than two marks. It refuses to write inside the
 repository and leaves `candidate_runs` empty for the captured provider outputs.
+
+## OpenAI candidate: end-to-end calibration run
+
+The founders chose OpenAI for essay feedback (the tutor stays on Gemini). The adapter is
+`learning_api/english_essay_openai_provider.py` (`OpenAIEssayFeedbackProvider`). It uses the
+Responses API with a strict JSON schema that mirrors the provider-feedback validator, sends
+`store: false`, caps output tokens, times out, retries once on a transient error and costs
+tokens in micros SGD from configured per-million prices (cached input tokens can have their
+own price). The fixed instructions and the pinned rubric come first so prompt caching applies;
+the essay prompt follows and the learner's essay is last, JSON-encoded as untrusted data. An
+optional fallback model is called only when the primary output fails validation, and the
+usage of both calls is reported. Quotes that appear verbatim in the essay get their offsets
+recomputed; quotes that do not match still fail evidence fidelity.
+
+It stays off: `ASEAN_ACADEMY_ENGLISH_ESSAY_PROVIDER_NAME` defaults to `disabled` and
+`render.yaml` is unchanged. Settings, all inert unless the provider name is `openai`:
+`ASEAN_ACADEMY_ENGLISH_ESSAY_MODEL_NAME`, `ASEAN_ACADEMY_ENGLISH_ESSAY_FALLBACK_MODEL_NAME`,
+`ASEAN_ACADEMY_ENGLISH_ESSAY_INPUT_COST_PER_MILLION_MICROS_SGD`,
+`ASEAN_ACADEMY_ENGLISH_ESSAY_CACHED_INPUT_COST_PER_MILLION_MICROS_SGD`,
+`ASEAN_ACADEMY_ENGLISH_ESSAY_OUTPUT_COST_PER_MILLION_MICROS_SGD`,
+`ASEAN_ACADEMY_ENGLISH_ESSAY_FALLBACK_INPUT_COST_PER_MILLION_MICROS_SGD`,
+`ASEAN_ACADEMY_ENGLISH_ESSAY_FALLBACK_OUTPUT_COST_PER_MILLION_MICROS_SGD`,
+`ASEAN_ACADEMY_ENGLISH_ESSAY_MAX_OUTPUT_TOKENS` (3000),
+`ASEAN_ACADEMY_ENGLISH_ESSAY_PROVIDER_TIMEOUT_SECONDS` (45) and `OPENAI_API_KEY`.
+
+Run these on the laptop once both founders have marked the 16 essays and an OpenAI key is
+available. Every output path must be outside the repository; the scripts refuse otherwise.
+
+```bash
+cd services/learning_api
+PRIVATE=~/NextScholar-private/essay-calibration
+
+# 1. Export the agreed marks as an anchor package (candidate_runs empty).
+uv run python scripts/export_essay_calibration_anchors.py \
+  --database-url-env ESSAY_DB_URL --output "$PRIVATE/anchor-package.json"
+
+# 2. Rehearse offline (no network, no key), then capture 2 runs per anchor per model.
+uv run python scripts/capture_essay_calibration_runs.py \
+  --essays "$PRIVATE/round1-essays.json" --anchors "$PRIVATE/anchor-package.json" \
+  --output-dir "$PRIVATE/runs" --model MODEL_A --dry-run
+export OPENAI_API_KEY=...   # paste in the terminal only; never commit it
+uv run python scripts/capture_essay_calibration_runs.py \
+  --essays "$PRIVATE/round1-essays.json" --anchors "$PRIVATE/anchor-package.json" \
+  --output-dir "$PRIVATE/runs" \
+  --model MODEL_A --price MODEL_A=IN,OUT,CACHED \
+  --model MODEL_B --price MODEL_B=IN,OUT,CACHED
+
+# 3. Replace each run's human_observation placeholder in $PRIVATE/runs/runs-MODEL.json
+#    with your judgement, then evaluate each model.
+uv run python scripts/evaluate_english_essay_calibration.py \
+  "$PRIVATE/runs/runs-MODEL_A.json" --output "$PRIVATE/runs/report-MODEL_A.json"
+uv run python scripts/evaluate_english_essay_calibration.py \
+  "$PRIVATE/runs/runs-MODEL_B.json" --output "$PRIVATE/runs/report-MODEL_B.json"
+
+# 4. Compare pass/fail, failure reasons, cost and latency across models.
+for f in "$PRIVATE"/runs/report-*.json; do
+  jq -c '{model: .model_name, passed, failure_reasons,
+          max_cost: .maximum_run_cost_micros_sgd, p95_ms: .p95_latency_ms,
+          bands: .band_within_one_rate, evidence: .evidence_fidelity_rate}' "$f"
+done
+```
+
+Prices are per million tokens in micros SGD (for example `2000000` is SGD 2.00 per million).
+The capture step prints, per model, the error and fallback counts, token totals, total and
+maximum run cost, and the machine-scored rates; total cost is only in this summary, so keep
+it with the reports. `--fallback-model` (with its own `--price`) tests a primary-plus-fallback
+pair.
+
+Each captured run gets a fail-closed `human_observation` placeholder (`not_useful`, tone and
+safety `false`, no recognised cases). The evaluator accepts the package but the gate cannot
+pass until William and Alvaro replace every placeholder with their own judgement. Exit codes:
+capture returns 0 when the evaluator accepts each package, evaluate returns 0 only when the
+gate passes.
