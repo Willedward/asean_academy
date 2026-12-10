@@ -1177,6 +1177,14 @@
             "title": "Payment Id",
             "type": "string"
           },
+          "payment_method": {
+            "enum": [
+              "qris",
+              "overseas_transfer"
+            ],
+            "title": "Payment Method",
+            "type": "string"
+          },
           "plan_kind": {
             "enum": [
               "monthly",
@@ -1266,6 +1274,7 @@
           "plan_label",
           "test_date",
           "amount_idr",
+          "payment_method",
           "birth_month",
           "parent_agreed_on",
           "has_account",
@@ -13898,6 +13907,17 @@
             "title": "Notice Version",
             "type": "string"
           },
+          "overseas_details": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Overseas Details"
+          },
           "payments_open": {
             "title": "Payments Open",
             "type": "boolean"
@@ -13925,7 +13945,8 @@
           "payments_open",
           "qris_version",
           "plans",
-          "notice_version"
+          "notice_version",
+          "overseas_details"
         ],
         "title": "PaymentOptions",
         "type": "object"
@@ -13944,6 +13965,21 @@
               }
             ],
             "title": "Beta Ends On"
+          },
+          "overseas_details": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Overseas Details"
+          },
+          "overseas_enabled": {
+            "title": "Overseas Enabled",
+            "type": "boolean"
           },
           "plans": {
             "items": {
@@ -13973,7 +14009,9 @@
           "plans",
           "beta_ends_on",
           "qris_set",
-          "qris_updated_at"
+          "qris_updated_at",
+          "overseas_enabled",
+          "overseas_details"
         ],
         "title": "PaymentSettingsView",
         "type": "object"
@@ -14166,6 +14204,15 @@
             "maxLength": 24,
             "minLength": 8,
             "title": "Parent Whatsapp",
+            "type": "string"
+          },
+          "payment_method": {
+            "default": "qris",
+            "enum": [
+              "qris",
+              "overseas_transfer"
+            ],
+            "title": "Payment Method",
             "type": "string"
           },
           "plan_id": {
@@ -16797,6 +16844,7 @@
       },
       "SettingsUpdate": {
         "additionalProperties": false,
+        "description": "Only the fields sent are changed.",
         "properties": {
           "beta_ends_on": {
             "anyOf": [
@@ -16809,11 +16857,31 @@
               }
             ],
             "title": "Beta Ends On"
+          },
+          "overseas_details": {
+            "anyOf": [
+              {
+                "maxLength": 2000,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Overseas Details"
+          },
+          "overseas_enabled": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Overseas Enabled"
           }
         },
-        "required": [
-          "beta_ends_on"
-        ],
         "title": "SettingsUpdate",
         "type": "object"
       },

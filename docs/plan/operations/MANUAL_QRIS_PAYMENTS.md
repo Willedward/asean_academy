@@ -12,6 +12,10 @@ send a screenshot, and one founder checks it against the bank app. One approval 
      - **Monthly:** one month of access from approval. A second monthly payment starts when the current one ends.
      - **Until the test:** access through the whole test date (Jakarta time). Add one plan per test date.
    - Set **Free beta ends**: invited beta testers keep free access through this date. Empty means no end yet.
+   - Optional: **Overseas payment details**, for example Wise or bank transfer details with the account name and
+     number, and tick **Show on the payment page**. Parents then see a "Paying from outside Indonesia?" section under
+     the QRIS code. It says many Thai and other bank apps can scan QRIS, shows your text as plain text, and says
+     prices are in rupiah and their app or Wise converts them. There are no live exchange rates.
 2. Send parents the payment page: `<web address>/pay`. It needs no account.
 
 ## What the parent does
@@ -25,6 +29,8 @@ it: it is the only way back to the payment, and only they have it.
 Open **Admin › Payments** (content and academic admins). Payments awaiting approval come first.
 
 1. Open the screenshot. Find the same payment in the bank app by amount, payer name, time and transaction number.
+   The card shows the method: **QRIS** or **Overseas transfer**. For an overseas transfer, find it in Wise or the
+   bank account you named instead; the receipt is checked the same way.
 2. Watch the flags:
    - **Same screenshot as another payment:** someone reused a screenshot. Check both.
    - **Another pending payment for this child:** the parent may have paid twice, or sent the form twice.

@@ -61,7 +61,8 @@ def world():
         connection.execute("delete from payment_requests")
         connection.execute("delete from payment_plans")
         connection.execute("""update payment_settings set qris_image = null, qris_media_type = null,
-                              qris_sha256 = null, beta_ends_on = null""")
+                              qris_sha256 = null, beta_ends_on = null, overseas_enabled = false,
+                              overseas_details = null""")
         for user, role in ((staff, "academic_admin"), (child, "student"), (other_staff, "content_admin")):
             connection.execute("insert into auth.users(id, email) values (%s, %s)", (user, f"{user}@example.test"))
             connection.execute("insert into profiles(id, email, role, display_name) values (%s, %s, %s, 'Dimas')",
@@ -411,3 +412,40 @@ def test_csv_export_escapes_formulas(world):
     assert response.status_code == 200 and response.headers["content-type"].startswith("text/csv")
     assert "'=HYPERLINK(1)" in response.text and "csv@example.test" in response.text
     assert date.today().isoformat() in response.headers["content-disposition"]
+
+
+def test_overseas_payment_details_and_method(world):
+    app, url = world["app"], world["url"]
+    details = "Wise: NextScholar\nAccount 12345678\n<script>alert(1)</script>"
+    assert request(app, "GET", "/api/v1/payments/options").json()["overseas_details"] is None
+    refused = request(app, "POST", "/api/v1/payments",
+                      json=form(world["monthly"], "abroad@example.test", payment_method="overseas_transfer"))
+    assert refused.status_code == 409 and refused.json()["error"]["code"] == "overseas_unavailable"
+
+    saved = request(app, "PUT", "/api/v1/admin/payment-settings", json={"overseas_details": f"  {details}\r\n"}).json()
+    assert saved["overseas_details"] == details and saved["overseas_enabled"] is False
+    assert request(app, "GET", "/api/v1/payments/options").json()["overseas_details"] is None  # Still switched off.
+    request(app, "PUT", "/api/v1/admin/payment-settings", json={"beta_ends_on": "2027-03-31"})
+    on = request(app, "PUT", "/api/v1/admin/payment-settings", json={"overseas_enabled": True}).json()
+    assert on["overseas_enabled"] and on["overseas_details"] == details and on["beta_ends_on"] == "2027-03-31"
+    # Returned as stored text; the page renders it as text, never as HTML.
+    assert request(app, "GET", "/api/v1/payments/options").json()["overseas_details"] == details
+
+    receipt = b"\xff\xd8\xff\xe0wise-receipt"
+    submit(app, form(world["monthly"], "abroad@example.test", payment_method="overseas_transfer",
+                     screenshot=image(receipt, "image/jpeg")))
+    submit(app, form(world["monthly"], "home@example.test"))
+    methods = {item["child_email"]: item["payment_method"]
+               for item in request(app, "GET", "/api/v1/admin/payments").json()["payments"]}
+    assert methods == {"abroad@example.test": "overseas_transfer", "home@example.test": "qris"}
+    rows = request(app, "GET", "/api/v1/admin/payments/export").text.splitlines()
+    header = rows[0].split(",")
+    assert "payment_method" in header
+    column = header.index("payment_method")
+    exported = {row.split(",")[header.index("child_email")]: row.split(",")[column] for row in rows[1:]}
+    assert exported == {"abroad@example.test": "overseas_transfer", "home@example.test": "qris"}
+    with psycopg.connect(url) as connection:
+        assert connection.execute("select count(*) from payment_admin_events where action = 'settings_update'"
+                                  ).fetchone()[0] >= 3
+    off = request(app, "PUT", "/api/v1/admin/payment-settings", json={"overseas_enabled": False, "overseas_details": None})
+    assert off.json()["overseas_details"] is None

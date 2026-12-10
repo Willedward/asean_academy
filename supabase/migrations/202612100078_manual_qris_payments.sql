@@ -28,6 +28,9 @@ create table payment_settings (
     qris_sha256 text check (qris_sha256 ~ '^[0-9a-f]{64}$'),
     qris_updated_at timestamptz,
     beta_ends_on date,
+    -- Optional instructions for parents paying from outside Indonesia (Wise, bank transfer). Plain text.
+    overseas_enabled boolean not null default false,
+    overseas_details text check (overseas_details is null or length(overseas_details) between 1 and 2000),
     updated_by uuid references auth.users(id) on delete set null,
     updated_at timestamptz not null default now(),
     check ((qris_image is null) = (qris_media_type is null) and (qris_image is null) = (qris_sha256 is null))
@@ -60,6 +63,7 @@ create table payment_requests (
     plan_label text not null,
     test_date date,
     amount_idr bigint not null check (amount_idr between 1000 and 100000000),
+    payment_method text not null default 'qris' check (payment_method in ('qris', 'overseas_transfer')),
     status text not null default 'awaiting_approval' check (
         status in ('awaiting_approval', 'approved', 'rejected', 'refunded', 'expired')
     ),

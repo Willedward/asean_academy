@@ -3572,6 +3572,11 @@ export interface components {
              */
             payment_id: string;
             /**
+             * Payment Method
+             * @enum {string}
+             */
+            payment_method: "qris" | "overseas_transfer";
+            /**
              * Plan Kind
              * @enum {string}
              */
@@ -8371,6 +8376,8 @@ export interface components {
         PaymentOptions: {
             /** Notice Version */
             notice_version: string;
+            /** Overseas Details */
+            overseas_details: string | null;
             /** Payments Open */
             payments_open: boolean;
             /** Plans */
@@ -8382,6 +8389,10 @@ export interface components {
         PaymentSettingsView: {
             /** Beta Ends On */
             beta_ends_on: string | null;
+            /** Overseas Details */
+            overseas_details: string | null;
+            /** Overseas Enabled */
+            overseas_enabled: boolean;
             /** Plans */
             plans: components["schemas"]["AdminPlan"][];
             /** Qris Set */
@@ -8452,6 +8463,12 @@ export interface components {
             parent_name: string;
             /** Parent Whatsapp */
             parent_whatsapp: string;
+            /**
+             * Payment Method
+             * @default qris
+             * @enum {string}
+             */
+            payment_method: "qris" | "overseas_transfer";
             /**
              * Plan Id
              * Format: uuid
@@ -9465,10 +9482,17 @@ export interface components {
             /** Completed */
             completed: boolean;
         };
-        /** SettingsUpdate */
+        /**
+         * SettingsUpdate
+         * @description Only the fields sent are changed.
+         */
         SettingsUpdate: {
             /** Beta Ends On */
-            beta_ends_on: string | null;
+            beta_ends_on?: string | null;
+            /** Overseas Details */
+            overseas_details?: string | null;
+            /** Overseas Enabled */
+            overseas_enabled?: boolean | null;
         };
         /** SolutionPartResponse */
         SolutionPartResponse: {

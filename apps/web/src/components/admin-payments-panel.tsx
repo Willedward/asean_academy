@@ -134,6 +134,7 @@ function PaymentCard({ payment, act }: { payment: AdminPayment; act: Act }) {
         <p className="m-0 text-2xl font-extrabold">{rupiah(payment.amount_idr)} <span className="text-base font-semibold text-slate-600">· {payment.plan_label}</span></p>
         <div className="flex flex-wrap gap-2 text-xs font-bold">
           <span className="rounded-full bg-slate-100 px-2 py-1">{payment.status.replace("_", " ")}</span>
+          <span className="rounded-full bg-sky-100 px-2 py-1 text-sky-900">{payment.payment_method === "overseas_transfer" ? "Overseas transfer" : "QRIS"}</span>
           {payment.duplicate_screenshot ? <span className="rounded-full bg-rose-100 px-2 py-1 text-rose-800">Same screenshot as another payment</span> : null}
           {payment.other_pending_for_email ? <span className="rounded-full bg-amber-100 px-2 py-1 text-amber-900">Another pending payment for this child</span> : null}
         </div>
@@ -230,6 +231,22 @@ function SettingsSection({ settings, act }: { settings: PaymentSettingsView; act
           <p className="m-0 text-sm">Free beta testers keep access through this date. Empty means no end yet. It only matters once the paywall is on.</p>
           <label className={LABEL}>Last day of free access<input className={INPUT} defaultValue={settings.beta_ends_on ?? ""} name="beta_ends_on" type="date" /></label>
           <Button type="submit">Save date</Button>
+        </form>
+        <form className="space-y-3 rounded-2xl border bg-white p-4 md:col-span-2" onSubmit={(event) => {
+          event.preventDefault();
+          const form = new FormData(event.currentTarget);
+          void act(() => adminRequest("payment-settings", {
+            overseas_enabled: form.get("overseas_enabled") === "on",
+            overseas_details: text(form, "overseas_details") || null,
+          }, "PUT"), "Overseas payment details saved.");
+        }}>
+          <h3 className="m-0 font-bold">Overseas payment details</h3>
+          <p className="m-0 text-sm">Shown on the payment page under &quot;Paying from outside Indonesia?&quot; while switched on. Plain text only, for example Wise or bank transfer details with the account name and number.</p>
+          <label className={LABEL}>Details<textarea className={INPUT} defaultValue={settings.overseas_details ?? ""} maxLength={2000} name="overseas_details" rows={4} /></label>
+          <label className="flex items-center gap-2 text-sm font-bold">
+            <input defaultChecked={settings.overseas_enabled} name="overseas_enabled" type="checkbox" /> Show on the payment page
+          </label>
+          <Button type="submit">Save overseas details</Button>
         </form>
       </div>
 

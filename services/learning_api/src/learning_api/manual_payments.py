@@ -24,6 +24,7 @@ from typing import Annotated, Literal
 from uuid import UUID
 
 import psycopg
+import psycopg.sql
 from fastapi import APIRouter, HTTPException, Query, Request
 from fastapi.responses import Response
 from psycopg.rows import dict_row
@@ -70,6 +71,7 @@ POLICIES["payment_status_ip"] = RateLimitPolicy("payment_status_ip", 120, 60 * 6
 PaymentStatus = Literal["awaiting_approval", "approved", "rejected", "refunded", "expired"]
 PlanKind = Literal["monthly", "until_test"]
 ImageType = Literal["image/jpeg", "image/png", "image/webp"]
+PaymentMethod = Literal["qris", "overseas_transfer"]
 
 
 class PaymentError(Exception):
@@ -130,6 +132,8 @@ class PaymentSubmission(ParentDetails):
     # The two boxes of the parent agreement (privacy notice, and the AI tutor).
     agreed_privacy: Literal[True]
     agreed_tutor: Literal[True]
+    # Any receipt image is accepted for either method.
+    payment_method: PaymentMethod = "qris"
     screenshot: ImageUpload
     website: str = Field(default="", max_length=200)  # Honeypot: people leave it empty.
 
@@ -161,6 +165,8 @@ class PaymentOptions(ApiModel):
     qris_version: str | None
     plans: list[PublicPlan]
     notice_version: str
+    # Plain text for parents outside Indonesia, only while staff have it switched on. Never HTML.
+    overseas_details: str | None
 
 
 class PaymentStatusView(ApiModel):
@@ -193,6 +199,7 @@ class AdminPayment(ApiModel):
     plan_label: str
     test_date: date | None
     amount_idr: int
+    payment_method: PaymentMethod
     birth_month: str | None
     parent_agreed_on: date
     has_account: bool
@@ -269,10 +276,24 @@ class PaymentSettingsView(ApiModel):
     beta_ends_on: date | None
     qris_set: bool
     qris_updated_at: datetime | None
+    overseas_enabled: bool
+    overseas_details: str | None
 
 
 class SettingsUpdate(ApiModel):
-    beta_ends_on: date | None
+    """Only the fields sent are changed."""
+
+    beta_ends_on: date | None = None
+    overseas_enabled: bool | None = None
+    overseas_details: str | None = Field(default=None, max_length=2000)
+
+    @field_validator("overseas_details")
+    @classmethod
+    def tidy_details(cls, value: str | None) -> str | None:
+        if value is None:
+            return None
+        value = value.replace("\r\n", "\n").strip()
+        return value or None
 
 
 # ---------------------------------------------------------------------------------------------- helpers
@@ -379,7 +400,8 @@ class ManualPaymentRepository:
     def options(self) -> dict:
         with self._connect() as connection:
             settings = connection.execute(
-                "select qris_sha256, qris_image is not null as qris_set from payment_settings where id"
+                """select qris_sha256, qris_image is not null as qris_set, overseas_enabled, overseas_details
+                   from payment_settings where id"""
             ).fetchone()
             plans = connection.execute(
                 """select id as plan_id, kind, label, price_idr, test_date from payment_plans
@@ -391,6 +413,7 @@ class ManualPaymentRepository:
             "qris_version": settings["qris_sha256"][:12] if settings["qris_sha256"] else None,
             "plans": plans,
             "notice_version": PRIVACY_NOTICE_VERSION,
+            "overseas_details": settings["overseas_details"] if settings["overseas_enabled"] else None,
         }
 
     def qris_image(self) -> tuple[bytes, str]:
@@ -404,10 +427,14 @@ class ManualPaymentRepository:
         token = secrets.token_urlsafe(32)
         with self._connect() as connection:
             self.housekeeping(connection)
-            if connection.execute("select qris_image is null as missing from payment_settings where id").fetchone()[
-                "missing"
-            ]:
+            settings = connection.execute(
+                """select qris_image is null as missing, overseas_enabled and overseas_details is not null as overseas
+                   from payment_settings where id"""
+            ).fetchone()
+            if settings["missing"]:
                 raise PaymentError("payments_not_open", "Payments are not open yet.", 409)
+            if body.payment_method == "overseas_transfer" and not settings["overseas"]:
+                raise PaymentError("overseas_unavailable", "Paying from outside Indonesia isn't offered right now.", 409)
             plan = connection.execute(
                 """select * from payment_plans where id = %s and active
                    and (test_date is null or test_date >= current_date)""",
@@ -430,12 +457,12 @@ class ManualPaymentRepository:
             row = connection.execute(
                 """insert into payment_requests (status_token_sha256, reference, child_email, parent_name,
                        parent_whatsapp, birth_month, parent_agreed_on, parent_notice_version, plan_id, plan_kind,
-                       plan_label, test_date, amount_idr, submitted_at)
-                   values (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, now())
+                       plan_label, test_date, amount_idr, payment_method, submitted_at)
+                   values (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, now())
                    returning id, reference""",
                 (_digest(token), _reference(), body.child_email, body.parent_name, body.parent_whatsapp,
                  f"{body.parent_agreement.birth_month}-01", body.parent_agreement.agreed_on, PRIVACY_NOTICE_VERSION,
-                 plan["id"], plan["kind"], plan["label"], plan["test_date"], plan["price_idr"]),
+                 plan["id"], plan["kind"], plan["label"], plan["test_date"], plan["price_idr"], body.payment_method),
             ).fetchone()
             self._store_screenshot(connection, row["id"], body.screenshot.media_type, image)
         return {"status_token": token, "reference": row["reference"]}
@@ -535,6 +562,7 @@ class ManualPaymentRepository:
             "plan_label": row["plan_label"],
             "test_date": row["test_date"],
             "amount_idr": row["amount_idr"],
+            "payment_method": row["payment_method"],
             "birth_month": row["birth_month"].strftime("%Y-%m") if row["birth_month"] else None,
             "parent_agreed_on": row["parent_agreed_on"],
             "has_account": row["account_id"] is not None,
@@ -792,7 +820,7 @@ class ManualPaymentRepository:
         writer = csv.writer(out)
         columns = ["reference", "status", "created_at", "submitted_at", "decided_at", "decided_by_email",
                    "child_email", "parent_name", "parent_whatsapp", "plan_label", "plan_kind", "test_date",
-                   "amount_idr", "access_starts_at", "access_ends_at", "access_revoked_at", "rejection_reason",
+                   "amount_idr", "payment_method", "access_starts_at", "access_ends_at", "access_revoked_at", "rejection_reason",
                    "admin_note"]
         writer.writerow(columns)
         for row in rows:
@@ -809,7 +837,8 @@ class ManualPaymentRepository:
     @staticmethod
     def _settings(connection) -> dict:
         row = connection.execute(
-            "select beta_ends_on, qris_image is not null as qris_set, qris_updated_at from payment_settings where id"
+            """select beta_ends_on, qris_image is not null as qris_set, qris_updated_at, overseas_enabled,
+                      overseas_details from payment_settings where id"""
         ).fetchone()
         plans = connection.execute(
             """select id as plan_id, kind, label, price_idr, test_date, active, created_at, updated_at
@@ -850,13 +879,18 @@ class ManualPaymentRepository:
             return self._settings(connection)
 
     def update_settings(self, admin, body: SettingsUpdate, request_id: str) -> dict:
+        changes = {key: getattr(body, key) for key in body.model_fields_set}
+        if changes.get("overseas_enabled") is None:
+            changes.pop("overseas_enabled", None)  # The switch is on or off, never empty.
         with self._connect() as connection:
-            connection.execute(
-                "update payment_settings set beta_ends_on = %s, updated_by = %s, updated_at = now() where id",
-                (body.beta_ends_on, admin.learner_id),
-            )
+            for column, value in changes.items():  # Column names come from the model, not the request.
+                connection.execute(
+                    psycopg.sql.SQL("update payment_settings set {} = %s, updated_by = %s, updated_at = now() where id")
+                    .format(psycopg.sql.Identifier(column)),
+                    (value, admin.learner_id),
+                )
             self._audit(connection, admin, "settings_update", request_id,
-                        details={"beta_ends_on": str(body.beta_ends_on) if body.beta_ends_on else None})
+                        details={key: None if value is None else str(value) for key, value in changes.items()})
             return self._settings(connection)
 
     def set_qris(self, admin, media_type: str, image: bytes, request_id: str) -> dict:

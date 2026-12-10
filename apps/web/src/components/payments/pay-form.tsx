@@ -47,6 +47,8 @@ export function PayForm({ onSubmitted }: { onSubmitted?: (result: SubmissionResu
   const [planId, setPlanId] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  const [method, setMethod] = useState<"qris" | "overseas_transfer">("qris");
+  const [file, setFile] = useState<File | null>(null);
 
   useEffect(() => {
     let gone = false;
@@ -71,8 +73,7 @@ export function PayForm({ onSubmitted }: { onSubmitted?: (result: SubmissionResu
     if (childEmail.toLowerCase() !== String(form.get("child_email_confirm") ?? "").trim().toLowerCase()) {
       return setError("The two email addresses do not match.");
     }
-    const file = form.get("screenshot");
-    if (!(file instanceof File) || !file.size) return setError("Add the screenshot of your payment.");
+    if (!file?.size) return setError("Add the screenshot of your payment.");
     setBusy(true);
     setError(null);
     try {
@@ -87,6 +88,7 @@ export function PayForm({ onSubmitted }: { onSubmitted?: (result: SubmissionResu
         parent_agreement: { birth_month: String(form.get("birth_month") ?? ""), agreed_on: today() },
         agreed_privacy: form.get("agreed_privacy") === "on",
         agreed_tutor: form.get("agreed_tutor") === "on",
+        payment_method: options?.overseas_details ? method : "qris",
         screenshot,
         website: String(form.get("website") ?? ""),
       });
@@ -156,6 +158,9 @@ export function PayForm({ onSubmitted }: { onSubmitted?: (result: SubmissionResu
                 <li>Type the amount above, then pay.</li>
                 <li>Take a screenshot of the success screen. It should show the time and the transaction number.</li>
               </ol>
+              {options.overseas_details ? (
+                <OverseasDetails details={options.overseas_details} method={method} onMethod={setMethod} price={plan.price_idr} />
+              ) : null}
             </section>
           )}
 
@@ -190,8 +195,8 @@ export function PayForm({ onSubmitted }: { onSubmitted?: (result: SubmissionResu
                   </label>
                   <p className={B.fine}>Students must be at least 12.</p>
                 </fieldset>
-                <label className={B.fld}>Screenshot of your payment (JPEG, PNG or WebP, up to 2 MB)
-                  <input accept="image/jpeg,image/png,image/webp" className={B.input} name="screenshot" required type="file" />
+                <label className={B.fld}>Screenshot or receipt of your payment (JPEG, PNG or WebP, up to 2 MB)
+                  <input accept="image/jpeg,image/png,image/webp" className={B.input} name="screenshot" onChange={(event) => setFile(event.target.files?.[0] ?? null)} required type="file" />
                 </label>
                 {/* People never see this; forms that fill it in are ignored. */}
                 <input aria-hidden="true" autoComplete="off" className="hidden" name="website" tabIndex={-1} />
@@ -204,5 +209,28 @@ export function PayForm({ onSubmitted }: { onSubmitted?: (result: SubmissionResu
       )}
       <p className={B.fine}>Questions or problems: nextscholar1@gmail.com</p>
     </main>
+  );
+}
+
+/** For parents abroad. The details are staff-written plain text: React escapes them, and line breaks are kept. */
+export function OverseasDetails({ details, method, onMethod, price }: {
+  details: string;
+  method: "qris" | "overseas_transfer";
+  onMethod: (method: "qris" | "overseas_transfer") => void;
+  price: number;
+}) {
+  return (
+    <details className={B.soft} data-testid="overseas">
+      <summary className="cursor-pointer text-[15px] font-semibold">Paying from outside Indonesia?</summary>
+      <p>Many Thai and other bank apps can scan QRIS directly. Try that first.</p>
+      <p>Otherwise, pay with these details:</p>
+      <p className="whitespace-pre-line rounded-[12px] bg-white p-3 font-semibold [overflow-wrap:anywhere]" data-testid="overseas-details">{details}</p>
+      <p>Prices are in Indonesian rupiah (IDR). Send {rupiah(price)}; your bank app or Wise converts it from your currency.</p>
+      <label className="flex items-start gap-3 text-[15px] leading-[1.45]">
+        <input checked={method === "overseas_transfer"} className="mt-1 size-5 flex-none" name="overseas" type="checkbox"
+          onChange={(event) => onMethod(event.target.checked ? "overseas_transfer" : "qris")} />
+        <span>I paid with these details instead of QRIS. I&apos;ll upload the transfer receipt below.</span>
+      </label>
+    </details>
   );
 }
