@@ -69,3 +69,25 @@ The qualified educator scores each anchor once. Calibration observations are sho
 decisions over 24–32 captured outputs, not fresh full essay marks. After release, human work
 remains limited to safeguarding exceptions, appeals, the planned random 5% Beta audit and
 recalibration when the provider, model, prompt, rubric or safety policy changes.
+
+## Founder marking in the admin dashboard
+
+Migration `202612090077_essay_calibration_marking.sql` stores private sample essays (with
+pinned prompt and rubric snapshots), one mark per essay and administrator, and an optional
+agreed mark. Admin → **Essay marking** shows each essay with the prompt, a band picker per
+rubric criterion with its descriptors, an overall band and notes. Other markers' bands, the
+intended level and case tags stay hidden until you save your own mark; the comparison then
+flags any band where markers differ by more than one.
+
+```bash
+cd services/learning_api
+uv run python scripts/import_essay_calibration_samples.py \
+  --file /secure/path/round1-essays.json --database-url-env ESSAY_DB_URL
+uv run python scripts/export_essay_calibration_anchors.py \
+  --database-url-env ESSAY_DB_URL --output /secure/path/anchor-package.json
+```
+
+Import is an idempotent upsert by `sample_key`; a marked essay's text, prompt and rubric
+cannot change. Export uses the agreed mark when recorded, otherwise the rounded-half-up mean,
+and skips unresolved essays with fewer than two marks. It refuses to write inside the
+repository and leaves `candidate_runs` empty for the captured provider outputs.

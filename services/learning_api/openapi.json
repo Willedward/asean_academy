@@ -1968,6 +1968,47 @@
         "title": "AuditEventResponse",
         "type": "object"
       },
+      "BandComparison": {
+        "properties": {
+          "bands": {
+            "items": {
+              "type": "integer"
+            },
+            "title": "Bands",
+            "type": "array"
+          },
+          "flagged": {
+            "title": "Flagged",
+            "type": "boolean"
+          },
+          "key": {
+            "title": "Key",
+            "type": "string"
+          },
+          "rounded_mean": {
+            "title": "Rounded Mean",
+            "type": "integer"
+          },
+          "spread": {
+            "title": "Spread",
+            "type": "integer"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          }
+        },
+        "required": [
+          "key",
+          "title",
+          "bands",
+          "spread",
+          "flagged",
+          "rounded_mean"
+        ],
+        "title": "BandComparison",
+        "type": "object"
+      },
       "BetaOperationsSummaryResponse": {
         "additionalProperties": false,
         "properties": {
@@ -9395,6 +9436,364 @@
         "title": "EssayFeedbackReleaseEvidenceResponse",
         "type": "object"
       },
+      "EssayMark": {
+        "properties": {
+          "criterion_bands": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "title": "Criterion Bands",
+            "type": "object"
+          },
+          "notes": {
+            "title": "Notes",
+            "type": "string"
+          },
+          "overall_band": {
+            "title": "Overall Band",
+            "type": "integer"
+          },
+          "updated_at": {
+            "format": "date-time",
+            "title": "Updated At",
+            "type": "string"
+          }
+        },
+        "required": [
+          "criterion_bands",
+          "overall_band",
+          "notes",
+          "updated_at"
+        ],
+        "title": "EssayMark",
+        "type": "object"
+      },
+      "EssayMarkComparisonResponse": {
+        "properties": {
+          "case_tags": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Case Tags",
+            "type": "array"
+          },
+          "criteria": {
+            "items": {
+              "$ref": "#/components/schemas/BandComparison"
+            },
+            "title": "Criteria",
+            "type": "array"
+          },
+          "disagreement_threshold": {
+            "title": "Disagreement Threshold",
+            "type": "integer"
+          },
+          "flagged_count": {
+            "title": "Flagged Count",
+            "type": "integer"
+          },
+          "intended_level": {
+            "enum": [
+              "strong",
+              "middling",
+              "weak"
+            ],
+            "title": "Intended Level",
+            "type": "string"
+          },
+          "markers": {
+            "items": {
+              "$ref": "#/components/schemas/MarkerBands"
+            },
+            "title": "Markers",
+            "type": "array"
+          },
+          "marking_complete": {
+            "title": "Marking Complete",
+            "type": "boolean"
+          },
+          "overall": {
+            "$ref": "#/components/schemas/BandComparison"
+          },
+          "required_markers": {
+            "title": "Required Markers",
+            "type": "integer"
+          },
+          "resolution": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/EssayMarkResolution"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "sample_id": {
+            "format": "uuid",
+            "title": "Sample Id",
+            "type": "string"
+          },
+          "sample_key": {
+            "title": "Sample Key",
+            "type": "string"
+          },
+          "suggested_bands": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "title": "Suggested Bands",
+            "type": "object"
+          },
+          "suggested_overall_band": {
+            "title": "Suggested Overall Band",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "sample_id",
+          "sample_key",
+          "intended_level",
+          "case_tags",
+          "required_markers",
+          "marking_complete",
+          "disagreement_threshold",
+          "markers",
+          "criteria",
+          "overall",
+          "flagged_count",
+          "suggested_bands",
+          "suggested_overall_band",
+          "resolution"
+        ],
+        "title": "EssayMarkComparisonResponse",
+        "type": "object"
+      },
+      "EssayMarkResolution": {
+        "properties": {
+          "criterion_bands": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "title": "Criterion Bands",
+            "type": "object"
+          },
+          "notes": {
+            "title": "Notes",
+            "type": "string"
+          },
+          "overall_band": {
+            "title": "Overall Band",
+            "type": "integer"
+          },
+          "resolved_by_label": {
+            "title": "Resolved By Label",
+            "type": "string"
+          },
+          "updated_at": {
+            "format": "date-time",
+            "title": "Updated At",
+            "type": "string"
+          }
+        },
+        "required": [
+          "criterion_bands",
+          "overall_band",
+          "notes",
+          "updated_at",
+          "resolved_by_label"
+        ],
+        "title": "EssayMarkResolution",
+        "type": "object"
+      },
+      "EssayMarkingSampleListResponse": {
+        "properties": {
+          "required_markers": {
+            "title": "Required Markers",
+            "type": "integer"
+          },
+          "samples": {
+            "items": {
+              "$ref": "#/components/schemas/EssayMarkingSampleSummary"
+            },
+            "title": "Samples",
+            "type": "array"
+          }
+        },
+        "required": [
+          "required_markers",
+          "samples"
+        ],
+        "title": "EssayMarkingSampleListResponse",
+        "type": "object"
+      },
+      "EssayMarkingSampleResponse": {
+        "properties": {
+          "essay_text": {
+            "title": "Essay Text",
+            "type": "string"
+          },
+          "marker_count": {
+            "title": "Marker Count",
+            "type": "integer"
+          },
+          "marking_complete": {
+            "title": "Marking Complete",
+            "type": "boolean"
+          },
+          "my_mark": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/EssayMark"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "prompt_instructions": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Prompt Instructions",
+            "type": "array"
+          },
+          "prompt_key": {
+            "title": "Prompt Key",
+            "type": "string"
+          },
+          "prompt_revision": {
+            "title": "Prompt Revision",
+            "type": "integer"
+          },
+          "prompt_text": {
+            "title": "Prompt Text",
+            "type": "string"
+          },
+          "prompt_title": {
+            "title": "Prompt Title",
+            "type": "string"
+          },
+          "required_markers": {
+            "title": "Required Markers",
+            "type": "integer"
+          },
+          "rubric_criteria": {
+            "items": {
+              "$ref": "#/components/schemas/RubricCriterion"
+            },
+            "title": "Rubric Criteria",
+            "type": "array"
+          },
+          "rubric_key": {
+            "title": "Rubric Key",
+            "type": "string"
+          },
+          "rubric_revision": {
+            "title": "Rubric Revision",
+            "type": "integer"
+          },
+          "sample_id": {
+            "format": "uuid",
+            "title": "Sample Id",
+            "type": "string"
+          },
+          "sample_key": {
+            "title": "Sample Key",
+            "type": "string"
+          },
+          "word_count": {
+            "title": "Word Count",
+            "type": "integer"
+          },
+          "word_count_guidance": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Word Count Guidance"
+          }
+        },
+        "required": [
+          "sample_id",
+          "sample_key",
+          "prompt_key",
+          "prompt_revision",
+          "prompt_title",
+          "prompt_text",
+          "prompt_instructions",
+          "word_count_guidance",
+          "rubric_key",
+          "rubric_revision",
+          "rubric_criteria",
+          "essay_text",
+          "word_count",
+          "marker_count",
+          "required_markers",
+          "marking_complete",
+          "my_mark"
+        ],
+        "title": "EssayMarkingSampleResponse",
+        "type": "object"
+      },
+      "EssayMarkingSampleSummary": {
+        "properties": {
+          "marked_by_me": {
+            "title": "Marked By Me",
+            "type": "boolean"
+          },
+          "marker_count": {
+            "title": "Marker Count",
+            "type": "integer"
+          },
+          "marking_complete": {
+            "title": "Marking Complete",
+            "type": "boolean"
+          },
+          "prompt_key": {
+            "title": "Prompt Key",
+            "type": "string"
+          },
+          "prompt_title": {
+            "title": "Prompt Title",
+            "type": "string"
+          },
+          "resolved": {
+            "title": "Resolved",
+            "type": "boolean"
+          },
+          "sample_id": {
+            "format": "uuid",
+            "title": "Sample Id",
+            "type": "string"
+          },
+          "sample_key": {
+            "title": "Sample Key",
+            "type": "string"
+          },
+          "word_count": {
+            "title": "Word Count",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "sample_id",
+          "sample_key",
+          "prompt_key",
+          "prompt_title",
+          "word_count",
+          "marked_by_me",
+          "marker_count",
+          "marking_complete",
+          "resolved"
+        ],
+        "title": "EssayMarkingSampleSummary",
+        "type": "object"
+      },
       "EssaySimulationRequest": {
         "additionalProperties": false,
         "properties": {
@@ -12285,6 +12684,54 @@
         "title": "LinkRequest",
         "type": "object"
       },
+      "MarkerBands": {
+        "properties": {
+          "criterion_bands": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "title": "Criterion Bands",
+            "type": "object"
+          },
+          "is_me": {
+            "title": "Is Me",
+            "type": "boolean"
+          },
+          "marker_label": {
+            "title": "Marker Label",
+            "type": "string"
+          },
+          "marker_user_id": {
+            "format": "uuid",
+            "title": "Marker User Id",
+            "type": "string"
+          },
+          "notes": {
+            "title": "Notes",
+            "type": "string"
+          },
+          "overall_band": {
+            "title": "Overall Band",
+            "type": "integer"
+          },
+          "updated_at": {
+            "format": "date-time",
+            "title": "Updated At",
+            "type": "string"
+          }
+        },
+        "required": [
+          "marker_user_id",
+          "marker_label",
+          "is_me",
+          "criterion_bands",
+          "overall_band",
+          "notes",
+          "updated_at"
+        ],
+        "title": "MarkerBands",
+        "type": "object"
+      },
       "MockAsset": {
         "additionalProperties": false,
         "properties": {
@@ -14976,6 +15423,60 @@
         "title": "RouteReleaseRevision",
         "type": "object"
       },
+      "RubricBand": {
+        "properties": {
+          "descriptor": {
+            "title": "Descriptor",
+            "type": "string"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "level": {
+            "title": "Level",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "level",
+          "label",
+          "descriptor"
+        ],
+        "title": "RubricBand",
+        "type": "object"
+      },
+      "RubricCriterion": {
+        "properties": {
+          "bands": {
+            "items": {
+              "$ref": "#/components/schemas/RubricBand"
+            },
+            "title": "Bands",
+            "type": "array"
+          },
+          "criterion_key": {
+            "title": "Criterion Key",
+            "type": "string"
+          },
+          "description": {
+            "default": "",
+            "title": "Description",
+            "type": "string"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          }
+        },
+        "required": [
+          "criterion_key",
+          "title",
+          "bands"
+        ],
+        "title": "RubricCriterion",
+        "type": "object"
+      },
       "SafeAvatarOption": {
         "additionalProperties": false,
         "properties": {
@@ -15170,6 +15671,38 @@
           "answers"
         ],
         "title": "SaveDiagnosticResponseRequest",
+        "type": "object"
+      },
+      "SaveEssayMarkRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "criterion_bands": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "maxProperties": 6,
+            "minProperties": 3,
+            "title": "Criterion Bands",
+            "type": "object"
+          },
+          "notes": {
+            "default": "",
+            "maxLength": 4000,
+            "title": "Notes",
+            "type": "string"
+          },
+          "overall_band": {
+            "maximum": 5.0,
+            "minimum": 1.0,
+            "title": "Overall Band",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "criterion_bands",
+          "overall_band"
+        ],
+        "title": "SaveEssayMarkRequest",
         "type": "object"
       },
       "SendTutorMessageRequest": {
@@ -20618,6 +21151,654 @@
           }
         ],
         "summary": "Inspect privacy-safe evidence and blockers for live essay feedback",
+        "tags": [
+          "admin"
+        ]
+      }
+    },
+    "/api/v1/admin/essay-marking/samples": {
+      "get": {
+        "operationId": "listEssayMarkingSamples",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EssayMarkingSampleListResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Request Entity Too Large"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Too Many Requests"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Internal Server Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "List calibration sample essays with my marking status",
+        "tags": [
+          "admin"
+        ]
+      }
+    },
+    "/api/v1/admin/essay-marking/samples/{sample_id}": {
+      "get": {
+        "operationId": "getEssayMarkingSample",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "sample_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Sample Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EssayMarkingSampleResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Request Entity Too Large"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Too Many Requests"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Internal Server Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Get one sample essay, its rubric and my mark",
+        "tags": [
+          "admin"
+        ]
+      }
+    },
+    "/api/v1/admin/essay-marking/samples/{sample_id}/comparison": {
+      "get": {
+        "operationId": "getEssayMarkComparison",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "sample_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Sample Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EssayMarkComparisonResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Request Entity Too Large"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Too Many Requests"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Internal Server Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Compare every marker's bands once I have marked the essay",
+        "tags": [
+          "admin"
+        ]
+      }
+    },
+    "/api/v1/admin/essay-marking/samples/{sample_id}/my-mark": {
+      "put": {
+        "operationId": "saveMyEssayMark",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "sample_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Sample Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SaveEssayMarkRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EssayMark"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Request Entity Too Large"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Too Many Requests"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Internal Server Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Create or replace my criterion-level mark for a sample essay",
+        "tags": [
+          "admin"
+        ]
+      }
+    },
+    "/api/v1/admin/essay-marking/samples/{sample_id}/resolution": {
+      "put": {
+        "operationId": "saveEssayMarkResolution",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "sample_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Sample Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SaveEssayMarkRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EssayMarkComparisonResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Request Entity Too Large"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Too Many Requests"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Internal Server Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Record the agreed mark after every required marker has marked",
         "tags": [
           "admin"
         ]

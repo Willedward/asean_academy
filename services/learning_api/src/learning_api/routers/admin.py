@@ -32,6 +32,7 @@ from ..dependencies import (
     AdminWriteRateLimitDependency,
     BetaOperationsRepositoryDependency,
     EnglishEssayReleaseRepositoryDependency,
+    EssayCalibrationMarkingRepositoryDependency,
 )
 from ..english_essay_release import (
     CalibrationEvidenceResponse,
@@ -45,6 +46,14 @@ from ..english_essay_release import (
     ReleaseDecisionResponse,
 )
 from ..english_essay_release_repository import EnglishEssayReleaseError
+from ..essay_calibration_marking import (
+    EssayMark,
+    EssayMarkComparisonResponse,
+    EssayMarkingError,
+    EssayMarkingSampleListResponse,
+    EssayMarkingSampleResponse,
+    SaveEssayMarkRequest,
+)
 
 LOGGER = logging.getLogger("learning_api.admin")
 router = APIRouter(prefix="/api/v1/admin", tags=["admin"])
@@ -64,6 +73,16 @@ def _release_safe(call):
     try:
         return call()
     except EnglishEssayReleaseError as exc:
+        raise HTTPException(
+            status_code=exc.status,
+            detail={"code": exc.code, "message": str(exc)},
+        ) from exc
+
+
+def _marking_safe(call):
+    try:
+        return call()
+    except EssayMarkingError as exc:
         raise HTTPException(
             status_code=exc.status,
             detail={"code": exc.code, "message": str(exc)},
@@ -378,3 +397,82 @@ async def execute_account_deletion(
         },
     )
     return result
+
+
+# Essay marking: founders hand-mark private sample essays to anchor calibration. Handlers
+# are synchronous so FastAPI runs the blocking database work off the event loop.
+
+
+@router.get(
+    "/essay-marking/samples",
+    operation_id="listEssayMarkingSamples",
+    response_model=EssayMarkingSampleListResponse,
+    summary="List calibration sample essays with my marking status",
+)
+def list_essay_marking_samples(
+    administrator: AdminLearnerDependency,
+    repository: EssayCalibrationMarkingRepositoryDependency,
+) -> EssayMarkingSampleListResponse:
+    return _marking_safe(lambda: repository.list_samples(administrator.learner_id))
+
+
+@router.get(
+    "/essay-marking/samples/{sample_id}",
+    operation_id="getEssayMarkingSample",
+    response_model=EssayMarkingSampleResponse,
+    summary="Get one sample essay, its rubric and my mark",
+)
+def get_essay_marking_sample(
+    sample_id: UUID,
+    administrator: AdminLearnerDependency,
+    repository: EssayCalibrationMarkingRepositoryDependency,
+) -> EssayMarkingSampleResponse:
+    return _marking_safe(lambda: repository.get_sample(sample_id, administrator.learner_id))
+
+
+@router.put(
+    "/essay-marking/samples/{sample_id}/my-mark",
+    operation_id="saveMyEssayMark",
+    response_model=EssayMark,
+    summary="Create or replace my criterion-level mark for a sample essay",
+)
+def save_my_essay_mark(
+    sample_id: UUID,
+    body: SaveEssayMarkRequest,
+    administrator: AdminLearnerDependency,
+    repository: EssayCalibrationMarkingRepositoryDependency,
+    _rate_limit: AdminWriteRateLimitDependency,
+) -> EssayMark:
+    return _marking_safe(lambda: repository.save_mark(sample_id, administrator.learner_id, body))
+
+
+@router.get(
+    "/essay-marking/samples/{sample_id}/comparison",
+    operation_id="getEssayMarkComparison",
+    response_model=EssayMarkComparisonResponse,
+    summary="Compare every marker's bands once I have marked the essay",
+)
+def get_essay_mark_comparison(
+    sample_id: UUID,
+    administrator: AdminLearnerDependency,
+    repository: EssayCalibrationMarkingRepositoryDependency,
+) -> EssayMarkComparisonResponse:
+    return _marking_safe(lambda: repository.comparison(sample_id, administrator.learner_id))
+
+
+@router.put(
+    "/essay-marking/samples/{sample_id}/resolution",
+    operation_id="saveEssayMarkResolution",
+    response_model=EssayMarkComparisonResponse,
+    summary="Record the agreed mark after every required marker has marked",
+)
+def save_essay_mark_resolution(
+    sample_id: UUID,
+    body: SaveEssayMarkRequest,
+    administrator: AdminLearnerDependency,
+    repository: EssayCalibrationMarkingRepositoryDependency,
+    _rate_limit: AdminWriteRateLimitDependency,
+) -> EssayMarkComparisonResponse:
+    return _marking_safe(
+        lambda: repository.save_resolution(sample_id, administrator.learner_id, body)
+    )

@@ -50,6 +50,7 @@ from .english_learning_repository import (
     PostgresEnglishLearningRepository,
 )
 from .english_learning_service import EnglishLearningService
+from .essay_calibration_marking import PostgresEssayCalibrationMarkingRepository
 from .guardian_consent import parent_turned_off
 from .identity import AuthenticatedLearner, AuthenticationError
 from .identity_repository import IdentityError, PostgresIdentityRepository
@@ -287,6 +288,30 @@ def question_report_repository(request: Request) -> PostgresQuestionReportReposi
         repository = PostgresQuestionReportRepository(settings.database_url)
         request.app.state.question_report_repository = repository
     return repository
+
+
+def essay_calibration_marking_repository(
+    request: Request,
+) -> PostgresEssayCalibrationMarkingRepository:
+    settings = request.app.state.settings
+    if not settings.database_url:
+        raise HTTPException(
+            status_code=503,
+            detail={
+                "code": "essay_marking_not_configured",
+                "message": "Essay marking requires the PostgreSQL database.",
+            },
+        )
+    repository = getattr(request.app.state, "essay_calibration_marking_repository", None)
+    if repository is None:
+        repository = PostgresEssayCalibrationMarkingRepository(settings.database_url)
+        request.app.state.essay_calibration_marking_repository = repository
+    return repository
+
+
+EssayCalibrationMarkingRepositoryDependency = Annotated[
+    PostgresEssayCalibrationMarkingRepository, Depends(essay_calibration_marking_repository)
+]
 
 
 QuestionReportRepositoryDependency = Annotated[
