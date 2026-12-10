@@ -10,6 +10,9 @@ import type { MathsData } from "../screens/pages/me/data";
 
 export interface LivePreferencesChange { hornbillName?: string; testMonth?: string }
 
+/** The study plan kept on the account: days Monday first, and the subject mix. */
+export interface LiveStudyPlan { days: boolean[]; mix: "balanced" | "maths" | "english" }
+
 export interface LiveData {
   /** The server's calendar day, YYYY-MM-DD. */
   today: string;
