@@ -11,7 +11,7 @@ import psycopg
 from psycopg.rows import dict_row
 from psycopg.types.json import Jsonb
 
-from .admin_contracts import CreateInvitationRequest, InvitationStatus
+from .admin_contracts import PRIVACY_NOTICE_VERSION, CreateInvitationRequest, InvitationStatus
 from .identity import AuthenticatedLearner
 from .identity_repository import invitation_digest
 
@@ -75,6 +75,9 @@ class PostgresBetaOperationsRepository:
             "course_key": row["course_key"],
             "course_revision": row["course_revision"],
             "target_track": row["target_track"],
+            "participant": row["participant"],
+            "parent_agreed_on": row["parent_agreed_on"],
+            "parent_notice_version": row["parent_notice_version"],
             "courses": row["courses"],
             "status": row["status"],
             "max_uses": row["max_uses"],
@@ -99,6 +102,7 @@ class PostgresBetaOperationsRepository:
         body: CreateInvitationRequest,
         request_id: str,
     ) -> dict:
+        agreement = body.parent_agreement
         raw_code = secrets.token_urlsafe(32)
         expires_at = datetime.now(UTC) + timedelta(days=body.expires_days)
         with self._connect() as connection:
@@ -123,9 +127,11 @@ class PostgresBetaOperationsRepository:
                 f"""
                 insert into beta_invitations (
                     token_sha256, email, course_version_id, target_track, max_uses,
-                    expires_at, created_by
-                ) values (%s, %s, %s, %s, %s, %s, %s)
-                returning id as invitation_id, email, target_track, max_uses, use_count,
+                    expires_at, created_by, participant, birth_month, parent_agreed_on,
+                    parent_notice_version
+                ) values (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
+                returning id as invitation_id, email, target_track, participant,
+                          parent_agreed_on, parent_notice_version, max_uses, use_count,
                           expires_at, revoked_at, created_by, created_at,
                           {self._status_sql('beta_invitations')} as status
                 """,
@@ -137,6 +143,10 @@ class PostgresBetaOperationsRepository:
                     body.max_uses,
                     expires_at,
                     administrator.learner_id,
+                    body.participant,
+                    f"{agreement.birth_month}-01" if agreement else None,
+                    agreement.agreed_on if agreement else None,
+                    PRIVACY_NOTICE_VERSION if agreement else None,
                 ),
             ).fetchone()
             assert row is not None
@@ -165,6 +175,7 @@ class PostgresBetaOperationsRepository:
                             "course_revision": version["revision"],
                             "course_keys": [item["course_key"] for item in versions],
                             "target_track": body.target_track,
+                            "participant": body.participant,
                             "max_uses": body.max_uses,
                             "expires_days": body.expires_days,
                         }
@@ -199,7 +210,8 @@ class PostgresBetaOperationsRepository:
                 select invitations.id as invitation_id, invitations.email,
                        courses.course_key, versions.revision as course_revision,
                        {status_expression} as status,
-                       invitations.target_track,
+                       invitations.target_track, invitations.participant,
+                       invitations.parent_agreed_on, invitations.parent_notice_version,
                        {self._courses_sql()} as courses,
                        invitations.max_uses, invitations.use_count,
                        invitations.expires_at, invitations.revoked_at,
@@ -234,7 +246,8 @@ class PostgresBetaOperationsRepository:
                 update beta_invitations
                 set revoked_at = now()
                 where id = %s and revoked_at is null
-                returning id as invitation_id, email, course_version_id, target_track,
+                returning id as invitation_id, email, course_version_id, target_track, participant,
+                          parent_agreed_on, parent_notice_version,
                           {self._courses_sql('beta_invitations')} as courses,
                           max_uses, use_count, expires_at, revoked_at,
                           created_by, created_at,
@@ -246,7 +259,8 @@ class PostgresBetaOperationsRepository:
             if row is None:
                 row = connection.execute(
                     f"""
-                    select id as invitation_id, email, course_version_id, target_track,
+                    select id as invitation_id, email, course_version_id, target_track, participant,
+                          parent_agreed_on, parent_notice_version,
                            {self._courses_sql('beta_invitations')} as courses,
                            max_uses, use_count, expires_at, revoked_at,
                            created_by, created_at,

@@ -48,6 +48,8 @@ function EstablishedAdminLayout({
     ["/admin/tutor-usage", "Tutor usage"],
     ["/admin/essay-marking", "Essay marking"],
     ["/admin/invitations", "Invitations"],
+    ["/admin/waitlist", "Waiting list"],
+    ["/admin/deletion-requests", "Deletion requests"],
     ["/admin/league", "League"],
     ["/admin/audit", "Audit history"],
     ...(academic

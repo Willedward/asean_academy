@@ -1,4 +1,4 @@
-"""Issue a one-time beta invitation and print its raw code exactly once."""
+"""Issue an adult (18 or over) beta invitation and print its raw code exactly once."""
 
 from __future__ import annotations
 
@@ -41,8 +41,8 @@ def main() -> None:
         connection.execute(
             """
             insert into beta_invitations (
-                token_sha256, email, course_version_id, max_uses, expires_at
-            ) values (%s, %s, %s, %s, %s)
+                token_sha256, email, course_version_id, max_uses, expires_at, participant
+            ) values (%s, %s, %s, %s, %s, 'adult')
             """,
             (
                 invitation_digest(code),
