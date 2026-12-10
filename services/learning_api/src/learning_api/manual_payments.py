@@ -1,0 +1,1070 @@
+"""Manual QRIS payments for the beta.
+
+A parent opens the public payment page (no sign-in), picks a plan, pays the static QRIS code shown there,
+and submits the child's email, their own name and WhatsApp number, the parent agreement and a screenshot.
+They get a private status link. A founder matches the screenshot against the bank app and approves it.
+
+Approval adds access for the child's email. If the child has no account yet, it creates the usual student
+invitation through the same code path admins use, so sign-up and onboarding are unchanged.
+"""
+
+from __future__ import annotations
+
+import base64
+import binascii
+import csv
+import hashlib
+import hmac
+import io
+import logging
+import re
+import secrets
+from datetime import UTC, date, datetime, timedelta
+from typing import Annotated, Literal
+from uuid import UUID
+
+import psycopg
+from fastapi import APIRouter, HTTPException, Query, Request
+from fastapi.responses import Response
+from psycopg.rows import dict_row
+from psycopg.types.json import Jsonb
+from pydantic import Field, field_validator, model_validator
+
+from .abuse import POLICIES, RateLimitPolicy, client_ip, opaque_subject
+from .admin_contracts import (
+    PRIVACY_NOTICE_VERSION,
+    CreateInvitationRequest,
+    ParentAgreement,
+    normalize_invitation_email,
+)
+from .admin_repository import BetaOperationsError, PostgresBetaOperationsRepository
+from .contracts import ApiModel
+from .conventions import current_request_id
+from .dependencies import AdminLearnerDependency, AdminWriteRateLimitDependency, rate_limiter
+from .identity import AuthenticatedLearner
+from .paid_access import add_month, end_of_day
+
+LOGGER = logging.getLogger("learning_api.manual_payments")
+
+MAX_IMAGE_BYTES = 2 * 1024 * 1024
+# Base64 makes a 2 MB image about 2.8 MB of JSON. The body-size middleware allows this on upload paths only.
+UPLOAD_BODY_LIMIT_BYTES = 3_000_000
+UPLOAD_PATHS = frozenset({
+    "/api/v1/payments", "/api/v1/payments/status/screenshot", "/api/v1/admin/payment-settings/qris-image",
+})
+IMAGE_TYPES = ("image/jpeg", "image/png", "image/webp")
+SCREENSHOT_RETENTION = timedelta(days=90)
+# A rejected request the parent never re-uploads stops counting as pending after this.
+REJECTED_LIFETIME = timedelta(days=30)
+INVITATION_DAYS = 90
+# Payments enrol the child in the same course as a Sec 3-entry invitation.
+PAYMENT_TRACK = "sec3-entry"
+MAX_PENDING_PER_EMAIL = 3
+REFERENCE_ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"
+OPEN_STATUSES = ("awaiting_approval",)
+
+POLICIES["payment_submit_ip"] = RateLimitPolicy("payment_submit_ip", 10, 60 * 60, "ip")
+POLICIES["payment_submit_email"] = RateLimitPolicy("payment_submit_email", 5, 24 * 60 * 60, "payment-email")
+POLICIES["payment_status_ip"] = RateLimitPolicy("payment_status_ip", 120, 60 * 60, "ip")
+
+PaymentStatus = Literal["awaiting_approval", "approved", "rejected", "refunded", "expired"]
+PlanKind = Literal["monthly", "until_test"]
+ImageType = Literal["image/jpeg", "image/png", "image/webp"]
+
+
+class PaymentError(Exception):
+    def __init__(self, code: str, message: str, status: int):
+        super().__init__(message)
+        self.code, self.status = code, status
+
+
+# ---------------------------------------------------------------------------------------------- contracts
+
+
+def _whatsapp(value: str) -> str:
+    number = re.sub(r"[\s\-()]", "", value)
+    if not re.fullmatch(r"\+[1-9][0-9]{7,14}", number):
+        raise ValueError("Use the international format, for example +6281234567890.")
+    return number
+
+
+class ImageUpload(ApiModel):
+    media_type: ImageType
+    data_base64: str = Field(min_length=4, max_length=UPLOAD_BODY_LIMIT_BYTES)
+
+
+class ChildEmailPair(ApiModel):
+    child_email: str = Field(min_length=5, max_length=320)
+    child_email_confirm: str = Field(min_length=5, max_length=320)
+
+    @field_validator("child_email", "child_email_confirm")
+    @classmethod
+    def normalize(cls, value: str) -> str:
+        return normalize_invitation_email(value)
+
+    @model_validator(mode="after")
+    def emails_match(self):
+        if self.child_email != self.child_email_confirm:
+            raise ValueError("The two email addresses do not match.")
+        return self
+
+
+class ParentDetails(ChildEmailPair):
+    plan_id: UUID
+    parent_name: str = Field(min_length=1, max_length=80)
+    parent_whatsapp: str = Field(min_length=8, max_length=24)
+    parent_agreement: ParentAgreement
+
+    @field_validator("parent_name")
+    @classmethod
+    def tidy_name(cls, value: str) -> str:
+        return " ".join(value.split())
+
+    @field_validator("parent_whatsapp")
+    @classmethod
+    def e164(cls, value: str) -> str:
+        return _whatsapp(value)
+
+
+class PaymentSubmission(ParentDetails):
+    # The two boxes of the parent agreement (privacy notice, and the AI tutor).
+    agreed_privacy: Literal[True]
+    agreed_tutor: Literal[True]
+    screenshot: ImageUpload
+    website: str = Field(default="", max_length=200)  # Honeypot: people leave it empty.
+
+
+class SubmissionResult(ApiModel):
+    status_token: str
+    reference: str
+
+
+class StatusLookup(ApiModel):
+    token: str = Field(min_length=20, max_length=200)
+
+
+class Reupload(StatusLookup):
+    screenshot: ImageUpload
+
+
+class PublicPlan(ApiModel):
+    plan_id: UUID
+    kind: PlanKind
+    label: str
+    price_idr: int
+    test_date: date | None
+
+
+class PaymentOptions(ApiModel):
+    payments_open: bool
+    # Changes when an admin uploads a new QRIS image, so pages can refresh it.
+    qris_version: str | None
+    plans: list[PublicPlan]
+    notice_version: str
+
+
+class PaymentStatusView(ApiModel):
+    reference: str
+    status: PaymentStatus
+    plan_kind: PlanKind
+    plan_label: str
+    test_date: date | None
+    amount_idr: int
+    child_email: str
+    parent_name: str
+    created_at: datetime
+    submitted_at: datetime | None
+    decided_at: datetime | None
+    rejection_reason: str | None
+    access_starts_at: datetime | None
+    access_ends_at: datetime | None
+    # The child's sign-up code, while the invitation is waiting to be used. Open /onboarding?code=...
+    onboarding_code: str | None
+
+
+class AdminPayment(ApiModel):
+    payment_id: UUID
+    reference: str
+    status: PaymentStatus
+    child_email: str
+    parent_name: str
+    parent_whatsapp: str
+    plan_kind: PlanKind
+    plan_label: str
+    test_date: date | None
+    amount_idr: int
+    birth_month: str | None
+    parent_agreed_on: date
+    has_account: bool
+    student_name: str | None
+    invitation_status: Literal["waiting", "used", "revoked", "expired"] | None
+    onboarding_code: str | None
+    created_at: datetime
+    submitted_at: datetime | None
+    decided_at: datetime | None
+    decided_by_email: str | None
+    rejection_reason: str | None
+    admin_note: str | None
+    screenshot_count: int
+    duplicate_screenshot: bool
+    other_pending_for_email: bool
+    access_starts_at: datetime | None
+    access_ends_at: datetime | None
+    access_revoked_at: datetime | None
+
+
+class AdminPaymentList(ApiModel):
+    payments: list[AdminPayment]
+
+
+class RejectBody(ApiModel):
+    reason: str = Field(min_length=1, max_length=500)
+
+
+class NoteBody(ApiModel):
+    note: str = Field(min_length=1, max_length=500)
+
+
+class OptionalNote(ApiModel):
+    note: str | None = Field(default=None, max_length=500)
+
+
+class ManualPayment(ParentDetails):
+    note: str = Field(min_length=1, max_length=500)
+
+
+class ManualPaymentResult(ApiModel):
+    payment: AdminPayment
+    status_token: str
+
+
+class PlanCreate(ApiModel):
+    kind: PlanKind
+    label: str = Field(min_length=1, max_length=80)
+    price_idr: int = Field(ge=1000, le=100_000_000)
+    test_date: date | None = None
+
+    @model_validator(mode="after")
+    def test_date_for_until_test(self):
+        if (self.kind == "until_test") != (self.test_date is not None):
+            raise ValueError("An until-the-test plan needs a test date; a monthly plan must not have one.")
+        return self
+
+
+class PlanUpdate(ApiModel):
+    label: str | None = Field(default=None, min_length=1, max_length=80)
+    price_idr: int | None = Field(default=None, ge=1000, le=100_000_000)
+    test_date: date | None = None
+    active: bool | None = None
+
+
+class AdminPlan(PublicPlan):
+    active: bool
+    created_at: datetime
+    updated_at: datetime
+
+
+class PaymentSettingsView(ApiModel):
+    plans: list[AdminPlan]
+    beta_ends_on: date | None
+    qris_set: bool
+    qris_updated_at: datetime | None
+
+
+class SettingsUpdate(ApiModel):
+    beta_ends_on: date | None
+
+
+# ---------------------------------------------------------------------------------------------- helpers
+
+
+def decode_image(upload: ImageUpload) -> bytes:
+    """Bytes of a JPEG, PNG or WebP image of at most 2 MB whose content matches its declared type."""
+    try:
+        data = base64.b64decode(upload.data_base64, validate=True)
+    except (binascii.Error, ValueError) as exc:
+        raise PaymentError("image_invalid", "The image could not be read. Try another file.", 422) from exc
+    if not data:
+        raise PaymentError("image_invalid", "The image is empty.", 422)
+    if len(data) > MAX_IMAGE_BYTES:
+        raise PaymentError("image_too_large", "The image must be 2 MB or smaller.", 413)
+    signatures = {
+        "image/jpeg": data[:3] == b"\xff\xd8\xff",
+        "image/png": data[:8] == b"\x89PNG\r\n\x1a\n",
+        "image/webp": data[:4] == b"RIFF" and data[8:12] == b"WEBP",
+    }
+    if not signatures[upload.media_type]:
+        raise PaymentError("image_type_invalid", "Upload a JPEG, PNG or WebP image.", 415)
+    return data
+
+
+def _digest(token: str) -> str:
+    return hashlib.sha256(token.encode()).hexdigest()
+
+
+def _reference() -> str:
+    return "NSP-" + "".join(secrets.choice(REFERENCE_ALPHABET) for _ in range(6))
+
+
+def onboarding_code(secret: str, payment_id: UUID | str, generation: int) -> str:
+    """The invitation code for a payment, derived from a server secret so it is never stored.
+
+    Only its digest is in beta_invitations, as for every invitation. A corrected email bumps the generation.
+    """
+    mac = hmac.new(secret.encode(), f"payment-invitation:{payment_id}:{generation}".encode(), hashlib.sha256)
+    return base64.urlsafe_b64encode(mac.digest()).decode().rstrip("=")
+
+
+def _csv_cell(value) -> str:
+    text = "" if value is None else str(value)
+    # Spreadsheet apps run cells that start with these as formulas.
+    return "'" + text if text[:1] in ("=", "+", "-", "@", "\t", "\r") else text
+
+
+ADMIN_SELECT = """
+    select r.*, p.display_name as student_name, p.id as account_id,
+           d.email as decided_by_email,
+           g.starts_at as access_starts_at, g.ends_at as access_ends_at, g.revoked_at as access_revoked_at,
+           i.use_count as invitation_uses, i.revoked_at as invitation_revoked_at,
+           i.expires_at as invitation_expires_at,
+           (select count(*) from payment_screenshots s where s.payment_request_id = r.id) as screenshot_count,
+           exists (select 1 from payment_screenshots a join payment_screenshots b
+                     on b.sha256 = a.sha256 and b.payment_request_id <> a.payment_request_id
+                   where a.payment_request_id = r.id) as duplicate_screenshot,
+           exists (select 1 from payment_requests o where o.child_email = r.child_email and o.id <> r.id
+                     and o.status = 'awaiting_approval') as other_pending_for_email
+    from payment_requests r
+    left join lateral (select id, display_name from profiles
+                       where lower(btrim(email)) = r.child_email and role = 'student' limit 1) p on true
+    left join profiles d on d.id = r.decided_by
+    left join payment_access_grants g on g.payment_request_id = r.id
+    left join beta_invitations i on i.id = r.invitation_id
+"""
+
+
+class ManualPaymentRepository:
+    def __init__(self, database_url: str, secret: str, timezone: str):
+        self.database_url = database_url
+        self.secret = secret
+        self.timezone = timezone
+
+    def _connect(self):
+        return psycopg.connect(self.database_url, connect_timeout=10, prepare_threshold=None, row_factory=dict_row)
+
+    # ------------------------------------------------------------------------------------ housekeeping
+
+    @staticmethod
+    def housekeeping(connection, now: datetime | None = None) -> dict[str, int]:
+        """Expire stale rejections and delete screenshots 90 days after a decision. Runs on every queue view
+        and parent submission, and from scripts/purge_payment_screenshots.py."""
+        now = now or datetime.now(UTC)
+        expired = connection.execute(
+            """update payment_requests set status = 'expired', decided_at = %s, updated_at = %s
+               where status = 'rejected' and decided_at < %s""",
+            (now, now, now - REJECTED_LIFETIME),
+        ).rowcount
+        purged = connection.execute(
+            """delete from payment_screenshots s using payment_requests r
+               where r.id = s.payment_request_id and r.status <> 'awaiting_approval' and r.decided_at < %s""",
+            (now - SCREENSHOT_RETENTION,),
+        ).rowcount
+        return {"expired_requests": expired, "deleted_screenshots": purged}
+
+    def purge(self, now: datetime | None = None) -> dict[str, int]:
+        with self._connect() as connection:
+            return self.housekeeping(connection, now)
+
+    # ------------------------------------------------------------------------------------ public
+
+    def options(self) -> dict:
+        with self._connect() as connection:
+            settings = connection.execute(
+                "select qris_sha256, qris_image is not null as qris_set from payment_settings where id"
+            ).fetchone()
+            plans = connection.execute(
+                """select id as plan_id, kind, label, price_idr, test_date from payment_plans
+                   where active and (test_date is null or test_date >= current_date)
+                   order by kind, test_date nulls first, price_idr"""
+            ).fetchall()
+        return {
+            "payments_open": bool(settings["qris_set"]) and bool(plans),
+            "qris_version": settings["qris_sha256"][:12] if settings["qris_sha256"] else None,
+            "plans": plans,
+            "notice_version": PRIVACY_NOTICE_VERSION,
+        }
+
+    def qris_image(self) -> tuple[bytes, str]:
+        with self._connect() as connection:
+            row = connection.execute("select qris_image, qris_media_type from payment_settings where id").fetchone()
+        if row["qris_image"] is None:
+            raise PaymentError("payments_not_open", "Payments are not open yet.", 404)
+        return bytes(row["qris_image"]), row["qris_media_type"]
+
+    def submit(self, body: PaymentSubmission, image: bytes) -> dict:
+        token = secrets.token_urlsafe(32)
+        with self._connect() as connection:
+            self.housekeeping(connection)
+            if connection.execute("select qris_image is null as missing from payment_settings where id").fetchone()[
+                "missing"
+            ]:
+                raise PaymentError("payments_not_open", "Payments are not open yet.", 409)
+            plan = connection.execute(
+                """select * from payment_plans where id = %s and active
+                   and (test_date is null or test_date >= current_date)""",
+                (body.plan_id,),
+            ).fetchone()
+            if plan is None:
+                raise PaymentError("plan_unavailable", "That plan is no longer available. Reload the page.", 409)
+            connection.execute("select pg_advisory_xact_lock(hashtextextended(%s, 0))",
+                               (f"payment-email:{body.child_email}",))
+            pending = connection.execute(
+                "select count(*) as n from payment_requests where child_email = %s and status = 'awaiting_approval'",
+                (body.child_email,),
+            ).fetchone()["n"]
+            if pending >= MAX_PENDING_PER_EMAIL:
+                raise PaymentError(
+                    "too_many_pending",
+                    "There are already payments waiting for this email. We will check them soon.",
+                    409,
+                )
+            row = connection.execute(
+                """insert into payment_requests (status_token_sha256, reference, child_email, parent_name,
+                       parent_whatsapp, birth_month, parent_agreed_on, parent_notice_version, plan_id, plan_kind,
+                       plan_label, test_date, amount_idr, submitted_at)
+                   values (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, now())
+                   returning id, reference""",
+                (_digest(token), _reference(), body.child_email, body.parent_name, body.parent_whatsapp,
+                 f"{body.parent_agreement.birth_month}-01", body.parent_agreement.agreed_on, PRIVACY_NOTICE_VERSION,
+                 plan["id"], plan["kind"], plan["label"], plan["test_date"], plan["price_idr"]),
+            ).fetchone()
+            self._store_screenshot(connection, row["id"], body.screenshot.media_type, image)
+        return {"status_token": token, "reference": row["reference"]}
+
+    @staticmethod
+    def _store_screenshot(connection, payment_id, media_type: str, image: bytes) -> None:
+        connection.execute(
+            "insert into payment_screenshots (payment_request_id, media_type, content, sha256) values (%s, %s, %s, %s)",
+            (payment_id, media_type, image, hashlib.sha256(image).hexdigest()),
+        )
+
+    def _by_token(self, connection, token: str, *, lock: bool = False) -> dict:
+        row = connection.execute(
+            "select * from payment_requests where status_token_sha256 = %s" + (" for update" if lock else ""),
+            (_digest(token),),
+        ).fetchone()
+        if row is None:
+            raise PaymentError("payment_not_found", "This status link is not valid.", 404)
+        return row
+
+    def status(self, token: str) -> dict:
+        with self._connect() as connection:
+            self.housekeeping(connection)
+            return self._status_view(connection, self._by_token(connection, token))
+
+    def reupload(self, token: str, media_type: str, image: bytes) -> dict:
+        with self._connect() as connection:
+            row = self._by_token(connection, token, lock=True)
+            if row["status"] not in ("rejected", "awaiting_approval"):
+                raise PaymentError("payment_not_open", "This payment can no longer take a new screenshot.", 409)
+            if connection.execute(
+                "select count(*) as n from payment_screenshots where payment_request_id = %s", (row["id"],)
+            ).fetchone()["n"] >= 5:
+                raise PaymentError("too_many_screenshots", "Please write to nextscholar1@gmail.com instead.", 409)
+            self._store_screenshot(connection, row["id"], media_type, image)
+            row = connection.execute(
+                """update payment_requests set status = 'awaiting_approval', rejection_reason = null,
+                       decided_at = null, decided_by = null, submitted_at = now(), updated_at = now()
+                   where id = %s returning *""",
+                (row["id"],),
+            ).fetchone()
+            return self._status_view(connection, row)
+
+    def _status_view(self, connection, row: dict) -> dict:
+        grant = connection.execute(
+            "select starts_at, ends_at, revoked_at from payment_access_grants where payment_request_id = %s",
+            (row["id"],),
+        ).fetchone()
+        code = None
+        if row["status"] == "approved" and row["invitation_id"]:
+            invitation = connection.execute(
+                "select use_count, revoked_at, expires_at from beta_invitations where id = %s", (row["invitation_id"],)
+            ).fetchone()
+            if invitation and not invitation["use_count"] and invitation["revoked_at"] is None \
+                    and invitation["expires_at"] > datetime.now(UTC):
+                code = onboarding_code(self.secret, row["id"], row["invitation_generation"])
+        active_grant = grant if grant and grant["revoked_at"] is None else None
+        return {
+            "reference": row["reference"],
+            "status": row["status"],
+            "plan_kind": row["plan_kind"],
+            "plan_label": row["plan_label"],
+            "test_date": row["test_date"],
+            "amount_idr": row["amount_idr"],
+            "child_email": row["child_email"],
+            "parent_name": row["parent_name"],
+            "created_at": row["created_at"],
+            "submitted_at": row["submitted_at"],
+            "decided_at": row["decided_at"],
+            "rejection_reason": row["rejection_reason"],
+            "access_starts_at": active_grant["starts_at"] if active_grant else None,
+            "access_ends_at": active_grant["ends_at"] if active_grant else None,
+            "onboarding_code": code,
+        }
+
+    # ------------------------------------------------------------------------------------ admin
+
+    def _admin_view(self, row: dict) -> dict:
+        invitation_status = None
+        if row["invitation_id"]:
+            if row["invitation_uses"]:
+                invitation_status = "used"
+            elif row["invitation_revoked_at"] is not None:
+                invitation_status = "revoked"
+            elif row["invitation_expires_at"] <= datetime.now(UTC):
+                invitation_status = "expired"
+            else:
+                invitation_status = "waiting"
+        return {
+            "payment_id": row["id"],
+            "reference": row["reference"],
+            "status": row["status"],
+            "child_email": row["child_email"],
+            "parent_name": row["parent_name"],
+            "parent_whatsapp": row["parent_whatsapp"],
+            "plan_kind": row["plan_kind"],
+            "plan_label": row["plan_label"],
+            "test_date": row["test_date"],
+            "amount_idr": row["amount_idr"],
+            "birth_month": row["birth_month"].strftime("%Y-%m") if row["birth_month"] else None,
+            "parent_agreed_on": row["parent_agreed_on"],
+            "has_account": row["account_id"] is not None,
+            "student_name": row["student_name"],
+            "invitation_status": invitation_status,
+            "onboarding_code": onboarding_code(self.secret, row["id"], row["invitation_generation"])
+            if invitation_status == "waiting" else None,
+            "created_at": row["created_at"],
+            "submitted_at": row["submitted_at"],
+            "decided_at": row["decided_at"],
+            "decided_by_email": row["decided_by_email"],
+            "rejection_reason": row["rejection_reason"],
+            "admin_note": row["admin_note"],
+            "screenshot_count": row["screenshot_count"],
+            "duplicate_screenshot": row["duplicate_screenshot"],
+            "other_pending_for_email": row["other_pending_for_email"],
+            "access_starts_at": row["access_starts_at"],
+            "access_ends_at": row["access_ends_at"],
+            "access_revoked_at": row["access_revoked_at"],
+        }
+
+    def _admin_row(self, connection, payment_id: UUID | str) -> dict:
+        row = connection.execute(ADMIN_SELECT + " where r.id = %s", (payment_id,)).fetchone()
+        if row is None:
+            raise PaymentError("payment_not_found", "No payment with that id.", 404)
+        return self._admin_view(row)
+
+    def list_payments(self, status: str | None, limit: int = 300) -> dict:
+        with self._connect() as connection:
+            self.housekeeping(connection)
+            rows = connection.execute(
+                ADMIN_SELECT + """ where %(status)s::text is null or r.status = %(status)s
+                   order by (r.status = 'awaiting_approval') desc, coalesce(r.submitted_at, r.created_at) limit %(limit)s""",
+                {"status": status, "limit": limit},
+            ).fetchall()
+        return {"payments": [self._admin_view(row) for row in rows]}
+
+    def screenshot(self, payment_id: UUID) -> tuple[bytes, str]:
+        with self._connect() as connection:
+            row = connection.execute(
+                """select content, media_type from payment_screenshots where payment_request_id = %s
+                   order by uploaded_at desc limit 1""",
+                (payment_id,),
+            ).fetchone()
+        if row is None:
+            raise PaymentError("screenshot_not_found", "No screenshot is kept for this payment.", 404)
+        return bytes(row["content"]), row["media_type"]
+
+    def _lock(self, connection, payment_id: UUID) -> dict:
+        row = connection.execute("select * from payment_requests where id = %s for update", (payment_id,)).fetchone()
+        if row is None:
+            raise PaymentError("payment_not_found", "No payment with that id.", 404)
+        return row
+
+    @staticmethod
+    def _audit(connection, admin: AuthenticatedLearner, action: str, request_id: str, *,
+               payment_id=None, plan_id=None, details: dict | None = None) -> None:
+        connection.execute(
+            """insert into payment_admin_events (actor_id, action, payment_request_id, plan_id, details, request_id)
+               values (%s, %s, %s, %s, %s, %s)""",
+            (admin.learner_id, action, payment_id, plan_id, Jsonb(details or {}), request_id),
+        )
+
+    @staticmethod
+    def _student_for(connection, email: str):
+        row = connection.execute(
+            "select id from profiles where lower(btrim(email)) = %s and role = 'student' limit 1", (email,)
+        ).fetchone()
+        return row["id"] if row else None
+
+    @staticmethod
+    def _current_end(connection, student_id, email: str, now: datetime) -> datetime | None:
+        rows = connection.execute(
+            """select starts_at, ends_at from payment_access_grants
+               where (child_email = %s or student_id = %s) and revoked_at is null and ends_at > %s
+               order by starts_at""",
+            (email, student_id, now),
+        ).fetchall()
+        end = None
+        for row in rows:
+            if row["starts_at"] > (end or now):
+                break
+            end = max(end or now, row["ends_at"])
+        return end
+
+    def grant_window(self, connection, row: dict, student_id, now: datetime) -> tuple[datetime, datetime]:
+        """Monthly: one month from approval, or from the end of the child's current paid access.
+        Until the test: from now until the end of the test date."""
+        if row["plan_kind"] == "monthly":
+            start = self._current_end(connection, student_id, row["child_email"], now) or now
+            return start, add_month(start)
+        ends = end_of_day(row["test_date"], self.timezone)
+        if ends <= now:
+            raise PaymentError("test_date_passed", "The test date for this plan has passed.", 409)
+        return now, ends
+
+    def _invite(self, connection, admin: AuthenticatedLearner, row: dict, request_id: str) -> dict:
+        """The same student invitation admins create today, carrying the parent agreement from the form."""
+        generation = row["invitation_generation"] + 1
+        body = CreateInvitationRequest(
+            participant="student",
+            parent_agreement=ParentAgreement(
+                birth_month=row["birth_month"].strftime("%Y-%m"), agreed_on=row["parent_agreed_on"]
+            ),
+            email=row["child_email"],
+            target_track=PAYMENT_TRACK,
+            expires_days=INVITATION_DAYS,
+            free_beta=False,
+        )
+        try:
+            invitation = PostgresBetaOperationsRepository(self.database_url).insert_invitation(
+                connection, admin, body, request_id, raw_code=onboarding_code(self.secret, row["id"], generation)
+            )
+        except BetaOperationsError as exc:
+            raise PaymentError(exc.code, str(exc), exc.status) from exc
+        return connection.execute(
+            """update payment_requests set invitation_id = %s, invitation_generation = %s, updated_at = now()
+               where id = %s returning *""",
+            (invitation["invitation_id"], generation, row["id"]),
+        ).fetchone()
+
+    def _activate(self, connection, admin, row: dict, request_id: str, *, note: str | None = None) -> None:
+        now = datetime.now(UTC)
+        connection.execute("select pg_advisory_xact_lock(hashtextextended(%s, 0))",
+                           (f"payment-email:{row['child_email']}",))
+        student_id = self._student_for(connection, row["child_email"])
+        starts, ends = self.grant_window(connection, row, student_id, now)
+        row = connection.execute(
+            """update payment_requests set status = 'approved', decided_by = %s, decided_at = %s,
+                   student_id = %s, admin_note = coalesce(%s, admin_note), rejection_reason = null, updated_at = now()
+               where id = %s returning *""",
+            (admin.learner_id, now, student_id, note, row["id"]),
+        ).fetchone()
+        connection.execute(
+            """insert into payment_access_grants (student_id, child_email, payment_request_id, starts_at, ends_at)
+               values (%s, %s, %s, %s, %s)""",
+            (student_id, row["child_email"], row["id"], starts, ends),
+        )
+        if student_id is None:
+            self._invite(connection, admin, row, request_id)
+
+    def approve(self, admin, payment_id: UUID, request_id: str) -> dict:
+        with self._connect() as connection:
+            row = self._lock(connection, payment_id)
+            if row["status"] != "awaiting_approval":
+                raise PaymentError("payment_not_awaiting", "Only a payment awaiting approval can be approved.", 409)
+            self._activate(connection, admin, row, request_id)
+            self._audit(connection, admin, "approve", request_id, payment_id=payment_id)
+            return self._admin_row(connection, payment_id)
+
+    def mark_paid(self, admin, payment_id: UUID, note: str, request_id: str) -> dict:
+        with self._connect() as connection:
+            row = self._lock(connection, payment_id)
+            if row["status"] not in ("awaiting_approval", "rejected", "expired"):
+                raise PaymentError("payment_not_open", "This payment is already approved or refunded.", 409)
+            self._activate(connection, admin, row, request_id, note=note)
+            self._audit(connection, admin, "mark_paid", request_id, payment_id=payment_id, details={"note": note})
+            return self._admin_row(connection, payment_id)
+
+    def reject(self, admin, payment_id: UUID, reason: str, request_id: str) -> dict:
+        with self._connect() as connection:
+            row = self._lock(connection, payment_id)
+            if row["status"] != "awaiting_approval":
+                raise PaymentError("payment_not_awaiting", "Only a payment awaiting approval can be rejected.", 409)
+            connection.execute(
+                """update payment_requests set status = 'rejected', rejection_reason = %s, decided_by = %s,
+                       decided_at = now(), updated_at = now() where id = %s""",
+                (reason.strip(), admin.learner_id, payment_id),
+            )
+            self._audit(connection, admin, "reject", request_id, payment_id=payment_id, details={"reason": reason})
+            return self._admin_row(connection, payment_id)
+
+    def refund(self, admin, payment_id: UUID, note: str | None, request_id: str) -> dict:
+        with self._connect() as connection:
+            row = self._lock(connection, payment_id)
+            if row["status"] != "approved":
+                raise PaymentError("payment_not_approved", "Only an approved payment can be refunded.", 409)
+            connection.execute(
+                """update payment_requests set status = 'refunded', decided_by = %s, decided_at = now(),
+                       admin_note = coalesce(%s, admin_note), updated_at = now() where id = %s""",
+                (admin.learner_id, note, payment_id),
+            )
+            connection.execute(
+                "update payment_access_grants set revoked_at = now() where payment_request_id = %s and revoked_at is null",
+                (payment_id,),
+            )
+            # An unused sign-up code for a refunded payment must not let the child in.
+            if row["invitation_id"]:
+                connection.execute(
+                    "update beta_invitations set revoked_at = coalesce(revoked_at, now()) where id = %s and use_count = 0",
+                    (row["invitation_id"],),
+                )
+            self._audit(connection, admin, "refund", request_id, payment_id=payment_id, details={"note": note})
+            return self._admin_row(connection, payment_id)
+
+    def correct_email(self, admin, payment_id: UUID, email: str, request_id: str) -> dict:
+        """Fix a mistyped child email before or after approval. Access and the invitation follow it."""
+        with self._connect() as connection:
+            row = self._lock(connection, payment_id)
+            old = row["child_email"]
+            if old.startswith("deleted-"):
+                raise PaymentError("payment_child_erased", "The child's account was erased.", 409)
+            if old == email:
+                return self._admin_row(connection, payment_id)
+            for value in sorted((old, email)):
+                connection.execute("select pg_advisory_xact_lock(hashtextextended(%s, 0))", (f"payment-email:{value}",))
+            student_id = self._student_for(connection, email) if row["status"] == "approved" else None
+            row = connection.execute(
+                """update payment_requests set child_email = %s, student_id = %s, updated_at = now()
+                   where id = %s returning *""",
+                (email, student_id, payment_id),
+            ).fetchone()
+            connection.execute(
+                "update payment_access_grants set child_email = %s, student_id = %s where payment_request_id = %s",
+                (email, student_id, payment_id),
+            )
+            if row["invitation_id"]:
+                connection.execute(
+                    "update beta_invitations set revoked_at = coalesce(revoked_at, now()) where id = %s and use_count = 0",
+                    (row["invitation_id"],),
+                )
+                connection.execute("update payment_requests set invitation_id = null where id = %s", (payment_id,))
+                row = {**row, "invitation_id": None}
+            if row["status"] == "approved" and student_id is None:
+                self._invite(connection, admin, row, request_id)
+            self._audit(connection, admin, "email_correct", request_id, payment_id=payment_id,
+                        details={"from_sha256": _digest(old), "to_sha256": _digest(email)})
+            return self._admin_row(connection, payment_id)
+
+    def manual(self, admin, body: ManualPayment, request_id: str) -> dict:
+        """A payment that arrived another way (bank transfer, cash): recorded and approved, no screenshot."""
+        token = secrets.token_urlsafe(32)
+        with self._connect() as connection:
+            plan = connection.execute("select * from payment_plans where id = %s", (body.plan_id,)).fetchone()
+            if plan is None:
+                raise PaymentError("plan_not_found", "No plan with that id.", 404)
+            row = connection.execute(
+                """insert into payment_requests (status_token_sha256, reference, child_email, parent_name,
+                       parent_whatsapp, birth_month, parent_agreed_on, parent_notice_version, plan_id, plan_kind,
+                       plan_label, test_date, amount_idr, created_by)
+                   values (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s) returning *""",
+                (_digest(token), _reference(), body.child_email, body.parent_name, body.parent_whatsapp,
+                 f"{body.parent_agreement.birth_month}-01", body.parent_agreement.agreed_on, PRIVACY_NOTICE_VERSION,
+                 plan["id"], plan["kind"], plan["label"], plan["test_date"], plan["price_idr"], admin.learner_id),
+            ).fetchone()
+            self._activate(connection, admin, row, request_id, note=body.note)
+            self._audit(connection, admin, "manual_payment", request_id, payment_id=row["id"],
+                        details={"note": body.note})
+            return {"payment": self._admin_row(connection, row["id"]), "status_token": token}
+
+    def export_csv(self) -> str:
+        with self._connect() as connection:
+            rows = connection.execute(ADMIN_SELECT + " order by r.created_at").fetchall()
+        out = io.StringIO()
+        writer = csv.writer(out)
+        columns = ["reference", "status", "created_at", "submitted_at", "decided_at", "decided_by_email",
+                   "child_email", "parent_name", "parent_whatsapp", "plan_label", "plan_kind", "test_date",
+                   "amount_idr", "access_starts_at", "access_ends_at", "access_revoked_at", "rejection_reason",
+                   "admin_note"]
+        writer.writerow(columns)
+        for row in rows:
+            view = self._admin_view(row)
+            writer.writerow([_csv_cell(view[column]) for column in columns])
+        return out.getvalue()
+
+    # ------------------------------------------------------------------------------------ plans and settings
+
+    def settings(self) -> dict:
+        with self._connect() as connection:
+            return self._settings(connection)
+
+    @staticmethod
+    def _settings(connection) -> dict:
+        row = connection.execute(
+            "select beta_ends_on, qris_image is not null as qris_set, qris_updated_at from payment_settings where id"
+        ).fetchone()
+        plans = connection.execute(
+            """select id as plan_id, kind, label, price_idr, test_date, active, created_at, updated_at
+               from payment_plans order by active desc, kind, test_date nulls first, created_at"""
+        ).fetchall()
+        return {**row, "plans": plans}
+
+    def create_plan(self, admin, body: PlanCreate, request_id: str) -> dict:
+        with self._connect() as connection:
+            plan = connection.execute(
+                "insert into payment_plans (kind, label, price_idr, test_date) values (%s, %s, %s, %s) returning id",
+                (body.kind, " ".join(body.label.split()), body.price_idr, body.test_date),
+            ).fetchone()
+            self._audit(connection, admin, "plan_create", request_id, plan_id=plan["id"],
+                        details=body.model_dump(mode="json"))
+            return self._settings(connection)
+
+    def update_plan(self, admin, plan_id: UUID, body: PlanUpdate, request_id: str) -> dict:
+        changes = body.model_dump(exclude_unset=True)
+        with self._connect() as connection:
+            plan = connection.execute("select * from payment_plans where id = %s for update", (plan_id,)).fetchone()
+            if plan is None:
+                raise PaymentError("plan_not_found", "No plan with that id.", 404)
+            if "test_date" in changes and (plan["kind"] == "until_test") != (changes["test_date"] is not None):
+                raise PaymentError("plan_test_date_invalid", "Only an until-the-test plan has a test date.", 422)
+            if changes.get("label") is not None:
+                changes["label"] = " ".join(changes["label"].split())
+            merged = {key: changes.get(key, plan[key]) for key in ("label", "price_idr", "test_date", "active")}
+            if any(merged[key] is None for key in ("label", "price_idr", "active")):
+                raise PaymentError("plan_field_required", "Label, price and active cannot be empty.", 422)
+            connection.execute(
+                """update payment_plans set label = %s, price_idr = %s, test_date = %s, active = %s, updated_at = now()
+                   where id = %s""",
+                (merged["label"], merged["price_idr"], merged["test_date"], merged["active"], plan_id),
+            )
+            self._audit(connection, admin, "plan_update", request_id, plan_id=plan_id,
+                        details={key: str(value) for key, value in changes.items()})
+            return self._settings(connection)
+
+    def update_settings(self, admin, body: SettingsUpdate, request_id: str) -> dict:
+        with self._connect() as connection:
+            connection.execute(
+                "update payment_settings set beta_ends_on = %s, updated_by = %s, updated_at = now() where id",
+                (body.beta_ends_on, admin.learner_id),
+            )
+            self._audit(connection, admin, "settings_update", request_id,
+                        details={"beta_ends_on": str(body.beta_ends_on) if body.beta_ends_on else None})
+            return self._settings(connection)
+
+    def set_qris(self, admin, media_type: str, image: bytes, request_id: str) -> dict:
+        digest = hashlib.sha256(image).hexdigest()
+        with self._connect() as connection:
+            connection.execute(
+                """update payment_settings set qris_image = %s, qris_media_type = %s, qris_sha256 = %s,
+                       qris_updated_at = now(), updated_by = %s, updated_at = now() where id""",
+                (image, media_type, digest, admin.learner_id),
+            )
+            self._audit(connection, admin, "qris_upload", request_id, details={"sha256": digest})
+            return self._settings(connection)
+
+
+# ---------------------------------------------------------------------------------------------- routes
+
+router = APIRouter(prefix="/api/v1", tags=["payments"])
+IMAGE_HEADERS = {
+    "Content-Security-Policy": "default-src 'none'; style-src 'unsafe-inline'",
+    "X-Content-Type-Options": "nosniff",
+    "Cache-Control": "private, no-store",
+}
+
+
+def _repository(request: Request) -> ManualPaymentRepository:
+    settings = request.app.state.settings
+    if not settings.database_url:
+        raise HTTPException(503, detail={"code": "payments_unavailable", "message": "Payments are unavailable."})
+    return ManualPaymentRepository(settings.database_url, settings.abuse_hash_secret, settings.learner_timezone)
+
+
+def _safe(call):
+    try:
+        return call()
+    except PaymentError as exc:
+        raise HTTPException(exc.status, detail={"code": exc.code, "message": str(exc)}) from exc
+
+
+def _limit(request: Request, policy_key: str, raw: str) -> None:
+    settings = request.app.state.settings
+    if not settings.rate_limits_enabled:
+        return
+    policy = POLICIES[policy_key]
+    decision = rate_limiter(request).consume(
+        policy, opaque_subject(settings.abuse_hash_secret, policy.subject_kind, raw),
+        request_id=current_request_id(request), path=request.url.path,
+    )
+    if not decision.allowed:
+        raise HTTPException(429, detail={"code": "rate_limit_exceeded", "message": "Too many tries. Try again later."},
+                            headers={"Retry-After": str(decision.retry_after_seconds)})
+
+
+def _address(request: Request) -> str:
+    settings = request.app.state.settings
+    return client_ip(request, trust_proxy_headers=settings.trust_proxy_headers, proxy_secret=settings.abuse_hash_secret)
+
+
+def _image(data: bytes, media_type: str) -> Response:
+    return Response(data, media_type=media_type, headers=IMAGE_HEADERS)
+
+
+@router.get("/payments/options", operation_id="getPaymentOptions", response_model=PaymentOptions,
+            summary="Public: whether payments are open, and the plans to choose from")
+def payment_options(request: Request) -> PaymentOptions:
+    return _repository(request).options()
+
+
+@router.get("/payments/qris-image", operation_id="getPaymentQrisImage",
+            responses={200: {"content": {media: {} for media in IMAGE_TYPES}}},
+            summary="Public: the QRIS code parents pay")
+def qris_image(request: Request) -> Response:
+    return _image(*_safe(lambda: _repository(request).qris_image()))
+
+
+@router.post("/payments", operation_id="submitPayment", response_model=SubmissionResult, status_code=201,
+             summary="Public: submit a payment with its screenshot; returns the private status token")
+def submit_payment(body: PaymentSubmission, request: Request) -> SubmissionResult:
+    _limit(request, "payment_submit_ip", _address(request))
+    if body.website:  # The honeypot: answer like a person, keep nothing.
+        return SubmissionResult(status_token=secrets.token_urlsafe(32), reference=_reference())
+    _limit(request, "payment_submit_email", body.child_email)
+    image = _safe(lambda: decode_image(body.screenshot))
+    result = _safe(lambda: _repository(request).submit(body, image))
+    LOGGER.info("payment_submitted", extra={"request_id": current_request_id(request)})
+    return result
+
+
+@router.post("/payments/status", operation_id="getPaymentStatus", response_model=PaymentStatusView,
+             summary="Public: the status of a payment, from the token in the parent's private link")
+def payment_status(body: StatusLookup, request: Request) -> PaymentStatusView:
+    _limit(request, "payment_status_ip", _address(request))
+    return _safe(lambda: _repository(request).status(body.token))
+
+
+@router.post("/payments/status/screenshot", operation_id="reuploadPaymentScreenshot",
+             response_model=PaymentStatusView, summary="Public: send a new screenshot after a rejection")
+def reupload_screenshot(body: Reupload, request: Request) -> PaymentStatusView:
+    _limit(request, "payment_status_ip", _address(request))
+    image = _safe(lambda: decode_image(body.screenshot))
+    return _safe(lambda: _repository(request).reupload(body.token, body.screenshot.media_type, image))
+
+
+@router.get("/admin/payments", operation_id="listPayments", response_model=AdminPaymentList,
+            summary="Payments, those awaiting approval first, with duplicate and pending flags")
+def list_payments(request: Request, administrator: AdminLearnerDependency,
+                  status: Annotated[PaymentStatus | None, Query()] = None) -> AdminPaymentList:
+    del administrator
+    return _repository(request).list_payments(status)
+
+
+@router.get("/admin/payments/export", operation_id="exportPayments",
+            responses={200: {"content": {"text/csv": {}}}}, summary="All payments as CSV")
+def export_payments(request: Request, administrator: AdminLearnerDependency) -> Response:
+    del administrator
+    return Response(
+        _repository(request).export_csv(), media_type="text/csv; charset=utf-8",
+        headers={"Content-Disposition": f'attachment; filename="nextscholar-payments-{date.today()}.csv"',
+                 "Cache-Control": "private, no-store"},
+    )
+
+
+@router.get("/admin/payments/{payment_id}/screenshot", operation_id="getPaymentScreenshot",
+            responses={200: {"content": {media: {} for media in IMAGE_TYPES}}},
+            summary="The latest screenshot for a payment (staff only)")
+def payment_screenshot(payment_id: UUID, request: Request, administrator: AdminLearnerDependency) -> Response:
+    del administrator
+    return _image(*_safe(lambda: _repository(request).screenshot(payment_id)))
+
+
+@router.post("/admin/payments/{payment_id}/approve", operation_id="approvePayment", response_model=AdminPayment,
+             summary="Approve: adds access for the child's email, inviting them if they have no account")
+def approve_payment(payment_id: UUID, request: Request, administrator: AdminLearnerDependency,
+                    _rate_limit: AdminWriteRateLimitDependency) -> AdminPayment:
+    return _safe(lambda: _repository(request).approve(administrator, payment_id, current_request_id(request)))
+
+
+@router.post("/admin/payments/{payment_id}/reject", operation_id="rejectPayment", response_model=AdminPayment,
+             summary="Reject with a reason the parent sees; they can send a new screenshot")
+def reject_payment(payment_id: UUID, body: RejectBody, request: Request, administrator: AdminLearnerDependency,
+                   _rate_limit: AdminWriteRateLimitDependency) -> AdminPayment:
+    return _safe(lambda: _repository(request).reject(administrator, payment_id, body.reason,
+                                                     current_request_id(request)))
+
+
+@router.post("/admin/payments/{payment_id}/mark-paid", operation_id="markPaymentPaid", response_model=AdminPayment,
+             summary="Approve without a screenshot, with a note")
+def mark_payment_paid(payment_id: UUID, body: NoteBody, request: Request, administrator: AdminLearnerDependency,
+                      _rate_limit: AdminWriteRateLimitDependency) -> AdminPayment:
+    return _safe(lambda: _repository(request).mark_paid(administrator, payment_id, body.note,
+                                                        current_request_id(request)))
+
+
+@router.post("/admin/payments/{payment_id}/refund", operation_id="refundPayment", response_model=AdminPayment,
+             summary="Record a refund: the access from this payment ends now")
+def refund_payment(payment_id: UUID, body: OptionalNote, request: Request, administrator: AdminLearnerDependency,
+                   _rate_limit: AdminWriteRateLimitDependency) -> AdminPayment:
+    return _safe(lambda: _repository(request).refund(administrator, payment_id, body.note,
+                                                     current_request_id(request)))
+
+
+@router.put("/admin/payments/{payment_id}/child-email", operation_id="correctPaymentChildEmail",
+            response_model=AdminPayment, summary="Correct a mistyped child email; access and invitation follow it")
+def correct_child_email(payment_id: UUID, body: ChildEmailPair, request: Request,
+                        administrator: AdminLearnerDependency,
+                        _rate_limit: AdminWriteRateLimitDependency) -> AdminPayment:
+    return _safe(lambda: _repository(request).correct_email(administrator, payment_id, body.child_email,
+                                                            current_request_id(request)))
+
+
+@router.post("/admin/payments/manual", operation_id="recordManualPayment", response_model=ManualPaymentResult,
+             status_code=201, summary="Record and approve a payment that arrived without the payment page")
+def record_manual_payment(body: ManualPayment, request: Request, administrator: AdminLearnerDependency,
+                          _rate_limit: AdminWriteRateLimitDependency) -> ManualPaymentResult:
+    return _safe(lambda: _repository(request).manual(administrator, body, current_request_id(request)))
+
+
+@router.get("/admin/payment-settings", operation_id="getPaymentSettings", response_model=PaymentSettingsView,
+            summary="Plans, the beta end date and whether a QRIS image is set")
+def payment_settings(request: Request, administrator: AdminLearnerDependency) -> PaymentSettingsView:
+    del administrator
+    return _repository(request).settings()
+
+
+@router.put("/admin/payment-settings", operation_id="updatePaymentSettings", response_model=PaymentSettingsView,
+            summary="Set the date free beta access ends")
+def update_payment_settings(body: SettingsUpdate, request: Request, administrator: AdminLearnerDependency,
+                            _rate_limit: AdminWriteRateLimitDependency) -> PaymentSettingsView:
+    return _safe(lambda: _repository(request).update_settings(administrator, body, current_request_id(request)))
+
+
+@router.put("/admin/payment-settings/qris-image", operation_id="uploadPaymentQrisImage",
+            response_model=PaymentSettingsView, summary="Upload the static QRIS image parents pay")
+def upload_qris(body: ImageUpload, request: Request, administrator: AdminLearnerDependency,
+                _rate_limit: AdminWriteRateLimitDependency) -> PaymentSettingsView:
+    image = _safe(lambda: decode_image(body))
+    return _safe(lambda: _repository(request).set_qris(administrator, body.media_type, image,
+                                                       current_request_id(request)))
+
+
+@router.post("/admin/payment-plans", operation_id="createPaymentPlan", response_model=PaymentSettingsView,
+             status_code=201, summary="Add a monthly or until-the-test plan")
+def create_plan(body: PlanCreate, request: Request, administrator: AdminLearnerDependency,
+                _rate_limit: AdminWriteRateLimitDependency) -> PaymentSettingsView:
+    return _safe(lambda: _repository(request).create_plan(administrator, body, current_request_id(request)))
+
+
+@router.put("/admin/payment-plans/{plan_id}", operation_id="updatePaymentPlan", response_model=PaymentSettingsView,
+            summary="Change a plan's label, price or test date, or deactivate it")
+def update_plan(plan_id: UUID, body: PlanUpdate, request: Request, administrator: AdminLearnerDependency,
+                _rate_limit: AdminWriteRateLimitDependency) -> PaymentSettingsView:
+    return _safe(lambda: _repository(request).update_plan(administrator, plan_id, body, current_request_id(request)))

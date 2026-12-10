@@ -288,6 +288,25 @@ class PostgresAccountDeletionRepository:
                     (learner_id,),
                 ).fetchone()["count"]
             )
+        # Manual QRIS payments follow the child's account or, before sign-up, the child's email.
+        if connection.execute("select to_regclass('public.payment_requests') as name").fetchone()["name"]:
+            for table in ("payment_requests", "payment_access_grants"):
+                counts[table] = connection.execute(
+                    sql.SQL(
+                        """select count(*) as count from {} where student_id = %(id)s
+                           or child_email = (select lower(btrim(email)) from profiles where id = %(id)s)"""
+                    ).format(sql.Identifier(table)),
+                    {"id": learner_id},
+                ).fetchone()["count"]
+            counts["payment_screenshots"] = connection.execute(
+                """select count(*) as count from payment_screenshots s
+                   join payment_requests r on r.id = s.payment_request_id
+                   where r.student_id = %(id)s
+                      or r.child_email = (select lower(btrim(email)) from profiles where id = %(id)s)""",
+                {"id": learner_id},
+            ).fetchone()["count"]
+        else:
+            counts.update(payment_requests=0, payment_access_grants=0, payment_screenshots=0)
         payments_exist = connection.execute(
             "select to_regclass('public.payment_test_orders') as name"
         ).fetchone()["name"]
@@ -574,6 +593,24 @@ class PostgresAccountDeletionRepository:
                 """,
                 (email,),
             )
+            # A parent's payment stays on record for accounting, without the child's email or birth month.
+            # Their access grants and the payment screenshots go.
+            if connection.execute("select to_regclass('public.payment_requests') as name").fetchone()["name"]:
+                connection.execute(
+                    """delete from payment_screenshots where payment_request_id in (
+                           select id from payment_requests where student_id = %(id)s or child_email = %(email)s)""",
+                    {"id": learner_id, "email": email},
+                )
+                connection.execute(
+                    "delete from payment_access_grants where student_id = %(id)s or child_email = %(email)s",
+                    {"id": learner_id, "email": email},
+                )
+                connection.execute(
+                    """update payment_requests set child_email = 'deleted-' || id::text, birth_month = null,
+                           student_id = null, updated_at = now()
+                       where student_id = %(id)s or child_email = %(email)s""",
+                    {"id": learner_id, "email": email},
+                )
             for table in ORDERED_DELETIONS:
                 connection.execute(
                     sql.SQL("delete from {} where student_id = %s").format(sql.Identifier(table)),
