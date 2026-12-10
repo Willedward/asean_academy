@@ -92,3 +92,7 @@ approved payment are never free beta.
 - Every approval, rejection, refund, correction and settings change is kept in an audit table.
 - Erasing a child's account removes their access grants and screenshots, and replaces the child's email and birth
   month on the payment with a placeholder. The parent's payment record stays.
+
+## What a paying family gets
+
+Paid access covers all three subjects: maths, English and GAT. On approval, the child is enrolled in the `sec3-entry` track (Secondary 1 and 2 maths). English needs no separate enrolment; it is open to any signed-in learner. GAT needs an active enrolment, which the maths track provides. When the paywall is on, the web app sends any learner without active access to "Ask your parent to subscribe", whatever the subject.

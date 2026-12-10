@@ -59,7 +59,7 @@ SCREENSHOT_RETENTION = timedelta(days=90)
 REJECTED_LIFETIME = timedelta(days=30)
 INVITATION_DAYS = 90
 # Payments enrol the child in the same course as a Sec 3-entry invitation.
-PAYMENT_TRACK = "sec3-entry"
+PAYMENT_TRACK = "sec3-entry"  # maths enrolment; English is open to signed-in learners and GAT needs any active enrolment, so paid families get all three
 MAX_PENDING_PER_EMAIL = 3
 REFERENCE_ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"
 OPEN_STATUSES = ("awaiting_approval",)
