@@ -39,6 +39,9 @@ class FakeBetaOperationsRepository:
             "course_key": "g3-sec1-math",
             "course_revision": 1,
             "target_track": None,
+            "participant": "adult",
+            "parent_agreed_on": None,
+            "parent_notice_version": None,
             "courses": [{"course_key": "g3-sec1-math", "course_revision": 1}],
             "status": "active",
             "max_uses": 1,
@@ -186,6 +189,7 @@ def test_admin_can_create_and_revoke_invitation_with_raw_code_returned_once():
         "admin-token",
         json={
             "email": "  New.Student@Example.Test ",
+            "participant": "adult",
             "course_key": "g3-sec1-math",
             "expires_days": 10,
             "max_uses": 1,
@@ -271,7 +275,7 @@ def test_only_academic_admin_can_view_deployment_status():
     assert response.status_code == 200
     assert response.json()["request_id"] == "operations-test"
     assert response.json()["database"]["resources"]["current_questions"] == 40
-    assert response.json()["release"]["required_schema_revision"] == "202612060065"
+    assert response.json()["release"]["required_schema_revision"] == "202612090073"
 
 
 def test_academic_admin_can_record_safe_release_evidence_but_environment_stays_off():
@@ -708,11 +712,11 @@ def test_content_admin_cannot_request_publication():
 
 
 def test_invitation_chooses_one_course_or_a_whole_track():
-    assert CreateInvitationRequest(email="a@example.test").course_keys == ("g3-sec1-math",)
+    assert CreateInvitationRequest(participant="adult", email="a@example.test").course_keys == ("g3-sec1-math",)
     assert CreateInvitationRequest(
-        email="a@example.test", target_track="sec3-entry"
+        participant="adult", email="a@example.test", target_track="sec3-entry"
     ).course_keys == ("g3-sec1-math", "g3-sec2-math")
     with pytest.raises(ValueError, match="either one course or a track"):
         CreateInvitationRequest(
-            email="a@example.test", course_key="g3-sec2-math", target_track="sec3-entry"
+            participant="adult", email="a@example.test", course_key="g3-sec2-math", target_track="sec3-entry"
         )

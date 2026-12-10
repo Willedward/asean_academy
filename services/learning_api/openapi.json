@@ -4310,6 +4310,24 @@
             "title": "Max Uses",
             "type": "integer"
           },
+          "parent_agreement": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ParentAgreement"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "participant": {
+            "enum": [
+              "student",
+              "adult"
+            ],
+            "title": "Participant",
+            "type": "string"
+          },
           "target_track": {
             "anyOf": [
               {
@@ -4324,6 +4342,7 @@
           }
         },
         "required": [
+          "participant",
           "email"
         ],
         "title": "CreateInvitationRequest",
@@ -4558,6 +4577,37 @@
             "title": "Max Uses",
             "type": "integer"
           },
+          "parent_agreed_on": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Parent Agreed On"
+          },
+          "parent_notice_version": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Parent Notice Version"
+          },
+          "participant": {
+            "enum": [
+              "student",
+              "adult"
+            ],
+            "title": "Participant",
+            "type": "string"
+          },
           "revoked_at": {
             "anyOf": [
               {
@@ -4602,6 +4652,9 @@
           "course_key",
           "course_revision",
           "target_track",
+          "participant",
+          "parent_agreed_on",
+          "parent_notice_version",
           "courses",
           "status",
           "max_uses",
@@ -10833,6 +10886,37 @@
             "title": "Max Uses",
             "type": "integer"
           },
+          "parent_agreed_on": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Parent Agreed On"
+          },
+          "parent_notice_version": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Parent Notice Version"
+          },
+          "participant": {
+            "enum": [
+              "student",
+              "adult"
+            ],
+            "title": "Participant",
+            "type": "string"
+          },
           "revoked_at": {
             "anyOf": [
               {
@@ -10877,6 +10961,9 @@
           "course_key",
           "course_revision",
           "target_track",
+          "participant",
+          "parent_agreed_on",
+          "parent_notice_version",
           "courses",
           "status",
           "max_uses",
@@ -12410,6 +12497,28 @@
           "current_questions"
         ],
         "title": "OperationalResourceCounts",
+        "type": "object"
+      },
+      "ParentAgreement": {
+        "additionalProperties": false,
+        "description": "What the app needs to know. The parent's reply itself stays in the private folder.",
+        "properties": {
+          "agreed_on": {
+            "format": "date",
+            "title": "Agreed On",
+            "type": "string"
+          },
+          "birth_month": {
+            "pattern": "^20[0-9]{2}-(0[1-9]|1[0-2])$",
+            "title": "Birth Month",
+            "type": "string"
+          }
+        },
+        "required": [
+          "birth_month",
+          "agreed_on"
+        ],
+        "title": "ParentAgreement",
         "type": "object"
       },
       "PracticeDaysResponse": {

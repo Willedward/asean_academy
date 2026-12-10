@@ -16,6 +16,9 @@ const invitation: InvitationList["invitations"][number] = {
   course_key: "g3-sec1-math",
   course_revision: 1,
   target_track: null,
+  participant: "adult" as const,
+  parent_agreed_on: null,
+  parent_notice_version: null,
   courses: [{ course_key: "g3-sec1-math", course_revision: 1 }],
   status: "active",
   use_count: 0,
@@ -78,6 +81,13 @@ describe("AdminInvitationsPanel", () => {
     fireEvent.change(screen.getByLabelText("Student email"), {
       target: { value: " New.Student@Example.test " },
     });
+    fireEvent.change(screen.getByLabelText("Student born in (year-month)"), {
+      target: { value: "2012-05" },
+    });
+    fireEvent.change(screen.getByLabelText("Parent agreed on"), {
+      target: { value: "2026-12-04" },
+    });
+    fireEvent.click(screen.getByRole("checkbox", { name: /replied themselves/ }));
     fireEvent.click(screen.getByRole("button", { name: "Create invitation" }));
 
     expect(await screen.findByText("raw-code-visible-once")).toBeInTheDocument();
@@ -86,6 +96,8 @@ describe("AdminInvitationsPanel", () => {
       target_track: "sec3-entry",
       expires_days: 14,
       max_uses: 1,
+      participant: "student",
+      parent_agreement: { birth_month: "2012-05", agreed_on: "2026-12-04" },
     });
     expect(api.listInvitations).toHaveBeenCalledTimes(2);
   });
@@ -149,6 +161,9 @@ describe("AdminInvitationsPanel", () => {
     fireEvent.change(screen.getByLabelText("Student email"), {
       target: { value: "new.student@example.test" },
     });
+    fireEvent.change(screen.getByLabelText("Who is joining?"), {
+      target: { value: "adult" },
+    });
     fireEvent.change(screen.getByLabelText("Course"), {
       target: { value: "g3-sec2-math" },
     });
@@ -176,5 +191,31 @@ describe("AdminInvitationsPanel", () => {
       expect(api.revokeInvitation).toHaveBeenCalledWith(invitation.invitation_id);
       expect(api.listInvitations).toHaveBeenCalledTimes(2);
     });
+  });
+
+  it("asks for a parent agreement for students, not for adults", async () => {
+    const api = {
+      listInvitations: vi.fn(async () => ({ invitations: [invitation], total: 1 })),
+      getOperationsSummary: vi.fn(async () => summary),
+      listAuditEvents: vi.fn(async () => audit),
+      createInvitation: vi.fn(async () => created),
+      revokeInvitation: vi.fn(async () => ({ ...invitation, status: "revoked" as const })),
+    };
+    render(<AdminInvitationsPanel api={api} />);
+    await screen.findByText("student@example.test");
+    expect(screen.getByLabelText("Parent agreed on")).toBeRequired();
+
+    fireEvent.change(screen.getByLabelText("Who is joining?"), {
+      target: { value: "adult" },
+    });
+    expect(screen.queryByLabelText("Parent agreed on")).not.toBeInTheDocument();
+    fireEvent.change(screen.getByLabelText("Student email"), {
+      target: { value: "adult@example.test" },
+    });
+    fireEvent.click(screen.getByRole("button", { name: "Create invitation" }));
+    expect(await screen.findByText("raw-code-visible-once")).toBeInTheDocument();
+    const [body] = api.createInvitation.mock.calls[0] as unknown as [object];
+    expect(body).toMatchObject({ participant: "adult" });
+    expect(body).not.toHaveProperty("parent_agreement");
   });
 });

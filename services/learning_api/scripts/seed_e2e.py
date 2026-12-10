@@ -239,8 +239,8 @@ def main() -> None:
                 """
                 insert into beta_invitations(
                     token_sha256, email, course_version_id, max_uses,
-                    expires_at, created_by
-                ) values (%s, %s, %s, 1, now() + interval '1 day', %s)
+                    expires_at, created_by, participant
+                ) values (%s, %s, %s, 1, now() + interval '1 day', %s, 'adult')
                 """,
                 (_digest(invitation_code), email, sec1_version, ACADEMIC_ADMIN_ID),
             )
@@ -248,8 +248,8 @@ def main() -> None:
             """
             insert into beta_invitations(
                 token_sha256, email, course_version_id, max_uses,
-                expires_at, created_by
-            ) values (%s, %s, %s, 1, now() + interval '1 day', %s)
+                expires_at, created_by, participant
+            ) values (%s, %s, %s, 1, now() + interval '1 day', %s, 'adult')
             """,
             (
                 _digest(SEC3_TWO_COURSE_SEC2_CODE),
@@ -269,8 +269,8 @@ def main() -> None:
                 """
                 insert into beta_invitations(
                     token_sha256, email, course_version_id, target_track, max_uses,
-                    expires_at, created_by
-                ) values (%s, %s, %s, 'sec3-entry', 1, now() + interval '1 day', %s)
+                    expires_at, created_by, participant
+                ) values (%s, %s, %s, 'sec3-entry', 1, now() + interval '1 day', %s, 'adult')
                 returning id
                 """,
                 (_digest(code), email, sec1_version, ACADEMIC_ADMIN_ID),

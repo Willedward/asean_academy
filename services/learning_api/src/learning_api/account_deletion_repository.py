@@ -545,6 +545,31 @@ class PostgresAccountDeletionRepository:
                 "select set_config('app.account_deletion_target', %s, true)",
                 (str(learner_id),),
             )
+            # Invitations outlive the account, so they must not keep the address or birth month.
+            # Erasure also runs on a database that has not had migration 65 yet.
+            if connection.execute(
+                """
+                select 1 from information_schema.columns
+                where table_schema = 'public' and table_name = 'beta_invitations'
+                  and column_name = 'birth_month'
+                """
+            ).fetchone():
+                connection.execute(
+                    """
+                    update beta_invitations
+                    set birth_month = null, parent_agreed_on = null, parent_notice_version = null
+                    where lower(btrim(email)) = %s
+                    """,
+                    (email,),
+                )
+            connection.execute(
+                """
+                update beta_invitations
+                set email = 'deleted-' || id::text, revoked_at = coalesce(revoked_at, now())
+                where lower(btrim(email)) = %s
+                """,
+                (email,),
+            )
             for table in ORDERED_DELETIONS:
                 connection.execute(
                     sql.SQL("delete from {} where student_id = %s").format(sql.Identifier(table)),
