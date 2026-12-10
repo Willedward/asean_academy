@@ -8,7 +8,7 @@ from pathlib import Path
 import pytest
 
 from question_bank.maths_mocks import MOCK_DIR, MockItem, load_forms, resolve_form
-from question_bank.mixed_islands import MixedEdition, mixed_role
+from question_bank.mixed_islands import ROLE_OVERRIDES, MixedEdition, mixed_role
 from question_bank.repository import content_hash
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -51,6 +51,10 @@ def test_each_paper_is_80_marks_in_120_minutes_split_by_level(papers):
         assert form.status == "draft"
         assert form.duration_seconds == 120 * 60
         assert "120 minutes, 80 marks" in form.instructions
+        for rule in ("No calculator", "timer keeps running", "Only final answers are marked"):
+            assert rule.lower() in form.instructions.lower()
+        # William, 9 December 2026: no warning that questions may appear again.
+        assert "appear again" not in form.instructions
         marks = Counter()
         for q in questions:
             marks[q.school_level] += q.total_marks
@@ -89,6 +93,29 @@ def test_editions_have_eight_practice_and_six_checkpoint_questions():
         assert (len(edition.practice), len(edition.checkpoint)) == (8, 6)
         assert len(edition.mock) == 12
         assert all(int(item.key.split("-")[1][1:]) <= 3 for item in edition.practice)
+
+
+def test_islands_prefer_the_approved_pilot_questions():
+    pilots = set(
+        json.loads(
+            (
+                ROOT / "backend_resources/question_bank_pilots/g3_math_multipart_2026_12/pilot_meta.json"
+            ).read_text()
+        )["bank_keys"].values()
+    )
+    for edition in editions().values():
+        # About half of each set, as the partition allows (William, 9 December 2026).
+        assert sum(item.key in pilots for item in edition.practice) == 4
+        assert sum(item.key in pilots for item in edition.checkpoint) == 3
+        hard = [item for item in edition.checkpoint if int(item.key.split("-")[1][1:]) >= 4]
+        assert len(hard) == 1 and hard[0].key in pilots
+
+
+def test_role_overrides_only_move_unexposed_pilots_out_of_the_mock_bucket():
+    assert ROLE_OVERRIDES == {"g4-l3-851": "practice"}
+    assert mixed_role("g4-l3-851") == "practice"
+    reserved = {item.key for edition in editions().values() for item in edition.mock}
+    assert not set(ROLE_OVERRIDES) & reserved
 
 
 def test_hard_mixed_items_never_go_to_island_practice():

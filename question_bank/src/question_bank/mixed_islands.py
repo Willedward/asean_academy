@@ -30,13 +30,29 @@ class MixedItem(Model):
     outcomes: dict[str, str] = Field(min_length=2, max_length=3)
 
 
-def mixed_role(key: str) -> Literal["practice", "checkpoint", "mock"]:
+Role = Literal["practice", "checkpoint", "mock"]
+
+# Fixed, named exceptions to the hashed partition (William, 9 December 2026: use the approved pilot
+# questions in the islands, about half of each practice and checkpoint set). The hash puts only 3 of
+# the 13 Secondary 2 pilot questions in the practice bucket, so one approved pilot question from the
+# mock bucket that no paper had used, before any edition was published, moves to practice. Entries
+# are permanent: removing one would let an exposed item change role. Only add an entry for a
+# question that has never appeared in a published edition or paper in its hashed role.
+ROLE_OVERRIDES: dict[str, Role] = {
+    "g4-l3-851": "practice",  # pilot mx2-l3-001, G4 + N5 + N7, difficulty 3
+}
+
+
+def mixed_role(key: str) -> Role:
     """Partition by immutable identity, so a later edition cannot recycle an exposed item.
 
     Hard items (difficulty 4 or 5, which the key encodes and the bank validates) never enter island
     practice: the ones that would have gone there are held for timed mocks, which have almost no
-    other eligible hard questions. Checkpoint and mock buckets are unchanged.
+    other eligible hard questions. Checkpoint and mock buckets are unchanged. ROLE_OVERRIDES lists
+    the only exceptions.
     """
+    if key in ROLE_OVERRIDES:
+        return ROLE_OVERRIDES[key]
     bucket = hashlib.sha256(key.encode()).digest()[0] % 5
     role = "mock" if bucket == 0 else "checkpoint" if bucket == 1 else "practice"
     level = re.match(r"^[a-z0-9]+-l(\d)-", key)

@@ -18,7 +18,10 @@ Rules (William, 9 December 2026):
   are difficulty 4-5 and come only from checkpoint or adaptive-reserve topic pools (never readiness,
   diagnostic or mixed pools), at most two per pool across all papers, spread across topics. Each
   borrowed item records its pool and stays in it.
-- Each edition: 8 practice and 6 checkpoint questions from their own partition buckets.
+- Each edition: 8 practice and 6 checkpoint questions from their own partition buckets, practice at
+  difficulty 3 or below and exactly one hard checkpoint question. The 25 approved pilot questions
+  (pilot_meta.json bank_keys) are preferred, up to half of each set (4 practice, 3 checkpoint).
+  Pilots already in a mock paper stay there.
 """
 
 from __future__ import annotations
@@ -47,6 +50,7 @@ ROOT = Path(__file__).resolve().parents[2]
 COURSES = ROOT / "backend_resources/courses/g3_math"
 BANK = ROOT / "backend_resources/question_bank/g3_math"
 METADATA = ROOT / "backend_resources/question_bank_mixed_metadata"
+PILOT_META = ROOT / "backend_resources/question_bank_pilots/g3_math_multipart_2026_12/pilot_meta.json"
 
 PAPERS = 4
 LEVEL_MARKS = 40
@@ -62,8 +66,7 @@ INSTRUCTIONS = (
     "120 minutes, 80 marks: about 1 minute 30 seconds per mark. Half the marks are Secondary 1 "
     "and half are Secondary 2. Work on paper and enter your final answer for every part. No "
     "calculator, hints or tutor. You can skip questions and come back to them. The timer keeps "
-    "running if you leave. Only final answers are marked. Some ordinary practice questions may "
-    "appear again; the mixed questions are kept for mocks. This practice format follows past "
+    "running if you leave. Only final answers are marked. This practice format follows past "
     "candidates’ reports."
 )
 
@@ -96,16 +99,20 @@ def mixed_topics() -> dict[str, dict[str, str]]:
     return links
 
 
-def pick_diverse(candidates, count, topics_of, preferred=()):
-    """Keep still-valid earlier picks, then add the item whose topics are least covered so far."""
-    chosen = [q for q in candidates if q.stable_key in preferred][:count]
+def pick_diverse(tiers, count, topics_of, chosen=()):
+    """Fill up to count from each (candidates, cap) tier in turn, least-covered topics first.
+
+    A tier's cap is the total size the selection may reach while drawing from it.
+    """
+    chosen = list(chosen)
     used = Counter(t for q in chosen for t in topics_of(q))
-    rest = sorted((q for q in candidates if q not in chosen), key=lambda q: rank(q.stable_key))
-    while len(chosen) < count and rest:
-        best = min(rest, key=lambda q: (sum(used[t] for t in topics_of(q)), rank(q.stable_key)))
-        rest.remove(best)
-        chosen.append(best)
-        used.update(topics_of(best))
+    for candidates, cap in tiers:
+        rest = sorted((q for q in candidates if q not in chosen), key=lambda q: rank(q.stable_key))
+        while len(chosen) < min(count, cap) and rest:
+            best = min(rest, key=lambda q: (sum(used[t] for t in topics_of(q)), rank(q.stable_key)))
+            rest.remove(best)
+            chosen.append(best)
+            used.update(topics_of(best))
     if len(chosen) < count:
         raise SystemExit(f"Only {len(chosen)} of {count} questions are available")
     return chosen
@@ -162,6 +169,7 @@ def build(catalogue):
         for q in b.questions
     }
     links = mixed_topics()
+    pilots = set(json.loads(PILOT_META.read_text())["bank_keys"].values())
     protected, practice_pool = set(), set()
     borrowed_from, borrowable = {}, {"secondary_1": [], "secondary_2": []}
     for course_key, report in catalogue.reports.items():
@@ -198,19 +206,35 @@ def build(catalogue):
             role: [q for q in mixed if mixed_role(q.stable_key) == role]
             for role in ("practice", "checkpoint", "mock")
         }
+        # Approved pilot questions first, up to about half of each set; then earlier picks that are
+        # still valid, for stability; then the least-covered topics.
+        pilot = [q for q in mixed if q.stable_key in pilots]
+        easy = [q for q in by_role["practice"] if q.difficulty <= 3]
         practice = pick_diverse(
-            [q for q in by_role["practice"] if q.difficulty <= 3],
+            [
+                ([q for q in easy if q in pilot], PRACTICE // 2),
+                ([q for q in easy if q.stable_key in {i.key for i in old.practice}], PRACTICE),
+                (easy, PRACTICE),
+            ],
             PRACTICE,
             topics_of,
-            {i.key for i in old.practice},
         )
         practice.sort(key=lambda q: (q.difficulty, rank(q.stable_key)))
-        hard_checkpoint = [q for q in by_role["checkpoint"] if q.difficulty >= 4][:1]
-        checkpoint = hard_checkpoint + pick_diverse(
-            [q for q in by_role["checkpoint"] if q not in hard_checkpoint],
-            CHECKPOINT - len(hard_checkpoint),
+        # Exactly one hard question per checkpoint, a pilot one where there is one.
+        hard_checkpoint = sorted(
+            (q for q in by_role["checkpoint"] if q.difficulty >= 4),
+            key=lambda q: (q not in pilot, rank(q.stable_key)),
+        )[:1]
+        rest = [q for q in by_role["checkpoint"] if q.difficulty <= 3]
+        checkpoint = pick_diverse(
+            [
+                ([q for q in rest if q in pilot], CHECKPOINT // 2),
+                ([q for q in rest if q.stable_key in {i.key for i in old.checkpoint}], CHECKPOINT),
+                (rest, CHECKPOINT),
+            ],
+            CHECKPOINT,
             topics_of,
-            {i.key for i in old.checkpoint},
+            chosen=hard_checkpoint,
         )
         checkpoint.sort(key=lambda q: (q.difficulty, rank(q.stable_key)))
 
