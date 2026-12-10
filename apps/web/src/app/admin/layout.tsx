@@ -51,6 +51,7 @@ function EstablishedAdminLayout({
     ["/admin/invitations", "Invitations"],
     ["/admin/waitlist", "Waiting list"],
     ["/admin/deletion-requests", "Deletion requests"],
+    ["/admin/payments", "Payments"],
     ["/admin/league", "League"],
     ["/admin/audit", "Audit history"],
     ...(academic

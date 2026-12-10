@@ -5,6 +5,7 @@ import {
   BarChart3,
   BookOpenCheck,
   ClipboardList,
+  CreditCard,
   FileQuestion,
   FlaskConical,
   Gauge,
@@ -71,6 +72,7 @@ const links: AdminLink[] = [
   { href: "/admin/invitations", label: "Invitations", icon: Send },
   { href: "/admin/waitlist", label: "Waiting list", icon: ListChecks },
   { href: "/admin/deletion-requests", label: "Deletion requests", icon: Trash2 },
+  { href: "/admin/payments", label: "Payments", icon: CreditCard },
   { href: "/admin/league", label: "League", icon: Trophy },
   { href: "/admin/audit", label: "Audit history", icon: History },
   {
