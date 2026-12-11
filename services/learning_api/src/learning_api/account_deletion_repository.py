@@ -607,7 +607,7 @@ class PostgresAccountDeletionRepository:
                 )
                 connection.execute(
                     """update payment_requests set child_email = 'deleted-' || id::text, birth_month = null,
-                           student_id = null, updated_at = now()
+                           parent_email = null, student_id = null, updated_at = now()
                        where student_id = %(id)s or child_email = %(email)s""",
                     {"id": learner_id, "email": email},
                 )
