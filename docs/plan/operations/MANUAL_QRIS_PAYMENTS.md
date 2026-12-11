@@ -87,6 +87,16 @@ approved payment are never free beta.
 - Parents (on their status page) and learners (on the map) see a renewal reminder in the last 7 days of access.
 - Screenshots are deleted 90 days after a decision. The API does this whenever Payments is opened or a parent sends
   or checks a payment. `uv run python scripts/purge_payment_screenshots.py` in `services/learning_api` runs it by hand.
+  The GitHub workflow **Purge payment screenshots** also runs it every day (02:17 Jakarta time) and can be started
+  from the Actions tab. It skips with a notice until the secret below is added.
+
+### One-time setup: daily screenshot purge
+
+1. In GitHub, open the repository's **Settings › Secrets and variables › Actions › New repository secret**.
+2. Name: `REVIEW_DATABASE_URL`. Value: the same PostgreSQL connection string the review API uses
+   (`ASEAN_ACADEMY_DATABASE_URL` on Render; use the Supabase **session pooler** string, which works from GitHub).
+3. Open **Actions › Purge payment screenshots › Run workflow** once. The log shows only counts, for example
+   `{"expired_requests": 0, "deleted_screenshots": 0}`, never the address.
 - **Download all as CSV** exports every payment for your records. The payment page shows a payment confirmation,
   not a tax invoice; there is no registered company yet.
 - Every approval, rejection, refund, correction and settings change is kept in an audit table.
