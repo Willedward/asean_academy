@@ -340,6 +340,17 @@ def test_paywall_flag_off_changes_nothing_and_on_gates_students(world):
     as_user(on, "child")
     blocked = request(on, "GET", "/api/v1/progress")
     assert blocked.status_code == 403 and blocked.json()["error"]["code"] == "subscription_required"
+    # Every learning area goes through the same enrolled-learner check:
+    # maths practice, progress history, English and the tutor are all gated on the server.
+    for method, path, body in [
+        ("POST", "/api/v1/practice-sessions", {"lesson_key": "n1-lesson-01"}),
+        ("GET", "/api/v1/progress/practice-days", None),
+        ("GET", "/api/v1/english/essay-prompts/current", None),
+        ("GET", "/api/v1/english/essay-feedback/allowance", None),
+    ]:
+        gated = request(on, method, path, json=body) if body is not None else request(on, method, path)
+        assert gated.status_code == 403, (path, gated.status_code)
+        assert gated.json()["error"]["code"] == "subscription_required", path
     me = request(on, "GET", "/api/v1/me").json()
     assert me["access"] == {"allowed": False, "source": "none", "ends_at": None, "renewal_due": False}
 
