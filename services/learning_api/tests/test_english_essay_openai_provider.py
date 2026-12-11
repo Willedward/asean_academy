@@ -332,7 +332,13 @@ def test_cost_uses_cached_input_price_and_rounds_up():
         )
     ).generate(attempt)
     assert result.actual_cost_micros_sgd == 9_108
-    assert result.usage_evidence.valuation_quality == "configured_token_estimate"
+    # A cached-input discount cannot be re-derived from the pinned prices by the ledger.
+    assert result.usage_evidence.valuation_quality == "provider_estimate"
+    uncached = _provider(
+        lambda *a: _response(_valid_output(attempt), input_tokens=4000, output_tokens=701)
+    ).generate(attempt)
+    assert uncached.usage_evidence.valuation_quality == "configured_token_estimate"
+    assert uncached.actual_cost_micros_sgd == 8_000 + 5_608
 
 
 def test_missing_usage_fails_closed_and_wrong_identity_is_refused():
