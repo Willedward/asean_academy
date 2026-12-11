@@ -3600,6 +3600,12 @@ export interface components {
             decided_by_email: string | null;
             /** Duplicate Screenshot */
             duplicate_screenshot: boolean;
+            /** Email Kind */
+            email_kind: ("approved" | "rejected") | null;
+            /** Email Status */
+            email_status: ("pending" | "sent" | "failed") | null;
+            /** Email Updated At */
+            email_updated_at: string | null;
             /** Has Account */
             has_account: boolean;
             /** Invitation Status */
@@ -3613,6 +3619,8 @@ export interface components {
              * Format: date
              */
             parent_agreed_on: string;
+            /** Parent Email */
+            parent_email: string | null;
             /** Parent Name */
             parent_name: string;
             /** Parent Whatsapp */
@@ -4370,6 +4378,31 @@ export interface components {
             /** Unit Key */
             unit_key: string;
         };
+        /**
+         * ChildAccess
+         * @description The child's access to the course and their latest payment. Read-only.
+         */
+        ChildAccess: {
+            /** Active */
+            active: boolean;
+            /** Ends At */
+            ends_at: string | null;
+            /** Latest Payment At */
+            latest_payment_at: string | null;
+            /** Latest Payment Reference */
+            latest_payment_reference: string | null;
+            /** Latest Payment Status */
+            latest_payment_status: ("awaiting_approval" | "approved" | "rejected" | "refunded" | "expired") | null;
+            /** Plan Label */
+            plan_label: string | null;
+            /** Renewal Due */
+            renewal_due: boolean;
+            /**
+             * Source
+             * @enum {string}
+             */
+            source: "paid" | "free_beta" | "staff" | "none";
+        };
         /** ChildEmailPair */
         ChildEmailPair: {
             /** Child Email */
@@ -4390,6 +4423,7 @@ export interface components {
         };
         /** ChildSummary */
         ChildSummary: {
+            access: components["schemas"]["ChildAccess"];
             /** Consents */
             consents: {
                 [key: string]: boolean;
@@ -8312,6 +8346,8 @@ export interface components {
             /** Note */
             note: string;
             parent_agreement: components["schemas"]["ParentAgreement"];
+            /** Parent Email */
+            parent_email?: string | null;
             /** Parent Name */
             parent_name: string;
             /** Parent Whatsapp */
@@ -8684,6 +8720,8 @@ export interface components {
             /** Child Email Confirm */
             child_email_confirm: string;
             parent_agreement: components["schemas"]["ParentAgreement"];
+            /** Parent Email */
+            parent_email?: string | null;
             /** Parent Name */
             parent_name: string;
             /** Parent Whatsapp */

@@ -27,6 +27,7 @@ from .dependencies import (
     LearnerDependency,
 )
 from .guardian_consent import parent_turned_off  # noqa: F401 - shared with the tutor check
+from .paid_access import AccessSource, access_for
 
 ConsentKey = Literal["learning", "aiTutor", "recordings", "monthlyReport", "marketing"]
 CONSENT_KEYS: tuple[str, ...] = ("learning", "aiTutor", "recordings", "monthlyReport", "marketing")
@@ -62,6 +63,20 @@ class ChildProgress(ApiModel):
     latest_readiness_percent: float | None
 
 
+class ChildAccess(ApiModel):
+    """The child's access to the course and their latest payment. Read-only."""
+
+    active: bool
+    source: AccessSource
+    # The plan of the paid access that lasts longest, while any is active.
+    plan_label: str | None
+    ends_at: datetime | None
+    renewal_due: bool
+    latest_payment_status: Literal["awaiting_approval", "approved", "rejected", "refunded", "expired"] | None
+    latest_payment_reference: str | None
+    latest_payment_at: datetime | None
+
+
 class ChildSummary(ApiModel):
     student_id: UUID
     display_name: str | None
@@ -69,6 +84,7 @@ class ChildSummary(ApiModel):
     consents: dict[str, bool]
     progress: ChildProgress
     deletion_requested: bool
+    access: ChildAccess
 
 
 class ChildrenResponse(ApiModel):
@@ -112,8 +128,39 @@ def new_code() -> str:
 
 
 class ParentRepository:
-    def __init__(self, database_url: str):
+    def __init__(self, database_url: str, timezone: str = "Asia/Jakarta"):
         self.database_url = database_url
+        self.timezone = timezone
+
+    def _access(self, connection, student_id: str) -> dict:
+        access = access_for(connection, student_id, self.timezone)
+        # Payments follow the child's account, or their email until the account is linked.
+        owner = """(student_id = %(s)s or (student_id is null and child_email =
+                    (select lower(btrim(email)) from profiles where id = %(s)s)))"""
+        plan = connection.execute(
+            """select r.plan_label from payment_access_grants g join payment_requests r on r.id = g.payment_request_id
+                where g.revoked_at is null and g.starts_at <= now() and g.ends_at > now()
+                  and (g.student_id = %(s)s or (g.student_id is null and g.child_email =
+                       (select lower(btrim(email)) from profiles where id = %(s)s)))
+                order by g.ends_at desc limit 1""",
+            {"s": student_id},
+        ).fetchone()
+        latest = connection.execute(
+            f"""select status, reference, coalesce(decided_at, submitted_at, created_at) as at
+                from payment_requests where {owner}
+                order by coalesce(submitted_at, created_at) desc, id desc limit 1""",
+            {"s": student_id},
+        ).fetchone()
+        return {
+            "active": access.allowed,
+            "source": access.source,
+            "plan_label": plan["plan_label"] if plan and access.source == "paid" else None,
+            "ends_at": access.ends_at,
+            "renewal_due": access.renewal_due,
+            "latest_payment_status": latest["status"] if latest else None,
+            "latest_payment_reference": latest["reference"] if latest else None,
+            "latest_payment_at": latest["at"] if latest else None,
+        }
 
     def _connect(self):
         return psycopg.connect(self.database_url, connect_timeout=10, prepare_threshold=None, row_factory=dict_row)
@@ -236,6 +283,7 @@ class ParentRepository:
                         "latest_readiness_percent": float(readiness["percentage"]) if readiness else None,
                     },
                     "deletion_requested": open_request is not None,
+                    "access": self._access(connection, student),
                 })
         return {"children": result}
 
@@ -319,7 +367,7 @@ def _repository(request: Request) -> ParentRepository:
     url = request.app.state.settings.database_url
     if not url:
         raise HTTPException(503, detail={"code": "parents_unavailable", "message": "Parent accounts are unavailable."})
-    return ParentRepository(url)
+    return ParentRepository(url, request.app.state.settings.learner_timezone)
 
 
 def _safe(call):

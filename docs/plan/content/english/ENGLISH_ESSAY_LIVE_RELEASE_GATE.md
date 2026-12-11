@@ -63,3 +63,35 @@ qualified educator and the responsible privacy/safeguarding owners complete the 
 
 Changing the environment flag alone cannot open feedback. A configured provider/model identity,
 PostgreSQL evidence, a current explicit release and current learner consent are also required.
+
+## Live feedback worker (December 2026)
+
+`learning_api/english_essay_live_worker.py` processes queued provider-candidate attempts with the
+OpenAI adapter. It uses the existing lease queue (`claim_next`, `recover_expired`), validator,
+allowance commit/release and AI call ledger, exactly as the fake worker does. It refuses to run
+unless **all** of these hold, and re-checks them before every batch:
+
+1. `ASEAN_ACADEMY_ENGLISH_ESSAY_WORKER_ENABLED=true` (default `false`);
+2. `ASEAN_ACADEMY_ENGLISH_ESSAY_PROVIDER_NAME=openai`;
+3. `OPENAI_API_KEY` is set; and
+4. this gate's latest decision for the configured provider, model and policy is `released`.
+
+A suspension therefore stops the worker at its next poll. The learner-facing switch
+(`ASEAN_ACADEMY_ENGLISH_ESSAY_FEEDBACK_ENABLED`) still controls whether new requests are queued.
+
+- **Hosting:** when the flag is on, the API starts a daemon thread in its FastAPI lifespan. It
+  polls every `ASEAN_ACADEMY_ENGLISH_ESSAY_WORKER_POLL_SECONDS` (default 30), processes one
+  attempt at a time and stops cleanly on shutdown. No paid Render worker is needed. An attempt cut
+  short by a restart is failed and its reservation released by the lease sweep.
+- **Locally:** `uv run python scripts/run_essay_worker.py --once` runs one batch with the same
+  environment and gates and prints a JSON line of counts or a refusal code.
+- **Prompt:** the claim joins the submission's pinned prompt version, so the provider receives
+  the prompt title, text, instructions and word guidance. Without a database row the prompt is
+  resolved from `backend_resources/english/v1/prompts` by prompt key and revision.
+- **Failures:** the adapter retries one transient transport error and calls the fallback model
+  once when the primary output fails validation. Any remaining failure permanently fails the
+  attempt and releases the reservation; a learner retry creates a fresh attempt.
+- **Cost:** each call pins the primary prices on its ledger row. A configured token estimate is
+  recorded when the ledger can re-derive it; a cached-input discount or a differently priced
+  fallback is recorded as the adapter's estimate. Tokens and cost are kept in both cases.
+- **Logs:** counts and safe codes only; never essays, prompts, learner IDs or provider payloads.

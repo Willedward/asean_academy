@@ -12,6 +12,8 @@ import {
   type PaymentSettingsView,
   readImage,
   rupiah,
+  whatsappLink,
+  whatsappMessage,
 } from "@/lib/api/payments";
 
 const FILTERS = [
@@ -98,6 +100,8 @@ export function AdminPaymentsPanel() {
 
 type Act = (work: () => Promise<unknown>, done?: string) => Promise<void>;
 
+const EMAIL_STATUS = { pending: "sending", sent: "sent", failed: "failed to send" } as const;
+
 function PaymentCard({ payment, act }: { payment: AdminPayment; act: Act }) {
   const [mode, setMode] = useState<"reject" | "paid" | "refund" | "email" | null>(null);
   const base = `payments/${encodeURIComponent(payment.payment_id)}`;
@@ -141,6 +145,7 @@ function PaymentCard({ payment, act }: { payment: AdminPayment; act: Act }) {
         <dl className="m-0 grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 text-sm [&_dd]:m-0 [&_dd]:[overflow-wrap:anywhere] [&_dt]:text-slate-600">
           <dt>Child email</dt><dd className="font-semibold">{payment.child_email}{payment.has_account ? ` · has an account${payment.student_name ? ` (${payment.student_name})` : ""}` : " · no account yet"}</dd>
           <dt>Parent</dt><dd>{payment.parent_name} · <a className="underline" href={`https://wa.me/${whatsapp}`} rel="noreferrer" target="_blank">{payment.parent_whatsapp}</a></dd>
+          {payment.parent_email ? <><dt>Parent email</dt><dd>{payment.parent_email}{payment.email_status ? ` · ${payment.email_kind} email ${EMAIL_STATUS[payment.email_status]}` : ""}</dd></> : null}
           <dt>Reference</dt><dd>{payment.reference}</dd>
           <dt>Sent</dt><dd>{new Date(payment.submitted_at ?? payment.created_at).toLocaleString("en-GB")}</dd>
           <dt>Child born</dt><dd>{payment.birth_month ?? "erased"} · parent agreed {payment.parent_agreed_on}</dd>
@@ -155,6 +160,9 @@ function PaymentCard({ payment, act }: { payment: AdminPayment; act: Act }) {
             type="button" variant="outline">Copy the child&apos;s sign-up link</Button>
         ) : null}
         <div className="flex flex-wrap gap-2 pt-1">
+          <a className="inline-flex items-center rounded-md border border-emerald-600 px-3 py-2 text-sm font-bold text-emerald-800"
+            href={whatsappLink(payment.parent_whatsapp, whatsappMessage(payment, window.location.origin))}
+            rel="noreferrer" target="_blank">Message on WhatsApp</a>
           {payment.status === "awaiting_approval" ? (
             <>
               <Button onClick={() => void act(() => adminRequest(`${base}/approve`, {}), `${payment.reference} approved.`)} type="button">Approve</Button>

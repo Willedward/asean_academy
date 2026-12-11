@@ -21,11 +21,11 @@ import re
 import secrets
 from datetime import UTC, date, datetime, timedelta
 from typing import Annotated, Literal
-from uuid import UUID
+from uuid import UUID, uuid4
 
 import psycopg
 import psycopg.sql
-from fastapi import APIRouter, HTTPException, Query, Request
+from fastapi import APIRouter, BackgroundTasks, HTTPException, Query, Request
 from fastapi.responses import Response
 from psycopg.rows import dict_row
 from psycopg.types.json import Jsonb
@@ -42,8 +42,18 @@ from .admin_repository import BetaOperationsError, PostgresBetaOperationsReposit
 from .contracts import ApiModel
 from .conventions import current_request_id
 from .dependencies import AdminLearnerDependency, AdminWriteRateLimitDependency, rate_limiter
+from .email_sender import OutgoingEmail, email_sender_for
 from .identity import AuthenticatedLearner
 from .paid_access import add_month, end_of_day
+from .payment_emails import (
+    EmailKind,
+    approved_email,
+    build_email,
+    rejected_email,
+    send_payment_email,
+    signup_link,
+)
+from .payment_emails import status_link as parent_status_link
 
 LOGGER = logging.getLogger("learning_api.manual_payments")
 
@@ -115,7 +125,16 @@ class ParentDetails(ChildEmailPair):
     plan_id: UUID
     parent_name: str = Field(min_length=1, max_length=80)
     parent_whatsapp: str = Field(min_length=8, max_length=24)
+    # Optional. Used only to email the parent when the payment is approved or rejected.
+    parent_email: str | None = Field(default=None, max_length=320)
     parent_agreement: ParentAgreement
+
+    @field_validator("parent_email")
+    @classmethod
+    def tidy_parent_email(cls, value: str | None) -> str | None:
+        if value is None or not value.strip():
+            return None
+        return normalize_invitation_email(value)
 
     @field_validator("parent_name")
     @classmethod
@@ -188,6 +207,9 @@ class PaymentStatusView(ApiModel):
     onboarding_code: str | None
 
 
+EmailStatus = Literal["pending", "sent", "failed"]
+
+
 class AdminPayment(ApiModel):
     payment_id: UUID
     reference: str
@@ -195,6 +217,11 @@ class AdminPayment(ApiModel):
     child_email: str
     parent_name: str
     parent_whatsapp: str
+    parent_email: str | None
+    # The latest email to the parent about this payment: pending (sending), sent or failed.
+    email_status: EmailStatus | None
+    email_kind: Literal["approved", "rejected"] | None
+    email_updated_at: datetime | None
     plan_kind: PlanKind
     plan_label: str
     test_date: date | None
@@ -323,6 +350,16 @@ def _digest(token: str) -> str:
     return hashlib.sha256(token.encode()).hexdigest()
 
 
+def status_token(secret: str, payment_id: UUID | str) -> str:
+    """The status token for a form payment that gave a parent email, derived like the onboarding code.
+
+    Deriving it lets a rejection email carry the parent's status link without storing the token.
+    Only its digest is stored, as for every status token.
+    """
+    mac = hmac.new(secret.encode(), f"payment-status:{payment_id}".encode(), hashlib.sha256)
+    return base64.urlsafe_b64encode(mac.digest()).decode().rstrip("=")
+
+
 def _reference() -> str:
     return "NSP-" + "".join(secrets.choice(REFERENCE_ALPHABET) for _ in range(6))
 
@@ -424,7 +461,8 @@ class ManualPaymentRepository:
         return bytes(row["qris_image"]), row["qris_media_type"]
 
     def submit(self, body: PaymentSubmission, image: bytes) -> dict:
-        token = secrets.token_urlsafe(32)
+        payment_id = uuid4()
+        token = status_token(self.secret, payment_id) if body.parent_email else secrets.token_urlsafe(32)
         with self._connect() as connection:
             self.housekeeping(connection)
             settings = connection.execute(
@@ -455,14 +493,15 @@ class ManualPaymentRepository:
                     409,
                 )
             row = connection.execute(
-                """insert into payment_requests (status_token_sha256, reference, child_email, parent_name,
-                       parent_whatsapp, birth_month, parent_agreed_on, parent_notice_version, plan_id, plan_kind,
-                       plan_label, test_date, amount_idr, payment_method, submitted_at)
-                   values (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, now())
+                """insert into payment_requests (id, status_token_sha256, reference, child_email, parent_name,
+                       parent_whatsapp, parent_email, birth_month, parent_agreed_on, parent_notice_version, plan_id,
+                       plan_kind, plan_label, test_date, amount_idr, payment_method, submitted_at)
+                   values (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, now())
                    returning id, reference""",
-                (_digest(token), _reference(), body.child_email, body.parent_name, body.parent_whatsapp,
-                 f"{body.parent_agreement.birth_month}-01", body.parent_agreement.agreed_on, PRIVACY_NOTICE_VERSION,
-                 plan["id"], plan["kind"], plan["label"], plan["test_date"], plan["price_idr"], body.payment_method),
+                (payment_id, _digest(token), _reference(), body.child_email, body.parent_name, body.parent_whatsapp,
+                 body.parent_email, f"{body.parent_agreement.birth_month}-01", body.parent_agreement.agreed_on,
+                 PRIVACY_NOTICE_VERSION, plan["id"], plan["kind"], plan["label"], plan["test_date"],
+                 plan["price_idr"], body.payment_method),
             ).fetchone()
             self._store_screenshot(connection, row["id"], body.screenshot.media_type, image)
         return {"status_token": token, "reference": row["reference"]}
@@ -558,6 +597,10 @@ class ManualPaymentRepository:
             "child_email": row["child_email"],
             "parent_name": row["parent_name"],
             "parent_whatsapp": row["parent_whatsapp"],
+            "parent_email": row["parent_email"],
+            "email_status": row["email_status"],
+            "email_kind": row["email_kind"],
+            "email_updated_at": row["email_updated_at"],
             "plan_kind": row["plan_kind"],
             "plan_label": row["plan_label"],
             "test_date": row["test_date"],
@@ -684,7 +727,54 @@ class ManualPaymentRepository:
             (invitation["invitation_id"], generation, row["id"]),
         ).fetchone()
 
-    def _activate(self, connection, admin, row: dict, request_id: str, *, note: str | None = None) -> None:
+    @staticmethod
+    def _queue_email(connection, row: dict, kind: EmailKind, notify: bool) -> None:
+        """Mark an email as pending in the decision's transaction; it is sent after commit."""
+        if notify and row.get("parent_email"):
+            connection.execute(
+                """update payment_requests set email_status = 'pending', email_kind = %s, email_updated_at = now()
+                   where id = %s""",
+                (kind, row["id"]),
+            )
+
+    def email_for(self, payment_id: UUID | str, kind: EmailKind, web_url: str | None) -> OutgoingEmail | None:
+        """The email for a decision that is still pending, or None when there is nothing to send."""
+        with self._connect() as connection:
+            row = connection.execute(
+                "select * from payment_requests where id = %s", (payment_id,)
+            ).fetchone()
+            if (row is None or not row["parent_email"] or row["email_status"] != "pending"
+                    or row["email_kind"] != kind):
+                return None
+            if kind == "approved":
+                if row["status"] != "approved":
+                    return None
+                view = self._status_view(connection, row)
+                content = approved_email(
+                    reference=row["reference"], plan_label=row["plan_label"],
+                    access_ends_at=view["access_ends_at"], timezone=self.timezone,
+                    child_email=row["child_email"], signup_url=signup_link(web_url, view["onboarding_code"]),
+                    web_url=web_url,
+                )
+            else:
+                if row["status"] != "rejected":
+                    return None
+                token = status_token(self.secret, row["id"])
+                # Only a status token derived at submission can be rebuilt; older links stay with the parent.
+                link = parent_status_link(web_url, token) if _digest(token) == row["status_token_sha256"] else None
+                content = rejected_email(reference=row["reference"], reason=row["rejection_reason"], status_url=link)
+        return build_email(row["parent_email"], content)
+
+    def record_email(self, payment_id: UUID | str, kind: EmailKind, outcome: str) -> None:
+        with self._connect() as connection:
+            connection.execute(
+                """update payment_requests set email_status = %s, email_updated_at = now()
+                   where id = %s and email_kind = %s and email_status = 'pending'""",
+                (outcome, payment_id, kind),
+            )
+
+    def _activate(self, connection, admin, row: dict, request_id: str, *, note: str | None = None,
+                  notify: bool = False) -> None:
         now = datetime.now(UTC)
         connection.execute("select pg_advisory_xact_lock(hashtextextended(%s, 0))",
                            (f"payment-email:{row['child_email']}",))
@@ -703,26 +793,27 @@ class ManualPaymentRepository:
         )
         if student_id is None:
             self._invite(connection, admin, row, request_id)
+        self._queue_email(connection, row, "approved", notify)
 
-    def approve(self, admin, payment_id: UUID, request_id: str) -> dict:
+    def approve(self, admin, payment_id: UUID, request_id: str, *, notify: bool = False) -> dict:
         with self._connect() as connection:
             row = self._lock(connection, payment_id)
             if row["status"] != "awaiting_approval":
                 raise PaymentError("payment_not_awaiting", "Only a payment awaiting approval can be approved.", 409)
-            self._activate(connection, admin, row, request_id)
+            self._activate(connection, admin, row, request_id, notify=notify)
             self._audit(connection, admin, "approve", request_id, payment_id=payment_id)
             return self._admin_row(connection, payment_id)
 
-    def mark_paid(self, admin, payment_id: UUID, note: str, request_id: str) -> dict:
+    def mark_paid(self, admin, payment_id: UUID, note: str, request_id: str, *, notify: bool = False) -> dict:
         with self._connect() as connection:
             row = self._lock(connection, payment_id)
             if row["status"] not in ("awaiting_approval", "rejected", "expired"):
                 raise PaymentError("payment_not_open", "This payment is already approved or refunded.", 409)
-            self._activate(connection, admin, row, request_id, note=note)
+            self._activate(connection, admin, row, request_id, note=note, notify=notify)
             self._audit(connection, admin, "mark_paid", request_id, payment_id=payment_id, details={"note": note})
             return self._admin_row(connection, payment_id)
 
-    def reject(self, admin, payment_id: UUID, reason: str, request_id: str) -> dict:
+    def reject(self, admin, payment_id: UUID, reason: str, request_id: str, *, notify: bool = False) -> dict:
         with self._connect() as connection:
             row = self._lock(connection, payment_id)
             if row["status"] != "awaiting_approval":
@@ -732,6 +823,7 @@ class ManualPaymentRepository:
                        decided_at = now(), updated_at = now() where id = %s""",
                 (reason.strip(), admin.learner_id, payment_id),
             )
+            self._queue_email(connection, row, "rejected", notify)
             self._audit(connection, admin, "reject", request_id, payment_id=payment_id, details={"reason": reason})
             return self._admin_row(connection, payment_id)
 
@@ -792,7 +884,7 @@ class ManualPaymentRepository:
                         details={"from_sha256": _digest(old), "to_sha256": _digest(email)})
             return self._admin_row(connection, payment_id)
 
-    def manual(self, admin, body: ManualPayment, request_id: str) -> dict:
+    def manual(self, admin, body: ManualPayment, request_id: str, *, notify: bool = False) -> dict:
         """A payment that arrived another way (bank transfer, cash): recorded and approved, no screenshot."""
         token = secrets.token_urlsafe(32)
         with self._connect() as connection:
@@ -801,14 +893,15 @@ class ManualPaymentRepository:
                 raise PaymentError("plan_not_found", "No plan with that id.", 404)
             row = connection.execute(
                 """insert into payment_requests (status_token_sha256, reference, child_email, parent_name,
-                       parent_whatsapp, birth_month, parent_agreed_on, parent_notice_version, plan_id, plan_kind,
-                       plan_label, test_date, amount_idr, created_by)
-                   values (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s) returning *""",
+                       parent_whatsapp, parent_email, birth_month, parent_agreed_on, parent_notice_version, plan_id,
+                       plan_kind, plan_label, test_date, amount_idr, created_by)
+                   values (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s) returning *""",
                 (_digest(token), _reference(), body.child_email, body.parent_name, body.parent_whatsapp,
-                 f"{body.parent_agreement.birth_month}-01", body.parent_agreement.agreed_on, PRIVACY_NOTICE_VERSION,
-                 plan["id"], plan["kind"], plan["label"], plan["test_date"], plan["price_idr"], admin.learner_id),
+                 body.parent_email, f"{body.parent_agreement.birth_month}-01", body.parent_agreement.agreed_on,
+                 PRIVACY_NOTICE_VERSION, plan["id"], plan["kind"], plan["label"], plan["test_date"],
+                 plan["price_idr"], admin.learner_id),
             ).fetchone()
-            self._activate(connection, admin, row, request_id, note=body.note)
+            self._activate(connection, admin, row, request_id, note=body.note, notify=notify)
             self._audit(connection, admin, "manual_payment", request_id, payment_id=row["id"],
                         details={"note": body.note})
             return {"payment": self._admin_row(connection, row["id"]), "status_token": token}
@@ -819,7 +912,7 @@ class ManualPaymentRepository:
         out = io.StringIO()
         writer = csv.writer(out)
         columns = ["reference", "status", "created_at", "submitted_at", "decided_at", "decided_by_email",
-                   "child_email", "parent_name", "parent_whatsapp", "plan_label", "plan_kind", "test_date",
+                   "child_email", "parent_name", "parent_whatsapp", "parent_email", "plan_label", "plan_kind", "test_date",
                    "amount_idr", "payment_method", "access_starts_at", "access_ends_at", "access_revoked_at", "rejection_reason",
                    "admin_note"]
         writer.writerow(columns)
@@ -920,6 +1013,22 @@ def _repository(request: Request) -> ManualPaymentRepository:
     if not settings.database_url:
         raise HTTPException(503, detail={"code": "payments_unavailable", "message": "Payments are unavailable."})
     return ManualPaymentRepository(settings.database_url, settings.abuse_hash_secret, settings.learner_timezone)
+
+
+def _email_after_commit(request: Request, tasks: BackgroundTasks, decide, kind: EmailKind) -> dict:
+    """Run a decision with the email marked pending when email is on, then send it after the response.
+
+    The decision has committed before the email is tried, so a send failure cannot undo it.
+    """
+    settings = request.app.state.settings
+    sender = email_sender_for(settings)
+    result = _safe(lambda: decide(sender is not None))
+    view = result.get("payment", result)
+    if sender is not None and view.get("email_status") == "pending":
+        web_url = settings.public_web_url or next(
+            (origin.rstrip("/") for origin in settings.cors_origins if origin.startswith("http")), None)
+        tasks.add_task(send_payment_email, _repository(request), sender, view["payment_id"], kind, web_url)
+    return result
 
 
 def _safe(call):
@@ -1023,24 +1132,25 @@ def payment_screenshot(payment_id: UUID, request: Request, administrator: AdminL
 @router.post("/admin/payments/{payment_id}/approve", operation_id="approvePayment", response_model=AdminPayment,
              summary="Approve: adds access for the child's email, inviting them if they have no account")
 def approve_payment(payment_id: UUID, request: Request, administrator: AdminLearnerDependency,
-                    _rate_limit: AdminWriteRateLimitDependency) -> AdminPayment:
-    return _safe(lambda: _repository(request).approve(administrator, payment_id, current_request_id(request)))
+                    _rate_limit: AdminWriteRateLimitDependency, tasks: BackgroundTasks) -> AdminPayment:
+    return _email_after_commit(request, tasks, lambda notify: _repository(request).approve(
+        administrator, payment_id, current_request_id(request), notify=notify), "approved")
 
 
 @router.post("/admin/payments/{payment_id}/reject", operation_id="rejectPayment", response_model=AdminPayment,
              summary="Reject with a reason the parent sees; they can send a new screenshot")
 def reject_payment(payment_id: UUID, body: RejectBody, request: Request, administrator: AdminLearnerDependency,
-                   _rate_limit: AdminWriteRateLimitDependency) -> AdminPayment:
-    return _safe(lambda: _repository(request).reject(administrator, payment_id, body.reason,
-                                                     current_request_id(request)))
+                   _rate_limit: AdminWriteRateLimitDependency, tasks: BackgroundTasks) -> AdminPayment:
+    return _email_after_commit(request, tasks, lambda notify: _repository(request).reject(
+        administrator, payment_id, body.reason, current_request_id(request), notify=notify), "rejected")
 
 
 @router.post("/admin/payments/{payment_id}/mark-paid", operation_id="markPaymentPaid", response_model=AdminPayment,
              summary="Approve without a screenshot, with a note")
 def mark_payment_paid(payment_id: UUID, body: NoteBody, request: Request, administrator: AdminLearnerDependency,
-                      _rate_limit: AdminWriteRateLimitDependency) -> AdminPayment:
-    return _safe(lambda: _repository(request).mark_paid(administrator, payment_id, body.note,
-                                                        current_request_id(request)))
+                      _rate_limit: AdminWriteRateLimitDependency, tasks: BackgroundTasks) -> AdminPayment:
+    return _email_after_commit(request, tasks, lambda notify: _repository(request).mark_paid(
+        administrator, payment_id, body.note, current_request_id(request), notify=notify), "approved")
 
 
 @router.post("/admin/payments/{payment_id}/refund", operation_id="refundPayment", response_model=AdminPayment,
@@ -1063,8 +1173,9 @@ def correct_child_email(payment_id: UUID, body: ChildEmailPair, request: Request
 @router.post("/admin/payments/manual", operation_id="recordManualPayment", response_model=ManualPaymentResult,
              status_code=201, summary="Record and approve a payment that arrived without the payment page")
 def record_manual_payment(body: ManualPayment, request: Request, administrator: AdminLearnerDependency,
-                          _rate_limit: AdminWriteRateLimitDependency) -> ManualPaymentResult:
-    return _safe(lambda: _repository(request).manual(administrator, body, current_request_id(request)))
+                          _rate_limit: AdminWriteRateLimitDependency, tasks: BackgroundTasks) -> ManualPaymentResult:
+    return _email_after_commit(request, tasks, lambda notify: _repository(request).manual(
+        administrator, body, current_request_id(request), notify=notify), "approved")
 
 
 @router.get("/admin/payment-settings", operation_id="getPaymentSettings", response_model=PaymentSettingsView,

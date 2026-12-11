@@ -331,6 +331,11 @@ class OpenAIEssayFeedbackProvider:
         self._sleep = sleep_seconds
         self._url = url
 
+    @property
+    def pinned_prices(self) -> tuple[int, int]:
+        """Primary input/output prices per million tokens, pinned on each call's ledger row."""
+        return self._prices.input, self._prices.output
+
     # -- request -----------------------------------------------------------------------
 
     def request_payload(self, attempt: dict[str, Any], *, model: str | None = None) -> dict:
@@ -391,9 +396,16 @@ class OpenAIEssayFeedbackProvider:
         input_tokens = sum(c.usage.input_tokens for c in calls)
         output_tokens = sum(c.usage.output_tokens for c in calls)
         cost = sum(c.usage.cost_micros_sgd for c in calls)
+        # The ledger re-derives a configured estimate from the pinned primary prices. A cached-input
+        # discount or a differently priced fallback cannot match that formula, so it is recorded as
+        # the adapter's own estimate instead; tokens and cost are kept either way.
+        input_price, output_price = self.pinned_prices
+        reproducible = cost == _token_cost(input_tokens, input_price) + _token_cost(
+            output_tokens, output_price
+        )
         evidence = CallEvidence(
             "response_received",
-            "configured_token_estimate",
+            "configured_token_estimate" if reproducible else "provider_estimate",
             provider_request_id=chosen.response_id,
             input_tokens=input_tokens,
             output_tokens=output_tokens,

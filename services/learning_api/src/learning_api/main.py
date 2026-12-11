@@ -34,6 +34,7 @@ from .conventions import (
     request_id_from,
 )
 from .course_catalogue import CourseCatalogue
+from .english_essay_live_worker import start_background_worker
 from .identity import E2ETokenVerifier, SupabaseTokenVerifier, TokenVerifier
 from .league import admin_router as league_admin_router
 from .league import router as league_router
@@ -124,7 +125,14 @@ def create_app(
     async def lifespan(app):
         if settings.database_url and settings.environment != "test":
             verify_database_content(settings.database_url, app.state.course_catalogue)
-        yield
+        # Off by default. Refuses to start unless the flag, provider, key and database are set.
+        essay_worker = start_background_worker(settings)
+        app.state.essay_worker = essay_worker
+        try:
+            yield
+        finally:
+            if essay_worker is not None:
+                essay_worker.stop()
 
     application = FastAPI(
         lifespan=lifespan,

@@ -2,6 +2,7 @@
 
 import { type FormEvent, useCallback, useEffect, useState } from "react";
 
+import type { components } from "@/lib/api/schema";
 import { words, type Lang } from "@/living-islands/screens/parent/parent-data";
 import { B, ConsentSwitch } from "@/living-islands/screens/signup/signup-parts";
 import { CONSENTS, type ConsentKey } from "@/living-islands/screens/signup/signup-rules";
@@ -13,7 +14,50 @@ type Child = {
   consents: Record<ConsentKey, boolean>;
   progress: { lessons_started: number; lessons_learned: number; last_active_on: string | null; latest_readiness_percent: number | null };
   deletion_requested: boolean;
+  access: ChildAccess;
 };
+
+type ChildAccess = components["schemas"]["ChildAccess"];
+type Words = ReturnType<typeof words>;
+
+const PAYMENT_STATUS: Record<NonNullable<ChildAccess["latest_payment_status"]>, [string, string]> = {
+  awaiting_approval: ["Waiting for us to check it", "Menunggu kami periksa"],
+  approved: ["Approved", "Disetujui"],
+  rejected: ["Not approved: open your status link to send a new screenshot", "Belum disetujui: buka tautan status Anda untuk mengirim tangkapan layar baru"],
+  refunded: ["Refunded", "Dikembalikan"],
+  expired: ["Closed", "Ditutup"],
+};
+
+/** The child's access and latest payment. Read-only; renewing goes through the public payment page. */
+export function ChildAccessSummary({ access, lang, w }: { access: ChildAccess; lang: Lang; w: Words }) {
+  // Access ends at the start of ends_at, so the last day with access is the day before that moment.
+  const lastDay = access.ends_at
+    ? new Intl.DateTimeFormat(lang === "id" ? "id-ID" : "en-GB", { dateStyle: "medium" }).format(new Date(Date.parse(access.ends_at) - 1))
+    : null;
+  const plan = access.source === "free_beta"
+    ? w.t("Free beta", "Beta gratis")
+    : access.source === "staff" ? w.t("Staff", "Staf") : access.plan_label;
+  return (
+    <>
+      <h3 className={B.h2}>{w.t("Access", "Akses")}</h3>
+      <dl className="m-0 grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 text-[15px] [&_dd]:m-0 [&_dt]:text-[#4e6667]" data-testid="child-access">
+        <dt>{w.t("Plan", "Paket")}</dt>
+        <dd>{access.active ? plan ?? w.t("Active", "Aktif") : w.t("No active plan", "Tidak ada paket aktif")}</dd>
+        {access.active && <><dt>{w.t("Access until", "Akses sampai")}</dt><dd>{lastDay ?? w.t("No end date yet", "Belum ada tanggal akhir")}</dd></>}
+        {access.latest_payment_status && (
+          <><dt>{w.t("Latest payment", "Pembayaran terakhir")}</dt>
+            <dd>{access.latest_payment_reference} · {w.t(...PAYMENT_STATUS[access.latest_payment_status])}</dd></>
+        )}
+      </dl>
+      {access.renewal_due && (
+        <p className={B.soft} role="status">{w.t("Access ends soon. Renew to keep learning without a break.", "Akses segera berakhir. Perpanjang agar belajar tidak terputus.")}</p>
+      )}
+      <div className={B.row}>
+        <a className={B.btnG} href="/pay">{w.t("Subscribe or renew", "Berlangganan atau perpanjang")}</a>
+      </div>
+    </>
+  );
+}
 
 async function call<T>(path: string, init?: RequestInit): Promise<T> {
   const response = await fetch(`/api/v1/${path}`, {
@@ -105,6 +149,7 @@ export function ParentApp({ lang: startLang }: { lang: Lang }) {
               <dt>{w.t("Readiness check", "Tes kesiapan")}</dt>
               <dd>{child.progress.latest_readiness_percent == null ? w.t("Not taken yet", "Belum diambil") : `${Math.round(child.progress.latest_readiness_percent)}%`}</dd>
             </dl>
+            <ChildAccessSummary access={child.access} lang={lang} w={w} />
             <h3 className={B.h2}>{w.t("What you agree to", "Yang Anda setujui")}</h3>
             <div>
               {SHOWN.map((c) => (

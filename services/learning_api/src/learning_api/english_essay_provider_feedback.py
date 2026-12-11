@@ -231,6 +231,9 @@ def process_claimed_provider_feedback_attempt(
         provider_name=claimed["provider_name"],
         model_name=claimed["model_name"],
         policy_version=claimed["policy_version"],
+        # Token-priced providers pin their prices so the ledger can re-check a configured estimate.
+        input_price_micros_sgd=(getattr(provider, "pinned_prices", None) or (None, None))[0],
+        output_price_micros_sgd=(getattr(provider, "pinned_prices", None) or (None, None))[1],
     )
     # A failed evidence insert prevents dispatch. Keep this outside failure/release handling.
     try:
