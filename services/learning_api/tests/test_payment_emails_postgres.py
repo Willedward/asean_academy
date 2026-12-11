@@ -7,7 +7,13 @@ from uuid import uuid4
 import psycopg
 import pytest
 from test_admin import request
-from test_manual_payments_postgres import form, payment_id, status, submit, world  # noqa: F401 - fixture
+from test_manual_payments_postgres import (  # noqa: F401 - fixture
+    form,
+    payment_id,
+    status,
+    submit,
+    world,
+)
 
 from learning_api import manual_payments
 from learning_api.email_sender import EmailError
