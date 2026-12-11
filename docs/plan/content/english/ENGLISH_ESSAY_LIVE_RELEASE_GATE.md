@@ -72,12 +72,13 @@ allowance commit/release and AI call ledger, exactly as the fake worker does. It
 unless **all** of these hold, and re-checks them before every batch:
 
 1. `ASEAN_ACADEMY_ENGLISH_ESSAY_WORKER_ENABLED=true` (default `false`);
-2. `ASEAN_ACADEMY_ENGLISH_ESSAY_PROVIDER_NAME=openai`;
-3. `OPENAI_API_KEY` is set; and
-4. this gate's latest decision for the configured provider, model and policy is `released`.
+2. `ASEAN_ACADEMY_ENGLISH_ESSAY_FEEDBACK_ENABLED=true`, the learner-facing switch;
+3. `ASEAN_ACADEMY_ENGLISH_ESSAY_PROVIDER_NAME=openai`;
+4. `OPENAI_API_KEY` is set; and
+5. this gate's latest decision for the configured provider, model and policy is `released`.
 
-A suspension therefore stops the worker at its next poll. The learner-facing switch
-(`ASEAN_ACADEMY_ENGLISH_ESSAY_FEEDBACK_ENABLED`) still controls whether new requests are queued.
+A suspension therefore stops the worker at its next poll. Turning the learner-facing switch off
+both stops new requests being queued and pauses essays already in the queue.
 
 - **Hosting:** when the flag is on, the API starts a daemon thread in its FastAPI lifespan. It
   polls every `ASEAN_ACADEMY_ENGLISH_ESSAY_WORKER_POLL_SECONDS` (default 30), processes one

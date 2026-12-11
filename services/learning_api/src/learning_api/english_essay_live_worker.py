@@ -45,6 +45,9 @@ MAX_LEASE_SECONDS = 300
 # Each refusal has a safe code an operator can act on.
 REFUSALS = {
     "worker_disabled": f"{WORKER_FLAG} is not true.",
+    "feedback_disabled": (
+        "ASEAN_ACADEMY_ENGLISH_ESSAY_FEEDBACK_ENABLED is not true, so queued essays wait."
+    ),
     "provider_not_openai": "ASEAN_ACADEMY_ENGLISH_ESSAY_PROVIDER_NAME must be openai.",
     "api_key_missing": "OPENAI_API_KEY is not set.",
     "database_missing": "The worker needs ASEAN_ACADEMY_DATABASE_URL.",
@@ -90,6 +93,9 @@ def worker_refusal(settings, release_repository=None) -> str | None:
     """The first unmet condition, or ``None`` when the worker may run. Cheap checks come first."""
     if not settings.english_essay_worker_enabled:
         return "worker_disabled"
+    # Turning learner essay feedback off also pauses jobs that were already queued.
+    if not getattr(settings, "english_essay_feedback_enabled", False):
+        return "feedback_disabled"
     if settings.english_essay_provider_name != OPENAI_ESSAY_PROVIDER:
         return "provider_not_openai"
     if not settings.english_essay_openai_api_key:
