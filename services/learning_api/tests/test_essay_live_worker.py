@@ -33,6 +33,7 @@ def settings(**overrides) -> Settings:
         "log_level": "INFO",
         "database_url": "postgresql://unused.invalid/never_test",
         "english_essay_worker_enabled": True,
+        "english_essay_feedback_enabled": True,
         "english_essay_provider_name": "openai",
         "english_essay_model_name": MODEL,
         "english_essay_openai_api_key": "test-key-not-real",
@@ -72,6 +73,7 @@ def test_worker_flag_defaults_to_false(monkeypatch):
     ("overrides", "release", "reason"),
     [
         ({"english_essay_worker_enabled": False}, "released", "worker_disabled"),
+        ({"english_essay_feedback_enabled": False}, "released", "feedback_disabled"),
         ({"english_essay_provider_name": "disabled"}, "released", "provider_not_openai"),
         ({"english_essay_provider_name": "gemini"}, "released", "provider_not_openai"),
         ({"english_essay_openai_api_key": None}, "released", "api_key_missing"),
