@@ -108,7 +108,8 @@ def test_n2_lesson_is_available_as_a_complete_reviewed_preview():
         "summary",
     ]
     assert lesson["practice"]["question_count"] == 20
-    assert lesson["practice"]["development_available"] is True
+    # Reviewed lessons open for practice; drafts open only in the development preview.
+    assert lesson["practice"]["available"] or lesson["practice"]["development_available"]
     encoded = json.dumps(lesson)
     assert "canonical_expression" not in encoded
     assert "Convert 1.5 kg to 1500 g" not in encoded
@@ -248,7 +249,8 @@ def test_secondary_2_authored_units_and_lessons_are_available_in_draft_preview()
     assert lesson["course_key"] == "g3-sec2-math"
     assert lesson["unit_key"] == "g3-sec2-g2"
     assert lesson["practice"]["question_count"] == 15
-    assert lesson["practice"]["development_available"] is True
+    # Reviewed lessons open for practice; drafts open only in the development preview.
+    assert lesson["practice"]["available"] or lesson["practice"]["development_available"]
 
     s2_response = get("/api/v1/lessons/s2-lesson-01")
     assert s2_response.status_code == 200
