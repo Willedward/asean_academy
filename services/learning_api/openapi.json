@@ -1123,6 +1123,49 @@
             "title": "Duplicate Screenshot",
             "type": "boolean"
           },
+          "email_kind": {
+            "anyOf": [
+              {
+                "enum": [
+                  "approved",
+                  "rejected"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Email Kind"
+          },
+          "email_status": {
+            "anyOf": [
+              {
+                "enum": [
+                  "pending",
+                  "sent",
+                  "failed"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Email Status"
+          },
+          "email_updated_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Email Updated At"
+          },
           "has_account": {
             "title": "Has Account",
             "type": "boolean"
@@ -1163,6 +1206,17 @@
             "format": "date",
             "title": "Parent Agreed On",
             "type": "string"
+          },
+          "parent_email": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Parent Email"
           },
           "parent_name": {
             "title": "Parent Name",
@@ -1270,6 +1324,10 @@
           "child_email",
           "parent_name",
           "parent_whatsapp",
+          "parent_email",
+          "email_status",
+          "email_kind",
+          "email_updated_at",
           "plan_kind",
           "plan_label",
           "test_date",
@@ -3112,6 +3170,106 @@
         "title": "CheckpointProgressResponse",
         "type": "object"
       },
+      "ChildAccess": {
+        "additionalProperties": false,
+        "description": "The child's access to the course and their latest payment. Read-only.",
+        "properties": {
+          "active": {
+            "title": "Active",
+            "type": "boolean"
+          },
+          "ends_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ends At"
+          },
+          "latest_payment_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Latest Payment At"
+          },
+          "latest_payment_reference": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Latest Payment Reference"
+          },
+          "latest_payment_status": {
+            "anyOf": [
+              {
+                "enum": [
+                  "awaiting_approval",
+                  "approved",
+                  "rejected",
+                  "refunded",
+                  "expired"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Latest Payment Status"
+          },
+          "plan_label": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Plan Label"
+          },
+          "renewal_due": {
+            "title": "Renewal Due",
+            "type": "boolean"
+          },
+          "source": {
+            "enum": [
+              "paid",
+              "free_beta",
+              "staff",
+              "none"
+            ],
+            "title": "Source",
+            "type": "string"
+          }
+        },
+        "required": [
+          "active",
+          "source",
+          "plan_label",
+          "ends_at",
+          "renewal_due",
+          "latest_payment_status",
+          "latest_payment_reference",
+          "latest_payment_at"
+        ],
+        "title": "ChildAccess",
+        "type": "object"
+      },
       "ChildEmailPair": {
         "additionalProperties": false,
         "properties": {
@@ -3182,6 +3340,9 @@
       "ChildSummary": {
         "additionalProperties": false,
         "properties": {
+          "access": {
+            "$ref": "#/components/schemas/ChildAccess"
+          },
           "consents": {
             "additionalProperties": {
               "type": "boolean"
@@ -3224,7 +3385,8 @@
           "linked_at",
           "consents",
           "progress",
-          "deletion_requested"
+          "deletion_requested",
+          "access"
         ],
         "title": "ChildSummary",
         "type": "object"
@@ -13606,6 +13768,18 @@
           "parent_agreement": {
             "$ref": "#/components/schemas/ParentAgreement"
           },
+          "parent_email": {
+            "anyOf": [
+              {
+                "maxLength": 320,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Parent Email"
+          },
           "parent_name": {
             "maxLength": 80,
             "minLength": 1,
@@ -14684,6 +14858,18 @@
           },
           "parent_agreement": {
             "$ref": "#/components/schemas/ParentAgreement"
+          },
+          "parent_email": {
+            "anyOf": [
+              {
+                "maxLength": 320,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Parent Email"
           },
           "parent_name": {
             "maxLength": 80,
