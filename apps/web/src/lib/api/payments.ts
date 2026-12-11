@@ -68,3 +68,38 @@ export async function paymentCall<T>(path: string, body?: unknown): Promise<T> {
   if (!response.ok) throw messageFrom(data, response.status);
   return data as T;
 }
+
+/** The last day with access: access ends at the start of `ends_at`. */
+export function lastAccessDay(iso: string | null | undefined): string {
+  if (!iso) return "";
+  return formatDate(new Date(Date.parse(iso) - 1).toISOString());
+}
+
+type WhatsAppPayment = Pick<
+  AdminPayment,
+  "status" | "reference" | "plan_label" | "parent_name" | "child_email" | "access_ends_at" | "rejection_reason" | "onboarding_code"
+>;
+
+/** A short message for the parent, prefilled in WhatsApp from Admin › Payments. */
+export function whatsappMessage(payment: WhatsAppPayment, origin: string): string {
+  const hello = `Hello ${payment.parent_name}, this is NextScholar.`;
+  if (payment.status === "approved") {
+    const until = payment.access_ends_at ? ` Access lasts until ${lastAccessDay(payment.access_ends_at)}.` : "";
+    const signIn = payment.onboarding_code
+      ? `Your child opens this sign-up link and chooses "Continue with Google" with ${payment.child_email}: ${origin}/onboarding?code=${encodeURIComponent(payment.onboarding_code)}`
+      : `Your child signs in at ${origin} with "Continue with Google" using ${payment.child_email}.`;
+    return `${hello} Your payment ${payment.reference} (${payment.plan_label}) is approved.${until} ${signIn}`;
+  }
+  if (payment.status === "rejected") {
+    return `${hello} We could not approve your payment ${payment.reference}. Reason: ${payment.rejection_reason ?? "see your status page"}. Please send a new screenshot from the private status link you saved when you paid.`;
+  }
+  if (payment.status === "awaiting_approval") {
+    return `${hello} We received your payment ${payment.reference} (${payment.plan_label}). We will check it soon and let you know here.`;
+  }
+  return `${hello} About your payment ${payment.reference}: `;
+}
+
+/** A wa.me link that opens a chat with the parent with the message typed in. There is no API; it is only a link. */
+export function whatsappLink(phone: string, message: string): string {
+  return `https://wa.me/${phone.replace(/\D/g, "")}?text=${encodeURIComponent(message)}`;
+}

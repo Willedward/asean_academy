@@ -21,7 +21,7 @@ send a screenshot, and one founder checks it against the bank app. One approval 
 ## What the parent does
 
 On `/pay` they pick a plan, scan the QRIS code, type the amount shown, then send the child's email (twice), their
-name and WhatsApp number, the parent agreement and the screenshot. They get a private status link. They should save
+name and WhatsApp number, optionally their own email, the parent agreement and the screenshot. They get a private status link. They should save
 it: it is the only way back to the payment, and only they have it.
 
 ## Approving
@@ -50,6 +50,47 @@ Other actions:
   straight away, and you get the parent's status link to send them.
 - **Correct child email:** for a typo, before or after approval. Access moves to the corrected email. An unused
   invitation for the old email is revoked, and a new one is made if the new email has no account.
+
+## Telling the parent
+
+- **Message on WhatsApp** (on every payment card) opens a WhatsApp chat with the parent's number and a short message
+  already typed in: received (awaiting approval), approved (plan, last day of access and the child's sign-in steps,
+  with the sign-up link when there is one) or not approved (the reason, and a reminder to use their saved status
+  link). Read it, change it if needed, and press send. Nothing is sent by the app; it is only a link.
+- **Email:** the form has an optional parent email. When email is switched on (below) and the parent gave one, the app
+  emails them after **Approve**, **Mark as paid manually**, **Record a payment without a screenshot** and **Reject**.
+  The approval email gives the plan, the last day of access and the sign-in steps with the sign-up link; the
+  rejection email gives the reason and the parent's private status link. The card shows the email's state:
+  sending, sent or failed to send. A failed email never undoes the decision: send the WhatsApp message instead.
+
+### One-time setup: parent emails (off by default)
+
+Set these on the Render API service, then redeploy. Any SMTP service works; Gmail is the simplest start.
+
+| Variable | Gmail value |
+| --- | --- |
+| `ASEAN_ACADEMY_EMAIL_ENABLED` | `true` |
+| `SMTP_HOST` | `smtp.gmail.com` |
+| `SMTP_PORT` | `587` |
+| `SMTP_USERNAME` | the full Gmail address, for example `nextscholar.id@gmail.com` |
+| `SMTP_PASSWORD` | a 16-character **app password** for that account (spaces are ignored) |
+| `ASEAN_ACADEMY_EMAIL_FROM` | `NextScholar <nextscholar.id@gmail.com>` (must be the same Gmail address) |
+| `ASEAN_ACADEMY_EMAIL_REPLY_TO` | optional, for example `nextscholar1@gmail.com` |
+| `ASEAN_ACADEMY_PUBLIC_WEB_URL` | the web app's address, for example `https://nextscholar-review-web.onrender.com` (defaults to the first CORS origin) |
+
+To make the Gmail app password: sign in to that Google account, turn on **2-Step Verification**
+(myaccount.google.com › Security), then open myaccount.google.com/apppasswords, create one named "NextScholar" and copy
+the 16 characters. Gmail allows about 500 emails a day, which is plenty for the beta.
+
+Other providers use the same variables: Google Workspace (`smtp.gmail.com`, a Workspace app password), Resend
+(`smtp.resend.com`, username `resend`, password an API key, sender on a verified domain) or Brevo
+(`smtp-relay.brevo.com`, the SMTP login and key from the Brevo dashboard). Port 465 (implicit TLS) also works.
+If email is switched on without `SMTP_HOST` and `ASEAN_ACADEMY_EMAIL_FROM`, the API refuses to start, so set them
+together.
+
+Status links in rejection emails work for payments sent after this change (it derives the link from
+`ASEAN_ACADEMY_ABUSE_HASH_SECRET`; changing that secret breaks links in emails already sent, not the parents' saved
+links). For older payments the email asks the parent to use the link they saved.
 
 ## Refunds
 
@@ -85,6 +126,8 @@ approved payment are never free beta.
 ## Reminders and records
 
 - Parents (on their status page) and learners (on the map) see a renewal reminder in the last 7 days of access.
+- A parent with a parent account (`/parent`) sees, for each linked child, the active plan, the last day of access, the
+  same renewal reminder, the latest payment and its status, and a **Subscribe or renew** link to `/pay`.
 - Screenshots are deleted 90 days after a decision. The API does this whenever Payments is opened or a parent sends
   or checks a payment. `uv run python scripts/purge_payment_screenshots.py` in `services/learning_api` runs it by hand.
   The GitHub workflow **Purge payment screenshots** also runs it every day (02:17 Jakarta time) and can be started

@@ -85,6 +85,7 @@ export function PayForm({ onSubmitted }: { onSubmitted?: (result: SubmissionResu
         child_email_confirm: String(form.get("child_email_confirm") ?? ""),
         parent_name: String(form.get("parent_name") ?? ""),
         parent_whatsapp: String(form.get("parent_whatsapp") ?? ""),
+        parent_email: String(form.get("parent_email") ?? "").trim() || null,
         parent_agreement: { birth_month: String(form.get("birth_month") ?? ""), agreed_on: today() },
         agreed_privacy: form.get("agreed_privacy") === "on",
         agreed_tutor: form.get("agreed_tutor") === "on",
@@ -179,6 +180,9 @@ export function PayForm({ onSubmitted }: { onSubmitted?: (result: SubmissionResu
                 </label>
                 <label className={B.fld}>Your WhatsApp number
                   <input autoComplete="tel" className={B.input} inputMode="tel" maxLength={24} name="parent_whatsapp" placeholder="+6281234567890" required />
+                </label>
+                <label className={B.fld}>Your email (optional, so we can email you when we check the payment)
+                  <input autoCapitalize="none" autoComplete="email" className={B.input} inputMode="email" maxLength={320} name="parent_email" type="email" />
                 </label>
                 <fieldset className="m-0 flex flex-col gap-3 rounded-[16px] border border-[#e4e1d8] p-4">
                   <legend className="px-1 text-[15px] font-bold">Parent agreement</legend>
