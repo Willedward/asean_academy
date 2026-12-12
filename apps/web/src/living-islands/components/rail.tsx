@@ -1,9 +1,13 @@
-import { CalendarCheck, Map as MapIcon, Shield, Target, User, Users } from "lucide-react";
+import { CalendarCheck, CircleHelp, Map as MapIcon, Shield, Target, User, Users } from "lucide-react";
+import Link from "next/link";
 
 import { standingHornbillMarkup, type Stage } from "../art/hornbill-art";
 import type { Player } from "../types";
 
 export type RailKey = "map" | "plan" | "practise" | "group" | "league" | "me";
+/** What can be shown as current: a tab, or the Help page (a real learner's "How to use NextScholar"). */
+export type RailActive = RailKey | "help";
+export const HELP_HREF = "/islands/help";
 
 /** What the rail and bars show a real learner: the hornbill's name (no XP or levels yet), and only tabs that open. */
 export interface LiveNav { hornbillName: string; league: boolean }
@@ -20,7 +24,7 @@ const ITEMS: { key: RailKey; label: string; Icon: typeof MapIcon; tbc?: boolean 
 
 /** The left rail on laptop: main sections, then the streak chip and the hornbill chip (level picture, level and XP:
  *  the one score). onChip: the streak chip opens "streak", the hornbill chip opens "quests". */
-export function Rail({ active, player, stage, due, onPick, onChip, streakLabel, streakDim, live }: { active: RailKey; player: Player; stage: Stage; due?: number; onPick?: (k: RailKey) => void; onChip?: (k: "streak" | "quests") => void; streakLabel?: string; streakDim?: boolean; live?: LiveNav }) {
+export function Rail({ active, player, stage, due, onPick, onChip, streakLabel, streakDim, live }: { active: RailActive; player: Player; stage: Stage; due?: number; onPick?: (k: RailKey) => void; onChip?: (k: "streak" | "quests") => void; streakLabel?: string; streakDim?: boolean; live?: LiveNav }) {
   return (
     <nav aria-label="Main" className="flex w-[92px] flex-none flex-col items-center gap-1 border-r border-[#e4e1d8] bg-white py-4">
       <svg viewBox="0 0 40 40" width={40} height={40} aria-label="NextScholar" className="mb-3">
@@ -45,6 +49,10 @@ export function Rail({ active, player, stage, due, onPick, onChip, streakLabel, 
         );
       })}
       <div className="mt-auto flex flex-col items-center gap-2">
+        {live && <Link href={HELP_HREF} aria-current={active === "help" ? "page" : undefined}
+          className={`flex w-[72px] flex-col items-center gap-0.5 rounded-2xl border-[1.5px] py-1.5 text-[13px] font-extrabold text-ns-ink no-underline focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-ns-ink ${active === "help" ? "border-[#f2a93b] bg-[#fdf0d5]" : "border-transparent hover:bg-[#f6f4ee]"}`}>
+          <CircleHelp size={22} aria-hidden />Help
+        </Link>}
         <button type="button" aria-label={`${streakLabel ?? `${player.streakDays} days`} streak`} onClick={() => onChip?.("streak")} className={`cursor-pointer rounded-full border px-2.5 py-1 text-[13px] font-extrabold tabular-nums hover:brightness-95 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-ns-ink ${streakDim ? "border-[#e4e1d8] bg-[#f1efe8] text-ns-muted" : "border-[#e0b65c] bg-[#fdf0d5] text-[#6b4a10]"}`}>{streakLabel ?? `${player.streakDays} days`}</button>
         {/* the one score (critique 8 Nov 2026): the hornbill's level is its face, level picture plus XP */}
         <button type="button" aria-label={live ? `${live.hornbillName}, your hornbill. Open Me` : `Level ${player.level}, ${player.xpTotal.toLocaleString("en-US")} XP, your hornbill. See quests`} onClick={() => (live ? onPick?.("me") : onChip?.("quests"))}

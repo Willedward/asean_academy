@@ -85,9 +85,11 @@ export interface PracticePaperProps {
   /** Port slice 9: the real AI tutor for the current live question. It stays mounted while the question is shown, so
    *  closing the panel keeps the chat; it draws nothing while `open` is false. */
   tutor?: (o: { open: boolean; onClose: () => void }) => ReactNode;
+  /** The tip that points at the AI tutor button: shown after the first wrong try while `due()`, then `seen()` is called. */
+  tutorTip?: { due: () => boolean; seen: () => void };
 }
 
-export function PracticePaper({ questions, mode, pill, stage, xp: xp0, onClose, onFinish, onReport, from, live, reviewReturns, tutor }: PracticePaperProps) {
+export function PracticePaper({ questions, mode, pill, stage, xp: xp0, onClose, onFinish, onReport, from, live, reviewReturns, tutor, tutorTip }: PracticePaperProps) {
   /* phase 19: phone and tablet get the one-column paper (learn-ui PC) and a sticky Check bar */
   const P = usePaper(), compact = useCompact();
   /* phase 21: the free plan counts worked solutions (5 a week) and locks the AI tutor; the full plan changes nothing */
@@ -106,6 +108,7 @@ export function PracticePaper({ questions, mode, pill, stage, xp: xp0, onClose, 
   const [result, setResult] = useState(false);
   const [chat, setChat] = useState<{ open: boolean; log: number[] }>({ open: false, log: [] });
   const [shake, setShake] = useState<number | null>(null);
+  const [tip, setTip] = useState(false);
   const paperRef = useRef<HTMLDivElement>(null);
   /* pacing (W81): when this question appeared, and whether its first wrong answer was too quick to be a real try */
   const t0 = useRef(Date.now());
@@ -143,6 +146,8 @@ export function PracticePaper({ questions, mode, pill, stage, xp: xp0, onClose, 
     setScores((s) => [...s, { key: q.key, title: q.title, got, max: q.marks, gave: next.some((x) => x.st === "shown"), clean: next.every((x) => x.st === "right" && !x.wrong && !x.clues), secs: (Date.now() - t0.current) / 1000, pace, guess: quick.current }]);
   };
 
+  /* the tutor is for lesson practice and reviews; a checkpoint is a test */
+  const tutorPaper = live?.mode === "guided_practice" || live?.mode === "retry_review";
   /* live: one Check marks every part on the server; parts already right are sent again unchanged */
   const liveCheck = async () => {
     if (!live || live.busy) return;
@@ -163,6 +168,7 @@ export function PracticePaper({ questions, mode, pill, stage, xp: xp0, onClose, 
       return { ...s, wrong, st: "wrong", msg: ["no", `Not quite. ${live.attempts + 1 >= 2 ? "Try again or take a hint (hints never cost marks), or tap Show me how to see the working." : "Check your working and try again. Hints never cost marks."}`] };
     });
     setPs(next);
+    if (wrongNow && tutor && tutorPaper && tutorTip?.due()) { setTip(true); tutorTip.seen(); }
     if (wrongNow) { setRoll(0); playSfx("wrong"); setSay((v) => ({ ...v, happy: false, anim: undefined })); return; }
     playSfx("right"); setRoll((x) => x + 1);
     setSay({ text: next.every((x) => !x.wrong && !x.clues) ? "Yes! Right first try." : "Yes! You got there.", happy: true, anim: "hop" });
@@ -230,7 +236,7 @@ export function PracticePaper({ questions, mode, pill, stage, xp: xp0, onClose, 
     finishQ(next);
   };
   const nextQ = () => {
-    if (live) { void live.next(); setChat({ open: false, log: [] }); setSay({ text: "Read the question twice. What is it really asking for?", happy: false }); return; }
+    if (live) { void live.next(); setTip(false); setChat({ open: false, log: [] }); setSay({ text: "Read the question twice. What is it really asking for?", happy: false }); return; }
     if (n + 1 < questions.length) {
       setN(n + 1); setPs(fresh(questions[n + 1]!)); setActive(0); setChat({ open: chat.open, log: [] });
       setSay({ text: "Read the question twice. What is it really asking for?", happy: false });
@@ -248,7 +254,20 @@ export function PracticePaper({ questions, mode, pill, stage, xp: xp0, onClose, 
   /* Calm islands: the week row on the result (today counts: they just practised) */
   const week = useWeek(true);
 
-  const tutorShown = Boolean(tutor && live && !showResult && (live.mode === "guided_practice" || live.mode === "retry_review") && (chat.open || (live.attempts > 0 && !live.attempt?.right)));
+  const tutorShown = Boolean(tutor && live && !showResult && tutorPaper && (chat.open || (live.attempts > 0 && !live.attempt?.right)));
+
+  /* the first wrong try: the hornbill points at the tutor button. Laptop: under the button, one
+     line high so it stays above the question. Phone and tablet, where the
+     button can sit anywhere in a wrapped bar: a strip under the bar. Never takes the focus from the answer box. */
+  const tipCard = tip && tutorShown && !chat.open && (
+    <div role="status" className={cx("flex items-center gap-3 border-2 border-[#f2a93b] bg-[#fdf0d5] p-3 text-left text-[15px] leading-[1.4] font-bold text-[#0f3d40]", ANIM.rise,
+      compact ? "mx-2 mt-2 flex-none rounded-[16px]" : "absolute top-full right-0 z-[50] mt-2.5 w-[500px] rounded-[16px] py-1! shadow-[0_12px_32px_rgb(15_61_64/0.16)]")}>
+      {!compact && <span aria-hidden className="absolute -top-[9px] right-8 size-4 rotate-45 border-t-2 border-l-2 border-[#f2a93b] bg-[#fdf0d5]" />}
+      <span aria-hidden className="flex-none"><HornbillPortrait stage={stage} size={48} mood="happy" /></span>
+      <span className="min-w-0 flex-1">Stuck? Ask the AI tutor. It helps you step by step.</span>
+      <button type="button" onClick={() => setTip(false)} className="min-h-11 flex-none cursor-pointer rounded-[8px] px-2 font-extrabold underline underline-offset-4 focus-visible:outline-3 focus-visible:outline-[#0f3d40]">Got it</button>
+    </div>
+  );
 
   const top = (labelText: string) => (
     <div className={P.top}>
@@ -263,7 +282,10 @@ export function PracticePaper({ questions, mode, pill, stage, xp: xp0, onClose, 
       {!live && <span className={P.xp} title="XP"><span>{xp.toLocaleString("en-US")}</span> XP</span>}
       {!showResult && !live && <button className={P.ask} type="button" aria-pressed={chat.open} onClick={() => { if (planGate("tutor")) return; setChat((c) => ({ ...c, open: !c.open })); }}>{free ? <TutorLockLabel /> : "AI tutor"}</button>}
       {/* live: the tutor opens after a first wrong try, on lesson practice and reviews only (the server checks this too) */}
-      {tutorShown && <button className={P.ask} type="button" aria-pressed={chat.open} onClick={() => setChat((c) => ({ ...c, open: !c.open }))}>AI tutor</button>}
+      {tutorShown && <span className="relative flex-none">
+        <button className={P.ask} type="button" aria-pressed={chat.open} onClick={() => { setTip(false); setChat((c) => ({ ...c, open: !c.open })); }}>AI tutor</button>
+        {!compact && tipCard}
+      </span>}
     </div>
   );
   const buddy = (
@@ -338,6 +360,7 @@ export function PracticePaper({ questions, mode, pill, stage, xp: xp0, onClose, 
     <CompactLayer><div className={P.root} data-ui="study">
       <div className={P.q3} role="dialog" aria-modal="true" aria-label="Practice question">
         {top(`${live?.mode === "retry_review" ? "Review" : "Practice"} · Q${at + 1} of ${count}`)}
+        {compact && tipCard}
         <div className={P.body(chat.open)}>
           {!chat.open && buddy}
           <div className={P.paper("", doneQ)} ref={paperRef}>

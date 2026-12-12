@@ -63,6 +63,7 @@ export default async function MixedIslandPage({
   );
   return (
     <RouteShell
+      learner={{ profile: learner.profile, preferences: learner.preferences }}
       studentId={learner.profile.learner_id}
       today={learner.clock?.local_date ?? pilotDay()}
     >
