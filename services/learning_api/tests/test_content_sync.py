@@ -18,7 +18,17 @@ class Rows:
         self.english_passages = english_passages
         self.current = rows
 
-    def execute(self, query):
+    def execute(self, query, params=None):
+        if "unnest" in query:
+            # The one-number match count that readiness asks the database for.
+            def values(row):
+                return tuple(row.values()) if isinstance(row, dict) else tuple(row)
+
+            stored = {values(row) for row in self.rows}
+            stored |= {("english_question", *values(row)) for row in self.english_questions}
+            stored |= {("english_passage", *values(row)) for row in self.english_passages}
+            self.current = [(sum(row in stored for row in zip(*params, strict=True)),)]
+            return self
         if "english_objective_question_versions" in query:
             self.current = self.english_questions
         elif "english_passage_versions" in query:
@@ -29,6 +39,9 @@ class Rows:
 
     def fetchall(self):
         return self.current
+
+    def fetchone(self):
+        return self.current[0]
 
 
 def imported(catalogue):
