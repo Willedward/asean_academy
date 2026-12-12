@@ -1,8 +1,9 @@
-import { CalendarCheck, Map as MapIcon, Target, User, Users } from "lucide-react";
+import { CalendarCheck, CircleHelp, Map as MapIcon, Target, User, Users } from "lucide-react";
+import Link from "next/link";
 
 import { standingHornbillMarkup, type Stage } from "../art/hornbill-art";
 import type { Player } from "../types";
-import { liveTabs, type LiveNav, type RailKey } from "./rail";
+import { HELP_HREF, liveTabs, type LiveNav, type RailActive, type RailKey } from "./rail";
 import { MusicIcon } from "./icons";
 
 /* ------------------------------------------------------------------------------------------------
@@ -52,6 +53,7 @@ export function TopBar({ player, stage, onChip, onMe, streakLabel, streakDim, mu
         {streakLabel ?? `${player.streakDays} days`}
       </button>
       <span className="flex-1" />
+      {live && <Link href={HELP_HREF} aria-label="Help" className="inline-flex size-11 flex-none items-center justify-center rounded-full border border-[#e4e1d8] bg-white text-ns-ink hover:bg-[#f6f4ee] focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-ns-ink"><CircleHelp size={22} aria-hidden /></Link>}
       {music !== undefined && (
         <button type="button" aria-pressed={music} aria-label={music ? "Music on" : "Music off"} onClick={onMusic}
           className={`inline-flex size-11 flex-none items-center justify-center rounded-full border text-[18px] font-black text-ns-ink ${music ? "border-[#e0b65c] bg-[#fdf0d5]" : "border-[#e4e1d8] bg-white"}`}>
@@ -73,7 +75,7 @@ export function TopBar({ player, stage, onChip, onMe, streakLabel, streakDim, mu
   );
 }
 
-export function BottomBar({ active, due, onPick, live }: { active: RailKey; due?: number; onPick?: (k: RailKey) => void; live?: LiveNav }) {
+export function BottomBar({ active, due, onPick, live }: { active: RailActive; due?: number; onPick?: (k: RailKey) => void; live?: LiveNav }) {
   return (
     <nav aria-label="Main" className="flex flex-none items-stretch justify-around gap-1 border-t border-[#e4e1d8] bg-white px-2 pt-1 pb-[max(6px,env(safe-area-inset-bottom,0px))]">
       {liveTabs(TABS, live).map(({ key, label, Icon }) => {

@@ -10,28 +10,32 @@ import { stageForLevel } from "../art/hornbill-art";
 import { LookContext, STUDY_LOOK, WORLD_LOOK } from "../lib/look";
 import { StudentSession } from "../lib/student-session";
 import { DeviceContext, isCompact, useMeasuredDevice } from "../lib/viewport";
-import { playerFor, useStudent } from "../student-store";
+import { studentProfileFromApi, type ApiProfile } from "../api/profile";
+import type { ApiPreferences } from "../api/progress";
+import { playerFor, studentStore, useStudent } from "../student-store";
 import { BottomBar, TopBar } from "./app-bars";
-import { Rail, type LiveNav, type RailKey } from "./rail";
+import { Rail, type LiveNav, type RailActive, type RailKey } from "./rail";
 
 const PAGES: Partial<Record<RailKey, string>> = { plan: "plan", practise: "practise", me: "me" };
 
 
-export function RouteShell({ studentId, today, active = "map", children }: {
+export function RouteShell({ studentId, today, learner, active = "map", children }: {
   studentId: string;
   today: string;
+  /** The signed-in learner, so the rail shows their own hornbill and its name. */
+  learner: { profile: ApiProfile; preferences: ApiPreferences | null };
   /** The rail and bottom bar tab shown as current. */
-  active?: RailKey;
+  active?: RailActive;
   children: ReactNode;
 }) {
   return (
-    <StudentSession studentId={studentId} today={today} fallback={<p role="status" className="p-8 text-center">Loading</p>}>
+    <StudentSession studentId={studentId} today={today} onStart={() => studentStore.setProfile(studentProfileFromApi(learner.profile, learner.preferences))} fallback={<p role="status" className="p-8 text-center">Loading</p>}>
       <Shell active={active}>{children}</Shell>
     </StudentSession>
   );
 }
 
-function Shell({ active, children }: { active: RailKey; children: ReactNode }) {
+function Shell({ active, children }: { active: RailActive; children: ReactNode }) {
   const student = useStudent();
   const router = useRouter();
   const [ref, device] = useMeasuredDevice<HTMLDivElement>();

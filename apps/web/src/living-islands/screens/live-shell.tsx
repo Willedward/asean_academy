@@ -13,12 +13,14 @@ import { ParentNameContext } from "../components/plan-lock";
 import { Rail, type LiveNav, type RailKey } from "../components/rail";
 import { buildMap } from "../map-builder";
 import { useSoundsSetting } from "../lib/audio";
+import { introSeen, markIntroSeen } from "../lib/intro-seen";
 import { DeviceContext, LiteContext, deviceAsksForLite, isCompact, useMeasuredDevice } from "../lib/viewport";
 import { LookContext, STUDY_LOOK, WORLD_LOOK } from "../lib/look";
 import type { LiveApp } from "../live-app";
 import { SubjectMap } from "./subject-map";
 import { FinalContext } from "./misc/stage-layer";
 import { LayerHiddenContext } from "./compact-layer";
+import { WelcomeTour } from "./help/welcome-tour";
 import { MePage } from "./pages/me-page";
 import { PlanPage } from "./pages/plan-page";
 import { PractisePage } from "./pages/practise-page";
@@ -37,13 +39,16 @@ const SEA: Record<Subject, string> = {
 };
 const isSubject = (s: string | undefined): s is Subject => s === "maths" || s === "english" || s === "patterns";
 
-export function LivingIslandsLive({ live, openOn = "maths", openPage }: { live: LiveApp; /** The subject the map opens on. */ openOn?: Subject; /** A page to open instead of the map. */ openPage?: "plan" | "practise" | "me" }) {
+export function LivingIslandsLive({ live, learnerId, openOn = "maths", openPage }: { live: LiveApp; learnerId: string; /** The subject the map opens on. */ openOn?: Subject; /** A page to open instead of the map. */ openPage?: "plan" | "practise" | "me" }) {
   const student = useStudent();
   const [appRef, device] = useMeasuredDevice<HTMLDivElement>();
   const compact = isCompact(device);
   const [subject, setSubject] = useState<Subject>(openOn);
   const [page, setPage] = useState<{ key: PageKey; tab?: string; subject?: Subject; n: number }>({ key: openPage ?? "map", n: 0 });
   const [goTo, setGoTo] = useState<{ subject: Subject; n: number }>();
+  /* once, on the map. The shell is only drawn in the browser (StudentSession), so storage can be read here */
+  const [welcome, setWelcome] = useState(() => !openPage && !introSeen(learnerId, "welcome"));
+  const closeWelcome = useCallback(() => { markIntroSeen(learnerId, "welcome"); setWelcome(false); }, [learnerId]);
   const [liteOn, setLiteOn] = useState(false);
   const liteAuto = useMemo(() => deviceAsksForLite(), []);
   const sounds = useSoundsSetting();
@@ -165,6 +170,7 @@ export function LivingIslandsLive({ live, openOn = "maths", openPage }: { live: 
                           </div>
                         </LayerHiddenContext.Provider>
                       </div>
+                      {welcome && <WelcomeTour stage={stage} onClose={closeWelcome} />}
                       {student.toast && <div role="status" className="absolute inset-x-3 bottom-4 z-50 rounded-xl bg-ns-dark px-4 py-2 text-center font-bold text-white">{student.toast.text}</div>}
                     </main>
                     {compact && <BottomBar active={railActive} due={live.reviewDue} onPick={pick} live={nav} />}
