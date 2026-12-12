@@ -415,7 +415,7 @@ class CourseCatalogue:
             for reference in unit.lessons:
                 lesson = lesson_by_key[reference.stable_key]
                 material_ready = bool(lesson.sections) and lesson.status == "published"
-                unlocked = not lesson.prerequisite_lessons
+                unlocked = not lesson.prerequisite_lessons and unit.topic_code != "MIXED"
                 lesson_maps.append(
                     CourseLessonMap(
                         stable_key=lesson.stable_key,

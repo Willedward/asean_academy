@@ -18,7 +18,7 @@ from question_bank.course_repository import CourseImporter
 from question_bank.english_repository import EnglishObjectiveImporter
 from question_bank.practice import solution_for
 from test_maths_mocks import published_papers
-from test_mixed_islands import ROOT, build_mixed_catalogue
+from test_mixed_islands import ROOT, build_mixed_catalogue, finish_topic_islands_postgres
 
 from learning_api.config import Settings
 from learning_api.main import create_app
@@ -65,6 +65,7 @@ def main():
                     where v.is_current and c.course_key in ('g3-sec1-math','g3-sec2-math')""",
                     (learner,),
                 )
+            finish_topic_islands_postgres(url, learner)  # the mixed islands open after the rest
             args.output.write_text(
                 json.dumps(
                     {

@@ -260,7 +260,7 @@ export function LivingIslandsApp({
         </p>
       }
     >
-      <LivingIslandsLive live={live} openOn={openOn} openPage={openPage} />
+      <LivingIslandsLive live={live} learnerId={profile.learner_id} openOn={openOn} openPage={openPage} />
     </StudentSession>
   );
 }

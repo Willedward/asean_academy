@@ -156,7 +156,11 @@ class PracticeService:
         if mode not in {"guided_practice", "retry_review"}:
             raise PracticeError("invalid_practice_mode", "Unsupported lesson practice mode.")
         lesson = self.catalogue.lesson(lesson_key)
-        self.progress.assert_lesson_unlocked(lesson_key)
+        if mode == "retry_review" and lesson.unit_key.endswith("-mixed"):
+            # Questions practised before the island was locked must not hold up the review queue.
+            self.progress.assert_course_access(lesson.course_key)
+        else:
+            self.progress.assert_lesson_unlocked(lesson_key)
         active = self.progress.active_session(lesson_key)
         if active is not None:
             summary = self.engine.session_summary(active.session_id)

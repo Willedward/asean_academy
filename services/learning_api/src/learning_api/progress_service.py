@@ -118,17 +118,42 @@ class ProgressService:
         if lesson is None:
             raise ProgressError("lesson_not_found", "The requested lesson was not found.", 404)
         self.assert_course_access(lesson.course_key)
-        records = self._lesson_records()
-        if any(
-            records.get(key) is None
-            or records[key].state not in {"proficient", "mastered"}
-            for key in lesson.prerequisite_lessons
-        ):
+        report = self.catalogue.report_for_lesson(lesson_key)
+        if not self._lesson_unlocked(report, lesson, self._lesson_records()):
             raise ProgressError(
                 "lesson_locked",
-                "Complete the prerequisite lesson practice before starting this lesson.",
+                (
+                    "Finish every island in this level to open Mixed problems."
+                    if self._is_mixed(lesson.unit_key)
+                    else "Complete the prerequisite lesson practice before starting this lesson."
+                ),
                 409,
             )
+
+    @staticmethod
+    def _is_mixed(unit_key: str) -> bool:
+        return unit_key.endswith("-mixed")
+
+    def _topic_islands_done(self, report, records: dict) -> bool:
+        """Every topic island of the level is finished: lessons proficient and checkpoint passed."""
+        return all(
+            (record := records.get(lesson.stable_key)) is not None
+            and record.state in {"proficient", "mastered"}
+            and (record.checkpoint_passed or not unit.checkpoint_question_count)
+            for unit in report.course.units
+            if not self._is_mixed(unit.stable_key)
+            for lesson in unit.lessons
+        )
+
+    def _lesson_unlocked(self, report, lesson, records: dict) -> bool:
+        """A lesson opens after its prerequisites; Mixed problems opens after the whole level."""
+        if self._is_mixed(lesson.unit_key) and not self._topic_islands_done(report, records):
+            return False
+        return all(
+            records.get(key) is not None
+            and records[key].state in {"proficient", "mastered"}
+            for key in lesson.prerequisite_lessons
+        )
 
     def start_lesson(self, lesson_key: str) -> dict:
         lesson = self.catalogue.lesson(lesson_key)
@@ -375,6 +400,8 @@ class ProgressService:
             records.get(key) is not None
             and records[key].state in {"proficient", "mastered"}
             for key in lesson_keys
+        ) and (
+            not self._is_mixed(unit.stable_key) or self._topic_islands_done(report, records)
         )
         if passed:
             state = "passed"
@@ -407,11 +434,7 @@ class ProgressService:
                 key=lambda lesson: (unit_positions[lesson.unit_key], lesson.position),
             )
             for lesson in lessons:
-                unlocked = all(
-                    records.get(key) is not None
-                    and records[key].state in {"proficient", "mastered"}
-                    for key in lesson.prerequisite_lessons
-                )
+                unlocked = self._lesson_unlocked(report, lesson, records)
                 responses.append(
                     self._lesson_response(
                         lesson,
@@ -514,7 +537,7 @@ class ProgressService:
                 (
                     lesson
                     for lesson in progress["lessons"]
-                    if lesson["state"] == "in_progress"
+                    if lesson["state"] == "in_progress" and lesson["unlocked"]
                 ),
                 None,
             )

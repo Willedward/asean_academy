@@ -95,6 +95,58 @@ def test_review_site_shows_draft_editions(year):
     assert preview.report_for_lesson(f"mixed{year}-lesson-01") is not None
 
 
+def finish_topic_islands(database, report, learner="mixed-test-learner", *, leave_out=None):
+    """Pass every topic island's checkpoint except `leave_out`, which stays at Learned."""
+    import sqlite3
+
+    with sqlite3.connect(database) as conn:
+        conn.executemany(
+            """insert or replace into learner_lesson_progress(
+                learner_id, lesson_key, lesson_revision, state, checkpoint_passed, started_at,
+                updated_at) values (?, ?, ?, ?, ?, '2026-12-01', '2026-12-01')""",
+            [
+                (learner, lesson.stable_key, lesson.revision, "proficient", 0)
+                if lesson.unit_key == leave_out
+                else (learner, lesson.stable_key, lesson.revision, "mastered", 1)
+                for lesson in report.lessons
+                if not lesson.unit_key.endswith("-mixed")
+            ],
+        )
+
+
+@pytest.mark.parametrize("year", [1, 2])
+def test_locked_until_every_topic_island_is_finished(tmp_path, mixed_catalogue, year):
+    app = application(tmp_path, mixed_catalogue)
+    report = mixed_catalogue.reports[f"g3-sec{year}-math"]
+    lesson_key = f"mixed{year}-lesson-01"
+
+    def entry():
+        units = request(app, "GET", f"/api/v1/courses/g3-sec{year}-math/map").json()["units"]
+        return units[-1]["lessons"][0]["unlocked"]
+
+    def practise():
+        return request(
+            app,
+            "POST",
+            "/api/v1/practice-sessions",
+            json={"mode": "guided_practice", "lesson_key": lesson_key},
+            headers={"Idempotency-Key": "locked-mixed"},
+        )
+
+    assert entry() is False
+    assert practise().json()["error"]["code"] == "lesson_locked"
+    # One checkpoint still to pass: every lesson is Learned, but the island is not finished.
+    last = [unit.stable_key for unit in report.course.units if unit.topic_code != "MIXED"][-1]
+    finish_topic_islands(tmp_path / "practice.db", report, leave_out=last)
+    assert entry() is False
+    started = request(app, "POST", f"/api/v1/lessons/{lesson_key}/start")
+    assert started.status_code == 409
+    assert "every island" in started.json()["error"]["message"]
+    finish_topic_islands(tmp_path / "practice.db", report)
+    assert entry() is True
+    assert practise().status_code == 201
+
+
 @pytest.mark.parametrize("year", [1, 2])
 def test_full_learner_flow_and_resume_preserve_topic_progress(tmp_path, mixed_catalogue, year):
     app = application(tmp_path, mixed_catalogue)
@@ -102,6 +154,9 @@ def test_full_learner_flow_and_resume_preserve_topic_progress(tmp_path, mixed_ca
     course = request(app, "GET", f"/api/v1/courses/g3-sec{year}-math/map")
     assert course.status_code == 200, course.text
     assert course.json()["units"][-1]["stable_key"] == unit_key
+    finish_topic_islands(
+        tmp_path / "practice.db", mixed_catalogue.reports[f"g3-sec{year}-math"]
+    )
     lesson = request(app, "GET", f"/api/v1/lessons/{lesson_key}").json()
     assert lesson["sections"][0]["type"] == "worked_example"
     assert lesson["practice"]["available"]
@@ -292,6 +347,7 @@ def test_postgres_import_and_both_years_resume(tmp_path, mixed_catalogue, reques
     old_progress = ProgressService(CATALOGUE, PostgresProgressRepository(url), learner)
     for report in CATALOGUE.reports.values():
         old_progress.start_lesson(report.course.units[0].lessons[0].stable_key)
+    finish_topic_islands_postgres(url, learner)
     with psycopg.connect(url) as conn:
         evidence = conn.execute(
             "select lesson_id, lesson_version_id, state from learner_lesson_progress where student_id=%s order by lesson_id",
@@ -353,6 +409,25 @@ def test_postgres_import_and_both_years_resume(tmp_path, mixed_catalogue, reques
             idempotency_key=key + "-answer",
         )
         assert result["correct"]
+
+
+def finish_topic_islands_postgres(url, learner):
+    """Every topic lesson of the learner's enrolled courses is mastered, checkpoints passed."""
+    import psycopg
+
+    with psycopg.connect(url) as conn:
+        conn.execute(
+            """insert into learner_lesson_progress(
+                student_id, lesson_id, lesson_version_id, state, checkpoint_passed)
+            select %s, lesson.id, version.id, 'mastered', true
+            from course_lessons lesson
+            join lateral (select id from lesson_versions where lesson_id = lesson.id
+                order by revision desc limit 1) version on true
+            where lesson.lesson_key not like 'mixed%%'
+            on conflict (student_id, lesson_id)
+            do update set state = 'mastered', checkpoint_passed = true""",
+            (learner,),
+        )
 
 
 def test_mixed_review_queue_and_publication_dependencies(monkeypatch):
