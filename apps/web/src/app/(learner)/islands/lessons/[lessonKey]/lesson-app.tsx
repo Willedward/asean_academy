@@ -68,7 +68,9 @@ function LiveLesson({
       <main id="main-content" className="mx-auto max-w-xl p-8 text-center">
         <h1 className="text-xl font-bold">This lesson is still locked</h1>
         <p className="mt-2">
-          Get the lesson before it to Learned first.{" "}
+          {lesson.unit_key.endsWith("-mixed")
+            ? "Finish every island in this level first."
+            : "Get the lesson before it to Learned first."}{" "}
           <a className="underline" href="/islands">
             Back to the map
           </a>

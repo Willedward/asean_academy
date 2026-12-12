@@ -58,6 +58,14 @@ export default async function MixedIslandPage({
     checkpoint?.last_session_id && checkpoint.state === "in_progress"
       ? `/islands/checkpoints/${checkpoint.last_session_id}`
       : `/islands/checkpoints/start/${unit.stable_key}`;
+  /* It opens once every topic island of the year is done; the server enforces this too. */
+  const topics = course.units.filter((item) => item !== unit);
+  const passed = topics.filter((item) =>
+    progress.checkpoints.some(
+      (cp) => cp.unit_key === item.stable_key && cp.state === "passed",
+    ),
+  ).length;
+  const locked = !lesson.unlocked && checkpoint?.state !== "passed";
   const practised = ["practice_completed", "proficient", "mastered"].includes(
     lesson.progress_state,
   );
@@ -81,6 +89,25 @@ export default async function MixedIslandPage({
             question links two or three topics in parts.
           </p>
         </div>
+        {locked ? (
+          <section className={RS.card} aria-labelledby="mixed-locked">
+            <span className={RS.chip}>Locked</span>
+            <h2 id="mixed-locked" className={RS.h2}>
+              This island is still in the mist
+            </h2>
+            <p className={RS.text}>
+              Finish every Secondary {year} island to open it. An island is
+              finished when you pass its checkpoint.
+            </p>
+            <p className={RS.small}>
+              {passed} of {topics.length} islands finished
+            </p>
+            <Link className={RS.primary} href="/islands">
+              Keep going on the map
+            </Link>
+          </section>
+        ) : (
+          <>
         <section className={RS.card} aria-labelledby="mixed-lesson">
           <span className={practised ? RS.done : RS.chip}>
             Lesson · {LESSON_STATE[lesson.progress_state] ?? "Not started"}
@@ -134,6 +161,8 @@ export default async function MixedIslandPage({
             </p>
           )}
         </section>
+          </>
+        )}
       </div>
     </RouteShell>
   );
