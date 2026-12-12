@@ -6,6 +6,7 @@ import json
 import subprocess
 import sys
 
+GENERATED_FIXTURES = "apps/web/src/fixtures/"
 ALLOWED = {"status", "reviewed_at", "reviewed_by", "review_notes"}
 
 
@@ -24,6 +25,8 @@ def problems(base: str, head: str) -> list[str]:
     changes = git("diff", "--name-status", "--no-renames", "-z", f"{base}...{head}").split("\0")[:-1]
     start = git("merge-base", base, head).strip()
     for kind, path in zip(changes[::2], changes[1::2], strict=True):
+        if kind == "M" and path.startswith(GENERATED_FIXTURES) and path.endswith(".json"):
+            continue  # regenerated from the content; the web job proves they match it
         if kind != "M" or not path.startswith("backend_resources/") or not path.endswith(".json"):
             found.append(f"{path}: only existing content files may change")
             continue
