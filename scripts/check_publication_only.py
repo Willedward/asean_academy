@@ -12,8 +12,23 @@ ALLOWED = {"status", "reviewed_at", "reviewed_by", "review_notes"}
 
 def strip(value):
     if isinstance(value, dict):
-        return {key: strip(item) for key, item in value.items() if key not in ALLOWED}
+        return {
+            key: _without_checksums(item) if key == "source_references" else strip(item)
+            for key, item in value.items()
+            if key not in ALLOWED
+        }
     return [strip(item) for item in value] if isinstance(value, list) else value
+
+
+def _without_checksums(references):
+    # A published source file changes its checksum, so references to it are refreshed too.
+    if not isinstance(references, list):
+        return strip(references)
+    return [
+        {key: item for key, item in reference.items() if key != "sha256"}
+        if isinstance(reference, dict) else reference
+        for reference in references
+    ]
 
 
 def git(*arguments: str) -> str:
