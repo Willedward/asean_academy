@@ -4,6 +4,10 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { focusRing } from "@/beta-kit/components/ui";
 import { AdminAccountDeletion } from "@/components/admin-account-deletion";
+import {
+  AdminBulkCourseMove,
+  type BulkCourseMoveResult,
+} from "@/components/admin-bulk-course-move";
 import { AdminDiagnosticReset } from "@/components/admin-diagnostic-reset";
 import { Button } from "@/components/ui/button";
 import { ApiRequestError } from "@/lib/api/errors";
@@ -760,6 +764,20 @@ export function UsersPanel({ selfId }: { selfId: string }) {
   const { data, error, reload } = useResource<Users>(`users?${query}`);
   return (
     <div className="space-y-5">
+      <AdminBulkCourseMove
+        api={{
+          preview: (courseKey) =>
+            adminRequest(`courses/${encodeURIComponent(courseKey)}/curriculum-migrations`),
+          move: async (body) => {
+            const result = await adminRequest<BulkCourseMoveResult>(
+              "courses/curriculum-migrations",
+              body,
+            );
+            reload();
+            return result;
+          },
+        }}
+      />
       <Search
         onSearch={(value) => {
           setSearch(value);
