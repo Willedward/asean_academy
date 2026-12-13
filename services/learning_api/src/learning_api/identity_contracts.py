@@ -8,6 +8,7 @@ from typing import Literal
 from pydantic import Field
 
 from .contracts import ApiModel
+from .paid_access import AccessView
 
 
 class AcceptInvitationRequest(ApiModel):
@@ -19,7 +20,7 @@ class ProfileResponse(ApiModel):
     learner_id: str
     email: str
     display_name: str | None
-    role: Literal["student", "content_admin", "academic_admin"]
+    role: Literal["student", "content_admin", "academic_admin", "guardian"]
     target_track: str | None
 
 
@@ -51,6 +52,9 @@ class LearnerPreferencesResponse(ApiModel):
     league_nickname_key: str | None
     league_nickname: str | None
     avatar_key: str | None
+    # Monday first; null until the learner makes a study plan.
+    study_days: list[bool] | None = None
+    study_mix: Literal["balanced", "maths", "english"] | None = None
     updated_at: datetime | None
 
 
@@ -63,6 +67,8 @@ class UpdateLearnerPreferencesRequest(ApiModel):
     test_month: str | None = Field(default=None, max_length=20)
     league_nickname_key: str | None = Field(default=None, max_length=80)
     avatar_key: str | None = Field(default=None, max_length=40)
+    study_days: list[bool] | None = Field(default=None, min_length=7, max_length=7)
+    study_mix: str | None = Field(default=None, max_length=20)
 
 
 class SafeNameOption(ApiModel):
@@ -94,6 +100,8 @@ class CurrentLearnerResponse(ApiModel):
     enrolments: list[EnrolmentResponse]
     preferences: LearnerPreferencesResponse
     clock: LearnerClockResponse
+    # Only while the paywall is on; absent otherwise.
+    access: AccessView | None = None
 
 
 class InvitationAcceptanceResponse(CurrentLearnerResponse):

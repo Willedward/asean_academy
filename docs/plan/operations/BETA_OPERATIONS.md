@@ -217,3 +217,16 @@ still needs:
 The API-first student analytics, question metrics and academic-administrator
 role workflow are documented in `ADMIN_ANALYTICS_ROLE_MANAGEMENT.md`. Safe
 database-first rolling releases are documented in `RELEASE_OPERATIONS.md`.
+
+## Inviting a student under 18
+
+1. Send the privacy notice and agreement to the parent, not the student. Use the
+   [approved wording](../product/BETA_PRIVACY_AND_CONSENT_DRAFT_2026_12.md).
+2. Save the parent's own reply in the private folder. Never put their details in the app or the repository.
+3. In `/admin/invitations`, choose **A student under 18**, then enter the birth month and the agreement date. The app refuses
+   students under 12, future dates and invitations that can be used more than once.
+4. Invitations without an agreement cannot be used by students, including unused ones made before this rule. Make a new one.
+
+When the privacy notice changes, update `PRIVACY_NOTICE_VERSION` in `admin_contracts.py` so each invitation records the notice
+its parent agreed to. If a parent takes back the agreement, use the account deletion workflow. It also removes the student's
+email and birth month from old invitations.

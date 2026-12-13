@@ -4,6 +4,7 @@ import re
 import shutil
 
 import pytest
+from conftest import unpublish
 
 from question_bank.diagram_checks import DiagramContext
 from question_bank.diagrams import sec1_mensuration as sm
@@ -756,7 +757,7 @@ def test_every_g5_question_with_a_diagram_is_drawn_or_refused(repository_root):
 def copy_bank(repository_root, tmp_path):
     target = tmp_path / "v1"
     shutil.copytree(repository_root / G5, target, ignore=shutil.ignore_patterns("review_packets"))
-    return target
+    return unpublish(target)
 
 
 def test_applying_all_batches_clears_strict_geometry(repository_root, tmp_path):

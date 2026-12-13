@@ -18,6 +18,7 @@ from ..content_review import (
     student_preview,
 )
 from ..content_review_contracts import (
+    BatchProgress,
     BulkContentReviewerPreviewResponse,
     BulkContentReviewPreviewRequest,
     BulkContentReviewRequest,
@@ -67,6 +68,7 @@ def review_queue(
     batch_id: str | None = Query(default=None, pattern=r"^[a-z0-9-]+$"),
     unit_key: str | None = Query(default=None, pattern=r"^[a-z0-9-]+$"),
     route_key: str | None = Query(default=None, pattern=r"^[a-z0-9-]+$"),
+    batch_progress: BatchProgress | None = None,
     limit: int = Query(default=25, ge=1, le=250),
     offset: int = Query(default=0, ge=0),
 ) -> ContentReviewQueueResponse:
@@ -84,6 +86,7 @@ def review_queue(
             batch_id=batch_id,
             unit_key=unit_key,
             route_key=route_key,
+            batch_progress=batch_progress,
         )
     )
 

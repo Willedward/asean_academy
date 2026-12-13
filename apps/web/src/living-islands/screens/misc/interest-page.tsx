@@ -49,7 +49,7 @@ const ALREADY_NUMBER = "+6281200000000"; // NEW: sample until the API has it (a 
 const FAIL_NUMBER = "+6281299999999"; // NEW: sample only: the pretend send fails, to show "Could not send"
 /** The privacy notice version the consent box agrees to: its "Updated" date. Change it whenever the notice changes.
  *  // NEW: William stores it with each sign-up (F-023). */
-export const CONSENT_VERSION = "2026-10-30";
+export const CONSENT_VERSION = "2026-12-05";
 const SAMPLE_JOINED = { name: "Ibu Rahma", wa: "+62 812 3456 7890" }; // NEW: sample until the API has it
 const DRAFT_KEY = "ns-interest-draft"; // half-typed answers for this tab (never the consent tick)
 type Draft = { who: "parent" | "student"; name: string; wa: string; grade: string; early: boolean };
@@ -498,12 +498,12 @@ function useInterest({ state = "page", lang: lang0 = "en", dev, compact, onJoin,
 
   /* placeholders go through V like every other one on the page, so they show as dashed gold chips (F-092) */
   const privRows: [string, ReactNode][] = [
-    [t("Who we are", "Siapa kami"), <>{t("NextScholar, a practice platform for the ASEAN Scholarship, run by former ASEAN scholars. Contact: ", "NextScholar, platform latihan untuk Beasiswa ASEAN, dijalankan oleh alumni penerima Beasiswa ASEAN. Kontak: ")}<V v="[EMAIL]" />.</>],
+    [t("Who we are", "Siapa kami"), <>{t("NextScholar, a practice platform for the ASEAN Scholarship, run by former ASEAN scholars. Contact: ", "NextScholar, platform latihan untuk Beasiswa ASEAN, dijalankan oleh alumni penerima Beasiswa ASEAN. Kontak: ")}nextscholar1@gmail.com.</>],
     [t("What we collect", "Data yang kami kumpulkan"), t("The parent's name and WhatsApp number, the child's grade, whether a parent or student filled in the form, whether you'd like to try the early version, the date you agreed, and which link brought you (for example Instagram).", "Nama dan nomor WhatsApp orang tua, kelas anak, apakah formulir diisi orang tua atau siswa, apakah Anda ingin mencoba versi awal, tanggal Anda setuju, dan tautan yang membawa Anda (misalnya Instagram).")],
     [t("Why", "Untuk apa"), t("To send the 2027 registration alert and checklist, 3 to 5 messages about the early version and launch, and to offer you a place in the early version if you asked for one.", "Untuk mengirim pengingat pendaftaran 2027 dan daftar periksa, 3 sampai 5 pesan tentang versi awal dan peluncuran, serta menawarkan tempat di versi awal jika Anda memintanya.")],
-    [t("Who sees it", "Siapa yang melihat"), <>{t("Only the NextScholar team. We never sell it or share it with schools, MOE or other companies. ", "Hanya tim NextScholar. Kami tidak pernah menjual atau membagikannya ke sekolah, MOE, atau perusahaan lain. ")}<V v={t("[FORM TOOL]", "[ALAT FORMULIR]")} />{t(" stores it for us.", " menyimpannya untuk kami.")}</>],
+    [t("Who sees it", "Siapa yang melihat"), <>{t("Only the NextScholar team. We never sell it or share it with schools, MOE or other companies. ", "Hanya tim NextScholar. Kami tidak pernah menjual atau membagikannya ke sekolah, MOE, atau perusahaan lain. ")}{t("Our hosting providers store it for us.", " menyimpannya untuk kami.")}</>],
     [t("Children", "Anak-anak"), t("We ask for the parent's contact, not the child's. A student who fills this in confirms their parent knows and agrees.", "Kami meminta kontak orang tua, bukan anak. Siswa yang mengisi formulir ini menyatakan orang tuanya tahu dan setuju.")],
-    [t("How long", "Berapa lama"), t("Until the 2027 selection test is over. Then we delete it, unless you join NextScholar.", "Sampai tes seleksi 2027 selesai. Setelah itu kami hapus, kecuali Anda bergabung dengan NextScholar.")],
+    [t("How long", "Berapa lama"), t("Until we invite you, or for 12 months after you join, whichever comes first. Then we delete it from the list.", "Sampai kami mengundang Anda, atau paling lama 12 bulan sejak Anda mendaftar, mana yang lebih dulu. Setelah itu kami hapus dari daftar.")],
     [t("Your choices", "Pilihan Anda"), t("Reply STOP to any message to stop. Ask us any time to see, fix or delete your details, and we'll do it within 7 days.", "Balas STOP di pesan mana pun untuk berhenti. Minta kapan saja untuk melihat, memperbaiki, atau menghapus data Anda, dan kami lakukan dalam 7 hari.")],
   ];
   /* privacy sheet (F-039): the scrim fades and the sheet rises (phone) or grows (computer) in 220 ms, exits in 160 ms;

@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import os
-import shutil
 import sys
 from pathlib import Path
 from uuid import uuid4
@@ -43,7 +42,7 @@ def _approve(connection, items, reviewer):
 
 
 @pytest.fixture
-def review(tmp_path):
+def review(unpublished_content):
     url = os.getenv("TEST_DATABASE_URL")
     if not url:
         pytest.skip("Requires a migrated and imported disposable database")
@@ -55,12 +54,7 @@ def review(tmp_path):
             "insert into profiles(id, email, role) values (%s, %s, 'academic_admin')",
             (reviewer, f"publisher-{reviewer}@example.test"),
         )
-    root = tmp_path / "repo"
-    shutil.copytree(
-        ROOT / "backend_resources", root / "backend_resources",
-        ignore=shutil.ignore_patterns("review_packets", "sample_papers"),
-    )
-    shutil.copytree(ROOT / "backend_resources/sample_papers", root / "backend_resources/sample_papers")
+    root = unpublished_content
     catalogue = CourseCatalogue(root, allow_drafts=True)
     administrator = AuthenticatedLearner(str(reviewer), "academic_admin", "p@example.test")
     yield url, root, catalogue, administrator
@@ -106,7 +100,7 @@ def _texts(root):
 def test_only_approved_and_requested_content_is_published(review):
     url, root, catalogue, administrator = review
     items = {(item.kind, item.stable_key): item for item in catalogue_review_items(catalogue)}
-    chosen = [items["question", "n1-l2-017"], items["gat_set", "gat-b001-practice-series"]]
+    chosen = [items["question", "n1-l1-019"], items["gat_set", "gat-b001-practice-series"]]
     chosen += [i for i in items.values() if i.kind == "gat_question" and i.batch_id == chosen[1].stable_key]
     chosen += [i for i in items.values() if i.kind == "english_essay_rubric"]
     chosen += [next(i for i in items.values() if i.kind == "english_essay_prompt")]
@@ -123,7 +117,7 @@ def test_only_approved_and_requested_content_is_published(review):
         assert result == {**done["counts"], "gat_question": 2}
         assert publish_requested(connection, root) == {}
     changed = {path.name for path, text in _texts(root).items() if text != before[path]}
-    assert len(changed) == 6 and {"n1-l2-017.json", "catalogue.json"} <= changed
+    assert len(changed) == 6 and {"n1-l1-019.json", "catalogue.json"} <= changed
 
     # Approvals still match after publishing, including prompts that depend on a rubric.
     edited = CourseCatalogue(root, allow_drafts=True)
@@ -131,14 +125,14 @@ def test_only_approved_and_requested_content_is_published(review):
     assert all(after[key].fingerprint == item.fingerprint for key, item in items.items())
 
     # The same revision keeps its content and gains its review date in the database.
-    question = next(q for q in edited.review_questions if q.stable_key == "n1-l2-017")
+    question = next(q for q in edited.review_questions if q.stable_key == "n1-l1-019")
     with psycopg.connect(url) as connection:
         with connection.cursor() as cursor:
             assert QuestionImporter(connection).import_question(cursor, question)["status"] == "unchanged"
             cursor.execute(
                 """select q.status::text, v.reviewed_at is not null from math_questions q
                    join math_question_versions v on v.question_id = q.id and v.is_current
-                   where q.stable_key = 'n1-l2-017'"""
+                   where q.stable_key = 'n1-l1-019'"""
             )
             assert cursor.fetchone() == ("published", True)
         connection.rollback()

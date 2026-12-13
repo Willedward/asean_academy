@@ -6,13 +6,29 @@ import json
 import subprocess
 import sys
 
+GENERATED_FIXTURES = "apps/web/src/fixtures/"
 ALLOWED = {"status", "reviewed_at", "reviewed_by", "review_notes"}
 
 
 def strip(value):
     if isinstance(value, dict):
-        return {key: strip(item) for key, item in value.items() if key not in ALLOWED}
+        return {
+            key: _without_checksums(item) if key == "source_references" else strip(item)
+            for key, item in value.items()
+            if key not in ALLOWED
+        }
     return [strip(item) for item in value] if isinstance(value, list) else value
+
+
+def _without_checksums(references):
+    # A published source file changes its checksum, so references to it are refreshed too.
+    if not isinstance(references, list):
+        return strip(references)
+    return [
+        {key: item for key, item in reference.items() if key != "sha256"}
+        if isinstance(reference, dict) else reference
+        for reference in references
+    ]
 
 
 def git(*arguments: str) -> str:
@@ -24,6 +40,8 @@ def problems(base: str, head: str) -> list[str]:
     changes = git("diff", "--name-status", "--no-renames", "-z", f"{base}...{head}").split("\0")[:-1]
     start = git("merge-base", base, head).strip()
     for kind, path in zip(changes[::2], changes[1::2], strict=True):
+        if kind == "M" and path.startswith(GENERATED_FIXTURES) and path.endswith(".json"):
+            continue  # regenerated from the content; the web job proves they match it
         if kind != "M" or not path.startswith("backend_resources/") or not path.endswith(".json"):
             found.append(f"{path}: only existing content files may change")
             continue

@@ -254,7 +254,7 @@ def test_e1_2_word_family_filters_by_slot_form_and_complete_sentence(english_roo
     assert [len(question.parts) for question in questions] == [1] * 7
     for question, answer in zip(
         questions,
-        ["B", "B", "B", "C", "C", "B", "C"],
+        ["D", "D", "D", "C", "C", "D", "C"],
         strict=True,
     ):
         assert check_english_answer(question.parts[0].response, answer)["correct"]
@@ -795,7 +795,7 @@ def test_e6_task_analysis_preserves_every_prompt_requirement(english_root):
         "single_choice",
         "single_choice",
     ]
-    assert check_english_answer(question.parts[0].response, "B")["correct"]
+    assert check_english_answer(question.parts[0].response, "D")["correct"]
     assert check_english_answer(question.parts[3].response, ["D", "A", "C"])["correct"]
     assert not check_english_answer(question.parts[3].response, ["A", "C"])["correct"]
 
@@ -817,7 +817,7 @@ def test_e6_idea_generation_is_relevant_specific_and_honest(english_root):
         "single_choice",
         "single_choice",
     ]
-    assert check_english_answer(question.parts[0].response, "B")["correct"]
+    assert check_english_answer(question.parts[0].response, "D")["correct"]
     assert check_english_answer(question.parts[2].response, ["C", "A", "B"])["correct"]
     assert check_english_answer(question.parts[4].response, "C")["correct"]
     assert not check_english_answer(question.parts[4].response, "A")["correct"]
@@ -913,7 +913,7 @@ def test_e7_paragraph_purpose_controls_evidence_boundaries_and_progression(engli
         "single_choice",
         "single_choice",
     ]
-    assert check_english_answer(question.parts[0].response, "B")["correct"]
+    assert check_english_answer(question.parts[0].response, "D")["correct"]
     assert check_english_answer(question.parts[1].response, ["C", "A", "B"])["correct"]
     assert not check_english_answer(question.parts[1].response, ["A", "B", "D"])[
         "correct"
@@ -945,7 +945,7 @@ def test_e7_specifics_connect_action_consequence_and_significance(english_root):
     assert not check_english_answer(question.parts[1].response, ["A", "B", "E"])[
         "correct"
     ]
-    assert check_english_answer(question.parts[2].response, "B")["correct"]
+    assert check_english_answer(question.parts[2].response, "D")["correct"]
     assert check_english_answer(question.parts[4].response, "C")["correct"]
     assert check_english_answer(question.parts[5].response, "A")["correct"]
 
@@ -1067,10 +1067,10 @@ def test_e8_precise_vocabulary_aligns_wording_with_meaning_and_evidence(english_
     assert not check_english_answer(question.parts[0].response, ["A", "B", "C"])[
         "correct"
     ]
-    assert check_english_answer(question.parts[1].response, "B")["correct"]
+    assert check_english_answer(question.parts[1].response, "D")["correct"]
     assert check_english_answer(question.parts[2].response, "C")["correct"]
     assert check_english_answer(question.parts[3].response, "A")["correct"]
-    assert check_english_answer(question.parts[4].response, "B")["correct"]
+    assert check_english_answer(question.parts[4].response, "D")["correct"]
     assert check_english_answer(question.parts[5].response, "C")["correct"]
 
 
@@ -1093,9 +1093,9 @@ def test_e8_sentence_variety_preserves_boundaries_agreement_and_reference(englis
         "single_choice",
     ]
     assert check_english_answer(question.parts[0].response, "A")["correct"]
-    assert check_english_answer(question.parts[1].response, "B")["correct"]
+    assert check_english_answer(question.parts[1].response, "C")["correct"]
     assert check_english_answer(question.parts[2].response, "C")["correct"]
-    assert check_english_answer(question.parts[3].response, "B")["correct"]
+    assert check_english_answer(question.parts[3].response, "D")["correct"]
     assert check_english_answer(question.parts[4].response, ["F", "A", "D"])[
         "correct"
     ]
@@ -1216,7 +1216,7 @@ def test_e9_reflection_connects_experience_insight_and_transfer(english_root):
         "single_choice",
         "single_choice",
     ]
-    assert check_english_answer(question.parts[0].response, "B")["correct"]
+    assert check_english_answer(question.parts[0].response, "D")["correct"]
     assert check_english_answer(question.parts[1].response, ["C", "A", "B"])[
         "correct"
     ]
@@ -1224,9 +1224,9 @@ def test_e9_reflection_connects_experience_insight_and_transfer(english_root):
         "correct"
     ]
     assert check_english_answer(question.parts[2].response, "C")["correct"]
-    assert check_english_answer(question.parts[3].response, "B")["correct"]
+    assert check_english_answer(question.parts[3].response, "D")["correct"]
     assert check_english_answer(question.parts[4].response, "C")["correct"]
-    assert check_english_answer(question.parts[5].response, "B")["correct"]
+    assert check_english_answer(question.parts[5].response, "D")["correct"]
 
 
 def test_e9_narrative_builds_an_earned_bounded_change(english_root):
@@ -1420,7 +1420,7 @@ def test_choice_marking_is_exact_and_does_not_call_a_model(english_root):
     question = EnglishObjectiveQuestion.model_validate(payload)
     response = question.parts[0].response
 
-    assert check_english_answer(response, " b ") == {"correct": True, "error": None}
+    assert check_english_answer(response, " d ") == {"correct": True, "error": None}
     assert check_english_answer(response, "A") == {"correct": False, "error": None}
     assert check_english_answer(response, "Z")["error"]
 
@@ -1636,9 +1636,9 @@ def test_e5_reference_chain_group_resolves_people_events_and_labels_exactly(engl
         "single_choice",
         "multiple_response",
     ]
-    assert check_english_answer(question.parts[0].response, "A")["correct"]
+    assert check_english_answer(question.parts[0].response, "D")["correct"]
     assert check_english_answer(question.parts[1].response, "The coastal ecologist.")["correct"]
-    assert check_english_answer(question.parts[2].response, "A")["correct"]
+    assert check_english_answer(question.parts[2].response, "C")["correct"]
     assert check_english_answer(question.parts[5].response, ["D", "A"])["correct"]
     assert not check_english_answer(question.parts[4].response, "A")["correct"]
 
@@ -1661,7 +1661,7 @@ def test_e5_context_synonym_group_preserves_meaning_and_word_class(english_root)
     ]
     assert check_english_answer(question.parts[0].response, "B")["correct"]
     assert check_english_answer(question.parts[1].response, "Cryptic.")["correct"]
-    assert check_english_answer(question.parts[2].response, "A")["correct"]
+    assert check_english_answer(question.parts[2].response, "C")["correct"]
     assert check_english_answer(question.parts[4].response, "CORROBORATED")["correct"]
     assert check_english_answer(question.parts[5].response, ["D", "A"])["correct"]
     assert not check_english_answer(question.parts[5].response, ["A", "E"])["correct"]
@@ -1683,7 +1683,7 @@ def test_e5_stated_evidence_group_locates_and_preserves_explicit_details(english
         "single_choice",
         "single_choice",
     ]
-    assert check_english_answer(question.parts[0].response, "A")["correct"]
+    assert check_english_answer(question.parts[0].response, "D")["correct"]
     assert check_english_answer(question.parts[1].response, "1 metre above ground.")["correct"]
     assert check_english_answer(question.parts[1].response, "1")["correct"]
     assert check_english_answer(question.parts[2].response, "C")["correct"]
@@ -1795,9 +1795,9 @@ def test_e5_checkpoint_pairs_mark_reference_context_and_comparison_exactly(engli
 
 def test_e6_checkpoint_groups_mark_task_decoding_and_planning_exactly(english_root):
     expected = {
-        "ex-l1-010": ["B", ["A", "C", "D"], "C"],
+        "ex-l1-010": ["D", ["A", "C", "D"], "C"],
         "ex-l5-007": ["A", "A"],
-        "ex-l1-011": ["B", "A", "A"],
+        "ex-l1-011": ["D", "A", "A"],
         "ex-l5-008": ["C", "B"],
     }
 
@@ -1915,7 +1915,7 @@ def test_e2_grammar_pilot_covers_boundaries_and_agreement_exactly(english_root):
         "grammar_usage",
         "grammar_usage",
     ]
-    assert check_english_answer(questions[0].parts[0].response, "B")["correct"]
+    assert check_english_answer(questions[0].parts[0].response, "D")["correct"]
     assert check_english_answer(questions[4].parts[0].response, ["B", "A"])["correct"]
     assert not check_english_answer(questions[4].parts[0].response, ["A"])["correct"]
     assert check_english_answer(questions[5].parts[0].response, "A")["correct"]
@@ -2453,7 +2453,7 @@ def test_composition_planning_reviewer_export_contains_prompt_and_all_answers(
     assert result["question_count"] == 1
     assert "The ASEAN Youth Learning Blog" in page
     assert page.count("<strong>Answer:</strong>") == 6
-    assert "<strong>Answer:</strong> B" in page
+    assert "<strong>Answer:</strong> D" in page
     assert "<strong>Answer:</strong> A, C, D" in page
     assert "real past experience or a credible future scenario" in page
 

@@ -1405,6 +1405,7 @@ export function ContentReviewPanel({ academic }: { academic: boolean }) {
     status: "",
     state: "",
     batch: "",
+    progress: "",
     unit: "",
     route: "",
     search: "",
@@ -1415,6 +1416,9 @@ export function ContentReviewPanel({ academic }: { academic: boolean }) {
   const [revision, setRevision] = useState(0);
   const [data, setData] = useState<ContentQueue>();
   const [batchIds, setBatchIds] = useState<string[]>([]);
+  const [batchProgress, setBatchProgress] = useState<
+    Record<string, { total: number; accepted: number; progress: string }>
+  >({});
   const [unitKeys, setUnitKeys] = useState<string[]>([]);
   const [routeKeys, setRouteKeys] = useState<string[]>([]);
   const [releaseManifest, setReleaseManifest] =
@@ -1433,6 +1437,7 @@ export function ContentReviewPanel({ academic }: { academic: boolean }) {
   if (applied.status) query.set("source_status", applied.status);
   if (applied.state) query.set("review_state", applied.state);
   if (applied.batch) query.set("batch_id", applied.batch);
+  if (applied.progress) query.set("batch_progress", applied.progress);
   if (applied.unit) query.set("unit_key", applied.unit);
   if (applied.route) query.set("route_key", applied.route);
   if (applied.search) query.set("search", applied.search);
@@ -1452,6 +1457,14 @@ export function ContentReviewPanel({ academic }: { academic: boolean }) {
         if (active) {
           setData(value);
           setBatchIds(value.batch_ids);
+          setBatchProgress(
+            Object.fromEntries(
+              (value.batch_progress ?? []).map((entry) => [
+                entry.batch_id,
+                entry,
+              ]),
+            ),
+          );
           setUnitKeys(value.unit_keys);
           setRouteKeys(value.route_keys);
           setError(undefined);
@@ -1574,6 +1587,9 @@ export function ContentReviewPanel({ academic }: { academic: boolean }) {
             {batchIds.map((batchId) => (
               <option key={batchId} value={batchId}>
                 {batchId}
+                {batchProgress[batchId]
+                  ? ` (${batchProgress[batchId].accepted}/${batchProgress[batchId].total} accepted)`
+                  : ""}
               </option>
             ))}
           </select>
@@ -1672,6 +1688,22 @@ export function ContentReviewPanel({ academic }: { academic: boolean }) {
             <option value="reviewed">Reviewed</option>
             <option value="published">Published</option>
             <option value="retired">Retired</option>
+          </select>
+        </label>
+        <label>
+          Batch progress
+          <select
+            aria-label="Batch progress"
+            className="mt-1 block w-full rounded-lg border p-2"
+            value={filters.progress}
+            onChange={(event) =>
+              setFilters({ ...filters, progress: event.target.value })
+            }
+          >
+            <option value="">All batches</option>
+            <option value="none">Nothing reviewed yet</option>
+            <option value="partial">Partly reviewed</option>
+            <option value="complete">All accepted</option>
           </select>
         </label>
         <label>

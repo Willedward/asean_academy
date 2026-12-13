@@ -727,6 +727,7 @@ def list_review_queue(
     batch_id: str | None = None,
     unit_key: str | None = None,
     route_key: str | None = None,
+    batch_progress: str | None = None,
 ) -> dict:
     with repository._connect() as connection:
         reviews, lifecycle = _snapshot(connection)
@@ -734,6 +735,7 @@ def list_review_queue(
         _serialize_item(item, reviews, lifecycle) for item in catalogue_review_items(catalogue)
     ]
     batch_ids = sorted({item["batch_id"] for item in items if item["batch_id"] is not None})
+    progress = batch_review_progress(items)
     unit_keys = sorted({item["unit_key"] for item in items if item["unit_key"] is not None})
     route_keys = sorted({key for item in items for key in item["route_keys"]})
     if kind:
@@ -744,6 +746,9 @@ def list_review_queue(
         items = [item for item in items if item["review_state"] == review_state]
     if batch_id:
         items = [item for item in items if item["batch_id"] == batch_id]
+    if batch_progress:
+        wanted = {key for key, value in progress.items() if value["progress"] == batch_progress}
+        items = [item for item in items if item["batch_id"] in wanted]
     if unit_key:
         items = [item for item in items if item["unit_key"] == unit_key]
     if route_key:
@@ -782,12 +787,44 @@ def list_review_queue(
     return {
         "items": items[offset : offset + limit],
         "batch_ids": batch_ids,
+        "batch_progress": [{"batch_id": key, **value} for key, value in sorted(progress.items())],
         "unit_keys": unit_keys,
         "route_keys": route_keys,
         "total": len(items),
         "limit": limit,
         "offset": offset,
     }
+
+
+ACCEPTED_REVIEW_STATES = frozenset({"approved", "publication_requested", "published"})
+
+
+def batch_review_progress(items: list[dict]) -> dict[str, dict]:
+    """Summarise each authoring batch: how many items are accepted, how many touched.
+
+    "complete" means every item is accepted (approved, publication requested or
+    published); "none" means no item has any review decision yet; anything in
+    between, including requested changes, is "partial".
+    """
+    summary: dict[str, dict] = {}
+    for item in items:
+        key = item["batch_id"]
+        if key is None:
+            continue
+        entry = summary.setdefault(key, {"total": 0, "accepted": 0, "reviewed": 0})
+        entry["total"] += 1
+        if item["review_state"] in ACCEPTED_REVIEW_STATES:
+            entry["accepted"] += 1
+        if item["review_state"] != "unreviewed":
+            entry["reviewed"] += 1
+    for entry in summary.values():
+        if entry["accepted"] == entry["total"]:
+            entry["progress"] = "complete"
+        elif entry["reviewed"] == 0:
+            entry["progress"] = "none"
+        else:
+            entry["progress"] = "partial"
+    return summary
 
 
 def _canonical_sha256(value: Any) -> str:

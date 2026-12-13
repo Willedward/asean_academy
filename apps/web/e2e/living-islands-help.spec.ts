@@ -1,5 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
 
+import { INTROS_OFF_KEY } from "../src/living-islands/lib/intro-seen";
 import { correctAnswers, currentQuestion, e2eSecret, isAllNumeric, WRONG_NUMERIC_ANSWER } from "./support/sec3-entry";
 
 /* Living Islands port, slice 9: question reports and the AI maths tutor (the
@@ -131,4 +132,88 @@ test("a learner reports a question and asks the tutor in practice; a checkpoint 
   await expect(tutorButton).toHaveCount(0);
 
   expect(pageErrors).toEqual([]);
+});
+
+/* Runs after the test above, which enrols this learner. The config keeps the introductions closed; here they are on. */
+test("a learner is welcomed once, is shown the tutor after the first wrong try, and can reopen Help", async ({ page }) => {
+  test.setTimeout(3 * 60_000);
+  const signIn = await page.request.post("/auth/e2e-session", {
+    data: { learner_id: learner.learner_id, email: learner.email },
+    headers: { "x-asean-e2e-secret": e2eSecret },
+  });
+  expect(signIn.status()).toBe(200);
+  await page.goto("/islands/help");
+  await page.evaluate((key) => window.localStorage.removeItem(key), INTROS_OFF_KEY);
+
+  await page.goto("/islands");
+  await expect(page.getByRole("dialog", { name: "This is your map" })).toBeVisible();
+  await page.screenshot({ path: "test-results/intro-welcome.png" });
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.getByRole("button", { name: "Next", exact: true }).click();
+  await page.getByRole("button", { name: "Next", exact: true }).click();
+  await expect(page.getByRole("dialog", { name: "Stuck? Get help" })).toBeVisible();
+  await page.screenshot({ path: "test-results/intro-welcome-phone.png" });
+  await page.getByRole("button", { name: "Skip" }).click();
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+  await page.reload();
+  await expect(page.getByRole("link", { name: "Help" })).toBeVisible();
+  await expect(page.getByRole("dialog", { name: "This is your map" })).toHaveCount(0);
+
+  await page.getByRole("link", { name: "Help" }).click();
+  await expect(page.getByRole("heading", { name: "How to use NextScholar" })).toBeVisible();
+  await page.screenshot({ path: "test-results/intro-help-phone.png" });
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await expect(page.getByRole("link", { name: "Help" })).toHaveAttribute("aria-current", "page");
+  await page.screenshot({ path: "test-results/intro-help.png" });
+
+  const sessionId = await startSession(page, { lesson_key: "n1-lesson-01", mode: "guided_practice" });
+  let current = await currentQuestion(page, sessionId);
+  while (current.question && !isAllNumeric(current.question.stable_key)) {
+    await answer(page, sessionId, current.question.stable_key, current.question.revision);
+    current = await currentQuestion(page, sessionId);
+  }
+  const tip = page.getByText("Stuck? Ask the AI tutor.");
+  const wrongTry = async () => {
+    for (const i of Object.keys(correctAnswers(current.question!.stable_key)).keys()) await page.locator(`#qAns${i}`).fill(WRONG_NUMERIC_ANSWER);
+    await page.getByRole("button", { name: /^Check/ }).click();
+    await expect(page.getByText(/^Not quite\./).first()).toBeVisible();
+  };
+  await page.goto(`/islands/practice/${sessionId}`);
+  await expect(page.locator("#qAns0")).toBeVisible();
+  await expect(tip).toHaveCount(0);
+  await wrongTry();
+  await expect(tip).toBeVisible();
+  await page.waitForTimeout(600); /* the tip's rise */
+  await page.screenshot({ path: "test-results/intro-tip.png" });
+  await page.getByRole("button", { name: "Got it" }).click();
+  await expect(tip).toHaveCount(0);
+  await page.reload();
+  await expect(page.getByRole("button", { name: "AI tutor", exact: true })).toBeVisible();
+  await wrongTry();
+  await expect(tip).toHaveCount(0);
+});
+
+test("the tutor tip fits a phone and goes away when the tutor opens", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  const signIn = await page.request.post("/auth/e2e-session", {
+    data: { learner_id: learner.learner_id, email: learner.email },
+    headers: { "x-asean-e2e-secret": e2eSecret },
+  });
+  expect(signIn.status()).toBe(200);
+  /* the practice the test above left open */
+  const sessionId = await startSession(page, { lesson_key: "n1-lesson-01", mode: "guided_practice" });
+  const current = await currentQuestion(page, sessionId);
+  await page.goto(`/islands/practice/${sessionId}`);
+  await page.evaluate((key) => window.localStorage.removeItem(key), INTROS_OFF_KEY);
+  await expect(page.locator("#qAns0")).toBeVisible();
+  for (const i of Object.keys(correctAnswers(current.question!.stable_key)).keys()) await page.locator(`#qAns${i}`).fill(WRONG_NUMERIC_ANSWER);
+  await page.getByRole("button", { name: /^Check/ }).click();
+  const tip = page.getByText("Stuck? Ask the AI tutor.");
+  await expect(tip).toBeVisible();
+  await page.waitForTimeout(600); /* the tip's rise */
+  await page.screenshot({ path: "test-results/intro-tip-phone.png" });
+  await page.getByRole("button", { name: "AI tutor", exact: true }).click();
+  await expect(page.getByLabel("Message the tutor")).toBeVisible();
+  await expect(tip).toHaveCount(0);
 });

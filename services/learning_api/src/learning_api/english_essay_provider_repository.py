@@ -86,6 +86,9 @@ class InMemoryEnglishEssayProviderFeedbackRepository:
                 "rubric_revision": rubric_revision,
                 "rubric_criteria": json.loads(json.dumps(rubric_criteria)),
                 "submission_body": submission["body"],
+                # The worker resolves the prompt text from these, as the PostgreSQL claim does.
+                "prompt_key": submission.get("prompt_key"),
+                "prompt_revision": submission.get("prompt_revision"),
                 "provider_name": provider_name,
                 "model_name": model_name,
                 "policy_version": policy_version,
@@ -245,11 +248,18 @@ class PostgresEnglishEssayProviderFeedbackRepository:
             connection.execute(
                 """
             select submissions.body as submission_body, rubrics.stable_key as rubric_key,
-                   versions.revision as rubric_revision, versions.criteria as rubric_criteria
+                   versions.revision as rubric_revision, versions.criteria as rubric_criteria,
+                   prompts.stable_key as prompt_key, prompt_versions.revision as prompt_revision,
+                   prompt_versions.title as prompt_title, prompt_versions.prompt_text,
+                   prompt_versions.instructions as prompt_instructions,
+                   prompt_versions.word_count_guidance
               from english_essay_provider_feedback_attempts attempts
               join english_essay_submissions submissions on submissions.id=attempts.submission_id
               join english_essay_rubric_versions versions on versions.id=attempts.rubric_version_id
               join english_essay_rubrics rubrics on rubrics.id=versions.rubric_id
+              join english_essay_prompt_versions prompt_versions
+                on prompt_versions.id=submissions.prompt_version_id
+              join english_essay_prompts prompts on prompts.id=prompt_versions.prompt_id
              where attempts.id=%s
         """,
                 (attempt_id,),
@@ -403,21 +413,8 @@ class PostgresEnglishEssayProviderFeedbackRepository:
             ).fetchone()
             if not row:
                 return None
-            source = connection.execute(
-                """
-                select submissions.body as submission_body,
-                       rubrics.stable_key as rubric_key,
-                       versions.revision as rubric_revision,
-                       versions.criteria as rubric_criteria
-                  from english_essay_provider_feedback_attempts attempts
-                  join english_essay_submissions submissions on submissions.id=attempts.submission_id
-                  join english_essay_rubric_versions versions on versions.id=attempts.rubric_version_id
-                  join english_essay_rubrics rubrics on rubrics.id=versions.rubric_id
-                 where attempts.id=%s
-                """,
-                (attempt_id,),
-            ).fetchone()
-            return {**dict(row), **dict(source)}
+            source = self._source(connection, attempt_id)
+            return {**dict(row), **source}
 
     def complete_validated(
         self,

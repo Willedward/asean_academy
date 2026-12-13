@@ -11,7 +11,7 @@ from uuid import UUID
 from .learner_clock import DEFAULT_LEARNER_TIMEZONE, valid_timezone
 
 DEFAULT_REPOSITORY_ROOT = Path(__file__).resolve().parents[4]
-REQUIRED_SCHEMA_REVISION = "202612060065"
+REQUIRED_SCHEMA_REVISION = "202612110080"
 # Catches a model left over from the other provider; names are otherwise free to change.
 _GEMINI_MODEL_PATTERN = re.compile(r"^gemini-", re.IGNORECASE)
 _OPENAI_MODEL_PATTERN = re.compile(r"^(gpt-|chatgpt-|o\d)", re.IGNORECASE)
@@ -33,6 +33,11 @@ def _boolean(name: str, default: bool) -> bool:
     raise RuntimeError(f"{name} must be true or false")
 
 
+def _optional_text(name: str) -> str | None:
+    value = os.getenv(name, "").strip()
+    return value or None
+
+
 def _positive_integer(name: str, default: int) -> int:
     try:
         value = int(os.getenv(name, str(default)))
@@ -51,6 +56,12 @@ def _non_negative_integer(name: str, default: int) -> int:
     if value < 0:
         raise RuntimeError(f"{name} must be a non-negative integer")
     return value
+
+
+def _optional_non_negative_integer(name: str) -> int | None:
+    if not os.getenv(name, "").strip():
+        return None
+    return _non_negative_integer(name, 0)
 
 
 @dataclass(frozen=True, slots=True)
@@ -79,8 +90,13 @@ class Settings:
     essay_job_test_preview_enabled: bool = False
     engagement_test_preview_enabled: bool = False
     rate_limits_enabled: bool = True
+    # The public landing-page sign-up. Off until the page and its wording are approved.
+    waitlist_enabled: bool = False
+    waitlist_early_capacity: int = 30
     # The real league for enrolled learners. Off until the reward rules are approved (January).
     league_enabled: bool = False
+    # The paywall. Off: learner access is unchanged. On: students need paid or free-beta access.
+    paid_access_enabled: bool = False
     abuse_hash_secret: str = "development-only-abuse-hash-secret"
     trust_proxy_headers: bool = False
     max_request_body_bytes: int = 65536
@@ -125,6 +141,30 @@ class Settings:
     english_essay_monthly_cost_limit_micros_sgd: int = 4_000_000
     english_essay_academy_monthly_cost_limit_micros_sgd: int = 500_000_000
     english_essay_max_feedback_cost_micros_sgd: int = 1_000_000
+    # OpenAI essay-feedback adapter. Inert unless english_essay_provider_name == "openai".
+    english_essay_openai_api_key: str | None = None
+    english_essay_fallback_model_name: str | None = None
+    english_essay_input_cost_per_million_micros_sgd: int = 0
+    english_essay_cached_input_cost_per_million_micros_sgd: int | None = None
+    english_essay_output_cost_per_million_micros_sgd: int = 0
+    english_essay_fallback_input_cost_per_million_micros_sgd: int | None = None
+    english_essay_fallback_output_cost_per_million_micros_sgd: int | None = None
+    english_essay_max_output_tokens: int = 3000
+    english_essay_provider_timeout_seconds: int = 45
+    # The live essay-feedback worker: an in-process loop. Off by default; it also refuses to run
+    # unless the provider is OpenAI with a key and the release gate records that provider and model.
+    english_essay_worker_enabled: bool = False
+    english_essay_worker_poll_seconds: int = 30
+    # Parent emails over SMTP (payment approved/rejected). Off by default.
+    email_enabled: bool = False
+    smtp_host: str | None = None
+    smtp_port: int = 587
+    smtp_username: str | None = None
+    smtp_password: str | None = None
+    email_from: str | None = None
+    email_reply_to: str | None = None
+    # The web app's public address, for links in emails. Defaults to the first CORS origin.
+    public_web_url: str | None = None
     # The pilot's calendar for learners without an engagement account. Proposed value,
     # not yet confirmed by William; set ASEAN_ACADEMY_LEARNER_TIMEZONE to change it.
     learner_timezone: str = DEFAULT_LEARNER_TIMEZONE
@@ -242,7 +282,10 @@ class Settings:
             gat_enabled=_boolean("ASEAN_ACADEMY_GAT_ENABLED", False),
             gat_test_preview_enabled=_boolean("ASEAN_ACADEMY_GAT_TEST_PREVIEW_ENABLED", False),
             rate_limits_enabled=_boolean("ASEAN_ACADEMY_RATE_LIMITS_ENABLED", True),
+            waitlist_enabled=_boolean("ASEAN_ACADEMY_WAITLIST_ENABLED", False),
+            waitlist_early_capacity=_positive_integer("ASEAN_ACADEMY_WAITLIST_EARLY_CAPACITY", 30),
             league_enabled=_boolean("ASEAN_ACADEMY_LEAGUE_ENABLED", False),
+            paid_access_enabled=_boolean("ASEAN_ACADEMY_PAID_ACCESS_ENABLED", False),
             abuse_hash_secret=os.getenv(
                 "ASEAN_ACADEMY_ABUSE_HASH_SECRET",
                 "development-only-abuse-hash-secret",
@@ -378,6 +421,56 @@ class Settings:
                 "ASEAN_ACADEMY_ENGLISH_ESSAY_MAX_FEEDBACK_COST_MICROS_SGD",
                 1_000_000,
             ),
+            english_essay_openai_api_key=(
+                value if (value := os.getenv("OPENAI_API_KEY", "").strip()) else None
+            ),
+            english_essay_fallback_model_name=(
+                value
+                if (value := os.getenv("ASEAN_ACADEMY_ENGLISH_ESSAY_FALLBACK_MODEL_NAME", "").strip())
+                else None
+            ),
+            english_essay_input_cost_per_million_micros_sgd=_non_negative_integer(
+                "ASEAN_ACADEMY_ENGLISH_ESSAY_INPUT_COST_PER_MILLION_MICROS_SGD", 0
+            ),
+            english_essay_cached_input_cost_per_million_micros_sgd=_optional_non_negative_integer(
+                "ASEAN_ACADEMY_ENGLISH_ESSAY_CACHED_INPUT_COST_PER_MILLION_MICROS_SGD"
+            ),
+            english_essay_output_cost_per_million_micros_sgd=_non_negative_integer(
+                "ASEAN_ACADEMY_ENGLISH_ESSAY_OUTPUT_COST_PER_MILLION_MICROS_SGD", 0
+            ),
+            english_essay_fallback_input_cost_per_million_micros_sgd=_optional_non_negative_integer(
+                "ASEAN_ACADEMY_ENGLISH_ESSAY_FALLBACK_INPUT_COST_PER_MILLION_MICROS_SGD"
+            ),
+            english_essay_fallback_output_cost_per_million_micros_sgd=_optional_non_negative_integer(
+                "ASEAN_ACADEMY_ENGLISH_ESSAY_FALLBACK_OUTPUT_COST_PER_MILLION_MICROS_SGD"
+            ),
+            english_essay_max_output_tokens=_positive_integer(
+                "ASEAN_ACADEMY_ENGLISH_ESSAY_MAX_OUTPUT_TOKENS", 3000
+            ),
+            english_essay_provider_timeout_seconds=_positive_integer(
+                "ASEAN_ACADEMY_ENGLISH_ESSAY_PROVIDER_TIMEOUT_SECONDS", 45
+            ),
+            english_essay_worker_enabled=_boolean(
+                "ASEAN_ACADEMY_ENGLISH_ESSAY_WORKER_ENABLED", False
+            ),
+            english_essay_worker_poll_seconds=_positive_integer(
+                "ASEAN_ACADEMY_ENGLISH_ESSAY_WORKER_POLL_SECONDS", 30
+            ),
+            email_enabled=_boolean("ASEAN_ACADEMY_EMAIL_ENABLED", False),
+            smtp_host=_optional_text("SMTP_HOST"),
+            smtp_port=_positive_integer("SMTP_PORT", 587),
+            smtp_username=_optional_text("SMTP_USERNAME"),
+            # Gmail shows app passwords in groups of four; spaces are never part of a password.
+            smtp_password=(
+                value.replace(" ", "")
+                if (value := os.getenv("SMTP_PASSWORD", "").strip())
+                else None
+            ),
+            email_from=_optional_text("ASEAN_ACADEMY_EMAIL_FROM"),
+            email_reply_to=_optional_text("ASEAN_ACADEMY_EMAIL_REPLY_TO"),
+            public_web_url=(
+                value.rstrip("/") if (value := _optional_text("ASEAN_ACADEMY_PUBLIC_WEB_URL")) else None
+            ),
         )
         if environment in {"preview", "production"}:
             if not settings.supabase_url:
@@ -414,6 +507,28 @@ class Settings:
         ):
             raise RuntimeError(
                 "Live English essay feedback requires PostgreSQL and an explicit provider/model identity"
+            )
+        if (
+            settings.english_essay_feedback_enabled
+            and settings.english_essay_provider_name == "openai"
+            and not settings.english_essay_openai_api_key
+        ):
+            raise RuntimeError("OpenAI essay feedback requires OPENAI_API_KEY")
+        if settings.email_enabled and not (settings.smtp_host and settings.email_from):
+            raise RuntimeError(
+                "ASEAN_ACADEMY_EMAIL_ENABLED requires SMTP_HOST and ASEAN_ACADEMY_EMAIL_FROM"
+            )
+        if settings.email_enabled and bool(settings.smtp_username) != bool(settings.smtp_password):
+            raise RuntimeError("SMTP_USERNAME and SMTP_PASSWORD must be set together")
+        if settings.smtp_port > 65535:
+            raise RuntimeError("SMTP_PORT must be a valid port")
+        if settings.public_web_url and not re.fullmatch(r"https?://[^\s/]+", settings.public_web_url):
+            raise RuntimeError("ASEAN_ACADEMY_PUBLIC_WEB_URL must be an origin such as https://example.com")
+        if settings.english_essay_max_output_tokens > 32_000:
+            raise RuntimeError("ASEAN_ACADEMY_ENGLISH_ESSAY_MAX_OUTPUT_TOKENS must be at most 32000")
+        if settings.english_essay_provider_timeout_seconds > 300:
+            raise RuntimeError(
+                "ASEAN_ACADEMY_ENGLISH_ESSAY_PROVIDER_TIMEOUT_SECONDS must be at most 300"
             )
         if settings.tutor_provider not in {"disabled", "synthetic", "gemini", "openai"}:
             raise RuntimeError(

@@ -74,11 +74,14 @@ def preview_transition(connection, learner_id, course_key, target_revision):
     }, target["id"]
 
 
-def migrate(repository, administrator, learner_id: UUID, body, request_id, catalogue):
+def migrate(
+    repository, administrator, learner_id: UUID, body, request_id, catalogue, *, content_verified=False
+):
     report = catalogue.reports.get(body.course_key)
     if report is None or body.target_revision != report.course.revision:
         raise BetaOperationsError("unsupported_target", "Choose the course revision served by this release.", 409)
-    verify_database_content(repository.database_url, catalogue)
+    if not content_verified:
+        verify_database_content(repository.database_url, catalogue)
     with repository._connect() as connection:
         learner_lock(connection, learner_id)
         preview, version_id = preview_transition(connection, learner_id, body.course_key, body.target_revision)
@@ -136,6 +139,8 @@ def bulk_migrate(repository, administrator, body, request_id, catalogue) -> dict
     preview = bulk_preview(repository, catalogue, body.course_key)
     if preview["target_revision"] != body.target_revision:
         raise BetaOperationsError("migration_preview_stale", "The course changed. Preview again.", 409)
+    # Once for the whole batch: it compares the full catalogue, too slow to repeat for every learner.
+    verify_database_content(repository.database_url, catalogue)
     chosen = {str(learner_id) for learner_id in body.learner_ids}
     moved, skipped = [], []
     for row in preview["learners"]:
@@ -149,7 +154,7 @@ def bulk_migrate(repository, administrator, body, request_id, catalogue) -> dict
             migrate(repository, administrator, row["learner_id"], CurriculumMigrationRequest(
                 course_key=body.course_key, from_revision=row["from_revision"],
                 target_revision=body.target_revision, target_hash=row["target_hash"], reason=body.reason,
-            ), request_id, catalogue)
+            ), request_id, catalogue, content_verified=True)
             moved.append(row["learner_id"])
         except BetaOperationsError as exc:
             skipped.append({"learner_id": row["learner_id"], "reason": str(exc)})

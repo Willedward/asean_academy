@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 
 import { TutorContent } from "@/components/tutor-content";
@@ -10,6 +10,7 @@ import { useLiveTutor } from "@/living-islands/api/use-live-tutor";
 import { usePracticeSession } from "@/living-islands/api/use-practice-session";
 import { AssetContext } from "@/living-islands/components/blocks";
 import { LiveFrame } from "@/living-islands/components/live-frame";
+import { introSeen, markIntroSeen } from "@/living-islands/lib/intro-seen";
 import { StudentSession } from "@/living-islands/lib/student-session";
 import {
   LiveReportSheet,
@@ -39,7 +40,7 @@ export function PracticeApp({
         </p>
       }
     >
-      <LivePractice sessionId={sessionId} />
+      <LivePractice studentId={studentId} sessionId={sessionId} />
     </StudentSession>
   );
 }
@@ -81,11 +82,24 @@ function QuestionTutor({
   );
 }
 
-function LivePractice({ sessionId }: { sessionId: string }) {
+function LivePractice({
+  studentId,
+  sessionId,
+}: {
+  studentId: string;
+  sessionId: string;
+}) {
   const router = useRouter();
   const live = usePracticeSession(sessionId);
   const [report, setReport] = useState<ReportTarget | null>(null);
   const [reviewReturns, setReviewReturns] = useState<Record<string, string>>({});
+  const tutorTip = useMemo(
+    () => ({
+      due: () => !introSeen(studentId, "tutor-tip"),
+      seen: () => markIntroSeen(studentId, "tutor-tip"),
+    }),
+    [studentId],
+  );
   const question = live.question;
   const revision = question?.revision;
   useEffect(() => {
@@ -121,6 +135,7 @@ function LivePractice({ sessionId }: { sessionId: string }) {
           onFinish={back}
           live={live}
           reviewReturns={reviewReturns}
+          tutorTip={tutorTip}
           onReport={
             question && revision !== undefined
               ? () =>

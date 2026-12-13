@@ -99,6 +99,33 @@ class PostgresPracticeEngine:
             )
         return question
 
+    def _has_outdated_pending(self, connection, session_id) -> bool:
+        """True when a waiting question points at a revision that is no longer served."""
+        rows = connection.execute(
+            """
+            select questions.stable_key, versions.revision
+            from session_questions assigned
+            join math_question_versions versions on versions.id = assigned.question_version_id
+            join math_questions questions on questions.id = versions.question_id
+            where assigned.practice_session_id = %s and assigned.status = 'pending'
+            """,
+            (session_id,),
+        ).fetchall()
+        return any(
+            (current := self.questions.get(row["stable_key"])) is None
+            or current.revision != row["revision"]
+            for row in rows
+        )
+
+    def _abandon(self, connection, session_id) -> None:
+        connection.execute(
+            """
+            update practice_sessions set status = 'abandoned', abandoned_at = now()
+            where id = %s and status = 'active'
+            """,
+            (session_id,),
+        )
+
     def _bank_id(self, connection, bank_key: str):
         row = connection.execute(
             "select id from math_question_banks where bank_key = %s",
@@ -281,6 +308,10 @@ class PostgresPracticeEngine:
                     """,
                     (self.learner_id, context_name, context_key),
                 ).fetchone()
+                if active is not None and self._has_outdated_pending(connection, active["id"]):
+                    # The questions were revised since this practice began; start a fresh one.
+                    self._abandon(connection, active["id"])
+                    active = None
                 if active is not None:
                     if idempotency_key is not None:
                         connection.execute(
@@ -539,6 +570,15 @@ class PostgresPracticeEngine:
                                 question.revision,
                             ),
                         ).fetchone()
+            current = self.questions.get(pending["stable_key"]) if pending is not None else None
+            if pending is not None and (current is None or current.revision != pending["revision"]):
+                self._abandon(connection, session["id"])
+                connection.commit()  # keep the abandonment; the error below would roll it back
+                raise PracticeError(
+                    "practice_questions_updated",
+                    "These questions were just updated. Start the practice again for the new version.",
+                    409,
+                )
             session = self._session(connection, session_id)
             summary = self._summary(connection, session)
             if pending is None:

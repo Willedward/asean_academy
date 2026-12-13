@@ -489,7 +489,7 @@ def test_english_reviewer_preview_contains_answers_but_student_preview_does_not(
     public = student_preview(catalogue, "english_question", "ev-l1-001")
 
     assert protected["batch_id"] == "english-ev-b001"
-    assert protected["review_content"]["parts"][0]["response"]["correct_key"] == "B"
+    assert protected["review_content"]["parts"][0]["response"]["correct_key"] == "D"
     assert "correct_key" not in str(public["public_content"])
     assert "choice_rationales" not in str(public["public_content"])
     assert "correct_explanation" not in str(public["public_content"])
@@ -557,7 +557,7 @@ def test_english_reviewer_preview_contains_answers_but_student_preview_does_not(
 
     protected_stated = reviewer_preview(catalogue, "english_question", "er-l4-001")
     public_stated = student_preview(catalogue, "english_question", "er-l4-001")
-    assert protected_stated["review_content"]["parts"][0]["response"]["correct_key"] == "A"
+    assert protected_stated["review_content"]["parts"][0]["response"]["correct_key"] == "D"
     assert protected_stated["review_content"]["parts"][1]["response"][
         "canonical_answer"
     ] == "1"

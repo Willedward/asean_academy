@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import re
-from datetime import datetime
+from datetime import UTC, date, datetime, timedelta
 from typing import Any, Literal
 from uuid import UUID
 
@@ -19,20 +19,59 @@ TRACK_COURSES: dict[str, tuple[str, ...]] = {
 }
 
 
+MINIMUM_AGE_YEARS = 12
+# The notice parents agree to. Change it whenever the privacy notice changes.
+PRIVACY_NOTICE_VERSION = "draft-2026-12-04"
+
+
+def normalize_invitation_email(value: str) -> str:
+    """Invitations, and payments for a child, compare emails in this form."""
+    normalized = value.strip().casefold()
+    if not re.fullmatch(r"[^\s@]+@[^\s@]+\.[^\s@]+", normalized):
+        raise ValueError("Enter a valid email address.")
+    return normalized
+
+
+class ParentAgreement(ApiModel):
+    """What the app needs to know. The parent's reply itself stays in the private folder."""
+
+    birth_month: str = Field(pattern=r"^20[0-9]{2}-(0[1-9]|1[0-2])$")
+    agreed_on: date
+
+    @field_validator("birth_month")
+    @classmethod
+    def old_enough(cls, value: str) -> str:
+        today = datetime.now(UTC).date()
+        months = (today.year - int(value[:4])) * 12 + today.month - int(value[5:])
+        # The day is not stored, so the birthday month must have passed.
+        if months <= MINIMUM_AGE_YEARS * 12:
+            raise ValueError(f"Students must be at least {MINIMUM_AGE_YEARS} years old.")
+        return value
+
+    @field_validator("agreed_on")
+    @classmethod
+    def already_agreed(cls, value: date) -> date:
+        # The latest local date anywhere, so an agreement made today in Singapore is accepted.
+        if value > (datetime.now(UTC) + timedelta(hours=14)).date():
+            raise ValueError("The parent must have agreed already.")
+        return value
+
+
 class CreateInvitationRequest(ApiModel):
+    participant: Literal["student", "adult"]
+    parent_agreement: ParentAgreement | None = None
     email: str = Field(min_length=5, max_length=320)
     course_key: str = Field(default="g3-sec1-math", min_length=1, max_length=80)
     target_track: InvitationTrack | None = None
     expires_days: int = Field(default=14, ge=1, le=90)
     max_uses: int = Field(default=1, ge=1, le=100)
+    # Free beta testers need no payment until the beta end date (Admin > Payments).
+    free_beta: bool = True
 
     @field_validator("email")
     @classmethod
     def normalize_email(cls, value: str) -> str:
-        normalized = value.strip().casefold()
-        if not re.fullmatch(r"[^\s@]+@[^\s@]+\.[^\s@]+", normalized):
-            raise ValueError("Enter a valid email address.")
-        return normalized
+        return normalize_invitation_email(value)
 
     @field_validator("course_key")
     @classmethod
@@ -43,6 +82,10 @@ class CreateInvitationRequest(ApiModel):
     def choose_course_or_track(self) -> CreateInvitationRequest:
         if self.target_track and "course_key" in self.model_fields_set:
             raise ValueError("Choose either one course or a track, not both.")
+        if (self.participant == "student") != (self.parent_agreement is not None):
+            raise ValueError("A student needs a parent agreement. An adult must not have one.")
+        if self.participant == "student" and self.max_uses != 1:
+            raise ValueError("A student invitation can be used once.")
         return self
 
     @property
@@ -61,6 +104,9 @@ class InvitationResponse(ApiModel):
     course_key: str
     course_revision: int
     target_track: str | None
+    participant: Literal["student", "adult"]
+    parent_agreed_on: date | None
+    parent_notice_version: str | None
     courses: list[InvitationCourse]
     status: InvitationStatus
     max_uses: int

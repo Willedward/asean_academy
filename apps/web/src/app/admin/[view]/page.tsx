@@ -13,17 +13,27 @@ import { requireAdministrator } from "@/lib/auth/admin";
 import { ContentReviewPanel } from "@/components/content-review-panel";
 import { TutorEvaluationPanel } from "@/components/tutor-evaluation-panel";
 import { EnglishEssayReleasePanel } from "@/components/english-essay-release-panel";
+import { EssayMarkingPanel } from "@/components/essay-marking-panel";
+import { FeedbackJudgingPanel } from "@/components/feedback-judging-panel";
+import { AdminWaitlistPanel } from "@/components/admin-waitlist-panel";
+import { AdminDeletionRequestsPanel } from "@/components/admin-deletion-requests-panel";
+import { AdminPaymentsPanel } from "@/components/admin-payments-panel";
 
 const viewTitles = new Map([
   ["students", "Students"],
   ["questions", "Question analytics"],
   ["reports", "Reports inbox"],
+  ["waitlist", "Waiting list"],
+  ["deletion-requests", "Deletion requests"],
+  ["payments", "Payments"],
   ["content", "Content review"],
   ["gat", "GAT inventory"],
   ["tutor-evaluation", "Tutor evaluation"],
   ["users", "Users & roles"],
   ["operations", "System status"],
   ["essay-feedback", "Essay feedback gate"],
+  ["essay-marking", "Essay marking"],
+  ["feedback-judging", "Feedback judging"],
   ["audit", "Audit history"],
 ]);
 
@@ -72,6 +82,22 @@ export default async function AdminView({
         "Review student-raised content concerns and record an auditable learner-visible resolution.",
       content: <ReportsPanel />,
     },
+    "deletion-requests": {
+      title: "Deletion requests",
+      description: "Requests from parents to delete their child's account. Nothing is deleted until staff do it.",
+      content: <AdminDeletionRequestsPanel />,
+    },
+    payments: {
+      title: "Payments",
+      description:
+        "Check each QRIS screenshot against the bank app, then approve or reject. Approval gives the child access, or an invitation if they have no account yet.",
+      content: <AdminPaymentsPanel />,
+    },
+    waitlist: {
+      title: "Waiting list",
+      description: "Parents who joined from the landing page. Withdrawing an entry erases its name and number.",
+      content: <AdminWaitlistPanel />,
+    },
     gat: {
       title: "GAT inventory",
       description: "Inspect imported draft inventory and revision counts without exposing protected assessment content.",
@@ -114,6 +140,18 @@ export default async function AdminView({
       description:
         "Inspect bounded calibration evidence, privacy and safeguarding checks, explicit release decisions, and opaque learner-consent records.",
       content: <EnglishEssayReleasePanel />,
+    },
+    "essay-marking": {
+      title: "Essay marking",
+      description:
+        "Hand-mark private sample essays against the instructional rubric. Your marks anchor the essay-feedback calibration gate; compare with other markers only after saving your own.",
+      content: <EssayMarkingPanel />,
+    },
+    "feedback-judging": {
+      title: "Feedback judging",
+      description:
+        "Judge captured AI essay feedback for the calibration gate: usefulness, tone, false claims, case recognition and safety. Models stay anonymous until every run is judged.",
+      content: <FeedbackJudgingPanel />,
     },
     audit: {
       title: "Audit history",

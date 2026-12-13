@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import argparse
 import getpass
+import hashlib
 import json
 import os
 import re
@@ -118,6 +119,22 @@ def _publish_groups(files: Files) -> None:
             files.publish(root / ENGLISH / "catalogue.json")
 
 
+def _refresh_source_references(files: Files) -> None:
+    """Batch manifests record a checksum of each source file; keep the ones that matched in step."""
+    changed = {
+        hashlib.sha256(old.encode("utf-8")).hexdigest(): hashlib.sha256(path.read_bytes()).hexdigest()
+        for path, old in list(files.before.items())
+    }
+    for path in (files.root / "backend_resources").rglob("*.json"):
+        text = path.read_text(encoding="utf-8")
+        if '"source_references"' not in text:
+            continue
+        new = text
+        for old_sum, new_sum in changed.items():
+            new = new.replace(f'"sha256": "{old_sum}"', f'"sha256": "{new_sum}"')
+        files.write(path, new)
+
+
 def publish_requested(connection, root: Path) -> dict[str, int]:
     """Edit the files, or raise ValueError with every file unchanged."""
     reviews, lifecycle = _snapshot(connection)
@@ -157,6 +174,7 @@ def publish_requested(connection, root: Path) -> dict[str, int]:
                     item_set["status"] = "published"
             files.write(path, json.dumps(bank, indent=2, ensure_ascii=text.isascii()) + "\n")
         _publish_groups(files)
+        _refresh_source_references(files)
         # The same checks a deploy runs, on the edited files.
         edited = CourseCatalogue(root, allow_drafts=True)
         verify_release_workflow(

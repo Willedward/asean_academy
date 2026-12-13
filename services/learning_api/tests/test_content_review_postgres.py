@@ -66,7 +66,9 @@ def _bulk_target(item: dict):
 
 
 @pytest.mark.postgres
-def test_reviews_are_separated_safe_append_only_and_invalidate_old_release_requests():
+def test_reviews_are_separated_safe_append_only_and_invalidate_old_release_requests(
+    unpublished_content,
+):
     url = os.getenv("TEST_DATABASE_URL")
     if not url:
         pytest.skip("Requires a migrated and imported disposable database")
@@ -81,7 +83,7 @@ def test_reviews_are_separated_safe_append_only_and_invalidate_old_release_reque
         str(academic_admin_id), "academic_admin", academic_email
     )
     repository = PostgresBetaOperationsRepository(url)
-    catalogue = CourseCatalogue(ROOT, allow_drafts=True)
+    catalogue = CourseCatalogue(unpublished_content, allow_drafts=True)
 
     with psycopg.connect(url) as connection:
         connection.execute("truncate content_lifecycle_requests, content_review_records")

@@ -204,6 +204,12 @@ class PostgresIdentityRepository:
                 raise IdentityError(
                     "invitation_invalid", "The beta invitation is invalid or expired.", 404
                 )
+            if invitation["participant"] == "student" and invitation["parent_agreed_on"] is None:
+                raise IdentityError(
+                    "parent_agreement_required",
+                    "A parent or guardian must agree first. Ask the NextScholar team for a new invitation.",
+                    403,
+                )
             connection.execute(
                 """
                 insert into profiles (id, email, role, display_name, target_track)

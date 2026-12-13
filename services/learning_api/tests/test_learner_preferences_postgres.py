@@ -92,6 +92,8 @@ def test_me_and_onboarding_return_default_preferences_and_the_database_clock():
             "league_nickname_key": None,
             "league_nickname": None,
             "avatar_key": None,
+            "study_days": None,
+            "study_mix": None,
             "updated_at": None,
         }
         clock = payload["clock"]
@@ -320,3 +322,15 @@ def test_preference_writes_are_rate_limited_per_learner():
 
     assert statuses[:30] == [200] * 30
     assert statuses[30] == 429
+
+
+def test_the_study_plan_is_saved_on_the_account():
+    database_url, app, (learner_id, _), (token, _), _ = _learners()
+    week = [True, False, True, False, True, False, True]
+    saved = _patch(app, token, {"study_days": week, "study_mix": "english"})
+    assert saved.status_code == 200, saved.text
+    assert saved.json()["study_days"] == week and saved.json()["study_mix"] == "english"
+    refused = _patch(app, token, {"study_days": [True, False, False, False, False, False, False]})
+    assert refused.status_code == 422 and refused.json()["error"]["code"] == "study_days_too_few"
+    kept = _patch(app, token, {"look": "focus"}).json()
+    assert kept["study_days"] == week and kept["study_mix"] == "english"

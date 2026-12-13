@@ -102,6 +102,8 @@ def test_defaults_are_nulls_and_the_nickname_text_is_derived_on_the_server():
         "league_nickname_key": None,
         "league_nickname": None,
         "avatar_key": None,
+        "study_days": None,
+        "study_mix": None,
         "updated_at": None,
     }
     assert preferences_payload({"league_nickname_key": "calm-otter-42"})["league_nickname"] == (
@@ -139,3 +141,20 @@ def test_safe_names_route_requires_sign_in_and_preferences_need_postgresql(tmp_p
     )
     assert unconfigured.status_code == 503
     assert unconfigured.json()["error"]["code"] == "learner_preferences_not_configured"
+
+
+def test_study_plan_needs_seven_days_and_at_least_three():
+    week = [True, True, True, False, True, False, False]
+    cleaned = validate_changes({"study_days": week, "study_mix": "maths"}, date(2026, 12, 5))
+    assert cleaned == {"study_days": "1110100", "study_mix": "maths"}
+    assert preferences_payload(cleaned)["study_days"] == week
+    for bad, code in (
+        ([True] * 6, "study_days_invalid"),
+        ([1, 1, 1, 0, 0, 0, 0], "study_days_invalid"),
+        ([True, True, False, False, False, False, False], "study_days_too_few"),
+    ):
+        with pytest.raises(PreferenceError) as refused:
+            validate_changes({"study_days": bad}, date(2026, 12, 5))
+        assert refused.value.code == code
+    with pytest.raises(PreferenceError):
+        validate_changes({"study_mix": "gat"}, date(2026, 12, 5))

@@ -28,7 +28,14 @@ def test_unreviewed_draft_cannot_be_published(bank_root):
     report = validate_bank(bank_root, publish=True)
 
     assert not report.valid
-    assert len([issue for issue in report.errors if issue.code == "review_required"]) == 105
+    unreviewed = [
+        path for path in (bank_root / "questions").glob("*.json")
+        if json.loads(path.read_text())["status"] != "published"
+    ]
+    assert unreviewed
+    assert len([issue for issue in report.errors if issue.code == "review_required"]) == len(
+        unreviewed
+    )
 
 
 def test_changed_assets_use_a_revisioned_storage_path():

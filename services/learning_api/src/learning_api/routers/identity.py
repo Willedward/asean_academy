@@ -25,6 +25,7 @@ from ..identity_contracts import (
 )
 from ..identity_repository import IdentityError
 from ..learner_preferences import PreferenceError, safe_names_payload
+from ..paid_access import learner_access
 
 LOGGER = logging.getLogger("learning_api.identity")
 router = APIRouter(prefix="/api/v1", tags=["identity"])
@@ -87,11 +88,18 @@ def current_learner(
     repository: IdentityRepositoryDependency,
 ) -> CurrentLearnerResponse:
     # A synchronous handler: the database work runs in the worker pool, not on the event loop.
-    return _safe(
-        lambda: repository.current_learner_profile(
-            learner, request.app.state.settings.learner_timezone
-        )
+    settings = request.app.state.settings
+    result = _safe(
+        lambda: repository.current_learner_profile(learner, settings.learner_timezone)
     )
+    if settings.paid_access_enabled and settings.database_url:
+        result["access"] = learner_access(
+            settings.database_url,
+            learner.learner_id,
+            result["profile"]["role"],
+            settings.learner_timezone,
+        )
+    return result
 
 
 @router.patch(

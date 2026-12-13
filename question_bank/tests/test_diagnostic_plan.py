@@ -18,7 +18,9 @@ def test_tracked_full_syllabus_diagnostic_plan_is_deterministic(repository_root)
 
     assert plan is not None
     assert not issues
-    assert plan == build_diagnostic_plan(load_catalogue(syllabus_path))
+    built = build_diagnostic_plan(load_catalogue(syllabus_path))
+    # Publishing only changes the plan's release status.
+    assert plan == built.model_copy(update={"status": plan.status})
     assert len(plan.forms) == 2
     assert sum(len(form.items) for form in plan.forms) == 76
 
@@ -89,7 +91,9 @@ def test_writer_creates_the_same_plan(repository_root, tmp_path):
     )
 
     assert json.loads(output.read_text()) == plan.model_dump(mode="json")
-    assert output.read_bytes() == tracked.read_bytes()
+    released = json.loads(tracked.read_text())["status"]
+    written = output.read_text().replace('"status": "draft"', f'"status": "{released}"', 1)
+    assert written == tracked.read_text()
 
 
 def test_each_plan_slot_names_the_skill_its_question_tests(repository_root):

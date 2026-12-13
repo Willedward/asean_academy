@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
+import { RenewalReminder } from "@/components/payments/renewal-reminder";
 import { requireEnrolledLearner } from "@/lib/auth/learner";
 import { activeCourseKeys } from "@/lib/auth/learner-state";
 import { getVerifiedSession } from "@/lib/auth/session";
@@ -121,6 +122,8 @@ export default async function LivingIslandsPage({ searchParams }: PageProps<"/is
   }
 
   return (
+    <>
+    <RenewalReminder access={learner.access} />
     <LivingIslandsApp
       profile={learner.profile}
       preferences={learner.preferences}
@@ -138,5 +141,6 @@ export default async function LivingIslandsPage({ searchParams }: PageProps<"/is
       openOn={openOn}
       openPage={openPage}
     />
+    </>
   );
 }

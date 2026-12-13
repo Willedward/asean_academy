@@ -1,5 +1,6 @@
 """Regression checks for the reviewed-pilot-based multipart expansion."""
 import json
+import re
 from collections import Counter
 from pathlib import Path
 
@@ -36,6 +37,10 @@ def test_multipart_answers_and_review_metadata(key, record):
     for part in question.parts:
         answer = getattr(part.response, "canonical_answer", None)
         answer = answer or getattr(part.response, "canonical_expression", None)
+        if getattr(part.response, "comparison_mode", None) == "prime_factorisation":
+            # The canonical expression is the plain number; learners type the factorisation.
+            answer = re.sub(r"\s+", "", part.response.canonical_latex.replace("\\times", "*"))
+            answer = answer.replace("{", "").replace("}", "")
         assert check_answer(part.response, answer)["correct"]
         assert not check_answer(part.response, record["wrong_answers"][part.label])["correct"]
     if "topics" in record:

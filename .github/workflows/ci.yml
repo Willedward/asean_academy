@@ -143,7 +143,10 @@ jobs:
     name: Question batch ownership and reviewer evidence
     # Each authoring PR is validated before it enters this named integration branch.
     # The integration PR intentionally combines those already-validated batches.
-    if: github.event_name == 'pull_request' && github.head_ref != 'feature/bulk-question-authoring-pipeline' && github.head_ref != 'port/living-islands-integration' && !startsWith(github.head_ref, 'release/publish-')
+    # Cross-batch content audits (one fix applied to many batches) carry the
+    # "bulk-content-audit" label and skip the one-batch ownership rule; their
+    # content is still validated by the Learning API and question domain job.
+    if: github.event_name == 'pull_request' && github.head_ref != 'feature/bulk-question-authoring-pipeline' && github.head_ref != 'port/living-islands-integration' && !startsWith(github.head_ref, 'release/publish-') && !contains(github.event.pull_request.labels.*.name, 'bulk-content-audit')
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4

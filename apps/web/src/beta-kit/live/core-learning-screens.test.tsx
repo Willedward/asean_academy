@@ -91,8 +91,12 @@ describe("core learning screens", () => {
   });
 
   it("renders all real course units and no invented reward data", () => {
-    const lessonCount = courseMapFixture.units.reduce(
-      (total, unit) => total + unit.lessons.length,
+    const pendingLessonCount = courseMapFixture.units.reduce(
+      (total, unit) =>
+        total +
+        unit.lessons.filter(
+          (lesson) => lesson.availability === "content_pending",
+        ).length,
       0,
     );
     render(
@@ -106,7 +110,9 @@ describe("core learning screens", () => {
     expect(
       screen.getByRole("heading", { name: courseMapFixture.title }),
     ).toBeInTheDocument();
-    expect(screen.getAllByText("Being reviewed")).toHaveLength(lessonCount);
+    expect(screen.getAllByText("Being reviewed")).toHaveLength(
+      pendingLessonCount,
+    );
     expect(screen.getByText("Ratio and proportion")).toBeInTheDocument();
     expect(screen.queryByText(/reward/i)).not.toBeInTheDocument();
     expect(screen.queryByText(/\bXP\b/i)).not.toBeInTheDocument();

@@ -7,6 +7,7 @@ import psycopg
 import pytest
 from psycopg.rows import dict_row
 
+from learning_api import curriculum_admin
 from learning_api.admin_analytics_contracts import (
     BulkCurriculumMigrationRequest,
     CurriculumMigrationRequest,
@@ -81,7 +82,7 @@ def test_curriculum_migration_is_previewed_audited_and_preserves_progress():
 
 
 @pytest.mark.postgres
-def test_bulk_move_moves_the_ready_and_reports_the_rest():
+def test_bulk_move_moves_the_ready_and_reports_the_rest(monkeypatch):
     url = os.getenv("TEST_DATABASE_URL")
     if not url:
         pytest.skip("Requires a disposable database")
@@ -119,7 +120,12 @@ def test_bulk_move_moves_the_ready_and_reports_the_rest():
     actor = AuthenticatedLearner(str(administrator), "academic_admin")
     body = BulkCurriculumMigrationRequest(course_key="g3-sec1-math", target_revision=target["revision"],
                                           learner_ids=[ready, busy, uuid4()], reason="Beta lesson correction")
+    checks = []
+    verify = curriculum_admin.verify_database_content
+    monkeypatch.setattr(curriculum_admin, "verify_database_content",
+                        lambda *args: (checks.append(1), verify(*args))[1])
     result = bulk_migrate(repository, actor, body, "bulk-test", catalogue)
+    assert len(checks) == 1  # once for the batch, not once per learner
     assert result["moved"] == [ready]
     assert {str(item["learner_id"]) for item in result["skipped"]} >= {str(busy)}
     assert any("Finish active" in item["reason"] for item in result["skipped"])

@@ -50,10 +50,14 @@ from .english_learning_repository import (
     PostgresEnglishLearningRepository,
 )
 from .english_learning_service import EnglishLearningService
+from .essay_calibration_marking import PostgresEssayCalibrationMarkingRepository
+from .essay_feedback_judging import PostgresEssayFeedbackJudgingRepository
+from .guardian_consent import parent_turned_off
 from .identity import AuthenticatedLearner, AuthenticationError
 from .identity_repository import IdentityError, PostgresIdentityRepository
 from .learner_clock import PostgresLearnerClock, SystemLearnerClock
 from .learner_preferences_repository import PostgresLearnerPreferencesRepository
+from .paid_access import learner_access
 from .practice_service import PracticeService
 from .progress_repository import PostgresProgressRepository, SQLiteProgressRepository
 from .progress_service import ProgressService
@@ -288,6 +292,54 @@ def question_report_repository(request: Request) -> PostgresQuestionReportReposi
     return repository
 
 
+def essay_calibration_marking_repository(
+    request: Request,
+) -> PostgresEssayCalibrationMarkingRepository:
+    settings = request.app.state.settings
+    if not settings.database_url:
+        raise HTTPException(
+            status_code=503,
+            detail={
+                "code": "essay_marking_not_configured",
+                "message": "Essay marking requires the PostgreSQL database.",
+            },
+        )
+    repository = getattr(request.app.state, "essay_calibration_marking_repository", None)
+    if repository is None:
+        repository = PostgresEssayCalibrationMarkingRepository(settings.database_url)
+        request.app.state.essay_calibration_marking_repository = repository
+    return repository
+
+
+EssayCalibrationMarkingRepositoryDependency = Annotated[
+    PostgresEssayCalibrationMarkingRepository, Depends(essay_calibration_marking_repository)
+]
+
+
+def essay_feedback_judging_repository(
+    request: Request,
+) -> PostgresEssayFeedbackJudgingRepository:
+    settings = request.app.state.settings
+    if not settings.database_url:
+        raise HTTPException(
+            status_code=503,
+            detail={
+                "code": "feedback_judging_not_configured",
+                "message": "Feedback judging requires the PostgreSQL database.",
+            },
+        )
+    repository = getattr(request.app.state, "essay_feedback_judging_repository", None)
+    if repository is None:
+        repository = PostgresEssayFeedbackJudgingRepository(settings.database_url)
+        request.app.state.essay_feedback_judging_repository = repository
+    return repository
+
+
+EssayFeedbackJudgingRepositoryDependency = Annotated[
+    PostgresEssayFeedbackJudgingRepository, Depends(essay_feedback_judging_repository)
+]
+
+
 QuestionReportRepositoryDependency = Annotated[
     PostgresQuestionReportRepository, Depends(question_report_repository)
 ]
@@ -348,6 +400,18 @@ def enrolled_learner(
             detail={
                 "code": "active_enrolment_required",
                 "message": "An active course enrolment is required.",
+            },
+        )
+    settings = request.app.state.settings
+    # The paywall. Off by default, and then nothing here changes.
+    if settings.paid_access_enabled and not learner_access(
+        settings.database_url, learner.learner_id, current["profile"]["role"], settings.learner_timezone
+    ).allowed:
+        raise HTTPException(
+            status_code=403,
+            detail={
+                "code": "subscription_required",
+                "message": "Ask your parent to subscribe to keep learning.",
             },
         )
     return learner
@@ -652,6 +716,14 @@ def tutor_service(
             detail={
                 "code": "tutor_disabled",
                 "message": "The AI tutor is not enabled. Authored hints and solutions remain available.",
+            },
+        )
+    if settings.database_url and parent_turned_off(settings.database_url, learner.learner_id, "aiTutor"):
+        raise HTTPException(
+            status_code=503,
+            detail={
+                "code": "tutor_disabled",
+                "message": "Your parent has turned the AI tutor off. Hints and solutions still work.",
             },
         )
     repository = tutor_repository(request)

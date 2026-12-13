@@ -22,8 +22,16 @@ class MockError(RuntimeError):
 
 
 def load_papers(catalogue):
-    """Every paper with its published questions; a paper that is not published has none."""
-    return [(form, resolve_form(form, catalogue)) for form in load_forms(catalogue.repository_root)]
+    """Every paper with its published questions; a paper that is not published has none.
+
+    Where draft content is allowed (the staff review site; production refuses it), draft papers
+    are served so reviewers can sit them before approval.
+    """
+    published = not catalogue.allow_drafts
+    return [
+        (form, resolve_form(form, catalogue, published=published))
+        for form in load_forms(catalogue.repository_root)
+    ]
 
 
 def load_paper(catalogue, paper_key):
@@ -84,15 +92,16 @@ class MathsMockRepository:
     def now(connection):
         return connection.execute("select clock_timestamp() as now").fetchone()["now"]
 
-    @staticmethod
-    def enrolled(connection, learner):
+    def enrolled(self, connection, learner):
+        # The staff review site serves draft course versions; production refuses draft content.
+        statuses = ["published", "draft"] if self.catalogue.allow_drafts else ["published"]
         count = connection.execute(
             """select count(distinct c.course_key) as n
             from course_enrolments e join courses c on c.id=e.course_id
             join course_versions v on v.id=e.course_version_id
-            where e.student_id=%s and e.status='active' and v.status='published'
+            where e.student_id=%s and e.status='active' and v.status = any(%s)
               and c.course_key in ('g3-sec1-math','g3-sec2-math')""",
-            (learner,),
+            (learner, statuses),
         ).fetchone()["n"]
         return count == 2
 

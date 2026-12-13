@@ -33,6 +33,8 @@ export const requireEnrolledLearner = cache(
     }
 
     if (!hasActiveEnrolment(learner)) redirect("/onboarding");
+    // Present only while the paywall is on (ASEAN_ACADEMY_PAID_ACCESS_ENABLED).
+    if (learner.access && !learner.access.allowed) redirect("/ask-parent");
     return learner;
   },
 );
