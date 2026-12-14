@@ -104,9 +104,9 @@ class Settings:
     # "staff" hides the tutor from learners. Deployments must name "everyone" to open it.
     tutor_audience: str = "everyone"
     tutor_provider: str = "disabled"
-    tutor_daily_message_limit: int = 10
-    tutor_daily_token_limit: int = 20000
-    tutor_monthly_cost_limit_micros_sgd: int = 7_000_000
+    tutor_daily_message_limit: int = 50
+    tutor_daily_token_limit: int = 400000
+    tutor_monthly_cost_limit_micros_sgd: int = 10_000_000
     tutor_academy_monthly_cost_limit_micros_sgd: int = 7_000_000_000
     tutor_max_input_tokens: int = 5000
     tutor_max_output_tokens: int = 1000
@@ -142,7 +142,7 @@ class Settings:
     english_essay_model_name: str = "disabled"
     english_essay_provider_policy_version: str = "english-essay-feedback-policy-v1"
     english_essay_consent_policy_version: str = "english-essay-consent-v1"
-    english_essay_monthly_feedback_limit: int = 4
+    english_essay_monthly_feedback_limit: int = 15
     english_essay_monthly_cost_limit_micros_sgd: int = 4_000_000
     english_essay_academy_monthly_cost_limit_micros_sgd: int = 500_000_000
     english_essay_max_feedback_cost_micros_sgd: int = 1_000_000
@@ -305,13 +305,13 @@ class Settings:
             .strip()
             .lower(),
             tutor_daily_message_limit=_positive_integer(
-                "ASEAN_ACADEMY_TUTOR_DAILY_MESSAGE_LIMIT", 10
+                "ASEAN_ACADEMY_TUTOR_DAILY_MESSAGE_LIMIT", 50
             ),
             tutor_daily_token_limit=_positive_integer(
-                "ASEAN_ACADEMY_TUTOR_DAILY_TOKEN_LIMIT", 20000
+                "ASEAN_ACADEMY_TUTOR_DAILY_TOKEN_LIMIT", 400000
             ),
             tutor_monthly_cost_limit_micros_sgd=_positive_integer(
-                "ASEAN_ACADEMY_TUTOR_MONTHLY_COST_LIMIT_MICROS_SGD", 7_000_000
+                "ASEAN_ACADEMY_TUTOR_MONTHLY_COST_LIMIT_MICROS_SGD", 10_000_000
             ),
             tutor_academy_monthly_cost_limit_micros_sgd=_positive_integer(
                 "ASEAN_ACADEMY_TUTOR_ACADEMY_MONTHLY_COST_LIMIT_MICROS_SGD",
@@ -419,7 +419,7 @@ class Settings:
                 "english-essay-consent-v1",
             ).strip(),
             english_essay_monthly_feedback_limit=_positive_integer(
-                "ASEAN_ACADEMY_ENGLISH_ESSAY_MONTHLY_FEEDBACK_LIMIT", 4
+                "ASEAN_ACADEMY_ENGLISH_ESSAY_MONTHLY_FEEDBACK_LIMIT", 15
             ),
             english_essay_monthly_cost_limit_micros_sgd=_positive_integer(
                 "ASEAN_ACADEMY_ENGLISH_ESSAY_MONTHLY_COST_LIMIT_MICROS_SGD",
