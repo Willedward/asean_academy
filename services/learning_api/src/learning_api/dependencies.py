@@ -825,6 +825,8 @@ def tutor_service(
         ),
         model_policy_version=settings.tutor_model_policy_version,
         prompt_version=settings.tutor_prompt_version,
+        lesson_max_input_tokens=settings.tutor_lesson_max_input_tokens,
+        min_seconds_between_messages=settings.tutor_min_seconds_between_messages,
     )
 
 

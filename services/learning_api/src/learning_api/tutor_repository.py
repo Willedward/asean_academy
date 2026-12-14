@@ -19,6 +19,11 @@ from .ai_call_receipts import InMemoryCallLedger, PostgresCallLedger
 from .ai_spend_alerts import AiSpendAlerts
 from .tutor_contracts import AnswerLockState, TutorMode
 from .tutor_routing import TutorRouteDecision, TutorRoutePlan
+from .tutor_scope import OFF_TOPIC_SCOPES, off_topic_state
+
+# Lesson chats have no question difficulty: a fixed middle value, so only repeated confusion escalates.
+LESSON_CHAT_DIFFICULTY = 2
+_SCHOOL_LEVELS = {"secondary_1": "Secondary 1", "secondary_2": "Secondary 2"}
 
 
 def _asset_keys(value) -> set[str]:
@@ -71,6 +76,26 @@ class TutorGrounding:
     grounding_revision_ids: tuple[str, ...]
     # Reviewed diagrams the learner can already see, which the tutor may point to.
     diagrams: tuple[dict, ...] = ()
+    # "lesson" for a lesson chat: question_* fields are then empty and question_title is the lesson title.
+    anchor: str = "question"
+    lesson_key: str | None = None
+    # Lesson chats: title, summary, objectives, syllabus codes, level, unit and earlier lessons.
+    topic_card: dict | None = None
+    # Lessons the learner can open ({"lesson_key", "title"}), for pointing other maths to them.
+    lesson_catalogue: tuple[dict, ...] = ()
+
+
+@dataclass(frozen=True, slots=True)
+class TutorScopeState:
+    """What the server needs before a message: strikes today, and the spam rules."""
+
+    chat_off_topic_today: int
+    learner_off_topic_today: int
+    # The learner's last message in this chat if it was answered, for refusing the same message twice
+    # in a row. A message that got no reply (the provider failed) may be sent again.
+    previous_learner_message: str | None
+    # The learner's last message in any chat, for the minimum gap between messages.
+    last_learner_message_at: datetime | None
 
 
 @dataclass(frozen=True, slots=True)
@@ -159,9 +184,15 @@ class TutorRepository(Protocol):
         model_policy_version: str,
     ) -> dict: ...
 
+    def create_lesson_session(
+        self, learner_id: str, *, lesson_key: str, model_policy_version: str
+    ) -> dict: ...
+
     def get_session(self, learner_id: str, session_id: str) -> dict: ...
     def close_session(self, learner_id: str, session_id: str) -> dict: ...
     def grounding(self, learner_id: str, session_id: str) -> TutorGrounding: ...
+    def scope_state(self, learner_id: str, session_id: str) -> TutorScopeState: ...
+    def quota(self, learner_id: str, limits: TutorLimits) -> QuotaSnapshot: ...
 
     def append_message(
         self,
@@ -179,6 +210,7 @@ class TutorRepository(Protocol):
         provider_name: str | None = None,
         model_tier: str | None = None,
         route_decision_id: str | None = None,
+        scope: str | None = None,
     ) -> dict: ...
 
     def reserve(
@@ -276,12 +308,21 @@ def _safe_attempt_evidence(row: dict | None) -> dict | None:
     }
 
 
+def _today_start() -> datetime:
+    return datetime.combine(datetime.now(UTC).date(), datetime.min.time(), tzinfo=UTC)
+
+
 def _session_record(row: dict, messages: list[dict]) -> dict:
+    lesson = row.get("anchor_kind") == "lesson"
     return {
         "session_id": str(row["id"]),
-        "practice_session_id": str(row["practice_session_id"]),
-        "question_key": row["question_key"],
-        "question_revision": row["question_revision"],
+        "anchor": "lesson" if lesson else "question",
+        "practice_session_id": None if lesson else str(row["practice_session_id"]),
+        "question_key": None if lesson else row["question_key"],
+        "question_revision": None if lesson else row["question_revision"],
+        "lesson_key": row.get("lesson_key") if lesson else None,
+        "lesson_title": row.get("lesson_title") if lesson else None,
+        "off_topic_state": row.get("off_topic_state", "open"),
         "status": row["status"],
         "answer_lock_state": row["answer_lock_state"],
         "model_policy_version": row["model_policy_version"],
@@ -299,8 +340,71 @@ def _message_record(row: dict) -> dict:
         "mode": row["mode"],
         "blocks": content.get("blocks", []),
         "safety_outcome": row["safety_outcome"],
+        "scope": row.get("scope"),
         "created_at": row["created_at"],
     }
+
+
+_OFF_TOPIC = sorted(OFF_TOPIC_SCOPES)
+
+
+def _message_text(content) -> str:
+    blocks = content.get("blocks", []) if isinstance(content, dict) else []
+    return "".join(str(block.get("content", "")) for block in blocks if isinstance(block, dict))
+
+
+def lesson_chat_grounding(
+    *,
+    session_id: str,
+    lesson_key: str,
+    title: str,
+    summary: str,
+    objectives: tuple[str, ...],
+    syllabus_codes: tuple[str, ...],
+    level: str | None,
+    unit: str | None,
+    earlier_lessons: tuple[dict, ...],
+    lesson_sections: tuple[dict, ...],
+    recent_messages: tuple[dict, ...] = (),
+    premium_turns_this_session: int = 0,
+    diagrams: tuple[dict, ...] = (),
+    lesson_catalogue: tuple[dict, ...] = (),
+    lesson_version_id: str | None = None,
+) -> TutorGrounding:
+    """A lesson chat's grounding. "Check yourself" answers are still in lesson_sections here; the service
+    removes the ones the learner has not revealed before anything reaches a model."""
+    return TutorGrounding(
+        session_id=session_id,
+        anchor="lesson",
+        lesson_key=lesson_key,
+        question_title=title,
+        question_difficulty=LESSON_CHAT_DIFFICULTY,
+        question_blocks=(),
+        unlocked_hint_blocks=(),
+        lesson_sections=lesson_sections,
+        unlocked_solution_blocks=(),
+        latest_attempt=None,
+        recent_messages=recent_messages,
+        answer_lock_state=AnswerLockState(answer_locked=True, solution_locked=True),
+        incorrect_attempts=0,
+        premium_turns_this_session=premium_turns_this_session,
+        leakage_answers=(),
+        grounding_revision_ids=(lesson_version_id,) if lesson_version_id else (),
+        diagrams=diagrams,
+        topic_card={
+            "lesson_key": lesson_key,
+            "title": title,
+            "summary": summary,
+            "objectives": list(objectives),
+            "syllabus_codes": list(syllabus_codes),
+            "level": level,
+            "unit": unit,
+            "earlier_lessons": [
+                {"lesson_key": item["lesson_key"], "title": item["title"]} for item in earlier_lessons
+            ],
+        },
+        lesson_catalogue=lesson_catalogue,
+    )
 
 
 class PostgresTutorRepository:
@@ -393,16 +497,176 @@ class PostgresTutorRepository:
             ).fetchone()
             return self._with_messages(connection, row)
 
+    def create_lesson_session(
+        self, learner_id: str, *, lesson_key: str, model_policy_version: str
+    ) -> dict:
+        with self._connect() as connection:
+            source = connection.execute(
+                """
+                select lesson_versions.id as lesson_version_id
+                from course_lessons lessons
+                join lesson_versions
+                  on lesson_versions.lesson_id = lessons.id and lesson_versions.is_current
+                where lessons.lesson_key = %s
+                  and (%s or lesson_versions.status = 'published')
+                """,
+                (lesson_key, self.allow_draft_grounding),
+            ).fetchone()
+            if source is None:
+                raise TutorError(
+                    "tutor_grounding_unavailable",
+                    "The tutor is not available for this lesson yet.",
+                    409,
+                )
+            # A lesson chat has no answer of its own; "Check yourself" answers are locked per message.
+            row = connection.execute(
+                """
+                insert into tutor_sessions (
+                    student_id, lesson_version_id, session_question_id, anchor_kind,
+                    answer_lock_state, model_policy_version
+                ) values (%s, %s, null, 'lesson', %s, %s)
+                on conflict (student_id, lesson_version_id)
+                    where status = 'active' and anchor_kind = 'lesson'
+                do update set model_policy_version = tutor_sessions.model_policy_version
+                returning *
+                """,
+                (
+                    learner_id,
+                    source["lesson_version_id"],
+                    Jsonb({"answer_locked": True, "solution_locked": True}),
+                    model_policy_version,
+                ),
+            ).fetchone()
+            return self._with_messages(connection, row)
+
+    @staticmethod
+    def _strike_counts(connection, row: dict) -> tuple[int, int]:
+        """Off-topic replies today (UTC): in this chat (any session on the same lesson or question), and in all."""
+        counts = connection.execute(
+            """
+            select
+                count(*) filter (
+                    where (%(lesson)s and sessions.anchor_kind = 'lesson'
+                           and sessions.lesson_version_id = %(lesson_version_id)s)
+                       or (not %(lesson)s and sessions.session_question_id = %(session_question_id)s)
+                )::integer as chat,
+                count(*)::integer as learner
+            from tutor_messages messages
+            join tutor_sessions sessions on sessions.id = messages.tutor_session_id
+            where messages.student_id = %(student_id)s and messages.created_at >= %(today)s
+              and messages.role = 'assistant' and messages.scope = any(%(scopes)s)
+            """,
+            {
+                "lesson": row.get("anchor_kind") == "lesson",
+                "lesson_version_id": row["lesson_version_id"],
+                "session_question_id": row.get("session_question_id"),
+                "student_id": row["student_id"],
+                "today": _today_start(),
+                "scopes": _OFF_TOPIC,
+            },
+        ).fetchone()
+        return counts["chat"], counts["learner"]
+
+    def scope_state(self, learner_id: str, session_id: str) -> TutorScopeState:
+        with self._connect() as connection:
+            row = connection.execute(
+                "select * from tutor_sessions where id=%s and student_id=%s", (session_id, learner_id)
+            ).fetchone()
+            if row is None:
+                raise TutorError("tutor_session_not_found", "The tutor session was not found.", 404)
+            chat, learner = self._strike_counts(connection, row)
+            latest = connection.execute(
+                """
+                select role::text as role, content from tutor_messages
+                where tutor_session_id=%s
+                order by created_at desc, id desc limit 2
+                """,
+                (session_id,),
+            ).fetchall()
+            previous = (
+                latest[1] if len(latest) == 2 and latest[0]["role"] == "assistant"
+                and latest[1]["role"] == "student" else None
+            )
+            last_at = connection.execute(
+                """
+                select created_at from tutor_messages
+                where student_id=%s and role='student'
+                order by created_at desc limit 1
+                """,
+                (learner_id,),
+            ).fetchone()
+        return TutorScopeState(
+            chat_off_topic_today=chat,
+            learner_off_topic_today=learner,
+            previous_learner_message=_message_text(previous["content"]) if previous else None,
+            last_learner_message_at=last_at["created_at"] if last_at else None,
+        )
+
+    def quota(self, learner_id: str, limits: TutorLimits) -> QuotaSnapshot:
+        usage_date = datetime.now(UTC).date()
+        with self._connect() as connection:
+            daily = connection.execute(
+                "select * from tutor_usage_daily where student_id=%s and usage_date=%s",
+                (learner_id, usage_date),
+            ).fetchone() or {}
+            monthly = connection.execute(
+                "select * from tutor_usage_monthly where student_id=%s and usage_month=%s",
+                (learner_id, usage_date.replace(day=1)),
+            ).fetchone() or {}
+        return QuotaSnapshot(
+            daily_messages_remaining=max(
+                0, limits.daily_messages - daily.get("actual_requests", 0) - daily.get("reserved_requests", 0)
+            ),
+            daily_tokens_remaining=max(
+                0, limits.daily_tokens - daily.get("actual_tokens", 0) - daily.get("reserved_tokens", 0)
+            ),
+            monthly_cost_remaining_micros_sgd=max(
+                0,
+                limits.monthly_cost_micros_sgd
+                - monthly.get("actual_cost_micros_sgd", 0)
+                - monthly.get("reserved_cost_micros_sgd", 0),
+            ),
+            resets_at=_next_utc_day(usage_date),
+        )
+
+    def _lesson_catalogue(self, connection) -> tuple[dict, ...]:
+        """Every lesson the learner could open: published ones, or drafts where drafts are allowed."""
+        rows = connection.execute(
+            """
+            select lessons.lesson_key, lesson_versions.title
+            from course_lessons lessons
+            join lesson_versions
+              on lesson_versions.lesson_id = lessons.id and lesson_versions.is_current
+            where %s or lesson_versions.status = 'published'
+            order by lessons.lesson_key
+            """,
+            (self.allow_draft_grounding,),
+        ).fetchall()
+        return tuple({"lesson_key": item["lesson_key"], "title": item["title"]} for item in rows)
+
     def _with_messages(self, connection, row: dict) -> dict:
         messages = connection.execute(
             """
             select id, role::text as role, mode::text as mode, content,
-                   safety_outcome, created_at
+                   safety_outcome, scope, created_at
             from tutor_messages where tutor_session_id = %s
             order by created_at, id
             """,
             (row["id"],),
         ).fetchall()
+        chat, learner = self._strike_counts(connection, row)
+        if row.get("anchor_kind") == "lesson":
+            lesson = connection.execute(
+                """
+                select lessons.lesson_key, lesson_versions.title as lesson_title
+                from lesson_versions join course_lessons lessons on lessons.id = lesson_versions.lesson_id
+                where lesson_versions.id = %s
+                """,
+                (row["lesson_version_id"],),
+            ).fetchone()
+            combined = {**row, **lesson, "status": str(row["status"]),
+                        "off_topic_state": off_topic_state(chat, learner)}
+            return _session_record(combined, [_message_record(item) for item in messages])
         source = connection.execute(
             """
             select practice.id as practice_session_id, questions.stable_key as question_key,
@@ -418,6 +682,7 @@ class PostgresTutorRepository:
         combined = dict(row)
         combined.update(source)
         combined["status"] = str(combined["status"])
+        combined["off_topic_state"] = off_topic_state(chat, learner)
         return _session_record(combined, [_message_record(item) for item in messages])
 
     def get_session(self, learner_id: str, session_id: str) -> dict:
@@ -446,6 +711,19 @@ class PostgresTutorRepository:
 
     def grounding(self, learner_id: str, session_id: str) -> TutorGrounding:
         with self._connect() as connection:
+            anchor = connection.execute(
+                """
+                select id, status::text as tutor_status, anchor_kind, lesson_version_id
+                from tutor_sessions where id=%s and student_id=%s
+                """,
+                (session_id, learner_id),
+            ).fetchone()
+            if anchor is None:
+                raise TutorError("tutor_session_not_found", "The tutor session was not found.", 404)
+            if anchor["tutor_status"] != "active":
+                raise TutorError("tutor_session_closed", "This tutor session is closed.", 409)
+            if anchor["anchor_kind"] == "lesson":
+                return self._lesson_grounding(connection, session_id, anchor["lesson_version_id"])
             row = connection.execute(
                 """
                 select tutor.id, tutor.status::text as tutor_status,
@@ -588,6 +866,7 @@ class PostgresTutorRepository:
             ]
             return TutorGrounding(
                 diagrams=tuple(diagrams),
+                lesson_catalogue=self._lesson_catalogue(connection),
                 session_id=session_id,
                 question_title=row["title"],
                 question_difficulty=row["difficulty"],
@@ -620,6 +899,98 @@ class PostgresTutorRepository:
                 ),
             )
 
+    def _lesson_grounding(self, connection, session_id: str, lesson_version_id) -> TutorGrounding:
+        lesson = connection.execute(
+            """
+            select lesson_versions.title, lesson_versions.summary, lesson_versions.objectives,
+                   lesson_versions.status::text as lesson_status, lessons.lesson_key,
+                   courses.school_level::text as school_level,
+                   (select unit_versions.title from unit_versions
+                    join course_versions on course_versions.id = unit_versions.course_version_id
+                     and course_versions.is_current
+                    where unit_versions.unit_id = units.id limit 1) as unit_title
+            from lesson_versions
+            join course_lessons lessons on lessons.id = lesson_versions.lesson_id
+            join course_units units on units.id = lessons.unit_id
+            join courses on courses.id = units.course_id
+            where lesson_versions.id = %s
+            """,
+            (lesson_version_id,),
+        ).fetchone()
+        if lesson is None or (not self.allow_draft_grounding and lesson["lesson_status"] != "published"):
+            raise TutorError(
+                "tutor_grounding_unavailable",
+                "The reviewed tutor grounding is no longer available.",
+                409,
+            )
+        codes = connection.execute(
+            """
+            select outcomes.code from lesson_outcomes
+            join syllabus_outcomes outcomes on outcomes.id = lesson_outcomes.outcome_id
+            where lesson_outcomes.lesson_version_id = %s order by lesson_outcomes.position
+            """,
+            (lesson_version_id,),
+        ).fetchall()
+        earlier = connection.execute(
+            """
+            select earlier.lesson_key, earlier_versions.title
+            from lesson_prerequisites prerequisites
+            join course_lessons earlier on earlier.id = prerequisites.prerequisite_lesson_id
+            join lesson_versions earlier_versions
+              on earlier_versions.lesson_id = earlier.id and earlier_versions.is_current
+            where prerequisites.lesson_version_id = %s
+            order by earlier.lesson_key
+            """,
+            (lesson_version_id,),
+        ).fetchall()
+        sections = connection.execute(
+            """
+            select section_key, section_type::text as section_type, title, content
+            from lesson_sections where lesson_version_id=%s order by position
+            """,
+            (lesson_version_id,),
+        ).fetchall()
+        message_rows = connection.execute(
+            """
+            select role::text as role, mode::text as mode, content, model_tier
+            from tutor_messages where tutor_session_id=%s
+            order by created_at desc, id desc limit 8
+            """,
+            (session_id,),
+        ).fetchall()
+        premium_turns = connection.execute(
+            """
+            select count(*)::integer as turns from tutor_messages
+            where tutor_session_id=%s and role='assistant' and model_tier='premium'
+            """,
+            (session_id,),
+        ).fetchone()["turns"]
+        diagrams = tuple(
+            {"kind": "lesson", "owner": lesson["lesson_key"], "asset_key": asset["asset_key"],
+             "description": asset["alt_text"]}
+            for asset in connection.execute(
+                "select asset_key, alt_text from lesson_assets where lesson_version_id=%s order by asset_key",
+                (lesson_version_id,),
+            ).fetchall()
+        )
+        return lesson_chat_grounding(
+            session_id=session_id,
+            lesson_key=lesson["lesson_key"],
+            title=lesson["title"],
+            summary=lesson["summary"],
+            objectives=tuple(lesson["objectives"]),
+            syllabus_codes=tuple(item["code"] for item in codes),
+            level=_SCHOOL_LEVELS.get(lesson["school_level"], lesson["school_level"]),
+            unit=lesson["unit_title"],
+            earlier_lessons=tuple(dict(item) for item in earlier),
+            lesson_sections=tuple(dict(item) for item in sections),
+            recent_messages=tuple(dict(item) for item in reversed(message_rows)),
+            premium_turns_this_session=premium_turns,
+            diagrams=diagrams,
+            lesson_catalogue=self._lesson_catalogue(connection),
+            lesson_version_id=str(lesson_version_id),
+        )
+
     def append_message(
         self,
         session_id: str,
@@ -636,6 +1007,7 @@ class PostgresTutorRepository:
         provider_name: str | None = None,
         model_tier: str | None = None,
         route_decision_id: str | None = None,
+        scope: str | None = None,
     ) -> dict:
         with self._connect() as connection:
             row = connection.execute(
@@ -643,11 +1015,11 @@ class PostgresTutorRepository:
                 insert into tutor_messages (
                     tutor_session_id, student_id, role, mode, content, grounding_revision_ids,
                     model_name, prompt_version, safety_outcome, latency_ms, token_usage,
-                    provider_name, model_tier, route_decision_id
-                ) select %s, student_id, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s
+                    provider_name, model_tier, route_decision_id, scope
+                ) select %s, student_id, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s
                   from tutor_sessions where id=%s
                 returning id, role::text as role, mode::text as mode, content,
-                          safety_outcome, created_at
+                          safety_outcome, scope, created_at
                 """,
                 (
                     session_id,
@@ -663,6 +1035,7 @@ class PostgresTutorRepository:
                     provider_name,
                     model_tier,
                     route_decision_id,
+                    scope,
                     session_id,
                 ),
             ).fetchone()
@@ -1364,28 +1737,85 @@ class InMemoryTutorRepository:
         session_id = self.grounding_value.session_id
         now = datetime.now(UTC)
         self.sessions[session_id] = {
-            "session_id": session_id,
+            "session_id": session_id, "anchor": "question",
             "practice_session_id": practice_session_id, "question_key": question_key,
-            "question_revision": question_revision, "status": "active",
+            "question_revision": question_revision, "lesson_key": None, "lesson_title": None,
+            "status": "active",
             "answer_lock_state": self.grounding_value.answer_lock_state.model_dump(),
             "model_policy_version": model_policy_version, "messages": [],
             "created_at": now, "closed_at": None,
         }
         self.owners[session_id] = learner_id
         self.messages[session_id] = []
-        return dict(self.sessions[session_id])
+        return self.get_session(learner_id, session_id)
+
+    def create_lesson_session(self, learner_id: str, *, lesson_key: str, model_policy_version: str) -> dict:
+        value = self.grounding_value
+        if value.anchor != "lesson" or value.lesson_key != lesson_key:
+            raise TutorError("tutor_grounding_unavailable", "The tutor is not available for this lesson yet.", 409)
+        session_id = value.session_id
+        existing = self.sessions.get(session_id)
+        if existing is None or existing["status"] != "active" or self.owners.get(session_id) != learner_id:
+            self.sessions[session_id] = {
+                "session_id": session_id, "anchor": "lesson", "practice_session_id": None,
+                "question_key": None, "question_revision": None, "lesson_key": lesson_key,
+                "lesson_title": value.question_title, "status": "active",
+                "answer_lock_state": {"answer_locked": True, "solution_locked": True},
+                "model_policy_version": model_policy_version, "messages": [],
+                "created_at": datetime.now(UTC), "closed_at": None,
+            }
+            self.owners[session_id] = learner_id
+            self.messages.setdefault(session_id, [])
+        return self.get_session(learner_id, session_id)
 
     def get_session(self, learner_id: str, session_id: str) -> dict:
         row = self.sessions.get(session_id)
         if row is None or self.owners.get(session_id) != learner_id:
             raise TutorError("tutor_session_not_found", "The tutor session was not found.", 404)
-        return {**row, "messages": [self._public_message(item) for item in self.messages[session_id]]}
+        state = self.scope_state(learner_id, session_id)
+        return {
+            **row,
+            "off_topic_state": off_topic_state(state.chat_off_topic_today, state.learner_off_topic_today),
+            "messages": [self._public_message(item) for item in self.messages[session_id]],
+        }
+
+    def scope_state(self, learner_id: str, session_id: str) -> TutorScopeState:
+        today = _today_start()
+        mine = [
+            item
+            for key, rows in self.messages.items() if self.owners.get(key) == learner_id
+            for item in rows
+        ]
+
+        def off_topic(item: dict) -> bool:
+            return item["role"] == "assistant" and item.get("scope") in OFF_TOPIC_SCOPES and item["created_at"] >= today
+
+        own = self.messages.get(session_id, [])
+        previous = (
+            own[-2] if len(own) >= 2 and own[-1]["role"] == "assistant" and own[-2]["role"] == "student" else None
+        )
+        learner_messages = [item["created_at"] for item in mine if item["role"] == "student"]
+        return TutorScopeState(
+            chat_off_topic_today=sum(off_topic(item) for item in own),
+            learner_off_topic_today=sum(off_topic(item) for item in mine),
+            previous_learner_message=_message_text({"blocks": previous["blocks"]}) if previous else None,
+            last_learner_message_at=max(learner_messages, default=None),
+        )
+
+    def quota(self, learner_id: str, limits: TutorLimits) -> QuotaSnapshot:
+        del learner_id
+        return QuotaSnapshot(
+            max(0, limits.daily_messages - self.actual_requests),
+            max(0, limits.daily_tokens - self.actual_tokens),
+            max(0, limits.monthly_cost_micros_sgd - self.actual_cost),
+            _next_utc_day(datetime.now(UTC).date()),
+        )
 
     @staticmethod
     def _public_message(row: dict) -> dict:
         return {
-            key: row[key]
-            for key in ("id", "role", "mode", "blocks", "safety_outcome", "created_at")
+            key: row.get(key)
+            for key in ("id", "role", "mode", "blocks", "safety_outcome", "scope", "created_at")
         }
 
     def close_session(self, learner_id: str, session_id: str) -> dict:
@@ -1419,9 +1849,9 @@ class InMemoryTutorRepository:
             premium_turns_this_session=premium_turns,
         )
 
-    def append_message(self, session_id: str, *, role: str, mode: TutorMode | None, content: dict, grounding_revision_ids: tuple[str, ...] = (), model_name: str | None = None, prompt_version: str | None = None, safety_outcome: str = "accepted", latency_ms: int | None = None, token_usage: dict | None = None, provider_name: str | None = None, model_tier: str | None = None, route_decision_id: str | None = None) -> dict:
+    def append_message(self, session_id: str, *, role: str, mode: TutorMode | None, content: dict, grounding_revision_ids: tuple[str, ...] = (), model_name: str | None = None, prompt_version: str | None = None, safety_outcome: str = "accepted", latency_ms: int | None = None, token_usage: dict | None = None, provider_name: str | None = None, model_tier: str | None = None, route_decision_id: str | None = None, scope: str | None = None) -> dict:
         del grounding_revision_ids, prompt_version, token_usage
-        row = {"id": str(uuid4()), "role": role, "mode": mode,
+        row = {"id": str(uuid4()), "role": role, "mode": mode, "scope": scope,
                "blocks": content.get("blocks", []), "safety_outcome": safety_outcome,
                "provider_name": provider_name, "model_name": model_name,
                "model_tier": model_tier, "route_decision_id": route_decision_id,

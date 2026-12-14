@@ -82,6 +82,8 @@ def successful_response() -> bytes:
         "blocks": [{"type": "text", "content": "Which ratio fact could you use first?"}],
         "suggested_replies": ["Can I have one hint?"],
         "recommended_next_action": "Write one ratio statement.",
+        "scope": "this_lesson",
+        "suggested_lesson_key": None,
     }
     return json.dumps(
         {
@@ -108,6 +110,8 @@ def successful_openai_response() -> bytes:
         "blocks": [{"type": "text", "content": "Which ratio fact could you use first?"}],
         "suggested_replies": ["Can I have one hint?"],
         "recommended_next_action": "Write one ratio statement.",
+        "scope": "this_lesson",
+        "suggested_lesson_key": None,
     }
     return json.dumps(
         {
@@ -401,9 +405,10 @@ def test_prompt_is_trimmed_to_the_input_budget_oldest_messages_first():
     sections = tuple({"section_key": f"section-{n}", "blocks": ["x" * 2000]} for n in range(4))
     request = replace(tutor_request(), recent_messages=messages, lesson_sections=sections)
 
-    fitted = fit_request_to_input_budget(request, 5_000)
+    fitted = fit_request_to_input_budget(request, 5_500)
 
-    assert estimated_input_tokens(fitted) <= 5_000
+    assert estimated_input_tokens(fitted) <= 5_500
+    assert fitted.recent_messages
     assert fitted.recent_messages == messages[-len(fitted.recent_messages) :]
     assert fitted.lesson_sections == sections
     assert fitted.learner_message == request.learner_message

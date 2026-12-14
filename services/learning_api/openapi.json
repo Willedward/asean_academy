@@ -2096,6 +2096,14 @@
             "title": "Grain",
             "type": "string"
           },
+          "off_topic": {
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/OffTopicWeek"
+            },
+            "title": "Off Topic",
+            "type": "array"
+          },
           "series": {
             "items": {
               "$ref": "#/components/schemas/UsagePeriod"
@@ -5440,6 +5448,23 @@
           "email"
         ],
         "title": "CreateInvitationRequest",
+        "type": "object"
+      },
+      "CreateLessonTutorSessionRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "lesson_key": {
+            "maxLength": 100,
+            "minLength": 1,
+            "pattern": "^[a-z0-9-]+$",
+            "title": "Lesson Key",
+            "type": "string"
+          }
+        },
+        "required": [
+          "lesson_key"
+        ],
+        "title": "CreateLessonTutorSessionRequest",
         "type": "object"
       },
       "CreateLifecycleRequest": {
@@ -14736,6 +14761,45 @@
         "title": "NoteBody",
         "type": "object"
       },
+      "OffTopicWeek": {
+        "additionalProperties": false,
+        "description": "How many of one student's tutor messages in one week (Monday start, report time zone) were off topic.",
+        "properties": {
+          "display_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Display Name"
+          },
+          "off_topic_messages": {
+            "title": "Off Topic Messages",
+            "type": "integer"
+          },
+          "student_id": {
+            "format": "uuid",
+            "title": "Student Id",
+            "type": "string"
+          },
+          "week_start": {
+            "format": "date",
+            "title": "Week Start",
+            "type": "string"
+          }
+        },
+        "required": [
+          "student_id",
+          "display_name",
+          "week_start",
+          "off_topic_messages"
+        ],
+        "title": "OffTopicWeek",
+        "type": "object"
+      },
       "OperationalDatabaseStatus": {
         "additionalProperties": false,
         "properties": {
@@ -17974,11 +18038,36 @@
       "SendTutorMessageRequest": {
         "additionalProperties": false,
         "properties": {
+          "current_section_key": {
+            "anyOf": [
+              {
+                "maxLength": 100,
+                "minLength": 1,
+                "pattern": "^[a-z0-9-]+$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Current Section Key"
+          },
           "message": {
-            "maxLength": 1200,
+            "maxLength": 1500,
             "minLength": 1,
             "title": "Message",
             "type": "string"
+          },
+          "revealed_recall_section_keys": {
+            "items": {
+              "maxLength": 100,
+              "minLength": 1,
+              "pattern": "^[a-z0-9-]+$",
+              "type": "string"
+            },
+            "maxItems": 50,
+            "title": "Revealed Recall Section Keys",
+            "type": "array"
           }
         },
         "required": [
@@ -18998,10 +19087,31 @@
             "enum": [
               "accepted",
               "answer_leakage_blocked",
-              "provider_fallback"
+              "provider_fallback",
+              "off_topic_redirected",
+              "precheck_redirected"
             ],
             "title": "Safety Outcome",
             "type": "string"
+          },
+          "scope": {
+            "anyOf": [
+              {
+                "enum": [
+                  "this_lesson",
+                  "earlier_topic",
+                  "other_lesson",
+                  "other_maths",
+                  "not_maths",
+                  "unsafe"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Scope"
           }
         },
         "required": [
@@ -19102,6 +19212,16 @@
           },
           "message": {
             "$ref": "#/components/schemas/TutorMessageResponse"
+          },
+          "off_topic_state": {
+            "default": "open",
+            "enum": [
+              "open",
+              "chat_closed_off_topic",
+              "paused_off_topic"
+            ],
+            "title": "Off Topic State",
+            "type": "string"
           },
           "quota": {
             "$ref": "#/components/schemas/TutorQuotaResponse"
@@ -19299,7 +19419,9 @@
                 "enum": [
                   "accepted",
                   "answer_leakage_blocked",
-                  "provider_fallback"
+                  "provider_fallback",
+                  "off_topic_redirected",
+                  "precheck_redirected"
                 ],
                 "type": "string"
               },
@@ -19462,6 +19584,15 @@
       "TutorSessionResponse": {
         "additionalProperties": false,
         "properties": {
+          "anchor": {
+            "default": "question",
+            "enum": [
+              "question",
+              "lesson"
+            ],
+            "title": "Anchor",
+            "type": "string"
+          },
           "answer_lock_state": {
             "$ref": "#/components/schemas/AnswerLockState"
           },
@@ -19482,6 +19613,28 @@
             "title": "Created At",
             "type": "string"
           },
+          "lesson_key": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Lesson Key"
+          },
+          "lesson_title": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Lesson Title"
+          },
           "messages": {
             "items": {
               "$ref": "#/components/schemas/TutorMessageResponse"
@@ -19493,18 +19646,49 @@
             "title": "Model Policy Version",
             "type": "string"
           },
-          "practice_session_id": {
-            "format": "uuid",
-            "title": "Practice Session Id",
+          "off_topic_state": {
+            "default": "open",
+            "enum": [
+              "open",
+              "chat_closed_off_topic",
+              "paused_off_topic"
+            ],
+            "title": "Off Topic State",
             "type": "string"
+          },
+          "practice_session_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Practice Session Id"
           },
           "question_key": {
-            "title": "Question Key",
-            "type": "string"
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Question Key"
           },
           "question_revision": {
-            "title": "Question Revision",
-            "type": "integer"
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Question Revision"
           },
           "session_id": {
             "format": "uuid",
@@ -19522,9 +19706,6 @@
         },
         "required": [
           "session_id",
-          "practice_session_id",
-          "question_key",
-          "question_revision",
           "status",
           "answer_lock_state",
           "model_policy_version",
@@ -45847,6 +46028,133 @@
         "summary": "Submit",
         "tags": [
           "gat-test-preview"
+        ]
+      }
+    },
+    "/api/v1/tutor/lesson-sessions": {
+      "post": {
+        "description": "Start or resume the learner's chat about one lesson (published lessons only for learners).",
+        "operationId": "createLessonTutorSession",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateLessonTutorSessionRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TutorSessionResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Request Entity Too Large"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Too Many Requests"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Internal Server Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Create Lesson Session",
+        "tags": [
+          "tutor"
         ]
       }
     },

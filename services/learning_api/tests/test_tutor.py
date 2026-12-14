@@ -80,6 +80,7 @@ def application(
     routing_cohort: str = "off",
     database_role: str | None = None,
     audience: str = "everyone",
+    min_seconds_between_messages: int = 0,
 ):
     app = create_app(
         Settings(
@@ -96,6 +97,8 @@ def application(
             tutor_hybrid_routing_shadow_enabled=shadow_routing,
             tutor_routing_cohort=routing_cohort,
             tutor_premium_provider="openai",
+            # The spam rule has its own tests in test_tutor_scope.py.
+            tutor_min_seconds_between_messages=min_seconds_between_messages,
         )
     )
     app.state.tutor_repository = repo
@@ -598,7 +601,7 @@ def test_academic_admin_can_read_tutor_routing_status():
         "resolved_mode": "off",
         "cohort": "off",
         "policy_version": "math-tutor-routing-v1",
-        "schema_revision": "202612140081",
+        "schema_revision": "202612140082",
         "economy_provider": "synthetic",
         "economy_model": "synthetic-tutor-v1",
         "premium_provider": None,

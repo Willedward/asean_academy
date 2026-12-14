@@ -3,6 +3,9 @@
 Read only, from the call ledger the tutor already writes (ai_provider_calls and the latest receipt of each call).
 Costs are the app's own estimates from token counts, never the supplier's bill.
 
+Also off-topic tutor messages per student per week: counts only, never the message text
+(LESSON_CHATBOT_PLAN_2026_12.md, decision 6).
+
 Also this month's academy spending against each feature's academy cap, from the same totals the caps use,
 so the page can warn before a feature pauses for every student.
 """
@@ -113,6 +116,15 @@ def academy_caps(database_url: str, settings, usage_month: date) -> list[Academy
     ]
 
 
+class OffTopicWeek(ApiModel):
+    """How many of one student's tutor messages in one week (Monday start, report time zone) were off topic."""
+
+    student_id: UUID
+    display_name: str | None
+    week_start: date
+    off_topic_messages: int
+
+
 class AiUsageReport(ApiModel):
     grain: Grain
     start: date
@@ -126,6 +138,8 @@ class AiUsageReport(ApiModel):
     students_truncated: bool
     # Academy-wide whatever the filters; not in the CSV.
     academy_caps: list[AcademyCap] = []
+    # Tutor only (empty for the essay feature); not in the CSV. Busiest first, at most MAX_STUDENTS rows.
+    off_topic: list[OffTopicWeek] = []
 
 
 def period_start(day: date, grain: Grain) -> date:
@@ -175,6 +189,22 @@ NUMBERS = """count(*) as calls,
     coalesce(sum(cost_micros_sgd), 0) as cost_micros_sgd"""
 
 
+OFF_TOPIC = """
+select m.student_id, p.display_name,
+    date_trunc('week', m.created_at at time zone %(tz)s)::date as week_start,
+    count(*)::integer as off_topic_messages
+from tutor_messages m
+left join profiles p on p.id = m.student_id
+where m.role = 'assistant' and m.scope in ('other_lesson', 'other_maths', 'not_maths')
+  and m.created_at >= (%(start)s::date)::timestamp at time zone %(tz)s
+  and m.created_at < ((%(end)s::date + 1))::timestamp at time zone %(tz)s
+  and (%(student)s::uuid is null or m.student_id = %(student)s::uuid)
+group by m.student_id, p.display_name, week_start
+order by week_start desc, off_topic_messages desc
+limit %(limit)s
+"""
+
+
 def build_report(
     database_url: str,
     timezone: str,
@@ -208,6 +238,11 @@ def build_report(
             limit %(limit)s""",
             {**params, "limit": MAX_STUDENTS + 1},
         ).fetchall()
+        off_topic = (
+            connection.execute(OFF_TOPIC, {**params, "limit": MAX_STUDENTS}).fetchall()
+            if feature in (None, "tutor")
+            else []
+        )
     by_period: dict[date, dict] = {}
     for row in days:
         bucket = by_period.setdefault(period_start(row["local_day"], grain), {})
@@ -226,6 +261,7 @@ def build_report(
         ],
         students=[StudentUsage(**row) for row in students[:MAX_STUDENTS]],
         students_truncated=len(students) > MAX_STUDENTS,
+        off_topic=[OffTopicWeek(**row) for row in off_topic],
     )
 
 

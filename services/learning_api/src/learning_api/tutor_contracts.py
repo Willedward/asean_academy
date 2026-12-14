@@ -3,10 +3,10 @@
 from __future__ import annotations
 
 from datetime import datetime
-from typing import Literal
+from typing import Annotated, Literal
 from uuid import UUID
 
-from pydantic import Field, field_validator
+from pydantic import Field, StringConstraints, field_validator
 
 from .contracts import ApiModel
 
@@ -20,6 +20,30 @@ TutorMode = Literal[
     "lesson_recommendation",
 ]
 
+# What the learner's message is about, as the tutor labels it (or the server's pre-check does).
+# "this_lesson" means the chat's own material: the lesson, or for a question chat the question and its lesson.
+TutorScope = Literal[
+    "this_lesson",
+    "earlier_topic",
+    "other_lesson",
+    "other_maths",
+    "not_maths",
+    "unsafe",
+]
+TutorSafetyOutcome = Literal[
+    "accepted",
+    "answer_leakage_blocked",
+    "provider_fallback",
+    "off_topic_redirected",
+    "precheck_redirected",
+]
+# "open", or why the learner cannot send another message today (off-topic strikes).
+TutorOffTopicState = Literal["open", "chat_closed_off_topic", "paused_off_topic"]
+TutorAnchor = Literal["question", "lesson"]
+
+# The longest learner message the tutor reads: enough for any working, too short for a worksheet.
+TUTOR_MESSAGE_MAX_CHARACTERS = 1500
+
 
 class AnswerLockState(ApiModel):
     answer_locked: bool
@@ -32,8 +56,20 @@ class CreateTutorSessionRequest(ApiModel):
     question_revision: int = Field(ge=1)
 
 
+class CreateLessonTutorSessionRequest(ApiModel):
+    lesson_key: str = Field(min_length=1, max_length=100, pattern=r"^[a-z0-9-]+$")
+
+
 class SendTutorMessageRequest(ApiModel):
-    message: str = Field(min_length=1, max_length=1200)
+    message: str = Field(min_length=1, max_length=TUTOR_MESSAGE_MAX_CHARACTERS)
+    # Lesson chats only: the part of the lesson page the learner is reading.
+    current_section_key: str | None = Field(
+        default=None, min_length=1, max_length=100, pattern=r"^[a-z0-9-]+$"
+    )
+    # Lesson chats only: "Check yourself" parts whose answer the learner has already seen on the page.
+    revealed_recall_section_keys: list[
+        Annotated[str, StringConstraints(min_length=1, max_length=100, pattern=r"^[a-z0-9-]+$")]
+    ] = Field(default_factory=list, max_length=50)
 
     @field_validator("message")
     @classmethod
@@ -57,16 +93,26 @@ class TutorMessageResponse(ApiModel):
     role: Literal["student", "assistant"]
     mode: TutorMode | None = None
     blocks: list[TutorBlock]
-    safety_outcome: Literal["accepted", "answer_leakage_blocked", "provider_fallback"]
+    safety_outcome: TutorSafetyOutcome
+    # Assistant messages only: what the learner's message was about. Null for older messages.
+    scope: TutorScope | None = None
     created_at: datetime
 
 
 class TutorSessionResponse(ApiModel):
     session_id: UUID
-    practice_session_id: UUID
-    question_key: str
-    question_revision: int
+    # "question": pinned to one practice question; "lesson": pinned to one lesson.
+    anchor: TutorAnchor = "question"
+    # Question chats only.
+    practice_session_id: UUID | None = None
+    question_key: str | None = None
+    question_revision: int | None = None
+    # Lesson chats only.
+    lesson_key: str | None = None
+    lesson_title: str | None = None
     status: Literal["active", "closed"]
+    # Whether the learner can send a message now; closed or paused for today after off-topic strikes.
+    off_topic_state: TutorOffTopicState = "open"
     answer_lock_state: AnswerLockState
     model_policy_version: str
     messages: list[TutorMessageResponse]
@@ -89,6 +135,8 @@ class TutorReplyResponse(ApiModel):
     recommended_next_action: str | None = None
     answer_lock_state: AnswerLockState
     quota: TutorQuotaResponse
+    # Becomes closed or paused when this reply used the last off-topic strike.
+    off_topic_state: TutorOffTopicState = "open"
 
 
 class TutorUsageAdminResponse(ApiModel):
@@ -144,9 +192,7 @@ class TutorRouteDecisionAdminResponse(ApiModel):
         default=None, ge=0
     )
     latency_ms: int | None = Field(default=None, ge=0)
-    safety_outcome: Literal[
-        "accepted", "answer_leakage_blocked", "provider_fallback"
-    ] | None = None
+    safety_outcome: TutorSafetyOutcome | None = None
 
 
 class TutorRouteDecisionListAdminResponse(ApiModel):

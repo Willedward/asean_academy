@@ -4,10 +4,11 @@ from __future__ import annotations
 
 import re
 from dataclasses import replace
+from datetime import UTC, datetime, timedelta
 from time import perf_counter
 
 from .ai_call_receipts import CallEvidence, CallRecorder
-from .tutor_contracts import TutorBlock, TutorMode
+from .tutor_contracts import AnswerLockState, TutorBlock, TutorMode
 from .tutor_provider import (
     TutorProvider,
     TutorProviderError,
@@ -18,8 +19,10 @@ from .tutor_provider import (
 from .tutor_repository import (
     QuotaSnapshot,
     TutorError,
+    TutorGrounding,
     TutorLimits,
     TutorRepository,
+    TutorScopeState,
     UsageActual,
     UsageReservationQuote,
 )
@@ -30,10 +33,33 @@ from .tutor_routing import (
     repeated_confusion_count,
 )
 from .tutor_safety import FixedReplyProvider, fixed_reply
+from .tutor_scope import (
+    FIXED_SCOPE_MODEL_NAME,
+    OFF_TOPIC_SCOPES,
+    Language,
+    PrecheckResult,
+    closing_reply,
+    detect_language,
+    learner_lesson_sections,
+    off_topic_state,
+    precheck,
+    scope_reply,
+    strike_error_message,
+    suggested_lesson_title,
+)
+
+LESSON_STARTERS = {
+    "en": ["Explain this part another way", "Give me another example", "Why does this step work?"],
+    "id": ["Jelaskan bagian ini dengan cara lain", "Beri aku contoh lain", "Kenapa langkah ini benar?"],
+}
+QUESTION_STARTERS = {
+    "en": ["Give me one hint.", "What is the question asking?"],
+    "id": ["Beri aku satu petunjuk.", "Soal ini menanyakan apa?"],
+}
 
 
 def select_tutor_mode(
-    message: str, solution_locked: bool, incorrect_attempts: int
+    message: str, solution_locked: bool, incorrect_attempts: int, *, lesson_chat: bool = False
 ) -> TutorMode:
     """Choose the next teaching mode from learner intent and attempt evidence."""
 
@@ -70,7 +96,7 @@ def select_tutor_mode(
         )
     ):
         return "clarify_question"
-    if any(
+    if not lesson_chat and any(
         phrase in normalized for phrase in ("lesson", "revise", "review", "revisit")
     ):
         return "lesson_recommendation"
@@ -115,7 +141,11 @@ class TutorService:
         limits: TutorLimits,
         model_policy_version: str,
         prompt_version: str,
+        lesson_max_input_tokens: int | None = None,
+        min_seconds_between_messages: int = 5,
     ):
+        self.lesson_max_input_tokens = lesson_max_input_tokens
+        self.min_seconds_between_messages = min_seconds_between_messages
         self.repository = repository
         self.economy_provider = provider
         self.premium_provider = premium_provider or provider
@@ -141,19 +171,154 @@ class TutorService:
             model_policy_version=self.model_policy_version,
         )
 
+    def create_lesson_session(self, *, lesson_key: str) -> dict:
+        return self.repository.create_lesson_session(
+            self.learner_id, lesson_key=lesson_key, model_policy_version=self.model_policy_version
+        )
+
     def session(self, session_id: str) -> dict:
         return self.repository.get_session(self.learner_id, session_id)
 
     def close(self, session_id: str) -> dict:
         return self.repository.close_session(self.learner_id, session_id)
 
-    async def send_message(self, session_id: str, message: str, *, request_id: str) -> dict:
+    def _limits_for(self, grounding: TutorGrounding) -> TutorLimits:
+        """Lesson chats may read more (a whole lesson); everything else about the allowance is shared."""
+        if grounding.anchor == "lesson" and self.lesson_max_input_tokens:
+            return replace(self.limits, max_input_tokens=self.lesson_max_input_tokens)
+        return self.limits
+
+    def _check_strikes_and_spacing(self, state: TutorScopeState, anchor: str) -> None:
+        now = datetime.now(UTC)
+        resets_at = datetime.combine(now.date() + timedelta(days=1), datetime.min.time(), tzinfo=UTC)
+        current = off_topic_state(state.chat_off_topic_today, state.learner_off_topic_today)
+        if current == "paused_off_topic":
+            raise TutorError(
+                "tutor_paused_off_topic", strike_error_message(anchor, paused=True), 429,
+                {"resets_at": resets_at.isoformat()},
+            )
+        if current == "chat_closed_off_topic":
+            raise TutorError(
+                "tutor_chat_closed_off_topic", strike_error_message(anchor, paused=False), 409,
+                {"resets_at": resets_at.isoformat()},
+            )
+        if state.last_learner_message_at is not None and self.min_seconds_between_messages > 0:
+            waited = (now - state.last_learner_message_at).total_seconds()
+            if waited < self.min_seconds_between_messages:
+                raise TutorError(
+                    "tutor_message_too_soon",
+                    "That was quick! Wait a few seconds before sending another message.",
+                    429,
+                    {"retry_after_seconds": max(1, round(self.min_seconds_between_messages - waited))},
+                )
+
+    @staticmethod
+    def _after_strike(state: TutorScopeState, anchor: str, language: Language) -> tuple[str, str | None]:
+        """The chat's state once this off-topic reply counts, and the closing line if it was the last strike."""
+        after = off_topic_state(state.chat_off_topic_today + 1, state.learner_off_topic_today + 1)
+        if after == "open":
+            return after, None
+        return after, closing_reply(anchor, language, paused=after == "paused_off_topic")
+
+    def _precheck_turn(
+        self,
+        session_id: str,
+        message: str,
+        checked: PrecheckResult,
+        *,
+        grounding: TutorGrounding,
+        state: TutorScopeState,
+        mode: TutorMode,
+        limits: TutorLimits,
+        language: Language,
+    ) -> dict:
+        """Layer 1: a fixed reply with no AI call. It uses no daily message (it costs nothing), but an
+        off-topic one is a strike, so the strikes cap how often this can happen."""
+        self.repository.append_message(
+            session_id, role="student", mode=None,
+            content={"blocks": [{"type": "text", "content": message}]},
+        )
+        texts = [scope_reply(checked.kind, anchor=grounding.anchor, title=grounding.question_title, language=language)]
+        state_after = "open"
+        if checked.scope in OFF_TOPIC_SCOPES:
+            state_after, closing = self._after_strike(state, grounding.anchor, language)
+            if closing:
+                texts.append(closing)
+        starters = (LESSON_STARTERS if grounding.anchor == "lesson" else QUESTION_STARTERS)[language]
+        stored = self.repository.append_message(
+            session_id,
+            role="assistant",
+            mode=mode,
+            content={
+                "blocks": [{"type": "text", "content": text} for text in texts],
+                "suggested_replies": starters,
+                "recommended_next_action": None,
+                "precheck": checked.kind,
+            },
+            grounding_revision_ids=grounding.grounding_revision_ids,
+            model_name=FIXED_SCOPE_MODEL_NAME,
+            prompt_version=self.prompt_version,
+            safety_outcome="precheck_redirected",
+            latency_ms=0,
+            token_usage={"input_tokens": 0, "output_tokens": 0, "total_tokens": 0, "cost_micros_sgd": 0},
+            scope=checked.scope,
+        )
+        return {
+            "session_id": session_id,
+            "message": stored,
+            "suggested_replies": [] if state_after != "open" else starters,
+            "recommended_next_action": None,
+            "answer_lock_state": grounding.answer_lock_state.model_dump(),
+            "quota": self._quota_dict(self.repository.quota(self.learner_id, limits)),
+            "off_topic_state": state_after,
+        }
+
+    async def send_message(
+        self,
+        session_id: str,
+        message: str,
+        *,
+        request_id: str,
+        current_section_key: str | None = None,
+        revealed_recall_section_keys: tuple[str, ...] | list[str] = (),
+    ) -> dict:
         grounding = self.repository.grounding(self.learner_id, session_id)
+        lesson_chat = grounding.anchor == "lesson"
+        limits = self._limits_for(grounding)
+        safe_reply = fixed_reply(message)
+        language = detect_language(message)
+        state = self.repository.scope_state(self.learner_id, session_id)
+        # A child-safety message is always answered: no strike, spam or pre-check rule stands in its way.
+        if not safe_reply:
+            self._check_strikes_and_spacing(state, grounding.anchor)
+        if lesson_chat:
+            lesson_sections, leakage_answers = learner_lesson_sections(
+                grounding.lesson_sections, frozenset(revealed_recall_section_keys)
+            )
+            locked = bool(leakage_answers)
+            grounding = replace(
+                grounding,
+                lesson_sections=lesson_sections,
+                leakage_answers=leakage_answers,
+                answer_lock_state=AnswerLockState(answer_locked=locked, solution_locked=locked),
+            )
+            if not any(item["section_key"] == current_section_key for item in lesson_sections):
+                current_section_key = None
+        else:
+            current_section_key = None
         mode = select_tutor_mode(
             message,
             grounding.answer_lock_state.solution_locked,
             grounding.incorrect_attempts,
+            lesson_chat=lesson_chat,
         )
+        if not safe_reply:
+            checked = precheck(message, state.previous_learner_message)
+            if checked is not None:
+                return self._precheck_turn(
+                    session_id, message, checked, grounding=grounding, state=state, mode=mode,
+                    limits=limits, language=language,
+                )
         route_plan = self.router.plan(
             TutorRoutingContext(
                 question_difficulty=grounding.question_difficulty,
@@ -168,19 +333,19 @@ class TutorService:
         )
         execution = route_plan.execution
         route_max_output_tokens = min(
-            execution.max_output_tokens, self.limits.max_output_tokens
+            execution.max_output_tokens, limits.max_output_tokens
         )
         quote = UsageReservationQuote(
-            max_input_tokens=self.limits.max_input_tokens,
+            max_input_tokens=limits.max_input_tokens,
             max_output_tokens=route_max_output_tokens,
             max_cost_micros_sgd=execution.maximum_cost_micros_sgd(
-                self.limits.max_input_tokens
+                limits.max_input_tokens
             ),
         )
         reservation = self.repository.reserve(
             self.learner_id,
             session_id,
-            self.limits,
+            limits,
             request_id=request_id,
             quote=quote,
             routing=route_plan,
@@ -206,8 +371,12 @@ class TutorService:
             prompt_version=self.prompt_version,
             max_output_tokens=route_max_output_tokens,
             diagrams=grounding.diagrams,
+            anchor=grounding.anchor,
+            topic_card=grounding.topic_card,
+            current_section_key=current_section_key,
+            lesson_catalogue=grounding.lesson_catalogue,
         )
-        request = fit_request_to_input_budget(request, self.limits.max_input_tokens)
+        request = fit_request_to_input_budget(request, limits.max_input_tokens)
         provider = (
             self.premium_provider
             if execution.tier == "premium"
@@ -242,7 +411,7 @@ class TutorService:
                     output_tokens=exc.usage.output_tokens,
                     cost_micros_sgd=exc.usage.cost_micros_sgd,
                 ),
-                limits=self.limits,
+                limits=limits,
                 request_id=request_id,
             )
             raise TutorError(
@@ -274,13 +443,36 @@ class TutorService:
         quota = self.repository.reconcile(
             reservation,
             actual,
-            self.limits,
+            limits,
             request_id=request_id,
         )
         blocks = resolve_diagrams(generated.blocks, grounding.diagrams)
         safety_outcome = "accepted"
         suggested_replies = list(generated.suggested_replies[:4])
         next_action = generated.recommended_next_action
+        scope = "unsafe" if safe_reply else generated.scope
+        state_after = "open"
+        if scope in OFF_TOPIC_SCOPES:
+            # The model's own words are never shown for an off-topic message, whatever it was talked into.
+            pointed = (
+                suggested_lesson_title(
+                    generated.suggested_lesson_key, grounding.lesson_catalogue, grounding.lesson_key
+                )
+                if scope == "other_lesson"
+                else None
+            )
+            texts = [scope_reply(scope, anchor=grounding.anchor, title=grounding.question_title,
+                                 language=language, suggested_lesson_title=pointed)]
+            state_after, closing = self._after_strike(state, grounding.anchor, language)
+            if closing:
+                texts.append(closing)
+            blocks = tuple(TutorBlock(type="text", content=text) for text in texts)
+            safety_outcome = "off_topic_redirected"
+            suggested_replies = (
+                [] if state_after != "open"
+                else (LESSON_STARTERS if lesson_chat else QUESTION_STARTERS)[language]
+            )
+            next_action = None
         visible_blocks = blocks + tuple(
             TutorBlock(type="text", content=text)
             for text in [*suggested_replies, next_action] if text
@@ -324,6 +516,7 @@ class TutorService:
             provider_name=execution.provider_name,
             model_tier=execution.tier,
             route_decision_id=reservation.route_decision_id,
+            scope=scope,
         )
         return {
             "session_id": session_id,
@@ -332,6 +525,7 @@ class TutorService:
             "recommended_next_action": next_action,
             "answer_lock_state": grounding.answer_lock_state.model_dump(),
             "quota": self._quota_dict(quota),
+            "off_topic_state": state_after,
         }
 
     @staticmethod
