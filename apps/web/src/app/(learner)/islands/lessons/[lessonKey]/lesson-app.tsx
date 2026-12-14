@@ -3,6 +3,8 @@
 import { useCallback } from "react";
 import { useRouter } from "next/navigation";
 
+import { TutorContent } from "@/components/tutor-content";
+import { useLiveLessonTutor } from "@/living-islands/api/use-live-tutor";
 import { AssetContext } from "@/living-islands/components/blocks";
 import { LiveFrame } from "@/living-islands/components/live-frame";
 import {
@@ -13,7 +15,8 @@ import {
 import type { LessonPlace } from "@/living-islands/api/lesson-place";
 import { useLiveLesson } from "@/living-islands/api/use-live-lesson";
 import { StudentSession } from "@/living-islands/lib/student-session";
-import { LessonScreen } from "@/living-islands/screens/lesson-screen";
+import { LessonScreen, type LessonTutorWhere } from "@/living-islands/screens/lesson-screen";
+import { LiveTutorPanel } from "@/living-islands/screens/tutor-panel-live";
 
 /** The lesson screen on real data, inside a StudentSession (audit F-024). */
 export function LessonApp({
@@ -39,6 +42,33 @@ export function LessonApp({
     >
       <LiveLesson lesson={lesson} place={place} />
     </StudentSession>
+  );
+}
+
+/** "Ask about this lesson": the real tutor, pinned to this lesson. The server checks the parent switch, the plan,
+ *  that the lesson is published, and the off-topic strikes. */
+function LessonTutor({
+  lessonKey,
+  open,
+  onClose,
+  where,
+}: {
+  lessonKey: string;
+  open: boolean;
+  onClose: () => void;
+  where: () => LessonTutorWhere;
+}) {
+  const router = useRouter();
+  const tutor = useLiveLessonTutor(lessonKey, open, () =>
+    router.push(`/login?next=${encodeURIComponent(`/islands/lessons/${lessonKey}`)}`), where);
+  if (!open) return null;
+  return (
+    <LiveTutorPanel
+      place="lesson"
+      tutor={tutor}
+      content={(blocks) => <TutorContent blocks={blocks} />}
+      onClose={onClose}
+    />
   );
 }
 
@@ -108,6 +138,9 @@ function LiveLesson({
           onBack={back}
           onPractice={live.startPractice}
           live={live}
+          lessonTutor={(panel) => (
+            <LessonTutor key={lesson.stable_key} lessonKey={lesson.stable_key} {...panel} />
+          )}
         />
       </AssetContext.Provider>
     </LiveFrame>

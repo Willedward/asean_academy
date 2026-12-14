@@ -61,6 +61,18 @@ test("a learner opens a lesson from the map, saves progress, checks an answer an
   await expect(page.getByRole("button", { name: "AI tutor" })).toHaveCount(0);
   await page.screenshot({ path: "test-results/living-islands-lesson.png" });
 
+  /* "Ask about this lesson": the real tutor, told which part is being read */
+  await page.getByRole("button", { name: "Ask about this lesson" }).click();
+  const chat = page.getByRole("complementary", { name: "AI tutor" });
+  const sent = page.waitForRequest((r) => /\/tutor\/sessions\/[^/]+\/messages$/.test(r.url()));
+  const replied = page.waitForResponse((r) => /\/tutor\/sessions\/[^/]+\/messages$/.test(r.url()));
+  await chat.getByRole("button", { name: "Give me another example" }).click();
+  expect((await sent).postDataJSON()).toEqual(expect.objectContaining({ message: "Give me another example", revealed_recall_section_keys: expect.any(Array) }));
+  const reply = (await (await replied).json()) as { message: { blocks: { content: string }[]; scope: string } };
+  expect(reply.message.scope).toBe("this_lesson");
+  await expect(chat.getByText(reply.message.blocks[0]!.content)).toBeVisible();
+  await chat.getByRole("button", { name: "Close the tutor" }).click();
+
   /* Start practice creates a real session and opens the paper in the new UI (slice 3a) */
   await page.getByRole("button", { name: "Start practice" }).click();
   await page.waitForURL(/\/islands\/practice\/[0-9a-f-]+$/);

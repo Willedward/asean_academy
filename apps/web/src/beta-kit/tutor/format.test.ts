@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import { TutorApiError } from "@/lib/api/tutor";
 
-import { errorAction, quotaNotice, resetLabel } from "./format";
+import { errorAction, offTopicNotice, quotaNotice, resetLabel } from "./format";
 
 const quota = (remaining: number) => ({
   daily_messages_remaining: remaining,
@@ -50,5 +50,23 @@ describe("tutor error handling", () => {
       type: "notice",
       notice: { kind: "out_for_today", resetsAt: "2026-10-10T00:00:00Z" },
     });
+  });
+});
+
+describe("off-topic strikes and the spam rule", () => {
+  const error = (code: string, status: number, details: Record<string, unknown> | null = null) =>
+    new TutorApiError("never parsed", status, code, "req_2", details);
+  it("maps a closed chat, a paused tutor and a too-quick message to notices", () => {
+    expect(errorAction(error("tutor_chat_closed_off_topic", 409, { resets_at: "2026-12-15T00:00:00Z" }))).toEqual({
+      type: "notice", notice: { kind: "chat_closed_off_topic", resetsAt: "2026-12-15T00:00:00Z" },
+    });
+    expect(errorAction(error("tutor_paused_off_topic", 429))).toEqual({ type: "notice", notice: { kind: "paused_off_topic", resetsAt: null } });
+    expect(errorAction(error("tutor_message_too_soon", 429))).toEqual({ type: "notice", notice: { kind: "rate_limited", requestId: "req_2" } });
+  });
+  it("turns the server's off-topic state into a notice", () => {
+    expect(offTopicNotice("open")).toBeNull();
+    expect(offTopicNotice(undefined)).toBeNull();
+    expect(offTopicNotice("chat_closed_off_topic")?.kind).toBe("chat_closed_off_topic");
+    expect(offTopicNotice("paused_off_topic")?.kind).toBe("paused_off_topic");
   });
 });

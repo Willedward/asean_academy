@@ -68,7 +68,7 @@ describe("tutor API module", () => {
 
   it("rejects empty and over-long messages without calling the API", async () => {
     await expect(sendTutorMessage(SESSION, "   ")).rejects.toMatchObject({ code: "tutor_message_invalid" });
-    await expect(sendTutorMessage(SESSION, "x".repeat(1201))).rejects.toMatchObject({ code: "tutor_message_invalid" });
+    await expect(sendTutorMessage(SESSION, "x".repeat(1501))).rejects.toMatchObject({ code: "tutor_message_invalid" });
     expect(fetchMock).not.toHaveBeenCalled();
   });
 

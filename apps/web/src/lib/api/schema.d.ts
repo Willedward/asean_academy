@@ -3114,6 +3114,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/tutor/lesson-sessions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Create Lesson Session
+         * @description Start or resume the learner's chat about one lesson (published lessons only for learners).
+         */
+        post: operations["createLessonTutorSession"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/tutor/sessions": {
         parameters: {
             query?: never;
@@ -3979,6 +3999,11 @@ export interface components {
              * @enum {string}
              */
             grain: "day" | "week" | "month";
+            /**
+             * Off Topic
+             * @default []
+             */
+            off_topic: components["schemas"]["OffTopicWeek"][];
             /** Series */
             series: components["schemas"]["UsagePeriod"][];
             /**
@@ -5241,6 +5266,11 @@ export interface components {
             participant: "student" | "adult";
             /** Target Track */
             target_track?: "sec3-entry" | null;
+        };
+        /** CreateLessonTutorSessionRequest */
+        CreateLessonTutorSessionRequest: {
+            /** Lesson Key */
+            lesson_key: string;
         };
         /** CreateLifecycleRequest */
         CreateLifecycleRequest: {
@@ -8724,6 +8754,26 @@ export interface components {
             /** Note */
             note: string;
         };
+        /**
+         * OffTopicWeek
+         * @description How many of one student's tutor messages in one week (Monday start, report time zone) were off topic.
+         */
+        OffTopicWeek: {
+            /** Display Name */
+            display_name: string | null;
+            /** Off Topic Messages */
+            off_topic_messages: number;
+            /**
+             * Student Id
+             * Format: uuid
+             */
+            student_id: string;
+            /**
+             * Week Start
+             * Format: date
+             */
+            week_start: string;
+        };
         /** OperationalDatabaseStatus */
         OperationalDatabaseStatus: {
             /** Latency Ms */
@@ -9946,8 +9996,12 @@ export interface components {
         };
         /** SendTutorMessageRequest */
         SendTutorMessageRequest: {
+            /** Current Section Key */
+            current_section_key?: string | null;
             /** Message */
             message: string;
+            /** Revealed Recall Section Keys */
+            revealed_recall_section_keys?: string[];
         };
         /** SetLessonSectionCompletionRequest */
         SetLessonSectionCompletionRequest: {
@@ -10340,7 +10394,9 @@ export interface components {
              * Safety Outcome
              * @enum {string}
              */
-            safety_outcome: "accepted" | "answer_leakage_blocked" | "provider_fallback";
+            safety_outcome: "accepted" | "answer_leakage_blocked" | "provider_fallback" | "off_topic_redirected" | "precheck_redirected";
+            /** Scope */
+            scope?: ("this_lesson" | "earlier_topic" | "other_lesson" | "other_maths" | "not_maths" | "unsafe") | null;
         };
         /** TutorProviderConnectionResponse */
         TutorProviderConnectionResponse: {
@@ -10377,6 +10433,12 @@ export interface components {
         TutorReplyResponse: {
             answer_lock_state: components["schemas"]["AnswerLockState"];
             message: components["schemas"]["TutorMessageResponse"];
+            /**
+             * Off Topic State
+             * @default open
+             * @enum {string}
+             */
+            off_topic_state: "open" | "chat_closed_off_topic" | "paused_off_topic";
             quota: components["schemas"]["TutorQuotaResponse"];
             /** Recommended Next Action */
             recommended_next_action?: string | null;
@@ -10453,7 +10515,7 @@ export interface components {
              */
             routing_mode: "legacy" | "off" | "shadow" | "live";
             /** Safety Outcome */
-            safety_outcome?: ("accepted" | "answer_leakage_blocked" | "provider_fallback") | null;
+            safety_outcome?: ("accepted" | "answer_leakage_blocked" | "provider_fallback" | "off_topic_redirected" | "precheck_redirected") | null;
             /**
              * Tutor Mode
              * @enum {string}
@@ -10501,6 +10563,12 @@ export interface components {
         };
         /** TutorSessionResponse */
         TutorSessionResponse: {
+            /**
+             * Anchor
+             * @default question
+             * @enum {string}
+             */
+            anchor: "question" | "lesson";
             answer_lock_state: components["schemas"]["AnswerLockState"];
             /** Closed At */
             closed_at?: string | null;
@@ -10509,19 +10577,26 @@ export interface components {
              * Format: date-time
              */
             created_at: string;
+            /** Lesson Key */
+            lesson_key?: string | null;
+            /** Lesson Title */
+            lesson_title?: string | null;
             /** Messages */
             messages: components["schemas"]["TutorMessageResponse"][];
             /** Model Policy Version */
             model_policy_version: string;
             /**
-             * Practice Session Id
-             * Format: uuid
+             * Off Topic State
+             * @default open
+             * @enum {string}
              */
-            practice_session_id: string;
+            off_topic_state: "open" | "chat_closed_off_topic" | "paused_off_topic";
+            /** Practice Session Id */
+            practice_session_id?: string | null;
             /** Question Key */
-            question_key: string;
+            question_key?: string | null;
             /** Question Revision */
-            question_revision: number;
+            question_revision?: number | null;
             /**
              * Session Id
              * Format: uuid
@@ -30646,6 +30721,111 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["GatResult"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Request Entity Too Large */
+            413: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Too Many Requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+        };
+    };
+    createLessonTutorSession: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateLessonTutorSessionRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TutorSessionResponse"];
                 };
             };
             /** @description Bad Request */
