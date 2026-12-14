@@ -107,7 +107,7 @@ class Settings:
     tutor_daily_message_limit: int = 50
     tutor_daily_token_limit: int = 400000
     tutor_monthly_cost_limit_micros_sgd: int = 10_000_000
-    tutor_academy_monthly_cost_limit_micros_sgd: int = 7_000_000_000
+    tutor_academy_monthly_cost_limit_micros_sgd: int = 600_000_000
     tutor_max_input_tokens: int = 5000
     tutor_max_output_tokens: int = 1000
     tutor_max_turn_cost_micros_sgd: int = 250_000
@@ -315,7 +315,7 @@ class Settings:
             ),
             tutor_academy_monthly_cost_limit_micros_sgd=_positive_integer(
                 "ASEAN_ACADEMY_TUTOR_ACADEMY_MONTHLY_COST_LIMIT_MICROS_SGD",
-                7_000_000_000,
+                600_000_000,
             ),
             tutor_max_input_tokens=_positive_integer(
                 "ASEAN_ACADEMY_TUTOR_MAX_INPUT_TOKENS", 5000
