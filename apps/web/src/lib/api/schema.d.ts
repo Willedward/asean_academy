@@ -3203,6 +3203,35 @@ export interface paths {
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        /**
+         * AcademyCap
+         * @description One feature's academy spending this month (UTC), including answers in progress, against its cap.
+         */
+        AcademyCap: {
+            /** Alert Percent */
+            alert_percent: number;
+            /**
+             * Feature
+             * @enum {string}
+             */
+            feature: "tutor" | "essay_feedback";
+            /** Limit Micros Sgd */
+            limit_micros_sgd: number;
+            /** Percent Used */
+            percent_used: number;
+            /** Spent Micros Sgd */
+            spent_micros_sgd: number;
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "ok" | "warning" | "capped";
+            /**
+             * Usage Month
+             * Format: date
+             */
+            usage_month: string;
+        };
         /** AcceptInvitationRequest */
         AcceptInvitationRequest: {
             /** Display Name */
@@ -3933,6 +3962,11 @@ export interface components {
         };
         /** AiUsageReport */
         AiUsageReport: {
+            /**
+             * Academy Caps
+             * @default []
+             */
+            academy_caps: components["schemas"]["AcademyCap"][];
             /**
              * End
              * Format: date

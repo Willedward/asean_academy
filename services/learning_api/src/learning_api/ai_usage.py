@@ -2,13 +2,16 @@
 
 Read only, from the call ledger the tutor already writes (ai_provider_calls and the latest receipt of each call).
 Costs are the app's own estimates from token counts, never the supplier's bill.
+
+Also this month's academy spending against each feature's academy cap, from the same totals the caps use,
+so the page can warn before a feature pauses for every student.
 """
 
 from __future__ import annotations
 
 import csv
 import io
-from datetime import date, datetime, timedelta
+from datetime import UTC, date, datetime, timedelta
 from typing import Literal
 from uuid import UUID
 from zoneinfo import ZoneInfo
@@ -18,6 +21,7 @@ from fastapi import APIRouter, HTTPException, Request
 from fastapi.responses import Response
 from psycopg.rows import dict_row
 
+from .ai_spend_alerts import reached
 from .contracts import ApiModel
 from .dependencies import AdminLearnerDependency
 
@@ -51,6 +55,64 @@ class UsageTotals(UsageNumbers):
     students: int = 0
 
 
+class AcademyCap(ApiModel):
+    """One feature's academy spending this month (UTC), including answers in progress, against its cap."""
+
+    feature: Feature
+    usage_month: date
+    spent_micros_sgd: int
+    limit_micros_sgd: int
+    alert_percent: int
+    percent_used: int
+    status: Literal["ok", "warning", "capped"]
+
+
+def academy_cap(
+    feature: Feature, usage_month: date, spent_micros_sgd: int, limit_micros_sgd: int, alert_percent: int
+) -> AcademyCap:
+    if spent_micros_sgd >= limit_micros_sgd:
+        status = "capped"
+    elif reached(spent_micros_sgd, limit_micros_sgd, alert_percent):
+        status = "warning"
+    else:
+        status = "ok"
+    return AcademyCap(
+        feature=feature,
+        usage_month=usage_month,
+        spent_micros_sgd=spent_micros_sgd,
+        limit_micros_sgd=limit_micros_sgd,
+        alert_percent=alert_percent,
+        percent_used=spent_micros_sgd * 100 // limit_micros_sgd,
+        status=status,
+    )
+
+
+def academy_caps(database_url: str, settings, usage_month: date) -> list[AcademyCap]:
+    with psycopg.connect(database_url, row_factory=dict_row) as connection:
+        row = connection.execute(
+            """
+            select
+                (select coalesce(sum(actual_cost_micros_sgd + reserved_cost_micros_sgd), 0)
+                   from tutor_usage_monthly where usage_month = %(month)s) as tutor,
+                (select coalesce(sum(actual_cost_micros_sgd + reserved_cost_micros_sgd), 0)
+                   from english_essay_feedback_academy_monthly_usage where usage_month = %(month)s)
+                    as essay_feedback
+            """,
+            {"month": usage_month},
+        ).fetchone()
+    percent = settings.ai_spend_alert_percent
+    return [
+        academy_cap(
+            "tutor", usage_month, int(row["tutor"]),
+            settings.tutor_academy_monthly_cost_limit_micros_sgd, percent,
+        ),
+        academy_cap(
+            "essay_feedback", usage_month, int(row["essay_feedback"]),
+            settings.english_essay_academy_monthly_cost_limit_micros_sgd, percent,
+        ),
+    ]
+
+
 class AiUsageReport(ApiModel):
     grain: Grain
     start: date
@@ -62,6 +124,8 @@ class AiUsageReport(ApiModel):
     series: list[UsagePeriod]
     students: list[StudentUsage]
     students_truncated: bool
+    # Academy-wide whatever the filters; not in the CSV.
+    academy_caps: list[AcademyCap] = []
 
 
 def period_start(day: date, grain: Grain) -> date:
@@ -229,9 +293,14 @@ def _report(
             },
         )
     try:
-        return build_report(
+        report = build_report(
             settings.database_url, settings.learner_timezone, grain, start, end, feature, student_id
         )
+        # The caps count months in UTC, like the tutor and essay allowances.
+        report.academy_caps = academy_caps(
+            settings.database_url, settings, datetime.now(UTC).date().replace(day=1)
+        )
+        return report
     except psycopg.Error as exc:
         raise HTTPException(
             503,

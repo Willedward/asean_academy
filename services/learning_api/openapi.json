@@ -1,6 +1,61 @@
 {
   "components": {
     "schemas": {
+      "AcademyCap": {
+        "additionalProperties": false,
+        "description": "One feature's academy spending this month (UTC), including answers in progress, against its cap.",
+        "properties": {
+          "alert_percent": {
+            "title": "Alert Percent",
+            "type": "integer"
+          },
+          "feature": {
+            "enum": [
+              "tutor",
+              "essay_feedback"
+            ],
+            "title": "Feature",
+            "type": "string"
+          },
+          "limit_micros_sgd": {
+            "title": "Limit Micros Sgd",
+            "type": "integer"
+          },
+          "percent_used": {
+            "title": "Percent Used",
+            "type": "integer"
+          },
+          "spent_micros_sgd": {
+            "title": "Spent Micros Sgd",
+            "type": "integer"
+          },
+          "status": {
+            "enum": [
+              "ok",
+              "warning",
+              "capped"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "usage_month": {
+            "format": "date",
+            "title": "Usage Month",
+            "type": "string"
+          }
+        },
+        "required": [
+          "feature",
+          "usage_month",
+          "spent_micros_sgd",
+          "limit_micros_sgd",
+          "alert_percent",
+          "percent_used",
+          "status"
+        ],
+        "title": "AcademyCap",
+        "type": "object"
+      },
       "AcceptInvitationRequest": {
         "additionalProperties": false,
         "properties": {
@@ -2004,6 +2059,14 @@
       "AiUsageReport": {
         "additionalProperties": false,
         "properties": {
+          "academy_caps": {
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/AcademyCap"
+            },
+            "title": "Academy Caps",
+            "type": "array"
+          },
           "end": {
             "format": "date",
             "title": "End",

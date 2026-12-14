@@ -12,6 +12,7 @@ import psycopg
 from psycopg.rows import dict_row
 from psycopg.types.json import Jsonb
 
+from .ai_spend_alerts import AiSpendAlerts
 from .english_essay_repository import EnglishEssayError
 
 
@@ -384,8 +385,9 @@ class InMemoryEssayFeedbackAllowanceRepository:
 
 
 class PostgresEssayFeedbackAllowanceRepository:
-    def __init__(self, database_url: str):
+    def __init__(self, database_url: str, *, spend_alerts: AiSpendAlerts | None = None):
         self.database_url = database_url
+        self.spend_alerts = spend_alerts
 
     def _connect(self):
         return psycopg.connect(self.database_url, row_factory=dict_row)
@@ -434,6 +436,10 @@ class PostgresEssayFeedbackAllowanceRepository:
         _validate_quote(quote, limits)
         usage_month = _month_start(at)
         reservation_id = str(uuid4())
+        # A spending warning needs to know when the transaction commits, so it is checked only
+        # when this method owns the transaction.
+        spend_alerts = self.spend_alerts if connection is None else None
+        spend_alert = None
         with (nullcontext(connection) if connection is not None else self._connect()) as connection:
             connection.execute(
                 "select pg_advisory_xact_lock(hashtextextended(%s, 0))",
@@ -509,6 +515,16 @@ class PostgresEssayFeedbackAllowanceRepository:
                 raise _allowance_error("monthly_cost")
             if academy["reserved_cost_micros_sgd"] + academy["actual_cost_micros_sgd"] + quote.max_cost_micros_sgd > limits.academy_monthly_cost_micros_sgd:
                 raise _allowance_error("academy_circuit_breaker")
+            if spend_alerts is not None:
+                spend_alert = spend_alerts.record(
+                    connection,
+                    "essay_feedback",
+                    usage_month,
+                    academy["reserved_cost_micros_sgd"]
+                    + academy["actual_cost_micros_sgd"]
+                    + quote.max_cost_micros_sgd,
+                    limits.academy_monthly_cost_micros_sgd,
+                )
             connection.execute(
                 """
                 insert into english_essay_feedback_reservations (
@@ -544,6 +560,8 @@ class PostgresEssayFeedbackAllowanceRepository:
             )
             self._event(connection, reservation_id, learner_id, submission_id, "reserved", request_id,
                         {"reserved_cost_micros_sgd": quote.max_cost_micros_sgd})
+        if spend_alerts is not None:
+            spend_alerts.send_later(spend_alert)
         return EssayFeedbackReservation(reservation_id, learner_id, submission_id, usage_month)
 
     def commit(

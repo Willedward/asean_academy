@@ -16,6 +16,7 @@ from psycopg.rows import dict_row
 from psycopg.types.json import Jsonb
 
 from .ai_call_receipts import InMemoryCallLedger, PostgresCallLedger
+from .ai_spend_alerts import AiSpendAlerts
 from .tutor_contracts import AnswerLockState, TutorMode
 from .tutor_routing import TutorRouteDecision, TutorRoutePlan
 
@@ -303,10 +304,17 @@ def _message_record(row: dict) -> dict:
 
 
 class PostgresTutorRepository:
-    def __init__(self, database_url: str, *, allow_draft_grounding: bool = False):
+    def __init__(
+        self,
+        database_url: str,
+        *,
+        allow_draft_grounding: bool = False,
+        spend_alerts: AiSpendAlerts | None = None,
+    ):
         self.database_url = database_url
         self.ai_calls = PostgresCallLedger(database_url)
         self.allow_draft_grounding = allow_draft_grounding
+        self.spend_alerts = spend_alerts
 
     def _connect(self):
         return psycopg.connect(
@@ -705,6 +713,7 @@ class PostgresTutorRepository:
                 503,
             )
         route_decision_id = str(uuid4()) if routing is not None else None
+        spend_alert = None
         with self._connect() as connection:
             session = connection.execute(
                 "select status::text from tutor_sessions where id=%s and student_id=%s for update",
@@ -782,6 +791,14 @@ class PostgresTutorRepository:
                 > limits.academy_monthly_cost_micros_sgd
             ):
                 self._quota_error(usage_date, "academy_circuit_breaker")
+            if self.spend_alerts is not None:
+                spend_alert = self.spend_alerts.record(
+                    connection,
+                    "tutor",
+                    usage_month,
+                    academy_cost + selected_quote.max_cost_micros_sgd,
+                    limits.academy_monthly_cost_micros_sgd,
+                )
             connection.execute(
                 """
                 insert into tutor_usage_reservations (
@@ -882,6 +899,9 @@ class PostgresTutorRepository:
                     ),
                 },
             )
+        if self.spend_alerts is not None:
+            # The transaction has committed, so the alert row is saved before any email goes out.
+            self.spend_alerts.send_later(spend_alert)
         return UsageReservation(
             reservation_id,
             session_id,
