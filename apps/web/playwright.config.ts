@@ -70,6 +70,8 @@ export default defineConfig({
           process.env.E2E_GAT_PREVIEW === "true" ? "true" : "false",
         ASEAN_ACADEMY_REPOSITORY_ROOT: "../..",
         ASEAN_ACADEMY_TUTOR_AUDIENCE: "everyone",
+        // The browser tests use up the allowance; keep it small so they stay quick.
+        ASEAN_ACADEMY_TUTOR_DAILY_MESSAGE_LIMIT: "10",
         ASEAN_ACADEMY_TUTOR_ENABLED: "true",
         ASEAN_ACADEMY_TUTOR_PROVIDER: "synthetic",
       },
