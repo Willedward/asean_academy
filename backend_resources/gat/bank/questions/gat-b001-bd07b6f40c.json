@@ -1,56 +1,52 @@
 {
   "stable_key": "gat-b001-bd07b6f40c",
-  "revision": 1,
+  "revision": 2,
   "status": "draft",
   "pool": "practice",
   "type_key": "gat-type-number",
-  "difficulty": 4,
-  "prompt": "Which number comes next? 2, 5, 10, 17, 26, ?",
+  "difficulty": 3,
+  "prompt": "Which number comes next? 5, 11, 23, 47, 95, ?",
   "picture": null,
   "choices": [
     {
       "key": "A",
-      "text": "37",
+      "text": "143",
       "picture": null
     },
     {
       "key": "B",
-      "text": "47",
+      "text": "181",
       "picture": null
     },
     {
       "key": "C",
-      "text": "27",
+      "text": "189",
       "picture": null
     },
     {
       "key": "D",
-      "text": "35",
+      "text": "190",
       "picture": null
     },
     {
       "key": "E",
-      "text": "36",
+      "text": "191",
       "picture": null
     }
   ],
-  "correct_choice": "A",
-  "explanation": "Each number is one more than a square number (1, 4, ...).\nSo after 26 comes 37.",
+  "correct_choice": "E",
+  "explanation": "The gaps double: +6, +12, +24, +48. Another way to see it: double the number and add 1.\nSo the next number is 95 x 2 + 1 = 191.",
   "marks": 1,
   "provenance": {
-    "author": "gatgen v5 (2 Nov 2026)",
+    "author": "gat_series v1 (13 Dec 2026)",
     "rights": "original",
-    "source_reference": "apps/web/src/living-islands/lib/gatgen.ts",
+    "source_reference": "question_bank/src/question_bank/gat_series.py",
     "generator": {
-      "name": "gatgen",
-      "version": "v5 (2 Nov 2026)",
-      "kind": "number",
-      "seed": 230449252,
-      "settings": {
-        "colour": false,
-        "choices": 5,
-        "right_choice": "A"
-      }
+      "name": "gat_series",
+      "version": "v1 (13 Dec 2026)",
+      "kind": "double-plus-one",
+      "seed": 0,
+      "settings": {}
     }
   }
 }
