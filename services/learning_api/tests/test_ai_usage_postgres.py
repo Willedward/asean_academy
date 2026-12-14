@@ -15,7 +15,11 @@ from learning_api.ai_call_receipts import CallEvidence
 from learning_api.ai_spend_alerts import AiSpendAlerts
 from learning_api.ai_usage import academy_caps, build_report, report_csv
 from learning_api.config import Settings
-from learning_api.tutor_repository import PostgresTutorRepository, TutorLimits, UsageReservationQuote
+from learning_api.tutor_repository import (
+    PostgresTutorRepository,
+    TutorLimits,
+    UsageReservationQuote,
+)
 
 pytestmark = pytest.mark.postgres
 TZ = "Asia/Jakarta"
