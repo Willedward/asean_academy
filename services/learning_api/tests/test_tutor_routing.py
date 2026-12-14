@@ -559,3 +559,29 @@ def test_repository_rejects_a_quote_that_understates_the_route_cost():
             ),
                 routing=TutorRoutePlan("live", routing, routing),
             )
+
+
+def test_premium_target_uses_its_own_model_and_prices_when_set():
+    from learning_api.dependencies import _premium_model_name, _premium_prices
+
+    base = dict(
+        environment="test",
+        cors_origins=("http://localhost:3000",),
+        log_level="INFO",
+        tutor_provider="gemini",
+        tutor_gemini_model="gemini-3.5-flash-lite",
+        tutor_gemini_input_cost_per_million_micros_sgd=384000,
+        tutor_gemini_output_cost_per_million_micros_sgd=3200000,
+        tutor_premium_provider="gemini",
+    )
+    stronger = Settings(
+        **base,
+        tutor_premium_model="gemini-3.8-flash",
+        tutor_premium_input_cost_per_million_micros_sgd=960000,
+        tutor_premium_output_cost_per_million_micros_sgd=4800000,
+    )
+    assert _premium_model_name(stronger) == "gemini-3.8-flash"
+    assert _premium_prices(stronger) == (960000, 4800000)
+
+    usual = Settings(**{**base, "tutor_premium_provider": "openai"})
+    assert _premium_model_name(usual) == usual.tutor_openai_model

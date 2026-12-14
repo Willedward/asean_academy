@@ -177,7 +177,7 @@ async def tutor_routing_status(
             settings.tutor_premium_provider if has_premium_target else None
         ),
         premium_model=(
-            _model_name(settings, settings.tutor_premium_provider)
+            (settings.tutor_premium_model or _model_name(settings, settings.tutor_premium_provider))
             if has_premium_target
             else None
         ),

@@ -308,5 +308,53 @@ def test_hybrid_tutor_rejects_identical_economy_and_premium_providers(monkeypatc
         "ASEAN_ACADEMY_TUTOR_GEMINI_OUTPUT_COST_PER_MILLION_MICROS_SGD", "2000"
     )
 
-    with pytest.raises(RuntimeError, match="distinct economy and premium providers"):
+    with pytest.raises(RuntimeError, match="different premium provider"):
+        Settings.from_environment()
+
+
+def _same_provider_gemini_routing(monkeypatch):
+    monkeypatch.setenv("ASEAN_ACADEMY_TUTOR_ENABLED", "true")
+    monkeypatch.setenv("ASEAN_ACADEMY_TUTOR_PROVIDER", "gemini")
+    monkeypatch.setenv("ASEAN_ACADEMY_TUTOR_GEMINI_MODEL", "gemini-3.5-flash-lite")
+    monkeypatch.setenv("ASEAN_ACADEMY_TUTOR_PREMIUM_PROVIDER", "gemini")
+    monkeypatch.setenv("ASEAN_ACADEMY_TUTOR_HYBRID_ROUTING_SHADOW_ENABLED", "true")
+    monkeypatch.setenv("ASEAN_ACADEMY_TUTOR_ROUTING_COHORT", "admins")
+    monkeypatch.setenv("GEMINI_API_KEY", "private-gemini-key")
+    monkeypatch.setenv("ASEAN_ACADEMY_TUTOR_GEMINI_INPUT_COST_PER_MILLION_MICROS_SGD", "384000")
+    monkeypatch.setenv("ASEAN_ACADEMY_TUTOR_GEMINI_OUTPUT_COST_PER_MILLION_MICROS_SGD", "3200000")
+
+
+def test_hybrid_tutor_can_route_to_a_stronger_model_from_the_same_provider(monkeypatch):
+    _same_provider_gemini_routing(monkeypatch)
+    monkeypatch.setenv("ASEAN_ACADEMY_TUTOR_PREMIUM_MODEL", "gemini-3.8-flash")
+    monkeypatch.setenv("ASEAN_ACADEMY_TUTOR_PREMIUM_INPUT_COST_PER_MILLION_MICROS_SGD", "960000")
+    monkeypatch.setenv("ASEAN_ACADEMY_TUTOR_PREMIUM_OUTPUT_COST_PER_MILLION_MICROS_SGD", "4800000")
+
+    settings = Settings.from_environment()
+
+    assert settings.tutor_premium_model == "gemini-3.8-flash"
+    assert settings.tutor_premium_input_cost_per_million_micros_sgd == 960000
+
+
+@pytest.mark.parametrize(
+    ("model", "prices", "message"),
+    [
+        ("gemini-3.5-flash-lite", ("1", "1"), "different premium provider"),
+        ("gemini-3.8-flash", (None, None), "needs its own input and output prices"),
+        ("gemini-3.8-flash", ("0", "1"), "greater than zero"),
+        ("gpt-5.4-mini", ("1", "1"), "must name a Gemini model"),
+    ],
+)
+def test_a_same_provider_premium_model_must_differ_and_carry_prices(
+    monkeypatch, model, prices, message
+):
+    _same_provider_gemini_routing(monkeypatch)
+    monkeypatch.setenv("ASEAN_ACADEMY_TUTOR_PREMIUM_MODEL", model)
+    for side, price in zip(("INPUT", "OUTPUT"), prices, strict=True):
+        if price is not None:
+            monkeypatch.setenv(
+                f"ASEAN_ACADEMY_TUTOR_PREMIUM_{side}_COST_PER_MILLION_MICROS_SGD", price
+            )
+
+    with pytest.raises(RuntimeError, match=message):
         Settings.from_environment()

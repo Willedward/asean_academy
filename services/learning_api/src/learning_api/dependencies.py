@@ -758,9 +758,8 @@ def tutor_service(
         settings.tutor_hybrid_routing_enabled or settings.tutor_hybrid_routing_shadow_enabled
     )
     if routing_policy_enabled:
-        premium_input_price, premium_output_price = _tutor_prices(
-            settings, settings.tutor_premium_provider
-        )
+        premium_input_price, premium_output_price = _premium_prices(settings)
+        premium_model = _premium_model_name(settings)
         if settings.tutor_hybrid_routing_enabled:
             premium_provider = getattr(request.app.state, "tutor_premium_provider", None)
         if settings.tutor_hybrid_routing_enabled and premium_provider is None:
@@ -768,9 +767,9 @@ def tutor_service(
                 settings.tutor_premium_provider,
                 environment=settings.environment,
                 gemini_api_key=settings.tutor_gemini_api_key,
-                gemini_model=settings.tutor_gemini_model,
+                gemini_model=premium_model,
                 openai_api_key=settings.tutor_openai_api_key,
-                openai_model=settings.tutor_openai_model,
+                openai_model=premium_model,
                 timeout_seconds=settings.tutor_provider_timeout_seconds,
                 max_attempts=settings.tutor_provider_max_attempts,
                 input_cost_per_million_micros_sgd=premium_input_price,
@@ -780,7 +779,7 @@ def tutor_service(
         premium_target = TutorModelTarget(
             tier="premium",
             provider_name=settings.tutor_premium_provider,
-            model_name=_tutor_model_name(settings, settings.tutor_premium_provider),
+            model_name=premium_model,
             max_output_tokens=settings.tutor_premium_max_output_tokens,
             input_cost_per_million_micros_sgd=premium_input_price,
             output_cost_per_million_micros_sgd=premium_output_price,
@@ -849,6 +848,22 @@ def _tutor_model_name(settings, provider_name: str) -> str:
     if provider_name == "synthetic":
         return "synthetic-tutor-v1"
     raise RuntimeError(f"Unsupported tutor provider: {provider_name}")
+
+
+def _premium_model_name(settings) -> str:
+    """The stronger model: its own setting, or the premium provider's usual model."""
+    return settings.tutor_premium_model or _tutor_model_name(
+        settings, settings.tutor_premium_provider
+    )
+
+
+def _premium_prices(settings) -> tuple[int, int]:
+    if settings.tutor_premium_model is not None:
+        return (
+            settings.tutor_premium_input_cost_per_million_micros_sgd,
+            settings.tutor_premium_output_cost_per_million_micros_sgd,
+        )
+    return _tutor_prices(settings, settings.tutor_premium_provider)
 
 
 def _tutor_prices(settings, provider_name: str) -> tuple[int, int]:

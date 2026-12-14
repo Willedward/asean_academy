@@ -124,6 +124,11 @@ class Settings:
     tutor_premium_threshold: int = 5
     tutor_max_premium_turns_per_session: int = 3
     tutor_premium_max_output_tokens: int = 700
+    # A stronger model from the same or another provider. When unset, the premium provider's own
+    # model and prices are used, which needs a provider different from the economy one.
+    tutor_premium_model: str | None = None
+    tutor_premium_input_cost_per_million_micros_sgd: int | None = None
+    tutor_premium_output_cost_per_million_micros_sgd: int | None = None
     tutor_openai_api_key: str | None = None
     tutor_openai_model: str = "gpt-4o-2024-11-20"
     tutor_provider_timeout_seconds: int = 20
@@ -364,6 +369,13 @@ class Settings:
             ),
             tutor_premium_max_output_tokens=_positive_integer(
                 "ASEAN_ACADEMY_TUTOR_PREMIUM_MAX_OUTPUT_TOKENS", 700
+            ),
+            tutor_premium_model=_optional_text("ASEAN_ACADEMY_TUTOR_PREMIUM_MODEL"),
+            tutor_premium_input_cost_per_million_micros_sgd=_optional_non_negative_integer(
+                "ASEAN_ACADEMY_TUTOR_PREMIUM_INPUT_COST_PER_MILLION_MICROS_SGD"
+            ),
+            tutor_premium_output_cost_per_million_micros_sgd=_optional_non_negative_integer(
+                "ASEAN_ACADEMY_TUTOR_PREMIUM_OUTPUT_COST_PER_MILLION_MICROS_SGD"
             ),
             tutor_openai_api_key=(
                 value if (value := os.getenv("OPENAI_API_KEY", "").strip()) else None
@@ -610,9 +622,33 @@ class Settings:
                 raise RuntimeError(
                     "Hybrid tutor routing requires ASEAN_ACADEMY_TUTOR_ENABLED=true"
                 )
-            if settings.tutor_premium_provider == settings.tutor_provider:
+            same_provider = settings.tutor_premium_provider == settings.tutor_provider
+            if same_provider and settings.tutor_premium_model in {None, _economy_model(settings)}:
                 raise RuntimeError(
-                    "Hybrid tutor routing requires distinct economy and premium providers"
+                    "Hybrid tutor routing requires a different premium provider or "
+                    "ASEAN_ACADEMY_TUTOR_PREMIUM_MODEL naming a different model"
+                )
+            if (settings.tutor_premium_model is None) != (
+                settings.tutor_premium_input_cost_per_million_micros_sgd is None
+            ) or (settings.tutor_premium_model is None) != (
+                settings.tutor_premium_output_cost_per_million_micros_sgd is None
+            ):
+                raise RuntimeError(
+                    "ASEAN_ACADEMY_TUTOR_PREMIUM_MODEL needs its own input and output prices"
+                )
+            if settings.tutor_premium_model is not None and (
+                not settings.tutor_premium_input_cost_per_million_micros_sgd
+                or not settings.tutor_premium_output_cost_per_million_micros_sgd
+            ):
+                raise RuntimeError("Premium tutor model prices must be greater than zero")
+            if (
+                settings.tutor_premium_provider == "gemini"
+                and settings.tutor_premium_model is not None
+                and not _GEMINI_MODEL_PATTERN.match(settings.tutor_premium_model)
+            ):
+                raise RuntimeError(
+                    "ASEAN_ACADEMY_TUTOR_PREMIUM_MODEL must name a Gemini model, not "
+                    f"{settings.tutor_premium_model!r}"
                 )
             if settings.tutor_premium_provider == "openai":
                 if (
@@ -622,7 +658,7 @@ class Settings:
                     raise RuntimeError(
                         "OPENAI_API_KEY is required when live hybrid tutor routing uses OpenAI"
                     )
-                if (
+                if settings.tutor_premium_model is None and (
                     settings.tutor_openai_input_cost_per_million_micros_sgd == 0
                     or settings.tutor_openai_output_cost_per_million_micros_sgd == 0
                 ):
@@ -637,7 +673,7 @@ class Settings:
                     raise RuntimeError(
                         "GEMINI_API_KEY is required when live hybrid tutor routing uses Gemini"
                     )
-                if (
+                if settings.tutor_premium_model is None and (
                     settings.tutor_gemini_input_cost_per_million_micros_sgd == 0
                     or settings.tutor_gemini_output_cost_per_million_micros_sgd == 0
                 ):
@@ -673,3 +709,11 @@ class Settings:
                 "The learner essay-feedback ceiling must not exceed the academy ceiling"
             )
         return settings
+
+
+def _economy_model(settings: Settings) -> str | None:
+    if settings.tutor_provider == "gemini":
+        return settings.tutor_gemini_model
+    if settings.tutor_provider == "openai":
+        return settings.tutor_openai_model
+    return None
