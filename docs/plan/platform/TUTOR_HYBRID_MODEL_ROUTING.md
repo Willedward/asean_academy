@@ -250,6 +250,9 @@ Hybrid routing remains off by default.
 | `ASEAN_ACADEMY_TUTOR_PROVIDER` | Economy provider, currently `gemini` in hosted evaluation |
 | `ASEAN_ACADEMY_TUTOR_ECONOMY_MAX_OUTPUT_TOKENS` | `500` |
 | `ASEAN_ACADEMY_TUTOR_PREMIUM_PROVIDER` | `openai` |
+| `ASEAN_ACADEMY_TUTOR_PREMIUM_MODEL` | Optional. A stronger model, which may come from the same provider as the economy model (for example `gemini-3.8-flash` above `gemini-3.5-flash-lite`). Needs the two prices below. |
+| `ASEAN_ACADEMY_TUTOR_PREMIUM_INPUT_COST_PER_MILLION_MICROS_SGD` | Price of the premium model, required with `ASEAN_ACADEMY_TUTOR_PREMIUM_MODEL` |
+| `ASEAN_ACADEMY_TUTOR_PREMIUM_OUTPUT_COST_PER_MILLION_MICROS_SGD` | Price of the premium model, required with `ASEAN_ACADEMY_TUTOR_PREMIUM_MODEL` |
 | `ASEAN_ACADEMY_TUTOR_ROUTING_POLICY_VERSION` | `math-tutor-routing-v1` |
 | `OPENAI_API_KEY` | Server-only secret |
 | `ASEAN_ACADEMY_TUTOR_OPENAI_MODEL` | `gpt-4o-2024-11-20` |

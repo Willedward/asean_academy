@@ -104,10 +104,10 @@ class Settings:
     # "staff" hides the tutor from learners. Deployments must name "everyone" to open it.
     tutor_audience: str = "everyone"
     tutor_provider: str = "disabled"
-    tutor_daily_message_limit: int = 10
-    tutor_daily_token_limit: int = 20000
-    tutor_monthly_cost_limit_micros_sgd: int = 7_000_000
-    tutor_academy_monthly_cost_limit_micros_sgd: int = 7_000_000_000
+    tutor_daily_message_limit: int = 50
+    tutor_daily_token_limit: int = 400000
+    tutor_monthly_cost_limit_micros_sgd: int = 10_000_000
+    tutor_academy_monthly_cost_limit_micros_sgd: int = 600_000_000
     tutor_max_input_tokens: int = 5000
     tutor_max_output_tokens: int = 1000
     tutor_max_turn_cost_micros_sgd: int = 250_000
@@ -124,6 +124,11 @@ class Settings:
     tutor_premium_threshold: int = 5
     tutor_max_premium_turns_per_session: int = 3
     tutor_premium_max_output_tokens: int = 700
+    # A stronger model from the same or another provider. When unset, the premium provider's own
+    # model and prices are used, which needs a provider different from the economy one.
+    tutor_premium_model: str | None = None
+    tutor_premium_input_cost_per_million_micros_sgd: int | None = None
+    tutor_premium_output_cost_per_million_micros_sgd: int | None = None
     tutor_openai_api_key: str | None = None
     tutor_openai_model: str = "gpt-4o-2024-11-20"
     tutor_provider_timeout_seconds: int = 20
@@ -137,7 +142,7 @@ class Settings:
     english_essay_model_name: str = "disabled"
     english_essay_provider_policy_version: str = "english-essay-feedback-policy-v1"
     english_essay_consent_policy_version: str = "english-essay-consent-v1"
-    english_essay_monthly_feedback_limit: int = 4
+    english_essay_monthly_feedback_limit: int = 15
     english_essay_monthly_cost_limit_micros_sgd: int = 4_000_000
     english_essay_academy_monthly_cost_limit_micros_sgd: int = 500_000_000
     english_essay_max_feedback_cost_micros_sgd: int = 1_000_000
@@ -300,17 +305,17 @@ class Settings:
             .strip()
             .lower(),
             tutor_daily_message_limit=_positive_integer(
-                "ASEAN_ACADEMY_TUTOR_DAILY_MESSAGE_LIMIT", 10
+                "ASEAN_ACADEMY_TUTOR_DAILY_MESSAGE_LIMIT", 50
             ),
             tutor_daily_token_limit=_positive_integer(
-                "ASEAN_ACADEMY_TUTOR_DAILY_TOKEN_LIMIT", 20000
+                "ASEAN_ACADEMY_TUTOR_DAILY_TOKEN_LIMIT", 400000
             ),
             tutor_monthly_cost_limit_micros_sgd=_positive_integer(
-                "ASEAN_ACADEMY_TUTOR_MONTHLY_COST_LIMIT_MICROS_SGD", 7_000_000
+                "ASEAN_ACADEMY_TUTOR_MONTHLY_COST_LIMIT_MICROS_SGD", 10_000_000
             ),
             tutor_academy_monthly_cost_limit_micros_sgd=_positive_integer(
                 "ASEAN_ACADEMY_TUTOR_ACADEMY_MONTHLY_COST_LIMIT_MICROS_SGD",
-                7_000_000_000,
+                600_000_000,
             ),
             tutor_max_input_tokens=_positive_integer(
                 "ASEAN_ACADEMY_TUTOR_MAX_INPUT_TOKENS", 5000
@@ -365,6 +370,13 @@ class Settings:
             tutor_premium_max_output_tokens=_positive_integer(
                 "ASEAN_ACADEMY_TUTOR_PREMIUM_MAX_OUTPUT_TOKENS", 700
             ),
+            tutor_premium_model=_optional_text("ASEAN_ACADEMY_TUTOR_PREMIUM_MODEL"),
+            tutor_premium_input_cost_per_million_micros_sgd=_optional_non_negative_integer(
+                "ASEAN_ACADEMY_TUTOR_PREMIUM_INPUT_COST_PER_MILLION_MICROS_SGD"
+            ),
+            tutor_premium_output_cost_per_million_micros_sgd=_optional_non_negative_integer(
+                "ASEAN_ACADEMY_TUTOR_PREMIUM_OUTPUT_COST_PER_MILLION_MICROS_SGD"
+            ),
             tutor_openai_api_key=(
                 value if (value := os.getenv("OPENAI_API_KEY", "").strip()) else None
             ),
@@ -407,7 +419,7 @@ class Settings:
                 "english-essay-consent-v1",
             ).strip(),
             english_essay_monthly_feedback_limit=_positive_integer(
-                "ASEAN_ACADEMY_ENGLISH_ESSAY_MONTHLY_FEEDBACK_LIMIT", 4
+                "ASEAN_ACADEMY_ENGLISH_ESSAY_MONTHLY_FEEDBACK_LIMIT", 15
             ),
             english_essay_monthly_cost_limit_micros_sgd=_positive_integer(
                 "ASEAN_ACADEMY_ENGLISH_ESSAY_MONTHLY_COST_LIMIT_MICROS_SGD",
@@ -610,9 +622,33 @@ class Settings:
                 raise RuntimeError(
                     "Hybrid tutor routing requires ASEAN_ACADEMY_TUTOR_ENABLED=true"
                 )
-            if settings.tutor_premium_provider == settings.tutor_provider:
+            same_provider = settings.tutor_premium_provider == settings.tutor_provider
+            if same_provider and settings.tutor_premium_model in {None, _economy_model(settings)}:
                 raise RuntimeError(
-                    "Hybrid tutor routing requires distinct economy and premium providers"
+                    "Hybrid tutor routing requires a different premium provider or "
+                    "ASEAN_ACADEMY_TUTOR_PREMIUM_MODEL naming a different model"
+                )
+            if (settings.tutor_premium_model is None) != (
+                settings.tutor_premium_input_cost_per_million_micros_sgd is None
+            ) or (settings.tutor_premium_model is None) != (
+                settings.tutor_premium_output_cost_per_million_micros_sgd is None
+            ):
+                raise RuntimeError(
+                    "ASEAN_ACADEMY_TUTOR_PREMIUM_MODEL needs its own input and output prices"
+                )
+            if settings.tutor_premium_model is not None and (
+                not settings.tutor_premium_input_cost_per_million_micros_sgd
+                or not settings.tutor_premium_output_cost_per_million_micros_sgd
+            ):
+                raise RuntimeError("Premium tutor model prices must be greater than zero")
+            if (
+                settings.tutor_premium_provider == "gemini"
+                and settings.tutor_premium_model is not None
+                and not _GEMINI_MODEL_PATTERN.match(settings.tutor_premium_model)
+            ):
+                raise RuntimeError(
+                    "ASEAN_ACADEMY_TUTOR_PREMIUM_MODEL must name a Gemini model, not "
+                    f"{settings.tutor_premium_model!r}"
                 )
             if settings.tutor_premium_provider == "openai":
                 if (
@@ -622,7 +658,7 @@ class Settings:
                     raise RuntimeError(
                         "OPENAI_API_KEY is required when live hybrid tutor routing uses OpenAI"
                     )
-                if (
+                if settings.tutor_premium_model is None and (
                     settings.tutor_openai_input_cost_per_million_micros_sgd == 0
                     or settings.tutor_openai_output_cost_per_million_micros_sgd == 0
                 ):
@@ -637,7 +673,7 @@ class Settings:
                     raise RuntimeError(
                         "GEMINI_API_KEY is required when live hybrid tutor routing uses Gemini"
                     )
-                if (
+                if settings.tutor_premium_model is None and (
                     settings.tutor_gemini_input_cost_per_million_micros_sgd == 0
                     or settings.tutor_gemini_output_cost_per_million_micros_sgd == 0
                 ):
@@ -673,3 +709,11 @@ class Settings:
                 "The learner essay-feedback ceiling must not exceed the academy ceiling"
             )
         return settings
+
+
+def _economy_model(settings: Settings) -> str | None:
+    if settings.tutor_provider == "gemini":
+        return settings.tutor_gemini_model
+    if settings.tutor_provider == "openai":
+        return settings.tutor_openai_model
+    return None

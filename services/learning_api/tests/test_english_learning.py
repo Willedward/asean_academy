@@ -655,7 +655,7 @@ def test_essay_fixture_marking_job_is_async_idempotent_and_score_free():
     assert allowance_before.json() == {
         "live_feedback_available": False,
         "availability": "provider_not_released",
-        "monthly_feedback_limit": 4,
+        "monthly_feedback_limit": 15,
         "monthly_feedback_remaining": 0,
         "resets_at": allowance_before.json()["resets_at"],
         "fixture_feedback_consumes_allowance": False,
