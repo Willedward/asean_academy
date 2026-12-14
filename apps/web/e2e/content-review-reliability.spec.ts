@@ -83,14 +83,14 @@ test("a whole GAT test opens as one packet, with its pictures inside it", async 
       pictureRequests.push(request.url());
   });
   await page.goto("/admin/content");
-  await page.getByLabel("Authoring batch").selectOption("gat-b001-set-1");
+  await page.getByLabel("Authoring batch").selectOption("gat-b001-full-1");
   await page.getByRole("button", { name: "Apply filters" }).click();
   await page
     .getByRole("button", { name: "Open consolidated reviewer preview" })
     .click();
   await expect(
     page.getByRole("heading", {
-      name: "Consolidated reviewer preview · 31 items",
+      name: "Consolidated reviewer preview · 101 items",
     }),
   ).toBeVisible();
 
