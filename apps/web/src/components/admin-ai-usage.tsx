@@ -22,6 +22,37 @@ const tokens = (n: number) => number.format(n);
 const sgd = (micros: number) =>
   `S$${(micros / 1_000_000).toLocaleString("en-SG", { minimumFractionDigits: 2, maximumFractionDigits: micros < 10_000 ? 4 : 2 })}`;
 
+const FEATURE_LABELS: Record<AiUsageReport["academy_caps"][number]["feature"], string> = {
+  tutor: "AI tutor",
+  essay_feedback: "Essay feedback",
+};
+
+function CapWarnings({ caps }: { caps: AiUsageReport["academy_caps"] }) {
+  const near = caps.filter((cap) => cap.status !== "ok");
+  if (near.length === 0) return null;
+  return (
+    <div className="space-y-2">
+      {near.map((cap) => {
+        const label = FEATURE_LABELS[cap.feature];
+        const spent = `${label}: ${sgd(cap.spent_micros_sgd)} of ${sgd(cap.limit_micros_sgd)} this month (${cap.percent_used}%).`;
+        return cap.status === "capped" ? (
+          <p key={cap.feature} role="alert" data-testid={`cap-${cap.feature}`}
+            className="flex gap-2 rounded-2xl border border-rose-300 bg-rose-50 p-3 text-sm font-semibold text-rose-950">
+            <CircleAlert aria-hidden className="size-4 shrink-0" />
+            <span>{spent} The cap is reached: it is paused for all students until next month.</span>
+          </p>
+        ) : (
+          <p key={cap.feature} role="status" data-testid={`cap-${cap.feature}`}
+            className="flex gap-2 rounded-2xl border border-amber-300 bg-amber-50 p-3 text-sm text-amber-950">
+            <CircleAlert aria-hidden className="size-4 shrink-0" />
+            <span>{spent} It pauses for all students at {sgd(cap.limit_micros_sgd)}.</span>
+          </p>
+        );
+      })}
+    </div>
+  );
+}
+
 function isoDaysAgo(days: number) {
   const date = new Date();
   date.setDate(date.getDate() - days);
@@ -88,6 +119,7 @@ export function AdminAiUsage({ api = defaultApi, studentId }: { api?: Api; stude
 
   return (
     <div className="space-y-6">
+      {report && !studentId && <CapWarnings caps={report.academy_caps} />}
       <div className="flex flex-wrap items-end gap-3">
         <label className="grid gap-1 text-sm font-semibold">
           Period

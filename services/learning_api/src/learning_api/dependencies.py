@@ -23,6 +23,7 @@ from .abuse import (
 from .account_deletion_repository import PostgresAccountDeletionRepository
 from .admin_analytics_repository import PostgresAdminAnalyticsRepository
 from .admin_repository import PostgresBetaOperationsRepository
+from .ai_spend_alerts import AiSpendAlerts
 from .conventions import current_request_id
 from .diagnostic_repository import PostgresDiagnosticRepository
 from .english_diagnostic_repository import (
@@ -593,7 +594,9 @@ def english_essay_feedback_allowance_repository(request: Request):
     if repository is None:
         settings = request.app.state.settings
         repository = (
-            PostgresEssayFeedbackAllowanceRepository(settings.database_url)
+            PostgresEssayFeedbackAllowanceRepository(
+                settings.database_url, spend_alerts=AiSpendAlerts.from_settings(settings)
+            )
             if settings.database_url
             else InMemoryEssayFeedbackAllowanceRepository(
                 english_essay_repository(request)
@@ -686,6 +689,7 @@ def tutor_repository(request: Request):
             # Disposable browser tests exercise the real tutor path against the
             # reviewed draft fixtures without weakening hosted grounding rules.
             allow_draft_grounding=(settings.environment == "test" and settings.allow_draft_content),
+            spend_alerts=AiSpendAlerts.from_settings(settings),
         )
         request.app.state.tutor_repository = repository
     return repository
@@ -836,6 +840,7 @@ def _tutor_repository_for_request(repository, settings, database_role):
         return PostgresTutorRepository(
             settings.database_url,
             allow_draft_grounding=True,
+            spend_alerts=AiSpendAlerts.from_settings(settings),
         )
     return repository
 

@@ -11,7 +11,7 @@ from uuid import UUID
 from .learner_clock import DEFAULT_LEARNER_TIMEZONE, valid_timezone
 
 DEFAULT_REPOSITORY_ROOT = Path(__file__).resolve().parents[4]
-REQUIRED_SCHEMA_REVISION = "202612110080"
+REQUIRED_SCHEMA_REVISION = "202612140081"
 # Catches a model left over from the other provider; names are otherwise free to change.
 _GEMINI_MODEL_PATTERN = re.compile(r"^gemini-", re.IGNORECASE)
 _OPENAI_MODEL_PATTERN = re.compile(r"^(gpt-|chatgpt-|o\d)", re.IGNORECASE)
@@ -170,6 +170,10 @@ class Settings:
     email_reply_to: str | None = None
     # The web app's public address, for links in emails. Defaults to the first CORS origin.
     public_web_url: str | None = None
+    # Founders who get one email a month per AI feature when the academy's spending reaches
+    # this percent of the feature's monthly academy cap. Empty: no email, the admin page still warns.
+    ai_spend_alert_emails: tuple[str, ...] = ()
+    ai_spend_alert_percent: int = 80
     # The pilot's calendar for learners without an engagement account. Proposed value,
     # not yet confirmed by William; set ASEAN_ACADEMY_LEARNER_TIMEZONE to change it.
     learner_timezone: str = DEFAULT_LEARNER_TIMEZONE
@@ -483,6 +487,12 @@ class Settings:
             public_web_url=(
                 value.rstrip("/") if (value := _optional_text("ASEAN_ACADEMY_PUBLIC_WEB_URL")) else None
             ),
+            ai_spend_alert_emails=tuple(
+                item.strip()
+                for item in os.getenv("ASEAN_ACADEMY_AI_SPEND_ALERT_EMAILS", "").split(",")
+                if item.strip()
+            ),
+            ai_spend_alert_percent=_positive_integer("ASEAN_ACADEMY_AI_SPEND_ALERT_PERCENT", 80),
         )
         if environment in {"preview", "production"}:
             if not settings.supabase_url:
@@ -536,6 +546,10 @@ class Settings:
             raise RuntimeError("SMTP_PORT must be a valid port")
         if settings.public_web_url and not re.fullmatch(r"https?://[^\s/]+", settings.public_web_url):
             raise RuntimeError("ASEAN_ACADEMY_PUBLIC_WEB_URL must be an origin such as https://example.com")
+        if any("@" not in address for address in settings.ai_spend_alert_emails):
+            raise RuntimeError("ASEAN_ACADEMY_AI_SPEND_ALERT_EMAILS must be comma-separated email addresses")
+        if not 1 <= settings.ai_spend_alert_percent <= 99:
+            raise RuntimeError("ASEAN_ACADEMY_AI_SPEND_ALERT_PERCENT must be between 1 and 99")
         if settings.english_essay_max_output_tokens > 32_000:
             raise RuntimeError("ASEAN_ACADEMY_ENGLISH_ESSAY_MAX_OUTPUT_TOKENS must be at most 32000")
         if settings.english_essay_provider_timeout_seconds > 300:
