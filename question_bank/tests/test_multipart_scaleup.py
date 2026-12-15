@@ -17,7 +17,11 @@ BANK = RESOURCES / "question_bank/g3_math"
 
 
 def _records():
-    for folder in ("question_bank_conversion_checks", "question_bank_mixed_metadata"):
+    for folder in (
+        "question_bank_conversion_checks",
+        "question_bank_mixed_metadata",
+        "question_bank_extension_metadata",
+    ):
         for path in sorted((RESOURCES / folder).glob("*.json")):
             yield from json.loads(path.read_text())["questions"].items()
 
@@ -71,5 +75,12 @@ def test_multipart_target_includes_both_years_and_diagnostics():
     mixed_by_year = Counter(q.school_level for q in questions if q.stable_key in mixed_keys)
     assert mixed_by_year == {"secondary_1": 100, "secondary_2": 100}
     assert len(mixed_keys) == sum(mixed_by_year.values())
-    multipart_count = sum(len(q.parts) > 1 for q in questions)
-    assert 0.25 <= multipart_count / len(questions) <= 0.30
+    # Mock-reserve questions are never practised, so the practice target leaves them out.
+    reserve_keys = {
+        key
+        for path in BANK.glob("*/*/v1/batches/*-mock-b*.json")
+        for key in json.loads(path.read_text())["question_keys"]
+    }
+    practised = [q for q in questions if q.stable_key not in reserve_keys]
+    multipart_count = sum(len(q.parts) > 1 for q in practised)
+    assert 0.25 <= multipart_count / len(practised) <= 0.30

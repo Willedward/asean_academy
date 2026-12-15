@@ -165,8 +165,19 @@ def test_repository_authoring_plan_covers_all_topic_groups(repository_root):
     assert report.learning_blueprint_count == 19
     assert report.diagnostic_blueprint_count == 19
     # Mixed questions have dedicated review packets outside the planned topic batches.
-    planned = [batch for batch in report.batch_reports if not batch.manifest.is_mixed]
+    planned = [
+        batch
+        for batch in report.batch_reports
+        if not batch.manifest.is_mixed and batch.manifest.extension_kind is None
+    ]
     mixed = [batch for batch in report.batch_reports if batch.manifest.is_mixed]
+    # Hard extension batches (-mock-b and -challenge-b, 1-10 questions, difficulty 4-5).
+    extensions = [batch for batch in report.batch_reports if batch.manifest.extension_kind]
+    assert all(
+        1 <= batch.manifest.expected_question_count <= 10
+        and {item.difficulty for item in batch.manifest.allocation} <= {4, 5}
+        for batch in extensions
+    )
     assert len(planned) == 94
     assert {batch.manifest.expected_question_count for batch in planned} == {4, 21, 22, 26}
     assert sum(batch.manifest.expected_question_count for batch in planned) == 2_012
