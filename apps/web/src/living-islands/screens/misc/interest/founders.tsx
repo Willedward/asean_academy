@@ -74,6 +74,7 @@ export function FoundersSection({ lang, onCheck, content = FOUNDERS }: { lang: L
       <div className="fd-sigs">
         {signers.map((f) => <div key={f.name}><span className="fd-sig">{f.signature}</span>{s(f.signedAs) && <span className="fd-signed">{s(f.signedAs)}</span>}</div>)}
       </div>
+      {L.ps && s(L.ps) && <p className="fd-ps">{s(L.ps)}</p>}
     </>
   );
   return (
@@ -87,7 +88,8 @@ export function FoundersSection({ lang, onCheck, content = FOUNDERS }: { lang: L
           </div>
           <div className="fd-sheet-wrap">
             <div className="fd-sheet">
-              <div className="fd-letterhead"><span className="fd-brand">{L.letterhead}</span>{s(L.place) && <span>{s(L.place)}</span>}</div>
+              <div className="fd-letterhead"><span className="fd-brand">{L.letterhead}</span></div>
+              {s(L.place) && <p className="fd-date">{s(L.place)}</p>}
               {s(L.greeting) && <p className="fd-greet">{s(L.greeting)}</p>}
               <div className={`fd-body${!full && rest.length ? " fd-cut" : ""}`}>
                 {first.map((p) => <p key={p}>{p}</p>)}

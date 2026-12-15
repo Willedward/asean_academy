@@ -283,23 +283,26 @@ export const LANDING_CSS = `
 .in-desk .nx .fd-top h2:where(:not(.nk *)) { font-size:44px }
 .nx .fd-lede { color:var(--on-ink-2);max-width:52ch }
 .nx .fd-sheet-wrap { display:flex;justify-content:center }
-.nx .fd-sheet { width:100%;max-width:720px;background:var(--cream);color:var(--ink);padding:36px 26px 30px;border-radius:3px;box-shadow:0 1px 0 var(--line),0 24px 48px rgba(10,42,44,.35);display:flex;flex-direction:column;gap:22px }
-.in-desk .nx .fd-sheet { padding:56px 64px 48px;transform:rotate(-.6deg) }
-.nx .fd-letterhead { display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:16px;color:var(--mute);font-size:14px }
-.nx .fd-brand { font-family:Fraunces,Georgia,serif;font-weight:600;font-size:20px;color:var(--ink) }
-.nx .fd-sheet p:where(:not(.nk *)) { font-family:Fraunces,Georgia,serif;font-size:19px;line-height:1.65;max-width:none }
-.nx .fd-sheet .fd-greet:where(:not(.nk *)) { font-size:21px }
-.nx .fd-body { display:flex;flex-direction:column;gap:16px }
+.nx .fd-sheet { position:relative;width:100%;max-width:680px;color:#2b2a26;padding:40px 26px 34px;border-radius:2px;display:flex;flex-direction:column;gap:0;background:linear-gradient(180deg,rgba(0,0,0,0) 49.7%,rgba(60,50,30,.07) 50%,rgba(255,255,255,.55) 50.25%,rgba(0,0,0,0) 50.8%),radial-gradient(120% 90% at 50% 40%,#fffdf6 0%,#fbf5e6 70%,#f3ead3 100%);box-shadow:0 1px 1px rgba(0,0,0,.08),0 2px 0 -1px #f6efdc,0 3px 2px -1px rgba(0,0,0,.07),0 28px 50px rgba(6,30,32,.45) }
+.in-desk .nx .fd-sheet { padding:64px 76px 56px;transform:rotate(-.8deg) }
+.nx .fd-letterhead { text-align:center;padding-bottom:14px;border-bottom:3px double rgba(43,42,38,.28) }
+.nx .fd-brand { font-family:Fraunces,Georgia,serif;font-weight:500;font-size:15px;letter-spacing:.32em;text-transform:uppercase;color:var(--ink) }
+.nx .fd-sheet .fd-date:where(:not(.nk *)) { text-align:right;font-style:italic;font-size:16px;color:#6b665a;margin:22px 0 26px }
+.nx .fd-sheet p:where(:not(.nk *)) { font-family:Fraunces,Georgia,serif;font-size:19px;line-height:1.75;max-width:none;margin:0 }
+.nx .fd-sheet .fd-greet:where(:not(.nk *)) { font-size:20px;margin-bottom:14px }
+.nx .fd-body { display:flex;flex-direction:column;gap:0 }
+.nx .fd-body p:where(:not(.nk *)) { text-indent:2em;text-wrap:pretty }
 .nx .fd-cut { position:relative }
-.nx .fd-cut::after { content:"";position:absolute;left:0;right:0;bottom:0;height:2.4em;background:linear-gradient(rgba(255,250,240,0),var(--cream));pointer-events:none }
-.nx .fd-more { display:flex;flex-direction:column;gap:22px }
+.nx .fd-cut::after { content:"";position:absolute;left:0;right:0;bottom:0;height:2.6em;background:linear-gradient(rgba(251,245,230,0),#fbf5e6);pointer-events:none }
+.nx .fd-more { display:flex;flex-direction:column;gap:0 }
 .nx .fd-more[hidden] { display:none }
-.nx .fd-sheet .fd-signoff:where(:not(.nk *)) { margin-top:6px }
-.nx .fd-sigs { display:flex;gap:16px 48px;flex-wrap:wrap }
+.nx .fd-sheet .fd-signoff:where(:not(.nk *)) { margin:28px 0 4px auto;min-width:min(260px,100%) }
+.nx .fd-sigs { display:flex;gap:8px 40px;flex-wrap:wrap;margin-left:auto;min-width:min(260px,100%) }
 .nx .fd-sigs>div { display:flex;flex-direction:column;gap:2px }
-.nx .fd-sig { font-family:Fraunces,Georgia,serif;font-style:italic;font-size:28px;color:var(--teal-d);line-height:1.2 }
-.nx .fd-signed { color:var(--mute);font-size:14px }
-.nx .fd-toggle { align-self:flex-start;display:inline-flex;align-items:center;gap:8px;min-height:44px;background:none;border:0;padding:0;cursor:pointer;font:700 16px/1.5 Figtree,sans-serif;color:var(--teal-d);text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1.5px }
+.nx .fd-sig { font-family:var(--font-hand),Caveat,cursive;font-weight:600;font-size:40px;color:#1f3f6b;line-height:1;transform:rotate(-3deg);transform-origin:left bottom;display:inline-block }
+.nx .fd-sheet .fd-ps:where(:not(.nk *)) { margin-top:30px;font-style:italic;font-size:16px;color:#6b665a }
+.nx .fd-signed { color:#6b665a;font-size:13px;letter-spacing:.04em;margin-top:6px }
+.nx .fd-toggle { align-self:flex-start;margin-top:18px;display:inline-flex;align-items:center;gap:8px;min-height:44px;background:none;border:0;padding:0;cursor:pointer;font:700 16px/1.5 Figtree,sans-serif;color:var(--teal-d);text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1.5px }
 .nx .fd-toggle svg { transition:transform .2s }
 .nx .fd-toggle svg.up { transform:rotate(180deg) }
 .nx .fd-two { display:grid;grid-template-columns:minmax(0,1fr);gap:28px;align-items:start }
