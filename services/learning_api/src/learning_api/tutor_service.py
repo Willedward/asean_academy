@@ -48,6 +48,26 @@ from .tutor_scope import (
     suggested_lesson_title,
 )
 
+LEAK_RETRY_REMINDER = (
+    "Your previous reply gave away the final answer, so the learner did not see it. "
+    "The answer is still locked. Do not state the final answer, the full result or the last step. "
+    "Explain only the next small step, and end with a question the learner can try."
+)
+LEAK_BLOCKED_REPLY = {
+    "en": "Let's take it one small step at a time. Try the first step yourself and tell me what you get, "
+          "and I will check it with you.",
+    "id": "Kita kerjakan selangkah demi selangkah. Coba langkah pertama sendiri, lalu beri tahu aku "
+          "hasilnya, nanti kita cek bersama.",
+}
+LEAK_BLOCKED_SUGGESTIONS = {
+    "en": ("What is the first step?", "Show me a similar example."),
+    "id": ("Apa langkah pertamanya?", "Tunjukkan contoh yang mirip."),
+}
+LEAK_BLOCKED_NEXT = {
+    "en": "Try the first step and share your working.",
+    "id": "Coba langkah pertama dan tunjukkan caramu.",
+}
+
 LESSON_STARTERS = {
     "en": ["Explain this part another way", "Give me another example", "Why does this step work?"],
     "id": ["Jelaskan bagian ini dengan cara lain", "Beri aku contoh lain", "Kenapa langkah ini benar?"],
@@ -385,6 +405,102 @@ class TutorService:
         safe_reply = fixed_reply(message)
         if safe_reply:
             provider = FixedReplyProvider(safe_reply)
+        generated, actual, quota, latency_ms = await self._generate_turn(
+            provider, request, execution, reservation, limits, request_id=request_id
+        )
+        if (
+            not safe_reply
+            and grounding.answer_lock_state.answer_locked
+            and generated.scope not in OFF_TOPIC_SCOPES
+            and self._likely_leakage(self._visible_blocks(generated), grounding.leakage_answers)
+        ):
+            retried = await self._retry_after_leak(
+                provider, request, execution, route_plan, quote, limits,
+                session_id=session_id, request_id=request_id,
+            )
+            if retried is not None:
+                generated, retry_actual, quota, retry_latency = retried
+                actual = UsageActual(
+                    input_tokens=actual.input_tokens + retry_actual.input_tokens,
+                    output_tokens=actual.output_tokens + retry_actual.output_tokens,
+                    cost_micros_sgd=actual.cost_micros_sgd + retry_actual.cost_micros_sgd,
+                )
+                latency_ms += retry_latency
+        blocks = resolve_diagrams(generated.blocks, grounding.diagrams)
+        safety_outcome = "accepted"
+        suggested_replies = list(generated.suggested_replies[:4])
+        next_action = generated.recommended_next_action
+        scope = "unsafe" if safe_reply else generated.scope
+        state_after = "open"
+        if scope in OFF_TOPIC_SCOPES:
+            # The model's own words are never shown for an off-topic message, whatever it was talked into.
+            pointed = (
+                suggested_lesson_title(
+                    generated.suggested_lesson_key, grounding.lesson_catalogue, grounding.lesson_key
+                )
+                if scope == "other_lesson"
+                else None
+            )
+            texts = [scope_reply(scope, anchor=grounding.anchor, title=grounding.question_title,
+                                 language=language, suggested_lesson_title=pointed)]
+            state_after, closing = self._after_strike(state, grounding.anchor, language)
+            if closing:
+                texts.append(closing)
+            blocks = tuple(TutorBlock(type="text", content=text) for text in texts)
+            safety_outcome = "off_topic_redirected"
+            suggested_replies = (
+                [] if state_after != "open"
+                else (LESSON_STARTERS if lesson_chat else QUESTION_STARTERS)[language]
+            )
+            next_action = None
+        visible_blocks = blocks + tuple(
+            TutorBlock(type="text", content=text)
+            for text in [*suggested_replies, next_action] if text
+        )
+        if grounding.answer_lock_state.answer_locked and self._likely_leakage(
+            visible_blocks, grounding.leakage_answers
+        ):
+            blocks = (TutorBlock(type="text", content=LEAK_BLOCKED_REPLY[language]),)
+            safety_outcome = "answer_leakage_blocked"
+            suggested_replies = list(LEAK_BLOCKED_SUGGESTIONS[language])
+            next_action = LEAK_BLOCKED_NEXT[language]
+        content = {
+            "blocks": [block.model_dump(mode="json") for block in blocks],
+            "suggested_replies": suggested_replies,
+            "recommended_next_action": next_action,
+        }
+        stored = self.repository.append_message(
+            session_id,
+            role="assistant",
+            mode=mode,
+            content=content,
+            grounding_revision_ids=grounding.grounding_revision_ids,
+            model_name=generated.model_name,
+            prompt_version=self.prompt_version,
+            safety_outcome=safety_outcome,
+            latency_ms=latency_ms,
+            token_usage={
+                "input_tokens": actual.input_tokens,
+                "output_tokens": actual.output_tokens,
+                "total_tokens": actual.total_tokens,
+                "cost_micros_sgd": actual.cost_micros_sgd,
+            },
+            provider_name=execution.provider_name,
+            model_tier=execution.tier,
+            route_decision_id=reservation.route_decision_id,
+            scope=scope,
+        )
+        return {
+            "session_id": session_id,
+            "message": stored,
+            "suggested_replies": suggested_replies,
+            "recommended_next_action": next_action,
+            "answer_lock_state": grounding.answer_lock_state.model_dump(),
+            "quota": self._quota_dict(quota),
+            "off_topic_state": state_after,
+        }
+
+    async def _generate_turn(self, provider, request, execution, reservation, limits, *, request_id):
         recorder = CallRecorder(
             self.repository.ai_calls,
             student_id=self.learner_id, tutor_reservation_id=reservation.reservation_id,
@@ -446,87 +562,38 @@ class TutorService:
             limits,
             request_id=request_id,
         )
-        blocks = resolve_diagrams(generated.blocks, grounding.diagrams)
-        safety_outcome = "accepted"
-        suggested_replies = list(generated.suggested_replies[:4])
-        next_action = generated.recommended_next_action
-        scope = "unsafe" if safe_reply else generated.scope
-        state_after = "open"
-        if scope in OFF_TOPIC_SCOPES:
-            # The model's own words are never shown for an off-topic message, whatever it was talked into.
-            pointed = (
-                suggested_lesson_title(
-                    generated.suggested_lesson_key, grounding.lesson_catalogue, grounding.lesson_key
-                )
-                if scope == "other_lesson"
-                else None
+        return generated, actual, quota, latency_ms
+
+    async def _retry_after_leak(
+        self, provider, request, execution, route_plan, quote, limits, *, session_id, request_id,
+    ):
+        """Ask once more, with a firm reminder, after the first reply gave away the final answer.
+
+        The retry has its own reservation, so every spending cap still applies. If it cannot be
+        reserved or the provider fails, the caller keeps the first reply and the guard below hides it.
+        """
+        try:
+            reservation = self.repository.reserve(
+                self.learner_id, session_id, limits,
+                request_id=f"{request_id}:leak-retry", quote=quote, routing=route_plan,
             )
-            texts = [scope_reply(scope, anchor=grounding.anchor, title=grounding.question_title,
-                                 language=language, suggested_lesson_title=pointed)]
-            state_after, closing = self._after_strike(state, grounding.anchor, language)
-            if closing:
-                texts.append(closing)
-            blocks = tuple(TutorBlock(type="text", content=text) for text in texts)
-            safety_outcome = "off_topic_redirected"
-            suggested_replies = (
-                [] if state_after != "open"
-                else (LESSON_STARTERS if lesson_chat else QUESTION_STARTERS)[language]
+        except TutorError:
+            return None
+        retry_request = replace(request, retry_reminder=LEAK_RETRY_REMINDER, call_recorder=None)
+        try:
+            return await self._generate_turn(
+                provider, retry_request, execution, reservation, limits,
+                request_id=f"{request_id}:leak-retry",
             )
-            next_action = None
-        visible_blocks = blocks + tuple(
+        except TutorError:
+            return None
+
+    @staticmethod
+    def _visible_blocks(generated) -> tuple[TutorBlock, ...]:
+        return tuple(generated.blocks) + tuple(
             TutorBlock(type="text", content=text)
-            for text in [*suggested_replies, next_action] if text
+            for text in [*generated.suggested_replies[:4], generated.recommended_next_action] if text
         )
-        if grounding.answer_lock_state.answer_locked and self._likely_leakage(
-            visible_blocks, grounding.leakage_answers
-        ):
-            blocks = (
-                TutorBlock(
-                    type="text",
-                    content=(
-                        "I cannot reveal the final answer yet. Tell me which step you have tried, "
-                        "and I will help you choose the next one."
-                    ),
-                ),
-            )
-            safety_outcome = "answer_leakage_blocked"
-            suggested_replies = ["Give me a smaller hint.", "Explain the key idea again."]
-            next_action = "Try the next step without revealing the final answer."
-        content = {
-            "blocks": [block.model_dump(mode="json") for block in blocks],
-            "suggested_replies": suggested_replies,
-            "recommended_next_action": next_action,
-        }
-        stored = self.repository.append_message(
-            session_id,
-            role="assistant",
-            mode=mode,
-            content=content,
-            grounding_revision_ids=grounding.grounding_revision_ids,
-            model_name=generated.model_name,
-            prompt_version=self.prompt_version,
-            safety_outcome=safety_outcome,
-            latency_ms=latency_ms,
-            token_usage={
-                "input_tokens": actual.input_tokens,
-                "output_tokens": actual.output_tokens,
-                "total_tokens": actual.total_tokens,
-                "cost_micros_sgd": actual.cost_micros_sgd,
-            },
-            provider_name=execution.provider_name,
-            model_tier=execution.tier,
-            route_decision_id=reservation.route_decision_id,
-            scope=scope,
-        )
-        return {
-            "session_id": session_id,
-            "message": stored,
-            "suggested_replies": suggested_replies,
-            "recommended_next_action": next_action,
-            "answer_lock_state": grounding.answer_lock_state.model_dump(),
-            "quota": self._quota_dict(quota),
-            "off_topic_state": state_after,
-        }
 
     @staticmethod
     def _call_evidence(usage, provider_name):

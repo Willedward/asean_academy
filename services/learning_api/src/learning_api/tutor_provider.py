@@ -67,6 +67,8 @@ class TutorProviderRequest:
     current_section_key: str | None = None
     # Lessons the learner can open, as {"lesson_key", "title"}, so other maths can be pointed to them.
     lesson_catalogue: tuple[dict, ...] = ()
+    # Set only on the one retry after the server caught a final answer in the first reply.
+    retry_reminder: str | None = None
 
 
 @dataclass(frozen=True, slots=True)
@@ -327,8 +329,11 @@ def _grounding_payload(request: TutorProviderRequest) -> dict:
 
 
 def _grounding_prompt(request: TutorProviderRequest) -> str:
+    payload = _grounding_payload(request)
+    if request.retry_reminder:
+        payload["server_correction"] = request.retry_reminder
     return "Generate the next grounded tutor response from this JSON:\n" + json.dumps(
-        _grounding_payload(request), ensure_ascii=False, separators=(",", ":")
+        payload, ensure_ascii=False, separators=(",", ":")
     )
 
 
