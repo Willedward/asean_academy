@@ -229,6 +229,10 @@ def recount(level, course):
 
 # ------------------------------------------------------------------------------ verify
 def answer_of(response):
+    if getattr(response, "comparison_mode", None) == "prime_factorisation":
+        # The canonical expression is the plain number; learners type the factorisation.
+        text = response.canonical_latex.replace("\\times", "*").replace(" ", "")
+        return text.replace("{", "").replace("}", "")
     return getattr(response, "canonical_answer", None) or response.canonical_expression
 
 
