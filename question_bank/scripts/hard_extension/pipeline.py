@@ -232,10 +232,14 @@ def answer_of(response):
     return getattr(response, "canonical_answer", None) or response.canonical_expression
 
 
-def verify(questions, specs):
+def verify(questions, specs, outcomes=()):
     bad = 0
     for q, s in zip(questions, specs, strict=True):
         model = Question.model_validate(q)
+        stray = {p.primary_outcome for p in model.parts} - set(outcomes)
+        if outcomes and stray:
+            bad += 1
+            print("OUTCOME", q["stable_key"], sorted(stray))
         findings = lint_question(model)
         if findings:
             bad += 1
@@ -268,7 +272,8 @@ def main(name, verify_only=False):
         questions.append(q)
         ordered.append(s)
         records[s["key"]] = record
-    bad = verify(questions, ordered)
+    blueprint = json.loads((bank_root(level, topic) / "blueprint.json").read_text())
+    bad = verify(questions, ordered, [row["code"] for row in blueprint["outcome_distribution"]])
     print(f"{name}: {len(questions)} questions, {bad} problems")
     if verify_only or bad:
         return bad
