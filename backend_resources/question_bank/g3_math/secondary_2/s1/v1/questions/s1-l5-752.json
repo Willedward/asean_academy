@@ -1,0 +1,468 @@
+{
+  "schema_version": "1.0.0",
+  "revision": 1,
+  "stable_key": "s1-l5-752",
+  "bank_key": "g3-sec2-s1-v1",
+  "curriculum_version": "g3_math_v1_draft",
+  "school_level": "secondary_2",
+  "topic_code": "S1",
+  "primary_outcome": "1.10",
+  "title": "Working back from an estimated mean",
+  "difficulty": 5,
+  "calculator_allowed": false,
+  "question_type": "structured",
+  "status": "draft",
+  "stem": [
+    {
+      "type": "text",
+      "text": "The times, "
+    },
+    {
+      "type": "inline_math",
+      "latex": "t"
+    },
+    {
+      "type": "text",
+      "text": " minutes, that 50 students spent on homework one evening are grouped as follows: "
+    },
+    {
+      "type": "inline_math",
+      "latex": "0<t\\le30"
+    },
+    {
+      "type": "text",
+      "text": ": 8 students; "
+    },
+    {
+      "type": "inline_math",
+      "latex": "30<t\\le60"
+    },
+    {
+      "type": "text",
+      "text": ": 17 students; "
+    },
+    {
+      "type": "inline_math",
+      "latex": "60<t\\le90"
+    },
+    {
+      "type": "text",
+      "text": ": "
+    },
+    {
+      "type": "inline_math",
+      "latex": "x"
+    },
+    {
+      "type": "text",
+      "text": " students; "
+    },
+    {
+      "type": "inline_math",
+      "latex": "90<t\\le120"
+    },
+    {
+      "type": "text",
+      "text": ": "
+    },
+    {
+      "type": "inline_math",
+      "latex": "y"
+    },
+    {
+      "type": "text",
+      "text": " students. The estimated mean time is 62.4 minutes."
+    }
+  ],
+  "parts": [
+    {
+      "position": 1,
+      "label": "a",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Find the value of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ],
+      "marks": 3,
+      "primary_outcome": "1.10",
+      "secondary_outcomes": [],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "12",
+        "canonical_latex": "12",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "hints": [
+        {
+          "stage": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "First, "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x+y=50-8-17=25"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Use the mid-values 15, 45, 75 and 105: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "8(15)+17(45)+75x+105y=50\\times62.4"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "display_math",
+              "latex": "x+y=25"
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "display_math",
+              "latex": "120+765+75x+105y=3120,\\quad 75x+105y=2235"
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "mark_type": "A",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Using "
+            },
+            {
+              "type": "inline_math",
+              "latex": "75x+75y=1875"
+            },
+            {
+              "type": "text",
+              "text": ", subtraction gives "
+            },
+            {
+              "type": "inline_math",
+              "latex": "30y=360"
+            },
+            {
+              "type": "text",
+              "text": ", so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "y=12"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "position": 2,
+      "label": "b",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Find the value of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ],
+      "marks": 1,
+      "primary_outcome": "1.10",
+      "secondary_outcomes": [],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "13",
+        "canonical_latex": "13",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "hints": [
+        {
+          "stage": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Use "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x+y=25"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Subtract your value of "
+            },
+            {
+              "type": "inline_math",
+              "latex": "y"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "mark_type": "B",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "display_math",
+              "latex": "x=25-12=13"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "position": 3,
+      "label": "c",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "The modal class is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "p<t\\le q"
+        },
+        {
+          "type": "text",
+          "text": ". Find "
+        },
+        {
+          "type": "inline_math",
+          "latex": "q"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ],
+      "marks": 1,
+      "primary_outcome": "1.10",
+      "secondary_outcomes": [],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "60",
+        "canonical_latex": "60",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "hints": [
+        {
+          "stage": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "The modal class has the largest frequency."
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Compare 8, 17, 13 and 12."
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "mark_type": "B",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "The modal class is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "30<t\\le60"
+            },
+            {
+              "type": "text",
+              "text": ", so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "q=60"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "position": 4,
+      "label": "d",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "What percentage of the students spent more than 60 minutes on homework?"
+        }
+      ],
+      "marks": 2,
+      "primary_outcome": "1.10",
+      "secondary_outcomes": [],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "50",
+        "canonical_latex": "50",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": {
+          "canonical": "%",
+          "accepted": [
+            "%"
+          ],
+          "required": false
+        }
+      },
+      "hints": [
+        {
+          "stage": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Add the frequencies of the last two classes."
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Compare with 50 students."
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "More than 60 minutes: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "13+12=25"
+            },
+            {
+              "type": "text",
+              "text": " students."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "mark_type": "A",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "display_math",
+              "latex": "\\frac{25}{50}\\times100\\%=50\\%"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "total_marks": 7,
+  "assets": [],
+  "provenance": {
+    "authoring_method": "original_generated",
+    "style_references": [
+      "Approved December maths pilot",
+      "Singapore Sec 2 Express end-of-year paper style (structure only; no items copied)"
+    ],
+    "created_at": "2026-12-15T00:00:00Z",
+    "authored_by": "Claude",
+    "reviewed_at": null,
+    "reviewed_by": null,
+    "review_notes": null
+  }
+}

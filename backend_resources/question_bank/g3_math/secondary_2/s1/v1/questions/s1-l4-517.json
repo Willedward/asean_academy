@@ -1,0 +1,167 @@
+{
+  "schema_version": "1.0.0",
+  "revision": 1,
+  "stable_key": "s1-l4-517",
+  "bank_key": "g3-sec2-s1-v1",
+  "curriculum_version": "g3_math_v1_draft",
+  "school_level": "secondary_2",
+  "topic_code": "S1",
+  "primary_outcome": "1.10",
+  "title": "Estimating a mean from groups",
+  "difficulty": 4,
+  "calculator_allowed": false,
+  "question_type": "structured",
+  "status": "draft",
+  "stem": [],
+  "parts": [
+    {
+      "position": 1,
+      "label": null,
+      "prompt": [
+        {
+          "type": "text",
+          "text": "The times, "
+        },
+        {
+          "type": "inline_math",
+          "latex": "t"
+        },
+        {
+          "type": "text",
+          "text": " minutes, that 20 students took to travel to school are grouped as follows: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "0<t\\le10"
+        },
+        {
+          "type": "text",
+          "text": ": 4 students; "
+        },
+        {
+          "type": "inline_math",
+          "latex": "10<t\\le20"
+        },
+        {
+          "type": "text",
+          "text": ": 7 students; "
+        },
+        {
+          "type": "inline_math",
+          "latex": "20<t\\le30"
+        },
+        {
+          "type": "text",
+          "text": ": 6 students; "
+        },
+        {
+          "type": "inline_math",
+          "latex": "30<t\\le40"
+        },
+        {
+          "type": "text",
+          "text": ": 3 students. Estimate the mean time, in minutes."
+        }
+      ],
+      "marks": 4,
+      "primary_outcome": "1.10",
+      "secondary_outcomes": [],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "19",
+        "canonical_latex": "19",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": {
+          "canonical": "min",
+          "accepted": [
+            "min"
+          ],
+          "required": false
+        }
+      },
+      "hints": [
+        {
+          "stage": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Use the mid-value of each group to stand for every time in that group."
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Multiply each mid-value by its frequency, add, then divide by 20."
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Mid-values: 5, 15, 25 and 35."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "display_math",
+              "latex": "5(4)+15(7)+25(6)+35(3)=20+105+150+105=380"
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "display_math",
+              "latex": "\\text{mean}\\approx\\frac{380}{20}"
+            }
+          ]
+        },
+        {
+          "position": 4,
+          "mark_type": "A",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "display_math",
+              "latex": "19"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "total_marks": 4,
+  "assets": [],
+  "provenance": {
+    "authoring_method": "original_generated",
+    "style_references": [
+      "Approved December maths pilot",
+      "Singapore Sec 2 Express end-of-year paper style (structure only; no items copied)"
+    ],
+    "created_at": "2026-12-15T00:00:00Z",
+    "authored_by": "Claude",
+    "reviewed_at": null,
+    "reviewed_by": null,
+    "review_notes": null
+  }
+}
