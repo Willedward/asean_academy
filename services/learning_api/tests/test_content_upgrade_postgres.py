@@ -75,6 +75,23 @@ def _uses_exact_surd(question):
     return any(getattr(part.response, "comparison_mode", None) == "exact_surd" for part in question.parts)
 
 
+def _without_questions(pools, keys):
+    """The predecessor's pools, without questions written after it."""
+    if not keys:
+        return pools
+    trimmed = []
+    for unit in pools.manifests:
+        unit_pools = []
+        for pool in unit.pools:
+            items = [item for item in pool.items if item.question_key not in keys]
+            if items:
+                unit_pools.append(
+                    pool.model_copy(update={"items": items, "expected_question_count": len(items)})
+                )
+        trimmed.append(unit.model_copy(update={"pools": unit_pools}))
+    return pools.model_copy(update={"manifests": trimmed})
+
+
 def _previous_question(question):
     previous = question.model_copy(deep=True)
     previous.revision = question.revision - 1 if question.stable_key not in UPGRADE_KEYS else 1
@@ -204,6 +221,7 @@ def test_bootstrap_upgrades_populated_predecessor_and_preserves_learner_pins(pre
     reports = catalogue.reports
     bank_report = catalogue.review_catalogue_report
     prior_questions = {}
+    new_since_predecessor = set()
     banks = []
     for bank in bank_report.banks:
         questions = []
@@ -213,6 +231,7 @@ def test_bootstrap_upgrades_populated_predecessor_and_preserves_learner_pins(pre
                 prior_questions[question.stable_key] = question
             elif _uses_exact_surd(question):
                 if question.revision == 1:
+                    new_since_predecessor.add(question.stable_key)
                     continue  # new since the predecessor, so it was not there to upgrade
                 question = _previous_question(question)
             questions.append(question)
@@ -232,9 +251,18 @@ def test_bootstrap_upgrades_populated_predecessor_and_preserves_learner_pins(pre
         )
     with psycopg.connect(target) as connection:
         CatalogueImporter(connection).import_all(bank_report.syllabus, banks)
-        CourseImporter(connection).import_all(old_course, old_lessons, sec1.pools)
+        CourseImporter(connection).import_all(
+            old_course, old_lessons, _without_questions(sec1.pools, new_since_predecessor)
+        )
         sec2 = reports["g3-sec2-math"]
-        CourseImporter(connection).import_all(sec2.course, sec2.lessons, sec2.pools)
+        sec2_course = sec2.course
+        if new_since_predecessor:
+            # Trimmed pools are a different snapshot, so they need an earlier course revision.
+            sec2_course = sec2.course.model_copy(deep=True)
+            sec2_course.revision -= 1
+        CourseImporter(connection).import_all(
+            sec2_course, sec2.lessons, _without_questions(sec2.pools, new_since_predecessor)
+        )
         learner = _seed_learner(
             connection, "g5-l2-011", old_course.stable_key, old_lesson.stable_key
         )
