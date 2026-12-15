@@ -11,6 +11,7 @@ from pydantic import ValidationError
 from .authoring import (
     export_reviewer_batch,
     plan_all_batches,
+    plan_extension_batch,
     validate_authoring_pipeline,
     write_authoring_schemas,
     write_missing_blueprints,
@@ -278,6 +279,21 @@ def parser():
     authoring_plan.add_argument("--syllabus", type=Path, default=DEFAULT_SYLLABUS)
     authoring_plan.add_argument("--house-rules", type=Path, default=DEFAULT_HOUSE_RULES)
     authoring_plan.add_argument("--batch-size", type=int, default=26)
+    authoring_plan_extension = commands.add_parser(
+        "authoring-plan-extension",
+        help="Grow one topic past its blueprint with a 1–10-question mock or challenge batch",
+    )
+    authoring_plan_extension.add_argument("blueprint", type=Path)
+    authoring_plan_extension.add_argument("--kind", choices=("mock", "challenge"), required=True)
+    authoring_plan_extension.add_argument(
+        "--cell",
+        action="append",
+        required=True,
+        metavar="OUTCOME:DIFFICULTY:COUNT",
+        help="For example 7.4:5:3. Repeat for each cell; difficulty must be 4 or 5.",
+    )
+    authoring_plan_extension.add_argument("--syllabus", type=Path, default=DEFAULT_SYLLABUS)
+    authoring_plan_extension.add_argument("--house-rules", type=Path, default=DEFAULT_HOUSE_RULES)
     authoring_validate = commands.add_parser(
         "authoring-validate",
         help="Validate blueprints, manifests, answers, assets, and cross-bank duplicates",
@@ -796,6 +812,23 @@ def main(argv=None):
             preferred_batch_size=args.batch_size,
         )
         print(json.dumps({"status": "complete", **result}, indent=2))
+        return 0
+    if args.command == "authoring-plan-extension":
+        allocation: dict[tuple[str, int], int] = {}
+        for cell in args.cell:
+            outcome, difficulty, count = cell.split(":")
+            allocation[(outcome, int(difficulty))] = (
+                allocation.get((outcome, int(difficulty)), 0) + int(count)
+            )
+        path = plan_extension_batch(
+            args.blueprint,
+            REPOSITORY_ROOT,
+            args.syllabus,
+            args.house_rules,
+            allocation,
+            kind=args.kind,
+        )
+        print(json.dumps({"status": "complete", "planned": str(path)}, indent=2))
         return 0
     if args.command == "authoring-validate":
         report = validate_authoring_pipeline(

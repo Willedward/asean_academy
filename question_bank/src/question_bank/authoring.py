@@ -44,7 +44,23 @@ BATCH_SCHEMA_VERSION = "1.0.0"
 HOUSE_RULES_SCHEMA_VERSION = "1.0.0"
 # A "-mixed" batch holds a few multi-topic questions added to the bank of their main topic
 # (the December 2026 multi-part pilot), so it may be smaller than a normal learning batch.
-BATCH_ID_PATTERN = r"^g3-sec[12]-[ngs][0-9]+(?:-diagnostic|-mixed)?-b[0-9]{3}$"
+# Extension batches grow a topic beyond its first 104 questions with a few difficulty 4-5
+# questions (William, 15 December 2026):
+# - "-mock" batches are review-only, like mixed batches. They never enter a learner pool, so a
+#   learner first meets them in a timed mock paper.
+# - "-challenge" batches are ordinary learner questions placed as the last, challenge-stage items
+#   of their lesson's practice pool, so every learner meets them once, after the easier work.
+BATCH_ID_PATTERN = (
+    r"^g3-sec[12]-[ngs][0-9]+(?:-diagnostic|-mixed|-mock|-challenge)?-b[0-9]{3}$"
+)
+EXTENSION_BATCH_KINDS = ("mock", "challenge")
+EXTENSION_BATCH_MAX_QUESTIONS = 10
+EXTENSION_DIFFICULTIES = frozenset({4, 5})
+# Stable-key numbers. Topic questions use 001-699 (Sec 1 from 001, Sec 2 from 501), mock-reserve
+# questions 701-799, mixed questions 801-899 and readiness/diagnostic questions 900+. Sec 1 and
+# Sec 2 share topic codes, so each level has its own mock-reserve range and keys stay unique.
+MOCK_RESERVE_KEY_RANGES = {"secondary_1": range(701, 750), "secondary_2": range(751, 800)}
+TOPIC_KEY_RANGES = {"secondary_1": range(1, 500), "secondary_2": range(501, 700)}
 DEFAULT_DIFFICULTY_DISTRIBUTION = {"1": 21, "2": 31, "3": 31, "4": 16, "5": 5}
 DEFAULT_STYLE_REFERENCES = [
     "backend_resources/sample_papers/TMS 2023 1E Math P2 (QP).pdf",
@@ -106,15 +122,33 @@ class QuestionBatchManifest(Model):
         expected_batch_prefixes = (
             (f"{expected_prefix}-diagnostic-b",)
             if self.bank_role == "diagnostic"
-            else (f"{expected_prefix}-b", f"{expected_prefix}-mixed-b")
+            else tuple(
+                f"{expected_prefix}{kind}-b" for kind in ("", "-mixed", "-mock", "-challenge")
+            )
         )
         if not self.batch_id.startswith(expected_batch_prefixes):
             raise ValueError("batch_id must match school_level, topic_code and bank_role")
         if self.bank_role == "diagnostic" and self.expected_question_count != 4:
             raise ValueError("A diagnostic batch must contain exactly four questions")
         if self.is_mixed:
-            if self.expected_question_count > 10:
+            if self.expected_question_count > EXTENSION_BATCH_MAX_QUESTIONS:
                 raise ValueError("A mixed-topic batch must contain 1–10 questions")
+        elif self.extension_kind is not None:
+            if self.expected_question_count > EXTENSION_BATCH_MAX_QUESTIONS:
+                raise ValueError(f"A {self.extension_kind} batch must contain 1–10 questions")
+            if any(item.difficulty not in EXTENSION_DIFFICULTIES for item in self.allocation):
+                raise ValueError(
+                    f"A {self.extension_kind} batch holds only difficulty 4 and 5 questions"
+                )
+            numbers = (
+                MOCK_RESERVE_KEY_RANGES if self.extension_kind == "mock" else TOPIC_KEY_RANGES
+            )[self.school_level]
+            for key in self.question_keys:
+                if int(key.rsplit("-", 1)[1]) not in numbers:
+                    raise ValueError(
+                        f"{self.extension_kind} key {key} must be numbered "
+                        f"{numbers.start}-{numbers.stop - 1} for {self.school_level}"
+                    )
         elif self.bank_role == "learning" and not 20 <= self.expected_question_count <= 30:
             raise ValueError("A learning batch must contain 20–30 questions")
         cells = [(item.outcome_code, item.difficulty) for item in self.allocation]
@@ -143,6 +177,16 @@ class QuestionBatchManifest(Model):
     def is_mixed(self) -> bool:
         """True for a small batch of multi-topic questions (see BATCH_ID_PATTERN)."""
         return "-mixed-b" in self.batch_id
+
+    @property
+    def extension_kind(self) -> str | None:
+        """"mock" or "challenge" for a topic extension batch (see BATCH_ID_PATTERN)."""
+        return next((kind for kind in EXTENSION_BATCH_KINDS if f"-{kind}-b" in self.batch_id), None)
+
+    @property
+    def is_mock_reserve(self) -> bool:
+        """True for a small batch of hard questions set aside for mocks (see BATCH_ID_PATTERN)."""
+        return self.extension_kind == "mock"
 
 
 class HouseRules(Model):
@@ -264,6 +308,26 @@ def mixed_batch_question_keys(bank_root: Path) -> set[str]:
     """
     keys: set[str] = set()
     for path in sorted((bank_root / "batches").glob("*-mixed-b*.json")):
+        keys.update(load_manifest(path).question_keys)
+    return keys
+
+
+def mock_reserve_question_keys(bank_root: Path) -> set[str]:
+    """Question keys claimed by the bank's mock-reserve batches.
+
+    These hard questions are kept out of every learner pool, so they stay unseen until a mock
+    paper uses them. Only ``maths_mocks.resolve_form`` may select them.
+    """
+    keys: set[str] = set()
+    for path in sorted((bank_root / "batches").glob("*-mock-b*.json")):
+        keys.update(load_manifest(path).question_keys)
+    return keys
+
+
+def challenge_question_keys(bank_root: Path) -> set[str]:
+    """Question keys claimed by the bank's challenge batches (late lesson-practice items)."""
+    keys: set[str] = set()
+    for path in sorted((bank_root / "batches").glob("*-challenge-b*.json")):
         keys.update(load_manifest(path).question_keys)
     return keys
 
@@ -585,6 +649,140 @@ def plan_blueprint_batches(
         _write_json(path, manifest.model_dump(mode="json"))
         paths.append(path)
     return paths
+
+
+def plan_extension_batch(
+    blueprint_path: Path,
+    repository_root: Path,
+    syllabus_path: Path,
+    house_rules_path: Path,
+    allocation: dict[tuple[str, int], int],
+    *,
+    kind: str = "mock",
+    prompt_version: str = "math-question-authoring-v2",
+) -> Path:
+    """Grow a planned topic with one 1-10-question batch of difficulty 4-5 questions.
+
+    ``plan_blueprint_batches`` only covers a topic's original blueprint. This reserves the next
+    ``-mock-b`` or ``-challenge-b`` batch (see BATCH_ID_PATTERN): it raises the blueprint's
+    counts by ``allocation`` and writes a planned manifest with fresh stable keys. Validation
+    then holds the authored questions to the enlarged blueprint, as for every other batch.
+    """
+    if kind not in EXTENSION_BATCH_KINDS:
+        raise ValueError(f"Extension batches are {EXTENSION_BATCH_KINDS}, not {kind!r}")
+    blueprint = load_blueprint(blueprint_path)
+    if blueprint.bank_role != "learning":
+        raise ValueError("Only learning banks can be extended")
+    if any(count < 0 for count in allocation.values()):
+        raise ValueError("Allocation counts cannot be negative")
+    cells = {(outcome, int(level)): count for (outcome, level), count in allocation.items() if count}
+    total = sum(cells.values())
+    if not 1 <= total <= EXTENSION_BATCH_MAX_QUESTIONS:
+        raise ValueError(f"An extension batch holds 1–{EXTENSION_BATCH_MAX_QUESTIONS} questions")
+    declared = {row.code for row in blueprint.outcome_distribution}
+    for outcome, level in cells:
+        if outcome not in declared:
+            raise ValueError(f"{outcome} is not an outcome of {blueprint.bank_key}")
+        if level not in EXTENSION_DIFFICULTIES:
+            raise ValueError("An extension batch holds only difficulty 4 and 5 questions")
+
+    bank_root = blueprint_path.parent
+    batch_root = bank_root / "batches"
+    prefix = f"g3-sec{blueprint.school_level[-1]}-{blueprint.topic.code.lower()}-{kind}-b"
+    existing = sorted(batch_root.glob(f"{prefix}*.json"))
+    numbers = (MOCK_RESERVE_KEY_RANGES if kind == "mock" else TOPIC_KEY_RANGES)[
+        blueprint.school_level
+    ]
+    used: dict[int, list[int]] = defaultdict(list)
+    keys = [
+        key for path in sorted(batch_root.glob("*.json")) for key in load_manifest(path).question_keys
+    ] + [path.stem for path in sorted((bank_root / "questions").glob("*.json"))]
+    for key in keys:
+        level, number = key.split("-")[1], int(key.rsplit("-", 1)[1])
+        if number in numbers:
+            used[int(level[1:])].append(number)
+    question_keys = []
+    if kind == "mock":
+        # One sequence across both difficulties, as for mixed questions.
+        last = max([n for values in used.values() for n in values], default=numbers.start - 1)
+        for (_, level), count in sorted(cells.items()):
+            for _ in range(count):
+                last += 1
+                question_keys.append(f"{blueprint.topic.code.lower()}-l{level}-{last:03d}")
+    else:
+        # Continue each difficulty's ordinary sequence, as plan_blueprint_batches does.
+        last_by_level = {
+            level: max(used[level], default=numbers.start - 1) for level in EXTENSION_DIFFICULTIES
+        }
+        for (_, level), count in sorted(cells.items()):
+            for _ in range(count):
+                last_by_level[level] += 1
+                question_keys.append(
+                    f"{blueprint.topic.code.lower()}-l{level}-{last_by_level[level]:03d}"
+                )
+    if any(int(key.rsplit("-", 1)[1]) not in numbers for key in question_keys):
+        raise ValueError(f"{blueprint.bank_key} has no {kind} keys left")
+
+    rows = []
+    for row in blueprint.outcome_distribution:
+        counts = dict(row.difficulty_counts)
+        for (outcome, level), count in cells.items():
+            if outcome == row.code:
+                counts[str(level)] += count
+        rows.append(row.model_copy(update={"difficulty_counts": counts, "total": sum(counts.values())}))
+    difficulty = dict(blueprint.difficulty_distribution)
+    for (_, level), count in cells.items():
+        difficulty[str(level)] += count
+    grown = BankBlueprint.model_validate(
+        blueprint.model_copy(
+            update={
+                "question_count": blueprint.question_count + total,
+                "difficulty_distribution": difficulty,
+                "outcome_distribution": rows,
+            }
+        ).model_dump(mode="json")
+    )
+    references = [
+        _source_reference(
+            repository_root,
+            str(syllabus_path.resolve().relative_to(repository_root.resolve())),
+            "syllabus",
+        ),
+        _source_reference(
+            repository_root,
+            str(house_rules_path.resolve().relative_to(repository_root.resolve())),
+            "house_rules",
+        ),
+    ]
+    manifest = QuestionBatchManifest(
+        batch_id=f"{prefix}{len(existing) + 1:03d}",
+        bank_key=blueprint.bank_key,
+        bank_role="learning",
+        curriculum_version=blueprint.curriculum_version,
+        school_level=blueprint.school_level,
+        topic_code=blueprint.topic.code,
+        status="planned",
+        created_at=datetime.now(UTC),
+        generator=GeneratorMetadata(
+            provider="unassigned",
+            model="unassigned",
+            generator_version="unassigned",
+            prompt_version=prompt_version,
+        ),
+        source_references=references,
+        allocation=[
+            BatchAllocation(outcome_code=outcome, difficulty=level, count=count)
+            for (outcome, level), count in sorted(cells.items())
+        ],
+        expected_question_count=total,
+        question_keys=question_keys,
+    )
+    path = batch_root / f"{manifest.batch_id}.json"
+    if path.exists():
+        raise ValueError(f"{manifest.batch_id} already exists")
+    _write_json(path, manifest.model_dump(mode="json"))
+    _write_json(blueprint_path, grown.model_dump(mode="json"))
+    return path
 
 
 def plan_all_batches(
