@@ -114,6 +114,6 @@ test("a whole GAT test opens as one packet, with its pictures inside it", async 
   await expect(answer).toBeVisible();
   // Read-only: nothing is recorded.
   await expect(
-    page.getByRole("button", { name: "Record 31 reviews" }),
+    page.getByRole("button", { name: "Record 101 reviews" }),
   ).toBeDisabled();
 });
