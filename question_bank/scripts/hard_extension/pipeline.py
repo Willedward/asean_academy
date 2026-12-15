@@ -193,7 +193,11 @@ def place_challenges(level, topic, challenge_specs, challenge_keys):
                     and s["outcome"] in lessons[p["lesson_key"]]["outcomes"])
         items = pool["items"]
         if len(items) >= POOL_LIMIT:
-            movable = [i for i in items if i["question_key"] not in challenge_keys]
+            # Mock papers pin ordinary practice questions, so those never move to a reserve.
+            mock_keys = {item["key"] for form in (ROOT / "backend_resources/courses/g3_math/mocks").glob("*.json")
+                         for item in json.loads(form.read_text())["items"]}
+            movable = [i for i in items if i["question_key"] not in challenge_keys
+                       and i["question_key"] not in mock_keys]
             out = (next((i for i in reversed(movable)
                          if _difficulty(i["question_key"]) == 3 and i["stage"] == "challenge"), None)
                    or next((i for i in reversed(movable) if _difficulty(i["question_key"]) == 3), None)

@@ -17,8 +17,9 @@ def test_authored_n1_bank_is_a_valid_complete_draft(bank_root):
     report = validate_bank(bank_root)
 
     assert report.valid
-    # 104 planned questions plus one mixed-topic pilot question, n1-l3-801.
-    assert len(report.questions) == 105
+    # 104 planned questions, one mixed-topic pilot question (n1-l3-801) and ten hard
+    # extension questions (four challenge, six mock reserve).
+    assert len(report.questions) == 115
     assert {question.difficulty for question in report.questions} == {1, 2, 3, 4, 5}
     assert not report.errors
     assert not structural_warnings(report)
@@ -132,15 +133,15 @@ def test_blueprint_totals_remain_consistent(bank_root):
     }
 
     # The standard 104-question target plus a level-3 allowance for the mixed-topic pilot
-    # question n1-l3-801.
+    # question n1-l3-801, and five level-4 and five level-5 hard extension questions.
     assert totals == blueprint["difficulty_distribution"] == {
         "1": 21,
         "2": 31,
         "3": 32,
-        "4": 16,
-        "5": 5,
+        "4": 21,
+        "5": 10,
     }
-    assert sum(row["total"] for row in blueprint["outcome_distribution"]) == 105
+    assert sum(row["total"] for row in blueprint["outcome_distribution"]) == 115
 
 
 def test_question_angle_diagram_rays_must_match_the_declared_classification(
