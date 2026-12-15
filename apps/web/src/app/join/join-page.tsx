@@ -53,6 +53,10 @@ export function JoinPage({ lang, source }: { lang: "en" | "id"; source?: string 
             onJoin={(req) => sendSignUp(req, source)}
             onAction={(target) => {
               if (target === "sign-in") router.push("/login");
+              // The public short maths check is not open yet: until it is, its buttons lead to the waitlist form.
+              if (target === "short-check") {
+                document.getElementById("nx-join")?.scrollIntoView({ block: "start", behavior: "smooth" });
+              }
             }}
           />
         </div>

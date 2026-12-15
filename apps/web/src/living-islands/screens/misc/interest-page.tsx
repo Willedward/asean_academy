@@ -18,6 +18,9 @@
  * Calm islands rebuild (1 Dec 2026, design/calm-islands-direction-2026-12.md): Fraunces headlines with one coral italic
  * word, cream and dark teal bands, tilted sticker artefacts in the hero, one teal "Join the list" button. The design
  * system lives in ./interest/calm-ui.tsx and the stickers in ./interest/stickers.tsx.
+ * Version 4 below the hero (16 Dec 2026): ./interest/sections-v4.tsx and ./interest/landing-css.ts, with the founders
+ * block from ./interest/founders.tsx (its words and photos: ./interest/founders-content.ts). The hero, the form, the
+ * thanks screen and the privacy sheet did not change.
  * onAction targets: "sign-in" (then onClose), "short-check".
  * Audit Batch 6 (2 Dec 2026):
  *   F-067  this file is the real page: <InterestPage lang onJoin onAction /> draws it full screen. The reviewer frame
@@ -34,7 +37,8 @@ import type { WaitlistGrade, WaitlistRequest, WaitlistResult } from "../../api-t
 
 import { useStill } from "../../lib/viewport";
 import { ThanksScene } from "./interest/hero-scene";
-import { Alumni, AppTabs, Faq, FinalCta, Footer, Hero, ParentSafety, PH, Prepare, Price, Problem, Steps, Week } from "./interest/sections";
+import { Hero, PH } from "./interest/sections";
+import { BelowHero, FooterV4 } from "./interest/sections-v4";
 import { Arrow, CTA, FOCUS, SERIF, SURFACES, TickIcon, V, btn } from "./interest/calm-ui";
 import { PV_SCROLL, PvToast, StageLayer, pvStage, useInsideMain, usePvCompact } from "./stage-layer";
 
@@ -43,8 +47,10 @@ export type Lang = "en" | "id";
 export type Dev = "phone" | "desk";
 type Errs = Partial<Record<"name" | "wa" | "grade" | "ok", string>>;
 
-/* English names the Singapore level first, then the Indonesian grade parents know (fix F-107). */
-const GRADES: [string, string, string][] = [["sd5", "Primary 5 (SD kelas 5)", "SD kelas 5"], ["sd6", "Primary 6 (SD kelas 6)", "SD kelas 6"], ["smp7", "Secondary 1 (SMP kelas 7)", "SMP kelas 7"], ["smp8", "Secondary 2 (SMP kelas 8)", "SMP kelas 8"], ["other", "Something else", "Lainnya"]];
+/* English names the Singapore level first, then the Indonesian grade parents know (fix F-107).
+ * Secondary 3 entry is for SMP kelas 8 or 9 (16 Dec 2026). The waitlist has no "smp9" code yet (the API and the
+ * database check allow sd5 to smp8 and other), so kelas 9 shares the "other" option until that code is added. */
+const GRADES: [string, string, string][] = [["sd5", "Primary 5 (SD kelas 5)", "SD kelas 5"], ["sd6", "Primary 6 (SD kelas 6)", "SD kelas 6"], ["smp7", "Secondary 1 (SMP kelas 7)", "SMP kelas 7"], ["smp8", "Secondary 2 (SMP kelas 8)", "SMP kelas 8"], ["other", "Secondary 3 (SMP kelas 9), or something else", "SMP kelas 9, atau lainnya"]];
 const ALREADY_NUMBER = "+6281200000000"; // NEW: sample until the API has it (a number already on the list)
 const FAIL_NUMBER = "+6281299999999"; // NEW: sample only: the pretend send fails, to show "Could not send"
 /** The privacy notice version the consent box agrees to: its "Updated" date. Change it whenever the notice changes.
@@ -121,7 +127,8 @@ const C = {
   langTrack: "inline-flex h-12 items-center rounded-full border border-[#7f9292] bg-white p-1",
   langBtn: `h-10 min-w-10 cursor-pointer rounded-full px-1.5 in-[.in-desk]:min-w-11 in-[.in-desk]:px-2 font-[Figtree,sans-serif] text-[13px] font-bold text-[#0f3d40] transition-colors duration-150 aria-pressed:bg-[#0f3d40] aria-pressed:text-white ${FOCUS}`,
   link: `cursor-pointer bg-transparent p-0 font-semibold text-[#176f77] underline decoration-[#176f77]/40 underline-offset-4 hover:decoration-[#176f77] ${FOCUS}`,
-  sign: `inline-flex h-11 shrink-0 cursor-pointer items-center whitespace-nowrap bg-transparent px-1 text-[14px] font-medium text-[#4e6667] underline underline-offset-4 decoration-[#4e6667]/40 hover:text-[#0f3d40] hover:decoration-[#0f3d40] in-[.in-desk]:px-2 in-[.in-desk]:no-underline in-[.in-desk]:hover:underline ${FOCUS}`,
+  /* narrow phones (360 px): Sign in lives in the footer, so the header fits */
+  sign: `inline-flex max-[385px]:hidden h-11 shrink-0 cursor-pointer items-center whitespace-nowrap bg-transparent px-1 text-[14px] font-medium text-[#4e6667] underline underline-offset-4 decoration-[#4e6667]/40 hover:text-[#0f3d40] hover:decoration-[#0f3d40] in-[.in-desk]:px-2 in-[.in-desk]:no-underline in-[.in-desk]:hover:underline ${FOCUS}`,
   thx: `${MAIN_FX} max-w-[560px] items-stretch gap-5 [&>p]:m-0 [&>p]:text-[16px] [&>p]:leading-[1.6] [&>p]:text-[#4e6667]`,
   thxH1: `m-0 ${SERIF} text-[34px] leading-[1.08] [font-weight:560] tracking-[-0.02em] text-balance in-[.in-desk]:text-[44px]`,
   form: "flex flex-col gap-4 [&_p]:m-0",
@@ -436,18 +443,11 @@ function useInterest({ state = "page", lang: lang0 = "en", dev, compact, onJoin,
       </div></header>
       <PageMain className="flex flex-col">
         <div ref={heroBox}><Hero t={t} lang={lang} full={closed} onJoin={toForm} onCheck={toCheck} /></div>
-        <Problem t={t} />
-        <Alumni t={t} />
-        <Prepare t={t} />
-        <AppTabs t={t} />
-        <ParentSafety t={t} lang={lang} onPrivacy={openSheet} />
-        <Week t={t} />
-        <Steps t={t} lang={lang} />
-        <Price t={t} onJoin={toForm} />
-        <Faq t={t} onPrivacy={openSheet} onWhatsApp={() => setToast(t("In the real page this opens WhatsApp with the alumnus.", "Di halaman asli, ini membuka WhatsApp dengan alumni."))} />
-        <FinalCta t={t} lang={lang} form={<div ref={formBox} className="scroll-mt-20">{form}</div>} />
+        <BelowHero t={t} lang={lang} onJoin={toForm} onCheck={toCheck} onPrivacy={openSheet}
+          onWhatsApp={() => setToast(t("In the real page this opens WhatsApp with the alumnus.", "Di halaman asli, ini membuka WhatsApp dengan alumni."))}
+          form={<div ref={formBox} className="scroll-mt-20">{form}</div>} />
       </PageMain>
-      <Footer t={t} logo={<Logo />} onPrivacy={openSheet} onSignIn={toSignIn} onCheck={toCheck} />
+      <FooterV4 t={t} onPrivacy={openSheet} onSignIn={toSignIn} onCheck={toCheck} />
       {/* phone: the slim join bar, sticky to the bottom of the page's own scroll box (zero height, so it takes no room) */}
       <div className="sticky bottom-0 z-[3] h-0 in-[.in-desk]:hidden">
         <div className={`absolute inset-x-0 bottom-0 border-t border-[#e4e1d8] bg-[#fffaf0]/95 px-4 pt-2 pb-[max(8px,env(safe-area-inset-bottom))] backdrop-blur transition-[translate,opacity] duration-200 ease-out motion-reduce:transition-none ${bar ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-full opacity-0"}`} aria-hidden={!bar}>
