@@ -1,0 +1,480 @@
+{
+  "schema_version": "1.0.0",
+  "revision": 1,
+  "stable_key": "n5-l5-755",
+  "bank_key": "g3-sec2-n5-v1",
+  "curriculum_version": "g3_math_v1_draft",
+  "school_level": "secondary_2",
+  "topic_code": "N5",
+  "primary_outcome": "5.15",
+  "title": "Multiplying and adding algebraic fractions",
+  "difficulty": 5,
+  "calculator_allowed": false,
+  "question_type": "structured",
+  "status": "draft",
+  "stem": [
+    {
+      "type": "text",
+      "text": "In this question "
+    },
+    {
+      "type": "inline_math",
+      "latex": "x"
+    },
+    {
+      "type": "text",
+      "text": " is not "
+    },
+    {
+      "type": "inline_math",
+      "latex": "0"
+    },
+    {
+      "type": "text",
+      "text": ", "
+    },
+    {
+      "type": "inline_math",
+      "latex": "2"
+    },
+    {
+      "type": "text",
+      "text": ", "
+    },
+    {
+      "type": "inline_math",
+      "latex": "-2"
+    },
+    {
+      "type": "text",
+      "text": " or "
+    },
+    {
+      "type": "inline_math",
+      "latex": "-3"
+    },
+    {
+      "type": "text",
+      "text": "."
+    }
+  ],
+  "parts": [
+    {
+      "position": 1,
+      "label": "a",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Simplify "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\dfrac{x^2-9}{2x+4}\\times\\dfrac{x+2}{x^2+3x}"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ],
+      "marks": 3,
+      "primary_outcome": "5.15",
+      "secondary_outcomes": [],
+      "response": {
+        "type": "algebraic_expression",
+        "comparison_mode": "symbolic_equivalence",
+        "canonical_expression": "(x-3)/(2*x)",
+        "canonical_latex": "\\frac{x-3}{2x}",
+        "variables": [
+          "x"
+        ],
+        "domain_constraints": [
+          "x != 0"
+        ],
+        "accepted_equivalents": [],
+        "checker_config": {
+          "form": "simplified_fraction"
+        }
+      },
+      "hints": [
+        {
+          "stage": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Factorise every numerator and denominator first."
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "inline_math",
+              "latex": "x^2-9=(x-3)(x+3)"
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "inline_math",
+              "latex": "2x+4=2(x+2)"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x^2+3x=x(x+3)"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "display_math",
+              "latex": "\\frac{(x-3)(x+3)}{2(x+2)}\\times\\frac{x+2}{x(x+3)}"
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Cancel "
+            },
+            {
+              "type": "inline_math",
+              "latex": "(x+3)"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "(x+2)"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "mark_type": "A",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "display_math",
+              "latex": "\\frac{x-3}{2x}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "position": 2,
+      "label": "b",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Write "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\dfrac{3}{x+2}+\\dfrac{2}{x-2}"
+        },
+        {
+          "type": "text",
+          "text": " as a single fraction in its simplest form."
+        }
+      ],
+      "marks": 2,
+      "primary_outcome": "5.16",
+      "secondary_outcomes": [],
+      "response": {
+        "type": "algebraic_expression",
+        "comparison_mode": "symbolic_equivalence",
+        "canonical_expression": "(5*x-2)/((x+2)*(x-2))",
+        "canonical_latex": "\\frac{5x-2}{(x+2)(x-2)}",
+        "variables": [
+          "x"
+        ],
+        "domain_constraints": [
+          "x+2 != 0",
+          "x-2 != 0"
+        ],
+        "accepted_equivalents": [],
+        "checker_config": {
+          "form": "simplified_fraction"
+        }
+      },
+      "hints": [
+        {
+          "stage": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Use the common denominator "
+            },
+            {
+              "type": "inline_math",
+              "latex": "(x+2)(x-2)"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "The numerator is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "3(x-2)+2(x+2)"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "display_math",
+              "latex": "\\frac{3(x-2)+2(x+2)}{(x+2)(x-2)}"
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "mark_type": "A",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "display_math",
+              "latex": "\\frac{5x-2}{(x+2)(x-2)}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "position": 3,
+      "label": "c",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Find the value of your answer to (b) when "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x=4"
+        },
+        {
+          "type": "text",
+          "text": ". Give it as a fraction in its simplest form."
+        }
+      ],
+      "marks": 1,
+      "primary_outcome": "5.16",
+      "secondary_outcomes": [],
+      "response": {
+        "type": "algebraic_expression",
+        "comparison_mode": "symbolic_equivalence",
+        "canonical_expression": "3/2",
+        "canonical_latex": "\\frac{3}{2}",
+        "variables": [],
+        "domain_constraints": [],
+        "accepted_equivalents": [],
+        "checker_config": {
+          "form": "simplest_fraction"
+        }
+      },
+      "hints": [
+        {
+          "stage": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Substitute "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x=4"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "inline_math",
+              "latex": "(4+2)(4-2)=12"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "mark_type": "B",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "display_math",
+              "latex": "\\frac{18}{12}=\\frac{3}{2}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "position": 4,
+      "label": "d",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Find the value of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": " for which your answer to (a) equals "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{1}{4}"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ],
+      "marks": 2,
+      "primary_outcome": "5.11",
+      "secondary_outcomes": [],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "6",
+        "canonical_latex": "6",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "hints": [
+        {
+          "stage": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Solve "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{x-3}{2x}=\\frac{1}{4}"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Cross-multiply: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "4(x-3)=2x"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "display_math",
+              "latex": "4x-12=2x"
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "mark_type": "A",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "display_math",
+              "latex": "x=6"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "total_marks": 8,
+  "assets": [],
+  "provenance": {
+    "authoring_method": "original_generated",
+    "style_references": [
+      "Approved December maths pilot",
+      "Singapore Sec 2 Express end-of-year paper style (structure only; no items copied)"
+    ],
+    "created_at": "2026-12-15T00:00:00Z",
+    "authored_by": "Claude",
+    "reviewed_at": null,
+    "reviewed_by": null,
+    "review_notes": null
+  }
+}

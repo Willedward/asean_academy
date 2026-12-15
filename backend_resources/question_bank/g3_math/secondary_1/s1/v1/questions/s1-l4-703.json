@@ -1,0 +1,385 @@
+{
+  "schema_version": "1.0.0",
+  "revision": 1,
+  "stable_key": "s1-l4-703",
+  "bank_key": "g3-sec1-s1-v1",
+  "curriculum_version": "g3_math_v1_draft",
+  "school_level": "secondary_1",
+  "topic_code": "S1",
+  "primary_outcome": "1.2",
+  "title": "A family budget",
+  "difficulty": 4,
+  "calculator_allowed": false,
+  "question_type": "structured",
+  "status": "draft",
+  "stem": [
+    {
+      "type": "text",
+      "text": "The pie chart shows how a family spends its monthly income of $3600. The sector angles are "
+    },
+    {
+      "type": "inline_math",
+      "latex": "120^\\circ"
+    },
+    {
+      "type": "text",
+      "text": " for food, "
+    },
+    {
+      "type": "inline_math",
+      "latex": "90^\\circ"
+    },
+    {
+      "type": "text",
+      "text": " for rent, "
+    },
+    {
+      "type": "inline_math",
+      "latex": "45^\\circ"
+    },
+    {
+      "type": "text",
+      "text": " for transport and "
+    },
+    {
+      "type": "inline_math",
+      "latex": "60^\\circ"
+    },
+    {
+      "type": "text",
+      "text": " for others. The rest is saved."
+    },
+    {
+      "type": "asset_ref",
+      "asset_key": "s1-l4-703-diagram"
+    }
+  ],
+  "parts": [
+    {
+      "position": 1,
+      "label": "a",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Find the angle of the sector for savings, in degrees."
+        }
+      ],
+      "marks": 1,
+      "primary_outcome": "1.2",
+      "secondary_outcomes": [],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "45",
+        "canonical_latex": "45",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "hints": [
+        {
+          "stage": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "The angles of a pie chart add up to "
+            },
+            {
+              "type": "inline_math",
+              "latex": "360^\\circ"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Subtract the four given angles from "
+            },
+            {
+              "type": "inline_math",
+              "latex": "360^\\circ"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "mark_type": "B",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "display_math",
+              "latex": "360-120-90-45-60=45"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "position": 2,
+      "label": "b",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "How much does the family spend on food each month, in dollars?"
+        }
+      ],
+      "marks": 2,
+      "primary_outcome": "1.2",
+      "secondary_outcomes": [],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "1200",
+        "canonical_latex": "1200",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "hints": [
+        {
+          "stage": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Food is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{120}{360}"
+            },
+            {
+              "type": "text",
+              "text": " of the income."
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Multiply that fraction by $3600."
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "display_math",
+              "latex": "\\frac{120}{360}\\times3600"
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "mark_type": "A",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "display_math",
+              "latex": "1200"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "position": 3,
+      "label": "c",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "The next month the income is the same, but transport costs $150 more and savings are $150 less. Find the new angle of the sector for transport, in degrees."
+        }
+      ],
+      "marks": 2,
+      "primary_outcome": "1.2",
+      "secondary_outcomes": [],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "60",
+        "canonical_latex": "60",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "hints": [
+        {
+          "stage": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Find the transport cost first: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{45}{360}\\times3600"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Add $150 and change the new amount back into an angle."
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Transport was $450 and becomes $600."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "mark_type": "A",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "display_math",
+              "latex": "\\frac{600}{3600}\\times360^\\circ=60^\\circ"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "total_marks": 5,
+  "assets": [
+    {
+      "asset_key": "s1-l4-703-diagram",
+      "kind": "chart",
+      "format": "svg",
+      "path": "assets/s1-l4-703-diagram.svg",
+      "alt_text": "Pie chart of monthly spending with sectors for food, rent, transport, others and savings.",
+      "generation_spec": {
+        "renderer": "nextscholar-data-chart-svg-v1",
+        "diagram_kind": "pie_chart",
+        "question_key": "s1-l4-703",
+        "outcome": "1.2",
+        "template": "pie_chart",
+        "inputs": {
+          "labels": [
+            "Food",
+            "Rent",
+            "Transport",
+            "Others",
+            "Savings"
+          ],
+          "values": [
+            120,
+            90,
+            45,
+            60,
+            45
+          ],
+          "title": "Monthly spending",
+          "alt_text": "Pie chart of monthly spending with sectors for food, rent, transport, others and savings."
+        },
+        "viewbox": [
+          720,
+          480
+        ],
+        "chart_marks": [
+          {
+            "key": "sector-0",
+            "kind": "pie-sector",
+            "value": "120",
+            "tag": "path",
+            "geometry": {
+              "d": "M360 250 L360 90 A160 160 0 0 1 498.564065 330 Z"
+            }
+          },
+          {
+            "key": "sector-1",
+            "kind": "pie-sector",
+            "value": "90",
+            "tag": "path",
+            "geometry": {
+              "d": "M360 250 L498.564065 330 A160 160 0 0 1 280 388.564065 Z"
+            }
+          },
+          {
+            "key": "sector-2",
+            "kind": "pie-sector",
+            "value": "45",
+            "tag": "path",
+            "geometry": {
+              "d": "M360 250 L280 388.564065 A160 160 0 0 1 205.451868 291.411047 Z"
+            }
+          },
+          {
+            "key": "sector-3",
+            "kind": "pie-sector",
+            "value": "60",
+            "tag": "path",
+            "geometry": {
+              "d": "M360 250 L205.451868 291.411047 A160 160 0 0 1 246.862915 136.862915 Z"
+            }
+          },
+          {
+            "key": "sector-4",
+            "kind": "pie-sector",
+            "value": "45",
+            "tag": "path",
+            "geometry": {
+              "d": "M360 250 L246.862915 136.862915 A160 160 0 0 1 360 90 Z"
+            }
+          }
+        ],
+        "chart_ticks": [],
+        "forbidden_visible_labels": [],
+        "min_phone_font_px": 12.43
+      },
+      "sha256": "9aa60b17b60ebf5a9e807e85ad79a3ef2e667b7f7ae2da3ba6783424ed3f4fe7",
+      "width": 720,
+      "height": 480
+    }
+  ],
+  "provenance": {
+    "authoring_method": "original_generated",
+    "style_references": [
+      "Approved December maths pilot",
+      "Singapore Sec 2 Express end-of-year paper style (structure only; no items copied)"
+    ],
+    "created_at": "2026-12-15T00:00:00Z",
+    "authored_by": "Claude",
+    "reviewed_at": null,
+    "reviewed_by": null,
+    "review_notes": null
+  }
+}

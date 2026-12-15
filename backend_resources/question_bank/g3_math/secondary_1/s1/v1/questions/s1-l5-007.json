@@ -1,0 +1,464 @@
+{
+  "schema_version": "1.0.0",
+  "revision": 1,
+  "stable_key": "s1-l5-007",
+  "bank_key": "g3-sec1-s1-v1",
+  "curriculum_version": "g3_math_v1_draft",
+  "school_level": "secondary_1",
+  "topic_code": "S1",
+  "primary_outcome": "1.2",
+  "title": "Books borrowed in a week",
+  "difficulty": 5,
+  "calculator_allowed": false,
+  "question_type": "structured",
+  "status": "draft",
+  "stem": [
+    {
+      "type": "text",
+      "text": "The bar chart shows the number of library books borrowed on each school day of one week."
+    },
+    {
+      "type": "asset_ref",
+      "asset_key": "s1-l5-007-diagram"
+    }
+  ],
+  "parts": [
+    {
+      "position": 1,
+      "label": "a",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Find the total number of books borrowed in the week."
+        }
+      ],
+      "marks": 1,
+      "primary_outcome": "1.2",
+      "secondary_outcomes": [],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "150",
+        "canonical_latex": "150",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "hints": [
+        {
+          "stage": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Read the height of each bar."
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Add the five numbers."
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "mark_type": "B",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "display_math",
+              "latex": "24+36+30+18+42=150"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "position": 2,
+      "label": "b",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "What percentage of the week's books were borrowed on Friday?"
+        }
+      ],
+      "marks": 2,
+      "primary_outcome": "1.2",
+      "secondary_outcomes": [],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "28",
+        "canonical_latex": "28",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": {
+          "canonical": "%",
+          "accepted": [
+            "%"
+          ],
+          "required": false
+        }
+      },
+      "hints": [
+        {
+          "stage": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Read Friday's bar."
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Divide by the total from (a) and multiply by 100%."
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "display_math",
+              "latex": "\\frac{42}{150}\\times100\\%"
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "mark_type": "A",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "display_math",
+              "latex": "28\\%"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "position": 3,
+      "label": "c",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "The same data are shown in a pie chart. Find the angle of the sector for Wednesday, in degrees."
+        }
+      ],
+      "marks": 2,
+      "primary_outcome": "1.2",
+      "secondary_outcomes": [],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "72",
+        "canonical_latex": "72",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "hints": [
+        {
+          "stage": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "The whole week is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "360^\\circ"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Wednesday's share is its number of books divided by the total."
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "display_math",
+              "latex": "\\frac{30}{150}\\times360^\\circ"
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "mark_type": "A",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "display_math",
+              "latex": "72^\\circ"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "total_marks": 5,
+  "assets": [
+    {
+      "asset_key": "s1-l5-007-diagram",
+      "kind": "chart",
+      "format": "svg",
+      "path": "assets/s1-l5-007-diagram.svg",
+      "alt_text": "Bar chart of books borrowed: Monday 24, Tuesday 36, Wednesday 30, Thursday 18, Friday 42. The vertical axis runs from 0 to 45 in steps of 5.",
+      "generation_spec": {
+        "renderer": "nextscholar-data-chart-svg-v1",
+        "diagram_kind": "bar_chart",
+        "question_key": "s1-l5-007",
+        "outcome": "1.2",
+        "template": "bar_chart",
+        "inputs": {
+          "categories": [
+            "Mon",
+            "Tue",
+            "Wed",
+            "Thu",
+            "Fri"
+          ],
+          "values": [
+            24,
+            36,
+            30,
+            18,
+            42
+          ],
+          "y_max": 45,
+          "tick_step": 5,
+          "y_label": "Books",
+          "title": "Books borrowed",
+          "alt_text": "Bar chart of books borrowed: Monday 24, Tuesday 36, Wednesday 30, Thursday 18, Friday 42. The vertical axis runs from 0 to 45 in steps of 5."
+        },
+        "viewbox": [
+          720,
+          480
+        ],
+        "chart_marks": [
+          {
+            "key": "bar-0",
+            "kind": "bar",
+            "value": "24",
+            "tag": "rect",
+            "geometry": {
+              "x": "113.6",
+              "y": "235.666667",
+              "width": "70.8",
+              "height": "149.333333"
+            }
+          },
+          {
+            "key": "bar-1",
+            "kind": "bar",
+            "value": "36",
+            "tag": "rect",
+            "geometry": {
+              "x": "231.6",
+              "y": "161",
+              "width": "70.8",
+              "height": "224"
+            }
+          },
+          {
+            "key": "bar-2",
+            "kind": "bar",
+            "value": "30",
+            "tag": "rect",
+            "geometry": {
+              "x": "349.6",
+              "y": "198.333333",
+              "width": "70.8",
+              "height": "186.666667"
+            }
+          },
+          {
+            "key": "bar-3",
+            "kind": "bar",
+            "value": "18",
+            "tag": "rect",
+            "geometry": {
+              "x": "467.6",
+              "y": "273",
+              "width": "70.8",
+              "height": "112"
+            }
+          },
+          {
+            "key": "bar-4",
+            "kind": "bar",
+            "value": "42",
+            "tag": "rect",
+            "geometry": {
+              "x": "585.6",
+              "y": "123.666667",
+              "width": "70.8",
+              "height": "261.333333"
+            }
+          }
+        ],
+        "chart_ticks": [
+          {
+            "key": "y:0",
+            "axis": "y",
+            "value": "0",
+            "position": "385",
+            "label": "0"
+          },
+          {
+            "key": "y:5",
+            "axis": "y",
+            "value": "5",
+            "position": "353.888889",
+            "label": "5"
+          },
+          {
+            "key": "y:10",
+            "axis": "y",
+            "value": "10",
+            "position": "322.777778",
+            "label": "10"
+          },
+          {
+            "key": "y:15",
+            "axis": "y",
+            "value": "15",
+            "position": "291.666667",
+            "label": "15"
+          },
+          {
+            "key": "y:20",
+            "axis": "y",
+            "value": "20",
+            "position": "260.555556",
+            "label": "20"
+          },
+          {
+            "key": "y:25",
+            "axis": "y",
+            "value": "25",
+            "position": "229.444444",
+            "label": "25"
+          },
+          {
+            "key": "y:30",
+            "axis": "y",
+            "value": "30",
+            "position": "198.333333",
+            "label": "30"
+          },
+          {
+            "key": "y:35",
+            "axis": "y",
+            "value": "35",
+            "position": "167.222222",
+            "label": "35"
+          },
+          {
+            "key": "y:40",
+            "axis": "y",
+            "value": "40",
+            "position": "136.111111",
+            "label": "40"
+          },
+          {
+            "key": "y:45",
+            "axis": "y",
+            "value": "45",
+            "position": "105",
+            "label": "45"
+          },
+          {
+            "key": "x:Mon",
+            "axis": "x",
+            "value": "Mon",
+            "position": "149",
+            "label": "Mon"
+          },
+          {
+            "key": "x:Tue",
+            "axis": "x",
+            "value": "Tue",
+            "position": "267",
+            "label": "Tue"
+          },
+          {
+            "key": "x:Wed",
+            "axis": "x",
+            "value": "Wed",
+            "position": "385",
+            "label": "Wed"
+          },
+          {
+            "key": "x:Thu",
+            "axis": "x",
+            "value": "Thu",
+            "position": "503",
+            "label": "Thu"
+          },
+          {
+            "key": "x:Fri",
+            "axis": "x",
+            "value": "Fri",
+            "position": "621",
+            "label": "Fri"
+          }
+        ],
+        "forbidden_visible_labels": [],
+        "min_phone_font_px": 12.43,
+        "axis": {
+          "y_min": 0.0,
+          "y_max": 45.0,
+          "tick_step": 5.0
+        }
+      },
+      "sha256": "6f4ff8d5f8a28abca5b942b001e2ef5ad9d00e4594492bf05580d0e0d36dee12",
+      "width": 720,
+      "height": 480
+    }
+  ],
+  "provenance": {
+    "authoring_method": "original_generated",
+    "style_references": [
+      "Approved December maths pilot",
+      "Singapore Sec 2 Express end-of-year paper style (structure only; no items copied)"
+    ],
+    "created_at": "2026-12-15T00:00:00Z",
+    "authored_by": "Claude",
+    "reviewed_at": null,
+    "reviewed_by": null,
+    "review_notes": null
+  }
+}

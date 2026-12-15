@@ -126,7 +126,8 @@ def test_mock_reserve_questions_stay_out_of_learner_pools(course_bank_root, tmp_
     shutil.copytree(SEC1, course_root)
     pool_path = course_root / "question_pools/n7.json"
     payload = json.loads(pool_path.read_text())
-    payload["pools"][-1]["items"][-1]["question_key"] = sorted(reserve)[0]
+    n7_reserve = sorted(key for key in reserve if key.startswith("n7-"))
+    payload["pools"][-1]["items"][-1]["question_key"] = n7_reserve[0]
     pool_path.write_text(json.dumps(payload))
     codes = {issue.code for issue in validate_course(course_root, course_bank_root).errors}
     assert "pool_contains_mock_reserve_question" in codes
