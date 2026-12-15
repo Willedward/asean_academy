@@ -45,6 +45,7 @@ COURSES = {
     "secondary_2": ROOT / "backend_resources/courses/g3_math/secondary_2/g2/v1",
 }
 POOL_LIMIT = 20
+RESERVE_LIMIT = 40
 CREATED_AT = "2026-12-15T00:00:00Z"
 
 
@@ -199,6 +200,16 @@ def place_challenges(level, topic, challenge_specs, challenge_keys):
                    or movable[-1])
             items.remove(out)
             reserve = min(reserves, key=lambda p: len(p["items"]))
+            if len(reserve["items"]) >= RESERVE_LIMIT:
+                # Every reserve is full: open another one, as G5 does with -a and -b.
+                reserve = {"stable_key": f"{topic}-adaptive-reserve-{chr(ord('a') + len(reserves))}",
+                           "type": "adaptive_reserve", "lesson_key": None,
+                           "expected_question_count": 0, "items": []}
+                if len(reserves) == 1 and reserves[0]["stable_key"] == f"{topic}-adaptive-reserve":
+                    reserve["stable_key"] = f"{topic}-adaptive-reserve-b"
+                payload["pools"].append(reserve)
+                pools.append(reserve)
+                reserves.append(reserve)
             reserve["items"].append({"position": len(reserve["items"]) + 1,
                                      "question_key": out["question_key"], "stage": "adaptive",
                                      "weight": 1})
