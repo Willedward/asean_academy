@@ -125,6 +125,7 @@ def attach_mixed_island(report, course_root: Path, *, allow_drafts: bool = False
         if (
             q is None
             or q.stable_key not in report.review_only_keys
+            or q.stable_key in getattr(report, "mock_reserve_keys", set())
             or q.school_level != course.school_level
         ):
             raise ValueError(f"{item.key} is outside this year's mixed bank")

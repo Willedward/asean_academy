@@ -14,9 +14,18 @@ from collections.abc import Callable
 from dataclasses import dataclass, field
 from typing import Any
 
-from . import charts, mensuration, plane_geometry, right_triangle, sec1_mensuration, similarity
+from . import (
+    charts,
+    composite,
+    mensuration,
+    plane_geometry,
+    right_triangle,
+    sec1_mensuration,
+    similarity,
+)
 from .common import (
     CHECKED_RENDERERS,
+    COMPOSITE_RENDERER,
     DATA_CHART_RENDERER,
     MENSURATION_RENDERER,
     PLANE_GEOMETRY_RENDERER,
@@ -38,6 +47,7 @@ LEGACY_TO_CURRENT = {
     SEC1_MENSURATION_RENDERER: SEC1_MENSURATION_RENDERER,
     SIMILARITY_RENDERER: SIMILARITY_RENDERER,
     DATA_CHART_RENDERER: DATA_CHART_RENDERER,
+    COMPOSITE_RENDERER: COMPOSITE_RENDERER,
 }
 TEMPLATES: dict[str, dict[str, Callable[..., Diagram]]] = {
     RIGHT_TRIANGLE_RENDERER: right_triangle.TEMPLATES,
@@ -46,6 +56,7 @@ TEMPLATES: dict[str, dict[str, Callable[..., Diagram]]] = {
     SEC1_MENSURATION_RENDERER: sec1_mensuration.TEMPLATES,
     SIMILARITY_RENDERER: similarity.TEMPLATES,
     DATA_CHART_RENDERER: charts.TEMPLATES,
+    COMPOSITE_RENDERER: composite.TEMPLATES,
 }
 
 NUM = r"(\d+(?:\.\d+)?)"
@@ -403,6 +414,7 @@ PATTERNS = {
     SEC1_MENSURATION_RENDERER: sec1_mensuration.PATTERNS,
     SIMILARITY_RENDERER: similarity.PATTERNS,
     DATA_CHART_RENDERER: charts.PATTERNS,
+    COMPOSITE_RENDERER: composite.PATTERNS,
 }
 
 

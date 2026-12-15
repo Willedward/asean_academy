@@ -30,7 +30,8 @@ def is_borrowable_pool(pool) -> bool:
 
 
 def is_borrowable_question(question) -> bool:
-    """Difficulty 4-5 topic questions. Keys 801-899 are mixed and 900+ are readiness/diagnostic."""
+    """Difficulty 4-5 topic questions. Keys 701-799 are mock reserve, 801-899 mixed and 900+
+    readiness/diagnostic; none of those is pooled, so none can be borrowed."""
     number = int(question.stable_key.rsplit("-", 1)[1])
     return question.difficulty >= 4 and number < 800 and not question.calculator_allowed
 
@@ -75,18 +76,21 @@ def load_forms(repository_root: Path) -> list[MathsMockForm]:
 
 
 def resolve_form(form, catalogue, *, published=True):
-    """Allow ordinary practice, reserved mixed items and a few borrowed hard questions.
+    """Allow ordinary practice, reserved mixed items, mock-reserve items and a few borrowed hard
+    questions.
 
     Other protected-pool questions are refused. A borrowed question must name the checkpoint or
-    adaptive-reserve pool it belongs to, and it stays in that pool.
+    adaptive-reserve pool it belongs to, and it stays in that pool. A mock-reserve question
+    (a ``-mock-b`` batch) is in no pool, so it names none.
     """
     reports = catalogue.reports.values()
     questions = {
         q.stable_key: q for r in reports for b in r.bank_reports.values() for q in b.questions
     }
-    protected, practice, mixed, pools = set(), set(), set(), {}
+    protected, practice, mixed, reserve, pools = set(), set(), set(), set(), {}
     for course_key, report in catalogue.reports.items():
-        mixed.update(report.review_only_keys)
+        reserve.update(getattr(report, "mock_reserve_keys", set()))
+        mixed.update(report.review_only_keys - reserve)
         mixed.update(getattr(report, "mixed_placements", {}))
         for pool in report.pools.pools:
             keys = {item.question_key for item in pool.items}
@@ -101,7 +105,14 @@ def resolve_form(form, catalogue, *, published=True):
             or content_hash(question) != item.sha256
         ):
             raise ValueError(f"Mock pin changed: {item.key}")
-        if item.borrowed_from is not None:
+        if item.key in reserve:
+            if (
+                item.borrowed_from is not None
+                or question.difficulty < 4
+                or question.calculator_allowed
+            ):
+                raise ValueError(f"Mock-reserve question cannot be used like this: {item.key}")
+        elif item.borrowed_from is not None:
             pool, keys = pools.get(item.borrowed_from, (None, set()))
             if (
                 pool is None
