@@ -61,6 +61,8 @@ export type FoundersContent = {
     /** How many paragraphs show before "Read the full letter". The rest, the sign-off and the signatures open with it. */
     shownBeforeMore: number;
     signOff: Text;
+    /** A short P.S. under the signatures. Leave out for none. */
+    ps?: Text;
   };
   founders: Founder[];
   journal: { title: Text; years: Text; scrollHint: Text; entries: JournalEntry[] };
@@ -81,7 +83,7 @@ export const FOUNDERS: FoundersContent = {
 
   letter: {
     letterhead: "NextScholar",
-    place: { en: "Singapore · December 2026", id: "Singapura · Desember 2026" },
+    place: { en: "Singapore, December 2026", id: "Singapura, Desember 2026" },
     greeting: { en: "Dear parents,", id: "Bapak dan Ibu yang kami hormati," },
     paragraphs: [
       {
@@ -103,6 +105,7 @@ export const FOUNDERS: FoundersContent = {
     ],
     shownBeforeMore: 2,
     signOff: { en: "With warm regards,", id: "Salam hangat," },
+    ps: { en: "P.S. Our own stories are just below this letter.", id: "P.S. Cerita kami berdua ada tepat di bawah surat ini." },
   },
 
   founders: [
