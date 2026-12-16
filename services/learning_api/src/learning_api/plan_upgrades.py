@@ -1,8 +1,8 @@
-"""What an upgrade costs, and the access it opens. Pure rules, no database (William's decisions, 16 Dec 2026).
+"""What an upgrade costs, and the access it opens. Pure rules, no database (William's decisions, 16 Dec 2026; prices from 17 Dec 2026).
 
-- Practice -> Practice + AI Tutor, both monthly: the tutor month price minus what was paid (Rp 250.000 today).
+- Practice -> Practice + AI Tutor, both monthly: the tutor month price minus what was paid (Rp 250.000 today: 549.000 - 299.000).
   Same end date.
-- Practice -> Practice + AI Tutor, both until the test: Rp 225.000 for each month left, the current month counted
+- Practice -> Practice + AI Tutor, both until the test: Rp 226.000 for each month left (475.000 - 249.000), the current month counted
   as a full month. Same end date. Never more than buying the tutor plan outright would have cost on top.
 - Monthly -> until the test (same tier or higher): the until-the-test price minus what was paid this month.
   Access then runs until the test.
@@ -17,7 +17,7 @@ from datetime import datetime
 
 from .paid_access import TIER_RANK, add_month
 
-BUNDLE_TIER_UPGRADE_PER_MONTH_IDR = 225_000
+BUNDLE_TIER_UPGRADE_PER_MONTH_IDR = 226_000
 MIN_PAYMENT_IDR = 1000  # The smallest amount payment_requests accepts.
 
 

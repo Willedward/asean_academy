@@ -194,12 +194,12 @@ def test_bundle_tier_upgrade_and_monthly_to_bundle(world):  # noqa: F811
     with psycopg.connect(url, row_factory=dict_row) as connection:
         test_end = connection.execute("select max(ends_at) as e from payment_access_grants").fetchone()["e"]
     assert datetime.fromisoformat(bundle["access_ends_at"]) == test_end
-    # Paid 250.000 + 550.000 = 800.000. The test is about 60 days away: two or three part months at 225.000.
+    # Paid 250.000 + 550.000 = 800.000. The test is about 60 days away: two or three part months at 226.000.
     options = request(app, "POST", "/api/v1/payments/upgrade-options", json={"token": token}).json()
     assert options["current_kind"] == "until_test"
     [offer] = options["offers"]
     assert (offer["kind"], offer["tier"]) == ("until_test", "practice_tutor")
-    assert offer["amount_idr"] == offer["months_left"] * 225_000 and offer["months_left"] in (2, 3)
+    assert offer["amount_idr"] == offer["months_left"] * 226_000 and offer["months_left"] in (2, 3)
     assert datetime.fromisoformat(offer["access_ends_at"]) == test_end
 
 

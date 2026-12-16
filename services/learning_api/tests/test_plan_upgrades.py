@@ -40,21 +40,21 @@ def test_monthly_practice_to_monthly_tutor_costs_250000_and_keeps_the_end_date()
     assert (quote.starts_at, quote.ends_at) == (NOW, MONTH_END)
 
 
-def test_bundle_upgrade_is_225000_per_month_left_counting_this_month_in_full():
-    # 16 Dec to 4 Apr: 16 Jan, 16 Feb, 16 Mar, 16 Apr -> four months.
+def test_bundle_upgrade_is_226000_per_month_left_counting_this_month_in_full():
+    # 16 Dec to 4 Apr: 16 Jan, 16 Feb, 16 Mar, 16 Apr -> four months; 4 x 226.000 is capped at 900.000.
     quote = quote_upgrade(bundle(), TUTOR_BUNDLE, NOW)
     assert quote.months_left == 4 and quote.amount_idr == 900_000
     assert quote.ends_at == TEST_END
     # Two weeks before the test: one (part) month left.
     late = TEST_END - timedelta(days=14)
-    assert quote_upgrade(bundle(), TUTOR_BUNDLE, late).amount_idr == 225_000
+    assert quote_upgrade(bundle(), TUTOR_BUNDLE, late).amount_idr == 226_000
     # 1 Mar to 4 Apr is one month and a few days: two months.
     march = datetime(2027, 3, 1, 3, 0, tzinfo=UTC)
-    assert quote_upgrade(bundle(), TUTOR_BUNDLE, march).amount_idr == 450_000
+    assert quote_upgrade(bundle(), TUTOR_BUNDLE, march).amount_idr == 452_000
 
 
 def test_bundle_upgrade_never_costs_more_than_the_price_difference():
-    early = datetime(2026, 12, 1, 3, 0, tzinfo=UTC)  # Five part months left: 5 x 225.000 > 900.000.
+    early = datetime(2026, 12, 1, 3, 0, tzinfo=UTC)  # Five part months left: 5 x 226.000 > 900.000.
     quote = quote_upgrade(bundle(starts=early), TUTOR_BUNDLE, early)
     assert quote.months_left == 5 and quote.amount_idr == 900_000
 

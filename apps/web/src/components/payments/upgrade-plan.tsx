@@ -96,7 +96,7 @@ export function UpgradePlan({ token, onSubmitted }: { token: string; onSubmitted
           <button aria-checked={item.plan_id === planId} className={B.pick} key={item.plan_id} onClick={() => setPlanId(item.plan_id)} role="radio" type="button">
             <b>{TIER_NAME[item.tier]}, {item.kind === "monthly" ? "this month" : "until the test"} · pay {rupiah(item.amount_idr)}</b>
             <small>
-              {item.months_left ? `${rupiah(225_000)} for each of the ${item.months_left} months left. ` : ""}
+              {item.months_left ? `${rupiah(226_000)} for each of the ${item.months_left} months left. ` : ""}
               Access until {formatDate(new Date(Date.parse(item.access_ends_at) - 1).toISOString())}.
             </small>
           </button>
