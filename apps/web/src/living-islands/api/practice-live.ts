@@ -32,7 +32,7 @@ export interface PracticeLive {
   check(values: string[]): Promise<PracticeLive["attempt"]>;
   hint(): Promise<void>;
   /** Releases the worked solution. Resolves to true when it is shown. */
-  showSolution(): Promise<boolean>;
+  showSolution(): Promise<"shown" | "skipped" | false>;
   next(): Promise<void>;
 }
 

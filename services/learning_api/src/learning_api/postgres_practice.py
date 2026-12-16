@@ -23,7 +23,7 @@ from question_bank.practice import (
     unlocked_hints_for,
 )
 
-from .paid_access import WorkedSolutionLimitReached, worked_solutions_used
+from .paid_access import worked_solutions_used
 from .retry_policy import transition_retry
 
 
@@ -898,21 +898,23 @@ class PostgresPracticeEngine:
                 raise PracticeError(
                     "solution_locked", "The solution unlocks after two incorrect attempts.", 403
                 )
+            withheld_until = None
             if solution_limit is not None:
                 # The free plan's weekly limit. _set_identity holds this learner's lock for the transaction, so
-                # two give-ups at once cannot both take the last one.
+                # two give-ups at once cannot both take the last one. At the limit the question is still skipped
+                # (it comes back in review), only the solution is withheld, and that skip does not count.
                 used = worked_solutions_used(
                     connection, self.learner_id, solution_limit.since, solution_limit.until
                 )
                 if used >= solution_limit.limit:
-                    raise WorkedSolutionLimitReached(solution_limit.until)
+                    withheld_until = solution_limit.until
             question = self._question(stable_key, assignment["revision"])
             connection.execute(
                 """
-                update session_questions set status = 'gave_up', resolved_at = now()
+                update session_questions set status = 'gave_up', resolved_at = now(), solution_shown = %s
                 where id = %s
                 """,
-                (assignment["id"],),
+                (withheld_until is None, assignment["id"]),
             )
             transition = transition_retry(
                 mode=session["scope"].get("mode", "guided_practice"),
@@ -947,4 +949,6 @@ class PostgresPracticeEngine:
                     transition.resolution,
                 ),
             )
+            if withheld_until is not None:
+                return {"status": "gave_up", "solution": None, "solution_withheld_until": withheld_until}
             return {"status": "gave_up", "solution": solution_for(question)}

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from datetime import datetime
 from typing import Annotated, Any, Literal
 
 from pydantic import Field, StringConstraints, model_validator
@@ -172,4 +173,6 @@ class SolutionResponse(ApiModel):
 
 class GiveUpResponse(ApiModel):
     status: Literal["gave_up"]
-    solution: SolutionResponse
+    # None on the free plan once this week's worked solutions are used up: the question is skipped without it.
+    solution: SolutionResponse | None
+    solution_withheld_until: datetime | None = None

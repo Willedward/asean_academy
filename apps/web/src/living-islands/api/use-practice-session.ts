@@ -9,7 +9,7 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 
 import { ApiRequestError } from "@/lib/api/errors";
-import { lockFromApiError } from "../billing/plan-store";
+import { lockFromApiError, planStore } from "../billing/plan-store";
 import {
   getNextQuestion,
   getPracticeSession,
@@ -122,15 +122,18 @@ export function usePracticeSession(sessionId: string, api: PracticeApi = default
     finally { setBusy(false); }
   }, [api, busy, current, hintStage, recover, sessionId]);
 
-  const showSolution = useCallback(async (): Promise<boolean> => {
+  /* "shown": the worked solution is open. "skipped": the free plan's weekly worked solutions are used up, so the
+   * server skipped the question without its solution (it still comes back in review). false: nothing happened. */
+  const showSolution = useCallback(async (): Promise<"shown" | "skipped" | false> => {
     const q = current?.question;
     if (!q || busy) return false;
     setBusy(true);
     try {
       const response = await api.giveUp(sessionId, q.stable_key);
-      setSolution(response.solution);
+      setSolution(response.solution ?? null);
       setError(null);
-      return true;
+      if (!response.solution) { planStore.solutionsUsedUp(); return "skipped"; }
+      return "shown";
     } catch (e) {
       if (e instanceof ApiRequestError && e.code === "solution_locked") setError("Show me how opens after 2 tries.");
       /* the free plan: this week's worked solutions are used up (the sheet says so; hints stay free) */

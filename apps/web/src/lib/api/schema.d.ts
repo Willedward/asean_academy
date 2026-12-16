@@ -7984,7 +7984,9 @@ export interface components {
         };
         /** GiveUpResponse */
         GiveUpResponse: {
-            solution: components["schemas"]["SolutionResponse"];
+            solution: components["schemas"]["SolutionResponse"] | null;
+            /** Solution Withheld Until */
+            solution_withheld_until?: string | null;
             /**
              * Status
              * @constant
