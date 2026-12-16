@@ -14,6 +14,7 @@ import { checkpointPlace } from "@/living-islands/api/checkpoint-place";
 
 import { pilotDay } from "../../pilot-day";
 import { CheckpointApp } from "./checkpoint-app";
+import { onFreePlan, PlanLockedPage } from "@/components/payments/plan-locked";
 
 export const metadata: Metadata = { title: "Checkpoint" };
 /* The flag and the sign-in are checked on every request, never at build time. */
@@ -33,6 +34,8 @@ export default async function LivingIslandsCheckpointPage({
   );
   const session = await getVerifiedSession();
   if (!learner || !session) return null;
+  // The free plan (paywall on only): this part of the course shows its lock, not an error.
+  if (onFreePlan(learner.access)) return <PlanLockedPage feature="checkpoints" />;
 
   let place;
   try {

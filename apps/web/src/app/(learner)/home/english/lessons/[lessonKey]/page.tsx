@@ -12,6 +12,7 @@ import {
 import { pilotDay } from "../../../pilot-day";
 import { EnglishLoadError } from "../../english-error";
 import { EnglishLessonApp } from "./lesson-app";
+import { onFreePlan, PlanLockedPage } from "@/components/payments/plan-locked";
 
 export const metadata: Metadata = { title: "English lesson" };
 export const dynamic = "force-dynamic";
@@ -27,6 +28,8 @@ export default async function EnglishLessonPage({
   );
   const session = await getVerifiedSession();
   if (!learner || !session) return null;
+  // The free plan (paywall on only): this part of the course shows its lock, not an error.
+  if (onFreePlan(learner.access)) return <PlanLockedPage feature="english" />;
 
   let lesson;
   try {

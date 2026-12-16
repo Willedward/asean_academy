@@ -10,6 +10,7 @@ from ..course_catalogue import CatalogueError
 from ..dependencies import (
     LearnerClockDependency,
     LearnerProgressWriteRateLimitDependency,
+    PlanLesson,
     ProgressServiceDependency,
 )
 from ..practice_contracts import LESSON_KEY_PATTERN
@@ -41,6 +42,7 @@ def _safe(call):
 @router.post(
     "/lessons/{lesson_key}/start",
     operation_id="startLesson",
+    dependencies=[PlanLesson],
     response_model=LessonProgressResponse,
     summary="Idempotently start a lesson for the authenticated learner",
 )
@@ -55,6 +57,7 @@ async def start_lesson(
 @router.get(
     "/lessons/{lesson_key}/section-progress",
     operation_id="getLessonSectionProgress",
+    dependencies=[PlanLesson],
     response_model=LessonSectionProgressResponse,
     summary="Get explicit section completion for the current lesson revision",
 )
@@ -68,6 +71,7 @@ async def lesson_section_progress(
 @router.put(
     "/lessons/{lesson_key}/sections/{section_key}/completion",
     operation_id="setLessonSectionCompletion",
+    dependencies=[PlanLesson],
     response_model=LessonSectionProgressResponse,
     summary="Explicitly mark a lesson note section complete or incomplete",
 )
@@ -90,6 +94,7 @@ async def set_lesson_section_completion(
 @router.post(
     "/lessons/{lesson_key}/sections/{section_key}/active-recall",
     operation_id="checkLessonActiveRecall",
+    dependencies=[PlanLesson],
     response_model=ActiveRecallAttemptResponse,
     summary="Check an authored lesson recall answer without exposing its answer key",
 )

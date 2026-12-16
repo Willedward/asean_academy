@@ -12,6 +12,7 @@ from ..dependencies import (
     EnrolledLearnerDependency,
     PracticeAttemptRateLimitDependency,
     PracticeSessionRateLimitDependency,
+    plan_feature,
 )
 from ..maths_mock_contracts import MockAvailability, MockSession
 from ..maths_mocks import MathsMockRepository, MockError
@@ -72,7 +73,8 @@ def availability(request: Request, learner: EnrolledLearnerDependency):
 
 
 @router.post(
-    "/sessions", response_model=MockSession, operation_id="startMathsMock", status_code=201
+    "/sessions", response_model=MockSession, operation_id="startMathsMock", status_code=201,
+    dependencies=[plan_feature("mocks")],
 )
 def start(
     body: StartMock,

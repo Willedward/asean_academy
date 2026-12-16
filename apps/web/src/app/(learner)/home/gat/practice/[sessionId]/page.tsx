@@ -8,6 +8,7 @@ import { learnerGatMode } from "@/lib/server/gat-preview";
 
 import { pilotDay } from "../../../pilot-day";
 import { GatPracticeApp } from "./gat-practice-app";
+import { onFreePlan, PlanLockedPage } from "@/components/payments/plan-locked";
 
 export const metadata: Metadata = { title: "GAT practice" };
 
@@ -25,6 +26,8 @@ export default async function GatPracticePage({
   );
   const session = await getVerifiedSession();
   if (!learner || !session) return null;
+  // The free plan (paywall on only): this part of the course shows its lock, not an error.
+  if (onFreePlan(learner.access)) return <PlanLockedPage feature="gat" />;
   /* practice exists only on the real routes, not in the test preview */
   if ((await learnerGatMode(session)) !== "live") notFound();
 

@@ -6,6 +6,7 @@ import { livingIslandsUiEnabled } from "@/lib/features/living-islands-ui";
 
 import { pilotDay } from "../../../pilot-day";
 import { EnglishPracticeApp } from "./practice-app";
+import { onFreePlan, PlanLockedPage } from "@/components/payments/plan-locked";
 
 export const metadata: Metadata = { title: "English practice" };
 export const dynamic = "force-dynamic";
@@ -20,6 +21,8 @@ export default async function EnglishPracticePage({
     `/home/english/practice/${encodeURIComponent(sessionId)}`,
   );
   if (!learner) return null;
+  // The free plan (paywall on only): this part of the course shows its lock, not an error.
+  if (onFreePlan(learner.access)) return <PlanLockedPage feature="english" />;
   return (
     <EnglishPracticeApp
       studentId={learner.profile.learner_id}

@@ -186,6 +186,7 @@ export function PracticePaper({ questions, mode, pill, stage, xp: xp0, onClose, 
   const liveGiveUp = async () => {
     if (!live || !live.solutionAvailable) return;
     if (!(await live.showSolution())) return;
+    planStore.useSolution(); /* the free plan's count on screen; the server keeps the real one */
     const next = ps.map((s): PartState => (s.st === "right" ? s : { ...s, st: "shown", work: 1, msg: null }));
     setPs(next); setRoll(0);
     playSfx("showMe");
@@ -390,6 +391,7 @@ export function PracticePaper({ questions, mode, pill, stage, xp: xp0, onClose, 
                   {live.mode !== "checkpoint" && <span className="inline-flex flex-col items-start">
                     <button className={P.ghost} type="button" disabled={live.busy || !live.solutionAvailable} aria-describedby={!live.solutionAvailable ? `qGive${k}` : undefined} onClick={() => void liveGiveUp()}>{!live.solutionAvailable && <Lock size={14} aria-hidden className="mr-1 inline-block align-[-2px]" />}Show me how</button>
                     {!live.solutionAvailable && <span id={`qGive${k}`} className="px-1.5 text-[13px] font-bold text-[#5f716f]">{live.attempts >= 1 ? "Opens after 1 more wrong try" : "Opens after 2 wrong tries"}</span>}
+                    {free && <SolutionsNote left={solLeft} className="px-1.5" />}
                   </span>}
                 </>
               ) : null;
@@ -427,7 +429,7 @@ export function PracticePaper({ questions, mode, pill, stage, xp: xp0, onClose, 
                   {!done && reads}
                   {(live ? hs : hs.slice(0, st.clues)).map((h, c) => <div key={c} className={cx(P.clueCard, ANIM.rise)}><b>Hint {c + 1}</b><div><Blocks blocks={h.content} /></div></div>)}
                   <div id={`${id}-msg`} role="status" className="contents">{st.msg && <div className={P.msg(st.msg[0])}>{st.msg[1]}</div>}</div>
-                  {free && !done && st.wrong >= 2 && <SolutionsNote left={solLeft} />}
+                  {free && !live && !done && st.wrong >= 2 && <SolutionsNote left={solLeft} />}
                   {st.st === "shown" && st.noSol && <LockedCard reason="solutions" small />}
                   {showN > 0 ? (
                     <div className={P.work}>

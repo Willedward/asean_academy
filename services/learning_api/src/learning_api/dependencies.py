@@ -5,6 +5,7 @@ from __future__ import annotations
 import logging
 from collections.abc import Callable
 from dataclasses import replace
+from datetime import UTC, datetime
 from typing import Annotated
 
 import psycopg
@@ -58,7 +59,14 @@ from .identity import AuthenticatedLearner, AuthenticationError
 from .identity_repository import IdentityError, PostgresIdentityRepository
 from .learner_clock import PostgresLearnerClock, SystemLearnerClock
 from .learner_preferences_repository import PostgresLearnerPreferencesRepository
-from .paid_access import learner_access, plan_includes
+from .paid_access import (
+    FREE_WORKED_SOLUTIONS_PER_WEEK,
+    AccessView,
+    WorkedSolutionLimit,
+    learner_access,
+    plan_includes,
+    week_window,
+)
 from .practice_service import PracticeService
 from .progress_repository import PostgresProgressRepository, SQLiteProgressRepository
 from .progress_service import ProgressService
@@ -412,6 +420,7 @@ def enrolled_learner(
     )
     # Kept for this request, so plan_allows below needs no second lookup.
     request.state.learner_access = access
+    # A student with no grant is on the free plan: let in, limited by plan_allows (free_plan_rules below).
     if not access.allowed:
         raise HTTPException(
             status_code=403,
@@ -426,19 +435,81 @@ def enrolled_learner(
 EnrolledLearnerDependency = Annotated[AuthenticatedLearner, Depends(enrolled_learner)]
 
 
-def plan_allows(request: Request, learner: AuthenticatedLearner, feature: str) -> bool:
-    """Whether the learner's plan includes an AI feature (tutor, lesson_chat, essay_feedback).
-
-    Always true while the paywall is off. Call it after enrolled_learner has run for this request.
-    """
+def current_plan(request: Request, learner: AuthenticatedLearner) -> AccessView | None:
+    """The learner's access with the paywall on, or None when plans do not apply (paywall off, development
+    learners, no database). Call it after enrolled_learner has run for this request."""
     settings = request.app.state.settings
     if not settings.paid_access_enabled or learner.source == "development" or not settings.database_url:
-        return True
+        return None
     access = getattr(request.state, "learner_access", None)
     if access is None:
         # enrolled_learner did not run: look it up without the staff exception, which needs the role.
         access = learner_access(settings.database_url, learner.learner_id, None, settings.learner_timezone)
-    return plan_includes(access.plan, feature)
+    return access
+
+
+def plan_allows(request: Request, learner: AuthenticatedLearner, feature: str) -> bool:
+    """Whether the learner's plan includes a feature: an AI feature (tutor, lesson_chat, essay_feedback) or a part
+    of the course beyond the free plan (paid_access.COURSE_FEATURES).
+
+    Always true while the paywall is off. Call it after enrolled_learner has run for this request.
+    """
+    access = current_plan(request, learner)
+    return access is None or plan_includes(access.plan, feature)
+
+
+def plan_upgrade_required(feature: str) -> HTTPException:
+    return HTTPException(
+        status_code=403,
+        detail={
+            "code": "plan_upgrade_required",
+            "message": "This is part of the full course. Ask your parent to choose a plan.",
+            "details": {"feature": feature},
+        },
+    )
+
+
+def require_plan(request: Request, learner: AuthenticatedLearner, feature: str) -> None:
+    if not plan_allows(request, learner, feature):
+        raise plan_upgrade_required(feature)
+
+
+def plan_feature(feature: str):
+    """A route dependency: 403 plan_upgrade_required unless the learner's plan includes `feature`."""
+
+    def check(request: Request, learner: EnrolledLearnerDependency) -> None:
+        require_plan(request, learner, feature)
+
+    return Depends(check)
+
+
+def lesson_allowed(request: Request, learner: AuthenticatedLearner, lesson_key: str) -> bool:
+    """Free plan: only the first lesson of each unit (and its practice). Unknown keys pass, so the catalogue
+    gives its own 404."""
+    if plan_allows(request, learner, "all_lessons"):
+        return True
+    return request.app.state.course_catalogue.lesson_is_free(lesson_key)
+
+
+def require_lesson(request: Request, learner: AuthenticatedLearner, lesson_key: str) -> None:
+    if not lesson_allowed(request, learner, lesson_key):
+        raise plan_upgrade_required("all_lessons")
+
+
+def plan_lesson(request: Request, lesson_key: str, learner: EnrolledLearnerDependency) -> None:
+    """A route dependency for /lessons/{lesson_key}/...: the free plan's first-lesson-of-each-unit rule."""
+    require_lesson(request, learner, lesson_key)
+
+
+PlanLesson = Depends(plan_lesson)
+
+
+def worked_solution_limit(request: Request, learner: AuthenticatedLearner) -> WorkedSolutionLimit | None:
+    """The free plan's weekly worked-solution limit for this learner, or None when unlimited."""
+    if plan_allows(request, learner, "unlimited_worked_solutions"):
+        return None
+    start, end = week_window(datetime.now(UTC), request.app.state.settings.learner_timezone)
+    return WorkedSolutionLimit(FREE_WORKED_SOLUTIONS_PER_WEEK, start, end)
 
 
 def progress_repository(request: Request):

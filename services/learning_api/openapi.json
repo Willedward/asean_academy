@@ -120,6 +120,29 @@
             ],
             "title": "Source",
             "type": "string"
+          },
+          "worked_solutions_left": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Worked Solutions Left"
+          },
+          "worked_solutions_reset_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Worked Solutions Reset At"
           }
         },
         "required": [
@@ -39940,7 +39963,6 @@
             "name": "lesson_key",
             "required": true,
             "schema": {
-              "pattern": "^(?:[ngs][0-9]+|mixed[12])-lesson-[0-9]{2,3}$",
               "title": "Lesson Key",
               "type": "string"
             }
@@ -40068,7 +40090,6 @@
             "name": "lesson_key",
             "required": true,
             "schema": {
-              "pattern": "^(?:[ngs][0-9]+|mixed[12])-lesson-[0-9]{2,3}$",
               "title": "Lesson Key",
               "type": "string"
             }
@@ -40216,7 +40237,6 @@
             "name": "lesson_key",
             "required": true,
             "schema": {
-              "pattern": "^(?:[ngs][0-9]+|mixed[12])-lesson-[0-9]{2,3}$",
               "title": "Lesson Key",
               "type": "string"
             }
@@ -40364,7 +40384,6 @@
             "name": "lesson_key",
             "required": true,
             "schema": {
-              "pattern": "^(?:[ngs][0-9]+|mixed[12])-lesson-[0-9]{2,3}$",
               "title": "Lesson Key",
               "type": "string"
             }

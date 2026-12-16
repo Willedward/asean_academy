@@ -29,6 +29,7 @@ export default async function LivingIslandsPracticePage({
     <PracticeApp
       studentId={learner.profile.learner_id}
       today={pilotDay()}
+      access={learner.access ?? null}
       sessionId={sessionId}
     />
   );

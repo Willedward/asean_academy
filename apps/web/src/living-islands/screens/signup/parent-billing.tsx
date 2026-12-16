@@ -54,7 +54,7 @@ export function YourPlanCard({ w, lang, child, whatsapp, onGo }: { w: Words; lan
         <span className={`${TAG} ${p.kind === "free" ? "bg-[#f2f0e9] text-[#4e6667]" : p.cancelled ? "bg-[#fff1ea] text-[#8a3418]" : "bg-[#e6f0ef] text-[#176f77]"}`}>{planName(w, p.kind)}{p.cancelled ? w.t(" · cancelled", " · dibatalkan") : ""}</span>
       </div>
       {p.kind === "free" && (
-        <p>{w.t(`${child} has Lesson 1 of every island and English stop, practice with hints, 5 worked solutions a week, the readiness check and group Q&A with alumni.`, `${child} bisa memakai Pelajaran 1 di setiap pulau dan pelabuhan bahasa Inggris, latihan dengan petunjuk, 5 pembahasan per minggu, cek kesiapan, dan tanya jawab grup dengan alumni.`)}</p>
+        <p>{w.t(`${child} has the readiness check and report, the first lesson of every maths unit with its practice, hints on every question and 5 worked solutions a week.`, `${child} bisa memakai cek kesiapan beserta laporannya, pelajaran pertama di setiap unit matematika beserta latihannya, petunjuk di setiap soal, dan 5 pembahasan soal per minggu.`)}</p>
       )}
       {p.kind === "beta" && (
         <p>{w.t(`Everything is open for ${child} while the beta runs. The public launch is in mid-January 2027.`, `Semua fitur terbuka untuk ${child} selama beta. Peluncuran umum pada pertengahan Januari 2027.`)}</p>

@@ -6,6 +6,7 @@ import { livingIslandsUiEnabled } from "@/lib/features/living-islands-ui";
 
 import { pilotDay } from "../../../../pilot-day";
 import { StartCheckpointApp } from "./start-app";
+import { onFreePlan, PlanLockedPage } from "@/components/payments/plan-locked";
 
 export const metadata: Metadata = { title: "English checkpoint" };
 export const dynamic = "force-dynamic";
@@ -20,6 +21,8 @@ export default async function Page({
     `/home/english/checkpoints/start/${encodeURIComponent(moduleCode)}`,
   );
   if (!learner) return null;
+  // The free plan (paywall on only): this part of the course shows its lock, not an error.
+  if (onFreePlan(learner.access)) return <PlanLockedPage feature="english" />;
   return (
     <StartCheckpointApp
       studentId={learner.profile.learner_id}

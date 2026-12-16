@@ -11,6 +11,7 @@ from ..dependencies import (
     GatReadRateLimitDependency,
     GatWriteRateLimitDependency,
     PracticeSessionRateLimitDependency,
+    plan_feature,
 )
 from ..gat_assessment import GatError
 from ..gat_learning import GatLearningRepository
@@ -83,6 +84,7 @@ def history(
     "/test-sessions",
     response_model=GatTestSession,
     operation_id="startGatSetSession",
+    dependencies=[plan_feature("gat")],
     status_code=201,
 )
 def start_test(
@@ -150,6 +152,7 @@ def submit_test(
     "/practice-sessions",
     response_model=GatPracticeSession,
     operation_id="startGatPracticeSession",
+    dependencies=[plan_feature("gat")],
     status_code=201,
 )
 def start_practice(

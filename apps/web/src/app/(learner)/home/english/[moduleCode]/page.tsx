@@ -14,6 +14,7 @@ import { liveEnglishModules } from "@/living-islands/api/english";
 import { pilotDay } from "../../pilot-day";
 import { EnglishLoadError } from "../english-error";
 import { ModuleApp } from "./module-app";
+import { onFreePlan, PlanLockedPage } from "@/components/payments/plan-locked";
 
 export const metadata: Metadata = { title: "English" };
 export const dynamic = "force-dynamic";
@@ -29,6 +30,8 @@ export default async function EnglishModulePage({
   );
   const session = await getVerifiedSession();
   if (!learner || !session) return null;
+  // The free plan (paywall on only): this part of the course shows its lock, not an error.
+  if (onFreePlan(learner.access)) return <PlanLockedPage feature="english" />;
 
   let stop;
   try {

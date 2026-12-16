@@ -8,13 +8,21 @@ admin-set beta end date. Staff are never blocked.
 
 Plans (16 Dec 2026): a paid grant opens a tier. "practice" is the whole course without the AI features;
 "practice_tutor" adds the AI tutor, the "Ask about this lesson" chat and essay feedback. Free beta invitations,
-staff and grants made before tiers existed have everything. A student with no grant is on the free plan: for now
-that still means the course is closed to them (`allowed` is false) until the free plan's own limits are built.
+staff and grants made before tiers existed have everything. A student with no grant is on the free plan (17 Dec 2026):
+they are let in (`allowed` is true, `source` is "none") but only get what the public plans page promises for Free:
+
+  - the readiness check and its report, and hints on every question;
+  - the first lesson of every unit (lowest position in the unit) and its practice;
+  - 5 worked solutions a week (a give-up reveal), counted from Monday 00:00 in the learner's timezone.
+
+Everything in COURSE_FEATURES (every lesson, English, checkpoints, mocks, GAT, the full planner, unlimited worked
+solutions) needs the Practice plan or higher, and the AI features need Practice + AI Tutor.
 """
 
 from __future__ import annotations
 
 import calendar
+from dataclasses import dataclass
 from datetime import UTC, date, datetime, time, timedelta
 from typing import Literal
 from zoneinfo import ZoneInfo
@@ -30,15 +38,25 @@ STAFF_ROLES = frozenset({"content_admin", "academic_admin"})
 AccessSource = Literal["paid", "free_beta", "staff", "none"]
 PlanTier = Literal["practice", "practice_tutor"]
 LearnerPlan = Literal["free", "practice", "practice_tutor"]
-PlanFeature = Literal["tutor", "lesson_chat", "essay_feedback"]
+PlanFeature = Literal[
+    "tutor", "lesson_chat", "essay_feedback",
+    "all_lessons", "english", "checkpoints", "mocks", "gat", "full_planner", "unlimited_worked_solutions",
+]
 
 TIER_RANK: dict[str, int] = {"free": 0, "practice": 1, "practice_tutor": 2}
-# The AI features, and the plans that include them. Everything else in the course comes with any paid plan.
+# The AI features: Practice + AI Tutor only.
+AI_FEATURES = frozenset({"tutor", "lesson_chat", "essay_feedback"})
+# The rest of the course beyond the free plan: any paid plan.
+COURSE_FEATURES = frozenset(
+    {"all_lessons", "english", "checkpoints", "mocks", "gat", "full_planner", "unlimited_worked_solutions"}
+)
 PLAN_FEATURES: dict[str, frozenset[str]] = {
     "free": frozenset(),
-    "practice": frozenset(),
-    "practice_tutor": frozenset({"tutor", "lesson_chat", "essay_feedback"}),
+    "practice": COURSE_FEATURES,
+    "practice_tutor": COURSE_FEATURES | AI_FEATURES,
 }
+# The free plan's worked solutions a week (the plans page: "5 worked solutions a week").
+FREE_WORKED_SOLUTIONS_PER_WEEK = 5
 
 
 def plan_includes(plan: str, feature: str) -> bool:
@@ -52,6 +70,9 @@ class AccessView(ApiModel):
     renewal_due: bool
     # The plan in use now: "free" without a grant; free beta and staff count as "practice_tutor".
     plan: LearnerPlan
+    # Free plan only (None means unlimited): worked solutions left this week, and when the week's count resets.
+    worked_solutions_left: int | None = None
+    worked_solutions_reset_at: datetime | None = None
 
 
 def add_month(moment: datetime) -> datetime:
@@ -115,7 +136,8 @@ def access_for(connection, student_id: str, timezone: str, *, now: datetime | No
     paid_end, paid_tier = paid_run(connection, student_id, now)
     free, free_end = free_beta_until(connection, student_id, now, timezone)
     if paid_end is None and not free:
-        return AccessView(allowed=False, source="none", ends_at=None, renewal_due=False, plan="free")
+        # The free plan: in, with the free plan's limits. Nothing to renew.
+        return AccessView(allowed=True, source="none", ends_at=None, renewal_due=False, plan="free")
     # Free beta testers have everything; otherwise the highest paid tier that covers now.
     plan: LearnerPlan = "practice_tutor" if free else (paid_tier or "practice")
     if free and free_end is None:
@@ -134,3 +156,64 @@ def learner_access(database_url: str, student_id: str, role: str | None, timezon
         return AccessView(allowed=True, source="staff", ends_at=None, renewal_due=False, plan="practice_tutor")
     with psycopg.connect(database_url, connect_timeout=10, prepare_threshold=None, row_factory=dict_row) as connection:
         return access_for(connection, student_id, timezone)
+
+
+@dataclass(frozen=True)
+class WorkedSolutionLimit:
+    """The free plan's weekly limit: `limit` reveals in [since, until)."""
+
+    limit: int
+    since: datetime
+    until: datetime
+
+
+class WorkedSolutionLimitReached(Exception):
+    def __init__(self, resets_at: datetime):
+        super().__init__("This week's worked solutions are used up.")
+        self.resets_at = resets_at
+
+
+def week_window(now: datetime, timezone: str) -> tuple[datetime, datetime]:
+    """(this week's Monday 00:00, next Monday 00:00) in the learner's timezone, as UTC moments."""
+    zone = ZoneInfo(timezone)
+    local = now.astimezone(zone).date()
+    monday = local - timedelta(days=local.weekday())
+    start = datetime.combine(monday, time(0), tzinfo=zone)
+    end = datetime.combine(monday + timedelta(days=7), time(0), tzinfo=zone)
+    return start.astimezone(UTC), end.astimezone(UTC)
+
+
+def worked_solutions_used(connection, student_id: str, since: datetime, until: datetime) -> int:
+    """Worked solutions revealed in [since, until): maths questions given up (the give-up endpoint returns the
+    solution), from the practice log itself, so no separate counter can drift."""
+    row = connection.execute(
+        """select count(*) as used from session_questions assigned
+           join practice_sessions sessions on sessions.id = assigned.practice_session_id
+           where sessions.student_id = %s and assigned.status = 'gave_up'
+             and assigned.resolved_at >= %s and assigned.resolved_at < %s""",
+        (student_id, since, until),
+    ).fetchone()
+    return int(row["used"])
+
+
+def with_worked_solutions(connection, access: AccessView, student_id: str, timezone: str,
+                          *, now: datetime | None = None) -> AccessView:
+    """The view with this week's worked solutions left filled in, on the free plan only."""
+    if plan_includes(access.plan, "unlimited_worked_solutions"):
+        return access
+    start, end = week_window(now or datetime.now(UTC), timezone)
+    used = worked_solutions_used(connection, student_id, start, end)
+    return access.model_copy(update={
+        "worked_solutions_left": max(0, FREE_WORKED_SOLUTIONS_PER_WEEK - used),
+        "worked_solutions_reset_at": end,
+    })
+
+
+def learner_access_with_solutions(database_url: str, student_id: str, role: str | None,
+                                  timezone: str) -> AccessView:
+    """learner_access, with the free plan's worked solutions left this week (for /me and the give-up check)."""
+    if role in STAFF_ROLES:
+        return learner_access(database_url, student_id, role, timezone)
+    with psycopg.connect(database_url, connect_timeout=10, prepare_threshold=None, row_factory=dict_row) as connection:
+        return with_worked_solutions(connection, access_for(connection, student_id, timezone), student_id, timezone)
+

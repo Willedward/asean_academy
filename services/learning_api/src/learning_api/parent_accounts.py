@@ -152,7 +152,8 @@ class ParentRepository:
             {"s": student_id},
         ).fetchone()
         return {
-            "active": access.allowed,
+            # Paid, free beta or staff: the free plan (source "none") lets a child in but is not a subscription.
+            "active": access.source != "none",
             "source": access.source,
             "plan_label": plan["plan_label"] if plan and access.source == "paid" else None,
             "ends_at": access.ends_at,

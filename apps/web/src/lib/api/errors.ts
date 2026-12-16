@@ -3,6 +3,7 @@ type ErrorEnvelope = {
     code?: string;
     message?: string;
     request_id?: string;
+    details?: Record<string, unknown> | null;
   };
 };
 
@@ -16,6 +17,8 @@ export class ApiRequestError extends Error {
     readonly status: number,
     readonly code: string,
     readonly requestId?: string,
+    /** The error's details, for example { feature } on plan_upgrade_required. */
+    readonly details?: Record<string, unknown> | null,
   ) {
     super(message);
     this.name = "ApiRequestError";
@@ -33,5 +36,6 @@ export function apiRequestError(error: unknown, status: number): ApiRequestError
     status,
     detail?.code ?? "learning_api_error",
     detail?.request_id,
+    detail?.details ?? null,
   );
 }

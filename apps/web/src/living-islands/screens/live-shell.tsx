@@ -29,6 +29,8 @@ import type { PageKey } from "./pages/types";
 import { TryAgainPage } from "./review/try-again-page";
 import { TryAgainCountsContext, playerFor, studentStore, trackLabel, tryAgainCounts, useStudent } from "../student-store";
 import type { RegionHud, RegionState, Subject } from "../types";
+import { planGate } from "../billing/plan-store";
+import { PlanLockLayer } from "../components/plan-lock-layer";
 
 /** The sea behind the map where the panel is taller or wider than the drawing , in each map's own colours. The
  *  drawing sits at the bottom, so room above it is open sea, and room beside it carries on the sea and the shore. */
@@ -104,6 +106,8 @@ export function LivingIslandsLive({ live, learnerId, openOn = "maths", openPage 
   }, [live]);
 
   const action = useCallback((target: string): string | void => {
+    /* the free plan (only while the paywall is on): a locked target opens the "full course" sheet instead */
+    if (planGate(target)) return undefined;
     const result = live.open(target);
     if (result !== false) return typeof result === "string" ? result : undefined;
     const [head, arg] = target.split(":");
@@ -175,6 +179,7 @@ export function LivingIslandsLive({ live, learnerId, openOn = "maths", openPage 
                     </main>
                     {compact && <BottomBar active={railActive} due={live.reviewDue} onPick={pick} live={nav} />}
                   </div>
+                  <PlanLockLayer />
                 </ParentNameContext.Provider>
                 </FillPageContext.Provider>
               </FinalContext.Provider>

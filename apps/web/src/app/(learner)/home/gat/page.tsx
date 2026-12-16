@@ -16,6 +16,7 @@ import { gatHomeFromApi, gatLiveHomeFromApi } from "@/living-islands/api/gat";
 
 import { pilotDay } from "../pilot-day";
 import { GatHomeApp } from "./gat-home-app";
+import { onFreePlan, PlanLockedPage } from "@/components/payments/plan-locked";
 
 export const metadata: Metadata = { title: "GAT" };
 
@@ -25,6 +26,8 @@ export default async function GatHomePage() {
   const learner = await requireEnrolledLearner("/home/gat");
   const session = await getVerifiedSession();
   if (!learner || !session) return null;
+  // The free plan (paywall on only): this part of the course shows its lock, not an error.
+  if (onFreePlan(learner.access)) return <PlanLockedPage feature="gat" />;
 
   const mode = await learnerGatMode(session);
   if (!mode) notFound();
