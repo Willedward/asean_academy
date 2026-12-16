@@ -10,6 +10,8 @@ export type AdminPayment = components["schemas"]["AdminPayment"];
 export type AdminPaymentList = components["schemas"]["AdminPaymentList"];
 export type AdminPlan = components["schemas"]["AdminPlan"];
 export type PaymentSettingsView = components["schemas"]["PaymentSettingsView"];
+export type UpgradeOptions = components["schemas"]["UpgradeOptions"];
+export type UpgradeOffer = components["schemas"]["UpgradeOffer"];
 
 export const MAX_IMAGE_BYTES = 2 * 1024 * 1024;
 export const IMAGE_TYPES = ["image/jpeg", "image/png", "image/webp"] as const;

@@ -19,7 +19,8 @@
  *   - "100 questions in 60 minutes" is what recent candidates told us: MOE doesn't publish the GAT format
  *   - dates come from MOE's page for Indonesia and stay marked tentative until MOE confirms them
  *   - sample numbers say "sample"; no user counts, ratings or made-up quotes
- * PLACEHOLDERS: PH in ./sections.tsx (A108 to A112). Each shows as a dashed chip.
+ * PLACEHOLDERS: PH in ./sections.tsx (A108 to A112). Each shows as a dashed chip. The prices under "Free while we're
+ * early" are real since 16 Dec 2026 and link to /plans; the private-tutor comparison uses William's figure of about Rp 500.000 an hour.
  * ---------------------------------------------------------------------------------------------- */
 import { useState, type KeyboardEvent, type ReactNode } from "react";
 
@@ -228,7 +229,7 @@ function Early({ t, lang, onJoin, onCheck }: { t: T; lang: Lang; onJoin: () => v
           <p className="soft" style={{ marginTop: 8 }}>{t("during the early version", "selama versi awal")}</p>
           <ul>{items.map((x) => <li key={x}><Tick />{x}</li>)}</ul>
           <button type="button" className="btn" onClick={onJoin}>{t("Join the list", "Daftar sekarang")} <Go /></button>
-          <p className="after">{t("After the early version, the whole prep costs ", "Setelah versi awal, seluruh persiapan seharga ")}<Val v={PH.packPrice} />{t(". For comparison, a private tutor costs about ", ". Sebagai perbandingan, guru les privat sekitar ")}<Val v={PH.tutorPrice} />{t(" an hour.", " per jam.")}</p>
+          <p className="after">{t("After the early version, there is a free plan, and the full course costs Rp 250.000 a month, or Rp 800.000 paid once until the April test. With the AI tutor: Rp 500.000 a month, or Rp 1.700.000 once. For comparison, one hour with a private tutor costs about Rp 500.000. ", "Setelah versi awal, ada paket gratis, dan kursus lengkap seharga Rp 250.000 per bulan, atau Rp 800.000 sekali bayar sampai tes April. Dengan tutor AI: Rp 500.000 per bulan, atau Rp 1.700.000 sekali bayar. Sebagai perbandingan, satu jam les privat sekitar Rp 500.000. ")}<a className="tlink" style={{ marginTop: 0 }} href={`/plans${lang === "id" ? "?lang=id" : ""}`}>{t("See the plans", "Lihat paketnya")}</a></p>
         </div>
       </div>
       <div className="w">

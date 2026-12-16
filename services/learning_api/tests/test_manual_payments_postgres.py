@@ -91,11 +91,11 @@ def world():
     as_user(app, "staff")
     request(app, "PUT", "/api/v1/admin/payment-settings/qris-image", json=image())
     plans = request(app, "POST", "/api/v1/admin/payment-plans",
-                    json={"kind": "monthly", "label": "Monthly", "price_idr": 299000}).json()["plans"]
+                    json={"kind": "monthly", "tier": "practice_tutor", "label": "Monthly", "price_idr": 299000}).json()["plans"]
     monthly = plans[0]["plan_id"]
     test_day = TODAY + timedelta(days=60)
     plans = request(app, "POST", "/api/v1/admin/payment-plans", json={
-        "kind": "until_test", "label": "Until the test", "price_idr": 750000, "test_date": test_day.isoformat()
+        "kind": "until_test", "tier": "practice_tutor", "label": "Until the test", "price_idr": 750000, "test_date": test_day.isoformat()
     }).json()["plans"]
     until = next(plan["plan_id"] for plan in plans if plan["kind"] == "until_test")
     return {"url": url, "app": app, "app_with": app_with, "as_user": as_user, "users": users,
@@ -317,7 +317,7 @@ def test_honeypot_and_closed_payments(world):
 def test_plans_are_managed_by_admins(world):
     app = world["app"]
     assert request(app, "POST", "/api/v1/admin/payment-plans",
-                   json={"kind": "until_test", "label": "No date", "price_idr": 1000}).status_code == 422
+                   json={"kind": "until_test", "tier": "practice", "label": "No date", "price_idr": 1000}).status_code == 422
     updated = request(app, "PUT", f"/api/v1/admin/payment-plans/{world['until']}",
                       json={"price_idr": 800000, "active": False}).json()
     plan = next(p for p in updated["plans"] if p["plan_id"] == world["until"])
@@ -352,7 +352,7 @@ def test_paywall_flag_off_changes_nothing_and_on_gates_students(world):
         assert gated.status_code == 403, (path, gated.status_code)
         assert gated.json()["error"]["code"] == "subscription_required", path
     me = request(on, "GET", "/api/v1/me").json()
-    assert me["access"] == {"allowed": False, "source": "none", "ends_at": None, "renewal_due": False}
+    assert me["access"] == {"allowed": False, "source": "none", "ends_at": None, "renewal_due": False, "plan": "free"}
 
     # Free beta: the child's enrolment came from a free beta invitation.
     with psycopg.connect(url) as connection:

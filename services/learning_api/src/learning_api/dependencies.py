@@ -58,7 +58,7 @@ from .identity import AuthenticatedLearner, AuthenticationError
 from .identity_repository import IdentityError, PostgresIdentityRepository
 from .learner_clock import PostgresLearnerClock, SystemLearnerClock
 from .learner_preferences_repository import PostgresLearnerPreferencesRepository
-from .paid_access import learner_access
+from .paid_access import learner_access, plan_includes
 from .practice_service import PracticeService
 from .progress_repository import PostgresProgressRepository, SQLiteProgressRepository
 from .progress_service import ProgressService
@@ -405,9 +405,14 @@ def enrolled_learner(
         )
     settings = request.app.state.settings
     # The paywall. Off by default, and then nothing here changes.
-    if settings.paid_access_enabled and not learner_access(
+    if not settings.paid_access_enabled:
+        return learner
+    access = learner_access(
         settings.database_url, learner.learner_id, current["profile"]["role"], settings.learner_timezone
-    ).allowed:
+    )
+    # Kept for this request, so plan_allows below needs no second lookup.
+    request.state.learner_access = access
+    if not access.allowed:
         raise HTTPException(
             status_code=403,
             detail={
@@ -419,6 +424,21 @@ def enrolled_learner(
 
 
 EnrolledLearnerDependency = Annotated[AuthenticatedLearner, Depends(enrolled_learner)]
+
+
+def plan_allows(request: Request, learner: AuthenticatedLearner, feature: str) -> bool:
+    """Whether the learner's plan includes an AI feature (tutor, lesson_chat, essay_feedback).
+
+    Always true while the paywall is off. Call it after enrolled_learner has run for this request.
+    """
+    settings = request.app.state.settings
+    if not settings.paid_access_enabled or learner.source == "development" or not settings.database_url:
+        return True
+    access = getattr(request.state, "learner_access", None)
+    if access is None:
+        # enrolled_learner did not run: look it up without the staff exception, which needs the role.
+        access = learner_access(settings.database_url, learner.learner_id, None, settings.learner_timezone)
+    return plan_includes(access.plan, feature)
 
 
 def progress_repository(request: Request):
@@ -626,7 +646,9 @@ def english_essay_feedback_allowance_service(
         english_essay_feedback_allowance_repository(request),
         learner.learner_id,
         EssayFeedbackLimits(
-            enabled=release["live_provider_available"] and has_consent,
+            # Essay feedback comes only with the Practice + AI Tutor plan (always, while the paywall is off).
+            enabled=release["live_provider_available"] and has_consent
+            and plan_allows(request, learner, "essay_feedback"),
             monthly_feedback=settings.english_essay_monthly_feedback_limit,
             monthly_cost_micros_sgd=(
                 settings.english_essay_monthly_cost_limit_micros_sgd
@@ -720,6 +742,14 @@ def tutor_service(
             detail={
                 "code": "tutor_disabled",
                 "message": "The AI tutor is not enabled. Authored hints and solutions remain available.",
+            },
+        )
+    if not plan_allows(request, learner, "tutor"):
+        raise HTTPException(
+            status_code=403,
+            detail={
+                "code": "tutor_plan_required",
+                "message": "The AI tutor comes with the Practice + AI Tutor plan. Hints and solutions still work.",
             },
         )
     if settings.database_url and parent_turned_off(settings.database_url, learner.learner_id, "aiTutor"):

@@ -98,6 +98,15 @@
             ],
             "title": "Ends At"
           },
+          "plan": {
+            "enum": [
+              "free",
+              "practice",
+              "practice_tutor"
+            ],
+            "title": "Plan",
+            "type": "string"
+          },
           "renewal_due": {
             "title": "Renewal Due",
             "type": "boolean"
@@ -117,7 +126,8 @@
           "allowed",
           "source",
           "ends_at",
-          "renewal_due"
+          "renewal_due",
+          "plan"
         ],
         "title": "AccessView",
         "type": "object"
@@ -1306,6 +1316,14 @@
             "title": "Plan Label",
             "type": "string"
           },
+          "plan_tier": {
+            "enum": [
+              "practice",
+              "practice_tutor"
+            ],
+            "title": "Plan Tier",
+            "type": "string"
+          },
           "reference": {
             "title": "Reference",
             "type": "string"
@@ -1370,6 +1388,17 @@
               }
             ],
             "title": "Test Date"
+          },
+          "upgrade_of_reference": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Upgrade Of Reference"
           }
         },
         "required": [
@@ -1384,9 +1413,11 @@
           "email_kind",
           "email_updated_at",
           "plan_kind",
+          "plan_tier",
           "plan_label",
           "test_date",
           "amount_idr",
+          "upgrade_of_reference",
           "payment_method",
           "birth_month",
           "parent_agreed_on",
@@ -1472,6 +1503,14 @@
             ],
             "title": "Test Date"
           },
+          "tier": {
+            "enum": [
+              "practice",
+              "practice_tutor"
+            ],
+            "title": "Tier",
+            "type": "string"
+          },
           "updated_at": {
             "format": "date-time",
             "title": "Updated At",
@@ -1481,6 +1520,7 @@
         "required": [
           "plan_id",
           "kind",
+          "tier",
           "label",
           "price_idr",
           "test_date",
@@ -15037,6 +15077,14 @@
             "title": "Plan Label",
             "type": "string"
           },
+          "plan_tier": {
+            "enum": [
+              "practice",
+              "practice_tutor"
+            ],
+            "title": "Plan Tier",
+            "type": "string"
+          },
           "reference": {
             "title": "Reference",
             "type": "string"
@@ -15086,15 +15134,28 @@
               }
             ],
             "title": "Test Date"
+          },
+          "upgrade_of_reference": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Upgrade Of Reference"
           }
         },
         "required": [
           "reference",
           "status",
           "plan_kind",
+          "plan_tier",
           "plan_label",
           "test_date",
           "amount_idr",
+          "upgrade_of_reference",
           "child_email",
           "parent_name",
           "created_at",
@@ -15232,10 +15293,19 @@
               }
             ],
             "title": "Test Date"
+          },
+          "tier": {
+            "enum": [
+              "practice",
+              "practice_tutor"
+            ],
+            "title": "Tier",
+            "type": "string"
           }
         },
         "required": [
           "kind",
+          "tier",
           "label",
           "price_idr"
         ],
@@ -16227,11 +16297,20 @@
               }
             ],
             "title": "Test Date"
+          },
+          "tier": {
+            "enum": [
+              "practice",
+              "practice_tutor"
+            ],
+            "title": "Tier",
+            "type": "string"
           }
         },
         "required": [
           "plan_id",
           "kind",
+          "tier",
           "label",
           "price_idr",
           "test_date"
@@ -19778,6 +19857,204 @@
           "role"
         ],
         "title": "UpdateUserRoleRequest",
+        "type": "object"
+      },
+      "UpgradeOffer": {
+        "additionalProperties": false,
+        "properties": {
+          "access_ends_at": {
+            "format": "date-time",
+            "title": "Access Ends At",
+            "type": "string"
+          },
+          "amount_idr": {
+            "title": "Amount Idr",
+            "type": "integer"
+          },
+          "kind": {
+            "enum": [
+              "monthly",
+              "until_test"
+            ],
+            "title": "Kind",
+            "type": "string"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "months_left": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Months Left"
+          },
+          "plan_id": {
+            "format": "uuid",
+            "title": "Plan Id",
+            "type": "string"
+          },
+          "price_idr": {
+            "title": "Price Idr",
+            "type": "integer"
+          },
+          "tier": {
+            "enum": [
+              "practice",
+              "practice_tutor"
+            ],
+            "title": "Tier",
+            "type": "string"
+          }
+        },
+        "required": [
+          "plan_id",
+          "label",
+          "kind",
+          "tier",
+          "price_idr",
+          "amount_idr",
+          "months_left",
+          "access_ends_at"
+        ],
+        "title": "UpgradeOffer",
+        "type": "object"
+      },
+      "UpgradeOptions": {
+        "additionalProperties": false,
+        "properties": {
+          "access_ends_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Access Ends At"
+          },
+          "current_kind": {
+            "anyOf": [
+              {
+                "enum": [
+                  "monthly",
+                  "until_test"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Current Kind"
+          },
+          "current_tier": {
+            "anyOf": [
+              {
+                "enum": [
+                  "practice",
+                  "practice_tutor"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Current Tier"
+          },
+          "offers": {
+            "items": {
+              "$ref": "#/components/schemas/UpgradeOffer"
+            },
+            "title": "Offers",
+            "type": "array"
+          },
+          "pending_reference": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Pending Reference"
+          },
+          "reason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reason"
+          }
+        },
+        "required": [
+          "current_tier",
+          "current_kind",
+          "access_ends_at",
+          "offers",
+          "pending_reference",
+          "reason"
+        ],
+        "title": "UpgradeOptions",
+        "type": "object"
+      },
+      "UpgradeSubmission": {
+        "additionalProperties": false,
+        "properties": {
+          "agreed_tutor": {
+            "default": false,
+            "title": "Agreed Tutor",
+            "type": "boolean"
+          },
+          "payment_method": {
+            "default": "qris",
+            "enum": [
+              "qris",
+              "overseas_transfer"
+            ],
+            "title": "Payment Method",
+            "type": "string"
+          },
+          "plan_id": {
+            "format": "uuid",
+            "title": "Plan Id",
+            "type": "string"
+          },
+          "screenshot": {
+            "$ref": "#/components/schemas/ImageUpload"
+          },
+          "token": {
+            "maxLength": 200,
+            "minLength": 20,
+            "title": "Token",
+            "type": "string"
+          },
+          "website": {
+            "default": "",
+            "maxLength": 200,
+            "title": "Website",
+            "type": "string"
+          }
+        },
+        "required": [
+          "token",
+          "plan_id",
+          "screenshot"
+        ],
+        "title": "UpgradeSubmission",
         "type": "object"
       },
       "UsagePeriod": {
@@ -42689,6 +42966,248 @@
           }
         },
         "summary": "Public: send a new screenshot after a rejection",
+        "tags": [
+          "payments"
+        ]
+      }
+    },
+    "/api/v1/payments/upgrade": {
+      "post": {
+        "operationId": "submitPaymentUpgrade",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpgradeSubmission"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SubmissionResult"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Request Entity Too Large"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Too Many Requests"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Internal Server Error"
+          }
+        },
+        "summary": "Public: pay the difference to upgrade a plan, with the payment screenshot",
+        "tags": [
+          "payments"
+        ]
+      }
+    },
+    "/api/v1/payments/upgrade-options": {
+      "post": {
+        "operationId": "getPaymentUpgradeOptions",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/StatusLookup"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UpgradeOptions"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Request Entity Too Large"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Too Many Requests"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Internal Server Error"
+          }
+        },
+        "summary": "Public: what an upgrade costs, from the token in the parent's private status link",
         "tags": [
           "payments"
         ]

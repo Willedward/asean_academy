@@ -2738,6 +2738,40 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/payments/upgrade": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Public: pay the difference to upgrade a plan, with the payment screenshot */
+        post: operations["submitPaymentUpgrade"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/payments/upgrade-options": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Public: what an upgrade costs, from the token in the parent's private status link */
+        post: operations["getPaymentUpgradeOptions"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/practice-sessions": {
         parameters: {
             query?: never;
@@ -3245,6 +3279,11 @@ export interface components {
             allowed: boolean;
             /** Ends At */
             ends_at: string | null;
+            /**
+             * Plan
+             * @enum {string}
+             */
+            plan: "free" | "practice" | "practice_tutor";
             /** Renewal Due */
             renewal_due: boolean;
             /**
@@ -3705,6 +3744,11 @@ export interface components {
             plan_kind: "monthly" | "until_test";
             /** Plan Label */
             plan_label: string;
+            /**
+             * Plan Tier
+             * @enum {string}
+             */
+            plan_tier: "practice" | "practice_tutor";
             /** Reference */
             reference: string;
             /** Rejection Reason */
@@ -3722,6 +3766,8 @@ export interface components {
             submitted_at: string | null;
             /** Test Date */
             test_date: string | null;
+            /** Upgrade Of Reference */
+            upgrade_of_reference: string | null;
         };
         /** AdminPaymentList */
         AdminPaymentList: {
@@ -3753,6 +3799,11 @@ export interface components {
             price_idr: number;
             /** Test Date */
             test_date: string | null;
+            /**
+             * Tier
+             * @enum {string}
+             */
+            tier: "practice" | "practice_tutor";
             /**
              * Updated At
              * Format: date-time
@@ -8828,6 +8879,11 @@ export interface components {
             plan_kind: "monthly" | "until_test";
             /** Plan Label */
             plan_label: string;
+            /**
+             * Plan Tier
+             * @enum {string}
+             */
+            plan_tier: "practice" | "practice_tutor";
             /** Reference */
             reference: string;
             /** Rejection Reason */
@@ -8841,6 +8897,8 @@ export interface components {
             submitted_at: string | null;
             /** Test Date */
             test_date: string | null;
+            /** Upgrade Of Reference */
+            upgrade_of_reference: string | null;
         };
         /** PaymentSubmission */
         PaymentSubmission: {
@@ -8896,6 +8954,11 @@ export interface components {
             price_idr: number;
             /** Test Date */
             test_date?: string | null;
+            /**
+             * Tier
+             * @enum {string}
+             */
+            tier: "practice" | "practice_tutor";
         };
         /** PlanUpdate */
         PlanUpdate: {
@@ -9261,6 +9324,11 @@ export interface components {
             price_idr: number;
             /** Test Date */
             test_date: string | null;
+            /**
+             * Tier
+             * @enum {string}
+             */
+            tier: "practice" | "practice_tutor";
         };
         /** PublicQuestionResponse */
         PublicQuestionResponse: {
@@ -10602,6 +10670,79 @@ export interface components {
              * @enum {string}
              */
             role: "student" | "content_admin" | "academic_admin";
+        };
+        /** UpgradeOffer */
+        UpgradeOffer: {
+            /**
+             * Access Ends At
+             * Format: date-time
+             */
+            access_ends_at: string;
+            /** Amount Idr */
+            amount_idr: number;
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "monthly" | "until_test";
+            /** Label */
+            label: string;
+            /** Months Left */
+            months_left: number | null;
+            /**
+             * Plan Id
+             * Format: uuid
+             */
+            plan_id: string;
+            /** Price Idr */
+            price_idr: number;
+            /**
+             * Tier
+             * @enum {string}
+             */
+            tier: "practice" | "practice_tutor";
+        };
+        /** UpgradeOptions */
+        UpgradeOptions: {
+            /** Access Ends At */
+            access_ends_at: string | null;
+            /** Current Kind */
+            current_kind: ("monthly" | "until_test") | null;
+            /** Current Tier */
+            current_tier: ("practice" | "practice_tutor") | null;
+            /** Offers */
+            offers: components["schemas"]["UpgradeOffer"][];
+            /** Pending Reference */
+            pending_reference: string | null;
+            /** Reason */
+            reason: string | null;
+        };
+        /** UpgradeSubmission */
+        UpgradeSubmission: {
+            /**
+             * Agreed Tutor
+             * @default false
+             */
+            agreed_tutor: boolean;
+            /**
+             * Payment Method
+             * @default qris
+             * @enum {string}
+             */
+            payment_method: "qris" | "overseas_transfer";
+            /**
+             * Plan Id
+             * Format: uuid
+             */
+            plan_id: string;
+            screenshot: components["schemas"]["ImageUpload"];
+            /** Token */
+            token: string;
+            /**
+             * Website
+             * @default
+             */
+            website: string;
         };
         /** UsagePeriod */
         UsagePeriod: {
@@ -28156,6 +28297,216 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["PaymentStatusView"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Request Entity Too Large */
+            413: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Too Many Requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+        };
+    };
+    submitPaymentUpgrade: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpgradeSubmission"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SubmissionResult"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Request Entity Too Large */
+            413: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Too Many Requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+        };
+    };
+    getPaymentUpgradeOptions: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["StatusLookup"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["UpgradeOptions"];
                 };
             };
             /** @description Bad Request */

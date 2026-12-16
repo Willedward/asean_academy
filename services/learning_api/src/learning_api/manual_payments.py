@@ -44,7 +44,7 @@ from .conventions import current_request_id
 from .dependencies import AdminLearnerDependency, AdminWriteRateLimitDependency, rate_limiter
 from .email_sender import OutgoingEmail, email_sender_for
 from .identity import AuthenticatedLearner
-from .paid_access import add_month, end_of_day
+from .paid_access import TIER_RANK, PlanTier, add_month, end_of_day
 from .payment_emails import (
     EmailKind,
     approved_email,
@@ -54,6 +54,7 @@ from .payment_emails import (
     signup_link,
 )
 from .payment_emails import status_link as parent_status_link
+from .plan_upgrades import CurrentPlan, TargetPlan, UpgradeNotAllowed, quote_upgrade
 
 LOGGER = logging.getLogger("learning_api.manual_payments")
 
@@ -62,6 +63,7 @@ MAX_IMAGE_BYTES = 2 * 1024 * 1024
 UPLOAD_BODY_LIMIT_BYTES = 3_000_000
 UPLOAD_PATHS = frozenset({
     "/api/v1/payments", "/api/v1/payments/status/screenshot", "/api/v1/admin/payment-settings/qris-image",
+    "/api/v1/payments/upgrade",
 })
 IMAGE_TYPES = ("image/jpeg", "image/png", "image/webp")
 SCREENSHOT_RETENTION = timedelta(days=90)
@@ -173,6 +175,7 @@ class Reupload(StatusLookup):
 class PublicPlan(ApiModel):
     plan_id: UUID
     kind: PlanKind
+    tier: PlanTier
     label: str
     price_idr: int
     test_date: date | None
@@ -192,9 +195,12 @@ class PaymentStatusView(ApiModel):
     reference: str
     status: PaymentStatus
     plan_kind: PlanKind
+    plan_tier: PlanTier
     plan_label: str
     test_date: date | None
     amount_idr: int
+    # The reference of the payment this one upgrades, if it is an upgrade.
+    upgrade_of_reference: str | None
     child_email: str
     parent_name: str
     created_at: datetime
@@ -223,9 +229,11 @@ class AdminPayment(ApiModel):
     email_kind: Literal["approved", "rejected"] | None
     email_updated_at: datetime | None
     plan_kind: PlanKind
+    plan_tier: PlanTier
     plan_label: str
     test_date: date | None
     amount_idr: int
+    upgrade_of_reference: str | None
     payment_method: PaymentMethod
     birth_month: str | None
     parent_agreed_on: date
@@ -274,6 +282,8 @@ class ManualPaymentResult(ApiModel):
 
 class PlanCreate(ApiModel):
     kind: PlanKind
+    # Practice (no AI) or Practice + AI Tutor. Fixed once the plan exists: make a new plan to change it.
+    tier: PlanTier
     label: str = Field(min_length=1, max_length=80)
     price_idr: int = Field(ge=1000, le=100_000_000)
     test_date: date | None = None
@@ -296,6 +306,37 @@ class AdminPlan(PublicPlan):
     active: bool
     created_at: datetime
     updated_at: datetime
+
+
+class UpgradeOffer(ApiModel):
+    plan_id: UUID
+    label: str
+    kind: PlanKind
+    tier: PlanTier
+    price_idr: int
+    # What to pay now: only the difference.
+    amount_idr: int
+    months_left: int | None
+    access_ends_at: datetime
+
+
+class UpgradeOptions(ApiModel):
+    current_tier: PlanTier | None
+    current_kind: PlanKind | None
+    access_ends_at: datetime | None
+    offers: list[UpgradeOffer]
+    # An upgrade already waiting for approval.
+    pending_reference: str | None
+    # Why there is nothing to offer, when there isn't.
+    reason: str | None
+
+
+class UpgradeSubmission(StatusLookup):
+    plan_id: UUID
+    agreed_tutor: bool = False
+    payment_method: PaymentMethod = "qris"
+    screenshot: ImageUpload
+    website: str = Field(default="", max_length=200)  # Honeypot.
 
 
 class PaymentSettingsView(ApiModel):
@@ -381,6 +422,7 @@ def _csv_cell(value) -> str:
 
 ADMIN_SELECT = """
     select r.*, p.display_name as student_name, p.id as account_id,
+           (select u.reference from payment_requests u where u.id = r.upgrade_of) as upgrade_of_reference,
            d.email as decided_by_email,
            g.starts_at as access_starts_at, g.ends_at as access_ends_at, g.revoked_at as access_revoked_at,
            i.use_count as invitation_uses, i.revoked_at as invitation_revoked_at,
@@ -441,9 +483,9 @@ class ManualPaymentRepository:
                    from payment_settings where id"""
             ).fetchone()
             plans = connection.execute(
-                """select id as plan_id, kind, label, price_idr, test_date from payment_plans
+                """select id as plan_id, kind, tier, label, price_idr, test_date from payment_plans
                    where active and (test_date is null or test_date >= current_date)
-                   order by kind, test_date nulls first, price_idr"""
+                   order by kind, tier, test_date nulls first, price_idr"""
             ).fetchall()
         return {
             "payments_open": bool(settings["qris_set"]) and bool(plans),
@@ -495,12 +537,12 @@ class ManualPaymentRepository:
             row = connection.execute(
                 """insert into payment_requests (id, status_token_sha256, reference, child_email, parent_name,
                        parent_whatsapp, parent_email, birth_month, parent_agreed_on, parent_notice_version, plan_id,
-                       plan_kind, plan_label, test_date, amount_idr, payment_method, submitted_at)
-                   values (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, now())
+                       plan_kind, plan_tier, plan_label, test_date, amount_idr, payment_method, submitted_at)
+                   values (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, now())
                    returning id, reference""",
                 (payment_id, _digest(token), _reference(), body.child_email, body.parent_name, body.parent_whatsapp,
                  body.parent_email, f"{body.parent_agreement.birth_month}-01", body.parent_agreement.agreed_on,
-                 PRIVACY_NOTICE_VERSION, plan["id"], plan["kind"], plan["label"], plan["test_date"],
+                 PRIVACY_NOTICE_VERSION, plan["id"], plan["kind"], plan["tier"], plan["label"], plan["test_date"],
                  plan["price_idr"], body.payment_method),
             ).fetchone()
             self._store_screenshot(connection, row["id"], body.screenshot.media_type, image)
@@ -545,6 +587,12 @@ class ManualPaymentRepository:
             ).fetchone()
             return self._status_view(connection, row)
 
+    @staticmethod
+    def _reference_of(connection, payment_id) -> str | None:
+        if payment_id is None:
+            return None
+        return connection.execute("select reference from payment_requests where id = %s", (payment_id,)).fetchone()["reference"]
+
     def _status_view(self, connection, row: dict) -> dict:
         grant = connection.execute(
             "select starts_at, ends_at, revoked_at from payment_access_grants where payment_request_id = %s",
@@ -563,9 +611,11 @@ class ManualPaymentRepository:
             "reference": row["reference"],
             "status": row["status"],
             "plan_kind": row["plan_kind"],
+            "plan_tier": row["plan_tier"],
             "plan_label": row["plan_label"],
             "test_date": row["test_date"],
             "amount_idr": row["amount_idr"],
+            "upgrade_of_reference": self._reference_of(connection, row["upgrade_of"]),
             "child_email": row["child_email"],
             "parent_name": row["parent_name"],
             "created_at": row["created_at"],
@@ -602,9 +652,11 @@ class ManualPaymentRepository:
             "email_kind": row["email_kind"],
             "email_updated_at": row["email_updated_at"],
             "plan_kind": row["plan_kind"],
+            "plan_tier": row["plan_tier"],
             "plan_label": row["plan_label"],
             "test_date": row["test_date"],
             "amount_idr": row["amount_idr"],
+            "upgrade_of_reference": row["upgrade_of_reference"],
             "payment_method": row["payment_method"],
             "birth_month": row["birth_month"].strftime("%Y-%m") if row["birth_month"] else None,
             "parent_agreed_on": row["parent_agreed_on"],
@@ -702,6 +754,139 @@ class ManualPaymentRepository:
             raise PaymentError("test_date_passed", "The test date for this plan has passed.", 409)
         return now, ends
 
+    # ------------------------------------------------------------------------------------ upgrades
+
+    @staticmethod
+    def current_plan(connection, root_id, now: datetime) -> CurrentPlan | None:
+        """The plan a first payment opened, with the upgrades approved on it, or None when it has no live access."""
+        rows = connection.execute(
+            """select r.id, r.upgrade_of, r.plan_kind, r.plan_tier, r.amount_idr, g.starts_at, g.ends_at
+               from payment_requests r join payment_access_grants g on g.payment_request_id = r.id
+               where (r.id = %s or r.upgrade_of = %s) and r.status = 'approved' and g.revoked_at is null
+               order by r.decided_at, r.created_at""",
+            (root_id, root_id),
+        ).fetchall()
+        if not any(row["upgrade_of"] is None for row in rows):
+            return None  # The first payment itself is not approved, or was refunded.
+        plan = CurrentPlan(
+            kind=rows[-1]["plan_kind"],
+            tier=max((row["plan_tier"] for row in rows), key=TIER_RANK.__getitem__),
+            paid_idr=sum(row["amount_idr"] for row in rows),
+            starts_at=min(row["starts_at"] for row in rows),
+            ends_at=max(row["ends_at"] for row in rows),
+        )
+        return plan if plan.ends_at > now else None
+
+    def _target(self, plan: dict) -> TargetPlan:
+        ends = end_of_day(plan["test_date"], self.timezone) if plan["kind"] == "until_test" else None
+        return TargetPlan(kind=plan["kind"], tier=plan["tier"], price_idr=plan["price_idr"], ends_at=ends)
+
+    def _root(self, connection, token: str, *, lock: bool = False) -> dict:
+        row = self._by_token(connection, token)
+        root_id = row["upgrade_of"] or row["id"]
+        return connection.execute(
+            "select * from payment_requests where id = %s" + (" for update" if lock else ""), (root_id,)
+        ).fetchone()
+
+    def upgrade_options(self, token: str, now: datetime | None = None) -> dict:
+        now = now or datetime.now(UTC)
+        with self._connect() as connection:
+            root = self._root(connection, token)
+            current = self.current_plan(connection, root["id"], now)
+            pending = connection.execute(
+                """select reference from payment_requests where upgrade_of = %s and status = 'awaiting_approval'
+                   limit 1""",
+                (root["id"],),
+            ).fetchone()
+            empty = {"current_tier": None, "current_kind": None, "access_ends_at": None, "offers": [],
+                     "pending_reference": pending["reference"] if pending else None}
+            if current is None:
+                return {**empty, "reason": "This plan isn't active, so there is nothing to upgrade."}
+            plans = connection.execute(
+                """select * from payment_plans where active and (test_date is null or test_date >= current_date)
+                   order by kind, tier, price_idr"""
+            ).fetchall()
+        offers = []
+        for plan in plans:
+            try:
+                quote = quote_upgrade(current, self._target(plan), now)
+            except UpgradeNotAllowed:
+                continue
+            offers.append({"plan_id": plan["id"], "label": plan["label"], "kind": plan["kind"], "tier": plan["tier"],
+                           "price_idr": plan["price_idr"], "amount_idr": quote.amount_idr,
+                           "months_left": quote.months_left, "access_ends_at": quote.ends_at})
+        return {**empty, "current_tier": current.tier, "current_kind": current.kind,
+                "access_ends_at": current.ends_at, "offers": offers,
+                "reason": None if offers else "You already have the biggest plan."}
+
+    def submit_upgrade(self, body: UpgradeSubmission, image: bytes, now: datetime | None = None) -> dict:
+        now = now or datetime.now(UTC)
+        payment_id = uuid4()
+        with self._connect() as connection:
+            self.housekeeping(connection)
+            root = self._root(connection, body.token, lock=True)
+            settings = connection.execute(
+                """select qris_image is null as missing, overseas_enabled and overseas_details is not null as overseas
+                   from payment_settings where id"""
+            ).fetchone()
+            if settings["missing"]:
+                raise PaymentError("payments_not_open", "Payments are not open yet.", 409)
+            if body.payment_method == "overseas_transfer" and not settings["overseas"]:
+                raise PaymentError("overseas_unavailable", "Paying from outside Indonesia isn't offered right now.", 409)
+            plan = connection.execute(
+                """select * from payment_plans where id = %s and active
+                   and (test_date is null or test_date >= current_date)""",
+                (body.plan_id,),
+            ).fetchone()
+            if plan is None:
+                raise PaymentError("plan_unavailable", "That plan is no longer available. Reload the page.", 409)
+            if plan["tier"] == "practice_tutor" and not body.agreed_tutor:
+                raise PaymentError("tutor_agreement_required", "Tick the box about the AI tutor first.", 422)
+            if connection.execute(
+                "select 1 from payment_requests where upgrade_of = %s and status = 'awaiting_approval'", (root["id"],)
+            ).fetchone():
+                raise PaymentError("upgrade_pending", "An upgrade is already waiting for us to check it.", 409)
+            current = self.current_plan(connection, root["id"], now)
+            if current is None:
+                raise PaymentError("upgrade_plan_ended", "This plan isn't active, so there is nothing to upgrade.", 409)
+            try:
+                quote = quote_upgrade(current, self._target(plan), now)
+            except UpgradeNotAllowed as exc:
+                raise PaymentError(exc.code, str(exc), 409) from exc
+            token = status_token(self.secret, payment_id) if root["parent_email"] else secrets.token_urlsafe(32)
+            row = connection.execute(
+                """insert into payment_requests (id, status_token_sha256, reference, child_email, parent_name,
+                       parent_whatsapp, parent_email, birth_month, parent_agreed_on, parent_notice_version, plan_id,
+                       plan_kind, plan_tier, plan_label, test_date, amount_idr, payment_method, upgrade_of, submitted_at)
+                   values (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, now())
+                   returning id, reference""",
+                (payment_id, _digest(token), _reference(), root["child_email"], root["parent_name"],
+                 root["parent_whatsapp"], root["parent_email"], root["birth_month"], root["parent_agreed_on"],
+                 root["parent_notice_version"], plan["id"], plan["kind"], plan["tier"], plan["label"],
+                 plan["test_date"], quote.amount_idr, body.payment_method, root["id"]),
+            ).fetchone()
+            self._store_screenshot(connection, row["id"], body.screenshot.media_type, image)
+        return {"status_token": token, "reference": row["reference"]}
+
+    def upgrade_window(self, connection, row: dict, now: datetime) -> tuple[datetime, datetime]:
+        """An approved upgrade opens its tier from now until the plan's end date (or the test, from monthly)."""
+        current = self.current_plan(connection, row["upgrade_of"], now)
+        if current is None:
+            raise PaymentError("upgrade_plan_ended", "The plan this upgrades has ended or was refunded.", 409)
+        plan = connection.execute("select * from payment_plans where id = %s", (row["plan_id"],)).fetchone()
+        target = self._target({**plan, "kind": row["plan_kind"], "tier": row["plan_tier"],
+                               "test_date": row["test_date"]})
+        try:
+            quote = quote_upgrade(current, target, now)
+        except UpgradeNotAllowed as exc:
+            if exc.code != "upgrade_nothing_to_pay":
+                raise PaymentError(exc.code, str(exc), 409) from exc
+            # The price was fixed when the parent paid; only the window matters now.
+            start = max(now, current.starts_at)
+            ends = target.ends_at if target.kind != current.kind and target.ends_at else current.ends_at
+            return start, ends
+        return quote.starts_at, quote.ends_at
+
     def _invite(self, connection, admin: AuthenticatedLearner, row: dict, request_id: str) -> dict:
         """The same student invitation admins create today, carrying the parent agreement from the form."""
         generation = row["invitation_generation"] + 1
@@ -779,7 +964,10 @@ class ManualPaymentRepository:
         connection.execute("select pg_advisory_xact_lock(hashtextextended(%s, 0))",
                            (f"payment-email:{row['child_email']}",))
         student_id = self._student_for(connection, row["child_email"])
-        starts, ends = self.grant_window(connection, row, student_id, now)
+        if row["upgrade_of"] is not None:
+            starts, ends = self.upgrade_window(connection, row, now)
+        else:
+            starts, ends = self.grant_window(connection, row, student_id, now)
         row = connection.execute(
             """update payment_requests set status = 'approved', decided_by = %s, decided_at = %s,
                    student_id = %s, admin_note = coalesce(%s, admin_note), rejection_reason = null, updated_at = now()
@@ -787,11 +975,12 @@ class ManualPaymentRepository:
             (admin.learner_id, now, student_id, note, row["id"]),
         ).fetchone()
         connection.execute(
-            """insert into payment_access_grants (student_id, child_email, payment_request_id, starts_at, ends_at)
-               values (%s, %s, %s, %s, %s)""",
-            (student_id, row["child_email"], row["id"], starts, ends),
+            """insert into payment_access_grants (student_id, child_email, payment_request_id, starts_at, ends_at, tier)
+               values (%s, %s, %s, %s, %s, %s)""",
+            (student_id, row["child_email"], row["id"], starts, ends, row["plan_tier"]),
         )
-        if student_id is None:
+        # An upgrade adds to a plan the child already has: its first payment made the invitation.
+        if student_id is None and row["upgrade_of"] is None:
             self._invite(connection, admin, row, request_id)
         self._queue_email(connection, row, "approved", notify)
 
@@ -894,11 +1083,11 @@ class ManualPaymentRepository:
             row = connection.execute(
                 """insert into payment_requests (status_token_sha256, reference, child_email, parent_name,
                        parent_whatsapp, parent_email, birth_month, parent_agreed_on, parent_notice_version, plan_id,
-                       plan_kind, plan_label, test_date, amount_idr, created_by)
-                   values (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s) returning *""",
+                       plan_kind, plan_tier, plan_label, test_date, amount_idr, created_by)
+                   values (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s) returning *""",
                 (_digest(token), _reference(), body.child_email, body.parent_name, body.parent_whatsapp,
                  body.parent_email, f"{body.parent_agreement.birth_month}-01", body.parent_agreement.agreed_on,
-                 PRIVACY_NOTICE_VERSION, plan["id"], plan["kind"], plan["label"], plan["test_date"],
+                 PRIVACY_NOTICE_VERSION, plan["id"], plan["kind"], plan["tier"], plan["label"], plan["test_date"],
                  plan["price_idr"], admin.learner_id),
             ).fetchone()
             self._activate(connection, admin, row, request_id, note=body.note, notify=notify)
@@ -912,8 +1101,8 @@ class ManualPaymentRepository:
         out = io.StringIO()
         writer = csv.writer(out)
         columns = ["reference", "status", "created_at", "submitted_at", "decided_at", "decided_by_email",
-                   "child_email", "parent_name", "parent_whatsapp", "parent_email", "plan_label", "plan_kind", "test_date",
-                   "amount_idr", "payment_method", "access_starts_at", "access_ends_at", "access_revoked_at", "rejection_reason",
+                   "child_email", "parent_name", "parent_whatsapp", "parent_email", "plan_label", "plan_kind", "plan_tier", "test_date",
+                   "amount_idr", "upgrade_of_reference", "payment_method", "access_starts_at", "access_ends_at", "access_revoked_at", "rejection_reason",
                    "admin_note"]
         writer.writerow(columns)
         for row in rows:
@@ -934,7 +1123,7 @@ class ManualPaymentRepository:
                       overseas_details from payment_settings where id"""
         ).fetchone()
         plans = connection.execute(
-            """select id as plan_id, kind, label, price_idr, test_date, active, created_at, updated_at
+            """select id as plan_id, kind, tier, label, price_idr, test_date, active, created_at, updated_at
                from payment_plans order by active desc, kind, test_date nulls first, created_at"""
         ).fetchall()
         return {**row, "plans": plans}
@@ -942,8 +1131,9 @@ class ManualPaymentRepository:
     def create_plan(self, admin, body: PlanCreate, request_id: str) -> dict:
         with self._connect() as connection:
             plan = connection.execute(
-                "insert into payment_plans (kind, label, price_idr, test_date) values (%s, %s, %s, %s) returning id",
-                (body.kind, " ".join(body.label.split()), body.price_idr, body.test_date),
+                """insert into payment_plans (kind, tier, label, price_idr, test_date) values (%s, %s, %s, %s, %s)
+                   returning id""",
+                (body.kind, body.tier, " ".join(body.label.split()), body.price_idr, body.test_date),
             ).fetchone()
             self._audit(connection, admin, "plan_create", request_id, plan_id=plan["id"],
                         details=body.model_dump(mode="json"))
@@ -1092,6 +1282,25 @@ def submit_payment(body: PaymentSubmission, request: Request) -> SubmissionResul
 def payment_status(body: StatusLookup, request: Request) -> PaymentStatusView:
     _limit(request, "payment_status_ip", _address(request))
     return _safe(lambda: _repository(request).status(body.token))
+
+
+@router.post("/payments/upgrade-options", operation_id="getPaymentUpgradeOptions", response_model=UpgradeOptions,
+             summary="Public: what an upgrade costs, from the token in the parent's private status link")
+def upgrade_options(body: StatusLookup, request: Request) -> UpgradeOptions:
+    _limit(request, "payment_status_ip", _address(request))
+    return _safe(lambda: _repository(request).upgrade_options(body.token))
+
+
+@router.post("/payments/upgrade", operation_id="submitPaymentUpgrade", response_model=SubmissionResult,
+             status_code=201, summary="Public: pay the difference to upgrade a plan, with the payment screenshot")
+def submit_upgrade(body: UpgradeSubmission, request: Request) -> SubmissionResult:
+    _limit(request, "payment_submit_ip", _address(request))
+    if body.website:  # The honeypot.
+        return SubmissionResult(status_token=secrets.token_urlsafe(32), reference=_reference())
+    image = _safe(lambda: decode_image(body.screenshot))
+    result = _safe(lambda: _repository(request).submit_upgrade(body, image))
+    LOGGER.info("payment_upgrade_submitted", extra={"request_id": current_request_id(request)})
+    return result
 
 
 @router.post("/payments/status/screenshot", operation_id="reuploadPaymentScreenshot",

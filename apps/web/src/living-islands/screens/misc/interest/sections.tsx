@@ -22,8 +22,6 @@ export type T = (en: string, id: string) => string;
 /** Waiting on the founders (A108 to A112). The founders themselves are in ./founders-content.ts. */
 export const PH = {
   month: { en: "[BETA MONTH]", id: "[BULAN BETA]" },
-  tutorPrice: "Rp [X]",
-  packPrice: "Rp [Y]",
   helper: "[ALUMNI NAME]",
   helperYear: "[YEAR]",
   wa: "[WHATSAPP NUMBER]",
