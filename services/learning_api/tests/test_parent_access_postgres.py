@@ -18,23 +18,23 @@ def payment(url, *, email, student=None, status="approved", days_left=None, labe
     now = datetime.now(UTC)
     with psycopg.connect(url) as connection:
         plan = connection.execute(
-            "insert into payment_plans (kind, label, price_idr) values ('monthly', %s, 299000) returning id", (label,)
+            "insert into payment_plans (kind, tier, label, price_idr) values ('monthly', 'practice_tutor', %s, 299000) returning id", (label,)
         ).fetchone()[0]
         decided = None if status == "awaiting_approval" else now - timedelta(days=age_days)
         reference = "NSP-" + "".join(secrets.choice("ABCDEFGHJKLMNPQRSTUVWXYZ23456789") for _ in range(6))
         request_id = connection.execute(
             """insert into payment_requests (status_token_sha256, reference, child_email, parent_name, parent_whatsapp,
-                   parent_agreed_on, parent_notice_version, plan_id, plan_kind, plan_label, amount_idr, status,
+                   parent_agreed_on, parent_notice_version, plan_id, plan_kind, plan_tier, plan_label, amount_idr, status,
                    rejection_reason, decided_at, submitted_at, student_id)
-               values (%s, %s, %s, 'Ibu Rahma', '+6281234567890', current_date, 'v1', %s, 'monthly', %s, 299000, %s,
+               values (%s, %s, %s, 'Ibu Rahma', '+6281234567890', current_date, 'v1', %s, 'monthly', 'practice_tutor', %s, 299000, %s,
                        %s, %s, %s, %s) returning id""",
             (hashlib.sha256(secrets.token_bytes(16)).hexdigest(), reference, email, plan, label, status,
              "Unreadable" if status == "rejected" else None, decided, now - timedelta(days=age_days), student),
         ).fetchone()[0]
         if days_left is not None:
             connection.execute(
-                """insert into payment_access_grants (student_id, child_email, payment_request_id, starts_at, ends_at)
-                   values (%s, %s, %s, %s, %s)""",
+                """insert into payment_access_grants (student_id, child_email, payment_request_id, starts_at, ends_at, tier)
+                   values (%s, %s, %s, %s, %s, 'practice_tutor')""",
                 (student, email, request_id, now - timedelta(days=20), now + timedelta(days=days_left)),
             )
     return reference
