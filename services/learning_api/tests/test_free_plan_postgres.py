@@ -131,19 +131,22 @@ def test_five_worked_solutions_a_week_then_monday_resets(world):  # noqa: F811
         assert response.json()["solution"]
         assert request(on, "GET", "/api/v1/me").json()["access"]["worked_solutions_left"] == left
 
-    refused = give_up_current(on, url, session)
-    assert refused.status_code == 403 and code(refused) == "worked_solution_limit_reached"
-    resets_at = datetime.fromisoformat(refused.json()["error"]["details"]["resets_at"])
+    # The 6th: the question is still skipped, but without its solution, and the skip is not counted.
+    skipped = give_up_current(on, url, session)
+    assert skipped.status_code == 200, skipped.text
+    assert skipped.json()["solution"] is None
+    resets_at = datetime.fromisoformat(skipped.json()["solution_withheld_until"])
     # Monday 00:00 in the learner's timezone (Asia/Jakarta, UTC+7), within the next week.
     local = resets_at.astimezone(ZoneInfo("Asia/Jakarta"))
     assert local.weekday() == 0 and (local.hour, local.minute) == (0, 0)
     assert timedelta(0) < resets_at - datetime.now(UTC) <= timedelta(days=7)
-    # Refused means nothing was used: the question is still pending.
     with psycopg.connect(url) as connection:
-        pending = connection.execute(
-            "select count(*) from session_questions where practice_session_id = %s and status = 'pending'",
-            (session,)).fetchone()[0]
-    assert pending == 1
+        shown = connection.execute(
+            """select solution_shown, count(*) from session_questions
+               where practice_session_id = %s and status = 'gave_up' group by 1 order by 1""",
+            (session,)).fetchall()
+    assert shown == [(False, 1), (True, 5)]
+    assert request(on, "GET", "/api/v1/me").json()["access"]["worked_solutions_left"] == 0
     # Hints stay free.
     question = request(on, "GET", f"/api/v1/practice-sessions/{session}/next").json()["question"]
     hint = request(on, "POST", f"/api/v1/practice-sessions/{session}/questions/{question['stable_key']}/hints/1")
@@ -155,7 +158,8 @@ def test_five_worked_solutions_a_week_then_monday_resets(world):  # noqa: F811
             """update session_questions set resolved_at = resolved_at - interval '7 days'
                where practice_session_id = %s and status = 'gave_up'""", (session,))
     assert request(on, "GET", "/api/v1/me").json()["access"]["worked_solutions_left"] == 5
-    assert give_up_current(on, url, session).status_code == 200
+    again = give_up_current(on, url, session)
+    assert again.status_code == 200 and again.json()["solution"]
 
 
 def test_week_runs_monday_to_monday_in_the_learner_timezone(world):  # noqa: F811

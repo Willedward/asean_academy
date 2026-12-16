@@ -20,7 +20,6 @@ from ..dependencies import (
     require_plan,
     worked_solution_limit,
 )
-from ..paid_access import WorkedSolutionLimitReached
 from ..practice_contracts import (
     AttemptResponse,
     CreatePracticeSessionRequest,
@@ -168,22 +167,13 @@ async def give_up(
     request: Request,
     learner: EnrolledLearnerDependency,
 ) -> GiveUpResponse:
-    # The free plan: 5 worked solutions a week, counted and checked in the give-up's own transaction.
+    # The free plan: 5 worked solutions a week, counted in the give-up's own transaction. At the limit the
+    # question is still skipped, without its solution (solution is None, solution_withheld_until set).
     limit = worked_solution_limit(request, learner)
-    try:
-        return _safe(
-            lambda: service.give_up(
-                session_id=str(session_id),
-                question_key=question_key,
-                solution_limit=limit,
-            )
+    return _safe(
+        lambda: service.give_up(
+            session_id=str(session_id),
+            question_key=question_key,
+            solution_limit=limit,
         )
-    except WorkedSolutionLimitReached as exc:
-        raise HTTPException(
-            status_code=403,
-            detail={
-                "code": "worked_solution_limit_reached",
-                "message": "You've used this week's 5 worked solutions. More on Monday, and hints are still free.",
-                "details": {"resets_at": exc.resets_at.isoformat()},
-            },
-        ) from exc
+    )

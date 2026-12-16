@@ -12643,7 +12643,26 @@
         "additionalProperties": false,
         "properties": {
           "solution": {
-            "$ref": "#/components/schemas/SolutionResponse"
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/SolutionResponse"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "solution_withheld_until": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Solution Withheld Until"
           },
           "status": {
             "const": "gave_up",

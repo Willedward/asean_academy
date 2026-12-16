@@ -167,12 +167,6 @@ class WorkedSolutionLimit:
     until: datetime
 
 
-class WorkedSolutionLimitReached(Exception):
-    def __init__(self, resets_at: datetime):
-        super().__init__("This week's worked solutions are used up.")
-        self.resets_at = resets_at
-
-
 def week_window(now: datetime, timezone: str) -> tuple[datetime, datetime]:
     """(this week's Monday 00:00, next Monday 00:00) in the learner's timezone, as UTC moments."""
     zone = ZoneInfo(timezone)
@@ -189,7 +183,7 @@ def worked_solutions_used(connection, student_id: str, since: datetime, until: d
     row = connection.execute(
         """select count(*) as used from session_questions assigned
            join practice_sessions sessions on sessions.id = assigned.practice_session_id
-           where sessions.student_id = %s and assigned.status = 'gave_up'
+           where sessions.student_id = %s and assigned.status = 'gave_up' and assigned.solution_shown
              and assigned.resolved_at >= %s and assigned.resolved_at < %s""",
         (student_id, since, until),
     ).fetchone()

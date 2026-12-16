@@ -185,12 +185,14 @@ export function PracticePaper({ questions, mode, pill, stage, xp: xp0, onClose, 
   };
   const liveGiveUp = async () => {
     if (!live || !live.solutionAvailable) return;
-    if (!(await live.showSolution())) return;
-    planStore.useSolution(); /* the free plan's count on screen; the server keeps the real one */
-    const next = ps.map((s): PartState => (s.st === "right" ? s : { ...s, st: "shown", work: 1, msg: null }));
+    const outcome = await live.showSolution();
+    if (!outcome) return;
+    const skipped = outcome === "skipped";
+    if (!skipped) planStore.useSolution(); /* the free plan's count on screen; the server keeps the real one */
+    const next = ps.map((s): PartState => (s.st === "right" ? s : { ...s, st: "shown", work: skipped ? 0 : 1, noSol: skipped, msg: null }));
     setPs(next); setRoll(0);
     playSfx("showMe");
-    setSay({ text: "No problem. Let's walk through it one line at a time.", happy: false });
+    setSay({ text: skipped ? "Skipped. This week's 5 worked solutions are used up, so read the hints again. More on Monday." : "No problem. Let's walk through it one line at a time.", happy: false });
     finishQ(next);
   };
 
