@@ -333,9 +333,8 @@ export const LANDING_CSS = `
 .in-desk .nx .fd-journal { padding:96px 0 88px }
 .nx .fd-journal .fd-stack { gap:28px }
 .nx .fd-jhead { display:flex;justify-content:space-between;align-items:baseline;gap:20px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:20px }
-.nx .fd-journal h2:where(:not(.nk *)), .nx .fd-before h2:where(:not(.nk *)) { font-weight:500;font-size:32px;line-height:1.15;letter-spacing:-.01em }
+.nx .fd-journal h2:where(:not(.nk *)) { font-weight:500;font-size:32px;line-height:1.15;letter-spacing:-.01em }
 .in-desk .nx .fd-journal h2:where(:not(.nk *)) { font-size:42px }
-.in-desk .nx .fd-before h2:where(:not(.nk *)) { font-size:38px }
 .nx .fd-jhead em { font-style:italic;color:var(--teal-d) }
 .nx .fd-jhead .soft { font-size:15px }
 .nx .fd-strip { display:flex;gap:28px;overflow-x:auto;padding:0 0 18px;align-items:flex-start;scroll-snap-type:x proximity;scrollbar-width:thin }
@@ -348,17 +347,6 @@ export const LANDING_CSS = `
 .nx .fd-fig figcaption { display:flex;flex-direction:column;gap:2px }
 .nx .fd-when { font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--teal-d);font-weight:700 }
 .nx .fd-cap { font-family:Fraunces,Georgia,serif;font-size:18px;line-height:1.4 }
-.nx .fd-before { padding:0 0 64px }
-.in-desk .nx .fd-before { padding:0 0 104px }
-.nx .fd-before.alone { padding-top:56px }
-.in-desk .nx .fd-before.alone { padding-top:96px }
-.nx .fd-before-grid { display:grid;gap:28px;border-top:1px solid var(--line);padding-top:40px }
-.nx .fd-before.alone .fd-before-grid { border-top:0;padding-top:0 }
-.in-desk .nx .fd-before-grid { grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:56px;padding-top:56px }
-.nx .fd-before-head { display:flex;flex-direction:column;gap:10px }
-.nx .fd-points p:where(:not(.nk *)) { padding:20px 0;border-bottom:1px solid var(--line);max-width:none }
-.nx .fd-points p:first-child { padding-top:0 }
-.nx .fd-points p:last-child { padding-bottom:0;border-bottom:0 }
 .nx .fd-band { background:var(--ink2);color:var(--on-ink);padding:48px 0 }
 .in-desk .nx .fd-band { padding:64px 0 }
 .nx .fd-band-row { display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap }

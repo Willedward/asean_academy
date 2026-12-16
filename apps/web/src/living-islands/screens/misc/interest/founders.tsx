@@ -65,7 +65,6 @@ export function FoundersSection({ lang, onCheck, content = FOUNDERS }: { lang: L
   const first = paras.slice(0, L.shownBeforeMore), rest = paras.slice(L.shownBeforeMore);
   const signers = c.founders.filter((f) => ready(f.signature));
   const journal = readyJournal(c.journal.entries);
-  const points = c.beforeYouApply.points.filter((p) => s(p.lead));
   const more = lang === "id" ? "Baca surat lengkapnya" : "Read the full letter";
   const less = lang === "id" ? "Tutup" : "Show less";
   const sigBlock = (
@@ -128,22 +127,6 @@ export function FoundersSection({ lang, onCheck, content = FOUNDERS }: { lang: L
                   <figcaption><span className="fd-when">{s(e.when)}</span><span className="fd-cap">{s(e.caption)}</span></figcaption>
                 </figure>
               ))}
-            </div>
-          </div>
-        </section>
-      )}
-
-      {points.length > 0 && (
-        <section className={`cream fd-before${journal.length ? "" : " alone"}`} aria-labelledby="nx-before">
-          <div className="w">
-            <div className="fd-before-grid">
-              <div className="fd-before-head">
-                <h2 id="nx-before">{s(c.beforeYouApply.title)}</h2>
-                {s(c.beforeYouApply.lede) && <p className="soft">{s(c.beforeYouApply.lede)}</p>}
-              </div>
-              <div className="fd-points">
-                {points.map((p) => <p key={p.lead.en}><b>{s(p.lead)}</b>{s(p.detail) && <> {s(p.detail)}</>}</p>)}
-              </div>
             </div>
           </div>
         </section>
