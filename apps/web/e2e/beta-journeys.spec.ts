@@ -52,7 +52,7 @@ async function onboard(
 }
 
 async function continueFromReadiness(page: Page) {
-  await page.waitForURL(/\/(?:diagnostics|islands\/readiness)$/);
+  await page.waitForURL(/\/(?:diagnostics|home\/readiness)$/);
   if (new URL(page.url()).pathname === "/home/readiness") {
     await page.getByRole("button", { name: "Do it later" }).click();
     await page.waitForURL("**/home");
