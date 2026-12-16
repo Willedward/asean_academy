@@ -16,8 +16,8 @@ type Length = "monthly" | "until_test";
 type T = (en: string, id: string) => string;
 
 export const PRICES = {
-  practice: { monthly: 250_000, until_test: 800_000, perMonth: 200_000 },
-  practice_tutor: { monthly: 500_000, until_test: 1_700_000, perMonth: 425_000 },
+  practice: { monthly: 299_000, until_test: 996_000, perMonth: 249_000 },
+  practice_tutor: { monthly: 549_000, until_test: 1_900_000, perMonth: 475_000 },
 } as const;
 
 /** "Rp 250.000". */

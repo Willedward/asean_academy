@@ -8,8 +8,8 @@ const card = (name: string) => screen.getByRole("article", { name });
 describe("PlansPage", () => {
   it("shows the monthly prices and sends each paid plan to /pay with it picked", () => {
     render(<PlansPage />);
-    expect(screen.getByTestId("price-practice")).toHaveTextContent("Rp 250.000");
-    expect(screen.getByTestId("price-tutor")).toHaveTextContent("Rp 500.000");
+    expect(screen.getByTestId("price-practice")).toHaveTextContent("Rp 299.000");
+    expect(screen.getByTestId("price-tutor")).toHaveTextContent("Rp 549.000");
     expect(within(card("Practice")).getByRole("link", { name: "Choose Practice" })).toHaveAttribute("href", "/pay?plan=practice&length=monthly");
     expect(within(card("Practice + AI Tutor")).getByRole("link", { name: "Choose Practice + AI Tutor" }))
       .toHaveAttribute("href", "/pay?plan=practice_tutor&length=monthly");
@@ -20,10 +20,10 @@ describe("PlansPage", () => {
     render(<PlansPage />);
     fireEvent.click(screen.getByRole("radio", { name: /Until the April test/ }));
     expect(screen.getByRole("radio", { name: /Until the April test/ })).toHaveAttribute("aria-checked", "true");
-    expect(screen.getByTestId("price-practice")).toHaveTextContent("Rp 200.000");
-    expect(screen.getByTestId("price-tutor")).toHaveTextContent("Rp 425.000");
-    expect(screen.getByText("Rp 800.000 paid once, covers you until the April test")).toBeInTheDocument();
-    expect(screen.getByText("Rp 1.700.000 paid once, covers you until the April test")).toBeInTheDocument();
+    expect(screen.getByTestId("price-practice")).toHaveTextContent("Rp 249.000");
+    expect(screen.getByTestId("price-tutor")).toHaveTextContent("Rp 475.000");
+    expect(screen.getByText("Rp 996.000 paid once, covers you until the April test")).toBeInTheDocument();
+    expect(screen.getByText("Rp 1.900.000 paid once, covers you until the April test")).toBeInTheDocument();
     expect(within(card("Practice")).getByRole("link", { name: "Choose Practice" })).toHaveAttribute("href", "/pay?plan=practice&length=until_test");
   });
 
