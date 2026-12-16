@@ -12,7 +12,6 @@
  *   - Any text that still has a [bracket] in it, in either language. Write the real words to make it appear.
  *   - A journal entry without a photo, or with bracket text. If no entry is ready, the whole journal is hidden.
  *   - A missing quote (leave `quote` out). A missing portrait shows the founder's first letter in a circle.
- *   - A "Before you apply" point whose `detail` still has brackets shows only its bold first words.
  * ---------------------------------------------------------------------------------------------- */
 
 /** One text in both languages. */
@@ -66,7 +65,6 @@ export type FoundersContent = {
   };
   founders: Founder[];
   journal: { title: Text; years: Text; scrollHint: Text; entries: JournalEntry[] };
-  beforeYouApply: { title: Text; lede: Text; points: { lead: Text; detail?: Text }[] };
   check: { title: Text; line: Text; button: Text };
 };
 
@@ -165,25 +163,6 @@ export const FOUNDERS: FoundersContent = {
       { photo: "", shape: "tall", alt: { en: "Friends across ASEAN", id: "Teman dari seluruh ASEAN" }, when: { en: "[Year] · William", id: "[Tahun] · William" }, caption: { en: "[Friends from which countries, and what you still do together.]", id: "[Teman dari negara mana saja, dan apa yang masih kalian lakukan bersama.]" } },
       { photo: "", shape: "wide", alt: { en: "Going home for the holidays", id: "Pulang kampung saat liburan" }, when: { en: "[Year] · Alvaro", id: "[Tahun] · Alvaro" }, caption: { en: "[What had changed in you.]", id: "[Apa yang berubah dalam dirimu.]" } },
       { photo: "", shape: "tall", alt: { en: "Now, at NUS", id: "Sekarang, di NUS" }, when: { en: "2026 · Both", id: "2026 · Berdua" }, caption: { en: "[Where you are today.]", id: "[Di mana kalian sekarang.]" } },
-    ],
-  },
-
-  beforeYouApply: {
-    title: { en: "Before you apply", id: "Sebelum mendaftar" },
-    lede: { en: "What we'd tell a friend's family.", id: "Yang akan kami sampaikan kepada keluarga sahabat kami sendiri." },
-    points: [
-      {
-        lead: { en: "It's competitive.", id: "Persaingannya ketat." },
-        detail: { en: "We can't promise a place, and nobody honestly can.", id: "Kami tidak bisa menjanjikan tempat, dan tidak ada yang bisa menjanjikannya dengan jujur." },
-      },
-      {
-        lead: { en: "Your child lives far from home at 14 or 15.", id: "Anak Anda tinggal jauh dari rumah di usia 14 atau 15 tahun." },
-        detail: { en: "[How your families coped.]", id: "[Bagaimana keluarga kami menghadapinya.]" },
-      },
-      {
-        lead: { en: "Results keep mattering.", id: "Nilai tetap penting." },
-        detail: { en: "The ASEAN Scholarship is renewed every year, based on how your child does at school.", id: "Beasiswa ASEAN diperpanjang setiap tahun, berdasarkan prestasi anak Anda di sekolah." },
-      },
     ],
   },
 

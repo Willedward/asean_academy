@@ -89,7 +89,7 @@ describe("the founders block", () => {
     expect(screen.getByText("Salam hangat,")).toBeVisible();
   });
 
-  it("shows a journal entry once it has a photo, and only the bold words of an unfinished point", () => {
+  it("shows a journal entry once it has a photo", () => {
     const content: FoundersContent = {
       ...FOUNDERS,
       journal: { ...FOUNDERS.journal, entries: [entry({ caption: { en: "Our first week.", id: "Minggu pertama kami." } }), ...FOUNDERS.journal.entries] },
@@ -98,7 +98,6 @@ describe("the founders block", () => {
     expect(container.querySelector("#nx-journal")).not.toBeNull();
     expect(container.querySelectorAll("figure")).toHaveLength(1);
     expect(screen.getByText("Our first week.")).toBeInTheDocument();
-    expect(screen.getByText("Your child lives far from home at 14 or 15.").parentElement?.textContent).toBe("Your child lives far from home at 14 or 15.");
     expect(container.textContent).not.toMatch(/[[\]]/);
   });
 
@@ -118,7 +117,7 @@ describe("the landing page", () => {
       const ids = [...container.querySelectorAll("section[aria-labelledby]")].map((s) => s.getAttribute("aria-labelledby"));
       expect(ids.indexOf("nx-team")).toBe(ids.indexOf("nx-dates") + 1);
       /* the founders' part of the page: no bracket text (the hero's [BETA MONTH] chip is a known placeholder) */
-      for (const id of ["nx-team", "nx-before", "nx-check"]) expect(container.querySelector(`section[aria-labelledby=${id}]`)?.textContent, id).not.toMatch(/[[\]]/);
+      for (const id of ["nx-team", "nx-check"]) expect(container.querySelector(`section[aria-labelledby=${id}]`)?.textContent, id).not.toMatch(/[[\]]/);
       expect(container.textContent).not.toMatch(/SD kelas 5 (to|sampai) SMP kelas 8/);
       expect(container.textContent).not.toMatch(/marked by former scholars|dinilai oleh alumni/);
       const tabs = screen.getAllByRole("tab").map((x) => x.textContent);
