@@ -17,6 +17,13 @@ export function toChatMessage(message: TutorMessageResponse): TutorChatMessage {
   };
 }
 
+/** The notice for a chat closed or paused by off-topic strikes; null while it is open. */
+export function offTopicNotice(state: string | null | undefined): TutorNotice | null {
+  if (state === "chat_closed_off_topic") return { kind: "chat_closed_off_topic", resetsAt: null };
+  if (state === "paused_off_topic") return { kind: "paused_off_topic", resetsAt: null };
+  return null;
+}
+
 /** Quota is only shown near the limit (decision 2026-10-09: no visible counter). */
 export function quotaNotice(quota: TutorQuotaResponse | null | undefined): TutorNotice | null {
   if (!quota) return null;
@@ -60,6 +67,12 @@ export function errorAction(error: unknown): TutorErrorAction {
       return { type: "forget_session", notice: { kind: "closed" } };
     case "tutor_grounding_unavailable":
       return { type: "notice", notice: { kind: "unavailable_question" } };
+    case "tutor_chat_closed_off_topic":
+      return { type: "notice", notice: { kind: "chat_closed_off_topic", resetsAt: detailString(error, "resets_at") } };
+    case "tutor_paused_off_topic":
+      return { type: "notice", notice: { kind: "paused_off_topic", resetsAt: detailString(error, "resets_at") } };
+    case "tutor_message_too_soon":
+      return { type: "notice", notice: { kind: "rate_limited", requestId } };
     case "tutor_quota_exceeded":
       return { type: "notice", notice: { kind: "out_for_today", resetsAt: detailString(error, "resets_at") } };
     case "tutor_disabled":

@@ -153,5 +153,12 @@
       "match": "alter table content_lifecycle_requests drop constraint content_lifecycle_requests_item_kind_check",
       "reason": "Expand the existing content-kind check to include maths_mock in the same transaction; preserve every existing row and allowed kind."
     }
+  ],
+  "202612140082_lesson_tutor_and_scope.sql": [
+    {
+      "category": "drop_object",
+      "match": "alter table tutor_messages drop constraint tutor_messages_safety_outcome_check",
+      "reason": "Expand the existing safety-outcome check with off_topic_redirected and precheck_redirected in the same transaction; every existing row and allowed value is kept."
+    }
   ]
 }

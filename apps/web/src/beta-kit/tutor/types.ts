@@ -33,6 +33,10 @@ export type TutorNotice =
   | { kind: "unavailable_question" }
   | { kind: "enrolment_required" }
   | { kind: "attempt_required" }
+  /** Three off-topic messages in this chat today: it opens again tomorrow. */
+  | { kind: "chat_closed_off_topic"; resetsAt: string | null }
+  /** Ten off-topic messages today: the whole tutor is paused for this learner until tomorrow. */
+  | { kind: "paused_off_topic"; resetsAt: string | null }
   | { kind: "error"; message: string; requestId?: string };
 
 /**

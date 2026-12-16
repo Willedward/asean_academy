@@ -80,6 +80,7 @@ def application(
     routing_cohort: str = "off",
     database_role: str | None = None,
     audience: str = "everyone",
+    min_seconds_between_messages: int = 0,
 ):
     app = create_app(
         Settings(
@@ -96,6 +97,8 @@ def application(
             tutor_hybrid_routing_shadow_enabled=shadow_routing,
             tutor_routing_cohort=routing_cohort,
             tutor_premium_provider="openai",
+            # The spam rule has its own tests in test_tutor_scope.py.
+            tutor_min_seconds_between_messages=min_seconds_between_messages,
         )
     )
     app.state.tutor_repository = repo
@@ -268,6 +271,24 @@ class LeakingProvider:
         )
 
 
+class LeaksOnceProvider:
+    """Gives the answer away first, then follows the server's reminder."""
+
+    def __init__(self):
+        self.requests = []
+
+    async def generate(self, request):
+        self.requests.append(request)
+        content = "Try dividing by 2 first." if request.retry_reminder else "The final answer is 42."
+        return TutorProviderResult(
+            blocks=(TutorBlock(type="text", content=content),),
+            suggested_replies=(),
+            recommended_next_action=None,
+            model_name="test-provider",
+            usage=TutorProviderUsage(input_tokens=50, output_tokens=8, cost_micros_sgd=100),
+        )
+
+
 class InlineMathLeakingProvider:
     async def generate(self, request):
         del request
@@ -388,7 +409,53 @@ def test_locked_answer_is_replaced_when_provider_output_leaks():
     payload = response.json()
     assert payload["message"]["safety_outcome"] == "answer_leakage_blocked"
     assert "42" not in payload["message"]["blocks"][0]["content"]
-    assert "cannot reveal" in payload["message"]["blocks"][0]["content"]
+    assert "one small step" in payload["message"]["blocks"][0]["content"]
+
+
+def test_leaked_answer_is_retried_once_with_a_reminder():
+    repo = InMemoryTutorRepository(grounding(answer_locked=True))
+    app = application(repo)
+    provider = LeaksOnceProvider()
+    app.state.tutor_provider = provider
+    session_id = create_session(app).json()["session_id"]
+
+    response = request(
+        app,
+        "POST",
+        f"/api/v1/tutor/sessions/{session_id}/messages",
+        json={"message": "What is the question asking?"},
+    )
+
+    assert response.status_code == 200
+    payload = response.json()
+    assert payload["message"]["safety_outcome"] == "accepted"
+    assert payload["message"]["blocks"][0]["content"] == "Try dividing by 2 first."
+    assert len(provider.requests) == 2
+    assert provider.requests[0].retry_reminder is None
+    assert "final answer" in provider.requests[1].retry_reminder
+    # The retry is a second reservation, so it counts against the allowance.
+    assert payload["quota"]["daily_messages_remaining"] == 8
+
+
+def test_leak_without_allowance_for_a_retry_is_blocked():
+    repo = InMemoryTutorRepository(grounding(answer_locked=True))
+    app = application(repo, daily_messages=1)
+    provider = LeaksOnceProvider()
+    app.state.tutor_provider = provider
+    session_id = create_session(app).json()["session_id"]
+
+    response = request(
+        app,
+        "POST",
+        f"/api/v1/tutor/sessions/{session_id}/messages",
+        json={"message": "What is the question asking?"},
+    )
+
+    assert response.status_code == 200
+    payload = response.json()
+    assert payload["message"]["safety_outcome"] == "answer_leakage_blocked"
+    assert "42" not in payload["message"]["blocks"][0]["content"]
+    assert len(provider.requests) == 1
 
 
 def test_locked_answer_is_replaced_when_inline_math_output_leaks():
@@ -598,7 +665,7 @@ def test_academic_admin_can_read_tutor_routing_status():
         "resolved_mode": "off",
         "cohort": "off",
         "policy_version": "math-tutor-routing-v1",
-        "schema_revision": "202612140081",
+        "schema_revision": "202612140082",
         "economy_provider": "synthetic",
         "economy_model": "synthetic-tutor-v1",
         "premium_provider": None,

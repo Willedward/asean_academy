@@ -11,7 +11,7 @@ from uuid import UUID
 from .learner_clock import DEFAULT_LEARNER_TIMEZONE, valid_timezone
 
 DEFAULT_REPOSITORY_ROOT = Path(__file__).resolve().parents[4]
-REQUIRED_SCHEMA_REVISION = "202612140081"
+REQUIRED_SCHEMA_REVISION = "202612140082"
 # Catches a model left over from the other provider; names are otherwise free to change.
 _GEMINI_MODEL_PATTERN = re.compile(r"^gemini-", re.IGNORECASE)
 _OPENAI_MODEL_PATTERN = re.compile(r"^(gpt-|chatgpt-|o\d)", re.IGNORECASE)
@@ -109,10 +109,14 @@ class Settings:
     tutor_monthly_cost_limit_micros_sgd: int = 10_000_000
     tutor_academy_monthly_cost_limit_micros_sgd: int = 600_000_000
     tutor_max_input_tokens: int = 5000
+    # A lesson chat reads the whole lesson: up to about 4,000 tokens for the longest one.
+    tutor_lesson_max_input_tokens: int = 7000
+    # The spam rule: at least this many seconds between one learner's tutor messages. 0 turns it off.
+    tutor_min_seconds_between_messages: int = 5
     tutor_max_output_tokens: int = 1000
     tutor_max_turn_cost_micros_sgd: int = 250_000
     tutor_model_policy_version: str = "math-tutor-policy-v1"
-    tutor_prompt_version: str = "math-tutor-prompt-v5"
+    tutor_prompt_version: str = "math-tutor-prompt-v6"
     tutor_gemini_api_key: str | None = None
     tutor_gemini_model: str = "gemini-3.8-flash"
     tutor_hybrid_routing_enabled: bool = False
@@ -324,6 +328,12 @@ class Settings:
             tutor_max_input_tokens=_positive_integer(
                 "ASEAN_ACADEMY_TUTOR_MAX_INPUT_TOKENS", 5000
             ),
+            tutor_lesson_max_input_tokens=_positive_integer(
+                "ASEAN_ACADEMY_TUTOR_LESSON_MAX_INPUT_TOKENS", 7000
+            ),
+            tutor_min_seconds_between_messages=_non_negative_integer(
+                "ASEAN_ACADEMY_TUTOR_MIN_SECONDS_BETWEEN_MESSAGES", 5
+            ),
             tutor_max_output_tokens=_positive_integer(
                 "ASEAN_ACADEMY_TUTOR_MAX_OUTPUT_TOKENS", 1000
             ),
@@ -334,7 +344,7 @@ class Settings:
                 "ASEAN_ACADEMY_TUTOR_MODEL_POLICY_VERSION", "math-tutor-policy-v1"
             ).strip(),
             tutor_prompt_version=os.getenv(
-                "ASEAN_ACADEMY_TUTOR_PROMPT_VERSION", "math-tutor-prompt-v5"
+                "ASEAN_ACADEMY_TUTOR_PROMPT_VERSION", "math-tutor-prompt-v6"
             ).strip(),
             tutor_gemini_api_key=(
                 value if (value := os.getenv("GEMINI_API_KEY", "").strip()) else None
