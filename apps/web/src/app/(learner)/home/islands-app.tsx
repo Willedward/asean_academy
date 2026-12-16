@@ -48,6 +48,7 @@ import { StudentSession } from "@/living-islands/lib/student-session";
 import type { LiveApp } from "@/living-islands/live-app";
 import { LivingIslandsLive } from "@/living-islands/screens/live-shell";
 import { studentStore } from "@/living-islands/student-store";
+import type { ServerAccess } from "@/living-islands/billing/plan-store";
 
 /**
  * The Living Islands shell on the signed-in learner's data (port slice 1).
@@ -58,6 +59,7 @@ import { studentStore } from "@/living-islands/student-store";
  */
 export function LivingIslandsApp({
   profile,
+  access = null,
   preferences,
   today,
   home,
@@ -74,6 +76,8 @@ export function LivingIslandsApp({
   openPage,
 }: {
   profile: ApiProfile;
+  /** The plan from /me, only while the paywall is on (null: nothing is locked, as before). */
+  access?: ServerAccess | null;
   preferences: ApiPreferences | null;
   today: string;
   home: LearningHome;
@@ -240,6 +244,7 @@ export function LivingIslandsApp({
     <StudentSession
       studentId={profile.learner_id}
       today={today}
+      access={access}
       onStart={() => {
         studentStore.setProfile(studentProfileFromApi(profile, preferences));
         const local = loadPlan(profile.learner_id);

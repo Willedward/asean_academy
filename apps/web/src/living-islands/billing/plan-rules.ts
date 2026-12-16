@@ -1,10 +1,13 @@
 /* ------------------------------------------------------------------------------------------------
  * Phase 21: the free plan and billing, as pure rules (approved by Alvaro, decisions A68, A72, A82; 2 and 3 Nov 2026).
  *
- *   Free:   the readiness check and its report, Lesson 1 of each unit (maths island or English stop), practice on
- *           those lessons, 5 worked solutions a week (refill on Monday), hints and clues, group Q&A with alumni.
- *   Locked: the AI tutor, checkpoints, the full planner (the Plan page shows a simple view), lessons after Lesson 1.
+ *   Free:   the readiness check and its report, the first lesson of each maths unit (island) and its practice,
+ *           5 worked solutions a week (refill on Monday), hints on every question, the first week of the planner.
+ *   Locked: the AI tutor, English (except its readiness check), checkpoints, mocks, GAT, the full planner (the Plan
+ *           page shows a simple view), maths lessons after Lesson 1.
  *   Full:   everything. Beta: everything while the beta runs.
+ * 17 Dec 2026: brought in line with the public plans page (screens/misc/plans/plans-page.tsx); the server enforces the
+ * same rules (services/learning_api paid_access.py) and the app sets the kind from /me (planStore.fromServer).
  *
  * Payments (A72): parents pay on the payment partner's page. No refunds; monthly plans can be cancelled any time
  * (they stop renewing). Cards and linked e-wallets renew by themselves; QRIS and bank transfer get a WhatsApp
@@ -16,7 +19,7 @@
 
 export type PlanKind = "free" | "full" | "beta";
 export type PayMethod = "qris" | "ewallet" | "va" | "card";
-export type LockReason = "tutor" | "checkpoint" | "lesson" | "planner" | "solutions";
+export type LockReason = "tutor" | "checkpoint" | "lesson" | "planner" | "solutions" | "english" | "mocks" | "gat";
 
 /** The monthly price in rupiah. Not set yet (A82: the paid beta is cheaper than launch, launch mid-January 2027). */
 export const PRICE: number | null = null;
@@ -34,24 +37,30 @@ export const FREE_SOLUTIONS = 5;
 /** true when every feature is open. */
 export const hasFull = (k: PlanKind) => k !== "free";
 
-/** Lesson 1 of each unit is free. `index0` is 0-based (maths targets); English uses 1-based positions. */
+/** Lesson 1 of each maths unit is free. `index0` is 0-based (maths targets). */
 export const lessonOpen = (k: PlanKind, index0: number) => hasFull(k) || index0 <= 0;
-export const englishLessonOpen = (k: PlanKind, position: number) => lessonOpen(k, position - 1);
+/** English practice is not on the free plan (only its readiness check). `position` is 1-based. */
+export const englishLessonOpen = (k: PlanKind, _position: number) => hasFull(k);
+
+/** GAT targets: the test list, the timed tests and practice by type. */
+const GAT_TARGETS = new Set(["gat-home", "gat-mock", "gat-drill", "rules"]);
 
 /**
- * Which lock, if any, stops a target on this plan. Only the decided locks: lessons after Lesson 1 (and their
- * practice and notes), maths and English checkpoints, and the AI tutor. Everything else stays open.
+ * Which lock, if any, stops a target on this plan. The free plan's locks: maths lessons after Lesson 1 (and their
+ * practice and notes), checkpoints, English (but not its readiness check), mocks, GAT and the AI tutor.
  *   lesson:<island>:<k>  practise:<island>:<k>  retry:<island>:<k>  notes:<island>:<k>   (k 0-based)
- *   english-lesson:<code>:<n>                                                            (n 1-based)
- *   checkpoint:<island>   english-checkpoint:<form>   tutor
+ *   checkpoint:<island>   english-*   mock:*   english-mocks   gat-home   gat-mock   gat-drill   rules   tutor
  */
 export function lockFor(k: PlanKind, target: string): LockReason | null {
   if (hasFull(k)) return null;
-  const [what, , c] = target.split(":");
+  const [what = "", , c] = target.split(":");
   if (what === "tutor") return "tutor";
-  if (what === "checkpoint" || what === "english-checkpoint") return target.split(":").length > 1 ? "checkpoint" : null;
+  if (what === "checkpoint") return target.split(":").length > 1 ? "checkpoint" : null;
   if ((what === "lesson" || what === "practise" || what === "retry" || what === "notes") && c !== undefined && /^\d+$/.test(c)) return lessonOpen(k, +c) ? null : "lesson";
-  if (what === "english-lesson" && c !== undefined && /^\d+$/.test(c)) return englishLessonOpen(k, +c) ? null : "lesson";
+  if (what === "mock" || what === "english-mocks" || what === "maths-mocks") return "mocks";
+  if (GAT_TARGETS.has(what)) return "gat";
+  if (what === "english-readiness") return null;
+  if (what.startsWith("english")) return "english";
   return null;
 }
 
@@ -73,31 +82,38 @@ export function weekStart(d: Date): Date {
 /** How many uses count this week: uses from an earlier week don't (the Monday refill). */
 export const usedThisWeek = (uses: Date[], today: Date) => uses.filter((u) => weekStart(u).getTime() === weekStart(today).getTime() && u <= today).length;
 
-/** "3 of 5 left this week, more on Monday" (or the empty line). */
+/** "3 worked solutions left this week" (or the empty line). */
 export function solutionsLine(left: number): string {
   if (!Number.isFinite(left)) return "";
   if (left <= 0) return `No worked solutions left this week. More on Monday. Hints are still free.`;
-  return `${left} of ${FREE_SOLUTIONS} worked solutions left this week, more on Monday`;
+  return `${left} worked ${left === 1 ? "solution" : "solutions"} left this week`;
 }
 
 /* ---------------- the lock copy (students never see prices) ---------------- */
 
-/* U-19 (5 Nov 2026): the child is never asked to get a parent to pay. The free list stays the main message, the note
- * says a parent can turn the feature on, and the button shows the parent (it sends them a link in the app).
+/* U-19 (5 Nov 2026), updated 17 Dec 2026: students never see prices. The free list stays the main message; the
+ * note asks the student to have a parent choose a plan, and links to the public plans page (/plans).
  * The student screens are English for now; the ID lines are ready for when they get Bahasa Indonesia. */
-export const LOCK_NOTE = "Your parent can turn this on.";
-export const LOCK_NOTE_ID = "Orang tuamu bisa menyalakan fitur ini.";
+export const LOCK_HEADLINE = "This is part of the full course.";
+export const LOCK_HEADLINE_ID = "Ini bagian dari kursus lengkap.";
+export const LOCK_NOTE = "Ask your parent to choose a plan.";
+export const LOCK_NOTE_ID = "Minta orang tuamu memilih paket.";
+export const PLANS_HREF = "/plans";
+export const SEE_PLANS = { en: "See the plans", id: "Lihat paketnya" } as const;
 export const SHOW_PARENT = { en: "Show my parent", id: "Tunjukkan ke orang tuaku" } as const;
 export const YOURS_NOW = { en: "Yours to use now", id: "Sudah bisa kamu pakai" } as const;
 export const LOCK_COPY: Record<LockReason, { title: string; line: string }> = {
   tutor: { title: "The AI tutor", line: "It talks you through each step, whenever you're stuck." },
   checkpoint: { title: "Checkpoints", line: "Test a whole island or harbour stop, then sail on to the next one." },
-  lesson: { title: "The next lessons", line: "Lesson 1 of every island and harbour stop is yours to try. The rest come with the full plan." },
+  lesson: { title: "The next lessons", line: "The first lesson of every island is yours to try. The rest come with the full course." },
   planner: { title: "The full study planner", line: "A day-by-day plan to your test, the week view, your pace and focus topics." },
   solutions: { title: "More worked solutions", line: "You've used this week's 5 worked solutions. More on Monday, and hints are still free." },
+  english: { title: "English practice", line: "English lessons, practice, checkpoints and essays come with the full course. Your English readiness check is free." },
+  mocks: { title: "Mock tests", line: "Full mock tests shaped like the real test come with the full course." },
+  gat: { title: "GAT practice tests", line: "The GAT full practice test and short tests come with the full course." },
 };
 /** What a student on the free plan has, in one short list. */
-export const FREE_FOR_YOU = ["Lesson 1 of every island and harbour stop", "Practice on those lessons, with hints", "5 worked solutions a week", "Your readiness check and report", "Group Q&A with alumni"];
+export const FREE_FOR_YOU = ["Your readiness check and report", "The first lesson of every maths island, with its practice", "Hints on every question", "5 worked solutions a week"];
 
 /* ---------------- plans, for the parent ---------------- */
 
@@ -105,14 +121,15 @@ export interface Feature { en: string; id: string; free: boolean | { en: string;
 /** The comparison table (free vs full). */
 export const FEATURES: Feature[] = [
   { en: "Readiness check and report", id: "Cek kesiapan dan laporannya", free: true },
-  { en: "Lesson 1 of every maths island and English stop", id: "Pelajaran 1 di setiap pulau matematika dan pelabuhan bahasa Inggris", free: true },
+  { en: "The first lesson of every maths unit", id: "Pelajaran pertama di setiap unit matematika", free: true },
   { en: "Practice on free lessons, with hints", id: "Latihan pada pelajaran gratis, dengan petunjuk", free: true },
   { en: "Worked solutions", id: "Pembahasan langkah demi langkah", free: { en: "5 a week", id: "5 per minggu" } },
-  { en: "Group Q&A with alumni", id: "Tanya jawab grup dengan alumni", free: true },
   { en: "Every lesson (all 19 islands, all 10 English stops)", id: "Semua pelajaran (19 pulau, 10 pelabuhan bahasa Inggris)", free: false },
-  { en: "Checkpoints", id: "Checkpoint", free: false },
+  { en: "English practice", id: "Latihan bahasa Inggris", free: false },
+  { en: "Checkpoints and mock tests", id: "Checkpoint dan tes simulasi", free: false },
+  { en: "GAT practice tests", id: "Tes latihan GAT", free: false },
   { en: "AI tutor", id: "Tutor AI", free: false },
-  { en: "Full study planner", id: "Perencana belajar lengkap", free: { en: "Simple view", id: "Tampilan sederhana" } },
+  { en: "Study planner", id: "Rencana belajar", free: { en: "First week", id: "Minggu pertama" } },
 ];
 
 /** Cards and linked e-wallets renew by themselves; QRIS and bank transfer get a WhatsApp reminder instead. */

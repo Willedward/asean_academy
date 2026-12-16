@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * Report a reply, and the free-plan Season pass sheet.
+ * Report a reply, and the sheet for plans without the tutor (Practice + AI Tutor).
  * Canvas: TutorReport.m, TutorPlan.m
  */
 import { useId, useState } from "react";
@@ -121,7 +121,7 @@ export function ReportReplySheet({
 }
 
 export interface TutorPlanSheetProps {
-  /** NEW: sends the Season pass details to the parent on file. */
+  /** NEW: sends the Practice + AI Tutor plan details to the parent on file. */
   onSendToParent?: () => void;
   parentSent?: boolean;
   onClose?: () => void;
@@ -129,7 +129,7 @@ export interface TutorPlanSheetProps {
   plansHref: Href;
 }
 
-/** Free plan: the tutor is part of the Season pass. Students are 12 to 15, so the main action involves a parent. */
+/** The tutor is part of the Practice + AI Tutor plan. Students are 12 to 15, so the main action involves a parent. */
 export function TutorPlanSheet({ onSendToParent, parentSent, onClose, closeHref, plansHref }: TutorPlanSheetProps) {
   const titleId = useId();
   return (
@@ -137,7 +137,7 @@ export function TutorPlanSheet({ onSendToParent, parentSent, onClose, closeHref,
       <div className="flex items-center gap-3">
         <Hornbill size={80} mood="happy" outfit="cap" branch={false} label="Hornbill with a graduation cap" />
         <div className="flex min-w-0 grow flex-col gap-1">
-          <Eyebrow>SEASON PASS</Eyebrow>
+          <Eyebrow>PRACTICE + AI TUTOR</Eyebrow>
           <h2 id={titleId} className="m-0 text-xl leading-[26px] font-bold">
             Get help from the hornbill on every question
           </h2>
@@ -156,7 +156,7 @@ export function TutorPlanSheet({ onSendToParent, parentSent, onClose, closeHref,
       </div>
       <RewardLine icon={<Target size={20} aria-hidden />} title="Help on any practice question" sub="After your first try, so you always think first." />
       <RewardLine icon={<BookOpen size={20} aria-hidden />} title="Explains every step of the solution" sub="Ask “why?” as many times as you need." />
-      <RewardLine icon={<Lightbulb size={20} aria-hidden />} title="Hints stay free for everyone" sub="You can keep practising on the free plan." />
+      <RewardLine icon={<Lightbulb size={20} aria-hidden />} title="Hints stay free for everyone" sub="The AI tutor comes with the Practice + AI Tutor plan. Ask your parent to choose a plan." />
       <div className="flex flex-col gap-2">
         <Button variant="primary" full icon={Mail} onClick={onSendToParent} disabled={parentSent}>
           {parentSent ? "Sent to your parent" : "Send this to my parent"}
@@ -166,7 +166,7 @@ export function TutorPlanSheet({ onSendToParent, parentSent, onClose, closeHref,
         </Button>
       </div>
       <Link href={plansHref} className={cn("self-center text-sm font-semibold", focusRing)}>
-        See what’s in the Season pass
+        See the Practice + AI Tutor plan
       </Link>
     </Sheet>
   );

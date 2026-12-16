@@ -297,11 +297,20 @@ describe("TutorDock", () => {
     expect(screen.getAllByText("What is the question asking?")).toHaveLength(1);
   });
 
-  it("opens the Season pass sheet on the free plan instead of calling the API", () => {
+  it("opens the Practice + AI Tutor plan sheet on the free plan instead of calling the API", () => {
     render(<TutorDock {...props} plan="locked" />);
     fireEvent.click(screen.getByRole("button", { name: /ask the hornbill/i }));
     expect(screen.getByRole("dialog", { name: /get help from the hornbill/i })).toBeInTheDocument();
     expect(createTutorSession).not.toHaveBeenCalled();
+  });
+
+  it("names the Practice + AI Tutor plan and links to /plans on the lock sheet", () => {
+    render(<TutorDock {...props} plan="locked" />);
+    fireEvent.click(screen.getByRole("button", { name: /ask the hornbill/i }));
+    const dialog = screen.getByRole("dialog", { name: /get help from the hornbill/i });
+    expect(dialog).toHaveTextContent("PRACTICE + AI TUTOR");
+    expect(dialog).not.toHaveTextContent(/season pass/i);
+    expect(screen.getByRole("link", { name: "See the Practice + AI Tutor plan" })).toHaveAttribute("href", "/plans");
   });
 
   it("10. contains no model provider key or URL", () => {

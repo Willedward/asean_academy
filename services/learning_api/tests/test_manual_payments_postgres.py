@@ -181,7 +181,8 @@ def test_existing_child_gets_access_at_once_and_monthly_extends(world):
     state = access(url, child)
     assert state.allowed and state.ends_at == end and not state.renewal_due
     assert access(url, child, now=end - timedelta(days=3)).renewal_due
-    assert not access(url, child, now=end + timedelta(seconds=1)).allowed
+    lapsed = access(url, child, now=end + timedelta(seconds=1))
+    assert lapsed.source == "none" and lapsed.plan == "free"  # Back on the free plan.
     with psycopg.connect(url) as connection:
         assert connection.execute("select count(*) from beta_invitations where email = %s", (email,)).fetchone()[0] == 0
 
@@ -329,7 +330,7 @@ def test_plans_are_managed_by_admins(world):
                    json={"beta_ends_on": "2027-03-31"}).json()["beta_ends_on"] == "2027-03-31"
 
 
-def test_paywall_flag_off_changes_nothing_and_on_gates_students(world):
+def test_paywall_flag_off_changes_nothing_and_on_puts_students_on_the_free_plan(world):
     url, as_user, child = world["url"], world["as_user"], world["users"]["child"][0]
     off = world["app_with"]()
     as_user(off, "child")
@@ -338,21 +339,19 @@ def test_paywall_flag_off_changes_nothing_and_on_gates_students(world):
 
     on = world["app_with"](paid_access_enabled=True)
     as_user(on, "child")
-    blocked = request(on, "GET", "/api/v1/progress")
-    assert blocked.status_code == 403 and blocked.json()["error"]["code"] == "subscription_required"
-    # Every learning area goes through the same enrolled-learner check:
-    # maths practice, progress history, English and the tutor are all gated on the server.
-    for method, path, body in [
-        ("POST", "/api/v1/practice-sessions", {"lesson_key": "n1-lesson-01"}),
-        ("GET", "/api/v1/progress/practice-days", None),
-        ("GET", "/api/v1/english/essay-prompts/current", None),
-        ("GET", "/api/v1/english/essay-feedback/allowance", None),
-    ]:
-        gated = request(on, method, path, json=body) if body is not None else request(on, method, path)
-        assert gated.status_code == 403, (path, gated.status_code)
-        assert gated.json()["error"]["code"] == "subscription_required", path
+    # No grant: the free plan. The student is let in, limited to the free plan's parts of the course.
+    assert request(on, "GET", "/api/v1/progress").status_code == 200
+    for path in ("/api/v1/progress/practice-days", "/api/v1/english/essay-feedback/allowance"):
+        let_in = request(on, "GET", path)
+        assert let_in.status_code < 300, (path, let_in.status_code, let_in.text)
+    locked = request(on, "POST", "/api/v1/practice-sessions", json={"lesson_key": "n1-lesson-02"},
+                     headers={"Idempotency-Key": str(uuid4())})
+    assert locked.status_code == 403 and locked.json()["error"]["code"] == "plan_upgrade_required"
     me = request(on, "GET", "/api/v1/me").json()
-    assert me["access"] == {"allowed": False, "source": "none", "ends_at": None, "renewal_due": False, "plan": "free"}
+    reset = me["access"].pop("worked_solutions_reset_at")
+    assert me["access"] == {"allowed": True, "source": "none", "ends_at": None, "renewal_due": False, "plan": "free",
+                            "worked_solutions_left": 5}
+    assert datetime.fromisoformat(reset) > datetime.now(UTC)
 
     # Free beta: the child's enrolment came from a free beta invitation.
     with psycopg.connect(url) as connection:
@@ -373,7 +372,9 @@ def test_paywall_flag_off_changes_nothing_and_on_gates_students(world):
     as_user(on, "staff")
     request(on, "PUT", "/api/v1/admin/payment-settings", json={"beta_ends_on": (TODAY - timedelta(days=2)).isoformat()})
     as_user(on, "child")
-    assert request(on, "GET", "/api/v1/progress").status_code == 403
+    # The beta ended: back on the free plan.
+    assert request(on, "GET", "/api/v1/me").json()["access"]["plan"] == "free"
+    assert request(on, "GET", "/api/v1/lessons/n1-lesson-02").status_code == 403
     # Paying brings access back.
     token = submit(on, form(world["monthly"], world["child_email"]))
     as_user(on, "staff")

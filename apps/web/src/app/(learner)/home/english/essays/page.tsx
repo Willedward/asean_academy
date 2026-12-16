@@ -10,6 +10,7 @@ import { EnglishEssayEntryLive } from "@/living-islands/screens/english/english-
 import { pilotDay } from "../../pilot-day";
 import { EnglishLoadError } from "../english-error";
 import { EnglishFrame } from "../english-frame";
+import { onFreePlan, PlanLockedPage } from "@/components/payments/plan-locked";
 
 export const metadata: Metadata = { title: "Essay practice" };
 export const dynamic = "force-dynamic";
@@ -19,6 +20,8 @@ export default async function EnglishEssaysPage() {
   const learner = await requireEnrolledLearner("/home/english/essays");
   const session = await getVerifiedSession();
   if (!learner || !session) return null;
+  // The free plan (paywall on only): this part of the course shows its lock, not an error.
+  if (onFreePlan(learner.access)) return <PlanLockedPage feature="english" />;
   let prompt;
   try {
     prompt = await getServerCurrentEnglishEssayPrompt(session);

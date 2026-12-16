@@ -456,6 +456,25 @@ class CourseCatalogue:
             units=units,
         )
 
+    @cached_property
+    def first_lesson_keys(self) -> frozenset[str]:
+        """The first lesson (lowest position) of every unit, in every course: the free plan's lessons."""
+        keys: set[str] = set()
+        for report in self.reports.values():
+            positions = {lesson.stable_key: lesson.position for lesson in report.lessons}
+            for unit in report.course.units:
+                in_unit = [ref.stable_key for ref in unit.lessons if ref.stable_key in positions]
+                if in_unit:
+                    keys.add(min(in_unit, key=lambda key: positions[key]))
+        return frozenset(keys)
+
+    def lesson_is_free(self, lesson_key: str) -> bool:
+        """True for the first lesson of a unit, and for keys the catalogue does not know (it 404s them itself)."""
+        known = any(
+            lesson.stable_key == lesson_key for report in self.reports.values() for lesson in report.lessons
+        )
+        return not known or lesson_key in self.first_lesson_keys
+
     def lesson(self, lesson_key: str) -> LessonResponse:
         report = next(
             (

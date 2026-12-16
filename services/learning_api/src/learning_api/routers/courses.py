@@ -9,8 +9,10 @@ from fastapi import APIRouter, HTTPException, Path, Request
 from ..course_catalogue import CatalogueError, CourseCatalogue
 from ..course_contracts import CourseMapResponse, CourseRegistryResponse, LessonResponse
 from ..dependencies import (
+    EnrolledLearnerDependency,
     LearnerDependency,
     ProgressServiceDependency,
+    require_lesson,
 )
 from ..progress_repository import ProgressError
 
@@ -70,7 +72,10 @@ async def lesson(
     request: Request,
     lesson_key: Annotated[str, Path(pattern=r"^[a-z0-9-]+$")],
     progress: ProgressServiceDependency,
+    learner: EnrolledLearnerDependency,
 ) -> LessonResponse:
+    # The free plan: only the first lesson of each unit.
+    require_lesson(request, learner, lesson_key)
     result = _safe(lambda: _catalogue(request).lesson(lesson_key))
     _safe(lambda: progress.assert_course_access(result.course_key))
     return result

@@ -126,6 +126,7 @@ export default async function LivingIslandsPage({ searchParams }: PageProps<"/ho
     <RenewalReminder access={learner.access} />
     <LivingIslandsApp
       profile={learner.profile}
+      access={learner.access ?? null}
       preferences={learner.preferences}
       today={result.home.clock?.local_date ?? pilotDay()}
       home={result.home}

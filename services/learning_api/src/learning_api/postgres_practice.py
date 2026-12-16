@@ -23,6 +23,7 @@ from question_bank.practice import (
     unlocked_hints_for,
 )
 
+from .paid_access import WorkedSolutionLimitReached, worked_solutions_used
 from .retry_policy import transition_retry
 
 
@@ -865,7 +866,7 @@ class PostgresPracticeEngine:
                 ],
             }
 
-    def give_up(self, session_id: str, stable_key: str) -> dict:
+    def give_up(self, session_id: str, stable_key: str, *, solution_limit=None) -> dict:
         with self._connect() as connection:
             self._set_identity(connection)
             session = self._session(connection, session_id, lock=True)
@@ -897,6 +898,14 @@ class PostgresPracticeEngine:
                 raise PracticeError(
                     "solution_locked", "The solution unlocks after two incorrect attempts.", 403
                 )
+            if solution_limit is not None:
+                # The free plan's weekly limit. _set_identity holds this learner's lock for the transaction, so
+                # two give-ups at once cannot both take the last one.
+                used = worked_solutions_used(
+                    connection, self.learner_id, solution_limit.since, solution_limit.until
+                )
+                if used >= solution_limit.limit:
+                    raise WorkedSolutionLimitReached(solution_limit.until)
             question = self._question(stable_key, assignment["revision"])
             connection.execute(
                 """

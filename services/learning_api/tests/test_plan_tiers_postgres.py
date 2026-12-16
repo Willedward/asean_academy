@@ -84,10 +84,11 @@ def test_gating_per_tier_with_the_paywall_on_and_nothing_with_it_off(world):  # 
     as_user(off, "child")
     as_user(on, "child")
 
-    # No grant. Off: the tutor is reached (it fails later, on the made-up practice session). On: closed.
+    # No grant. Off: the tutor is reached (it fails later, on the made-up practice session). On: the free plan,
+    # which has no tutor.
     assert tutor_code(off) != "tutor_plan_required"
     assert request(off, "GET", "/api/v1/me").json()["access"] is None
-    assert tutor_code(on) == "subscription_required"
+    assert tutor_code(on) == "tutor_plan_required"
     assert request(on, "GET", "/api/v1/me").json()["access"]["plan"] == "free"
 
     # Practice: the course opens, the tutor does not.

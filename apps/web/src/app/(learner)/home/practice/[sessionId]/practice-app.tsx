@@ -12,6 +12,8 @@ import { AssetContext } from "@/living-islands/components/blocks";
 import { LiveFrame } from "@/living-islands/components/live-frame";
 import { introSeen, markIntroSeen } from "@/living-islands/lib/intro-seen";
 import { StudentSession } from "@/living-islands/lib/student-session";
+import type { ServerAccess } from "@/living-islands/billing/plan-store";
+import { PlanLockLayer } from "@/living-islands/components/plan-lock-layer";
 import {
   LiveReportSheet,
   type ReportTarget,
@@ -24,16 +26,20 @@ import { whenLabel } from "@/living-islands/api/review-queue";
 export function PracticeApp({
   studentId,
   today,
+  access = null,
   sessionId,
 }: {
   studentId: string;
   today: string;
+  /** The plan from /me, only while the paywall is on. */
+  access?: ServerAccess | null;
   sessionId: string;
 }) {
   return (
     <StudentSession
       studentId={studentId}
       today={today}
+      access={access}
       fallback={
         <p role="status" className="p-8 text-center">
           Loading
@@ -41,6 +47,7 @@ export function PracticeApp({
       }
     >
       <LivePractice studentId={studentId} sessionId={sessionId} />
+      <PlanLockLayer />
     </StudentSession>
   );
 }

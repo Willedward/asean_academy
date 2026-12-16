@@ -38,7 +38,7 @@ export type TutorNotice =
 /**
  * How the "Ask the hornbill" entry point shows.
  * hidden: before the first try, in checkpoints, or when the tutor is switched off.
- * locked: free plan, opens the Season pass sheet.
+ * locked: free plan, opens the Practice + AI Tutor plan sheet.
  */
 export type TutorLaunchState = "hidden" | "available" | "locked";
 

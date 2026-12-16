@@ -13,6 +13,7 @@ import { lessonPlace } from "@/living-islands/api/lesson-place";
 
 import { pilotDay } from "../../pilot-day";
 import { LessonApp } from "./lesson-app";
+import { lockedFeature, PlanLockedPage } from "@/components/payments/plan-locked";
 
 export const metadata: Metadata = { title: "Lesson" };
 /* The flag and the sign-in are checked on every request, never at build time. */
@@ -47,6 +48,9 @@ export default async function LivingIslandsLessonPage({
   } catch (error) {
     if (!(error instanceof ServerLearningApiError)) throw error;
     if (error.status === 404) notFound();
+    // The free plan: a lesson after the first in its unit shows its lock, not an error.
+    const locked = lockedFeature(error);
+    if (locked) return <PlanLockedPage feature={locked} />;
     return (
       <main id="main-content" className="mx-auto max-w-xl p-8 text-center">
         <h1 className="text-xl font-bold">We could not open this lesson</h1>
@@ -65,6 +69,7 @@ export default async function LivingIslandsLessonPage({
     <LessonApp
       studentId={learner.profile.learner_id}
       today={pilotDay()}
+      access={learner.access ?? null}
       lesson={lesson}
       place={place}
     />

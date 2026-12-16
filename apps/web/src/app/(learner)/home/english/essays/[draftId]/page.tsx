@@ -11,6 +11,7 @@ import { pilotDay } from "../../../pilot-day";
 import { EnglishLoadError } from "../../english-error";
 import { EnglishFrame } from "../../english-frame";
 import { EssayDraftLive } from "./essay-draft-live";
+import { onFreePlan, PlanLockedPage } from "@/components/payments/plan-locked";
 
 export const metadata: Metadata = { title: "Essay draft" };
 export const dynamic = "force-dynamic";
@@ -22,6 +23,8 @@ export default async function EnglishEssayDraftPage({ params }: PageProps<"/home
   const learner = await requireEnrolledLearner(path);
   const session = await getVerifiedSession();
   if (!learner || !session) return null;
+  // The free plan (paywall on only): this part of the course shows its lock, not an error.
+  if (onFreePlan(learner.access)) return <PlanLockedPage feature="english" />;
   let draft;
   try {
     draft = await getServerEnglishEssayDraft(session, draftId);

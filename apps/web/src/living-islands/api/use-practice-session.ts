@@ -9,6 +9,7 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 
 import { ApiRequestError } from "@/lib/api/errors";
+import { lockFromApiError } from "../billing/plan-store";
 import {
   getNextQuestion,
   getPracticeSession,
@@ -132,6 +133,8 @@ export function usePracticeSession(sessionId: string, api: PracticeApi = default
       return true;
     } catch (e) {
       if (e instanceof ApiRequestError && e.code === "solution_locked") setError("Show me how opens after 2 tries.");
+      /* the free plan: this week's worked solutions are used up (the sheet says so; hints stay free) */
+      else if (lockFromApiError(e)) setError(null);
       else await recover(e, "The solution could not be opened.");
       return false;
     } finally { setBusy(false); }

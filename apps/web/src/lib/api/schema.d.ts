@@ -3291,6 +3291,10 @@ export interface components {
              * @enum {string}
              */
             source: "paid" | "free_beta" | "staff" | "none";
+            /** Worked Solutions Left */
+            worked_solutions_left?: number | null;
+            /** Worked Solutions Reset At */
+            worked_solutions_reset_at?: string | null;
         };
         /** AccountDeletionPreviewResponse */
         AccountDeletionPreviewResponse: {

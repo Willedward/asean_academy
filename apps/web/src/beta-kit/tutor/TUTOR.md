@@ -28,7 +28,7 @@ over the question, desktops a panel on the right. "Phone and desktop" shows both
 | `tutor/tutor-view.tsx` | The chat window, stateless. Phone sheet / desktop panel. |
 | `tutor/parts.tsx` | Bubbles, pinned question, starters, suggestions, next step, composer, quota and error notices. Replies render through the existing `TutorContent` (KaTeX, no raw HTML). |
 | `tutor/launcher.tsx` | "Ask the hornbill" button, nudge bubble, desktop side card. |
-| `tutor/sheets.tsx` | Report a reply, free-plan Season pass sheet. |
+| `tutor/sheets.tsx` | Report a reply, the Practice + AI Tutor plan sheet. |
 | `tutor/format.ts` | Error code to UI mapping, quota rules, "7:00 tomorrow" reset label. |
 | `tutor/preview.tsx`, `tutor/sample.tsx` | Previews and sample data only. |
 | `app/beta-kit/tutor/**` | Preview routes (same production gate as `/beta-kit`). |
@@ -90,7 +90,7 @@ Mapped by `code` and status, never by message text (`format.ts`, tested):
 1. Server rule: a session needs at least one submitted try (`tutor_attempt_required`). The UI already handles the code.
 2. `recommended_next_action` as `{type, label, target}`. Today it is text, so the button only goes back to the question.
 3. `POST /tutor/sessions/{id}/messages/{message_id}/report` with `{reason, note}`. Reasons: `maths_wrong`, `gave_away_answer`, `confusing`, `other`. Until it exists, leave `onReport` out and the link is hidden.
-4. `tutor_plan_required` for free accounts (opens the Season pass sheet).
+4. `tutor_plan_required` for free accounts (opens the Practice + AI Tutor plan sheet).
 5. Record "tutor used" on the attempt so a right answer after tutor help earns +6 XP, not +10.
 6. Optional: a server greeting. Today the hello and starter buttons are written by the frontend.
 

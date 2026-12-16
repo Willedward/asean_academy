@@ -13,17 +13,22 @@ import {
 import type { LessonPlace } from "@/living-islands/api/lesson-place";
 import { useLiveLesson } from "@/living-islands/api/use-live-lesson";
 import { StudentSession } from "@/living-islands/lib/student-session";
+import type { ServerAccess } from "@/living-islands/billing/plan-store";
+import { PlanLockLayer } from "@/living-islands/components/plan-lock-layer";
 import { LessonScreen } from "@/living-islands/screens/lesson-screen";
 
 /** The lesson screen on real data, inside a StudentSession (audit F-024). */
 export function LessonApp({
   studentId,
   today,
+  access = null,
   lesson,
   place,
 }: {
   studentId: string;
   today: string;
+  /** The plan from /me, only while the paywall is on. */
+  access?: ServerAccess | null;
   lesson: ApiLesson;
   place: LessonPlace;
 }) {
@@ -31,6 +36,7 @@ export function LessonApp({
     <StudentSession
       studentId={studentId}
       today={today}
+      access={access}
       fallback={
         <p role="status" className="p-8 text-center">
           Loading
@@ -38,6 +44,7 @@ export function LessonApp({
       }
     >
       <LiveLesson lesson={lesson} place={place} />
+      <PlanLockLayer />
     </StudentSession>
   );
 }

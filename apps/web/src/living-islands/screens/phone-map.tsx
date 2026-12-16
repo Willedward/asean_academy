@@ -8,7 +8,7 @@ import { standingHornbillMarkup, type Stage } from "../art/hornbill-art";
 import { ENGLISH_STOP_ART, GAT_ISLET_ART, MATHS_ISLAND_ART, OUTLINE as D, PAL as C, SINGAPORE_ART } from "../art/region-art";
 import { PopupBody, placeLabel } from "../components/map-places";
 import { Sheet } from "../components/sheet";
-import { AfterThis, QuickLink } from "../components/region-cards";
+import { AfterThis, PlanQuickLink } from "../components/region-cards";
 import { GOLD_BTN } from "../components/game-ui";
 import { ThinBar, WeekIslands, useWeek } from "../components/calm-app/calm-ui";
 import { SubjectTabs } from "../components/subject-tabs";
@@ -178,7 +178,7 @@ function JourneyCardPhone({ hud, onAction }: { hud: RegionHud; onAction: (t: str
       <span className="text-[13px] font-semibold text-[#4e6667]">{hud.line}</span>
       <WeekIslands days={week} compact className="mt-1 max-w-none! border-t border-[#e4e1d8] pt-2" />
       <div className="flex flex-wrap gap-x-4 [&>button]:min-h-[44px]">
-        {hud.actions.map((a) => <QuickLink key={a.label} onClick={() => onAction(a.target)}>{a.label}</QuickLink>)}
+        {hud.actions.map((a) => <PlanQuickLink key={a.label} label={a.label} target={a.target} onAction={onAction} />)}
       </div>
     </section>
   );

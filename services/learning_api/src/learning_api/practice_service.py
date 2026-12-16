@@ -363,8 +363,13 @@ class PracticeService:
         self._owned_session(session_id)
         return self.engine.reveal_hint(session_id, question_key, stage)
 
-    def give_up(self, *, session_id: str, question_key: str) -> dict:
+    def give_up(self, *, session_id: str, question_key: str, solution_limit=None) -> dict:
+        """`solution_limit` (paid_access.WorkedSolutionLimit): the free plan's weekly limit, PostgreSQL only (the
+        paywall needs the database)."""
         self._owned_session(session_id)
-        response = self.engine.give_up(session_id, question_key)
+        if solution_limit is not None and isinstance(self.engine, PostgresPracticeEngine):
+            response = self.engine.give_up(session_id, question_key, solution_limit=solution_limit)
+        else:
+            response = self.engine.give_up(session_id, question_key)
         self._sync(self.engine.session_summary(session_id))
         return response
