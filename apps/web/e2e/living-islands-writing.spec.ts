@@ -50,7 +50,7 @@ test("a learner hands in and reviews an essay, then takes an English mock", asyn
   const pageErrors: string[] = [];
   page.on("pageerror", (error) => pageErrors.push(error.message));
 
-  await page.goto("/islands");
+  await page.goto("/home");
   await expect(page).toHaveURL(/\/login\?next=/);
   const signIn = await page.request.post("/auth/e2e-session", {
     data: { learner_id: learner.learner_id, email: learner.email },
@@ -61,14 +61,14 @@ test("a learner hands in and reviews an essay, then takes an English mock", asyn
   await page.getByLabel("Name shown in the academy").fill(learner.displayName);
   await page.getByLabel("Beta invitation code").fill(learner.code);
   await page.getByRole("button", { name: "Join the beta course" }).click();
-  await page.waitForURL("**/islands/readiness");
+  await page.waitForURL("**/home/readiness");
 
   /* from the English harbour to the essay */
-  await page.goto("/islands?subject=english");
+  await page.goto("/home?subject=english");
   await page.getByRole("button", { name: "Essay practice" }).click();
-  await page.waitForURL(/\/islands\/english\/essays$/);
+  await page.waitForURL(/\/home\/english\/essays$/);
   await page.getByRole("button", { name: "Write or resume" }).click();
-  await page.waitForURL(/\/islands\/english\/essays\/[0-9a-f-]{36}$/);
+  await page.waitForURL(/\/home\/english\/essays\/[0-9a-f-]{36}$/);
 
   /* it saves as the learner writes, and a reload brings it back */
   const essay =
@@ -108,7 +108,7 @@ test("a learner hands in and reviews an essay, then takes an English mock", asyn
   await page.screenshot({ path: "test-results/living-islands-essay.png", fullPage: true });
 
   /* the mocks: shut until the English check is done, and the card says how to open them */
-  await page.goto("/islands/english/mocks");
+  await page.goto("/home/english/mocks");
   const mockA = page.locator("section").filter({ hasText: "English full mock A" });
   const mockB = page.locator("section").filter({ hasText: "English full mock B" });
   await expect(mockA.getByRole("link", { name: "Open the English check" })).toBeVisible();
@@ -116,7 +116,7 @@ test("a learner hands in and reviews an essay, then takes an English mock", asyn
   await finishCheck(page);
   await page.reload();
   await mockA.getByRole("button").click();
-  await page.waitForURL(/\/islands\/english\/readiness\/[0-9a-f-]{36}$/);
+  await page.waitForURL(/\/home\/english\/readiness\/[0-9a-f-]{36}$/);
   await expect(page.getByText(/English mock A/).first()).toBeVisible();
 
   /* one wrong part, then everything right; a reload resumes */
@@ -141,7 +141,7 @@ test("a learner hands in and reviews an essay, then takes an English mock", asyn
 
   /* back on the list: A is done, B has opened */
   await page.getByRole("button", { name: "Back to the mocks" }).click();
-  await page.waitForURL(/\/islands\/english\/mocks$/);
+  await page.waitForURL(/\/home\/english\/mocks$/);
   await expect(mockA.getByRole("link", { name: "View results" })).toBeVisible();
   await expect(mockB.getByRole("button")).toBeEnabled();
   expect(pageErrors).toEqual([]);

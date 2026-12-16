@@ -35,16 +35,16 @@ const REVIEW_TARGETS = new Set(["review", "review-list", "try-again"]);
 
 /** A practice session link from the API ("/practice/<id>") opens the paper in the new UI (port slice 3a). */
 export function islandsHref(href: string): string {
-  return href.startsWith("/practice/") || href.startsWith("/checkpoints/") ? `/islands${href}` : href;
+  return href.startsWith("/practice/") || href.startsWith("/checkpoints/") ? `/home${href}` : href;
 }
 
 /** Pages of the app as it is today, for buttons whose screen is not ported yet. */
 const TARGET_HREF: Record<string, string> = {
-  readiness: "/islands/readiness",
-  "final-check": "/islands/readiness",
-  "question-reports": "/islands/reports",
-  "english-mocks": "/islands/english/mocks",
-  "english-essay": "/islands/english/essays",
+  readiness: "/home/readiness",
+  "final-check": "/home/readiness",
+  "question-reports": "/home/reports",
+  "english-mocks": "/home/english/mocks",
+  "english-essay": "/home/english/essays",
 };
 
 /** What the hornbill says for each of the API's lock reasons. */
@@ -60,7 +60,7 @@ function lessonAnswer(island: LiveIsland | undefined, k: number): LiveAnswer {
   if (!lesson.unlocked) return { say: LOCK_LINES[lesson.unlockReason ?? ""] ?? "Finish the lesson before it first." };
   /* port slice 2: the lesson opens in the new UI. One whose notes are not published yet still opens: it says so and
      its practice works. Practice and retry targets still go to the lesson, which starts the paper. */
-  return { href: `/islands/lessons/${encodeURIComponent(lesson.key)}` };
+  return { href: `/home/lessons/${encodeURIComponent(lesson.key)}` };
 }
 
 function checkpointAnswer(island: LiveIsland | undefined, home: LearningHome | null): LiveAnswer {
@@ -70,9 +70,9 @@ function checkpointAnswer(island: LiveIsland | undefined, home: LearningHome | n
   if (island.checkpoint.questions === 0) return { say: "This island's checkpoint questions are still being written." };
   const next = home?.next_action;
   if (next?.type === "resume_checkpoint" && next.unit_key === island.unitKey) return { href: islandsHref(next.href) };
-  if (island.checkpoint.state === "in_progress" && island.checkpoint.sessionId) return { href: `/islands/checkpoints/${encodeURIComponent(island.checkpoint.sessionId)}` };
+  if (island.checkpoint.state === "in_progress" && island.checkpoint.sessionId) return { href: `/home/checkpoints/${encodeURIComponent(island.checkpoint.sessionId)}` };
   if (island.lessonsDone < island.lessons.length) return { say: "Get every lesson on this island to Learned first." };
-  return { href: `/islands/checkpoints/start/${encodeURIComponent(island.unitKey)}` };
+  return { href: `/home/checkpoints/start/${encodeURIComponent(island.unitKey)}` };
 }
 
 /** The answer for one target. `islands` and `home` come from liveMap() and the learning home. */
@@ -89,12 +89,12 @@ export function liveRoute(target: string, islands: LiveIsland[], home: LearningH
   if (SHELL_TARGETS.has(what)) return null;
   /* the bare word opens Me > League; "league:promoted" and the like are the preview's demo states */
   if (target === "league" && extras.league) return null;
-  if (extras.gat && GAT_TEST_TARGETS.has(what)) return { href: "/islands/gat" };
+  if (extras.gat && GAT_TEST_TARGETS.has(what)) return { href: "/home/gat" };
   /* practice by type starts from the same page */
-  if (extras.gat === "live" && what === "gat-drill") return { href: "/islands/gat" };
+  if (extras.gat === "live" && what === "gat-drill") return { href: "/home/gat" };
   if (TARGET_HREF[what]) return { href: TARGET_HREF[what] };
   if (what === "mock" && (arg === "english" || arg === "essay"))
-    return { href: arg === "english" ? "/islands/english/mocks" : "/islands/english/essays" };
+    return { href: arg === "english" ? "/home/english/mocks" : "/home/english/essays" };
   /* English stops, lessons, practice, checkpoints and the check: slice 7. Nothing here leaves the new UI. */
   if (what.startsWith("english")) return english.length ? englishAnswer(target, english) ?? { say: COMING_SOON } : { say: "English couldn't be loaded. Try again in a moment." };
   return { say: COMING_SOON };

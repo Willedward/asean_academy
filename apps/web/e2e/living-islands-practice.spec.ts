@@ -55,7 +55,7 @@ test("a learner works through a practice paper in the new UI: wrong, hint, right
   const pageErrors: string[] = [];
   page.on("pageerror", (error) => pageErrors.push(error.message));
 
-  await page.goto("/islands");
+  await page.goto("/home");
   /* let the redirect to sign-in finish before navigating again */
   await expect(page).toHaveURL(/\/login\?next=/);
   const signIn = await page.request.post("/auth/e2e-session", {
@@ -67,12 +67,12 @@ test("a learner works through a practice paper in the new UI: wrong, hint, right
   await page.getByLabel("Name shown in the academy").fill(learner.displayName);
   await page.getByLabel("Beta invitation code").fill(learner.code);
   await page.getByRole("button", { name: "Join the beta course" }).click();
-  await page.waitForURL("**/islands/readiness");
+  await page.waitForURL("**/home/readiness");
 
   /* Start practice on the lesson opens the paper in the new UI */
-  await page.goto("/islands/lessons/n1-lesson-01");
+  await page.goto("/home/lessons/n1-lesson-01");
   await page.getByRole("button", { name: "Start practice" }).click();
-  await page.waitForURL(/\/islands\/practice\/[0-9a-f-]{36}$/);
+  await page.waitForURL(/\/home\/practice\/[0-9a-f-]{36}$/);
   const sessionId = new URL(page.url()).pathname.split("/").pop()!;
   await expect(page.getByText("Loading", { exact: true })).toHaveCount(0);
   await expect(page.getByText(/\bXP\b/)).toHaveCount(0);
@@ -135,6 +135,6 @@ test("a learner works through a practice paper in the new UI: wrong, hint, right
   await expect(page.getByText(/Review · (Tomorrow|In \d+ days)/).first()).toBeVisible();
   await page.screenshot({ path: "test-results/living-islands-practice.png" });
   await page.getByRole("button", { name: "Back to the island" }).click();
-  await page.waitForURL(/\/islands$/);
+  await page.waitForURL(/\/home$/);
   expect(pageErrors).toEqual([]);
 });

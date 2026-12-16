@@ -1,7 +1,7 @@
 "use client";
 /* The app shell for a Living Islands screen that has its own route (the Mixed problems islands and the maths mocks):
  * the rail on laptop, the top and bottom bars on phone and tablet, the cream study page and the study look. The rail
- * and bars link back into the map's shell ("/islands?page=practise"), so the learner always has the same way around.
+ * and bars link back into the map's shell ("/home?page=practise"), so the learner always has the same way around.
  * Their page pieces (cards, buttons, titles) are in ./route-shell-styles.ts. */
 import { useRouter } from "next/navigation";
 import { useMemo, type ReactNode } from "react";
@@ -43,7 +43,7 @@ function Shell({ active, children }: { active: RailActive; children: ReactNode }
   const player = useMemo(() => playerFor(student.profile), [student.profile]);
   const stage = stageForLevel(player.level);
   const nav: LiveNav = { hornbillName: student.profile.hornbillName, league: false };
-  const go = (key: RailKey) => router.push(PAGES[key] ? `/islands?page=${PAGES[key]}` : "/islands");
+  const go = (key: RailKey) => router.push(PAGES[key] ? `/home?page=${PAGES[key]}` : "/home");
   return (
     <DeviceContext.Provider value={device}>
       <LookContext.Provider value={STUDY_LOOK}>

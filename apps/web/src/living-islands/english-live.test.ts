@@ -6,7 +6,7 @@ import { describe, expect, it } from "vitest";
 /* Port slice 7a (audit F-02): the English routes must never pull in the bundled course, which holds every answer.
  * Follows each route's real imports (type-only imports are erased, so they don't count). */
 const SRC = resolve(__dirname, "..");
-const ROUTES = join(SRC, "app/(learner)/islands/english");
+const ROUTES = join(SRC, "app/(learner)/home/english");
 const walk = (d: string): string[] => readdirSync(d).flatMap((n) => (statSync(join(d, n)).isDirectory() ? walk(join(d, n)) : [join(d, n)]));
 const find = (from: string, spec: string) => {
   if (!/^(\.|@\/)/.test(spec)) return null;

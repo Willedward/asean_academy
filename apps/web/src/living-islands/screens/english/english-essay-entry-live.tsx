@@ -18,7 +18,7 @@ export function EnglishEssayEntryLive({ prompt }: { prompt: EnglishEssayPromptRe
     setError(null);
     try {
       const draft = await createEnglishEssayDraft(prompt.stable_key, prompt.revision);
-      router.push(`/islands/english/essays/${encodeURIComponent(draft.draft_id)}`);
+      router.push(`/home/english/essays/${encodeURIComponent(draft.draft_id)}`);
     } catch {
       setError("Could not open your draft. Try again.");
       setBusy(false);

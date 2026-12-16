@@ -18,7 +18,7 @@ test("Me shows the learner's own progress and keeps saved preferences; Plan open
   const pageErrors: string[] = [];
   page.on("pageerror", (error) => pageErrors.push(error.message));
 
-  await page.goto("/islands");
+  await page.goto("/home");
   /* let the sign-in redirect settle, or it aborts the next page load */
   await expect(page).toHaveURL(/\/login\?next=/);
   const signIn = await page.request.post("/auth/e2e-session", {
@@ -30,9 +30,9 @@ test("Me shows the learner's own progress and keeps saved preferences; Plan open
   await page.getByLabel("Name shown in the academy").fill(learner.displayName);
   await page.getByLabel("Beta invitation code").fill(learner.code);
   await page.getByRole("button", { name: "Join the beta course" }).click();
-  await page.waitForURL("**/islands/readiness");
+  await page.waitForURL("**/home/readiness");
 
-  await page.goto("/islands");
+  await page.goto("/home");
   await expect(page.locator("[data-look]").first()).toBeVisible();
 
   /* nothing that isn't there yet: no League or Group button, no XP or levels */
@@ -108,9 +108,9 @@ test("Me shows the learner's own progress and keeps saved preferences; Plan open
   await expect(planPage).not.toContainText(/freeze|Today's 5|puzzle|Recheck|GAT/i);
   await page.screenshot({ path: "test-results/living-islands-plan.png" });
   await planPage.getByRole("button", { name: "Start" }).first().click();
-  await page.waitForURL(/\/islands\/lessons\//);
+  await page.waitForURL(/\/home\/lessons\//);
   await expect(page.getByText(/Video/)).toHaveCount(0);
-  await page.goto("/islands");
+  await page.goto("/home");
   for (const reload of [false, true]) {
     if (reload) await page.reload();
     await page.getByRole("button", { name: "Plan", exact: true }).click();

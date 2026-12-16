@@ -71,9 +71,9 @@ export async function onboardToSec1(page: Page, learner: Sec3Learner) {
   await page.getByLabel("Name shown in the academy").fill(learner.displayName);
   await page.getByLabel("Beta invitation code").fill(learner.sec1Code);
   await page.getByRole("button", { name: "Join the beta course" }).click();
-  await page.waitForURL("**/islands/readiness");
+  await page.waitForURL("**/home/readiness");
   await page.getByRole("button", { name: "Do it later" }).click();
-  await page.waitForURL("**/islands");
+  await page.waitForURL("**/home");
   await page.goto("/learn");
   await page.waitForURL("**/learn");
   await expect(

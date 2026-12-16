@@ -37,10 +37,10 @@ for (const [paper, phone] of [
     });
     expect(auth.status()).toBe(200);
     // Mocks are not part of any island.
-    await page.goto(`/islands/mixed/${paper}`);
+    await page.goto(`/home/mixed/${paper}`);
     await expect(page.getByRole("heading", { name: "Mixed problems", exact: true })).toBeVisible();
     await expect(page.getByRole("link", { name: /maths mock/i })).toHaveCount(0);
-    await page.goto("/islands?page=practise");
+    await page.goto("/home?page=practise");
     const entry = page.getByRole("link", { name: "Open maths mocks" });
     await expect(entry).toBeVisible();
     await entry.scrollIntoViewIfNeeded();

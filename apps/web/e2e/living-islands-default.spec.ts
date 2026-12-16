@@ -24,15 +24,15 @@ test("every old way in opens the new design", async ({ page }) => {
     .getByLabel("Beta invitation code")
     .fill("e2e-living-islands-me-invitation-2026");
   await page.getByRole("button", { name: "Join the beta course" }).click();
-  await page.waitForURL("**/islands/readiness");
+  await page.waitForURL("**/home/readiness");
 
   for (const old of ["/learn", "/courses/g3-sec1-math", "/progress", "/english"]) {
     await page.goto(old);
-    await expect(page).toHaveURL(/\/islands$/);
+    await expect(page).toHaveURL(/\/home$/);
     await expect(page.locator("[data-look]").first()).toBeVisible();
   }
   await page.goto("/diagnostics");
-  await expect(page).toHaveURL(/\/islands\/readiness$/);
+  await expect(page).toHaveURL(/\/home\/readiness$/);
   await page.goto("/lessons/n1-lesson-01");
-  await expect(page).toHaveURL(/\/islands\/lessons\/n1-lesson-01$/);
+  await expect(page).toHaveURL(/\/home\/lessons\/n1-lesson-01$/);
 });

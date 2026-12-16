@@ -88,10 +88,10 @@ describe("live help stays away from protected papers and bundled answers", () =>
   const src = resolve(__dirname, "../..");
   const read = (p: string) => readFileSync(resolve(src, p), "utf8");
   it("the checkpoint never loads a tutor", () => {
-    for (const f of ["living-islands/screens/checkpoint-live.tsx", "app/(learner)/islands/checkpoints/[sessionId]/checkpoint-app.tsx"]) expect(read(f), f).not.toMatch(/from ".*tutor/);
+    for (const f of ["living-islands/screens/checkpoint-live.tsx", "app/(learner)/home/checkpoints/[sessionId]/checkpoint-app.tsx"]) expect(read(f), f).not.toMatch(/from ".*tutor/);
   });
   it("live report and tutor files import no bank, scripted tutor or preview report sheet", () => {
-    for (const f of ["living-islands/screens/misc/report-live.tsx", "living-islands/screens/misc/report-shared.ts", "living-islands/screens/tutor-panel-live.tsx", "living-islands/api/use-live-tutor.ts", "app/(learner)/islands/practice/[sessionId]/practice-app.tsx", "app/(learner)/islands/reports/reports-app.tsx"])
+    for (const f of ["living-islands/screens/misc/report-live.tsx", "living-islands/screens/misc/report-shared.ts", "living-islands/screens/tutor-panel-live.tsx", "living-islands/api/use-live-tutor.ts", "app/(learner)/home/practice/[sessionId]/practice-app.tsx", "app/(learner)/home/reports/reports-app.tsx"])
       expect(read(f), f).not.toMatch(/from ".*(maths-bank|sample-course|tutor-source|misc\/report|\.\/report)"/);
   });
 });

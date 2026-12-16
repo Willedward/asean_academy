@@ -19,7 +19,7 @@ test("an enrolled learner's map shows their own progress and opens their real fi
   const pageErrors: string[] = [];
   page.on("pageerror", (error) => pageErrors.push(error.message));
 
-  await page.goto("/islands");
+  await page.goto("/home");
   await expect(page).toHaveURL(/\/login\?next=/);
 
   const response = await page.request.post("/auth/e2e-session", {
@@ -29,14 +29,14 @@ test("an enrolled learner's map shows their own progress and opens their real fi
   expect(response.status()).toBe(200);
 
   /* Signed in but not enrolled: the app asks for the invitation first. */
-  await page.goto("/islands");
+  await page.goto("/home");
   await expect(page).toHaveURL(/\/onboarding/);
   await page.getByLabel("Name shown in the academy").fill(learner.displayName);
   await page.getByLabel("Beta invitation code").fill(learner.code);
   await page.getByRole("button", { name: "Join the beta course" }).click();
-  await page.waitForURL("**/islands/readiness");
+  await page.waitForURL("**/home/readiness");
 
-  await page.goto("/islands");
+  await page.goto("/home");
   /* the map is drawn in the browser only, after StudentSession starts */
   await expect(page.locator("[data-look]").first()).toBeVisible();
   await expect(page.getByText("Loading", { exact: true })).toHaveCount(0);

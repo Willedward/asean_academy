@@ -9,17 +9,17 @@ const TRUE_VALUES = new Set(["1", "true", "yes", "on", DEFAULT_VALUE]);
 
 /** Old pages with a new page for the same thing. Other old pages stay as they are. */
 const NEW_PAGES: [RegExp, string][] = [
-  [/^\/(?:learn|progress|english|courses\/[^/]+)$/, "/islands"],
-  [/^\/diagnostics$/, "/islands/readiness"],
-  [/^\/diagnostics\/([^/]+)(?:\/result)?$/, "/islands/readiness/$1"],
-  [/^\/(lessons|practice|checkpoints)\/([^/]+)$/, "/islands/$1/$2"],
+  [/^\/(?:learn|progress|english|courses\/[^/]+)$/, "/home"],
+  [/^\/diagnostics$/, "/home/readiness"],
+  [/^\/diagnostics\/([^/]+)(?:\/result)?$/, "/home/readiness/$1"],
+  [/^\/(lessons|practice|checkpoints)\/([^/]+)$/, "/home/$1/$2"],
   [
     /^\/english\/diagnostics\/([^/]+)(?:\/result)?$/,
-    "/islands/english/readiness/$1",
+    "/home/english/readiness/$1",
   ],
   [
     /^\/english\/(lessons|practice|essays)\/([^/]+)$/,
-    "/islands/english/$1/$2",
+    "/home/english/$1/$2",
   ],
 ];
 

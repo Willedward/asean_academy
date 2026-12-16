@@ -40,7 +40,7 @@ function pages(dir: string): string[] {
 }
 
 describe("signed-in Living Islands bundle", () => {
-  const reachable = pages(join(src, "app/(learner)/islands")).flatMap(allImports);
+  const reachable = pages(join(src, "app/(learner)/home")).flatMap(allImports);
   it("uses the live shell and cannot load prototype answers from any learner page, now or later", () => {
     expect(reachable).toContain("living-islands/screens/live-shell.tsx");
     expect(reachable.filter((file) => /sample-course\.json|english-course\.json|sample-diagnostic\.json|maths-bank\.json|reserve-questions\.json|essay-content\.ts|readiness-sample\.ts|check-sample\.ts|gatgen\.ts|preview\/living-islands-preview\.tsx/.test(file))).toEqual([]);
