@@ -20,7 +20,7 @@ test("a learner goes from the English harbour through a lesson to a finished pra
   const pageErrors: string[] = [];
   page.on("pageerror", (error) => pageErrors.push(error.message));
 
-  await page.goto("/islands");
+  await page.goto("/home");
   await page.waitForURL(/\/login/);
   const signIn = await page.request.post("/auth/e2e-session", {
     data: { learner_id: learner.learner_id, email: learner.email },
@@ -31,10 +31,10 @@ test("a learner goes from the English harbour through a lesson to a finished pra
   await page.getByLabel("Name shown in the academy").fill(learner.displayName);
   await page.getByLabel("Beta invitation code").fill(learner.code);
   await page.getByRole("button", { name: "Join the beta course" }).click();
-  await page.waitForURL("**/islands/readiness");
+  await page.waitForURL("**/home/readiness");
 
   /* the harbour shows the learner's own course, without the word chest or board */
-  await page.goto("/islands");
+  await page.goto("/home");
   await page.getByRole("tab", { name: /^English/ }).click();
   await expect(page.getByText(/0 of 10 modules done/).first()).toBeVisible();
   await expect(page.getByText(/Word chest/)).toHaveCount(0);
@@ -49,15 +49,15 @@ test("a learner goes from the English harbour through a lesson to a finished pra
     await expect(openStop).toBeVisible({ timeout: 1500 });
   }).toPass({ timeout: 20_000 });
   await openStop.click();
-  await page.waitForURL(/\/islands\/english\/E1$/);
+  await page.waitForURL(/\/home\/english\/E1$/);
   await page.screenshot({ path: "test-results/living-islands-english-stop.png" });
   await page.getByRole("button", { name: /^Open E1\.1/ }).click();
-  await page.waitForURL(/\/islands\/english\/lessons\//);
+  await page.waitForURL(/\/home\/english\/lessons\//);
   await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
   await page.screenshot({ path: "test-results/living-islands-english-lesson.png" });
 
   await page.getByRole("button", { name: "Start practice" }).click();
-  await page.waitForURL(/\/islands\/english\/practice\/[0-9a-f-]+$/);
+  await page.waitForURL(/\/home\/english\/practice\/[0-9a-f-]+$/);
   const sessionId = page.url().split("/").at(-1)!;
 
   /* a wrong answer: the server's feedback, then naming the mistake before moving on */
@@ -91,6 +91,6 @@ test("a learner goes from the English harbour through a lesson to a finished pra
   expect(Number(total[1])).toBe(Number(total[2]) - 1);
 
   await page.getByRole("button", { name: "Back to harbour" }).click();
-  await page.waitForURL(/\/islands\?subject=english$/);
+  await page.waitForURL(/\/home\?subject=english$/);
   expect(pageErrors).toEqual([]);
 });

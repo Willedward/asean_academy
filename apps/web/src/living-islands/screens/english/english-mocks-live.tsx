@@ -31,7 +31,7 @@ export function EnglishMocksLive() {
     setError(null);
     try {
       const session = await createEnglishMockSession(purpose);
-      router.push(`/islands/english/readiness/${encodeURIComponent(session.session_id)}`);
+      router.push(`/home/english/readiness/${encodeURIComponent(session.session_id)}`);
     } catch {
       setError("Could not start the mock. Try again.");
       setBusy(null);
@@ -57,10 +57,10 @@ export function EnglishMocksLive() {
               <p className="m-0 text-sm font-bold text-[#4e6667]">{mock.estimated_minutes} minutes suggested{mock.expected_part_count ? ` · ${mock.expected_part_count} scored parts` : ""}</p>
             </div>
             {mock.status === "start" && <button type="button" disabled={busy !== null} onClick={() => void start(mock.purpose)} className="min-h-11 rounded-xl bg-[#007f77] px-5 py-2 font-black text-white disabled:opacity-50">{busy === mock.purpose ? "Starting…" : "Start mock"}</button>}
-            {mock.status === "resume" && mock.session_id && <a href={`/islands/english/readiness/${encodeURIComponent(mock.session_id)}`} className="rounded-xl bg-[#007f77] px-5 py-2 font-black text-white">Resume</a>}
-            {mock.status === "completed" && mock.result_session_id && <a href={`/islands/english/readiness/${encodeURIComponent(mock.result_session_id)}`} className="rounded-xl border border-[#0f3d40] px-5 py-2 font-black">View results</a>}
+            {mock.status === "resume" && mock.session_id && <a href={`/home/english/readiness/${encodeURIComponent(mock.session_id)}`} className="rounded-xl bg-[#007f77] px-5 py-2 font-black text-white">Resume</a>}
+            {mock.status === "completed" && mock.result_session_id && <a href={`/home/english/readiness/${encodeURIComponent(mock.result_session_id)}`} className="rounded-xl border border-[#0f3d40] px-5 py-2 font-black">View results</a>}
             {mock.status === "locked" && (needsCheck(mock)
-              ? <Link href="/islands/english/readiness" className="rounded-xl border border-[#0f3d40] px-5 py-2 text-center font-black">Open the English check</Link>
+              ? <Link href="/home/english/readiness" className="rounded-xl border border-[#0f3d40] px-5 py-2 text-center font-black">Open the English check</Link>
               : <span className="font-bold">Locked</span>)}
             {mock.status === "content_pending" && <span className="font-bold">In preparation</span>}
           </section>

@@ -54,23 +54,23 @@ describe("the harbour on the map", () => {
 describe("English buttons", () => {
   const ms = liveEnglishModules(map, progress());
   it("opens the stop, the lesson, and says when a lesson is not written", () => {
-    expect(englishAnswer("english-lesson:E1", ms)).toEqual({ href: "/islands/english/E1" });
-    expect(englishAnswer("english-lesson:E1:2", ms)).toEqual({ href: "/islands/english/lessons/e1-l2" });
+    expect(englishAnswer("english-lesson:E1", ms)).toEqual({ href: "/home/english/E1" });
+    expect(englishAnswer("english-lesson:E1:2", ms)).toEqual({ href: "/home/english/lessons/e1-l2" });
     expect(englishAnswer("english-lesson:E1:3", ms)).toEqual({ say: "This lesson is still being written." });
-    expect(englishAnswer("english-practice:E1", ms)).toEqual({ href: "/islands/english/E1" });
+    expect(englishAnswer("english-practice:E1", ms)).toEqual({ href: "/home/english/E1" });
   });
   it("opens a checkpoint only when the server has opened it, and the readiness check", () => {
     const at = (state: string) => englishAnswer("english-checkpoint:E1", liveEnglishModules(map, progress(state)));
     expect(at("locked")).toEqual({ say: "Learn every lesson at this stop first." });
-    expect(at("available")).toEqual({ href: "/islands/english/checkpoints/start/E1" });
-    expect(at("in_progress")).toEqual({ href: "/islands/english/checkpoints/start/E1" });
+    expect(at("available")).toEqual({ href: "/home/english/checkpoints/start/E1" });
+    expect(at("in_progress")).toEqual({ href: "/home/english/checkpoints/start/E1" });
     expect(at("passed")).toMatchObject({ say: expect.stringContaining("passed") });
-    expect(liveRoute("english-readiness", [], null, ms)).toEqual({ href: "/islands/english/readiness" });
+    expect(liveRoute("english-readiness", [], null, ms)).toEqual({ href: "/home/english/readiness" });
   });
   it("opens the live essay page, while a course that did not load says so", () => {
-    expect(liveRoute("english-essay", [], null, ms)).toEqual({ href: "/islands/english/essays" });
-    expect(liveRoute("mock:english", [], null, ms)).toEqual({ href: "/islands/english/mocks" });
+    expect(liveRoute("english-essay", [], null, ms)).toEqual({ href: "/home/english/essays" });
+    expect(liveRoute("mock:english", [], null, ms)).toEqual({ href: "/home/english/mocks" });
     expect(liveRoute("english-lesson:E1:2", [], null)).toEqual({ say: "English couldn't be loaded. Try again in a moment." });
-    expect(liveRoute("english-lesson:E1:2", [], null, ms)).toEqual({ href: "/islands/english/lessons/e1-l2" });
+    expect(liveRoute("english-lesson:E1:2", [], null, ms)).toEqual({ href: "/home/english/lessons/e1-l2" });
   });
 });

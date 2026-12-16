@@ -194,7 +194,7 @@ export default async function OnboardingPage({
     : false;
   if (addingCourse && !initialCode) redirect("/learn");
   const initialDisplayName = currentLearner?.profile.display_name ?? "";
-  const redirectTo = addingCourse ? "/learn" : livingIslandsUiEnabled() ? "/islands/readiness" : "/diagnostics";
+  const redirectTo = addingCourse ? "/learn" : livingIslandsUiEnabled() ? "/home/readiness" : "/diagnostics";
 
   if (live) {
     return (

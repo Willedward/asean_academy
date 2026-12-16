@@ -1,4 +1,4 @@
-/* "How to use NextScholar" (/islands/help): what the welcome says, in full, and what to ask the AI tutor. Opened from
+/* "How to use NextScholar" (/home/help): what the welcome says, in full, and what to ask the AI tutor. Opened from
  * Help in the rail and the phone's top bar. Plain text only, so it can be a server component. */
 import Link from "next/link";
 
@@ -71,7 +71,7 @@ export function HowToPage() {
         </ul>
       </section>
 
-      <Link href="/islands" className={RS.primary}>Go to your map</Link>
+      <Link href="/home" className={RS.primary}>Go to your map</Link>
     </div>
   );
 }

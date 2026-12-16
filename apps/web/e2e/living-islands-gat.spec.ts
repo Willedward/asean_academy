@@ -24,7 +24,7 @@ test("a timed GAT test keeps its deadline and answers across a reload, recovers,
   const pageErrors: string[] = [];
   page.on("pageerror", (error) => pageErrors.push(error.message));
 
-  await page.goto("/islands");
+  await page.goto("/home");
   await expect(page).toHaveURL(/\/login\?next=/);
   const signIn = await page.request.post("/auth/e2e-session", {
     data: { learner_id: learner.learner_id, email: learner.email },
@@ -35,10 +35,10 @@ test("a timed GAT test keeps its deadline and answers across a reload, recovers,
   await page.getByLabel("Name shown in the academy").fill(learner.displayName);
   await page.getByLabel("Beta invitation code").fill(learner.code);
   await page.getByRole("button", { name: "Join the beta course" }).click();
-  await page.waitForURL("**/islands/readiness");
+  await page.waitForURL("**/home/readiness");
 
   /* from the map: the lighthouse on the GAT atoll */
-  await page.goto("/islands");
+  await page.goto("/home");
   await expect(page.locator("[data-look]").first()).toBeVisible();
   await page.getByRole("tab", { name: /GAT/ }).click();
   /* a tap during the flight between subjects is dropped, so tap until the card shows */
@@ -48,14 +48,14 @@ test("a timed GAT test keeps its deadline and answers across a reload, recovers,
     await expect(startMock).toBeVisible({ timeout: 1500 });
   }).toPass({ timeout: 20_000 });
   await startMock.click();
-  await page.waitForURL("**/islands/gat");
+  await page.waitForURL("**/home/gat");
   await expect(page.getByText("It is not a real GAT score.", { exact: false })).toBeVisible();
   /* opening the list starts nothing */
   await expect(page.getByRole("region", { name: "Your tests" })).toHaveCount(0);
 
   const baseline = page.getByRole("region", { name: "Synthetic baseline" });
   await baseline.getByRole("button", { name: "Start" }).click();
-  await page.waitForURL(/\/islands\/gat\/[0-9a-f-]{36}$/);
+  await page.waitForURL(/\/home\/gat\/[0-9a-f-]{36}$/);
   const id = page.url().split("/").at(-1)!;
   const deadline = async () =>
     (await (await page.request.get(`${api}/${id}`)).json()).deadline_at;
@@ -108,7 +108,7 @@ test("a timed GAT test keeps its deadline and answers across a reload, recovers,
 
   /* one first test per learner: the list now offers its result */
   await page.getByRole("button", { name: "Back to GAT tests" }).last().click();
-  await page.waitForURL("**/islands/gat");
+  await page.waitForURL("**/home/gat");
   await expect(baseline.getByRole("button", { name: "See result" })).toBeVisible();
   expect(pageErrors).toEqual([]);
 });

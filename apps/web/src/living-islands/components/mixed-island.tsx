@@ -4,7 +4,7 @@
  * badge, padlock, pulse, mist, done flag and name tag as the topic islands (IslandMarks in ./region-art.tsx).
  * The landmark is a signpost whose three arms point different ways: one question, several topics.
  * An island only appears when the server has the unit (published and switched on); tapping it opens
- * /islands/mixed/<year>. Coordinates are maths strip units (0 to 2560 wide, Level 2 starts at x = 1280). */
+ * /home/mixed/<year>. Coordinates are maths strip units (0 to 2560 wide, Level 2 starts at x = 1280). */
 import Link from "next/link";
 import { useMemo } from "react";
 
@@ -88,7 +88,7 @@ export function useMixedMarks(map: MapState): MixedMark[] {
     const levelDone = topics.length > 0 && topics.every((p) => p.kind === "island" && p.island.state === "done");
     const started = m.lessonState !== "not_started" || m.state === "available" || m.state === "in_progress";
     const state: MixedMarkState = m.state === "passed" ? "done" : !m.unlocked ? "lock" : started || levelDone ? "cur" : "open";
-    return [{ year, state, href: `/islands/mixed/${year}`, name: mixedName({ year, state }) }];
+    return [{ year, state, href: `/home/mixed/${year}`, name: mixedName({ year, state }) }];
   }), [live?.mixedIslands, islands]);
 }
 

@@ -45,7 +45,7 @@ test("a learner reports a question and asks the tutor in practice; a checkpoint 
   const pageErrors: string[] = [];
   page.on("pageerror", (error) => pageErrors.push(error.message));
 
-  await page.goto("/islands");
+  await page.goto("/home");
   await expect(page).toHaveURL(/\/login\?next=/);
   const signIn = await page.request.post("/auth/e2e-session", {
     data: { learner_id: learner.learner_id, email: learner.email },
@@ -56,7 +56,7 @@ test("a learner reports a question and asks the tutor in practice; a checkpoint 
   await page.getByLabel("Name shown in the academy").fill(learner.displayName);
   await page.getByLabel("Beta invitation code").fill(learner.code);
   await page.getByRole("button", { name: "Join the beta course" }).click();
-  await page.waitForURL("**/islands/readiness");
+  await page.waitForURL("**/home/readiness");
 
   /* a numeric question in lesson practice */
   const sessionId = await startSession(page, { lesson_key: "n1-lesson-01", mode: "guided_practice" });
@@ -66,7 +66,7 @@ test("a learner reports a question and asks the tutor in practice; a checkpoint 
     current = await currentQuestion(page, sessionId);
   }
   const title = current.question!.title;
-  await page.goto(`/islands/practice/${sessionId}`);
+  await page.goto(`/home/practice/${sessionId}`);
   await expect(page.locator("#qAns0")).toBeVisible();
 
   /* a report is saved on the server for this exact question */
@@ -104,7 +104,7 @@ test("a learner reports a question and asks the tutor in practice; a checkpoint 
   await expect(page.getByText("Hint 1", { exact: true }).first()).toBeVisible();
 
   /* the learner's own list of reports */
-  await page.goto("/islands/reports");
+  await page.goto("/home/reports");
   await expect(page.getByRole("heading", { name: "Your question reports" })).toBeVisible();
   await expect(page.getByText(title, { exact: true })).toBeVisible();
   await expect(page.getByText("Sent", { exact: true })).toBeVisible();
@@ -118,8 +118,8 @@ test("a learner reports a question and asks the tutor in practice; a checkpoint 
       await answer(page, id, q.question.stable_key, q.question.revision);
     }
   }
-  await page.goto("/islands/checkpoints/start/g3-sec1-n1");
-  await page.waitForURL(/\/islands\/checkpoints\/[0-9a-f-]{36}$/); /* the start page creates the session and redirects */
+  await page.goto("/home/checkpoints/start/g3-sec1-n1");
+  await page.waitForURL(/\/home\/checkpoints\/[0-9a-f-]{36}$/); /* the start page creates the session and redirects */
   await page.getByRole("button", { name: "Start checkpoint" }).click();
   await expect(page.getByText("Checkpoint · Q1 of 8")).toBeVisible();
   await expect(tutorButton).toHaveCount(0);
@@ -142,10 +142,10 @@ test("a learner is welcomed once, is shown the tutor after the first wrong try, 
     headers: { "x-asean-e2e-secret": e2eSecret },
   });
   expect(signIn.status()).toBe(200);
-  await page.goto("/islands/help");
+  await page.goto("/home/help");
   await page.evaluate((key) => window.localStorage.removeItem(key), INTROS_OFF_KEY);
 
-  await page.goto("/islands");
+  await page.goto("/home");
   await expect(page.getByRole("dialog", { name: "This is your map" })).toBeVisible();
   await page.screenshot({ path: "test-results/intro-welcome.png" });
   await page.setViewportSize({ width: 390, height: 844 });
@@ -179,7 +179,7 @@ test("a learner is welcomed once, is shown the tutor after the first wrong try, 
     await page.getByRole("button", { name: /^Check/ }).click();
     await expect(page.getByText(/^Not quite\./).first()).toBeVisible();
   };
-  await page.goto(`/islands/practice/${sessionId}`);
+  await page.goto(`/home/practice/${sessionId}`);
   await expect(page.locator("#qAns0")).toBeVisible();
   await expect(tip).toHaveCount(0);
   await wrongTry();
@@ -204,7 +204,7 @@ test("the tutor tip fits a phone and goes away when the tutor opens", async ({ p
   /* the practice the test above left open */
   const sessionId = await startSession(page, { lesson_key: "n1-lesson-01", mode: "guided_practice" });
   const current = await currentQuestion(page, sessionId);
-  await page.goto(`/islands/practice/${sessionId}`);
+  await page.goto(`/home/practice/${sessionId}`);
   await page.evaluate((key) => window.localStorage.removeItem(key), INTROS_OFF_KEY);
   await expect(page.locator("#qAns0")).toBeVisible();
   for (const i of Object.keys(correctAnswers(current.question!.stable_key)).keys()) await page.locator(`#qAns${i}`).fill(WRONG_NUMERIC_ANSWER);

@@ -40,8 +40,8 @@ describe("Mixed problems islands on the map", () => {
 
   it("draw a real island with a numbered badge and link for each year", () => {
     draw([entry(1), entry(2)]);
-    expect(screen.getByRole("link", { name: /Secondary 1 final island M1/ })).toHaveAttribute("href", "/islands/mixed/1");
-    expect(screen.getByRole("link", { name: /Secondary 2 final island M2/ })).toHaveAttribute("href", "/islands/mixed/2");
+    expect(screen.getByRole("link", { name: /Secondary 1 final island M1/ })).toHaveAttribute("href", "/home/mixed/1");
+    expect(screen.getByRole("link", { name: /Secondary 2 final island M2/ })).toHaveAttribute("href", "/home/mixed/2");
     expect(document.querySelectorAll("[data-mixed-island] .li-top")).toHaveLength(2);
     expect(document.querySelector("[data-mixed-island='1'] .li-badge")).not.toBeNull();
     expect(screen.getAllByText("Mixed problems")).toHaveLength(2);

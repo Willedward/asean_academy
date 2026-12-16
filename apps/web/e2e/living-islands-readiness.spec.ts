@@ -36,15 +36,15 @@ test("a learner takes the readiness check in the new UI, resumes after a reload 
   await page.getByLabel("Name shown in the academy").fill(learner.displayName);
   await page.getByLabel("Beta invitation code").fill(learner.code);
   await page.getByRole("button", { name: "Join the beta course" }).click();
-  await page.waitForURL("**/islands/readiness");
+  await page.waitForURL("**/home/readiness");
 
   /* the map's readiness link opens the new front door; starting is a button */
-  await page.goto("/islands/readiness");
+  await page.goto("/home/readiness");
   await expect(
     page.getByRole("heading", { name: "First, let's see where you start" }),
   ).toBeVisible();
   await page.getByRole("button", { name: "Start the check" }).click();
-  await page.waitForURL(/\/islands\/readiness\/[0-9a-f-]+$/);
+  await page.waitForURL(/\/home\/readiness\/[0-9a-f-]+$/);
   const sessionId = page.url().split("/").pop()!;
   const session = await apiGet<Session>(
     page,
@@ -117,9 +117,9 @@ test("a learner takes the readiness check in the new UI, resumes after a reload 
 
   /* back to the map; the front door now opens the report */
   await page.getByRole("button", { name: "Back to my map" }).first().click();
-  await page.waitForURL(/\/islands$/);
-  await page.goto("/islands/readiness");
-  await page.waitForURL(new RegExp(`/islands/readiness/${sessionId}$`));
+  await page.waitForURL(/\/home$/);
+  await page.goto("/home/readiness");
+  await page.waitForURL(new RegExp(`/home/readiness/${sessionId}$`));
   await expect(page.getByText("Your readiness · Mathematics")).toBeVisible();
 
   expect(pageErrors).toEqual([]);

@@ -22,17 +22,17 @@ async function signIn(page: import("@playwright/test").Page, who: { learner_id: 
 }
 
 test("a parent links with the child's code, manages consent and requests deletion", async ({ page }) => {
-  await page.goto("/islands");
+  await page.goto("/home");
   await expect(page).toHaveURL(/\/login\?next=/);
   await signIn(page, child);
   await page.goto("/onboarding");
   await page.getByLabel("Name shown in the academy").fill("Dimas Parent Test");
   await page.getByLabel("Beta invitation code").fill(child.code);
   await page.getByRole("button", { name: "Join the beta course" }).click();
-  await page.waitForURL("**/islands/readiness");
+  await page.waitForURL("**/home/readiness");
 
   /* the child shares a code from Me > Settings */
-  await page.goto("/islands");
+  await page.goto("/home");
   await page.getByRole("button", { name: "Me", exact: true }).click();
   await page.getByRole("tab", { name: "Settings" }).click();
   await page.getByRole("button", { name: "Share a code" }).click();

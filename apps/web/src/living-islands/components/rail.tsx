@@ -7,7 +7,7 @@ import type { Player } from "../types";
 export type RailKey = "map" | "plan" | "practise" | "group" | "league" | "me";
 /** What can be shown as current: a tab, or the Help page (a real learner's "How to use NextScholar"). */
 export type RailActive = RailKey | "help";
-export const HELP_HREF = "/islands/help";
+export const HELP_HREF = "/home/help";
 
 /** What the rail and bars show a real learner: the hornbill's name (no XP or levels yet), and only tabs that open. */
 export interface LiveNav { hornbillName: string; league: boolean }

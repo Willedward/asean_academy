@@ -61,7 +61,7 @@ describe("new learner design as the default", () => {
     );
     expect(response.status).toBe(307);
     expect(response.headers.get("location")).toBe(
-      "https://academy.example/islands/lessons/n1-lesson-01?from=map",
+      "https://academy.example/home/lessons/n1-lesson-01?from=map",
     );
     expect(response.headers.get("cache-control")).toBe("no-store");
   });

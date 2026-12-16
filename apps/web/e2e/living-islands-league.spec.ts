@@ -23,7 +23,7 @@ test("the league is off until the learner joins, shows only made-up names, and l
   const pageErrors: string[] = [];
   page.on("pageerror", (error) => pageErrors.push(error.message));
 
-  await page.goto("/islands");
+  await page.goto("/home");
   await expect(page).toHaveURL(/\/login\?next=/);
   const signIn = await page.request.post("/auth/e2e-session", {
     data: { learner_id: learner.learner_id, email: learner.email },
@@ -34,9 +34,9 @@ test("the league is off until the learner joins, shows only made-up names, and l
   await page.getByLabel("Name shown in the academy").fill(learner.displayName);
   await page.getByLabel("Beta invitation code").fill(learner.code);
   await page.getByRole("button", { name: "Join the beta course" }).click();
-  await page.waitForURL("**/islands/readiness");
+  await page.waitForURL("**/home/readiness");
 
-  await page.goto("/islands");
+  await page.goto("/home");
   /* the streak is the learner's own count: nothing practised yet */
   const chip = page.getByRole("button", { name: "0 days streak" });
   await chip.click();

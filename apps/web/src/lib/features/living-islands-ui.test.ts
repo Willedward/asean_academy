@@ -27,18 +27,18 @@ describe("newLearnerPath", () => {
     newLearnerPath(path, { ASEAN_ACADEMY_LIVING_ISLANDS_UI: value });
 
   it("forwards old learner pages to the same thing in the new design", () => {
-    expect(go("/learn")).toBe("/islands");
-    expect(go("/courses/g3-sec1-math")).toBe("/islands");
-    expect(go("/diagnostics")).toBe("/islands/readiness");
-    expect(go("/diagnostics/abc/result")).toBe("/islands/readiness/abc");
-    expect(go("/lessons/n1-lesson-01")).toBe("/islands/lessons/n1-lesson-01");
-    expect(go("/practice/abc")).toBe("/islands/practice/abc");
-    expect(go("/english/diagnostics/abc")).toBe("/islands/english/readiness/abc");
-    expect(go("/english/essays/abc")).toBe("/islands/english/essays/abc");
+    expect(go("/learn")).toBe("/home");
+    expect(go("/courses/g3-sec1-math")).toBe("/home");
+    expect(go("/diagnostics")).toBe("/home/readiness");
+    expect(go("/diagnostics/abc/result")).toBe("/home/readiness/abc");
+    expect(go("/lessons/n1-lesson-01")).toBe("/home/lessons/n1-lesson-01");
+    expect(go("/practice/abc")).toBe("/home/practice/abc");
+    expect(go("/english/diagnostics/abc")).toBe("/home/english/readiness/abc");
+    expect(go("/english/essays/abc")).toBe("/home/english/essays/abc");
   });
 
   it("leaves staff, sign-in, API and new pages alone", () => {
-    for (const path of ["/", "/login", "/onboarding", "/admin/content", "/islands", "/islands/gat", "/api/v1/learn", "/learning"])
+    for (const path of ["/", "/login", "/onboarding", "/admin/content", "/home", "/home/gat", "/api/v1/learn", "/learning"])
       expect(go(path)).toBeNull();
   });
 

@@ -47,7 +47,7 @@ for (const year of [1, 2]) {
       data: { learner_id: fixture!.id, email: fixture!.email },
     });
     expect(auth.status()).toBe(200);
-    await page.goto("/islands");
+    await page.goto("/home");
     // The island is drawn on the map at the end of the level's path; the old text card is gone.
     await expect(page.getByText("Worked example and practice ›")).toHaveCount(0);
     const islandLink = page.getByRole("link", {
@@ -84,7 +84,7 @@ for (const year of [1, 2]) {
     await shot(page, `${tag}-island`, true);
     await page.getByRole("link", { name: "Start the lesson" }).click();
     await expect(page).toHaveURL(
-      new RegExp(`/islands/lessons/mixed${year}-lesson-01`),
+      new RegExp(`/home/lessons/mixed${year}-lesson-01`),
     );
     await expect(page.getByRole("heading", { name: year === 1 ? "Sharing, then spending" : "Counters in a bag" })).toBeVisible();
     await readLesson(page);
@@ -97,7 +97,7 @@ for (const year of [1, 2]) {
       page.getByRole("progressbar", { name: "2 of 2 parts done" }),
     ).toBeVisible();
     await page.getByRole("button", { name: "Start practice" }).click();
-    await expect(page).toHaveURL(/\/islands\/practice\//);
+    await expect(page).toHaveURL(/\/home\/practice\//);
     const practiceId = page.url().split("/").pop()!;
     for (let index = 0; index < PRACTICE; index++) {
       const next = await (
@@ -133,11 +133,11 @@ for (const year of [1, 2]) {
     await page
       .getByRole("button", { name: "Back to the island", exact: true })
       .click();
-    await expect(page).toHaveURL(new RegExp(`/islands/mixed/${year}$`));
+    await expect(page).toHaveURL(new RegExp(`/home/mixed/${year}$`));
     await page
       .getByRole("link", { name: "Start checkpoint", exact: true })
       .click();
-    await expect(page).toHaveURL(/\/islands\/checkpoints\/[0-9a-f-]+$/);
+    await expect(page).toHaveURL(/\/home\/checkpoints\/[0-9a-f-]+$/);
     await page
       .getByRole("button", { name: "Start checkpoint", exact: true })
       .click();
@@ -170,12 +170,12 @@ for (const year of [1, 2]) {
     await expect(
       page.getByRole("heading", { name: "Passed", exact: true }),
     ).toBeVisible();
-    await page.goto(`/islands/mixed/${year}`);
+    await page.goto(`/home/mixed/${year}`);
     await expect(page.getByRole("status")).toHaveText(
       "Mixed problems mastered",
     );
     await shot(page, `${tag}-island-mastered`, true);
-    await page.goto("/islands");
+    await page.goto("/home");
     await expect(islandLink).toHaveAccessibleName(/Mastered/);
     expect(
       await page.evaluate(

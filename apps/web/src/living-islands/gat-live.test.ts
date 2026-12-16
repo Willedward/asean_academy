@@ -6,7 +6,7 @@ import { describe, expect, it } from "vitest";
 /* Port slice 10 (audit F-02): the GAT pages must never pull in the puzzle generator, which makes the answers in the
  * browser. Follows each page's real imports (type-only imports are erased, so they don't count). */
 const SRC = resolve(__dirname, "..");
-const ROUTES = join(SRC, "app/(learner)/islands/gat");
+const ROUTES = join(SRC, "app/(learner)/home/gat");
 const walk = (d: string): string[] => readdirSync(d).flatMap((n) => (statSync(join(d, n)).isDirectory() ? walk(join(d, n)) : [join(d, n)]));
 const find = (from: string, spec: string) => {
   if (!/^(\.|@\/)/.test(spec)) return null;

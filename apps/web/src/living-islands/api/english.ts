@@ -2,7 +2,7 @@
  * The English course from the learning API (port slice 7a, 3 Dec 2026). Pure: no React, no fetching.
  * Modules are matched to the harbour stops by module_code (E0 to E9), never by position. The API never sends an
  * answer: a question carries its prompt, options and passage, and the server marks it (audit F-02). Nothing here or
- * in the /islands/english routes may import the bundled course (english-live.test.ts checks it).
+ * in the /home/english routes may import the bundled course (english-live.test.ts checks it).
  * ---------------------------------------------------------------------------------------------- */
 import type { components } from "@/lib/api/schema";
 
@@ -76,7 +76,7 @@ export function nextEnglishLesson(m: LiveEnglishModule): LiveEnglishLesson | und
 /** The server would let the learner take (or go on with) this stop's checkpoint. */
 export const checkpointOpen = (m: LiveEnglishModule) => m.checkpoint?.state === "available" || m.checkpoint?.state === "in_progress";
 
-export const englishCheckpointHref = (moduleCode: string) => `/islands/english/checkpoints/start/${encodeURIComponent(moduleCode)}`;
+export const englishCheckpointHref = (moduleCode: string) => `/home/english/checkpoints/start/${encodeURIComponent(moduleCode)}`;
 
 /** Where the learner is in the harbour. The word chest and harbour board have no backend, so they are hidden. */
 export function englishProgressFromApi(modules: LiveEnglishModule[]): MapProgress["english"] {
@@ -104,7 +104,7 @@ export function englishProgressFromApi(modules: LiveEnglishModule[]): MapProgres
  *  names the module ("english-checkpoint:E1"); the server picks the form. */
 export function englishAnswer(target: string, modules: LiveEnglishModule[]): { href: string } | { say: string } | null {
   const [what, code, n] = target.split(":");
-  if (what === "english-readiness") return { href: "/islands/english/readiness" };
+  if (what === "english-readiness") return { href: "/home/english/readiness" };
   if (what !== "english-lesson" && what !== "english-practice" && what !== "english-checkpoint") return null;
   const m = modules.find((x) => x.code === code);
   if (!m) return { say: "This stop is still being written." };
@@ -114,10 +114,10 @@ export function englishAnswer(target: string, modules: LiveEnglishModule[]): { h
   }
   if (what === "english-lesson" && n !== undefined) {
     const lesson = m.lessons.find((l) => l.position === Number(n));
-    return lesson?.ready ? { href: `/islands/english/lessons/${encodeURIComponent(lesson.key)}` } : { say: "This lesson is still being written." };
+    return lesson?.ready ? { href: `/home/english/lessons/${encodeURIComponent(lesson.key)}` } : { say: "This lesson is still being written." };
   }
-  return { href: `/islands/english/${encodeURIComponent(m.code)}` };
+  return { href: `/home/english/${encodeURIComponent(m.code)}` };
 }
 
 /** The map, opened on the English harbour. */
-export const ENGLISH_HOME = "/islands?subject=english";
+export const ENGLISH_HOME = "/home?subject=english";

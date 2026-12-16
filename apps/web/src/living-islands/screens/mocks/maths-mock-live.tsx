@@ -109,7 +109,7 @@ export function MathsMockLink() {
       </p>
       <Link
         className="mt-4 inline-flex min-h-11 items-center rounded-[12px] bg-[#0f3d40] px-5 font-bold text-white"
-        href="/islands/maths/mocks"
+        href="/home/maths/mocks"
       >
         Open maths mocks
       </Link>
@@ -255,7 +255,7 @@ export function MathsMockLive() {
     <div className={RS.page}>
       {!session?.status || session.status !== "in_progress" ? (
         <a
-          href={session ? "/islands/maths/mocks" : "/islands?page=practise"}
+          href={session ? "/home/maths/mocks" : "/home?page=practise"}
           className={RS.back}
         >
           ‹ Back to {session ? "maths mocks" : "Practise"}
@@ -408,10 +408,10 @@ export function MathsMockLive() {
             again.
           </p>
           <div className="flex flex-wrap gap-2.5">
-            <a href="/islands/maths/mocks" className={RS.primary}>
+            <a href="/home/maths/mocks" className={RS.primary}>
               Back to maths mocks
             </a>
-            <a href="/islands?page=practise" className={RS.quiet}>
+            <a href="/home?page=practise" className={RS.quiet}>
               Back to Practise
             </a>
           </div>

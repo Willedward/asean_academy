@@ -18,7 +18,7 @@ test("a learner opens a lesson from the map, saves progress, checks an answer an
   const pageErrors: string[] = [];
   page.on("pageerror", (error) => pageErrors.push(error.message));
 
-  await page.goto("/islands");
+  await page.goto("/home");
   /* let the sign-in redirect settle, or it aborts the next page load */
   await expect(page).toHaveURL(/\/login\?next=/);
   const signIn = await page.request.post("/auth/e2e-session", {
@@ -30,14 +30,14 @@ test("a learner opens a lesson from the map, saves progress, checks an answer an
   await page.getByLabel("Name shown in the academy").fill(learner.displayName);
   await page.getByLabel("Beta invitation code").fill(learner.code);
   await page.getByRole("button", { name: "Join the beta course" }).click();
-  await page.waitForURL("**/islands/readiness");
+  await page.waitForURL("**/home/readiness");
 
   /* from the map: Continue flies into Island 1, the first stop's card starts the lesson in the new UI */
-  await page.goto("/islands");
+  await page.goto("/home");
   await page.getByRole("button", { name: /Continue/ }).first().click();
   await page.getByRole("button", { name: /^Lesson 1:/ }).click();
   await page.getByRole("button", { name: "Start lesson" }).click();
-  await page.waitForURL(/\/islands\/lessons\/n1-lesson-01$/);
+  await page.waitForURL(/\/home\/lessons\/n1-lesson-01$/);
   await expect(page.getByRole("heading", { level: 1 }).first()).toBeVisible();
   await expect(page.getByText("Loading", { exact: true })).toHaveCount(0);
 
@@ -63,7 +63,7 @@ test("a learner opens a lesson from the map, saves progress, checks an answer an
 
   /* Start practice creates a real session and opens the paper in the new UI (slice 3a) */
   await page.getByRole("button", { name: "Start practice" }).click();
-  await page.waitForURL(/\/islands\/practice\/[0-9a-f-]+$/);
+  await page.waitForURL(/\/home\/practice\/[0-9a-f-]+$/);
 
   expect(pageErrors).toEqual([]);
 });
