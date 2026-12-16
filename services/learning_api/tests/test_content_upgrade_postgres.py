@@ -139,7 +139,8 @@ def _learner_snapshot(connection, learner):
             (learner,),
         ).fetchall()
     snapshot["session_questions"] = connection.execute(
-        """select to_jsonb(q) from session_questions q
+        # solution_shown (202612170083) is added by the upgrade with default true; it is checked separately.
+        """select to_jsonb(q) - 'solution_shown' from session_questions q
            join practice_sessions s on s.id=q.practice_session_id
            where s.student_id=%s order by q.id""",
         (learner,),
@@ -293,6 +294,12 @@ def test_bootstrap_upgrades_populated_predecessor_and_preserves_learner_pins(pre
     assert result["status"] == "current"
     with psycopg.connect(target) as connection:
         assert _learner_snapshot(connection, learner) == before
+        # Questions given up before the free plan existed showed their solution.
+        assert connection.execute(
+            """select bool_and(q.solution_shown) from session_questions q
+               join practice_sessions s on s.id=q.practice_session_id where s.student_id=%s""",
+            (learner,),
+        ).fetchone()[0] is not False
         for key in UPGRADE_KEYS:
             history = _question_history(connection, key)
             current = next(
