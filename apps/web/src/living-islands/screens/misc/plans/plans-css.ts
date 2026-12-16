@@ -32,8 +32,8 @@ export const PLANS_CSS = `
 .np .plan.dark .lead, .np .plan.dark .unit, .np .plan.dark .note, .np .plan.dark .plus { color:#c9dcd9 }
 .np .flag { position:absolute;top:-14px;left:28px;background:var(--amber);color:var(--ink);font:800 12px/1 var(--font-figtree, Figtree),sans-serif;letter-spacing:.06em;text-transform:uppercase;padding:8px 12px;border-radius:999px }
 .np .price { display:flex;flex-direction:column;gap:4px;min-height:96px }
-.np .amt { display:flex;align-items:baseline;gap:8px;flex-wrap:wrap }
-.np .amt .n { font-weight:600;font-size:46px;letter-spacing:-.02em }
+.np .amt { display:flex;align-items:baseline;gap:8px;flex-wrap:nowrap;white-space:nowrap }
+.np .amt .n { font-weight:600;font-size:clamp(34px,3.2vw,46px);letter-spacing:-.02em }
 .np .unit { color:var(--mute);font-size:16px } .np .note { color:var(--mute);font-size:15px }
 .np .cta { display:flex;justify-content:center;align-items:center;text-align:center;min-height:50px;padding:0 16px;border-radius:999px;font-weight:700;font-size:16px;text-decoration:none }
 .np .cta:focus-visible, .np .seg button:focus-visible, .np .lang button:focus-visible, .np summary:focus-visible { outline:3px solid var(--amber);outline-offset:3px }
