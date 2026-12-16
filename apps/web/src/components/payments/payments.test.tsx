@@ -153,9 +153,9 @@ describe("PayStatus", () => {
 
 describe("RenewalReminder", () => {
   it("shows only when access is about to end", () => {
-    const { rerender } = render(<RenewalReminder access={{ allowed: true, source: "paid", ends_at: "2027-01-10T05:00:00Z", renewal_due: false }} />);
+    const { rerender } = render(<RenewalReminder access={{ allowed: true, source: "paid", ends_at: "2027-01-10T05:00:00Z", renewal_due: false, plan: "practice" }} />);
     expect(screen.queryByTestId("renewal-reminder")).toBeNull();
-    rerender(<RenewalReminder access={{ allowed: true, source: "paid", ends_at: "2027-01-10T05:00:00Z", renewal_due: true }} />);
+    rerender(<RenewalReminder access={{ allowed: true, source: "paid", ends_at: "2027-01-10T05:00:00Z", renewal_due: true, plan: "practice" }} />);
     expect(screen.getByTestId("renewal-reminder")).toHaveTextContent("10 Jan 2027");
     rerender(<RenewalReminder access={null} />);
     expect(screen.queryByTestId("renewal-reminder")).toBeNull();

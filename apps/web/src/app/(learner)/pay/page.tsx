@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 
-import { PayForm } from "@/components/payments/pay-form";
+import { choiceFrom, PayForm } from "@/components/payments/pay-form";
 
 export const metadata: Metadata = { title: "Subscribe", robots: { index: false } };
 
-/* Public: parents pay without an account. */
-export default function PayPage() {
-  return <PayForm />;
+/* Public: parents pay without an account. The plans page links here with ?plan=...&length=... */
+export default async function PayPage({ searchParams }: { searchParams: Promise<{ plan?: string; length?: string }> }) {
+  const { plan, length } = await searchParams;
+  return <PayForm choice={choiceFrom(plan, length)} />;
 }

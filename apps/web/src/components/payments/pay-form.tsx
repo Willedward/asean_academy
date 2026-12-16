@@ -8,6 +8,7 @@ import {
   formatDate,
   paymentCall,
   type PaymentOptions,
+  type PublicPlan,
   readImage,
   rupiah,
   type SubmissionResult,
@@ -41,8 +42,29 @@ function today(): string {
   return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
 }
 
+export type PlanChoice = { tier: PublicPlan["tier"]; kind: PublicPlan["kind"] };
+
+/** ?plan=practice|practice_tutor&length=monthly|until_test, from the plans page. Anything else picks nothing. */
+export function choiceFrom(plan?: string, length?: string): PlanChoice | undefined {
+  if ((plan !== "practice" && plan !== "practice_tutor") || (length !== "monthly" && length !== "until_test")) return undefined;
+  return { tier: plan, kind: length };
+}
+
+const TIER_NAME: Record<PublicPlan["tier"], string> = { practice: "Practice", practice_tutor: "Practice + AI Tutor" };
+
+/** The plan the plans page sent the parent here for, if it is on sale: the cheapest match. */
+export function pickPlan(plans: PublicPlan[], choice?: PlanChoice): string | null {
+  if (plans.length === 1) return plans[0]?.plan_id ?? null;
+  if (!choice) return null;
+  const match = plans.filter((plan) => plan.tier === choice.tier && plan.kind === choice.kind)
+    .sort((a, b) => a.price_idr - b.price_idr)[0];
+  return match?.plan_id ?? null;
+}
+
 /** The public payment page: pick a plan, pay the QRIS code, send the details and the screenshot. No sign-in. */
-export function PayForm({ onSubmitted }: { onSubmitted?: (result: SubmissionResult) => void }) {
+export function PayForm({ onSubmitted, choice }: { onSubmitted?: (result: SubmissionResult) => void; choice?: PlanChoice }) {
+  const wantTier = choice?.tier;
+  const wantKind = choice?.kind;
   const [options, setOptions] = useState<PaymentOptions | null>(null);
   const [planId, setPlanId] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -56,12 +78,12 @@ export function PayForm({ onSubmitted }: { onSubmitted?: (result: SubmissionResu
       (result) => {
         if (gone) return;
         setOptions(result);
-        if (result.plans.length === 1) setPlanId(result.plans[0]?.plan_id ?? null);
+        setPlanId(pickPlan(result.plans, wantTier && wantKind ? { tier: wantTier, kind: wantKind } : undefined));
       },
       (caught: unknown) => { if (!gone) setError(caught instanceof Error ? caught.message : String(caught)); },
     );
     return () => { gone = true; };
-  }, []);
+  }, [wantTier, wantKind]);
 
   const plan = options?.plans.find((item) => item.plan_id === planId) ?? null;
 
@@ -128,6 +150,7 @@ export function PayForm({ onSubmitted }: { onSubmitted?: (result: SubmissionResu
                   type="button"
                 >
                   <b>{item.label} · {rupiah(item.price_idr)}</b>
+                  <small>{TIER_NAME[item.tier]}</small>
                   <small>
                     {item.kind === "monthly"
                       ? "One month of access from the day we approve your payment."
@@ -136,6 +159,10 @@ export function PayForm({ onSubmitted }: { onSubmitted?: (result: SubmissionResu
                 </button>
               ))}
             </div>
+            <p className={B.fine}>
+              Already paying for Practice? Open the status link from your first payment to upgrade: you pay only the
+              difference, and your plan keeps the same end date. <a className={B.link} href="/plans">Compare the plans</a>
+            </p>
           </section>
 
           {plan && (

@@ -6,6 +6,7 @@ import { B, Logo } from "@/living-islands/screens/signup/signup-parts";
 import { formatDate, paymentCall, type PaymentStatusView, readImage, rupiah } from "@/lib/api/payments";
 
 import { CopyButton, statusLink } from "./pay-form";
+import { UpgradePlan } from "./upgrade-plan";
 
 const RENEWAL_DAYS = 7;
 
@@ -79,7 +80,7 @@ export function PayStatus({ initialToken }: { initialToken?: string }) {
           {view.status === "awaiting_approval" && (
             <section className={B.card} role="status">
               <h2 className={B.h2}>We&apos;re checking your payment</h2>
-              <p>We match your screenshot with our bank account by hand, usually within a day. Come back to this page to see the result.</p>
+              <p>We match your screenshot with our bank account by hand and open the plan within 1–2 days. Come back to this page to see the result.</p>
             </section>
           )}
 
@@ -127,6 +128,7 @@ export function PayStatus({ initialToken }: { initialToken?: string }) {
               <div className={B.row}><button className={B.btnG} type="button" onClick={() => window.print()}>Print or save</button></div>
             </section>
           )}
+          {view.status === "approved" && <UpgradePlan token={token} />}
 
           {view.status === "refunded" && (
             <section className={B.card}><h2 className={B.h2}>Refunded</h2><p>We refunded this payment, and the access it gave has ended.</p></section>

@@ -27,6 +27,8 @@ const FILTERS = [
 const INPUT = "w-full rounded-xl border border-slate-300 bg-white px-3 py-2";
 const LABEL = "flex flex-col gap-1 text-sm font-bold";
 
+const TIER_LABEL: Record<AdminPlan["tier"], string> = { practice: "Practice", practice_tutor: "Practice + AI Tutor" };
+
 function message(caught: unknown) {
   return caught instanceof Error ? caught.message : "The change failed.";
 }
@@ -138,6 +140,10 @@ function PaymentCard({ payment, act }: { payment: AdminPayment; act: Act }) {
         <p className="m-0 text-2xl font-extrabold">{rupiah(payment.amount_idr)} <span className="text-base font-semibold text-slate-600">· {payment.plan_label}</span></p>
         <div className="flex flex-wrap gap-2 text-xs font-bold">
           <span className="rounded-full bg-slate-100 px-2 py-1">{payment.status.replace("_", " ")}</span>
+          <span className="rounded-full bg-slate-100 px-2 py-1">{TIER_LABEL[payment.plan_tier]}</span>
+          {payment.upgrade_of_reference ? (
+            <span className="rounded-full bg-amber-100 px-2 py-1 text-amber-900">Upgrade of {payment.upgrade_of_reference}: approving keeps its end date</span>
+          ) : null}
           <span className="rounded-full bg-sky-100 px-2 py-1 text-sky-900">{payment.payment_method === "overseas_transfer" ? "Overseas transfer" : "QRIS"}</span>
           {payment.duplicate_screenshot ? <span className="rounded-full bg-rose-100 px-2 py-1 text-rose-800">Same screenshot as another payment</span> : null}
           {payment.other_pending_for_email ? <span className="rounded-full bg-amber-100 px-2 py-1 text-amber-900">Another pending payment for this child</span> : null}
@@ -212,7 +218,7 @@ function SettingsSection({ settings, act }: { settings: PaymentSettingsView; act
     const form = new FormData(event.currentTarget);
     const kind = text(form, "kind");
     void act(() => adminRequest("payment-plans", {
-      kind, label: text(form, "label"), price_idr: Number(text(form, "price_idr")),
+      kind, tier: text(form, "tier"), label: text(form, "label"), price_idr: Number(text(form, "price_idr")),
       test_date: kind === "until_test" ? text(form, "test_date") : null,
     }), "Plan added.");
   }
@@ -264,7 +270,10 @@ function SettingsSection({ settings, act }: { settings: PaymentSettingsView; act
           {settings.plans.map((plan) => <PlanRow act={act} key={plan.plan_id} plan={plan} />)}
           {!settings.plans.length ? <li>No plans yet. Parents can&apos;t pay until there is an active plan.</li> : null}
         </ul>
-        <form className="grid gap-3 rounded-2xl border bg-white p-4 sm:grid-cols-5" onSubmit={addPlan}>
+        <form className="grid gap-3 rounded-2xl border bg-white p-4 sm:grid-cols-6" onSubmit={addPlan}>
+          <label className={LABEL}>Tier
+            <select className={INPUT} name="tier"><option value="practice">Practice (no AI)</option><option value="practice_tutor">Practice + AI Tutor</option></select>
+          </label>
           <label className={LABEL}>Kind
             <select className={INPUT} name="kind"><option value="monthly">Monthly</option><option value="until_test">Until the test</option></select>
           </label>
@@ -290,7 +299,7 @@ function PlanRow({ plan, act }: { plan: AdminPlan; act: Act }) {
   return (
     <li className={`rounded-2xl border p-4 ${plan.active ? "bg-white" : "bg-slate-50 text-slate-600"}`}>
       <form aria-label={`Edit ${plan.label}`} className="grid gap-3 sm:grid-cols-5" onSubmit={save}>
-        <p className="m-0 self-center text-sm font-bold">{plan.kind === "monthly" ? "Monthly" : "Until the test"}{plan.active ? "" : " (inactive)"}</p>
+        <p className="m-0 self-center text-sm font-bold">{TIER_LABEL[plan.tier]} · {plan.kind === "monthly" ? "Monthly" : "Until the test"}{plan.active ? "" : " (inactive)"}</p>
         <label className={LABEL}>Label<input className={INPUT} defaultValue={plan.label} maxLength={80} name="label" required /></label>
         <label className={LABEL}>Price (IDR)<input className={INPUT} defaultValue={plan.price_idr} min={1000} name="price_idr" required type="number" /></label>
         {plan.kind === "until_test" ? (
