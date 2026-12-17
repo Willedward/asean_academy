@@ -679,7 +679,8 @@ def stem_leaf(inputs: dict[str, Any], answers: Sequence[str] = ()) -> Diagram:
     )
     builder = _Builder(title, description)
     builder.text(title, WIDTH / 2, 48, size=TITLE_FONT)
-    builder.line(310, 90, 310, 355, width=4)
+    # The divider ends just below the last row (it used to run to y=355 whatever the number of rows).
+    builder.line(310, 90, 310, 125 + (len(rows) - 1) * 58 + 24, width=4)
     for index, row in enumerate(rows):
         y = 125 + index * 58
         leaves = "  ".join(str(value) for value in row["leaves"])
@@ -763,7 +764,12 @@ def histogram(inputs: dict[str, Any], answers: Sequence[str] = ()) -> Diagram:
         builder.tick("x", _fmt(value), x)
     builder.line(left, top, left, bottom, width=3)
     builder.line(left, bottom, right, bottom, width=3)
-    builder.text(y_label, right, top + 22, anchor="end", size=25)
+    # Axis titles sit on their axes: the y title runs up beside the y-axis (it used to sit inside the plot's
+    # top-right corner, where it could cover a bar), the optional x title is centred under the x tick labels.
+    middle = (top + bottom) / 2
+    builder.text(y_label, 30, middle, size=25, attrs={"transform": f"rotate(-90 30 {_fmt(middle)})"})
+    if inputs.get("x_label"):
+        builder.text(str(inputs["x_label"]), (left + right) / 2, bottom + 78, size=25)
     for index, (start, end, height) in enumerate(zip(starts, ends, heights, strict=True)):
         x, x2 = x_scale(start), x_scale(end)
         if height is None:
@@ -901,11 +907,11 @@ def pie_chart(inputs: dict[str, Any], answers: Sequence[str] = ()) -> Diagram:
     )
     builder = _Builder(title, description)
     builder.text(title, WIDTH / 2, 48, size=TITLE_FONT)
-    cx, cy, radius = 360.0, 250.0, 160.0
+    cx, cy, radius = 360.0, 262.0, 150.0
     total = sum(values)
     angle = -math.pi / 2
     colors = [FILL, "#f7d9c9", "#e4ead7", "#eee1f4", "#f4e8c1"]
-    for index, (label, value) in enumerate(zip(labels, values, strict=True)):
+    for index, value in enumerate(values):
         end = angle + value / total * 2 * math.pi
         x1, y1 = cx + radius * math.cos(angle), cy + radius * math.sin(angle)
         x2, y2 = cx + radius * math.cos(end), cy + radius * math.sin(end)
@@ -922,12 +928,28 @@ def pie_chart(inputs: dict[str, Any], answers: Sequence[str] = ()) -> Diagram:
             {"d": d},
             style={"fill": colors[index % len(colors)], "stroke": INK, "stroke-width": 2},
         )
+        angle = end
+    # Labels sit outside the circle with a short leader line, so they never
+    # cross a sector edge however thin the sector is.
+    angle = -math.pi / 2
+    for label, value in zip(labels, values, strict=True):
+        end = angle + value / total * 2 * math.pi
         middle = (angle + end) / 2
+        cos, sin = math.cos(middle), math.sin(middle)
+        builder.line(
+            cx + radius * 0.92 * cos,
+            cy + radius * 0.92 * sin,
+            cx + (radius + 10) * cos,
+            cy + (radius + 10) * sin,
+            width=2,
+        )
+        anchor = "start" if cos > 0.2 else "end" if cos < -0.2 else "middle"
         builder.text(
             label,
-            cx + radius * 0.65 * math.cos(middle),
-            cy + radius * 0.65 * math.sin(middle) + 8,
+            cx + (radius + 26) * cos,
+            cy + (radius + 26) * sin + 8 + (10 * sin if anchor == "middle" else 0),
             size=25,
+            anchor=anchor,
         )
         angle = end
     return _finish(builder, template="pie_chart", diagram_kind="pie_chart", inputs=inputs)
