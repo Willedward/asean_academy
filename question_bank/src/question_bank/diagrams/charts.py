@@ -911,7 +911,7 @@ def pie_chart(inputs: dict[str, Any], answers: Sequence[str] = ()) -> Diagram:
     total = sum(values)
     angle = -math.pi / 2
     colors = [FILL, "#f7d9c9", "#e4ead7", "#eee1f4", "#f4e8c1"]
-    for index, (label, value) in enumerate(zip(labels, values, strict=True)):
+    for index, value in enumerate(values):
         end = angle + value / total * 2 * math.pi
         x1, y1 = cx + radius * math.cos(angle), cy + radius * math.sin(angle)
         x2, y2 = cx + radius * math.cos(end), cy + radius * math.sin(end)
