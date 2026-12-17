@@ -263,7 +263,7 @@ def test_scripts_import_and_export_without_printing_secrets(database, tmp_path):
                     {
                         "sample_key": "fx-01",
                         "prompt_key": "english-essay-prompt-weekend-homework-v1",
-                        "prompt_revision": 1,
+                        "prompt_revision": 2,
                         "intended_level": "middling",
                         "case_tags": ["error_heavy"],
                         "essay_text": "Secret dummy essay body.",
