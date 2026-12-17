@@ -43,7 +43,7 @@ def changed(catalogue):
     return clone
 
 
-def test_all_403_english_records_are_reviewable_and_still_require_humans(catalogue):
+def test_all_394_english_records_are_reviewable_and_still_require_humans(catalogue):
     items = english(catalogue)
     assert Counter(item.kind for item in items) == {
         "english_lesson": 51,
@@ -51,23 +51,14 @@ def test_all_403_english_records_are_reviewable_and_still_require_humans(catalog
         "english_passage": 78,
         "english_checkpoint_form": 20,
         "english_assessment_form": 5,
-        "english_essay_prompt": 34,
+        "english_essay_prompt": 25,
         "english_essay_rubric": 1,
     }
-    retired = 0
     for item in items:
         row = ContentReviewItemResponse.model_validate(_serialize_item(item, {}, {}))
-        if row.source_status == "retired":
-            # Earlier essay prompt wordings stay on file so marked samples and
-            # submitted essays that pin them still resolve.
-            assert item.kind == "english_essay_prompt"
-            retired += 1
-            assert not row.can_request_publication
-            continue
         assert row.source_status == "draft"
         assert row.review_state == "unreviewed"
         assert not row.can_request_publication
-    assert retired == 9
 
 
 @pytest.mark.parametrize("dependency", ["question", "passage", "profile", "revision"])
