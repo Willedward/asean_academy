@@ -19,9 +19,9 @@ from pathlib import Path
 from typing import Protocol
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
-import psycopg
 from psycopg.rows import dict_row
 
+from .db import connect
 from .engagement_policy import activity_day
 from .learner_clock import DEFAULT_LEARNER_TIMEZONE
 
@@ -146,7 +146,7 @@ class PostgresProgressHistoryRepository:
         self.database_url = database_url
 
     def _connect(self):
-        return psycopg.connect(
+        return connect(
             self.database_url,
             connect_timeout=10,
             prepare_threshold=None,

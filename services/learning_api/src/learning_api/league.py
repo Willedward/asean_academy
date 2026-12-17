@@ -17,6 +17,7 @@ from fastapi import APIRouter, Depends, HTTPException, Request
 from pydantic import Field
 
 from .contracts import ApiModel
+from .db import connect
 from .dependencies import (
     AdminLearnerDependency,
     AdminWriteRateLimitDependency,
@@ -166,7 +167,7 @@ def read_league_switch(settings) -> LeagueSwitch:
     """The staff switch wins once set; until then the deploy setting decides."""
     if not settings.database_url:
         return LeagueSwitch(enabled=False, source="deploy_setting")
-    with psycopg.connect(settings.database_url) as connection:
+    with connect(settings.database_url) as connection:
         row = connection.execute(
             "select enabled, updated_at from feature_switches where switch_key = 'league'"
         ).fetchone()
@@ -176,7 +177,7 @@ def read_league_switch(settings) -> LeagueSwitch:
 
 
 def write_league_switch(settings, enabled: bool, administrator_id: UUID) -> LeagueSwitch:
-    with psycopg.connect(settings.database_url) as connection:
+    with connect(settings.database_url) as connection:
         connection.execute(
             """insert into feature_switches (switch_key, enabled, updated_by) values ('league', %s, %s)
                on conflict (switch_key) do update

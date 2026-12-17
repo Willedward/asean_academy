@@ -1280,14 +1280,22 @@ def test_postgres_progress_reads_all_units_with_constant_connections(monkeypatch
     )
     assert accepted.status_code == 200, accepted.text
 
+    from learning_api import db
+
     real_connect = psycopg.connect
+    real_pool = db._pool
     connections = []
 
     def counting_connect(*args, **kwargs):
         connections.append(args)
         return real_connect(*args, **kwargs)
 
+    def counting_pool(*args, **kwargs):
+        connections.append(args)  # one pool lookup per checkout
+        return real_pool(*args, **kwargs)
+
     monkeypatch.setattr(psycopg, "connect", counting_connect)
+    monkeypatch.setattr(db, "_pool", counting_pool)
     response = _request(app, "GET", "/api/v1/progress", "progress-learner")
 
     assert response.status_code == 200, response.text

@@ -7,7 +7,6 @@ import json
 import random
 import uuid
 
-import psycopg
 from psycopg.rows import dict_row
 from psycopg.types.json import Jsonb
 from question_bank.checking import check_answer
@@ -23,6 +22,7 @@ from question_bank.practice import (
     unlocked_hints_for,
 )
 
+from .db import connect
 from .paid_access import worked_solutions_used
 from .retry_policy import transition_retry
 
@@ -61,7 +61,7 @@ class PostgresPracticeEngine:
         self.rng = rng or random.SystemRandom()
 
     def _connect(self):
-        return psycopg.connect(
+        return connect(
             self.database_url,
             connect_timeout=10,
             prepare_threshold=None,

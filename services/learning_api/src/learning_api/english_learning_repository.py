@@ -6,9 +6,10 @@ from datetime import UTC, datetime
 from typing import Protocol
 from uuid import uuid4
 
-import psycopg
 from psycopg.rows import dict_row
 from psycopg.types.json import Jsonb
+
+from .db import connect
 
 
 def _now() -> str:
@@ -652,7 +653,7 @@ class PostgresEnglishLearningRepository:
         self.database_url = database_url
 
     def _connect(self):
-        return psycopg.connect(self.database_url, row_factory=dict_row)
+        return connect(self.database_url, row_factory=dict_row)
 
     @staticmethod
     def _set_identity(connection, learner_id: str) -> None:

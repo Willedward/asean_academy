@@ -18,11 +18,11 @@ from pathlib import Path
 from typing import Any, Literal
 from uuid import UUID
 
-import psycopg
 from psycopg.rows import dict_row
 from psycopg.types.json import Jsonb
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
+from .db import connect
 from .english_essay_calibration import CALIBRATION_POLICY_VERSION, CalibrationAnchor
 from .english_essay_service import essay_word_count
 
@@ -418,7 +418,7 @@ class PostgresEssayCalibrationMarkingRepository:
         self.database_url = database_url
 
     def _connect(self):
-        return psycopg.connect(
+        return connect(
             self.database_url,
             connect_timeout=10,
             prepare_threshold=None,

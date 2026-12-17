@@ -13,6 +13,7 @@ from psycopg.rows import dict_row
 from psycopg.types.json import Jsonb
 
 from .ai_spend_alerts import AiSpendAlerts
+from .db import connect
 from .english_essay_repository import EnglishEssayError
 
 
@@ -390,7 +391,7 @@ class PostgresEssayFeedbackAllowanceRepository:
         self.spend_alerts = spend_alerts
 
     def _connect(self):
-        return psycopg.connect(self.database_url, row_factory=dict_row)
+        return connect(self.database_url, row_factory=dict_row)
 
     def allowance(
         self, learner_id: str, limits: EssayFeedbackLimits, *, at: datetime | None = None

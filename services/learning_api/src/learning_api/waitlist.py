@@ -10,7 +10,6 @@ from datetime import datetime
 from typing import Annotated, Literal
 from uuid import UUID
 
-import psycopg
 from fastapi import APIRouter, HTTPException, Query, Request
 from psycopg.rows import dict_row
 from pydantic import Field, field_validator
@@ -18,6 +17,7 @@ from pydantic import Field, field_validator
 from .abuse import POLICIES, RateLimitPolicy, client_ip, opaque_subject
 from .contracts import ApiModel
 from .conventions import current_request_id
+from .db import connect
 from .dependencies import AdminLearnerDependency, AdminWriteRateLimitDependency, rate_limiter
 
 LOGGER = logging.getLogger("learning_api.waitlist")
@@ -89,7 +89,7 @@ def _connect(request: Request):
     url = request.app.state.settings.database_url
     if not url:
         raise HTTPException(503, detail={"code": "waitlist_unavailable", "message": "The waiting list is unavailable."})
-    return psycopg.connect(url, connect_timeout=10, prepare_threshold=None, row_factory=dict_row)
+    return connect(url, connect_timeout=10, prepare_threshold=None, row_factory=dict_row)
 
 
 def _limit(request: Request, policy_key: str, raw: str) -> None:

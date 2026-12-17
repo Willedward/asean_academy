@@ -41,6 +41,7 @@ from .admin_contracts import (
 from .admin_repository import BetaOperationsError, PostgresBetaOperationsRepository
 from .contracts import ApiModel
 from .conventions import current_request_id
+from .db import connect
 from .dependencies import AdminLearnerDependency, AdminWriteRateLimitDependency, rate_limiter
 from .email_sender import OutgoingEmail, email_sender_for
 from .identity import AuthenticatedLearner
@@ -449,7 +450,7 @@ class ManualPaymentRepository:
         self.timezone = timezone
 
     def _connect(self):
-        return psycopg.connect(self.database_url, connect_timeout=10, prepare_threshold=None, row_factory=dict_row)
+        return connect(self.database_url, connect_timeout=10, prepare_threshold=None, row_factory=dict_row)
 
     # ------------------------------------------------------------------------------------ housekeeping
 
