@@ -679,7 +679,8 @@ def stem_leaf(inputs: dict[str, Any], answers: Sequence[str] = ()) -> Diagram:
     )
     builder = _Builder(title, description)
     builder.text(title, WIDTH / 2, 48, size=TITLE_FONT)
-    builder.line(310, 90, 310, 355, width=4)
+    # The divider ends just below the last row (it used to run to y=355 whatever the number of rows).
+    builder.line(310, 90, 310, 125 + (len(rows) - 1) * 58 + 24, width=4)
     for index, row in enumerate(rows):
         y = 125 + index * 58
         leaves = "  ".join(str(value) for value in row["leaves"])
@@ -763,7 +764,12 @@ def histogram(inputs: dict[str, Any], answers: Sequence[str] = ()) -> Diagram:
         builder.tick("x", _fmt(value), x)
     builder.line(left, top, left, bottom, width=3)
     builder.line(left, bottom, right, bottom, width=3)
-    builder.text(y_label, right, top + 22, anchor="end", size=25)
+    # Axis titles sit on their axes: the y title runs up beside the y-axis (it used to sit inside the plot's
+    # top-right corner, where it could cover a bar), the optional x title is centred under the x tick labels.
+    middle = (top + bottom) / 2
+    builder.text(y_label, 30, middle, size=25, attrs={"transform": f"rotate(-90 30 {_fmt(middle)})"})
+    if inputs.get("x_label"):
+        builder.text(str(inputs["x_label"]), (left + right) / 2, bottom + 78, size=25)
     for index, (start, end, height) in enumerate(zip(starts, ends, heights, strict=True)):
         x, x2 = x_scale(start), x_scale(end)
         if height is None:
