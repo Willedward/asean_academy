@@ -907,7 +907,7 @@ def pie_chart(inputs: dict[str, Any], answers: Sequence[str] = ()) -> Diagram:
     )
     builder = _Builder(title, description)
     builder.text(title, WIDTH / 2, 48, size=TITLE_FONT)
-    cx, cy, radius = 360.0, 250.0, 160.0
+    cx, cy, radius = 360.0, 262.0, 150.0
     total = sum(values)
     angle = -math.pi / 2
     colors = [FILL, "#f7d9c9", "#e4ead7", "#eee1f4", "#f4e8c1"]
@@ -928,12 +928,28 @@ def pie_chart(inputs: dict[str, Any], answers: Sequence[str] = ()) -> Diagram:
             {"d": d},
             style={"fill": colors[index % len(colors)], "stroke": INK, "stroke-width": 2},
         )
+        angle = end
+    # Labels sit outside the circle with a short leader line, so they never
+    # cross a sector edge however thin the sector is.
+    angle = -math.pi / 2
+    for label, value in zip(labels, values, strict=True):
+        end = angle + value / total * 2 * math.pi
         middle = (angle + end) / 2
+        cos, sin = math.cos(middle), math.sin(middle)
+        builder.line(
+            cx + radius * 0.92 * cos,
+            cy + radius * 0.92 * sin,
+            cx + (radius + 10) * cos,
+            cy + (radius + 10) * sin,
+            width=2,
+        )
+        anchor = "start" if cos > 0.2 else "end" if cos < -0.2 else "middle"
         builder.text(
             label,
-            cx + radius * 0.65 * math.cos(middle),
-            cy + radius * 0.65 * math.sin(middle) + 8,
+            cx + (radius + 26) * cos,
+            cy + (radius + 26) * sin + 8 + (10 * sin if anchor == "middle" else 0),
             size=25,
+            anchor=anchor,
         )
         angle = end
     return _finish(builder, template="pie_chart", diagram_kind="pie_chart", inputs=inputs)
