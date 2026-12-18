@@ -1,0 +1,491 @@
+{
+  "schema_version": "1.0.0",
+  "revision": 1,
+  "stable_key": "n6-l5-708",
+  "bank_key": "g3-sec1-n6-v1",
+  "curriculum_version": "g3_math_v1_draft",
+  "school_level": "secondary_1",
+  "topic_code": "N6",
+  "primary_outcome": "6.1",
+  "title": "A trapezium on a grid",
+  "difficulty": 5,
+  "calculator_allowed": false,
+  "question_type": "structured",
+  "status": "draft",
+  "stem": [
+    {
+      "type": "inline_math",
+      "latex": "ABCD"
+    },
+    {
+      "type": "text",
+      "text": " is a trapezium with "
+    },
+    {
+      "type": "inline_math",
+      "latex": "A(0,\\,0)"
+    },
+    {
+      "type": "text",
+      "text": ", "
+    },
+    {
+      "type": "inline_math",
+      "latex": "B(10,\\,0)"
+    },
+    {
+      "type": "text",
+      "text": ", "
+    },
+    {
+      "type": "inline_math",
+      "latex": "C(7,\\,6)"
+    },
+    {
+      "type": "text",
+      "text": " and "
+    },
+    {
+      "type": "inline_math",
+      "latex": "D(k,\\,6)"
+    },
+    {
+      "type": "text",
+      "text": ", where "
+    },
+    {
+      "type": "inline_math",
+      "latex": "k<7"
+    },
+    {
+      "type": "text",
+      "text": ". Its area is 48 square units."
+    }
+  ],
+  "parts": [
+    {
+      "position": 1,
+      "label": "a",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Find "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ],
+      "marks": 3,
+      "primary_outcome": "6.1",
+      "secondary_outcomes": [],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "1",
+        "canonical_latex": "1",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "hints": [
+        {
+          "stage": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "The parallel sides are "
+            },
+            {
+              "type": "inline_math",
+              "latex": "AB"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "DC"
+            },
+            {
+              "type": "text",
+              "text": ". The height is 6."
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "inline_math",
+              "latex": "DC=7-k"
+            },
+            {
+              "type": "text",
+              "text": ". Use area "
+            },
+            {
+              "type": "inline_math",
+              "latex": "=\\frac{1}{2}(\\text{sum of parallel sides})\\times\\text{height}"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "display_math",
+              "latex": "\\frac{1}{2}(10+7-k)\\times6=48"
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "display_math",
+              "latex": "17-k=16"
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "mark_type": "A",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "display_math",
+              "latex": "k=1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "position": 2,
+      "label": "b",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Find the gradient of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "BD"
+        },
+        {
+          "type": "text",
+          "text": ". Give your answer as a fraction."
+        }
+      ],
+      "marks": 1,
+      "primary_outcome": "6.1",
+      "secondary_outcomes": [],
+      "response": {
+        "type": "algebraic_expression",
+        "comparison_mode": "symbolic_equivalence",
+        "canonical_expression": "-2/3",
+        "canonical_latex": "-\\frac{2}{3}",
+        "variables": [],
+        "domain_constraints": [],
+        "accepted_equivalents": [],
+        "checker_config": {
+          "form": "simplest_fraction"
+        }
+      },
+      "hints": [
+        {
+          "stage": 1,
+          "content": [
+            {
+              "type": "inline_math",
+              "latex": "B"
+            },
+            {
+              "type": "text",
+              "text": " is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "(10,\\,0)"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "D"
+            },
+            {
+              "type": "text",
+              "text": " is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "(1,\\,6)"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Gradient "
+            },
+            {
+              "type": "inline_math",
+              "latex": "=\\frac{\\text{change in }y}{\\text{change in }x}"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "mark_type": "B",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "display_math",
+              "latex": "\\frac{6-0}{1-10}=-\\frac{2}{3}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "position": 3,
+      "label": "c",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "The point "
+        },
+        {
+          "type": "inline_math",
+          "latex": "E"
+        },
+        {
+          "type": "text",
+          "text": " lies on the "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": "-axis, and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "DE"
+        },
+        {
+          "type": "text",
+          "text": " is parallel to "
+        },
+        {
+          "type": "inline_math",
+          "latex": "CB"
+        },
+        {
+          "type": "text",
+          "text": ". Find the "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": "-coordinate of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "E"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ],
+      "marks": 3,
+      "primary_outcome": "6.1",
+      "secondary_outcomes": [],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "4",
+        "canonical_latex": "4",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "hints": [
+        {
+          "stage": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Parallel lines have the same gradient. Find the gradient of "
+            },
+            {
+              "type": "inline_math",
+              "latex": "CB"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "From "
+            },
+            {
+              "type": "inline_math",
+              "latex": "C"
+            },
+            {
+              "type": "text",
+              "text": " to "
+            },
+            {
+              "type": "inline_math",
+              "latex": "B"
+            },
+            {
+              "type": "text",
+              "text": " you go 3 right and 6 down. Do the same kind of step from "
+            },
+            {
+              "type": "inline_math",
+              "latex": "D"
+            },
+            {
+              "type": "text",
+              "text": " down to the "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x"
+            },
+            {
+              "type": "text",
+              "text": "-axis."
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Gradient of "
+            },
+            {
+              "type": "inline_math",
+              "latex": "CB=\\frac{0-6}{10-7}=-2"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "From "
+            },
+            {
+              "type": "inline_math",
+              "latex": "D(1,\\,6)"
+            },
+            {
+              "type": "text",
+              "text": ", falling 6 needs 3 to the right."
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "mark_type": "A",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "inline_math",
+              "latex": "E"
+            },
+            {
+              "type": "text",
+              "text": " is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "(4,\\,0)"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "total_marks": 7,
+  "assets": [],
+  "provenance": {
+    "authoring_method": "original_generated",
+    "style_references": [
+      "Approved December maths pilot",
+      "Singapore Sec 2 Express end-of-year paper style (structure only; no items copied)"
+    ],
+    "created_at": "2026-12-15T00:00:00Z",
+    "authored_by": "Claude",
+    "reviewed_at": null,
+    "reviewed_by": null,
+    "review_notes": null
+  }
+}

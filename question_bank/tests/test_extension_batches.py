@@ -169,7 +169,9 @@ def test_challenge_questions_end_their_lesson_pool(course_bank_root, tmp_path):
         # A challenge question re-rated below 3 (December 2026) keeps its place, at a lower stage.
         stage = "challenge" if difficulty[item.question_key] >= 3 else "independent"
         assert pool.type == "lesson_practice" and item.stage == stage
-        assert item.position > len(pool.items) - 2
+        # Challenge questions form the tail of the pool (old batches and new ones together).
+        in_pool = sum(other.question_key in challenge for other in pool.items)
+        assert item.position > len(pool.items) - in_pool
     course_root = tmp_path / "course"
     shutil.copytree(SEC1, course_root)
     pool_path = course_root / "question_pools/n7.json"
