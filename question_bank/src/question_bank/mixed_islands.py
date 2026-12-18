@@ -43,20 +43,24 @@ ROLE_OVERRIDES: dict[str, Role] = {
 }
 
 
-def mixed_role(key: str) -> Role:
-    """Partition by immutable identity, so a later edition cannot recycle an exposed item.
-
-    Hard items (difficulty 4 or 5, which the key encodes and the bank validates) never enter island
-    practice: the ones that would have gone there are held for timed mocks, which have almost no
-    other eligible hard questions. Checkpoint and mock buckets are unchanged. ROLE_OVERRIDES lists
-    the only exceptions.
-    """
+def mixed_bucket(key: str) -> Role:
+    """The hashed partition of an immutable key, before hard items are held back for mocks."""
     if key in ROLE_OVERRIDES:
         return ROLE_OVERRIDES[key]
     bucket = hashlib.sha256(key.encode()).digest()[0] % 5
-    role = "mock" if bucket == 0 else "checkpoint" if bucket == 1 else "practice"
-    level = re.match(r"^[a-z0-9]+-l(\d)-", key)
-    if role == "practice" and level and int(level.group(1)) >= 4:
+    return "mock" if bucket == 0 else "checkpoint" if bucket == 1 else "practice"
+
+
+def mixed_role(key: str, difficulty: int) -> Role:
+    """Partition by immutable identity, so a later edition cannot recycle an exposed item.
+
+    Hard items (the question's ``difficulty`` field is 4 or 5; the key's level digit is only a
+    name) never enter island practice: the ones that would have gone there are held for timed
+    mocks, which have almost no other eligible hard questions. Checkpoint and mock buckets are
+    unchanged. ROLE_OVERRIDES lists the only exceptions.
+    """
+    role = mixed_bucket(key)
+    if key not in ROLE_OVERRIDES and role == "practice" and difficulty >= 4:
         return "mock"
     return role
 
@@ -76,7 +80,10 @@ class MixedEdition(Model):
         seen = set()
         for role in ("practice", "checkpoint", "mock"):
             for item in getattr(self, role):
-                if item.key in seen or mixed_role(item.key) != role:
+                # Difficulty is checked against the bank in attach_mixed_island; here only the
+                # hashed bucket: a mock item comes from the mock or (when hard) practice bucket.
+                allowed = {"mock", "practice"} if role == "mock" else {role}
+                if item.key in seen or mixed_bucket(item.key) not in allowed:
                     raise ValueError(f"{item.key} cannot be allocated to {role}")
                 seen.add(item.key)
         return self
@@ -120,6 +127,11 @@ def attach_mixed_island(report, course_root: Path, *, allow_drafts: bool = False
     for code, topic in lesson.outcome_topics.items():
         validate_outcome(topic, code)
     selected = edition.practice + edition.checkpoint
+    roles = {
+        item.key: role
+        for role in ("practice", "checkpoint", "mock")
+        for item in getattr(edition, role)
+    }
     for item in selected + edition.mock:
         q = banks.get(item.key)
         if (
@@ -131,6 +143,8 @@ def attach_mixed_island(report, course_root: Path, *, allow_drafts: bool = False
             raise ValueError(f"{item.key} is outside this year's mixed bank")
         if q.revision != item.revision or content_hash(q) != item.sha256:
             raise ValueError(f"{item.key} differs from the pinned mixed edition")
+        if mixed_role(item.key, q.difficulty) != roles[item.key]:
+            raise ValueError(f"{item.key} cannot be allocated to {roles[item.key]}")
         if item.outcomes.get(q.topic_code) != q.primary_outcome:
             raise ValueError(f"{item.key} has the wrong primary outcome")
         for topic, code in item.outcomes.items():

@@ -72,6 +72,21 @@ def test_extension_manifests_are_small_hard_and_use_their_key_ranges():
             QuestionBatchManifest.model_validate(payload)
 
 
+def test_an_authored_extension_batch_may_hold_re_rated_questions():
+    # Only planning requires difficulty 4-5; a reviewed question may be re-rated lower.
+    payload = manifest("g3-sec1-n7-mock-b001", ["n7-l4-701"], difficulty=3)
+    payload.update(
+        status="ready_for_review",
+        generator={
+            "provider": "anthropic",
+            "model": "claude",
+            "generator_version": "hard-extension-2026-12",
+            "prompt_version": "math-question-authoring-v2",
+        },
+    )
+    assert QuestionBatchManifest.model_validate(payload).allocation[0].difficulty == 3
+
+
 def test_planning_an_extension_grows_the_blueprint_and_reserves_keys(tmp_path):
     root = tmp_path / "repo"
     bank = root / "backend_resources/question_bank/g3_math/secondary_1/n7/v1"

@@ -7,8 +7,14 @@ from pathlib import Path
 
 import pytest
 
-from question_bank.maths_mocks import MOCK_DIR, MockItem, load_forms, resolve_form
-from question_bank.mixed_islands import ROLE_OVERRIDES, MixedEdition, mixed_role
+from question_bank.maths_mocks import (
+    MOCK_DIR,
+    MockItem,
+    is_borrowable_question,
+    load_forms,
+    resolve_form,
+)
+from question_bank.mixed_islands import ROLE_OVERRIDES, MixedEdition, mixed_bucket, mixed_role
 from question_bank.repository import content_hash
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -83,19 +89,35 @@ def test_no_repeats_and_only_reserved_mixed_items(papers):
     reserved = {item.key for edition in editions().values() for item in edition.mock}
     mixed = {key for key in keys if builder.is_mixed_key(key)}
     assert mixed == reserved
-    assert all(mixed_role(key) == "mock" for key in mixed)
+    questions = {q.stable_key: q for _, qs in papers for q in qs}
+    assert all(mixed_role(key, questions[key].difficulty) == "mock" for key in mixed)
 
 
-def test_editions_have_eight_practice_and_six_checkpoint_questions():
+def test_editions_have_eight_practice_and_six_checkpoint_questions(catalogue):
     found = editions()
+    difficulty = {
+        q.stable_key: q.difficulty
+        for r in catalogue.reports.values()
+        for b in r.bank_reports.values()
+        for q in b.questions
+    }
     assert set(found) == {"secondary_1", "secondary_2"}
     for edition in found.values():
         assert (len(edition.practice), len(edition.checkpoint)) == (8, 6)
         assert len(edition.mock) == 12
-        assert all(int(item.key.split("-")[1][1:]) <= 3 for item in edition.practice)
+        # Difficulty is the question's field, not the key's level digit.
+        assert all(
+            difficulty[item.key] <= 3 or item.key in ROLE_OVERRIDES for item in edition.practice
+        )
 
 
-def test_islands_prefer_the_approved_pilot_questions():
+def test_islands_prefer_the_approved_pilot_questions(catalogue):
+    difficulty = {
+        q.stable_key: q.difficulty
+        for r in catalogue.reports.values()
+        for b in r.bank_reports.values()
+        for q in b.questions
+    }
     pilots = set(
         json.loads(
             (
@@ -107,24 +129,52 @@ def test_islands_prefer_the_approved_pilot_questions():
         # About half of each set, as the partition allows (William, 9 December 2026).
         assert sum(item.key in pilots for item in edition.practice) == 4
         assert sum(item.key in pilots for item in edition.checkpoint) == 3
-        hard = [item for item in edition.checkpoint if int(item.key.split("-")[1][1:]) >= 4]
+        hard = [item for item in edition.checkpoint if difficulty[item.key] >= 4]
         assert len(hard) == 1 and hard[0].key in pilots
 
 
 def test_role_overrides_only_move_unexposed_pilots_out_of_the_mock_bucket():
     assert ROLE_OVERRIDES == {"g4-l3-851": "practice"}
-    assert mixed_role("g4-l3-851") == "practice"
+    assert mixed_role("g4-l3-851", 3) == mixed_role("g4-l3-851", 4) == "practice"
     reserved = {item.key for edition in editions().values() for item in edition.mock}
     assert not set(ROLE_OVERRIDES) & reserved
 
 
 def test_hard_mixed_items_never_go_to_island_practice():
     for key in ("n2-l4-825", "n7-l4-874", "s1-l4-866"):
-        assert mixed_role(key) != "practice"
+        assert mixed_role(key, 4) != "practice"
     lessons = sorted((ROOT / "backend_resources/courses/g3_math").glob("*/*/v1/mixed/*-lesson-01.json"))
     for path in lessons:
         sections = json.loads(path.read_text())["sections"]
         assert [s["type"] for s in sections] == ["worked_example", "worked_example"]
+
+
+def test_mixed_role_uses_the_difficulty_field_not_the_key_level():
+    # A practice-bucket key is held for mocks only when its difficulty field is 4 or 5.
+    practice = next(
+        f"n2-l{level}-{n}"
+        for n in range(801, 900)
+        for level in (3, 4)
+        if mixed_bucket(f"n2-l{level}-{n}") == "practice"
+    )
+    assert mixed_role(practice, 3) == "practice"
+    assert mixed_role(practice, 4) == mixed_role(practice, 5) == "mock"
+    mock = next(f"n2-l4-{n}" for n in range(801, 900) if mixed_bucket(f"n2-l4-{n}") == "mock")
+    assert mixed_role(mock, 2) == "mock"
+
+
+def test_borrowing_uses_the_difficulty_field_not_the_key_level(catalogue):
+    question = next(
+        q
+        for r in catalogue.reports.values()
+        for b in r.bank_reports.values()
+        for q in b.questions
+        if int(q.stable_key.rsplit("-", 1)[1]) < 800 and not q.calculator_allowed
+    )
+    hard_key = question.model_copy(update={"stable_key": "n2-l5-099", "difficulty": 2})
+    easy_key = question.model_copy(update={"stable_key": "n2-l2-099", "difficulty": 4})
+    assert not is_borrowable_question(hard_key)
+    assert is_borrowable_question(easy_key)
 
 
 def test_hard_marks_mix_hard_mixed_and_a_few_borrowed_questions(papers, catalogue):

@@ -203,7 +203,7 @@ def build(catalogue):
             key=lambda q: rank(q.stable_key),
         )
         by_role = {
-            role: [q for q in mixed if mixed_role(q.stable_key) == role]
+            role: [q for q in mixed if mixed_role(q.stable_key, q.difficulty) == role]
             for role in ("practice", "checkpoint", "mock")
         }
         # Approved pilot questions first, up to about half of each set; then earlier picks that are
