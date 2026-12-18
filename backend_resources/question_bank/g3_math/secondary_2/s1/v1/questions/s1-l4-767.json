@@ -1,0 +1,485 @@
+{
+  "schema_version": "1.0.0",
+  "revision": 1,
+  "stable_key": "s1-l4-767",
+  "bank_key": "g3-sec2-s1-v1",
+  "curriculum_version": "g3_math_v1_draft",
+  "school_level": "secondary_2",
+  "topic_code": "S1",
+  "primary_outcome": "1.5",
+  "title": "Tall enough",
+  "difficulty": 4,
+  "calculator_allowed": false,
+  "question_type": "structured",
+  "status": "draft",
+  "stem": [
+    {
+      "type": "text",
+      "text": "The histogram shows the heights, "
+    },
+    {
+      "type": "inline_math",
+      "latex": "h"
+    },
+    {
+      "type": "text",
+      "text": " cm, of the members of a club, in the classes "
+    },
+    {
+      "type": "inline_math",
+      "latex": "140\\le h<150"
+    },
+    {
+      "type": "text",
+      "text": ", "
+    },
+    {
+      "type": "inline_math",
+      "latex": "150\\le h<160"
+    },
+    {
+      "type": "text",
+      "text": ", "
+    },
+    {
+      "type": "inline_math",
+      "latex": "160\\le h<170"
+    },
+    {
+      "type": "text",
+      "text": " and "
+    },
+    {
+      "type": "inline_math",
+      "latex": "170\\le h<180"
+    },
+    {
+      "type": "text",
+      "text": "."
+    },
+    {
+      "type": "asset_ref",
+      "asset_key": "s1-l4-767-diagram"
+    }
+  ],
+  "parts": [
+    {
+      "position": 1,
+      "label": "a",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "The median height lies in the class "
+        },
+        {
+          "type": "inline_math",
+          "latex": "c\\le h<c+10"
+        },
+        {
+          "type": "text",
+          "text": ". Find "
+        },
+        {
+          "type": "inline_math",
+          "latex": "c"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ],
+      "marks": 2,
+      "primary_outcome": "1.8",
+      "secondary_outcomes": [],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "150",
+        "canonical_latex": "150",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "hints": [
+        {
+          "stage": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Read the frequencies and add them to find the number of members."
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "With 30 members, the median is between the 15th and 16th heights."
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "There are "
+            },
+            {
+              "type": "inline_math",
+              "latex": "4+12+10+4=30"
+            },
+            {
+              "type": "text",
+              "text": " members; the second class holds the 5th to 16th heights."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "mark_type": "A",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "display_math",
+              "latex": "c=150"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "position": 2,
+      "label": "b",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Some new members join, all in the class "
+        },
+        {
+          "type": "inline_math",
+          "latex": "170\\le h<180"
+        },
+        {
+          "type": "text",
+          "text": ". Then exactly half of all the members are at least 160 cm tall. How many new members join?"
+        }
+      ],
+      "marks": 3,
+      "primary_outcome": "1.5",
+      "secondary_outcomes": [],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "2",
+        "canonical_latex": "2",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "hints": [
+        {
+          "stage": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "At first, "
+            },
+            {
+              "type": "inline_math",
+              "latex": "10+4=14"
+            },
+            {
+              "type": "text",
+              "text": " members are at least 160 cm tall. Let "
+            },
+            {
+              "type": "inline_math",
+              "latex": "n"
+            },
+            {
+              "type": "text",
+              "text": " members join."
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Solve "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{14+n}{30+n}=\\frac{1}{2}"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "display_math",
+              "latex": "\\frac{14+n}{30+n}=\\frac{1}{2}"
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "display_math",
+              "latex": "28+2n=30+n"
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "mark_type": "A",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "display_math",
+              "latex": "n=2"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "total_marks": 5,
+  "assets": [
+    {
+      "asset_key": "s1-l4-767-diagram",
+      "kind": "chart",
+      "format": "svg",
+      "path": "assets/s1-l4-767-diagram.svg",
+      "alt_text": "Histogram with 4 classes; frequency values 4, 12, 10, 4.",
+      "generation_spec": {
+        "renderer": "nextscholar-data-chart-svg-v1",
+        "diagram_kind": "histogram",
+        "question_key": "s1-l4-767",
+        "outcome": "1.5",
+        "template": "histogram",
+        "inputs": {
+          "title": "Heights of club members",
+          "bins": [
+            {
+              "start": 140,
+              "end": 150,
+              "height": 4
+            },
+            {
+              "start": 150,
+              "end": 160,
+              "height": 12
+            },
+            {
+              "start": 160,
+              "end": 170,
+              "height": 10
+            },
+            {
+              "start": 170,
+              "end": 180,
+              "height": 4
+            }
+          ],
+          "y_max": 14,
+          "tick_step": 2,
+          "y_label": "Frequency",
+          "x_label": "Height (cm)"
+        },
+        "viewbox": [
+          720,
+          480
+        ],
+        "chart_marks": [
+          {
+            "key": "bin-0",
+            "kind": "histogram-bin",
+            "value": "4",
+            "tag": "rect",
+            "geometry": {
+              "x": "90",
+              "y": "296.428571",
+              "width": "147.5",
+              "height": "88.571429"
+            }
+          },
+          {
+            "key": "bin-1",
+            "kind": "histogram-bin",
+            "value": "12",
+            "tag": "rect",
+            "geometry": {
+              "x": "237.5",
+              "y": "119.285714",
+              "width": "147.5",
+              "height": "265.714286"
+            }
+          },
+          {
+            "key": "bin-2",
+            "kind": "histogram-bin",
+            "value": "10",
+            "tag": "rect",
+            "geometry": {
+              "x": "385",
+              "y": "163.571429",
+              "width": "147.5",
+              "height": "221.428571"
+            }
+          },
+          {
+            "key": "bin-3",
+            "kind": "histogram-bin",
+            "value": "4",
+            "tag": "rect",
+            "geometry": {
+              "x": "532.5",
+              "y": "296.428571",
+              "width": "147.5",
+              "height": "88.571429"
+            }
+          }
+        ],
+        "chart_ticks": [
+          {
+            "key": "y:0",
+            "axis": "y",
+            "value": "0",
+            "position": "385",
+            "label": "0"
+          },
+          {
+            "key": "y:2",
+            "axis": "y",
+            "value": "2",
+            "position": "340.714286",
+            "label": "2"
+          },
+          {
+            "key": "y:4",
+            "axis": "y",
+            "value": "4",
+            "position": "296.428571",
+            "label": "4"
+          },
+          {
+            "key": "y:6",
+            "axis": "y",
+            "value": "6",
+            "position": "252.142857",
+            "label": "6"
+          },
+          {
+            "key": "y:8",
+            "axis": "y",
+            "value": "8",
+            "position": "207.857143",
+            "label": "8"
+          },
+          {
+            "key": "y:10",
+            "axis": "y",
+            "value": "10",
+            "position": "163.571429",
+            "label": "10"
+          },
+          {
+            "key": "y:12",
+            "axis": "y",
+            "value": "12",
+            "position": "119.285714",
+            "label": "12"
+          },
+          {
+            "key": "y:14",
+            "axis": "y",
+            "value": "14",
+            "position": "75",
+            "label": "14"
+          },
+          {
+            "key": "x:140",
+            "axis": "x",
+            "value": "140",
+            "position": "90",
+            "label": "140"
+          },
+          {
+            "key": "x:150",
+            "axis": "x",
+            "value": "150",
+            "position": "237.5",
+            "label": "150"
+          },
+          {
+            "key": "x:160",
+            "axis": "x",
+            "value": "160",
+            "position": "385",
+            "label": "160"
+          },
+          {
+            "key": "x:170",
+            "axis": "x",
+            "value": "170",
+            "position": "532.5",
+            "label": "170"
+          },
+          {
+            "key": "x:180",
+            "axis": "x",
+            "value": "180",
+            "position": "680",
+            "label": "180"
+          }
+        ],
+        "forbidden_visible_labels": [],
+        "min_phone_font_px": 12.43,
+        "axis": {
+          "x_min": 140.0,
+          "x_max": 180.0,
+          "y_min": 0,
+          "y_max": 14.0,
+          "tick_step": 2.0
+        }
+      },
+      "sha256": "b3193eadcbd4cf1a68813710aa690f678e2610d42620f9807a5c01a6164b61e8",
+      "width": 720,
+      "height": 480
+    }
+  ],
+  "provenance": {
+    "authoring_method": "original_generated",
+    "style_references": [
+      "Approved December maths pilot",
+      "Singapore Sec 2 Express end-of-year paper style (structure only; no items copied)"
+    ],
+    "created_at": "2026-12-15T00:00:00Z",
+    "authored_by": "Claude",
+    "reviewed_at": null,
+    "reviewed_by": null,
+    "review_notes": null
+  }
+}

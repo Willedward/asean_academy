@@ -99,7 +99,7 @@ def test_exact_content_revisions_are_required_even_when_database_exists(monkeypa
     catalogue = CourseCatalogue(ROOT, allow_drafts=True)
     rows = imported(catalogue)
     result = check_content(database(catalogue, rows), catalogue)
-    assert result["questions"] == 2058 + 8  # + Sec 2 hard-extension challenges (n2, g5)
+    assert result["questions"] == 2058 + 12  # + Sec 2 hard-extension challenges (n2, g5, s1)
     assert result["lessons"] == 87
     assert [course["course_key"] for course in result["courses"]] == [
         "g3-sec1-math",

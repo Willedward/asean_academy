@@ -1,0 +1,330 @@
+{
+  "schema_version": "1.0.0",
+  "revision": 1,
+  "stable_key": "s1-l4-765",
+  "bank_key": "g3-sec2-s1-v1",
+  "curriculum_version": "g3_math_v1_draft",
+  "school_level": "secondary_2",
+  "topic_code": "S1",
+  "primary_outcome": "1.10",
+  "title": "Two missing frequencies",
+  "difficulty": 4,
+  "calculator_allowed": false,
+  "question_type": "structured",
+  "status": "draft",
+  "stem": [
+    {
+      "type": "text",
+      "text": "The masses, "
+    },
+    {
+      "type": "inline_math",
+      "latex": "m"
+    },
+    {
+      "type": "text",
+      "text": " g, of 30 apples are grouped as follows: "
+    },
+    {
+      "type": "inline_math",
+      "latex": "0<m\\le20"
+    },
+    {
+      "type": "text",
+      "text": ": 4 apples; "
+    },
+    {
+      "type": "inline_math",
+      "latex": "20<m\\le40"
+    },
+    {
+      "type": "text",
+      "text": ": "
+    },
+    {
+      "type": "inline_math",
+      "latex": "x"
+    },
+    {
+      "type": "text",
+      "text": " apples; "
+    },
+    {
+      "type": "inline_math",
+      "latex": "40<m\\le60"
+    },
+    {
+      "type": "text",
+      "text": ": "
+    },
+    {
+      "type": "inline_math",
+      "latex": "y"
+    },
+    {
+      "type": "text",
+      "text": " apples; "
+    },
+    {
+      "type": "inline_math",
+      "latex": "60<m\\le80"
+    },
+    {
+      "type": "text",
+      "text": ": 6 apples. The estimated mean mass is 44 g."
+    }
+  ],
+  "parts": [
+    {
+      "position": 1,
+      "label": "a",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Find "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": ". Give "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": " as your answer."
+        }
+      ],
+      "marks": 4,
+      "primary_outcome": "1.10",
+      "secondary_outcomes": [],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "7",
+        "canonical_latex": "7",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "hints": [
+        {
+          "stage": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "The frequencies add up to 30, so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x+y=20"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "With mid-values 10, 30, 50 and 70: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "40+30x+50y+420=44\\times30"
+            },
+            {
+              "type": "text",
+              "text": ". Substitute "
+            },
+            {
+              "type": "inline_math",
+              "latex": "y=20-x"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "display_math",
+              "latex": "x+y=20"
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "display_math",
+              "latex": "30x+50y=860"
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "display_math",
+              "latex": "30x+50(20-x)=860,\\quad 20x=140"
+            }
+          ]
+        },
+        {
+          "position": 4,
+          "mark_type": "A",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "inline_math",
+              "latex": "x=7"
+            },
+            {
+              "type": "text",
+              "text": " (and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "y=13"
+            },
+            {
+              "type": "text",
+              "text": ")."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "position": 2,
+      "label": "b",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "The median mass lies in the class "
+        },
+        {
+          "type": "inline_math",
+          "latex": "c<m\\le c+20"
+        },
+        {
+          "type": "text",
+          "text": ". Find "
+        },
+        {
+          "type": "inline_math",
+          "latex": "c"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ],
+      "marks": 1,
+      "primary_outcome": "1.10",
+      "secondary_outcomes": [],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "40",
+        "canonical_latex": "40",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "hints": [
+        {
+          "stage": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "With 30 apples, the median is between the 15th and 16th masses."
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "The running totals are 4, 11, 24 and 30."
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "mark_type": "B",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "The 15th and 16th masses are in "
+            },
+            {
+              "type": "inline_math",
+              "latex": "40<m\\le60"
+            },
+            {
+              "type": "text",
+              "text": ", so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "c=40"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "total_marks": 5,
+  "assets": [],
+  "provenance": {
+    "authoring_method": "original_generated",
+    "style_references": [
+      "Approved December maths pilot",
+      "Singapore Sec 2 Express end-of-year paper style (structure only; no items copied)"
+    ],
+    "created_at": "2026-12-15T00:00:00Z",
+    "authored_by": "Claude",
+    "reviewed_at": null,
+    "reviewed_by": null,
+    "review_notes": null
+  }
+}
