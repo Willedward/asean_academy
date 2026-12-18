@@ -72,6 +72,50 @@
       ],
       "title": "EnglishProvenance",
       "type": "object"
+    },
+    "FurtherReading": {
+      "additionalProperties": false,
+      "description": "An optional \"Liked this? Read more\" suggestion shown after a practice passage.\n\nIt is enrichment, not assessed text, so it is left out of the passage checksum: a link\ncan be corrected without a new passage revision or re-pinning the questions.",
+      "properties": {
+        "title": {
+          "maxLength": 160,
+          "minLength": 1,
+          "title": "Title",
+          "type": "string"
+        },
+        "source": {
+          "maxLength": 80,
+          "minLength": 1,
+          "title": "Source",
+          "type": "string"
+        },
+        "url": {
+          "anyOf": [
+            {
+              "pattern": "^https://[^\\s]+$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Url"
+        },
+        "note": {
+          "maxLength": 240,
+          "minLength": 1,
+          "title": "Note",
+          "type": "string"
+        }
+      },
+      "required": [
+        "title",
+        "source",
+        "note"
+      ],
+      "title": "FurtherReading",
+      "type": "object"
     }
   },
   "additionalProperties": false,
@@ -137,6 +181,17 @@
     },
     "provenance": {
       "$ref": "#/$defs/EnglishProvenance"
+    },
+    "further_reading": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/FurtherReading"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
     }
   },
   "required": [
