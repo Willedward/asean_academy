@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import importlib.util
+import sys
 from pathlib import Path
 
 import pytest
@@ -14,6 +15,8 @@ SCRIPT = Path(__file__).resolve().parents[1] / "scripts/load_test.py"
 def load_test():
     spec = importlib.util.spec_from_file_location("load_test_script", SCRIPT)
     module = importlib.util.module_from_spec(spec)
+    # Dataclasses look the module up in sys.modules while the class is built.
+    sys.modules[spec.name] = module
     spec.loader.exec_module(module)
     return module
 
