@@ -13,11 +13,11 @@ from datetime import datetime, timedelta
 from typing import Literal
 from uuid import UUID, uuid4
 
-import psycopg
 from psycopg.rows import dict_row
 from psycopg.types.json import Jsonb
 from pydantic import TypeAdapter
 
+from .db import connect
 from .engagement_policy import aware_utc
 from .fake_payment_gateway import FakePaymentGateway
 from .payment_contracts import Capability, Key, PaymentError, TestOffer, next_state
@@ -38,7 +38,7 @@ class FakePaymentRepository:
     def _connect(self):
         if self.allow_development is not True:
             raise PaymentError("fake_payments_disabled", 403)
-        return psycopg.connect(
+        return connect(
             self.database_url, connect_timeout=10, prepare_threshold=None, row_factory=dict_row
         )
 

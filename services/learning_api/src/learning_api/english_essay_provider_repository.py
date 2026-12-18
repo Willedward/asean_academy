@@ -17,6 +17,7 @@ from psycopg.rows import dict_row
 from psycopg.types.json import Jsonb
 
 from .ai_call_receipts import InMemoryCallLedger, PostgresCallLedger
+from .db import connect
 from .english_essay_allowance import (
     EssayFeedbackActual,
     EssayFeedbackLimits,
@@ -238,7 +239,7 @@ class PostgresEnglishEssayProviderFeedbackRepository:
         self.ai_calls = PostgresCallLedger(database_url)
 
     def _connect(self):
-        return psycopg.connect(
+        return connect(
             self.database_url, connect_timeout=10, prepare_threshold=None, row_factory=dict_row
         )
 

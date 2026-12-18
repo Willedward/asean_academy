@@ -23,6 +23,7 @@ from psycopg.rows import dict_row
 
 from .ai_spend_alerts import reached
 from .contracts import ApiModel
+from .db import connect
 from .dependencies import AdminLearnerDependency
 
 Grain = Literal["day", "week", "month"]
@@ -88,7 +89,7 @@ def academy_cap(
 
 
 def academy_caps(database_url: str, settings, usage_month: date) -> list[AcademyCap]:
-    with psycopg.connect(database_url, row_factory=dict_row) as connection:
+    with connect(database_url, row_factory=dict_row) as connection:
         row = connection.execute(
             """
             select
@@ -191,7 +192,7 @@ def build_report(
         "feature": feature,
         "student": str(student_id) if student_id else None,
     }
-    with psycopg.connect(database_url, row_factory=dict_row) as connection:
+    with connect(database_url, row_factory=dict_row) as connection:
         totals = connection.execute(
             CALLS + f"select {NUMBERS}, count(distinct student_id) as students from calls", params
         ).fetchone()

@@ -2,9 +2,9 @@
 
 from uuid import uuid4
 
-import psycopg
 from psycopg.rows import dict_row
 
+from .db import connect
 from .english_essay_allowance import (
     EssayFeedbackLimits,
     EssayFeedbackQuote,
@@ -63,7 +63,7 @@ class EssayJobPreview:
         ).fetchone()
 
     def status(self, learner, submission):
-        with psycopg.connect(self.url, row_factory=dict_row) as connection:
+        with connect(self.url, row_factory=dict_row) as connection:
             source = self._source(connection, learner, submission)
             return self._latest(connection, learner, submission) or {
                 "job_id": None,
@@ -71,7 +71,7 @@ class EssayJobPreview:
             }
 
     def request(self, learner, submission, retry_of):
-        with psycopg.connect(self.url, row_factory=dict_row) as connection:
+        with connect(self.url, row_factory=dict_row) as connection:
             # Serialise starts/retries for the immutable submission across tabs and processes.
             source = self._source(connection, learner, submission, lock=True)
             if not source["reviewed"]:

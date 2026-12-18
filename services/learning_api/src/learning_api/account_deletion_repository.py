@@ -16,6 +16,7 @@ from psycopg.rows import dict_row
 from psycopg.types.json import Jsonb
 
 from .admin_repository import BetaOperationsError
+from .db import connect
 from .gat_admin import deletion_fingerprint
 from .identity import AuthenticatedLearner
 
@@ -61,7 +62,7 @@ class PostgresAccountDeletionRepository:
         self.secret = signing_secret.encode("utf-8")
 
     def _connect(self):
-        return psycopg.connect(
+        return connect(
             self.database_url,
             connect_timeout=10,
             prepare_threshold=None,

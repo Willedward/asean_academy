@@ -12,7 +12,6 @@ from datetime import UTC, datetime, timedelta
 from typing import Literal
 from uuid import UUID
 
-import psycopg
 from fastapi import APIRouter, HTTPException, Request
 from fastapi.responses import Response
 from psycopg import sql
@@ -21,6 +20,7 @@ from pydantic import Field
 
 from .contracts import ApiModel
 from .conventions import current_request_id
+from .db import connect
 from .dependencies import (
     AdminLearnerDependency,
     AdminWriteRateLimitDependency,
@@ -164,7 +164,7 @@ class ParentRepository:
         }
 
     def _connect(self):
-        return psycopg.connect(self.database_url, connect_timeout=10, prepare_threshold=None, row_factory=dict_row)
+        return connect(self.database_url, connect_timeout=10, prepare_threshold=None, row_factory=dict_row)
 
     def _role(self, connection, user_id: str) -> str | None:
         row = connection.execute("select role::text as role from profiles where id = %s", (user_id,)).fetchone()

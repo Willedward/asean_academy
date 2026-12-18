@@ -14,10 +14,10 @@ from collections.abc import Callable
 from datetime import date, datetime
 from uuid import UUID
 
-import psycopg
 from psycopg.rows import dict_row
 from psycopg.types.json import Jsonb
 
+from .db import connect
 from .engagement_policy import (
     EngagementPolicy,
     activity_day,
@@ -44,7 +44,7 @@ class EngagementRepository:
         self.clock = clock
 
     def _connect(self):
-        return psycopg.connect(
+        return connect(
             self.database_url, connect_timeout=10, prepare_threshold=None, row_factory=dict_row
         )
 

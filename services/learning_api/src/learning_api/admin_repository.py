@@ -7,11 +7,11 @@ from datetime import UTC, datetime, timedelta
 from time import perf_counter
 from uuid import UUID
 
-import psycopg
 from psycopg.rows import dict_row
 from psycopg.types.json import Jsonb
 
 from .admin_contracts import PRIVACY_NOTICE_VERSION, CreateInvitationRequest, InvitationStatus
+from .db import connect
 from .identity import AuthenticatedLearner
 from .identity_repository import invitation_digest
 
@@ -28,7 +28,7 @@ class PostgresBetaOperationsRepository:
         self.database_url = database_url
 
     def _connect(self):
-        return psycopg.connect(
+        return connect(
             self.database_url,
             connect_timeout=10,
             prepare_threshold=None,

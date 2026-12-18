@@ -11,6 +11,8 @@ from uuid import uuid4
 import psycopg
 from psycopg.rows import dict_row
 
+from .db import connect
+
 
 class EnglishEssayError(ValueError):
     def __init__(self, code: str, message: str, status: int = 400):
@@ -700,7 +702,7 @@ class PostgresEnglishEssayRepository:
         self.database_url = database_url
 
     def _connect(self):
-        return psycopg.connect(self.database_url, row_factory=dict_row)
+        return connect(self.database_url, row_factory=dict_row)
 
     def create_or_resume(
         self,
