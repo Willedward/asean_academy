@@ -2,7 +2,9 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
+import os
 import re
 import sys
 from pathlib import Path
@@ -25,6 +27,38 @@ from learning_api.course_catalogue import SYLLABUS_PATH, CourseCatalogue
 
 sys.path.insert(0, str(REPOSITORY_ROOT / "scripts"))
 from check_migration_safety import inspect_migrations  # noqa: E402
+
+# What the content import depends on: the content itself, the code that validates and imports it, and the
+# settings that change what is imported. If none of these changed since the last successful import, the import
+# is skipped, so code-only deploys no longer re-send the whole course to the database (17 Dec 2026).
+FINGERPRINT_SOURCES = (
+    "backend_resources",
+    "question_bank/src/question_bank",
+    "services/learning_api/src/learning_api/course_catalogue.py",
+    "services/learning_api/src/learning_api/content_sync.py",
+    "services/learning_api/src/learning_api/content_review.py",
+    "services/learning_api/scripts/bootstrap_local.py",
+)
+FORCE_IMPORT_ENV = "ASEAN_ACADEMY_FORCE_CONTENT_IMPORT"
+
+
+def content_fingerprint(root: Path, *, settings: dict) -> str:
+    digest = hashlib.sha256(json.dumps(settings, sort_keys=True).encode())
+    for source in FINGERPRINT_SOURCES:
+        path = root / source
+        files = [path] if path.is_file() else sorted(p for p in path.rglob("*") if p.is_file())
+        for file in files:
+            if "__pycache__" in file.parts or file.suffix == ".pyc" or file.name == ".DS_Store":
+                continue
+            digest.update(file.relative_to(root).as_posix().encode() + b"\0")
+            digest.update(hashlib.sha256(file.read_bytes()).digest())
+    return digest.hexdigest()
+
+
+def _stored_import(connection):
+    if connection.execute("select to_regclass('public.content_import_state')").fetchone()[0] is None:
+        return None
+    return connection.execute("select fingerprint, result from content_import_state where id = 1").fetchone()
 
 
 def import_question_catalogue(connection, catalogue):
@@ -144,6 +178,16 @@ def bootstrap(database_url: str, *, apply: bool, gat_missing_evidence: str = "ke
                     (version, statements, name) values (%s, %s::text[], %s)""",
                     (version, [], name))
             print(f"Applied {migration.name}")
+        mixed = Settings.from_environment().mixed_islands_enabled
+        fingerprint = content_fingerprint(
+            REPOSITORY_ROOT, settings={"gat_missing_evidence": gat_missing_evidence, "mixed_islands": mixed}
+        )
+        force = os.environ.get(FORCE_IMPORT_ENV, "").strip().lower() in {"1", "true", "yes"}
+        stored = _stored_import(connection)
+        if stored is not None and not pending and not force and stored[0] == fingerprint:
+            print("Content unchanged since the last import; skipped. "
+                  f"Set {FORCE_IMPORT_ENV}=true to import anyway.")
+            return stored[1]
         with connection.transaction():
             lock(connection)
             if gat_missing_evidence == "refuse":
@@ -151,9 +195,19 @@ def bootstrap(database_url: str, *, apply: bool, gat_missing_evidence: str = "ke
             import_courses(connection, catalogue, reports)
             english_result = EnglishObjectiveImporter(connection).import_all(english_report)
             gat_result = import_gat_bank(connection, catalogue, gat_missing_evidence)
-            result = check_content(connection, catalogue)
+            # Round-tripped through JSON so a skipped deploy returns exactly what this one stored.
+            result = json.loads(json.dumps(
+                {**check_content(connection, catalogue), "english": english_result, "gat": gat_result}, default=str
+            ))
+            if connection.execute("select to_regclass('public.content_import_state')").fetchone()[0] is not None:
+                connection.execute(
+                    """insert into content_import_state (id, fingerprint, result) values (1, %s, %s::jsonb)
+                       on conflict (id) do update set fingerprint = excluded.fingerprint,
+                           result = excluded.result, imported_at = now()""",
+                    (fingerprint, json.dumps(result, default=str)),
+                )
         print("Imported and verified content. Enrolments and credentials were not changed.")
-        return {**result, "english": english_result, "gat": gat_result}
+        return result
 
 
 def main():

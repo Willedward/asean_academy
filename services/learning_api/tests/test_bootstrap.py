@@ -51,13 +51,31 @@ def test_bootstrap_preview_apply_and_repeat_are_safe():
         with psycopg.connect(target) as c:
             assert c.execute("select to_regclass('public.profiles')").fetchone()[0] is None
         result = bootstrap_module.bootstrap(target, apply=True)
-        assert result["questions"] == 2052
+        assert result["questions"] == 2058
         assert result["english_questions"] == 214
         assert result["english_passages"] == 78
         assert result["english"]["outcome_count"] == 51
         assert result["status"] == "current"
         assert bootstrap_module.bootstrap(target, apply=False)["pending_migrations"] == 0
-        assert bootstrap_module.bootstrap(target, apply=True) == result
+        # Unchanged content: the repeat skips the import and returns what the import stored.
+        imported = []
+        original = bootstrap_module.import_courses
+        bootstrap_module.import_courses = lambda *a, **k: (imported.append(1), original(*a, **k))[1]
+        try:
+            assert bootstrap_module.bootstrap(target, apply=True) == result
+            assert imported == []
+            # Forcing imports again; so does a changed fingerprint.
+            os.environ[bootstrap_module.FORCE_IMPORT_ENV] = "true"
+            assert bootstrap_module.bootstrap(target, apply=True) == result
+            assert imported == [1]
+            del os.environ[bootstrap_module.FORCE_IMPORT_ENV]
+            with psycopg.connect(target) as c:
+                c.execute("update content_import_state set fingerprint = 'stale'")
+            assert bootstrap_module.bootstrap(target, apply=True) == result
+            assert imported == [1, 1]
+        finally:
+            bootstrap_module.import_courses = original
+            os.environ.pop(bootstrap_module.FORCE_IMPORT_ENV, None)
         with psycopg.connect(target) as c:
             assert c.execute("select count(*) from profiles").fetchone()[0] == 0
             # The database must include every authored bank question, including review-only drafts.
@@ -79,3 +97,13 @@ def test_bootstrap_preview_apply_and_repeat_are_safe():
     finally:
         with psycopg.connect(url, autocommit=True) as admin:
             admin.execute(sql.SQL("drop database {} with (force)").format(sql.Identifier(name)))
+
+
+def test_content_fingerprint_changes_with_content_and_settings(tmp_path):
+    (tmp_path / "backend_resources").mkdir()
+    (tmp_path / "backend_resources/a.json").write_text("{}")
+    first = bootstrap_module.content_fingerprint(tmp_path, settings={"mixed_islands": False})
+    assert bootstrap_module.content_fingerprint(tmp_path, settings={"mixed_islands": False}) == first
+    assert bootstrap_module.content_fingerprint(tmp_path, settings={"mixed_islands": True}) != first
+    (tmp_path / "backend_resources/a.json").write_text('{"changed": true}')
+    assert bootstrap_module.content_fingerprint(tmp_path, settings={"mixed_islands": False}) != first
