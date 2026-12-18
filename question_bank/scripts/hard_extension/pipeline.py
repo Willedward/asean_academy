@@ -198,8 +198,11 @@ def place_challenges(level, topic, challenge_specs, challenge_keys):
             # Mock papers pin ordinary practice questions, so those never move to a reserve.
             mock_keys = {item["key"] for form in (ROOT / "backend_resources/courses/g3_math/mocks").glob("*.json")
                          for item in json.loads(form.read_text())["items"]}
+            # Earlier challenge-batch questions must stay in lesson practice too.
+            from question_bank.authoring import challenge_question_keys
+            batch_keys = challenge_question_keys(bank_root(level, topic))
             movable = [i for i in items if i["question_key"] not in challenge_keys
-                       and i["question_key"] not in mock_keys]
+                       and i["question_key"] not in mock_keys and i["question_key"] not in batch_keys]
             out = (next((i for i in reversed(movable)
                          if _difficulty(level, topic, i["question_key"]) == 3 and i["stage"] == "challenge"), None)
                    or next((i for i in reversed(movable) if _difficulty(level, topic, i["question_key"]) == 3), None)
