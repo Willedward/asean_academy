@@ -76,7 +76,9 @@ def test_forms_are_closed_and_reference_both_years_without_protected_items():
                 for r in CATALOGUE.reports.values()
                 for q in selected
             )
-            == 6
+            # Two medium mixed questions per level; since the December 2026 re-rating no
+            # level has a hard mixed question for every paper, so none uses one.
+            == 4
         )
     assert len(keys) == len(set(keys))
     form = papers[0][0]

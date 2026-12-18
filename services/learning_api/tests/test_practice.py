@@ -136,11 +136,12 @@ def test_lesson_practice_uses_only_configured_pool_in_order(tmp_path):
         ("n1-l2-03", "independent"),
         ("n1-l3-02", "challenge"),
         ("n1-l2-016", "independent"),
-        ("n1-l3-011", "challenge"),
+        # Re-rated d2 in December 2026, so independent rather than challenge.
+        ("n1-l3-011", "independent"),
         ("n1-l2-020", "independent"),
-        ("n1-l3-019", "challenge"),
+        ("n1-l3-019", "independent"),
         ("n1-l2-027", "independent"),
-        ("n1-l3-024", "challenge"),
+        ("n1-l3-024", "independent"),
     ]
 
 

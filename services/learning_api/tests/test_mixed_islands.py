@@ -451,7 +451,9 @@ def test_mixed_review_queue_and_publication_dependencies(monkeypatch):
     for item in content_review.catalogue_review_items(CATALOGUE):
         if item.kind != "mixed_island":
             continue
-        assert len(item.review_dependencies) == 1 + 8 + 6 + 12
+        # A lesson, 8 practice, 6 checkpoint and 8 mock reservations: two medium mixed questions
+        # per paper (no year has a hard mixed one per paper since the December 2026 re-rating).
+        assert len(item.review_dependencies) == 1 + 8 + 6 + 8
         assert {d["kind"] for d in item.review_dependencies} == {"lesson", "question"}
         public = content_review.student_preview(CATALOGUE, item.kind, item.stable_key)
         assert "canonical_answer" not in json.dumps(public)
