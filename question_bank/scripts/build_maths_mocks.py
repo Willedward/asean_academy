@@ -118,7 +118,18 @@ def pick_diverse(tiers, count, topics_of, chosen=()):
     return chosen
 
 
-def fill(pool, target, chosen, topics_of, global_use, preference, label, first=lambda q: ()):
+def fill(
+    pool,
+    target,
+    chosen,
+    topics_of,
+    global_use,
+    preference,
+    label,
+    first=lambda q: (),
+    allowed=lambda q: True,
+    on_pick=lambda q: None,
+):
     """Add questions from pool to chosen until exactly target marks, least-covered topics first."""
     added, remaining = [], target
     while remaining:
@@ -126,7 +137,8 @@ def fill(pool, target, chosen, topics_of, global_use, preference, label, first=l
         fits = [
             q
             for q in pool
-            if q.total_marks <= remaining
+            if allowed(q)
+            and q.total_marks <= remaining
             and (
                 q.total_marks == remaining
                 or any(o.total_marks <= remaining - q.total_marks for o in pool if o is not q)
@@ -139,9 +151,11 @@ def fill(pool, target, chosen, topics_of, global_use, preference, label, first=l
             key=lambda q: (
                 *first(q),
                 seen[q.topic_code],
+                # Multi-part before topic balance across papers: since the December 2026
+                # re-rating most borrowed hard questions are single-part.
+                len(q.parts) == 1,
                 global_use[q.topic_code],
                 *preference(q),
-                len(q.parts) == 1,
                 # Leave room for at least one more multi-part question.
                 q.total_marks > max(2, remaining // 2),
                 rank(q.stable_key),
@@ -150,6 +164,7 @@ def fill(pool, target, chosen, topics_of, global_use, preference, label, first=l
         pool.remove(best)
         chosen.append(best)
         added.append(best)
+        on_pick(best)
         global_use[best.topic_code] += 1
         remaining -= best.total_marks
     return added
@@ -220,7 +235,7 @@ def build(catalogue):
             topics_of,
         )
         practice.sort(key=lambda q: (q.difficulty, rank(q.stable_key)))
-        # Exactly one hard question per checkpoint, a pilot one where there is one.
+        # One hard question per checkpoint where the bucket has one, a pilot one if possible.
         hard_checkpoint = sorted(
             (q for q in by_role["checkpoint"] if q.difficulty >= 4),
             key=lambda q: (q not in pilot, rank(q.stable_key)),
@@ -241,10 +256,13 @@ def build(catalogue):
         # Mixed questions for the papers, dealt so each paper gets different topics.
         hard = [q for q in by_role["mock"] if q.difficulty >= 4]
         medium = [q for q in by_role["mock"] if q.difficulty == 3]
-        if len(hard) < PAPERS * HARD_MIXED or len(medium) < PAPERS * MEDIUM_MIXED:
+        # After the December 2026 re-rating few mixed questions are really difficulty 4-5. A level
+        # without one per paper uses none, and borrowed hard topic questions fill the hard marks.
+        hard_per_paper = HARD_MIXED if len(hard) >= PAPERS * HARD_MIXED else 0
+        if len(medium) < PAPERS * MEDIUM_MIXED:
             raise SystemExit(f"{level}: not enough mock-reserved mixed questions")
         paper_items = [[] for _ in range(PAPERS)]
-        for pool, per_paper in ((hard, HARD_MIXED), (medium, MEDIUM_MIXED)):
+        for pool, per_paper in ((hard, hard_per_paper), (medium, MEDIUM_MIXED)):
             pool = list(pool)
             for _ in range(per_paper):
                 for n in range(PAPERS):
@@ -276,7 +294,11 @@ def build(catalogue):
             ]
             hard_mixed = sum(q.total_marks for q in chosen if q.difficulty >= 4)
             medium_mixed = sum(q.total_marks for q in chosen if q.difficulty == 3)
-            for q in fill(
+            def lend(q, pool_use=pool_use, borrowed_topics=borrowed_topics):
+                pool_use[borrowed_from[q.stable_key]] += 1
+                borrowed_topics[q.topic_code] += 1
+
+            fill(
                 candidates,
                 HARD_MARKS - hard_mixed,
                 chosen,
@@ -288,12 +310,15 @@ def build(catalogue):
                     "unit-checkpoint" in borrowed_from[q.stable_key],
                 ),
                 f"{level} paper {n + 1} borrowed",
-                # Borrow from a new topic each time, then prefer multi-part: most set-aside hard
-                # questions are single-part.
-                first=lambda q, used=borrowed_topics: (used[q.topic_code], len(q.parts) == 1),
-            ):
-                pool_use[borrowed_from[q.stable_key]] += 1
-                borrowed_topics[q.topic_code] += 1
+                # Prefer multi-part (most set-aside hard questions are single-part), then borrow
+                # from a new topic each time.
+                first=lambda q, used=borrowed_topics: (len(q.parts) == 1, used[q.topic_code]),
+                # Count each loan as it is made, so one paper cannot overdraw a pool.
+                allowed=lambda q, pool_use=pool_use: (
+                    pool_use[borrowed_from[q.stable_key]] < MAX_BORROWED_PER_POOL
+                ),
+                on_pick=lend,
+            )
             for difficulty, target in ((3, MEDIUM_MARKS - medium_mixed), (2, EASY_MARKS)):
                 pool = [
                     q

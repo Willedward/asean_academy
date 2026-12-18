@@ -76,7 +76,8 @@ def test_difficulty_mix_mixed_multipart_and_topics(papers):
         for q in questions:
             by_difficulty[min(q.difficulty, 4)] += q.total_marks
         assert by_difficulty == {2: 20, 3: 36, 4: 24}
-        assert sum(len(q.parts) > 1 for q in questions) > len(questions) / 2
+        # At least half multi-part: most borrowed hard questions are single-part.
+        assert sum(len(q.parts) > 1 for q in questions) >= len(questions) / 2
         for level in ("secondary_1", "secondary_2"):
             own = [q for q in questions if q.school_level == level]
             assert sum(builder.is_mixed_key(q.stable_key) for q in own) >= 2
@@ -104,7 +105,8 @@ def test_editions_have_eight_practice_and_six_checkpoint_questions(catalogue):
     assert set(found) == {"secondary_1", "secondary_2"}
     for edition in found.values():
         assert (len(edition.practice), len(edition.checkpoint)) == (8, 6)
-        assert len(edition.mock) == 12
+        # Two medium mixed questions per paper, plus one hard one where the level has enough.
+        assert len(edition.mock) in {8, 12}
         # Difficulty is the question's field, not the key's level digit.
         assert all(
             difficulty[item.key] <= 3 or item.key in ROLE_OVERRIDES for item in edition.practice
@@ -130,7 +132,8 @@ def test_islands_prefer_the_approved_pilot_questions(catalogue):
         assert sum(item.key in pilots for item in edition.practice) == 4
         assert sum(item.key in pilots for item in edition.checkpoint) == 3
         hard = [item for item in edition.checkpoint if difficulty[item.key] >= 4]
-        assert len(hard) == 1 and hard[0].key in pilots
+        # At most one hard question; since the December 2026 re-rating Sec 1 has none.
+        assert len(hard) <= 1 and all(item.key in pilots for item in hard)
 
 
 def test_role_overrides_only_move_unexposed_pilots_out_of_the_mock_bucket():
@@ -188,8 +191,12 @@ def test_hard_marks_mix_hard_mixed_and_a_few_borrowed_questions(papers, catalogu
         by_key = {q.stable_key: q for q in questions}
         hard = [q for q in questions if q.difficulty >= 4]
         borrowed = [i for i in form.items if i.borrowed_from]
-        assert sum(by_key[i.key].total_marks for i in borrowed) == 12
-        assert sum(q.total_marks for q in hard if builder.is_mixed_key(q.stable_key)) == 12
+        # Hard marks are hard mixed questions where a level has one per paper (none since the
+        # December 2026 re-rating) and borrowed hard topic questions for the rest.
+        assert sum(q.total_marks for q in hard) == 24
+        assert {i.key for i in borrowed} == {
+            q.stable_key for q in hard if not builder.is_mixed_key(q.stable_key)
+        }
         for level in ("secondary_1", "secondary_2"):
             assert any(by_key[i.key].school_level == level for i in borrowed)
         for i in borrowed:
