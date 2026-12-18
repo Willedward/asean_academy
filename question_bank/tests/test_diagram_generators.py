@@ -270,7 +270,8 @@ def test_all_sec2_g4_g5_questions_and_lessons_regenerate_and_validate(repository
     for bank in (G4, G5):
         questions = load_questions(repository_root, bank)
         # 104 planned questions per topic plus the mixed and extension batches.
-        assert len(questions) == {G4: 126, G5: 115}[bank]
+        # + 20 per topic from the Sec 2 second hard extension (December 2026).
+        assert len(questions) == {G4: 126, G5: 115 + 20}[bank]
         for question in questions:
             for asset in diagram_assets(question):
                 first = render_question_asset(question, asset)

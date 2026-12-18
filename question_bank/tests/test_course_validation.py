@@ -98,7 +98,7 @@ def test_secondary_2_authored_course_source_is_valid(repository_root, course_ban
     ]
     assert len(report.lessons) == 35
     assert len(report.pools.pools) == 57
-    assert report.as_dict()["allocated_question_count"] == 978 + 4  # + Sec 2 hard-extension challenges (n2)
+    assert report.as_dict()["allocated_question_count"] == 978 + 8  # + Sec 2 hard-extension challenges (n2, g5)
     assert not [
         issue
         for issue in non_legacy_diagram_warnings(structural_warnings(report))
