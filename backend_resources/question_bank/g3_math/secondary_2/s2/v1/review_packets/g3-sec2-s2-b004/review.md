@@ -78,7 +78,7 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 [Open this question in the HTML preview](index.html#s2-l3-524)
 
 - Outcome: `2.1`
-- Difficulty: `3`
+- Difficulty: `2`
 - Marks: `3`
 - Mathematics decision: `pending`
 - Editorial decision: `pending`
@@ -89,7 +89,7 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 [Open this question in the HTML preview](index.html#s2-l3-525)
 
 - Outcome: `2.1`
-- Difficulty: `3`
+- Difficulty: `2`
 - Marks: `3`
 - Mathematics decision: `pending`
 - Editorial decision: `pending`
@@ -100,7 +100,7 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 [Open this question in the HTML preview](index.html#s2-l3-526)
 
 - Outcome: `2.1`
-- Difficulty: `3`
+- Difficulty: `2`
 - Marks: `3`
 - Mathematics decision: `pending`
 - Editorial decision: `pending`
@@ -111,7 +111,7 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 [Open this question in the HTML preview](index.html#s2-l3-527)
 
 - Outcome: `2.1`
-- Difficulty: `3`
+- Difficulty: `2`
 - Marks: `5`
 - Mathematics decision: `pending`
 - Editorial decision: `pending`
@@ -122,7 +122,7 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 [Open this question in the HTML preview](index.html#s2-l4-513)
 
 - Outcome: `2.1`
-- Difficulty: `4`
+- Difficulty: `2`
 - Marks: `4`
 - Mathematics decision: `pending`
 - Editorial decision: `pending`
@@ -133,7 +133,7 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 [Open this question in the HTML preview](index.html#s2-l4-514)
 
 - Outcome: `2.1`
-- Difficulty: `4`
+- Difficulty: `2`
 - Marks: `6`
 - Mathematics decision: `pending`
 - Editorial decision: `pending`
@@ -144,7 +144,7 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 [Open this question in the HTML preview](index.html#s2-l5-504)
 
 - Outcome: `2.1`
-- Difficulty: `5`
+- Difficulty: `3`
 - Marks: `5`
 - Mathematics decision: `pending`
 - Editorial decision: `pending`
@@ -265,7 +265,7 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 [Open this question in the HTML preview](index.html#s2-l4-515)
 
 - Outcome: `2.2`
-- Difficulty: `4`
+- Difficulty: `3`
 - Marks: `6`
 - Mathematics decision: `pending`
 - Editorial decision: `pending`
@@ -276,7 +276,7 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 [Open this question in the HTML preview](index.html#s2-l4-516)
 
 - Outcome: `2.2`
-- Difficulty: `4`
+- Difficulty: `3`
 - Marks: `6`
 - Mathematics decision: `pending`
 - Editorial decision: `pending`
@@ -287,7 +287,7 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 [Open this question in the HTML preview](index.html#s2-l5-505)
 
 - Outcome: `2.2`
-- Difficulty: `5`
+- Difficulty: `4`
 - Marks: `7`
 - Mathematics decision: `pending`
 - Editorial decision: `pending`
