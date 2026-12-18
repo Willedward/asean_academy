@@ -12,6 +12,7 @@ from collections import Counter
 from itertools import combinations
 
 from lib import ENGLISH, filled_text, open_filled_text
+
 from question_bank.english_authoring import detect_english_duplicates
 from question_bank.english_models import EnglishObjectiveQuestion, EnglishPassage
 from question_bank.english_quality import (
@@ -51,7 +52,7 @@ def _bank(question) -> set[str]:
 
 
 def _stem(word: str) -> str:
-    for suffix in ("ingly", "ation", "ingly", "ness", "ment", "ing", "ies", "ied", "ed", "ly", "es", "s", "er", "est", "ful"):
+    for suffix in ("ingly", "ation", "ness", "ment", "ing", "ies", "ied", "ed", "ly", "es", "s", "er", "est", "ful"):
         if word.endswith(suffix) and len(word) - len(suffix) >= 4:
             return word[: -len(suffix)]
     return word
@@ -79,9 +80,7 @@ def run(questions: dict, passages: dict) -> tuple[list[str], str]:
     old = {key: q for key, q in existing.items() if key not in questions}
 
     # Model validation and the repository's own quality rules, applied to the new records.
-    models = []
-    for key, question in questions.items():
-        models.append(EnglishObjectiveQuestion.model_validate(question))
+    models = [EnglishObjectiveQuestion.model_validate(q) for q in questions.values()]
     passage_models = [EnglishPassage.model_validate(p) for p in passages.values()]
     for finding in english_quality_findings(models, [], [], passage_models):
         problems.append(f"quality {finding.key}: {finding.message}")

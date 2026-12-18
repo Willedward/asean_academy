@@ -20,8 +20,10 @@ from question_bank.english_models import (
     EnglishEssayPrompt,
     EnglishEssayRubric,
     EnglishObjectiveQuestion,
+    EnglishPassage,
     ShortTextResponse,
     TextNormalisation,
+    passage_content_hash,
 )
 from question_bank.english_quality import (
     BASELINE_PATH,
@@ -44,8 +46,8 @@ def test_english_foundation_has_complete_curriculum_and_valid_pilot(english_root
     assert len(report.catalogue.modules) == 10
     assert sum(len(module.lessons) for module in report.catalogue.modules) == 51
     assert len(report.lessons) == 51
-    assert len(report.passages) == 78
-    assert len(report.questions) == 214
+    assert len(report.passages) == 110
+    assert len(report.questions) == 336
     assert report.exam_profile is not None
     assert report.exam_profile.profile_key == "asean-english-sec3-id-reported-v1"
     assert set(report.exam_profile.excluded_task_types) == {
@@ -1954,19 +1956,52 @@ def test_english_pilot_has_complete_reviewable_batches(english_root):
         "english-eb-b012",
         "english-eb-b013",
         "english-eb-b014",
-            "english-eb-b015",
+        "english-eb-b015",
+        "english-eb-b016",
+        "english-eb-b017",
+        "english-eb-b018",
+        "english-eb-b019",
+        "english-eb-b020",
+        "english-eb-b021",
+        "english-eb-b022",
+        "english-eb-b023",
+        "english-eb-b024",
+        "english-eb-b025",
+        "english-eb-b026",
+        "english-eb-b027",
+        "english-eb-b028",
+        "english-eb-b029",
+        "english-eb-b030",
         "english-eg-b001",
         "english-eg-b002",
-            "english-eg-b003",
-            "english-eg-b004",
-            "english-eg-b005",
-            "english-eg-b006",
-            "english-eg-b007",
-            "english-eg-b008",
-            "english-eg-b009",
-            "english-eg-b010",
-            "english-eg-b011",
-            "english-eg-b012",
+        "english-eg-b003",
+        "english-eg-b004",
+        "english-eg-b005",
+        "english-eg-b006",
+        "english-eg-b007",
+        "english-eg-b008",
+        "english-eg-b009",
+        "english-eg-b010",
+        "english-eg-b011",
+        "english-eg-b012",
+        "english-eg-b013",
+        "english-eg-b014",
+        "english-eg-b015",
+        "english-eg-b016",
+        "english-eg-b017",
+        "english-eg-b018",
+        "english-eg-b019",
+        "english-eg-b020",
+        "english-eg-b021",
+        "english-eg-b022",
+        "english-eg-b023",
+        "english-eg-b024",
+        "english-eg-b025",
+        "english-eg-b026",
+        "english-eg-b027",
+        "english-eg-b028",
+        "english-eg-b029",
+        "english-eg-b030",
         "english-eo-b001",
         "english-eo-b002",
         "english-eo-b003",
@@ -1979,7 +2014,24 @@ def test_english_pilot_has_complete_reviewable_batches(english_root):
         "english-eo-b010",
         "english-eo-b011",
         "english-eo-b012",
-            "english-eo-b013",
+        "english-eo-b013",
+        "english-eo-b014",
+        "english-eo-b015",
+        "english-eo-b016",
+        "english-eo-b017",
+        "english-eo-b018",
+        "english-eo-b019",
+        "english-eo-b020",
+        "english-eo-b021",
+        "english-eo-b022",
+        "english-eo-b023",
+        "english-eo-b024",
+        "english-eo-b025",
+        "english-eo-b026",
+        "english-eo-b027",
+        "english-eo-b028",
+        "english-eo-b029",
+        "english-eo-b030",
         "english-er-b001",
         "english-er-b002",
         "english-er-b003",
@@ -1994,7 +2046,7 @@ def test_english_pilot_has_complete_reviewable_batches(english_root):
         "english-er-b012",
         "english-er-b013",
         "english-er-b014",
-            "english-er-b015",
+        "english-er-b015",
         "english-ev-b001",
         "english-ev-b002",
         "english-ev-b003",
@@ -2012,7 +2064,19 @@ def test_english_pilot_has_complete_reviewable_batches(english_root):
         "english-ev-b015",
         "english-ev-b016",
         "english-ev-b017",
-            "english-ev-b018",
+        "english-ev-b018",
+        "english-ev-b019",
+        "english-ev-b020",
+        "english-ev-b021",
+        "english-ev-b022",
+        "english-ev-b023",
+        "english-ev-b024",
+        "english-ev-b025",
+        "english-ev-b026",
+        "english-ev-b027",
+        "english-ev-b028",
+        "english-ev-b029",
+        "english-ev-b030",
         "english-ex-b001",
         "english-ex-b002",
         "english-ex-b003",
@@ -2053,7 +2117,7 @@ def test_english_pilot_has_complete_reviewable_batches(english_root):
         "english-ex-b038",
         "english-ex-b039",
     ]
-    assert len(report.questions) == 214
+    assert len(report.questions) == 336
     assert not report.duplicates
 
 
@@ -2879,7 +2943,7 @@ def test_every_banked_cloze_bank_hides_the_gap_order(english_root):
         _quality_question(english_root, path.stem)
         for path in sorted((english_root / "questions").glob("eb-*.json"))
     ]
-    assert len(questions) == 33
+    assert len(questions) == 48
     assert not [
         finding
         for finding in english_quality_findings(questions, [], [])
@@ -3238,3 +3302,45 @@ def test_extended_reading_passages_and_numbered_review_packet(english_root, tmp_
     page = (output / "index.html").read_text()
     assert "<span class='paragraph-number'>1.</span>" in page
     assert "<span class='paragraph-number'>3.</span>" in page
+
+
+def test_passage_further_reading_is_optional_checked_and_outside_the_checksum(english_root):
+    data = json.loads(
+        (english_root / "passages/english-passage-hawker-centre-downpour.json").read_text()
+    )
+    passage = EnglishPassage.model_validate(data)
+    assert passage.further_reading.url.startswith("https://en.wikipedia.org/")
+    assert passage_content_hash(passage) == passage.content_sha256
+
+    data["further_reading"]["note"] = "A corrected note."
+    assert passage_content_hash(EnglishPassage.model_validate(data)) == passage.content_sha256
+
+    data["further_reading"]["url"] = "https://example.com/hawker"
+    with pytest.raises(ValidationError, match="Further-reading links"):
+        EnglishPassage.model_validate(data)
+    del data["further_reading"]["url"]
+    assert EnglishPassage.model_validate(data).further_reading.url is None
+
+    older = json.loads(
+        (english_root / "passages/english-passage-morning-ferry.json").read_text()
+    )
+    assert EnglishPassage.model_validate(older).model_dump(mode="json") == older
+
+
+def test_b030_practice_passages_meet_the_founder_targets(english_root):
+    """Banked cloze b016-b030: 200-250 words, 10-12 gaps, three or more spare words."""
+
+    for number in range(16, 31):
+        batch = json.loads(
+            (english_root / f"authoring/batches/english-eb-b{number:03d}.json").read_text()
+        )
+        (key,) = batch["question_keys"]
+        question = _quality_question(english_root, key)
+        passage = EnglishPassage.model_validate_json(
+            (english_root / f"passages/{question.passage_ref.stable_key}.json").read_text()
+        )
+        assert 200 <= passage_word_count(passage) <= 250
+        assert 10 <= len(question.parts) <= 12
+        assert len(question.parts[0].response.options) - len(question.parts) >= 3
+        assert question.status == "draft"
+        assert passage.further_reading is not None
