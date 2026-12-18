@@ -162,8 +162,13 @@ def test_challenge_questions_end_their_lesson_pool(course_bank_root, tmp_path):
         if item.question_key in challenge
     ]
     assert placed
+    difficulty = {
+        q.stable_key: q.difficulty for b in report.bank_reports.values() for q in b.questions
+    }
     for pool, item in placed:
-        assert pool.type == "lesson_practice" and item.stage == "challenge"
+        # A challenge question re-rated below 3 (December 2026) keeps its place, at a lower stage.
+        stage = "challenge" if difficulty[item.question_key] >= 3 else "independent"
+        assert pool.type == "lesson_practice" and item.stage == stage
         assert item.position > len(pool.items) - 2
     course_root = tmp_path / "course"
     shutil.copytree(SEC1, course_root)
@@ -195,7 +200,8 @@ def test_mocks_may_use_reserve_questions_but_never_borrow_them():
         for b in r.bank_reports.values()
         for q in b.questions
     }
-    key = sorted(_reserve_keys())[0]
+    # The first reserve question still rated hard after the December 2026 re-rating.
+    key = next(k for k in sorted(_reserve_keys()) if questions[k].difficulty >= 4)
     q = questions[key]
     item = MockItem(key=key, revision=q.revision, sha256=content_hash(q))
     assert resolve_form(form.model_copy(update={"items": [item]}), catalogue, published=False)

@@ -127,6 +127,19 @@ def _planned_manifest_fixture(repository_root, tmp_path):
         (source_bank / "batches/g3-sec1-n1-b003.json").read_text()
     )
     payload["status"] = "planned"
+    # A planned batch names each key by its difficulty. The authored questions may have been
+    # re-rated since (December 2026), so rebuild the plan from the key level digits.
+    authored = [
+        json.loads((source_bank / f"questions/{key}.json").read_text())
+        for key in payload["question_keys"]
+    ]
+    cells = Counter(
+        (q["primary_outcome"], int(q["stable_key"].split("-")[1][1:])) for q in authored
+    )
+    payload["allocation"] = [
+        {"outcome_code": outcome, "difficulty": level, "count": count}
+        for (outcome, level), count in sorted(cells.items())
+    ]
     payload["generator"] = {
         "provider": "unassigned",
         "model": "unassigned",
@@ -140,7 +153,15 @@ def _planned_manifest_fixture(repository_root, tmp_path):
         / "backend_resources/question_bank/g3_math/secondary_1/n1/v1"
     )
     (isolated_bank / "batches").mkdir(parents=True)
-    shutil.copy(source_bank / "blueprint.json", isolated_bank / "blueprint.json")
+    blueprint = json.loads((source_bank / "blueprint.json").read_text())
+    rows = {row["code"]: row for row in blueprint["outcome_distribution"]}
+    for q in authored:
+        level = q["stable_key"].split("-")[1][1:]
+        for counts in (rows[q["primary_outcome"]]["difficulty_counts"],
+                       blueprint["difficulty_distribution"]):
+            counts[str(q["difficulty"])] -= 1
+            counts[level] += 1
+    (isolated_bank / "blueprint.json").write_text(json.dumps(blueprint, indent=2) + "\n")
     manifest = isolated_bank / "batches/g3-sec1-n1-b003.json"
     manifest.write_text(json.dumps(payload, indent=2) + "\n")
 
@@ -171,11 +192,12 @@ def test_repository_authoring_plan_covers_all_topic_groups(repository_root):
         if not batch.manifest.is_mixed and batch.manifest.extension_kind is None
     ]
     mixed = [batch for batch in report.batch_reports if batch.manifest.is_mixed]
-    # Hard extension batches (-mock-b and -challenge-b, 1-10 questions, difficulty 4-5).
+    # Hard extension batches (-mock-b and -challenge-b, 1-10 questions) are planned at
+    # difficulty 4-5 and keyed l4/l5; the December 2026 re-rating moved many lower.
     extensions = [batch for batch in report.batch_reports if batch.manifest.extension_kind]
     assert all(
         1 <= batch.manifest.expected_question_count <= 10
-        and {item.difficulty for item in batch.manifest.allocation} <= {4, 5}
+        and all(key.split("-")[1] in {"l4", "l5"} for key in batch.manifest.question_keys)
         for batch in extensions
     )
     assert len(planned) == 94
