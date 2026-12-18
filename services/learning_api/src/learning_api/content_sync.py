@@ -1,12 +1,12 @@
 """Compare the serving catalogue with imported immutable PostgreSQL revisions."""
 from __future__ import annotations
 
-import psycopg
 from question_bank.course_repository import course_content_hash, lesson_content_hash
 from question_bank.english_repository import english_question_content_hash
 from question_bank.repository import content_hash
 
 from .course_catalogue import CourseCatalogue
+from .db import connect
 
 
 class ContentSyncError(RuntimeError):
@@ -179,5 +179,5 @@ def check_content(connection, catalogue: CourseCatalogue) -> dict:
 
 
 def verify_database_content(database_url: str, catalogue: CourseCatalogue) -> dict:
-    with psycopg.connect(database_url, connect_timeout=5, prepare_threshold=None) as connection:
+    with connect(database_url, connect_timeout=5, prepare_threshold=None) as connection:
         return check_content(connection, catalogue)

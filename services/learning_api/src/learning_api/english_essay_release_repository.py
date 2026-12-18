@@ -10,6 +10,7 @@ import psycopg
 from psycopg.rows import dict_row
 from psycopg.types.json import Jsonb
 
+from .db import connect
 from .english_essay_calibration import CalibrationGateReport
 from .english_essay_release import ConsentDecisionRequest, PrivacyReviewRequest
 
@@ -305,7 +306,7 @@ class PostgresEnglishEssayReleaseRepository:
         self.database_url = database_url
 
     def _connect(self):
-        return psycopg.connect(self.database_url, row_factory=dict_row)
+        return connect(self.database_url, row_factory=dict_row)
 
     def record_calibration(
         self, report: CalibrationGateReport, actor_user_id: str, request_id: str

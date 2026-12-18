@@ -6,13 +6,14 @@ from datetime import timedelta
 from hashlib import sha256
 from uuid import uuid4
 
-import psycopg
 from psycopg.rows import dict_row
 from psycopg.types.json import Jsonb
 from question_bank.checking import check_answer
 from question_bank.maths_mocks import load_forms, resolve_form
 from question_bank.models import Question
 from question_bank.practice import public_question
+
+from .db import connect
 
 
 class MockError(RuntimeError):
@@ -83,7 +84,7 @@ class MathsMockRepository:
 
     @contextmanager
     def connect(self):
-        with psycopg.connect(
+        with connect(
             self.database_url, connect_timeout=10, prepare_threshold=None, row_factory=dict_row
         ) as connection:
             yield connection

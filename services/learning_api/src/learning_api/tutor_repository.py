@@ -11,12 +11,12 @@ from datetime import UTC, date, datetime, timedelta
 from typing import Protocol
 from uuid import UUID, uuid4
 
-import psycopg
 from psycopg.rows import dict_row
 from psycopg.types.json import Jsonb
 
 from .ai_call_receipts import InMemoryCallLedger, PostgresCallLedger
 from .ai_spend_alerts import AiSpendAlerts
+from .db import connect
 from .tutor_contracts import AnswerLockState, TutorMode
 from .tutor_routing import TutorRouteDecision, TutorRoutePlan
 
@@ -317,7 +317,7 @@ class PostgresTutorRepository:
         self.spend_alerts = spend_alerts
 
     def _connect(self):
-        return psycopg.connect(
+        return connect(
             self.database_url,
             prepare_threshold=None,
             row_factory=dict_row,

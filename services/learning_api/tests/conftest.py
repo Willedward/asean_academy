@@ -77,3 +77,12 @@ def unpublished_content(tmp_path) -> Path:
             earlier = "reviewed" if path.parent.name == "lessons" else "draft"
             path.write_text(text.replace('"status": "published"', f'"status": "{earlier}"'), encoding="utf-8")
     return root
+
+
+@pytest.fixture(autouse=True)
+def _close_database_pools():
+    """Tests create and drop throwaway databases; never carry pooled connections between tests."""
+    yield
+    from learning_api.db import close_pools
+
+    close_pools()

@@ -34,6 +34,7 @@ from .conventions import (
     request_id_from,
 )
 from .course_catalogue import CourseCatalogue
+from .db import close_pools, connect, open_pool
 from .english_essay_live_worker import start_background_worker
 from .identity import E2ETokenVerifier, SupabaseTokenVerifier, TokenVerifier
 from .league import admin_router as league_admin_router
@@ -123,6 +124,8 @@ def create_app(
 
     @asynccontextmanager
     async def lifespan(app):
+        if settings.database_url:
+            open_pool(settings.database_url)
         if settings.database_url and settings.environment != "test":
             verify_database_content(settings.database_url, app.state.course_catalogue)
         # Off by default. Refuses to start unless the flag, provider, key and database are set.
@@ -133,6 +136,7 @@ def create_app(
         finally:
             if essay_worker is not None:
                 essay_worker.stop()
+            close_pools()
 
     application = FastAPI(
         lifespan=lifespan,
@@ -335,7 +339,7 @@ def create_app(
             dependencies = ReadinessDependencies(database="local", schema_status="local")
         else:
             try:
-                with psycopg.connect(
+                with connect(
                     settings.database_url,
                     connect_timeout=5,
                     prepare_threshold=None,

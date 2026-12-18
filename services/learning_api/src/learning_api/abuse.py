@@ -12,8 +12,9 @@ from dataclasses import dataclass
 from datetime import UTC, datetime
 from typing import Protocol
 
-import psycopg
 from psycopg.rows import dict_row
+
+from .db import connect
 
 
 @dataclass(frozen=True, slots=True)
@@ -150,7 +151,7 @@ class PostgresRateLimiter:
         request_id: str,
         path: str,
     ) -> RateLimitDecision:
-        with psycopg.connect(
+        with connect(
             self.database_url,
             connect_timeout=5,
             prepare_threshold=None,

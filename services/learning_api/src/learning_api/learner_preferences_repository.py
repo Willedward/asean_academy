@@ -4,10 +4,10 @@ from __future__ import annotations
 
 from uuid import UUID
 
-import psycopg
 from psycopg import sql
 from psycopg.rows import dict_row
 
+from .db import connect
 from .learner_clock import DEFAULT_LEARNER_TIMEZONE, clock_from_connection, valid_timezone
 from .learner_preferences import PREFERENCE_FIELDS, preferences_payload, validate_changes
 
@@ -32,7 +32,7 @@ class PostgresLearnerPreferencesRepository:
         self.default_timezone = valid_timezone(default_timezone)
 
     def _connect(self):
-        return psycopg.connect(
+        return connect(
             self.database_url,
             connect_timeout=10,
             prepare_threshold=None,
