@@ -15,23 +15,15 @@
   "stem": [
     {
       "type": "text",
-      "text": "On a bar chart, the vertical axis starts at "
+      "text": "On a bar chart, the vertical axis does not start at 0. Bar "
     },
     {
       "type": "inline_math",
-      "latex": "k"
+      "latex": "A"
     },
     {
       "type": "text",
-      "text": " instead of 0. Bar "
-    },
-    {
-      "type": "inline_math",
-      "latex": "B"
-    },
-    {
-      "type": "text",
-      "text": " shows a value of 60, and bar "
+      "text": " shows a value of 35 and bar "
     },
     {
       "type": "inline_math",
@@ -39,7 +31,7 @@
     },
     {
       "type": "text",
-      "text": " shows a value of 90. On the chart, bar "
+      "text": " shows a value of 70. On the chart, bar "
     },
     {
       "type": "inline_math",
@@ -55,6 +47,22 @@
     },
     {
       "type": "text",
+      "text": ", and bar "
+    },
+    {
+      "type": "inline_math",
+      "latex": "B"
+    },
+    {
+      "type": "text",
+      "text": " looks twice as tall as bar "
+    },
+    {
+      "type": "inline_math",
+      "latex": "A"
+    },
+    {
+      "type": "text",
       "text": "."
     }
   ],
@@ -65,25 +73,25 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Find "
+          "text": "Find the value that bar "
         },
         {
           "type": "inline_math",
-          "latex": "k"
+          "latex": "B"
         },
         {
           "type": "text",
-          "text": "."
+          "text": " shows."
         }
       ],
-      "marks": 3,
+      "marks": 4,
       "primary_outcome": "1.4",
       "secondary_outcomes": [],
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "50",
-        "canonical_latex": "50",
+        "canonical_answer": "40",
+        "canonical_latex": "40",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -95,11 +103,51 @@
           "content": [
             {
               "type": "text",
-              "text": "Each drawn height stands for the value minus "
+              "text": "Let bar "
             },
             {
               "type": "inline_math",
-              "latex": "k"
+              "latex": "A"
+            },
+            {
+              "type": "text",
+              "text": " be "
+            },
+            {
+              "type": "inline_math",
+              "latex": "h"
+            },
+            {
+              "type": "text",
+              "text": " units tall on the chart. Then "
+            },
+            {
+              "type": "inline_math",
+              "latex": "B"
+            },
+            {
+              "type": "text",
+              "text": " is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "2h"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "C"
+            },
+            {
+              "type": "text",
+              "text": " is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "8h"
             },
             {
               "type": "text",
@@ -112,15 +160,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Solve "
-            },
-            {
-              "type": "inline_math",
-              "latex": "90-k=4(60-k)"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": "The difference between two values equals the difference between the heights of their bars."
             }
           ]
         }
@@ -132,8 +172,32 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "90-k=4(60-k)"
+              "type": "text",
+              "text": "Heights: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "A=h"
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "inline_math",
+              "latex": "B=2h"
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "inline_math",
+              "latex": "C=8h"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -143,19 +207,42 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "3k=150"
+              "type": "text",
+              "text": "Differences of values equal differences of heights: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "70-35=8h-h"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
         {
           "position": 3,
-          "mark_type": "A",
+          "mark_type": "M",
           "mark_value": 1,
           "content": [
             {
               "type": "display_math",
-              "latex": "k=50"
+              "latex": "7h=35,\\quad h=5"
+            }
+          ]
+        },
+        {
+          "position": 4,
+          "mark_type": "A",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "inline_math",
+              "latex": "B=35+(2h-h)=40"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         }
@@ -167,7 +254,15 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Bar "
+          "text": "A fourth bar "
+        },
+        {
+          "type": "inline_math",
+          "latex": "D"
+        },
+        {
+          "type": "text",
+          "text": " shows a value of 100. How many times as tall as bar "
         },
         {
           "type": "inline_math",
@@ -175,33 +270,25 @@
         },
         {
           "type": "text",
-          "text": " looks twice as tall as bar "
+          "text": " does bar "
         },
         {
           "type": "inline_math",
-          "latex": "B"
+          "latex": "D"
         },
         {
           "type": "text",
-          "text": ". Find the value that bar "
-        },
-        {
-          "type": "inline_math",
-          "latex": "A"
-        },
-        {
-          "type": "text",
-          "text": " shows."
+          "text": " look on the chart?"
         }
       ],
-      "marks": 2,
+      "marks": 3,
       "primary_outcome": "1.4",
       "secondary_outcomes": [],
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "70",
-        "canonical_latex": "70",
+        "canonical_answer": "14",
+        "canonical_latex": "14",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -213,19 +300,19 @@
           "content": [
             {
               "type": "text",
-              "text": "Bar "
+              "text": "Find the value where the axis starts: it is "
             },
             {
               "type": "inline_math",
-              "latex": "B"
+              "latex": "h"
             },
             {
               "type": "text",
-              "text": "'s drawn height stands for "
+              "text": " below the value of bar "
             },
             {
               "type": "inline_math",
-              "latex": "60-50=10"
+              "latex": "A"
             },
             {
               "type": "text",
@@ -238,23 +325,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Bar "
-            },
-            {
-              "type": "inline_math",
-              "latex": "A"
-            },
-            {
-              "type": "text",
-              "text": "'s drawn height stands for 20, measured from "
-            },
-            {
-              "type": "inline_math",
-              "latex": "k"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": "The height of a bar on the chart is its value minus the starting value."
             }
           ]
         }
@@ -267,19 +338,11 @@
           "content": [
             {
               "type": "text",
-              "text": "Drawn height of "
+              "text": "The axis starts at "
             },
             {
               "type": "inline_math",
-              "latex": "A"
-            },
-            {
-              "type": "text",
-              "text": " stands for "
-            },
-            {
-              "type": "inline_math",
-              "latex": "2\\times10=20"
+              "latex": "35-5=30"
             },
             {
               "type": "text",
@@ -289,95 +352,39 @@
         },
         {
           "position": 2,
-          "mark_type": "A",
-          "mark_value": 1,
-          "content": [
-            {
-              "type": "display_math",
-              "latex": "50+20=70"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "position": 3,
-      "label": "c",
-      "prompt": [
-        {
-          "type": "text",
-          "text": "If the axis started at 0, how many times as tall as bar "
-        },
-        {
-          "type": "inline_math",
-          "latex": "B"
-        },
-        {
-          "type": "text",
-          "text": " would bar "
-        },
-        {
-          "type": "inline_math",
-          "latex": "C"
-        },
-        {
-          "type": "text",
-          "text": " look?"
-        }
-      ],
-      "marks": 2,
-      "primary_outcome": "1.4",
-      "secondary_outcomes": [],
-      "response": {
-        "type": "numeric",
-        "comparison_mode": "exact_numeric",
-        "canonical_answer": "1.5",
-        "canonical_latex": "1.5",
-        "accepted_answers": [],
-        "absolute_tolerance": null,
-        "rounding_precision": null,
-        "unit": null
-      },
-      "hints": [
-        {
-          "stage": 1,
-          "content": [
-            {
-              "type": "text",
-              "text": "With the axis from 0, heights are proportional to the values."
-            }
-          ]
-        },
-        {
-          "stage": 2,
-          "content": [
-            {
-              "type": "text",
-              "text": "Compare 90 with 60."
-            }
-          ]
-        }
-      ],
-      "solution": [
-        {
-          "position": 1,
           "mark_type": "M",
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "\\frac{90}{60}"
+              "type": "text",
+              "text": "Heights on the chart: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "D=100-30=70"
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "inline_math",
+              "latex": "A=5"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
         {
-          "position": 2,
+          "position": 3,
           "mark_type": "A",
           "mark_value": 1,
           "content": [
             {
               "type": "display_math",
-              "latex": "1.5"
+              "latex": "70\\div5=14"
             }
           ]
         }
@@ -396,6 +403,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten to be genuinely harder on 20 Dec 2026; needs re-approval before publishing again."
   }
 }

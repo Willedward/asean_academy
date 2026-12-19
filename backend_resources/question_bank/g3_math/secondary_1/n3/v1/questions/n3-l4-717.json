@@ -7,7 +7,7 @@
   "school_level": "secondary_1",
   "topic_code": "N3",
   "primary_outcome": "3.2",
-  "title": "Two shirt offers",
+  "title": "Boys and girls in a club",
   "difficulty": 4,
   "calculator_allowed": false,
   "question_type": "structured",
@@ -15,39 +15,7 @@
   "stem": [
     {
       "type": "text",
-      "text": "Two shops sell the same shirt at the same usual price. Shop "
-    },
-    {
-      "type": "inline_math",
-      "latex": "A"
-    },
-    {
-      "type": "text",
-      "text": " gives 20% off every shirt. Shop "
-    },
-    {
-      "type": "inline_math",
-      "latex": "B"
-    },
-    {
-      "type": "text",
-      "text": " gives one shirt free for every 3 bought, so 4 shirts cost the price of 3. Ali buys 8 shirts. Shop "
-    },
-    {
-      "type": "inline_math",
-      "latex": "A"
-    },
-    {
-      "type": "text",
-      "text": " would charge him $12 more than shop "
-    },
-    {
-      "type": "inline_math",
-      "latex": "B"
-    },
-    {
-      "type": "text",
-      "text": "."
+      "text": "In a club, the number of boys is 20% more than the number of girls. Then 30 more girls join, and now the number of girls is 25% more than the number of boys."
     }
   ],
   "parts": [
@@ -57,7 +25,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Find the usual price of one shirt, in dollars."
+          "text": "Find the number of girls in the club at first."
         }
       ],
       "marks": 3,
@@ -66,18 +34,12 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "30",
-        "canonical_latex": "30",
+        "canonical_answer": "60",
+        "canonical_latex": "60",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
-        "unit": {
-          "canonical": "$",
-          "accepted": [
-            "$"
-          ],
-          "required": false
-        }
+        "unit": null
       },
       "hints": [
         {
@@ -85,47 +47,15 @@
           "content": [
             {
               "type": "text",
-              "text": "Let the usual price be "
+              "text": "Write the boys in terms of the girls at first, "
             },
             {
               "type": "inline_math",
-              "latex": "p"
+              "latex": "g"
             },
             {
               "type": "text",
-              "text": ". At shop "
-            },
-            {
-              "type": "inline_math",
-              "latex": "A"
-            },
-            {
-              "type": "text",
-              "text": ", 8 shirts cost "
-            },
-            {
-              "type": "inline_math",
-              "latex": "0.8\\times8p"
-            },
-            {
-              "type": "text",
-              "text": "; at shop "
-            },
-            {
-              "type": "inline_math",
-              "latex": "B"
-            },
-            {
-              "type": "text",
-              "text": " they cost "
-            },
-            {
-              "type": "inline_math",
-              "latex": "6p"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": ". The number of boys does not change."
             }
           ]
         },
@@ -134,11 +64,19 @@
           "content": [
             {
               "type": "text",
-              "text": "Solve "
+              "text": "Boys "
             },
             {
               "type": "inline_math",
-              "latex": "6.4p-6p=12"
+              "latex": "=1.2g"
+            },
+            {
+              "type": "text",
+              "text": ", and the new number of girls is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "1.25\\times1.2g"
             },
             {
               "type": "text",
@@ -155,35 +93,19 @@
           "content": [
             {
               "type": "text",
-              "text": "Shop "
+              "text": "Boys "
             },
             {
               "type": "inline_math",
-              "latex": "A"
+              "latex": "=1.2g"
             },
             {
               "type": "text",
-              "text": ": "
+              "text": "; after: "
             },
             {
               "type": "inline_math",
-              "latex": "6.4p"
-            },
-            {
-              "type": "text",
-              "text": ". Shop "
-            },
-            {
-              "type": "inline_math",
-              "latex": "B"
-            },
-            {
-              "type": "text",
-              "text": ": "
-            },
-            {
-              "type": "inline_math",
-              "latex": "6p"
+              "latex": "g+30=1.25\\times1.2g=1.5g"
             },
             {
               "type": "text",
@@ -198,7 +120,7 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "0.4p=12"
+              "latex": "0.5g=30"
             }
           ]
         },
@@ -209,7 +131,7 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "p=30"
+              "latex": "g=60"
             }
           ]
         }
@@ -221,15 +143,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Find shop "
-        },
-        {
-          "type": "inline_math",
-          "latex": "B"
-        },
-        {
-          "type": "text",
-          "text": "'s saving on 8 shirts as a percentage of their usual total price."
+          "text": "Now, by what percentage is the number of boys less than the number of girls?"
         }
       ],
       "marks": 2,
@@ -238,8 +152,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "25",
-        "canonical_latex": "25",
+        "canonical_answer": "20",
+        "canonical_latex": "20",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -257,7 +171,7 @@
           "content": [
             {
               "type": "text",
-              "text": "He pays for 6 of the 8 shirts."
+              "text": "Compare with the number of girls now: that is the quantity you are comparing against."
             }
           ]
         },
@@ -266,7 +180,7 @@
           "content": [
             {
               "type": "text",
-              "text": "The saving is the price of 2 shirts out of 8."
+              "text": "There are 72 boys and 90 girls now."
             }
           ]
         }
@@ -278,8 +192,24 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "\\frac{2}{8}\\times100\\%"
+              "type": "text",
+              "text": "Boys "
+            },
+            {
+              "type": "inline_math",
+              "latex": "=1.2\\times60=72"
+            },
+            {
+              "type": "text",
+              "text": ", girls now "
+            },
+            {
+              "type": "inline_math",
+              "latex": "=90"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -290,7 +220,7 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "25\\%"
+              "latex": "\\frac{90-72}{90}\\times100\\%=20\\%"
             }
           ]
         }
@@ -309,6 +239,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten to be genuinely harder on 20 Dec 2026; needs re-approval before publishing again."
   }
 }

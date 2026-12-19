@@ -7,7 +7,7 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 - Editorial reviewer:
 - Review date:
 
-## s1-l5-723 — A pie chart with unknown angles
+## s1-l5-723 — A pie chart after pupils switch
 
 [Open this question in the HTML preview](index.html#s1-l5-723)
 

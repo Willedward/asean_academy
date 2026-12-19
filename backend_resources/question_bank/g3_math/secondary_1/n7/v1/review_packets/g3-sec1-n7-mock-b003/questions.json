@@ -1163,7 +1163,7 @@
     "school_level": "secondary_1",
     "topic_code": "N7",
     "primary_outcome": "7.4",
-    "title": "Turning a rectangle into a square",
+    "title": "Reshaping a rectangle",
     "difficulty": 4,
     "calculator_allowed": false,
     "question_type": "structured",
@@ -1171,7 +1171,7 @@
     "stem": [
       {
         "type": "text",
-        "text": "A rectangle is 3 cm longer than twice its width. If its length is shortened by 5 cm and its width is increased by 4 cm, it becomes a square."
+        "text": "The length of a rectangle is 2 cm more than 3 times its width. The length is made 5 cm shorter and the width is made 2 cm longer. The area of the rectangle does not change."
       }
     ],
     "parts": [
@@ -1181,7 +1181,7 @@
         "prompt": [
           {
             "type": "text",
-            "text": "Find the width of the rectangle."
+            "text": "Find the width of the original rectangle, in cm."
           }
         ],
         "marks": 3,
@@ -1217,15 +1217,15 @@
               },
               {
                 "type": "text",
-                "text": " cm, so the length is "
+                "text": " cm and write both areas in terms of "
               },
               {
                 "type": "inline_math",
-                "latex": "2w+3"
+                "latex": "w"
               },
               {
                 "type": "text",
-                "text": " cm."
+                "text": "."
               }
             ]
           },
@@ -1234,15 +1234,15 @@
             "content": [
               {
                 "type": "text",
-                "text": "The new length and new width are equal: "
+                "text": "When you expand both sides, the "
               },
               {
                 "type": "inline_math",
-                "latex": "2w+3-5=w+4"
+                "latex": "w^2"
               },
               {
                 "type": "text",
-                "text": "."
+                "text": " terms are the same and cancel."
               }
             ]
           }
@@ -1253,7 +1253,7 @@
             "content": [
               {
                 "type": "display_math",
-                "latex": "2w-2=w+4"
+                "latex": "(3w+2)w=(3w-3)(w+2)"
               }
             ],
             "mark_type": "M",
@@ -1263,16 +1263,8 @@
             "position": 2,
             "content": [
               {
-                "type": "text",
-                "text": "Collect the "
-              },
-              {
-                "type": "inline_math",
-                "latex": "w"
-              },
-              {
-                "type": "text",
-                "text": " terms on one side."
+                "type": "display_math",
+                "latex": "3w^2+2w=3w^2+3w-6"
               }
             ],
             "mark_type": "M",
@@ -1297,7 +1289,7 @@
         "prompt": [
           {
             "type": "text",
-            "text": "Find the area of the square."
+            "text": "Find the area of the rectangle, in cm²."
           }
         ],
         "marks": 2,
@@ -1306,8 +1298,8 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "100",
-          "canonical_latex": "100",
+          "canonical_answer": "120",
+          "canonical_latex": "120",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
@@ -1325,15 +1317,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Its side is "
-              },
-              {
-                "type": "inline_math",
-                "latex": "w+4"
-              },
-              {
-                "type": "text",
-                "text": "."
+                "text": "Use the width from (a) to find the length."
               }
             ]
           },
@@ -1342,7 +1326,15 @@
             "content": [
               {
                 "type": "text",
-                "text": "Square the side."
+                "text": "Length "
+              },
+              {
+                "type": "inline_math",
+                "latex": "=3\\times6+2"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ]
           }
@@ -1353,11 +1345,11 @@
             "content": [
               {
                 "type": "text",
-                "text": "Side "
+                "text": "Length "
               },
               {
                 "type": "inline_math",
-                "latex": "=10"
+                "latex": "=20"
               },
               {
                 "type": "text",
@@ -1372,7 +1364,7 @@
             "content": [
               {
                 "type": "display_math",
-                "latex": "10^2=100"
+                "latex": "20\\times6=120"
               }
             ],
             "mark_type": "A",
@@ -1393,7 +1385,7 @@
       "authored_by": "Claude",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": null
+      "review_notes": "Rewritten to be genuinely harder on 20 Dec 2026; needs re-approval before publishing again."
     }
   },
   {

@@ -7,7 +7,7 @@
   "school_level": "secondary_1",
   "topic_code": "N3",
   "primary_outcome": "3.6",
-  "title": "Two phones at the same price",
+  "title": "Bags sold at a profit and a loss",
   "difficulty": 4,
   "calculator_allowed": false,
   "question_type": "structured",
@@ -15,7 +15,15 @@
   "stem": [
     {
       "type": "text",
-      "text": "A trader sells two phones for $480 each. On the first phone he makes a profit of 20% of its cost price. On the second phone he makes a loss of 20% of its cost price."
+      "text": "A shop buys some bags at $40 each. It sells "
+    },
+    {
+      "type": "inline_math",
+      "latex": "\\frac{3}{5}"
+    },
+    {
+      "type": "text",
+      "text": " of them at a profit of 30% and the rest at a loss. Its overall profit on all the bags is 10% of what it paid."
     }
   ],
   "parts": [
@@ -25,7 +33,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Find the total cost price of the two phones, in dollars."
+          "text": "Find the percentage loss on each of the bags sold at a loss."
         }
       ],
       "marks": 3,
@@ -34,108 +42,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "1000",
-        "canonical_latex": "1000",
-        "accepted_answers": [],
-        "absolute_tolerance": null,
-        "rounding_precision": null,
-        "unit": {
-          "canonical": "$",
-          "accepted": [
-            "$"
-          ],
-          "required": false
-        }
-      },
-      "hints": [
-        {
-          "stage": 1,
-          "content": [
-            {
-              "type": "text",
-              "text": "$480 is 120% of the first cost price and 80% of the second."
-            }
-          ]
-        },
-        {
-          "stage": 2,
-          "content": [
-            {
-              "type": "text",
-              "text": "Find each cost price, then add."
-            }
-          ]
-        }
-      ],
-      "solution": [
-        {
-          "position": 1,
-          "mark_type": "M",
-          "mark_value": 1,
-          "content": [
-            {
-              "type": "text",
-              "text": "First: "
-            },
-            {
-              "type": "inline_math",
-              "latex": "480\\div1.2=400"
-            },
-            {
-              "type": "text",
-              "text": "."
-            }
-          ]
-        },
-        {
-          "position": 2,
-          "mark_type": "M",
-          "mark_value": 1,
-          "content": [
-            {
-              "type": "text",
-              "text": "Second: "
-            },
-            {
-              "type": "inline_math",
-              "latex": "480\\div0.8=600"
-            },
-            {
-              "type": "text",
-              "text": "."
-            }
-          ]
-        },
-        {
-          "position": 3,
-          "mark_type": "A",
-          "mark_value": 1,
-          "content": [
-            {
-              "type": "display_math",
-              "latex": "400+600=1000"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "position": 2,
-      "label": "b",
-      "prompt": [
-        {
-          "type": "text",
-          "text": "Find his overall percentage loss."
-        }
-      ],
-      "marks": 2,
-      "primary_outcome": "3.6",
-      "secondary_outcomes": [],
-      "response": {
-        "type": "numeric",
-        "comparison_mode": "exact_numeric",
-        "canonical_answer": "4",
-        "canonical_latex": "4",
+        "canonical_answer": "20",
+        "canonical_latex": "20",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -153,7 +61,105 @@
           "content": [
             {
               "type": "text",
-              "text": "He receives $960 in total."
+              "text": "Every bag cost the same, so the overall percentage is a weighted mean of the two percentages."
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "inline_math",
+              "latex": "\\frac{3}{5}\\times30\\%"
+            },
+            {
+              "type": "text",
+              "text": " of profit on some bags, a loss of "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x\\%"
+            },
+            {
+              "type": "text",
+              "text": " on "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{2}{5}"
+            },
+            {
+              "type": "text",
+              "text": " of them, 10% overall."
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "display_math",
+              "latex": "\\frac{3}{5}\\times30-\\frac{2}{5}x=10"
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "display_math",
+              "latex": "18-\\frac{2}{5}x=10,\\quad\\frac{2}{5}x=8"
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "mark_type": "A",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "display_math",
+              "latex": "x=20"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "position": 2,
+      "label": "b",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "The shop's total profit is $480. How many bags did it buy?"
+        }
+      ],
+      "marks": 2,
+      "primary_outcome": "3.6",
+      "secondary_outcomes": [],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "120",
+        "canonical_latex": "120",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "hints": [
+        {
+          "stage": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "The overall profit is 10% of the cost of each bag, on average."
             }
           ]
         },
@@ -162,7 +168,15 @@
           "content": [
             {
               "type": "text",
-              "text": "Loss as a percentage of the total cost price."
+              "text": "Average profit per bag "
+            },
+            {
+              "type": "inline_math",
+              "latex": "=10\\%\\times\\$40"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         }
@@ -175,11 +189,11 @@
           "content": [
             {
               "type": "text",
-              "text": "Loss "
+              "text": "Average profit per bag "
             },
             {
               "type": "inline_math",
-              "latex": "=1000-960=40"
+              "latex": "=\\$4"
             },
             {
               "type": "text",
@@ -194,7 +208,7 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "\\frac{40}{1000}\\times100\\%=4\\%"
+              "latex": "480\\div4=120"
             }
           ]
         }
@@ -213,6 +227,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten to be genuinely harder on 20 Dec 2026; needs re-approval before publishing again."
   }
 }

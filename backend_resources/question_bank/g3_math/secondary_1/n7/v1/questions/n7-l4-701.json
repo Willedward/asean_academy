@@ -7,12 +7,37 @@
   "school_level": "secondary_1",
   "topic_code": "N7",
   "primary_outcome": "7.3",
-  "title": "Solving one equation to solve another",
+  "title": "An equation with no solution",
   "difficulty": 4,
   "calculator_allowed": false,
   "question_type": "structured",
   "status": "draft",
-  "stem": [],
+  "stem": [
+    {
+      "type": "text",
+      "text": "Here is an equation in "
+    },
+    {
+      "type": "inline_math",
+      "latex": "x"
+    },
+    {
+      "type": "text",
+      "text": ", where "
+    },
+    {
+      "type": "inline_math",
+      "latex": "k"
+    },
+    {
+      "type": "text",
+      "text": " is a fixed number:"
+    },
+    {
+      "type": "display_math",
+      "latex": "\\frac{kx+1}{4}-\\frac{x-2}{3}=\\frac{x+5}{6}"
+    }
+  ],
   "parts": [
     {
       "position": 1,
@@ -20,11 +45,19 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Solve "
+          "text": "For one value of "
         },
         {
           "type": "inline_math",
-          "latex": "\\frac{3x+1}{4}-\\frac{x-2}{3}=\\frac{x+5}{6}"
+          "latex": "k"
+        },
+        {
+          "type": "text",
+          "text": ", the equation has no solution. Find this value of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k"
         },
         {
           "type": "text",
@@ -37,8 +70,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "-1/3",
-        "canonical_latex": "-\\frac{1}{3}",
+        "canonical_answer": "2",
+        "canonical_latex": "2",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -50,7 +83,15 @@
           "content": [
             {
               "type": "text",
-              "text": "Multiply every term by the lowest common multiple of 4, 3 and 6."
+              "text": "Clear the fractions and collect the "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x"
+            },
+            {
+              "type": "text",
+              "text": " terms on one side."
             }
           ]
         },
@@ -59,23 +100,31 @@
           "content": [
             {
               "type": "text",
-              "text": "Multiplying by 12 gives "
+              "text": "An equation "
             },
             {
               "type": "inline_math",
-              "latex": "3(3x+1)-4(x-2)=2(x+5)"
+              "latex": "ax=b"
             },
             {
               "type": "text",
-              "text": ". Expand and collect the "
+              "text": " with "
             },
             {
               "type": "inline_math",
-              "latex": "x"
+              "latex": "b\\neq0"
             },
             {
               "type": "text",
-              "text": " terms."
+              "text": " has no solution when "
+            },
+            {
+              "type": "inline_math",
+              "latex": "a=0"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         }
@@ -87,8 +136,20 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "3(3x+1)-4(x-2)=2(x+5)"
+              "type": "inline_math",
+              "latex": "\\times12"
+            },
+            {
+              "type": "text",
+              "text": ": "
+            },
+            {
+              "type": "inline_math",
+              "latex": "3(kx+1)-4(x-2)=2(x+5)"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -99,7 +160,7 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "9x+3-4x+8=2x+10\\ \\Rightarrow\\ 3x=-1"
+              "latex": "3kx-4x-2x=10-11,\\quad(3k-6)x=-1"
             }
           ]
         },
@@ -109,8 +170,24 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "x=-\\frac{1}{3}"
+              "type": "text",
+              "text": "No solution when "
+            },
+            {
+              "type": "inline_math",
+              "latex": "3k-6=0"
+            },
+            {
+              "type": "text",
+              "text": ": "
+            },
+            {
+              "type": "inline_math",
+              "latex": "k=2"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         }
@@ -122,11 +199,19 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Using your answer to (a), solve "
+          "text": "Find the value of "
         },
         {
           "type": "inline_math",
-          "latex": "\\frac{6y+1}{4}-\\frac{2y-2}{3}=\\frac{2y+5}{6}"
+          "latex": "k"
+        },
+        {
+          "type": "text",
+          "text": " for which the solution is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x=1"
         },
         {
           "type": "text",
@@ -139,8 +224,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "-1/6",
-        "canonical_latex": "-\\frac{1}{6}",
+        "canonical_answer": "5/3",
+        "canonical_latex": "\\frac{5}{3}",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -152,15 +237,15 @@
           "content": [
             {
               "type": "text",
-              "text": "Compare this equation with the one in (a). What has taken the place of "
+              "text": "Use "
             },
             {
               "type": "inline_math",
-              "latex": "x"
+              "latex": "(3k-6)x=-1"
             },
             {
               "type": "text",
-              "text": "?"
+              "text": " from part (a)."
             }
           ]
         },
@@ -169,31 +254,15 @@
           "content": [
             {
               "type": "text",
-              "text": "Each "
+              "text": "Put "
             },
             {
               "type": "inline_math",
-              "latex": "x"
+              "latex": "x=1"
             },
             {
               "type": "text",
-              "text": " in (a) has become "
-            },
-            {
-              "type": "inline_math",
-              "latex": "2y"
-            },
-            {
-              "type": "text",
-              "text": ", so "
-            },
-            {
-              "type": "inline_math",
-              "latex": "2y"
-            },
-            {
-              "type": "text",
-              "text": " equals your answer to (a)."
+              "text": "."
             }
           ]
         }
@@ -205,24 +274,8 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "text",
-              "text": "This is the equation in (a) with "
-            },
-            {
-              "type": "inline_math",
-              "latex": "x=2y"
-            },
-            {
-              "type": "text",
-              "text": ", so "
-            },
-            {
-              "type": "inline_math",
-              "latex": "2y=-\\frac{1}{3}"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "type": "display_math",
+              "latex": "3k-6=-1"
             }
           ]
         },
@@ -233,7 +286,7 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "y=-\\frac{1}{6}"
+              "latex": "k=\\frac{5}{3}"
             }
           ]
         }
@@ -252,6 +305,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten to be genuinely harder on 20 Dec 2026; needs re-approval before publishing again."
   }
 }

@@ -15,7 +15,23 @@
   "stem": [
     {
       "type": "text",
-      "text": "Each step of a staircase is 18 cm high and 24 cm deep."
+      "text": "All the steps of a staircase have the same height and the same depth, and the staircase has gradient "
+    },
+    {
+      "type": "inline_math",
+      "latex": "\\frac{3}{4}"
+    },
+    {
+      "type": "text",
+      "text": ". If every step were 4 cm higher and 2 cm deeper, the gradient would be "
+    },
+    {
+      "type": "inline_math",
+      "latex": "\\frac{5}{6}"
+    },
+    {
+      "type": "text",
+      "text": "."
     }
   ],
   "parts": [
@@ -25,95 +41,17 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Find the gradient of the staircase. Give your answer as a fraction in its simplest form."
+          "text": "Find the depth of each step, in cm."
         }
       ],
-      "marks": 1,
-      "primary_outcome": "6.5",
-      "secondary_outcomes": [],
-      "response": {
-        "type": "algebraic_expression",
-        "comparison_mode": "symbolic_equivalence",
-        "canonical_expression": "3/4",
-        "canonical_latex": "\\frac{3}{4}",
-        "variables": [],
-        "domain_constraints": [],
-        "accepted_equivalents": [],
-        "checker_config": {
-          "form": "simplest_fraction"
-        }
-      },
-      "hints": [
-        {
-          "stage": 1,
-          "content": [
-            {
-              "type": "text",
-              "text": "Gradient "
-            },
-            {
-              "type": "inline_math",
-              "latex": "=\\frac{\\text{vertical change}}{\\text{horizontal change}}"
-            },
-            {
-              "type": "text",
-              "text": "."
-            }
-          ]
-        },
-        {
-          "stage": 2,
-          "content": [
-            {
-              "type": "inline_math",
-              "latex": "\\frac{18}{24}"
-            },
-            {
-              "type": "text",
-              "text": "."
-            }
-          ]
-        }
-      ],
-      "solution": [
-        {
-          "position": 1,
-          "mark_type": "B",
-          "mark_value": 1,
-          "content": [
-            {
-              "type": "display_math",
-              "latex": "\\frac{18}{24}=\\frac{3}{4}"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "position": 2,
-      "label": "b",
-      "prompt": [
-        {
-          "type": "text",
-          "text": "A new staircase has steps 15 cm high. It rises 3.6 m in total and has gradient "
-        },
-        {
-          "type": "inline_math",
-          "latex": "\\frac{3}{5}"
-        },
-        {
-          "type": "text",
-          "text": ". How deep is each step, in cm?"
-        }
-      ],
-      "marks": 4,
+      "marks": 3,
       "primary_outcome": "6.5",
       "secondary_outcomes": [],
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "25",
-        "canonical_latex": "25",
+        "canonical_answer": "28",
+        "canonical_latex": "28",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -131,15 +69,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Use the gradient to find the total horizontal distance: "
-            },
-            {
-              "type": "inline_math",
-              "latex": "3.6\\div\\frac{3}{5}"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": "The gradient of the staircase is the height of one step divided by its depth."
             }
           ]
         },
@@ -148,7 +78,23 @@
           "content": [
             {
               "type": "text",
-              "text": "Count the steps from the total rise, then share the horizontal distance among them."
+              "text": "Call the depth "
+            },
+            {
+              "type": "inline_math",
+              "latex": "4k"
+            },
+            {
+              "type": "text",
+              "text": " cm and the height "
+            },
+            {
+              "type": "inline_math",
+              "latex": "3k"
+            },
+            {
+              "type": "text",
+              "text": " cm, then use the new gradient."
             }
           ]
         }
@@ -161,23 +107,31 @@
           "content": [
             {
               "type": "text",
-              "text": "Horizontal distance "
+              "text": "Height "
             },
             {
               "type": "inline_math",
-              "latex": "=3.6\\div0.6=6"
+              "latex": "3k"
             },
             {
               "type": "text",
-              "text": " m "
+              "text": ", depth "
             },
             {
               "type": "inline_math",
-              "latex": "=600"
+              "latex": "4k"
             },
             {
               "type": "text",
-              "text": " cm."
+              "text": ": "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{3k+4}{4k+2}=\\frac{5}{6}"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -187,38 +141,116 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "text",
-              "text": "Number of steps "
-            },
-            {
-              "type": "inline_math",
-              "latex": "=360\\div15=24"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "type": "display_math",
+              "latex": "18k+24=20k+10,\\quad k=7"
             }
           ]
         },
         {
           "position": 3,
+          "mark_type": "A",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Depth "
+            },
+            {
+              "type": "inline_math",
+              "latex": "=4\\times7=28"
+            },
+            {
+              "type": "text",
+              "text": " cm."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "position": 2,
+      "label": "b",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "The staircase rises 2.52 m in total. Find the horizontal distance it covers, in m."
+        }
+      ],
+      "marks": 2,
+      "primary_outcome": "6.5",
+      "secondary_outcomes": [],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "84/25",
+        "canonical_latex": "3.36",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": {
+          "canonical": "m",
+          "accepted": [
+            "m"
+          ],
+          "required": false
+        }
+      },
+      "hints": [
+        {
+          "stage": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "The whole staircase has the same gradient as one step."
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Horizontal distance "
+            },
+            {
+              "type": "inline_math",
+              "latex": "="
+            },
+            {
+              "type": "text",
+              "text": " rise "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\div"
+            },
+            {
+              "type": "text",
+              "text": " gradient."
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
           "mark_type": "M",
           "mark_value": 1,
           "content": [
             {
               "type": "display_math",
-              "latex": "600\\div24"
+              "latex": "\\frac{2.52}{\\text{run}}=\\frac{3}{4}"
             }
           ]
         },
         {
-          "position": 4,
+          "position": 2,
           "mark_type": "A",
           "mark_value": 1,
           "content": [
             {
               "type": "display_math",
-              "latex": "25"
+              "latex": "\\text{run}=2.52\\times\\frac{4}{3}=3.36"
             }
           ]
         }
@@ -237,6 +269,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten to be genuinely harder on 20 Dec 2026; needs re-approval before publishing again."
   }
 }

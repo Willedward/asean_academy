@@ -7,7 +7,7 @@
   "school_level": "secondary_1",
   "topic_code": "G5",
   "primary_outcome": "5.3",
-  "title": "Water in a cylinder",
+  "title": "A block stood in a tank",
   "difficulty": 4,
   "calculator_allowed": false,
   "question_type": "structured",
@@ -15,7 +15,7 @@
   "stem": [
     {
       "type": "text",
-      "text": "A cylinder of radius 7 cm holds 1540 cm³ of water when full. Take "
+      "text": "A tall cylindrical tank of radius 7 cm stands upright and holds water to a depth of 9 cm. A solid cuboid with a base 7 cm by 11 cm and a height of 25 cm is stood upright on the bottom of the tank. Take "
     },
     {
       "type": "inline_math",
@@ -41,17 +41,17 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Find the height of the cylinder, in cm."
+          "text": "Find the new depth of the water, in cm."
         }
       ],
-      "marks": 2,
+      "marks": 3,
       "primary_outcome": "5.3",
       "secondary_outcomes": [],
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "10",
-        "canonical_latex": "10",
+        "canonical_answer": "18",
+        "canonical_latex": "18",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -69,15 +69,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Volume "
-            },
-            {
-              "type": "inline_math",
-              "latex": "=\\pi r^2h"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": "The amount of water does not change, but it now fills only the part of the base the block does not cover."
             }
           ]
         },
@@ -85,20 +77,8 @@
           "stage": 2,
           "content": [
             {
-              "type": "inline_math",
-              "latex": "\\frac{22}{7}\\times49=154"
-            },
-            {
               "type": "text",
-              "text": ", so solve "
-            },
-            {
-              "type": "inline_math",
-              "latex": "154h=1540"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": "Compare the block's base area, 77 cm², with the tank's base area."
             }
           ]
         }
@@ -110,19 +90,54 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "154h=1540"
+              "type": "text",
+              "text": "Tank base "
+            },
+            {
+              "type": "inline_math",
+              "latex": "=\\frac{22}{7}\\times7^2=154"
+            },
+            {
+              "type": "text",
+              "text": " cm²; the block covers 77 cm², half of it."
             }
           ]
         },
         {
           "position": 2,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "The water now stands on "
+            },
+            {
+              "type": "inline_math",
+              "latex": "154-77=77"
+            },
+            {
+              "type": "text",
+              "text": " cm², half the area."
+            }
+          ]
+        },
+        {
+          "position": 3,
           "mark_type": "A",
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "h=10"
+              "type": "text",
+              "text": "So its depth doubles: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "2\\times9=18"
+            },
+            {
+              "type": "text",
+              "text": " cm."
             }
           ]
         }
@@ -134,7 +149,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Find the curved surface area of the cylinder, in cm²."
+          "text": "How much more water, in cm³, can be poured in before the water just covers the block?"
         }
       ],
       "marks": 2,
@@ -143,15 +158,15 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "440",
-        "canonical_latex": "440",
+        "canonical_answer": "539",
+        "canonical_latex": "539",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
         "unit": {
-          "canonical": "cm²",
+          "canonical": "cm³",
           "accepted": [
-            "cm²"
+            "cm³"
           ],
           "required": false
         }
@@ -162,15 +177,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Curved surface area "
-            },
-            {
-              "type": "inline_math",
-              "latex": "=2\\pi rh"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": "The water must rise from 18 cm to 25 cm."
             }
           ]
         },
@@ -178,12 +185,8 @@
           "stage": 2,
           "content": [
             {
-              "type": "inline_math",
-              "latex": "2\\times\\frac{22}{7}\\times7\\times10"
-            },
-            {
               "type": "text",
-              "text": "."
+              "text": "It still stands on 77 cm² of the base."
             }
           ]
         }
@@ -196,7 +199,7 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "2\\times22\\times10"
+              "latex": "77\\times(25-18)"
             }
           ]
         },
@@ -207,77 +210,7 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "440"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "position": 3,
-      "label": "c",
-      "prompt": [
-        {
-          "type": "text",
-          "text": "All the water is poured into an empty cuboid tank with a base 20 cm by 11 cm. Find the depth of the water, in cm."
-        }
-      ],
-      "marks": 1,
-      "primary_outcome": "5.3",
-      "secondary_outcomes": [],
-      "response": {
-        "type": "numeric",
-        "comparison_mode": "exact_numeric",
-        "canonical_answer": "7",
-        "canonical_latex": "7",
-        "accepted_answers": [],
-        "absolute_tolerance": null,
-        "rounding_precision": null,
-        "unit": {
-          "canonical": "cm",
-          "accepted": [
-            "cm"
-          ],
-          "required": false
-        }
-      },
-      "hints": [
-        {
-          "stage": 1,
-          "content": [
-            {
-              "type": "text",
-              "text": "The volume stays 1540 cm³."
-            }
-          ]
-        },
-        {
-          "stage": 2,
-          "content": [
-            {
-              "type": "text",
-              "text": "Divide by the base area "
-            },
-            {
-              "type": "inline_math",
-              "latex": "20\\times11"
-            },
-            {
-              "type": "text",
-              "text": "."
-            }
-          ]
-        }
-      ],
-      "solution": [
-        {
-          "position": 1,
-          "mark_type": "B",
-          "mark_value": 1,
-          "content": [
-            {
-              "type": "display_math",
-              "latex": "1540\\div220=7"
+              "latex": "=539"
             }
           ]
         }
@@ -296,6 +229,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten to be genuinely harder on 20 Dec 2026; needs re-approval before publishing again."
   }
 }
