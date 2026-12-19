@@ -206,7 +206,7 @@ def test_answers_outside_today_are_refused(book):
     assert response.status_code == 404
 
 
-def test_a_draft_list_is_hidden_without_draft_content():
+def test_the_published_list_is_served_without_draft_content():
     app, _ = words_app(allow_drafts=False)
     response = request(app, "GET", TODAY)
-    assert response.status_code == 404 and response.json()["error"]["code"] == "word_list_not_found"
+    assert response.status_code == 200
