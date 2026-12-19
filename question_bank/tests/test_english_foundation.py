@@ -46,8 +46,8 @@ def test_english_foundation_has_complete_curriculum_and_valid_pilot(english_root
     assert len(report.catalogue.modules) == 10
     assert sum(len(module.lessons) for module in report.catalogue.modules) == 51
     assert len(report.lessons) == 51
-    assert len(report.passages) == 110
-    assert len(report.questions) == 336
+    assert len(report.passages) == 120
+    assert len(report.questions) == 346
     assert report.exam_profile is not None
     assert report.exam_profile.profile_key == "asean-english-sec3-id-reported-v1"
     assert set(report.exam_profile.excluded_task_types) == {
@@ -2047,6 +2047,16 @@ def test_english_pilot_has_complete_reviewable_batches(english_root):
         "english-er-b013",
         "english-er-b014",
         "english-er-b015",
+        "english-er-b016",
+        "english-er-b017",
+        "english-er-b018",
+        "english-er-b019",
+        "english-er-b020",
+        "english-er-b021",
+        "english-er-b022",
+        "english-er-b023",
+        "english-er-b024",
+        "english-er-b025",
         "english-ev-b001",
         "english-ev-b002",
         "english-ev-b003",
@@ -2117,7 +2127,7 @@ def test_english_pilot_has_complete_reviewable_batches(english_root):
         "english-ex-b038",
         "english-ex-b039",
     ]
-    assert len(report.questions) == 336
+    assert len(report.questions) == 346
     assert not report.duplicates
 
 
@@ -3344,3 +3354,26 @@ def test_b030_practice_passages_meet_the_founder_targets(english_root):
         assert len(question.parts[0].response.options) - len(question.parts) >= 3
         assert question.status == "draft"
         assert passage.further_reading is not None
+
+
+def test_er_b016_b025_reading_passages_meet_the_founder_targets(english_root):
+    """Reading b016-b025: 600-700 words, about eight parts, five narrative and five factual."""
+
+    kinds = []
+    for number in range(16, 26):
+        batch = json.loads(
+            (english_root / f"authoring/batches/english-er-b{number:03d}.json").read_text()
+        )
+        (key,) = batch["question_keys"]
+        question = _quality_question(english_root, key)
+        passage = EnglishPassage.model_validate_json(
+            (english_root / f"passages/{question.passage_ref.stable_key}.json").read_text()
+        )
+        assert question.question_type == "reading_comprehension"
+        assert 600 <= passage_word_count(passage) <= 700
+        assert 7 <= len(question.parts) <= 9
+        assert {part.response.type for part in question.parts} == {"single_choice", "short_text"}
+        assert question.status == passage.status == "draft"
+        assert passage.further_reading is not None
+        kinds.append(passage.text_type == "narrative")
+    assert kinds.count(True) == kinds.count(False) == 5

@@ -43,12 +43,12 @@ def changed(catalogue):
     return clone
 
 
-def test_all_548_english_records_are_reviewable_and_still_require_humans(catalogue):
+def test_all_568_english_records_are_reviewable_and_still_require_humans(catalogue):
     items = english(catalogue)
     assert Counter(item.kind for item in items) == {
         "english_lesson": 51,
-        "english_question": 336,
-        "english_passage": 110,
+        "english_question": 346,
+        "english_passage": 120,
         "english_checkpoint_form": 20,
         "english_assessment_form": 5,
         "english_essay_prompt": 25,
