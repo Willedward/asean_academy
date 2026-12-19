@@ -4,7 +4,6 @@ import { type FormEvent, useEffect, useState } from "react";
 
 import { B } from "@/living-islands/screens/signup/signup-parts";
 import {
-  amountDigits,
   formatDate,
   lastAccessDay,
   paymentCall,
@@ -15,7 +14,7 @@ import {
   type UpgradeOptions,
 } from "@/lib/api/payments";
 
-import { CopyButton, statusLink } from "./pay-form";
+import { PayInstructions, sayer, statusLink, useAmountHold } from "./pay-form";
 
 export const TIER_NAME = { practice: "Practice", practice_tutor: "Practice + AI Tutor" } as const;
 
@@ -26,7 +25,7 @@ export const TIER_NAME = { practice: "Practice", practice_tutor: "Practice + AI 
  */
 export function UpgradePlan({ token, onSubmitted }: { token: string; onSubmitted?: (result: SubmissionResult) => void }) {
   const [upgrade, setUpgrade] = useState<UpgradeOptions | null>(null);
-  const [qrisVersion, setQrisVersion] = useState<string | null>(null);
+  const [options, setOptions] = useState<PaymentOptions | null>(null);
   const [planId, setPlanId] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
@@ -41,12 +40,14 @@ export function UpgradePlan({ token, onSubmitted }: { token: string; onSubmitted
       ([next, options]) => {
         if (gone) return;
         setUpgrade(next);
-        setQrisVersion(options.payments_open ? (options.qris_version ?? "") : null);
+        setOptions(options.payments_open ? options : null);
       },
       () => { /* The confirmation above still shows; upgrades just don't appear. */ },
     );
     return () => { gone = true; };
   }, [token]);
+
+  const { hold, error: holdError } = useAmountHold(options && planId ? planId : null, token);
 
   if (!upgrade) return null;
   if (upgrade.pending_reference) {
@@ -57,13 +58,14 @@ export function UpgradePlan({ token, onSubmitted }: { token: string; onSubmitted
       </section>
     );
   }
-  if (!upgrade.offers.length || qrisVersion === null) return null;
+  if (!upgrade.offers.length || options === null) return null;
   const offer = upgrade.offers.find((item) => item.plan_id === planId) ?? null;
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (!offer) return setError("Choose the plan to move to.");
     const form = new FormData(event.currentTarget);
+    if (!hold) return setError("Wait for the amount to pay to show, then try again.");
     if (!file?.size) return setError("Add the screenshot of your payment.");
     setBusy(true);
     setError(null);
@@ -74,6 +76,8 @@ export function UpgradePlan({ token, onSubmitted }: { token: string; onSubmitted
         token,
         plan_id: offer.plan_id,
         agreed_tutor: form.get("agreed_tutor") === "on",
+        payment_method: options?.payment_method ?? "qris",
+        amount_hold_token: hold.hold_token,
         screenshot,
         website: String(form.get("website") ?? ""),
       });
@@ -104,13 +108,9 @@ export function UpgradePlan({ token, onSubmitted }: { token: string; onSubmitted
       </div>
       {offer && (
         <form className="flex flex-col gap-3" onSubmit={(event) => void submit(event)}>
-          {/* eslint-disable-next-line @next/next/no-img-element -- served by the API, not a static asset */}
-          <img alt="NextScholar QRIS code" className="mx-auto block w-full max-w-[320px] rounded-[12px] border border-[#e4e1d8]" src={`/api/v1/payments/qris-image?v=${qrisVersion}`} />
-          <div className={B.soft}>
-            <p>Type exactly this amount</p>
-            <p className="text-[34px]! font-bold! leading-tight! tracking-[-0.01em]" data-testid="upgrade-amount">{rupiah(offer.amount_idr)}</p>
-            <div className={B.row}><CopyButton label="Copy amount" text={amountDigits(offer.amount_idr)} /></div>
-          </div>
+          {holdError && <p className={B.err} role="alert">{holdError}</p>}
+          {!hold && !holdError && <p role="status">Getting your amount…</p>}
+          {hold && <PayInstructions amount={hold.amount_idr} options={options} say={sayer("en")} testId="upgrade-amount" />}
           {offer.tier === "practice_tutor" && (
             <label className="flex items-start gap-3 text-[15px] leading-[1.45]">
               <input className="mt-1 size-5 flex-none" name="agreed_tutor" required type="checkbox" />
@@ -122,7 +122,7 @@ export function UpgradePlan({ token, onSubmitted }: { token: string; onSubmitted
           </label>
           <input aria-hidden="true" autoComplete="off" className="hidden" name="website" tabIndex={-1} />
           {error && <p className={B.err} role="alert">{error}</p>}
-          <button className={B.btnWide} disabled={busy} type="submit">{busy ? "Sending…" : "I've paid the difference"}</button>
+          <button className={B.btnWide} disabled={busy || !hold} type="submit">{busy ? "Sending…" : "I've paid the difference"}</button>
           <p className={B.fine}>Payments can&apos;t be refunded. We check it and open the new plan within 1–2 days.</p>
         </form>
       )}

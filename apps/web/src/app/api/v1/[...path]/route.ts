@@ -27,6 +27,7 @@ const PUBLIC_PATHS = new Set([
   "health",
   "waitlist",
   "payments",
+  "payments/amount",
   "payments/options",
   "payments/qris-image",
   "payments/status",
