@@ -52,6 +52,7 @@ from .english_quality import english_quality_findings, write_quality_baseline
 from .english_repository import EnglishObjectiveImporter
 from .english_validation import validate_english_foundation, write_english_schemas
 from .english_word_list import validate_word_lists
+from .english_word_list_repository import WordListImporter
 from .practice import PracticeEngine
 from .practice_web import serve_practice
 from .preview import serve
@@ -647,7 +648,8 @@ def main(argv=None):
             raise SystemExit("Install the postgres extra: uv sync --extra postgres") from exc
         with psycopg.connect(database_url, prepare_threshold=None) as connection:
             result = EnglishObjectiveImporter(connection).import_all(foundation)
-        print(json.dumps({"status": "complete", "result": result}, indent=2))
+            words = WordListImporter(connection).import_all(args.root)
+        print(json.dumps({"status": "complete", "result": result, "word_lists": words}, indent=2))
         return 0
     if args.command == "diagnostic-authoring-plan":
         result = plan_diagnostic_authoring_banks(
