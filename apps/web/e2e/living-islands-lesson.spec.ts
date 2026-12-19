@@ -51,7 +51,9 @@ test("a learner opens a lesson from the map, saves progress, checks an answer an
   const answer = page.getByRole("textbox").first();
   await answer.fill("2*42");
   await page.getByRole("button", { name: "Check", exact: true }).click();
-  await expect(page.getByText(/Not quite|Not yet|prime/i).first()).toBeVisible();
+  /* wait for the server's verdict in the answer's own status line (the prompt itself says "prime") */
+  await expect(page.getByRole("status").filter({ hasText: /Not quite|Not yet|must be prime/i }).first()).toBeVisible();
+  await expect(page.getByRole("button", { name: "Check", exact: true })).toBeEnabled();
   await answer.fill("2^2*3*7");
   await page.getByRole("button", { name: "Check", exact: true }).click();
   await expect(page.getByRole("button", { name: "Check", exact: true })).toHaveCount(0);
