@@ -7,7 +7,7 @@
   "school_level": "secondary_1",
   "topic_code": "N3",
   "primary_outcome": "3.6",
-  "title": "Two phones at the same price",
+  "title": "Up by x%, then down by x%",
   "difficulty": 4,
   "calculator_allowed": false,
   "question_type": "structured",
@@ -15,7 +15,23 @@
   "stem": [
     {
       "type": "text",
-      "text": "A trader sells two phones for $480 each. On the first phone he makes a profit of 20% of its cost price. On the second phone he makes a loss of 20% of its cost price."
+      "text": "A shop raises the price of a bag by "
+    },
+    {
+      "type": "inline_math",
+      "latex": "x\\%"
+    },
+    {
+      "type": "text",
+      "text": ". Later, in a sale, it reduces the new price by "
+    },
+    {
+      "type": "inline_math",
+      "latex": "x\\%"
+    },
+    {
+      "type": "text",
+      "text": ". The sale price is 36% lower than the original price."
     }
   ],
   "parts": [
@@ -25,7 +41,15 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Find the total cost price of the two phones, in dollars."
+          "text": "Find "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": "."
         }
       ],
       "marks": 3,
@@ -34,18 +58,12 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "1000",
-        "canonical_latex": "1000",
+        "canonical_answer": "60",
+        "canonical_latex": "60",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
-        "unit": {
-          "canonical": "$",
-          "accepted": [
-            "$"
-          ],
-          "required": false
-        }
+        "unit": null
       },
       "hints": [
         {
@@ -53,7 +71,15 @@
           "content": [
             {
               "type": "text",
-              "text": "$480 is 120% of the first cost price and 80% of the second."
+              "text": "Percentage changes multiply: the sale price is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\left(1+\\frac{x}{100}\\right)\\left(1-\\frac{x}{100}\\right)"
+            },
+            {
+              "type": "text",
+              "text": " of the original."
             }
           ]
         },
@@ -62,7 +88,15 @@
           "content": [
             {
               "type": "text",
-              "text": "Find each cost price, then add."
+              "text": "That product is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "1-\\left(\\frac{x}{100}\\right)^2"
+            },
+            {
+              "type": "text",
+              "text": ", and it equals 0.64."
             }
           ]
         }
@@ -74,16 +108,8 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "text",
-              "text": "First: "
-            },
-            {
-              "type": "inline_math",
-              "latex": "480\\div1.2=400"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "type": "display_math",
+              "latex": "\\left(1+\\frac{x}{100}\\right)\\left(1-\\frac{x}{100}\\right)=0.64"
             }
           ]
         },
@@ -93,16 +119,8 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "text",
-              "text": "Second: "
-            },
-            {
-              "type": "inline_math",
-              "latex": "480\\div0.8=600"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "type": "display_math",
+              "latex": "1-\\left(\\frac{x}{100}\\right)^2=0.64,\\quad\\left(\\frac{x}{100}\\right)^2=0.36"
             }
           ]
         },
@@ -112,8 +130,20 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "400+600=1000"
+              "type": "inline_math",
+              "latex": "\\frac{x}{100}=0.6"
+            },
+            {
+              "type": "text",
+              "text": ", so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x=60"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         }
@@ -125,7 +155,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Find his overall percentage loss."
+          "text": "After the sale, by what percentage must the sale price be increased to bring it back to the original price?"
         }
       ],
       "marks": 2,
@@ -134,8 +164,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "4",
-        "canonical_latex": "4",
+        "canonical_answer": "56.25",
+        "canonical_latex": "56.25",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -153,7 +183,7 @@
           "content": [
             {
               "type": "text",
-              "text": "He receives $960 in total."
+              "text": "The increase is a percentage of the sale price, not of the original price."
             }
           ]
         },
@@ -162,7 +192,15 @@
           "content": [
             {
               "type": "text",
-              "text": "Loss as a percentage of the total cost price."
+              "text": "Find "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{100}{64}"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         }
@@ -175,11 +213,19 @@
           "content": [
             {
               "type": "text",
-              "text": "Loss "
+              "text": "Original "
             },
             {
               "type": "inline_math",
-              "latex": "=1000-960=40"
+              "latex": "\\div"
+            },
+            {
+              "type": "text",
+              "text": " sale price "
+            },
+            {
+              "type": "inline_math",
+              "latex": "=\\frac{100}{64}=1.5625"
             },
             {
               "type": "text",
@@ -193,8 +239,16 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "\\frac{40}{1000}\\times100\\%=4\\%"
+              "type": "text",
+              "text": "Increase "
+            },
+            {
+              "type": "inline_math",
+              "latex": "=56.25\\%"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         }
@@ -213,6 +267,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten to be genuinely harder on 20 Dec 2026; needs re-approval before publishing again."
   }
 }

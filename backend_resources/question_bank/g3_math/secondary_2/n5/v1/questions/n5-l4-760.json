@@ -7,19 +7,31 @@
   "school_level": "secondary_2",
   "topic_code": "N5",
   "primary_outcome": "5.13",
-  "title": "Grouping terms",
+  "title": "Whole numbers by grouping",
   "difficulty": 4,
   "calculator_allowed": false,
   "question_type": "structured",
   "status": "draft",
   "stem": [
     {
+      "type": "inline_math",
+      "latex": "a"
+    },
+    {
       "type": "text",
-      "text": "Consider the expression "
+      "text": " and "
     },
     {
       "type": "inline_math",
-      "latex": "ax+ay+3x+3y"
+      "latex": "b"
+    },
+    {
+      "type": "text",
+      "text": " are positive whole numbers such that "
+    },
+    {
+      "type": "inline_math",
+      "latex": "ab+3a+2b=36"
     },
     {
       "type": "text",
@@ -32,20 +44,16 @@
       "label": "a",
       "prompt": [
         {
-          "type": "inline_math",
-          "latex": "x+y=7"
-        },
-        {
           "type": "text",
-          "text": " and the value of the expression is 56. Find "
+          "text": "How many pairs of values "
         },
         {
           "type": "inline_math",
-          "latex": "a"
+          "latex": "(a,b)"
         },
         {
           "type": "text",
-          "text": "."
+          "text": " are possible?"
         }
       ],
       "marks": 3,
@@ -54,8 +62,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "5",
-        "canonical_latex": "5",
+        "canonical_answer": "3",
+        "canonical_latex": "3",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -67,15 +75,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Factorise by grouping: "
-            },
-            {
-              "type": "inline_math",
-              "latex": "a(x+y)+3(x+y)"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": "Add a number to both sides so that the left side factorises by grouping."
             }
           ]
         },
@@ -83,12 +83,8 @@
           "stage": 2,
           "content": [
             {
-              "type": "text",
-              "text": "This is "
-            },
-            {
               "type": "inline_math",
-              "latex": "(a+3)(x+y)"
+              "latex": "ab+3a+2b+6=(a+2)(b+3)"
             },
             {
               "type": "text",
@@ -105,7 +101,7 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "(a+3)(x+y)"
+              "latex": "ab+3a+2b+6=42"
             }
           ]
         },
@@ -116,7 +112,7 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "7(a+3)=56"
+              "latex": "(a+2)(b+3)=42"
             }
           ]
         },
@@ -126,8 +122,72 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "a=5"
+              "type": "text",
+              "text": "With "
+            },
+            {
+              "type": "inline_math",
+              "latex": "a+2\\ge3"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "b+3\\ge4"
+            },
+            {
+              "type": "text",
+              "text": ": "
+            },
+            {
+              "type": "inline_math",
+              "latex": "3\\times14"
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "inline_math",
+              "latex": "6\\times7"
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "inline_math",
+              "latex": "7\\times6"
+            },
+            {
+              "type": "text",
+              "text": ", giving "
+            },
+            {
+              "type": "inline_math",
+              "latex": "(1,11)"
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "inline_math",
+              "latex": "(4,4)"
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "inline_math",
+              "latex": "(5,3)"
+            },
+            {
+              "type": "text",
+              "text": ". 3 pairs."
             }
           ]
         }
@@ -139,11 +199,11 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Use the same grouping to work out "
+          "text": "Find the largest possible value of "
         },
         {
           "type": "inline_math",
-          "latex": "37\\times23+37\\times17+63\\times23+63\\times17"
+          "latex": "ab"
         },
         {
           "type": "text",
@@ -156,8 +216,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "4000",
-        "canonical_latex": "4\\,000",
+        "canonical_answer": "16",
+        "canonical_latex": "16",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -169,7 +229,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Group the first two terms and the last two terms."
+              "text": "Use the pairs you found in part (a)."
             }
           ]
         },
@@ -177,8 +237,36 @@
           "stage": 2,
           "content": [
             {
+              "type": "text",
+              "text": "Work out "
+            },
+            {
               "type": "inline_math",
-              "latex": "37(23+17)+63(23+17)=(37+63)(23+17)"
+              "latex": "ab"
+            },
+            {
+              "type": "text",
+              "text": " for each of "
+            },
+            {
+              "type": "inline_math",
+              "latex": "(1,11)"
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "inline_math",
+              "latex": "(4,4)"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "(5,3)"
             },
             {
               "type": "text",
@@ -194,8 +282,28 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "(37+63)(23+17)"
+              "type": "inline_math",
+              "latex": "1\\times11=11"
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "inline_math",
+              "latex": "4\\times4=16"
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "inline_math",
+              "latex": "5\\times3=15"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -206,7 +314,7 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "100\\times40=4\\,000"
+              "latex": "16"
             }
           ]
         }
@@ -225,6 +333,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten to be genuinely harder on 20 Dec 2026; needs re-approval before publishing again."
   }
 }

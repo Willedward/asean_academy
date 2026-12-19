@@ -7,7 +7,7 @@
   "school_level": "secondary_1",
   "topic_code": "G5",
   "primary_outcome": "5.5",
-  "title": "A pipe section",
+  "title": "Cubes in a row, then in a block",
   "difficulty": 5,
   "calculator_allowed": false,
   "question_type": "structured",
@@ -15,31 +15,7 @@
   "stem": [
     {
       "type": "text",
-      "text": "A solid metal cylinder has radius 14 cm and height "
-    },
-    {
-      "type": "inline_math",
-      "latex": "h"
-    },
-    {
-      "type": "text",
-      "text": " cm. A cylindrical hole of radius 7 cm is drilled through it along its axis, from one flat end to the other. The volume of the metal that remains is 4620 cm³. Take "
-    },
-    {
-      "type": "inline_math",
-      "latex": "\\pi"
-    },
-    {
-      "type": "text",
-      "text": " as "
-    },
-    {
-      "type": "inline_math",
-      "latex": "\\frac{22}{7}"
-    },
-    {
-      "type": "text",
-      "text": "."
+      "text": "Some identical cubes of edge 2 cm are glued face to face in a single straight row. The solid they make has a total surface area of 168 cm²."
     }
   ],
   "parts": [
@@ -49,29 +25,27 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Find "
-        },
-        {
-          "type": "inline_math",
-          "latex": "h"
-        },
-        {
-          "type": "text",
-          "text": "."
+          "text": "Find the volume of the solid, in cm³."
         }
       ],
-      "marks": 3,
+      "marks": 2,
       "primary_outcome": "5.5",
       "secondary_outcomes": [],
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "10",
-        "canonical_latex": "10",
+        "canonical_answer": "80",
+        "canonical_latex": "80",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
-        "unit": null
+        "unit": {
+          "canonical": "cm³",
+          "accepted": [
+            "cm³"
+          ],
+          "required": false
+        }
       },
       "hints": [
         {
@@ -79,7 +53,7 @@
           "content": [
             {
               "type": "text",
-              "text": "The metal left is the large cylinder minus the hole, which has the same height."
+              "text": "Each cube has 6 faces of 4 cm². Every join hides two of those faces."
             }
           ]
         },
@@ -88,11 +62,27 @@
           "content": [
             {
               "type": "text",
-              "text": "Solve "
+              "text": "With "
             },
             {
               "type": "inline_math",
-              "latex": "\\frac{22}{7}\\times(14^2-7^2)\\times h=4620"
+              "latex": "n"
+            },
+            {
+              "type": "text",
+              "text": " cubes there are "
+            },
+            {
+              "type": "inline_math",
+              "latex": "n-1"
+            },
+            {
+              "type": "text",
+              "text": " joins, so the surface area is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "24n-8(n-1)"
             },
             {
               "type": "text",
@@ -108,30 +98,39 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "\\frac{22}{7}\\times14^2\\times h-\\frac{22}{7}\\times7^2\\times h=4620"
+              "type": "inline_math",
+              "latex": "24n-8(n-1)=16n+8=168"
+            },
+            {
+              "type": "text",
+              "text": ", so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "n=10"
+            },
+            {
+              "type": "text",
+              "text": " cubes."
             }
           ]
         },
         {
           "position": 2,
-          "mark_type": "M",
-          "mark_value": 1,
-          "content": [
-            {
-              "type": "display_math",
-              "latex": "\\frac{22}{7}\\times147\\times h=462h=4620"
-            }
-          ]
-        },
-        {
-          "position": 3,
           "mark_type": "A",
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "h=10"
+              "type": "text",
+              "text": "Volume "
+            },
+            {
+              "type": "inline_math",
+              "latex": "=10\\times2^3=80"
+            },
+            {
+              "type": "text",
+              "text": " cm³."
             }
           ]
         }
@@ -143,17 +142,17 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Find the total surface area of the metal that remains, in cm²."
+          "text": "The same cubes are glued together instead to make one solid cuboid with the smallest possible total surface area. Find this surface area, in cm²."
         }
       ],
-      "marks": 3,
+      "marks": 4,
       "primary_outcome": "5.5",
       "secondary_outcomes": [],
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "2244",
-        "canonical_latex": "2244",
+        "canonical_answer": "136",
+        "canonical_latex": "136",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -171,7 +170,39 @@
           "content": [
             {
               "type": "text",
-              "text": "The surface has four pieces: the outside curved surface, the inside curved surface of the hole, and two ring-shaped ends."
+              "text": "The cuboid is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "a"
+            },
+            {
+              "type": "text",
+              "text": " by "
+            },
+            {
+              "type": "inline_math",
+              "latex": "b"
+            },
+            {
+              "type": "text",
+              "text": " by "
+            },
+            {
+              "type": "inline_math",
+              "latex": "c"
+            },
+            {
+              "type": "text",
+              "text": " cubes with "
+            },
+            {
+              "type": "inline_math",
+              "latex": "abc=10"
+            },
+            {
+              "type": "text",
+              "text": ". List the possible shapes."
             }
           ]
         },
@@ -180,7 +211,23 @@
           "content": [
             {
               "type": "text",
-              "text": "Each end is a circle of radius 14 cm with a circle of radius 7 cm removed."
+              "text": "Only "
+            },
+            {
+              "type": "inline_math",
+              "latex": "1\\times1\\times10"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "1\\times2\\times5"
+            },
+            {
+              "type": "text",
+              "text": " are possible. Count the cube faces on the outside of each."
             }
           ]
         }
@@ -192,16 +239,28 @@
           "mark_value": 1,
           "content": [
             {
+              "type": "inline_math",
+              "latex": "abc=10"
+            },
+            {
               "type": "text",
-              "text": "Curved surfaces: "
+              "text": ": the shapes are "
             },
             {
               "type": "inline_math",
-              "latex": "2\\times\\frac{22}{7}\\times14\\times10+2\\times\\frac{22}{7}\\times7\\times10=880+440=1320"
+              "latex": "1\\times1\\times10"
             },
             {
               "type": "text",
-              "text": "."
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "1\\times2\\times5"
+            },
+            {
+              "type": "text",
+              "text": " (in cubes)."
             }
           ]
         },
@@ -212,11 +271,19 @@
           "content": [
             {
               "type": "text",
-              "text": "Two ends: "
+              "text": "Outside faces: "
             },
             {
               "type": "inline_math",
-              "latex": "2\\times\\frac{22}{7}\\times(14^2-7^2)=2\\times462=924"
+              "latex": "2(1+10+10)=42"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "2(2+5+10)=34"
             },
             {
               "type": "text",
@@ -226,12 +293,23 @@
         },
         {
           "position": 3,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "The smallest is 34 faces, each 4 cm²."
+            }
+          ]
+        },
+        {
+          "position": 4,
           "mark_type": "A",
           "mark_value": 1,
           "content": [
             {
               "type": "display_math",
-              "latex": "1320+924=2244"
+              "latex": "34\\times4=136"
             }
           ]
         }
@@ -250,6 +328,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten to be genuinely harder on 20 Dec 2026; needs re-approval before publishing again."
   }
 }

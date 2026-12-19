@@ -7,7 +7,7 @@
   "school_level": "secondary_1",
   "topic_code": "N1",
   "primary_outcome": "1.3",
-  "title": "Average of temperatures",
+  "title": "Falling temperatures",
   "difficulty": 4,
   "calculator_allowed": false,
   "question_type": "structured",
@@ -15,23 +15,7 @@
   "stem": [
     {
       "type": "text",
-      "text": "The mean of five temperature readings is "
-    },
-    {
-      "type": "inline_math",
-      "latex": "-2.4"
-    },
-    {
-      "type": "text",
-      "text": " °C. Four of the readings are "
-    },
-    {
-      "type": "inline_math",
-      "latex": "-5"
-    },
-    {
-      "type": "text",
-      "text": " °C, "
+      "text": "Five temperature readings were taken, one every hour. Each reading was "
     },
     {
       "type": "inline_math",
@@ -39,19 +23,11 @@
     },
     {
       "type": "text",
-      "text": " °C, "
+      "text": " °C lower than the one before. The mean of the five readings is "
     },
     {
       "type": "inline_math",
-      "latex": "-3.5"
-    },
-    {
-      "type": "text",
-      "text": " °C and "
-    },
-    {
-      "type": "inline_math",
-      "latex": "0.5"
+      "latex": "-2.4"
     },
     {
       "type": "text",
@@ -65,7 +41,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Find the fifth reading, in °C."
+          "text": "Find the first reading, in °C."
         }
       ],
       "marks": 3,
@@ -74,8 +50,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "-5.5",
-        "canonical_latex": "-5.5",
+        "canonical_answer": "0.6",
+        "canonical_latex": "0.6",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -93,15 +69,7 @@
           "content": [
             {
               "type": "text",
-              "text": "The five readings add up to "
-            },
-            {
-              "type": "inline_math",
-              "latex": "5\\times(-2.4)"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": "The readings go down in equal steps, so the mean is the middle (third) reading."
             }
           ]
         },
@@ -110,7 +78,15 @@
           "content": [
             {
               "type": "text",
-              "text": "Subtract the sum of the four known readings."
+              "text": "The first reading is two steps of "
+            },
+            {
+              "type": "inline_math",
+              "latex": "1.5"
+            },
+            {
+              "type": "text",
+              "text": " °C above the third."
             }
           ]
         }
@@ -123,15 +99,15 @@
           "content": [
             {
               "type": "text",
-              "text": "Total "
+              "text": "Equal steps, so the third reading is the mean: "
             },
             {
               "type": "inline_math",
-              "latex": "=5\\times(-2.4)=-12"
+              "latex": "-2.4"
             },
             {
               "type": "text",
-              "text": "."
+              "text": " °C."
             }
           ]
         },
@@ -142,11 +118,11 @@
           "content": [
             {
               "type": "text",
-              "text": "Four readings: "
+              "text": "First reading "
             },
             {
               "type": "inline_math",
-              "latex": "-5+1.5-3.5+0.5=-6.5"
+              "latex": "=-2.4+2\\times1.5"
             },
             {
               "type": "text",
@@ -161,7 +137,7 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "-12-(-6.5)=-5.5"
+              "latex": "=0.6"
             }
           ]
         }
@@ -173,23 +149,23 @@
       "prompt": [
         {
           "type": "text",
-          "text": "The reading of "
+          "text": "The readings carry on falling by "
         },
         {
           "type": "inline_math",
-          "latex": "-3.5"
+          "latex": "1.5"
         },
         {
           "type": "text",
-          "text": " °C should have been "
+          "text": " °C every hour. How many more readings must be taken before the mean of all the readings is first below "
         },
         {
           "type": "inline_math",
-          "latex": "3.5"
+          "latex": "-6"
         },
         {
           "type": "text",
-          "text": " °C. Find the correct mean, in °C."
+          "text": " °C?"
         }
       ],
       "marks": 2,
@@ -198,18 +174,12 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "-1",
-        "canonical_latex": "-1",
+        "canonical_answer": "5",
+        "canonical_latex": "5",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
-        "unit": {
-          "canonical": "°C",
-          "accepted": [
-            "°C"
-          ],
-          "required": false
-        }
+        "unit": null
       },
       "hints": [
         {
@@ -217,7 +187,7 @@
           "content": [
             {
               "type": "text",
-              "text": "The correction raises the total by 7."
+              "text": "The mean of equally spaced readings is the mean of the first and last readings."
             }
           ]
         },
@@ -226,7 +196,31 @@
           "content": [
             {
               "type": "text",
-              "text": "Divide the new total by 5."
+              "text": "With "
+            },
+            {
+              "type": "inline_math",
+              "latex": "N"
+            },
+            {
+              "type": "text",
+              "text": " readings the last is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "0.6-1.5(N-1)"
+            },
+            {
+              "type": "text",
+              "text": ", so the mean is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "0.6-0.75(N-1)"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         }
@@ -239,11 +233,51 @@
           "content": [
             {
               "type": "text",
-              "text": "New total "
+              "text": "Mean of "
             },
             {
               "type": "inline_math",
-              "latex": "=-12+7=-5"
+              "latex": "N"
+            },
+            {
+              "type": "text",
+              "text": " readings "
+            },
+            {
+              "type": "inline_math",
+              "latex": "=0.6-0.75(N-1)"
+            },
+            {
+              "type": "text",
+              "text": ": "
+            },
+            {
+              "type": "inline_math",
+              "latex": "N=9"
+            },
+            {
+              "type": "text",
+              "text": " gives "
+            },
+            {
+              "type": "inline_math",
+              "latex": "-5.4"
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "inline_math",
+              "latex": "N=10"
+            },
+            {
+              "type": "text",
+              "text": " gives "
+            },
+            {
+              "type": "inline_math",
+              "latex": "-6.15"
             },
             {
               "type": "text",
@@ -257,8 +291,8 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "-5\\div5=-1"
+              "type": "text",
+              "text": "So 10 readings are needed: 5 more."
             }
           ]
         }
@@ -277,6 +311,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten to be genuinely harder on 20 Dec 2026; needs re-approval before publishing again."
   }
 }

@@ -7,7 +7,7 @@
   "school_level": "secondary_2",
   "topic_code": "G4",
   "primary_outcome": "4.3",
-  "title": "A boat seen from a cliff",
+  "title": "A boat seen from a tower",
   "difficulty": 4,
   "calculator_allowed": false,
   "question_type": "structured",
@@ -15,15 +15,23 @@
   "stem": [
     {
       "type": "text",
-      "text": "A cliff is 30 m high. From the top of the cliff, Hana looks down at a boat. The tangent of the angle of depression of the boat is "
+      "text": "Hana stands at the top of a vertical tower and Ben stands on a balcony of the tower, 12 m directly below her. The foot of the tower is at sea level. Both look down at the same boat. The tangent of the angle of depression of the boat is "
     },
     {
       "type": "inline_math",
-      "latex": "0.6"
+      "latex": "0.75"
     },
     {
       "type": "text",
-      "text": ". The sea is level with the foot of the cliff."
+      "text": " from Hana and "
+    },
+    {
+      "type": "inline_math",
+      "latex": "0.45"
+    },
+    {
+      "type": "text",
+      "text": " from Ben."
     }
   ],
   "parts": [
@@ -33,92 +41,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Find the distance of the boat from the foot of the cliff, in m."
-        }
-      ],
-      "marks": 2,
-      "primary_outcome": "4.3",
-      "secondary_outcomes": [],
-      "response": {
-        "type": "numeric",
-        "comparison_mode": "exact_numeric",
-        "canonical_answer": "50",
-        "canonical_latex": "50",
-        "accepted_answers": [],
-        "absolute_tolerance": null,
-        "rounding_precision": null,
-        "unit": {
-          "canonical": "m",
-          "accepted": [
-            "m"
-          ],
-          "required": false
-        }
-      },
-      "hints": [
-        {
-          "stage": 1,
-          "content": [
-            {
-              "type": "text",
-              "text": "The angle of depression equals the angle of elevation of the cliff top from the boat."
-            }
-          ]
-        },
-        {
-          "stage": 2,
-          "content": [
-            {
-              "type": "inline_math",
-              "latex": "\\tan=\\frac{30}{d}=0.6"
-            },
-            {
-              "type": "text",
-              "text": "."
-            }
-          ]
-        }
-      ],
-      "solution": [
-        {
-          "position": 1,
-          "mark_type": "M",
-          "mark_value": 1,
-          "content": [
-            {
-              "type": "display_math",
-              "latex": "\\frac{30}{d}=0.6"
-            }
-          ]
-        },
-        {
-          "position": 2,
-          "mark_type": "A",
-          "mark_value": 1,
-          "content": [
-            {
-              "type": "display_math",
-              "latex": "d=50"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "position": 2,
-      "label": "b",
-      "prompt": [
-        {
-          "type": "text",
-          "text": "Later the boat has moved straight towards the cliff, and the tangent of the angle of depression is "
-        },
-        {
-          "type": "inline_math",
-          "latex": "1.5"
-        },
-        {
-          "type": "text",
-          "text": ". How far has the boat moved, in m?"
+          "text": "Find the height of the tower, in m."
         }
       ],
       "marks": 3,
@@ -146,7 +69,15 @@
           "content": [
             {
               "type": "text",
-              "text": "Find the new distance from the foot of the cliff."
+              "text": "Both lines of sight reach the same boat, so they use the same horizontal distance "
+            },
+            {
+              "type": "inline_math",
+              "latex": "d"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -154,12 +85,24 @@
           "stage": 2,
           "content": [
             {
+              "type": "text",
+              "text": "Hana is "
+            },
+            {
               "type": "inline_math",
-              "latex": "\\frac{30}{d}=1.5"
+              "latex": "0.75d"
             },
             {
               "type": "text",
-              "text": ". Subtract from your answer to part (a)."
+              "text": " above the sea and Ben is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "0.45d"
+            },
+            {
+              "type": "text",
+              "text": "; the difference is 12 m."
             }
           ]
         }
@@ -171,8 +114,24 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "\\frac{30}{d}=1.5"
+              "type": "text",
+              "text": "Height of Hana "
+            },
+            {
+              "type": "inline_math",
+              "latex": "=0.75d"
+            },
+            {
+              "type": "text",
+              "text": ", height of Ben "
+            },
+            {
+              "type": "inline_math",
+              "latex": "=0.45d"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -182,8 +141,20 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "d=20"
+              "type": "inline_math",
+              "latex": "0.75d-0.45d=12"
+            },
+            {
+              "type": "text",
+              "text": ", so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "d=40"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -194,7 +165,88 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "50-20=30"
+              "latex": "h=0.75\\times40=30"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "position": 2,
+      "label": "b",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "The boat then sails straight towards the tower until the angle of depression from Ben is equal to the first angle of depression from Hana. How far does the boat sail, in m?"
+        }
+      ],
+      "marks": 2,
+      "primary_outcome": "4.3",
+      "secondary_outcomes": [],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "16",
+        "canonical_latex": "16",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": {
+          "canonical": "m",
+          "accepted": [
+            "m"
+          ],
+          "required": false
+        }
+      },
+      "hints": [
+        {
+          "stage": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Ben is 18 m above the sea. Find his new distance when the tangent is 0.75."
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "inline_math",
+              "latex": "\\frac{18}{d}=0.75"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "inline_math",
+              "latex": "\\frac{18}{d}=0.75"
+            },
+            {
+              "type": "text",
+              "text": ", so the boat is 24 m from the tower."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "mark_type": "A",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "display_math",
+              "latex": "40-24=16"
             }
           ]
         }
@@ -213,6 +265,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten to be genuinely harder on 20 Dec 2026; needs re-approval before publishing again."
   }
 }

@@ -7,7 +7,7 @@
   "school_level": "secondary_1",
   "topic_code": "N6",
   "primary_outcome": "6.2",
-  "title": "Points on a straight-line graph",
+  "title": "Two mirrored points",
   "difficulty": 4,
   "calculator_allowed": false,
   "question_type": "structured",
@@ -19,7 +19,7 @@
     },
     {
       "type": "inline_math",
-      "latex": "(1,\\,7)"
+      "latex": "(k,\\,4)"
     },
     {
       "type": "text",
@@ -27,15 +27,7 @@
     },
     {
       "type": "inline_math",
-      "latex": "(3,\\,13)"
-    },
-    {
-      "type": "text",
-      "text": ", "
-    },
-    {
-      "type": "inline_math",
-      "latex": "(p,\\,22)"
+      "latex": "(4,\\,k)"
     },
     {
       "type": "text",
@@ -43,11 +35,19 @@
     },
     {
       "type": "inline_math",
-      "latex": "(8,\\,q)"
+      "latex": "(10,\\,1)"
     },
     {
       "type": "text",
-      "text": " all lie on the same straight-line graph."
+      "text": " lie on the same straight-line graph, where "
+    },
+    {
+      "type": "inline_math",
+      "latex": "k\\neq4"
+    },
+    {
+      "type": "text",
+      "text": "."
     }
   ],
   "parts": [
@@ -61,7 +61,7 @@
         },
         {
           "type": "inline_math",
-          "latex": "p"
+          "latex": "k"
         },
         {
           "type": "text",
@@ -74,8 +74,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "6",
-        "canonical_latex": "6",
+        "canonical_answer": "7",
+        "canonical_latex": "7",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -87,19 +87,27 @@
           "content": [
             {
               "type": "text",
-              "text": "Find how much "
+              "text": "Find the gradient between "
             },
             {
               "type": "inline_math",
-              "latex": "y"
+              "latex": "(k,\\,4)"
             },
             {
               "type": "text",
-              "text": " goes up for each increase of 1 in "
+              "text": " and "
             },
             {
               "type": "inline_math",
-              "latex": "x"
+              "latex": "(4,\\,k)"
+            },
+            {
+              "type": "text",
+              "text": ". It does not depend on "
+            },
+            {
+              "type": "inline_math",
+              "latex": "k"
             },
             {
               "type": "text",
@@ -111,20 +119,24 @@
           "stage": 2,
           "content": [
             {
-              "type": "inline_math",
-              "latex": "y"
-            },
-            {
               "type": "text",
-              "text": " goes up by 3 for each 1 across, so the rule is "
+              "text": "The gradient is "
             },
             {
               "type": "inline_math",
-              "latex": "y=3x+4"
+              "latex": "-1"
             },
             {
               "type": "text",
-              "text": "."
+              "text": ", so on this line "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x+y"
+            },
+            {
+              "type": "text",
+              "text": " is the same for every point."
             }
           ]
         }
@@ -141,11 +153,19 @@
             },
             {
               "type": "inline_math",
-              "latex": "=\\frac{13-7}{3-1}=3"
+              "latex": "=\\frac{k-4}{4-k}=-1"
             },
             {
               "type": "text",
-              "text": "."
+              "text": ", so the line is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x+y="
+            },
+            {
+              "type": "text",
+              "text": " constant."
             }
           ]
         },
@@ -156,11 +176,19 @@
           "content": [
             {
               "type": "text",
-              "text": "The rule is "
+              "text": "Through "
             },
             {
               "type": "inline_math",
-              "latex": "y=3x+4"
+              "latex": "(10,\\,1)"
+            },
+            {
+              "type": "text",
+              "text": ": "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x+y=11"
             },
             {
               "type": "text",
@@ -174,8 +202,20 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "3p+4=22\\;\\Rightarrow\\;p=6"
+              "type": "inline_math",
+              "latex": "k+4=11"
+            },
+            {
+              "type": "text",
+              "text": ", so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "k=7"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         }
@@ -187,25 +227,17 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Find "
-        },
-        {
-          "type": "inline_math",
-          "latex": "q"
-        },
-        {
-          "type": "text",
-          "text": "."
+          "text": "Find the area of the triangle enclosed by this line and the two axes, in square units."
         }
       ],
-      "marks": 1,
+      "marks": 3,
       "primary_outcome": "6.2",
       "secondary_outcomes": [],
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "28",
-        "canonical_latex": "28",
+        "canonical_answer": "60.5",
+        "canonical_latex": "60.5",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -217,15 +249,15 @@
           "content": [
             {
               "type": "text",
-              "text": "Use "
+              "text": "The line is "
             },
             {
               "type": "inline_math",
-              "latex": "y=3x+4"
+              "latex": "x+y=11"
             },
             {
               "type": "text",
-              "text": "."
+              "text": ". Find where it meets each axis."
             }
           ]
         },
@@ -234,82 +266,11 @@
           "content": [
             {
               "type": "text",
-              "text": "Put "
+              "text": "It meets the axes at "
             },
             {
               "type": "inline_math",
-              "latex": "x=8"
-            },
-            {
-              "type": "text",
-              "text": "."
-            }
-          ]
-        }
-      ],
-      "solution": [
-        {
-          "position": 1,
-          "mark_type": "B",
-          "mark_value": 1,
-          "content": [
-            {
-              "type": "display_math",
-              "latex": "q=3(8)+4=28"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "position": 3,
-      "label": "c",
-      "prompt": [
-        {
-          "type": "text",
-          "text": "The point "
-        },
-        {
-          "type": "inline_math",
-          "latex": "(r,\\,2r)"
-        },
-        {
-          "type": "text",
-          "text": " also lies on the graph. Find "
-        },
-        {
-          "type": "inline_math",
-          "latex": "r"
-        },
-        {
-          "type": "text",
-          "text": "."
-        }
-      ],
-      "marks": 2,
-      "primary_outcome": "6.2",
-      "secondary_outcomes": [],
-      "response": {
-        "type": "numeric",
-        "comparison_mode": "exact_numeric",
-        "canonical_answer": "-4",
-        "canonical_latex": "-4",
-        "accepted_answers": [],
-        "absolute_tolerance": null,
-        "rounding_precision": null,
-        "unit": null
-      },
-      "hints": [
-        {
-          "stage": 1,
-          "content": [
-            {
-              "type": "text",
-              "text": "Put "
-            },
-            {
-              "type": "inline_math",
-              "latex": "x=r"
+              "latex": "(11,\\,0)"
             },
             {
               "type": "text",
@@ -317,32 +278,7 @@
             },
             {
               "type": "inline_math",
-              "latex": "y=2r"
-            },
-            {
-              "type": "text",
-              "text": " into "
-            },
-            {
-              "type": "inline_math",
-              "latex": "y=3x+4"
-            },
-            {
-              "type": "text",
-              "text": "."
-            }
-          ]
-        },
-        {
-          "stage": 2,
-          "content": [
-            {
-              "type": "text",
-              "text": "Solve "
-            },
-            {
-              "type": "inline_math",
-              "latex": "2r=3r+4"
+              "latex": "(0,\\,11)"
             },
             {
               "type": "text",
@@ -358,19 +294,50 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "2r=3r+4"
+              "type": "inline_math",
+              "latex": "x+y=11"
+            },
+            {
+              "type": "text",
+              "text": " meets the axes at "
+            },
+            {
+              "type": "inline_math",
+              "latex": "(11,\\,0)"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "(0,\\,11)"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
         {
           "position": 2,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "display_math",
+              "latex": "\\text{Area}=\\frac{1}{2}\\times11\\times11"
+            }
+          ]
+        },
+        {
+          "position": 3,
           "mark_type": "A",
           "mark_value": 1,
           "content": [
             {
               "type": "display_math",
-              "latex": "r=-4"
+              "latex": "=60.5"
             }
           ]
         }
@@ -389,6 +356,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten to be genuinely harder on 20 Dec 2026; needs re-approval before publishing again."
   }
 }

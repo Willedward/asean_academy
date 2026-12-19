@@ -7,7 +7,7 @@
   "school_level": "secondary_2",
   "topic_code": "G4",
   "primary_outcome": "4.1",
-  "title": "Mixed: Pythagoras and a quadratic equation",
+  "title": "A right-angled triangle from its perimeter",
   "difficulty": 4,
   "calculator_allowed": false,
   "question_type": "structured",
@@ -15,23 +15,7 @@
   "stem": [
     {
       "type": "text",
-      "text": "A right-angled triangle has shorter sides of "
-    },
-    {
-      "type": "inline_math",
-      "latex": "x"
-    },
-    {
-      "type": "text",
-      "text": " cm and "
-    },
-    {
-      "type": "inline_math",
-      "latex": "(x+7)"
-    },
-    {
-      "type": "text",
-      "text": " cm. Its longest side is 13 cm."
+      "text": "A right-angled triangle has a perimeter of 28 cm. Its longest side is 12 cm."
     }
   ],
   "parts": [
@@ -41,32 +25,26 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Expand and simplify "
-        },
-        {
-          "type": "inline_math",
-          "latex": "x^2+(x+7)^2"
-        },
-        {
-          "type": "text",
-          "text": "."
+          "text": "Find the area of the triangle, in cm²."
         }
       ],
-      "marks": 2,
+      "marks": 5,
       "primary_outcome": "4.1",
       "secondary_outcomes": [],
       "response": {
-        "type": "algebraic_expression",
-        "comparison_mode": "symbolic_equivalence",
-        "canonical_expression": "2x^2+14x+49",
-        "canonical_latex": "2x^{2}+14x+49",
-        "variables": [
-          "x"
-        ],
-        "domain_constraints": [],
-        "accepted_equivalents": [],
-        "checker_config": {
-          "form": "expanded"
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "28",
+        "canonical_latex": "28",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": {
+          "canonical": "cm²",
+          "accepted": [
+            "cm²"
+          ],
+          "required": false
         }
       },
       "hints": [
@@ -75,23 +53,39 @@
           "content": [
             {
               "type": "text",
-              "text": "Write "
+              "text": "Call the shorter sides "
             },
             {
               "type": "inline_math",
-              "latex": "(x+7)^2"
+              "latex": "a"
             },
             {
               "type": "text",
-              "text": " as "
+              "text": " and "
             },
             {
               "type": "inline_math",
-              "latex": "(x+7)(x+7)"
+              "latex": "b"
             },
             {
               "type": "text",
-              "text": " and multiply out."
+              "text": ". They are not whole numbers, but you know "
+            },
+            {
+              "type": "inline_math",
+              "latex": "a+b"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "a^2+b^2"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -100,7 +94,23 @@
           "content": [
             {
               "type": "text",
-              "text": "Collect the like terms at the end."
+              "text": "Expand "
+            },
+            {
+              "type": "inline_math",
+              "latex": "(a+b)^2=a^2+b^2+2ab"
+            },
+            {
+              "type": "text",
+              "text": "; the area is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{1}{2}ab"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         }
@@ -108,25 +118,78 @@
       "solution": [
         {
           "position": 1,
+          "mark_type": "M",
+          "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "(x+7)^2=x^2+14x+49"
+              "type": "inline_math",
+              "latex": "a+b=28-12=16"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
-          ],
-          "mark_type": "M",
-          "mark_value": 1
+          ]
         },
         {
           "position": 2,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Pythagoras' theorem: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "a^2+b^2=144"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "mark_type": "M",
+          "mark_value": 1,
           "content": [
             {
               "type": "display_math",
-              "latex": "x^2+(x+7)^2=2x^2+14x+49"
+              "latex": "(a+b)^2=a^2+b^2+2ab\\;\\Rightarrow\\;256=144+2ab"
             }
-          ],
+          ]
+        },
+        {
+          "position": 4,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "display_math",
+              "latex": "ab=56"
+            }
+          ]
+        },
+        {
+          "position": 5,
           "mark_type": "A",
-          "mark_value": 1
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Area "
+            },
+            {
+              "type": "inline_math",
+              "latex": "=\\frac{1}{2}ab=28"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
         }
       ]
     },
@@ -136,15 +199,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Find the value of "
-        },
-        {
-          "type": "inline_math",
-          "latex": "x"
-        },
-        {
-          "type": "text",
-          "text": "."
+          "text": "A square is drawn inside the triangle, with one corner at the right angle and the opposite corner on the longest side. Find the side length of the square, in cm."
         }
       ],
       "marks": 3,
@@ -153,12 +208,18 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "5",
-        "canonical_latex": "5",
+        "canonical_answer": "3.5",
+        "canonical_latex": "3.5",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
-        "unit": null
+        "unit": {
+          "canonical": "cm",
+          "accepted": [
+            "cm"
+          ],
+          "required": false
+        }
       },
       "hints": [
         {
@@ -166,7 +227,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Use Pythagoras' theorem with the longest side 13 cm."
+              "text": "Join the right angle to the corner of the square on the longest side. This splits the triangle into two triangles."
             }
           ]
         },
@@ -175,7 +236,31 @@
           "content": [
             {
               "type": "text",
-              "text": "Your equation simplifies to a quadratic. Factorise it, and remember that a length is positive."
+              "text": "Each of the two triangles has height equal to the square's side "
+            },
+            {
+              "type": "inline_math",
+              "latex": "s"
+            },
+            {
+              "type": "text",
+              "text": ", on bases "
+            },
+            {
+              "type": "inline_math",
+              "latex": "a"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "b"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         }
@@ -183,173 +268,44 @@
       "solution": [
         {
           "position": 1,
+          "mark_type": "M",
+          "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "2x^2+14x+49=169"
+              "type": "text",
+              "text": "Area "
+            },
+            {
+              "type": "inline_math",
+              "latex": "=\\frac{1}{2}as+\\frac{1}{2}bs=\\frac{1}{2}s(a+b)"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
-          ],
-          "mark_type": "M",
-          "mark_value": 1
+          ]
         },
         {
           "position": 2,
+          "mark_type": "M",
+          "mark_value": 1,
           "content": [
             {
               "type": "display_math",
-              "latex": "x^2+7x-60=0,\\quad (x+12)(x-5)=0"
+              "latex": "\\frac{1}{2}s\\times16=28"
             }
-          ],
-          "mark_type": "M",
-          "mark_value": 1
+          ]
         },
         {
           "position": 3,
-          "content": [
-            {
-              "type": "text",
-              "text": "Since "
-            },
-            {
-              "type": "inline_math",
-              "latex": "x>0"
-            },
-            {
-              "type": "text",
-              "text": ", "
-            },
-            {
-              "type": "inline_math",
-              "latex": "x=5"
-            }
-          ],
           "mark_type": "A",
-          "mark_value": 1
-        }
-      ]
-    },
-    {
-      "position": 3,
-      "label": "c",
-      "prompt": [
-        {
-          "type": "text",
-          "text": "Find the area of the triangle, in square centimetres."
-        }
-      ],
-      "marks": 1,
-      "primary_outcome": "4.1",
-      "secondary_outcomes": [],
-      "response": {
-        "type": "numeric",
-        "comparison_mode": "exact_numeric",
-        "canonical_answer": "30",
-        "canonical_latex": "30",
-        "accepted_answers": [],
-        "absolute_tolerance": null,
-        "rounding_precision": null,
-        "unit": null
-      },
-      "hints": [
-        {
-          "stage": 1,
-          "content": [
-            {
-              "type": "text",
-              "text": "The two shorter sides are perpendicular to each other."
-            }
-          ]
-        },
-        {
-          "stage": 2,
-          "content": [
-            {
-              "type": "text",
-              "text": "Use half of base times height with the two shorter sides."
-            }
-          ]
-        }
-      ],
-      "solution": [
-        {
-          "position": 1,
+          "mark_value": 1,
           "content": [
             {
               "type": "display_math",
-              "latex": "\\frac{1}{2}\\times 5\\times 12=30\\text{ cm}^2"
-            }
-          ],
-          "mark_type": "B",
-          "mark_value": 1
-        }
-      ]
-    },
-    {
-      "position": 4,
-      "label": "d",
-      "prompt": [
-        {
-          "type": "text",
-          "text": "Find the perpendicular distance from the right angle to the longest side, in cm. Give your answer as an exact fraction."
-        }
-      ],
-      "marks": 2,
-      "primary_outcome": "4.1",
-      "secondary_outcomes": [],
-      "response": {
-        "type": "numeric",
-        "comparison_mode": "exact_numeric",
-        "canonical_answer": "60/13",
-        "canonical_latex": "\\frac{60}{13}",
-        "accepted_answers": [
-          "4 8/13"
-        ],
-        "absolute_tolerance": null,
-        "rounding_precision": null,
-        "unit": null
-      },
-      "hints": [
-        {
-          "stage": 1,
-          "content": [
-            {
-              "type": "text",
-              "text": "The longest side can also be used as the base of the triangle."
+              "latex": "s=3.5"
             }
           ]
-        },
-        {
-          "stage": 2,
-          "content": [
-            {
-              "type": "text",
-              "text": "Use the area from part (c) with a base of 13 cm."
-            }
-          ]
-        }
-      ],
-      "solution": [
-        {
-          "position": 1,
-          "content": [
-            {
-              "type": "display_math",
-              "latex": "\\frac{1}{2}\\times 13\\times h=30"
-            }
-          ],
-          "mark_type": "M",
-          "mark_value": 1
-        },
-        {
-          "position": 2,
-          "content": [
-            {
-              "type": "display_math",
-              "latex": "h=\\frac{60}{13}\\text{ cm}"
-            }
-          ],
-          "mark_type": "A",
-          "mark_value": 1
         }
       ]
     }
@@ -365,6 +321,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": "Difficulty re-rated on 19 Dec 2026 under the agreed scale; needs re-approval before publishing again."
+    "review_notes": "Rewritten to be genuinely harder on 20 Dec 2026; needs re-approval before publishing again."
   }
 }

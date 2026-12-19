@@ -7,7 +7,7 @@
   "school_level": "secondary_1",
   "topic_code": "N5",
   "primary_outcome": "5.3",
-  "title": "Taxi fares by day and night",
+  "title": "A sum with all its digits the same",
   "difficulty": 5,
   "calculator_allowed": false,
   "question_type": "structured",
@@ -15,23 +15,19 @@
   "stem": [
     {
       "type": "text",
-      "text": "By day, a taxi fare for a trip of "
+      "text": "The sum of the whole numbers from 1 to "
     },
     {
       "type": "inline_math",
-      "latex": "d"
+      "latex": "n"
     },
     {
       "type": "text",
-      "text": " km is "
+      "text": " is given by the formula"
     },
     {
-      "type": "inline_math",
-      "latex": "F"
-    },
-    {
-      "type": "text",
-      "text": " dollars, where $$F=3.2+0.6d.$$ At night, every fare is 25% more than the day fare for the same trip."
+      "type": "display_math",
+      "latex": "S=\\frac{n(n+1)}{2}"
     }
   ],
   "parts": [
@@ -41,188 +37,27 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Find the day fare for a trip of 10 km, in dollars."
-        }
-      ],
-      "marks": 1,
-      "primary_outcome": "5.3",
-      "secondary_outcomes": [],
-      "response": {
-        "type": "numeric",
-        "comparison_mode": "exact_numeric",
-        "canonical_answer": "9.2",
-        "canonical_latex": "9.2",
-        "accepted_answers": [],
-        "absolute_tolerance": null,
-        "rounding_precision": null,
-        "unit": {
-          "canonical": "$",
-          "accepted": [
-            "$"
-          ],
-          "required": false
-        }
-      },
-      "hints": [
-        {
-          "stage": 1,
-          "content": [
-            {
-              "type": "text",
-              "text": "Substitute "
-            },
-            {
-              "type": "inline_math",
-              "latex": "d=10"
-            },
-            {
-              "type": "text",
-              "text": "."
-            }
-          ]
-        },
-        {
-          "stage": 2,
-          "content": [
-            {
-              "type": "inline_math",
-              "latex": "3.2+0.6\\times10"
-            },
-            {
-              "type": "text",
-              "text": "."
-            }
-          ]
-        }
-      ],
-      "solution": [
-        {
-          "position": 1,
-          "mark_type": "B",
-          "mark_value": 1,
-          "content": [
-            {
-              "type": "display_math",
-              "latex": "3.2+6=9.2"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "position": 2,
-      "label": "b",
-      "prompt": [
-        {
-          "type": "text",
-          "text": "Find a formula for the night fare, "
+          "text": "For one value of "
         },
         {
           "type": "inline_math",
-          "latex": "N"
+          "latex": "n"
         },
         {
           "type": "text",
-          "text": " dollars, in terms of "
+          "text": ", "
         },
         {
           "type": "inline_math",
-          "latex": "d"
+          "latex": "S"
         },
         {
           "type": "text",
-          "text": ". Simplify your answer."
-        }
-      ],
-      "marks": 2,
-      "primary_outcome": "5.3",
-      "secondary_outcomes": [],
-      "response": {
-        "type": "algebraic_expression",
-        "comparison_mode": "symbolic_equivalence",
-        "canonical_expression": "4+3*d/4",
-        "canonical_latex": "4+0.75d",
-        "variables": [
-          "d"
-        ],
-        "domain_constraints": [],
-        "accepted_equivalents": [],
-        "checker_config": {
-          "form": "any"
-        }
-      },
-      "hints": [
-        {
-          "stage": 1,
-          "content": [
-            {
-              "type": "text",
-              "text": "25% more means multiplying by 1.25."
-            }
-          ]
-        },
-        {
-          "stage": 2,
-          "content": [
-            {
-              "type": "text",
-              "text": "Expand "
-            },
-            {
-              "type": "inline_math",
-              "latex": "1.25(3.2+0.6d)"
-            },
-            {
-              "type": "text",
-              "text": "."
-            }
-          ]
-        }
-      ],
-      "solution": [
-        {
-          "position": 1,
-          "mark_type": "M",
-          "mark_value": 1,
-          "content": [
-            {
-              "type": "display_math",
-              "latex": "N=1.25(3.2+0.6d)"
-            }
-          ]
-        },
-        {
-          "position": 2,
-          "mark_type": "A",
-          "mark_value": 1,
-          "content": [
-            {
-              "type": "display_math",
-              "latex": "N=4+0.75d"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "position": 3,
-      "label": "c",
-      "prompt": [
-        {
-          "type": "text",
-          "text": "A night trip of "
+          "text": " is a three-digit number with all three digits the same (such as 444). Find "
         },
         {
           "type": "inline_math",
-          "latex": "d"
-        },
-        {
-          "type": "text",
-          "text": " km costs $0.80 more than a day trip that is 5 km longer. Find "
-        },
-        {
-          "type": "inline_math",
-          "latex": "d"
+          "latex": "n"
         },
         {
           "type": "text",
@@ -235,18 +70,12 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "20",
-        "canonical_latex": "20",
+        "canonical_answer": "36",
+        "canonical_latex": "36",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
-        "unit": {
-          "canonical": "km",
-          "accepted": [
-            "km"
-          ],
-          "required": false
-        }
+        "unit": null
       },
       "hints": [
         {
@@ -254,23 +83,31 @@
           "content": [
             {
               "type": "text",
-              "text": "The day trip of "
+              "text": "A three-digit number with equal digits is "
             },
             {
               "type": "inline_math",
-              "latex": "(d+5)"
+              "latex": "111d=3\\times37\\times d"
             },
             {
               "type": "text",
-              "text": " km costs "
+              "text": ", where "
             },
             {
               "type": "inline_math",
-              "latex": "3.2+0.6(d+5)"
+              "latex": "d"
             },
             {
               "type": "text",
-              "text": " dollars."
+              "text": " is a digit from 1 to 9. So "
+            },
+            {
+              "type": "inline_math",
+              "latex": "n(n+1)"
+            },
+            {
+              "type": "text",
+              "text": " is a multiple of 37."
             }
           ]
         },
@@ -279,15 +116,268 @@
           "content": [
             {
               "type": "text",
-              "text": "Solve "
+              "text": "37 is prime, so "
             },
             {
               "type": "inline_math",
-              "latex": "4+0.75d=3.2+0.6(d+5)+0.8"
+              "latex": "n"
+            },
+            {
+              "type": "text",
+              "text": " or "
+            },
+            {
+              "type": "inline_math",
+              "latex": "n+1"
+            },
+            {
+              "type": "text",
+              "text": " is a multiple of 37. "
+            },
+            {
+              "type": "inline_math",
+              "latex": "S\\le999"
+            },
+            {
+              "type": "text",
+              "text": " keeps "
+            },
+            {
+              "type": "inline_math",
+              "latex": "n"
+            },
+            {
+              "type": "text",
+              "text": " below 45."
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "inline_math",
+              "latex": "S=111d=3\\times37\\times d"
+            },
+            {
+              "type": "text",
+              "text": ", so 37 divides "
+            },
+            {
+              "type": "inline_math",
+              "latex": "n(n+1)"
+            },
+            {
+              "type": "text",
+              "text": "; 37 is prime, so it divides "
+            },
+            {
+              "type": "inline_math",
+              "latex": "n"
+            },
+            {
+              "type": "text",
+              "text": " or "
+            },
+            {
+              "type": "inline_math",
+              "latex": "n+1"
             },
             {
               "type": "text",
               "text": "."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "inline_math",
+              "latex": "S\\le999"
+            },
+            {
+              "type": "text",
+              "text": " means "
+            },
+            {
+              "type": "inline_math",
+              "latex": "n\\le44"
+            },
+            {
+              "type": "text",
+              "text": ", so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "n=36"
+            },
+            {
+              "type": "text",
+              "text": " or "
+            },
+            {
+              "type": "inline_math",
+              "latex": "n=37"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "inline_math",
+              "latex": "n=37"
+            },
+            {
+              "type": "text",
+              "text": ": "
+            },
+            {
+              "type": "inline_math",
+              "latex": "S=703"
+            },
+            {
+              "type": "text",
+              "text": ". "
+            },
+            {
+              "type": "inline_math",
+              "latex": "n=36"
+            },
+            {
+              "type": "text",
+              "text": ": "
+            },
+            {
+              "type": "inline_math",
+              "latex": "S=\\frac{36\\times37}{2}=666"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "position": 4,
+          "mark_type": "A",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "display_math",
+              "latex": "n=36"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "position": 2,
+      "label": "b",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "The sum of the whole numbers from "
+        },
+        {
+          "type": "inline_math",
+          "latex": "m"
+        },
+        {
+          "type": "text",
+          "text": " to "
+        },
+        {
+          "type": "inline_math",
+          "latex": "n"
+        },
+        {
+          "type": "text",
+          "text": ", for the "
+        },
+        {
+          "type": "inline_math",
+          "latex": "n"
+        },
+        {
+          "type": "text",
+          "text": " in (a), is 630. Find "
+        },
+        {
+          "type": "inline_math",
+          "latex": "m"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ],
+      "marks": 3,
+      "primary_outcome": "5.3",
+      "secondary_outcomes": [],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "9",
+        "canonical_latex": "9",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "hints": [
+        {
+          "stage": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "The numbers from "
+            },
+            {
+              "type": "inline_math",
+              "latex": "m"
+            },
+            {
+              "type": "text",
+              "text": " to 36 are the numbers from 1 to 36 without those from 1 to "
+            },
+            {
+              "type": "inline_math",
+              "latex": "m-1"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "So "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{(m-1)m}{2}=666-630"
+            },
+            {
+              "type": "text",
+              "text": ". Look for two consecutive whole numbers with that product."
             }
           ]
         }
@@ -300,7 +390,7 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "4+0.75d=3.2+0.6(d+5)+0.8"
+              "latex": "666-\\frac{(m-1)m}{2}=630"
             }
           ]
         },
@@ -310,30 +400,23 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "4+0.75d=7+0.6d"
+              "type": "inline_math",
+              "latex": "(m-1)m=72=8\\times9"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
         {
           "position": 3,
-          "mark_type": "M",
-          "mark_value": 1,
-          "content": [
-            {
-              "type": "display_math",
-              "latex": "0.15d=3"
-            }
-          ]
-        },
-        {
-          "position": 4,
           "mark_type": "A",
           "mark_value": 1,
           "content": [
             {
               "type": "display_math",
-              "latex": "d=20"
+              "latex": "m=9"
             }
           ]
         }
@@ -352,6 +435,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten to be genuinely harder on 20 Dec 2026; needs re-approval before publishing again."
   }
 }

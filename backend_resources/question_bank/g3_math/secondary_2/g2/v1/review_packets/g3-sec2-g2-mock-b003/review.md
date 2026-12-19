@@ -51,7 +51,7 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
 
-## g2-l4-769 — Enlarging a photo
+## g2-l4-769 — Cutting a strip from a card
 
 [Open this question in the HTML preview](index.html#g2-l4-769)
 

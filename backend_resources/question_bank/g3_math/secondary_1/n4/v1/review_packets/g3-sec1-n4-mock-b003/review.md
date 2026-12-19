@@ -7,7 +7,7 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 - Editorial reviewer:
 - Review date:
 
-## n4-l4-715 — The speed on the last leg
+## n4-l4-715 — Walking there, running back
 
 [Open this question in the HTML preview](index.html#n4-l4-715)
 

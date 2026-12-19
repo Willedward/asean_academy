@@ -8,12 +8,37 @@
     "school_level": "secondary_1",
     "topic_code": "N7",
     "primary_outcome": "7.3",
-    "title": "Solving one equation to solve another",
+    "title": "When is the solution a whole number?",
     "difficulty": 4,
     "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
-    "stem": [],
+    "stem": [
+      {
+        "type": "text",
+        "text": "Here is an equation in "
+      },
+      {
+        "type": "inline_math",
+        "latex": "x"
+      },
+      {
+        "type": "text",
+        "text": ", where "
+      },
+      {
+        "type": "inline_math",
+        "latex": "k"
+      },
+      {
+        "type": "text",
+        "text": " is an integer:"
+      },
+      {
+        "type": "display_math",
+        "latex": "\\frac{kx-1}{6}-\\frac{x-1}{3}=\\frac{x+7}{2}"
+      }
+    ],
     "parts": [
       {
         "position": 1,
@@ -21,15 +46,15 @@
         "prompt": [
           {
             "type": "text",
-            "text": "Solve "
+            "text": "For how many values of "
           },
           {
             "type": "inline_math",
-            "latex": "\\frac{3x+1}{4}-\\frac{x-2}{3}=\\frac{x+5}{6}"
+            "latex": "k"
           },
           {
             "type": "text",
-            "text": "."
+            "text": " is the solution a positive whole number?"
           }
         ],
         "marks": 3,
@@ -38,8 +63,8 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "-1/3",
-          "canonical_latex": "-\\frac{1}{3}",
+          "canonical_answer": "6",
+          "canonical_latex": "6",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
@@ -51,7 +76,15 @@
             "content": [
               {
                 "type": "text",
-                "text": "Multiply every term by the lowest common multiple of 4, 3 and 6."
+                "text": "Clear the fractions and write the equation as (something)"
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\times x="
+              },
+              {
+                "type": "text",
+                "text": " a number."
               }
             ]
           },
@@ -60,23 +93,23 @@
             "content": [
               {
                 "type": "text",
-                "text": "Multiplying by 12 gives "
+                "text": "You should get "
               },
               {
                 "type": "inline_math",
-                "latex": "3(3x+1)-4(x-2)=2(x+5)"
+                "latex": "(k-5)x=20"
               },
               {
                 "type": "text",
-                "text": ". Expand and collect the "
+                "text": ". Then "
               },
               {
                 "type": "inline_math",
-                "latex": "x"
+                "latex": "k-5"
               },
               {
                 "type": "text",
-                "text": " terms."
+                "text": " must be a positive factor of 20."
               }
             ]
           }
@@ -86,103 +119,16 @@
             "position": 1,
             "content": [
               {
-                "type": "display_math",
-                "latex": "3(3x+1)-4(x-2)=2(x+5)"
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 1
-          },
-          {
-            "position": 2,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "9x+3-4x+8=2x+10\\ \\Rightarrow\\ 3x=-1"
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 1
-          },
-          {
-            "position": 3,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "x=-\\frac{1}{3}"
-              }
-            ],
-            "mark_type": "A",
-            "mark_value": 1
-          }
-        ]
-      },
-      {
-        "position": 2,
-        "label": "b",
-        "prompt": [
-          {
-            "type": "text",
-            "text": "Using your answer to (a), solve "
-          },
-          {
-            "type": "inline_math",
-            "latex": "\\frac{6y+1}{4}-\\frac{2y-2}{3}=\\frac{2y+5}{6}"
-          },
-          {
-            "type": "text",
-            "text": "."
-          }
-        ],
-        "marks": 2,
-        "primary_outcome": "7.3",
-        "secondary_outcomes": [],
-        "response": {
-          "type": "numeric",
-          "comparison_mode": "exact_numeric",
-          "canonical_answer": "-1/6",
-          "canonical_latex": "-\\frac{1}{6}",
-          "accepted_answers": [],
-          "absolute_tolerance": null,
-          "rounding_precision": null,
-          "unit": null
-        },
-        "hints": [
-          {
-            "stage": 1,
-            "content": [
+                "type": "inline_math",
+                "latex": "\\times6"
+              },
               {
                 "type": "text",
-                "text": "Compare this equation with the one in (a). What has taken the place of "
+                "text": ": "
               },
               {
                 "type": "inline_math",
-                "latex": "x"
-              },
-              {
-                "type": "text",
-                "text": "?"
-              }
-            ]
-          },
-          {
-            "stage": 2,
-            "content": [
-              {
-                "type": "text",
-                "text": "Each "
-              },
-              {
-                "type": "inline_math",
-                "latex": "x"
-              },
-              {
-                "type": "text",
-                "text": " in (a) has become "
-              },
-              {
-                "type": "inline_math",
-                "latex": "2y"
+                "latex": "kx-1-2x+2=3x+21"
               },
               {
                 "type": "text",
@@ -190,34 +136,7 @@
               },
               {
                 "type": "inline_math",
-                "latex": "2y"
-              },
-              {
-                "type": "text",
-                "text": " equals your answer to (a)."
-              }
-            ]
-          }
-        ],
-        "solution": [
-          {
-            "position": 1,
-            "content": [
-              {
-                "type": "text",
-                "text": "This is the equation in (a) with "
-              },
-              {
-                "type": "inline_math",
-                "latex": "x=2y"
-              },
-              {
-                "type": "text",
-                "text": ", so "
-              },
-              {
-                "type": "inline_math",
-                "latex": "2y=-\\frac{1}{3}"
+                "latex": "(k-5)x=20"
               },
               {
                 "type": "text",
@@ -231,8 +150,162 @@
             "position": 2,
             "content": [
               {
-                "type": "display_math",
-                "latex": "y=-\\frac{1}{6}"
+                "type": "inline_math",
+                "latex": "x=\\frac{20}{k-5}"
+              },
+              {
+                "type": "text",
+                "text": " is a positive whole number when "
+              },
+              {
+                "type": "inline_math",
+                "latex": "k-5"
+              },
+              {
+                "type": "text",
+                "text": " is 1, 2, 4, 5, 10 or 20."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 3,
+            "content": [
+              {
+                "type": "text",
+                "text": "6 values."
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
+      },
+      {
+        "position": 2,
+        "label": "b",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "Find the smallest integer "
+          },
+          {
+            "type": "inline_math",
+            "latex": "k"
+          },
+          {
+            "type": "text",
+            "text": " for which the solution is an integer."
+          }
+        ],
+        "marks": 2,
+        "primary_outcome": "7.3",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "-15",
+          "canonical_latex": "-15",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": null
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Now "
+              },
+              {
+                "type": "inline_math",
+                "latex": "x"
+              },
+              {
+                "type": "text",
+                "text": " may be negative, so "
+              },
+              {
+                "type": "inline_math",
+                "latex": "k-5"
+              },
+              {
+                "type": "text",
+                "text": " may be a negative factor of 20."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "The smallest "
+              },
+              {
+                "type": "inline_math",
+                "latex": "k"
+              },
+              {
+                "type": "text",
+                "text": " comes from "
+              },
+              {
+                "type": "inline_math",
+                "latex": "k-5=-20"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "inline_math",
+                "latex": "k-5"
+              },
+              {
+                "type": "text",
+                "text": " can be any factor of 20, positive or negative; the smallest is "
+              },
+              {
+                "type": "inline_math",
+                "latex": "-20"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "inline_math",
+                "latex": "k=-15"
+              },
+              {
+                "type": "text",
+                "text": " (then "
+              },
+              {
+                "type": "inline_math",
+                "latex": "x=-1"
+              },
+              {
+                "type": "text",
+                "text": ")."
               }
             ],
             "mark_type": "A",
@@ -253,7 +326,7 @@
       "authored_by": "Claude",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": null
+      "review_notes": "Rewritten to be genuinely harder on 20 Dec 2026; needs re-approval before publishing again."
     }
   },
   {
@@ -1523,7 +1596,7 @@
     "school_level": "secondary_1",
     "topic_code": "N7",
     "primary_outcome": "7.4",
-    "title": "Two lines and a horizontal cut",
+    "title": "Two gyms",
     "difficulty": 4,
     "calculator_allowed": false,
     "question_type": "structured",
@@ -1531,63 +1604,7 @@
     "stem": [
       {
         "type": "text",
-        "text": "The line "
-      },
-      {
-        "type": "inline_math",
-        "latex": "L_1"
-      },
-      {
-        "type": "text",
-        "text": " has equation "
-      },
-      {
-        "type": "inline_math",
-        "latex": "y=2x+1"
-      },
-      {
-        "type": "text",
-        "text": " and the line "
-      },
-      {
-        "type": "inline_math",
-        "latex": "L_2"
-      },
-      {
-        "type": "text",
-        "text": " has equation "
-      },
-      {
-        "type": "inline_math",
-        "latex": "y=10-x"
-      },
-      {
-        "type": "text",
-        "text": ". The lines meet at "
-      },
-      {
-        "type": "inline_math",
-        "latex": "P"
-      },
-      {
-        "type": "text",
-        "text": ". "
-      },
-      {
-        "type": "inline_math",
-        "latex": "L_1"
-      },
-      {
-        "type": "text",
-        "text": " crosses the "
-      },
-      {
-        "type": "inline_math",
-        "latex": "y"
-      },
-      {
-        "type": "text",
-        "text": "-axis at "
+        "text": "Gym "
       },
       {
         "type": "inline_math",
@@ -1595,23 +1612,7 @@
       },
       {
         "type": "text",
-        "text": " and "
-      },
-      {
-        "type": "inline_math",
-        "latex": "L_2"
-      },
-      {
-        "type": "text",
-        "text": " crosses the "
-      },
-      {
-        "type": "inline_math",
-        "latex": "y"
-      },
-      {
-        "type": "text",
-        "text": "-axis at "
+        "text": " charges a $40 joining fee and then $6 for each visit. Gym "
       },
       {
         "type": "inline_math",
@@ -1619,7 +1620,7 @@
       },
       {
         "type": "text",
-        "text": "."
+        "text": " has no joining fee and charges $10 for each visit, but every 5th visit (the 5th, 10th, 15th, ...) is free."
       }
     ],
     "parts": [
@@ -1629,33 +1630,33 @@
         "prompt": [
           {
             "type": "text",
-            "text": "Find the "
+            "text": "Find the smallest number of visits for which gym "
           },
           {
             "type": "inline_math",
-            "latex": "x"
+            "latex": "A"
           },
           {
             "type": "text",
-            "text": "-coordinate of "
+            "text": " costs less than gym "
           },
           {
             "type": "inline_math",
-            "latex": "P"
+            "latex": "B"
           },
           {
             "type": "text",
             "text": "."
           }
         ],
-        "marks": 2,
-        "primary_outcome": "7.2",
+        "marks": 4,
+        "primary_outcome": "7.4",
         "secondary_outcomes": [],
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "3",
-          "canonical_latex": "3",
+          "canonical_answer": "18",
+          "canonical_latex": "18",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
@@ -1667,23 +1668,23 @@
             "content": [
               {
                 "type": "text",
-                "text": "At "
+                "text": "Write the cost of "
               },
               {
                 "type": "inline_math",
-                "latex": "P"
+                "latex": "v"
               },
               {
                 "type": "text",
-                "text": " both equations give the same value of "
+                "text": " visits at each gym. For gym "
               },
               {
                 "type": "inline_math",
-                "latex": "y"
+                "latex": "B"
               },
               {
                 "type": "text",
-                "text": "."
+                "text": ", count the free visits: there is one in every 5."
               }
             ]
           },
@@ -1692,15 +1693,47 @@
             "content": [
               {
                 "type": "text",
-                "text": "Solve "
+                "text": "Check whole blocks of 5 first: after "
               },
               {
                 "type": "inline_math",
-                "latex": "2x+1=10-x"
+                "latex": "5k"
               },
               {
                 "type": "text",
-                "text": "."
+                "text": " visits, "
+              },
+              {
+                "type": "inline_math",
+                "latex": "A"
+              },
+              {
+                "type": "text",
+                "text": " costs "
+              },
+              {
+                "type": "inline_math",
+                "latex": "40+30k"
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "B"
+              },
+              {
+                "type": "text",
+                "text": " costs "
+              },
+              {
+                "type": "inline_math",
+                "latex": "40k"
+              },
+              {
+                "type": "text",
+                "text": ". Then look inside the block."
               }
             ]
           }
@@ -1710,8 +1743,48 @@
             "position": 1,
             "content": [
               {
-                "type": "display_math",
-                "latex": "2x+1=10-x\\ \\Rightarrow\\ 3x=9"
+                "type": "text",
+                "text": "Write "
+              },
+              {
+                "type": "inline_math",
+                "latex": "v=5k+j"
+              },
+              {
+                "type": "text",
+                "text": " with "
+              },
+              {
+                "type": "inline_math",
+                "latex": "0\\le j\\le4"
+              },
+              {
+                "type": "text",
+                "text": ": "
+              },
+              {
+                "type": "inline_math",
+                "latex": "A=40+6(5k+j)"
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "B=10(4k+j)"
+              },
+              {
+                "type": "text",
+                "text": ", since "
+              },
+              {
+                "type": "inline_math",
+                "latex": "k"
+              },
+              {
+                "type": "text",
+                "text": " visits are free."
               }
             ],
             "mark_type": "M",
@@ -1722,7 +1795,65 @@
             "content": [
               {
                 "type": "display_math",
-                "latex": "x=3"
+                "latex": "B-A=10k+4j-40"
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 3,
+            "content": [
+              {
+                "type": "inline_math",
+                "latex": "A"
+              },
+              {
+                "type": "text",
+                "text": " is cheaper when "
+              },
+              {
+                "type": "inline_math",
+                "latex": "10k+4j>40"
+              },
+              {
+                "type": "text",
+                "text": ". "
+              },
+              {
+                "type": "inline_math",
+                "latex": "k\\le2"
+              },
+              {
+                "type": "text",
+                "text": " gives at most 36; "
+              },
+              {
+                "type": "inline_math",
+                "latex": "k=3"
+              },
+              {
+                "type": "text",
+                "text": " needs "
+              },
+              {
+                "type": "inline_math",
+                "latex": "j\\ge3"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 4,
+            "content": [
+              {
+                "type": "text",
+                "text": "18 visits."
               }
             ],
             "mark_type": "A",
@@ -1736,228 +1867,19 @@
         "prompt": [
           {
             "type": "text",
-            "text": "Find the area of triangle "
+            "text": "Find the largest number of visits for which gym "
           },
           {
             "type": "inline_math",
-            "latex": "ABP"
+            "latex": "B"
           },
           {
             "type": "text",
-            "text": ", in square units."
-          }
-        ],
-        "marks": 2,
-        "primary_outcome": "7.4",
-        "secondary_outcomes": [],
-        "response": {
-          "type": "numeric",
-          "comparison_mode": "exact_numeric",
-          "canonical_answer": "27/2",
-          "canonical_latex": "\\frac{27}{2}",
-          "accepted_answers": [
-            "13.5"
-          ],
-          "absolute_tolerance": null,
-          "rounding_precision": null,
-          "unit": null
-        },
-        "hints": [
-          {
-            "stage": 1,
-            "content": [
-              {
-                "type": "text",
-                "text": "Take "
-              },
-              {
-                "type": "inline_math",
-                "latex": "AB"
-              },
-              {
-                "type": "text",
-                "text": ", which lies on the "
-              },
-              {
-                "type": "inline_math",
-                "latex": "y"
-              },
-              {
-                "type": "text",
-                "text": "-axis, as the base of the triangle."
-              }
-            ]
-          },
-          {
-            "stage": 2,
-            "content": [
-              {
-                "type": "text",
-                "text": "The height is the horizontal distance from "
-              },
-              {
-                "type": "inline_math",
-                "latex": "P"
-              },
-              {
-                "type": "text",
-                "text": " to the "
-              },
-              {
-                "type": "inline_math",
-                "latex": "y"
-              },
-              {
-                "type": "text",
-                "text": "-axis."
-              }
-            ]
-          }
-        ],
-        "solution": [
-          {
-            "position": 1,
-            "content": [
-              {
-                "type": "inline_math",
-                "latex": "A"
-              },
-              {
-                "type": "text",
-                "text": " is "
-              },
-              {
-                "type": "inline_math",
-                "latex": "(0,\\ 1)"
-              },
-              {
-                "type": "text",
-                "text": " and "
-              },
-              {
-                "type": "inline_math",
-                "latex": "B"
-              },
-              {
-                "type": "text",
-                "text": " is "
-              },
-              {
-                "type": "inline_math",
-                "latex": "(0,\\ 10)"
-              },
-              {
-                "type": "text",
-                "text": ", so "
-              },
-              {
-                "type": "inline_math",
-                "latex": "AB=9"
-              },
-              {
-                "type": "text",
-                "text": ". The height is the "
-              },
-              {
-                "type": "inline_math",
-                "latex": "x"
-              },
-              {
-                "type": "text",
-                "text": "-coordinate of "
-              },
-              {
-                "type": "inline_math",
-                "latex": "P"
-              },
-              {
-                "type": "text",
-                "text": "."
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 1
-          },
-          {
-            "position": 2,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "\\frac{1}{2}\\times9\\times3=\\frac{27}{2}"
-              }
-            ],
-            "mark_type": "A",
-            "mark_value": 1
-          }
-        ]
-      },
-      {
-        "position": 3,
-        "label": "c",
-        "prompt": [
-          {
-            "type": "text",
-            "text": "A horizontal line "
+            "text": " costs no more than gym "
           },
           {
             "type": "inline_math",
-            "latex": "y=k"
-          },
-          {
-            "type": "text",
-            "text": ", where "
-          },
-          {
-            "type": "inline_math",
-            "latex": "k<7"
-          },
-          {
-            "type": "text",
-            "text": ", meets "
-          },
-          {
-            "type": "inline_math",
-            "latex": "L_1"
-          },
-          {
-            "type": "text",
-            "text": " at "
-          },
-          {
-            "type": "inline_math",
-            "latex": "Q"
-          },
-          {
-            "type": "text",
-            "text": " and "
-          },
-          {
-            "type": "inline_math",
-            "latex": "L_2"
-          },
-          {
-            "type": "text",
-            "text": " at "
-          },
-          {
-            "type": "inline_math",
-            "latex": "R"
-          },
-          {
-            "type": "text",
-            "text": ". Given that "
-          },
-          {
-            "type": "inline_math",
-            "latex": "QR=6"
-          },
-          {
-            "type": "text",
-            "text": " units, find "
-          },
-          {
-            "type": "inline_math",
-            "latex": "k"
+            "latex": "A"
           },
           {
             "type": "text",
@@ -1970,8 +1892,8 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "3",
-          "canonical_latex": "3",
+          "canonical_answer": "20",
+          "canonical_latex": "20",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
@@ -1983,39 +1905,15 @@
             "content": [
               {
                 "type": "text",
-                "text": "Write the "
+                "text": "The free 20th visit lets gym "
               },
               {
                 "type": "inline_math",
-                "latex": "x"
+                "latex": "B"
               },
               {
                 "type": "text",
-                "text": "-coordinates of "
-              },
-              {
-                "type": "inline_math",
-                "latex": "Q"
-              },
-              {
-                "type": "text",
-                "text": " and "
-              },
-              {
-                "type": "inline_math",
-                "latex": "R"
-              },
-              {
-                "type": "text",
-                "text": " in terms of "
-              },
-              {
-                "type": "inline_math",
-                "latex": "k"
-              },
-              {
-                "type": "text",
-                "text": "."
+                "text": " catch up."
               }
             ]
           },
@@ -2024,63 +1922,15 @@
             "content": [
               {
                 "type": "text",
-                "text": "Below "
+                "text": "After 20 visits, check whether "
               },
               {
                 "type": "inline_math",
-                "latex": "P"
+                "latex": "B"
               },
               {
                 "type": "text",
-                "text": ", the point "
-              },
-              {
-                "type": "inline_math",
-                "latex": "R"
-              },
-              {
-                "type": "text",
-                "text": " is to the right of "
-              },
-              {
-                "type": "inline_math",
-                "latex": "Q"
-              },
-              {
-                "type": "text",
-                "text": ", so "
-              },
-              {
-                "type": "inline_math",
-                "latex": "QR"
-              },
-              {
-                "type": "text",
-                "text": " is the "
-              },
-              {
-                "type": "inline_math",
-                "latex": "x"
-              },
-              {
-                "type": "text",
-                "text": "-coordinate of "
-              },
-              {
-                "type": "inline_math",
-                "latex": "R"
-              },
-              {
-                "type": "text",
-                "text": " minus that of "
-              },
-              {
-                "type": "inline_math",
-                "latex": "Q"
-              },
-              {
-                "type": "text",
-                "text": "."
+                "text": " can ever catch up again."
               }
             ]
           }
@@ -2090,44 +1940,63 @@
             "position": 1,
             "content": [
               {
-                "type": "text",
-                "text": "At "
-              },
-              {
                 "type": "inline_math",
-                "latex": "Q"
+                "latex": "B"
               },
               {
                 "type": "text",
-                "text": ", "
+                "text": " costs no more when "
               },
               {
                 "type": "inline_math",
-                "latex": "k=2x+1"
+                "latex": "10k+4j\\le40"
               },
               {
                 "type": "text",
-                "text": " gives "
+                "text": ", using "
               },
               {
                 "type": "inline_math",
-                "latex": "x=\\frac{k-1}{2}"
+                "latex": "B-A=10k+4j-40"
               },
               {
                 "type": "text",
-                "text": ". At "
-              },
+                "text": " from (a)."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
               {
                 "type": "inline_math",
-                "latex": "R"
+                "latex": "k=4"
               },
               {
                 "type": "text",
-                "text": ", "
+                "text": " allows only "
               },
               {
                 "type": "inline_math",
-                "latex": "x=10-k"
+                "latex": "j=0"
+              },
+              {
+                "type": "text",
+                "text": ", and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "k\\ge5"
+              },
+              {
+                "type": "text",
+                "text": " allows none, so the largest is "
+              },
+              {
+                "type": "inline_math",
+                "latex": "v=5\\times4+0"
               },
               {
                 "type": "text",
@@ -2138,22 +2007,11 @@
             "mark_value": 1
           },
           {
-            "position": 2,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "(10-k)-\\frac{k-1}{2}=6\\ \\Rightarrow\\ 20-2k-k+1=12"
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 1
-          },
-          {
             "position": 3,
             "content": [
               {
-                "type": "display_math",
-                "latex": "k=3"
+                "type": "text",
+                "text": "20 visits."
               }
             ],
             "mark_type": "A",
@@ -2174,7 +2032,7 @@
       "authored_by": "Claude",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": null
+      "review_notes": "Rewritten to be genuinely harder on 20 Dec 2026; needs re-approval before publishing again."
     }
   }
 ]

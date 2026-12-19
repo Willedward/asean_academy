@@ -7,7 +7,7 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 - Editorial reviewer:
 - Review date:
 
-## s2-l5-786 — Two ways to change a bag
+## s2-l5-786 — Cards and multiples of 6
 
 [Open this question in the HTML preview](index.html#s2-l5-786)
 

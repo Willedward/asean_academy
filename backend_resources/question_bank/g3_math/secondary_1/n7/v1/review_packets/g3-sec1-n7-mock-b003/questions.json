@@ -1163,7 +1163,7 @@
     "school_level": "secondary_1",
     "topic_code": "N7",
     "primary_outcome": "7.4",
-    "title": "Turning a rectangle into a square",
+    "title": "Spending exactly $52",
     "difficulty": 4,
     "calculator_allowed": false,
     "question_type": "structured",
@@ -1171,7 +1171,7 @@
     "stem": [
       {
         "type": "text",
-        "text": "A rectangle is 3 cm longer than twice its width. If its length is shortened by 5 cm and its width is increased by 4 cm, it becomes a square."
+        "text": "Pens cost $3 each and notebooks cost $5 each. Mei buys at least one of each and spends exactly $52."
       }
     ],
     "parts": [
@@ -1181,7 +1181,7 @@
         "prompt": [
           {
             "type": "text",
-            "text": "Find the width of the rectangle."
+            "text": "Mei buys more pens than notebooks. How many different combinations of pens and notebooks could she have bought?"
           }
         ],
         "marks": 3,
@@ -1190,18 +1190,12 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "6",
-          "canonical_latex": "6",
+          "canonical_answer": "2",
+          "canonical_latex": "2",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
-          "unit": {
-            "canonical": "cm",
-            "accepted": [
-              "cm"
-            ],
-            "required": false
-          }
+          "unit": null
         },
         "hints": [
           {
@@ -1209,23 +1203,23 @@
             "content": [
               {
                 "type": "text",
-                "text": "Let the width be "
+                "text": "With "
               },
               {
                 "type": "inline_math",
-                "latex": "w"
+                "latex": "n"
               },
               {
                 "type": "text",
-                "text": " cm, so the length is "
+                "text": " notebooks, the pens cost "
               },
               {
                 "type": "inline_math",
-                "latex": "2w+3"
+                "latex": "52-5n"
               },
               {
                 "type": "text",
-                "text": " cm."
+                "text": " dollars, which must be a multiple of 3."
               }
             ]
           },
@@ -1234,11 +1228,19 @@
             "content": [
               {
                 "type": "text",
-                "text": "The new length and new width are equal: "
+                "text": "Try "
               },
               {
                 "type": "inline_math",
-                "latex": "2w+3-5=w+4"
+                "latex": "n=1,2,3,\\dots"
+              },
+              {
+                "type": "text",
+                "text": "; the multiples of 3 come every third value of "
+              },
+              {
+                "type": "inline_math",
+                "latex": "n"
               },
               {
                 "type": "text",
@@ -1252,8 +1254,68 @@
             "position": 1,
             "content": [
               {
-                "type": "display_math",
-                "latex": "2w-2=w+4"
+                "type": "inline_math",
+                "latex": "3p=52-5n"
+              },
+              {
+                "type": "text",
+                "text": ": "
+              },
+              {
+                "type": "inline_math",
+                "latex": "n=2"
+              },
+              {
+                "type": "text",
+                "text": " gives "
+              },
+              {
+                "type": "inline_math",
+                "latex": "p=14"
+              },
+              {
+                "type": "text",
+                "text": "; "
+              },
+              {
+                "type": "inline_math",
+                "latex": "n=5"
+              },
+              {
+                "type": "text",
+                "text": " gives "
+              },
+              {
+                "type": "inline_math",
+                "latex": "p=9"
+              },
+              {
+                "type": "text",
+                "text": "; "
+              },
+              {
+                "type": "inline_math",
+                "latex": "n=8"
+              },
+              {
+                "type": "text",
+                "text": " gives "
+              },
+              {
+                "type": "inline_math",
+                "latex": "p=4"
+              },
+              {
+                "type": "text",
+                "text": "; "
+              },
+              {
+                "type": "inline_math",
+                "latex": "n\\ge11"
+              },
+              {
+                "type": "text",
+                "text": " is too many."
               }
             ],
             "mark_type": "M",
@@ -1264,15 +1326,15 @@
             "content": [
               {
                 "type": "text",
-                "text": "Collect the "
+                "text": "More pens than notebooks rules out "
               },
               {
                 "type": "inline_math",
-                "latex": "w"
+                "latex": "n=8"
               },
               {
                 "type": "text",
-                "text": " terms on one side."
+                "text": "."
               }
             ],
             "mark_type": "M",
@@ -1282,8 +1344,8 @@
             "position": 3,
             "content": [
               {
-                "type": "display_math",
-                "latex": "w=6"
+                "type": "text",
+                "text": "2 combinations."
               }
             ],
             "mark_type": "A",
@@ -1297,7 +1359,7 @@
         "prompt": [
           {
             "type": "text",
-            "text": "Find the area of the square."
+            "text": "Without the condition in (a), what is the greatest number of items she could buy?"
           }
         ],
         "marks": 2,
@@ -1306,18 +1368,12 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "100",
-          "canonical_latex": "100",
+          "canonical_answer": "16",
+          "canonical_latex": "16",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
-          "unit": {
-            "canonical": "cm²",
-            "accepted": [
-              "cm²"
-            ],
-            "required": false
-          }
+          "unit": null
         },
         "hints": [
           {
@@ -1325,11 +1381,19 @@
             "content": [
               {
                 "type": "text",
-                "text": "Its side is "
+                "text": "Use your list of possible "
               },
               {
                 "type": "inline_math",
-                "latex": "w+4"
+                "latex": "(p,\\,n)"
+              },
+              {
+                "type": "text",
+                "text": " from (a), including "
+              },
+              {
+                "type": "inline_math",
+                "latex": "n=8"
               },
               {
                 "type": "text",
@@ -1342,7 +1406,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Square the side."
+                "text": "Pens are cheaper, so the most items comes with the fewest notebooks."
               }
             ]
           }
@@ -1353,15 +1417,31 @@
             "content": [
               {
                 "type": "text",
-                "text": "Side "
+                "text": "Totals: "
               },
               {
                 "type": "inline_math",
-                "latex": "=10"
+                "latex": "14+2=16"
               },
               {
                 "type": "text",
-                "text": " cm."
+                "text": ", "
+              },
+              {
+                "type": "inline_math",
+                "latex": "9+5=14"
+              },
+              {
+                "type": "text",
+                "text": ", "
+              },
+              {
+                "type": "inline_math",
+                "latex": "4+8=12"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ],
             "mark_type": "M",
@@ -1371,8 +1451,8 @@
             "position": 2,
             "content": [
               {
-                "type": "display_math",
-                "latex": "10^2=100"
+                "type": "text",
+                "text": "Greatest is 16."
               }
             ],
             "mark_type": "A",
@@ -1393,7 +1473,7 @@
       "authored_by": "Claude",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": null
+      "review_notes": "Rewritten to be genuinely harder on 20 Dec 2026; needs re-approval before publishing again."
     }
   },
   {

@@ -7,7 +7,7 @@
   "school_level": "secondary_2",
   "topic_code": "S2",
   "primary_outcome": "2.2",
-  "title": "Two ways to change a bag",
+  "title": "Cards and multiples of 6",
   "difficulty": 5,
   "calculator_allowed": false,
   "question_type": "structured",
@@ -15,19 +15,19 @@
   "stem": [
     {
       "type": "text",
-      "text": "A bag holds some red balls and some green balls only. If 5 red balls were added to the bag, the probability of taking a red ball at random would be "
+      "text": "Cards numbered "
     },
     {
       "type": "inline_math",
-      "latex": "\\frac{1}{2}"
+      "latex": "1, 2, 3, \\ldots, n"
     },
     {
       "type": "text",
-      "text": ". If instead 5 green balls were added to the original bag, the probability of taking a red ball at random would be "
+      "text": " are put in a box, and one card is taken at random. The probability that its number is a multiple of 6 is "
     },
     {
       "type": "inline_math",
-      "latex": "\\frac{1}{4}"
+      "latex": "\\frac{1}{7}"
     },
     {
       "type": "text",
@@ -41,10 +41,18 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Find the number of red balls in the original bag."
+          "text": "How many different values can "
+        },
+        {
+          "type": "inline_math",
+          "latex": "n"
+        },
+        {
+          "type": "text",
+          "text": " have?"
         }
       ],
-      "marks": 4,
+      "marks": 3,
       "primary_outcome": "2.2",
       "secondary_outcomes": [],
       "response": {
@@ -63,23 +71,39 @@
           "content": [
             {
               "type": "text",
-              "text": "Let the bag hold "
+              "text": "If "
             },
             {
               "type": "inline_math",
-              "latex": "r"
+              "latex": "k"
             },
             {
               "type": "text",
-              "text": " red and "
+              "text": " of the cards are multiples of 6, then "
             },
             {
               "type": "inline_math",
-              "latex": "g"
+              "latex": "\\frac{k}{n}=\\frac{1}{7}"
             },
             {
               "type": "text",
-              "text": " green balls. Each change gives an equation with 5 more balls in the bag."
+              "text": ", so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "n=7k"
+            },
+            {
+              "type": "text",
+              "text": ". How many multiples of 6 are there up to "
+            },
+            {
+              "type": "inline_math",
+              "latex": "7k"
+            },
+            {
+              "type": "text",
+              "text": "?"
             }
           ]
         },
@@ -88,19 +112,27 @@
           "content": [
             {
               "type": "text",
-              "text": "Use "
+              "text": "There are exactly "
             },
             {
               "type": "inline_math",
-              "latex": "\\frac{r+5}{r+g+5}=\\frac{1}{2}"
+              "latex": "k"
             },
             {
               "type": "text",
-              "text": " and "
+              "text": " multiples of 6 up to "
             },
             {
               "type": "inline_math",
-              "latex": "\\frac{r}{r+g+5}=\\frac{1}{4}"
+              "latex": "7k"
+            },
+            {
+              "type": "text",
+              "text": " only if "
+            },
+            {
+              "type": "inline_math",
+              "latex": "7k<6(k+1)"
             },
             {
               "type": "text",
@@ -116,8 +148,28 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "2(r+5)=r+g+5\\;\\Rightarrow\\;g=r+5"
+              "type": "inline_math",
+              "latex": "k"
+            },
+            {
+              "type": "text",
+              "text": " multiples of 6 and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{k}{n}=\\frac{1}{7}"
+            },
+            {
+              "type": "text",
+              "text": ", so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "n=7k"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -127,30 +179,63 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "4r=r+g+5"
+              "type": "text",
+              "text": "The "
+            },
+            {
+              "type": "inline_math",
+              "latex": "(k+1)"
+            },
+            {
+              "type": "text",
+              "text": "th multiple, "
+            },
+            {
+              "type": "inline_math",
+              "latex": "6k+6"
+            },
+            {
+              "type": "text",
+              "text": ", must be more than "
+            },
+            {
+              "type": "inline_math",
+              "latex": "7k"
+            },
+            {
+              "type": "text",
+              "text": ": "
+            },
+            {
+              "type": "inline_math",
+              "latex": "k<6"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
         {
           "position": 3,
-          "mark_type": "M",
-          "mark_value": 1,
-          "content": [
-            {
-              "type": "display_math",
-              "latex": "4r=r+(r+5)+5\\;\\Rightarrow\\;2r=10"
-            }
-          ]
-        },
-        {
-          "position": 4,
           "mark_type": "A",
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "r=5"
+              "type": "inline_math",
+              "latex": "k=1,2,3,4,5"
+            },
+            {
+              "type": "text",
+              "text": " ("
+            },
+            {
+              "type": "inline_math",
+              "latex": "n=7,14,21,28,35"
+            },
+            {
+              "type": "text",
+              "text": "): 5 values."
             }
           ]
         }
@@ -162,25 +247,33 @@
       "prompt": [
         {
           "type": "text",
-          "text": "How many red balls must be added to the original bag so that the probability of taking a green ball at random is "
+          "text": "The probability that the number is a multiple of 3 is "
         },
         {
           "type": "inline_math",
-          "latex": "\\frac{2}{5}"
+          "latex": "\\frac{2}{7}"
         },
         {
           "type": "text",
-          "text": "?"
+          "text": ". Find the largest possible value of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "n"
+        },
+        {
+          "type": "text",
+          "text": "."
         }
       ],
-      "marks": 2,
+      "marks": 3,
       "primary_outcome": "2.2",
       "secondary_outcomes": [],
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "10",
-        "canonical_latex": "10",
+        "canonical_answer": "14",
+        "canonical_latex": "14",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -192,7 +285,31 @@
           "content": [
             {
               "type": "text",
-              "text": "From part (a), the original bag holds 5 red and 10 green balls."
+              "text": "Now "
+            },
+            {
+              "type": "inline_math",
+              "latex": "n=7k"
+            },
+            {
+              "type": "text",
+              "text": " has "
+            },
+            {
+              "type": "inline_math",
+              "latex": "2k"
+            },
+            {
+              "type": "text",
+              "text": " multiples of 3 as well as "
+            },
+            {
+              "type": "inline_math",
+              "latex": "k"
+            },
+            {
+              "type": "text",
+              "text": " multiples of 6."
             }
           ]
         },
@@ -201,11 +318,19 @@
           "content": [
             {
               "type": "text",
-              "text": "Solve "
+              "text": "The next multiple of 3, "
             },
             {
               "type": "inline_math",
-              "latex": "\\frac{10}{15+x}=\\frac{2}{5}"
+              "latex": "6k+3"
+            },
+            {
+              "type": "text",
+              "text": ", must be more than "
+            },
+            {
+              "type": "inline_math",
+              "latex": "7k"
             },
             {
               "type": "text",
@@ -221,19 +346,82 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "\\frac{10}{15+x}=\\frac{2}{5}\\;\\Rightarrow\\;15+x=25"
+              "type": "text",
+              "text": "Multiples of 3 up to "
+            },
+            {
+              "type": "inline_math",
+              "latex": "7k"
+            },
+            {
+              "type": "text",
+              "text": ": "
+            },
+            {
+              "type": "inline_math",
+              "latex": "2k"
+            },
+            {
+              "type": "text",
+              "text": ", so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "6k\\le7k<6k+3"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
         {
           "position": 2,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "inline_math",
+              "latex": "k<3"
+            },
+            {
+              "type": "text",
+              "text": ", and with part (a), "
+            },
+            {
+              "type": "inline_math",
+              "latex": "k=1"
+            },
+            {
+              "type": "text",
+              "text": " or "
+            },
+            {
+              "type": "inline_math",
+              "latex": "2"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "position": 3,
           "mark_type": "A",
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "x=10"
+              "type": "text",
+              "text": "Largest "
+            },
+            {
+              "type": "inline_math",
+              "latex": "n=7\\times2=14"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         }
@@ -252,6 +440,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten to be genuinely harder on 20 Dec 2026; needs re-approval before publishing again."
   }
 }

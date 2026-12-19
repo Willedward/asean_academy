@@ -2062,7 +2062,7 @@
     "school_level": "secondary_1",
     "topic_code": "S1",
     "primary_outcome": "1.4",
-    "title": "Reading a cut-off axis",
+    "title": "Pictures on a cut-off scale",
     "difficulty": 5,
     "calculator_allowed": false,
     "question_type": "structured",
@@ -2070,7 +2070,7 @@
     "stem": [
       {
         "type": "text",
-        "text": "On a bar chart, the vertical axis starts at "
+        "text": "A company shows its sales with pictures of a bag. Every picture is an enlargement of the same bag. The height of each picture is read against a vertical scale that starts at "
       },
       {
         "type": "inline_math",
@@ -2078,39 +2078,7 @@
       },
       {
         "type": "text",
-        "text": " instead of 0. Bar "
-      },
-      {
-        "type": "inline_math",
-        "latex": "B"
-      },
-      {
-        "type": "text",
-        "text": " shows a value of 60, and bar "
-      },
-      {
-        "type": "inline_math",
-        "latex": "C"
-      },
-      {
-        "type": "text",
-        "text": " shows a value of 90. On the chart, bar "
-      },
-      {
-        "type": "inline_math",
-        "latex": "C"
-      },
-      {
-        "type": "text",
-        "text": " looks 4 times as tall as bar "
-      },
-      {
-        "type": "inline_math",
-        "latex": "B"
-      },
-      {
-        "type": "text",
-        "text": "."
+        "text": " thousand dollars instead of 0. Sales were $40 thousand in 2024 and $60 thousand in 2025, and the 2025 picture has 9 times the area of the 2024 picture."
       }
     ],
     "parts": [
@@ -2131,14 +2099,14 @@
             "text": "."
           }
         ],
-        "marks": 3,
+        "marks": 4,
         "primary_outcome": "1.4",
         "secondary_outcomes": [],
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "50",
-          "canonical_latex": "50",
+          "canonical_answer": "30",
+          "canonical_latex": "30",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
@@ -2150,15 +2118,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Each drawn height stands for the value minus "
-              },
-              {
-                "type": "inline_math",
-                "latex": "k"
-              },
-              {
-                "type": "text",
-                "text": "."
+                "text": "For enlargements, the ratio of areas is the square of the ratio of heights."
               }
             ]
           },
@@ -2167,11 +2127,19 @@
             "content": [
               {
                 "type": "text",
-                "text": "Solve "
+                "text": "So the 2025 picture is 3 times as tall. Heights are measured from "
               },
               {
                 "type": "inline_math",
-                "latex": "90-k=4(60-k)"
+                "latex": "k"
+              },
+              {
+                "type": "text",
+                "text": ": "
+              },
+              {
+                "type": "inline_math",
+                "latex": "60-k=3(40-k)"
               },
               {
                 "type": "text",
@@ -2185,8 +2153,16 @@
             "position": 1,
             "content": [
               {
-                "type": "display_math",
-                "latex": "90-k=4(60-k)"
+                "type": "text",
+                "text": "Area ratio 9, so height ratio "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\sqrt9=3"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ],
             "mark_type": "M",
@@ -2196,8 +2172,16 @@
             "position": 2,
             "content": [
               {
-                "type": "display_math",
-                "latex": "3k=150"
+                "type": "text",
+                "text": "Heights on the scale: "
+              },
+              {
+                "type": "inline_math",
+                "latex": "60-k=3(40-k)"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ],
             "mark_type": "M",
@@ -2208,7 +2192,18 @@
             "content": [
               {
                 "type": "display_math",
-                "latex": "k=50"
+                "latex": "60-k=120-3k,\\quad2k=60"
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 4,
+            "content": [
+              {
+                "type": "display_math",
+                "latex": "k=30"
               }
             ],
             "mark_type": "A",
@@ -2222,45 +2217,27 @@
         "prompt": [
           {
             "type": "text",
-            "text": "Bar "
-          },
-          {
-            "type": "inline_math",
-            "latex": "A"
-          },
-          {
-            "type": "text",
-            "text": " looks twice as tall as bar "
-          },
-          {
-            "type": "inline_math",
-            "latex": "B"
-          },
-          {
-            "type": "text",
-            "text": ". Find the value that bar "
-          },
-          {
-            "type": "inline_math",
-            "latex": "A"
-          },
-          {
-            "type": "text",
-            "text": " shows."
+            "text": "The 2026 picture has 4 times the area of the 2025 picture. By what percentage did sales actually increase from 2024 to 2026?"
           }
         ],
-        "marks": 2,
+        "marks": 3,
         "primary_outcome": "1.4",
         "secondary_outcomes": [],
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "70",
-          "canonical_latex": "70",
+          "canonical_answer": "125",
+          "canonical_latex": "125",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
-          "unit": null
+          "unit": {
+            "canonical": "%",
+            "accepted": [
+              "%"
+            ],
+            "required": false
+          }
         },
         "hints": [
           {
@@ -2268,23 +2245,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Bar "
-              },
-              {
-                "type": "inline_math",
-                "latex": "B"
-              },
-              {
-                "type": "text",
-                "text": "'s drawn height stands for "
-              },
-              {
-                "type": "inline_math",
-                "latex": "60-50=10"
-              },
-              {
-                "type": "text",
-                "text": "."
+                "text": "Area ratio 4 means the 2026 picture is twice as tall as the 2025 one."
               }
             ]
           },
@@ -2293,23 +2254,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Bar "
-              },
-              {
-                "type": "inline_math",
-                "latex": "A"
-              },
-              {
-                "type": "text",
-                "text": "'s drawn height stands for 20, measured from "
-              },
-              {
-                "type": "inline_math",
-                "latex": "k"
-              },
-              {
-                "type": "text",
-                "text": "."
+                "text": "Measured from 30, the 2025 height is 30, so 2026 is 60 above 30."
               }
             ]
           }
@@ -2320,19 +2265,38 @@
             "content": [
               {
                 "type": "text",
-                "text": "Drawn height of "
+                "text": "Height ratio 2, so the 2026 height is "
               },
               {
                 "type": "inline_math",
-                "latex": "A"
+                "latex": "2\\times(60-30)=60"
               },
               {
                 "type": "text",
-                "text": " stands for "
+                "text": " and the 2026 sales are "
               },
               {
                 "type": "inline_math",
-                "latex": "2\\times10=20"
+                "latex": "30+60=90"
+              },
+              {
+                "type": "text",
+                "text": " thousand dollars."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Increase from 2024: "
+              },
+              {
+                "type": "inline_math",
+                "latex": "90-40=50"
               },
               {
                 "type": "text",
@@ -2343,94 +2307,11 @@
             "mark_value": 1
           },
           {
-            "position": 2,
+            "position": 3,
             "content": [
               {
                 "type": "display_math",
-                "latex": "50+20=70"
-              }
-            ],
-            "mark_type": "A",
-            "mark_value": 1
-          }
-        ]
-      },
-      {
-        "position": 3,
-        "label": "c",
-        "prompt": [
-          {
-            "type": "text",
-            "text": "If the axis started at 0, how many times as tall as bar "
-          },
-          {
-            "type": "inline_math",
-            "latex": "B"
-          },
-          {
-            "type": "text",
-            "text": " would bar "
-          },
-          {
-            "type": "inline_math",
-            "latex": "C"
-          },
-          {
-            "type": "text",
-            "text": " look?"
-          }
-        ],
-        "marks": 2,
-        "primary_outcome": "1.4",
-        "secondary_outcomes": [],
-        "response": {
-          "type": "numeric",
-          "comparison_mode": "exact_numeric",
-          "canonical_answer": "1.5",
-          "canonical_latex": "1.5",
-          "accepted_answers": [],
-          "absolute_tolerance": null,
-          "rounding_precision": null,
-          "unit": null
-        },
-        "hints": [
-          {
-            "stage": 1,
-            "content": [
-              {
-                "type": "text",
-                "text": "With the axis from 0, heights are proportional to the values."
-              }
-            ]
-          },
-          {
-            "stage": 2,
-            "content": [
-              {
-                "type": "text",
-                "text": "Compare 90 with 60."
-              }
-            ]
-          }
-        ],
-        "solution": [
-          {
-            "position": 1,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "\\frac{90}{60}"
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 1
-          },
-          {
-            "position": 2,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "1.5"
+                "latex": "\\frac{50}{40}\\times100\\%=125\\%"
               }
             ],
             "mark_type": "A",
@@ -2451,7 +2332,7 @@
       "authored_by": "Claude",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": null
+      "review_notes": "Rewritten to be genuinely harder on 20 Dec 2026; needs re-approval before publishing again."
     }
   }
 ]

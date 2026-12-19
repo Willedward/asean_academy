@@ -7,7 +7,7 @@
   "school_level": "secondary_2",
   "topic_code": "N2",
   "primary_outcome": "2.4",
-  "title": "One map, two prints",
+  "title": "One park, two prints",
   "difficulty": 5,
   "calculator_allowed": false,
   "question_type": "structured",
@@ -31,7 +31,7 @@
     },
     {
       "type": "text",
-      "text": ". A park has an area of 25 cm² on the first print and 16 cm² on the second print."
+      "text": ". A rectangular park has an area of 25 cm² on the first print and 16 cm² on the second print."
     }
   ],
   "parts": [
@@ -52,14 +52,14 @@
           "text": "."
         }
       ],
-      "marks": 3,
+      "marks": 4,
       "primary_outcome": "2.4",
       "secondary_outcomes": [],
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
         "canonical_answer": "40000",
-        "canonical_latex": "40\\,000",
+        "canonical_latex": "40000",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -71,7 +71,7 @@
           "content": [
             {
               "type": "text",
-              "text": "The ratio of the areas is "
+              "text": "Areas are in the ratio "
             },
             {
               "type": "inline_math",
@@ -79,7 +79,15 @@
             },
             {
               "type": "text",
-              "text": ", so find the ratio of the lengths."
+              "text": ", so lengths on the two prints are in the ratio "
+            },
+            {
+              "type": "inline_math",
+              "latex": "5:4"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -88,15 +96,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Lengths on the first print are "
-            },
-            {
-              "type": "inline_math",
-              "latex": "\\frac{5}{4}"
-            },
-            {
-              "type": "text",
-              "text": " of those on the second, so "
+              "text": "A length on a print is inversely proportional to the scale number, so "
             },
             {
               "type": "inline_math",
@@ -121,7 +121,7 @@
             },
             {
               "type": "inline_math",
-              "latex": "=\\sqrt{25}:\\sqrt{16}=5:4"
+              "latex": "\\sqrt{25}:\\sqrt{16}=5:4"
             },
             {
               "type": "text",
@@ -136,12 +136,23 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "4(n+10\\,000)=5n"
+              "latex": "\\frac{n+10\\,000}{n}=\\frac{5}{4}"
             }
           ]
         },
         {
           "position": 3,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "display_math",
+              "latex": "4n+40\\,000=5n"
+            }
+          ]
+        },
+        {
+          "position": 4,
           "mark_type": "A",
           "mark_value": 1,
           "content": [
@@ -159,10 +170,10 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Find the actual area of the park, in km²."
+          "text": "The perimeter of the park is 5 cm longer on the first print than on the second. Find the actual length of the longer side of the park, in km."
         }
       ],
-      "marks": 2,
+      "marks": 4,
       "primary_outcome": "2.4",
       "secondary_outcomes": [],
       "response": {
@@ -170,119 +181,6 @@
         "comparison_mode": "exact_numeric",
         "canonical_answer": "4",
         "canonical_latex": "4",
-        "accepted_answers": [],
-        "absolute_tolerance": null,
-        "rounding_precision": null,
-        "unit": {
-          "canonical": "km²",
-          "accepted": [
-            "km²"
-          ],
-          "required": false
-        }
-      },
-      "hints": [
-        {
-          "stage": 1,
-          "content": [
-            {
-              "type": "text",
-              "text": "On the first print, 1 cm stands for "
-            },
-            {
-              "type": "inline_math",
-              "latex": "40\\,000"
-            },
-            {
-              "type": "text",
-              "text": " cm "
-            },
-            {
-              "type": "inline_math",
-              "latex": "=0.4"
-            },
-            {
-              "type": "text",
-              "text": " km."
-            }
-          ]
-        },
-        {
-          "stage": 2,
-          "content": [
-            {
-              "type": "text",
-              "text": "So 1 cm² stands for "
-            },
-            {
-              "type": "inline_math",
-              "latex": "0.4^2"
-            },
-            {
-              "type": "text",
-              "text": " km²."
-            }
-          ]
-        }
-      ],
-      "solution": [
-        {
-          "position": 1,
-          "mark_type": "M",
-          "mark_value": 1,
-          "content": [
-            {
-              "type": "text",
-              "text": "1 cm² stands for "
-            },
-            {
-              "type": "inline_math",
-              "latex": "0.16"
-            },
-            {
-              "type": "text",
-              "text": " km²."
-            }
-          ]
-        },
-        {
-          "position": 2,
-          "mark_type": "A",
-          "mark_value": 1,
-          "content": [
-            {
-              "type": "display_math",
-              "latex": "25\\times0.16=4"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "position": 3,
-      "label": "c",
-      "prompt": [
-        {
-          "type": "text",
-          "text": "A straight road is "
-        },
-        {
-          "type": "inline_math",
-          "latex": "1.5"
-        },
-        {
-          "type": "text",
-          "text": " cm shorter on the second print than on the first. Find the actual length of the road, in km."
-        }
-      ],
-      "marks": 3,
-      "primary_outcome": "2.4",
-      "secondary_outcomes": [],
-      "response": {
-        "type": "numeric",
-        "comparison_mode": "exact_numeric",
-        "canonical_answer": "3",
-        "canonical_latex": "3",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -300,23 +198,23 @@
           "content": [
             {
               "type": "text",
-              "text": "Let the actual length be "
+              "text": "The perimeter on the second print is "
             },
             {
               "type": "inline_math",
-              "latex": "L"
+              "latex": "\\frac{4}{5}"
             },
             {
               "type": "text",
-              "text": " cm. Write its length on each print in terms of "
+              "text": " of the perimeter on the first, so the 5 cm is "
             },
             {
               "type": "inline_math",
-              "latex": "L"
+              "latex": "\\frac{1}{5}"
             },
             {
               "type": "text",
-              "text": "."
+              "text": " of the first perimeter."
             }
           ]
         },
@@ -325,15 +223,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Solve "
-            },
-            {
-              "type": "inline_math",
-              "latex": "\\frac{L}{40\\,000}-\\frac{L}{50\\,000}=1.5"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": "On the first print the sides add up to 12.5 cm and multiply to 25 cm². Solve the quadratic."
             }
           ]
         }
@@ -345,8 +235,20 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "\\frac{L}{40\\,000}-\\frac{L}{50\\,000}=1.5"
+              "type": "inline_math",
+              "latex": "\\frac{1}{5}P=5"
+            },
+            {
+              "type": "text",
+              "text": ", so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "P=25"
+            },
+            {
+              "type": "text",
+              "text": " cm on the first print."
             }
           ]
         },
@@ -356,23 +258,54 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "\\frac{L}{200\\,000}=1.5,\\quad L=300\\,000"
+              "type": "text",
+              "text": "Sides "
+            },
+            {
+              "type": "inline_math",
+              "latex": "l"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "12.5-l"
+            },
+            {
+              "type": "text",
+              "text": " with "
+            },
+            {
+              "type": "inline_math",
+              "latex": "l(12.5-l)=25"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
         {
           "position": 3,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "display_math",
+              "latex": "2l^2-25l+50=0\\;\\Rightarrow\\;(2l-5)(l-10)=0"
+            }
+          ]
+        },
+        {
+          "position": 4,
           "mark_type": "A",
           "mark_value": 1,
           "content": [
             {
-              "type": "inline_math",
-              "latex": "300\\,000"
-            },
-            {
               "type": "text",
-              "text": " cm is 3 km."
+              "text": "Longer side 10 cm; 1 cm stands for 0.4 km, so 4 km."
             }
           ]
         }
@@ -391,6 +324,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten to be genuinely harder on 20 Dec 2026; needs re-approval before publishing again."
   }
 }

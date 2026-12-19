@@ -1115,15 +1115,15 @@
     "stem": [
       {
         "type": "text",
-        "text": "A straight line passes through "
+        "text": "A straight line has gradient "
       },
       {
         "type": "inline_math",
-        "latex": "(0,\\,6)"
+        "latex": "-\\frac{2}{3}"
       },
       {
         "type": "text",
-        "text": " and meets the positive "
+        "text": ". It meets the positive "
       },
       {
         "type": "inline_math",
@@ -1135,11 +1135,43 @@
       },
       {
         "type": "inline_math",
-        "latex": "(k,\\,0)"
+        "latex": "A"
       },
       {
         "type": "text",
-        "text": ". The line and the two axes enclose a triangle of area 27 square units."
+        "text": " and the positive "
+      },
+      {
+        "type": "inline_math",
+        "latex": "y"
+      },
+      {
+        "type": "text",
+        "text": "-axis at "
+      },
+      {
+        "type": "inline_math",
+        "latex": "B"
+      },
+      {
+        "type": "text",
+        "text": ". Triangle "
+      },
+      {
+        "type": "inline_math",
+        "latex": "OAB"
+      },
+      {
+        "type": "text",
+        "text": ", where "
+      },
+      {
+        "type": "inline_math",
+        "latex": "O"
+      },
+      {
+        "type": "text",
+        "text": " is the origin, has area 27 square units."
       }
     ],
     "parts": [
@@ -1149,86 +1181,7 @@
         "prompt": [
           {
             "type": "text",
-            "text": "Find "
-          },
-          {
-            "type": "inline_math",
-            "latex": "k"
-          },
-          {
-            "type": "text",
-            "text": "."
-          }
-        ],
-        "marks": 2,
-        "primary_outcome": "6.4",
-        "secondary_outcomes": [],
-        "response": {
-          "type": "numeric",
-          "comparison_mode": "exact_numeric",
-          "canonical_answer": "9",
-          "canonical_latex": "9",
-          "accepted_answers": [],
-          "absolute_tolerance": null,
-          "rounding_precision": null,
-          "unit": null
-        },
-        "hints": [
-          {
-            "stage": 1,
-            "content": [
-              {
-                "type": "text",
-                "text": "The triangle has a right angle at the origin."
-              }
-            ]
-          },
-          {
-            "stage": 2,
-            "content": [
-              {
-                "type": "inline_math",
-                "latex": "\\frac{1}{2}\\times6\\times k=27"
-              },
-              {
-                "type": "text",
-                "text": "."
-              }
-            ]
-          }
-        ],
-        "solution": [
-          {
-            "position": 1,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "3k=27"
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 1
-          },
-          {
-            "position": 2,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "k=9"
-              }
-            ],
-            "mark_type": "A",
-            "mark_value": 1
-          }
-        ]
-      },
-      {
-        "position": 2,
-        "label": "b",
-        "prompt": [
-          {
-            "type": "text",
-            "text": "Write "
+            "text": "Find the equation of the line. Write "
           },
           {
             "type": "inline_math",
@@ -1244,10 +1197,10 @@
           },
           {
             "type": "text",
-            "text": " for the line."
+            "text": "."
           }
         ],
-        "marks": 2,
+        "marks": 3,
         "primary_outcome": "6.4",
         "secondary_outcomes": [],
         "response": {
@@ -1270,23 +1223,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "From "
-              },
-              {
-                "type": "inline_math",
-                "latex": "(0,\\,6)"
-              },
-              {
-                "type": "text",
-                "text": " to "
-              },
-              {
-                "type": "inline_math",
-                "latex": "(9,\\,0)"
-              },
-              {
-                "type": "text",
-                "text": ", "
+                "text": "If the line meets the "
               },
               {
                 "type": "inline_math",
@@ -1294,7 +1231,15 @@
               },
               {
                 "type": "text",
-                "text": " falls 6 while "
+                "text": "-axis at "
+              },
+              {
+                "type": "inline_math",
+                "latex": "(0,\\,c)"
+              },
+              {
+                "type": "text",
+                "text": ", the gradient tells you where it meets the "
               },
               {
                 "type": "inline_math",
@@ -1302,7 +1247,7 @@
               },
               {
                 "type": "text",
-                "text": " rises 9."
+                "text": "-axis."
               }
             ]
           },
@@ -1311,23 +1256,31 @@
             "content": [
               {
                 "type": "text",
-                "text": "The gradient is "
+                "text": "Going down "
               },
               {
                 "type": "inline_math",
-                "latex": "-\\frac{6}{9}"
+                "latex": "c"
               },
               {
                 "type": "text",
-                "text": " and the "
+                "text": " means going across "
               },
               {
                 "type": "inline_math",
-                "latex": "y"
+                "latex": "\\frac{3}{2}c"
               },
               {
                 "type": "text",
-                "text": "-intercept is 6."
+                "text": ", so the area is "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\frac{1}{2}\\times c\\times\\frac{3}{2}c"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ]
           }
@@ -1337,12 +1290,16 @@
             "position": 1,
             "content": [
               {
+                "type": "inline_math",
+                "latex": "B=(0,\\,c)"
+              },
+              {
                 "type": "text",
-                "text": "Gradient "
+                "text": " and "
               },
               {
                 "type": "inline_math",
-                "latex": "=-\\frac{2}{3}"
+                "latex": "A=(\\frac{3}{2}c,\\,0)"
               },
               {
                 "type": "text",
@@ -1357,7 +1314,18 @@
             "content": [
               {
                 "type": "display_math",
-                "latex": "y=-\\frac{2}{3}x+6"
+                "latex": "\\frac{1}{2}\\times\\frac{3}{2}c\\times c=27,\\quad c^2=36"
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 3,
+            "content": [
+              {
+                "type": "display_math",
+                "latex": "c=6,\\quad y=-\\frac{2}{3}x+6"
               }
             ],
             "mark_type": "A",
@@ -1366,28 +1334,36 @@
         ]
       },
       {
-        "position": 3,
-        "label": "c",
+        "position": 2,
+        "label": "b",
         "prompt": [
           {
             "type": "text",
-            "text": "The line meets the line "
+            "text": "A straight line through "
           },
           {
             "type": "inline_math",
-            "latex": "y=x"
+            "latex": "O"
           },
           {
             "type": "text",
-            "text": " at the point "
+            "text": ", "
           },
           {
             "type": "inline_math",
-            "latex": "P"
+            "latex": "y=mx"
           },
           {
             "type": "text",
-            "text": ". Find the "
+            "text": ", cuts triangle "
+          },
+          {
+            "type": "inline_math",
+            "latex": "OAB"
+          },
+          {
+            "type": "text",
+            "text": " into two parts. The part next to the "
           },
           {
             "type": "inline_math",
@@ -1395,31 +1371,29 @@
           },
           {
             "type": "text",
-            "text": "-coordinate of "
+            "text": "-axis has area 9 square units. Find "
           },
           {
             "type": "inline_math",
-            "latex": "P"
+            "latex": "m"
           },
           {
             "type": "text",
-            "text": ". Give your answer as a fraction."
+            "text": "."
           }
         ],
-        "marks": 2,
+        "marks": 3,
         "primary_outcome": "6.4",
         "secondary_outcomes": [],
         "response": {
-          "type": "algebraic_expression",
-          "comparison_mode": "symbolic_equivalence",
-          "canonical_expression": "18/5",
-          "canonical_latex": "\\frac{18}{5}",
-          "variables": [],
-          "domain_constraints": [],
-          "accepted_equivalents": [],
-          "checker_config": {
-            "form": "simplest_fraction"
-          }
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "1/3",
+          "canonical_latex": "\\frac{1}{3}",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": null
         },
         "hints": [
           {
@@ -1427,7 +1401,23 @@
             "content": [
               {
                 "type": "text",
-                "text": "At "
+                "text": "The part next to the "
+              },
+              {
+                "type": "inline_math",
+                "latex": "x"
+              },
+              {
+                "type": "text",
+                "text": "-axis is a triangle "
+              },
+              {
+                "type": "inline_math",
+                "latex": "OAP"
+              },
+              {
+                "type": "text",
+                "text": ", where "
               },
               {
                 "type": "inline_math",
@@ -1435,23 +1425,23 @@
               },
               {
                 "type": "text",
-                "text": ", "
+                "text": " is on "
               },
               {
                 "type": "inline_math",
-                "latex": "y=x"
+                "latex": "AB"
               },
               {
                 "type": "text",
-                "text": ", so put "
+                "text": ". Its base is "
               },
               {
                 "type": "inline_math",
-                "latex": "y=x"
+                "latex": "OA"
               },
               {
                 "type": "text",
-                "text": " into your rule."
+                "text": "."
               }
             ]
           },
@@ -1460,15 +1450,31 @@
             "content": [
               {
                 "type": "text",
-                "text": "Solve "
+                "text": "Its height is the "
               },
               {
                 "type": "inline_math",
-                "latex": "x=-\\frac{2}{3}x+6"
+                "latex": "y"
               },
               {
                 "type": "text",
-                "text": "; multiply by 3 first."
+                "text": "-coordinate of "
+              },
+              {
+                "type": "inline_math",
+                "latex": "P"
+              },
+              {
+                "type": "text",
+                "text": ". Find it from the area, then find "
+              },
+              {
+                "type": "inline_math",
+                "latex": "P"
+              },
+              {
+                "type": "text",
+                "text": " on the line."
               }
             ]
           }
@@ -1478,8 +1484,36 @@
             "position": 1,
             "content": [
               {
-                "type": "display_math",
-                "latex": "3x=-2x+18"
+                "type": "inline_math",
+                "latex": "A=(9,\\,0)"
+              },
+              {
+                "type": "text",
+                "text": "; triangle "
+              },
+              {
+                "type": "inline_math",
+                "latex": "OAP"
+              },
+              {
+                "type": "text",
+                "text": " has area "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\frac{1}{2}\\times9\\times y_P=9"
+              },
+              {
+                "type": "text",
+                "text": ", so "
+              },
+              {
+                "type": "inline_math",
+                "latex": "y_P=2"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ],
             "mark_type": "M",
@@ -1489,8 +1523,39 @@
             "position": 2,
             "content": [
               {
+                "type": "inline_math",
+                "latex": "P"
+              },
+              {
+                "type": "text",
+                "text": " is on the line: "
+              },
+              {
+                "type": "inline_math",
+                "latex": "2=-\\frac{2}{3}x+6"
+              },
+              {
+                "type": "text",
+                "text": ", so "
+              },
+              {
+                "type": "inline_math",
+                "latex": "P=(6,\\,2)"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 3,
+            "content": [
+              {
                 "type": "display_math",
-                "latex": "x=\\frac{18}{5}"
+                "latex": "m=\\frac{2}{6}=\\frac{1}{3}"
               }
             ],
             "mark_type": "A",
@@ -1511,7 +1576,7 @@
       "authored_by": "Claude",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": null
+      "review_notes": "Rewritten to be genuinely harder on 20 Dec 2026; needs re-approval before publishing again."
     }
   },
   {
@@ -2378,7 +2443,15 @@
     "stem": [
       {
         "type": "text",
-        "text": "Each step of a staircase is 18 cm high and 24 cm deep."
+        "text": "A staircase rises 2.52 m and has gradient "
+      },
+      {
+        "type": "inline_math",
+        "latex": "\\frac{3}{4}"
+      },
+      {
+        "type": "text",
+        "text": ". All its steps have the same height and the same depth, and both are whole numbers of centimetres."
       }
     ],
     "parts": [
@@ -2388,105 +2461,21 @@
         "prompt": [
           {
             "type": "text",
-            "text": "Find the gradient of the staircase. Give your answer as a fraction in its simplest form."
+            "text": "No step may be more than 20 cm high. Find the fewest number of steps the staircase can have."
           }
         ],
-        "marks": 1,
-        "primary_outcome": "6.5",
-        "secondary_outcomes": [],
-        "response": {
-          "type": "algebraic_expression",
-          "comparison_mode": "symbolic_equivalence",
-          "canonical_expression": "3/4",
-          "canonical_latex": "\\frac{3}{4}",
-          "variables": [],
-          "domain_constraints": [],
-          "accepted_equivalents": [],
-          "checker_config": {
-            "form": "simplest_fraction"
-          }
-        },
-        "hints": [
-          {
-            "stage": 1,
-            "content": [
-              {
-                "type": "text",
-                "text": "Gradient "
-              },
-              {
-                "type": "inline_math",
-                "latex": "=\\frac{\\text{vertical change}}{\\text{horizontal change}}"
-              },
-              {
-                "type": "text",
-                "text": "."
-              }
-            ]
-          },
-          {
-            "stage": 2,
-            "content": [
-              {
-                "type": "inline_math",
-                "latex": "\\frac{18}{24}"
-              },
-              {
-                "type": "text",
-                "text": "."
-              }
-            ]
-          }
-        ],
-        "solution": [
-          {
-            "position": 1,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "\\frac{18}{24}=\\frac{3}{4}"
-              }
-            ],
-            "mark_type": "B",
-            "mark_value": 1
-          }
-        ]
-      },
-      {
-        "position": 2,
-        "label": "b",
-        "prompt": [
-          {
-            "type": "text",
-            "text": "A new staircase has steps 15 cm high. It rises 3.6 m in total and has gradient "
-          },
-          {
-            "type": "inline_math",
-            "latex": "\\frac{3}{5}"
-          },
-          {
-            "type": "text",
-            "text": ". How deep is each step, in cm?"
-          }
-        ],
-        "marks": 4,
+        "marks": 3,
         "primary_outcome": "6.5",
         "secondary_outcomes": [],
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "25",
-          "canonical_latex": "25",
+          "canonical_answer": "14",
+          "canonical_latex": "14",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
-          "unit": {
-            "canonical": "cm",
-            "accepted": [
-              "cm"
-            ],
-            "required": false
-          }
+          "unit": null
         },
         "hints": [
           {
@@ -2494,15 +2483,31 @@
             "content": [
               {
                 "type": "text",
-                "text": "Use the gradient to find the total horizontal distance: "
+                "text": "Height : depth "
               },
               {
                 "type": "inline_math",
-                "latex": "3.6\\div\\frac{3}{5}"
+                "latex": "=3:4"
               },
               {
                 "type": "text",
-                "text": "."
+                "text": " with whole numbers, so the height is "
+              },
+              {
+                "type": "inline_math",
+                "latex": "3k"
+              },
+              {
+                "type": "text",
+                "text": " cm and the depth "
+              },
+              {
+                "type": "inline_math",
+                "latex": "4k"
+              },
+              {
+                "type": "text",
+                "text": " cm."
               }
             ]
           },
@@ -2511,7 +2516,15 @@
             "content": [
               {
                 "type": "text",
-                "text": "Count the steps from the total rise, then share the horizontal distance among them."
+                "text": "The height "
+              },
+              {
+                "type": "inline_math",
+                "latex": "3k"
+              },
+              {
+                "type": "text",
+                "text": " must divide 252 exactly. Fewest steps means the tallest step allowed."
               }
             ]
           }
@@ -2522,23 +2535,39 @@
             "content": [
               {
                 "type": "text",
-                "text": "Horizontal distance "
+                "text": "Height "
               },
               {
                 "type": "inline_math",
-                "latex": "=3.6\\div0.6=6"
+                "latex": "3k"
               },
               {
                 "type": "text",
-                "text": " m "
+                "text": " cm, depth "
               },
               {
                 "type": "inline_math",
-                "latex": "=600"
+                "latex": "4k"
               },
               {
                 "type": "text",
-                "text": " cm."
+                "text": " cm, and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "3k"
+              },
+              {
+                "type": "text",
+                "text": " divides "
+              },
+              {
+                "type": "inline_math",
+                "latex": "252=2^2\\times3^2\\times7"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ],
             "mark_type": "M",
@@ -2549,15 +2578,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Number of steps "
-              },
-              {
-                "type": "inline_math",
-                "latex": "=360\\div15=24"
-              },
-              {
-                "type": "text",
-                "text": "."
+                "text": "Multiples of 3 up to 20 that divide 252: 3, 6, 9, 12, 18. The tallest is 18 cm."
               }
             ],
             "mark_type": "M",
@@ -2568,18 +2589,106 @@
             "content": [
               {
                 "type": "display_math",
-                "latex": "600\\div24"
+                "latex": "252\\div18=14"
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
+      },
+      {
+        "position": 2,
+        "label": "b",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "A second staircase also rises 2.52 m with gradient "
+          },
+          {
+            "type": "inline_math",
+            "latex": "\\frac{3}{4}"
+          },
+          {
+            "type": "text",
+            "text": " and whole-centimetre steps, but each step is between 25 cm and 30 cm deep. How many steps does it have?"
+          }
+        ],
+        "marks": 2,
+        "primary_outcome": "6.5",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "12",
+          "canonical_latex": "12",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": null
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "The depth "
+              },
+              {
+                "type": "inline_math",
+                "latex": "4k"
+              },
+              {
+                "type": "text",
+                "text": " is a multiple of 4 between 25 and 30."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Then check that the height "
+              },
+              {
+                "type": "inline_math",
+                "latex": "3k"
+              },
+              {
+                "type": "text",
+                "text": " divides 252."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Depth 28 cm, so "
+              },
+              {
+                "type": "inline_math",
+                "latex": "k=7"
+              },
+              {
+                "type": "text",
+                "text": " and the height is 21 cm (21 divides 252)."
               }
             ],
             "mark_type": "M",
             "mark_value": 1
           },
           {
-            "position": 4,
+            "position": 2,
             "content": [
               {
                 "type": "display_math",
-                "latex": "25"
+                "latex": "252\\div21=12"
               }
             ],
             "mark_type": "A",
@@ -2600,7 +2709,7 @@
       "authored_by": "Claude",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": null
+      "review_notes": "Rewritten to be genuinely harder on 20 Dec 2026; needs re-approval before publishing again."
     }
   },
   {
