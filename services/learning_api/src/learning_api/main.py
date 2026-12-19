@@ -51,6 +51,7 @@ from .routers.courses import router as courses_router
 from .routers.diagnostics import router as diagnostics_router
 from .routers.engagement_preview import router as engagement_preview_router
 from .routers.english import router as english_router
+from .routers.english_words import router as english_words_router
 from .routers.essay_job_preview import router as essay_job_preview_router
 from .routers.gat import router as gat_router
 from .routers.gat_preview import router as gat_preview_router
@@ -530,6 +531,7 @@ def create_app(
     application.include_router(content_assets_router)
     application.include_router(courses_router)
     application.include_router(english_router)
+    application.include_router(english_words_router)
     application.include_router(diagnostics_router)
     application.include_router(practice_router)
     application.include_router(progress_router)

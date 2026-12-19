@@ -16,6 +16,7 @@ from question_bank.course_repository import CourseImporter
 from question_bank.diagnostic_plan import validate_diagnostic_plan
 from question_bank.diagnostic_repository import DiagnosticFormImporter
 from question_bank.english_repository import EnglishObjectiveImporter
+from question_bank.english_word_list_repository import WordListImporter
 from question_bank.gat_bank_repository import GatBankImporter
 from run_dev import REPOSITORY_ROOT, _configure_environment
 
@@ -23,7 +24,7 @@ from learning_api.admin_repository import BetaOperationsError
 from learning_api.config import Settings
 from learning_api.content_review import catalogue_review_items, verify_release_workflow
 from learning_api.content_sync import check_content
-from learning_api.course_catalogue import SYLLABUS_PATH, CourseCatalogue
+from learning_api.course_catalogue import ENGLISH_ROOT, SYLLABUS_PATH, CourseCatalogue
 
 sys.path.insert(0, str(REPOSITORY_ROOT / "scripts"))
 from check_migration_safety import inspect_migrations  # noqa: E402
@@ -88,6 +89,13 @@ def import_gat_bank(connection, catalogue, missing_evidence):
     if source is None:
         return None
     return GatBankImporter(connection).import_all(source, missing_evidence=missing_evidence)
+
+
+def import_word_lists(connection):
+    """The daily word lists (Words). Skipped on a database without the table yet (it comes with its migration)."""
+    if connection.execute("select to_regclass('public.english_word_list_entries')").fetchone()[0] is None:
+        return []
+    return WordListImporter(connection).import_all(REPOSITORY_ROOT / ENGLISH_ROOT)
 
 
 def verify_published(connection, catalogue):
@@ -155,6 +163,7 @@ def bootstrap(database_url: str, *, apply: bool, gat_missing_evidence: str = "ke
                     lock(connection)
                     import_courses(connection, catalogue, reports)
                     EnglishObjectiveImporter(connection).import_all(english_report)
+                    import_word_lists(connection)
                     import_gat_bank(connection, catalogue, gat_missing_evidence)
                     check_content(connection, catalogue)
                 print("Content import preview passed; transaction rolled back.")
@@ -194,10 +203,12 @@ def bootstrap(database_url: str, *, apply: bool, gat_missing_evidence: str = "ke
                 verify_published(connection, catalogue)
             import_courses(connection, catalogue, reports)
             english_result = EnglishObjectiveImporter(connection).import_all(english_report)
+            words_result = import_word_lists(connection)
             gat_result = import_gat_bank(connection, catalogue, gat_missing_evidence)
             # Round-tripped through JSON so a skipped deploy returns exactly what this one stored.
             result = json.loads(json.dumps(
-                {**check_content(connection, catalogue), "english": english_result, "gat": gat_result}, default=str
+                {**check_content(connection, catalogue), "english": english_result, "word_lists": words_result,
+                 "gat": gat_result}, default=str
             ))
             if connection.execute("select to_regclass('public.content_import_state')").fetchone()[0] is not None:
                 connection.execute(

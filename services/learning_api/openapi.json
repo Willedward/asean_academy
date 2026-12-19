@@ -14618,6 +14618,23 @@
         "title": "MockSession",
         "type": "object"
       },
+      "NewWordResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "card": {
+            "$ref": "#/components/schemas/WordCardResponse"
+          },
+          "check": {
+            "$ref": "#/components/schemas/WordQuestionResponse"
+          }
+        },
+        "required": [
+          "card",
+          "check"
+        ],
+        "title": "NewWordResponse",
+        "type": "object"
+      },
       "NextActionResponse": {
         "additionalProperties": false,
         "properties": {
@@ -17519,6 +17536,24 @@
         "title": "ReviewQueueResponse",
         "type": "object"
       },
+      "ReviewWordResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "question": {
+            "$ref": "#/components/schemas/WordQuestionResponse"
+          },
+          "word_id": {
+            "title": "Word Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "word_id",
+          "question"
+        ],
+        "title": "ReviewWordResponse",
+        "type": "object"
+      },
       "RouteReleaseBlocker": {
         "additionalProperties": false,
         "properties": {
@@ -18544,6 +18579,37 @@
           "answers"
         ],
         "title": "SubmitEnglishDiagnosticAttemptRequest",
+        "type": "object"
+      },
+      "SubmitWordAnswerRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "answer": {
+            "maxLength": 300,
+            "minLength": 1,
+            "title": "Answer",
+            "type": "string"
+          },
+          "purpose": {
+            "enum": [
+              "new",
+              "review"
+            ],
+            "title": "Purpose",
+            "type": "string"
+          },
+          "word_id": {
+            "pattern": "^wl-[a-z]{3,6}-[0-9]{3}$",
+            "title": "Word Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "word_id",
+          "purpose",
+          "answer"
+        ],
+        "title": "SubmitWordAnswerRequest",
         "type": "object"
       },
       "SummarySection": {
@@ -20430,6 +20496,309 @@
           "status"
         ],
         "title": "WaitlistStatusRequest",
+        "type": "object"
+      },
+      "WordAnswerResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "already_recorded": {
+            "title": "Already Recorded",
+            "type": "boolean"
+          },
+          "card": {
+            "$ref": "#/components/schemas/WordCardResponse"
+          },
+          "correct": {
+            "title": "Correct",
+            "type": "boolean"
+          },
+          "correct_answer": {
+            "title": "Correct Answer",
+            "type": "string"
+          },
+          "due_on": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Due On"
+          },
+          "finished": {
+            "title": "Finished",
+            "type": "boolean"
+          },
+          "purpose": {
+            "enum": [
+              "new",
+              "review"
+            ],
+            "title": "Purpose",
+            "type": "string"
+          },
+          "step": {
+            "title": "Step",
+            "type": "integer"
+          },
+          "summary": {
+            "$ref": "#/components/schemas/WordsSummaryResponse"
+          },
+          "word_id": {
+            "title": "Word Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "word_id",
+          "purpose",
+          "correct",
+          "correct_answer",
+          "already_recorded",
+          "card",
+          "step",
+          "due_on",
+          "finished",
+          "summary"
+        ],
+        "title": "WordAnswerResponse",
+        "type": "object"
+      },
+      "WordCardResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "collocation": {
+            "title": "Collocation",
+            "type": "string"
+          },
+          "example": {
+            "title": "Example",
+            "type": "string"
+          },
+          "meaning": {
+            "title": "Meaning",
+            "type": "string"
+          },
+          "note_for_indonesian_speakers": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Note For Indonesian Speakers"
+          },
+          "part_of_speech": {
+            "title": "Part Of Speech",
+            "type": "string"
+          },
+          "theme_key": {
+            "title": "Theme Key",
+            "type": "string"
+          },
+          "theme_title": {
+            "title": "Theme Title",
+            "type": "string"
+          },
+          "tier": {
+            "title": "Tier",
+            "type": "integer"
+          },
+          "word": {
+            "title": "Word",
+            "type": "string"
+          },
+          "word_family": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Word Family",
+            "type": "array"
+          },
+          "word_id": {
+            "title": "Word Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "word_id",
+          "word",
+          "part_of_speech",
+          "meaning",
+          "example",
+          "collocation",
+          "word_family",
+          "note_for_indonesian_speakers",
+          "theme_key",
+          "theme_title",
+          "tier"
+        ],
+        "title": "WordCardResponse",
+        "type": "object"
+      },
+      "WordQuestionResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "form_may_change": {
+            "title": "Form May Change",
+            "type": "boolean"
+          },
+          "kind": {
+            "enum": [
+              "meaning",
+              "gap",
+              "collocation"
+            ],
+            "title": "Kind",
+            "type": "string"
+          },
+          "options": {
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 4,
+            "minItems": 2,
+            "title": "Options",
+            "type": "array"
+          },
+          "text": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Text"
+          },
+          "word": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Word"
+          }
+        },
+        "required": [
+          "kind",
+          "word",
+          "text",
+          "form_may_change",
+          "options"
+        ],
+        "title": "WordQuestionResponse",
+        "type": "object"
+      },
+      "WordsSummaryResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "due_today": {
+            "title": "Due Today",
+            "type": "integer"
+          },
+          "due_tomorrow": {
+            "title": "Due Tomorrow",
+            "type": "integer"
+          },
+          "finished_total": {
+            "title": "Finished Total",
+            "type": "integer"
+          },
+          "learned_today": {
+            "title": "Learned Today",
+            "type": "integer"
+          },
+          "learned_total": {
+            "title": "Learned Total",
+            "type": "integer"
+          },
+          "words_in_list": {
+            "title": "Words In List",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "learned_today",
+          "learned_total",
+          "due_today",
+          "due_tomorrow",
+          "finished_total",
+          "words_in_list"
+        ],
+        "title": "WordsSummaryResponse",
+        "type": "object"
+      },
+      "WordsTodayResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "list_key": {
+            "title": "List Key",
+            "type": "string"
+          },
+          "list_revision": {
+            "title": "List Revision",
+            "type": "integer"
+          },
+          "local_date": {
+            "format": "date",
+            "title": "Local Date",
+            "type": "string"
+          },
+          "new_words": {
+            "items": {
+              "$ref": "#/components/schemas/NewWordResponse"
+            },
+            "title": "New Words",
+            "type": "array"
+          },
+          "review_intervals_days": {
+            "items": {
+              "type": "integer"
+            },
+            "title": "Review Intervals Days",
+            "type": "array"
+          },
+          "reviews": {
+            "items": {
+              "$ref": "#/components/schemas/ReviewWordResponse"
+            },
+            "title": "Reviews",
+            "type": "array"
+          },
+          "summary": {
+            "$ref": "#/components/schemas/WordsSummaryResponse"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          },
+          "words_per_day": {
+            "title": "Words Per Day",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "list_key",
+          "list_revision",
+          "title",
+          "local_date",
+          "words_per_day",
+          "review_intervals_days",
+          "new_words",
+          "reviews",
+          "summary"
+        ],
+        "title": "WordsTodayResponse",
         "type": "object"
       },
       "WorkedExampleSection": {
@@ -38064,6 +38433,248 @@
           }
         ],
         "summary": "Get authenticated objective-English lesson progress and retry counts",
+        "tags": [
+          "english"
+        ]
+      }
+    },
+    "/api/v1/english/words/answers": {
+      "post": {
+        "operationId": "submitEnglishWordAnswer",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SubmitWordAnswerRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WordAnswerResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Request Entity Too Large"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Too Many Requests"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Internal Server Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Mark one new-word check or review answer and move the word on its review ladder",
+        "tags": [
+          "english"
+        ]
+      }
+    },
+    "/api/v1/english/words/today": {
+      "get": {
+        "operationId": "getEnglishWordsToday",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WordsTodayResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Request Entity Too Large"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Too Many Requests"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Internal Server Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Today's new words and the words due for review, without answers",
         "tags": [
           "english"
         ]
