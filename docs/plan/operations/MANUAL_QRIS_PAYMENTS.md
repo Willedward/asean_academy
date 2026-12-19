@@ -1,11 +1,18 @@
 # Manual QRIS payments
 
-How William and Alvaro take payments for the beta. There is no payment provider: parents pay a static QRIS code and
-send a screenshot, and one founder checks it against the bank app. One approval is enough.
+How William and Alvaro take payments for the beta. There is no payment provider: parents pay a static QRIS code or
+transfer to a bank account (staff choose which), and send a screenshot, and one founder checks it against the bank app. One approval is enough.
 
 ## Before the first payment
 
 1. **Admin › Payments › Plans and settings.**
+   - **How parents pay:** choose **QRIS image** or **Bank transfer**. For bank transfer, fill in the bank name, the
+     account number (digits only; spaces and dashes are removed), the account holder name and, optionally, a short
+     note such as "Account in the name of …, NextScholar co-founder". The details live in the database, never in
+     code. Admin refuses bank transfer until all three are filled in, and refuses to empty one while it is on. Every
+     change is kept in the payment audit trail (who, when, old and new value); account numbers there and in the logs
+     show only their last four digits. Payments are open only when the chosen way to pay is set up (the QRIS image,
+     or all three bank details) and at least one plan is on sale; the panel says which.
    - Upload the QRIS image (JPEG, PNG or WebP, up to 2 MB). Until it is set, the payment page says payments aren't
      open yet.
    - Add the plans, in rupiah:
@@ -20,16 +27,30 @@ send a screenshot, and one founder checks it against the bank app. One approval 
 
 ## What the parent does
 
-On `/pay` they pick a plan, scan the QRIS code, type the amount shown, then send the child's email (twice), their
+On `/pay` (English, or Bahasa Indonesia with the ID switch or `/pay?lang=id`) they pick a plan and see the exact
+amount to pay. With QRIS they scan the code and type that amount; with bank transfer they see the bank, the account
+number and the amount, each with a Copy button, and "Please transfer this exact amount, including the last 3 digits,
+so we can match your payment". Then they send the child's email (twice), their
 name and WhatsApp number, optionally their own email, the parent agreement and the screenshot. They get a private status link. They should save
 it: it is the only way back to the payment, and only they have it.
+
+### The unique amount
+
+Every amount the page shows carries a unique 3-digit code from 001 to 999: Rp 299.000 becomes, say, Rp 299.047. The
+code is held for that parent for three days from when the page shows it (a reload keeps the same amount), and is
+never given to another payment of that plan that is waiting for approval or was rejected and can still be re-sent,
+nor to any amount another waiting payment asks for. Upgrades get a code on top of the difference. The code is only
+for matching: it is not counted as money paid towards the plan when working out an upgrade. Payments sent from a page
+opened before codes existed have no code and the plain price. If a parent submits after their three days ran out and
+the code went to someone else, Admin flags **Same amount as another pending payment**.
 
 ## Approving
 
 Open **Admin › Payments** (content and academic admins). Payments awaiting approval come first.
 
 1. Open the screenshot. Find the same payment in the bank app by amount, payer name, time and transaction number.
-   The card shows the method: **QRIS** or **Overseas transfer**. For an overseas transfer, find it in Wise or the
+   The card shows the exact amount and its **unique code** (the last three digits): one bank statement line of exactly
+   that amount is this family's. The card shows the method: **QRIS**, **Bank transfer** or **Overseas transfer**. For an overseas transfer, find it in Wise or the
    bank account you named instead; the receipt is checked the same way.
 2. Watch the flags:
    - **Same screenshot as another payment:** someone reused a screenshot. Check both.
