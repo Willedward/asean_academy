@@ -696,9 +696,9 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** Plans, the beta end date and whether a QRIS image is set */
+        /** Plans, the beta end date, the way to pay and its QRIS image or bank details */
         get: operations["getPaymentSettings"];
-        /** Set the date free beta access ends */
+        /** Set the beta end date, the way to pay (QRIS or bank transfer), bank details and overseas details */
         put: operations["updatePaymentSettings"];
         post?: never;
         delete?: never;
@@ -2704,6 +2704,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/payments/amount": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Public: the unique amount to pay for a plan or an upgrade, held for three days */
+        post: operations["getPaymentAmount"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/payments/options": {
         parameters: {
             query?: never;
@@ -3723,6 +3740,8 @@ export interface components {
             access_starts_at: string | null;
             /** Admin Note */
             admin_note: string | null;
+            /** Amount Code */
+            amount_code: number | null;
             /** Amount Idr */
             amount_idr: number;
             /** Birth Month */
@@ -3738,6 +3757,8 @@ export interface components {
             decided_at: string | null;
             /** Decided By Email */
             decided_by_email: string | null;
+            /** Duplicate Amount */
+            duplicate_amount: boolean;
             /** Duplicate Screenshot */
             duplicate_screenshot: boolean;
             /** Email Kind */
@@ -3774,7 +3795,7 @@ export interface components {
              * Payment Method
              * @enum {string}
              */
-            payment_method: "qris" | "overseas_transfer";
+            payment_method: "qris" | "bank_transfer" | "overseas_transfer";
             /**
              * Plan Kind
              * @enum {string}
@@ -4085,6 +4106,34 @@ export interface components {
             timezone: string;
             totals: components["schemas"]["UsageTotals"];
         };
+        /** AmountHold */
+        AmountHold: {
+            /** Amount Code */
+            amount_code: number;
+            /** Amount Idr */
+            amount_idr: number;
+            /** Base Amount Idr */
+            base_amount_idr: number;
+            /**
+             * Expires At
+             * Format: date-time
+             */
+            expires_at: string;
+            /** Hold Token */
+            hold_token: string;
+        };
+        /** AmountRequest */
+        AmountRequest: {
+            /** Hold Token */
+            hold_token?: string | null;
+            /**
+             * Plan Id
+             * Format: uuid
+             */
+            plan_id: string;
+            /** Upgrade Token */
+            upgrade_token?: string | null;
+        };
         /** AnswerLockState */
         AnswerLockState: {
             /** Answer Locked */
@@ -4216,6 +4265,20 @@ export interface components {
             spread: number;
             /** Title */
             title: string;
+        };
+        /**
+         * BankDetails
+         * @description What a parent needs to transfer to the bank account staff set in Admin. Plain text, never HTML.
+         */
+        BankDetails: {
+            /** Account Holder */
+            account_holder: string;
+            /** Account Number */
+            account_number: string;
+            /** Bank Name */
+            bank_name: string;
+            /** Note */
+            note: string | null;
         };
         /** BatchReviewProgress */
         BatchReviewProgress: {
@@ -8885,10 +8948,16 @@ export interface components {
         };
         /** PaymentOptions */
         PaymentOptions: {
+            bank: components["schemas"]["BankDetails"] | null;
             /** Notice Version */
             notice_version: string;
             /** Overseas Details */
             overseas_details: string | null;
+            /**
+             * Payment Method
+             * @enum {string}
+             */
+            payment_method: "qris" | "bank_transfer";
             /** Payments Open */
             payments_open: boolean;
             /** Plans */
@@ -8898,12 +8967,27 @@ export interface components {
         };
         /** PaymentSettingsView */
         PaymentSettingsView: {
+            /** Bank Account Holder */
+            bank_account_holder: string | null;
+            /** Bank Account Number */
+            bank_account_number: string | null;
+            /** Bank Name */
+            bank_name: string | null;
+            /** Bank Note */
+            bank_note: string | null;
             /** Beta Ends On */
             beta_ends_on: string | null;
             /** Overseas Details */
             overseas_details: string | null;
             /** Overseas Enabled */
             overseas_enabled: boolean;
+            /**
+             * Payment Method
+             * @enum {string}
+             */
+            payment_method: "qris" | "bank_transfer";
+            /** Payments Open */
+            payments_open: boolean;
             /** Plans */
             plans: components["schemas"]["AdminPlan"][];
             /** Qris Set */
@@ -8972,6 +9056,8 @@ export interface components {
              * @constant
              */
             agreed_tutor: true;
+            /** Amount Hold Token */
+            amount_hold_token?: string | null;
             /** Child Email */
             child_email: string;
             /** Child Email Confirm */
@@ -8988,7 +9074,7 @@ export interface components {
              * @default qris
              * @enum {string}
              */
-            payment_method: "qris" | "overseas_transfer";
+            payment_method: "qris" | "bank_transfer" | "overseas_transfer";
             /**
              * Plan Id
              * Format: uuid
@@ -10093,12 +10179,22 @@ export interface components {
          * @description Only the fields sent are changed.
          */
         SettingsUpdate: {
+            /** Bank Account Holder */
+            bank_account_holder?: string | null;
+            /** Bank Account Number */
+            bank_account_number?: string | null;
+            /** Bank Name */
+            bank_name?: string | null;
+            /** Bank Note */
+            bank_note?: string | null;
             /** Beta Ends On */
             beta_ends_on?: string | null;
             /** Overseas Details */
             overseas_details?: string | null;
             /** Overseas Enabled */
             overseas_enabled?: boolean | null;
+            /** Payment Method */
+            payment_method?: ("qris" | "bank_transfer") | null;
         };
         /** SolutionPartResponse */
         SolutionPartResponse: {
@@ -10802,12 +10898,14 @@ export interface components {
              * @default false
              */
             agreed_tutor: boolean;
+            /** Amount Hold Token */
+            amount_hold_token?: string | null;
             /**
              * Payment Method
              * @default qris
              * @enum {string}
              */
-            payment_method: "qris" | "overseas_transfer";
+            payment_method: "qris" | "bank_transfer" | "overseas_transfer";
             /**
              * Plan Id
              * Format: uuid
@@ -28269,6 +28367,111 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["SubmissionResult"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Request Entity Too Large */
+            413: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Too Many Requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+        };
+    };
+    getPaymentAmount: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AmountRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AmountHold"];
                 };
             };
             /** @description Bad Request */

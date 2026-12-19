@@ -1,8 +1,11 @@
-"""Manual QRIS payments for the beta.
+"""Manual QRIS and bank-transfer payments for the beta.
 
-A parent opens the public payment page (no sign-in), picks a plan, pays the static QRIS code shown there,
-and submits the child's email, their own name and WhatsApp number, the parent agreement and a screenshot.
+A parent opens the public payment page (no sign-in), picks a plan, pays the static QRIS code or transfers to the
+bank account shown there (staff choose which in Admin), and submits the child's email, their own name and WhatsApp number, the parent agreement and a screenshot.
 They get a private status link. A founder matches the screenshot against the bank app and approves it.
+
+Every amount the page shows carries a unique 3-digit code (Rp 299.000 becomes Rp 299.047), held for the parent
+from the moment the amount is shown, so one bank statement line matches one family.
 
 Approval adds access for the child's email. If the child has no account yet, it creates the usual student
 invitation through the same code path admins use, so sign-up and onboarding are unchanged.
@@ -76,15 +79,25 @@ PAYMENT_TRACK = "sec3-entry"  # maths enrolment; English is open to signed-in le
 MAX_PENDING_PER_EMAIL = 3
 REFERENCE_ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"
 OPEN_STATUSES = ("awaiting_approval",)
+# The highest amount a payment may ask for (the payment_requests check).
+MAX_AMOUNT_IDR = 100_000_000
+# How long a parent keeps the unique amount the page showed them. A late submission still uses its code.
+HOLD_LIFETIME = timedelta(days=3)
+HOLD_RETENTION = timedelta(days=30)
+BANK_FIELDS = ("bank_name", "bank_account_number", "bank_account_holder")
 
 POLICIES["payment_submit_ip"] = RateLimitPolicy("payment_submit_ip", 10, 60 * 60, "ip")
 POLICIES["payment_submit_email"] = RateLimitPolicy("payment_submit_email", 5, 24 * 60 * 60, "payment-email")
 POLICIES["payment_status_ip"] = RateLimitPolicy("payment_status_ip", 120, 60 * 60, "ip")
+# Each new amount holds one of 999 codes for three days, so new holds are limited per address.
+POLICIES["payment_amount_ip"] = RateLimitPolicy("payment_amount_ip", 30, 60 * 60, "ip")
 
 PaymentStatus = Literal["awaiting_approval", "approved", "rejected", "refunded", "expired"]
 PlanKind = Literal["monthly", "until_test"]
 ImageType = Literal["image/jpeg", "image/png", "image/webp"]
-PaymentMethod = Literal["qris", "overseas_transfer"]
+PaymentMethod = Literal["qris", "bank_transfer", "overseas_transfer"]
+# The way to pay that staff switch on in Admin.
+ActiveMethod = Literal["qris", "bank_transfer"]
 
 
 class PaymentError(Exception):
@@ -156,6 +169,8 @@ class PaymentSubmission(ParentDetails):
     agreed_tutor: Literal[True]
     # Any receipt image is accepted for either method.
     payment_method: PaymentMethod = "qris"
+    # The hold for the unique amount the page showed. Pages from before unique amounts send none.
+    amount_hold_token: str | None = Field(default=None, min_length=20, max_length=200)
     screenshot: ImageUpload
     website: str = Field(default="", max_length=200)  # Honeypot: people leave it empty.
 
@@ -182,14 +197,44 @@ class PublicPlan(ApiModel):
     test_date: date | None
 
 
+class BankDetails(ApiModel):
+    """What a parent needs to transfer to the bank account staff set in Admin. Plain text, never HTML."""
+
+    bank_name: str
+    account_number: str
+    account_holder: str
+    note: str | None
+
+
 class PaymentOptions(ApiModel):
     payments_open: bool
+    # How parents pay: the QRIS image, or the bank account in `bank`.
+    payment_method: ActiveMethod
+    bank: BankDetails | None
     # Changes when an admin uploads a new QRIS image, so pages can refresh it.
     qris_version: str | None
     plans: list[PublicPlan]
     notice_version: str
     # Plain text for parents outside Indonesia, only while staff have it switched on. Never HTML.
     overseas_details: str | None
+
+
+class AmountRequest(ApiModel):
+    plan_id: UUID
+    # For an upgrade: the token from the parent's private status link.
+    upgrade_token: str | None = Field(default=None, min_length=20, max_length=200)
+    # The hold the page got before, kept so a reload shows the same amount.
+    hold_token: str | None = Field(default=None, min_length=20, max_length=200)
+
+
+class AmountHold(ApiModel):
+    hold_token: str
+    # 1 to 999, added to the price.
+    amount_code: int
+    base_amount_idr: int
+    # What to transfer, code included.
+    amount_idr: int
+    expires_at: datetime
 
 
 class PaymentStatusView(ApiModel):
@@ -234,6 +279,10 @@ class AdminPayment(ApiModel):
     plan_label: str
     test_date: date | None
     amount_idr: int
+    # The unique code in amount_idr (its last three digits), for matching the bank statement. Null before codes.
+    amount_code: int | None
+    # Another payment awaiting approval asks for the same amount.
+    duplicate_amount: bool
     upgrade_of_reference: str | None
     payment_method: PaymentMethod
     birth_month: str | None
@@ -336,6 +385,7 @@ class UpgradeSubmission(StatusLookup):
     plan_id: UUID
     agreed_tutor: bool = False
     payment_method: PaymentMethod = "qris"
+    amount_hold_token: str | None = Field(default=None, min_length=20, max_length=200)
     screenshot: ImageUpload
     website: str = Field(default="", max_length=200)  # Honeypot.
 
@@ -347,6 +397,13 @@ class PaymentSettingsView(ApiModel):
     qris_updated_at: datetime | None
     overseas_enabled: bool
     overseas_details: str | None
+    payment_method: ActiveMethod
+    bank_name: str | None
+    bank_account_number: str | None
+    bank_account_holder: str | None
+    bank_note: str | None
+    # The chosen way to pay is set up and at least one plan is on sale.
+    payments_open: bool
 
 
 class SettingsUpdate(ApiModel):
@@ -355,6 +412,31 @@ class SettingsUpdate(ApiModel):
     beta_ends_on: date | None = None
     overseas_enabled: bool | None = None
     overseas_details: str | None = Field(default=None, max_length=2000)
+    payment_method: ActiveMethod | None = None
+    # Send an empty value to clear one. The bank fields cannot be empty while bank transfer is on.
+    bank_name: str | None = Field(default=None, max_length=80)
+    bank_account_number: str | None = Field(default=None, max_length=40)
+    bank_account_holder: str | None = Field(default=None, max_length=120)
+    bank_note: str | None = Field(default=None, max_length=300)
+
+    @field_validator("bank_name", "bank_account_holder", "bank_note")
+    @classmethod
+    def tidy_line(cls, value: str | None) -> str | None:
+        if value is None:
+            return None
+        return " ".join(value.split()) or None
+
+    @field_validator("bank_account_number")
+    @classmethod
+    def account_digits(cls, value: str | None) -> str | None:
+        if value is None:
+            return None
+        digits = re.sub(r"[\s.\-]", "", value)
+        if not digits:
+            return None
+        if not re.fullmatch(r"[0-9]{5,30}", digits):
+            raise ValueError("Use only the digits of the account number (5 to 30).")
+        return digits
 
     @field_validator("overseas_details")
     @classmethod
@@ -386,6 +468,29 @@ def decode_image(upload: ImageUpload) -> bytes:
     if not signatures[upload.media_type]:
         raise PaymentError("image_type_invalid", "Upload a JPEG, PNG or WebP image.", 415)
     return data
+
+
+def mask_account(number: str | None) -> str | None:
+    """An account number for logs and the audit trail: only the last four digits show."""
+    if not number:
+        return number
+    return "*" * max(len(number) - 4, 0) + number[-4:]
+
+
+def method_ready(settings: dict) -> bool:
+    """The way to pay that staff switched on is set up: a QRIS image, or all three bank details."""
+    if settings["payment_method"] == "bank_transfer":
+        return all(settings.get(field) for field in BANK_FIELDS)
+    return bool(settings["qris_set"])
+
+
+def pick_amount_code(base_amount: int, taken_codes: set[int], taken_amounts: set[int], choose=secrets.choice) -> int | None:
+    """A code from 1 to 999 that no open payment or hold for this plan uses, and that makes an amount no other
+    open payment asks for. None when every code is taken."""
+    free = [code for code in range(1, 1000)
+            if code not in taken_codes and base_amount + code not in taken_amounts
+            and base_amount + code <= MAX_AMOUNT_IDR]
+    return choose(free) if free else None
 
 
 def _digest(token: str) -> str:
@@ -421,6 +526,14 @@ def _csv_cell(value) -> str:
     return "'" + text if text[:1] in ("=", "+", "-", "@", "\t", "\r") else text
 
 
+# Only what the payment page needs; never the QRIS image itself.
+SETTINGS_SELECT = """
+    select qris_sha256, qris_image is not null as qris_set, overseas_enabled, overseas_details,
+           overseas_enabled and overseas_details is not null as overseas, payment_method,
+           bank_name, bank_account_number, bank_account_holder, bank_note
+    from payment_settings where id
+"""
+
 ADMIN_SELECT = """
     select r.*, p.display_name as student_name, p.id as account_id,
            (select u.reference from payment_requests u where u.id = r.upgrade_of) as upgrade_of_reference,
@@ -433,7 +546,10 @@ ADMIN_SELECT = """
                      on b.sha256 = a.sha256 and b.payment_request_id <> a.payment_request_id
                    where a.payment_request_id = r.id) as duplicate_screenshot,
            exists (select 1 from payment_requests o where o.child_email = r.child_email and o.id <> r.id
-                     and o.status = 'awaiting_approval') as other_pending_for_email
+                     and o.status = 'awaiting_approval') as other_pending_for_email,
+           r.amount_code is not null and exists (
+               select 1 from payment_requests o where o.amount_idr = r.amount_idr and o.id <> r.id
+                 and o.status = 'awaiting_approval') as duplicate_amount
     from payment_requests r
     left join lateral (select id, display_name from profiles
                        where lower(btrim(email)) = r.child_email and role = 'student' limit 1) p on true
@@ -469,6 +585,10 @@ class ManualPaymentRepository:
                where r.id = s.payment_request_id and r.status <> 'awaiting_approval' and r.decided_at < %s""",
             (now - SCREENSHOT_RETENTION,),
         ).rowcount
+        connection.execute(
+            "delete from payment_amount_holds where expires_at < %s and (used_at is null or used_at < %s)",
+            (now - HOLD_RETENTION, now - HOLD_RETENTION),
+        )
         return {"expired_requests": expired, "deleted_screenshots": purged}
 
     def purge(self, now: datetime | None = None) -> dict[str, int]:
@@ -479,18 +599,21 @@ class ManualPaymentRepository:
 
     def options(self) -> dict:
         with self._connect() as connection:
-            settings = connection.execute(
-                """select qris_sha256, qris_image is not null as qris_set, overseas_enabled, overseas_details
-                   from payment_settings where id"""
-            ).fetchone()
+            settings = connection.execute(SETTINGS_SELECT).fetchone()
             plans = connection.execute(
                 """select id as plan_id, kind, tier, label, price_idr, test_date from payment_plans
                    where active and (test_date is null or test_date >= current_date)
                    order by kind, tier, test_date nulls first, price_idr"""
             ).fetchall()
+        ready = method_ready(settings)
+        bank = settings["payment_method"] == "bank_transfer"
         return {
-            "payments_open": bool(settings["qris_set"]) and bool(plans),
-            "qris_version": settings["qris_sha256"][:12] if settings["qris_sha256"] else None,
+            "payments_open": ready and bool(plans),
+            "payment_method": settings["payment_method"],
+            "bank": {"bank_name": settings["bank_name"], "account_number": settings["bank_account_number"],
+                     "account_holder": settings["bank_account_holder"], "note": settings["bank_note"]}
+            if bank and ready else None,
+            "qris_version": settings["qris_sha256"][:12] if settings["qris_sha256"] and not bank else None,
             "plans": plans,
             "notice_version": PRIVACY_NOTICE_VERSION,
             "overseas_details": settings["overseas_details"] if settings["overseas_enabled"] else None,
@@ -508,14 +631,7 @@ class ManualPaymentRepository:
         token = status_token(self.secret, payment_id) if body.parent_email else secrets.token_urlsafe(32)
         with self._connect() as connection:
             self.housekeeping(connection)
-            settings = connection.execute(
-                """select qris_image is null as missing, overseas_enabled and overseas_details is not null as overseas
-                   from payment_settings where id"""
-            ).fetchone()
-            if settings["missing"]:
-                raise PaymentError("payments_not_open", "Payments are not open yet.", 409)
-            if body.payment_method == "overseas_transfer" and not settings["overseas"]:
-                raise PaymentError("overseas_unavailable", "Paying from outside Indonesia isn't offered right now.", 409)
+            self._open_settings(connection, body.payment_method)
             plan = connection.execute(
                 """select * from payment_plans where id = %s and active
                    and (test_date is null or test_date >= current_date)""",
@@ -535,19 +651,120 @@ class ManualPaymentRepository:
                     "There are already payments waiting for this email. We will check them soon.",
                     409,
                 )
+            code, amount = self._use_hold(connection, body.amount_hold_token, plan["id"], None) \
+                or (None, plan["price_idr"])
             row = connection.execute(
                 """insert into payment_requests (id, status_token_sha256, reference, child_email, parent_name,
                        parent_whatsapp, parent_email, birth_month, parent_agreed_on, parent_notice_version, plan_id,
-                       plan_kind, plan_tier, plan_label, test_date, amount_idr, payment_method, submitted_at)
-                   values (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, now())
+                       plan_kind, plan_tier, plan_label, test_date, amount_idr, amount_code, payment_method,
+                       submitted_at)
+                   values (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, now())
                    returning id, reference""",
                 (payment_id, _digest(token), _reference(), body.child_email, body.parent_name, body.parent_whatsapp,
                  body.parent_email, f"{body.parent_agreement.birth_month}-01", body.parent_agreement.agreed_on,
                  PRIVACY_NOTICE_VERSION, plan["id"], plan["kind"], plan["tier"], plan["label"], plan["test_date"],
-                 plan["price_idr"], body.payment_method),
+                 amount, code, body.payment_method),
             ).fetchone()
             self._store_screenshot(connection, row["id"], body.screenshot.media_type, image)
         return {"status_token": token, "reference": row["reference"]}
+
+    @staticmethod
+    def _open_settings(connection, method: str) -> dict:
+        settings = connection.execute(SETTINGS_SELECT).fetchone()
+        if not method_ready(settings):
+            raise PaymentError("payments_not_open", "Payments are not open yet.", 409)
+        if method == "overseas_transfer" and not settings["overseas"]:
+            raise PaymentError("overseas_unavailable", "Paying from outside Indonesia isn't offered right now.", 409)
+        return settings
+
+    @staticmethod
+    def _taken(connection, plan_id, now: datetime, exclude_hold=None) -> tuple[set[int], set[int]]:
+        """Codes used by this plan's open payments and live holds, and the amounts every open payment or live hold
+        asks for. A rejected payment stays open while the parent can still send a new screenshot."""
+        rows = connection.execute(
+            """select plan_id, amount_code, amount_idr from payment_requests
+               where status in ('awaiting_approval', 'rejected')
+               union all
+               select plan_id, amount_code, amount_idr from payment_amount_holds
+               where used_at is null and expires_at > %s and id is distinct from %s""",
+            (now, exclude_hold),
+        ).fetchall()
+        codes = {row["amount_code"] for row in rows if row["plan_id"] == plan_id and row["amount_code"] is not None}
+        return codes, {row["amount_idr"] for row in rows}
+
+    def amount_hold(self, body: AmountRequest, now: datetime | None = None) -> dict:
+        """The unique amount to pay for a plan (or an upgrade to it), held for the parent for three days.
+
+        Sending the hold the page already has keeps the same amount, unless the price changed or the code went to
+        someone else after the hold ran out.
+        """
+        now = now or datetime.now(UTC)
+        with self._connect() as connection:
+            self.housekeeping(connection, now)
+            self._open_settings(connection, "qris")
+            plan = connection.execute(
+                """select * from payment_plans where id = %s and active
+                   and (test_date is null or test_date >= current_date)""",
+                (body.plan_id,),
+            ).fetchone()
+            if plan is None:
+                raise PaymentError("plan_unavailable", "That plan is no longer available. Reload the page.", 409)
+            upgrade_of, base = None, plan["price_idr"]
+            if body.upgrade_token:
+                root = self._root(connection, body.upgrade_token)
+                current = self.current_plan(connection, root["id"], now)
+                if current is None:
+                    raise PaymentError("upgrade_plan_ended", "This plan isn't active, so there is nothing to upgrade.", 409)
+                try:
+                    base = quote_upgrade(current, self._target(plan), now).amount_idr
+                except UpgradeNotAllowed as exc:
+                    raise PaymentError(exc.code, str(exc), 409) from exc
+                upgrade_of = root["id"]
+            # One family at a time picks a code, so two pages never get the same amount.
+            connection.execute("select pg_advisory_xact_lock(hashtextextended('payment-amount-codes', 0))")
+            expires = now + HOLD_LIFETIME
+            if body.hold_token:
+                hold = connection.execute(
+                    "select * from payment_amount_holds where hold_token_sha256 = %s and used_at is null for update",
+                    (_digest(body.hold_token),),
+                ).fetchone()
+                if hold and hold["plan_id"] == plan["id"] and hold["upgrade_of"] == upgrade_of \
+                        and hold["amount_idr"] - hold["amount_code"] == base:
+                    codes, amounts = self._taken(connection, plan["id"], now, hold["id"])
+                    if hold["amount_code"] not in codes and hold["amount_idr"] not in amounts:
+                        connection.execute("update payment_amount_holds set expires_at = %s where id = %s",
+                                           (expires, hold["id"]))
+                        return {"hold_token": body.hold_token, "amount_code": hold["amount_code"],
+                                "base_amount_idr": base, "amount_idr": hold["amount_idr"], "expires_at": expires}
+            codes, amounts = self._taken(connection, plan["id"], now)
+            code = pick_amount_code(base, codes, amounts)
+            if code is None:
+                raise PaymentError("amount_codes_busy",
+                                   "Many families are paying right now. Please try again in an hour.", 503)
+            token = secrets.token_urlsafe(32)
+            connection.execute(
+                """insert into payment_amount_holds (hold_token_sha256, plan_id, upgrade_of, amount_code, amount_idr,
+                       expires_at) values (%s, %s, %s, %s, %s, %s)""",
+                (_digest(token), plan["id"], upgrade_of, code, base + code, expires),
+            )
+        return {"hold_token": token, "amount_code": code, "base_amount_idr": base, "amount_idr": base + code,
+                "expires_at": expires}
+
+    @staticmethod
+    def _use_hold(connection, token: str | None, plan_id, upgrade_of) -> tuple[int, int] | None:
+        """The code and exact amount of the hold the page showed, marked used. A hold that ran out still counts:
+        the parent may already have paid that amount. Admin flags it if another payment now asks the same."""
+        if not token:
+            return None
+        hold = connection.execute(
+            "select * from payment_amount_holds where hold_token_sha256 = %s for update", (_digest(token),)
+        ).fetchone()
+        if hold is None or hold["used_at"] is not None or hold["plan_id"] != plan_id \
+                or hold["upgrade_of"] != upgrade_of:
+            raise PaymentError("amount_hold_invalid",
+                               "The amount to pay has changed. Reload the page to see the new amount.", 409)
+        connection.execute("update payment_amount_holds set used_at = now() where id = %s", (hold["id"],))
+        return hold["amount_code"], hold["amount_idr"]
 
     @staticmethod
     def _store_screenshot(connection, payment_id, media_type: str, image: bytes) -> None:
@@ -657,6 +874,8 @@ class ManualPaymentRepository:
             "plan_label": row["plan_label"],
             "test_date": row["test_date"],
             "amount_idr": row["amount_idr"],
+            "amount_code": row["amount_code"],
+            "duplicate_amount": row["duplicate_amount"],
             "upgrade_of_reference": row["upgrade_of_reference"],
             "payment_method": row["payment_method"],
             "birth_month": row["birth_month"].strftime("%Y-%m") if row["birth_month"] else None,
@@ -761,7 +980,7 @@ class ManualPaymentRepository:
     def current_plan(connection, root_id, now: datetime) -> CurrentPlan | None:
         """The plan a first payment opened, with the upgrades approved on it, or None when it has no live access."""
         rows = connection.execute(
-            """select r.id, r.upgrade_of, r.plan_kind, r.plan_tier, r.amount_idr, g.starts_at, g.ends_at
+            """select r.id, r.upgrade_of, r.plan_kind, r.plan_tier, r.amount_idr, r.amount_code, g.starts_at, g.ends_at
                from payment_requests r join payment_access_grants g on g.payment_request_id = r.id
                where (r.id = %s or r.upgrade_of = %s) and r.status = 'approved' and g.revoked_at is null
                order by r.decided_at, r.created_at""",
@@ -772,7 +991,8 @@ class ManualPaymentRepository:
         plan = CurrentPlan(
             kind=rows[-1]["plan_kind"],
             tier=max((row["plan_tier"] for row in rows), key=TIER_RANK.__getitem__),
-            paid_idr=sum(row["amount_idr"] for row in rows),
+            # The unique codes are for matching bank statements, not part of the price.
+            paid_idr=sum(row["amount_idr"] - (row["amount_code"] or 0) for row in rows),
             starts_at=min(row["starts_at"] for row in rows),
             ends_at=max(row["ends_at"] for row in rows),
         )
@@ -826,14 +1046,7 @@ class ManualPaymentRepository:
         with self._connect() as connection:
             self.housekeeping(connection)
             root = self._root(connection, body.token, lock=True)
-            settings = connection.execute(
-                """select qris_image is null as missing, overseas_enabled and overseas_details is not null as overseas
-                   from payment_settings where id"""
-            ).fetchone()
-            if settings["missing"]:
-                raise PaymentError("payments_not_open", "Payments are not open yet.", 409)
-            if body.payment_method == "overseas_transfer" and not settings["overseas"]:
-                raise PaymentError("overseas_unavailable", "Paying from outside Indonesia isn't offered right now.", 409)
+            self._open_settings(connection, body.payment_method)
             plan = connection.execute(
                 """select * from payment_plans where id = %s and active
                    and (test_date is null or test_date >= current_date)""",
@@ -855,16 +1068,19 @@ class ManualPaymentRepository:
             except UpgradeNotAllowed as exc:
                 raise PaymentError(exc.code, str(exc), 409) from exc
             token = status_token(self.secret, payment_id) if root["parent_email"] else secrets.token_urlsafe(32)
+            code, amount = self._use_hold(connection, body.amount_hold_token, plan["id"], root["id"]) \
+                or (None, quote.amount_idr)
             row = connection.execute(
                 """insert into payment_requests (id, status_token_sha256, reference, child_email, parent_name,
                        parent_whatsapp, parent_email, birth_month, parent_agreed_on, parent_notice_version, plan_id,
-                       plan_kind, plan_tier, plan_label, test_date, amount_idr, payment_method, upgrade_of, submitted_at)
-                   values (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, now())
+                       plan_kind, plan_tier, plan_label, test_date, amount_idr, amount_code, payment_method,
+                       upgrade_of, submitted_at)
+                   values (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, now())
                    returning id, reference""",
                 (payment_id, _digest(token), _reference(), root["child_email"], root["parent_name"],
                  root["parent_whatsapp"], root["parent_email"], root["birth_month"], root["parent_agreed_on"],
                  root["parent_notice_version"], plan["id"], plan["kind"], plan["tier"], plan["label"],
-                 plan["test_date"], quote.amount_idr, body.payment_method, root["id"]),
+                 plan["test_date"], amount, code, body.payment_method, root["id"]),
             ).fetchone()
             self._store_screenshot(connection, row["id"], body.screenshot.media_type, image)
         return {"status_token": token, "reference": row["reference"]}
@@ -1103,7 +1319,7 @@ class ManualPaymentRepository:
         writer = csv.writer(out)
         columns = ["reference", "status", "created_at", "submitted_at", "decided_at", "decided_by_email",
                    "child_email", "parent_name", "parent_whatsapp", "parent_email", "plan_label", "plan_kind", "plan_tier", "test_date",
-                   "amount_idr", "upgrade_of_reference", "payment_method", "access_starts_at", "access_ends_at", "access_revoked_at", "rejection_reason",
+                   "amount_idr", "amount_code", "upgrade_of_reference", "payment_method", "access_starts_at", "access_ends_at", "access_revoked_at", "rejection_reason",
                    "admin_note"]
         writer.writerow(columns)
         for row in rows:
@@ -1121,13 +1337,16 @@ class ManualPaymentRepository:
     def _settings(connection) -> dict:
         row = connection.execute(
             """select beta_ends_on, qris_image is not null as qris_set, qris_updated_at, overseas_enabled,
-                      overseas_details from payment_settings where id"""
+                      overseas_details, payment_method, bank_name, bank_account_number, bank_account_holder,
+                      bank_note, current_date as today from payment_settings where id"""
         ).fetchone()
         plans = connection.execute(
             """select id as plan_id, kind, tier, label, price_idr, test_date, active, created_at, updated_at
                from payment_plans order by active desc, kind, test_date nulls first, created_at"""
         ).fetchall()
-        return {**row, "plans": plans}
+        today = row.pop("today")
+        on_sale = any(plan["active"] and (plan["test_date"] is None or plan["test_date"] >= today) for plan in plans)
+        return {**row, "plans": plans, "payments_open": method_ready(row) and on_sale}
 
     def create_plan(self, admin, body: PlanCreate, request_id: str) -> dict:
         with self._connect() as connection:
@@ -1164,17 +1383,41 @@ class ManualPaymentRepository:
 
     def update_settings(self, admin, body: SettingsUpdate, request_id: str) -> dict:
         changes = {key: getattr(body, key) for key in body.model_fields_set}
-        if changes.get("overseas_enabled") is None:
-            changes.pop("overseas_enabled", None)  # The switch is on or off, never empty.
+        for switch in ("overseas_enabled", "payment_method"):
+            if changes.get(switch) is None:
+                changes.pop(switch, None)  # A switch always has a value, never empty.
         with self._connect() as connection:
-            for column, value in changes.items():  # Column names come from the model, not the request.
+            before = connection.execute(
+                """select beta_ends_on, overseas_enabled, overseas_details, payment_method, bank_name,
+                          bank_account_number, bank_account_holder, bank_note, qris_image is not null as qris_set
+                   from payment_settings where id for update"""
+            ).fetchone()
+            changes = {key: value for key, value in changes.items() if before[key] != value}
+            merged = {**before, **changes}
+            if merged["payment_method"] == "bank_transfer" and not method_ready(merged):
+                raise PaymentError("bank_details_incomplete",
+                                   "Fill in the bank name, account number and account holder to use bank transfer.",
+                                   422)
+            if changes.get("payment_method") == "qris" and not before["qris_set"]:
+                raise PaymentError("qris_missing", "Upload the QRIS image before switching to QRIS.", 422)
+            if changes:
+                # One statement, so the bank-details check sees the method and the details together.
+                # Column names come from the model, not the request.
                 connection.execute(
-                    psycopg.sql.SQL("update payment_settings set {} = %s, updated_by = %s, updated_at = now() where id")
-                    .format(psycopg.sql.Identifier(column)),
-                    (value, admin.learner_id),
+                    psycopg.sql.SQL("update payment_settings set {}, updated_by = %s, updated_at = now() where id")
+                    .format(psycopg.sql.SQL(", ").join(
+                        psycopg.sql.SQL("{} = %s").format(psycopg.sql.Identifier(column)) for column in changes)),
+                    (*changes.values(), admin.learner_id),
                 )
-            self._audit(connection, admin, "settings_update", request_id,
-                        details={key: None if value is None else str(value) for key, value in changes.items()})
+                # Who and when are the event's actor and time. Account numbers keep only their last four digits.
+                self._audit(connection, admin, "settings_update", request_id,
+                            details={key: {"from": _shown(key, before[key]), "to": _shown(key, value)}
+                                     for key, value in changes.items()})
+                LOGGER.info("payment_settings_updated", extra={
+                    "request_id": request_id, "fields": sorted(changes),
+                    "payment_method": merged["payment_method"],
+                    "bank_account": mask_account(merged["bank_account_number"]),
+                })
             return self._settings(connection)
 
     def set_qris(self, admin, media_type: str, image: bytes, request_id: str) -> dict:
@@ -1187,6 +1430,13 @@ class ManualPaymentRepository:
             )
             self._audit(connection, admin, "qris_upload", request_id, details={"sha256": digest})
             return self._settings(connection)
+
+
+def _shown(key: str, value) -> str | None:
+    """A settings value as the audit trail keeps it."""
+    if value is None:
+        return None
+    return mask_account(value) if key == "bank_account_number" else str(value)
 
 
 # ---------------------------------------------------------------------------------------------- routes
@@ -1263,6 +1513,13 @@ def payment_options(request: Request) -> PaymentOptions:
             summary="Public: the QRIS code parents pay")
 def qris_image(request: Request) -> Response:
     return _image(*_safe(lambda: _repository(request).qris_image()))
+
+
+@router.post("/payments/amount", operation_id="getPaymentAmount", response_model=AmountHold,
+             summary="Public: the unique amount to pay for a plan or an upgrade, held for three days")
+def payment_amount(body: AmountRequest, request: Request) -> AmountHold:
+    _limit(request, "payment_amount_ip", _address(request))
+    return _safe(lambda: _repository(request).amount_hold(body))
 
 
 @router.post("/payments", operation_id="submitPayment", response_model=SubmissionResult, status_code=201,
@@ -1389,14 +1646,14 @@ def record_manual_payment(body: ManualPayment, request: Request, administrator: 
 
 
 @router.get("/admin/payment-settings", operation_id="getPaymentSettings", response_model=PaymentSettingsView,
-            summary="Plans, the beta end date and whether a QRIS image is set")
+            summary="Plans, the beta end date, the way to pay and its QRIS image or bank details")
 def payment_settings(request: Request, administrator: AdminLearnerDependency) -> PaymentSettingsView:
     del administrator
     return _repository(request).settings()
 
 
 @router.put("/admin/payment-settings", operation_id="updatePaymentSettings", response_model=PaymentSettingsView,
-            summary="Set the date free beta access ends")
+            summary="Set the beta end date, the way to pay (QRIS or bank transfer), bank details and overseas details")
 def update_payment_settings(body: SettingsUpdate, request: Request, administrator: AdminLearnerDependency,
                             _rate_limit: AdminWriteRateLimitDependency) -> PaymentSettingsView:
     return _safe(lambda: _repository(request).update_settings(administrator, body, current_request_id(request)))

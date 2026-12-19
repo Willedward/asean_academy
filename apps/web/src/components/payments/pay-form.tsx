@@ -4,7 +4,9 @@ import { type FormEvent, useEffect, useState } from "react";
 
 import { B, Logo } from "@/living-islands/screens/signup/signup-parts";
 import {
+  type AmountHold,
   amountDigits,
+  type BankDetails,
   formatDate,
   paymentCall,
   type PaymentOptions,
@@ -19,7 +21,7 @@ export function statusLink(token: string): string {
   return `/pay/status#t=${encodeURIComponent(token)}`;
 }
 
-export function CopyButton({ text, label }: { text: string; label: string }) {
+export function CopyButton({ text, label, copied: copiedLabel = "Copied" }: { text: string; label: string; copied?: string }) {
   const [copied, setCopied] = useState(false);
   return (
     <button
@@ -32,7 +34,7 @@ export function CopyButton({ text, label }: { text: string; label: string }) {
         });
       }}
     >
-      {copied ? "Copied" : label}
+      {copied ? copiedLabel : label}
     </button>
   );
 }
@@ -61,15 +63,115 @@ export function pickPlan(plans: PublicPlan[], choice?: PlanChoice): string | nul
   return match?.plan_id ?? null;
 }
 
+export type Lang = "en" | "id";
+export type Say = (en: string, id: string) => string;
+export const sayer = (lang: Lang): Say => (en, id) => (lang === "id" ? id : en);
+
+const HOLD_KEY = "ns-pay-hold:";
+
+/** The unique amount for a plan (or an upgrade to it). The browser keeps the hold so a reload shows the same amount. */
+export function useAmountHold(planId: string | null, upgradeToken?: string): { hold: AmountHold | null; error: string | null } {
+  const [state, setState] = useState<{ key: string; hold: AmountHold | null; error: string | null } | null>(null);
+  const key = planId ? `${HOLD_KEY}${upgradeToken ? "upgrade:" : ""}${planId}` : "";
+  useEffect(() => {
+    if (!planId) return;
+    let gone = false;
+    let saved: string | null = null;
+    try { saved = window.sessionStorage.getItem(key); } catch { /* Private mode: no saved hold. */ }
+    paymentCall<AmountHold>("payments/amount", { plan_id: planId, upgrade_token: upgradeToken ?? null, hold_token: saved }).then(
+      (hold) => {
+        if (gone) return;
+        try { window.sessionStorage.setItem(key, hold.hold_token); } catch { /* Not kept; a reload gets a new amount. */ }
+        setState({ key, hold, error: null });
+      },
+      (caught: unknown) => { if (!gone) setState({ key, hold: null, error: caught instanceof Error ? caught.message : String(caught) }); },
+    );
+    return () => { gone = true; };
+  }, [key, planId, upgradeToken]);
+  return state?.key === key ? { hold: state.hold, error: state.error } : { hold: null, error: null };
+}
+
+/** The exact amount, code included, with its own Copy button. */
+export function ExactAmount({ amount, say, testId, typed }: { amount: number; say: Say; testId: string; typed?: boolean }) {
+  return (
+    <div className={B.soft}>
+      <p>{typed ? say("Type exactly this amount", "Ketik tepat sejumlah ini") : say("Transfer exactly this amount", "Transfer tepat sejumlah ini")}</p>
+      <p className="text-[34px]! font-bold! leading-tight! tracking-[-0.01em]" data-testid={testId}>{rupiah(amount)}</p>
+      <div className={B.row}><CopyButton copied={say("Copied", "Tersalin")} label={say("Copy amount", "Salin jumlah")} text={amountDigits(amount)} /></div>
+      <p className="font-semibold" data-testid="exact-amount-note">
+        {say("Please transfer this exact amount, including the last 3 digits, so we can match your payment",
+          "Mohon transfer tepat sejumlah ini, termasuk 3 angka terakhir, agar pembayaran Anda mudah kami cocokkan")}
+      </p>
+    </div>
+  );
+}
+
+/** The bank account staff set in Admin. Plain text: React escapes it. */
+export function BankTransferDetails({ bank, say }: { bank: BankDetails; say: Say }) {
+  return (
+    <dl className="m-0 grid grid-cols-[auto_1fr] items-center gap-x-4 gap-y-2 text-[15px] [&_dd]:m-0 [&_dd]:[overflow-wrap:anywhere] [&_dt]:text-[#6b675e]" data-testid="bank-details">
+      <dt>{say("Bank", "Bank")}</dt><dd className="font-semibold">{bank.bank_name}</dd>
+      <dt>{say("Account number", "Nomor rekening")}</dt>
+      <dd className="flex flex-wrap items-center gap-2">
+        <span className="text-[20px] font-bold tracking-[0.02em]" data-testid="bank-account-number">{bank.account_number}</span>
+        <CopyButton copied={say("Copied", "Tersalin")} label={say("Copy account number", "Salin nomor rekening")} text={bank.account_number} />
+      </dd>
+      <dt>{say("Account holder", "Atas nama")}</dt><dd className="font-semibold">{bank.account_holder}</dd>
+      {bank.note ? <><dt>{say("Note", "Catatan")}</dt><dd>{bank.note}</dd></> : null}
+    </dl>
+  );
+}
+
+/** Step 2: how to pay, with the unique amount. QRIS or bank transfer, whichever staff switched on. */
+export function PayInstructions({ options, amount, say, testId = "pay-amount" }: {
+  options: PaymentOptions; amount: number; say: Say; testId?: string;
+}) {
+  if (options.payment_method === "bank_transfer" && options.bank) {
+    return (
+      <>
+        <BankTransferDetails bank={options.bank} say={say} />
+        <ExactAmount amount={amount} say={say} testId={testId} />
+        <ol className="m-0 flex list-decimal flex-col gap-1 pl-5 text-[15px] leading-[1.5]">
+          <li>{say("Open your bank app and transfer to the account above.", "Buka aplikasi bank Anda dan transfer ke rekening di atas.")}</li>
+          <li>{say("Type the exact amount above, then send.", "Ketik jumlah tepat di atas, lalu kirim.")}</li>
+          <li>{say("Take a screenshot of the success screen and upload it below.", "Ambil tangkapan layar bukti transfer dan unggah di bawah.")}</li>
+        </ol>
+        <p className={B.fine}>{say("We check it and open the plan within 1–2 days.", "Kami memeriksanya dan membuka paket Anda dalam 1–2 hari.")}</p>
+      </>
+    );
+  }
+  return (
+    <>
+      {/* eslint-disable-next-line @next/next/no-img-element -- served by the API, not a static asset */}
+      <img
+        alt="NextScholar QRIS code"
+        className="mx-auto block w-full max-w-[320px] rounded-[12px] border border-[#e4e1d8]"
+        src={`/api/v1/payments/qris-image?v=${options.qris_version ?? ""}`}
+      />
+      <ExactAmount amount={amount} say={say} testId={testId} typed />
+      <ol className="m-0 flex list-decimal flex-col gap-1 pl-5 text-[15px] leading-[1.5]">
+        <li>{say("Open your bank or e-wallet app and scan the code.", "Buka aplikasi bank atau e-wallet Anda dan pindai kodenya.")}</li>
+        <li>{say("Type the amount above, then pay.", "Ketik jumlah di atas, lalu bayar.")}</li>
+        <li>{say("Take a screenshot of the success screen. It should show the time and the transaction number.", "Ambil tangkapan layar bukti pembayaran. Harus terlihat waktu dan nomor transaksinya.")}</li>
+      </ol>
+      <p className={B.fine}>{say("We check it and open the plan within 1–2 days.", "Kami memeriksanya dan membuka paket Anda dalam 1–2 hari.")}</p>
+    </>
+  );
+}
+
 /** The public payment page: pick a plan, pay the QRIS code, send the details and the screenshot. No sign-in. */
-export function PayForm({ onSubmitted, choice }: { onSubmitted?: (result: SubmissionResult) => void; choice?: PlanChoice }) {
+export function PayForm({ onSubmitted, choice, lang: initialLang = "en" }: {
+  onSubmitted?: (result: SubmissionResult) => void; choice?: PlanChoice; lang?: Lang;
+}) {
+  const [lang, setLang] = useState<Lang>(initialLang);
+  const say = sayer(lang);
   const wantTier = choice?.tier;
   const wantKind = choice?.kind;
   const [options, setOptions] = useState<PaymentOptions | null>(null);
   const [planId, setPlanId] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
-  const [method, setMethod] = useState<"qris" | "overseas_transfer">("qris");
+  const [overseas, setOverseas] = useState(false);
   const [file, setFile] = useState<File | null>(null);
 
   useEffect(() => {
@@ -86,6 +188,7 @@ export function PayForm({ onSubmitted, choice }: { onSubmitted?: (result: Submis
   }, [wantTier, wantKind]);
 
   const plan = options?.plans.find((item) => item.plan_id === planId) ?? null;
+  const { hold, error: holdError } = useAmountHold(options?.payments_open && plan ? plan.plan_id : null);
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -95,6 +198,7 @@ export function PayForm({ onSubmitted, choice }: { onSubmitted?: (result: Submis
     if (childEmail.toLowerCase() !== String(form.get("child_email_confirm") ?? "").trim().toLowerCase()) {
       return setError("The two email addresses do not match.");
     }
+    if (!hold) return setError("Wait for the amount to pay to show, then try again.");
     if (!file?.size) return setError("Add the screenshot of your payment.");
     setBusy(true);
     setError(null);
@@ -111,7 +215,8 @@ export function PayForm({ onSubmitted, choice }: { onSubmitted?: (result: Submis
         parent_agreement: { birth_month: String(form.get("birth_month") ?? ""), agreed_on: today() },
         agreed_privacy: form.get("agreed_privacy") === "on",
         agreed_tutor: form.get("agreed_tutor") === "on",
-        payment_method: options?.overseas_details ? method : "qris",
+        payment_method: options?.overseas_details && overseas ? "overseas_transfer" : (options?.payment_method ?? "qris"),
+        amount_hold_token: hold.hold_token,
         screenshot,
         website: String(form.get("website") ?? ""),
       });
@@ -124,8 +229,14 @@ export function PayForm({ onSubmitted, choice }: { onSubmitted?: (result: Submis
   }
 
   return (
-    <main className={B.main}>
-      <Logo />
+    <main className={B.main} lang={lang}>
+      <div className="flex items-center gap-2">
+        <Logo />
+        <span className="ml-auto inline-flex gap-1" role="group" aria-label={say("Language", "Bahasa")}>
+          <button aria-pressed={lang === "en"} className={B.btnG} onClick={() => setLang("en")} type="button">EN</button>
+          <button aria-pressed={lang === "id"} className={B.btnG} onClick={() => setLang("id")} type="button">ID</button>
+        </span>
+      </div>
       <h1 className={B.h1}>Subscribe to NextScholar</h1>
       {error && <p className={B.err} role="alert">{error}</p>}
       {!options && !error && <p role="status">Loading…</p>}
@@ -166,28 +277,18 @@ export function PayForm({ onSubmitted, choice }: { onSubmitted?: (result: Submis
           </section>
 
           {plan && (
-            <section className={B.card} aria-labelledby="pay-qris">
-              <h2 className={B.h2} id="pay-qris">2. Pay with QRIS</h2>
-              {/* eslint-disable-next-line @next/next/no-img-element -- served by the API, not a static asset */}
-              <img
-                alt="NextScholar QRIS code"
-                className="mx-auto block w-full max-w-[320px] rounded-[12px] border border-[#e4e1d8]"
-                src={`/api/v1/payments/qris-image?v=${options.qris_version ?? ""}`}
-              />
-              <div className={B.soft}>
-                <p>Type exactly this amount</p>
-                <p className="text-[34px]! font-bold! leading-tight! tracking-[-0.01em]" data-testid="pay-amount">
-                  {rupiah(plan.price_idr)}
-                </p>
-                <div className={B.row}><CopyButton label="Copy amount" text={amountDigits(plan.price_idr)} /></div>
-              </div>
-              <ol className="m-0 flex list-decimal flex-col gap-1 pl-5 text-[15px] leading-[1.5]">
-                <li>Open your bank or e-wallet app and scan the code.</li>
-                <li>Type the amount above, then pay.</li>
-                <li>Take a screenshot of the success screen. It should show the time and the transaction number.</li>
-              </ol>
-              {options.overseas_details ? (
-                <OverseasDetails details={options.overseas_details} method={method} onMethod={setMethod} price={plan.price_idr} />
+            <section className={B.card} aria-labelledby="pay-how">
+              <h2 className={B.h2} id="pay-how">
+                {options.payment_method === "bank_transfer"
+                  ? say("2. Pay by bank transfer", "2. Bayar dengan transfer bank")
+                  : say("2. Pay with QRIS", "2. Bayar dengan QRIS")}
+              </h2>
+              {holdError && <p className={B.err} role="alert">{holdError}</p>}
+              {!hold && !holdError && <p role="status">{say("Getting your amount…", "Menyiapkan jumlah pembayaran…")}</p>}
+              {hold && <PayInstructions amount={hold.amount_idr} options={options} say={say} />}
+              {hold && options.overseas_details ? (
+                <OverseasDetails details={options.overseas_details} method={overseas ? "overseas_transfer" : "qris"}
+                  onMethod={(next) => setOverseas(next === "overseas_transfer")} price={hold.amount_idr} />
               ) : null}
             </section>
           )}
@@ -231,7 +332,7 @@ export function PayForm({ onSubmitted, choice }: { onSubmitted?: (result: Submis
                 </label>
                 {/* People never see this; forms that fill it in are ignored. */}
                 <input aria-hidden="true" autoComplete="off" className="hidden" name="website" tabIndex={-1} />
-                <button className={B.btnWide} disabled={busy} type="submit">{busy ? "Sending…" : "I've paid"}</button>
+                <button className={B.btnWide} disabled={busy || !hold} type="submit">{busy ? "Sending…" : "I've paid"}</button>
                 <p className={B.fine}>Only the NextScholar team sees your screenshot. We delete it 90 days after we check it.</p>
               </form>
             </section>
@@ -260,7 +361,7 @@ export function OverseasDetails({ details, method, onMethod, price }: {
       <label className="flex items-start gap-3 text-[15px] leading-[1.45]">
         <input checked={method === "overseas_transfer"} className="mt-1 size-5 flex-none" name="overseas" type="checkbox"
           onChange={(event) => onMethod(event.target.checked ? "overseas_transfer" : "qris")} />
-        <span>I paid with these details instead of QRIS. I&apos;ll upload the transfer receipt below.</span>
+        <span>I paid with these details instead. I&apos;ll upload the transfer receipt below.</span>
       </label>
     </details>
   );

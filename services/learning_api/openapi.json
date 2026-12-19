@@ -1160,6 +1160,17 @@
             ],
             "title": "Admin Note"
           },
+          "amount_code": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Amount Code"
+          },
           "amount_idr": {
             "title": "Amount Idr",
             "type": "integer"
@@ -1206,6 +1217,10 @@
               }
             ],
             "title": "Decided By Email"
+          },
+          "duplicate_amount": {
+            "title": "Duplicate Amount",
+            "type": "boolean"
           },
           "duplicate_screenshot": {
             "title": "Duplicate Screenshot",
@@ -1322,6 +1337,7 @@
           "payment_method": {
             "enum": [
               "qris",
+              "bank_transfer",
               "overseas_transfer"
             ],
             "title": "Payment Method",
@@ -1440,6 +1456,8 @@
           "plan_label",
           "test_date",
           "amount_idr",
+          "amount_code",
+          "duplicate_amount",
           "upgrade_of_reference",
           "payment_method",
           "birth_month",
@@ -2217,6 +2235,82 @@
         "title": "AiUsageReport",
         "type": "object"
       },
+      "AmountHold": {
+        "additionalProperties": false,
+        "properties": {
+          "amount_code": {
+            "title": "Amount Code",
+            "type": "integer"
+          },
+          "amount_idr": {
+            "title": "Amount Idr",
+            "type": "integer"
+          },
+          "base_amount_idr": {
+            "title": "Base Amount Idr",
+            "type": "integer"
+          },
+          "expires_at": {
+            "format": "date-time",
+            "title": "Expires At",
+            "type": "string"
+          },
+          "hold_token": {
+            "title": "Hold Token",
+            "type": "string"
+          }
+        },
+        "required": [
+          "hold_token",
+          "amount_code",
+          "base_amount_idr",
+          "amount_idr",
+          "expires_at"
+        ],
+        "title": "AmountHold",
+        "type": "object"
+      },
+      "AmountRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "hold_token": {
+            "anyOf": [
+              {
+                "maxLength": 200,
+                "minLength": 20,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Hold Token"
+          },
+          "plan_id": {
+            "format": "uuid",
+            "title": "Plan Id",
+            "type": "string"
+          },
+          "upgrade_token": {
+            "anyOf": [
+              {
+                "maxLength": 200,
+                "minLength": 20,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Upgrade Token"
+          }
+        },
+        "required": [
+          "plan_id"
+        ],
+        "title": "AmountRequest",
+        "type": "object"
+      },
       "AnswerLockState": {
         "additionalProperties": false,
         "properties": {
@@ -2590,6 +2684,43 @@
           "rounded_mean"
         ],
         "title": "BandComparison",
+        "type": "object"
+      },
+      "BankDetails": {
+        "additionalProperties": false,
+        "description": "What a parent needs to transfer to the bank account staff set in Admin. Plain text, never HTML.",
+        "properties": {
+          "account_holder": {
+            "title": "Account Holder",
+            "type": "string"
+          },
+          "account_number": {
+            "title": "Account Number",
+            "type": "string"
+          },
+          "bank_name": {
+            "title": "Bank Name",
+            "type": "string"
+          },
+          "note": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Note"
+          }
+        },
+        "required": [
+          "bank_name",
+          "account_number",
+          "account_holder",
+          "note"
+        ],
+        "title": "BankDetails",
         "type": "object"
       },
       "BatchReviewProgress": {
@@ -14990,6 +15121,16 @@
       "PaymentOptions": {
         "additionalProperties": false,
         "properties": {
+          "bank": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/BankDetails"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "notice_version": {
             "title": "Notice Version",
             "type": "string"
@@ -15004,6 +15145,14 @@
               }
             ],
             "title": "Overseas Details"
+          },
+          "payment_method": {
+            "enum": [
+              "qris",
+              "bank_transfer"
+            ],
+            "title": "Payment Method",
+            "type": "string"
           },
           "payments_open": {
             "title": "Payments Open",
@@ -15030,6 +15179,8 @@
         },
         "required": [
           "payments_open",
+          "payment_method",
+          "bank",
           "qris_version",
           "plans",
           "notice_version",
@@ -15041,6 +15192,50 @@
       "PaymentSettingsView": {
         "additionalProperties": false,
         "properties": {
+          "bank_account_holder": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Bank Account Holder"
+          },
+          "bank_account_number": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Bank Account Number"
+          },
+          "bank_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Bank Name"
+          },
+          "bank_note": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Bank Note"
+          },
           "beta_ends_on": {
             "anyOf": [
               {
@@ -15066,6 +15261,18 @@
           },
           "overseas_enabled": {
             "title": "Overseas Enabled",
+            "type": "boolean"
+          },
+          "payment_method": {
+            "enum": [
+              "qris",
+              "bank_transfer"
+            ],
+            "title": "Payment Method",
+            "type": "string"
+          },
+          "payments_open": {
+            "title": "Payments Open",
             "type": "boolean"
           },
           "plans": {
@@ -15098,7 +15305,13 @@
           "qris_set",
           "qris_updated_at",
           "overseas_enabled",
-          "overseas_details"
+          "overseas_details",
+          "payment_method",
+          "bank_name",
+          "bank_account_number",
+          "bank_account_holder",
+          "bank_note",
+          "payments_open"
         ],
         "title": "PaymentSettingsView",
         "type": "object"
@@ -15287,6 +15500,19 @@
             "title": "Agreed Tutor",
             "type": "boolean"
           },
+          "amount_hold_token": {
+            "anyOf": [
+              {
+                "maxLength": 200,
+                "minLength": 20,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Amount Hold Token"
+          },
           "child_email": {
             "maxLength": 320,
             "minLength": 5,
@@ -15330,6 +15556,7 @@
             "default": "qris",
             "enum": [
               "qris",
+              "bank_transfer",
               "overseas_transfer"
             ],
             "title": "Payment Method",
@@ -18207,6 +18434,54 @@
         "additionalProperties": false,
         "description": "Only the fields sent are changed.",
         "properties": {
+          "bank_account_holder": {
+            "anyOf": [
+              {
+                "maxLength": 120,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Bank Account Holder"
+          },
+          "bank_account_number": {
+            "anyOf": [
+              {
+                "maxLength": 40,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Bank Account Number"
+          },
+          "bank_name": {
+            "anyOf": [
+              {
+                "maxLength": 80,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Bank Name"
+          },
+          "bank_note": {
+            "anyOf": [
+              {
+                "maxLength": 300,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Bank Note"
+          },
           "beta_ends_on": {
             "anyOf": [
               {
@@ -18241,6 +18516,21 @@
               }
             ],
             "title": "Overseas Enabled"
+          },
+          "payment_method": {
+            "anyOf": [
+              {
+                "enum": [
+                  "qris",
+                  "bank_transfer"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Payment Method"
           }
         },
         "title": "SettingsUpdate",
@@ -20173,10 +20463,24 @@
             "title": "Agreed Tutor",
             "type": "boolean"
           },
+          "amount_hold_token": {
+            "anyOf": [
+              {
+                "maxLength": 200,
+                "minLength": 20,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Amount Hold Token"
+          },
           "payment_method": {
             "default": "qris",
             "enum": [
               "qris",
+              "bank_transfer",
               "overseas_transfer"
             ],
             "title": "Payment Method",
@@ -27031,7 +27335,7 @@
             "HTTPBearer": []
           }
         ],
-        "summary": "Plans, the beta end date and whether a QRIS image is set",
+        "summary": "Plans, the beta end date, the way to pay and its QRIS image or bank details",
         "tags": [
           "payments"
         ]
@@ -27155,7 +27459,7 @@
             "HTTPBearer": []
           }
         ],
-        "summary": "Set the date free beta access ends",
+        "summary": "Set the beta end date, the way to pay (QRIS or bank transfer), bank details and overseas details",
         "tags": [
           "payments"
         ]
@@ -43196,6 +43500,127 @@
           }
         },
         "summary": "Public: submit a payment with its screenshot; returns the private status token",
+        "tags": [
+          "payments"
+        ]
+      }
+    },
+    "/api/v1/payments/amount": {
+      "post": {
+        "operationId": "getPaymentAmount",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AmountRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AmountHold"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Request Entity Too Large"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Too Many Requests"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Internal Server Error"
+          }
+        },
+        "summary": "Public: the unique amount to pay for a plan or an upgrade, held for three days",
         "tags": [
           "payments"
         ]

@@ -27,10 +27,14 @@ const PUBLIC_PATHS = new Set([
   "health",
   "waitlist",
   "payments",
+  "payments/amount",
   "payments/options",
   "payments/qris-image",
   "payments/status",
   "payments/status/screenshot",
+  // The private status link carries the token these check; parents need no account.
+  "payments/upgrade",
+  "payments/upgrade-options",
 ]);
 
 type Context = { params: Promise<{ path: string[] }> };

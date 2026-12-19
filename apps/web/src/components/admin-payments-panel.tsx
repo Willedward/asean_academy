@@ -28,6 +28,14 @@ const INPUT = "w-full rounded-xl border border-slate-300 bg-white px-3 py-2";
 const LABEL = "flex flex-col gap-1 text-sm font-bold";
 
 const TIER_LABEL: Record<AdminPlan["tier"], string> = { practice: "Practice", practice_tutor: "Practice + AI Tutor" };
+const METHOD_LABEL: Record<AdminPayment["payment_method"], string> = {
+  qris: "QRIS", bank_transfer: "Bank transfer", overseas_transfer: "Overseas transfer",
+};
+
+/** The unique code is the last three digits of the amount: "047". */
+export function amountCode(code: number): string {
+  return String(code).padStart(3, "0");
+}
 
 function message(caught: unknown) {
   return caught instanceof Error ? caught.message : "The change failed.";
@@ -137,14 +145,20 @@ function PaymentCard({ payment, act }: { payment: AdminPayment; act: Act }) {
         ) : <p className="m-0 text-sm text-slate-600">No screenshot kept.</p>}
       </div>
       <div className="space-y-2">
-        <p className="m-0 text-2xl font-extrabold">{rupiah(payment.amount_idr)} <span className="text-base font-semibold text-slate-600">· {payment.plan_label}</span></p>
+        <p className="m-0 text-2xl font-extrabold" data-testid="payment-amount">{rupiah(payment.amount_idr)} <span className="text-base font-semibold text-slate-600">· {payment.plan_label}</span></p>
+        <p className="m-0 text-sm text-slate-700">
+          {payment.amount_code
+            ? <>Unique code <b data-testid="payment-code">{amountCode(payment.amount_code)}</b>: match a bank statement line of exactly {rupiah(payment.amount_idr)}.</>
+            : "No unique code (plain plan price): match by payer name and time."}
+        </p>
         <div className="flex flex-wrap gap-2 text-xs font-bold">
           <span className="rounded-full bg-slate-100 px-2 py-1">{payment.status.replace("_", " ")}</span>
           <span className="rounded-full bg-slate-100 px-2 py-1">{TIER_LABEL[payment.plan_tier]}</span>
           {payment.upgrade_of_reference ? (
             <span className="rounded-full bg-amber-100 px-2 py-1 text-amber-900">Upgrade of {payment.upgrade_of_reference}: approving keeps its end date</span>
           ) : null}
-          <span className="rounded-full bg-sky-100 px-2 py-1 text-sky-900">{payment.payment_method === "overseas_transfer" ? "Overseas transfer" : "QRIS"}</span>
+          <span className="rounded-full bg-sky-100 px-2 py-1 text-sky-900">{METHOD_LABEL[payment.payment_method]}</span>
+          {payment.duplicate_amount ? <span className="rounded-full bg-rose-100 px-2 py-1 text-rose-800">Same amount as another pending payment: check the payer name</span> : null}
           {payment.duplicate_screenshot ? <span className="rounded-full bg-rose-100 px-2 py-1 text-rose-800">Same screenshot as another payment</span> : null}
           {payment.other_pending_for_email ? <span className="rounded-full bg-amber-100 px-2 py-1 text-amber-900">Another pending payment for this child</span> : null}
         </div>
@@ -226,7 +240,13 @@ function SettingsSection({ settings, act }: { settings: PaymentSettingsView; act
   return (
     <section aria-labelledby="payment-settings" className="space-y-6">
       <h2 className="m-0 text-xl font-extrabold" id="payment-settings">Plans and settings</h2>
+      <p className="m-0 text-sm font-bold" role="status">
+        {settings.payments_open
+          ? `Payments are open: parents pay by ${settings.payment_method === "bank_transfer" ? "bank transfer" : "QRIS"}.`
+          : "Payments are closed: set up the chosen way to pay and add an active plan."}
+      </p>
       <div className="grid gap-6 md:grid-cols-2">
+        <PaymentMethodForm act={act} settings={settings} />
         <form className="space-y-3 rounded-2xl border bg-white p-4" onSubmit={(event) => void uploadQris(event)}>
           <h3 className="m-0 font-bold">QRIS image</h3>
           {settings.qris_set ? (
@@ -284,6 +304,42 @@ function SettingsSection({ settings, act }: { settings: PaymentSettingsView; act
         </form>
       </div>
     </section>
+  );
+}
+
+/** How parents pay, and the bank account for bank transfer. Bank details live in the database, never in code. */
+export function PaymentMethodForm({ settings, act }: { settings: PaymentSettingsView; act: Act }) {
+  return (
+    <form className="space-y-3 rounded-2xl border bg-white p-4 md:col-span-2" onSubmit={(event) => {
+      event.preventDefault();
+      const form = new FormData(event.currentTarget);
+      void act(() => adminRequest("payment-settings", {
+        payment_method: text(form, "payment_method"),
+        bank_name: text(form, "bank_name"),
+        bank_account_number: text(form, "bank_account_number"),
+        bank_account_holder: text(form, "bank_account_holder"),
+        bank_note: text(form, "bank_note"),
+      }, "PUT"), "Payment method saved.");
+    }}>
+      <h3 className="m-0 font-bold">How parents pay</h3>
+      <fieldset className="m-0 flex flex-wrap gap-4 border-0 p-0">
+        <legend className="sr-only">Payment method</legend>
+        <label className="flex items-center gap-2 text-sm font-bold">
+          <input defaultChecked={settings.payment_method === "qris"} name="payment_method" type="radio" value="qris" /> QRIS image
+        </label>
+        <label className="flex items-center gap-2 text-sm font-bold">
+          <input defaultChecked={settings.payment_method === "bank_transfer"} name="payment_method" type="radio" value="bank_transfer" /> Bank transfer
+        </label>
+      </fieldset>
+      <p className="m-0 text-sm">For bank transfer, fill in the bank, the account number and the account holder. Parents see them on the payment page with the exact amount to send.</p>
+      <div className="grid gap-3 sm:grid-cols-2">
+        <label className={LABEL}>Bank name<input className={INPUT} defaultValue={settings.bank_name ?? ""} maxLength={80} name="bank_name" placeholder="BCA" /></label>
+        <label className={LABEL}>Account number<input className={INPUT} defaultValue={settings.bank_account_number ?? ""} inputMode="numeric" maxLength={40} name="bank_account_number" /></label>
+        <label className={LABEL}>Account holder name<input className={INPUT} defaultValue={settings.bank_account_holder ?? ""} maxLength={120} name="bank_account_holder" /></label>
+        <label className={LABEL}>Short note (optional)<input className={INPUT} defaultValue={settings.bank_note ?? ""} maxLength={300} name="bank_note" placeholder="Account in the name of …, NextScholar co-founder" /></label>
+      </div>
+      <Button type="submit">Save payment method</Button>
+    </form>
   );
 }
 
