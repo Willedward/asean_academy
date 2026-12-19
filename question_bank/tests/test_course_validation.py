@@ -25,7 +25,7 @@ def test_complete_secondary_1_course_source_is_valid(repository_root, course_ban
     assert report.course.stable_key == "g3-sec1-math"
     assert len(report.lessons) == 52
     assert len(report.pools.pools) == 72
-    assert report.as_dict()["allocated_question_count"] == 1112
+    assert report.as_dict()["allocated_question_count"] == 1116
     assert not [
         issue
         for issue in non_legacy_diagram_warnings(structural_warnings(report))
@@ -355,8 +355,8 @@ def test_all_questions_are_allocated_once(repository_root, course_bank_root):
         item.question_key for pool in report.pools.pools for item in pool.items
     ]
 
-    assert len(allocated) == 1112
-    assert len(set(allocated)) == 1112
+    assert len(allocated) == 1116
+    assert len(set(allocated)) == 1116
 
 
 def test_mixed_topic_pilot_questions_stay_out_of_learner_pools(

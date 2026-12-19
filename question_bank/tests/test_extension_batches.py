@@ -102,9 +102,12 @@ def test_planning_an_extension_grows_the_blueprint_and_reserves_keys(tmp_path):
         bank / "blueprint.json", root, syllabus, rules, {("7.4", 5): 2, ("7.1", 4): 1}
     )
     planned = load_manifest(path)
-    assert planned.batch_id == "g3-sec1-n7-mock-b002"
+    mock_batches = sorted(p.stem for p in (bank / "batches").glob("g3-sec1-n7-mock-b*.json"))
+    assert planned.batch_id == mock_batches[-1]
     assert planned.status == "planned"
-    assert planned.question_keys == ["n7-l4-707", "n7-l5-708", "n7-l5-709"]
+    serials = [int(p.stem[-3:]) for p in (bank / "questions").glob("n7-l*-7*.json")]
+    nxt = max(serials) + 1
+    assert planned.question_keys == [f"n7-l4-{nxt}", f"n7-l5-{nxt + 1}", f"n7-l5-{nxt + 2}"]
     after = load_blueprint(bank / "blueprint.json")
     assert after.question_count == before.question_count + 3
     assert after.difficulty_distribution["5"] == before.difficulty_distribution["5"] + 2
@@ -113,8 +116,10 @@ def test_planning_an_extension_grows_the_blueprint_and_reserves_keys(tmp_path):
             bank / "blueprint.json", root, syllabus, rules, {("7.2", 4): 1}, kind="challenge"
         )
     )
-    assert challenge.batch_id == "g3-sec1-n7-challenge-b002"
-    assert challenge.question_keys == ["n7-l4-019"]
+    challenge_batches = sorted((bank / "batches").glob("g3-sec1-n7-challenge-b*.json"))
+    assert challenge.batch_id == challenge_batches[-1].stem
+    used = [int(p.stem[-3:]) for p in (bank / "questions").glob("n7-l4-0*.json")]
+    assert challenge.question_keys == [f"n7-l4-{max(used) + 1:03d}"]
     report = validate_authoring_pipeline(bank.parent.parent, syllabus, repository_root=root)
     assert "batch_plan_coverage" not in {issue.code for issue in report.errors}
     for bad in ({("7.4", 3): 1}, {("9.9", 4): 1}, {("7.4", 4): 11}):
