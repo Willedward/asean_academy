@@ -205,13 +205,9 @@ def test_papers_use_mock_only_questions_first(papers, catalogue):
         others = [
             i for i in form.items if i.key not in reserve and not builder.is_mixed_key(i.key)
         ]
-        # Only a difficulty-5 gap is left: reserve d5 questions are 7-10 marks, so 20 marks need
-        # one shorter d5 question per paper, a lesson challenge question (no pool lends a d5 one).
-        assert len(others) <= 1
-        for i in others:
-            q = by_key[i.key]
-            assert q.difficulty == 5
-            assert i.borrowed_from or i.key in practice
+        # Every question is mock-only (19 December 2026: four short d5 mock questions closed the
+        # last gap, which lesson challenge questions had filled).
+        assert others == []
         for i in form.items:
             if i.key in reserve:
                 assert i.borrowed_from is None and i.key not in practice
