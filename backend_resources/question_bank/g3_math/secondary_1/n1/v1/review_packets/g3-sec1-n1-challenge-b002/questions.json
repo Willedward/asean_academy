@@ -1,0 +1,720 @@
+[
+  {
+    "schema_version": "1.0.0",
+    "revision": 1,
+    "stable_key": "n1-l4-019",
+    "bank_key": "g3-sec1-n1-v1",
+    "curriculum_version": "g3_math_v1_draft",
+    "school_level": "secondary_1",
+    "topic_code": "N1",
+    "primary_outcome": "1.1",
+    "title": "Three teenagers' ages",
+    "difficulty": 4,
+    "calculator_allowed": false,
+    "question_type": "structured",
+    "status": "draft",
+    "stem": [],
+    "parts": [
+      {
+        "position": 1,
+        "label": null,
+        "prompt": [
+          {
+            "type": "text",
+            "text": "The ages of three teenagers are whole numbers from 13 to 19. The product of their ages is 4080. Find the sum of their ages."
+          }
+        ],
+        "marks": 4,
+        "primary_outcome": "1.1",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "48",
+          "canonical_latex": "48",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": {
+            "canonical": "years",
+            "accepted": [
+              "years"
+            ],
+            "required": false
+          }
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Write 4080 as a product of prime factors."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "inline_math",
+                "latex": "4080=2^4\\times3\\times5\\times17"
+              },
+              {
+                "type": "text",
+                "text": ". One age must be 17, because 17 is prime. Share the other primes between two ages from 13 to 19."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "display_math",
+                "latex": "4080=2^4\\times3\\times5\\times17"
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "One age is 17, and the other two multiply to "
+              },
+              {
+                "type": "inline_math",
+                "latex": "2^4\\times3\\times5=240"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 3,
+            "content": [
+              {
+                "type": "text",
+                "text": "From 13 to 19, only "
+              },
+              {
+                "type": "inline_math",
+                "latex": "15\\times16=240"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 4,
+            "content": [
+              {
+                "type": "display_math",
+                "latex": "15+16+17=48"
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
+      }
+    ],
+    "total_marks": 4,
+    "assets": [],
+    "provenance": {
+      "authoring_method": "original_generated",
+      "style_references": [
+        "Approved December maths pilot",
+        "Singapore Sec 2 Express end-of-year paper style (structure only; no items copied)"
+      ],
+      "created_at": "2026-12-15T00:00:00Z",
+      "authored_by": "Claude",
+      "reviewed_at": null,
+      "reviewed_by": null,
+      "review_notes": null
+    }
+  },
+  {
+    "schema_version": "1.0.0",
+    "revision": 1,
+    "stable_key": "n1-l4-020",
+    "bank_key": "g3-sec1-n1-v1",
+    "curriculum_version": "g3_math_v1_draft",
+    "school_level": "secondary_1",
+    "topic_code": "N1",
+    "primary_outcome": "1.2",
+    "title": "Three flashing lights",
+    "difficulty": 4,
+    "calculator_allowed": false,
+    "question_type": "structured",
+    "status": "draft",
+    "stem": [],
+    "parts": [
+      {
+        "position": 1,
+        "label": null,
+        "prompt": [
+          {
+            "type": "text",
+            "text": "Three lights flash every 12 seconds, every 18 seconds and every 30 seconds. They all flash together at exactly 8:00:00. How many times do they flash together from 8:00:00 to 9:00:00, counting both of these times?"
+          }
+        ],
+        "marks": 4,
+        "primary_outcome": "1.2",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "21",
+          "canonical_latex": "21",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": null
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "They flash together after every common multiple of 12, 18 and 30 seconds. Find the LCM using prime factors."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "The LCM is 180 seconds. Count the multiples of 180 from 0 to 3600, including 0."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "inline_math",
+                "latex": "12=2^2\\times3"
+              },
+              {
+                "type": "text",
+                "text": ", "
+              },
+              {
+                "type": "inline_math",
+                "latex": "18=2\\times3^2"
+              },
+              {
+                "type": "text",
+                "text": ", "
+              },
+              {
+                "type": "inline_math",
+                "latex": "30=2\\times3\\times5"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "LCM "
+              },
+              {
+                "type": "inline_math",
+                "latex": "=2^2\\times3^2\\times5=180"
+              },
+              {
+                "type": "text",
+                "text": " s."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 3,
+            "content": [
+              {
+                "type": "inline_math",
+                "latex": "3600\\div180=20"
+              },
+              {
+                "type": "text",
+                "text": " more times after 8:00:00."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 4,
+            "content": [
+              {
+                "type": "display_math",
+                "latex": "20+1=21"
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
+      }
+    ],
+    "total_marks": 4,
+    "assets": [],
+    "provenance": {
+      "authoring_method": "original_generated",
+      "style_references": [
+        "Approved December maths pilot",
+        "Singapore Sec 2 Express end-of-year paper style (structure only; no items copied)"
+      ],
+      "created_at": "2026-12-15T00:00:00Z",
+      "authored_by": "Claude",
+      "reviewed_at": null,
+      "reviewed_by": null,
+      "review_notes": null
+    }
+  },
+  {
+    "schema_version": "1.0.0",
+    "revision": 1,
+    "stable_key": "n1-l5-008",
+    "bank_key": "g3-sec1-n1-v1",
+    "curriculum_version": "g3_math_v1_draft",
+    "school_level": "secondary_1",
+    "topic_code": "N1",
+    "primary_outcome": "1.2",
+    "title": "Making a perfect cube",
+    "difficulty": 5,
+    "calculator_allowed": false,
+    "question_type": "structured",
+    "status": "draft",
+    "stem": [],
+    "parts": [
+      {
+        "position": 1,
+        "label": null,
+        "prompt": [
+          {
+            "type": "inline_math",
+            "latex": "n"
+          },
+          {
+            "type": "text",
+            "text": " is the smallest positive whole number for which "
+          },
+          {
+            "type": "inline_math",
+            "latex": "588n"
+          },
+          {
+            "type": "text",
+            "text": " is a perfect cube. Find the cube root of "
+          },
+          {
+            "type": "inline_math",
+            "latex": "588n"
+          },
+          {
+            "type": "text",
+            "text": "."
+          }
+        ],
+        "marks": 5,
+        "primary_outcome": "1.2",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "42",
+          "canonical_latex": "42",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": null
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Write 588 as a product of prime factors."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "In a perfect cube every prime appears a multiple of 3 times. "
+              },
+              {
+                "type": "inline_math",
+                "latex": "588=2^2\\times3\\times7^2"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "display_math",
+                "latex": "588=2^2\\times3\\times7^2"
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Each power must reach 3: multiply by "
+              },
+              {
+                "type": "inline_math",
+                "latex": "2\\times3^2\\times7"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 3,
+            "content": [
+              {
+                "type": "display_math",
+                "latex": "n=126"
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 4,
+            "content": [
+              {
+                "type": "display_math",
+                "latex": "588n=2^3\\times3^3\\times7^3"
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 5,
+            "content": [
+              {
+                "type": "text",
+                "text": "Cube root "
+              },
+              {
+                "type": "inline_math",
+                "latex": "=2\\times3\\times7=42"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
+      }
+    ],
+    "total_marks": 5,
+    "assets": [],
+    "provenance": {
+      "authoring_method": "original_generated",
+      "style_references": [
+        "Approved December maths pilot",
+        "Singapore Sec 2 Express end-of-year paper style (structure only; no items copied)"
+      ],
+      "created_at": "2026-12-15T00:00:00Z",
+      "authored_by": "Claude",
+      "reviewed_at": null,
+      "reviewed_by": null,
+      "review_notes": null
+    }
+  },
+  {
+    "schema_version": "1.0.0",
+    "revision": 1,
+    "stable_key": "n1-l4-021",
+    "bank_key": "g3-sec1-n1-v1",
+    "curriculum_version": "g3_math_v1_draft",
+    "school_level": "secondary_1",
+    "topic_code": "N1",
+    "primary_outcome": "1.3",
+    "title": "A cold night",
+    "difficulty": 4,
+    "calculator_allowed": false,
+    "question_type": "structured",
+    "status": "draft",
+    "stem": [],
+    "parts": [
+      {
+        "position": 1,
+        "label": null,
+        "prompt": [
+          {
+            "type": "text",
+            "text": "At 6 pm the temperature is "
+          },
+          {
+            "type": "inline_math",
+            "latex": "-3"
+          },
+          {
+            "type": "text",
+            "text": " °C. It falls by 2.5 °C every hour until midnight. After midnight it rises by 1.5 °C every hour. For how many hours altogether, between 6 pm and 9 am the next day, is the temperature below "
+          },
+          {
+            "type": "inline_math",
+            "latex": "-9"
+          },
+          {
+            "type": "text",
+            "text": " °C?"
+          }
+        ],
+        "marks": 5,
+        "primary_outcome": "1.3",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "9.6",
+          "canonical_latex": "9.6",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": {
+            "canonical": "hours",
+            "accepted": [
+              "hours"
+            ],
+            "required": false
+          }
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Find when the temperature first reaches "
+              },
+              {
+                "type": "inline_math",
+                "latex": "-9"
+              },
+              {
+                "type": "text",
+                "text": " °C, and the temperature at midnight."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "It reaches "
+              },
+              {
+                "type": "inline_math",
+                "latex": "-9"
+              },
+              {
+                "type": "text",
+                "text": " after "
+              },
+              {
+                "type": "inline_math",
+                "latex": "6\\div2.5"
+              },
+              {
+                "type": "text",
+                "text": " hours. At midnight it is "
+              },
+              {
+                "type": "inline_math",
+                "latex": "-3-15=-18"
+              },
+              {
+                "type": "text",
+                "text": " °C; then find how long it takes to rise back to "
+              },
+              {
+                "type": "inline_math",
+                "latex": "-9"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Falling 6 °C takes "
+              },
+              {
+                "type": "inline_math",
+                "latex": "6\\div2.5=2.4"
+              },
+              {
+                "type": "text",
+                "text": " hours, so it is below "
+              },
+              {
+                "type": "inline_math",
+                "latex": "-9"
+              },
+              {
+                "type": "text",
+                "text": " °C from 8:24 pm."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "At midnight: "
+              },
+              {
+                "type": "inline_math",
+                "latex": "-3-2.5\\times6=-18"
+              },
+              {
+                "type": "text",
+                "text": " °C."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 3,
+            "content": [
+              {
+                "type": "text",
+                "text": "Rising from "
+              },
+              {
+                "type": "inline_math",
+                "latex": "-18"
+              },
+              {
+                "type": "text",
+                "text": " to "
+              },
+              {
+                "type": "inline_math",
+                "latex": "-9"
+              },
+              {
+                "type": "text",
+                "text": " takes "
+              },
+              {
+                "type": "inline_math",
+                "latex": "9\\div1.5=6"
+              },
+              {
+                "type": "text",
+                "text": " hours, until 6 am."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 4,
+            "content": [
+              {
+                "type": "text",
+                "text": "From 8:24 pm to midnight is 3.6 hours."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 5,
+            "content": [
+              {
+                "type": "display_math",
+                "latex": "3.6+6=9.6"
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
+      }
+    ],
+    "total_marks": 5,
+    "assets": [],
+    "provenance": {
+      "authoring_method": "original_generated",
+      "style_references": [
+        "Approved December maths pilot",
+        "Singapore Sec 2 Express end-of-year paper style (structure only; no items copied)"
+      ],
+      "created_at": "2026-12-15T00:00:00Z",
+      "authored_by": "Claude",
+      "reviewed_at": null,
+      "reviewed_by": null,
+      "review_notes": null
+    }
+  }
+]

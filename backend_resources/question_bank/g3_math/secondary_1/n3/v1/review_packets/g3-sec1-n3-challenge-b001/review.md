@@ -12,7 +12,7 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 [Open this question in the HTML preview](index.html#n3-l5-006)
 
 - Outcome: `3.3`
-- Difficulty: `5`
+- Difficulty: `3`
 - Marks: `5`
 - Mathematics decision: `pending`
 - Editorial decision: `pending`
@@ -23,7 +23,7 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 [Open this question in the HTML preview](index.html#n3-l4-017)
 
 - Outcome: `3.4`
-- Difficulty: `4`
+- Difficulty: `3`
 - Marks: `4`
 - Mathematics decision: `pending`
 - Editorial decision: `pending`
@@ -34,7 +34,7 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 [Open this question in the HTML preview](index.html#n3-l4-018)
 
 - Outcome: `3.5`
-- Difficulty: `4`
+- Difficulty: `3`
 - Marks: `4`
 - Mathematics decision: `pending`
 - Editorial decision: `pending`
@@ -45,7 +45,7 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 [Open this question in the HTML preview](index.html#n3-l5-007)
 
 - Outcome: `3.6`
-- Difficulty: `5`
+- Difficulty: `3`
 - Marks: `5`
 - Mathematics decision: `pending`
 - Editorial decision: `pending`

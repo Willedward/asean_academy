@@ -627,7 +627,13 @@ def validate_course(
                         )
                     continue
                 seen_challenge = True
-                if pool.type != "lesson_practice" or item.stage != "challenge":
+                # A challenge-batch question re-rated below the challenge range keeps its place
+                # at the end of the pool, at the stage its difficulty field allows.
+                question = question_by_key.get(item.question_key)
+                re_rated = question is not None and question.difficulty not in (
+                    PRACTICE_STAGE_DIFFICULTIES["challenge"]
+                )
+                if pool.type != "lesson_practice" or (item.stage != "challenge" and not re_rated):
                     _issue(
                         report,
                         "error",

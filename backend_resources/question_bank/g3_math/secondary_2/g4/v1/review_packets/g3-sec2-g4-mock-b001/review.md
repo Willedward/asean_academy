@@ -45,7 +45,7 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 [Open this question in the HTML preview](index.html#g4-l5-754)
 
 - Outcome: `4.1`
-- Difficulty: `5`
+- Difficulty: `4`
 - Marks: `8`
 - Mathematics decision: `pending`
 - Editorial decision: `pending`
@@ -56,7 +56,7 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 [Open this question in the HTML preview](index.html#g4-l4-755)
 
 - Outcome: `4.2`
-- Difficulty: `4`
+- Difficulty: `3`
 - Marks: `6`
 - Mathematics decision: `pending`
 - Editorial decision: `pending`
@@ -67,7 +67,7 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 [Open this question in the HTML preview](index.html#g4-l5-756)
 
 - Outcome: `4.3`
-- Difficulty: `5`
+- Difficulty: `4`
 - Marks: `8`
 - Mathematics decision: `pending`
 - Editorial decision: `pending`

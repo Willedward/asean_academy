@@ -23,13 +23,13 @@ def report():
 def test_real_inventory_is_not_approval(report):
     assert report["status"] == "blocked"
     assert report["release_authorized"] is False
-    assert report["snapshots"]["maths"]["questions"] == 2058
+    assert report["snapshots"]["maths"]["questions"] == 2058 + 40 + 32  # + Sec 1 (40) and Sec 2 (32) hard-extension challenges
     assert report["snapshots"]["maths"]["lessons"] == 87
     # Review-only mixed questions belong to the bank inventory, not the learner pool.
     assert report["snapshots"]["maths"]["all_bank_questions"] == BANK_QUESTION_COUNT
     english = report["snapshots"]["english"]
-    assert english["questions"] == 214
-    assert english["scored_parts"] == 882
+    assert english["questions"] == 346
+    assert english["scored_parts"] == 1355
     assert english["lessons"] == 51
     by_id = {check["id"]: check for check in report["checks"]}
     assert by_id["english.source.validation"]["status"] == "pass"

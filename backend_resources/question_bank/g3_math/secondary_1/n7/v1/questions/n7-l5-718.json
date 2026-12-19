@@ -1,0 +1,359 @@
+{
+  "schema_version": "1.0.0",
+  "revision": 1,
+  "stable_key": "n7-l5-718",
+  "bank_key": "g3-sec1-n7-v1",
+  "curriculum_version": "g3_math_v1_draft",
+  "school_level": "secondary_1",
+  "topic_code": "N7",
+  "primary_outcome": "7.3",
+  "title": "Sharing a sack of rice",
+  "difficulty": 5,
+  "calculator_allowed": false,
+  "question_type": "structured",
+  "status": "draft",
+  "stem": [
+    {
+      "type": "text",
+      "text": "A sack of rice is shared by three families. Family P takes "
+    },
+    {
+      "type": "inline_math",
+      "latex": "\\frac{1}{3}"
+    },
+    {
+      "type": "text",
+      "text": " of the rice plus 2 kg. Family Q takes "
+    },
+    {
+      "type": "inline_math",
+      "latex": "\\frac{1}{4}"
+    },
+    {
+      "type": "text",
+      "text": " of what is left plus 3 kg. Family R takes all the rest, which is 2 kg more than family P's share."
+    }
+  ],
+  "parts": [
+    {
+      "position": 1,
+      "label": "a",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "How many kilograms of rice were in the sack?"
+        }
+      ],
+      "marks": 4,
+      "primary_outcome": "7.3",
+      "secondary_outcomes": [],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "51",
+        "canonical_latex": "51",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": {
+          "canonical": "kg",
+          "accepted": [
+            "kg"
+          ],
+          "required": false
+        }
+      },
+      "hints": [
+        {
+          "stage": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Let the sack hold "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x"
+            },
+            {
+              "type": "text",
+              "text": " kg. P takes "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{x}{3}+2"
+            },
+            {
+              "type": "text",
+              "text": ", leaving "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{2x}{3}-2"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Q takes "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{1}{4}\\left(\\frac{2x}{3}-2\\right)+3"
+            },
+            {
+              "type": "text",
+              "text": ". R's share is what is left after Q; set it equal to P's share plus 2."
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "After P: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{2x}{3}-2"
+            },
+            {
+              "type": "text",
+              "text": " kg left."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "R gets "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{3}{4}\\left(\\frac{2x}{3}-2\\right)-3=\\frac{x}{2}-\\frac{9}{2}"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "display_math",
+              "latex": "\\frac{x}{2}-\\frac{9}{2}=\\frac{x}{3}+4"
+            }
+          ]
+        },
+        {
+          "position": 4,
+          "mark_type": "A",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "display_math",
+              "latex": "\\frac{x}{6}=\\frac{17}{2}\\;\\Rightarrow\\;x=51"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "position": 2,
+      "label": "b",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "How many kilograms does family Q take?"
+        }
+      ],
+      "marks": 1,
+      "primary_outcome": "7.3",
+      "secondary_outcomes": [],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "11",
+        "canonical_latex": "11",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": {
+          "canonical": "kg",
+          "accepted": [
+            "kg"
+          ],
+          "required": false
+        }
+      },
+      "hints": [
+        {
+          "stage": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "After P takes 19 kg, 32 kg are left."
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "inline_math",
+              "latex": "\\frac{1}{4}\\times32+3"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "mark_type": "B",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "display_math",
+              "latex": "8+3=11"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "position": 3,
+      "label": "c",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Family R then gives some rice to family Q so that they have equal amounts. How many kilograms does R give?"
+        }
+      ],
+      "marks": 2,
+      "primary_outcome": "7.4",
+      "secondary_outcomes": [],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "5",
+        "canonical_latex": "5",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": {
+          "canonical": "kg",
+          "accepted": [
+            "kg"
+          ],
+          "required": false
+        }
+      },
+      "hints": [
+        {
+          "stage": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "R has "
+            },
+            {
+              "type": "inline_math",
+              "latex": "21"
+            },
+            {
+              "type": "text",
+              "text": " kg and Q has "
+            },
+            {
+              "type": "inline_math",
+              "latex": "11"
+            },
+            {
+              "type": "text",
+              "text": " kg."
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Solve "
+            },
+            {
+              "type": "inline_math",
+              "latex": "11+g=21-g"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "display_math",
+              "latex": "11+g=21-g"
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "mark_type": "A",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "display_math",
+              "latex": "g=5"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "total_marks": 7,
+  "assets": [],
+  "provenance": {
+    "authoring_method": "original_generated",
+    "style_references": [
+      "Approved December maths pilot",
+      "Singapore Sec 2 Express end-of-year paper style (structure only; no items copied)"
+    ],
+    "created_at": "2026-12-15T00:00:00Z",
+    "authored_by": "Claude",
+    "reviewed_at": null,
+    "reviewed_by": null,
+    "review_notes": null
+  }
+}

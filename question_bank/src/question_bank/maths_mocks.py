@@ -108,7 +108,7 @@ def resolve_form(form, catalogue, *, published=True):
         if item.key in reserve:
             if (
                 item.borrowed_from is not None
-                or question.difficulty < 4
+                or question.difficulty < 3
                 or question.calculator_allowed
             ):
                 raise ValueError(f"Mock-reserve question cannot be used like this: {item.key}")
@@ -125,7 +125,7 @@ def resolve_form(form, catalogue, *, published=True):
         elif question.calculator_allowed or item.key in protected:
             raise ValueError(f"Question is not eligible for mocks: {item.key}")
         elif item.key in mixed:
-            if mixed_role(item.key) != "mock":
+            if mixed_role(item.key, question.difficulty) != "mock":
                 raise ValueError(f"Mixed question is reserved for another flow: {item.key}")
         elif item.key not in practice:
             raise ValueError(f"Question is outside ordinary practice: {item.key}")

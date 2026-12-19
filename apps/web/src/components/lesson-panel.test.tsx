@@ -226,7 +226,7 @@ describe("LessonPanel", () => {
     fireEvent.click(button);
 
     await waitFor(() =>
-      expect(startSession).toHaveBeenCalledWith("n1-lesson-01", 9),
+      expect(startSession).toHaveBeenCalledWith("n1-lesson-01", 10),
     );
     expect(navigation.push).toHaveBeenCalledWith(
       "/practice/69284c2d-018f-4ddb-8935-51918af14954",

@@ -99,7 +99,7 @@ def test_exact_content_revisions_are_required_even_when_database_exists(monkeypa
     catalogue = CourseCatalogue(ROOT, allow_drafts=True)
     rows = imported(catalogue)
     result = check_content(database(catalogue, rows), catalogue)
-    assert result["questions"] == 2058
+    assert result["questions"] == 2058 + 40 + 32  # + Sec 1 (40) and Sec 2 (32) hard-extension challenges
     assert result["lessons"] == 87
     assert [course["course_key"] for course in result["courses"]] == [
         "g3-sec1-math",
@@ -149,4 +149,4 @@ def test_release_gate_dict_row_connections_use_values_not_column_names():
     for attribute in ("rows", "english_questions", "english_passages"):
         setattr(stored, attribute, [dict(enumerate(row)) for row in getattr(stored, attribute)])
     stored.current = stored.rows
-    assert check_content(stored, catalogue)["english_questions"] == 214
+    assert check_content(stored, catalogue)["english_questions"] == 346

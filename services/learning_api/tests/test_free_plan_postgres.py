@@ -38,6 +38,8 @@ LOCKED = [
     ("POST", "/api/v1/english/checkpoint-sessions", "english"),
     ("GET", "/api/v1/english/lessons/e1-lesson-01", "english"),
     ("POST", "/api/v1/english/essay-drafts", "english"),
+    ("GET", "/api/v1/english/words/today", "english"),
+    ("POST", "/api/v1/english/words/answers", "english"),
     ("POST", "/api/v1/english/mock-sessions", "mocks"),
     ("POST", "/api/v1/maths-mocks/sessions", "mocks"),
     ("POST", "/api/v1/gat/test-sessions", "gat"),

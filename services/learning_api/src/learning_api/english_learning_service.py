@@ -428,6 +428,16 @@ class EnglishLearningService:
                 "text_type": source.text_type,
                 "paragraphs": source.paragraphs,
                 "attribution": source.attribution,
+                "further_reading": (
+                    None
+                    if source.further_reading is None
+                    else {
+                        "title": source.further_reading.title,
+                        "source": source.further_reading.source,
+                        "url": source.further_reading.url,
+                        "note": source.further_reading.note,
+                    }
+                ),
             }
         word_bank = None
         if question.question_type == "banked_cloze":

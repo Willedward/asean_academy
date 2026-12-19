@@ -136,7 +136,10 @@ class QuestionBatchManifest(Model):
         elif self.extension_kind is not None:
             if self.expected_question_count > EXTENSION_BATCH_MAX_QUESTIONS:
                 raise ValueError(f"A {self.extension_kind} batch must contain 1–10 questions")
-            if any(item.difficulty not in EXTENSION_DIFFICULTIES for item in self.allocation):
+            # Planned as difficulty 4-5; an authored question may later be re-rated lower.
+            if self.status == "planned" and any(
+                item.difficulty not in EXTENSION_DIFFICULTIES for item in self.allocation
+            ):
                 raise ValueError(
                     f"A {self.extension_kind} batch holds only difficulty 4 and 5 questions"
                 )
@@ -609,8 +612,10 @@ def plan_blueprint_batches(
         for level in DIFFICULTY_KEYS
     }
     for question in existing_questions:
+        # Keys continue the sequence of their level digit, which may differ from difficulty.
+        level = int(question.stable_key.split("-")[1][1:])
         suffix = int(question.stable_key.rsplit("-", 1)[1])
-        sequence[question.difficulty] = max(sequence[question.difficulty], suffix + 1)
+        sequence[level] = max(sequence[level], suffix + 1)
     for index, (size, chunk) in enumerate(zip(sizes, batches, strict=True), start=1):
         counts = Counter(chunk)
         question_keys: list[str] = []
@@ -978,7 +983,9 @@ def validate_batch(
             _issue(report, "error", "invalid_reserved_question_key", manifest_path, key)
             continue
         reserved_difficulties[int(match.group(2))] += 1
-    if reserved_difficulties != expected_difficulties:
+    # A planned batch names each key by its difficulty. Once authored, difficulty is the
+    # question's field (checked below as batch_distribution) and may differ from the key.
+    if manifest.status == "planned" and reserved_difficulties != expected_difficulties:
         _issue(
             report,
             "error",

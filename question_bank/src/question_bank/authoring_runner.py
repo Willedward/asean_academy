@@ -72,6 +72,8 @@ def _question_slots(
             for key in manifest.question_keys
         ]
 
+    # Only planned keys reach here: a planned batch names each reserved key by its difficulty
+    # (validate_batch checks this). An authored question's difficulty is its own field.
     keys_by_difficulty: dict[int, list[str]] = defaultdict(list)
     for key in manifest.question_keys:
         keys_by_difficulty[int(key.split("-l", 1)[1].split("-", 1)[0])].append(key)

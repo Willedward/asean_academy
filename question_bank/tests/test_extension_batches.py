@@ -72,6 +72,21 @@ def test_extension_manifests_are_small_hard_and_use_their_key_ranges():
             QuestionBatchManifest.model_validate(payload)
 
 
+def test_an_authored_extension_batch_may_hold_re_rated_questions():
+    # Only planning requires difficulty 4-5; a reviewed question may be re-rated lower.
+    payload = manifest("g3-sec1-n7-mock-b001", ["n7-l4-701"], difficulty=3)
+    payload.update(
+        status="ready_for_review",
+        generator={
+            "provider": "anthropic",
+            "model": "claude",
+            "generator_version": "hard-extension-2026-12",
+            "prompt_version": "math-question-authoring-v2",
+        },
+    )
+    assert QuestionBatchManifest.model_validate(payload).allocation[0].difficulty == 3
+
+
 def test_planning_an_extension_grows_the_blueprint_and_reserves_keys(tmp_path):
     root = tmp_path / "repo"
     bank = root / "backend_resources/question_bank/g3_math/secondary_1/n7/v1"
@@ -87,9 +102,12 @@ def test_planning_an_extension_grows_the_blueprint_and_reserves_keys(tmp_path):
         bank / "blueprint.json", root, syllabus, rules, {("7.4", 5): 2, ("7.1", 4): 1}
     )
     planned = load_manifest(path)
-    assert planned.batch_id == "g3-sec1-n7-mock-b002"
+    mock_batches = sorted(p.stem for p in (bank / "batches").glob("g3-sec1-n7-mock-b*.json"))
+    assert planned.batch_id == mock_batches[-1]
     assert planned.status == "planned"
-    assert planned.question_keys == ["n7-l4-707", "n7-l5-708", "n7-l5-709"]
+    serials = [int(p.stem[-3:]) for p in (bank / "questions").glob("n7-l*-7*.json")]
+    nxt = max(serials) + 1
+    assert planned.question_keys == [f"n7-l4-{nxt}", f"n7-l5-{nxt + 1}", f"n7-l5-{nxt + 2}"]
     after = load_blueprint(bank / "blueprint.json")
     assert after.question_count == before.question_count + 3
     assert after.difficulty_distribution["5"] == before.difficulty_distribution["5"] + 2
@@ -98,8 +116,10 @@ def test_planning_an_extension_grows_the_blueprint_and_reserves_keys(tmp_path):
             bank / "blueprint.json", root, syllabus, rules, {("7.2", 4): 1}, kind="challenge"
         )
     )
-    assert challenge.batch_id == "g3-sec1-n7-challenge-b002"
-    assert challenge.question_keys == ["n7-l4-019"]
+    challenge_batches = sorted((bank / "batches").glob("g3-sec1-n7-challenge-b*.json"))
+    assert challenge.batch_id == challenge_batches[-1].stem
+    used = [int(p.stem[-3:]) for p in (bank / "questions").glob("n7-l4-0*.json")]
+    assert challenge.question_keys == [f"n7-l4-{max(used) + 1:03d}"]
     report = validate_authoring_pipeline(bank.parent.parent, syllabus, repository_root=root)
     assert "batch_plan_coverage" not in {issue.code for issue in report.errors}
     for bad in ({("7.4", 3): 1}, {("9.9", 4): 1}, {("7.4", 4): 11}):
@@ -147,9 +167,16 @@ def test_challenge_questions_end_their_lesson_pool(course_bank_root, tmp_path):
         if item.question_key in challenge
     ]
     assert placed
+    difficulty = {
+        q.stable_key: q.difficulty for b in report.bank_reports.values() for q in b.questions
+    }
     for pool, item in placed:
-        assert pool.type == "lesson_practice" and item.stage == "challenge"
-        assert item.position > len(pool.items) - 2
+        # A challenge question re-rated below 3 (December 2026) keeps its place, at a lower stage.
+        stage = "challenge" if difficulty[item.question_key] >= 3 else "independent"
+        assert pool.type == "lesson_practice" and item.stage == stage
+        # Challenge questions form the tail of the pool (old batches and new ones together).
+        in_pool = sum(other.question_key in challenge for other in pool.items)
+        assert item.position > len(pool.items) - in_pool
     course_root = tmp_path / "course"
     shutil.copytree(SEC1, course_root)
     pool_path = course_root / "question_pools/n7.json"
@@ -180,7 +207,8 @@ def test_mocks_may_use_reserve_questions_but_never_borrow_them():
         for b in r.bank_reports.values()
         for q in b.questions
     }
-    key = sorted(_reserve_keys())[0]
+    # The first reserve question still rated hard after the December 2026 re-rating.
+    key = next(k for k in sorted(_reserve_keys()) if questions[k].difficulty >= 4)
     q = questions[key]
     item = MockItem(key=key, revision=q.revision, sha256=content_hash(q))
     assert resolve_form(form.model_copy(update={"items": [item]}), catalogue, published=False)

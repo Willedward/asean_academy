@@ -7,8 +7,9 @@ import json
 import re
 from datetime import date, datetime
 from typing import Annotated, Literal
+from urllib.parse import urlsplit
 
-from pydantic import BaseModel, ConfigDict, Field, model_validator
+from pydantic import BaseModel, ConfigDict, Field, model_serializer, model_validator
 
 ENGLISH_SCHEMA_VERSION = "1.0.0"
 LESSON_CODE_PATTERN = r"^E[0-9]+\.[0-9]+$"
@@ -478,6 +479,39 @@ class EnglishAssessmentForm(EnglishModel):
         return self
 
 
+# Further-reading links may only point at these long-lived, free-to-read sites.
+FURTHER_READING_HOSTS = frozenset(
+    {
+        "www.gutenberg.org",
+        "www.bbc.co.uk",
+        "www.newsinlevels.com",
+        "en.wikipedia.org",
+        "simple.wikipedia.org",
+    }
+)
+
+
+class FurtherReading(EnglishModel):
+    """An optional "Liked this? Read more" suggestion shown after a practice passage.
+
+    It is enrichment, not assessed text, so it is left out of the passage checksum: a link
+    can be corrected without a new passage revision or re-pinning the questions.
+    """
+
+    title: str = Field(min_length=1, max_length=160)
+    source: str = Field(min_length=1, max_length=80)
+    url: str | None = Field(default=None, pattern=r"^https://[^\s]+$")
+    note: str = Field(min_length=1, max_length=240)
+
+    @model_validator(mode="after")
+    def url_uses_a_known_free_source(self):
+        if self.url is not None and urlsplit(self.url).hostname not in FURTHER_READING_HOSTS:
+            raise ValueError(
+                "Further-reading links must use one of: " + ", ".join(sorted(FURTHER_READING_HOSTS))
+            )
+        return self
+
+
 class EnglishPassage(EnglishModel):
     schema_version: Literal["1.0.0"] = ENGLISH_SCHEMA_VERSION
     revision: int = Field(ge=1)
@@ -489,6 +523,7 @@ class EnglishPassage(EnglishModel):
     content_sha256: str = Field(pattern=r"^[0-9a-f]{64}$")
     status: Literal["draft", "reviewed", "published", "retired"]
     provenance: EnglishProvenance
+    further_reading: FurtherReading | None = None
 
     @model_validator(mode="after")
     def reviewed_content_has_provenance(self):
@@ -497,6 +532,14 @@ class EnglishPassage(EnglishModel):
         if any(not paragraph.strip() for paragraph in self.paragraphs):
             raise ValueError("Passage paragraphs cannot be blank")
         return self
+
+    @model_serializer(mode="wrap")
+    def _omit_missing_further_reading(self, handler):
+        # Passages without a suggestion serialise exactly as before the field existed.
+        data = handler(self)
+        if isinstance(data, dict) and data.get("further_reading") is None:
+            data.pop("further_reading", None)
+        return data
 
 
 def passage_content_hash(passage: EnglishPassage | dict) -> str:

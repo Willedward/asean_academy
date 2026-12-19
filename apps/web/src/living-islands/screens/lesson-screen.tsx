@@ -177,18 +177,19 @@ function LessonInner({ lesson, position, count, plannedTitle, islandLabel, stage
     const r = recall[s.stable_key] ?? { val: "", ok: false, tries: 0 };
     if (!r.val.trim()) return setRecall((x) => ({ ...x, [s.stable_key]: { ...r, msg: "Type your answer first." } }));
     if (live) {
-      /* port slice 2: marked on the server; the typed answer stays while it is checked */
+      /* port slice 2: marked on the server; the typed answer stays while it is checked.
+         Results merge into the latest state so typing done meanwhile is never overwritten. */
       if (r.busy) return;
       setRecall((x) => ({ ...x, [s.stable_key]: { ...r, busy: true, msg: undefined } }));
       void live.checkRecall(s.stable_key, r.val).then(
         ({ correct: right, error, feedback }) => {
-          if (right) { playSfx("right"); setRecall((x) => ({ ...x, [s.stable_key]: { ...r, ok: true, busy: false, msg: undefined, feedback } })); return; }
-          if (error) { setRecall((x) => ({ ...x, [s.stable_key]: { ...r, busy: false, msg: error } })); return; }
+          if (right) { playSfx("right"); setRecall((x) => ({ ...x, [s.stable_key]: { ...(x[s.stable_key] ?? r), ok: true, busy: false, msg: undefined, feedback } })); return; }
+          if (error) { setRecall((x) => ({ ...x, [s.stable_key]: { ...(x[s.stable_key] ?? r), busy: false, msg: error } })); return; }
           playSfx("wrong");
           const tries = r.tries + 1;
-          setRecall((x) => ({ ...x, [s.stable_key]: { ...r, tries, busy: false, msg: tries > 1 ? "Not yet. Look back at the worked example above, then try again." : "Not quite. Check your working and try again." } }));
+          setRecall((x) => ({ ...x, [s.stable_key]: { ...(x[s.stable_key] ?? r), tries, busy: false, msg: tries > 1 ? "Not yet. Look back at the worked example above, then try again." : "Not quite. Check your working and try again." } }));
         },
-        () => setRecall((x) => ({ ...x, [s.stable_key]: { ...r, busy: false, msg: "Could not check that. Try again." } })),
+        () => setRecall((x) => ({ ...x, [s.stable_key]: { ...(x[s.stable_key] ?? r), busy: false, msg: "Could not check that. Try again." } })),
       );
       return;
     }

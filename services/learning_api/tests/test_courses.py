@@ -82,7 +82,7 @@ def test_draft_lesson_returns_authored_sections_without_private_recall_answer():
     assert lesson["practice"] == {
         "lesson_key": "n1-lesson-01",
         "mode": "guided_practice",
-            "question_count": 9,
+            "question_count": 10,
         "available": False,
         "development_available": True,
         "unavailable_reason": "content_not_reviewed",
@@ -248,7 +248,7 @@ def test_secondary_2_authored_units_and_lessons_are_available_in_draft_preview()
     lesson = lesson_response.json()
     assert lesson["course_key"] == "g3-sec2-math"
     assert lesson["unit_key"] == "g3-sec2-g2"
-    assert lesson["practice"]["question_count"] == 16
+    assert lesson["practice"]["question_count"] == 16 + 1  # + one Sec 2 hard-extension challenge
     # Reviewed lessons open for practice; drafts open only in the development preview.
     assert lesson["practice"]["available"] or lesson["practice"]["development_available"]
 
@@ -402,7 +402,7 @@ def test_review_catalogue_exposes_all_authored_questions_and_batch_membership():
         (REPOSITORY_ROOT / "backend_resources/question_bank/g3_math").glob("**/questions/*.json")
     )
 
-    assert len(catalogue.questions) == 1080
+    assert len(catalogue.questions) == 1120
     assert len(catalogue.review_questions) == len(authored_paths)
     assert catalogue.review_question_batches["n2-l1-001"] == "g3-sec1-n2-b001"
     assert catalogue.review_question_batches["n2-l1-007"] == "g3-sec1-n2-b002"

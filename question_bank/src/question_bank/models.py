@@ -286,11 +286,11 @@ class Question(Model):
     @model_validator(mode="after")
     def question_is_consistent(self):
         key_match = re.fullmatch(QUESTION_KEY_PATTERN, self.stable_key)
-        key_topic, key_level, _ = key_match.group(0).split("-")
+        key_topic, _, _ = key_match.group(0).split("-")
         if key_topic.upper() != self.topic_code:
             raise ValueError("Stable-key topic must match topic_code")
-        if int(key_level[1:]) != self.difficulty:
-            raise ValueError("Stable-key level must match difficulty")
+        # The key's level digit records the difficulty the key was planned at and never changes.
+        # ``difficulty`` is authoritative and may be re-rated (William, December 2026).
         expected_bank_prefix = (
             f"g3-sec{self.school_level[-1]}-{self.topic_code.lower()}-v"
         )

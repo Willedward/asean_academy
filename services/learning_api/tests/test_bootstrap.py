@@ -51,9 +51,9 @@ def test_bootstrap_preview_apply_and_repeat_are_safe():
         with psycopg.connect(target) as c:
             assert c.execute("select to_regclass('public.profiles')").fetchone()[0] is None
         result = bootstrap_module.bootstrap(target, apply=True)
-        assert result["questions"] == 2058
-        assert result["english_questions"] == 214
-        assert result["english_passages"] == 78
+        assert result["questions"] == 2058 + 40 + 32  # + Sec 1 (40) and Sec 2 (32) hard-extension challenges
+        assert result["english_questions"] == 346
+        assert result["english_passages"] == 120
         assert result["english"]["outcome_count"] == 51
         assert result["status"] == "current"
         assert bootstrap_module.bootstrap(target, apply=False)["pending_migrations"] == 0
@@ -82,9 +82,9 @@ def test_bootstrap_preview_apply_and_repeat_are_safe():
             assert c.execute("select count(*) from math_question_versions").fetchone()[0] == BANK_QUESTION_COUNT
             assert (
                 c.execute("select count(*) from english_objective_question_versions").fetchone()[0]
-                == 214
+                == 346
             )
-            assert c.execute("select count(*) from english_passage_versions").fetchone()[0] == 78
+            assert c.execute("select count(*) from english_passage_versions").fetchone()[0] == 120
             assert c.execute("select count(*) from course_enrolments").fetchone()[0] == 0
             # The admin content status route returns this report through a closed response model.
             catalogue = bootstrap_module.CourseCatalogue(ROOT, allow_drafts=True)
@@ -107,3 +107,23 @@ def test_content_fingerprint_changes_with_content_and_settings(tmp_path):
     assert bootstrap_module.content_fingerprint(tmp_path, settings={"mixed_islands": True}) != first
     (tmp_path / "backend_resources/a.json").write_text('{"changed": true}')
     assert bootstrap_module.content_fingerprint(tmp_path, settings={"mixed_islands": False}) != first
+
+
+def test_content_fingerprint_covers_the_word_list_and_its_importer(tmp_path):
+    """Words: a changed word list or importer must re-import; an unchanged one must still skip."""
+    word_list = Path("backend_resources/english/v1/word_list/sec3-entry-words-v1.json")
+    importer = Path("question_bank/src/question_bank/english_word_list_repository.py")
+    root = bootstrap_module.REPOSITORY_ROOT
+    for relative in (word_list, importer):
+        target = tmp_path / relative
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes((root / relative).read_bytes())
+    first = bootstrap_module.content_fingerprint(tmp_path, settings={})
+    assert bootstrap_module.content_fingerprint(tmp_path, settings={}) == first
+    for relative in (word_list, importer):
+        target = tmp_path / relative
+        original = target.read_bytes()
+        target.write_bytes(original + b"\n")
+        assert bootstrap_module.content_fingerprint(tmp_path, settings={}) != first, relative
+        target.write_bytes(original)
+    assert bootstrap_module.content_fingerprint(tmp_path, settings={}) == first

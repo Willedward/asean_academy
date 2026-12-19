@@ -1097,6 +1097,8 @@ def student_preview(catalogue: CourseCatalogue, kind: str, stable_key: str) -> d
             "paragraphs": passage.paragraphs,
             "attribution": passage.attribution,
         }
+        if passage.further_reading is not None:
+            content["further_reading"] = passage.further_reading.model_dump(mode="json")
     elif kind == "question":
         content = public_question(item.model)
     elif kind == "lesson":

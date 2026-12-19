@@ -696,9 +696,9 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** Plans, the beta end date and whether a QRIS image is set */
+        /** Plans, the beta end date, the way to pay and its QRIS image or bank details */
         get: operations["getPaymentSettings"];
-        /** Set the date free beta access ends */
+        /** Set the beta end date, the way to pay (QRIS or bank transfer), bank details and overseas details */
         put: operations["updatePaymentSettings"];
         post?: never;
         delete?: never;
@@ -2091,6 +2091,40 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/english/words/answers": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Mark one new-word check or review answer and move the word on its review ladder */
+        post: operations["submitEnglishWordAnswer"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/english/words/today": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Today's new words and the words due for review, without answers */
+        get: operations["getEnglishWordsToday"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/gat/availability": {
         parameters: {
             query?: never;
@@ -2664,6 +2698,23 @@ export interface paths {
         put?: never;
         /** Public: submit a payment with its screenshot; returns the private status token */
         post: operations["submitPayment"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/payments/amount": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Public: the unique amount to pay for a plan or an upgrade, held for three days */
+        post: operations["getPaymentAmount"];
         delete?: never;
         options?: never;
         head?: never;
@@ -3689,6 +3740,8 @@ export interface components {
             access_starts_at: string | null;
             /** Admin Note */
             admin_note: string | null;
+            /** Amount Code */
+            amount_code: number | null;
             /** Amount Idr */
             amount_idr: number;
             /** Birth Month */
@@ -3704,6 +3757,8 @@ export interface components {
             decided_at: string | null;
             /** Decided By Email */
             decided_by_email: string | null;
+            /** Duplicate Amount */
+            duplicate_amount: boolean;
             /** Duplicate Screenshot */
             duplicate_screenshot: boolean;
             /** Email Kind */
@@ -3740,7 +3795,7 @@ export interface components {
              * Payment Method
              * @enum {string}
              */
-            payment_method: "qris" | "overseas_transfer";
+            payment_method: "qris" | "bank_transfer" | "overseas_transfer";
             /**
              * Plan Kind
              * @enum {string}
@@ -4051,6 +4106,34 @@ export interface components {
             timezone: string;
             totals: components["schemas"]["UsageTotals"];
         };
+        /** AmountHold */
+        AmountHold: {
+            /** Amount Code */
+            amount_code: number;
+            /** Amount Idr */
+            amount_idr: number;
+            /** Base Amount Idr */
+            base_amount_idr: number;
+            /**
+             * Expires At
+             * Format: date-time
+             */
+            expires_at: string;
+            /** Hold Token */
+            hold_token: string;
+        };
+        /** AmountRequest */
+        AmountRequest: {
+            /** Hold Token */
+            hold_token?: string | null;
+            /**
+             * Plan Id
+             * Format: uuid
+             */
+            plan_id: string;
+            /** Upgrade Token */
+            upgrade_token?: string | null;
+        };
         /** AnswerLockState */
         AnswerLockState: {
             /** Answer Locked */
@@ -4182,6 +4265,20 @@ export interface components {
             spread: number;
             /** Title */
             title: string;
+        };
+        /**
+         * BankDetails
+         * @description What a parent needs to transfer to the bank account staff set in Admin. Plain text, never HTML.
+         */
+        BankDetails: {
+            /** Account Holder */
+            account_holder: string;
+            /** Account Number */
+            account_number: string;
+            /** Bank Name */
+            bank_name: string;
+            /** Note */
+            note: string | null;
         };
         /** BatchReviewProgress */
         BatchReviewProgress: {
@@ -6785,6 +6882,20 @@ export interface components {
             /** Title */
             title: string;
         };
+        /**
+         * EnglishFurtherReadingResponse
+         * @description A "Liked this? Read more" suggestion: enrichment only, never part of an answer.
+         */
+        EnglishFurtherReadingResponse: {
+            /** Note */
+            note: string;
+            /** Source */
+            source: string;
+            /** Title */
+            title: string;
+            /** Url */
+            url?: string | null;
+        };
         /** EnglishHintResponse */
         EnglishHintResponse: {
             /**
@@ -6970,6 +7081,7 @@ export interface components {
         EnglishPassageResponse: {
             /** Attribution */
             attribution: string;
+            further_reading?: components["schemas"]["EnglishFurtherReadingResponse"] | null;
             /** Paragraphs */
             paragraphs: string[];
             /** Revision */
@@ -8732,6 +8844,11 @@ export interface components {
             /** Title */
             title: string;
         };
+        /** NewWordResponse */
+        NewWordResponse: {
+            card: components["schemas"]["WordCardResponse"];
+            check: components["schemas"]["WordQuestionResponse"];
+        };
         /** NextActionResponse */
         NextActionResponse: {
             /** Description */
@@ -8831,10 +8948,16 @@ export interface components {
         };
         /** PaymentOptions */
         PaymentOptions: {
+            bank: components["schemas"]["BankDetails"] | null;
             /** Notice Version */
             notice_version: string;
             /** Overseas Details */
             overseas_details: string | null;
+            /**
+             * Payment Method
+             * @enum {string}
+             */
+            payment_method: "qris" | "bank_transfer";
             /** Payments Open */
             payments_open: boolean;
             /** Plans */
@@ -8844,12 +8967,27 @@ export interface components {
         };
         /** PaymentSettingsView */
         PaymentSettingsView: {
+            /** Bank Account Holder */
+            bank_account_holder: string | null;
+            /** Bank Account Number */
+            bank_account_number: string | null;
+            /** Bank Name */
+            bank_name: string | null;
+            /** Bank Note */
+            bank_note: string | null;
             /** Beta Ends On */
             beta_ends_on: string | null;
             /** Overseas Details */
             overseas_details: string | null;
             /** Overseas Enabled */
             overseas_enabled: boolean;
+            /**
+             * Payment Method
+             * @enum {string}
+             */
+            payment_method: "qris" | "bank_transfer";
+            /** Payments Open */
+            payments_open: boolean;
             /** Plans */
             plans: components["schemas"]["AdminPlan"][];
             /** Qris Set */
@@ -8918,6 +9056,8 @@ export interface components {
              * @constant
              */
             agreed_tutor: true;
+            /** Amount Hold Token */
+            amount_hold_token?: string | null;
             /** Child Email */
             child_email: string;
             /** Child Email Confirm */
@@ -8934,7 +9074,7 @@ export interface components {
              * @default qris
              * @enum {string}
              */
-            payment_method: "qris" | "overseas_transfer";
+            payment_method: "qris" | "bank_transfer" | "overseas_transfer";
             /**
              * Plan Id
              * Format: uuid
@@ -9801,6 +9941,12 @@ export interface components {
             /** State */
             state?: ("due" | "scheduled" | "cleared") | null;
         };
+        /** ReviewWordResponse */
+        ReviewWordResponse: {
+            question: components["schemas"]["WordQuestionResponse"];
+            /** Word Id */
+            word_id: string;
+        };
         /** RouteReleaseBlocker */
         RouteReleaseBlocker: {
             /**
@@ -10033,12 +10179,22 @@ export interface components {
          * @description Only the fields sent are changed.
          */
         SettingsUpdate: {
+            /** Bank Account Holder */
+            bank_account_holder?: string | null;
+            /** Bank Account Number */
+            bank_account_number?: string | null;
+            /** Bank Name */
+            bank_name?: string | null;
+            /** Bank Note */
+            bank_note?: string | null;
             /** Beta Ends On */
             beta_ends_on?: string | null;
             /** Overseas Details */
             overseas_details?: string | null;
             /** Overseas Enabled */
             overseas_enabled?: boolean | null;
+            /** Payment Method */
+            payment_method?: ("qris" | "bank_transfer") | null;
         };
         /** SolutionPartResponse */
         SolutionPartResponse: {
@@ -10179,6 +10335,18 @@ export interface components {
             question_revision: number;
             /** Session Id */
             session_id: string;
+        };
+        /** SubmitWordAnswerRequest */
+        SubmitWordAnswerRequest: {
+            /** Answer */
+            answer: string;
+            /**
+             * Purpose
+             * @enum {string}
+             */
+            purpose: "new" | "review";
+            /** Word Id */
+            word_id: string;
         };
         /** SummarySection */
         SummarySection: {
@@ -10730,12 +10898,14 @@ export interface components {
              * @default false
              */
             agreed_tutor: boolean;
+            /** Amount Hold Token */
+            amount_hold_token?: string | null;
             /**
              * Payment Method
              * @default qris
              * @enum {string}
              */
-            payment_method: "qris" | "overseas_transfer";
+            payment_method: "qris" | "bank_transfer" | "overseas_transfer";
             /**
              * Plan Id
              * Format: uuid
@@ -10917,6 +11087,109 @@ export interface components {
              * @enum {string}
              */
             status: "invited" | "withdrawn";
+        };
+        /** WordAnswerResponse */
+        WordAnswerResponse: {
+            /** Already Recorded */
+            already_recorded: boolean;
+            card: components["schemas"]["WordCardResponse"];
+            /** Correct */
+            correct: boolean;
+            /** Correct Answer */
+            correct_answer: string;
+            /** Due On */
+            due_on: string | null;
+            /** Finished */
+            finished: boolean;
+            /**
+             * Purpose
+             * @enum {string}
+             */
+            purpose: "new" | "review";
+            /** Step */
+            step: number;
+            summary: components["schemas"]["WordsSummaryResponse"];
+            /** Word Id */
+            word_id: string;
+        };
+        /** WordCardResponse */
+        WordCardResponse: {
+            /** Collocation */
+            collocation: string;
+            /** Example */
+            example: string;
+            /** Meaning */
+            meaning: string;
+            /** Note For Indonesian Speakers */
+            note_for_indonesian_speakers: string | null;
+            /** Part Of Speech */
+            part_of_speech: string;
+            /** Theme Key */
+            theme_key: string;
+            /** Theme Title */
+            theme_title: string;
+            /** Tier */
+            tier: number;
+            /** Word */
+            word: string;
+            /** Word Family */
+            word_family: string[];
+            /** Word Id */
+            word_id: string;
+        };
+        /** WordQuestionResponse */
+        WordQuestionResponse: {
+            /** Form May Change */
+            form_may_change: boolean;
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "meaning" | "gap" | "collocation";
+            /** Options */
+            options: string[];
+            /** Text */
+            text: string | null;
+            /** Word */
+            word: string | null;
+        };
+        /** WordsSummaryResponse */
+        WordsSummaryResponse: {
+            /** Due Today */
+            due_today: number;
+            /** Due Tomorrow */
+            due_tomorrow: number;
+            /** Finished Total */
+            finished_total: number;
+            /** Learned Today */
+            learned_today: number;
+            /** Learned Total */
+            learned_total: number;
+            /** Words In List */
+            words_in_list: number;
+        };
+        /** WordsTodayResponse */
+        WordsTodayResponse: {
+            /** List Key */
+            list_key: string;
+            /** List Revision */
+            list_revision: number;
+            /**
+             * Local Date
+             * Format: date
+             */
+            local_date: string;
+            /** New Words */
+            new_words: components["schemas"]["NewWordResponse"][];
+            /** Review Intervals Days */
+            review_intervals_days: number[];
+            /** Reviews */
+            reviews: components["schemas"]["ReviewWordResponse"][];
+            summary: components["schemas"]["WordsSummaryResponse"];
+            /** Title */
+            title: string;
+            /** Words Per Day */
+            words_per_day: number;
         };
         /** WorkedExampleSection */
         WorkedExampleSection: {
@@ -24337,6 +24610,212 @@ export interface operations {
             };
         };
     };
+    submitEnglishWordAnswer: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SubmitWordAnswerRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["WordAnswerResponse"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Request Entity Too Large */
+            413: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Too Many Requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+        };
+    };
+    getEnglishWordsToday: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["WordsTodayResponse"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Request Entity Too Large */
+            413: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Too Many Requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+        };
+    };
     getGatAvailability: {
         parameters: {
             query?: never;
@@ -27888,6 +28367,111 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["SubmissionResult"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Request Entity Too Large */
+            413: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Too Many Requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+        };
+    };
+    getPaymentAmount: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AmountRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AmountHold"];
                 };
             };
             /** @description Bad Request */

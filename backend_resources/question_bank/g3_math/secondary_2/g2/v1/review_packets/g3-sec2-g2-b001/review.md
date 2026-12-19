@@ -56,7 +56,7 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 [Open this question in the HTML preview](index.html#g2-l3-502)
 
 - Outcome: `2.1`
-- Difficulty: `3`
+- Difficulty: `2`
 - Marks: `2`
 - Mathematics decision: `pending`
 - Editorial decision: `pending`
@@ -67,7 +67,7 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 [Open this question in the HTML preview](index.html#g2-l5-501)
 
 - Outcome: `2.1`
-- Difficulty: `5`
+- Difficulty: `3`
 - Marks: `4`
 - Mathematics decision: `pending`
 - Editorial decision: `pending`
@@ -100,7 +100,7 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 [Open this question in the HTML preview](index.html#g2-l3-503)
 
 - Outcome: `2.2`
-- Difficulty: `3`
+- Difficulty: `2`
 - Marks: `2`
 - Mathematics decision: `pending`
 - Editorial decision: `pending`
@@ -122,7 +122,7 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 [Open this question in the HTML preview](index.html#g2-l4-501)
 
 - Outcome: `2.2`
-- Difficulty: `4`
+- Difficulty: `2`
 - Marks: `3`
 - Mathematics decision: `pending`
 - Editorial decision: `pending`
@@ -177,7 +177,7 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 [Open this question in the HTML preview](index.html#g2-l4-502)
 
 - Outcome: `2.3`
-- Difficulty: `4`
+- Difficulty: `3`
 - Marks: `3`
 - Mathematics decision: `pending`
 - Editorial decision: `pending`
@@ -221,7 +221,7 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 [Open this question in the HTML preview](index.html#g2-l3-507)
 
 - Outcome: `2.4`
-- Difficulty: `3`
+- Difficulty: `2`
 - Marks: `2`
 - Mathematics decision: `pending`
 - Editorial decision: `pending`
@@ -287,7 +287,7 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 [Open this question in the HTML preview](index.html#g2-l4-504)
 
 - Outcome: `2.5`
-- Difficulty: `4`
+- Difficulty: `3`
 - Marks: `2`
 - Mathematics decision: `pending`
 - Editorial decision: `pending`
