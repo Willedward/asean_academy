@@ -31,7 +31,23 @@
     },
     {
       "type": "text",
-      "text": " dollars, where $$F=3.2+0.6d.$$ At night, every fare is 25% more than the day fare for the same trip."
+      "text": " dollars, where $$F=a+bd$$ and "
+    },
+    {
+      "type": "inline_math",
+      "latex": "a"
+    },
+    {
+      "type": "text",
+      "text": " and "
+    },
+    {
+      "type": "inline_math",
+      "latex": "b"
+    },
+    {
+      "type": "text",
+      "text": " are fixed numbers. At night, every fare is 25% more than the day fare for the same trip. A 10 km trip by day costs $9.20. A 20 km trip at night costs $19.00."
     }
   ],
   "parts": [
@@ -41,17 +57,25 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Find the day fare for a trip of 10 km, in dollars."
+          "text": "Find "
+        },
+        {
+          "type": "inline_math",
+          "latex": "b"
+        },
+        {
+          "type": "text",
+          "text": ", the day charge per km, in dollars."
         }
       ],
-      "marks": 1,
+      "marks": 4,
       "primary_outcome": "5.3",
       "secondary_outcomes": [],
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "9.2",
-        "canonical_latex": "9.2",
+        "canonical_answer": "3/5",
+        "canonical_latex": "0.6",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -69,95 +93,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Substitute "
-            },
-            {
-              "type": "inline_math",
-              "latex": "d=10"
-            },
-            {
-              "type": "text",
-              "text": "."
-            }
-          ]
-        },
-        {
-          "stage": 2,
-          "content": [
-            {
-              "type": "inline_math",
-              "latex": "3.2+0.6\\times10"
-            },
-            {
-              "type": "text",
-              "text": "."
-            }
-          ]
-        }
-      ],
-      "solution": [
-        {
-          "position": 1,
-          "mark_type": "B",
-          "mark_value": 1,
-          "content": [
-            {
-              "type": "display_math",
-              "latex": "3.2+6=9.2"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "position": 2,
-      "label": "b",
-      "prompt": [
-        {
-          "type": "text",
-          "text": "Find a formula for the night fare, "
-        },
-        {
-          "type": "inline_math",
-          "latex": "N"
-        },
-        {
-          "type": "text",
-          "text": " dollars, in terms of "
-        },
-        {
-          "type": "inline_math",
-          "latex": "d"
-        },
-        {
-          "type": "text",
-          "text": ". Simplify your answer."
-        }
-      ],
-      "marks": 2,
-      "primary_outcome": "5.3",
-      "secondary_outcomes": [],
-      "response": {
-        "type": "algebraic_expression",
-        "comparison_mode": "symbolic_equivalence",
-        "canonical_expression": "4+3*d/4",
-        "canonical_latex": "4+0.75d",
-        "variables": [
-          "d"
-        ],
-        "domain_constraints": [],
-        "accepted_equivalents": [],
-        "checker_config": {
-          "form": "any"
-        }
-      },
-      "hints": [
-        {
-          "stage": 1,
-          "content": [
-            {
-              "type": "text",
-              "text": "25% more means multiplying by 1.25."
+              "text": "First find what the 20 km trip would cost by day: $19.00 is 125% of it."
             }
           ]
         },
@@ -166,15 +102,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Expand "
-            },
-            {
-              "type": "inline_math",
-              "latex": "1.25(3.2+0.6d)"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": "The extra 10 km by day costs the difference between the two day fares."
             }
           ]
         }
@@ -186,57 +114,79 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "N=1.25(3.2+0.6d)"
+              "type": "text",
+              "text": "Day fare for 20 km: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "19\\div1.25=15.20"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
         {
           "position": 2,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "The extra 10 km costs "
+            },
+            {
+              "type": "inline_math",
+              "latex": "15.20-9.20=6.00"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "display_math",
+              "latex": "10b=6"
+            }
+          ]
+        },
+        {
+          "position": 4,
           "mark_type": "A",
           "mark_value": 1,
           "content": [
             {
               "type": "display_math",
-              "latex": "N=4+0.75d"
+              "latex": "b=0.6"
             }
           ]
         }
       ]
     },
     {
-      "position": 3,
-      "label": "c",
+      "position": 2,
+      "label": "b",
       "prompt": [
         {
           "type": "text",
-          "text": "A night trip of "
-        },
-        {
-          "type": "inline_math",
-          "latex": "d"
-        },
-        {
-          "type": "text",
-          "text": " km costs $0.80 more than a day trip that is 5 km longer. Find "
-        },
-        {
-          "type": "inline_math",
-          "latex": "d"
-        },
-        {
-          "type": "text",
-          "text": "."
+          "text": "For a night trip of what length is the average cost exactly $1.00 per km?"
         }
       ],
-      "marks": 4,
+      "marks": 3,
       "primary_outcome": "5.3",
       "secondary_outcomes": [],
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "20",
-        "canonical_latex": "20",
+        "canonical_answer": "16",
+        "canonical_latex": "16",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -254,23 +204,31 @@
           "content": [
             {
               "type": "text",
-              "text": "The day trip of "
+              "text": "Find "
             },
             {
               "type": "inline_math",
-              "latex": "(d+5)"
+              "latex": "a"
             },
             {
               "type": "text",
-              "text": " km costs "
+              "text": ", then write the night fare "
             },
             {
               "type": "inline_math",
-              "latex": "3.2+0.6(d+5)"
+              "latex": "N"
             },
             {
               "type": "text",
-              "text": " dollars."
+              "text": " in terms of "
+            },
+            {
+              "type": "inline_math",
+              "latex": "d"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -279,11 +237,11 @@
           "content": [
             {
               "type": "text",
-              "text": "Solve "
+              "text": "An average cost of $1.00 per km means "
             },
             {
               "type": "inline_math",
-              "latex": "4+0.75d=3.2+0.6(d+5)+0.8"
+              "latex": "N=d"
             },
             {
               "type": "text",
@@ -299,8 +257,20 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "4+0.75d=3.2+0.6(d+5)+0.8"
+              "type": "inline_math",
+              "latex": "a=9.20-10\\times0.6=3.2"
+            },
+            {
+              "type": "text",
+              "text": ", so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "N=1.25(3.2+0.6d)=4+0.75d"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -311,29 +281,18 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "4+0.75d=7+0.6d"
+              "latex": "4+0.75d=d"
             }
           ]
         },
         {
           "position": 3,
-          "mark_type": "M",
-          "mark_value": 1,
-          "content": [
-            {
-              "type": "display_math",
-              "latex": "0.15d=3"
-            }
-          ]
-        },
-        {
-          "position": 4,
           "mark_type": "A",
           "mark_value": 1,
           "content": [
             {
               "type": "display_math",
-              "latex": "d=20"
+              "latex": "d=16"
             }
           ]
         }
@@ -352,6 +311,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten to be genuinely harder on 20 Dec 2026; needs re-approval before publishing again."
   }
 }

@@ -7,7 +7,7 @@
   "school_level": "secondary_1",
   "topic_code": "G5",
   "primary_outcome": "5.5",
-  "title": "A pipe section",
+  "title": "A hole that changes no surface area",
   "difficulty": 5,
   "calculator_allowed": false,
   "question_type": "structured",
@@ -15,15 +15,7 @@
   "stem": [
     {
       "type": "text",
-      "text": "A solid metal cylinder has radius 14 cm and height "
-    },
-    {
-      "type": "inline_math",
-      "latex": "h"
-    },
-    {
-      "type": "text",
-      "text": " cm. A cylindrical hole of radius 7 cm is drilled through it along its axis, from one flat end to the other. The volume of the metal that remains is 4620 cm³. Take "
+      "text": "A solid metal cylinder has radius 14 cm. A cylindrical hole is drilled through it along its axis, from one flat end to the other. After drilling, the total surface area of the solid is exactly the same as before. The volume of the metal drilled out is 1078 cm³. Take "
     },
     {
       "type": "inline_math",
@@ -49,29 +41,27 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Find "
-        },
-        {
-          "type": "inline_math",
-          "latex": "h"
-        },
-        {
-          "type": "text",
-          "text": "."
+          "text": "Find the height of the cylinder, in cm."
         }
       ],
-      "marks": 3,
+      "marks": 4,
       "primary_outcome": "5.5",
       "secondary_outcomes": [],
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "10",
-        "canonical_latex": "10",
+        "canonical_answer": "7",
+        "canonical_latex": "7",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
-        "unit": null
+        "unit": {
+          "canonical": "cm",
+          "accepted": [
+            "cm"
+          ],
+          "required": false
+        }
       },
       "hints": [
         {
@@ -79,7 +69,7 @@
           "content": [
             {
               "type": "text",
-              "text": "The metal left is the large cylinder minus the hole, which has the same height."
+              "text": "Compare what the hole adds to the surface with what it takes away."
             }
           ]
         },
@@ -88,15 +78,31 @@
           "content": [
             {
               "type": "text",
-              "text": "Solve "
+              "text": "It adds a curved surface "
             },
             {
               "type": "inline_math",
-              "latex": "\\frac{22}{7}\\times(14^2-7^2)\\times h=4620"
+              "latex": "2\\pi rh"
             },
             {
               "type": "text",
-              "text": "."
+              "text": " and removes two circles "
+            },
+            {
+              "type": "inline_math",
+              "latex": "2\\pi r^2"
+            },
+            {
+              "type": "text",
+              "text": ", where "
+            },
+            {
+              "type": "inline_math",
+              "latex": "r"
+            },
+            {
+              "type": "text",
+              "text": " is the radius of the hole."
             }
           ]
         }
@@ -108,8 +114,32 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "\\frac{22}{7}\\times14^2\\times h-\\frac{22}{7}\\times7^2\\times h=4620"
+              "type": "text",
+              "text": "Let the hole have radius "
+            },
+            {
+              "type": "inline_math",
+              "latex": "r"
+            },
+            {
+              "type": "text",
+              "text": " cm. The surface area is unchanged, so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "2\\pi rh=2\\pi r^2"
+            },
+            {
+              "type": "text",
+              "text": ", giving "
+            },
+            {
+              "type": "inline_math",
+              "latex": "h=r"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -119,19 +149,38 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "\\frac{22}{7}\\times147\\times h=462h=4620"
+              "type": "text",
+              "text": "Volume drilled out: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{22}{7}\\times r^2\\times r=1078"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
         {
           "position": 3,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "display_math",
+              "latex": "r^3=343"
+            }
+          ]
+        },
+        {
+          "position": 4,
           "mark_type": "A",
           "mark_value": 1,
           "content": [
             {
               "type": "display_math",
-              "latex": "h=10"
+              "latex": "h=r=7"
             }
           ]
         }
@@ -143,24 +192,24 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Find the total surface area of the metal that remains, in cm²."
+          "text": "Find the volume of the metal that remains, in cm³."
         }
       ],
-      "marks": 3,
+      "marks": 2,
       "primary_outcome": "5.5",
       "secondary_outcomes": [],
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "2244",
-        "canonical_latex": "2244",
+        "canonical_answer": "3234",
+        "canonical_latex": "3234",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
         "unit": {
-          "canonical": "cm²",
+          "canonical": "cm³",
           "accepted": [
-            "cm²"
+            "cm³"
           ],
           "required": false
         }
@@ -171,7 +220,7 @@
           "content": [
             {
               "type": "text",
-              "text": "The surface has four pieces: the outside curved surface, the inside curved surface of the hole, and two ring-shaped ends."
+              "text": "Find the volume of the whole cylinder first."
             }
           ]
         },
@@ -180,7 +229,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Each end is a circle of radius 14 cm with a circle of radius 7 cm removed."
+              "text": "Subtract the 1078 cm³ that was drilled out."
             }
           ]
         }
@@ -193,11 +242,11 @@
           "content": [
             {
               "type": "text",
-              "text": "Curved surfaces: "
+              "text": "Whole cylinder: "
             },
             {
               "type": "inline_math",
-              "latex": "2\\times\\frac{22}{7}\\times14\\times10+2\\times\\frac{22}{7}\\times7\\times10=880+440=1320"
+              "latex": "\\frac{22}{7}\\times14^2\\times7=4312"
             },
             {
               "type": "text",
@@ -207,31 +256,12 @@
         },
         {
           "position": 2,
-          "mark_type": "M",
-          "mark_value": 1,
-          "content": [
-            {
-              "type": "text",
-              "text": "Two ends: "
-            },
-            {
-              "type": "inline_math",
-              "latex": "2\\times\\frac{22}{7}\\times(14^2-7^2)=2\\times462=924"
-            },
-            {
-              "type": "text",
-              "text": "."
-            }
-          ]
-        },
-        {
-          "position": 3,
           "mark_type": "A",
           "mark_value": 1,
           "content": [
             {
               "type": "display_math",
-              "latex": "1320+924=2244"
+              "latex": "4312-1078=3234"
             }
           ]
         }
@@ -250,6 +280,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten to be genuinely harder on 20 Dec 2026; needs re-approval before publishing again."
   }
 }

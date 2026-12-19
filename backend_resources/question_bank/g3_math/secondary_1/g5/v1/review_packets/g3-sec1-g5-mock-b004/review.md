@@ -7,7 +7,7 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 - Editorial reviewer:
 - Review date:
 
-## g5-l5-723 — A pipe section
+## g5-l5-723 — A hole that changes no surface area
 
 [Open this question in the HTML preview](index.html#g5-l5-723)
 

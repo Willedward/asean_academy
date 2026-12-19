@@ -84,7 +84,7 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
 
-## g1-l4-722 — A regular polygon with 156° angles
+## g1-l4-722 — Doubling the sides of a regular polygon
 
 [Open this question in the HTML preview](index.html#g1-l4-722)
 
