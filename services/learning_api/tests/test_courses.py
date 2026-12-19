@@ -248,7 +248,7 @@ def test_secondary_2_authored_units_and_lessons_are_available_in_draft_preview()
     lesson = lesson_response.json()
     assert lesson["course_key"] == "g3-sec2-math"
     assert lesson["unit_key"] == "g3-sec2-g2"
-    assert lesson["practice"]["question_count"] == 16
+    assert lesson["practice"]["question_count"] == 16 + 1  # + one Sec 2 hard-extension challenge
     # Reviewed lessons open for practice; drafts open only in the development preview.
     assert lesson["practice"]["available"] or lesson["practice"]["development_available"]
 
