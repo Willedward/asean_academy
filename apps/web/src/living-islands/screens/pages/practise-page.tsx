@@ -218,6 +218,7 @@ function PractiseLive({ props, gat }: { props: PageProps & { tab?: string }; gat
     { title: "Try again", detail: "Review questions due today, coming back later and cleared.", target: "review-list" },
     { title: "Readiness check", detail: "Take or revisit your Mathematics readiness check.", target: "readiness" },
     { title: "English check", detail: "Take or revisit your English readiness check.", target: "english-readiness" },
+    { title: "Words", detail: "Five new English words a day, then quick reviews of the words due.", target: "english-words" },
     { title: "English mocks", detail: "Work through a full English Paper 1 mock, one question at a time.", target: "english-mocks" },
     { title: "Essay practice", detail: "Write or resume an essay draft and complete a self review.", target: "english-essay" },
     ...(gat ? [{ title: "GAT", detail: "Take a timed test and see how you did by question type.", target: "gat-home" }] : []),

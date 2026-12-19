@@ -62,7 +62,7 @@ export function LivingIslandsLive({ live, learnerId, openOn = "maths", openPage 
     const track = trackLabel(student.profile.track);
     const withTrack = (hud: RegionHud): RegionHud => ({ ...hud, eyebrow: `${hud.eyebrow} · ${track}` });
     const up = base.regions.maths.upNext;
-    const english: RegionState = { ...base.regions.english, hud: { ...base.regions.english.hud, actions: [{ label: "Essay practice", target: "english-essay" }, { label: "Full mocks", target: "english-mocks" }] } };
+    const english: RegionState = { ...base.regions.english, hud: { ...base.regions.english.hud, actions: [{ label: "Words", target: "english-words" }, { label: "Essay practice", target: "english-essay" }, { label: "Full mocks", target: "english-mocks" }] } };
     /* no daily puzzles or lessons: they have no backend */
     const gat: RegionState = gatOpen ? {
       ...base.regions.patterns,
