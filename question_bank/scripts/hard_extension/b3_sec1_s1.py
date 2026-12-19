@@ -95,7 +95,7 @@ add("mockA", spec("mock", 4, "1.2", "Monthly sales on a line graph", r"A line gr
          [r"The sales were 40, 45, 55, 55 and 65.",
           r"Work out each month-to-month change."],
          [("M", 1, r"Changes: \(+5,\;+10,\;0,\;+10\)."), ("A", 1, r"The largest increase is 10 bicycles.")], "25"),
-], check=[xs, max(b - a for a, b in zip(sales, sales[1:]))], topics=[("S1", "1.2"), EQ]))
+], check=[xs, max(b - a for a, b in zip(sales, sales[1:], strict=False))], topics=[("S1", "1.2"), EQ]))
 
 k_pic = solve(lambda k: 6 * k - F(13, 4) * k == 33, range(1, 100))
 add("mockA", spec("mock", 4, "1.2", "A pictogram of cars", r"In a pictogram, each full symbol stands for \(k\) cars. Monday shows \(4\frac{1}{2}\) symbols, Tuesday shows 6 symbols and Wednesday shows \(3\frac{1}{4}\) symbols. 33 more cars passed on Tuesday than on Wednesday.", [

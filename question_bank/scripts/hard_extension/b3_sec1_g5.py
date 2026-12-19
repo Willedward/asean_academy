@@ -193,7 +193,7 @@ add("mockB", spec("mock", 4, "5.5", "An L-shaped prism", r"A prism has an L-shap
          [("M", 1, r"Perimeter \(=2(10+6)=32\) cm."), ("M", 1, r"$$2\times48+32\times15$$"), ("A", 1, r"$$96+480=576$$")], "528"),
 ], check=[48 * 15, 2 * 48 + 32 * 15]))
 
-l_tp = solve(lambda l: 2 * 24 + (6 + 8 + 10) * l == 288, range(1, 100))
+l_tp = solve(lambda length: 2 * 24 + (6 + 8 + 10) * length == 288, range(1, 100))
 add("mockB", spec("mock", 4, "5.3", "A triangular prism", r"A prism has a cross-section that is a right-angled triangle with sides 6 cm, 8 cm and 10 cm. Its total surface area is 288 cm².", [
     part("a", r"Find the length of the prism, in cm.", 3, "5.3", num("10", u="cm"),
          [r"The triangle has area \(\frac{1}{2}\times6\times8\), and there are two of them.",
