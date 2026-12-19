@@ -16,7 +16,7 @@
     "stem": [
       {
         "type": "text",
-        "text": "A right-angled triangle has a perimeter of 30 cm. Its longest side is 13 cm."
+        "text": "A right-angled triangle has a perimeter of 28 cm. Its longest side is 12 cm."
       }
     ],
     "parts": [
@@ -35,8 +35,8 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "30",
-          "canonical_latex": "30",
+          "canonical_answer": "28",
+          "canonical_latex": "28",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
@@ -70,7 +70,7 @@
               },
               {
                 "type": "text",
-                "text": ". You know "
+                "text": ". They are not whole numbers, but you know "
               },
               {
                 "type": "inline_math",
@@ -99,19 +99,11 @@
               },
               {
                 "type": "inline_math",
-                "latex": "(a+b)^2"
+                "latex": "(a+b)^2=a^2+b^2+2ab"
               },
               {
                 "type": "text",
-                "text": ": it is "
-              },
-              {
-                "type": "inline_math",
-                "latex": "a^2+b^2+2ab"
-              },
-              {
-                "type": "text",
-                "text": ", and the area is "
+                "text": "; the area is "
               },
               {
                 "type": "inline_math",
@@ -130,7 +122,7 @@
             "content": [
               {
                 "type": "inline_math",
-                "latex": "a+b=30-13=17"
+                "latex": "a+b=28-12=16"
               },
               {
                 "type": "text",
@@ -149,7 +141,7 @@
               },
               {
                 "type": "inline_math",
-                "latex": "a^2+b^2=169"
+                "latex": "a^2+b^2=144"
               },
               {
                 "type": "text",
@@ -164,7 +156,7 @@
             "content": [
               {
                 "type": "display_math",
-                "latex": "(a+b)^2=a^2+b^2+2ab\\;\\Rightarrow\\;289=169+2ab"
+                "latex": "(a+b)^2=a^2+b^2+2ab\\;\\Rightarrow\\;256=144+2ab"
               }
             ],
             "mark_type": "M",
@@ -175,7 +167,7 @@
             "content": [
               {
                 "type": "display_math",
-                "latex": "ab=60"
+                "latex": "ab=56"
               }
             ],
             "mark_type": "M",
@@ -190,7 +182,7 @@
               },
               {
                 "type": "inline_math",
-                "latex": "=\\frac{1}{2}ab=30"
+                "latex": "=\\frac{1}{2}ab=28"
               },
               {
                 "type": "text",
@@ -208,7 +200,7 @@
         "prompt": [
           {
             "type": "text",
-            "text": "Find the perpendicular distance from the right angle to the longest side, in cm. Give your answer as an exact fraction."
+            "text": "A square is drawn inside the triangle, with one corner at the right angle and the opposite corner on the longest side. Find the side length of the square, in cm."
           }
         ],
         "marks": 3,
@@ -217,14 +209,18 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "60/13",
-          "canonical_latex": "\\frac{60}{13}",
-          "accepted_answers": [
-            "4 8/13"
-          ],
+          "canonical_answer": "3.5",
+          "canonical_latex": "3.5",
+          "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
-          "unit": null
+          "unit": {
+            "canonical": "cm",
+            "accepted": [
+              "cm"
+            ],
+            "required": false
+          }
         },
         "hints": [
           {
@@ -232,7 +228,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Work out the area again, using the longest side as the base."
+                "text": "Join the right angle to the corner of the square on the longest side. This splits the triangle into two triangles."
               }
             ]
           },
@@ -240,8 +236,28 @@
             "stage": 2,
             "content": [
               {
+                "type": "text",
+                "text": "Each of the two triangles has height equal to the square's side "
+              },
+              {
                 "type": "inline_math",
-                "latex": "\\frac{1}{2}\\times13\\times h=30"
+                "latex": "s"
+              },
+              {
+                "type": "text",
+                "text": ", on bases "
+              },
+              {
+                "type": "inline_math",
+                "latex": "a"
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "b"
               },
               {
                 "type": "text",
@@ -256,11 +272,11 @@
             "content": [
               {
                 "type": "text",
-                "text": "Using the longest side as base: "
+                "text": "Area "
               },
               {
                 "type": "inline_math",
-                "latex": "\\frac{1}{2}\\times13\\times h"
+                "latex": "=\\frac{1}{2}as+\\frac{1}{2}bs=\\frac{1}{2}s(a+b)"
               },
               {
                 "type": "text",
@@ -275,7 +291,7 @@
             "content": [
               {
                 "type": "display_math",
-                "latex": "\\frac{1}{2}\\times13\\times h=30\\;\\Rightarrow\\;13h=60"
+                "latex": "\\frac{1}{2}s\\times16=28"
               }
             ],
             "mark_type": "M",
@@ -286,7 +302,7 @@
             "content": [
               {
                 "type": "display_math",
-                "latex": "h=\\frac{60}{13}"
+                "latex": "s=3.5"
               }
             ],
             "mark_type": "A",

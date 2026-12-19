@@ -8,7 +8,7 @@
     "school_level": "secondary_2",
     "topic_code": "S2",
     "primary_outcome": "2.2",
-    "title": "Two boxes of balls",
+    "title": "Cards and multiples of 6",
     "difficulty": 5,
     "calculator_allowed": false,
     "question_type": "structured",
@@ -16,27 +16,19 @@
     "stem": [
       {
         "type": "text",
-        "text": "Box A and box B each hold red balls and blue balls only. The probability of taking a red ball at random is "
+        "text": "Cards numbered "
       },
       {
         "type": "inline_math",
-        "latex": "\\frac{2}{5}"
+        "latex": "1, 2, 3, \\ldots, n"
       },
       {
         "type": "text",
-        "text": " from box A and "
+        "text": " are put in a box, and one card is taken at random. The probability that its number is a multiple of 6 is "
       },
       {
         "type": "inline_math",
-        "latex": "\\frac{3}{4}"
-      },
-      {
-        "type": "text",
-        "text": " from box B. Box B holds 10 more balls than box A. If all the balls from both boxes were put together, the probability of taking a red ball at random would be "
-      },
-      {
-        "type": "inline_math",
-        "latex": "\\frac{3}{5}"
+        "latex": "\\frac{1}{7}"
       },
       {
         "type": "text",
@@ -50,17 +42,25 @@
         "prompt": [
           {
             "type": "text",
-            "text": "Find the number of balls in box A."
+            "text": "How many different values can "
+          },
+          {
+            "type": "inline_math",
+            "latex": "n"
+          },
+          {
+            "type": "text",
+            "text": " have?"
           }
         ],
-        "marks": 4,
+        "marks": 3,
         "primary_outcome": "2.2",
         "secondary_outcomes": [],
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "30",
-          "canonical_latex": "30",
+          "canonical_answer": "5",
+          "canonical_latex": "5",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
@@ -72,15 +72,39 @@
             "content": [
               {
                 "type": "text",
-                "text": "Compare each box with "
+                "text": "If "
               },
               {
                 "type": "inline_math",
-                "latex": "\\frac{3}{5}"
+                "latex": "k"
               },
               {
                 "type": "text",
-                "text": ". Box A is short of red balls and box B has extra, and these must balance."
+                "text": " of the cards are multiples of 6, then "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\frac{k}{n}=\\frac{1}{7}"
+              },
+              {
+                "type": "text",
+                "text": ", so "
+              },
+              {
+                "type": "inline_math",
+                "latex": "n=7k"
+              },
+              {
+                "type": "text",
+                "text": ". How many multiples of 6 are there up to "
+              },
+              {
+                "type": "inline_math",
+                "latex": "7k"
+              },
+              {
+                "type": "text",
+                "text": "?"
               }
             ]
           },
@@ -89,19 +113,27 @@
             "content": [
               {
                 "type": "text",
-                "text": "With "
+                "text": "There are exactly "
               },
               {
                 "type": "inline_math",
-                "latex": "n"
+                "latex": "k"
               },
               {
                 "type": "text",
-                "text": " balls in box A: "
+                "text": " multiples of 6 up to "
               },
               {
                 "type": "inline_math",
-                "latex": "\\left(\\frac{3}{5}-\\frac{2}{5}\\right)n=\\left(\\frac{3}{4}-\\frac{3}{5}\\right)(n+10)"
+                "latex": "7k"
+              },
+              {
+                "type": "text",
+                "text": " only if "
+              },
+              {
+                "type": "inline_math",
+                "latex": "7k<6(k+1)"
               },
               {
                 "type": "text",
@@ -115,32 +147,28 @@
             "position": 1,
             "content": [
               {
+                "type": "inline_math",
+                "latex": "k"
+              },
+              {
                 "type": "text",
-                "text": "Box A has "
+                "text": " multiples of 6 and "
               },
               {
                 "type": "inline_math",
-                "latex": "\\frac{1}{5}n"
+                "latex": "\\frac{k}{n}=\\frac{1}{7}"
               },
               {
                 "type": "text",
-                "text": " fewer reds than "
+                "text": ", so "
               },
               {
                 "type": "inline_math",
-                "latex": "\\frac{3}{5}"
+                "latex": "n=7k"
               },
               {
                 "type": "text",
-                "text": " of its balls; box B has "
-              },
-              {
-                "type": "inline_math",
-                "latex": "\\frac{3}{20}(n+10)"
-              },
-              {
-                "type": "text",
-                "text": " more."
+                "text": "."
               }
             ],
             "mark_type": "M",
@@ -150,8 +178,40 @@
             "position": 2,
             "content": [
               {
-                "type": "display_math",
-                "latex": "\\frac{1}{5}n=\\frac{3}{20}(n+10)"
+                "type": "text",
+                "text": "The "
+              },
+              {
+                "type": "inline_math",
+                "latex": "(k+1)"
+              },
+              {
+                "type": "text",
+                "text": "th multiple, "
+              },
+              {
+                "type": "inline_math",
+                "latex": "6k+6"
+              },
+              {
+                "type": "text",
+                "text": ", must be more than "
+              },
+              {
+                "type": "inline_math",
+                "latex": "7k"
+              },
+              {
+                "type": "text",
+                "text": ": "
+              },
+              {
+                "type": "inline_math",
+                "latex": "k<6"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ],
             "mark_type": "M",
@@ -161,19 +221,20 @@
             "position": 3,
             "content": [
               {
-                "type": "display_math",
-                "latex": "4n=3n+30"
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 1
-          },
-          {
-            "position": 4,
-            "content": [
+                "type": "inline_math",
+                "latex": "k=1,2,3,4,5"
+              },
               {
-                "type": "display_math",
-                "latex": "n=30"
+                "type": "text",
+                "text": " ("
+              },
+              {
+                "type": "inline_math",
+                "latex": "n=7,14,21,28,35"
+              },
+              {
+                "type": "text",
+                "text": "): 5 values."
               }
             ],
             "mark_type": "A",
@@ -187,17 +248,33 @@
         "prompt": [
           {
             "type": "text",
-            "text": "Instead, some red balls are moved from box B to box A, so that the probability of taking a red ball is the same for both boxes. How many red balls are moved?"
+            "text": "The probability that the number is a multiple of 3 is "
+          },
+          {
+            "type": "inline_math",
+            "latex": "\\frac{2}{7}"
+          },
+          {
+            "type": "text",
+            "text": ". Find the largest possible value of "
+          },
+          {
+            "type": "inline_math",
+            "latex": "n"
+          },
+          {
+            "type": "text",
+            "text": "."
           }
         ],
-        "marks": 2,
+        "marks": 3,
         "primary_outcome": "2.2",
         "secondary_outcomes": [],
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "15",
-          "canonical_latex": "15",
+          "canonical_answer": "14",
+          "canonical_latex": "14",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
@@ -209,7 +286,31 @@
             "content": [
               {
                 "type": "text",
-                "text": "If both boxes have the same probability, the two boxes together have that probability too."
+                "text": "Now "
+              },
+              {
+                "type": "inline_math",
+                "latex": "n=7k"
+              },
+              {
+                "type": "text",
+                "text": " has "
+              },
+              {
+                "type": "inline_math",
+                "latex": "2k"
+              },
+              {
+                "type": "text",
+                "text": " multiples of 3 as well as "
+              },
+              {
+                "type": "inline_math",
+                "latex": "k"
+              },
+              {
+                "type": "text",
+                "text": " multiples of 6."
               }
             ]
           },
@@ -218,15 +319,23 @@
             "content": [
               {
                 "type": "text",
-                "text": "So box A must end with "
+                "text": "The next multiple of 3, "
               },
               {
                 "type": "inline_math",
-                "latex": "\\frac{3}{5}"
+                "latex": "6k+3"
               },
               {
                 "type": "text",
-                "text": " red. It starts with 12 red out of 30."
+                "text": ", must be more than "
+              },
+              {
+                "type": "inline_math",
+                "latex": "7k"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ]
           }
@@ -237,11 +346,19 @@
             "content": [
               {
                 "type": "text",
-                "text": "Both boxes must have probability "
+                "text": "Multiples of 3 up to "
               },
               {
                 "type": "inline_math",
-                "latex": "\\frac{3}{5}"
+                "latex": "7k"
+              },
+              {
+                "type": "text",
+                "text": ": "
+              },
+              {
+                "type": "inline_math",
+                "latex": "2k"
               },
               {
                 "type": "text",
@@ -249,7 +366,7 @@
               },
               {
                 "type": "inline_math",
-                "latex": "\\frac{12+m}{30+m}=\\frac{3}{5}"
+                "latex": "6k\\le7k<6k+3"
               },
               {
                 "type": "text",
@@ -263,8 +380,47 @@
             "position": 2,
             "content": [
               {
-                "type": "display_math",
-                "latex": "60+5m=90+3m\\;\\Rightarrow\\;m=15"
+                "type": "inline_math",
+                "latex": "k<3"
+              },
+              {
+                "type": "text",
+                "text": ", and with part (a), "
+              },
+              {
+                "type": "inline_math",
+                "latex": "k=1"
+              },
+              {
+                "type": "text",
+                "text": " or "
+              },
+              {
+                "type": "inline_math",
+                "latex": "2"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 3,
+            "content": [
+              {
+                "type": "text",
+                "text": "Largest "
+              },
+              {
+                "type": "inline_math",
+                "latex": "n=7\\times2=14"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ],
             "mark_type": "A",

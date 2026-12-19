@@ -284,7 +284,7 @@
     "school_level": "secondary_2",
     "topic_code": "N2",
     "primary_outcome": "2.4",
-    "title": "A nature reserve on two maps",
+    "title": "A road on two maps",
     "difficulty": 4,
     "calculator_allowed": false,
     "question_type": "structured",
@@ -292,15 +292,7 @@
     "stem": [
       {
         "type": "text",
-        "text": "A rectangular nature reserve is shown on two maps. On map A, with scale "
-      },
-      {
-        "type": "inline_math",
-        "latex": "1:20\\,000"
-      },
-      {
-        "type": "text",
-        "text": ", the length of the reserve is twice its width and its perimeter is 18 cm. On map B, with scale "
+        "text": "A straight road is 7.5 cm long on map A, which has scale "
       },
       {
         "type": "inline_math",
@@ -308,117 +300,21 @@
       },
       {
         "type": "text",
-        "text": ", the area of the reserve is 16 cm² less than on map A."
+        "text": ". The same road is 5 cm long on map B, which has scale "
+      },
+      {
+        "type": "inline_math",
+        "latex": "1:(n+20\\,000)"
+      },
+      {
+        "type": "text",
+        "text": "."
       }
     ],
     "parts": [
       {
         "position": 1,
         "label": "a",
-        "prompt": [
-          {
-            "type": "text",
-            "text": "Find the actual area of the reserve, in km²."
-          }
-        ],
-        "marks": 3,
-        "primary_outcome": "2.4",
-        "secondary_outcomes": [],
-        "response": {
-          "type": "numeric",
-          "comparison_mode": "exact_numeric",
-          "canonical_answer": "0.72",
-          "canonical_latex": "0.72",
-          "accepted_answers": [],
-          "absolute_tolerance": null,
-          "rounding_precision": null,
-          "unit": {
-            "canonical": "km²",
-            "accepted": [
-              "km²"
-            ],
-            "required": false
-          }
-        },
-        "hints": [
-          {
-            "stage": 1,
-            "content": [
-              {
-                "type": "text",
-                "text": "Find the length and width on map A first."
-              }
-            ]
-          },
-          {
-            "stage": 2,
-            "content": [
-              {
-                "type": "text",
-                "text": "On map A the reserve is 6 cm by 3 cm, and 1 cm stands for 0.2 km."
-              }
-            ]
-          }
-        ],
-        "solution": [
-          {
-            "position": 1,
-            "content": [
-              {
-                "type": "inline_math",
-                "latex": "2(2w+w)=18"
-              },
-              {
-                "type": "text",
-                "text": ", so map A shows 6 cm by 3 cm."
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 1
-          },
-          {
-            "position": 2,
-            "content": [
-              {
-                "type": "text",
-                "text": "Actual size "
-              },
-              {
-                "type": "inline_math",
-                "latex": "1.2"
-              },
-              {
-                "type": "text",
-                "text": " km by "
-              },
-              {
-                "type": "inline_math",
-                "latex": "0.6"
-              },
-              {
-                "type": "text",
-                "text": " km."
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 1
-          },
-          {
-            "position": 3,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "1.2\\times0.6=0.72"
-              }
-            ],
-            "mark_type": "A",
-            "mark_value": 1
-          }
-        ]
-      },
-      {
-        "position": 2,
-        "label": "b",
         "prompt": [
           {
             "type": "text",
@@ -434,13 +330,13 @@
           }
         ],
         "marks": 3,
-        "primary_outcome": "2.4",
+        "primary_outcome": "2.5",
         "secondary_outcomes": [],
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "60000",
-          "canonical_latex": "60000",
+          "canonical_answer": "40000",
+          "canonical_latex": "40000",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
@@ -452,7 +348,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Map A shows an area of 18 cm², so map B shows 2 cm²."
+                "text": "For the same road, the map length times the scale number is the actual length, so it is the same on both maps."
               }
             ]
           },
@@ -460,8 +356,12 @@
             "stage": 2,
             "content": [
               {
+                "type": "inline_math",
+                "latex": "7.5n=5(n+20\\,000)"
+              },
+              {
                 "type": "text",
-                "text": "Find what 1 cm² stands for on map B, then take the square root to get what 1 cm stands for."
+                "text": "."
               }
             ]
           }
@@ -472,23 +372,15 @@
             "content": [
               {
                 "type": "text",
-                "text": "Map B area "
+                "text": "Map length is inversely proportional to the scale number: "
               },
               {
                 "type": "inline_math",
-                "latex": "=18-16=2"
+                "latex": "7.5n=5(n+20\\,000)"
               },
               {
                 "type": "text",
-                "text": " cm², so 1 cm² stands for "
-              },
-              {
-                "type": "inline_math",
-                "latex": "0.36"
-              },
-              {
-                "type": "text",
-                "text": " km²."
+                "text": "."
               }
             ],
             "mark_type": "M",
@@ -498,24 +390,8 @@
             "position": 2,
             "content": [
               {
-                "type": "text",
-                "text": "1 cm stands for "
-              },
-              {
-                "type": "inline_math",
-                "latex": "\\sqrt{0.36}=0.6"
-              },
-              {
-                "type": "text",
-                "text": " km "
-              },
-              {
-                "type": "inline_math",
-                "latex": "=60\\,000"
-              },
-              {
-                "type": "text",
-                "text": " cm."
+                "type": "display_math",
+                "latex": "2.5n=100\\,000"
               }
             ],
             "mark_type": "M",
@@ -526,7 +402,147 @@
             "content": [
               {
                 "type": "display_math",
-                "latex": "n=60\\,000"
+                "latex": "n=40\\,000"
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
+      },
+      {
+        "position": 2,
+        "label": "b",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "A rectangular park is 1.2 km long. Its area on map A is 2.5 cm² more than its area on map B. Find the actual width of the park, in km."
+          }
+        ],
+        "marks": 3,
+        "primary_outcome": "2.4",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "0.6",
+          "canonical_latex": "0.6",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": {
+            "canonical": "km",
+            "accepted": [
+              "km"
+            ],
+            "required": false
+          }
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Lengths on map B are "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\frac{2}{3}"
+              },
+              {
+                "type": "text",
+                "text": " of those on map A, so areas on map B are "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\frac{4}{9}"
+              },
+              {
+                "type": "text",
+                "text": " of those on map A."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "So 2.5 cm² is "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\frac{5}{9}"
+              },
+              {
+                "type": "text",
+                "text": " of the area on map A. On map A, 1 cm² stands for 0.16 km²."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Area on B "
+              },
+              {
+                "type": "inline_math",
+                "latex": "=\\frac{4}{9}"
+              },
+              {
+                "type": "text",
+                "text": " of area on A, so "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\frac{5}{9}A=2.5"
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "A=4.5"
+              },
+              {
+                "type": "text",
+                "text": " cm²."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Actual area "
+              },
+              {
+                "type": "inline_math",
+                "latex": "=4.5\\times0.16=0.72"
+              },
+              {
+                "type": "text",
+                "text": " km²."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 3,
+            "content": [
+              {
+                "type": "display_math",
+                "latex": "\\frac{0.72}{1.2}=0.6"
               }
             ],
             "mark_type": "A",

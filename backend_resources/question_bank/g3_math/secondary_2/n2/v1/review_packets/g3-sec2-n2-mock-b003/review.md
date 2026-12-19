@@ -18,7 +18,7 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
 
-## n2-l4-766 — A nature reserve on two maps
+## n2-l4-766 — A road on two maps
 
 [Open this question in the HTML preview](index.html#n2-l4-766)
 
