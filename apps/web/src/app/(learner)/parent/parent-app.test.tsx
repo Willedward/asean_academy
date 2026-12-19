@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 
 import { words } from "@/living-islands/screens/parent/parent-data";
 
-import { ChildAccessSummary } from "./parent-app";
+import { ChildAccessSummary, ReadingAtHomeCard } from "./parent-app";
 
 const none = {
   active: false, source: "none", plan_label: null, ends_at: null, renewal_due: false,
@@ -30,5 +30,15 @@ describe("ChildAccessSummary", () => {
     expect(screen.getByTestId("child-access")).toHaveTextContent("Tidak ada paket aktif");
     expect(screen.queryByRole("status")).toBeNull();
     expect(screen.getByRole("link", { name: "Berlangganan atau perpanjang" })).toHaveAttribute("href", "/pay");
+  });
+});
+
+describe("ReadingAtHomeCard", () => {
+  it("points to the reading guide in the parent's language", () => {
+    const { unmount } = render(<ReadingAtHomeCard lang="en" w={words("en")} />);
+    expect(screen.getByRole("link", { name: "Read the guide" })).toHaveAttribute("href", "/reading-at-home");
+    unmount();
+    render(<ReadingAtHomeCard lang="id" w={words("id")} />);
+    expect(screen.getByRole("link", { name: "Baca panduannya" })).toHaveAttribute("href", "/reading-at-home?lang=id");
   });
 });

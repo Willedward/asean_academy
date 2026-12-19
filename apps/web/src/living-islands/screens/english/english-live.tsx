@@ -157,10 +157,35 @@ export interface PaperQuestion {
   title: string;
   question_type: string;
   instructions: string;
-  passage?: { title: string; paragraphs: string[]; attribution: string } | null;
+  passage?: { title: string; paragraphs: string[]; attribution: string; further_reading?: FurtherReading | null } | null;
   word_bank?: { key: string; text: string }[] | null;
   parts: { position: number; prompt: string; response_type: "single_choice" | "multiple_response" | "short_text"; options: { key: string; text: string }[] }[];
 }
+/** A free text to read next, from the passage's content ("idea 1"): encouragement only, never assessed. */
+export interface FurtherReading { title: string; source: string; url?: string | null; note: string }
+
+const READ_MORE = { en: ["Liked this? Read more:", "opens in a new tab"], id: ["Suka teks ini? Baca lebih lanjut:", "terbuka di tab baru"] } as const;
+
+/** The quiet "Liked this? Read more" line. Only https links open, in a new tab that can't reach this page. */
+export function ReadMore({ reading, lang = "en" }: { reading: FurtherReading; lang?: "en" | "id" }) {
+  const [lead, newTab] = READ_MORE[lang];
+  const label = `${reading.title} (${reading.source})`;
+  const href = reading.url && /^https:\/\/[^\s]+$/.test(reading.url) ? reading.url : null;
+  return (
+    <p className="m-0 flex flex-col gap-0.5 border-t border-[#efe4cc] pt-3 text-[15px] leading-snug text-[#4e6667]" data-read-more="">
+      <span>
+        {lead}{" "}
+        {href ? (
+          <a className="font-bold text-[#17796f] underline underline-offset-2" href={href} target="_blank" rel="noopener noreferrer">
+            {label}<span className="sr-only"> ({newTab})</span>
+          </a>
+        ) : <b>{label}</b>}
+      </span>
+      <span className="text-[13px]">{reading.note}</span>
+    </p>
+  );
+}
+
 export interface PaperVerdict { right: boolean; got: number; total: number; classify: boolean; comesBack: boolean; parts: { position: number; right: boolean; text: string }[] }
 
 /** A checkpoint, check or mock: answers are final and nothing is marked until the end. */
@@ -168,6 +193,8 @@ export interface TestMode { name: string; leave: string; clock?: string }
 
 export interface EnglishPaperLiveProps<C extends string> {
   test?: TestMode;
+  /** The language of the "Read more" line; the rest of the paper is in English. */
+  lang?: "en" | "id";
   question: PaperQuestion;
   /** "3 of 12". */
   place: string;
@@ -311,6 +338,8 @@ export function EnglishPaperLive<C extends string>(props: EnglishPaperLiveProps<
               </>
             ) : <button type="button" className={kb("", true)} disabled={!props.canContinue || props.busy} onClick={props.onNext}>Next</button>}
           </div>
+          {/* only once the passage's questions are checked, so it never pulls attention from the reading; never in a test */}
+          {verdict && !test && q.passage?.further_reading && <ReadMore reading={q.passage.further_reading} lang={props.lang} />}
         </div>
       </div>
     </Page>

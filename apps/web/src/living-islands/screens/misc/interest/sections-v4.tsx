@@ -309,14 +309,15 @@ export function BelowHero({ t, lang, form, onJoin, onCheck, onPrivacy, onWhatsAp
   );
 }
 
-export function FooterV4({ t, onPrivacy, onSignIn, onCheck }: { t: T; onPrivacy: () => void; onSignIn: () => void; onCheck: () => void }) {
+export function FooterV4({ t, lang = "en", onPrivacy, onSignIn, onCheck }: { t: T; lang?: Lang; onPrivacy: () => void; onSignIn: () => void; onCheck: () => void }) {
   const links: [string, () => void][] = [[t("Free maths check", "Cek matematika gratis"), onCheck], [t("Sign in", "Masuk"), onSignIn], [t("Privacy notice", "Pemberitahuan privasi"), onPrivacy]];
   return (
     <div className="nx">
       <footer>
         <div className="w">
           <div><span className="logo"><b>Next</b>Scholar</span><p style={{ fontSize: 15, maxWidth: "40ch" }}>{t("Practice for the ASEAN Scholarship, made by former ASEAN scholars, for families in Indonesia.", "Latihan Beasiswa ASEAN, dibuat oleh alumni penerima Beasiswa ASEAN, untuk keluarga di Indonesia.")}</p></div>
-          <nav aria-label={t("Footer", "Kaki halaman")}><h4>NextScholar</h4><ul>{links.map(([l, go]) => <li key={l}><button type="button" className="flink" onClick={go}>{l}</button></li>)}</ul></nav>
+          <nav aria-label={t("Footer", "Kaki halaman")}><h4>NextScholar</h4><ul>{links.map(([l, go]) => <li key={l}><button type="button" className="flink" onClick={go}>{l}</button></li>)}
+            <li><a className="flink" style={{ display: "inline-flex", alignItems: "center", textDecoration: "none" }} href={`/reading-at-home${lang === "id" ? "?lang=id" : ""}`}>{t("Reading at home: a guide for parents", "Membaca di rumah: panduan untuk orang tua")}</a></li></ul></nav>
           <div><h4>{t("Contact", "Kontak")}</h4><ul><li>WhatsApp <Val v={PH.wa} /></li><li>Email nextscholar1@gmail.com</li><li>Instagram <Val v={PH.handle} /></li></ul></div>
           <div className="legal"><span>© 2026 NextScholar</span><span>{t("Not part of, or endorsed by, Singapore's Ministry of Education or the ASEAN Scholarship.", "Tidak berafiliasi dengan dan tidak didukung oleh Kementerian Pendidikan Singapura atau Beasiswa ASEAN.")}</span></div>
         </div>

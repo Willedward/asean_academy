@@ -611,6 +611,15 @@ class EnglishQuestionPartResponse(ApiModel):
     options: list[EnglishChoiceOptionResponse]
 
 
+class EnglishFurtherReadingResponse(ApiModel):
+    """A "Liked this? Read more" suggestion: enrichment only, never part of an answer."""
+
+    title: str
+    source: str
+    url: str | None = None
+    note: str
+
+
 class EnglishPassageResponse(ApiModel):
     stable_key: str
     revision: int
@@ -618,6 +627,7 @@ class EnglishPassageResponse(ApiModel):
     text_type: str
     paragraphs: list[str]
     attribution: str
+    further_reading: EnglishFurtherReadingResponse | None = None
 
 
 class EnglishPublicQuestionResponse(ApiModel):

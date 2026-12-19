@@ -6819,6 +6819,20 @@ export interface components {
             /** Title */
             title: string;
         };
+        /**
+         * EnglishFurtherReadingResponse
+         * @description A "Liked this? Read more" suggestion: enrichment only, never part of an answer.
+         */
+        EnglishFurtherReadingResponse: {
+            /** Note */
+            note: string;
+            /** Source */
+            source: string;
+            /** Title */
+            title: string;
+            /** Url */
+            url?: string | null;
+        };
         /** EnglishHintResponse */
         EnglishHintResponse: {
             /**
@@ -7004,6 +7018,7 @@ export interface components {
         EnglishPassageResponse: {
             /** Attribution */
             attribution: string;
+            further_reading?: components["schemas"]["EnglishFurtherReadingResponse"] | null;
             /** Paragraphs */
             paragraphs: string[];
             /** Revision */
