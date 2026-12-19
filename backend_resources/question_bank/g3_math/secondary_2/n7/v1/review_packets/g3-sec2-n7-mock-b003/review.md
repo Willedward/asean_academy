@@ -51,7 +51,7 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
 
-## n7-l5-769 — When there is no solution
+## n7-l5-769 — No solution, or too many
 
 [Open this question in the HTML preview](index.html#n7-l5-769)
 
