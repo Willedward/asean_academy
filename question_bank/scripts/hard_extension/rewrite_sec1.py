@@ -10,6 +10,7 @@ arithmetic, independently of the written solutions.
 from __future__ import annotations
 
 import json
+import re
 import sys
 from fractions import Fraction as F
 
@@ -20,6 +21,7 @@ from question_bank.authoring import export_reviewer_batch
 from question_bank.checking import check_answer
 from question_bank.content_lint import lint_question
 from question_bank.models import Question
+from question_bank.repository import content_hash
 
 NOTE = ("Rewritten to be genuinely harder on 20 Dec 2026; needs re-approval before "
         "publishing again.")
@@ -145,6 +147,20 @@ def batch_of(key):
     raise KeyError(key)
 
 
+def repin(hashes):
+    """Point each mock paper's pin at the rewritten content (text edit keeps the file layout)."""
+    found = set()
+    for path in sorted((ROOT / "backend_resources/courses/g3_math/mocks").glob("sec3-entry-*.json")):
+        text = path.read_text()
+        for key, digest in hashes.items():
+            pattern = re.compile(r'("key": "%s",\s*"revision": \d+,\s*"sha256": ")[0-9a-f]{64}"' % re.escape(key))
+            text, count = pattern.subn(lambda m: m.group(1) + digest + '"', text)
+            if count:
+                found.add(key)
+        path.write_text(text)
+    assert found == set(hashes), set(hashes) - found
+
+
 def main(verify_only=False):
     bad, done = 0, []
     for key, (title, stem, parts, check) in REWRITES.items():
@@ -178,6 +194,7 @@ def main(verify_only=False):
             if q["stable_key"] in m["questions"]:
                 m["questions"][q["stable_key"]]["wrong_answers"] = wrong
                 meta.write_text(json.dumps(m, indent=2, ensure_ascii=False) + "\n")
+    repin({q["stable_key"]: content_hash(Question.model_validate(q)) for _, q, _ in done})
     for batch in sorted(batches):
         batch_id = json.loads(batch.read_text())["batch_id"]
         output = batch.parent.parent / "review_packets" / batch_id
