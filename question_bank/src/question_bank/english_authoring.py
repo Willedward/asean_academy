@@ -324,6 +324,12 @@ def _part_answer(part) -> str:
     return response.canonical_answer
 
 
+def _further_reading_text(passage: EnglishPassage) -> str:
+    reading = passage.further_reading
+    link = f" <{reading.url}>" if reading.url else ""
+    return f"{reading.title} ({reading.source}){link}. {reading.note}"
+
+
 def export_english_reviewer_batch(root: Path, batch_path: Path, output: Path) -> dict[str, object]:
     foundation = validate_english_foundation(root)
     if not foundation.valid:
@@ -371,6 +377,11 @@ def export_english_reviewer_batch(root: Path, batch_path: Path, output: Path) ->
                             for index, paragraph in enumerate(passage.paragraphs, 1)
                         ],
                         "",
+                        *(
+                            [f"**Liked this? Read more:** {_further_reading_text(passage)}", ""]
+                            if passage.further_reading is not None
+                            else []
+                        ),
                     ]
                     if passage is not None
                     else []
@@ -416,9 +427,15 @@ def export_english_reviewer_batch(root: Path, batch_path: Path, output: Path) ->
                 f"<p><span class='paragraph-number'>{index}.</span> {html.escape(paragraph)}</p>"
                 for index, paragraph in enumerate(passage.paragraphs, 1)
             )
+            reading = (
+                f"<p><strong>Liked this? Read more:</strong> "
+                f"{html.escape(_further_reading_text(passage))}</p>"
+                if passage.further_reading is not None
+                else ""
+            )
             passage_html = (
                 f"<section class='passage'><h3>{html.escape(passage.title)}</h3>"
-                f"{paragraphs}</section>"
+                f"{paragraphs}{reading}</section>"
             )
         bank_html = ""
         if bank:
