@@ -1270,7 +1270,7 @@
     "stem": [
       {
         "type": "text",
-        "text": "A cliff is 30 m high. From the top of the cliff, Hana looks down at a boat. The tangent of the angle of depression of the boat is "
+        "text": "Hana stands at the top of a vertical cliff and looks down at a boat sailing straight towards the foot of the cliff. The sea is level with the foot of the cliff. At first, the tangent of the angle of depression of the boat is "
       },
       {
         "type": "inline_math",
@@ -1278,7 +1278,15 @@
       },
       {
         "type": "text",
-        "text": ". The sea is level with the foot of the cliff."
+        "text": ". After the boat has sailed 30 m, the tangent is "
+      },
+      {
+        "type": "inline_math",
+        "latex": "1.5"
+      },
+      {
+        "type": "text",
+        "text": "."
       }
     ],
     "parts": [
@@ -1288,92 +1296,7 @@
         "prompt": [
           {
             "type": "text",
-            "text": "Find the distance of the boat from the foot of the cliff, in m."
-          }
-        ],
-        "marks": 2,
-        "primary_outcome": "4.3",
-        "secondary_outcomes": [],
-        "response": {
-          "type": "numeric",
-          "comparison_mode": "exact_numeric",
-          "canonical_answer": "50",
-          "canonical_latex": "50",
-          "accepted_answers": [],
-          "absolute_tolerance": null,
-          "rounding_precision": null,
-          "unit": {
-            "canonical": "m",
-            "accepted": [
-              "m"
-            ],
-            "required": false
-          }
-        },
-        "hints": [
-          {
-            "stage": 1,
-            "content": [
-              {
-                "type": "text",
-                "text": "The angle of depression equals the angle of elevation of the cliff top from the boat."
-              }
-            ]
-          },
-          {
-            "stage": 2,
-            "content": [
-              {
-                "type": "inline_math",
-                "latex": "\\tan=\\frac{30}{d}=0.6"
-              },
-              {
-                "type": "text",
-                "text": "."
-              }
-            ]
-          }
-        ],
-        "solution": [
-          {
-            "position": 1,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "\\frac{30}{d}=0.6"
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 1
-          },
-          {
-            "position": 2,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "d=50"
-              }
-            ],
-            "mark_type": "A",
-            "mark_value": 1
-          }
-        ]
-      },
-      {
-        "position": 2,
-        "label": "b",
-        "prompt": [
-          {
-            "type": "text",
-            "text": "Later the boat has moved straight towards the cliff, and the tangent of the angle of depression is "
-          },
-          {
-            "type": "inline_math",
-            "latex": "1.5"
-          },
-          {
-            "type": "text",
-            "text": ". How far has the boat moved, in m?"
+            "text": "Find the height of the cliff, in m."
           }
         ],
         "marks": 3,
@@ -1401,7 +1324,23 @@
             "content": [
               {
                 "type": "text",
-                "text": "Find the new distance from the foot of the cliff."
+                "text": "Let the cliff be "
+              },
+              {
+                "type": "inline_math",
+                "latex": "h"
+              },
+              {
+                "type": "text",
+                "text": " m high and write both distances from the foot of the cliff in terms of "
+              },
+              {
+                "type": "inline_math",
+                "latex": "h"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ]
           },
@@ -1409,12 +1348,24 @@
             "stage": 2,
             "content": [
               {
+                "type": "text",
+                "text": "The distances are "
+              },
+              {
                 "type": "inline_math",
-                "latex": "\\frac{30}{d}=1.5"
+                "latex": "\\frac{h}{0.6}=\\frac{5h}{3}"
               },
               {
                 "type": "text",
-                "text": ". Subtract from your answer to part (a)."
+                "text": " and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\frac{h}{1.5}=\\frac{2h}{3}"
+              },
+              {
+                "type": "text",
+                "text": "; they differ by 30 m."
               }
             ]
           }
@@ -1424,8 +1375,24 @@
             "position": 1,
             "content": [
               {
-                "type": "display_math",
-                "latex": "\\frac{30}{d}=1.5"
+                "type": "text",
+                "text": "Distances "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\frac{h}{0.6}=\\frac{5h}{3}"
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\frac{h}{1.5}=\\frac{2h}{3}"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ],
             "mark_type": "M",
@@ -1436,7 +1403,7 @@
             "content": [
               {
                 "type": "display_math",
-                "latex": "d=20"
+                "latex": "\\frac{5h}{3}-\\frac{2h}{3}=h=30"
               }
             ],
             "mark_type": "M",
@@ -1447,7 +1414,116 @@
             "content": [
               {
                 "type": "display_math",
-                "latex": "50-20=30"
+                "latex": "h=30"
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
+      },
+      {
+        "position": 2,
+        "label": "b",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "The boat sails at a steady 2 m/s. How many seconds after the first sighting is the angle of depression "
+          },
+          {
+            "type": "inline_math",
+            "latex": "45^\\circ"
+          },
+          {
+            "type": "text",
+            "text": "?"
+          }
+        ],
+        "marks": 2,
+        "primary_outcome": "4.3",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "10",
+          "canonical_latex": "10",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": {
+            "canonical": "s",
+            "accepted": [
+              "s"
+            ],
+            "required": false
+          }
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "At "
+              },
+              {
+                "type": "inline_math",
+                "latex": "45^\\circ"
+              },
+              {
+                "type": "text",
+                "text": " the tangent is 1, so the boat is as far from the cliff as the cliff is high."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "At first the boat is 50 m away; at "
+              },
+              {
+                "type": "inline_math",
+                "latex": "45^\\circ"
+              },
+              {
+                "type": "text",
+                "text": " it is 30 m away."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "inline_math",
+                "latex": "\\tan45^\\circ=1"
+              },
+              {
+                "type": "text",
+                "text": ", so the boat is 30 m away; at first it was "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\frac{30}{0.6}=50"
+              },
+              {
+                "type": "text",
+                "text": " m away."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "display_math",
+                "latex": "\\frac{50-30}{2}=10"
               }
             ],
             "mark_type": "A",
@@ -1468,7 +1544,7 @@
       "authored_by": "Claude",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": null
+      "review_notes": "Rewritten to be genuinely harder on 20 Dec 2026; needs re-approval before publishing again."
     }
   },
   {

@@ -47,14 +47,6 @@
     },
     {
       "type": "inline_math",
-      "latex": "AB=25"
-    },
-    {
-      "type": "text",
-      "text": " cm, "
-    },
-    {
-      "type": "inline_math",
       "latex": "DC=16"
     },
     {
@@ -67,7 +59,23 @@
     },
     {
       "type": "text",
-      "text": " cm."
+      "text": " cm. The diagonal "
+    },
+    {
+      "type": "inline_math",
+      "latex": "AC"
+    },
+    {
+      "type": "text",
+      "text": " is perpendicular to "
+    },
+    {
+      "type": "inline_math",
+      "latex": "BC"
+    },
+    {
+      "type": "text",
+      "text": "."
     }
   ],
   "parts": [
@@ -81,21 +89,21 @@
         },
         {
           "type": "inline_math",
-          "latex": "BC"
+          "latex": "AB"
         },
         {
           "type": "text",
           "text": "."
         }
       ],
-      "marks": 2,
-      "primary_outcome": "4.1",
+      "marks": 5,
+      "primary_outcome": "4.3",
       "secondary_outcomes": [],
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "15",
-        "canonical_latex": "15",
+        "canonical_answer": "25",
+        "canonical_latex": "25",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -113,35 +121,27 @@
           "content": [
             {
               "type": "text",
-              "text": "Draw the perpendicular from "
+              "text": "Find "
             },
             {
               "type": "inline_math",
-              "latex": "C"
+              "latex": "AC"
             },
             {
               "type": "text",
-              "text": " to "
+              "text": " first. Then compare angle "
             },
             {
               "type": "inline_math",
-              "latex": "AB"
+              "latex": "CAB"
             },
             {
               "type": "text",
-              "text": ", meeting "
+              "text": " with angle "
             },
             {
               "type": "inline_math",
-              "latex": "AB"
-            },
-            {
-              "type": "text",
-              "text": " at "
-            },
-            {
-              "type": "inline_math",
-              "latex": "E"
+              "latex": "ACD"
             },
             {
               "type": "text",
@@ -154,15 +154,31 @@
           "content": [
             {
               "type": "inline_math",
-              "latex": "CE=AD"
+              "latex": "\\angle CAB=\\angle ACD"
             },
             {
               "type": "text",
-              "text": " and "
+              "text": " (alternate angles), so "
             },
             {
               "type": "inline_math",
-              "latex": "EB=AB-DC"
+              "latex": "\\cos\\angle CAB=\\frac{16}{20}"
+            },
+            {
+              "type": "text",
+              "text": ". In triangle "
+            },
+            {
+              "type": "inline_math",
+              "latex": "ACB"
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\cos\\angle CAB=\\frac{AC}{AB}"
             },
             {
               "type": "text",
@@ -178,20 +194,8 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "inline_math",
-              "latex": "CE=12"
-            },
-            {
-              "type": "text",
-              "text": " cm and "
-            },
-            {
-              "type": "inline_math",
-              "latex": "EB=25-16=9"
-            },
-            {
-              "type": "text",
-              "text": " cm."
+              "type": "display_math",
+              "latex": "AC^2=12^2+16^2=400"
             }
           ]
         },
@@ -202,7 +206,72 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "BC=\\sqrt{12^2+9^2}=15"
+              "latex": "AC=20"
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "inline_math",
+              "latex": "\\angle CAB=\\angle ACD"
+            },
+            {
+              "type": "text",
+              "text": " (alternate angles, "
+            },
+            {
+              "type": "inline_math",
+              "latex": "AB\\parallel DC"
+            },
+            {
+              "type": "text",
+              "text": ")."
+            }
+          ]
+        },
+        {
+          "position": 4,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "inline_math",
+              "latex": "\\cos\\angle CAB=\\frac{16}{20}=\\frac{4}{5}"
+            },
+            {
+              "type": "text",
+              "text": ", and in right-angled triangle "
+            },
+            {
+              "type": "inline_math",
+              "latex": "ACB"
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{AC}{AB}=\\frac{4}{5}"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "position": 5,
+          "mark_type": "A",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "display_math",
+              "latex": "AB=20\\div\\frac{4}{5}=25"
             }
           ]
         }
@@ -211,315 +280,6 @@
     {
       "position": 2,
       "label": "b",
-      "prompt": [
-        {
-          "type": "text",
-          "text": "Find "
-        },
-        {
-          "type": "inline_math",
-          "latex": "\\sin\\angle ABC"
-        },
-        {
-          "type": "text",
-          "text": ". Give your answer as a fraction in its simplest form."
-        }
-      ],
-      "marks": 1,
-      "primary_outcome": "4.3",
-      "secondary_outcomes": [],
-      "response": {
-        "type": "algebraic_expression",
-        "comparison_mode": "symbolic_equivalence",
-        "canonical_expression": "4/5",
-        "canonical_latex": "\\frac{4}{5}",
-        "variables": [],
-        "domain_constraints": [],
-        "accepted_equivalents": [],
-        "checker_config": {
-          "form": "simplest_fraction"
-        }
-      },
-      "hints": [
-        {
-          "stage": 1,
-          "content": [
-            {
-              "type": "text",
-              "text": "Use the right-angled triangle "
-            },
-            {
-              "type": "inline_math",
-              "latex": "CEB"
-            },
-            {
-              "type": "text",
-              "text": ", where "
-            },
-            {
-              "type": "inline_math",
-              "latex": "E"
-            },
-            {
-              "type": "text",
-              "text": " is the foot of the perpendicular from "
-            },
-            {
-              "type": "inline_math",
-              "latex": "C"
-            },
-            {
-              "type": "text",
-              "text": " to "
-            },
-            {
-              "type": "inline_math",
-              "latex": "AB"
-            },
-            {
-              "type": "text",
-              "text": "."
-            }
-          ]
-        },
-        {
-          "stage": 2,
-          "content": [
-            {
-              "type": "inline_math",
-              "latex": "\\sin\\angle ABC=\\frac{CE}{BC}"
-            },
-            {
-              "type": "text",
-              "text": "."
-            }
-          ]
-        }
-      ],
-      "solution": [
-        {
-          "position": 1,
-          "mark_type": "B",
-          "mark_value": 1,
-          "content": [
-            {
-              "type": "display_math",
-              "latex": "\\sin\\angle ABC=\\frac{12}{15}=\\frac{4}{5}"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "position": 3,
-      "label": "c",
-      "prompt": [
-        {
-          "type": "text",
-          "text": "Find "
-        },
-        {
-          "type": "inline_math",
-          "latex": "\\tan\\angle CAB"
-        },
-        {
-          "type": "text",
-          "text": ". Give your answer as a fraction in its simplest form."
-        }
-      ],
-      "marks": 2,
-      "primary_outcome": "4.3",
-      "secondary_outcomes": [],
-      "response": {
-        "type": "algebraic_expression",
-        "comparison_mode": "symbolic_equivalence",
-        "canonical_expression": "3/4",
-        "canonical_latex": "\\frac{3}{4}",
-        "variables": [],
-        "domain_constraints": [],
-        "accepted_equivalents": [],
-        "checker_config": {
-          "form": "simplest_fraction"
-        }
-      },
-      "hints": [
-        {
-          "stage": 1,
-          "content": [
-            {
-              "type": "text",
-              "text": "Use the right-angled triangle "
-            },
-            {
-              "type": "inline_math",
-              "latex": "CEA"
-            },
-            {
-              "type": "text",
-              "text": "."
-            }
-          ]
-        },
-        {
-          "stage": 2,
-          "content": [
-            {
-              "type": "inline_math",
-              "latex": "AE"
-            },
-            {
-              "type": "text",
-              "text": " is equal to "
-            },
-            {
-              "type": "inline_math",
-              "latex": "DC"
-            },
-            {
-              "type": "text",
-              "text": "."
-            }
-          ]
-        }
-      ],
-      "solution": [
-        {
-          "position": 1,
-          "mark_type": "M",
-          "mark_value": 1,
-          "content": [
-            {
-              "type": "inline_math",
-              "latex": "AE=DC=16"
-            },
-            {
-              "type": "text",
-              "text": " cm and "
-            },
-            {
-              "type": "inline_math",
-              "latex": "CE=12"
-            },
-            {
-              "type": "text",
-              "text": " cm."
-            }
-          ]
-        },
-        {
-          "position": 2,
-          "mark_type": "A",
-          "mark_value": 1,
-          "content": [
-            {
-              "type": "display_math",
-              "latex": "\\tan\\angle CAB=\\frac{12}{16}=\\frac{3}{4}"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "position": 4,
-      "label": "d",
-      "prompt": [
-        {
-          "type": "text",
-          "text": "Find the length of "
-        },
-        {
-          "type": "inline_math",
-          "latex": "AC"
-        },
-        {
-          "type": "text",
-          "text": "."
-        }
-      ],
-      "marks": 1,
-      "primary_outcome": "4.1",
-      "secondary_outcomes": [],
-      "response": {
-        "type": "numeric",
-        "comparison_mode": "exact_numeric",
-        "canonical_answer": "20",
-        "canonical_latex": "20",
-        "accepted_answers": [],
-        "absolute_tolerance": null,
-        "rounding_precision": null,
-        "unit": {
-          "canonical": "cm",
-          "accepted": [
-            "cm"
-          ],
-          "required": false
-        }
-      },
-      "hints": [
-        {
-          "stage": 1,
-          "content": [
-            {
-              "type": "inline_math",
-              "latex": "AC"
-            },
-            {
-              "type": "text",
-              "text": " is the hypotenuse of triangle "
-            },
-            {
-              "type": "inline_math",
-              "latex": "CEA"
-            },
-            {
-              "type": "text",
-              "text": "."
-            }
-          ]
-        },
-        {
-          "stage": 2,
-          "content": [
-            {
-              "type": "text",
-              "text": "Use "
-            },
-            {
-              "type": "inline_math",
-              "latex": "AE"
-            },
-            {
-              "type": "text",
-              "text": " and "
-            },
-            {
-              "type": "inline_math",
-              "latex": "CE"
-            },
-            {
-              "type": "text",
-              "text": " from (c)."
-            }
-          ]
-        }
-      ],
-      "solution": [
-        {
-          "position": 1,
-          "mark_type": "B",
-          "mark_value": 1,
-          "content": [
-            {
-              "type": "display_math",
-              "latex": "AC=\\sqrt{16^2+12^2}=\\sqrt{400}=20"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "position": 5,
-      "label": "e",
       "prompt": [
         {
           "type": "text",
@@ -534,7 +294,7 @@
           "text": ". Give your answer as a fraction in its simplest form."
         }
       ],
-      "marks": 2,
+      "marks": 3,
       "primary_outcome": "4.3",
       "secondary_outcomes": [],
       "response": {
@@ -552,23 +312,6 @@
       "hints": [
         {
           "stage": 1,
-          "content": [
-            {
-              "type": "text",
-              "text": "The probability is the area of triangle "
-            },
-            {
-              "type": "inline_math",
-              "latex": "ABC"
-            },
-            {
-              "type": "text",
-              "text": " divided by the area of the trapezium."
-            }
-          ]
-        },
-        {
-          "stage": 2,
           "content": [
             {
               "type": "text",
@@ -599,6 +342,23 @@
               "text": "."
             }
           ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Divide the area of triangle "
+            },
+            {
+              "type": "inline_math",
+              "latex": "ABC"
+            },
+            {
+              "type": "text",
+              "text": " by the area of the trapezium."
+            }
+          ]
         }
       ],
       "solution": [
@@ -609,15 +369,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Trapezium: "
-            },
-            {
-              "type": "inline_math",
-              "latex": "\\frac{1}{2}\\times(25+16)\\times12=246"
-            },
-            {
-              "type": "text",
-              "text": " cm². Triangle "
+              "text": "Triangle "
             },
             {
               "type": "inline_math",
@@ -633,12 +385,31 @@
             },
             {
               "type": "text",
-              "text": " cm²."
+              "text": "."
             }
           ]
         },
         {
           "position": 2,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Trapezium: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{1}{2}\\times(25+16)\\times12=246"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "position": 3,
           "mark_type": "A",
           "mark_value": 1,
           "content": [
@@ -663,6 +434,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten to be genuinely harder on 20 Dec 2026; needs re-approval before publishing again."
   }
 }

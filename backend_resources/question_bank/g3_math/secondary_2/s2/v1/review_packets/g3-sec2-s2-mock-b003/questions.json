@@ -716,23 +716,15 @@
     "stem": [
       {
         "type": "text",
-        "text": "A spinner has red, blue, green and yellow sectors. The probability of red is "
+        "text": "A spinner has red, blue, green and yellow sectors. The angle of the blue sector is "
       },
       {
         "type": "inline_math",
-        "latex": "\\frac{1}{4}"
+        "latex": "45^\\circ"
       },
       {
         "type": "text",
-        "text": ". The angle of the blue sector is "
-      },
-      {
-        "type": "inline_math",
-        "latex": "30^\\circ"
-      },
-      {
-        "type": "text",
-        "text": " more than the angle of the red sector, and the probability of green is twice the probability of yellow."
+        "text": " more than the angle of the red sector. The probability of green is twice the probability of yellow, and the probability of red is equal to the probability of getting green or yellow."
       }
     ],
     "parts": [
@@ -742,17 +734,17 @@
         "prompt": [
           {
             "type": "text",
-            "text": "Find the angle of the blue sector, in degrees."
+            "text": "Find the angle of the yellow sector, in degrees."
           }
         ],
-        "marks": 1,
+        "marks": 4,
         "primary_outcome": "2.1",
         "secondary_outcomes": [],
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "120",
-          "canonical_latex": "120",
+          "canonical_answer": "35",
+          "canonical_latex": "35",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
@@ -764,23 +756,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Red takes "
-              },
-              {
-                "type": "inline_math",
-                "latex": "\\frac{1}{4}"
-              },
-              {
-                "type": "text",
-                "text": " of "
-              },
-              {
-                "type": "inline_math",
-                "latex": "360^\\circ"
-              },
-              {
-                "type": "text",
-                "text": "."
+                "text": "Red takes up the same angle as green and yellow together."
               }
             ]
           },
@@ -789,15 +765,39 @@
             "content": [
               {
                 "type": "text",
-                "text": "Add "
+                "text": "So red "
               },
               {
                 "type": "inline_math",
-                "latex": "30^\\circ"
+                "latex": "+"
               },
               {
                 "type": "text",
-                "text": " to the red angle."
+                "text": " (red "
+              },
+              {
+                "type": "inline_math",
+                "latex": "+45^\\circ"
+              },
+              {
+                "type": "text",
+                "text": ") "
+              },
+              {
+                "type": "inline_math",
+                "latex": "+"
+              },
+              {
+                "type": "text",
+                "text": " red "
+              },
+              {
+                "type": "inline_math",
+                "latex": "=360^\\circ"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ]
           }
@@ -808,26 +808,75 @@
             "content": [
               {
                 "type": "text",
-                "text": "Red is "
+                "text": "Let red be "
               },
               {
                 "type": "inline_math",
-                "latex": "90^\\circ"
+                "latex": "r^\\circ"
               },
               {
                 "type": "text",
-                "text": ", so blue is "
+                "text": "; green and yellow together are also "
               },
               {
                 "type": "inline_math",
-                "latex": "90^\\circ+30^\\circ=120^\\circ"
+                "latex": "r^\\circ"
               },
               {
                 "type": "text",
                 "text": "."
               }
             ],
-            "mark_type": "B",
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "display_math",
+                "latex": "r+(r+45)+r=360\\;\\Rightarrow\\;r=105"
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 3,
+            "content": [
+              {
+                "type": "text",
+                "text": "Green "
+              },
+              {
+                "type": "inline_math",
+                "latex": "=2\\times"
+              },
+              {
+                "type": "text",
+                "text": " yellow, so yellow is "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\frac{1}{3}\\times105^\\circ"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 4,
+            "content": [
+              {
+                "type": "display_math",
+                "latex": "35"
+              }
+            ],
+            "mark_type": "A",
             "mark_value": 1
           }
         ]
@@ -838,175 +887,17 @@
         "prompt": [
           {
             "type": "text",
-            "text": "Find the angle of the yellow sector, in degrees."
+            "text": "Part of the blue sector is repainted yellow. After this, in 144 spins, the expected number of blue results is 28 fewer than before. Find the new probability of yellow. Give your answer as a fraction in its simplest form."
           }
         ],
-        "marks": 2,
-        "primary_outcome": "2.1",
-        "secondary_outcomes": [],
-        "response": {
-          "type": "numeric",
-          "comparison_mode": "exact_numeric",
-          "canonical_answer": "50",
-          "canonical_latex": "50",
-          "accepted_answers": [],
-          "absolute_tolerance": null,
-          "rounding_precision": null,
-          "unit": null
-        },
-        "hints": [
-          {
-            "stage": 1,
-            "content": [
-              {
-                "type": "text",
-                "text": "Green and yellow share what is left of "
-              },
-              {
-                "type": "inline_math",
-                "latex": "360^\\circ"
-              },
-              {
-                "type": "text",
-                "text": "."
-              }
-            ]
-          },
-          {
-            "stage": 2,
-            "content": [
-              {
-                "type": "text",
-                "text": "Green is twice yellow, so the remaining angle is 3 equal parts."
-              }
-            ]
-          }
-        ],
-        "solution": [
-          {
-            "position": 1,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "360-90-120=150"
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 1
-          },
-          {
-            "position": 2,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "150\\div3=50"
-              }
-            ],
-            "mark_type": "A",
-            "mark_value": 1
-          }
-        ]
-      },
-      {
-        "position": 3,
-        "label": "c",
-        "prompt": [
-          {
-            "type": "text",
-            "text": "The spinner is spun 144 times. Find the expected number of times it lands on green."
-          }
-        ],
-        "marks": 2,
-        "primary_outcome": "2.1",
-        "secondary_outcomes": [],
-        "response": {
-          "type": "numeric",
-          "comparison_mode": "exact_numeric",
-          "canonical_answer": "40",
-          "canonical_latex": "40",
-          "accepted_answers": [],
-          "absolute_tolerance": null,
-          "rounding_precision": null,
-          "unit": null
-        },
-        "hints": [
-          {
-            "stage": 1,
-            "content": [
-              {
-                "type": "text",
-                "text": "Green is twice yellow."
-              }
-            ]
-          },
-          {
-            "stage": 2,
-            "content": [
-              {
-                "type": "text",
-                "text": "Multiply "
-              },
-              {
-                "type": "inline_math",
-                "latex": "\\frac{\\text{green angle}}{360}"
-              },
-              {
-                "type": "text",
-                "text": " by 144."
-              }
-            ]
-          }
-        ],
-        "solution": [
-          {
-            "position": 1,
-            "content": [
-              {
-                "type": "text",
-                "text": "Green is "
-              },
-              {
-                "type": "inline_math",
-                "latex": "100^\\circ"
-              },
-              {
-                "type": "text",
-                "text": "."
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 1
-          },
-          {
-            "position": 2,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "\\frac{100}{360}\\times144=40"
-              }
-            ],
-            "mark_type": "A",
-            "mark_value": 1
-          }
-        ]
-      },
-      {
-        "position": 4,
-        "label": "d",
-        "prompt": [
-          {
-            "type": "text",
-            "text": "The yellow sector is made larger by taking part of the blue sector, so that the probability of yellow becomes equal to the probability of red. Find the new probability of blue. Give your answer as a fraction in its simplest form."
-          }
-        ],
-        "marks": 2,
+        "marks": 3,
         "primary_outcome": "2.1",
         "secondary_outcomes": [],
         "response": {
           "type": "algebraic_expression",
           "comparison_mode": "symbolic_equivalence",
-          "canonical_expression": "2/9",
-          "canonical_latex": "\\frac{2}{9}",
+          "canonical_expression": "7/24",
+          "canonical_latex": "\\frac{7}{24}",
           "variables": [],
           "domain_constraints": [],
           "accepted_equivalents": [],
@@ -1020,15 +911,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Yellow must become "
-              },
-              {
-                "type": "inline_math",
-                "latex": "90^\\circ"
-              },
-              {
-                "type": "text",
-                "text": ", the same as red."
+                "text": "28 out of 144 spins is the fraction of the spinner that changed colour."
               }
             ]
           },
@@ -1036,8 +919,12 @@
             "stage": 2,
             "content": [
               {
+                "type": "inline_math",
+                "latex": "\\frac{28}{144}\\times360^\\circ=70^\\circ"
+              },
+              {
                 "type": "text",
-                "text": "The extra angle comes from the blue sector."
+                "text": " moved from blue to yellow."
               }
             ]
           }
@@ -1047,20 +934,23 @@
             "position": 1,
             "content": [
               {
+                "type": "display_math",
+                "latex": "\\frac{28}{144}\\times360^\\circ=70^\\circ"
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
                 "type": "text",
-                "text": "Blue loses "
+                "text": "New yellow angle "
               },
               {
                 "type": "inline_math",
-                "latex": "90-50=40^\\circ"
-              },
-              {
-                "type": "text",
-                "text": ", leaving "
-              },
-              {
-                "type": "inline_math",
-                "latex": "80^\\circ"
+                "latex": "=35^\\circ+70^\\circ=105^\\circ"
               },
               {
                 "type": "text",
@@ -1071,11 +961,11 @@
             "mark_value": 1
           },
           {
-            "position": 2,
+            "position": 3,
             "content": [
               {
                 "type": "display_math",
-                "latex": "\\frac{80}{360}=\\frac{2}{9}"
+                "latex": "\\frac{105}{360}=\\frac{7}{24}"
               }
             ],
             "mark_type": "A",
@@ -1096,7 +986,7 @@
       "authored_by": "Claude",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": null
+      "review_notes": "Rewritten to be genuinely harder on 20 Dec 2026; needs re-approval before publishing again."
     }
   },
   {

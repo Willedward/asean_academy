@@ -7,7 +7,7 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 - Editorial reviewer:
 - Review date:
 
-## g2-l4-751 — Enlarging and framing a photo
+## g2-l4-751 — Framing a photo
 
 [Open this question in the HTML preview](index.html#g2-l4-751)
 

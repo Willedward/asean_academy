@@ -40,7 +40,7 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
 
-## n2-l5-760 — One map, two prints
+## n2-l5-760 — One map, three prints
 
 [Open this question in the HTML preview](index.html#n2-l5-760)
 

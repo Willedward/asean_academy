@@ -15,7 +15,7 @@
   "stem": [
     {
       "type": "text",
-      "text": "A rectangular photo measures 15 cm by 10 cm. It is enlarged so that its area increases by 125%."
+      "text": "A rectangular photo is enlarged. The area of the enlarged photo is 125% more than the area of the original photo, and its perimeter is 25 cm more than the perimeter of the original."
     }
   ],
   "parts": [
@@ -25,7 +25,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Find the scale factor of the enlargement."
+          "text": "Find the perimeter of the original photo, in cm."
         }
       ],
       "marks": 3,
@@ -34,102 +34,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "3/2",
-        "canonical_latex": "3/2",
-        "accepted_answers": [],
-        "absolute_tolerance": null,
-        "rounding_precision": null,
-        "unit": null
-      },
-      "hints": [
-        {
-          "stage": 1,
-          "content": [
-            {
-              "type": "text",
-              "text": "An increase of 125% means the new area is 225% of the old area."
-            }
-          ]
-        },
-        {
-          "stage": 2,
-          "content": [
-            {
-              "type": "text",
-              "text": "The area scale factor is "
-            },
-            {
-              "type": "inline_math",
-              "latex": "k^2"
-            },
-            {
-              "type": "text",
-              "text": "."
-            }
-          ]
-        }
-      ],
-      "solution": [
-        {
-          "position": 1,
-          "mark_type": "M",
-          "mark_value": 1,
-          "content": [
-            {
-              "type": "text",
-              "text": "Area factor "
-            },
-            {
-              "type": "inline_math",
-              "latex": "=2.25"
-            },
-            {
-              "type": "text",
-              "text": "."
-            }
-          ]
-        },
-        {
-          "position": 2,
-          "mark_type": "M",
-          "mark_value": 1,
-          "content": [
-            {
-              "type": "display_math",
-              "latex": "k^2=2.25"
-            }
-          ]
-        },
-        {
-          "position": 3,
-          "mark_type": "A",
-          "mark_value": 1,
-          "content": [
-            {
-              "type": "display_math",
-              "latex": "k=1.5"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "position": 2,
-      "label": "b",
-      "prompt": [
-        {
-          "type": "text",
-          "text": "Find the perimeter of the enlarged photo, in cm."
-        }
-      ],
-      "marks": 2,
-      "primary_outcome": "2.4",
-      "secondary_outcomes": [],
-      "response": {
-        "type": "numeric",
-        "comparison_mode": "exact_numeric",
-        "canonical_answer": "75",
-        "canonical_latex": "75",
+        "canonical_answer": "50",
+        "canonical_latex": "50",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -147,15 +53,7 @@
           "content": [
             {
               "type": "text",
-              "text": "The enlarged photo measures "
-            },
-            {
-              "type": "inline_math",
-              "latex": "22.5"
-            },
-            {
-              "type": "text",
-              "text": " cm by 15 cm."
+              "text": "125% more means the area is multiplied by 2.25. Lengths are multiplied by the square root of the area factor."
             }
           ]
         },
@@ -164,7 +62,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Or multiply the old perimeter by the scale factor."
+              "text": "The scale factor is 1.5, so the perimeter grows by half of itself."
             }
           ]
         }
@@ -177,15 +75,119 @@
           "content": [
             {
               "type": "text",
-              "text": "Old perimeter "
+              "text": "Area factor "
             },
             {
               "type": "inline_math",
-              "latex": "=50"
+              "latex": "2.25"
             },
             {
               "type": "text",
-              "text": " cm."
+              "text": ", so the scale factor is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\sqrt{2.25}=1.5"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "display_math",
+              "latex": "1.5P-P=25"
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "mark_type": "A",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "display_math",
+              "latex": "P=50"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "position": 2,
+      "label": "b",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "The original photo is 5 cm longer than it is wide. Find the area of the enlarged photo, in cm²."
+        }
+      ],
+      "marks": 2,
+      "primary_outcome": "2.4",
+      "secondary_outcomes": [],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "337.5",
+        "canonical_latex": "337.5",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": {
+          "canonical": "cm²",
+          "accepted": [
+            "cm²"
+          ],
+          "required": false
+        }
+      },
+      "hints": [
+        {
+          "stage": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "The length and width add up to half the perimeter."
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "The original is 15 cm by 10 cm; multiply its area by 2.25."
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "inline_math",
+              "latex": "l+w=25"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "l-w=5"
+            },
+            {
+              "type": "text",
+              "text": ", so the original is 15 cm by 10 cm, area 150 cm²."
             }
           ]
         },
@@ -196,7 +198,7 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "1.5\\times50=75"
+              "latex": "150\\times2.25=337.5"
             }
           ]
         }
@@ -215,6 +217,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten to be genuinely harder on 20 Dec 2026; needs re-approval before publishing again."
   }
 }

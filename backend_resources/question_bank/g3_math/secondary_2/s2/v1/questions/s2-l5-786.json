@@ -7,7 +7,7 @@
   "school_level": "secondary_2",
   "topic_code": "S2",
   "primary_outcome": "2.2",
-  "title": "Two ways to change a bag",
+  "title": "Two boxes of balls",
   "difficulty": 5,
   "calculator_allowed": false,
   "question_type": "structured",
@@ -15,19 +15,27 @@
   "stem": [
     {
       "type": "text",
-      "text": "A bag holds some red balls and some green balls only. If 5 red balls were added to the bag, the probability of taking a red ball at random would be "
+      "text": "Box A and box B each hold red balls and blue balls only. The probability of taking a red ball at random is "
     },
     {
       "type": "inline_math",
-      "latex": "\\frac{1}{2}"
+      "latex": "\\frac{2}{5}"
     },
     {
       "type": "text",
-      "text": ". If instead 5 green balls were added to the original bag, the probability of taking a red ball at random would be "
+      "text": " from box A and "
     },
     {
       "type": "inline_math",
-      "latex": "\\frac{1}{4}"
+      "latex": "\\frac{3}{4}"
+    },
+    {
+      "type": "text",
+      "text": " from box B. Box B holds 10 more balls than box A. If all the balls from both boxes were put together, the probability of taking a red ball at random would be "
+    },
+    {
+      "type": "inline_math",
+      "latex": "\\frac{3}{5}"
     },
     {
       "type": "text",
@@ -41,7 +49,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Find the number of red balls in the original bag."
+          "text": "Find the number of balls in box A."
         }
       ],
       "marks": 4,
@@ -50,8 +58,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "5",
-        "canonical_latex": "5",
+        "canonical_answer": "30",
+        "canonical_latex": "30",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -63,23 +71,15 @@
           "content": [
             {
               "type": "text",
-              "text": "Let the bag hold "
+              "text": "Compare each box with "
             },
             {
               "type": "inline_math",
-              "latex": "r"
+              "latex": "\\frac{3}{5}"
             },
             {
               "type": "text",
-              "text": " red and "
-            },
-            {
-              "type": "inline_math",
-              "latex": "g"
-            },
-            {
-              "type": "text",
-              "text": " green balls. Each change gives an equation with 5 more balls in the bag."
+              "text": ". Box A is short of red balls and box B has extra, and these must balance."
             }
           ]
         },
@@ -88,19 +88,19 @@
           "content": [
             {
               "type": "text",
-              "text": "Use "
+              "text": "With "
             },
             {
               "type": "inline_math",
-              "latex": "\\frac{r+5}{r+g+5}=\\frac{1}{2}"
+              "latex": "n"
             },
             {
               "type": "text",
-              "text": " and "
+              "text": " balls in box A: "
             },
             {
               "type": "inline_math",
-              "latex": "\\frac{r}{r+g+5}=\\frac{1}{4}"
+              "latex": "\\left(\\frac{3}{5}-\\frac{2}{5}\\right)n=\\left(\\frac{3}{4}-\\frac{3}{5}\\right)(n+10)"
             },
             {
               "type": "text",
@@ -116,8 +116,32 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "2(r+5)=r+g+5\\;\\Rightarrow\\;g=r+5"
+              "type": "text",
+              "text": "Box A has "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{1}{5}n"
+            },
+            {
+              "type": "text",
+              "text": " fewer reds than "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{3}{5}"
+            },
+            {
+              "type": "text",
+              "text": " of its balls; box B has "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{3}{20}(n+10)"
+            },
+            {
+              "type": "text",
+              "text": " more."
             }
           ]
         },
@@ -128,7 +152,7 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "4r=r+g+5"
+              "latex": "\\frac{1}{5}n=\\frac{3}{20}(n+10)"
             }
           ]
         },
@@ -139,7 +163,7 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "4r=r+(r+5)+5\\;\\Rightarrow\\;2r=10"
+              "latex": "4n=3n+30"
             }
           ]
         },
@@ -150,7 +174,7 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "r=5"
+              "latex": "n=30"
             }
           ]
         }
@@ -162,15 +186,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "How many red balls must be added to the original bag so that the probability of taking a green ball at random is "
-        },
-        {
-          "type": "inline_math",
-          "latex": "\\frac{2}{5}"
-        },
-        {
-          "type": "text",
-          "text": "?"
+          "text": "Instead, some red balls are moved from box B to box A, so that the probability of taking a red ball is the same for both boxes. How many red balls are moved?"
         }
       ],
       "marks": 2,
@@ -179,8 +195,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "10",
-        "canonical_latex": "10",
+        "canonical_answer": "15",
+        "canonical_latex": "15",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -192,7 +208,7 @@
           "content": [
             {
               "type": "text",
-              "text": "From part (a), the original bag holds 5 red and 10 green balls."
+              "text": "If both boxes have the same probability, the two boxes together have that probability too."
             }
           ]
         },
@@ -201,15 +217,15 @@
           "content": [
             {
               "type": "text",
-              "text": "Solve "
+              "text": "So box A must end with "
             },
             {
               "type": "inline_math",
-              "latex": "\\frac{10}{15+x}=\\frac{2}{5}"
+              "latex": "\\frac{3}{5}"
             },
             {
               "type": "text",
-              "text": "."
+              "text": " red. It starts with 12 red out of 30."
             }
           ]
         }
@@ -221,8 +237,24 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "\\frac{10}{15+x}=\\frac{2}{5}\\;\\Rightarrow\\;15+x=25"
+              "type": "text",
+              "text": "Both boxes must have probability "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{3}{5}"
+            },
+            {
+              "type": "text",
+              "text": ", so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{12+m}{30+m}=\\frac{3}{5}"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -233,7 +265,7 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "x=10"
+              "latex": "60+5m=90+3m\\;\\Rightarrow\\;m=15"
             }
           ]
         }
@@ -252,6 +284,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten to be genuinely harder on 20 Dec 2026; needs re-approval before publishing again."
   }
 }

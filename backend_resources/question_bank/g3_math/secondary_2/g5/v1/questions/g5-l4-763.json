@@ -15,7 +15,7 @@
   "stem": [
     {
       "type": "text",
-      "text": "A sector of a circle has radius 15 cm and angle "
+      "text": "A sector of a circle with angle "
     },
     {
       "type": "inline_math",
@@ -23,129 +23,13 @@
     },
     {
       "type": "text",
-      "text": ". It is rolled up, without overlap, to make the curved surface of an open cone."
+      "text": " is rolled up, without overlap, to make the curved surface of an open cone. The cone has height 12 cm."
     }
   ],
   "parts": [
     {
       "position": 1,
       "label": "a",
-      "prompt": [
-        {
-          "type": "text",
-          "text": "Find the base radius of the cone, in cm."
-        }
-      ],
-      "marks": 3,
-      "primary_outcome": "5.6",
-      "secondary_outcomes": [],
-      "response": {
-        "type": "numeric",
-        "comparison_mode": "exact_numeric",
-        "canonical_answer": "9",
-        "canonical_latex": "9",
-        "accepted_answers": [],
-        "absolute_tolerance": null,
-        "rounding_precision": null,
-        "unit": {
-          "canonical": "cm",
-          "accepted": [
-            "cm"
-          ],
-          "required": false
-        }
-      },
-      "hints": [
-        {
-          "stage": 1,
-          "content": [
-            {
-              "type": "text",
-              "text": "The area of the sector becomes the curved surface area of the cone, "
-            },
-            {
-              "type": "inline_math",
-              "latex": "\\pi rl"
-            },
-            {
-              "type": "text",
-              "text": ", with "
-            },
-            {
-              "type": "inline_math",
-              "latex": "l=15"
-            },
-            {
-              "type": "text",
-              "text": "."
-            }
-          ]
-        },
-        {
-          "stage": 2,
-          "content": [
-            {
-              "type": "text",
-              "text": "The area of the sector is "
-            },
-            {
-              "type": "inline_math",
-              "latex": "\\frac{216}{360}\\times\\pi(15)^2"
-            },
-            {
-              "type": "text",
-              "text": "."
-            }
-          ]
-        }
-      ],
-      "solution": [
-        {
-          "position": 1,
-          "mark_type": "M",
-          "mark_value": 1,
-          "content": [
-            {
-              "type": "text",
-              "text": "Sector area: "
-            },
-            {
-              "type": "inline_math",
-              "latex": "\\frac{3}{5}\\times225\\pi=135\\pi"
-            },
-            {
-              "type": "text",
-              "text": " cm²."
-            }
-          ]
-        },
-        {
-          "position": 2,
-          "mark_type": "M",
-          "mark_value": 1,
-          "content": [
-            {
-              "type": "display_math",
-              "latex": "\\pi r(15)=135\\pi"
-            }
-          ]
-        },
-        {
-          "position": 3,
-          "mark_type": "A",
-          "mark_value": 1,
-          "content": [
-            {
-              "type": "display_math",
-              "latex": "r=9"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "position": 2,
-      "label": "b",
       "prompt": [
         {
           "type": "text",
@@ -179,7 +63,15 @@
           "content": [
             {
               "type": "text",
-              "text": "The radius of the sector is the slant height of the cone."
+              "text": "The arc of the sector becomes the circumference of the base, so the base radius is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{216}{360}"
+            },
+            {
+              "type": "text",
+              "text": " of the slant height."
             }
           ]
         },
@@ -188,7 +80,153 @@
           "content": [
             {
               "type": "text",
-              "text": "Use Pythagoras' theorem to find the height."
+              "text": "Base radius : slant height "
+            },
+            {
+              "type": "inline_math",
+              "latex": "=3:5"
+            },
+            {
+              "type": "text",
+              "text": ", so base radius : height : slant height "
+            },
+            {
+              "type": "inline_math",
+              "latex": "=3:4:5"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "inline_math",
+              "latex": "2\\pi r=\\frac{216}{360}\\times2\\pi l"
+            },
+            {
+              "type": "text",
+              "text": ", so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "r:l=3:5"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Then "
+            },
+            {
+              "type": "inline_math",
+              "latex": "r:h:l=3:4:5"
+            },
+            {
+              "type": "text",
+              "text": " with "
+            },
+            {
+              "type": "inline_math",
+              "latex": "h=12"
+            },
+            {
+              "type": "text",
+              "text": ", so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "r=9"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "mark_type": "A",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "display_math",
+              "latex": "V=\\frac{1}{3}\\pi\\times9^2\\times12=324\\pi"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "position": 2,
+      "label": "b",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "The cone is held with its vertex pointing down and filled with water to a depth of 8 cm. Find the volume of the water. Leave your answer in terms of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\pi"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ],
+      "marks": 3,
+      "primary_outcome": "5.6",
+      "secondary_outcomes": [],
+      "response": {
+        "type": "algebraic_expression",
+        "comparison_mode": "exact_surd",
+        "canonical_expression": "96\\pi",
+        "canonical_latex": "96\\pi",
+        "variables": [],
+        "domain_constraints": [],
+        "accepted_equivalents": [],
+        "checker_config": {}
+      },
+      "hints": [
+        {
+          "stage": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "The water is a smaller cone with the same shape as the full cone."
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "By similar triangles its radius is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "9\\times\\frac{8}{12}"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         }
@@ -201,15 +239,15 @@
           "content": [
             {
               "type": "text",
-              "text": "Height: "
+              "text": "Water radius "
             },
             {
               "type": "inline_math",
-              "latex": "\\sqrt{15^2-9^2}=12"
+              "latex": "=9\\times\\frac{8}{12}=6"
             },
             {
               "type": "text",
-              "text": " cm."
+              "text": "."
             }
           ]
         },
@@ -220,7 +258,7 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "\\frac{1}{3}\\pi(9)^2(12)"
+              "latex": "\\frac{1}{3}\\pi\\times6^2\\times8"
             }
           ]
         },
@@ -231,7 +269,7 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "324\\pi"
+              "latex": "96\\pi"
             }
           ]
         }
@@ -250,6 +288,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten to be genuinely harder on 20 Dec 2026; needs re-approval before publishing again."
   }
 }

@@ -8,7 +8,7 @@
     "school_level": "secondary_2",
     "topic_code": "G2",
     "primary_outcome": "2.2",
-    "title": "Enlarging and framing a photo",
+    "title": "Framing a photo",
     "difficulty": 4,
     "calculator_allowed": false,
     "question_type": "structured",
@@ -16,7 +16,7 @@
     "stem": [
       {
         "type": "text",
-        "text": "A rectangular photo measures 15 cm by 10 cm."
+        "text": "A rectangular photo 15 cm long and 10 cm wide is put in a frame. The border has one width along the two longer sides and another width along the two shorter sides. The outer edge of the frame is similar to the photo, and the area of the border is 66 cm²."
       }
     ],
     "parts": [
@@ -26,17 +26,17 @@
         "prompt": [
           {
             "type": "text",
-            "text": "The photo is enlarged so that its shorter side is 25 cm. Find the length of its longer side, in cm."
+            "text": "Find the width of the border along the two shorter sides, in cm."
           }
         ],
-        "marks": 2,
+        "marks": 3,
         "primary_outcome": "2.2",
         "secondary_outcomes": [],
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "37.5",
-          "canonical_latex": "37.5",
+          "canonical_answer": "1.5",
+          "canonical_latex": "1.5",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
@@ -54,7 +54,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "The enlarged photo is similar to the original."
+                "text": "Find the area inside the outer edge, then compare it with the photo's area."
               }
             ]
           },
@@ -62,8 +62,20 @@
             "stage": 2,
             "content": [
               {
+                "type": "inline_math",
+                "latex": "\\frac{216}{150}=\\frac{36}{25}"
+              },
+              {
                 "type": "text",
-                "text": "Find the scale factor from the shorter sides."
+                "text": ", so the outer edge is the photo enlarged by "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\frac{6}{5}"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ]
           }
@@ -74,15 +86,15 @@
             "content": [
               {
                 "type": "text",
-                "text": "Scale factor: "
+                "text": "Outer area "
               },
               {
                 "type": "inline_math",
-                "latex": "25\\div10=2.5"
+                "latex": "=150+66=216"
               },
               {
                 "type": "text",
-                "text": "."
+                "text": " cm²."
               }
             ],
             "mark_type": "M",
@@ -92,8 +104,35 @@
             "position": 2,
             "content": [
               {
+                "type": "text",
+                "text": "Area factor "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\frac{216}{150}=\\frac{36}{25}"
+              },
+              {
+                "type": "text",
+                "text": ", scale factor "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\frac{6}{5}"
+              },
+              {
+                "type": "text",
+                "text": ": outer edge 18 cm by 12 cm."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 3,
+            "content": [
+              {
                 "type": "display_math",
-                "latex": "15\\times2.5=37.5"
+                "latex": "\\frac{18-15}{2}=1.5"
               }
             ],
             "mark_type": "A",
@@ -107,69 +146,7 @@
         "prompt": [
           {
             "type": "text",
-            "text": "Find the area of the enlarged photo, in cm²."
-          }
-        ],
-        "marks": 1,
-        "primary_outcome": "2.2",
-        "secondary_outcomes": [],
-        "response": {
-          "type": "numeric",
-          "comparison_mode": "exact_numeric",
-          "canonical_answer": "937.5",
-          "canonical_latex": "937.5",
-          "accepted_answers": [],
-          "absolute_tolerance": null,
-          "rounding_precision": null,
-          "unit": {
-            "canonical": "cm²",
-            "accepted": [
-              "cm²"
-            ],
-            "required": false
-          }
-        },
-        "hints": [
-          {
-            "stage": 1,
-            "content": [
-              {
-                "type": "text",
-                "text": "Multiply the two sides of the enlarged photo."
-              }
-            ]
-          },
-          {
-            "stage": 2,
-            "content": [
-              {
-                "type": "text",
-                "text": "Use your answer to (a)."
-              }
-            ]
-          }
-        ],
-        "solution": [
-          {
-            "position": 1,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "37.5\\times25=937.5"
-              }
-            ],
-            "mark_type": "B",
-            "mark_value": 1
-          }
-        ]
-      },
-      {
-        "position": 3,
-        "label": "c",
-        "prompt": [
-          {
-            "type": "text",
-            "text": "The original photo is put in a frame. The border is 2 cm wide along the two longer sides. How wide must the border be along the two shorter sides for the outer edge of the frame to be similar to the photo, in cm?"
+            "text": "The framed photo is enlarged so that the area inside its outer edge is 864 cm². Find the length of the photo in the enlargement, in cm."
           }
         ],
         "marks": 2,
@@ -178,8 +155,8 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "3",
-          "canonical_latex": "3",
+          "canonical_answer": "30",
+          "canonical_latex": "30",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
@@ -197,15 +174,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "The outer height is "
-              },
-              {
-                "type": "inline_math",
-                "latex": "10+2+2=14"
-              },
-              {
-                "type": "text",
-                "text": " cm."
+                "text": "Compare 864 with the outer area 216."
               }
             ]
           },
@@ -214,15 +183,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "For similar rectangles the outer length must be "
-              },
-              {
-                "type": "inline_math",
-                "latex": "\\frac{15}{10}\\times14"
-              },
-              {
-                "type": "text",
-                "text": " cm."
+                "text": "The area factor is 4, so lengths double."
               }
             ]
           }
@@ -232,16 +193,12 @@
             "position": 1,
             "content": [
               {
-                "type": "text",
-                "text": "Outer length: "
-              },
-              {
                 "type": "inline_math",
-                "latex": "1.5\\times14=21"
+                "latex": "\\frac{864}{216}=4"
               },
               {
                 "type": "text",
-                "text": " cm."
+                "text": ", so the scale factor is 2."
               }
             ],
             "mark_type": "M",
@@ -251,16 +208,8 @@
             "position": 2,
             "content": [
               {
-                "type": "text",
-                "text": "Border on each shorter side: "
-              },
-              {
-                "type": "inline_math",
-                "latex": "(21-15)\\div2=3"
-              },
-              {
-                "type": "text",
-                "text": " cm."
+                "type": "display_math",
+                "latex": "15\\times2=30"
               }
             ],
             "mark_type": "A",
@@ -281,7 +230,7 @@
       "authored_by": "Claude",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": null
+      "review_notes": "Rewritten to be genuinely harder on 20 Dec 2026; needs re-approval before publishing again."
     }
   },
   {
