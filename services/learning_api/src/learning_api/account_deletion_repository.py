@@ -248,6 +248,7 @@ class PostgresAccountDeletionRepository:
             "payment_test_orders",
             "payment_test_entitlements",
             "learner_preferences",
+            "english_word_progress",
             "guardian_link_codes",
             "guardian_links",
             "guardian_consent_events",

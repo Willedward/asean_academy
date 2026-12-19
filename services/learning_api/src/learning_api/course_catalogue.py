@@ -12,6 +12,7 @@ from question_bank.course_registry import validate_course_registry
 from question_bank.course_validation import validate_course
 from question_bank.english_authoring import question_batch_map, validate_english_authoring
 from question_bank.english_validation import validate_english_foundation
+from question_bank.english_word_list import validate_word_lists
 from question_bank.gat_bank import GAT_BANK_PATH, GatBankError, load_gat_bank
 from question_bank.practice import is_exact_form
 from question_bank.validation import validate_catalogue
@@ -248,6 +249,18 @@ class CourseCatalogue:
                 503,
             )
         return report
+
+    @_SnapshotProperty
+    def english_word_lists(self):
+        """Validated daily word lists (Words), by list key."""
+        results = validate_word_lists(self.repository_root / ENGLISH_ROOT)
+        if not results or any(not report.valid for _, report in results):
+            raise CatalogueError(
+                "english_word_list_invalid",
+                "The daily word list failed validation and is unavailable.",
+                503,
+            )
+        return {report.word_list.list_key: report.word_list for _, report in results}
 
     @_SnapshotProperty
     def english_review_question_batches(self) -> dict[str, str]:

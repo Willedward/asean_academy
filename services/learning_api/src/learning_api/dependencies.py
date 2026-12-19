@@ -52,6 +52,8 @@ from .english_learning_repository import (
     PostgresEnglishLearningRepository,
 )
 from .english_learning_service import EnglishLearningService
+from .english_words_repository import InMemoryWordProgressRepository, PostgresWordProgressRepository
+from .english_words_service import EnglishWordsService
 from .essay_calibration_marking import PostgresEssayCalibrationMarkingRepository
 from .essay_feedback_judging import PostgresEssayFeedbackJudgingRepository
 from .guardian_consent import parent_turned_off
@@ -628,6 +630,34 @@ def english_learning_service(
 EnglishLearningServiceDependency = Annotated[
     EnglishLearningService, Depends(english_learning_service)
 ]
+
+
+def english_words_repository(request: Request):
+    repository = getattr(request.app.state, "english_words_repository", None)
+    if repository is None:
+        settings = request.app.state.settings
+        repository = (
+            PostgresWordProgressRepository(settings.database_url, settings.learner_timezone)
+            if settings.database_url
+            else InMemoryWordProgressRepository(timezone=settings.learner_timezone)
+        )
+        request.app.state.english_words_repository = repository
+    return repository
+
+
+def english_words_service(
+    request: Request,
+    learner: EnrolledLearnerDependency,
+) -> EnglishWordsService:
+    return EnglishWordsService(
+        request.app.state.course_catalogue,
+        english_words_repository(request),
+        learner.learner_id,
+        allow_drafts=request.app.state.settings.allow_draft_content,
+    )
+
+
+EnglishWordsServiceDependency = Annotated[EnglishWordsService, Depends(english_words_service)]
 
 
 def english_essay_repository(request: Request):
