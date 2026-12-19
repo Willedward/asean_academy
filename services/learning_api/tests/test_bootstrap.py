@@ -51,7 +51,7 @@ def test_bootstrap_preview_apply_and_repeat_are_safe():
         with psycopg.connect(target) as c:
             assert c.execute("select to_regclass('public.profiles')").fetchone()[0] is None
         result = bootstrap_module.bootstrap(target, apply=True)
-        assert result["questions"] == 2082
+        assert result["questions"] == 2086
         assert result["english_questions"] == 214
         assert result["english_passages"] == 78
         assert result["english"]["outcome_count"] == 51
