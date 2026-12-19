@@ -13,8 +13,12 @@ from learning_api.manual_payments import (
     ImageUpload,
     PaymentError,
     PlanCreate,
+    SettingsUpdate,
     decode_image,
+    mask_account,
+    method_ready,
     onboarding_code,
+    pick_amount_code,
 )
 from learning_api.paid_access import add_month, end_of_day
 
@@ -96,3 +100,40 @@ def test_public_submission_is_rate_limited_per_address():
             "website": "bot"}
     codes = [request(app, "POST", "/api/v1/payments", json=body).status_code for _ in range(11)]
     assert codes[:10] == [201] * 10 and codes[10] == 429
+
+
+def test_bank_settings_are_tidied_and_checked():
+    body = SettingsUpdate(bank_name="  Bank  Central Asia ", bank_account_number=" 123-456.789 0 ",
+                          bank_account_holder="William  Sugiharto", bank_note="  ")
+    assert body.bank_name == "Bank Central Asia" and body.bank_account_holder == "William Sugiharto"
+    assert body.bank_account_number == "1234567890" and body.bank_note is None
+    assert SettingsUpdate(bank_account_number="").bank_account_number is None  # Clears it.
+    for bad in ("12ab5678", "1234", "1" * 31):
+        with pytest.raises(ValidationError):
+            SettingsUpdate(bank_account_number=bad)
+    with pytest.raises(ValidationError):
+        SettingsUpdate(payment_method="cash")
+
+
+def test_account_numbers_are_masked_except_the_last_four():
+    assert mask_account("1234567890") == "******7890"
+    assert mask_account("12345") == "*2345"
+    assert mask_account(None) is None
+
+
+def test_payments_open_only_when_the_chosen_method_is_set_up():
+    bank = {"bank_name": "BCA", "bank_account_number": "1234567890", "bank_account_holder": "William"}
+    assert method_ready({"payment_method": "qris", "qris_set": True})
+    assert not method_ready({"payment_method": "qris", "qris_set": False, **bank})
+    assert method_ready({"payment_method": "bank_transfer", "qris_set": False, **bank})
+    for field in bank:
+        assert not method_ready({"payment_method": "bank_transfer", "qris_set": True, **bank, field: None})
+
+
+def test_amount_codes_avoid_taken_codes_and_amounts():
+    taken = set(range(1, 999)) - {500}
+    assert pick_amount_code(299000, taken, set()) in (500, 999)
+    assert pick_amount_code(299000, taken, {299999}) == 500  # Another payment asks for Rp 299.999.
+    assert pick_amount_code(299000, taken | {500, 999}, set()) is None
+    assert pick_amount_code(100_000_000 - 3, set(), set(), choose=max) == 3  # Never above the limit.
+    assert pick_amount_code(299000, set(), set(), choose=min) == 1

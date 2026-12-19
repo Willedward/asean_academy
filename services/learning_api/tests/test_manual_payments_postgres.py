@@ -67,7 +67,8 @@ def world():
         connection.execute("delete from payment_plans")
         connection.execute("""update payment_settings set qris_image = null, qris_media_type = null,
                               qris_sha256 = null, beta_ends_on = null, overseas_enabled = false,
-                              overseas_details = null""")
+                              overseas_details = null, payment_method = 'qris', bank_name = null,
+                              bank_account_number = null, bank_account_holder = null, bank_note = null""")
         for user, role in ((staff, "academic_admin"), (child, "student"), (other_staff, "content_admin")):
             connection.execute("insert into auth.users(id, email) values (%s, %s)", (user, f"{user}@example.test"))
             connection.execute("insert into profiles(id, email, role, display_name) values (%s, %s, %s, 'Dimas')",
