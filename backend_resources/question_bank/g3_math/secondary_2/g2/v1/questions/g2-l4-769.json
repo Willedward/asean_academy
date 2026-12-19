@@ -7,7 +7,7 @@
   "school_level": "secondary_2",
   "topic_code": "G2",
   "primary_outcome": "2.4",
-  "title": "Enlarging a photo",
+  "title": "Cutting a strip from a card",
   "difficulty": 4,
   "calculator_allowed": false,
   "question_type": "structured",
@@ -15,7 +15,7 @@
   "stem": [
     {
       "type": "text",
-      "text": "A rectangular photo is enlarged. The area of the enlarged photo is 125% more than the area of the original photo, and its perimeter is 25 cm more than the perimeter of the original."
+      "text": "A rectangular card is 12 cm wide. A strip 7 cm wide is cut off one end of the card, parallel to its 12 cm sides. The rectangle that is left is a reduction of the original card."
     }
   ],
   "parts": [
@@ -25,7 +25,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Find the perimeter of the original photo, in cm."
+          "text": "Find the length of the original card, in cm."
         }
       ],
       "marks": 3,
@@ -34,8 +34,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "50",
-        "canonical_latex": "50",
+        "canonical_answer": "16",
+        "canonical_latex": "16",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -53,7 +53,23 @@
           "content": [
             {
               "type": "text",
-              "text": "125% more means the area is multiplied by 2.25. Lengths are multiplied by the square root of the area factor."
+              "text": "The rectangle left is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "(L-7)"
+            },
+            {
+              "type": "text",
+              "text": " cm by 12 cm, and it is smaller than the card. Which of its sides matches the card's length "
+            },
+            {
+              "type": "inline_math",
+              "latex": "L"
+            },
+            {
+              "type": "text",
+              "text": "?"
             }
           ]
         },
@@ -62,7 +78,15 @@
           "content": [
             {
               "type": "text",
-              "text": "The scale factor is 1.5, so the perimeter grows by half of itself."
+              "text": "Its 12 cm side is now its longer side, so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{L}{12}=\\frac{12}{L-7}"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         }
@@ -75,19 +99,19 @@
           "content": [
             {
               "type": "text",
-              "text": "Area factor "
+              "text": "The 12 cm side of the piece left matches the length "
             },
             {
               "type": "inline_math",
-              "latex": "2.25"
+              "latex": "L"
             },
             {
               "type": "text",
-              "text": ", so the scale factor is "
+              "text": ": "
             },
             {
               "type": "inline_math",
-              "latex": "\\sqrt{2.25}=1.5"
+              "latex": "\\frac{L}{12}=\\frac{12}{L-7}"
             },
             {
               "type": "text",
@@ -102,7 +126,7 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "1.5P-P=25"
+              "latex": "L^2-7L-144=0\\;\\Rightarrow\\;(L-16)(L+9)=0"
             }
           ]
         },
@@ -113,7 +137,7 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "P=50"
+              "latex": "L=16"
             }
           ]
         }
@@ -125,7 +149,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "The original photo is 5 cm longer than it is wide. Find the area of the enlarged photo, in cm²."
+          "text": "A second strip is cut off the end of the rectangle that is left, parallel to its shorter sides, so that what remains is again a reduction of it. Find the width of this second strip, in cm."
         }
       ],
       "marks": 2,
@@ -134,15 +158,15 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "337.5",
-        "canonical_latex": "337.5",
+        "canonical_answer": "5.25",
+        "canonical_latex": "5.25",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
         "unit": {
-          "canonical": "cm²",
+          "canonical": "cm",
           "accepted": [
-            "cm²"
+            "cm"
           ],
           "required": false
         }
@@ -153,7 +177,15 @@
           "content": [
             {
               "type": "text",
-              "text": "The length and width add up to half the perimeter."
+              "text": "The 12 cm by 9 cm rectangle is the original card reduced by the scale factor "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{12}{16}"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -162,7 +194,15 @@
           "content": [
             {
               "type": "text",
-              "text": "The original is 15 cm by 10 cm; multiply its area by 2.25."
+              "text": "Every length in the second cut is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{3}{4}"
+            },
+            {
+              "type": "text",
+              "text": " of the matching length in the first cut, including the strip."
             }
           ]
         }
@@ -174,20 +214,24 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "inline_math",
-              "latex": "l+w=25"
-            },
-            {
               "type": "text",
-              "text": " and "
+              "text": "Scale factor "
             },
             {
               "type": "inline_math",
-              "latex": "l-w=5"
+              "latex": "\\frac{12}{16}=\\frac{3}{4}"
             },
             {
               "type": "text",
-              "text": ", so the original is 15 cm by 10 cm, area 150 cm²."
+              "text": ", so the second strip is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{3}{4}"
+            },
+            {
+              "type": "text",
+              "text": " of the first."
             }
           ]
         },
@@ -198,7 +242,7 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "150\\times2.25=337.5"
+              "latex": "\\frac{3}{4}\\times7=5.25"
             }
           ]
         }

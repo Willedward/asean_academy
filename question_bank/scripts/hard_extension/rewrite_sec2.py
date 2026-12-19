@@ -185,7 +185,7 @@ AB = one(b for b in range(17, 200) if 16 * (16 - b) + (-12) * (-12) == 0)
 prob = F(AB * 12, 2) / (F(AB + 16, 2) * 12)
 REWRITES.append(("g4", "g4-l5-756", "A right-angled trapezium",
     r"\(ABCD\) is a trapezium with \(AB\) parallel to \(DC\) and \(\angle DAB=\angle ADC=90^\circ\). \(DC=16\) cm and \(AD=12\) cm. The diagonal \(AC\) is perpendicular to \(BC\).",
-    [part("a", r"Find the length of \(AB\).", 5, "4.3", num(str(AB), u="cm"),
+    [part("a", r"Find the length of \(AB\), in cm.", 5, "4.3", num(str(AB), u="cm"),
           [r"Find \(AC\) first. Then compare angle \(CAB\) with angle \(ACD\).",
            r"\(\angle CAB=\angle ACD\) (alternate angles), so \(\cos\angle CAB=\frac{16}{20}\). In triangle \(ACB\), \(\cos\angle CAB=\frac{AC}{AB}\)."],
           [("M", 1, r"$$AC^2=12^2+16^2=400$$"),
@@ -441,6 +441,176 @@ REWRITES.append(("g4", "g4-l3-851", "A right-angled triangle from its perimeter"
            ("A", 1, r"$$h=\frac{60}{13}$$")], "5")],
     [tri_area, f"{foot.numerator}/{foot.denominator}"], False))
 TOPICS_OVERRIDE = {"g4-l3-851": (["G4", "N5"], ["4.1", "5.9"])}
+
+# ================================================================== third round (stricter bar, 20 Dec 2026)
+# These replace the second-round versions of the same keys.
+import math  # noqa: E402
+
+THIRD = []
+
+# ------------------------------------------------------------------ g2-l4-769 (d4): strip from a card
+L_card = one(F(t, 4) for t in range(49, 400)
+             if F(t, 4) - 7 < 12 and F(t, 4) / 12 == 12 / (F(t, 4) - 7))
+k_card = 12 / L_card
+second = one(F(t, 100) for t in range(1, 900)
+             if F(12, 9) == F(9, 1) / (12 - F(t, 100)))
+assert second == 7 * k_card
+THIRD.append(("g2", "g2-l4-769", "Cutting a strip from a card",
+    r"A rectangular card is 12 cm wide. A strip 7 cm wide is cut off one end of the card, parallel to its 12 cm sides. The rectangle that is left is a reduction of the original card.",
+    [part("a", r"Find the length of the original card, in cm.", 3, "2.4", num(str(L_card), u="cm"),
+          [r"The rectangle left is \((L-7)\) cm by 12 cm, and it is smaller than the card. Which of its sides matches the card's length \(L\)?",
+           r"Its 12 cm side is now its longer side, so \(\frac{L}{12}=\frac{12}{L-7}\)."],
+          [("M", 1, r"The 12 cm side of the piece left matches the length \(L\): \(\frac{L}{12}=\frac{12}{L-7}\)."),
+           ("M", 1, r"$$L^2-7L-144=0\;\Rightarrow\;(L-16)(L+9)=0$$"),
+           ("A", 1, r"$$L=16$$")], "19"),
+     part("b", r"A second strip is cut off the end of the rectangle that is left, parallel to its shorter sides, so that what remains is again a reduction of it. Find the width of this second strip, in cm.", 2, "2.4",
+          num(str(float(second)), u="cm"),
+          [r"The 12 cm by 9 cm rectangle is the original card reduced by the scale factor \(\frac{12}{16}\).",
+           r"Every length in the second cut is \(\frac{3}{4}\) of the matching length in the first cut, including the strip."],
+          [("M", 1, r"Scale factor \(\frac{12}{16}=\frac{3}{4}\), so the second strip is \(\frac{3}{4}\) of the first."),
+           ("A", 1, r"$$\frac{3}{4}\times7=5.25$$")], "3")],
+    [L_card, float(second)], False))
+
+# ------------------------------------------------------------------ n5-l5-770 (d5): a perfect square
+squares = {m * m for m in range(0, 2000)}
+ns = [n for n in range(-2000, 2001) if n * n + 20 * n in squares]
+n_pos = one(n for n in ns if n > 0)
+THIRD.append(("n5", "n5-l5-770", "When is it a perfect square?",
+    r"\(n\) is an integer. A perfect square is the square of an integer, such as 0, 1, 4, 9, 16, ...",
+    [part("a", r"There is exactly one positive integer \(n\) for which \(n^2+20n\) is a perfect square. Find it.", 4, "5.14", num(str(n_pos)),
+          [r"Write \(n^2+20n\) as \((n+10)^2\) minus a number. If it equals \(m^2\), factorise the difference of two squares.",
+           r"\((n+10-m)(n+10+m)=100\). The two factors differ by \(2m\), so they are both odd or both even."],
+          [("M", 1, r"\(n^2+20n=(n+10)^2-100\), so \((n+10)^2-m^2=100\)."),
+           ("M", 1, r"$$(n+10-m)(n+10+m)=100$$"),
+           ("M", 1, r"Both factors are even: \(2\times50\) or \(10\times10\). \(10\times10\) gives \(m=0\) and \(n=0\)."),
+           ("A", 1, r"\(2\times50\): \(n+10=\frac{2+50}{2}=26\), so \(n=16\).")], "24"),
+     part("b", r"How many integers \(n\) (positive, negative or zero) make \(n^2+20n\) a perfect square?", 3, "5.14", num(str(len(ns))),
+          [r"Use the same factor pairs of 100, now allowing both factors to be negative.",
+           r"The pairs are \(2\times50\), \(10\times10\), \((-50)\times(-2)\) and \((-10)\times(-10)\); \(n+10\) is half their sum."],
+          [("M", 1, r"Even pairs: \(2\times50,\;10\times10,\;(-50)\times(-2),\;(-10)\times(-10)\)."),
+           ("M", 1, r"\(n+10=26,\;10,\;-26,\;-10\), so \(n=16,\;0,\;-36,\;-20\)."),
+           ("A", 1, r"$$4$$")], "2")],
+    [n_pos, len(ns)], False))
+
+# ------------------------------------------------------------------ s2-l5-786 (d5): cards and multiples
+def p_mult(n, d):
+    return F(n // d, n)
+
+ns6 = [n for n in range(1, 2000) if p_mult(n, 6) == F(1, 7)]
+both = [n for n in ns6 if p_mult(n, 3) == F(2, 7)]
+THIRD.append(("s2", "s2-l5-786", "Cards and multiples of 6",
+    r"Cards numbered \(1, 2, 3, \ldots, n\) are put in a box, and one card is taken at random. The probability that its number is a multiple of 6 is \(\frac{1}{7}\).",
+    [part("a", r"How many different values can \(n\) have?", 3, "2.2", num(str(len(ns6))),
+          [r"If \(k\) of the cards are multiples of 6, then \(\frac{k}{n}=\frac{1}{7}\), so \(n=7k\). How many multiples of 6 are there up to \(7k\)?",
+           r"There are exactly \(k\) multiples of 6 up to \(7k\) only if \(7k<6(k+1)\)."],
+          [("M", 1, r"\(k\) multiples of 6 and \(\frac{k}{n}=\frac{1}{7}\), so \(n=7k\)."),
+           ("M", 1, r"The \((k+1)\)th multiple, \(6k+6\), must be more than \(7k\): \(k<6\)."),
+           ("A", 1, r"\(k=1,2,3,4,5\) (\(n=7,14,21,28,35\)): 5 values.")], "6"),
+     part("b", r"The probability that the number is a multiple of 3 is \(\frac{2}{7}\). Find the largest possible value of \(n\).", 3, "2.2", num(str(max(both))),
+          [r"Now \(n=7k\) has \(2k\) multiples of 3 as well as \(k\) multiples of 6.",
+           r"The next multiple of 3, \(6k+3\), must be more than \(7k\)."],
+          [("M", 1, r"Multiples of 3 up to \(7k\): \(2k\), so \(6k\le7k<6k+3\)."),
+           ("M", 1, r"\(k<3\), and with part (a), \(k=1\) or \(2\)."),
+           ("A", 1, r"Largest \(n=7\times2=14\).")], "7")],
+    [len(ns6), max(both)], False))
+
+# ------------------------------------------------------------------ n2-l5-760 (d5): park on two prints
+n_pr = one(n for n in range(1000, 200001, 1000) if F(25, 16) == F((n + 10000) ** 2, n ** 2))
+park_sides = [(F(a, 2), F(b, 2)) for a in range(1, 100) for b in range(1, a + 1)
+              if F(a, 2) * F(b, 2) == 25 and 2 * (F(a, 2) + F(b, 2)) * F(1, 5) == 5]
+long_side, _ = one(park_sides)
+long_km = long_side * F(n_pr, 100000)
+THIRD.append(("n2", "n2-l5-760", "One park, two prints",
+    r"A town map is printed at two scales, \(1:n\) and \(1:(n+10\,000)\). A rectangular park has an area of 25 cm² on the first print and 16 cm² on the second print.",
+    [part("a", r"Find \(n\).", 4, "2.4", num(str(n_pr)),
+          [r"Areas are in the ratio \(25:16\), so lengths on the two prints are in the ratio \(5:4\).",
+           r"A length on a print is inversely proportional to the scale number, so \(\frac{n+10\,000}{n}=\frac{5}{4}\)."],
+          [("M", 1, r"Length ratio \(\sqrt{25}:\sqrt{16}=5:4\)."),
+           ("M", 1, r"$$\frac{n+10\,000}{n}=\frac{5}{4}$$"),
+           ("M", 1, r"$$4n+40\,000=5n$$"),
+           ("A", 1, r"$$n=40\,000$$")], "50000"),
+     part("b", r"The perimeter of the park is 5 cm longer on the first print than on the second. Find the actual length of the longer side of the park, in km.", 4, "2.4",
+          num(str(long_km), u="km"),
+          [r"The perimeter on the second print is \(\frac{4}{5}\) of the perimeter on the first, so the 5 cm is \(\frac{1}{5}\) of the first perimeter.",
+           r"On the first print the sides add up to 12.5 cm and multiply to 25 cm². Solve the quadratic."],
+          [("M", 1, r"\(\frac{1}{5}P=5\), so \(P=25\) cm on the first print."),
+           ("M", 1, r"Sides \(l\) and \(12.5-l\) with \(l(12.5-l)=25\)."),
+           ("M", 1, r"$$2l^2-25l+50=0\;\Rightarrow\;(2l-5)(l-10)=0$$"),
+           ("A", 1, r"Longer side 10 cm; 1 cm stands for 0.4 km, so 4 km.")], "10")],
+    [n_pr, long_km], False))
+
+# ------------------------------------------------------------------ g4-l4-762 (d4): two observers
+h_t, d_t = one((h, d) for h in range(13, 200) for d in range(1, 300)
+               if F(h, d) == F(3, 4) and F(h - 12, d) == F(9, 20))
+d_new = one(d for d in range(1, 300) if F(h_t - 12, d) == F(3, 4))
+THIRD.append(("g4", "g4-l4-762", "A boat seen from a tower",
+    r"Hana stands at the top of a vertical tower and Ben stands on a balcony of the tower, 12 m directly below her. The foot of the tower is at sea level. Both look down at the same boat. The tangent of the angle of depression of the boat is \(0.75\) from Hana and \(0.45\) from Ben.",
+    [part("a", r"Find the height of the tower, in m.", 3, "4.3", num(str(h_t), u="m"),
+          [r"Both lines of sight reach the same boat, so they use the same horizontal distance \(d\).",
+           r"Hana is \(0.75d\) above the sea and Ben is \(0.45d\); the difference is 12 m."],
+          [("M", 1, r"Height of Hana \(=0.75d\), height of Ben \(=0.45d\)."),
+           ("M", 1, r"\(0.75d-0.45d=12\), so \(d=40\)."),
+           ("A", 1, r"$$h=0.75\times40=30$$")], "12"),
+     part("b", r"The boat then sails straight towards the tower until the angle of depression from Ben is equal to the first angle of depression from Hana. How far does the boat sail, in m?", 2, "4.3", num(str(d_t - d_new), u="m"),
+          [r"Ben is 18 m above the sea. Find his new distance when the tangent is 0.75.",
+           r"\(\frac{18}{d}=0.75\)."],
+          [("M", 1, r"\(\frac{18}{d}=0.75\), so the boat is 24 m from the tower."),
+           ("A", 1, r"$$40-24=16$$")], "24")],
+    [h_t, d_t - d_new], False))
+
+# ------------------------------------------------------------------ n2-l4-766 (d4): a road on two maps
+n_ab = one(n for n in range(1000, 500001, 1000) if F(15, 2) * n == 5 * (n + 20000))
+km_A, km_B = F(n_ab, 100000), F(n_ab + 20000, 100000)
+width = one(F(t, 10) for t in range(1, 100)
+            if F(6, 5) * F(t, 10) / km_A ** 2 - F(6, 5) * F(t, 10) / km_B ** 2 == F(5, 2))
+THIRD.append(("n2", "n2-l4-766", "A road on two maps",
+    r"A straight road is 7.5 cm long on map A, which has scale \(1:n\). The same road is 5 cm long on map B, which has scale \(1:(n+20\,000)\).",
+    [part("a", r"Find \(n\).", 3, "2.5", num(str(n_ab)),
+          [r"For the same road, the map length times the scale number is the actual length, so it is the same on both maps.",
+           r"\(7.5n=5(n+20\,000)\)."],
+          [("M", 1, r"Map length is inversely proportional to the scale number: \(7.5n=5(n+20\,000)\)."),
+           ("M", 1, r"$$2.5n=100\,000$$"),
+           ("A", 1, r"$$n=40\,000$$")], "60000"),
+     part("b", r"A rectangular park is 1.2 km long. Its area on map A is 2.5 cm² more than its area on map B. Find the actual width of the park, in km.", 3, "2.4", num(str(float(width)), u="km"),
+          [r"Lengths on map B are \(\frac{2}{3}\) of those on map A, so areas on map B are \(\frac{4}{9}\) of those on map A.",
+           r"So 2.5 cm² is \(\frac{5}{9}\) of the area on map A. On map A, 1 cm² stands for 0.16 km²."],
+          [("M", 1, r"Area on B \(=\frac{4}{9}\) of area on A, so \(\frac{5}{9}A=2.5\) and \(A=4.5\) cm²."),
+           ("M", 1, r"Actual area \(=4.5\times0.16=0.72\) km²."),
+           ("A", 1, r"$$\frac{0.72}{1.2}=0.6$$")], "0.72")],
+    [n_ab, float(width)], False))
+
+# ------------------------------------------------------------------ g4-l3-851 (d4): no whole-number sides
+s_sum, hyp = 28 - 12, 12
+disc = s_sum ** 2 - 4 * F(s_sum ** 2 - hyp ** 2, 2)
+assert disc > 0 and math.isqrt(int(disc)) ** 2 != disc  # the shorter sides are not whole numbers
+leg1 = (s_sum + math.sqrt(disc)) / 2
+leg2 = (s_sum - math.sqrt(disc)) / 2
+assert abs(leg1 ** 2 + leg2 ** 2 - hyp ** 2) < 1e-9 and abs(leg1 + leg2 + hyp - 28) < 1e-9
+tri = F(round(leg1 * leg2 * 2), 4)
+sq = F(round(leg1 * leg2 / (leg1 + leg2) * 1000), 1000)
+assert abs(float(tri) - leg1 * leg2 / 2) < 1e-9 and abs(float(sq) - leg1 * leg2 / (leg1 + leg2)) < 1e-9
+THIRD.append(("g4", "g4-l3-851", "A right-angled triangle from its perimeter",
+    r"A right-angled triangle has a perimeter of 28 cm. Its longest side is 12 cm.",
+    [part("a", r"Find the area of the triangle, in cm².", 5, "4.1", num(str(tri), u="cm²"),
+          [r"Call the shorter sides \(a\) and \(b\). They are not whole numbers, but you know \(a+b\) and \(a^2+b^2\).",
+           r"Expand \((a+b)^2=a^2+b^2+2ab\); the area is \(\frac{1}{2}ab\)."],
+          [("M", 1, r"\(a+b=28-12=16\)."),
+           ("M", 1, r"Pythagoras' theorem: \(a^2+b^2=144\)."),
+           ("M", 1, r"$$(a+b)^2=a^2+b^2+2ab\;\Rightarrow\;256=144+2ab$$"),
+           ("M", 1, r"$$ab=56$$"),
+           ("A", 1, r"Area \(=\frac{1}{2}ab=28\).")], "56"),
+     part("b", r"A square is drawn inside the triangle, with one corner at the right angle and the opposite corner on the longest side. Find the side length of the square, in cm.", 3, "4.1",
+          num(str(float(sq)), u="cm"),
+          [r"Join the right angle to the corner of the square on the longest side. This splits the triangle into two triangles.",
+           r"Each of the two triangles has height equal to the square's side \(s\), on bases \(a\) and \(b\)."],
+          [("M", 1, r"Area \(=\frac{1}{2}as+\frac{1}{2}bs=\frac{1}{2}s(a+b)\)."),
+           ("M", 1, r"$$\frac{1}{2}s\times16=28$$"),
+           ("A", 1, r"$$s=3.5$$")], "14/3")],
+    [tri, float(sq)], False))
+
+_third_keys = {entry[1] for entry in THIRD}
+REWRITES[:] = [entry for entry in REWRITES if entry[1] not in _third_keys] + THIRD
+TOPICS_OVERRIDE["s2-l5-786"] = (["S2", "N7"], ["2.2", "7.6"])
 
 
 
