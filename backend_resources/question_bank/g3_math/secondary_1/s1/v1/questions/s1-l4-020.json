@@ -1,0 +1,180 @@
+{
+  "schema_version": "1.0.0",
+  "revision": 1,
+  "stable_key": "s1-l4-020",
+  "bank_key": "g3-sec1-s1-v1",
+  "curriculum_version": "g3_math_v1_draft",
+  "school_level": "secondary_1",
+  "topic_code": "S1",
+  "primary_outcome": "1.2",
+  "title": "How students travel",
+  "difficulty": 4,
+  "calculator_allowed": false,
+  "question_type": "structured",
+  "status": "draft",
+  "stem": [],
+  "parts": [
+    {
+      "position": 1,
+      "label": null,
+      "prompt": [
+        {
+          "type": "text",
+          "text": "A pie chart shows how 480 students travel to school. The angle for bus is twice the angle for car, and the angle for walking is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "30^\\circ"
+        },
+        {
+          "type": "text",
+          "text": " more than the angle for car. The angle for cycling is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "54^\\circ"
+        },
+        {
+          "type": "text",
+          "text": " and the angle for MRT is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "96^\\circ"
+        },
+        {
+          "type": "text",
+          "text": ". How many students walk to school?"
+        }
+      ],
+      "marks": 5,
+      "primary_outcome": "1.2",
+      "secondary_outcomes": [],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "100",
+        "canonical_latex": "100",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "hints": [
+        {
+          "stage": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Let the car angle be "
+            },
+            {
+              "type": "inline_math",
+              "latex": "c^\\circ"
+            },
+            {
+              "type": "text",
+              "text": ". The five angles add up to "
+            },
+            {
+              "type": "inline_math",
+              "latex": "360^\\circ"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Find the walking angle, then the fraction of 480 it stands for."
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "display_math",
+              "latex": "c+2c+(c+30)+54+96=360"
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "display_math",
+              "latex": "4c+180=360\\;\\Rightarrow\\;c=45"
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Walking angle "
+            },
+            {
+              "type": "inline_math",
+              "latex": "=75^\\circ"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "position": 4,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "display_math",
+              "latex": "\\frac{75}{360}\\times480"
+            }
+          ]
+        },
+        {
+          "position": 5,
+          "mark_type": "A",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "display_math",
+              "latex": "100"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "total_marks": 5,
+  "assets": [],
+  "provenance": {
+    "authoring_method": "original_generated",
+    "style_references": [
+      "Approved December maths pilot",
+      "Singapore Sec 2 Express end-of-year paper style (structure only; no items copied)"
+    ],
+    "created_at": "2026-12-15T00:00:00Z",
+    "authored_by": "Claude",
+    "reviewed_at": null,
+    "reviewed_by": null,
+    "review_notes": null
+  }
+}

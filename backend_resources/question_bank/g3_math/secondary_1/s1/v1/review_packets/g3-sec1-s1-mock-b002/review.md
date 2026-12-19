@@ -1,0 +1,96 @@
+# Review: g3-sec1-s1-mock-b002
+
+Replace each `pending` decision with `approved` or `changes_requested`.
+Add a note whenever a change is requested. Keep question keys unchanged.
+
+- Mathematics reviewer:
+- Editorial reviewer:
+- Review date:
+
+## s1-l4-707 — Clubs chosen by boys and girls
+
+[Open this question in the HTML preview](index.html#s1-l4-707)
+
+- Outcome: `1.1`
+- Difficulty: `4`
+- Marks: `5`
+- Mathematics decision: `pending`
+- Editorial decision: `pending`
+- Reviewer notes: _Replace this text with notes, or write `None`._
+
+## s1-l5-708 — Chess players in a club
+
+[Open this question in the HTML preview](index.html#s1-l5-708)
+
+- Outcome: `1.1`
+- Difficulty: `5`
+- Marks: `9`
+- Mathematics decision: `pending`
+- Editorial decision: `pending`
+- Reviewer notes: _Replace this text with notes, or write `None`._
+
+## s1-l4-709 — Monthly sales on a line graph
+
+[Open this question in the HTML preview](index.html#s1-l4-709)
+
+- Outcome: `1.2`
+- Difficulty: `4`
+- Marks: `5`
+- Mathematics decision: `pending`
+- Editorial decision: `pending`
+- Reviewer notes: _Replace this text with notes, or write `None`._
+
+## s1-l4-710 — A pictogram of cars
+
+[Open this question in the HTML preview](index.html#s1-l4-710)
+
+- Outcome: `1.2`
+- Difficulty: `4`
+- Marks: `5`
+- Mathematics decision: `pending`
+- Editorial decision: `pending`
+- Reviewer notes: _Replace this text with notes, or write `None`._
+
+## s1-l4-711 — Favourite fruit
+
+[Open this question in the HTML preview](index.html#s1-l4-711)
+
+- Outcome: `1.2`
+- Difficulty: `4`
+- Marks: `5`
+- Mathematics decision: `pending`
+- Editorial decision: `pending`
+- Reviewer notes: _Replace this text with notes, or write `None`._
+
+## s1-l5-712 — A pie chart that changes
+
+[Open this question in the HTML preview](index.html#s1-l5-712)
+
+- Outcome: `1.2`
+- Difficulty: `5`
+- Marks: `8`
+- Mathematics decision: `pending`
+- Editorial decision: `pending`
+- Reviewer notes: _Replace this text with notes, or write `None`._
+
+## s1-l5-713 — Goals in a season
+
+[Open this question in the HTML preview](index.html#s1-l5-713)
+
+- Outcome: `1.2`
+- Difficulty: `5`
+- Marks: `7`
+- Mathematics decision: `pending`
+- Editorial decision: `pending`
+- Reviewer notes: _Replace this text with notes, or write `None`._
+
+## s1-l5-714 — Reading a cut-off axis
+
+[Open this question in the HTML preview](index.html#s1-l5-714)
+
+- Outcome: `1.4`
+- Difficulty: `5`
+- Marks: `7`
+- Mathematics decision: `pending`
+- Editorial decision: `pending`
+- Reviewer notes: _Replace this text with notes, or write `None`._
