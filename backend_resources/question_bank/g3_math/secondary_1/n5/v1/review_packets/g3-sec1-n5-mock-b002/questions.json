@@ -922,7 +922,7 @@
     "school_level": "secondary_1",
     "topic_code": "N5",
     "primary_outcome": "5.3",
-    "title": "A sum with all its digits the same",
+    "title": "Adding up the first n whole numbers",
     "difficulty": 5,
     "calculator_allowed": false,
     "question_type": "structured",
@@ -938,11 +938,15 @@
       },
       {
         "type": "text",
-        "text": " is given by the formula"
+        "text": " is given by the formula "
       },
       {
-        "type": "display_math",
+        "type": "inline_math",
         "latex": "S=\\frac{n(n+1)}{2}"
+      },
+      {
+        "type": "text",
+        "text": "."
       }
     ],
     "parts": [
@@ -951,24 +955,12 @@
         "label": "a",
         "prompt": [
           {
-            "type": "text",
-            "text": "For one value of "
-          },
-          {
-            "type": "inline_math",
-            "latex": "n"
-          },
-          {
-            "type": "text",
-            "text": ", "
-          },
-          {
             "type": "inline_math",
             "latex": "S"
           },
           {
             "type": "text",
-            "text": " is a three-digit number with all three digits the same (such as 444). Find "
+            "text": " is a three-digit number whose digits are all the same. Find "
           },
           {
             "type": "inline_math",
@@ -1002,32 +994,82 @@
               },
               {
                 "type": "inline_math",
-                "latex": "111d=3\\times37\\times d"
+                "latex": "111k=3\\times37\\times k"
               },
               {
                 "type": "text",
-                "text": ", where "
+                "text": " for some digit "
               },
               {
                 "type": "inline_math",
-                "latex": "d"
+                "latex": "k"
               },
               {
                 "type": "text",
-                "text": " is a digit from 1 to 9. So "
+                "text": "."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Then "
               },
               {
                 "type": "inline_math",
-                "latex": "n(n+1)"
+                "latex": "n(n+1)=222k"
+              },
+              {
+                "type": "text",
+                "text": " is divisible by 37, so "
+              },
+              {
+                "type": "inline_math",
+                "latex": "n"
+              },
+              {
+                "type": "text",
+                "text": " or "
+              },
+              {
+                "type": "inline_math",
+                "latex": "n+1"
               },
               {
                 "type": "text",
                 "text": " is a multiple of 37."
               }
             ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "inline_math",
+                "latex": "S=111k"
+              },
+              {
+                "type": "text",
+                "text": ", so "
+              },
+              {
+                "type": "inline_math",
+                "latex": "n(n+1)=2\\times3\\times37\\times k"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
           },
           {
-            "stage": 2,
+            "position": 2,
             "content": [
               {
                 "type": "text",
@@ -1047,77 +1089,15 @@
               },
               {
                 "type": "text",
-                "text": " is a multiple of 37. "
+                "text": " is 37 or 74 (since "
               },
               {
                 "type": "inline_math",
-                "latex": "S\\le999"
+                "latex": "n(n+1)\\le1998"
               },
               {
                 "type": "text",
-                "text": " keeps "
-              },
-              {
-                "type": "inline_math",
-                "latex": "n"
-              },
-              {
-                "type": "text",
-                "text": " below 45."
-              }
-            ]
-          }
-        ],
-        "solution": [
-          {
-            "position": 1,
-            "content": [
-              {
-                "type": "inline_math",
-                "latex": "S=111d=3\\times37\\times d"
-              },
-              {
-                "type": "text",
-                "text": ", so 37 divides "
-              },
-              {
-                "type": "inline_math",
-                "latex": "n(n+1)"
-              },
-              {
-                "type": "text",
-                "text": "; 37 is prime, so it divides "
-              },
-              {
-                "type": "inline_math",
-                "latex": "n"
-              },
-              {
-                "type": "text",
-                "text": " or "
-              },
-              {
-                "type": "inline_math",
-                "latex": "n+1"
-              },
-              {
-                "type": "text",
-                "text": "."
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 1
-          },
-          {
-            "position": 2,
-            "content": [
-              {
-                "type": "inline_math",
-                "latex": "S\\le999"
-              },
-              {
-                "type": "text",
-                "text": " means "
+                "text": ", "
               },
               {
                 "type": "inline_math",
@@ -1125,23 +1105,7 @@
               },
               {
                 "type": "text",
-                "text": ", so "
-              },
-              {
-                "type": "inline_math",
-                "latex": "n=36"
-              },
-              {
-                "type": "text",
-                "text": " or "
-              },
-              {
-                "type": "inline_math",
-                "latex": "n=37"
-              },
-              {
-                "type": "text",
-                "text": "."
+                "text": ")."
               }
             ],
             "mark_type": "M",
@@ -1150,6 +1114,22 @@
           {
             "position": 3,
             "content": [
+              {
+                "type": "inline_math",
+                "latex": "n=36"
+              },
+              {
+                "type": "text",
+                "text": ": "
+              },
+              {
+                "type": "inline_math",
+                "latex": "S=666"
+              },
+              {
+                "type": "text",
+                "text": "; "
+              },
               {
                 "type": "inline_math",
                 "latex": "n=37"
@@ -1164,23 +1144,7 @@
               },
               {
                 "type": "text",
-                "text": ". "
-              },
-              {
-                "type": "inline_math",
-                "latex": "n=36"
-              },
-              {
-                "type": "text",
-                "text": ": "
-              },
-              {
-                "type": "inline_math",
-                "latex": "S=\\frac{36\\times37}{2}=666"
-              },
-              {
-                "type": "text",
-                "text": "."
+                "text": " (not all the same digit)."
               }
             ],
             "mark_type": "M",
@@ -1205,15 +1169,7 @@
         "prompt": [
           {
             "type": "text",
-            "text": "The sum of the whole numbers from "
-          },
-          {
-            "type": "inline_math",
-            "latex": "m"
-          },
-          {
-            "type": "text",
-            "text": " to "
+            "text": "Find the smallest value of "
           },
           {
             "type": "inline_math",
@@ -1221,23 +1177,15 @@
           },
           {
             "type": "text",
-            "text": ", for the "
+            "text": " for which "
           },
           {
             "type": "inline_math",
-            "latex": "n"
+            "latex": "S"
           },
           {
             "type": "text",
-            "text": " in (a), is 630. Find "
-          },
-          {
-            "type": "inline_math",
-            "latex": "m"
-          },
-          {
-            "type": "text",
-            "text": "."
+            "text": " is a multiple of 100."
           }
         ],
         "marks": 3,
@@ -1246,8 +1194,8 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "9",
-          "canonical_latex": "9",
+          "canonical_answer": "24",
+          "canonical_latex": "24",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
@@ -1258,20 +1206,24 @@
             "stage": 1,
             "content": [
               {
-                "type": "text",
-                "text": "The numbers from "
-              },
-              {
                 "type": "inline_math",
-                "latex": "m"
+                "latex": "S"
               },
               {
                 "type": "text",
-                "text": " to 36 are the numbers from 1 to 36 without those from 1 to "
+                "text": " is a multiple of 100 when "
               },
               {
                 "type": "inline_math",
-                "latex": "m-1"
+                "latex": "n(n+1)"
+              },
+              {
+                "type": "text",
+                "text": " is a multiple of 200, which is "
+              },
+              {
+                "type": "inline_math",
+                "latex": "8\\times25"
               },
               {
                 "type": "text",
@@ -1283,16 +1235,20 @@
             "stage": 2,
             "content": [
               {
+                "type": "inline_math",
+                "latex": "n"
+              },
+              {
                 "type": "text",
-                "text": "So "
+                "text": " and "
               },
               {
                 "type": "inline_math",
-                "latex": "\\frac{(m-1)m}{2}=666-630"
+                "latex": "n+1"
               },
               {
                 "type": "text",
-                "text": ". Look for two consecutive whole numbers with that product."
+                "text": " have no common factor, so the 8 must all go into one of them and the 25 into one of them."
               }
             ]
           }
@@ -1302,8 +1258,36 @@
             "position": 1,
             "content": [
               {
-                "type": "display_math",
-                "latex": "666-\\frac{(m-1)m}{2}=630"
+                "type": "inline_math",
+                "latex": "n(n+1)"
+              },
+              {
+                "type": "text",
+                "text": " must be a multiple of "
+              },
+              {
+                "type": "inline_math",
+                "latex": "200=8\\times25"
+              },
+              {
+                "type": "text",
+                "text": ", and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "n"
+              },
+              {
+                "type": "text",
+                "text": ", "
+              },
+              {
+                "type": "inline_math",
+                "latex": "n+1"
+              },
+              {
+                "type": "text",
+                "text": " share no factor."
               }
             ],
             "mark_type": "M",
@@ -1313,12 +1297,16 @@
             "position": 2,
             "content": [
               {
+                "type": "text",
+                "text": "Try the smallest multiples of 25 next to a multiple of 8: "
+              },
+              {
                 "type": "inline_math",
-                "latex": "(m-1)m=72=8\\times9"
+                "latex": "24\\times25"
               },
               {
                 "type": "text",
-                "text": "."
+                "text": " works; nothing smaller does."
               }
             ],
             "mark_type": "M",
@@ -1328,8 +1316,20 @@
             "position": 3,
             "content": [
               {
-                "type": "display_math",
-                "latex": "m=9"
+                "type": "inline_math",
+                "latex": "n=24"
+              },
+              {
+                "type": "text",
+                "text": " ("
+              },
+              {
+                "type": "inline_math",
+                "latex": "S=300"
+              },
+              {
+                "type": "text",
+                "text": ")."
               }
             ],
             "mark_type": "A",

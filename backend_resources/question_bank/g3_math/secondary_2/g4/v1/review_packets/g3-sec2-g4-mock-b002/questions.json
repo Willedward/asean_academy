@@ -1262,31 +1262,99 @@
     "school_level": "secondary_2",
     "topic_code": "G4",
     "primary_outcome": "4.3",
-    "title": "A boat seen from a tower",
+    "title": "Two angles of elevation that add up to 90°",
     "difficulty": 4,
     "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
     "stem": [
       {
+        "type": "inline_math",
+        "latex": "T"
+      },
+      {
         "type": "text",
-        "text": "Hana stands at the top of a vertical tower and Ben stands on a balcony of the tower, 12 m directly below her. The foot of the tower is at sea level. Both look down at the same boat. The tangent of the angle of depression of the boat is "
+        "text": " is the top of a vertical tower "
       },
       {
         "type": "inline_math",
-        "latex": "0.75"
+        "latex": "FT"
       },
       {
         "type": "text",
-        "text": " from Hana and "
+        "text": " standing on level ground. Points "
       },
       {
         "type": "inline_math",
-        "latex": "0.45"
+        "latex": "P"
       },
       {
         "type": "text",
-        "text": " from Ben."
+        "text": " and "
+      },
+      {
+        "type": "inline_math",
+        "latex": "Q"
+      },
+      {
+        "type": "text",
+        "text": " lie on the ground in a straight line with "
+      },
+      {
+        "type": "inline_math",
+        "latex": "F"
+      },
+      {
+        "type": "text",
+        "text": ", on the same side of the tower, with "
+      },
+      {
+        "type": "inline_math",
+        "latex": "Q"
+      },
+      {
+        "type": "text",
+        "text": " nearer the tower. The angle of elevation of "
+      },
+      {
+        "type": "inline_math",
+        "latex": "T"
+      },
+      {
+        "type": "text",
+        "text": " from "
+      },
+      {
+        "type": "inline_math",
+        "latex": "P"
+      },
+      {
+        "type": "text",
+        "text": " is "
+      },
+      {
+        "type": "inline_math",
+        "latex": "\\theta"
+      },
+      {
+        "type": "text",
+        "text": ", and from "
+      },
+      {
+        "type": "inline_math",
+        "latex": "Q"
+      },
+      {
+        "type": "text",
+        "text": " it is "
+      },
+      {
+        "type": "inline_math",
+        "latex": "90^\\circ-\\theta"
+      },
+      {
+        "type": "text",
+        "text": "."
       }
     ],
     "parts": [
@@ -1295,147 +1363,23 @@
         "label": "a",
         "prompt": [
           {
+            "type": "inline_math",
+            "latex": "PF=32"
+          },
+          {
             "type": "text",
-            "text": "Find the height of the tower, in m."
+            "text": " m and "
+          },
+          {
+            "type": "inline_math",
+            "latex": "QF=8"
+          },
+          {
+            "type": "text",
+            "text": " m. Find the height of the tower."
           }
         ],
         "marks": 3,
-        "primary_outcome": "4.3",
-        "secondary_outcomes": [],
-        "response": {
-          "type": "numeric",
-          "comparison_mode": "exact_numeric",
-          "canonical_answer": "30",
-          "canonical_latex": "30",
-          "accepted_answers": [],
-          "absolute_tolerance": null,
-          "rounding_precision": null,
-          "unit": {
-            "canonical": "m",
-            "accepted": [
-              "m"
-            ],
-            "required": false
-          }
-        },
-        "hints": [
-          {
-            "stage": 1,
-            "content": [
-              {
-                "type": "text",
-                "text": "Both lines of sight reach the same boat, so they use the same horizontal distance "
-              },
-              {
-                "type": "inline_math",
-                "latex": "d"
-              },
-              {
-                "type": "text",
-                "text": "."
-              }
-            ]
-          },
-          {
-            "stage": 2,
-            "content": [
-              {
-                "type": "text",
-                "text": "Hana is "
-              },
-              {
-                "type": "inline_math",
-                "latex": "0.75d"
-              },
-              {
-                "type": "text",
-                "text": " above the sea and Ben is "
-              },
-              {
-                "type": "inline_math",
-                "latex": "0.45d"
-              },
-              {
-                "type": "text",
-                "text": "; the difference is 12 m."
-              }
-            ]
-          }
-        ],
-        "solution": [
-          {
-            "position": 1,
-            "content": [
-              {
-                "type": "text",
-                "text": "Height of Hana "
-              },
-              {
-                "type": "inline_math",
-                "latex": "=0.75d"
-              },
-              {
-                "type": "text",
-                "text": ", height of Ben "
-              },
-              {
-                "type": "inline_math",
-                "latex": "=0.45d"
-              },
-              {
-                "type": "text",
-                "text": "."
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 1
-          },
-          {
-            "position": 2,
-            "content": [
-              {
-                "type": "inline_math",
-                "latex": "0.75d-0.45d=12"
-              },
-              {
-                "type": "text",
-                "text": ", so "
-              },
-              {
-                "type": "inline_math",
-                "latex": "d=40"
-              },
-              {
-                "type": "text",
-                "text": "."
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 1
-          },
-          {
-            "position": 3,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "h=0.75\\times40=30"
-              }
-            ],
-            "mark_type": "A",
-            "mark_value": 1
-          }
-        ]
-      },
-      {
-        "position": 2,
-        "label": "b",
-        "prompt": [
-          {
-            "type": "text",
-            "text": "The boat then sails straight towards the tower until the angle of depression from Ben is equal to the first angle of depression from Hana. How far does the boat sail, in m?"
-          }
-        ],
-        "marks": 2,
         "primary_outcome": "4.3",
         "secondary_outcomes": [],
         "response": {
@@ -1460,7 +1404,23 @@
             "content": [
               {
                 "type": "text",
-                "text": "Ben is 18 m above the sea. Find his new distance when the tangent is 0.75."
+                "text": "In triangle "
+              },
+              {
+                "type": "inline_math",
+                "latex": "TFQ"
+              },
+              {
+                "type": "text",
+                "text": ", angle "
+              },
+              {
+                "type": "inline_math",
+                "latex": "QTF=90^\\circ-(90^\\circ-\\theta)=\\theta"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ]
           },
@@ -1468,8 +1428,28 @@
             "stage": 2,
             "content": [
               {
+                "type": "text",
+                "text": "Write "
+              },
+              {
                 "type": "inline_math",
-                "latex": "\\frac{18}{d}=0.75"
+                "latex": "\\tan\\theta"
+              },
+              {
+                "type": "text",
+                "text": " in two ways: from triangle "
+              },
+              {
+                "type": "inline_math",
+                "latex": "TFP"
+              },
+              {
+                "type": "text",
+                "text": " and from triangle "
+              },
+              {
+                "type": "inline_math",
+                "latex": "TFQ"
               },
               {
                 "type": "text",
@@ -1483,12 +1463,24 @@
             "position": 1,
             "content": [
               {
+                "type": "text",
+                "text": "Angle "
+              },
+              {
                 "type": "inline_math",
-                "latex": "\\frac{18}{d}=0.75"
+                "latex": "QTF=\\theta"
               },
               {
                 "type": "text",
-                "text": ", so the boat is 24 m from the tower."
+                "text": ", so "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\tan\\theta=\\frac{TF}{PF}=\\frac{QF}{TF}"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ],
             "mark_type": "M",
@@ -1499,7 +1491,135 @@
             "content": [
               {
                 "type": "display_math",
-                "latex": "40-24=16"
+                "latex": "TF^2=PF\\times QF=32\\times8=256"
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 3,
+            "content": [
+              {
+                "type": "display_math",
+                "latex": "TF=16\\text{ m}"
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
+      },
+      {
+        "position": 2,
+        "label": "b",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "For a different tower, 20 m tall, with the same angle condition, "
+          },
+          {
+            "type": "inline_math",
+            "latex": "PQ=30"
+          },
+          {
+            "type": "text",
+            "text": " m. Find "
+          },
+          {
+            "type": "inline_math",
+            "latex": "QF"
+          },
+          {
+            "type": "text",
+            "text": "."
+          }
+        ],
+        "marks": 2,
+        "primary_outcome": "4.3",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "10",
+          "canonical_latex": "10",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": {
+            "canonical": "m",
+            "accepted": [
+              "m"
+            ],
+            "required": false
+          }
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "As in part (a), "
+              },
+              {
+                "type": "inline_math",
+                "latex": "TF^2=PF\\times QF"
+              },
+              {
+                "type": "text",
+                "text": ", and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "PF=QF+30"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Solve "
+              },
+              {
+                "type": "inline_math",
+                "latex": "q(q+30)=400"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "display_math",
+                "latex": "q(q+30)=400\\;\\Rightarrow\\;(q+40)(q-10)=0"
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "inline_math",
+                "latex": "QF=10"
+              },
+              {
+                "type": "text",
+                "text": " m."
               }
             ],
             "mark_type": "A",

@@ -8,7 +8,7 @@
     "school_level": "secondary_1",
     "topic_code": "G5",
     "primary_outcome": "5.5",
-    "title": "Cubes in a row, then in a block",
+    "title": "A painted cuboid of small cubes",
     "difficulty": 5,
     "calculator_allowed": false,
     "question_type": "structured",
@@ -16,7 +16,7 @@
     "stem": [
       {
         "type": "text",
-        "text": "Some identical cubes of edge 2 cm are glued face to face in a single straight row. The solid they make has a total surface area of 168 cm²."
+        "text": "A solid cuboid is built from 1 cm cubes, and its whole outside surface is painted. Exactly 12 of the cubes have no paint on them."
       }
     ],
     "parts": [
@@ -26,7 +26,7 @@
         "prompt": [
           {
             "type": "text",
-            "text": "Find the volume of the solid, in cm³."
+            "text": "The cuboid has the smallest surface area that is possible. How many cubes does it contain?"
           }
         ],
         "marks": 2,
@@ -40,13 +40,7 @@
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
-          "unit": {
-            "canonical": "cm³",
-            "accepted": [
-              "cm³"
-            ],
-            "required": false
-          }
+          "unit": null
         },
         "hints": [
           {
@@ -54,7 +48,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Each cube has 6 faces of 4 cm². Every join hides two of those faces."
+                "text": "The unpainted cubes form a smaller cuboid inside, made of 12 cubes. The whole cuboid is 2 cm longer in each direction."
               }
             ]
           },
@@ -63,27 +57,35 @@
             "content": [
               {
                 "type": "text",
-                "text": "With "
+                "text": "List the cuboids made of 12 cubes: "
               },
               {
                 "type": "inline_math",
-                "latex": "n"
+                "latex": "1\\times1\\times12"
               },
               {
                 "type": "text",
-                "text": " cubes there are "
+                "text": ", "
               },
               {
                 "type": "inline_math",
-                "latex": "n-1"
+                "latex": "1\\times2\\times6"
               },
               {
                 "type": "text",
-                "text": " joins, so the surface area is "
+                "text": ", "
               },
               {
                 "type": "inline_math",
-                "latex": "24n-8(n-1)"
+                "latex": "1\\times3\\times4"
+              },
+              {
+                "type": "text",
+                "text": ", "
+              },
+              {
+                "type": "inline_math",
+                "latex": "2\\times2\\times3"
               },
               {
                 "type": "text",
@@ -97,20 +99,64 @@
             "position": 1,
             "content": [
               {
-                "type": "inline_math",
-                "latex": "24n-8(n-1)=16n+8=168"
-              },
-              {
                 "type": "text",
-                "text": ", so "
+                "text": "Inside block "
               },
               {
                 "type": "inline_math",
-                "latex": "n=10"
+                "latex": "a\\times b\\times c"
               },
               {
                 "type": "text",
-                "text": " cubes."
+                "text": " with "
+              },
+              {
+                "type": "inline_math",
+                "latex": "abc=12"
+              },
+              {
+                "type": "text",
+                "text": "; the cuboid is "
+              },
+              {
+                "type": "inline_math",
+                "latex": "(a+2)\\times(b+2)\\times(c+2)"
+              },
+              {
+                "type": "text",
+                "text": ". Surface areas: "
+              },
+              {
+                "type": "inline_math",
+                "latex": "3\\times3\\times14\\to186"
+              },
+              {
+                "type": "text",
+                "text": ", "
+              },
+              {
+                "type": "inline_math",
+                "latex": "3\\times4\\times8\\to136"
+              },
+              {
+                "type": "text",
+                "text": ", "
+              },
+              {
+                "type": "inline_math",
+                "latex": "3\\times5\\times6\\to126"
+              },
+              {
+                "type": "text",
+                "text": ", "
+              },
+              {
+                "type": "inline_math",
+                "latex": "4\\times4\\times5\\to112"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ],
             "mark_type": "M",
@@ -121,15 +167,23 @@
             "content": [
               {
                 "type": "text",
-                "text": "Volume "
+                "text": "Smallest is "
               },
               {
                 "type": "inline_math",
-                "latex": "=10\\times2^3=80"
+                "latex": "4\\times4\\times5"
               },
               {
                 "type": "text",
-                "text": " cm³."
+                "text": ": "
+              },
+              {
+                "type": "inline_math",
+                "latex": "80"
+              },
+              {
+                "type": "text",
+                "text": " cubes."
               }
             ],
             "mark_type": "A",
@@ -143,7 +197,7 @@
         "prompt": [
           {
             "type": "text",
-            "text": "The same cubes are glued together instead to make one solid cuboid with the smallest possible total surface area. Find this surface area, in cm²."
+            "text": "A different cuboid also has exactly 12 unpainted cubes, and exactly 40 cubes that are painted on one face only. Find its surface area."
           }
         ],
         "marks": 4,
@@ -171,39 +225,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "The cuboid is "
-              },
-              {
-                "type": "inline_math",
-                "latex": "a"
-              },
-              {
-                "type": "text",
-                "text": " by "
-              },
-              {
-                "type": "inline_math",
-                "latex": "b"
-              },
-              {
-                "type": "text",
-                "text": " by "
-              },
-              {
-                "type": "inline_math",
-                "latex": "c"
-              },
-              {
-                "type": "text",
-                "text": " cubes with "
-              },
-              {
-                "type": "inline_math",
-                "latex": "abc=10"
-              },
-              {
-                "type": "text",
-                "text": ". List the possible shapes."
+                "text": "A cube painted on one face only sits in the middle of a face of the big cuboid, directly against the unpainted block."
               }
             ]
           },
@@ -212,23 +234,15 @@
             "content": [
               {
                 "type": "text",
-                "text": "Only "
+                "text": "So the number of such cubes equals the surface area of the unpainted block: "
               },
               {
                 "type": "inline_math",
-                "latex": "1\\times1\\times10"
+                "latex": "2(ab+bc+ca)=40"
               },
               {
                 "type": "text",
-                "text": " and "
-              },
-              {
-                "type": "inline_math",
-                "latex": "1\\times2\\times5"
-              },
-              {
-                "type": "text",
-                "text": " are possible. Count the cube faces on the outside of each."
+                "text": "."
               }
             ]
           }
@@ -238,28 +252,16 @@
             "position": 1,
             "content": [
               {
-                "type": "inline_math",
-                "latex": "abc=10"
-              },
-              {
                 "type": "text",
-                "text": ": the shapes are "
+                "text": "One-face cubes lie over the faces of the inside block, so their number is "
               },
               {
                 "type": "inline_math",
-                "latex": "1\\times1\\times10"
+                "latex": "2(ab+bc+ca)"
               },
               {
                 "type": "text",
-                "text": " and "
-              },
-              {
-                "type": "inline_math",
-                "latex": "1\\times2\\times5"
-              },
-              {
-                "type": "text",
-                "text": " (in cubes)."
+                "text": "."
               }
             ],
             "mark_type": "M",
@@ -270,19 +272,43 @@
             "content": [
               {
                 "type": "text",
-                "text": "Outside faces: "
+                "text": "With "
               },
               {
                 "type": "inline_math",
-                "latex": "2(1+10+10)=42"
+                "latex": "abc=12"
               },
               {
                 "type": "text",
-                "text": " and "
+                "text": ": "
               },
               {
                 "type": "inline_math",
-                "latex": "2(2+5+10)=34"
+                "latex": "1\\times1\\times12\\to50"
+              },
+              {
+                "type": "text",
+                "text": ", "
+              },
+              {
+                "type": "inline_math",
+                "latex": "1\\times2\\times6\\to40"
+              },
+              {
+                "type": "text",
+                "text": ", "
+              },
+              {
+                "type": "inline_math",
+                "latex": "1\\times3\\times4\\to38"
+              },
+              {
+                "type": "text",
+                "text": ", "
+              },
+              {
+                "type": "inline_math",
+                "latex": "2\\times2\\times3\\to32"
               },
               {
                 "type": "text",
@@ -297,7 +323,23 @@
             "content": [
               {
                 "type": "text",
-                "text": "The smallest is 34 faces, each 4 cm²."
+                "text": "Inside block "
+              },
+              {
+                "type": "inline_math",
+                "latex": "1\\times2\\times6"
+              },
+              {
+                "type": "text",
+                "text": ", so the cuboid is "
+              },
+              {
+                "type": "inline_math",
+                "latex": "3\\times4\\times8"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ],
             "mark_type": "M",
@@ -308,7 +350,7 @@
             "content": [
               {
                 "type": "display_math",
-                "latex": "34\\times4=136"
+                "latex": "2(12+32+24)=136\\text{ cm}^2"
               }
             ],
             "mark_type": "A",

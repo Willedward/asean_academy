@@ -29,7 +29,7 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
 
-## n3-l4-717 — A rectangle stretched one way
+## n3-l4-717 — Drying cucumbers
 
 [Open this question in the HTML preview](index.html#n3-l4-717)
 

@@ -524,6 +524,161 @@ DIFFICULTY = {}
 MARKS = {}
 
 
+# ================================================= Fourth pass (20 Dec 2026): written by the main
+# session to the strict bar after two helper passes stayed overrated.
+
+# ------------------------------------------------- G5 5.5, d5: a painted cuboid of 1 cm cubes
+def blocks_of(vol):
+    return [(x, y, z) for x in range(1, vol + 1) for y in range(x, vol + 1) for z in range(y, vol + 1)
+            if x * y * z == vol]
+
+def sa(x, y, z):
+    return 2 * (x * y + y * z + z * x)
+
+inner = blocks_of(12)  # unpainted cubes form the inside block
+outer = [(x + 2, y + 2, z + 2) for x, y, z in inner]
+best = min(outer, key=lambda d: sa(*d))
+assert [d for d in outer if sa(*d) == sa(*best)] == [best]
+cubes723 = best[0] * best[1] * best[2]
+one_face = [d for d in inner if sa(*d) == 40]  # one-face cubes cover the inside block's faces
+assert len(one_face) == 1
+sa723 = sa(*(c + 2 for c in one_face[0]))
+REWRITES["g5-l5-723"] = (
+    "A painted cuboid of small cubes",
+    r"A solid cuboid is built from 1 cm cubes, and its whole outside surface is painted. Exactly 12 of the cubes have no paint on them.",
+    [part("a", r"The cuboid has the smallest surface area that is possible. How many cubes does it contain?", 2, "5.5", num(str(cubes723)),
+          [r"The unpainted cubes form a smaller cuboid inside, made of 12 cubes. The whole cuboid is 2 cm longer in each direction.",
+           r"List the cuboids made of 12 cubes: \(1\times1\times12\), \(1\times2\times6\), \(1\times3\times4\), \(2\times2\times3\)."],
+          [("M", 1, r"Inside block \(a\times b\times c\) with \(abc=12\); the cuboid is \((a+2)\times(b+2)\times(c+2)\). Surface areas: \(3\times3\times14\to186\), \(3\times4\times8\to136\), \(3\times5\times6\to126\), \(4\times4\times5\to112\)."),
+           ("A", 1, r"Smallest is \(4\times4\times5\): \(80\) cubes.")], "112"),
+     part("b", r"A different cuboid also has exactly 12 unpainted cubes, and exactly 40 cubes that are painted on one face only. Find its surface area.", 4, "5.5", num(str(sa723), u="cm²"),
+          [r"A cube painted on one face only sits in the middle of a face of the big cuboid, directly against the unpainted block.",
+           r"So the number of such cubes equals the surface area of the unpainted block: \(2(ab+bc+ca)=40\)."],
+          [("M", 1, r"One-face cubes lie over the faces of the inside block, so their number is \(2(ab+bc+ca)\)."),
+           ("M", 1, r"With \(abc=12\): \(1\times1\times12\to50\), \(1\times2\times6\to40\), \(1\times3\times4\to38\), \(2\times2\times3\to32\)."),
+           ("M", 1, r"Inside block \(1\times2\times6\), so the cuboid is \(3\times4\times8\)."),
+           ("A", 1, r"$$2(12+32+24)=136\text{ cm}^2$$")], "126")],
+    [cubes723, sa723])
+
+# ------------------------------------------------- N5 5.3, d5: the formula n(n+1)/2
+def S(n):
+    return n * (n + 1) // 2
+
+rep = [n for n in range(1, 200) if 100 <= S(n) <= 999 and len(set(str(S(n)))) == 1]
+assert len(rep) == 1
+small100 = min(n for n in range(1, 1000) if S(n) % 100 == 0)
+REWRITES["n5-l5-710"] = (
+    "Adding up the first n whole numbers",
+    r"The sum of the whole numbers from 1 to \(n\) is given by the formula \(S=\frac{n(n+1)}{2}\).",
+    [part("a", r"\(S\) is a three-digit number whose digits are all the same. Find \(n\).", 4, "5.3", num(str(rep[0])),
+          [r"A three-digit number with equal digits is \(111k=3\times37\times k\) for some digit \(k\).",
+           r"Then \(n(n+1)=222k\) is divisible by 37, so \(n\) or \(n+1\) is a multiple of 37."],
+          [("M", 1, r"\(S=111k\), so \(n(n+1)=2\times3\times37\times k\)."),
+           ("M", 1, r"37 is prime, so \(n\) or \(n+1\) is 37 or 74 (since \(n(n+1)\le1998\), \(n\le44\))."),
+           ("M", 1, r"\(n=36\): \(S=666\); \(n=37\): \(S=703\) (not all the same digit)."),
+           ("A", 1, r"$$n=36$$")], "37"),
+     part("b", r"Find the smallest value of \(n\) for which \(S\) is a multiple of 100.", 3, "5.3", num(str(small100)),
+          [r"\(S\) is a multiple of 100 when \(n(n+1)\) is a multiple of 200, which is \(8\times25\).",
+           r"\(n\) and \(n+1\) have no common factor, so the 8 must all go into one of them and the 25 into one of them."],
+          [("M", 1, r"\(n(n+1)\) must be a multiple of \(200=8\times25\), and \(n\), \(n+1\) share no factor."),
+           ("M", 1, r"Try the smallest multiples of 25 next to a multiple of 8: \(24\times25\) works; nothing smaller does."),
+           ("A", 1, r"\(n=24\) (\(S=300\)).")], "25")],
+    [rep[0], small100])
+
+# ------------------------------------------------- S1 1.4, d5: a cut-off axis hides the real rise
+found = []
+for J in range(10, 400):
+    for s in range(0, J):
+        M = F(3, 2) * J
+        if M - s == 5 * (J - s):
+            Fb = 3 * (J - s) + s
+            found.append(F(Fb - J, J) * 100)
+assert found and len(set(found)) == 1
+rise714 = found[0]
+J714 = F(1800) / F(3, 2)
+start714 = solve(lambda t: 1800 - t == 2 * (J714 - t), range(0, 1800))
+REWRITES["s1-l5-714"] = (
+    "A bar chart that starts above zero",
+    r"A shop draws a bar chart of its sales in January, February and March. The vertical axis starts at a value above 0. On this chart the February bar is 3 times as tall as the January bar, and the March bar is 5 times as tall as the January bar. In fact, March sales were 1.5 times January sales.",
+    [part("a", r"By what percentage did sales really increase from January to February?", 4, "1.4", num(dec(rise714), u="%"),
+          [r"Call January's sales \(J\) and the value where the axis starts \(s\). Each bar's height is its sales minus \(s\).",
+           r"Use the March information to find \(s\) in terms of \(J\) first."],
+          [("M", 1, r"March: \(1.5J-s=5(J-s)\)."),
+           ("M", 1, r"$$4s=3.5J,\quad s=0.875J$$"),
+           ("M", 1, r"February: \(F-s=3(J-s)\), so \(F=3J-2s=1.25J\)."),
+           ("A", 1, r"An increase of \(25\%\).")], "200"),
+     part("b", r"March sales were $1800. The shop wants a new chart on which the March bar is exactly twice as tall as the January bar. At what value should its vertical axis start?", 3, "1.4", num(str(start714)),
+          [r"January sales were \(1800\div1.5\).",
+           r"With the axis starting at \(t\): \(1800-t=2(\text{January}-t)\)."],
+          [("M", 1, r"January sales \(=1800\div1.5=1200\)."),
+           ("M", 1, r"$$1800-t=2(1200-t)$$"),
+           ("A", 1, r"$$t=600$$")], "900")],
+    [rise714, start714])
+
+# ------------------------------------------------- N7 7.4, d4: two sales of bags
+def left(x):
+    y = x - (F(x, 3) + 4)
+    return y - (y / 2 + 3)
+
+start719 = solve(lambda x: left(x) == 9, range(1, 500))
+k719 = solve(lambda x: left(x) == 0, range(1, 500))
+REWRITES["n7-l4-719"] = (
+    "Two sales of school bags",
+    r"In the morning a shop sells \(\frac{1}{3}\) of its school bags and then 4 more. In the afternoon it sells \(\frac{1}{2}\) of the bags that are left and then 3 more.",
+    [part("a", r"On Monday the shop has 9 bags left at the end of the day. How many bags did it have at the start of Monday?", 3, "7.4", num(str(start719)),
+          [r"Work backwards from the evening: before the last 3 were sold there were 12, which was half of the afternoon's stock.",
+           r"Or let the shop start with \(x\) bags and write the number left after each sale in terms of \(x\)."],
+          [("M", 1, r"After the morning: \(x-\left(\frac{x}{3}+4\right)=\frac{2x}{3}-4\)."),
+           ("M", 1, r"After the afternoon: \(\frac{1}{2}\left(\frac{2x}{3}-4\right)-3=9\), so \(\frac{2x}{3}-4=24\)."),
+           ("A", 1, r"$$x=42$$")], "30"),
+     part("b", r"On Tuesday the shop sells in the same way and has no bags left at the end of the day. How many bags did it have at the start of Tuesday?", 2, "7.4", num(str(k719)),
+          [r"Nothing is left, so the afternoon stock \(y\) satisfies \(\frac{y}{2}-3=0\).",
+           r"Then \(\frac{2x}{3}-4=y\)."],
+          [("M", 1, r"Afternoon stock \(6\), so \(\frac{2x}{3}-4=6\)."),
+           ("A", 1, r"$$x=15$$")], "18")],
+    [start719, k719])
+
+# ------------------------------------------------- N3 3.2, d4: drying cucumbers
+dry_mass = solve(lambda m: F(1) == F(2, 100) * m, range(1, 101))   # 1 kg of solid is 2% of the new mass
+mass95 = solve(lambda m: F(1) == F(5, 100) * m, range(1, 101))
+REWRITES["n3-l4-717"] = (
+    "Drying cucumbers",
+    r"A farmer has 100 kg of cucumbers. By mass, 99% of the cucumbers is water. The cucumbers are left in the sun, and only water evaporates.",
+    [part("a", r"After a while, 98% of the mass is water. Find the new mass of the cucumbers.", 3, "3.2", num(str(dry_mass), u="kg"),
+          [r"The mass that is not water does not change. How much of it is there?",
+           r"That fixed mass is now 2% of the whole."],
+          [("M", 1, r"Not water: \(1\%\) of 100 kg \(=1\) kg, which stays the same."),
+           ("M", 1, r"Now \(1\) kg is \(2\%\) of the mass."),
+           ("A", 1, r"$$\frac{1}{0.02}=50\text{ kg}$$")], "99"),
+     part("b", r"How much more water must evaporate from the 50 kg for the cucumbers to be 95% water?", 2, "3.2", num(str(dry_mass - mass95), u="kg"),
+          [r"The 1 kg that is not water will then be 5% of the mass.",
+           r"Find the mass then and compare it with 50 kg."],
+          [("M", 1, r"\(1\) kg is \(5\%\), so the mass will be 20 kg."),
+           ("A", 1, r"\(50-20=30\) kg more must evaporate.")], "3")],
+    [dry_mass, dry_mass - mass95])
+
+# ------------------------------------------------- N6 6.2, d4: whole-number points on a line
+line = lambda x: 3 + F(2, 3) * x
+lattice = [x for x in range(0, 13) if line(x).denominator == 1]
+first_over = min(x for x in range(0, 1000) if line(x).denominator == 1 and line(x) > 100)
+REWRITES["n6-l4-709"] = (
+    "Whole-number points on a line",
+    r"A straight-line graph passes through the points \((0,\,3)\) and \((12,\,11)\).",
+    [part("a", r"How many points with whole-number coordinates lie on the line from \(x=0\) to \(x=12\), including both ends?", 3, "6.2", num(str(len(lattice))),
+          [r"Find the equation of the line first.",
+           r"\(y=3+\frac{2}{3}x\) is a whole number only when \(x\) is a multiple of 3."],
+          [("M", 1, r"Gradient \(\frac{11-3}{12}=\frac{2}{3}\), so \(y=\frac{2}{3}x+3\)."),
+           ("M", 1, r"\(y\) is whole exactly when \(x\) is a multiple of 3: \(x=0,3,6,9,12\)."),
+           ("A", 1, r"5 points.")], "13"),
+     part("b", r"The line is extended. Find the \(x\)-coordinate of the first point with whole-number coordinates on the line where \(y\) is greater than 100.", 3, "6.2", num(str(first_over)),
+          [r"Write \(x=3t\); then \(y=2t+3\).",
+           r"\(y\) goes up in steps of 2, and it is always odd."],
+          [("M", 1, r"Whole-number points: \(x=3t\), \(y=2t+3\)."),
+           ("M", 1, r"\(2t+3>100\) gives \(t>48.5\), so \(t=49\)."),
+           ("A", 1, r"\(x=147\) (the point is \((147,\,101)\)).")], "146")],
+    [len(lattice), first_over])
+
+
 def rewrite(key, title, stem, parts):
     topic = key.split("-")[0]
     path = bank_root("secondary_1", topic) / "questions" / f"{key}.json"

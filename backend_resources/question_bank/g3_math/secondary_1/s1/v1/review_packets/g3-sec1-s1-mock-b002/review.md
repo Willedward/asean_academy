@@ -84,7 +84,7 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
 
-## s1-l5-714 — Pictures on a cut-off scale
+## s1-l5-714 — A bar chart that starts above zero
 
 [Open this question in the HTML preview](index.html#s1-l5-714)
 

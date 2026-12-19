@@ -8,7 +8,7 @@
     "school_level": "secondary_2",
     "topic_code": "S2",
     "primary_outcome": "2.2",
-    "title": "Cards and multiples of 6",
+    "title": "Swapping balls in a bag",
     "difficulty": 5,
     "calculator_allowed": false,
     "question_type": "structured",
@@ -16,23 +16,31 @@
     "stem": [
       {
         "type": "text",
-        "text": "Cards numbered "
+        "text": "A bag contains "
       },
       {
         "type": "inline_math",
-        "latex": "1, 2, 3, \\ldots, n"
+        "latex": "n"
       },
       {
         "type": "text",
-        "text": " are put in a box, and one card is taken at random. The probability that its number is a multiple of 6 is "
+        "text": " balls, which are red, blue or white. One ball is taken at random. The probability that it is red is "
       },
       {
         "type": "inline_math",
-        "latex": "\\frac{1}{7}"
+        "latex": "\\frac{1}{4}"
       },
       {
         "type": "text",
-        "text": "."
+        "text": " and the probability that it is blue is "
+      },
+      {
+        "type": "inline_math",
+        "latex": "\\frac{1}{6}"
+      },
+      {
+        "type": "text",
+        "text": ". Some red balls are then taken out and the same number of blue balls are put in. Now a blue ball is twice as likely as a red ball."
       }
     ],
     "parts": [
@@ -42,221 +50,7 @@
         "prompt": [
           {
             "type": "text",
-            "text": "How many different values can "
-          },
-          {
-            "type": "inline_math",
-            "latex": "n"
-          },
-          {
-            "type": "text",
-            "text": " have?"
-          }
-        ],
-        "marks": 3,
-        "primary_outcome": "2.2",
-        "secondary_outcomes": [],
-        "response": {
-          "type": "numeric",
-          "comparison_mode": "exact_numeric",
-          "canonical_answer": "5",
-          "canonical_latex": "5",
-          "accepted_answers": [],
-          "absolute_tolerance": null,
-          "rounding_precision": null,
-          "unit": null
-        },
-        "hints": [
-          {
-            "stage": 1,
-            "content": [
-              {
-                "type": "text",
-                "text": "If "
-              },
-              {
-                "type": "inline_math",
-                "latex": "k"
-              },
-              {
-                "type": "text",
-                "text": " of the cards are multiples of 6, then "
-              },
-              {
-                "type": "inline_math",
-                "latex": "\\frac{k}{n}=\\frac{1}{7}"
-              },
-              {
-                "type": "text",
-                "text": ", so "
-              },
-              {
-                "type": "inline_math",
-                "latex": "n=7k"
-              },
-              {
-                "type": "text",
-                "text": ". How many multiples of 6 are there up to "
-              },
-              {
-                "type": "inline_math",
-                "latex": "7k"
-              },
-              {
-                "type": "text",
-                "text": "?"
-              }
-            ]
-          },
-          {
-            "stage": 2,
-            "content": [
-              {
-                "type": "text",
-                "text": "There are exactly "
-              },
-              {
-                "type": "inline_math",
-                "latex": "k"
-              },
-              {
-                "type": "text",
-                "text": " multiples of 6 up to "
-              },
-              {
-                "type": "inline_math",
-                "latex": "7k"
-              },
-              {
-                "type": "text",
-                "text": " only if "
-              },
-              {
-                "type": "inline_math",
-                "latex": "7k<6(k+1)"
-              },
-              {
-                "type": "text",
-                "text": "."
-              }
-            ]
-          }
-        ],
-        "solution": [
-          {
-            "position": 1,
-            "content": [
-              {
-                "type": "inline_math",
-                "latex": "k"
-              },
-              {
-                "type": "text",
-                "text": " multiples of 6 and "
-              },
-              {
-                "type": "inline_math",
-                "latex": "\\frac{k}{n}=\\frac{1}{7}"
-              },
-              {
-                "type": "text",
-                "text": ", so "
-              },
-              {
-                "type": "inline_math",
-                "latex": "n=7k"
-              },
-              {
-                "type": "text",
-                "text": "."
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 1
-          },
-          {
-            "position": 2,
-            "content": [
-              {
-                "type": "text",
-                "text": "The "
-              },
-              {
-                "type": "inline_math",
-                "latex": "(k+1)"
-              },
-              {
-                "type": "text",
-                "text": "th multiple, "
-              },
-              {
-                "type": "inline_math",
-                "latex": "6k+6"
-              },
-              {
-                "type": "text",
-                "text": ", must be more than "
-              },
-              {
-                "type": "inline_math",
-                "latex": "7k"
-              },
-              {
-                "type": "text",
-                "text": ": "
-              },
-              {
-                "type": "inline_math",
-                "latex": "k<6"
-              },
-              {
-                "type": "text",
-                "text": "."
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 1
-          },
-          {
-            "position": 3,
-            "content": [
-              {
-                "type": "inline_math",
-                "latex": "k=1,2,3,4,5"
-              },
-              {
-                "type": "text",
-                "text": " ("
-              },
-              {
-                "type": "inline_math",
-                "latex": "n=7,14,21,28,35"
-              },
-              {
-                "type": "text",
-                "text": "): 5 values."
-              }
-            ],
-            "mark_type": "A",
-            "mark_value": 1
-          }
-        ]
-      },
-      {
-        "position": 2,
-        "label": "b",
-        "prompt": [
-          {
-            "type": "text",
-            "text": "The probability that the number is a multiple of 3 is "
-          },
-          {
-            "type": "inline_math",
-            "latex": "\\frac{2}{7}"
-          },
-          {
-            "type": "text",
-            "text": ". Find the largest possible value of "
+            "text": "Find the smallest possible value of "
           },
           {
             "type": "inline_math",
@@ -273,8 +67,8 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "14",
-          "canonical_latex": "14",
+          "canonical_answer": "36",
+          "canonical_latex": "36",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
@@ -286,31 +80,31 @@
             "content": [
               {
                 "type": "text",
-                "text": "Now "
+                "text": "There are "
               },
               {
                 "type": "inline_math",
-                "latex": "n=7k"
+                "latex": "\\frac{n}{4}"
               },
               {
                 "type": "text",
-                "text": " has "
+                "text": " red and "
               },
               {
                 "type": "inline_math",
-                "latex": "2k"
+                "latex": "\\frac{n}{6}"
               },
               {
                 "type": "text",
-                "text": " multiples of 3 as well as "
+                "text": " blue balls. Let "
               },
               {
                 "type": "inline_math",
-                "latex": "k"
+                "latex": "x"
               },
               {
                 "type": "text",
-                "text": " multiples of 6."
+                "text": " red balls be swapped for blue ones."
               }
             ]
           },
@@ -318,24 +112,28 @@
             "stage": 2,
             "content": [
               {
+                "type": "inline_math",
+                "latex": "\\frac{n}{6}+x=2\\left(\\frac{n}{4}-x\\right)"
+              },
+              {
                 "type": "text",
-                "text": "The next multiple of 3, "
+                "text": " gives "
               },
               {
                 "type": "inline_math",
-                "latex": "6k+3"
+                "latex": "x"
               },
               {
                 "type": "text",
-                "text": ", must be more than "
+                "text": " in terms of "
               },
               {
                 "type": "inline_math",
-                "latex": "7k"
+                "latex": "n"
               },
               {
                 "type": "text",
-                "text": "."
+                "text": ". Every count must be a whole number."
               }
             ]
           }
@@ -345,28 +143,170 @@
             "position": 1,
             "content": [
               {
+                "type": "display_math",
+                "latex": "\\frac{n}{6}+x=2\\left(\\frac{n}{4}-x\\right)\\;\\Rightarrow\\;3x=\\frac{n}{3},\\quad x=\\frac{n}{9}"
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "inline_math",
+                "latex": "\\frac{n}{4}"
+              },
+              {
                 "type": "text",
-                "text": "Multiples of 3 up to "
+                "text": ", "
               },
               {
                 "type": "inline_math",
-                "latex": "7k"
+                "latex": "\\frac{n}{6}"
               },
               {
                 "type": "text",
-                "text": ": "
+                "text": " and "
               },
               {
                 "type": "inline_math",
-                "latex": "2k"
+                "latex": "\\frac{n}{9}"
               },
               {
                 "type": "text",
-                "text": ", so "
+                "text": " must all be whole numbers, so "
               },
               {
                 "type": "inline_math",
-                "latex": "6k\\le7k<6k+3"
+                "latex": "n"
+              },
+              {
+                "type": "text",
+                "text": " is a multiple of 4, 6 and 9."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 3,
+            "content": [
+              {
+                "type": "text",
+                "text": "Smallest "
+              },
+              {
+                "type": "inline_math",
+                "latex": "n=36"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
+      },
+      {
+        "position": 2,
+        "label": "b",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "For this smallest bag, after the swap, some white balls are painted red. Now a red ball and a white ball are equally likely. How many white balls are painted?"
+          }
+        ],
+        "marks": 3,
+        "primary_outcome": "2.2",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "8",
+          "canonical_latex": "8",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": null
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Work out how many balls of each colour there are after the swap."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Painting "
+              },
+              {
+                "type": "inline_math",
+                "latex": "w"
+              },
+              {
+                "type": "text",
+                "text": " white balls red adds "
+              },
+              {
+                "type": "inline_math",
+                "latex": "w"
+              },
+              {
+                "type": "text",
+                "text": " to the red count and takes "
+              },
+              {
+                "type": "inline_math",
+                "latex": "w"
+              },
+              {
+                "type": "text",
+                "text": " from the white count."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "inline_math",
+                "latex": "x=4"
+              },
+              {
+                "type": "text",
+                "text": ": red "
+              },
+              {
+                "type": "inline_math",
+                "latex": "9-4=5"
+              },
+              {
+                "type": "text",
+                "text": ", blue "
+              },
+              {
+                "type": "inline_math",
+                "latex": "6+4=10"
+              },
+              {
+                "type": "text",
+                "text": ", white "
+              },
+              {
+                "type": "inline_math",
+                "latex": "36-9-6=21"
               },
               {
                 "type": "text",
@@ -380,28 +320,8 @@
             "position": 2,
             "content": [
               {
-                "type": "inline_math",
-                "latex": "k<3"
-              },
-              {
-                "type": "text",
-                "text": ", and with part (a), "
-              },
-              {
-                "type": "inline_math",
-                "latex": "k=1"
-              },
-              {
-                "type": "text",
-                "text": " or "
-              },
-              {
-                "type": "inline_math",
-                "latex": "2"
-              },
-              {
-                "type": "text",
-                "text": "."
+                "type": "display_math",
+                "latex": "5+w=21-w"
               }
             ],
             "mark_type": "M",
@@ -411,16 +331,8 @@
             "position": 3,
             "content": [
               {
-                "type": "text",
-                "text": "Largest "
-              },
-              {
-                "type": "inline_math",
-                "latex": "n=7\\times2=14"
-              },
-              {
-                "type": "text",
-                "text": "."
+                "type": "display_math",
+                "latex": "w=8"
               }
             ],
             "mark_type": "A",

@@ -7,7 +7,7 @@
   "school_level": "secondary_1",
   "topic_code": "N6",
   "primary_outcome": "6.2",
-  "title": "Two mirrored points",
+  "title": "Whole-number points on a line",
   "difficulty": 4,
   "calculator_allowed": false,
   "question_type": "structured",
@@ -15,19 +15,11 @@
   "stem": [
     {
       "type": "text",
-      "text": "The points "
+      "text": "A straight-line graph passes through the points "
     },
     {
       "type": "inline_math",
-      "latex": "(k,\\,4)"
-    },
-    {
-      "type": "text",
-      "text": ", "
-    },
-    {
-      "type": "inline_math",
-      "latex": "(4,\\,k)"
+      "latex": "(0,\\,3)"
     },
     {
       "type": "text",
@@ -35,15 +27,7 @@
     },
     {
       "type": "inline_math",
-      "latex": "(10,\\,1)"
-    },
-    {
-      "type": "text",
-      "text": " lie on the same straight-line graph, where "
-    },
-    {
-      "type": "inline_math",
-      "latex": "k\\neq4"
+      "latex": "(12,\\,11)"
     },
     {
       "type": "text",
@@ -57,15 +41,23 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Find "
+          "text": "How many points with whole-number coordinates lie on the line from "
         },
         {
           "type": "inline_math",
-          "latex": "k"
+          "latex": "x=0"
         },
         {
           "type": "text",
-          "text": "."
+          "text": " to "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x=12"
+        },
+        {
+          "type": "text",
+          "text": ", including both ends?"
         }
       ],
       "marks": 3,
@@ -74,8 +66,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "7",
-        "canonical_latex": "7",
+        "canonical_answer": "5",
+        "canonical_latex": "5",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -87,31 +79,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Find the gradient between "
-            },
-            {
-              "type": "inline_math",
-              "latex": "(k,\\,4)"
-            },
-            {
-              "type": "text",
-              "text": " and "
-            },
-            {
-              "type": "inline_math",
-              "latex": "(4,\\,k)"
-            },
-            {
-              "type": "text",
-              "text": ". It does not depend on "
-            },
-            {
-              "type": "inline_math",
-              "latex": "k"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": "Find the equation of the line first."
             }
           ]
         },
@@ -119,24 +87,20 @@
           "stage": 2,
           "content": [
             {
+              "type": "inline_math",
+              "latex": "y=3+\\frac{2}{3}x"
+            },
+            {
               "type": "text",
-              "text": "The gradient is "
+              "text": " is a whole number only when "
             },
             {
               "type": "inline_math",
-              "latex": "-1"
+              "latex": "x"
             },
             {
               "type": "text",
-              "text": ", so on this line "
-            },
-            {
-              "type": "inline_math",
-              "latex": "x+y"
-            },
-            {
-              "type": "text",
-              "text": " is the same for every point."
+              "text": " is a multiple of 3."
             }
           ]
         }
@@ -153,19 +117,19 @@
             },
             {
               "type": "inline_math",
-              "latex": "=\\frac{k-4}{4-k}=-1"
+              "latex": "\\frac{11-3}{12}=\\frac{2}{3}"
             },
             {
               "type": "text",
-              "text": ", so the line is "
+              "text": ", so "
             },
             {
               "type": "inline_math",
-              "latex": "x+y="
+              "latex": "y=\\frac{2}{3}x+3"
             },
             {
               "type": "text",
-              "text": " constant."
+              "text": "."
             }
           ]
         },
@@ -175,20 +139,24 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "text",
-              "text": "Through "
-            },
-            {
               "type": "inline_math",
-              "latex": "(10,\\,1)"
+              "latex": "y"
             },
             {
               "type": "text",
-              "text": ": "
+              "text": " is whole exactly when "
             },
             {
               "type": "inline_math",
-              "latex": "x+y=11"
+              "latex": "x"
+            },
+            {
+              "type": "text",
+              "text": " is a multiple of 3: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x=0,3,6,9,12"
             },
             {
               "type": "text",
@@ -202,20 +170,8 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "inline_math",
-              "latex": "k+4=11"
-            },
-            {
               "type": "text",
-              "text": ", so "
-            },
-            {
-              "type": "inline_math",
-              "latex": "k=7"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": "5 points."
             }
           ]
         }
@@ -227,7 +183,23 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Find the area of the triangle enclosed by this line and the two axes, in square units."
+          "text": "The line is extended. Find the "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": "-coordinate of the first point with whole-number coordinates on the line where "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": " is greater than 100."
         }
       ],
       "marks": 3,
@@ -236,8 +208,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "60.5",
-        "canonical_latex": "60.5",
+        "canonical_answer": "147",
+        "canonical_latex": "147",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -249,15 +221,23 @@
           "content": [
             {
               "type": "text",
-              "text": "The line is "
+              "text": "Write "
             },
             {
               "type": "inline_math",
-              "latex": "x+y=11"
+              "latex": "x=3t"
             },
             {
               "type": "text",
-              "text": ". Find where it meets each axis."
+              "text": "; then "
+            },
+            {
+              "type": "inline_math",
+              "latex": "y=2t+3"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -265,24 +245,12 @@
           "stage": 2,
           "content": [
             {
-              "type": "text",
-              "text": "It meets the axes at "
-            },
-            {
               "type": "inline_math",
-              "latex": "(11,\\,0)"
+              "latex": "y"
             },
             {
               "type": "text",
-              "text": " and "
-            },
-            {
-              "type": "inline_math",
-              "latex": "(0,\\,11)"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": " goes up in steps of 2, and it is always odd."
             }
           ]
         }
@@ -294,24 +262,20 @@
           "mark_value": 1,
           "content": [
             {
+              "type": "text",
+              "text": "Whole-number points: "
+            },
+            {
               "type": "inline_math",
-              "latex": "x+y=11"
+              "latex": "x=3t"
             },
             {
               "type": "text",
-              "text": " meets the axes at "
+              "text": ", "
             },
             {
               "type": "inline_math",
-              "latex": "(11,\\,0)"
-            },
-            {
-              "type": "text",
-              "text": " and "
-            },
-            {
-              "type": "inline_math",
-              "latex": "(0,\\,11)"
+              "latex": "y=2t+3"
             },
             {
               "type": "text",
@@ -325,8 +289,28 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "\\text{Area}=\\frac{1}{2}\\times11\\times11"
+              "type": "inline_math",
+              "latex": "2t+3>100"
+            },
+            {
+              "type": "text",
+              "text": " gives "
+            },
+            {
+              "type": "inline_math",
+              "latex": "t>48.5"
+            },
+            {
+              "type": "text",
+              "text": ", so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "t=49"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -336,8 +320,20 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "=60.5"
+              "type": "inline_math",
+              "latex": "x=147"
+            },
+            {
+              "type": "text",
+              "text": " (the point is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "(147,\\,101)"
+            },
+            {
+              "type": "text",
+              "text": ")."
             }
           ]
         }

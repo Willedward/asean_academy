@@ -284,7 +284,7 @@
     "school_level": "secondary_2",
     "topic_code": "N2",
     "primary_outcome": "2.4",
-    "title": "A road on two maps",
+    "title": "Building a road",
     "difficulty": 4,
     "calculator_allowed": false,
     "question_type": "structured",
@@ -292,23 +292,7 @@
     "stem": [
       {
         "type": "text",
-        "text": "A straight road is 7.5 cm long on map A, which has scale "
-      },
-      {
-        "type": "inline_math",
-        "latex": "1:n"
-      },
-      {
-        "type": "text",
-        "text": ". The same road is 5 cm long on map B, which has scale "
-      },
-      {
-        "type": "inline_math",
-        "latex": "1:(n+20\\,000)"
-      },
-      {
-        "type": "text",
-        "text": "."
+        "text": "A team of 12 workers is due to build a road in 15 days. All the workers work at the same rate."
       }
     ],
     "parts": [
@@ -318,15 +302,7 @@
         "prompt": [
           {
             "type": "text",
-            "text": "Find "
-          },
-          {
-            "type": "inline_math",
-            "latex": "n"
-          },
-          {
-            "type": "text",
-            "text": "."
+            "text": "After 5 days, some of the workers leave. The rest finish the road 5 days later than planned. How many workers leave?"
           }
         ],
         "marks": 3,
@@ -335,8 +311,8 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "40000",
-          "canonical_latex": "40000",
+          "canonical_answer": "4",
+          "canonical_latex": "4",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
@@ -348,7 +324,15 @@
             "content": [
               {
                 "type": "text",
-                "text": "For the same road, the map length times the scale number is the actual length, so it is the same on both maps."
+                "text": "Count the work in worker-days: the whole road takes "
+              },
+              {
+                "type": "inline_math",
+                "latex": "12\\times15"
+              },
+              {
+                "type": "text",
+                "text": " worker-days."
               }
             ]
           },
@@ -356,12 +340,24 @@
             "stage": 2,
             "content": [
               {
+                "type": "text",
+                "text": "After 5 days, "
+              },
+              {
                 "type": "inline_math",
-                "latex": "7.5n=5(n+20\\,000)"
+                "latex": "12\\times5"
               },
               {
                 "type": "text",
-                "text": "."
+                "text": " worker-days are done. The rest is done in "
+              },
+              {
+                "type": "inline_math",
+                "latex": "10+5=15"
+              },
+              {
+                "type": "text",
+                "text": " more days."
               }
             ]
           }
@@ -372,15 +368,15 @@
             "content": [
               {
                 "type": "text",
-                "text": "Map length is inversely proportional to the scale number: "
+                "text": "Total work "
               },
               {
                 "type": "inline_math",
-                "latex": "7.5n=5(n+20\\,000)"
+                "latex": "=12\\times15=180"
               },
               {
                 "type": "text",
-                "text": "."
+                "text": " worker-days; after 5 days, 60 are done."
               }
             ],
             "mark_type": "M",
@@ -390,8 +386,16 @@
             "position": 2,
             "content": [
               {
-                "type": "display_math",
-                "latex": "2.5n=100\\,000"
+                "type": "text",
+                "text": "The remaining 120 worker-days take 15 days, so "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\frac{120}{15}=8"
+              },
+              {
+                "type": "text",
+                "text": " workers stay."
               }
             ],
             "mark_type": "M",
@@ -401,8 +405,12 @@
             "position": 3,
             "content": [
               {
-                "type": "display_math",
-                "latex": "n=40\\,000"
+                "type": "inline_math",
+                "latex": "12-8=4"
+              },
+              {
+                "type": "text",
+                "text": " workers leave."
               }
             ],
             "mark_type": "A",
@@ -416,7 +424,15 @@
         "prompt": [
           {
             "type": "text",
-            "text": "A rectangular park is 1.2 km long. Its area on map A is 2.5 cm² more than its area on map B. Find the actual width of the park, in km."
+            "text": "The road is 6.4 cm long on a map of scale "
+          },
+          {
+            "type": "inline_math",
+            "latex": "1:250\\,000"
+          },
+          {
+            "type": "text",
+            "text": ", and 4 cm long on a second map. A lake has an area of 0.5 cm² on the second map. Find the actual area of the lake, in km²."
           }
         ],
         "marks": 3,
@@ -425,15 +441,15 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "0.6",
-          "canonical_latex": "0.6",
+          "canonical_answer": "8",
+          "canonical_latex": "8",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
           "unit": {
-            "canonical": "km",
+            "canonical": "km²",
             "accepted": [
-              "km"
+              "km²"
             ],
             "required": false
           }
@@ -444,23 +460,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Lengths on map B are "
-              },
-              {
-                "type": "inline_math",
-                "latex": "\\frac{2}{3}"
-              },
-              {
-                "type": "text",
-                "text": " of those on map A, so areas on map B are "
-              },
-              {
-                "type": "inline_math",
-                "latex": "\\frac{4}{9}"
-              },
-              {
-                "type": "text",
-                "text": " of those on map A."
+                "text": "Find the actual length of the road, then what 1 cm on the second map stands for."
               }
             ]
           },
@@ -469,15 +469,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "So 2.5 cm² is "
-              },
-              {
-                "type": "inline_math",
-                "latex": "\\frac{5}{9}"
-              },
-              {
-                "type": "text",
-                "text": " of the area on map A. On map A, 1 cm² stands for 0.16 km²."
+                "text": "Square that to find what 1 cm² stands for."
               }
             ]
           }
@@ -488,31 +480,15 @@
             "content": [
               {
                 "type": "text",
-                "text": "Area on B "
+                "text": "Road: "
               },
               {
                 "type": "inline_math",
-                "latex": "=\\frac{4}{9}"
+                "latex": "6.4\\times2.5=16"
               },
               {
                 "type": "text",
-                "text": " of area on A, so "
-              },
-              {
-                "type": "inline_math",
-                "latex": "\\frac{5}{9}A=2.5"
-              },
-              {
-                "type": "text",
-                "text": " and "
-              },
-              {
-                "type": "inline_math",
-                "latex": "A=4.5"
-              },
-              {
-                "type": "text",
-                "text": " cm²."
+                "text": " km, so on the second map 1 cm stands for 4 km."
               }
             ],
             "mark_type": "M",
@@ -523,15 +499,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Actual area "
-              },
-              {
-                "type": "inline_math",
-                "latex": "=4.5\\times0.16=0.72"
-              },
-              {
-                "type": "text",
-                "text": " km²."
+                "text": "1 cm² stands for 16 km²."
               }
             ],
             "mark_type": "M",
@@ -541,8 +509,12 @@
             "position": 3,
             "content": [
               {
-                "type": "display_math",
-                "latex": "\\frac{0.72}{1.2}=0.6"
+                "type": "inline_math",
+                "latex": "0.5\\times16=8"
+              },
+              {
+                "type": "text",
+                "text": " km²."
               }
             ],
             "mark_type": "A",

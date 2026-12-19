@@ -7,7 +7,7 @@
   "school_level": "secondary_1",
   "topic_code": "N3",
   "primary_outcome": "3.2",
-  "title": "A rectangle stretched one way",
+  "title": "Drying cucumbers",
   "difficulty": 4,
   "calculator_allowed": false,
   "question_type": "structured",
@@ -15,7 +15,7 @@
   "stem": [
     {
       "type": "text",
-      "text": "The length of a rectangle is increased by 25%. Its width is changed so that its area increases by 10%."
+      "text": "A farmer has 100 kg of cucumbers. By mass, 99% of the cucumbers is water. The cucumbers are left in the sun, and only water evaporates."
     }
   ],
   "parts": [
@@ -25,7 +25,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "By what percentage is the width reduced?"
+          "text": "After a while, 98% of the mass is water. Find the new mass of the cucumbers."
         }
       ],
       "marks": 3,
@@ -34,15 +34,15 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "12",
-        "canonical_latex": "12",
+        "canonical_answer": "50",
+        "canonical_latex": "50",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
         "unit": {
-          "canonical": "%",
+          "canonical": "kg",
           "accepted": [
-            "%"
+            "kg"
           ],
           "required": false
         }
@@ -53,23 +53,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Percentage changes multiply: area factor "
-            },
-            {
-              "type": "inline_math",
-              "latex": "="
-            },
-            {
-              "type": "text",
-              "text": " length factor "
-            },
-            {
-              "type": "inline_math",
-              "latex": "\\times"
-            },
-            {
-              "type": "text",
-              "text": " width factor."
+              "text": "The mass that is not water does not change. How much of it is there?"
             }
           ]
         },
@@ -78,15 +62,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Solve "
-            },
-            {
-              "type": "inline_math",
-              "latex": "1.25\\times(\\text{width factor})=1.1"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": "That fixed mass is now 2% of the whole."
             }
           ]
         }
@@ -98,8 +74,24 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "1.25\\times w=1.1"
+              "type": "text",
+              "text": "Not water: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "1\\%"
+            },
+            {
+              "type": "text",
+              "text": " of 100 kg "
+            },
+            {
+              "type": "inline_math",
+              "latex": "=1"
+            },
+            {
+              "type": "text",
+              "text": " kg, which stays the same."
             }
           ]
         },
@@ -109,8 +101,24 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "w=\\frac{1.1}{1.25}=0.88"
+              "type": "text",
+              "text": "Now "
+            },
+            {
+              "type": "inline_math",
+              "latex": "1"
+            },
+            {
+              "type": "text",
+              "text": " kg is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "2\\%"
+            },
+            {
+              "type": "text",
+              "text": " of the mass."
             }
           ]
         },
@@ -120,8 +128,8 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "text",
-              "text": "The width is reduced by 12%."
+              "type": "display_math",
+              "latex": "\\frac{1}{0.02}=50\\text{ kg}"
             }
           ]
         }
@@ -133,7 +141,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "The rectangle was a square before the change. By what percentage does its perimeter increase?"
+          "text": "How much more water must evaporate from the 50 kg for the cucumbers to be 95% water?"
         }
       ],
       "marks": 2,
@@ -142,15 +150,15 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "6.5",
-        "canonical_latex": "6.5",
+        "canonical_answer": "30",
+        "canonical_latex": "30",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
         "unit": {
-          "canonical": "%",
+          "canonical": "kg",
           "accepted": [
-            "%"
+            "kg"
           ],
           "required": false
         }
@@ -161,7 +169,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Take the square's side as 100 units."
+              "text": "The 1 kg that is not water will then be 5% of the mass."
             }
           ]
         },
@@ -170,7 +178,7 @@
           "content": [
             {
               "type": "text",
-              "text": "The new sides are 125 and 88."
+              "text": "Find the mass then and compare it with 50 kg."
             }
           ]
         }
@@ -182,16 +190,20 @@
           "mark_value": 1,
           "content": [
             {
+              "type": "inline_math",
+              "latex": "1"
+            },
+            {
               "type": "text",
-              "text": "Old perimeter 400; new perimeter "
+              "text": " kg is "
             },
             {
               "type": "inline_math",
-              "latex": "2(125+88)=426"
+              "latex": "5\\%"
             },
             {
               "type": "text",
-              "text": "."
+              "text": ", so the mass will be 20 kg."
             }
           ]
         },
@@ -201,8 +213,12 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "\\frac{26}{400}\\times100\\%=6.5\\%"
+              "type": "inline_math",
+              "latex": "50-20=30"
+            },
+            {
+              "type": "text",
+              "text": " kg more must evaporate."
             }
           ]
         }
