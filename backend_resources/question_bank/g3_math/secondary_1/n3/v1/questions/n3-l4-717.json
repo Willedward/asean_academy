@@ -7,7 +7,7 @@
   "school_level": "secondary_1",
   "topic_code": "N3",
   "primary_outcome": "3.2",
-  "title": "Boys and girls in a club",
+  "title": "A rectangle stretched one way",
   "difficulty": 4,
   "calculator_allowed": false,
   "question_type": "structured",
@@ -15,7 +15,7 @@
   "stem": [
     {
       "type": "text",
-      "text": "In a club, the number of boys is 20% more than the number of girls. Then 30 more girls join, and now the number of girls is 25% more than the number of boys."
+      "text": "The length of a rectangle is increased by 25%. Its width is changed so that its area increases by 10%."
     }
   ],
   "parts": [
@@ -25,7 +25,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Find the number of girls in the club at first."
+          "text": "By what percentage is the width reduced?"
         }
       ],
       "marks": 3,
@@ -34,126 +34,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "60",
-        "canonical_latex": "60",
-        "accepted_answers": [],
-        "absolute_tolerance": null,
-        "rounding_precision": null,
-        "unit": null
-      },
-      "hints": [
-        {
-          "stage": 1,
-          "content": [
-            {
-              "type": "text",
-              "text": "Write the boys in terms of the girls at first, "
-            },
-            {
-              "type": "inline_math",
-              "latex": "g"
-            },
-            {
-              "type": "text",
-              "text": ". The number of boys does not change."
-            }
-          ]
-        },
-        {
-          "stage": 2,
-          "content": [
-            {
-              "type": "text",
-              "text": "Boys "
-            },
-            {
-              "type": "inline_math",
-              "latex": "=1.2g"
-            },
-            {
-              "type": "text",
-              "text": ", and the new number of girls is "
-            },
-            {
-              "type": "inline_math",
-              "latex": "1.25\\times1.2g"
-            },
-            {
-              "type": "text",
-              "text": "."
-            }
-          ]
-        }
-      ],
-      "solution": [
-        {
-          "position": 1,
-          "mark_type": "M",
-          "mark_value": 1,
-          "content": [
-            {
-              "type": "text",
-              "text": "Boys "
-            },
-            {
-              "type": "inline_math",
-              "latex": "=1.2g"
-            },
-            {
-              "type": "text",
-              "text": "; after: "
-            },
-            {
-              "type": "inline_math",
-              "latex": "g+30=1.25\\times1.2g=1.5g"
-            },
-            {
-              "type": "text",
-              "text": "."
-            }
-          ]
-        },
-        {
-          "position": 2,
-          "mark_type": "M",
-          "mark_value": 1,
-          "content": [
-            {
-              "type": "display_math",
-              "latex": "0.5g=30"
-            }
-          ]
-        },
-        {
-          "position": 3,
-          "mark_type": "A",
-          "mark_value": 1,
-          "content": [
-            {
-              "type": "display_math",
-              "latex": "g=60"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "position": 2,
-      "label": "b",
-      "prompt": [
-        {
-          "type": "text",
-          "text": "Now, by what percentage is the number of boys less than the number of girls?"
-        }
-      ],
-      "marks": 2,
-      "primary_outcome": "3.2",
-      "secondary_outcomes": [],
-      "response": {
-        "type": "numeric",
-        "comparison_mode": "exact_numeric",
-        "canonical_answer": "20",
-        "canonical_latex": "20",
+        "canonical_answer": "12",
+        "canonical_latex": "12",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -171,7 +53,23 @@
           "content": [
             {
               "type": "text",
-              "text": "Compare with the number of girls now: that is the quantity you are comparing against."
+              "text": "Percentage changes multiply: area factor "
+            },
+            {
+              "type": "inline_math",
+              "latex": "="
+            },
+            {
+              "type": "text",
+              "text": " length factor "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\times"
+            },
+            {
+              "type": "text",
+              "text": " width factor."
             }
           ]
         },
@@ -180,7 +78,99 @@
           "content": [
             {
               "type": "text",
-              "text": "There are 72 boys and 90 girls now."
+              "text": "Solve "
+            },
+            {
+              "type": "inline_math",
+              "latex": "1.25\\times(\\text{width factor})=1.1"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "display_math",
+              "latex": "1.25\\times w=1.1"
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "display_math",
+              "latex": "w=\\frac{1.1}{1.25}=0.88"
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "mark_type": "A",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "The width is reduced by 12%."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "position": 2,
+      "label": "b",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "The rectangle was a square before the change. By what percentage does its perimeter increase?"
+        }
+      ],
+      "marks": 2,
+      "primary_outcome": "3.2",
+      "secondary_outcomes": [],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "6.5",
+        "canonical_latex": "6.5",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": {
+          "canonical": "%",
+          "accepted": [
+            "%"
+          ],
+          "required": false
+        }
+      },
+      "hints": [
+        {
+          "stage": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Take the square's side as 100 units."
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "The new sides are 125 and 88."
             }
           ]
         }
@@ -193,19 +183,11 @@
           "content": [
             {
               "type": "text",
-              "text": "Boys "
+              "text": "Old perimeter 400; new perimeter "
             },
             {
               "type": "inline_math",
-              "latex": "=1.2\\times60=72"
-            },
-            {
-              "type": "text",
-              "text": ", girls now "
-            },
-            {
-              "type": "inline_math",
-              "latex": "=90"
+              "latex": "2(125+88)=426"
             },
             {
               "type": "text",
@@ -220,7 +202,7 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "\\frac{90-72}{90}\\times100\\%=20\\%"
+              "latex": "\\frac{26}{400}\\times100\\%=6.5\\%"
             }
           ]
         }

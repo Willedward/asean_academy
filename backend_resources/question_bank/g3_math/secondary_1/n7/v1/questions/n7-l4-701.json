@@ -7,7 +7,7 @@
   "school_level": "secondary_1",
   "topic_code": "N7",
   "primary_outcome": "7.3",
-  "title": "An equation with no solution",
+  "title": "When is the solution a whole number?",
   "difficulty": 4,
   "calculator_allowed": false,
   "question_type": "structured",
@@ -31,11 +31,11 @@
     },
     {
       "type": "text",
-      "text": " is a fixed number:"
+      "text": " is an integer:"
     },
     {
       "type": "display_math",
-      "latex": "\\frac{kx+1}{4}-\\frac{x-2}{3}=\\frac{x+5}{6}"
+      "latex": "\\frac{kx-1}{6}-\\frac{x-1}{3}=\\frac{x+7}{2}"
     }
   ],
   "parts": [
@@ -45,7 +45,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "For one value of "
+          "text": "For how many values of "
         },
         {
           "type": "inline_math",
@@ -53,15 +53,7 @@
         },
         {
           "type": "text",
-          "text": ", the equation has no solution. Find this value of "
-        },
-        {
-          "type": "inline_math",
-          "latex": "k"
-        },
-        {
-          "type": "text",
-          "text": "."
+          "text": " is the solution a positive whole number?"
         }
       ],
       "marks": 3,
@@ -70,8 +62,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "2",
-        "canonical_latex": "2",
+        "canonical_answer": "6",
+        "canonical_latex": "6",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -83,15 +75,15 @@
           "content": [
             {
               "type": "text",
-              "text": "Clear the fractions and collect the "
+              "text": "Clear the fractions and write the equation as (something)"
             },
             {
               "type": "inline_math",
-              "latex": "x"
+              "latex": "\\times x="
             },
             {
               "type": "text",
-              "text": " terms on one side."
+              "text": " a number."
             }
           ]
         },
@@ -100,31 +92,23 @@
           "content": [
             {
               "type": "text",
-              "text": "An equation "
+              "text": "You should get "
             },
             {
               "type": "inline_math",
-              "latex": "ax=b"
+              "latex": "(k-5)x=20"
             },
             {
               "type": "text",
-              "text": " with "
+              "text": ". Then "
             },
             {
               "type": "inline_math",
-              "latex": "b\\neq0"
+              "latex": "k-5"
             },
             {
               "type": "text",
-              "text": " has no solution when "
-            },
-            {
-              "type": "inline_math",
-              "latex": "a=0"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": " must be a positive factor of 20."
             }
           ]
         }
@@ -137,7 +121,7 @@
           "content": [
             {
               "type": "inline_math",
-              "latex": "\\times12"
+              "latex": "\\times6"
             },
             {
               "type": "text",
@@ -145,7 +129,15 @@
             },
             {
               "type": "inline_math",
-              "latex": "3(kx+1)-4(x-2)=2(x+5)"
+              "latex": "kx-1-2x+2=3x+21"
+            },
+            {
+              "type": "text",
+              "text": ", so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "(k-5)x=20"
             },
             {
               "type": "text",
@@ -159,8 +151,20 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "3kx-4x-2x=10-11,\\quad(3k-6)x=-1"
+              "type": "inline_math",
+              "latex": "x=\\frac{20}{k-5}"
+            },
+            {
+              "type": "text",
+              "text": " is a positive whole number when "
+            },
+            {
+              "type": "inline_math",
+              "latex": "k-5"
+            },
+            {
+              "type": "text",
+              "text": " is 1, 2, 4, 5, 10 or 20."
             }
           ]
         },
@@ -171,23 +175,7 @@
           "content": [
             {
               "type": "text",
-              "text": "No solution when "
-            },
-            {
-              "type": "inline_math",
-              "latex": "3k-6=0"
-            },
-            {
-              "type": "text",
-              "text": ": "
-            },
-            {
-              "type": "inline_math",
-              "latex": "k=2"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": "6 values."
             }
           ]
         }
@@ -199,7 +187,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Find the value of "
+          "text": "Find the smallest integer "
         },
         {
           "type": "inline_math",
@@ -207,15 +195,7 @@
         },
         {
           "type": "text",
-          "text": " for which the solution is "
-        },
-        {
-          "type": "inline_math",
-          "latex": "x=1"
-        },
-        {
-          "type": "text",
-          "text": "."
+          "text": " for which the solution is an integer."
         }
       ],
       "marks": 2,
@@ -224,8 +204,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "5/3",
-        "canonical_latex": "\\frac{5}{3}",
+        "canonical_answer": "-15",
+        "canonical_latex": "-15",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -237,15 +217,23 @@
           "content": [
             {
               "type": "text",
-              "text": "Use "
+              "text": "Now "
             },
             {
               "type": "inline_math",
-              "latex": "(3k-6)x=-1"
+              "latex": "x"
             },
             {
               "type": "text",
-              "text": " from part (a)."
+              "text": " may be negative, so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "k-5"
+            },
+            {
+              "type": "text",
+              "text": " may be a negative factor of 20."
             }
           ]
         },
@@ -254,11 +242,19 @@
           "content": [
             {
               "type": "text",
-              "text": "Put "
+              "text": "The smallest "
             },
             {
               "type": "inline_math",
-              "latex": "x=1"
+              "latex": "k"
+            },
+            {
+              "type": "text",
+              "text": " comes from "
+            },
+            {
+              "type": "inline_math",
+              "latex": "k-5=-20"
             },
             {
               "type": "text",
@@ -274,8 +270,20 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "3k-6=-1"
+              "type": "inline_math",
+              "latex": "k-5"
+            },
+            {
+              "type": "text",
+              "text": " can be any factor of 20, positive or negative; the smallest is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "-20"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -285,8 +293,20 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "k=\\frac{5}{3}"
+              "type": "inline_math",
+              "latex": "k=-15"
+            },
+            {
+              "type": "text",
+              "text": " (then "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x=-1"
+            },
+            {
+              "type": "text",
+              "text": ")."
             }
           ]
         }

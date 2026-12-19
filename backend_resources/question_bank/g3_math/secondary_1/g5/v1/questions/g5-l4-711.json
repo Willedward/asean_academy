@@ -7,7 +7,7 @@
   "school_level": "secondary_1",
   "topic_code": "G5",
   "primary_outcome": "5.3",
-  "title": "A block stood in a tank",
+  "title": "Is the block under water?",
   "difficulty": 4,
   "calculator_allowed": false,
   "question_type": "structured",
@@ -15,7 +15,7 @@
   "stem": [
     {
       "type": "text",
-      "text": "A tall cylindrical tank of radius 7 cm stands upright and holds water to a depth of 9 cm. A solid cuboid with a base 7 cm by 11 cm and a height of 25 cm is stood upright on the bottom of the tank. Take "
+      "text": "A tall cylindrical tank of radius 7 cm stands upright and holds water to a depth of 9 cm. A solid cuboid with a base 7 cm by 11 cm is stood upright on the bottom of the tank. Take "
     },
     {
       "type": "inline_math",
@@ -41,10 +41,126 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Find the new depth of the water, in cm."
+          "text": "The cuboid is 12 cm tall. Find the new depth of the water, in cm."
         }
       ],
       "marks": 3,
+      "primary_outcome": "5.3",
+      "secondary_outcomes": [],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "15",
+        "canonical_latex": "15",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": {
+          "canonical": "cm",
+          "accepted": [
+            "cm"
+          ],
+          "required": false
+        }
+      },
+      "hints": [
+        {
+          "stage": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "First decide whether the water covers the block. If the block stuck out, the water would stand on "
+            },
+            {
+              "type": "inline_math",
+              "latex": "154-77=77"
+            },
+            {
+              "type": "text",
+              "text": " cm² only."
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "On 77 cm² the water would be 18 cm deep, more than 12 cm, so the block is under water and its whole volume pushes the water up."
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Tank base "
+            },
+            {
+              "type": "inline_math",
+              "latex": "=\\frac{22}{7}\\times7^2=154"
+            },
+            {
+              "type": "text",
+              "text": " cm². If the block stuck out, depth "
+            },
+            {
+              "type": "inline_math",
+              "latex": "=\\frac{154\\times9}{77}=18>12"
+            },
+            {
+              "type": "text",
+              "text": ", so the block is covered."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Water and block together: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "154\\times9+7\\times11\\times12=1386+924=2310"
+            },
+            {
+              "type": "text",
+              "text": " cm³."
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "mark_type": "A",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "display_math",
+              "latex": "2310\\div154=15"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "position": 2,
+      "label": "b",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "What is the greatest height, in cm, that a cuboid with this base can have if it is to be completely covered by the water?"
+        }
+      ],
+      "marks": 2,
       "primary_outcome": "5.3",
       "secondary_outcomes": [],
       "response": {
@@ -69,7 +185,7 @@
           "content": [
             {
               "type": "text",
-              "text": "The amount of water does not change, but it now fills only the part of the base the block does not cover."
+              "text": "If the block is just covered, the water depth equals the block's height."
             }
           ]
         },
@@ -78,7 +194,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Compare the block's base area, 77 cm², with the tank's base area."
+              "text": "The water then stands on 77 cm² of the base."
             }
           ]
         }
@@ -91,115 +207,23 @@
           "content": [
             {
               "type": "text",
-              "text": "Tank base "
+              "text": "Just covered: the 1386 cm³ of water fills "
             },
             {
               "type": "inline_math",
-              "latex": "=\\frac{22}{7}\\times7^2=154"
+              "latex": "77t"
             },
             {
               "type": "text",
-              "text": " cm²; the block covers 77 cm², half of it."
-            }
-          ]
-        },
-        {
-          "position": 2,
-          "mark_type": "M",
-          "mark_value": 1,
-          "content": [
-            {
-              "type": "text",
-              "text": "The water now stands on "
+              "text": " cm², so "
             },
             {
               "type": "inline_math",
-              "latex": "154-77=77"
+              "latex": "77t=1386"
             },
             {
               "type": "text",
-              "text": " cm², half the area."
-            }
-          ]
-        },
-        {
-          "position": 3,
-          "mark_type": "A",
-          "mark_value": 1,
-          "content": [
-            {
-              "type": "text",
-              "text": "So its depth doubles: "
-            },
-            {
-              "type": "inline_math",
-              "latex": "2\\times9=18"
-            },
-            {
-              "type": "text",
-              "text": " cm."
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "position": 2,
-      "label": "b",
-      "prompt": [
-        {
-          "type": "text",
-          "text": "How much more water, in cm³, can be poured in before the water just covers the block?"
-        }
-      ],
-      "marks": 2,
-      "primary_outcome": "5.3",
-      "secondary_outcomes": [],
-      "response": {
-        "type": "numeric",
-        "comparison_mode": "exact_numeric",
-        "canonical_answer": "539",
-        "canonical_latex": "539",
-        "accepted_answers": [],
-        "absolute_tolerance": null,
-        "rounding_precision": null,
-        "unit": {
-          "canonical": "cm³",
-          "accepted": [
-            "cm³"
-          ],
-          "required": false
-        }
-      },
-      "hints": [
-        {
-          "stage": 1,
-          "content": [
-            {
-              "type": "text",
-              "text": "The water must rise from 18 cm to 25 cm."
-            }
-          ]
-        },
-        {
-          "stage": 2,
-          "content": [
-            {
-              "type": "text",
-              "text": "It still stands on 77 cm² of the base."
-            }
-          ]
-        }
-      ],
-      "solution": [
-        {
-          "position": 1,
-          "mark_type": "M",
-          "mark_value": 1,
-          "content": [
-            {
-              "type": "display_math",
-              "latex": "77\\times(25-18)"
+              "text": "."
             }
           ]
         },
@@ -210,7 +234,7 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "=539"
+              "latex": "t=18"
             }
           ]
         }

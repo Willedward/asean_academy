@@ -7,7 +7,7 @@
   "school_level": "secondary_1",
   "topic_code": "N7",
   "primary_outcome": "7.4",
-  "title": "Passengers on a bus",
+  "title": "Two gyms",
   "difficulty": 4,
   "calculator_allowed": false,
   "question_type": "structured",
@@ -15,23 +15,23 @@
   "stem": [
     {
       "type": "text",
-      "text": "A bus sets off with some passengers. At the first stop, "
+      "text": "Gym "
     },
     {
       "type": "inline_math",
-      "latex": "\\frac{1}{4}"
+      "latex": "A"
     },
     {
       "type": "text",
-      "text": " of the passengers get off and 9 people get on. At the second stop, "
+      "text": " charges a $40 joining fee and then $6 for each visit. Gym "
     },
     {
       "type": "inline_math",
-      "latex": "\\frac{1}{3}"
+      "latex": "B"
     },
     {
       "type": "text",
-      "text": " of the passengers get off and 4 people get on. The bus now has the same number of passengers as when it set off."
+      "text": " has no joining fee and charges $10 for each visit, but every 5th visit (the 5th, 10th, 15th, ...) is free."
     }
   ],
   "parts": [
@@ -41,10 +41,263 @@
       "prompt": [
         {
           "type": "text",
-          "text": "How many passengers were on the bus when it set off?"
+          "text": "Find the smallest number of visits for which gym "
+        },
+        {
+          "type": "inline_math",
+          "latex": "A"
+        },
+        {
+          "type": "text",
+          "text": " costs less than gym "
+        },
+        {
+          "type": "inline_math",
+          "latex": "B"
+        },
+        {
+          "type": "text",
+          "text": "."
         }
       ],
       "marks": 4,
+      "primary_outcome": "7.4",
+      "secondary_outcomes": [],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "18",
+        "canonical_latex": "18",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "hints": [
+        {
+          "stage": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Write the cost of "
+            },
+            {
+              "type": "inline_math",
+              "latex": "v"
+            },
+            {
+              "type": "text",
+              "text": " visits at each gym. For gym "
+            },
+            {
+              "type": "inline_math",
+              "latex": "B"
+            },
+            {
+              "type": "text",
+              "text": ", count the free visits: there is one in every 5."
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Check whole blocks of 5 first: after "
+            },
+            {
+              "type": "inline_math",
+              "latex": "5k"
+            },
+            {
+              "type": "text",
+              "text": " visits, "
+            },
+            {
+              "type": "inline_math",
+              "latex": "A"
+            },
+            {
+              "type": "text",
+              "text": " costs "
+            },
+            {
+              "type": "inline_math",
+              "latex": "40+30k"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "B"
+            },
+            {
+              "type": "text",
+              "text": " costs "
+            },
+            {
+              "type": "inline_math",
+              "latex": "40k"
+            },
+            {
+              "type": "text",
+              "text": ". Then look inside the block."
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Write "
+            },
+            {
+              "type": "inline_math",
+              "latex": "v=5k+j"
+            },
+            {
+              "type": "text",
+              "text": " with "
+            },
+            {
+              "type": "inline_math",
+              "latex": "0\\le j\\le4"
+            },
+            {
+              "type": "text",
+              "text": ": "
+            },
+            {
+              "type": "inline_math",
+              "latex": "A=40+6(5k+j)"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "B=10(4k+j)"
+            },
+            {
+              "type": "text",
+              "text": ", since "
+            },
+            {
+              "type": "inline_math",
+              "latex": "k"
+            },
+            {
+              "type": "text",
+              "text": " visits are free."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "display_math",
+              "latex": "B-A=10k+4j-40"
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "inline_math",
+              "latex": "A"
+            },
+            {
+              "type": "text",
+              "text": " is cheaper when "
+            },
+            {
+              "type": "inline_math",
+              "latex": "10k+4j>40"
+            },
+            {
+              "type": "text",
+              "text": ". "
+            },
+            {
+              "type": "inline_math",
+              "latex": "k\\le2"
+            },
+            {
+              "type": "text",
+              "text": " gives at most 36; "
+            },
+            {
+              "type": "inline_math",
+              "latex": "k=3"
+            },
+            {
+              "type": "text",
+              "text": " needs "
+            },
+            {
+              "type": "inline_math",
+              "latex": "j\\ge3"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "position": 4,
+          "mark_type": "A",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "18 visits."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "position": 2,
+      "label": "b",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Find the largest number of visits for which gym "
+        },
+        {
+          "type": "inline_math",
+          "latex": "B"
+        },
+        {
+          "type": "text",
+          "text": " costs no more than gym "
+        },
+        {
+          "type": "inline_math",
+          "latex": "A"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ],
+      "marks": 3,
       "primary_outcome": "7.4",
       "secondary_outcomes": [],
       "response": {
@@ -63,15 +316,15 @@
           "content": [
             {
               "type": "text",
-              "text": "Let the starting number be "
+              "text": "The free 20th visit lets gym "
             },
             {
               "type": "inline_math",
-              "latex": "x"
+              "latex": "B"
             },
             {
               "type": "text",
-              "text": " and follow it through both stops."
+              "text": " catch up."
             }
           ]
         },
@@ -80,23 +333,15 @@
           "content": [
             {
               "type": "text",
-              "text": "After the first stop there are "
+              "text": "After 20 visits, check whether "
             },
             {
               "type": "inline_math",
-              "latex": "\\frac{3}{4}x+9"
+              "latex": "B"
             },
             {
               "type": "text",
-              "text": "; after the second, "
-            },
-            {
-              "type": "inline_math",
-              "latex": "\\frac{2}{3}"
-            },
-            {
-              "type": "text",
-              "text": " of that plus 4."
+              "text": " can ever catch up again."
             }
           ]
         }
@@ -108,16 +353,28 @@
           "mark_value": 1,
           "content": [
             {
+              "type": "inline_math",
+              "latex": "B"
+            },
+            {
               "type": "text",
-              "text": "After stop 1: "
+              "text": " costs no more when "
             },
             {
               "type": "inline_math",
-              "latex": "\\frac{3}{4}x+9"
+              "latex": "10k+4j\\le40"
             },
             {
               "type": "text",
-              "text": "."
+              "text": ", using "
+            },
+            {
+              "type": "inline_math",
+              "latex": "B-A=10k+4j-40"
+            },
+            {
+              "type": "text",
+              "text": " from (a)."
             }
           ]
         },
@@ -127,141 +384,32 @@
           "mark_value": 1,
           "content": [
             {
+              "type": "inline_math",
+              "latex": "k=4"
+            },
+            {
               "type": "text",
-              "text": "After stop 2: "
+              "text": " allows only "
             },
             {
               "type": "inline_math",
-              "latex": "\\frac{2}{3}\\left(\\frac{3}{4}x+9\\right)+4=\\frac{1}{2}x+10"
+              "latex": "j=0"
             },
             {
               "type": "text",
-              "text": "."
-            }
-          ]
-        },
-        {
-          "position": 3,
-          "mark_type": "M",
-          "mark_value": 1,
-          "content": [
-            {
-              "type": "display_math",
-              "latex": "\\frac{1}{2}x+10=x"
-            }
-          ]
-        },
-        {
-          "position": 4,
-          "mark_type": "A",
-          "mark_value": 1,
-          "content": [
-            {
-              "type": "display_math",
-              "latex": "x=20"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "position": 2,
-      "label": "b",
-      "prompt": [
-        {
-          "type": "text",
-          "text": "The next day the bus again sets off with the same number of passengers, and the same fractions get off at each stop. This time "
-        },
-        {
-          "type": "inline_math",
-          "latex": "k"
-        },
-        {
-          "type": "text",
-          "text": " people get on at the first stop and 4 at the second, and the bus ends with 2 more passengers than it set off with. Find "
-        },
-        {
-          "type": "inline_math",
-          "latex": "k"
-        },
-        {
-          "type": "text",
-          "text": "."
-        }
-      ],
-      "marks": 3,
-      "primary_outcome": "7.4",
-      "secondary_outcomes": [],
-      "response": {
-        "type": "numeric",
-        "comparison_mode": "exact_numeric",
-        "canonical_answer": "12",
-        "canonical_latex": "12",
-        "accepted_answers": [],
-        "absolute_tolerance": null,
-        "rounding_precision": null,
-        "unit": null
-      },
-      "hints": [
-        {
-          "stage": 1,
-          "content": [
-            {
-              "type": "text",
-              "text": "Work backwards from the end: the bus ends with 22 passengers."
-            }
-          ]
-        },
-        {
-          "stage": 2,
-          "content": [
-            {
-              "type": "text",
-              "text": "Before the 4 got on there were 18, which is "
+              "text": ", and "
             },
             {
               "type": "inline_math",
-              "latex": "\\frac{2}{3}"
+              "latex": "k\\ge5"
             },
             {
               "type": "text",
-              "text": " of the number after the first stop."
-            }
-          ]
-        }
-      ],
-      "solution": [
-        {
-          "position": 1,
-          "mark_type": "M",
-          "mark_value": 1,
-          "content": [
-            {
-              "type": "text",
-              "text": "Before 4 got on: "
+              "text": " allows none, so the largest is "
             },
             {
               "type": "inline_math",
-              "latex": "22-4=18"
-            },
-            {
-              "type": "text",
-              "text": "."
-            }
-          ]
-        },
-        {
-          "position": 2,
-          "mark_type": "M",
-          "mark_value": 1,
-          "content": [
-            {
-              "type": "text",
-              "text": "After stop 1: "
-            },
-            {
-              "type": "inline_math",
-              "latex": "18\\div\\frac{2}{3}=27"
+              "latex": "v=5\\times4+0"
             },
             {
               "type": "text",
@@ -275,20 +423,8 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "inline_math",
-              "latex": "15+k=27"
-            },
-            {
               "type": "text",
-              "text": ", so "
-            },
-            {
-              "type": "inline_math",
-              "latex": "k=12"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": "20 visits."
             }
           ]
         }

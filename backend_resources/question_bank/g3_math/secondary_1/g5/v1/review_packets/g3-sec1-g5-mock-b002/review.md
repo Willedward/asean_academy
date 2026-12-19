@@ -51,7 +51,7 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
 
-## g5-l4-711 — A block stood in a tank
+## g5-l4-711 — Is the block under water?
 
 [Open this question in the HTML preview](index.html#g5-l4-711)
 

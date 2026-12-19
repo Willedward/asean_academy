@@ -24,7 +24,7 @@
       },
       {
         "type": "text",
-        "text": " columns, so each row holds "
+        "text": " columns, starting a new row after every "
       },
       {
         "type": "inline_math",
@@ -32,7 +32,7 @@
       },
       {
         "type": "text",
-        "text": " numbers. A 3 by 3 square is drawn round nine numbers in the grid."
+        "text": " numbers. A 2 by 2 square is drawn round four numbers in the grid. The four numbers add up to 190, and the top two of them are in the 4th row."
       }
     ],
     "parts": [
@@ -42,7 +42,7 @@
         "prompt": [
           {
             "type": "text",
-            "text": "The nine numbers in one such square add up to 360, and the largest of them is 56. Find "
+            "text": "Find "
           },
           {
             "type": "inline_math",
@@ -59,8 +59,8 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "15",
-          "canonical_latex": "15",
+          "canonical_answer": "12",
+          "canonical_latex": "12",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
@@ -72,19 +72,11 @@
             "content": [
               {
                 "type": "text",
-                "text": "Let the centre number be "
+                "text": "Write the four numbers in terms of the top-left number "
               },
               {
                 "type": "inline_math",
-                "latex": "c"
-              },
-              {
-                "type": "text",
-                "text": ". Write the other eight numbers in terms of "
-              },
-              {
-                "type": "inline_math",
-                "latex": "c"
+                "latex": "n"
               },
               {
                 "type": "text",
@@ -96,7 +88,7 @@
               },
               {
                 "type": "text",
-                "text": "."
+                "text": ". One equation in two unknowns is not enough: use the row too."
               }
             ]
           },
@@ -105,19 +97,35 @@
             "content": [
               {
                 "type": "text",
-                "text": "The numbers pair up round the centre, so the sum is "
+                "text": "In the 4th row, "
               },
               {
                 "type": "inline_math",
-                "latex": "9c"
+                "latex": "n=3w+j"
               },
               {
                 "type": "text",
-                "text": ". The largest number is "
+                "text": " where "
               },
               {
                 "type": "inline_math",
-                "latex": "c+w+1"
+                "latex": "j"
+              },
+              {
+                "type": "text",
+                "text": " is the column, "
+              },
+              {
+                "type": "inline_math",
+                "latex": "1\\le j\\le w-1"
+              },
+              {
+                "type": "text",
+                "text": ". Then "
+              },
+              {
+                "type": "inline_math",
+                "latex": "7w+2j=94"
               },
               {
                 "type": "text",
@@ -132,59 +140,19 @@
             "content": [
               {
                 "type": "text",
-                "text": "With centre "
+                "text": "Sum "
               },
               {
                 "type": "inline_math",
-                "latex": "c"
+                "latex": "=4n+2w+2=190"
               },
               {
                 "type": "text",
-                "text": ", the numbers are "
+                "text": ", so "
               },
               {
                 "type": "inline_math",
-                "latex": "c"
-              },
-              {
-                "type": "text",
-                "text": ", "
-              },
-              {
-                "type": "inline_math",
-                "latex": "c\\pm1"
-              },
-              {
-                "type": "text",
-                "text": ", "
-              },
-              {
-                "type": "inline_math",
-                "latex": "c\\pm w"
-              },
-              {
-                "type": "text",
-                "text": ", "
-              },
-              {
-                "type": "inline_math",
-                "latex": "c\\pm(w-1)"
-              },
-              {
-                "type": "text",
-                "text": ", "
-              },
-              {
-                "type": "inline_math",
-                "latex": "c\\pm(w+1)"
-              },
-              {
-                "type": "text",
-                "text": ", so the sum is "
-              },
-              {
-                "type": "inline_math",
-                "latex": "9c"
+                "latex": "2n+w=94"
               },
               {
                 "type": "text",
@@ -198,8 +166,28 @@
             "position": 2,
             "content": [
               {
+                "type": "text",
+                "text": "4th row, column "
+              },
+              {
                 "type": "inline_math",
-                "latex": "9c=360"
+                "latex": "j"
+              },
+              {
+                "type": "text",
+                "text": " with "
+              },
+              {
+                "type": "inline_math",
+                "latex": "1\\le j\\le w-1"
+              },
+              {
+                "type": "text",
+                "text": ": "
+              },
+              {
+                "type": "inline_math",
+                "latex": "n=3w+j"
               },
               {
                 "type": "text",
@@ -207,7 +195,7 @@
               },
               {
                 "type": "inline_math",
-                "latex": "c=40"
+                "latex": "7w+2j=94"
               },
               {
                 "type": "text",
@@ -221,24 +209,44 @@
             "position": 3,
             "content": [
               {
+                "type": "inline_math",
+                "latex": "2\\le 94-7w\\le2w-2"
+              },
+              {
                 "type": "text",
-                "text": "Largest "
+                "text": " gives "
               },
               {
                 "type": "inline_math",
-                "latex": "=c+w+1=56"
+                "latex": "\\frac{32}{3}\\le w\\le\\frac{92}{7}"
               },
               {
                 "type": "text",
-                "text": ", so "
+                "text": "; "
               },
               {
                 "type": "inline_math",
-                "latex": "w=15"
+                "latex": "w"
               },
               {
                 "type": "text",
-                "text": "."
+                "text": " must be even, so "
+              },
+              {
+                "type": "inline_math",
+                "latex": "w=12"
+              },
+              {
+                "type": "text",
+                "text": " (then "
+              },
+              {
+                "type": "inline_math",
+                "latex": "j=5"
+              },
+              {
+                "type": "text",
+                "text": ")."
               }
             ],
             "mark_type": "A",
@@ -252,7 +260,7 @@
         "prompt": [
           {
             "type": "text",
-            "text": "In the same grid, the nine numbers in another 3 by 3 square add up to 900. Find the smallest number in this square."
+            "text": "Find the largest of the four numbers."
           }
         ],
         "marks": 2,
@@ -261,8 +269,8 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "84",
-          "canonical_latex": "84",
+          "canonical_answer": "54",
+          "canonical_latex": "54",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
@@ -274,7 +282,23 @@
             "content": [
               {
                 "type": "text",
-                "text": "The sum is 9 times the centre number."
+                "text": "Find "
+              },
+              {
+                "type": "inline_math",
+                "latex": "n"
+              },
+              {
+                "type": "text",
+                "text": " from "
+              },
+              {
+                "type": "inline_math",
+                "latex": "2n+w=94"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ]
           },
@@ -283,11 +307,11 @@
             "content": [
               {
                 "type": "text",
-                "text": "The smallest number is "
+                "text": "The largest number is "
               },
               {
                 "type": "inline_math",
-                "latex": "c-w-1"
+                "latex": "n+w+1"
               },
               {
                 "type": "text",
@@ -302,15 +326,7 @@
             "content": [
               {
                 "type": "inline_math",
-                "latex": "9c=900"
-              },
-              {
-                "type": "text",
-                "text": ", so "
-              },
-              {
-                "type": "inline_math",
-                "latex": "c=100"
+                "latex": "n=\\frac{94-12}{2}=41"
               },
               {
                 "type": "text",
@@ -325,11 +341,11 @@
             "content": [
               {
                 "type": "text",
-                "text": "Smallest "
+                "text": "Largest "
               },
               {
                 "type": "inline_math",
-                "latex": "=100-15-1=84"
+                "latex": "=41+12+1=54"
               },
               {
                 "type": "text",

@@ -29,7 +29,7 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
 
-## n3-l4-717 — Boys and girls in a club
+## n3-l4-717 — A rectangle stretched one way
 
 [Open this question in the HTML preview](index.html#n3-l4-717)
 
@@ -84,7 +84,7 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
 
-## n3-l4-722 — Bags sold at a profit and a loss
+## n3-l4-722 — Up by x%, then down by x%
 
 [Open this question in the HTML preview](index.html#n3-l4-722)
 

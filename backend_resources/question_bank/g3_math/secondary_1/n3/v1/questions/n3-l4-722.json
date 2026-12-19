@@ -7,7 +7,7 @@
   "school_level": "secondary_1",
   "topic_code": "N3",
   "primary_outcome": "3.6",
-  "title": "Bags sold at a profit and a loss",
+  "title": "Up by x%, then down by x%",
   "difficulty": 4,
   "calculator_allowed": false,
   "question_type": "structured",
@@ -15,15 +15,23 @@
   "stem": [
     {
       "type": "text",
-      "text": "A shop buys some bags at $40 each. It sells "
+      "text": "A shop raises the price of a bag by "
     },
     {
       "type": "inline_math",
-      "latex": "\\frac{3}{5}"
+      "latex": "x\\%"
     },
     {
       "type": "text",
-      "text": " of them at a profit of 30% and the rest at a loss. Its overall profit on all the bags is 10% of what it paid."
+      "text": ". Later, in a sale, it reduces the new price by "
+    },
+    {
+      "type": "inline_math",
+      "latex": "x\\%"
+    },
+    {
+      "type": "text",
+      "text": ". The sale price is 36% lower than the original price."
     }
   ],
   "parts": [
@@ -33,7 +41,15 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Find the percentage loss on each of the bags sold at a loss."
+          "text": "Find "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": "."
         }
       ],
       "marks": 3,
@@ -42,8 +58,114 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "20",
-        "canonical_latex": "20",
+        "canonical_answer": "60",
+        "canonical_latex": "60",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "hints": [
+        {
+          "stage": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Percentage changes multiply: the sale price is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\left(1+\\frac{x}{100}\\right)\\left(1-\\frac{x}{100}\\right)"
+            },
+            {
+              "type": "text",
+              "text": " of the original."
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "That product is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "1-\\left(\\frac{x}{100}\\right)^2"
+            },
+            {
+              "type": "text",
+              "text": ", and it equals 0.64."
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "display_math",
+              "latex": "\\left(1+\\frac{x}{100}\\right)\\left(1-\\frac{x}{100}\\right)=0.64"
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "display_math",
+              "latex": "1-\\left(\\frac{x}{100}\\right)^2=0.64,\\quad\\left(\\frac{x}{100}\\right)^2=0.36"
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "mark_type": "A",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "inline_math",
+              "latex": "\\frac{x}{100}=0.6"
+            },
+            {
+              "type": "text",
+              "text": ", so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x=60"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "position": 2,
+      "label": "b",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "After the sale, by what percentage must the sale price be increased to bring it back to the original price?"
+        }
+      ],
+      "marks": 2,
+      "primary_outcome": "3.6",
+      "secondary_outcomes": [],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "56.25",
+        "canonical_latex": "56.25",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -61,105 +183,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Every bag cost the same, so the overall percentage is a weighted mean of the two percentages."
-            }
-          ]
-        },
-        {
-          "stage": 2,
-          "content": [
-            {
-              "type": "inline_math",
-              "latex": "\\frac{3}{5}\\times30\\%"
-            },
-            {
-              "type": "text",
-              "text": " of profit on some bags, a loss of "
-            },
-            {
-              "type": "inline_math",
-              "latex": "x\\%"
-            },
-            {
-              "type": "text",
-              "text": " on "
-            },
-            {
-              "type": "inline_math",
-              "latex": "\\frac{2}{5}"
-            },
-            {
-              "type": "text",
-              "text": " of them, 10% overall."
-            }
-          ]
-        }
-      ],
-      "solution": [
-        {
-          "position": 1,
-          "mark_type": "M",
-          "mark_value": 1,
-          "content": [
-            {
-              "type": "display_math",
-              "latex": "\\frac{3}{5}\\times30-\\frac{2}{5}x=10"
-            }
-          ]
-        },
-        {
-          "position": 2,
-          "mark_type": "M",
-          "mark_value": 1,
-          "content": [
-            {
-              "type": "display_math",
-              "latex": "18-\\frac{2}{5}x=10,\\quad\\frac{2}{5}x=8"
-            }
-          ]
-        },
-        {
-          "position": 3,
-          "mark_type": "A",
-          "mark_value": 1,
-          "content": [
-            {
-              "type": "display_math",
-              "latex": "x=20"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "position": 2,
-      "label": "b",
-      "prompt": [
-        {
-          "type": "text",
-          "text": "The shop's total profit is $480. How many bags did it buy?"
-        }
-      ],
-      "marks": 2,
-      "primary_outcome": "3.6",
-      "secondary_outcomes": [],
-      "response": {
-        "type": "numeric",
-        "comparison_mode": "exact_numeric",
-        "canonical_answer": "120",
-        "canonical_latex": "120",
-        "accepted_answers": [],
-        "absolute_tolerance": null,
-        "rounding_precision": null,
-        "unit": null
-      },
-      "hints": [
-        {
-          "stage": 1,
-          "content": [
-            {
-              "type": "text",
-              "text": "The overall profit is 10% of the cost of each bag, on average."
+              "text": "The increase is a percentage of the sale price, not of the original price."
             }
           ]
         },
@@ -168,11 +192,11 @@
           "content": [
             {
               "type": "text",
-              "text": "Average profit per bag "
+              "text": "Find "
             },
             {
               "type": "inline_math",
-              "latex": "=10\\%\\times\\$40"
+              "latex": "\\frac{100}{64}"
             },
             {
               "type": "text",
@@ -189,11 +213,19 @@
           "content": [
             {
               "type": "text",
-              "text": "Average profit per bag "
+              "text": "Original "
             },
             {
               "type": "inline_math",
-              "latex": "=\\$4"
+              "latex": "\\div"
+            },
+            {
+              "type": "text",
+              "text": " sale price "
+            },
+            {
+              "type": "inline_math",
+              "latex": "=\\frac{100}{64}=1.5625"
             },
             {
               "type": "text",
@@ -207,8 +239,16 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "480\\div4=120"
+              "type": "text",
+              "text": "Increase "
+            },
+            {
+              "type": "inline_math",
+              "latex": "=56.25\\%"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         }
