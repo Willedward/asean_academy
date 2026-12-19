@@ -7,7 +7,7 @@
   "school_level": "secondary_2",
   "topic_code": "N2",
   "primary_outcome": "2.4",
-  "title": "A nature reserve",
+  "title": "A nature reserve on two maps",
   "difficulty": 4,
   "calculator_allowed": false,
   "question_type": "structured",
@@ -15,7 +15,15 @@
   "stem": [
     {
       "type": "text",
-      "text": "On a map with scale "
+      "text": "A rectangular nature reserve is shown on two maps. On map A, with scale "
+    },
+    {
+      "type": "inline_math",
+      "latex": "1:20\\,000"
+    },
+    {
+      "type": "text",
+      "text": ", the length of the reserve is twice its width and its perimeter is 18 cm. On map B, with scale "
     },
     {
       "type": "inline_math",
@@ -23,21 +31,117 @@
     },
     {
       "type": "text",
-      "text": ", a rectangular nature reserve has an area of 8 cm². Its length on the map is twice its width. The actual area of the reserve is "
-    },
-    {
-      "type": "inline_math",
-      "latex": "0.72"
-    },
-    {
-      "type": "text",
-      "text": " km²."
+      "text": ", the area of the reserve is 16 cm² less than on map A."
     }
   ],
   "parts": [
     {
       "position": 1,
       "label": "a",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Find the actual area of the reserve, in km²."
+        }
+      ],
+      "marks": 3,
+      "primary_outcome": "2.4",
+      "secondary_outcomes": [],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "0.72",
+        "canonical_latex": "0.72",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": {
+          "canonical": "km²",
+          "accepted": [
+            "km²"
+          ],
+          "required": false
+        }
+      },
+      "hints": [
+        {
+          "stage": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Find the length and width on map A first."
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "On map A the reserve is 6 cm by 3 cm, and 1 cm stands for 0.2 km."
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "inline_math",
+              "latex": "2(2w+w)=18"
+            },
+            {
+              "type": "text",
+              "text": ", so map A shows 6 cm by 3 cm."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Actual size "
+            },
+            {
+              "type": "inline_math",
+              "latex": "1.2"
+            },
+            {
+              "type": "text",
+              "text": " km by "
+            },
+            {
+              "type": "inline_math",
+              "latex": "0.6"
+            },
+            {
+              "type": "text",
+              "text": " km."
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "mark_type": "A",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "display_math",
+              "latex": "1.2\\times0.6=0.72"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "position": 2,
+      "label": "b",
       "prompt": [
         {
           "type": "text",
@@ -58,8 +162,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "30000",
-        "canonical_latex": "30\\,000",
+        "canonical_answer": "60000",
+        "canonical_latex": "60000",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -71,7 +175,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Find the actual area that 1 cm² on the map stands for."
+              "text": "Map A shows an area of 18 cm², so map B shows 2 cm²."
             }
           ]
         },
@@ -80,23 +184,7 @@
           "content": [
             {
               "type": "text",
-              "text": "1 cm² stands for "
-            },
-            {
-              "type": "inline_math",
-              "latex": "0.09"
-            },
-            {
-              "type": "text",
-              "text": " km², so 1 cm stands for "
-            },
-            {
-              "type": "inline_math",
-              "latex": "0.3"
-            },
-            {
-              "type": "text",
-              "text": " km."
+              "text": "Find what 1 cm² stands for on map B, then take the square root to get what 1 cm stands for."
             }
           ]
         }
@@ -109,11 +197,19 @@
           "content": [
             {
               "type": "text",
-              "text": "1 cm² stands for "
+              "text": "Map B area "
             },
             {
               "type": "inline_math",
-              "latex": "0.72\\div8=0.09"
+              "latex": "=18-16=2"
+            },
+            {
+              "type": "text",
+              "text": " cm², so 1 cm² stands for "
+            },
+            {
+              "type": "inline_math",
+              "latex": "0.36"
             },
             {
               "type": "text",
@@ -132,7 +228,7 @@
             },
             {
               "type": "inline_math",
-              "latex": "0.3"
+              "latex": "\\sqrt{0.36}=0.6"
             },
             {
               "type": "text",
@@ -140,7 +236,7 @@
             },
             {
               "type": "inline_math",
-              "latex": "=30\\,000"
+              "latex": "=60\\,000"
             },
             {
               "type": "text",
@@ -155,127 +251,7 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "n=30\\,000"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "position": 2,
-      "label": "b",
-      "prompt": [
-        {
-          "type": "text",
-          "text": "Find the actual perimeter of the reserve, in km."
-        }
-      ],
-      "marks": 3,
-      "primary_outcome": "2.4",
-      "secondary_outcomes": [],
-      "response": {
-        "type": "numeric",
-        "comparison_mode": "exact_numeric",
-        "canonical_answer": "3.6",
-        "canonical_latex": "3.6",
-        "accepted_answers": [],
-        "absolute_tolerance": null,
-        "rounding_precision": null,
-        "unit": {
-          "canonical": "km",
-          "accepted": [
-            "km"
-          ],
-          "required": false
-        }
-      },
-      "hints": [
-        {
-          "stage": 1,
-          "content": [
-            {
-              "type": "text",
-              "text": "Let the width on the map be "
-            },
-            {
-              "type": "inline_math",
-              "latex": "w"
-            },
-            {
-              "type": "text",
-              "text": " cm, so "
-            },
-            {
-              "type": "inline_math",
-              "latex": "2w\\times w=8"
-            },
-            {
-              "type": "text",
-              "text": "."
-            }
-          ]
-        },
-        {
-          "stage": 2,
-          "content": [
-            {
-              "type": "text",
-              "text": "Find the perimeter on the map, then use the scale."
-            }
-          ]
-        }
-      ],
-      "solution": [
-        {
-          "position": 1,
-          "mark_type": "M",
-          "mark_value": 1,
-          "content": [
-            {
-              "type": "inline_math",
-              "latex": "2w^2=8"
-            },
-            {
-              "type": "text",
-              "text": ", so "
-            },
-            {
-              "type": "inline_math",
-              "latex": "w=2"
-            },
-            {
-              "type": "text",
-              "text": " and the length is 4 cm."
-            }
-          ]
-        },
-        {
-          "position": 2,
-          "mark_type": "M",
-          "mark_value": 1,
-          "content": [
-            {
-              "type": "text",
-              "text": "Perimeter on the map: "
-            },
-            {
-              "type": "inline_math",
-              "latex": "2(4+2)=12"
-            },
-            {
-              "type": "text",
-              "text": " cm."
-            }
-          ]
-        },
-        {
-          "position": 3,
-          "mark_type": "A",
-          "mark_value": 1,
-          "content": [
-            {
-              "type": "display_math",
-              "latex": "12\\times0.3=3.6"
+              "latex": "n=60\\,000"
             }
           ]
         }
@@ -294,6 +270,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten to be genuinely harder on 20 Dec 2026; needs re-approval before publishing again."
   }
 }

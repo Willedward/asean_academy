@@ -7,7 +7,7 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 - Editorial reviewer:
 - Review date:
 
-## s2-l5-786 — Two ways to change a bag
+## s2-l5-786 — Two boxes of balls
 
 [Open this question in the HTML preview](index.html#s2-l5-786)
 

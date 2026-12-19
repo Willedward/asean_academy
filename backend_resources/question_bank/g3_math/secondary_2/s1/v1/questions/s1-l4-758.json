@@ -15,7 +15,7 @@
   "stem": [
     {
       "type": "text",
-      "text": "The stem-and-leaf diagram shows the test marks of 15 students."
+      "text": "The stem-and-leaf diagram shows the test marks of 15 students. The test is marked out of 100."
     },
     {
       "type": "asset_ref",
@@ -29,17 +29,17 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Find the mean mark."
+          "text": "Some more students then take the test, and each of them scores the same mark. The median mark of all the students is then 70, and the mean mark is also 70. How many more students take the test?"
         }
       ],
-      "marks": 2,
+      "marks": 3,
       "primary_outcome": "1.5",
       "secondary_outcomes": [],
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "66",
-        "canonical_latex": "66",
+        "canonical_answer": "4",
+        "canonical_latex": "4",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -51,7 +51,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Add the 15 marks."
+              "text": "The median goes up, so the new marks are all above 70, and 70 must be the middle mark."
             }
           ]
         },
@@ -60,7 +60,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Divide the total by 15."
+              "text": "Count the original marks below 70 and above 70. The new students go above."
             }
           ]
         }
@@ -73,18 +73,37 @@
           "content": [
             {
               "type": "text",
-              "text": "The marks add up to 990."
+              "text": "9 of the original marks are below 70 and 5 are above."
             }
           ]
         },
         {
           "position": 2,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "For 70 to be the middle mark, the number above must also be 9: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "5+k=9"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "position": 3,
           "mark_type": "A",
           "mark_value": 1,
           "content": [
             {
               "type": "display_math",
-              "latex": "990\\div15=66"
+              "latex": "k=4"
             }
           ]
         }
@@ -96,17 +115,17 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Some more students then take the test, and each of them scores 90. The mean mark of all the students becomes 70. How many more students take the test?"
+          "text": "Find the mark that each of these students scores."
         }
       ],
-      "marks": 3,
+      "marks": 2,
       "primary_outcome": "1.8",
       "secondary_outcomes": [],
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "3",
-        "canonical_latex": "3",
+        "canonical_answer": "85",
+        "canonical_latex": "85",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -118,23 +137,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Let "
-            },
-            {
-              "type": "inline_math",
-              "latex": "k"
-            },
-            {
-              "type": "text",
-              "text": " more students take the test. The new total is "
-            },
-            {
-              "type": "inline_math",
-              "latex": "990+90k"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": "Find the total of the 15 original marks and the total needed for a mean of 70."
             }
           ]
         },
@@ -143,11 +146,11 @@
           "content": [
             {
               "type": "text",
-              "text": "Solve "
+              "text": "The original total is 990 and the new total is "
             },
             {
               "type": "inline_math",
-              "latex": "\\frac{990+90k}{15+k}=70"
+              "latex": "70\\times19"
             },
             {
               "type": "text",
@@ -163,30 +166,27 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "990+90k=70(15+k)"
+              "type": "text",
+              "text": "Original total 990; new total "
+            },
+            {
+              "type": "inline_math",
+              "latex": "70\\times19=1330"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
         {
           "position": 2,
-          "mark_type": "M",
-          "mark_value": 1,
-          "content": [
-            {
-              "type": "display_math",
-              "latex": "20k=60"
-            }
-          ]
-        },
-        {
-          "position": 3,
           "mark_type": "A",
           "mark_value": 1,
           "content": [
             {
               "type": "display_math",
-              "latex": "k=3"
+              "latex": "\\frac{1330-990}{4}=85"
             }
           ]
         }
@@ -328,6 +328,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten to be genuinely harder on 20 Dec 2026; needs re-approval before publishing again."
   }
 }

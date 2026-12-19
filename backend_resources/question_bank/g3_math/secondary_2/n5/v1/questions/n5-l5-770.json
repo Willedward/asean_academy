@@ -7,7 +7,7 @@
   "school_level": "secondary_2",
   "topic_code": "N5",
   "primary_outcome": "5.14",
-  "title": "Which values of k?",
+  "title": "When b + c = 23",
   "difficulty": 5,
   "calculator_allowed": false,
   "question_type": "structured",
@@ -19,7 +19,7 @@
     },
     {
       "type": "inline_math",
-      "latex": "x^2+kx-12"
+      "latex": "x^2+bx+c"
     },
     {
       "type": "text",
@@ -47,7 +47,15 @@
     },
     {
       "type": "text",
-      "text": " are whole numbers (positive or negative)."
+      "text": " are integers. It is known that "
+    },
+    {
+      "type": "inline_math",
+      "latex": "b+c=23"
+    },
+    {
+      "type": "text",
+      "text": "."
     }
   ],
   "parts": [
@@ -57,25 +65,41 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Find the largest possible value of "
+          "text": "If "
         },
         {
           "type": "inline_math",
-          "latex": "k"
+          "latex": "p"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "q"
+        },
+        {
+          "type": "text",
+          "text": " are both positive, find the largest possible value of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "c"
         },
         {
           "type": "text",
           "text": "."
         }
       ],
-      "marks": 3,
+      "marks": 4,
       "primary_outcome": "5.14",
       "secondary_outcomes": [],
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "11",
-        "canonical_latex": "11",
+        "canonical_answer": "15",
+        "canonical_latex": "15",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -87,11 +111,19 @@
           "content": [
             {
               "type": "text",
-              "text": "Expanding gives "
+              "text": "Expand "
             },
             {
               "type": "inline_math",
-              "latex": "pq=-12"
+              "latex": "(x+p)(x+q)"
+            },
+            {
+              "type": "text",
+              "text": " to write "
+            },
+            {
+              "type": "inline_math",
+              "latex": "b"
             },
             {
               "type": "text",
@@ -99,7 +131,23 @@
             },
             {
               "type": "inline_math",
-              "latex": "k=p+q"
+              "latex": "c"
+            },
+            {
+              "type": "text",
+              "text": " in terms of "
+            },
+            {
+              "type": "inline_math",
+              "latex": "p"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "q"
             },
             {
               "type": "text",
@@ -111,16 +159,12 @@
           "stage": 2,
           "content": [
             {
-              "type": "text",
-              "text": "List the pairs of whole numbers with product "
-            },
-            {
               "type": "inline_math",
-              "latex": "-12"
+              "latex": "pq+p+q=23"
             },
             {
               "type": "text",
-              "text": ": one is positive and one is negative."
+              "text": ". Add 1 to both sides and factorise by grouping."
             }
           ]
         }
@@ -132,8 +176,28 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "pq=-12,\\quad k=p+q"
+              "type": "inline_math",
+              "latex": "b=p+q"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "c=pq"
+            },
+            {
+              "type": "text",
+              "text": ", so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "pq+p+q=23"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -143,43 +207,62 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "text",
-              "text": "Pairs: "
-            },
-            {
-              "type": "inline_math",
-              "latex": "12,-1"
-            },
-            {
-              "type": "text",
-              "text": "; "
-            },
-            {
-              "type": "inline_math",
-              "latex": "6,-2"
-            },
-            {
-              "type": "text",
-              "text": "; "
-            },
-            {
-              "type": "inline_math",
-              "latex": "4,-3"
-            },
-            {
-              "type": "text",
-              "text": "; and the same with signs swapped."
+              "type": "display_math",
+              "latex": "(p+1)(q+1)=24"
             }
           ]
         },
         {
           "position": 3,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "inline_math",
+              "latex": "2\\times12"
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "inline_math",
+              "latex": "3\\times8"
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "inline_math",
+              "latex": "4\\times6"
+            },
+            {
+              "type": "text",
+              "text": " give "
+            },
+            {
+              "type": "inline_math",
+              "latex": "(p,q)=(1,11),(2,7),(3,5)"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "position": 4,
           "mark_type": "A",
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "k=12+(-1)=11"
+              "type": "inline_math",
+              "latex": "c=11,\\;14,\\;15"
+            },
+            {
+              "type": "text",
+              "text": ", so the largest is 15."
             }
           ]
         }
@@ -191,25 +274,41 @@
       "prompt": [
         {
           "type": "text",
-          "text": "How many different values can "
+          "text": "If "
         },
         {
           "type": "inline_math",
-          "latex": "k"
+          "latex": "p"
         },
         {
           "type": "text",
-          "text": " take?"
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "q"
+        },
+        {
+          "type": "text",
+          "text": " can be any integers (positive, negative or zero), how many different expressions "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x^2+bx+c"
+        },
+        {
+          "type": "text",
+          "text": " are possible?"
         }
       ],
-      "marks": 2,
+      "marks": 3,
       "primary_outcome": "5.14",
       "secondary_outcomes": [],
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "6",
-        "canonical_latex": "6",
+        "canonical_answer": "8",
+        "canonical_latex": "8",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -221,15 +320,15 @@
           "content": [
             {
               "type": "text",
-              "text": "Each pair gives a value of "
+              "text": "Use "
             },
             {
               "type": "inline_math",
-              "latex": "k"
+              "latex": "(p+1)(q+1)=24"
             },
             {
               "type": "text",
-              "text": "; swapping the signs gives its negative."
+              "text": " again, now allowing negative factors."
             }
           ]
         },
@@ -238,31 +337,7 @@
           "content": [
             {
               "type": "text",
-              "text": "The values are "
-            },
-            {
-              "type": "inline_math",
-              "latex": "\\pm11"
-            },
-            {
-              "type": "text",
-              "text": ", "
-            },
-            {
-              "type": "inline_math",
-              "latex": "\\pm4"
-            },
-            {
-              "type": "text",
-              "text": " and "
-            },
-            {
-              "type": "inline_math",
-              "latex": "\\pm1"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": "Each unordered pair of integer factors of 24 gives one expression."
             }
           ]
         }
@@ -274,117 +349,46 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "k=\\pm11,\\ \\pm4,\\ \\pm1"
-            }
-          ]
-        },
-        {
-          "position": 2,
-          "mark_type": "A",
-          "mark_value": 1,
-          "content": [
-            {
-              "type": "display_math",
-              "latex": "6"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "position": 3,
-      "label": "c",
-      "prompt": [
-        {
-          "type": "text",
-          "text": "For the value "
-        },
-        {
-          "type": "inline_math",
-          "latex": "k=4"
-        },
-        {
-          "type": "text",
-          "text": ", solve "
-        },
-        {
-          "type": "inline_math",
-          "latex": "x^2+4x-12=0"
-        },
-        {
-          "type": "text",
-          "text": "."
-        }
-      ],
-      "marks": 2,
-      "primary_outcome": "5.14",
-      "secondary_outcomes": [],
-      "response": {
-        "type": "algebraic_expression",
-        "comparison_mode": "ordered_numeric_list",
-        "canonical_expression": "[-6,2]",
-        "canonical_latex": "-6,\\;2",
-        "variables": [],
-        "domain_constraints": [],
-        "accepted_equivalents": [],
-        "checker_config": {
-          "order": "ascending",
-          "allow_equivalent_fractions": true
-        }
-      },
-      "hints": [
-        {
-          "stage": 1,
-          "content": [
-            {
               "type": "text",
-              "text": "Use the pair with product "
+              "text": "Positive pairs: "
             },
             {
               "type": "inline_math",
-              "latex": "-12"
-            },
-            {
-              "type": "text",
-              "text": " and sum 4."
-            }
-          ]
-        },
-        {
-          "stage": 2,
-          "content": [
-            {
-              "type": "inline_math",
-              "latex": "(x+6)(x-2)=0"
+              "latex": "1\\times24,\\;2\\times12,\\;3\\times8,\\;4\\times6"
             },
             {
               "type": "text",
               "text": "."
             }
           ]
-        }
-      ],
-      "solution": [
+        },
         {
-          "position": 1,
+          "position": 2,
           "mark_type": "M",
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "(x+6)(x-2)=0"
+              "type": "text",
+              "text": "Negative pairs: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "(-1)(-24),\\;(-2)(-12),\\;(-3)(-8),\\;(-4)(-6)"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
         {
-          "position": 2,
+          "position": 3,
           "mark_type": "A",
           "mark_value": 1,
           "content": [
             {
               "type": "display_math",
-              "latex": "x=-6\\text{ or }x=2"
+              "latex": "4+4=8"
             }
           ]
         }
@@ -403,6 +407,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten to be genuinely harder on 20 Dec 2026; needs re-approval before publishing again."
   }
 }
