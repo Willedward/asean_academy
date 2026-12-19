@@ -90,7 +90,7 @@ def lesson_progress(app, lesson_key: str) -> dict:
 
 def test_catalogue_resolves_every_lesson_unit_and_question_to_its_own_course():
     assert set(CATALOGUE.reports) == {SEC1, SEC2}
-    assert len(CATALOGUE.all_questions) == len(QUESTIONS) == 2058 + 28  # + Sec 2 hard-extension challenges (n2, g5, s1, n6, g2, n5, n7)
+    assert len(CATALOGUE.all_questions) == len(QUESTIONS) == 2058 + 32  # + Sec 2 hard-extension challenges (n2, g5, s1, n6, g2, n5, n7, g4)
     assert CATALOGUE.report_for_lesson("n2-lesson-01").course.stable_key == SEC1
     assert CATALOGUE.report_for_lesson("n2-lesson-04").course.stable_key == SEC2
     assert CATALOGUE.report_for_unit("g3-sec1-n2").course.stable_key == SEC1
