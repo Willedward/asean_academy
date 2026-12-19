@@ -35,6 +35,22 @@ def solve(pred, values):
     return found[0]
 
 
+def dec(x):
+    """A terminating Fraction as a plain decimal string, so canonical answers read like 0.6."""
+    x = F(x)
+    if x.denominator == 1:
+        return str(x.numerator)
+    d = x.denominator
+    while d % 2 == 0:
+        d //= 2
+    while d % 5 == 0:
+        d //= 5
+    assert d == 1, x
+    s = f"{float(x):.10f}".rstrip("0").rstrip(".")
+    assert F(s) == x, (s, x)
+    return s
+
+
 # key -> (title, stem, parts, independent check per part)
 REWRITES = {}
 
@@ -58,50 +74,6 @@ REWRITES["g1-l4-722"] = (
            ("A", 1, r"$$\frac{360}{18}=20$$")], "22")],
     [n, sides])
 
-# ------------------------------------------------- G5 5.5, d5: a hole that leaves the surface area unchanged
-# Surface area unchanged: inside curved surface 2*pi*r*h added = two end circles 2*pi*r^2 removed.
-r, h = solve(lambda rh: 2 * PI * rh[0] * rh[1] == 2 * PI * rh[0] ** 2 and PI * rh[0] ** 2 * rh[1] == 1078,
-             [(r, h) for r in range(1, 14) for h in range(1, 60)])
-left = PI * 14 * 14 * h - 1078
-REWRITES["g5-l5-723"] = (
-    "A hole that changes no surface area",
-    r"A solid metal cylinder has radius 14 cm. A cylindrical hole is drilled through it along its axis, from one flat end to the other. After drilling, the total surface area of the solid is exactly the same as before. The volume of the metal drilled out is 1078 cm³. " + TAKE,
-    [part("a", r"Find the height of the cylinder, in cm.", 4, "5.5", num(str(h), u="cm"),
-          [r"Compare what the hole adds to the surface with what it takes away.",
-           r"It adds a curved surface \(2\pi rh\) and removes two circles \(2\pi r^2\), where \(r\) is the radius of the hole."],
-          [("M", 1, r"Let the hole have radius \(r\) cm. The surface area is unchanged, so \(2\pi rh=2\pi r^2\), giving \(h=r\)."),
-           ("M", 1, r"Volume drilled out: \(\frac{22}{7}\times r^2\times r=1078\)."),
-           ("M", 1, r"$$r^3=343$$"),
-           ("A", 1, r"$$h=r=7$$")], "14"),
-     part("b", r"Find the volume of the metal that remains, in cm³.", 2, "5.5", num(str(left), u="cm³"),
-          [r"Find the volume of the whole cylinder first.",
-           r"Subtract the 1078 cm³ that was drilled out."],
-          [("M", 1, r"Whole cylinder: \(\frac{22}{7}\times14^2\times7=4312\)."),
-           ("A", 1, r"$$4312-1078=3234$$")], "4312")],
-    [h, left])
-
-# ------------------------------------------------- N5 5.3, d5: a taxi formula found from two fares
-a, b = solve(lambda ab: ab[0] + 10 * ab[1] == F("9.2") and F(5, 4) * (ab[0] + 20 * ab[1]) == 19,
-             [(F(x, 10), F(y, 100)) for x in range(0, 100) for y in range(1, 200)])
-d = solve(lambda d: F(5, 4) * (a + b * d) == d, range(1, 200))
-REWRITES["n5-l5-710"] = (
-    "Taxi fares by day and night",
-    r"By day, a taxi fare for a trip of \(d\) km is \(F\) dollars, where $$F=a+bd$$ and \(a\) and \(b\) are fixed numbers. At night, every fare is 25% more than the day fare for the same trip. A 10 km trip by day costs $9.20. A 20 km trip at night costs $19.00.",
-    [part("a", r"Find \(b\), the day charge per km, in dollars.", 4, "5.3", num(str(b), "0.6", u="$"),
-          [r"First find what the 20 km trip would cost by day: $19.00 is 125% of it.",
-           r"The extra 10 km by day costs the difference between the two day fares."],
-          [("M", 1, r"Day fare for 20 km: \(19\div1.25=15.20\)."),
-           ("M", 1, r"The extra 10 km costs \(15.20-9.20=6.00\)."),
-           ("M", 1, r"$$10b=6$$"),
-           ("A", 1, r"$$b=0.6$$")], "0.42"),
-     part("b", r"For a night trip of what length is the average cost exactly $1.00 per km?", 3, "5.3", num(str(d), u="km"),
-          [r"Find \(a\), then write the night fare \(N\) in terms of \(d\).",
-           r"An average cost of $1.00 per km means \(N=d\)."],
-          [("M", 1, r"\(a=9.20-10\times0.6=3.2\), so \(N=1.25(3.2+0.6d)=4+0.75d\)."),
-           ("M", 1, r"$$4+0.75d=d$$"),
-           ("A", 1, r"$$d=16$$")], "20")],
-    [b, d])
-
 # ------------------------------------------------- N4 4.1, d4: a round trip at two speeds
 v = solve(lambda v: F(2) / (F(1, 4) + F(1, v)) == 6, range(1, 100))
 dist = solve(lambda x: x / 4 + x / v == F(50, 60), [F(k, 10) for k in range(1, 200)])
@@ -114,12 +86,12 @@ REWRITES["n4-l4-715"] = (
           [("M", 1, r"Total distance \(2x\) at 6 km/h takes \(\frac{x}{3}\) h, so \(\frac{x}{4}+\frac{x}{v}=\frac{x}{3}\)."),
            ("M", 1, r"$$\frac{1}{v}=\frac{1}{3}-\frac{1}{4}=\frac{1}{12}$$"),
            ("A", 1, r"$$v=12$$")], "8"),
-     part("b", r"The round trip takes 50 minutes. Find the distance from home to school, in km.", 2, "4.1", num(str(dist), "2.5", u="km"),
+     part("b", r"The round trip takes 50 minutes. Find the distance from home to school, in km.", 2, "4.1", num(dec(dist), u="km"),
           [r"The whole round trip is covered at an average of 6 km/h.",
            r"50 minutes is \(\frac{5}{6}\) h."],
           [("M", 1, r"Round trip: \(6\times\frac{5}{6}=5\) km."),
            ("A", 1, r"$$5\div2=2.5$$")], "5")],
-    [v, dist])
+    [v, dec(dist)])
 
 # ------------------------------------------------- N1 1.3, d4: falling temperatures
 first = solve(lambda t: sum(t - F(3, 2) * i for i in range(5)) / 5 == F(-12, 5), [F(k, 10) for k in range(-100, 100)])
@@ -129,7 +101,7 @@ more = min(n for n in range(6, 100) if mean_of(n) < -6) - 5
 REWRITES["n1-l4-717"] = (
     "Falling temperatures",
     r"Five temperature readings were taken, one every hour. Each reading was \(1.5\) °C lower than the one before. The mean of the five readings is \(-2.4\) °C.",
-    [part("a", r"Find the first reading, in °C.", 3, "1.3", num(str(first), "0.6", u="°C"),
+    [part("a", r"Find the first reading, in °C.", 3, "1.3", num(dec(first), u="°C"),
           [r"The readings go down in equal steps, so the mean is the middle (third) reading.",
            r"The first reading is two steps of \(1.5\) °C above the third."],
           [("M", 1, r"Equal steps, so the third reading is the mean: \(-2.4\) °C."),
@@ -140,109 +112,9 @@ REWRITES["n1-l4-717"] = (
            r"With \(N\) readings the last is \(0.6-1.5(N-1)\), so the mean is \(0.6-0.75(N-1)\)."],
           [("M", 1, r"Mean of \(N\) readings \(=0.6-0.75(N-1)\): \(N=9\) gives \(-5.4\), \(N=10\) gives \(-6.15\)."),
            ("A", 1, r"So 10 readings are needed: 5 more.")], "10")],
-    [first, more])
+    [dec(first), more])
 
-# ------------------------------------------------- N6 6.5, d4: two staircases
-k = solve(lambda k: F(3 * k + 4, 4 * k + 2) == F(5, 6), range(1, 100))
-run = F(252, 100) / F(3, 4)
-REWRITES["n6-l4-721"] = (
-    "Steps on a staircase",
-    r"All the steps of a staircase have the same height and the same depth, and the staircase has gradient \(\frac{3}{4}\). If every step were 4 cm higher and 2 cm deeper, the gradient would be \(\frac{5}{6}\).",
-    [part("a", r"Find the depth of each step, in cm.", 3, "6.5", num(str(4 * k), u="cm"),
-          [r"The gradient of the staircase is the height of one step divided by its depth.",
-           r"Call the depth \(4k\) cm and the height \(3k\) cm, then use the new gradient."],
-          [("M", 1, r"Height \(3k\), depth \(4k\): \(\frac{3k+4}{4k+2}=\frac{5}{6}\)."),
-           ("M", 1, r"$$18k+24=20k+10,\quad k=7$$"),
-           ("A", 1, r"Depth \(=4\times7=28\) cm.")], "21"),
-     part("b", r"The staircase rises 2.52 m in total. Find the horizontal distance it covers, in m.", 2, "6.5", num(str(run), "3.36", u="m"),
-          [r"The whole staircase has the same gradient as one step.",
-           r"Horizontal distance \(=\) rise \(\div\) gradient."],
-          [("M", 1, r"$$\frac{2.52}{\text{run}}=\frac{3}{4}$$"),
-           ("A", 1, r"$$\text{run}=2.52\times\frac{4}{3}=3.36$$")], "1.89")],
-    [4 * k, run])
-
-# ------------------------------------------------- N7 7.4, d4: a rectangle whose area does not change
-w = solve(lambda w: (3 * w + 2) * w == (3 * w + 2 - 5) * (w + 2), range(1, 100))
-REWRITES["n7-l4-719"] = (
-    "Reshaping a rectangle",
-    r"The length of a rectangle is 2 cm more than 3 times its width. The length is made 5 cm shorter and the width is made 2 cm longer. The area of the rectangle does not change.",
-    [part("a", r"Find the width of the original rectangle, in cm.", 3, "7.4", num(str(w), u="cm"),
-          [r"Let the width be \(w\) cm and write both areas in terms of \(w\).",
-           r"When you expand both sides, the \(w^2\) terms are the same and cancel."],
-          [("M", 1, r"$$(3w+2)w=(3w-3)(w+2)$$"),
-           ("M", 1, r"$$3w^2+2w=3w^2+3w-6$$"),
-           ("A", 1, r"$$w=6$$")], "5"),
-     part("b", r"Find the area of the rectangle, in cm².", 2, "7.4", num(str((3 * w + 2) * w), u="cm²"),
-          [r"Use the width from (a) to find the length.",
-           r"Length \(=3\times6+2\)."],
-          [("M", 1, r"Length \(=20\) cm."),
-           ("A", 1, r"$$20\times6=120$$")], "100")],
-    [w, (3 * w + 2) * w])
-
-# ------------------------------------------------- G1 1.3, d4 (now 4 marks): bisectors between parallel lines
-import math
-
-
-def bisector_check(angle_bpq):
-    """AB is y=1 with B to the right of P=(0,1); CD is y=0 with D to the right of Q."""
-    t = math.radians(angle_bpq)
-    q = (math.cos(t) / math.sin(t), 0.0)  # PQ leaves P at angle_bpq below PB
-    uP = (math.cos(-t / 2), math.sin(-t / 2))  # bisector of angle BPQ
-    uQ = (math.cos((math.pi - t) / 2), math.sin((math.pi - t) / 2))  # bisector of angle DQP
-
-    def angle(v, w):
-        return math.degrees(math.acos((v[0] * w[0] + v[1] * w[1]) / math.hypot(*v) / math.hypot(*w)))
-
-    det = uP[0] * (-uQ[1]) + uQ[0] * uP[1]  # solve P + s uP = Q + r uQ
-    s = (q[0] * (-uQ[1]) + uQ[0] * (q[1] - 1)) / det
-    r = (s * uP[0], 1 + s * uP[1])
-    prq = angle((-r[0], 1 - r[1]), (q[0] - r[0], q[1] - r[1]))
-    sx = -uP[0] / uP[1]  # the bisector from P meets y=0 at S
-    psq = angle((-sx, 1.0), (q[0] - sx, 0.0))
-    pqd = angle((0 - q[0], 1.0), (1.0, 0.0))
-    return prq, psq, pqd
-
-
-ang, _, _ = bisector_check(64)
-assert abs(ang - 90) < 1e-9 and abs(bisector_check(23)[0] - 90) < 1e-9
-_, psq, pqd = bisector_check(70)
-assert abs(psq - 35) < 1e-9 and abs(pqd - 110) < 1e-9
-REWRITES["g1-l4-709"] = (
-    "Two bisectors between parallel lines",
-    r"Lines \(AB\) and \(CD\) are parallel. A straight line meets \(AB\) at \(P\) and \(CD\) at \(Q\). The points \(B\) and \(D\) are on the same side of \(PQ\). The bisector of \(\angle BPQ\) and the bisector of \(\angle DQP\) meet at \(R\), between the two parallel lines.",
-    [part("a", r"Find \(\angle PRQ\), in degrees.", 3, "1.3", num("90", u="°"),
-          [r"No angle is given, so look for a fact that holds for every position of \(PQ\): \(\angle BPQ\) and \(\angle DQP\) are interior angles.",
-           r"\(\angle BPQ+\angle DQP=180^\circ\), so their halves add to \(90^\circ\). Use the angle sum of triangle \(PRQ\)."],
-          [("M", 1, r"Interior angles: \(\angle BPQ+\angle DQP=180^\circ\)."),
-           ("M", 1, r"The bisectors halve them: \(\angle RPQ+\angle RQP=90^\circ\)."),
-           ("A", 1, r"Triangle \(PRQ\): \(\angle PRQ=180^\circ-90^\circ=90^\circ\).")], "45"),
-     part("b", r"The bisector of \(\angle BPQ\) is extended to meet \(CD\) at \(S\). Given that \(\angle PSQ=35^\circ\), find \(\angle PQD\), in degrees.", 2, "1.3", num("110", u="°"),
-          [r"\(\angle BPS\) and \(\angle PSQ\) are alternate angles.",
-           r"So \(\angle BPQ=2\times35^\circ\); then use interior angles."],
-          [("M", 1, r"Alternate angles: \(\angle BPS=35^\circ\), so \(\angle BPQ=70^\circ\)."),
-           ("A", 1, r"Interior angles: \(\angle PQD=180^\circ-70^\circ=110^\circ\).")], "70")],
-    [90, 110])
-
-# ------------------------------------------------- N3 3.6, d4: bags sold at a profit and a loss
-loss = solve(lambda x: F(3, 5) * 30 - F(2, 5) * x == 10, range(0, 100))
-bags = solve(lambda n: n * 40 * F(10, 100) == 480, range(1, 1000))
-REWRITES["n3-l4-722"] = (
-    "Bags sold at a profit and a loss",
-    r"A shop buys some bags at $40 each. It sells \(\frac{3}{5}\) of them at a profit of 30% and the rest at a loss. Its overall profit on all the bags is 10% of what it paid.",
-    [part("a", r"Find the percentage loss on each of the bags sold at a loss.", 3, "3.6", num(str(loss), u="%"),
-          [r"Every bag cost the same, so the overall percentage is a weighted mean of the two percentages.",
-           r"\(\frac{3}{5}\times30\%\) of profit on some bags, a loss of \(x\%\) on \(\frac{2}{5}\) of them, 10% overall."],
-          [("M", 1, r"$$\frac{3}{5}\times30-\frac{2}{5}x=10$$"),
-           ("M", 1, r"$$18-\frac{2}{5}x=10,\quad\frac{2}{5}x=8$$"),
-           ("A", 1, r"$$x=20$$")], "10"),
-     part("b", r"The shop's total profit is $480. How many bags did it buy?", 2, "3.6", num(str(bags)),
-          [r"The overall profit is 10% of the cost of each bag, on average.",
-           r"Average profit per bag \(=10\%\times\$40\)."],
-          [("M", 1, r"Average profit per bag \(=\$4\)."),
-           ("A", 1, r"$$480\div4=120$$")], "12")],
-    [loss, bags])
-
-# ------------------------------------------------- N6 6.4, d4 -> d5 (now 7 marks): a line and a triangle
+# ------------------------------------------------- N6 6.4, d4: a line that cuts a triangle in a given ratio
 c = solve(lambda c: F(1, 2) * c * F(3, 2) * c == 27, range(1, 50))
 xA = F(3, 2) * c
 yP = solve(lambda y: F(1, 2) * xA * y == 9, [F(i, 2) for i in range(1, 40)])
@@ -268,142 +140,6 @@ REWRITES["n6-l4-718"] = (
            ("M", 1, r"\(P\) is on the line: \(2=-\frac{2}{3}x+6\), so \(P=(6,\,2)\)."),
            ("A", 1, r"$$m=\frac{2}{6}=\frac{1}{3}$$")], "2/3")],
     ["-2*x/3+6", m])
-
-# ------------------------------------------------- N7 7.3, d4: an equation with no solution
-def coeff(kv):
-    # 12 times both sides: 3(kx+1) - 4(x-2) = 2(x+5)  ->  (3k-6)x = -1
-    return 3 * kv - 6
-
-
-k_none = solve(lambda kv: coeff(kv) == 0, [F(i, 3) for i in range(-30, 30)])
-k_one = solve(lambda kv: (kv * 1 + 1) / F(4) - F(1 - 2, 3) == F(1 + 5, 6), [F(i, 3) for i in range(-30, 30)])
-REWRITES["n7-l4-701"] = (
-    "An equation with no solution",
-    [r"Here is an equation in \(x\), where \(k\) is a fixed number:", r"$$\frac{kx+1}{4}-\frac{x-2}{3}=\frac{x+5}{6}$$"],
-    [part("a", r"For one value of \(k\), the equation has no solution. Find this value of \(k\).", 3, "7.3", num(str(k_none)),
-          [r"Clear the fractions and collect the \(x\) terms on one side.",
-           r"An equation \(ax=b\) with \(b\neq0\) has no solution when \(a=0\)."],
-          [("M", 1, r"\(\times12\): \(3(kx+1)-4(x-2)=2(x+5)\)."),
-           ("M", 1, r"$$3kx-4x-2x=10-11,\quad(3k-6)x=-1$$"),
-           ("A", 1, r"No solution when \(3k-6=0\): \(k=2\).")], "6"),
-     part("b", r"Find the value of \(k\) for which the solution is \(x=1\).", 2, "7.3", num("5/3", r"\frac{5}{3}"),
-          [r"Use \((3k-6)x=-1\) from part (a).",
-           r"Put \(x=1\)."],
-          [("M", 1, r"$$3k-6=-1$$"),
-           ("A", 1, r"$$k=\frac{5}{3}$$")], "7/3")],
-    [k_none, k_one])
-
-# ------------------------------------------------- G5 5.3, d4: a block stood in a tank
-base = PI * 7 * 7
-depth = solve(lambda H: (base - 77) * H == base * 9, range(1, 100))
-assert 7 ** 2 + 11 ** 2 < 14 ** 2 and depth < 25
-extra = (base - 77) * (25 - depth)
-REWRITES["g5-l4-711"] = (
-    "A block stood in a tank",
-    r"A tall cylindrical tank of radius 7 cm stands upright and holds water to a depth of 9 cm. A solid cuboid with a base 7 cm by 11 cm and a height of 25 cm is stood upright on the bottom of the tank. " + TAKE,
-    [part("a", r"Find the new depth of the water, in cm.", 3, "5.3", num(str(depth), u="cm"),
-          [r"The amount of water does not change, but it now fills only the part of the base the block does not cover.",
-           r"Compare the block's base area, 77 cm², with the tank's base area."],
-          [("M", 1, r"Tank base \(=\frac{22}{7}\times7^2=154\) cm²; the block covers 77 cm², half of it."),
-           ("M", 1, r"The water now stands on \(154-77=77\) cm², half the area."),
-           ("A", 1, r"So its depth doubles: \(2\times9=18\) cm.")], "9"),
-     part("b", r"How much more water, in cm³, can be poured in before the water just covers the block?", 2, "5.3", num(str(extra), u="cm³"),
-          [r"The water must rise from 18 cm to 25 cm.",
-           r"It still stands on 77 cm² of the base."],
-          [("M", 1, r"$$77\times(25-18)$$"),
-           ("A", 1, r"$$=539$$")], "1078")],
-    [depth, extra])
-
-# ------------------------------------------------- N3 3.2, d4: boys and girls
-g = solve(lambda g: g + 30 == F(5, 4) * F(6, 5) * g, range(1, 1000))
-less = (F(5, 4) * F(6, 5) * g - F(6, 5) * g) / (F(5, 4) * F(6, 5) * g) * 100
-REWRITES["n3-l4-717"] = (
-    "Boys and girls in a club",
-    r"In a club, the number of boys is 20% more than the number of girls. Then 30 more girls join, and now the number of girls is 25% more than the number of boys.",
-    [part("a", r"Find the number of girls in the club at first.", 3, "3.2", num(str(g)),
-          [r"Write the boys in terms of the girls at first, \(g\). The number of boys does not change.",
-           r"Boys \(=1.2g\), and the new number of girls is \(1.25\times1.2g\)."],
-          [("M", 1, r"Boys \(=1.2g\); after: \(g+30=1.25\times1.2g=1.5g\)."),
-           ("M", 1, r"$$0.5g=30$$"),
-           ("A", 1, r"$$g=60$$")], "120"),
-     part("b", r"Now, by what percentage is the number of boys less than the number of girls?", 2, "3.2", num(str(less), u="%"),
-          [r"Compare with the number of girls now: that is the quantity you are comparing against.",
-           r"There are 72 boys and 90 girls now."],
-          [("M", 1, r"Boys \(=1.2\times60=72\), girls now \(=90\)."),
-           ("A", 1, r"$$\frac{90-72}{90}\times100\%=20\%$$")], "25")],
-    [g, less])
-
-# ------------------------------------------------- N5 5.4, d5: a 3 by 3 square in a grid of unknown width
-def square(w, top_left):
-    return [top_left + r * w + c for r in range(3) for c in range(3)]
-
-
-def valid(w, tl):
-    return (tl - 1) % w + 3 <= w
-
-
-w5 = solve(lambda w: any(valid(w, t) and sum(square(w, t)) == 360 and max(square(w, t)) == 56
-                         for t in range(1, 200)), range(3, 100))
-tl = solve(lambda t: valid(w5, t) and sum(square(w5, t)) == 900, range(1, 500))
-REWRITES["n5-l5-723"] = (
-    "A grid of unknown width",
-    r"The whole numbers 1, 2, 3, ... are written in order in a grid with \(w\) columns, so each row holds \(w\) numbers. A 3 by 3 square is drawn round nine numbers in the grid.",
-    [part("a", r"The nine numbers in one such square add up to 360, and the largest of them is 56. Find \(w\).", 3, "5.4", num(str(w5)),
-          [r"Let the centre number be \(c\). Write the other eight numbers in terms of \(c\) and \(w\).",
-           r"The numbers pair up round the centre, so the sum is \(9c\). The largest number is \(c+w+1\)."],
-          [("M", 1, r"With centre \(c\), the numbers are \(c\), \(c\pm1\), \(c\pm w\), \(c\pm(w-1)\), \(c\pm(w+1)\), so the sum is \(9c\)."),
-           ("M", 1, r"\(9c=360\), so \(c=40\)."),
-           ("A", 1, r"Largest \(=c+w+1=56\), so \(w=15\).")], "16"),
-     part("b", r"In the same grid, the nine numbers in another 3 by 3 square add up to 900. Find the smallest number in this square.", 2, "5.4", num(str(tl)),
-          [r"The sum is 9 times the centre number.",
-           r"The smallest number is \(c-w-1\)."],
-          [("M", 1, r"\(9c=900\), so \(c=100\)."),
-           ("A", 1, r"Smallest \(=100-15-1=84\).")], "100")],
-    [w5, tl])
-
-# ------------------------------------------------- N7 7.4, d4 (7 marks): passengers on a bus
-start = solve(lambda x: F(2, 3) * (F(3, 4) * x + 9) + 4 == x, range(1, 200))
-k7 = solve(lambda k: F(2, 3) * (F(3, 4) * start + k) + 4 == start + 2, range(0, 100))
-REWRITES["n7-l5-706"] = (
-    "Passengers on a bus",
-    r"A bus sets off with some passengers. At the first stop, \(\frac{1}{4}\) of the passengers get off and 9 people get on. At the second stop, \(\frac{1}{3}\) of the passengers get off and 4 people get on. The bus now has the same number of passengers as when it set off.",
-    [part("a", r"How many passengers were on the bus when it set off?", 4, "7.4", num(str(start)),
-          [r"Let the starting number be \(x\) and follow it through both stops.",
-           r"After the first stop there are \(\frac{3}{4}x+9\); after the second, \(\frac{2}{3}\) of that plus 4."],
-          [("M", 1, r"After stop 1: \(\frac{3}{4}x+9\)."),
-           ("M", 1, r"After stop 2: \(\frac{2}{3}\left(\frac{3}{4}x+9\right)+4=\frac{1}{2}x+10\)."),
-           ("M", 1, r"$$\frac{1}{2}x+10=x$$"),
-           ("A", 1, r"$$x=20$$")], "36"),
-     part("b", r"The next day the bus again sets off with the same number of passengers, and the same fractions get off at each stop. This time \(k\) people get on at the first stop and 4 at the second, and the bus ends with 2 more passengers than it set off with. Find \(k\).", 3, "7.4", num(str(k7)),
-          [r"Work backwards from the end: the bus ends with 22 passengers.",
-           r"Before the 4 got on there were 18, which is \(\frac{2}{3}\) of the number after the first stop."],
-          [("M", 1, r"Before 4 got on: \(22-4=18\)."),
-           ("M", 1, r"After stop 1: \(18\div\frac{2}{3}=27\)."),
-           ("A", 1, r"\(15+k=27\), so \(k=12\).")], "11")],
-    [start, k7])
-
-# ------------------------------------------------- S1 1.4, d5: a cut-off axis
-hgt = F(70 - 35, 8 - 1)
-kk = 35 - hgt
-assert (70 - kk) == 4 * ((35 + hgt) - kk) and (35 + hgt - kk) == 2 * (35 - kk)
-d_looks = (100 - kk) / (35 - kk)
-REWRITES["s1-l5-714"] = (
-    "Reading a cut-off axis",
-    r"On a bar chart, the vertical axis does not start at 0. Bar \(A\) shows a value of 35 and bar \(C\) shows a value of 70. On the chart, bar \(C\) looks 4 times as tall as bar \(B\), and bar \(B\) looks twice as tall as bar \(A\).",
-    [part("a", r"Find the value that bar \(B\) shows.", 4, "1.4", num(str(35 + hgt)),
-          [r"Let bar \(A\) be \(h\) units tall on the chart. Then \(B\) is \(2h\) and \(C\) is \(8h\).",
-           r"The difference between two values equals the difference between the heights of their bars."],
-          [("M", 1, r"Heights: \(A=h\), \(B=2h\), \(C=8h\)."),
-           ("M", 1, r"Differences of values equal differences of heights: \(70-35=8h-h\)."),
-           ("M", 1, r"$$7h=35,\quad h=5$$"),
-           ("A", 1, r"\(B=35+(2h-h)=40\).")], "17.5"),
-     part("b", r"A fourth bar \(D\) shows a value of 100. How many times as tall as bar \(A\) does bar \(D\) look on the chart?", 3, "1.4", num(str(d_looks)),
-          [r"Find the value where the axis starts: it is \(h\) below the value of bar \(A\).",
-           r"The height of a bar on the chart is its value minus the starting value."],
-          [("M", 1, r"The axis starts at \(35-5=30\)."),
-           ("M", 1, r"Heights on the chart: \(D=100-30=70\), \(A=5\)."),
-           ("A", 1, r"$$70\div5=14$$")], "20/7")],
-    [35 + hgt, d_looks])
 
 # ------------------------------------------------- N1 1.3, d5: a test with minus marks
 fay = [(c_, w_, 30 - c_ - w_) for c_ in range(31) for w_ in range(31 - c_)
@@ -431,45 +167,356 @@ REWRITES["n1-l5-712"] = (
            ("A", 1, r"$$85+88+89=262$$")], "177")],
     [fay[0][0], impossible])
 
-# ------------------------------------------------- N6 6.2, d4: points four apart
-k6 = solve(lambda kv: F(11 - 5, kv - 2) == F(23 - 11, 4), [v for v in range(-20, 20) if v != 2])
-a6 = solve(lambda a: a + (3 * a - 1) == 19, range(-50, 50))
-REWRITES["n6-l4-709"] = (
-    "Points on a straight-line graph",
-    r"The points \((2,\,5)\), \((k,\,11)\) and \((k+4,\,23)\) all lie on the same straight-line graph.",
-    [part("a", r"Find \(k\).", 3, "6.2", num(str(k6)),
-          [r"You know how far apart the last two points are across, even without \(k\).",
-           r"From \((k,\,11)\) to \((k+4,\,23)\) the graph goes up 12 for 4 across."],
-          [("M", 1, r"Gradient \(=\frac{23-11}{4}=3\)."),
-           ("M", 1, r"$$\frac{11-5}{k-2}=3,\quad k-2=2$$"),
-           ("A", 1, r"$$k=4$$")], "6"),
-     part("b", r"The point \((a,\,b)\) also lies on the graph, and \(a+b=19\). Find \(a\).", 3, "6.2", num(str(a6)),
-          [r"Find the equation of the graph first.",
-           r"The graph is \(y=3x-1\), so \(b=3a-1\)."],
-          [("M", 1, r"Through \((2,\,5)\) with gradient 3: \(y=3x-1\)."),
-           ("M", 1, r"$$a+3a-1=19$$"),
-           ("A", 1, r"$$a=5$$")], "4")],
-    [k6, a6])
+# ================================================= second pass (20 Dec 2026, stricter bar)
+# d4: a non-routine idea, and once set up it is not a single linear equation.
+# d5: more than one hard idea, chained.
 
-# ------------------------------------------------- S1 1.2, d5: a pie chart after pupils switch
-u = solve(lambda u: 21 * u - 15 * u == 6, [F(i, 2) for i in range(1, 40)])
-walk0 = 14 * u
-per_pupil = F(45, 15 * u)
-class_size = F(360) / per_pupil
+
+# ------------------------------------------------- G5 5.5, d5: cubes glued in a row, then rearranged
+n_cubes = solve(lambda n: 6 * n * 4 - 2 * 4 * (n - 1) == 168, range(1, 100))
+
+
+def cuboid_faces(a, b, c):
+    return 2 * (a * b + b * c + c * a)
+
+
+best = min(cuboid_faces(a, b, n_cubes // (a * b)) for a in range(1, n_cubes + 1)
+           for b in range(a, n_cubes + 1) if n_cubes % (a * b) == 0 and n_cubes // (a * b) >= b)
+REWRITES["g5-l5-723"] = (
+    "Cubes in a row, then in a block",
+    r"Some identical cubes of edge 2 cm are glued face to face in a single straight row. The solid they make has a total surface area of 168 cm².",
+    [part("a", r"Find the volume of the solid, in cm³.", 2, "5.5", num(str(8 * n_cubes), u="cm³"),
+          [r"Each cube has 6 faces of 4 cm². Every join hides two of those faces.",
+           r"With \(n\) cubes there are \(n-1\) joins, so the surface area is \(24n-8(n-1)\)."],
+          [("M", 1, r"\(24n-8(n-1)=16n+8=168\), so \(n=10\) cubes."),
+           ("A", 1, r"Volume \(=10\times2^3=80\) cm³.")], "168"),
+     part("b", r"The same cubes are glued together instead to make one solid cuboid with the smallest possible total surface area. Find this surface area, in cm².", 4, "5.5", num(str(4 * best), u="cm²"),
+          [r"The cuboid is \(a\) by \(b\) by \(c\) cubes with \(abc=10\). List the possible shapes.",
+           r"Only \(1\times1\times10\) and \(1\times2\times5\) are possible. Count the cube faces on the outside of each."],
+          [("M", 1, r"\(abc=10\): the shapes are \(1\times1\times10\) and \(1\times2\times5\) (in cubes)."),
+           ("M", 1, r"Outside faces: \(2(1+10+10)=42\) and \(2(2+5+10)=34\)."),
+           ("M", 1, r"The smallest is 34 faces, each 4 cm²."),
+           ("A", 1, r"$$34\times4=136$$")], "168")],
+    [8 * n_cubes, 4 * best])
+
+# ------------------------------------------------- N6 6.5, d4: whole-number steps on a staircase
+def stairs(ok):
+    """Numbers of steps for steps with whole-cm height 3k and depth 4k rising 252 cm."""
+    return [252 // (3 * k) for k in range(1, 100) if 252 % (3 * k) == 0 and ok(3 * k, 4 * k)]
+
+
+fewest = min(stairs(lambda h, d: h <= 20))
+deep = stairs(lambda h, d: 25 <= d <= 30)
+assert len(deep) == 1
+REWRITES["n6-l4-721"] = (
+    "Steps on a staircase",
+    r"A staircase rises 2.52 m and has gradient \(\frac{3}{4}\). All its steps have the same height and the same depth, and both are whole numbers of centimetres.",
+    [part("a", r"No step may be more than 20 cm high. Find the fewest number of steps the staircase can have.", 3, "6.5", num(str(fewest)),
+          [r"Height : depth \(=3:4\) with whole numbers, so the height is \(3k\) cm and the depth \(4k\) cm.",
+           r"The height \(3k\) must divide 252 exactly. Fewest steps means the tallest step allowed."],
+          [("M", 1, r"Height \(3k\) cm, depth \(4k\) cm, and \(3k\) divides \(252=2^2\times3^2\times7\)."),
+           ("M", 1, r"Multiples of 3 up to 20 that divide 252: 3, 6, 9, 12, 18. The tallest is 18 cm."),
+           ("A", 1, r"$$252\div18=14$$")], "13"),
+     part("b", r"A second staircase also rises 2.52 m with gradient \(\frac{3}{4}\) and whole-centimetre steps, but each step is between 25 cm and 30 cm deep. How many steps does it have?", 2, "6.5", num(str(deep[0])),
+          [r"The depth \(4k\) is a multiple of 4 between 25 and 30.",
+           r"Then check that the height \(3k\) divides 252."],
+          [("M", 1, r"Depth 28 cm, so \(k=7\) and the height is 21 cm (21 divides 252)."),
+           ("A", 1, r"$$252\div21=12$$")], "9")],
+    [fewest, deep[0]])
+
+# ------------------------------------------------- N7 7.4, d4: pens and notebooks for exactly $52
+buys = [(p, n) for n in range(1, 20) for p in range(1, 20) if 3 * p + 5 * n == 52]
+ways = sum(p > n for p, n in buys)
+most = max(p + n for p, n in buys)
+REWRITES["n7-l4-719"] = (
+    "Spending exactly $52",
+    r"Pens cost $3 each and notebooks cost $5 each. Mei buys at least one of each and spends exactly $52.",
+    [part("a", r"Mei buys more pens than notebooks. How many different combinations of pens and notebooks could she have bought?", 3, "7.4", num(str(ways)),
+          [r"With \(n\) notebooks, the pens cost \(52-5n\) dollars, which must be a multiple of 3.",
+           r"Try \(n=1,2,3,\dots\); the multiples of 3 come every third value of \(n\)."],
+          [("M", 1, r"\(3p=52-5n\): \(n=2\) gives \(p=14\); \(n=5\) gives \(p=9\); \(n=8\) gives \(p=4\); \(n\ge11\) is too many."),
+           ("M", 1, r"More pens than notebooks rules out \(n=8\)."),
+           ("A", 1, r"2 combinations.")], "3"),
+     part("b", r"Without the condition in (a), what is the greatest number of items she could buy?", 2, "7.4", num(str(most)),
+          [r"Use your list of possible \((p,\,n)\) from (a), including \(n=8\).",
+           r"Pens are cheaper, so the most items comes with the fewest notebooks."],
+          [("M", 1, r"Totals: \(14+2=16\), \(9+5=14\), \(4+8=12\)."),
+           ("A", 1, r"Greatest is 16.")], "17")],
+    [ways, most])
+
+# ------------------------------------------------- G1 1.3, d4: two bends between parallel lines
+import math
+
+
+def bend(x, y, f=1):
+    """AB on y=1 (A to the left of B=(0,1)); CD on y=0 (C to the left of D=(0,0)).
+
+    E is where the rays from B and D, at angles x and y to BA and DC, meet; F is the same
+    for the bisected angles.  Returns angle BED (or BFD when f=1/2), from coordinates.
+    """
+    tx, ty = math.radians(x * f), math.radians(y * f)
+    u = (-math.cos(tx), -math.sin(tx))  # from B, below BA
+    v = (-math.cos(ty), math.sin(ty))  # from D, above DC
+    det = u[0] * (-v[1]) + v[0] * u[1]
+    s = ((0 - 0) * (-v[1]) + v[0] * (0 - 1)) / det
+    e = (s * u[0], 1 + s * u[1])
+    assert 0 < e[1] < 1 and e[0] < 0
+    a, b = (0 - e[0], 1 - e[1]), (0 - e[0], 0 - e[1])
+    return math.degrees(math.acos((a[0] * b[0] + a[1] * b[1]) / math.hypot(*a) / math.hypot(*b)))
+
+
+found = [(x, y) for x in range(1, 90) for y in range(1, 90)
+         if abs(bend(x, y) - bend(x, y, 0.5) - 40) < 1e-9 and x / 2 - y / 2 == 10]
+assert len(found) == 1, found
+x709, y709 = found[0]
+REWRITES["g1-l4-709"] = (
+    "Two bends between parallel lines",
+    r"Lines \(AB\) and \(CD\) are parallel, with \(A\) and \(C\) to the left of \(B\) and \(D\). A point \(E\) between the lines, to the left of \(B\) and \(D\), is joined to \(B\) and to \(D\). The bisectors of \(\angle ABE\) and \(\angle CDE\) meet at \(F\), between \(E\) and the line \(BD\). \(\angle BED\) is \(40^\circ\) larger than \(\angle BFD\).",
+    [part("a", r"Find \(\angle BED\), in degrees.", 3, "1.3", num(str(round(bend(x709, y709))), u="°"),
+          [r"Extend \(BE\) to meet \(CD\). Alternate angles and the exterior angle of the triangle give \(\angle BED=\angle ABE+\angle CDE\).",
+           r"The same fact holds for \(F\), with the two half angles."],
+          [("M", 1, r"Extend \(BE\) to meet \(CD\): alternate angles and the exterior angle of the triangle give \(\angle BED=\angle ABE+\angle CDE\)."),
+           ("M", 1, r"The same for \(F\): \(\angle BFD=\frac{1}{2}(\angle ABE+\angle CDE)=\frac{1}{2}\angle BED\)."),
+           ("A", 1, r"\(\frac{1}{2}\angle BED=40^\circ\), so \(\angle BED=80^\circ\).")], "40"),
+     part("b", r"Also, \(\angle FBE\) is \(10^\circ\) larger than \(\angle FDE\). Find \(\angle CDE\), in degrees.", 2, "1.3", num(str(y709), u="°"),
+          [r"\(\angle FBE=\frac{1}{2}\angle ABE\) and \(\angle FDE=\frac{1}{2}\angle CDE\).",
+           r"So \(\angle ABE-\angle CDE=20^\circ\), and from (a) they add to \(80^\circ\)."],
+          [("M", 1, r"\(\angle ABE-\angle CDE=20^\circ\) and \(\angle ABE+\angle CDE=80^\circ\)."),
+           ("A", 1, r"\(\angle CDE=\frac{80-20}{2}=30^\circ\).")], "50")],
+    [round(bend(x709, y709)), y709])
+
+# ------------------------------------------------- N3 3.6, d4: up by x%, then down by x%
+xpct = solve(lambda x: (1 + F(x, 100)) * (1 - F(x, 100)) == F(64, 100), range(1, 100))
+back = (1 / F(64, 100) - 1) * 100
+REWRITES["n3-l4-722"] = (
+    "Up by x%, then down by x%",
+    r"A shop raises the price of a bag by \(x\%\). Later, in a sale, it reduces the new price by \(x\%\). The sale price is 36% lower than the original price.",
+    [part("a", r"Find \(x\).", 3, "3.6", num(str(xpct)),
+          [r"Percentage changes multiply: the sale price is \(\left(1+\frac{x}{100}\right)\left(1-\frac{x}{100}\right)\) of the original.",
+           r"That product is \(1-\left(\frac{x}{100}\right)^2\), and it equals 0.64."],
+          [("M", 1, r"$$\left(1+\frac{x}{100}\right)\left(1-\frac{x}{100}\right)=0.64$$"),
+           ("M", 1, r"$$1-\left(\frac{x}{100}\right)^2=0.64,\quad\left(\frac{x}{100}\right)^2=0.36$$"),
+           ("A", 1, r"\(\frac{x}{100}=0.6\), so \(x=60\).")], "18"),
+     part("b", r"After the sale, by what percentage must the sale price be increased to bring it back to the original price?", 2, "3.6", num(dec(back), u="%"),
+          [r"The increase is a percentage of the sale price, not of the original price.",
+           r"Find \(\frac{100}{64}\)."],
+          [("M", 1, r"Original \(\div\) sale price \(=\frac{100}{64}=1.5625\)."),
+           ("A", 1, r"Increase \(=56.25\%\).")], "36")],
+    [xpct, dec(back)])
+
+# ------------------------------------------------- N5 5.3, d5: a triangular-number puzzle
+tri = lambda n: n * (n + 1) // 2
+same = [n for n in range(1, 200) if 100 <= tri(n) <= 999 and len(set(str(tri(n)))) == 1]
+assert len(same) == 1
+n710 = same[0]
+m710 = solve(lambda m: tri(n710) - tri(m - 1) == 630, range(2, n710))
+REWRITES["n5-l5-710"] = (
+    "A sum with all its digits the same",
+    [r"The sum of the whole numbers from 1 to \(n\) is given by the formula", r"$$S=\frac{n(n+1)}{2}$$"],
+    [part("a", r"For one value of \(n\), \(S\) is a three-digit number with all three digits the same (such as 444). Find \(n\).", 4, "5.3", num(str(n710)),
+          [r"A three-digit number with equal digits is \(111d=3\times37\times d\), where \(d\) is a digit from 1 to 9. So \(n(n+1)\) is a multiple of 37.",
+           r"37 is prime, so \(n\) or \(n+1\) is a multiple of 37. \(S\le999\) keeps \(n\) below 45."],
+          [("M", 1, r"\(S=111d=3\times37\times d\), so 37 divides \(n(n+1)\); 37 is prime, so it divides \(n\) or \(n+1\)."),
+           ("M", 1, r"\(S\le999\) means \(n\le44\), so \(n=36\) or \(n=37\)."),
+           ("M", 1, r"\(n=37\): \(S=703\). \(n=36\): \(S=\frac{36\times37}{2}=666\)."),
+           ("A", 1, r"$$n=36$$")], "37"),
+     part("b", r"The sum of the whole numbers from \(m\) to \(n\), for the \(n\) in (a), is 630. Find \(m\).", 3, "5.3", num(str(m710)),
+          [r"The numbers from \(m\) to 36 are the numbers from 1 to 36 without those from 1 to \(m-1\).",
+           r"So \(\frac{(m-1)m}{2}=666-630\). Look for two consecutive whole numbers with that product."],
+          [("M", 1, r"$$666-\frac{(m-1)m}{2}=630$$"),
+           ("M", 1, r"\((m-1)m=72=8\times9\)."),
+           ("A", 1, r"$$m=9$$")], "8")],
+    [n710, m710])
+
+# ------------------------------------------------- N7 7.3, d4: when is the solution a whole number?
+def sol(kv):
+    # 6 times both sides: kx - 1 - 2(x - 1) = 3(x + 7), so (k - 5)x = 20.
+    return None if kv == 5 else F(20, kv - 5)
+
+
+for kv in range(-30, 30):  # the rearrangement agrees with the original equation
+    xv = sol(kv)
+    if xv is not None:
+        assert (kv * xv - 1) / 6 - (xv - 1) / 3 == (xv + 7) / F(2)
+count701 = sum(1 for kv in range(-100, 100) if sol(kv) is not None and sol(kv) > 0 and sol(kv).denominator == 1)
+least701 = min(kv for kv in range(-100, 100) if sol(kv) is not None and sol(kv).denominator == 1)
+REWRITES["n7-l4-701"] = (
+    "When is the solution a whole number?",
+    [r"Here is an equation in \(x\), where \(k\) is an integer:", r"$$\frac{kx-1}{6}-\frac{x-1}{3}=\frac{x+7}{2}$$"],
+    [part("a", r"For how many values of \(k\) is the solution a positive whole number?", 3, "7.3", num(str(count701)),
+          [r"Clear the fractions and write the equation as (something)\(\times x=\) a number.",
+           r"You should get \((k-5)x=20\). Then \(k-5\) must be a positive factor of 20."],
+          [("M", 1, r"\(\times6\): \(kx-1-2x+2=3x+21\), so \((k-5)x=20\)."),
+           ("M", 1, r"\(x=\frac{20}{k-5}\) is a positive whole number when \(k-5\) is 1, 2, 4, 5, 10 or 20."),
+           ("A", 1, r"6 values.")], "8"),
+     part("b", r"Find the smallest integer \(k\) for which the solution is an integer.", 2, "7.3", num(str(least701)),
+          [r"Now \(x\) may be negative, so \(k-5\) may be a negative factor of 20.",
+           r"The smallest \(k\) comes from \(k-5=-20\)."],
+          [("M", 1, r"\(k-5\) can be any factor of 20, positive or negative; the smallest is \(-20\)."),
+           ("A", 1, r"\(k=-15\) (then \(x=-1\)).")], "6")],
+    [count701, least701])
+
+# ------------------------------------------------- G5 5.3, d4: is the block under water?
+base = PI * 7 * 7
+water = base * 9
+
+
+def depth_with(t):
+    """Water depth with a 7 by 11 by t block stood in the tank."""
+    if (base - 77) * t >= water:  # the block sticks out
+        return water / (base - 77)
+    return (water + 77 * t) / base
+
+
+assert 7 ** 2 + 11 ** 2 < 14 ** 2
+d711 = depth_with(12)
+tallest = max(t for t in range(1, 100) if depth_with(t) >= t)
+REWRITES["g5-l4-711"] = (
+    "Is the block under water?",
+    r"A tall cylindrical tank of radius 7 cm stands upright and holds water to a depth of 9 cm. A solid cuboid with a base 7 cm by 11 cm is stood upright on the bottom of the tank. " + TAKE,
+    [part("a", r"The cuboid is 12 cm tall. Find the new depth of the water, in cm.", 3, "5.3", num(str(d711), u="cm"),
+          [r"First decide whether the water covers the block. If the block stuck out, the water would stand on \(154-77=77\) cm² only.",
+           r"On 77 cm² the water would be 18 cm deep, more than 12 cm, so the block is under water and its whole volume pushes the water up."],
+          [("M", 1, r"Tank base \(=\frac{22}{7}\times7^2=154\) cm². If the block stuck out, depth \(=\frac{154\times9}{77}=18>12\), so the block is covered."),
+           ("M", 1, r"Water and block together: \(154\times9+7\times11\times12=1386+924=2310\) cm³."),
+           ("A", 1, r"$$2310\div154=15$$")], "18"),
+     part("b", r"What is the greatest height, in cm, that a cuboid with this base can have if it is to be completely covered by the water?", 2, "5.3", num(str(tallest), u="cm"),
+          [r"If the block is just covered, the water depth equals the block's height.",
+           r"The water then stands on 77 cm² of the base."],
+          [("M", 1, r"Just covered: the 1386 cm³ of water fills \(77t\) cm², so \(77t=1386\)."),
+           ("A", 1, r"$$t=18$$")], "15")],
+    [d711, tallest])
+
+# ------------------------------------------------- N3 3.2, d4: a rectangle stretched one way
+width_pct = solve(lambda p: F(125, 100) * (1 - F(p, 100)) == F(110, 100), range(0, 100))
+perim_pct = (2 * (F(125, 100) + F(88, 100)) / 4 - 1) * 100
+REWRITES["n3-l4-717"] = (
+    "A rectangle stretched one way",
+    r"The length of a rectangle is increased by 25%. Its width is changed so that its area increases by 10%.",
+    [part("a", r"By what percentage is the width reduced?", 3, "3.2", num(str(width_pct), u="%"),
+          [r"Percentage changes multiply: area factor \(=\) length factor \(\times\) width factor.",
+           r"Solve \(1.25\times(\text{width factor})=1.1\)."],
+          [("M", 1, r"$$1.25\times w=1.1$$"),
+           ("M", 1, r"$$w=\frac{1.1}{1.25}=0.88$$"),
+           ("A", 1, r"The width is reduced by 12%.")], "15"),
+     part("b", r"The rectangle was a square before the change. By what percentage does its perimeter increase?", 2, "3.2", num(dec(perim_pct), u="%"),
+          [r"Take the square's side as 100 units.",
+           r"The new sides are 125 and 88."],
+          [("M", 1, r"Old perimeter 400; new perimeter \(2(125+88)=426\)."),
+           ("A", 1, r"$$\frac{26}{400}\times100\%=6.5\%$$")], "13")],
+    [width_pct, dec(perim_pct)])
+
+# ------------------------------------------------- N5 5.4, d5: a 2 by 2 square in the 4th row
+grid = [(w, n) for w in range(2, 200) for n in range(1, 400)
+        if (n - 1) // w == 3 and n % w != 0 and n + (n + 1) + (n + w) + (n + w + 1) == 190]
+assert len(grid) == 1, grid
+w723, n723 = grid[0]
+REWRITES["n5-l5-723"] = (
+    "A grid of unknown width",
+    r"The whole numbers 1, 2, 3, ... are written in order in a grid with \(w\) columns, starting a new row after every \(w\) numbers. A 2 by 2 square is drawn round four numbers in the grid. The four numbers add up to 190, and the top two of them are in the 4th row.",
+    [part("a", r"Find \(w\).", 3, "5.4", num(str(w723)),
+          [r"Write the four numbers in terms of the top-left number \(n\) and \(w\). One equation in two unknowns is not enough: use the row too.",
+           r"In the 4th row, \(n=3w+j\) where \(j\) is the column, \(1\le j\le w-1\). Then \(7w+2j=94\)."],
+          [("M", 1, r"Sum \(=4n+2w+2=190\), so \(2n+w=94\)."),
+           ("M", 1, r"4th row, column \(j\) with \(1\le j\le w-1\): \(n=3w+j\), so \(7w+2j=94\)."),
+           ("A", 1, r"\(2\le 94-7w\le2w-2\) gives \(\frac{32}{3}\le w\le\frac{92}{7}\); \(w\) must be even, so \(w=12\) (then \(j=5\)).")], "10"),
+     part("b", r"Find the largest of the four numbers.", 2, "5.4", num(str(n723 + w723 + 1)),
+          [r"Find \(n\) from \(2n+w=94\).",
+           r"The largest number is \(n+w+1\)."],
+          [("M", 1, r"\(n=\frac{94-12}{2}=41\)."),
+           ("A", 1, r"Largest \(=41+12+1=54\).")], "53")],
+    [w723, n723 + w723 + 1])
+
+# ------------------------------------------------- N7 7.4, d4: two gyms
+gym_a = lambda v: 40 + 6 * v
+gym_b = lambda v: 10 * (v - v // 5)
+first_cheaper = min(v for v in range(1, 200) if gym_a(v) < gym_b(v))
+last_b = max(v for v in range(1, 200) if gym_b(v) <= gym_a(v))
+REWRITES["n7-l5-706"] = (
+    "Two gyms",
+    r"Gym \(A\) charges a $40 joining fee and then $6 for each visit. Gym \(B\) has no joining fee and charges $10 for each visit, but every 5th visit (the 5th, 10th, 15th, ...) is free.",
+    [part("a", r"Find the smallest number of visits for which gym \(A\) costs less than gym \(B\).", 4, "7.4", num(str(first_cheaper)),
+          [r"Write the cost of \(v\) visits at each gym. For gym \(B\), count the free visits: there is one in every 5.",
+           r"Check whole blocks of 5 first: after \(5k\) visits, \(A\) costs \(40+30k\) and \(B\) costs \(40k\). Then look inside the block."],
+          [("M", 1, r"Write \(v=5k+j\) with \(0\le j\le4\): \(A=40+6(5k+j)\) and \(B=10(4k+j)\), since \(k\) visits are free."),
+           ("M", 1, r"$$B-A=10k+4j-40$$"),
+           ("M", 1, r"\(A\) is cheaper when \(10k+4j>40\). \(k\le2\) gives at most 36; \(k=3\) needs \(j\ge3\)."),
+           ("A", 1, r"18 visits.")], "21"),
+     part("b", r"Find the largest number of visits for which gym \(B\) costs no more than gym \(A\).", 3, "7.4", num(str(last_b)),
+          [r"The free 20th visit lets gym \(B\) catch up.",
+           r"After 20 visits, check whether \(B\) can ever catch up again."],
+          [("M", 1, r"\(B\) costs no more when \(10k+4j\le40\), using \(B-A=10k+4j-40\) from (a)."),
+           ("M", 1, r"\(k=4\) allows only \(j=0\), and \(k\ge5\) allows none, so the largest is \(v=5\times4+0\)."),
+           ("A", 1, r"20 visits.")], "17")],
+    [first_cheaper, last_b])
+
+# ------------------------------------------------- S1 1.4, d5: pictures on a cut-off scale
+k714 = solve(lambda k: (F(60) - k) == 3 * (F(40) - k), range(0, 40))  # area 9x -> height 3x
+s2026 = k714 + 2 * (60 - k714)  # area 4x of 2025 -> height 2x
+rise714 = F(s2026 - 40, 40) * 100
+REWRITES["s1-l5-714"] = (
+    "Pictures on a cut-off scale",
+    r"A company shows its sales with pictures of a bag. Every picture is an enlargement of the same bag. The height of each picture is read against a vertical scale that starts at \(k\) thousand dollars instead of 0. Sales were $40 thousand in 2024 and $60 thousand in 2025, and the 2025 picture has 9 times the area of the 2024 picture.",
+    [part("a", r"Find \(k\).", 4, "1.4", num(str(k714)),
+          [r"For enlargements, the ratio of areas is the square of the ratio of heights.",
+           r"So the 2025 picture is 3 times as tall. Heights are measured from \(k\): \(60-k=3(40-k)\)."],
+          [("M", 1, r"Area ratio 9, so height ratio \(\sqrt9=3\)."),
+           ("M", 1, r"Heights on the scale: \(60-k=3(40-k)\)."),
+           ("M", 1, r"$$60-k=120-3k,\quad2k=60$$"),
+           ("A", 1, r"$$k=30$$")], "40"),
+     part("b", r"The 2026 picture has 4 times the area of the 2025 picture. By what percentage did sales actually increase from 2024 to 2026?", 3, "1.4", num(str(rise714), u="%"),
+          [r"Area ratio 4 means the 2026 picture is twice as tall as the 2025 one.",
+           r"Measured from 30, the 2025 height is 30, so 2026 is 60 above 30."],
+          [("M", 1, r"Height ratio 2, so the 2026 height is \(2\times(60-30)=60\) and the 2026 sales are \(30+60=90\) thousand dollars."),
+           ("M", 1, r"Increase from 2024: \(90-40=50\)."),
+           ("A", 1, r"$$\frac{50}{40}\times100\%=125\%$$")], "3500")],
+    [k714, rise714])
+
+# ------------------------------------------------- N6 6.2, d4: two mirrored points
+k709 = solve(lambda k: k != 4 and (4 - k) * (1 - 4) == (k - 4) * (10 - k), range(-50, 50))  # collinear
+area709 = F((k709 + 4) ** 2, 2)
+REWRITES["n6-l4-709"] = (
+    "Two mirrored points",
+    r"The points \((k,\,4)\), \((4,\,k)\) and \((10,\,1)\) lie on the same straight-line graph, where \(k\neq4\).",
+    [part("a", r"Find \(k\).", 3, "6.2", num(str(k709)),
+          [r"Find the gradient between \((k,\,4)\) and \((4,\,k)\). It does not depend on \(k\).",
+           r"The gradient is \(-1\), so on this line \(x+y\) is the same for every point."],
+          [("M", 1, r"Gradient \(=\frac{k-4}{4-k}=-1\), so the line is \(x+y=\) constant."),
+           ("M", 1, r"Through \((10,\,1)\): \(x+y=11\)."),
+           ("A", 1, r"\(k+4=11\), so \(k=7\).")], "4"),
+     part("b", r"Find the area of the triangle enclosed by this line and the two axes, in square units.", 3, "6.2", num(dec(area709)),
+          [r"The line is \(x+y=11\). Find where it meets each axis.",
+           r"It meets the axes at \((11,\,0)\) and \((0,\,11)\)."],
+          [("M", 1, r"\(x+y=11\) meets the axes at \((11,\,0)\) and \((0,\,11)\)."),
+           ("M", 1, r"$$\text{Area}=\frac{1}{2}\times11\times11$$"),
+           ("A", 1, r"$$=60.5$$")], "121")],
+    [k709, dec(area709)])
+
+# ------------------------------------------------- S1 1.2, d5: a pie chart for fewer than 200 pupils
+pie = []
+for total in range(1, 200):  # total = walk + car pupils, unchanged by the switch
+    if total % 5 or total % 7:
+        continue
+    car_after = F(3 * total, 7)
+    pupils = car_after * 8  # car sector 45 degrees = 1/8 of the chart
+    if pupils.denominator == 1 and pupils < 200:
+        pie.append((F(3 * total, 5) - car_after, pupils))
+assert len(pie) == 1, pie
+moved, pupils723 = pie[0]
 REWRITES["s1-l5-723"] = (
     "A pie chart after pupils switch",
-    r"A pie chart shows how the pupils in a class travel to school. The angles of the walk and car sectors are in the ratio \(2:3\). Then 6 pupils change from car to walk. In the new pie chart the walk and car angles are in the ratio \(4:3\), and the car sector is \(45^\circ\).",
-    [part("a", r"How many pupils walked to school at first?", 2, "1.2", num(str(walk0)),
-          [r"The total of walk and car pupils does not change. Write both ratios with the same total.",
-           r"Both \(2:3\) and \(4:3\) can be written with 35 units in total."],
-          [("M", 1, r"Walk and car together stay the same: \(2:3=14:21\), \(4:3=20:15\), so 6 units \(=6\) pupils."),
-           ("A", 1, r"Walk at first \(=14\) pupils.")], "8"),
-     part("b", r"How many pupils are in the class?", 2, "1.2", num(str(class_size)),
-          [r"Now 15 pupils go by car, shown by \(45^\circ\).",
-           r"Find the angle for one pupil."],
-          [("M", 1, r"\(45^\circ\div15=3^\circ\) per pupil."),
-           ("A", 1, r"$$360\div3=120$$")], "35")],
-    [walk0, class_size])
+    r"A pie chart shows how the pupils in a year group travel to school. There are fewer than 200 pupils. The walk and car sectors have angles in the ratio \(2:3\). Then some pupils change from car to walk. In the new pie chart the walk and car angles are in the ratio \(4:3\), and the car sector is \(45^\circ\).",
+    [part("a", r"How many pupils changed from car to walk?", 2, "1.2", num(str(moved)),
+          [r"The walk and car pupils together, \(T\), do not change. Walk is \(\frac{2}{5}T\) before and \(\frac{4}{7}T\) after, both whole numbers.",
+           r"So \(T\) is a multiple of 35. The car pupils after, \(\frac{3}{7}T\), are \(\frac{1}{8}\) of the year group because \(45^\circ=\frac{360^\circ}{8}\)."],
+          [("M", 1, r"\(T\) is a multiple of 35, and the year group is \(8\times\frac{3}{7}T=\frac{24}{7}T<200\), so \(T=35\)."),
+           ("A", 1, r"Car goes from \(\frac{3}{5}\times35=21\) to \(\frac{3}{7}\times35=15\): 6 pupils changed.")], "4"),
+     part("b", r"How many pupils are in the year group?", 2, "1.2", num(str(pupils723)),
+          [r"After the change, 15 pupils go by car.",
+           r"They are shown by \(45^\circ\), which is \(\frac{1}{8}\) of the chart."],
+          [("M", 1, r"15 pupils is \(\frac{45}{360}=\frac{1}{8}\) of the year group."),
+           ("A", 1, r"$$15\times8=120$$")], "240")],
+    [moved, pupils723])
 
 # Difficulty and marks stay as they were: the mock papers are generated by build_maths_mocks.py,
 # and changing either reshuffles all four papers.

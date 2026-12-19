@@ -2062,7 +2062,7 @@
     "school_level": "secondary_1",
     "topic_code": "S1",
     "primary_outcome": "1.4",
-    "title": "Reading a cut-off axis",
+    "title": "Pictures on a cut-off scale",
     "difficulty": 5,
     "calculator_allowed": false,
     "question_type": "structured",
@@ -2070,55 +2070,15 @@
     "stem": [
       {
         "type": "text",
-        "text": "On a bar chart, the vertical axis does not start at 0. Bar "
+        "text": "A company shows its sales with pictures of a bag. Every picture is an enlargement of the same bag. The height of each picture is read against a vertical scale that starts at "
       },
       {
         "type": "inline_math",
-        "latex": "A"
+        "latex": "k"
       },
       {
         "type": "text",
-        "text": " shows a value of 35 and bar "
-      },
-      {
-        "type": "inline_math",
-        "latex": "C"
-      },
-      {
-        "type": "text",
-        "text": " shows a value of 70. On the chart, bar "
-      },
-      {
-        "type": "inline_math",
-        "latex": "C"
-      },
-      {
-        "type": "text",
-        "text": " looks 4 times as tall as bar "
-      },
-      {
-        "type": "inline_math",
-        "latex": "B"
-      },
-      {
-        "type": "text",
-        "text": ", and bar "
-      },
-      {
-        "type": "inline_math",
-        "latex": "B"
-      },
-      {
-        "type": "text",
-        "text": " looks twice as tall as bar "
-      },
-      {
-        "type": "inline_math",
-        "latex": "A"
-      },
-      {
-        "type": "text",
-        "text": "."
+        "text": " thousand dollars instead of 0. Sales were $40 thousand in 2024 and $60 thousand in 2025, and the 2025 picture has 9 times the area of the 2024 picture."
       }
     ],
     "parts": [
@@ -2128,15 +2088,15 @@
         "prompt": [
           {
             "type": "text",
-            "text": "Find the value that bar "
+            "text": "Find "
           },
           {
             "type": "inline_math",
-            "latex": "B"
+            "latex": "k"
           },
           {
             "type": "text",
-            "text": " shows."
+            "text": "."
           }
         ],
         "marks": 4,
@@ -2145,8 +2105,8 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "40",
-          "canonical_latex": "40",
+          "canonical_answer": "30",
+          "canonical_latex": "30",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
@@ -2158,55 +2118,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Let bar "
-              },
-              {
-                "type": "inline_math",
-                "latex": "A"
-              },
-              {
-                "type": "text",
-                "text": " be "
-              },
-              {
-                "type": "inline_math",
-                "latex": "h"
-              },
-              {
-                "type": "text",
-                "text": " units tall on the chart. Then "
-              },
-              {
-                "type": "inline_math",
-                "latex": "B"
-              },
-              {
-                "type": "text",
-                "text": " is "
-              },
-              {
-                "type": "inline_math",
-                "latex": "2h"
-              },
-              {
-                "type": "text",
-                "text": " and "
-              },
-              {
-                "type": "inline_math",
-                "latex": "C"
-              },
-              {
-                "type": "text",
-                "text": " is "
-              },
-              {
-                "type": "inline_math",
-                "latex": "8h"
-              },
-              {
-                "type": "text",
-                "text": "."
+                "text": "For enlargements, the ratio of areas is the square of the ratio of heights."
               }
             ]
           },
@@ -2215,7 +2127,23 @@
             "content": [
               {
                 "type": "text",
-                "text": "The difference between two values equals the difference between the heights of their bars."
+                "text": "So the 2025 picture is 3 times as tall. Heights are measured from "
+              },
+              {
+                "type": "inline_math",
+                "latex": "k"
+              },
+              {
+                "type": "text",
+                "text": ": "
+              },
+              {
+                "type": "inline_math",
+                "latex": "60-k=3(40-k)"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ]
           }
@@ -2226,27 +2154,11 @@
             "content": [
               {
                 "type": "text",
-                "text": "Heights: "
+                "text": "Area ratio 9, so height ratio "
               },
               {
                 "type": "inline_math",
-                "latex": "A=h"
-              },
-              {
-                "type": "text",
-                "text": ", "
-              },
-              {
-                "type": "inline_math",
-                "latex": "B=2h"
-              },
-              {
-                "type": "text",
-                "text": ", "
-              },
-              {
-                "type": "inline_math",
-                "latex": "C=8h"
+                "latex": "\\sqrt9=3"
               },
               {
                 "type": "text",
@@ -2261,11 +2173,11 @@
             "content": [
               {
                 "type": "text",
-                "text": "Differences of values equal differences of heights: "
+                "text": "Heights on the scale: "
               },
               {
                 "type": "inline_math",
-                "latex": "70-35=8h-h"
+                "latex": "60-k=3(40-k)"
               },
               {
                 "type": "text",
@@ -2280,7 +2192,7 @@
             "content": [
               {
                 "type": "display_math",
-                "latex": "7h=35,\\quad h=5"
+                "latex": "60-k=120-3k,\\quad2k=60"
               }
             ],
             "mark_type": "M",
@@ -2290,12 +2202,8 @@
             "position": 4,
             "content": [
               {
-                "type": "inline_math",
-                "latex": "B=35+(2h-h)=40"
-              },
-              {
-                "type": "text",
-                "text": "."
+                "type": "display_math",
+                "latex": "k=30"
               }
             ],
             "mark_type": "A",
@@ -2309,31 +2217,7 @@
         "prompt": [
           {
             "type": "text",
-            "text": "A fourth bar "
-          },
-          {
-            "type": "inline_math",
-            "latex": "D"
-          },
-          {
-            "type": "text",
-            "text": " shows a value of 100. How many times as tall as bar "
-          },
-          {
-            "type": "inline_math",
-            "latex": "A"
-          },
-          {
-            "type": "text",
-            "text": " does bar "
-          },
-          {
-            "type": "inline_math",
-            "latex": "D"
-          },
-          {
-            "type": "text",
-            "text": " look on the chart?"
+            "text": "The 2026 picture has 4 times the area of the 2025 picture. By what percentage did sales actually increase from 2024 to 2026?"
           }
         ],
         "marks": 3,
@@ -2342,12 +2226,18 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "14",
-          "canonical_latex": "14",
+          "canonical_answer": "125",
+          "canonical_latex": "125",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
-          "unit": null
+          "unit": {
+            "canonical": "%",
+            "accepted": [
+              "%"
+            ],
+            "required": false
+          }
         },
         "hints": [
           {
@@ -2355,23 +2245,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Find the value where the axis starts: it is "
-              },
-              {
-                "type": "inline_math",
-                "latex": "h"
-              },
-              {
-                "type": "text",
-                "text": " below the value of bar "
-              },
-              {
-                "type": "inline_math",
-                "latex": "A"
-              },
-              {
-                "type": "text",
-                "text": "."
+                "text": "Area ratio 4 means the 2026 picture is twice as tall as the 2025 one."
               }
             ]
           },
@@ -2380,7 +2254,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "The height of a bar on the chart is its value minus the starting value."
+                "text": "Measured from 30, the 2025 height is 30, so 2026 is 60 above 30."
               }
             ]
           }
@@ -2391,15 +2265,23 @@
             "content": [
               {
                 "type": "text",
-                "text": "The axis starts at "
+                "text": "Height ratio 2, so the 2026 height is "
               },
               {
                 "type": "inline_math",
-                "latex": "35-5=30"
+                "latex": "2\\times(60-30)=60"
               },
               {
                 "type": "text",
-                "text": "."
+                "text": " and the 2026 sales are "
+              },
+              {
+                "type": "inline_math",
+                "latex": "30+60=90"
+              },
+              {
+                "type": "text",
+                "text": " thousand dollars."
               }
             ],
             "mark_type": "M",
@@ -2410,19 +2292,11 @@
             "content": [
               {
                 "type": "text",
-                "text": "Heights on the chart: "
+                "text": "Increase from 2024: "
               },
               {
                 "type": "inline_math",
-                "latex": "D=100-30=70"
-              },
-              {
-                "type": "text",
-                "text": ", "
-              },
-              {
-                "type": "inline_math",
-                "latex": "A=5"
+                "latex": "90-40=50"
               },
               {
                 "type": "text",
@@ -2437,7 +2311,7 @@
             "content": [
               {
                 "type": "display_math",
-                "latex": "70\\div5=14"
+                "latex": "\\frac{50}{40}\\times100\\%=125\\%"
               }
             ],
             "mark_type": "A",

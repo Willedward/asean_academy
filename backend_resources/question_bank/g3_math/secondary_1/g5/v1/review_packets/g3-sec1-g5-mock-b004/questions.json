@@ -8,7 +8,7 @@
     "school_level": "secondary_1",
     "topic_code": "G5",
     "primary_outcome": "5.5",
-    "title": "A hole that changes no surface area",
+    "title": "Cubes in a row, then in a block",
     "difficulty": 5,
     "calculator_allowed": false,
     "question_type": "structured",
@@ -16,23 +16,7 @@
     "stem": [
       {
         "type": "text",
-        "text": "A solid metal cylinder has radius 14 cm. A cylindrical hole is drilled through it along its axis, from one flat end to the other. After drilling, the total surface area of the solid is exactly the same as before. The volume of the metal drilled out is 1078 cm³. Take "
-      },
-      {
-        "type": "inline_math",
-        "latex": "\\pi"
-      },
-      {
-        "type": "text",
-        "text": " as "
-      },
-      {
-        "type": "inline_math",
-        "latex": "\\frac{22}{7}"
-      },
-      {
-        "type": "text",
-        "text": "."
+        "text": "Some identical cubes of edge 2 cm are glued face to face in a single straight row. The solid they make has a total surface area of 168 cm²."
       }
     ],
     "parts": [
@@ -42,158 +26,7 @@
         "prompt": [
           {
             "type": "text",
-            "text": "Find the height of the cylinder, in cm."
-          }
-        ],
-        "marks": 4,
-        "primary_outcome": "5.5",
-        "secondary_outcomes": [],
-        "response": {
-          "type": "numeric",
-          "comparison_mode": "exact_numeric",
-          "canonical_answer": "7",
-          "canonical_latex": "7",
-          "accepted_answers": [],
-          "absolute_tolerance": null,
-          "rounding_precision": null,
-          "unit": {
-            "canonical": "cm",
-            "accepted": [
-              "cm"
-            ],
-            "required": false
-          }
-        },
-        "hints": [
-          {
-            "stage": 1,
-            "content": [
-              {
-                "type": "text",
-                "text": "Compare what the hole adds to the surface with what it takes away."
-              }
-            ]
-          },
-          {
-            "stage": 2,
-            "content": [
-              {
-                "type": "text",
-                "text": "It adds a curved surface "
-              },
-              {
-                "type": "inline_math",
-                "latex": "2\\pi rh"
-              },
-              {
-                "type": "text",
-                "text": " and removes two circles "
-              },
-              {
-                "type": "inline_math",
-                "latex": "2\\pi r^2"
-              },
-              {
-                "type": "text",
-                "text": ", where "
-              },
-              {
-                "type": "inline_math",
-                "latex": "r"
-              },
-              {
-                "type": "text",
-                "text": " is the radius of the hole."
-              }
-            ]
-          }
-        ],
-        "solution": [
-          {
-            "position": 1,
-            "content": [
-              {
-                "type": "text",
-                "text": "Let the hole have radius "
-              },
-              {
-                "type": "inline_math",
-                "latex": "r"
-              },
-              {
-                "type": "text",
-                "text": " cm. The surface area is unchanged, so "
-              },
-              {
-                "type": "inline_math",
-                "latex": "2\\pi rh=2\\pi r^2"
-              },
-              {
-                "type": "text",
-                "text": ", giving "
-              },
-              {
-                "type": "inline_math",
-                "latex": "h=r"
-              },
-              {
-                "type": "text",
-                "text": "."
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 1
-          },
-          {
-            "position": 2,
-            "content": [
-              {
-                "type": "text",
-                "text": "Volume drilled out: "
-              },
-              {
-                "type": "inline_math",
-                "latex": "\\frac{22}{7}\\times r^2\\times r=1078"
-              },
-              {
-                "type": "text",
-                "text": "."
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 1
-          },
-          {
-            "position": 3,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "r^3=343"
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 1
-          },
-          {
-            "position": 4,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "h=r=7"
-              }
-            ],
-            "mark_type": "A",
-            "mark_value": 1
-          }
-        ]
-      },
-      {
-        "position": 2,
-        "label": "b",
-        "prompt": [
-          {
-            "type": "text",
-            "text": "Find the volume of the metal that remains, in cm³."
+            "text": "Find the volume of the solid, in cm³."
           }
         ],
         "marks": 2,
@@ -202,8 +35,8 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "3234",
-          "canonical_latex": "3234",
+          "canonical_answer": "80",
+          "canonical_latex": "80",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
@@ -221,7 +54,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Find the volume of the whole cylinder first."
+                "text": "Each cube has 6 faces of 4 cm². Every join hides two of those faces."
               }
             ]
           },
@@ -230,7 +63,31 @@
             "content": [
               {
                 "type": "text",
-                "text": "Subtract the 1078 cm³ that was drilled out."
+                "text": "With "
+              },
+              {
+                "type": "inline_math",
+                "latex": "n"
+              },
+              {
+                "type": "text",
+                "text": " cubes there are "
+              },
+              {
+                "type": "inline_math",
+                "latex": "n-1"
+              },
+              {
+                "type": "text",
+                "text": " joins, so the surface area is "
+              },
+              {
+                "type": "inline_math",
+                "latex": "24n-8(n-1)"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ]
           }
@@ -240,12 +97,192 @@
             "position": 1,
             "content": [
               {
+                "type": "inline_math",
+                "latex": "24n-8(n-1)=16n+8=168"
+              },
+              {
                 "type": "text",
-                "text": "Whole cylinder: "
+                "text": ", so "
               },
               {
                 "type": "inline_math",
-                "latex": "\\frac{22}{7}\\times14^2\\times7=4312"
+                "latex": "n=10"
+              },
+              {
+                "type": "text",
+                "text": " cubes."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Volume "
+              },
+              {
+                "type": "inline_math",
+                "latex": "=10\\times2^3=80"
+              },
+              {
+                "type": "text",
+                "text": " cm³."
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
+      },
+      {
+        "position": 2,
+        "label": "b",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "The same cubes are glued together instead to make one solid cuboid with the smallest possible total surface area. Find this surface area, in cm²."
+          }
+        ],
+        "marks": 4,
+        "primary_outcome": "5.5",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "136",
+          "canonical_latex": "136",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": {
+            "canonical": "cm²",
+            "accepted": [
+              "cm²"
+            ],
+            "required": false
+          }
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "The cuboid is "
+              },
+              {
+                "type": "inline_math",
+                "latex": "a"
+              },
+              {
+                "type": "text",
+                "text": " by "
+              },
+              {
+                "type": "inline_math",
+                "latex": "b"
+              },
+              {
+                "type": "text",
+                "text": " by "
+              },
+              {
+                "type": "inline_math",
+                "latex": "c"
+              },
+              {
+                "type": "text",
+                "text": " cubes with "
+              },
+              {
+                "type": "inline_math",
+                "latex": "abc=10"
+              },
+              {
+                "type": "text",
+                "text": ". List the possible shapes."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Only "
+              },
+              {
+                "type": "inline_math",
+                "latex": "1\\times1\\times10"
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "1\\times2\\times5"
+              },
+              {
+                "type": "text",
+                "text": " are possible. Count the cube faces on the outside of each."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "inline_math",
+                "latex": "abc=10"
+              },
+              {
+                "type": "text",
+                "text": ": the shapes are "
+              },
+              {
+                "type": "inline_math",
+                "latex": "1\\times1\\times10"
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "1\\times2\\times5"
+              },
+              {
+                "type": "text",
+                "text": " (in cubes)."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Outside faces: "
+              },
+              {
+                "type": "inline_math",
+                "latex": "2(1+10+10)=42"
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "2(2+5+10)=34"
               },
               {
                 "type": "text",
@@ -256,11 +293,22 @@
             "mark_value": 1
           },
           {
-            "position": 2,
+            "position": 3,
+            "content": [
+              {
+                "type": "text",
+                "text": "The smallest is 34 faces, each 4 cm²."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 4,
             "content": [
               {
                 "type": "display_math",
-                "latex": "4312-1078=3234"
+                "latex": "34\\times4=136"
               }
             ],
             "mark_type": "A",

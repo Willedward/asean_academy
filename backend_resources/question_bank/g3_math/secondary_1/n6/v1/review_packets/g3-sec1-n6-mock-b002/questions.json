@@ -859,7 +859,7 @@
     "school_level": "secondary_1",
     "topic_code": "N6",
     "primary_outcome": "6.2",
-    "title": "Points on a straight-line graph",
+    "title": "Two mirrored points",
     "difficulty": 4,
     "calculator_allowed": false,
     "question_type": "structured",
@@ -871,7 +871,7 @@
       },
       {
         "type": "inline_math",
-        "latex": "(2,\\,5)"
+        "latex": "(k,\\,4)"
       },
       {
         "type": "text",
@@ -879,7 +879,7 @@
       },
       {
         "type": "inline_math",
-        "latex": "(k,\\,11)"
+        "latex": "(4,\\,k)"
       },
       {
         "type": "text",
@@ -887,11 +887,19 @@
       },
       {
         "type": "inline_math",
-        "latex": "(k+4,\\,23)"
+        "latex": "(10,\\,1)"
       },
       {
         "type": "text",
-        "text": " all lie on the same straight-line graph."
+        "text": " lie on the same straight-line graph, where "
+      },
+      {
+        "type": "inline_math",
+        "latex": "k\\neq4"
+      },
+      {
+        "type": "text",
+        "text": "."
       }
     ],
     "parts": [
@@ -918,8 +926,8 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "4",
-          "canonical_latex": "4",
+          "canonical_answer": "7",
+          "canonical_latex": "7",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
@@ -931,7 +939,23 @@
             "content": [
               {
                 "type": "text",
-                "text": "You know how far apart the last two points are across, even without "
+                "text": "Find the gradient between "
+              },
+              {
+                "type": "inline_math",
+                "latex": "(k,\\,4)"
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "(4,\\,k)"
+              },
+              {
+                "type": "text",
+                "text": ". It does not depend on "
               },
               {
                 "type": "inline_math",
@@ -948,23 +972,23 @@
             "content": [
               {
                 "type": "text",
-                "text": "From "
+                "text": "The gradient is "
               },
               {
                 "type": "inline_math",
-                "latex": "(k,\\,11)"
+                "latex": "-1"
               },
               {
                 "type": "text",
-                "text": " to "
+                "text": ", so on this line "
               },
               {
                 "type": "inline_math",
-                "latex": "(k+4,\\,23)"
+                "latex": "x+y"
               },
               {
                 "type": "text",
-                "text": " the graph goes up 12 for 4 across."
+                "text": " is the same for every point."
               }
             ]
           }
@@ -979,7 +1003,42 @@
               },
               {
                 "type": "inline_math",
-                "latex": "=\\frac{23-11}{4}=3"
+                "latex": "=\\frac{k-4}{4-k}=-1"
+              },
+              {
+                "type": "text",
+                "text": ", so the line is "
+              },
+              {
+                "type": "inline_math",
+                "latex": "x+y="
+              },
+              {
+                "type": "text",
+                "text": " constant."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Through "
+              },
+              {
+                "type": "inline_math",
+                "latex": "(10,\\,1)"
+              },
+              {
+                "type": "text",
+                "text": ": "
+              },
+              {
+                "type": "inline_math",
+                "latex": "x+y=11"
               },
               {
                 "type": "text",
@@ -990,22 +1049,23 @@
             "mark_value": 1
           },
           {
-            "position": 2,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "\\frac{11-5}{k-2}=3,\\quad k-2=2"
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 1
-          },
-          {
             "position": 3,
             "content": [
               {
-                "type": "display_math",
-                "latex": "k=4"
+                "type": "inline_math",
+                "latex": "k+4=11"
+              },
+              {
+                "type": "text",
+                "text": ", so "
+              },
+              {
+                "type": "inline_math",
+                "latex": "k=7"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ],
             "mark_type": "A",
@@ -1019,31 +1079,7 @@
         "prompt": [
           {
             "type": "text",
-            "text": "The point "
-          },
-          {
-            "type": "inline_math",
-            "latex": "(a,\\,b)"
-          },
-          {
-            "type": "text",
-            "text": " also lies on the graph, and "
-          },
-          {
-            "type": "inline_math",
-            "latex": "a+b=19"
-          },
-          {
-            "type": "text",
-            "text": ". Find "
-          },
-          {
-            "type": "inline_math",
-            "latex": "a"
-          },
-          {
-            "type": "text",
-            "text": "."
+            "text": "Find the area of the triangle enclosed by this line and the two axes, in square units."
           }
         ],
         "marks": 3,
@@ -1052,8 +1088,8 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "5",
-          "canonical_latex": "5",
+          "canonical_answer": "60.5",
+          "canonical_latex": "60.5",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
@@ -1065,7 +1101,15 @@
             "content": [
               {
                 "type": "text",
-                "text": "Find the equation of the graph first."
+                "text": "The line is "
+              },
+              {
+                "type": "inline_math",
+                "latex": "x+y=11"
+              },
+              {
+                "type": "text",
+                "text": ". Find where it meets each axis."
               }
             ]
           },
@@ -1074,19 +1118,19 @@
             "content": [
               {
                 "type": "text",
-                "text": "The graph is "
+                "text": "It meets the axes at "
               },
               {
                 "type": "inline_math",
-                "latex": "y=3x-1"
+                "latex": "(11,\\,0)"
               },
               {
                 "type": "text",
-                "text": ", so "
+                "text": " and "
               },
               {
                 "type": "inline_math",
-                "latex": "b=3a-1"
+                "latex": "(0,\\,11)"
               },
               {
                 "type": "text",
@@ -1100,20 +1144,24 @@
             "position": 1,
             "content": [
               {
-                "type": "text",
-                "text": "Through "
-              },
-              {
                 "type": "inline_math",
-                "latex": "(2,\\,5)"
+                "latex": "x+y=11"
               },
               {
                 "type": "text",
-                "text": " with gradient 3: "
+                "text": " meets the axes at "
               },
               {
                 "type": "inline_math",
-                "latex": "y=3x-1"
+                "latex": "(11,\\,0)"
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "(0,\\,11)"
               },
               {
                 "type": "text",
@@ -1128,7 +1176,7 @@
             "content": [
               {
                 "type": "display_math",
-                "latex": "a+3a-1=19"
+                "latex": "\\text{Area}=\\frac{1}{2}\\times11\\times11"
               }
             ],
             "mark_type": "M",
@@ -1139,7 +1187,7 @@
             "content": [
               {
                 "type": "display_math",
-                "latex": "a=5"
+                "latex": "=60.5"
               }
             ],
             "mark_type": "A",

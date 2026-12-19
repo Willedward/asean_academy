@@ -7,7 +7,7 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 - Editorial reviewer:
 - Review date:
 
-## n7-l4-701 — An equation with no solution
+## n7-l4-701 — When is the solution a whole number?
 
 [Open this question in the HTML preview](index.html#n7-l4-701)
 
@@ -62,7 +62,7 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
 
-## n7-l5-706 — Passengers on a bus
+## n7-l5-706 — Two gyms
 
 [Open this question in the HTML preview](index.html#n7-l5-706)
 

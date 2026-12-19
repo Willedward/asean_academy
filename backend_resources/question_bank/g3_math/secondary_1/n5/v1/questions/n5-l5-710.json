@@ -7,7 +7,7 @@
   "school_level": "secondary_1",
   "topic_code": "N5",
   "primary_outcome": "5.3",
-  "title": "Taxi fares by day and night",
+  "title": "A sum with all its digits the same",
   "difficulty": 5,
   "calculator_allowed": false,
   "question_type": "structured",
@@ -15,39 +15,19 @@
   "stem": [
     {
       "type": "text",
-      "text": "By day, a taxi fare for a trip of "
+      "text": "The sum of the whole numbers from 1 to "
     },
     {
       "type": "inline_math",
-      "latex": "d"
+      "latex": "n"
     },
     {
       "type": "text",
-      "text": " km is "
+      "text": " is given by the formula"
     },
     {
-      "type": "inline_math",
-      "latex": "F"
-    },
-    {
-      "type": "text",
-      "text": " dollars, where $$F=a+bd$$ and "
-    },
-    {
-      "type": "inline_math",
-      "latex": "a"
-    },
-    {
-      "type": "text",
-      "text": " and "
-    },
-    {
-      "type": "inline_math",
-      "latex": "b"
-    },
-    {
-      "type": "text",
-      "text": " are fixed numbers. At night, every fare is 25% more than the day fare for the same trip. A 10 km trip by day costs $9.20. A 20 km trip at night costs $19.00."
+      "type": "display_math",
+      "latex": "S=\\frac{n(n+1)}{2}"
     }
   ],
   "parts": [
@@ -57,15 +37,31 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Find "
+          "text": "For one value of "
         },
         {
           "type": "inline_math",
-          "latex": "b"
+          "latex": "n"
         },
         {
           "type": "text",
-          "text": ", the day charge per km, in dollars."
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "S"
+        },
+        {
+          "type": "text",
+          "text": " is a three-digit number with all three digits the same (such as 444). Find "
+        },
+        {
+          "type": "inline_math",
+          "latex": "n"
+        },
+        {
+          "type": "text",
+          "text": "."
         }
       ],
       "marks": 4,
@@ -74,18 +70,12 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "3/5",
-        "canonical_latex": "0.6",
+        "canonical_answer": "36",
+        "canonical_latex": "36",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
-        "unit": {
-          "canonical": "$",
-          "accepted": [
-            "$"
-          ],
-          "required": false
-        }
+        "unit": null
       },
       "hints": [
         {
@@ -93,7 +83,31 @@
           "content": [
             {
               "type": "text",
-              "text": "First find what the 20 km trip would cost by day: $19.00 is 125% of it."
+              "text": "A three-digit number with equal digits is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "111d=3\\times37\\times d"
+            },
+            {
+              "type": "text",
+              "text": ", where "
+            },
+            {
+              "type": "inline_math",
+              "latex": "d"
+            },
+            {
+              "type": "text",
+              "text": " is a digit from 1 to 9. So "
+            },
+            {
+              "type": "inline_math",
+              "latex": "n(n+1)"
+            },
+            {
+              "type": "text",
+              "text": " is a multiple of 37."
             }
           ]
         },
@@ -102,7 +116,39 @@
           "content": [
             {
               "type": "text",
-              "text": "The extra 10 km by day costs the difference between the two day fares."
+              "text": "37 is prime, so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "n"
+            },
+            {
+              "type": "text",
+              "text": " or "
+            },
+            {
+              "type": "inline_math",
+              "latex": "n+1"
+            },
+            {
+              "type": "text",
+              "text": " is a multiple of 37. "
+            },
+            {
+              "type": "inline_math",
+              "latex": "S\\le999"
+            },
+            {
+              "type": "text",
+              "text": " keeps "
+            },
+            {
+              "type": "inline_math",
+              "latex": "n"
+            },
+            {
+              "type": "text",
+              "text": " below 45."
             }
           ]
         }
@@ -114,12 +160,32 @@
           "mark_value": 1,
           "content": [
             {
+              "type": "inline_math",
+              "latex": "S=111d=3\\times37\\times d"
+            },
+            {
               "type": "text",
-              "text": "Day fare for 20 km: "
+              "text": ", so 37 divides "
             },
             {
               "type": "inline_math",
-              "latex": "19\\div1.25=15.20"
+              "latex": "n(n+1)"
+            },
+            {
+              "type": "text",
+              "text": "; 37 is prime, so it divides "
+            },
+            {
+              "type": "inline_math",
+              "latex": "n"
+            },
+            {
+              "type": "text",
+              "text": " or "
+            },
+            {
+              "type": "inline_math",
+              "latex": "n+1"
             },
             {
               "type": "text",
@@ -133,12 +199,32 @@
           "mark_value": 1,
           "content": [
             {
+              "type": "inline_math",
+              "latex": "S\\le999"
+            },
+            {
               "type": "text",
-              "text": "The extra 10 km costs "
+              "text": " means "
             },
             {
               "type": "inline_math",
-              "latex": "15.20-9.20=6.00"
+              "latex": "n\\le44"
+            },
+            {
+              "type": "text",
+              "text": ", so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "n=36"
+            },
+            {
+              "type": "text",
+              "text": " or "
+            },
+            {
+              "type": "inline_math",
+              "latex": "n=37"
             },
             {
               "type": "text",
@@ -152,8 +238,36 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "10b=6"
+              "type": "inline_math",
+              "latex": "n=37"
+            },
+            {
+              "type": "text",
+              "text": ": "
+            },
+            {
+              "type": "inline_math",
+              "latex": "S=703"
+            },
+            {
+              "type": "text",
+              "text": ". "
+            },
+            {
+              "type": "inline_math",
+              "latex": "n=36"
+            },
+            {
+              "type": "text",
+              "text": ": "
+            },
+            {
+              "type": "inline_math",
+              "latex": "S=\\frac{36\\times37}{2}=666"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -164,7 +278,7 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "b=0.6"
+              "latex": "n=36"
             }
           ]
         }
@@ -176,7 +290,39 @@
       "prompt": [
         {
           "type": "text",
-          "text": "For a night trip of what length is the average cost exactly $1.00 per km?"
+          "text": "The sum of the whole numbers from "
+        },
+        {
+          "type": "inline_math",
+          "latex": "m"
+        },
+        {
+          "type": "text",
+          "text": " to "
+        },
+        {
+          "type": "inline_math",
+          "latex": "n"
+        },
+        {
+          "type": "text",
+          "text": ", for the "
+        },
+        {
+          "type": "inline_math",
+          "latex": "n"
+        },
+        {
+          "type": "text",
+          "text": " in (a), is 630. Find "
+        },
+        {
+          "type": "inline_math",
+          "latex": "m"
+        },
+        {
+          "type": "text",
+          "text": "."
         }
       ],
       "marks": 3,
@@ -185,18 +331,12 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "16",
-        "canonical_latex": "16",
+        "canonical_answer": "9",
+        "canonical_latex": "9",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
-        "unit": {
-          "canonical": "km",
-          "accepted": [
-            "km"
-          ],
-          "required": false
-        }
+        "unit": null
       },
       "hints": [
         {
@@ -204,27 +344,19 @@
           "content": [
             {
               "type": "text",
-              "text": "Find "
+              "text": "The numbers from "
             },
             {
               "type": "inline_math",
-              "latex": "a"
+              "latex": "m"
             },
             {
               "type": "text",
-              "text": ", then write the night fare "
+              "text": " to 36 are the numbers from 1 to 36 without those from 1 to "
             },
             {
               "type": "inline_math",
-              "latex": "N"
-            },
-            {
-              "type": "text",
-              "text": " in terms of "
-            },
-            {
-              "type": "inline_math",
-              "latex": "d"
+              "latex": "m-1"
             },
             {
               "type": "text",
@@ -237,15 +369,15 @@
           "content": [
             {
               "type": "text",
-              "text": "An average cost of $1.00 per km means "
+              "text": "So "
             },
             {
               "type": "inline_math",
-              "latex": "N=d"
+              "latex": "\\frac{(m-1)m}{2}=666-630"
             },
             {
               "type": "text",
-              "text": "."
+              "text": ". Look for two consecutive whole numbers with that product."
             }
           ]
         }
@@ -257,20 +389,8 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "inline_math",
-              "latex": "a=9.20-10\\times0.6=3.2"
-            },
-            {
-              "type": "text",
-              "text": ", so "
-            },
-            {
-              "type": "inline_math",
-              "latex": "N=1.25(3.2+0.6d)=4+0.75d"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "type": "display_math",
+              "latex": "666-\\frac{(m-1)m}{2}=630"
             }
           ]
         },
@@ -280,8 +400,12 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "4+0.75d=d"
+              "type": "inline_math",
+              "latex": "(m-1)m=72=8\\times9"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -292,7 +416,7 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "d=16"
+              "latex": "m=9"
             }
           ]
         }

@@ -2443,7 +2443,7 @@
     "stem": [
       {
         "type": "text",
-        "text": "All the steps of a staircase have the same height and the same depth, and the staircase has gradient "
+        "text": "A staircase rises 2.52 m and has gradient "
       },
       {
         "type": "inline_math",
@@ -2451,15 +2451,7 @@
       },
       {
         "type": "text",
-        "text": ". If every step were 4 cm higher and 2 cm deeper, the gradient would be "
-      },
-      {
-        "type": "inline_math",
-        "latex": "\\frac{5}{6}"
-      },
-      {
-        "type": "text",
-        "text": "."
+        "text": ". All its steps have the same height and the same depth, and both are whole numbers of centimetres."
       }
     ],
     "parts": [
@@ -2469,7 +2461,7 @@
         "prompt": [
           {
             "type": "text",
-            "text": "Find the depth of each step, in cm."
+            "text": "No step may be more than 20 cm high. Find the fewest number of steps the staircase can have."
           }
         ],
         "marks": 3,
@@ -2478,18 +2470,12 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "28",
-          "canonical_latex": "28",
+          "canonical_answer": "14",
+          "canonical_latex": "14",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
-          "unit": {
-            "canonical": "cm",
-            "accepted": [
-              "cm"
-            ],
-            "required": false
-          }
+          "unit": null
         },
         "hints": [
           {
@@ -2497,7 +2483,31 @@
             "content": [
               {
                 "type": "text",
-                "text": "The gradient of the staircase is the height of one step divided by its depth."
+                "text": "Height : depth "
+              },
+              {
+                "type": "inline_math",
+                "latex": "=3:4"
+              },
+              {
+                "type": "text",
+                "text": " with whole numbers, so the height is "
+              },
+              {
+                "type": "inline_math",
+                "latex": "3k"
+              },
+              {
+                "type": "text",
+                "text": " cm and the depth "
+              },
+              {
+                "type": "inline_math",
+                "latex": "4k"
+              },
+              {
+                "type": "text",
+                "text": " cm."
               }
             ]
           },
@@ -2506,15 +2516,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Call the depth "
-              },
-              {
-                "type": "inline_math",
-                "latex": "4k"
-              },
-              {
-                "type": "text",
-                "text": " cm and the height "
+                "text": "The height "
               },
               {
                 "type": "inline_math",
@@ -2522,7 +2524,7 @@
               },
               {
                 "type": "text",
-                "text": " cm, then use the new gradient."
+                "text": " must divide 252 exactly. Fewest steps means the tallest step allowed."
               }
             ]
           }
@@ -2541,7 +2543,7 @@
               },
               {
                 "type": "text",
-                "text": ", depth "
+                "text": " cm, depth "
               },
               {
                 "type": "inline_math",
@@ -2549,11 +2551,19 @@
               },
               {
                 "type": "text",
-                "text": ": "
+                "text": " cm, and "
               },
               {
                 "type": "inline_math",
-                "latex": "\\frac{3k+4}{4k+2}=\\frac{5}{6}"
+                "latex": "3k"
+              },
+              {
+                "type": "text",
+                "text": " divides "
+              },
+              {
+                "type": "inline_math",
+                "latex": "252=2^2\\times3^2\\times7"
               },
               {
                 "type": "text",
@@ -2567,8 +2577,8 @@
             "position": 2,
             "content": [
               {
-                "type": "display_math",
-                "latex": "18k+24=20k+10,\\quad k=7"
+                "type": "text",
+                "text": "Multiples of 3 up to 20 that divide 252: 3, 6, 9, 12, 18. The tallest is 18 cm."
               }
             ],
             "mark_type": "M",
@@ -2578,16 +2588,8 @@
             "position": 3,
             "content": [
               {
-                "type": "text",
-                "text": "Depth "
-              },
-              {
-                "type": "inline_math",
-                "latex": "=4\\times7=28"
-              },
-              {
-                "type": "text",
-                "text": " cm."
+                "type": "display_math",
+                "latex": "252\\div18=14"
               }
             ],
             "mark_type": "A",
@@ -2601,7 +2603,15 @@
         "prompt": [
           {
             "type": "text",
-            "text": "The staircase rises 2.52 m in total. Find the horizontal distance it covers, in m."
+            "text": "A second staircase also rises 2.52 m with gradient "
+          },
+          {
+            "type": "inline_math",
+            "latex": "\\frac{3}{4}"
+          },
+          {
+            "type": "text",
+            "text": " and whole-centimetre steps, but each step is between 25 cm and 30 cm deep. How many steps does it have?"
           }
         ],
         "marks": 2,
@@ -2610,18 +2620,12 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "84/25",
-          "canonical_latex": "3.36",
+          "canonical_answer": "12",
+          "canonical_latex": "12",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
-          "unit": {
-            "canonical": "m",
-            "accepted": [
-              "m"
-            ],
-            "required": false
-          }
+          "unit": null
         },
         "hints": [
           {
@@ -2629,7 +2633,15 @@
             "content": [
               {
                 "type": "text",
-                "text": "The whole staircase has the same gradient as one step."
+                "text": "The depth "
+              },
+              {
+                "type": "inline_math",
+                "latex": "4k"
+              },
+              {
+                "type": "text",
+                "text": " is a multiple of 4 between 25 and 30."
               }
             ]
           },
@@ -2638,23 +2650,15 @@
             "content": [
               {
                 "type": "text",
-                "text": "Horizontal distance "
+                "text": "Then check that the height "
               },
               {
                 "type": "inline_math",
-                "latex": "="
+                "latex": "3k"
               },
               {
                 "type": "text",
-                "text": " rise "
-              },
-              {
-                "type": "inline_math",
-                "latex": "\\div"
-              },
-              {
-                "type": "text",
-                "text": " gradient."
+                "text": " divides 252."
               }
             ]
           }
@@ -2664,8 +2668,16 @@
             "position": 1,
             "content": [
               {
-                "type": "display_math",
-                "latex": "\\frac{2.52}{\\text{run}}=\\frac{3}{4}"
+                "type": "text",
+                "text": "Depth 28 cm, so "
+              },
+              {
+                "type": "inline_math",
+                "latex": "k=7"
+              },
+              {
+                "type": "text",
+                "text": " and the height is 21 cm (21 divides 252)."
               }
             ],
             "mark_type": "M",
@@ -2676,7 +2688,7 @@
             "content": [
               {
                 "type": "display_math",
-                "latex": "\\text{run}=2.52\\times\\frac{4}{3}=3.36"
+                "latex": "252\\div21=12"
               }
             ],
             "mark_type": "A",
