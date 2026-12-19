@@ -402,7 +402,7 @@ def test_review_catalogue_exposes_all_authored_questions_and_batch_membership():
         (REPOSITORY_ROOT / "backend_resources/question_bank/g3_math").glob("**/questions/*.json")
     )
 
-    assert len(catalogue.questions) == 1108
+    assert len(catalogue.questions) == 1112
     assert len(catalogue.review_questions) == len(authored_paths)
     assert catalogue.review_question_batches["n2-l1-001"] == "g3-sec1-n2-b001"
     assert catalogue.review_question_batches["n2-l1-007"] == "g3-sec1-n2-b002"

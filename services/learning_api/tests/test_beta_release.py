@@ -21,7 +21,7 @@ def test_two_course_catalogue_is_counted_whole_and_blocked_until_published():
 
     assert snapshot["topics"] == 19
     assert snapshot["lessons"] == 87
-    assert snapshot["questions"] == 2086
+    assert snapshot["questions"] == 2090
     assert [course["course_key"] for course in snapshot["courses"]] == [
         "g3-sec1-math",
         "g3-sec2-math",
