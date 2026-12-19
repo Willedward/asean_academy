@@ -9434,6 +9434,42 @@
         "title": "EnglishExamProfileSectionResponse",
         "type": "object"
       },
+      "EnglishFurtherReadingResponse": {
+        "additionalProperties": false,
+        "description": "A \"Liked this? Read more\" suggestion: enrichment only, never part of an answer.",
+        "properties": {
+          "note": {
+            "title": "Note",
+            "type": "string"
+          },
+          "source": {
+            "title": "Source",
+            "type": "string"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          },
+          "url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Url"
+          }
+        },
+        "required": [
+          "title",
+          "source",
+          "note"
+        ],
+        "title": "EnglishFurtherReadingResponse",
+        "type": "object"
+      },
       "EnglishHintResponse": {
         "additionalProperties": false,
         "properties": {
@@ -9948,6 +9984,16 @@
           "attribution": {
             "title": "Attribution",
             "type": "string"
+          },
+          "further_reading": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/EnglishFurtherReadingResponse"
+              },
+              {
+                "type": "null"
+              }
+            ]
           },
           "paragraphs": {
             "items": {
