@@ -1,0 +1,333 @@
+{
+  "schema_version": "1.0.0",
+  "revision": 1,
+  "stable_key": "s1-l4-758",
+  "bank_key": "g3-sec2-s1-v1",
+  "curriculum_version": "g3_math_v1_draft",
+  "school_level": "secondary_2",
+  "topic_code": "S1",
+  "primary_outcome": "1.5",
+  "title": "Late test scripts",
+  "difficulty": 4,
+  "calculator_allowed": false,
+  "question_type": "structured",
+  "status": "draft",
+  "stem": [
+    {
+      "type": "text",
+      "text": "The stem-and-leaf diagram shows the test marks of 15 students."
+    },
+    {
+      "type": "asset_ref",
+      "asset_key": "s1-l4-758-diagram"
+    }
+  ],
+  "parts": [
+    {
+      "position": 1,
+      "label": "a",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Find the mean mark."
+        }
+      ],
+      "marks": 2,
+      "primary_outcome": "1.5",
+      "secondary_outcomes": [],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "66",
+        "canonical_latex": "66",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "hints": [
+        {
+          "stage": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Add the 15 marks."
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Divide the total by 15."
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "The marks add up to 990."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "mark_type": "A",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "display_math",
+              "latex": "990\\div15=66"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "position": 2,
+      "label": "b",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Some more students then take the test, and each of them scores 90. The mean mark of all the students becomes 70. How many more students take the test?"
+        }
+      ],
+      "marks": 3,
+      "primary_outcome": "1.8",
+      "secondary_outcomes": [],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "3",
+        "canonical_latex": "3",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "hints": [
+        {
+          "stage": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Let "
+            },
+            {
+              "type": "inline_math",
+              "latex": "k"
+            },
+            {
+              "type": "text",
+              "text": " more students take the test. The new total is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "990+90k"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Solve "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{990+90k}{15+k}=70"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "display_math",
+              "latex": "990+90k=70(15+k)"
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "display_math",
+              "latex": "20k=60"
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "mark_type": "A",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "display_math",
+              "latex": "k=3"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "total_marks": 5,
+  "assets": [
+    {
+      "asset_key": "s1-l4-758-diagram",
+      "kind": "chart",
+      "format": "svg",
+      "path": "assets/s1-l4-758-diagram.svg",
+      "alt_text": "Stem-and-leaf diagram. stem 4, leaves 8; stem 5, leaves 2 5 7 9; stem 6, leaves 1 3 6 8; stem 7, leaves 0 2 4 9; stem 8, leaves 1 5. Key: 4|8 means 48.",
+      "generation_spec": {
+        "renderer": "nextscholar-data-chart-svg-v1",
+        "diagram_kind": "stem_leaf",
+        "question_key": "s1-l4-758",
+        "outcome": "1.5",
+        "template": "stem_leaf",
+        "inputs": {
+          "rows": [
+            {
+              "stem": 4,
+              "leaves": [
+                8
+              ]
+            },
+            {
+              "stem": 5,
+              "leaves": [
+                2,
+                5,
+                7,
+                9
+              ]
+            },
+            {
+              "stem": 6,
+              "leaves": [
+                1,
+                3,
+                6,
+                8
+              ]
+            },
+            {
+              "stem": 7,
+              "leaves": [
+                0,
+                2,
+                4,
+                9
+              ]
+            },
+            {
+              "stem": 8,
+              "leaves": [
+                1,
+                5
+              ]
+            }
+          ],
+          "key": "4|8 means 48",
+          "title": "Test marks"
+        },
+        "viewbox": [
+          720,
+          480
+        ],
+        "chart_marks": [
+          {
+            "key": "row-0",
+            "kind": "stem-leaf-row",
+            "value": "4|8",
+            "tag": "text",
+            "geometry": {
+              "x": "335",
+              "y": "125"
+            }
+          },
+          {
+            "key": "row-1",
+            "kind": "stem-leaf-row",
+            "value": "5|2 5 7 9",
+            "tag": "text",
+            "geometry": {
+              "x": "335",
+              "y": "183"
+            }
+          },
+          {
+            "key": "row-2",
+            "kind": "stem-leaf-row",
+            "value": "6|1 3 6 8",
+            "tag": "text",
+            "geometry": {
+              "x": "335",
+              "y": "241"
+            }
+          },
+          {
+            "key": "row-3",
+            "kind": "stem-leaf-row",
+            "value": "7|0 2 4 9",
+            "tag": "text",
+            "geometry": {
+              "x": "335",
+              "y": "299"
+            }
+          },
+          {
+            "key": "row-4",
+            "kind": "stem-leaf-row",
+            "value": "8|1 5",
+            "tag": "text",
+            "geometry": {
+              "x": "335",
+              "y": "357"
+            }
+          }
+        ],
+        "chart_ticks": [],
+        "forbidden_visible_labels": [],
+        "min_phone_font_px": 12.43
+      },
+      "sha256": "12755bf831edec522e3ea0748bf4b62ccee490f848012805da00a2d1203bb692",
+      "width": 720,
+      "height": 480
+    }
+  ],
+  "provenance": {
+    "authoring_method": "original_generated",
+    "style_references": [
+      "Approved December maths pilot",
+      "Singapore Sec 2 Express end-of-year paper style (structure only; no items copied)"
+    ],
+    "created_at": "2026-12-15T00:00:00Z",
+    "authored_by": "Claude",
+    "reviewed_at": null,
+    "reviewed_by": null,
+    "review_notes": null
+  }
+}

@@ -1,0 +1,277 @@
+{
+  "schema_version": "1.0.0",
+  "revision": 1,
+  "stable_key": "n5-l4-764",
+  "bank_key": "g3-sec2-n5-v1",
+  "curriculum_version": "g3_math_v1_draft",
+  "school_level": "secondary_2",
+  "topic_code": "N5",
+  "primary_outcome": "5.9",
+  "title": "Matching an expansion",
+  "difficulty": 4,
+  "calculator_allowed": false,
+  "question_type": "structured",
+  "status": "draft",
+  "stem": [
+    {
+      "type": "inline_math",
+      "latex": "(2x+p)(x-q)=2x^2-x-15"
+    },
+    {
+      "type": "text",
+      "text": " for all values of "
+    },
+    {
+      "type": "inline_math",
+      "latex": "x"
+    },
+    {
+      "type": "text",
+      "text": ", where "
+    },
+    {
+      "type": "inline_math",
+      "latex": "p"
+    },
+    {
+      "type": "text",
+      "text": " and "
+    },
+    {
+      "type": "inline_math",
+      "latex": "q"
+    },
+    {
+      "type": "text",
+      "text": " are positive whole numbers."
+    }
+  ],
+  "parts": [
+    {
+      "position": 1,
+      "label": "a",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Find "
+        },
+        {
+          "type": "inline_math",
+          "latex": "q"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ],
+      "marks": 3,
+      "primary_outcome": "5.9",
+      "secondary_outcomes": [],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "3",
+        "canonical_latex": "3",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "hints": [
+        {
+          "stage": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Expand the left side: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "2x^2+(p-2q)x-pq"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "So "
+            },
+            {
+              "type": "inline_math",
+              "latex": "p-2q=-1"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "pq=15"
+            },
+            {
+              "type": "text",
+              "text": ". Substitute "
+            },
+            {
+              "type": "inline_math",
+              "latex": "p=2q-1"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "display_math",
+              "latex": "p-2q=-1,\\quad pq=15"
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "display_math",
+              "latex": "q(2q-1)=15,\\quad 2q^2-q-15=0"
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "mark_type": "A",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "inline_math",
+              "latex": "(2q+5)(q-3)=0"
+            },
+            {
+              "type": "text",
+              "text": ", so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "q=3"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "position": 2,
+      "label": "b",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Hence solve "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2x^2-x-15=0"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ],
+      "marks": 2,
+      "primary_outcome": "5.14",
+      "secondary_outcomes": [],
+      "response": {
+        "type": "algebraic_expression",
+        "comparison_mode": "ordered_numeric_list",
+        "canonical_expression": "[-2.5,3]",
+        "canonical_latex": "-2.5,\\;3",
+        "variables": [],
+        "domain_constraints": [],
+        "accepted_equivalents": [],
+        "checker_config": {
+          "order": "ascending",
+          "allow_equivalent_fractions": true
+        }
+      },
+      "hints": [
+        {
+          "stage": 1,
+          "content": [
+            {
+              "type": "inline_math",
+              "latex": "2x^2-x-15=(2x+5)(x-3)"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Set each factor equal to zero."
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "display_math",
+              "latex": "(2x+5)(x-3)=0"
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "mark_type": "A",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "display_math",
+              "latex": "x=-2.5\\text{ or }x=3"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "total_marks": 5,
+  "assets": [],
+  "provenance": {
+    "authoring_method": "original_generated",
+    "style_references": [
+      "Approved December maths pilot",
+      "Singapore Sec 2 Express end-of-year paper style (structure only; no items copied)"
+    ],
+    "created_at": "2026-12-15T00:00:00Z",
+    "authored_by": "Claude",
+    "reviewed_at": null,
+    "reviewed_by": null,
+    "review_notes": null
+  }
+}

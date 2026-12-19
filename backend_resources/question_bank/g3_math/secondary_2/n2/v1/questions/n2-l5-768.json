@@ -1,0 +1,354 @@
+{
+  "schema_version": "1.0.0",
+  "revision": 1,
+  "stable_key": "n2-l5-768",
+  "bank_key": "g3-sec2-n2-v1",
+  "curriculum_version": "g3_math_v1_draft",
+  "school_level": "secondary_2",
+  "topic_code": "N2",
+  "primary_outcome": "2.5",
+  "title": "Sharing a boat",
+  "difficulty": 5,
+  "calculator_allowed": false,
+  "question_type": "structured",
+  "status": "draft",
+  "stem": [
+    {
+      "type": "text",
+      "text": "A group of friends share the cost of renting a boat for \\$360 equally. If 3 more friends had joined, each person would have paid \\$20 less."
+    }
+  ],
+  "parts": [
+    {
+      "position": 1,
+      "label": "a",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "How many friends are in the group?"
+        }
+      ],
+      "marks": 4,
+      "primary_outcome": "2.5",
+      "secondary_outcomes": [],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "6",
+        "canonical_latex": "6",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "hints": [
+        {
+          "stage": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Let there be "
+            },
+            {
+              "type": "inline_math",
+              "latex": "n"
+            },
+            {
+              "type": "text",
+              "text": " friends. Each pays "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{360}{n}"
+            },
+            {
+              "type": "text",
+              "text": " dollars."
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Solve "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{360}{n}-\\frac{360}{n+3}=20"
+            },
+            {
+              "type": "text",
+              "text": ". Multiply through by "
+            },
+            {
+              "type": "inline_math",
+              "latex": "n(n+3)"
+            },
+            {
+              "type": "text",
+              "text": " and factorise."
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "display_math",
+              "latex": "\\frac{360}{n}-\\frac{360}{n+3}=20"
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "display_math",
+              "latex": "1\\,080=20n(n+3),\\quad n^2+3n-54=0"
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "display_math",
+              "latex": "(n+9)(n-6)=0"
+            }
+          ]
+        },
+        {
+          "position": 4,
+          "mark_type": "A",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "inline_math",
+              "latex": "n>0"
+            },
+            {
+              "type": "text",
+              "text": ", so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "n=6"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "position": 2,
+      "label": "b",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "What is the smallest number of extra friends who must join the group so that each person pays at most \\$25?"
+        }
+      ],
+      "marks": 2,
+      "primary_outcome": "2.5",
+      "secondary_outcomes": [],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "9",
+        "canonical_latex": "9",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "hints": [
+        {
+          "stage": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "With "
+            },
+            {
+              "type": "inline_math",
+              "latex": "m"
+            },
+            {
+              "type": "text",
+              "text": " people in all, each pays "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{360}{m}"
+            },
+            {
+              "type": "text",
+              "text": ". Solve "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{360}{m}\\le25"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "inline_math",
+              "latex": "m"
+            },
+            {
+              "type": "text",
+              "text": " must be a whole number. Subtract the original group."
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "inline_math",
+              "latex": "m\\ge14.4"
+            },
+            {
+              "type": "text",
+              "text": ", so at least 15 people."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "mark_type": "A",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "display_math",
+              "latex": "15-6=9"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "position": 3,
+      "label": "c",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "In the end 9 friends went, and each paid \\$32 after the boat company gave a discount on the \\$360. Find the discount as a percentage of \\$360."
+        }
+      ],
+      "marks": 2,
+      "primary_outcome": "2.5",
+      "secondary_outcomes": [],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "20",
+        "canonical_latex": "20",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": {
+          "canonical": "%",
+          "accepted": [
+            "%"
+          ],
+          "required": false
+        }
+      },
+      "hints": [
+        {
+          "stage": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Find the total that the 9 friends paid."
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Discount = "
+            },
+            {
+              "type": "inline_math",
+              "latex": "360-"
+            },
+            {
+              "type": "text",
+              "text": " total paid. Write it as a percentage of 360."
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "inline_math",
+              "latex": "9\\times32=288"
+            },
+            {
+              "type": "text",
+              "text": ", so the discount is \\$72."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "mark_type": "A",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "display_math",
+              "latex": "\\frac{72}{360}\\times100=20"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "total_marks": 8,
+  "assets": [],
+  "provenance": {
+    "authoring_method": "original_generated",
+    "style_references": [
+      "Approved December maths pilot",
+      "Singapore Sec 2 Express end-of-year paper style (structure only; no items copied)"
+    ],
+    "created_at": "2026-12-15T00:00:00Z",
+    "authored_by": "Claude",
+    "reviewed_at": null,
+    "reviewed_by": null,
+    "review_notes": null
+  }
+}

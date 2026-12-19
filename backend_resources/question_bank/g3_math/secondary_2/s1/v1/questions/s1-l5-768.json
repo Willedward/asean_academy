@@ -1,0 +1,654 @@
+{
+  "schema_version": "1.0.0",
+  "revision": 1,
+  "stable_key": "s1-l5-768",
+  "bank_key": "g3-sec2-s1-v1",
+  "curriculum_version": "g3_math_v1_draft",
+  "school_level": "secondary_2",
+  "topic_code": "S1",
+  "primary_outcome": "1.5",
+  "title": "A smudged dot diagram",
+  "difficulty": 5,
+  "calculator_allowed": false,
+  "question_type": "structured",
+  "status": "draft",
+  "stem": [
+    {
+      "type": "text",
+      "text": "Some students were asked how many brothers and sisters they have. The dot diagram shows the answers of 18 of them. The dots for the "
+    },
+    {
+      "type": "inline_math",
+      "latex": "k"
+    },
+    {
+      "type": "text",
+      "text": " students who have 4 brothers and sisters have been rubbed out. The mean for all the students is 2."
+    },
+    {
+      "type": "asset_ref",
+      "asset_key": "s1-l5-768-diagram"
+    }
+  ],
+  "parts": [
+    {
+      "position": 1,
+      "label": "a",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Find "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ],
+      "marks": 3,
+      "primary_outcome": "1.5",
+      "secondary_outcomes": [],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "4",
+        "canonical_latex": "4",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "hints": [
+        {
+          "stage": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "The 18 students shown have "
+            },
+            {
+              "type": "inline_math",
+              "latex": "0(3)+1(6)+2(5)+3(4)=28"
+            },
+            {
+              "type": "text",
+              "text": " brothers and sisters in all."
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Solve "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{28+4k}{18+k}=2"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Shown total: 28."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "display_math",
+              "latex": "28+4k=36+2k"
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "mark_type": "A",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "display_math",
+              "latex": "k=4"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "position": 2,
+      "label": "b",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Find the median for all the students."
+        }
+      ],
+      "marks": 1,
+      "primary_outcome": "1.8",
+      "secondary_outcomes": [],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "2",
+        "canonical_latex": "2",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "hints": [
+        {
+          "stage": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "There are 22 students, so the median is between the 11th and 12th answers."
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Count the dots from the left."
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "mark_type": "B",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "The 10th to 14th answers are 2, so the median is 2."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "position": 3,
+      "label": "c",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Some more students, each with no brothers or sisters, are asked. What is the smallest number of them that makes the median for everyone equal to 1?"
+        }
+      ],
+      "marks": 3,
+      "primary_outcome": "1.8",
+      "secondary_outcomes": [],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "5",
+        "canonical_latex": "5",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "hints": [
+        {
+          "stage": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Adding "
+            },
+            {
+              "type": "inline_math",
+              "latex": "z"
+            },
+            {
+              "type": "text",
+              "text": " zeros puts the answer 1 in places "
+            },
+            {
+              "type": "inline_math",
+              "latex": "4+z"
+            },
+            {
+              "type": "text",
+              "text": " to "
+            },
+            {
+              "type": "inline_math",
+              "latex": "9+z"
+            },
+            {
+              "type": "text",
+              "text": " when the answers are put in order."
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "The middle place of "
+            },
+            {
+              "type": "inline_math",
+              "latex": "22+z"
+            },
+            {
+              "type": "text",
+              "text": " answers must lie in that range. Try the smallest "
+            },
+            {
+              "type": "inline_math",
+              "latex": "z"
+            },
+            {
+              "type": "text",
+              "text": " that works, both odd and even totals."
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "The 1s fill places "
+            },
+            {
+              "type": "inline_math",
+              "latex": "4+z"
+            },
+            {
+              "type": "text",
+              "text": " to "
+            },
+            {
+              "type": "inline_math",
+              "latex": "9+z"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "For an odd total, the middle place "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{23+z}{2}\\le9+z"
+            },
+            {
+              "type": "text",
+              "text": " gives "
+            },
+            {
+              "type": "inline_math",
+              "latex": "z\\ge5"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "mark_type": "A",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "inline_math",
+              "latex": "z=5"
+            },
+            {
+              "type": "text",
+              "text": ": 27 answers, the 14th is 1. ("
+            },
+            {
+              "type": "inline_math",
+              "latex": "z=4"
+            },
+            {
+              "type": "text",
+              "text": " gives the 13th and 14th as 1 and 2, median 1.5.)"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "total_marks": 7,
+  "assets": [
+    {
+      "asset_key": "s1-l5-768-diagram",
+      "kind": "chart",
+      "format": "svg",
+      "path": "assets/s1-l5-768-diagram.svg",
+      "alt_text": "Dot diagram of 0, 0, 0, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 3, 3, 3, 3.",
+      "generation_spec": {
+        "renderer": "nextscholar-data-chart-svg-v1",
+        "diagram_kind": "dot_plot",
+        "question_key": "s1-l5-768",
+        "outcome": "1.5",
+        "template": "dot_plot",
+        "inputs": {
+          "values": [
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            2.0,
+            2.0,
+            2.0,
+            2.0,
+            2.0,
+            3.0,
+            3.0,
+            3.0,
+            3.0
+          ],
+          "x_min": 0,
+          "x_max": 4
+        },
+        "viewbox": [
+          720,
+          480
+        ],
+        "chart_marks": [
+          {
+            "key": "dot-0",
+            "kind": "dot",
+            "value": "0",
+            "tag": "circle",
+            "geometry": {
+              "cx": "80",
+              "cy": "357",
+              "r": "9"
+            }
+          },
+          {
+            "key": "dot-1",
+            "kind": "dot",
+            "value": "0",
+            "tag": "circle",
+            "geometry": {
+              "cx": "80",
+              "cy": "323",
+              "r": "9"
+            }
+          },
+          {
+            "key": "dot-2",
+            "kind": "dot",
+            "value": "0",
+            "tag": "circle",
+            "geometry": {
+              "cx": "80",
+              "cy": "289",
+              "r": "9"
+            }
+          },
+          {
+            "key": "dot-3",
+            "kind": "dot",
+            "value": "1",
+            "tag": "circle",
+            "geometry": {
+              "cx": "230",
+              "cy": "357",
+              "r": "9"
+            }
+          },
+          {
+            "key": "dot-4",
+            "kind": "dot",
+            "value": "1",
+            "tag": "circle",
+            "geometry": {
+              "cx": "230",
+              "cy": "323",
+              "r": "9"
+            }
+          },
+          {
+            "key": "dot-5",
+            "kind": "dot",
+            "value": "1",
+            "tag": "circle",
+            "geometry": {
+              "cx": "230",
+              "cy": "289",
+              "r": "9"
+            }
+          },
+          {
+            "key": "dot-6",
+            "kind": "dot",
+            "value": "1",
+            "tag": "circle",
+            "geometry": {
+              "cx": "230",
+              "cy": "255",
+              "r": "9"
+            }
+          },
+          {
+            "key": "dot-7",
+            "kind": "dot",
+            "value": "1",
+            "tag": "circle",
+            "geometry": {
+              "cx": "230",
+              "cy": "221",
+              "r": "9"
+            }
+          },
+          {
+            "key": "dot-8",
+            "kind": "dot",
+            "value": "1",
+            "tag": "circle",
+            "geometry": {
+              "cx": "230",
+              "cy": "187",
+              "r": "9"
+            }
+          },
+          {
+            "key": "dot-9",
+            "kind": "dot",
+            "value": "2",
+            "tag": "circle",
+            "geometry": {
+              "cx": "380",
+              "cy": "357",
+              "r": "9"
+            }
+          },
+          {
+            "key": "dot-10",
+            "kind": "dot",
+            "value": "2",
+            "tag": "circle",
+            "geometry": {
+              "cx": "380",
+              "cy": "323",
+              "r": "9"
+            }
+          },
+          {
+            "key": "dot-11",
+            "kind": "dot",
+            "value": "2",
+            "tag": "circle",
+            "geometry": {
+              "cx": "380",
+              "cy": "289",
+              "r": "9"
+            }
+          },
+          {
+            "key": "dot-12",
+            "kind": "dot",
+            "value": "2",
+            "tag": "circle",
+            "geometry": {
+              "cx": "380",
+              "cy": "255",
+              "r": "9"
+            }
+          },
+          {
+            "key": "dot-13",
+            "kind": "dot",
+            "value": "2",
+            "tag": "circle",
+            "geometry": {
+              "cx": "380",
+              "cy": "221",
+              "r": "9"
+            }
+          },
+          {
+            "key": "dot-14",
+            "kind": "dot",
+            "value": "3",
+            "tag": "circle",
+            "geometry": {
+              "cx": "530",
+              "cy": "357",
+              "r": "9"
+            }
+          },
+          {
+            "key": "dot-15",
+            "kind": "dot",
+            "value": "3",
+            "tag": "circle",
+            "geometry": {
+              "cx": "530",
+              "cy": "323",
+              "r": "9"
+            }
+          },
+          {
+            "key": "dot-16",
+            "kind": "dot",
+            "value": "3",
+            "tag": "circle",
+            "geometry": {
+              "cx": "530",
+              "cy": "289",
+              "r": "9"
+            }
+          },
+          {
+            "key": "dot-17",
+            "kind": "dot",
+            "value": "3",
+            "tag": "circle",
+            "geometry": {
+              "cx": "530",
+              "cy": "255",
+              "r": "9"
+            }
+          }
+        ],
+        "chart_ticks": [
+          {
+            "key": "x:0",
+            "axis": "x",
+            "value": "0",
+            "position": "80",
+            "label": "0"
+          },
+          {
+            "key": "x:1",
+            "axis": "x",
+            "value": "1",
+            "position": "230",
+            "label": "1"
+          },
+          {
+            "key": "x:2",
+            "axis": "x",
+            "value": "2",
+            "position": "380",
+            "label": "2"
+          },
+          {
+            "key": "x:3",
+            "axis": "x",
+            "value": "3",
+            "position": "530",
+            "label": "3"
+          },
+          {
+            "key": "x:4",
+            "axis": "x",
+            "value": "4",
+            "position": "680",
+            "label": "4"
+          }
+        ],
+        "forbidden_visible_labels": [],
+        "min_phone_font_px": 12.43
+      },
+      "sha256": "ddf77d49201676d722adb2a978f3c4315d2ccaf0b2dd24596894a35f535b86f2",
+      "width": 720,
+      "height": 480
+    }
+  ],
+  "provenance": {
+    "authoring_method": "original_generated",
+    "style_references": [
+      "Approved December maths pilot",
+      "Singapore Sec 2 Express end-of-year paper style (structure only; no items copied)"
+    ],
+    "created_at": "2026-12-15T00:00:00Z",
+    "authored_by": "Claude",
+    "reviewed_at": null,
+    "reviewed_by": null,
+    "review_notes": null
+  }
+}

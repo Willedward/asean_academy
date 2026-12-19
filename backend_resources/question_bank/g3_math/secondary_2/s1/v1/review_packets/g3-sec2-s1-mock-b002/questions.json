@@ -1,0 +1,2815 @@
+[
+  {
+    "schema_version": "1.0.0",
+    "revision": 1,
+    "stable_key": "s1-l5-757",
+    "bank_key": "g3-sec2-s1-v1",
+    "curriculum_version": "g3_math_v1_draft",
+    "school_level": "secondary_2",
+    "topic_code": "S1",
+    "primary_outcome": "1.10",
+    "title": "Distances to school",
+    "difficulty": 5,
+    "calculator_allowed": false,
+    "question_type": "structured",
+    "status": "draft",
+    "stem": [
+      {
+        "type": "text",
+        "text": "The distances, "
+      },
+      {
+        "type": "inline_math",
+        "latex": "d"
+      },
+      {
+        "type": "text",
+        "text": " km, that some students travel to school are grouped as follows: "
+      },
+      {
+        "type": "inline_math",
+        "latex": "0<d\\le10"
+      },
+      {
+        "type": "text",
+        "text": ": "
+      },
+      {
+        "type": "inline_math",
+        "latex": "x"
+      },
+      {
+        "type": "text",
+        "text": " students; "
+      },
+      {
+        "type": "inline_math",
+        "latex": "10<d\\le20"
+      },
+      {
+        "type": "text",
+        "text": ": "
+      },
+      {
+        "type": "inline_math",
+        "latex": "2x"
+      },
+      {
+        "type": "text",
+        "text": " students; "
+      },
+      {
+        "type": "inline_math",
+        "latex": "20<d\\le30"
+      },
+      {
+        "type": "text",
+        "text": ": 15 students; "
+      },
+      {
+        "type": "inline_math",
+        "latex": "30<d\\le40"
+      },
+      {
+        "type": "text",
+        "text": ": "
+      },
+      {
+        "type": "inline_math",
+        "latex": "x+3"
+      },
+      {
+        "type": "text",
+        "text": " students. The estimated mean distance is 20 km."
+      }
+    ],
+    "parts": [
+      {
+        "position": 1,
+        "label": "a",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "Find "
+          },
+          {
+            "type": "inline_math",
+            "latex": "x"
+          },
+          {
+            "type": "text",
+            "text": "."
+          }
+        ],
+        "marks": 4,
+        "primary_outcome": "1.10",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "12",
+          "canonical_latex": "12",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": null
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Use the mid-values 5, 15, 25 and 35. The number of students is "
+              },
+              {
+                "type": "inline_math",
+                "latex": "4x+18"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Solve "
+              },
+              {
+                "type": "inline_math",
+                "latex": "5x+15(2x)+25(15)+35(x+3)=20(4x+18)"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Estimated total: "
+              },
+              {
+                "type": "inline_math",
+                "latex": "70x+480"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "display_math",
+                "latex": "70x+480=20(4x+18)"
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 3,
+            "content": [
+              {
+                "type": "display_math",
+                "latex": "10x=120"
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 4,
+            "content": [
+              {
+                "type": "display_math",
+                "latex": "x=12"
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
+      },
+      {
+        "position": 2,
+        "label": "b",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "Some more students, all in the class "
+          },
+          {
+            "type": "inline_math",
+            "latex": "30<d\\le40"
+          },
+          {
+            "type": "text",
+            "text": ", are added to the data. The estimated mean distance becomes 24 km. How many students are added?"
+          }
+        ],
+        "marks": 3,
+        "primary_outcome": "1.10",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "24",
+          "canonical_latex": "24",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": null
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "There are 66 students at first, with estimated total "
+              },
+              {
+                "type": "inline_math",
+                "latex": "20\\times66=1\\,320"
+              },
+              {
+                "type": "text",
+                "text": " km."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Let "
+              },
+              {
+                "type": "inline_math",
+                "latex": "n"
+              },
+              {
+                "type": "text",
+                "text": " students be added, each with mid-value 35. Solve "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\frac{1\\,320+35n}{66+n}=24"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "display_math",
+                "latex": "1\\,320+35n=24(66+n)"
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "display_math",
+                "latex": "11n=264"
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 3,
+            "content": [
+              {
+                "type": "display_math",
+                "latex": "n=24"
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
+      },
+      {
+        "position": 3,
+        "label": "c",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "After the students are added, the median distance lies in the class "
+          },
+          {
+            "type": "inline_math",
+            "latex": "c<d\\le c+10"
+          },
+          {
+            "type": "text",
+            "text": ". Find "
+          },
+          {
+            "type": "inline_math",
+            "latex": "c"
+          },
+          {
+            "type": "text",
+            "text": "."
+          }
+        ],
+        "marks": 1,
+        "primary_outcome": "1.10",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "20",
+          "canonical_latex": "20",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": null
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "There are now 90 students, so the median is between the 45th and 46th distances."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "The running totals are 12, 36, 51 and 90."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "The 45th and 46th distances are in "
+              },
+              {
+                "type": "inline_math",
+                "latex": "20<d\\le30"
+              },
+              {
+                "type": "text",
+                "text": ", so "
+              },
+              {
+                "type": "inline_math",
+                "latex": "c=20"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ],
+            "mark_type": "B",
+            "mark_value": 1
+          }
+        ]
+      }
+    ],
+    "total_marks": 8,
+    "assets": [],
+    "provenance": {
+      "authoring_method": "original_generated",
+      "style_references": [
+        "Approved December maths pilot",
+        "Singapore Sec 2 Express end-of-year paper style (structure only; no items copied)"
+      ],
+      "created_at": "2026-12-15T00:00:00Z",
+      "authored_by": "Claude",
+      "reviewed_at": null,
+      "reviewed_by": null,
+      "review_notes": null
+    }
+  },
+  {
+    "schema_version": "1.0.0",
+    "revision": 1,
+    "stable_key": "s1-l4-758",
+    "bank_key": "g3-sec2-s1-v1",
+    "curriculum_version": "g3_math_v1_draft",
+    "school_level": "secondary_2",
+    "topic_code": "S1",
+    "primary_outcome": "1.5",
+    "title": "Late test scripts",
+    "difficulty": 4,
+    "calculator_allowed": false,
+    "question_type": "structured",
+    "status": "draft",
+    "stem": [
+      {
+        "type": "text",
+        "text": "The stem-and-leaf diagram shows the test marks of 15 students."
+      },
+      {
+        "type": "asset_ref",
+        "asset_key": "s1-l4-758-diagram"
+      }
+    ],
+    "parts": [
+      {
+        "position": 1,
+        "label": "a",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "Find the mean mark."
+          }
+        ],
+        "marks": 2,
+        "primary_outcome": "1.5",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "66",
+          "canonical_latex": "66",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": null
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Add the 15 marks."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Divide the total by 15."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "The marks add up to 990."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "display_math",
+                "latex": "990\\div15=66"
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
+      },
+      {
+        "position": 2,
+        "label": "b",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "Some more students then take the test, and each of them scores 90. The mean mark of all the students becomes 70. How many more students take the test?"
+          }
+        ],
+        "marks": 3,
+        "primary_outcome": "1.8",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "3",
+          "canonical_latex": "3",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": null
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Let "
+              },
+              {
+                "type": "inline_math",
+                "latex": "k"
+              },
+              {
+                "type": "text",
+                "text": " more students take the test. The new total is "
+              },
+              {
+                "type": "inline_math",
+                "latex": "990+90k"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Solve "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\frac{990+90k}{15+k}=70"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "display_math",
+                "latex": "990+90k=70(15+k)"
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "display_math",
+                "latex": "20k=60"
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 3,
+            "content": [
+              {
+                "type": "display_math",
+                "latex": "k=3"
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
+      }
+    ],
+    "total_marks": 5,
+    "assets": [
+      {
+        "asset_key": "s1-l4-758-diagram",
+        "kind": "chart",
+        "format": "svg",
+        "path": "assets/s1-l4-758-diagram.svg",
+        "alt_text": "Stem-and-leaf diagram. stem 4, leaves 8; stem 5, leaves 2 5 7 9; stem 6, leaves 1 3 6 8; stem 7, leaves 0 2 4 9; stem 8, leaves 1 5. Key: 4|8 means 48.",
+        "generation_spec": {
+          "renderer": "nextscholar-data-chart-svg-v1",
+          "diagram_kind": "stem_leaf",
+          "question_key": "s1-l4-758",
+          "outcome": "1.5",
+          "template": "stem_leaf",
+          "inputs": {
+            "rows": [
+              {
+                "stem": 4,
+                "leaves": [
+                  8
+                ]
+              },
+              {
+                "stem": 5,
+                "leaves": [
+                  2,
+                  5,
+                  7,
+                  9
+                ]
+              },
+              {
+                "stem": 6,
+                "leaves": [
+                  1,
+                  3,
+                  6,
+                  8
+                ]
+              },
+              {
+                "stem": 7,
+                "leaves": [
+                  0,
+                  2,
+                  4,
+                  9
+                ]
+              },
+              {
+                "stem": 8,
+                "leaves": [
+                  1,
+                  5
+                ]
+              }
+            ],
+            "key": "4|8 means 48",
+            "title": "Test marks"
+          },
+          "viewbox": [
+            720,
+            480
+          ],
+          "chart_marks": [
+            {
+              "key": "row-0",
+              "kind": "stem-leaf-row",
+              "value": "4|8",
+              "tag": "text",
+              "geometry": {
+                "x": "335",
+                "y": "125"
+              }
+            },
+            {
+              "key": "row-1",
+              "kind": "stem-leaf-row",
+              "value": "5|2 5 7 9",
+              "tag": "text",
+              "geometry": {
+                "x": "335",
+                "y": "183"
+              }
+            },
+            {
+              "key": "row-2",
+              "kind": "stem-leaf-row",
+              "value": "6|1 3 6 8",
+              "tag": "text",
+              "geometry": {
+                "x": "335",
+                "y": "241"
+              }
+            },
+            {
+              "key": "row-3",
+              "kind": "stem-leaf-row",
+              "value": "7|0 2 4 9",
+              "tag": "text",
+              "geometry": {
+                "x": "335",
+                "y": "299"
+              }
+            },
+            {
+              "key": "row-4",
+              "kind": "stem-leaf-row",
+              "value": "8|1 5",
+              "tag": "text",
+              "geometry": {
+                "x": "335",
+                "y": "357"
+              }
+            }
+          ],
+          "chart_ticks": [],
+          "forbidden_visible_labels": [],
+          "min_phone_font_px": 12.43
+        },
+        "sha256": "12755bf831edec522e3ea0748bf4b62ccee490f848012805da00a2d1203bb692",
+        "width": 720,
+        "height": 480
+      }
+    ],
+    "provenance": {
+      "authoring_method": "original_generated",
+      "style_references": [
+        "Approved December maths pilot",
+        "Singapore Sec 2 Express end-of-year paper style (structure only; no items copied)"
+      ],
+      "created_at": "2026-12-15T00:00:00Z",
+      "authored_by": "Claude",
+      "reviewed_at": null,
+      "reviewed_by": null,
+      "review_notes": null
+    }
+  },
+  {
+    "schema_version": "1.0.0",
+    "revision": 1,
+    "stable_key": "s1-l4-759",
+    "bank_key": "g3-sec2-s1-v1",
+    "curriculum_version": "g3_math_v1_draft",
+    "school_level": "secondary_2",
+    "topic_code": "S1",
+    "primary_outcome": "1.5",
+    "title": "Goals in a season",
+    "difficulty": 4,
+    "calculator_allowed": false,
+    "question_type": "structured",
+    "status": "draft",
+    "stem": [
+      {
+        "type": "text",
+        "text": "The dot diagram shows the number of goals a team scored in each of its 20 matches."
+      },
+      {
+        "type": "asset_ref",
+        "asset_key": "s1-l4-759-diagram"
+      }
+    ],
+    "parts": [
+      {
+        "position": 1,
+        "label": "a",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "Find the mean number of goals per match."
+          }
+        ],
+        "marks": 2,
+        "primary_outcome": "1.5",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "2.4",
+          "canonical_latex": "2.4",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": null
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Multiply each number of goals by its number of dots, then add."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Divide by 20."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "display_math",
+                "latex": "0(2)+1(4)+2(4)+3(6)+4(2)+5(2)=48"
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "display_math",
+                "latex": "48\\div20=2.4"
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
+      },
+      {
+        "position": 2,
+        "label": "b",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "The team then scores no goals in each of its next "
+          },
+          {
+            "type": "inline_math",
+            "latex": "n"
+          },
+          {
+            "type": "text",
+            "text": " matches. Find the smallest value of "
+          },
+          {
+            "type": "inline_math",
+            "latex": "n"
+          },
+          {
+            "type": "text",
+            "text": " for which the mean for all its matches is less than 2."
+          }
+        ],
+        "marks": 3,
+        "primary_outcome": "1.8",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "5",
+          "canonical_latex": "5",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": null
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "The total stays 48, and there are "
+              },
+              {
+                "type": "inline_math",
+                "latex": "20+n"
+              },
+              {
+                "type": "text",
+                "text": " matches."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Solve "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\frac{48}{20+n}<2"
+              },
+              {
+                "type": "text",
+                "text": ". "
+              },
+              {
+                "type": "inline_math",
+                "latex": "n"
+              },
+              {
+                "type": "text",
+                "text": " is a whole number."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "display_math",
+                "latex": "\\frac{48}{20+n}<2"
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "display_math",
+                "latex": "48<40+2n,\\quad n>4"
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 3,
+            "content": [
+              {
+                "type": "display_math",
+                "latex": "n=5"
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
+      }
+    ],
+    "total_marks": 5,
+    "assets": [
+      {
+        "asset_key": "s1-l4-759-diagram",
+        "kind": "chart",
+        "format": "svg",
+        "path": "assets/s1-l4-759-diagram.svg",
+        "alt_text": "Dot diagram of 0, 0, 1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 4, 4, 5, 5.",
+        "generation_spec": {
+          "renderer": "nextscholar-data-chart-svg-v1",
+          "diagram_kind": "dot_plot",
+          "question_key": "s1-l4-759",
+          "outcome": "1.5",
+          "template": "dot_plot",
+          "inputs": {
+            "values": [
+              0.0,
+              0.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              2.0,
+              2.0,
+              2.0,
+              2.0,
+              3.0,
+              3.0,
+              3.0,
+              3.0,
+              3.0,
+              3.0,
+              4.0,
+              4.0,
+              5.0,
+              5.0
+            ]
+          },
+          "viewbox": [
+            720,
+            480
+          ],
+          "chart_marks": [
+            {
+              "key": "dot-0",
+              "kind": "dot",
+              "value": "0",
+              "tag": "circle",
+              "geometry": {
+                "cx": "80",
+                "cy": "357",
+                "r": "9"
+              }
+            },
+            {
+              "key": "dot-1",
+              "kind": "dot",
+              "value": "0",
+              "tag": "circle",
+              "geometry": {
+                "cx": "80",
+                "cy": "323",
+                "r": "9"
+              }
+            },
+            {
+              "key": "dot-2",
+              "kind": "dot",
+              "value": "1",
+              "tag": "circle",
+              "geometry": {
+                "cx": "200",
+                "cy": "357",
+                "r": "9"
+              }
+            },
+            {
+              "key": "dot-3",
+              "kind": "dot",
+              "value": "1",
+              "tag": "circle",
+              "geometry": {
+                "cx": "200",
+                "cy": "323",
+                "r": "9"
+              }
+            },
+            {
+              "key": "dot-4",
+              "kind": "dot",
+              "value": "1",
+              "tag": "circle",
+              "geometry": {
+                "cx": "200",
+                "cy": "289",
+                "r": "9"
+              }
+            },
+            {
+              "key": "dot-5",
+              "kind": "dot",
+              "value": "1",
+              "tag": "circle",
+              "geometry": {
+                "cx": "200",
+                "cy": "255",
+                "r": "9"
+              }
+            },
+            {
+              "key": "dot-6",
+              "kind": "dot",
+              "value": "2",
+              "tag": "circle",
+              "geometry": {
+                "cx": "320",
+                "cy": "357",
+                "r": "9"
+              }
+            },
+            {
+              "key": "dot-7",
+              "kind": "dot",
+              "value": "2",
+              "tag": "circle",
+              "geometry": {
+                "cx": "320",
+                "cy": "323",
+                "r": "9"
+              }
+            },
+            {
+              "key": "dot-8",
+              "kind": "dot",
+              "value": "2",
+              "tag": "circle",
+              "geometry": {
+                "cx": "320",
+                "cy": "289",
+                "r": "9"
+              }
+            },
+            {
+              "key": "dot-9",
+              "kind": "dot",
+              "value": "2",
+              "tag": "circle",
+              "geometry": {
+                "cx": "320",
+                "cy": "255",
+                "r": "9"
+              }
+            },
+            {
+              "key": "dot-10",
+              "kind": "dot",
+              "value": "3",
+              "tag": "circle",
+              "geometry": {
+                "cx": "440",
+                "cy": "357",
+                "r": "9"
+              }
+            },
+            {
+              "key": "dot-11",
+              "kind": "dot",
+              "value": "3",
+              "tag": "circle",
+              "geometry": {
+                "cx": "440",
+                "cy": "323",
+                "r": "9"
+              }
+            },
+            {
+              "key": "dot-12",
+              "kind": "dot",
+              "value": "3",
+              "tag": "circle",
+              "geometry": {
+                "cx": "440",
+                "cy": "289",
+                "r": "9"
+              }
+            },
+            {
+              "key": "dot-13",
+              "kind": "dot",
+              "value": "3",
+              "tag": "circle",
+              "geometry": {
+                "cx": "440",
+                "cy": "255",
+                "r": "9"
+              }
+            },
+            {
+              "key": "dot-14",
+              "kind": "dot",
+              "value": "3",
+              "tag": "circle",
+              "geometry": {
+                "cx": "440",
+                "cy": "221",
+                "r": "9"
+              }
+            },
+            {
+              "key": "dot-15",
+              "kind": "dot",
+              "value": "3",
+              "tag": "circle",
+              "geometry": {
+                "cx": "440",
+                "cy": "187",
+                "r": "9"
+              }
+            },
+            {
+              "key": "dot-16",
+              "kind": "dot",
+              "value": "4",
+              "tag": "circle",
+              "geometry": {
+                "cx": "560",
+                "cy": "357",
+                "r": "9"
+              }
+            },
+            {
+              "key": "dot-17",
+              "kind": "dot",
+              "value": "4",
+              "tag": "circle",
+              "geometry": {
+                "cx": "560",
+                "cy": "323",
+                "r": "9"
+              }
+            },
+            {
+              "key": "dot-18",
+              "kind": "dot",
+              "value": "5",
+              "tag": "circle",
+              "geometry": {
+                "cx": "680",
+                "cy": "357",
+                "r": "9"
+              }
+            },
+            {
+              "key": "dot-19",
+              "kind": "dot",
+              "value": "5",
+              "tag": "circle",
+              "geometry": {
+                "cx": "680",
+                "cy": "323",
+                "r": "9"
+              }
+            }
+          ],
+          "chart_ticks": [
+            {
+              "key": "x:0",
+              "axis": "x",
+              "value": "0",
+              "position": "80",
+              "label": "0"
+            },
+            {
+              "key": "x:1",
+              "axis": "x",
+              "value": "1",
+              "position": "200",
+              "label": "1"
+            },
+            {
+              "key": "x:2",
+              "axis": "x",
+              "value": "2",
+              "position": "320",
+              "label": "2"
+            },
+            {
+              "key": "x:3",
+              "axis": "x",
+              "value": "3",
+              "position": "440",
+              "label": "3"
+            },
+            {
+              "key": "x:4",
+              "axis": "x",
+              "value": "4",
+              "position": "560",
+              "label": "4"
+            },
+            {
+              "key": "x:5",
+              "axis": "x",
+              "value": "5",
+              "position": "680",
+              "label": "5"
+            }
+          ],
+          "forbidden_visible_labels": [],
+          "min_phone_font_px": 12.43
+        },
+        "sha256": "ee5c7ea23c76a21384ea9e1560dc8d1bfe4ab46a98ad03959046d38951eb1fc7",
+        "width": 720,
+        "height": 480
+      }
+    ],
+    "provenance": {
+      "authoring_method": "original_generated",
+      "style_references": [
+        "Approved December maths pilot",
+        "Singapore Sec 2 Express end-of-year paper style (structure only; no items copied)"
+      ],
+      "created_at": "2026-12-15T00:00:00Z",
+      "authored_by": "Claude",
+      "reviewed_at": null,
+      "reviewed_by": null,
+      "review_notes": null
+    }
+  },
+  {
+    "schema_version": "1.0.0",
+    "revision": 1,
+    "stable_key": "s1-l4-760",
+    "bank_key": "g3-sec2-s1-v1",
+    "curriculum_version": "g3_math_v1_draft",
+    "school_level": "secondary_2",
+    "topic_code": "S1",
+    "primary_outcome": "1.7",
+    "title": "A stretched bar chart",
+    "difficulty": 4,
+    "calculator_allowed": false,
+    "question_type": "structured",
+    "status": "draft",
+    "stem": [
+      {
+        "type": "text",
+        "text": "A bar chart shows the sales of two phones. Its vertical axis starts at "
+      },
+      {
+        "type": "inline_math",
+        "latex": "s"
+      },
+      {
+        "type": "text",
+        "text": ", and each 1 cm of height stands for "
+      },
+      {
+        "type": "inline_math",
+        "latex": "u"
+      },
+      {
+        "type": "text",
+        "text": " phones. The bar for phone "
+      },
+      {
+        "type": "inline_math",
+        "latex": "A"
+      },
+      {
+        "type": "text",
+        "text": " is 2 cm tall and stands for 250 phones. The bar for phone "
+      },
+      {
+        "type": "inline_math",
+        "latex": "B"
+      },
+      {
+        "type": "text",
+        "text": " is 7 cm tall and stands for 350 phones."
+      }
+    ],
+    "parts": [
+      {
+        "position": 1,
+        "label": "a",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "Find "
+          },
+          {
+            "type": "inline_math",
+            "latex": "s"
+          },
+          {
+            "type": "text",
+            "text": "."
+          }
+        ],
+        "marks": 3,
+        "primary_outcome": "1.7",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "210",
+          "canonical_latex": "210",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": null
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Write two equations: "
+              },
+              {
+                "type": "inline_math",
+                "latex": "s+2u=250"
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "s+7u=350"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Subtract them to find "
+              },
+              {
+                "type": "inline_math",
+                "latex": "u"
+              },
+              {
+                "type": "text",
+                "text": " first."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "display_math",
+                "latex": "5u=100,\\quad u=20"
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "display_math",
+                "latex": "s+2(20)=250"
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 3,
+            "content": [
+              {
+                "type": "display_math",
+                "latex": "s=210"
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
+      },
+      {
+        "position": 2,
+        "label": "b",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "The bar for "
+          },
+          {
+            "type": "inline_math",
+            "latex": "B"
+          },
+          {
+            "type": "text",
+            "text": " looks 3.5 times as tall as the bar for "
+          },
+          {
+            "type": "inline_math",
+            "latex": "A"
+          },
+          {
+            "type": "text",
+            "text": ". By what percentage are the sales of "
+          },
+          {
+            "type": "inline_math",
+            "latex": "B"
+          },
+          {
+            "type": "text",
+            "text": " actually greater than the sales of "
+          },
+          {
+            "type": "inline_math",
+            "latex": "A"
+          },
+          {
+            "type": "text",
+            "text": "?"
+          }
+        ],
+        "marks": 2,
+        "primary_outcome": "1.7",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "40",
+          "canonical_latex": "40",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": {
+            "canonical": "%",
+            "accepted": [
+              "%"
+            ],
+            "required": false
+          }
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Compare the actual sales, 350 and 250."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Percentage increase = increase "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\div"
+              },
+              {
+                "type": "text",
+                "text": " original "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\times100\\%"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Increase: "
+              },
+              {
+                "type": "inline_math",
+                "latex": "350-250=100"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "display_math",
+                "latex": "\\frac{100}{250}\\times100\\%=40\\%"
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
+      }
+    ],
+    "total_marks": 5,
+    "assets": [],
+    "provenance": {
+      "authoring_method": "original_generated",
+      "style_references": [
+        "Approved December maths pilot",
+        "Singapore Sec 2 Express end-of-year paper style (structure only; no items copied)"
+      ],
+      "created_at": "2026-12-15T00:00:00Z",
+      "authored_by": "Claude",
+      "reviewed_at": null,
+      "reviewed_by": null,
+      "review_notes": null
+    }
+  },
+  {
+    "schema_version": "1.0.0",
+    "revision": 1,
+    "stable_key": "s1-l4-761",
+    "bank_key": "g3-sec2-s1-v1",
+    "curriculum_version": "g3_math_v1_draft",
+    "school_level": "secondary_2",
+    "topic_code": "S1",
+    "primary_outcome": "1.8",
+    "title": "A family's ages",
+    "difficulty": 4,
+    "calculator_allowed": false,
+    "question_type": "structured",
+    "status": "draft",
+    "stem": [
+      {
+        "type": "text",
+        "text": "Two years ago, the mean age of a family of four was 21 years. Since then a baby has been born, and the mean age of the five family members is now 18.6 years. Ages are counted in whole years."
+      }
+    ],
+    "parts": [
+      {
+        "position": 1,
+        "label": "a",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "How old is the baby now, in years?"
+          }
+        ],
+        "marks": 3,
+        "primary_outcome": "1.8",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "1",
+          "canonical_latex": "1",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": {
+            "canonical": "years",
+            "accepted": [
+              "years"
+            ],
+            "required": false
+          }
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Two years ago the four ages added up to "
+              },
+              {
+                "type": "inline_math",
+                "latex": "4\\times21=84"
+              },
+              {
+                "type": "text",
+                "text": ". Each person is now 2 years older."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "The five ages now add up to "
+              },
+              {
+                "type": "inline_math",
+                "latex": "5\\times18.6"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "The four ages now total "
+              },
+              {
+                "type": "inline_math",
+                "latex": "84+4\\times2=92"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "The five ages now total "
+              },
+              {
+                "type": "inline_math",
+                "latex": "5\\times18.6=93"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 3,
+            "content": [
+              {
+                "type": "display_math",
+                "latex": "93-92=1"
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
+      },
+      {
+        "position": 2,
+        "label": "b",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "In how many years' time will the mean age of the five family members be 23.6 years?"
+          }
+        ],
+        "marks": 2,
+        "primary_outcome": "1.8",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "5",
+          "canonical_latex": "5",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": {
+            "canonical": "years",
+            "accepted": [
+              "years"
+            ],
+            "required": false
+          }
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Each year the total of the five ages grows by 5."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "The total must reach "
+              },
+              {
+                "type": "inline_math",
+                "latex": "5\\times23.6=118"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "display_math",
+                "latex": "93+5t=118"
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "display_math",
+                "latex": "t=5"
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
+      }
+    ],
+    "total_marks": 5,
+    "assets": [],
+    "provenance": {
+      "authoring_method": "original_generated",
+      "style_references": [
+        "Approved December maths pilot",
+        "Singapore Sec 2 Express end-of-year paper style (structure only; no items copied)"
+      ],
+      "created_at": "2026-12-15T00:00:00Z",
+      "authored_by": "Claude",
+      "reviewed_at": null,
+      "reviewed_by": null,
+      "review_notes": null
+    }
+  },
+  {
+    "schema_version": "1.0.0",
+    "revision": 1,
+    "stable_key": "s1-l4-762",
+    "bank_key": "g3-sec2-s1-v1",
+    "curriculum_version": "g3_math_v1_draft",
+    "school_level": "secondary_2",
+    "topic_code": "S1",
+    "primary_outcome": "1.8",
+    "title": "When the mean equals the median",
+    "difficulty": 4,
+    "calculator_allowed": false,
+    "question_type": "structured",
+    "status": "draft",
+    "stem": [
+      {
+        "type": "text",
+        "text": "The numbers 4, 7, "
+      },
+      {
+        "type": "inline_math",
+        "latex": "x"
+      },
+      {
+        "type": "text",
+        "text": ", 12 and 15 are in order from smallest to largest. Their mean is equal to their median."
+      }
+    ],
+    "parts": [
+      {
+        "position": 1,
+        "label": "a",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "Find "
+          },
+          {
+            "type": "inline_math",
+            "latex": "x"
+          },
+          {
+            "type": "text",
+            "text": "."
+          }
+        ],
+        "marks": 3,
+        "primary_outcome": "1.8",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "9.5",
+          "canonical_latex": "9.5",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": null
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "The median of the five numbers is the middle one, "
+              },
+              {
+                "type": "inline_math",
+                "latex": "x"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Solve "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\frac{4+7+x+12+15}{5}=x"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "display_math",
+                "latex": "\\frac{38+x}{5}=x"
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "display_math",
+                "latex": "38+x=5x"
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 3,
+            "content": [
+              {
+                "type": "display_math",
+                "latex": "x=9.5"
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
+      },
+      {
+        "position": 2,
+        "label": "b",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "A sixth number is added, and the mean increases by 1. Find the median of the six numbers."
+          }
+        ],
+        "marks": 3,
+        "primary_outcome": "1.8",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "10.75",
+          "canonical_latex": "10.75",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": null
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "The six numbers have mean 10.5, so their total is 63. Find the sixth number."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Put the six numbers in order. The median is the mean of the 3rd and 4th."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "The sixth number is "
+              },
+              {
+                "type": "inline_math",
+                "latex": "63-47.5=15.5"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "In order: 4, 7, 9.5, 12, 15, 15.5."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 3,
+            "content": [
+              {
+                "type": "display_math",
+                "latex": "\\frac{9.5+12}{2}=10.75"
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
+      }
+    ],
+    "total_marks": 6,
+    "assets": [],
+    "provenance": {
+      "authoring_method": "original_generated",
+      "style_references": [
+        "Approved December maths pilot",
+        "Singapore Sec 2 Express end-of-year paper style (structure only; no items copied)"
+      ],
+      "created_at": "2026-12-15T00:00:00Z",
+      "authored_by": "Claude",
+      "reviewed_at": null,
+      "reviewed_by": null,
+      "review_notes": null
+    }
+  },
+  {
+    "schema_version": "1.0.0",
+    "revision": 1,
+    "stable_key": "s1-l5-763",
+    "bank_key": "g3-sec2-s1-v1",
+    "curriculum_version": "g3_math_v1_draft",
+    "school_level": "secondary_2",
+    "topic_code": "S1",
+    "primary_outcome": "1.8",
+    "title": "Moving between classes",
+    "difficulty": 5,
+    "calculator_allowed": false,
+    "question_type": "structured",
+    "status": "draft",
+    "stem": [
+      {
+        "type": "text",
+        "text": "Class "
+      },
+      {
+        "type": "inline_math",
+        "latex": "A"
+      },
+      {
+        "type": "text",
+        "text": " has a mean test mark of 60 and class "
+      },
+      {
+        "type": "inline_math",
+        "latex": "B"
+      },
+      {
+        "type": "text",
+        "text": " has a mean test mark of 75. Class "
+      },
+      {
+        "type": "inline_math",
+        "latex": "B"
+      },
+      {
+        "type": "text",
+        "text": " has 8 more students than class "
+      },
+      {
+        "type": "inline_math",
+        "latex": "A"
+      },
+      {
+        "type": "text",
+        "text": ". The mean mark of all the students in both classes is 69."
+      }
+    ],
+    "parts": [
+      {
+        "position": 1,
+        "label": "a",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "How many students are in class "
+          },
+          {
+            "type": "inline_math",
+            "latex": "A"
+          },
+          {
+            "type": "text",
+            "text": "?"
+          }
+        ],
+        "marks": 3,
+        "primary_outcome": "1.8",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "16",
+          "canonical_latex": "16",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": null
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Let class "
+              },
+              {
+                "type": "inline_math",
+                "latex": "A"
+              },
+              {
+                "type": "text",
+                "text": " have "
+              },
+              {
+                "type": "inline_math",
+                "latex": "a"
+              },
+              {
+                "type": "text",
+                "text": " students. Write the total marks of each class."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Solve "
+              },
+              {
+                "type": "inline_math",
+                "latex": "60a+75(a+8)=69(2a+8)"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "display_math",
+                "latex": "60a+75(a+8)=69(2a+8)"
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "display_math",
+                "latex": "135a+600=138a+552"
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 3,
+            "content": [
+              {
+                "type": "display_math",
+                "latex": "a=16"
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
+      },
+      {
+        "position": 2,
+        "label": "b",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "Four students then move from class "
+          },
+          {
+            "type": "inline_math",
+            "latex": "B"
+          },
+          {
+            "type": "text",
+            "text": " to class "
+          },
+          {
+            "type": "inline_math",
+            "latex": "A"
+          },
+          {
+            "type": "text",
+            "text": ". The mean mark of class "
+          },
+          {
+            "type": "inline_math",
+            "latex": "A"
+          },
+          {
+            "type": "text",
+            "text": " becomes 62. Find the mean mark of the four students who moved."
+          }
+        ],
+        "marks": 3,
+        "primary_outcome": "1.8",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "70",
+          "canonical_latex": "70",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": null
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Class "
+              },
+              {
+                "type": "inline_math",
+                "latex": "A"
+              },
+              {
+                "type": "text",
+                "text": " now has 20 students with total "
+              },
+              {
+                "type": "inline_math",
+                "latex": "62\\times20"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "The old total of class "
+              },
+              {
+                "type": "inline_math",
+                "latex": "A"
+              },
+              {
+                "type": "text",
+                "text": " was "
+              },
+              {
+                "type": "inline_math",
+                "latex": "60\\times16"
+              },
+              {
+                "type": "text",
+                "text": ". The difference is the total of the four students."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "New total of "
+              },
+              {
+                "type": "inline_math",
+                "latex": "A"
+              },
+              {
+                "type": "text",
+                "text": ": "
+              },
+              {
+                "type": "inline_math",
+                "latex": "62\\times20=1\\,240"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "The four students scored "
+              },
+              {
+                "type": "inline_math",
+                "latex": "1\\,240-960=280"
+              },
+              {
+                "type": "text",
+                "text": " in all."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 3,
+            "content": [
+              {
+                "type": "display_math",
+                "latex": "280\\div4=70"
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
+      },
+      {
+        "position": 3,
+        "label": "c",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "Find the new mean mark of class "
+          },
+          {
+            "type": "inline_math",
+            "latex": "B"
+          },
+          {
+            "type": "text",
+            "text": "."
+          }
+        ],
+        "marks": 2,
+        "primary_outcome": "1.8",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "76",
+          "canonical_latex": "76",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": null
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Class "
+              },
+              {
+                "type": "inline_math",
+                "latex": "B"
+              },
+              {
+                "type": "text",
+                "text": " had 24 students with total "
+              },
+              {
+                "type": "inline_math",
+                "latex": "75\\times24"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Subtract the 280 marks that moved, and divide by 20."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "display_math",
+                "latex": "1\\,800-280=1\\,520"
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "display_math",
+                "latex": "1\\,520\\div20=76"
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
+      }
+    ],
+    "total_marks": 8,
+    "assets": [],
+    "provenance": {
+      "authoring_method": "original_generated",
+      "style_references": [
+        "Approved December maths pilot",
+        "Singapore Sec 2 Express end-of-year paper style (structure only; no items copied)"
+      ],
+      "created_at": "2026-12-15T00:00:00Z",
+      "authored_by": "Claude",
+      "reviewed_at": null,
+      "reviewed_by": null,
+      "review_notes": null
+    }
+  },
+  {
+    "schema_version": "1.0.0",
+    "revision": 1,
+    "stable_key": "s1-l5-764",
+    "bank_key": "g3-sec2-s1-v1",
+    "curriculum_version": "g3_math_v1_draft",
+    "school_level": "secondary_2",
+    "topic_code": "S1",
+    "primary_outcome": "1.8",
+    "title": "Five numbers from their averages",
+    "difficulty": 5,
+    "calculator_allowed": false,
+    "question_type": "structured",
+    "status": "draft",
+    "stem": [
+      {
+        "type": "text",
+        "text": "Five positive whole numbers have a mean of 6, a median of 5 and a range of 9. Their only mode is 3."
+      }
+    ],
+    "parts": [
+      {
+        "position": 1,
+        "label": "a",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "Find the largest of the five numbers."
+          }
+        ],
+        "marks": 3,
+        "primary_outcome": "1.8",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "12",
+          "canonical_latex": "12",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": null
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "In order the numbers are "
+              },
+              {
+                "type": "inline_math",
+                "latex": "a\\le b\\le5\\le d\\le e"
+              },
+              {
+                "type": "text",
+                "text": ". The mode 3 is below the median, so where must the two 3s be?"
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "The smallest number is 3, and the range is 9."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "3 must appear at least twice, so "
+              },
+              {
+                "type": "inline_math",
+                "latex": "a=b=3"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "The range is 9, so "
+              },
+              {
+                "type": "inline_math",
+                "latex": "e-3=9"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 3,
+            "content": [
+              {
+                "type": "display_math",
+                "latex": "e=12"
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
+      },
+      {
+        "position": 2,
+        "label": "b",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "Find the second largest of the five numbers."
+          }
+        ],
+        "marks": 2,
+        "primary_outcome": "1.8",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "7",
+          "canonical_latex": "7",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": null
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "The five numbers add up to "
+              },
+              {
+                "type": "inline_math",
+                "latex": "5\\times6=30"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Subtract the other four numbers."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "display_math",
+                "latex": "30-(3+3+5+12)"
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "display_math",
+                "latex": "7"
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
+      },
+      {
+        "position": 3,
+        "label": "c",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "The largest number is decreased by "
+          },
+          {
+            "type": "inline_math",
+            "latex": "k"
+          },
+          {
+            "type": "text",
+            "text": " so that the mean becomes equal to the median. Find "
+          },
+          {
+            "type": "inline_math",
+            "latex": "k"
+          },
+          {
+            "type": "text",
+            "text": "."
+          }
+        ],
+        "marks": 2,
+        "primary_outcome": "1.8",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "5",
+          "canonical_latex": "5",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": null
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "The median stays 5, so the total must become "
+              },
+              {
+                "type": "inline_math",
+                "latex": "5\\times5=25"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Check that 12 minus "
+              },
+              {
+                "type": "inline_math",
+                "latex": "k"
+              },
+              {
+                "type": "text",
+                "text": " is still at least 7, so the median does not change."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "The total must fall from 30 to 25."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "inline_math",
+                "latex": "k=5"
+              },
+              {
+                "type": "text",
+                "text": "; the numbers 3, 3, 5, 7, 7 have mean 5 and median 5."
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
+      }
+    ],
+    "total_marks": 7,
+    "assets": [],
+    "provenance": {
+      "authoring_method": "original_generated",
+      "style_references": [
+        "Approved December maths pilot",
+        "Singapore Sec 2 Express end-of-year paper style (structure only; no items copied)"
+      ],
+      "created_at": "2026-12-15T00:00:00Z",
+      "authored_by": "Claude",
+      "reviewed_at": null,
+      "reviewed_by": null,
+      "review_notes": null
+    }
+  }
+]
