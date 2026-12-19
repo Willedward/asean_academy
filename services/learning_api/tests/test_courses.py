@@ -82,7 +82,7 @@ def test_draft_lesson_returns_authored_sections_without_private_recall_answer():
     assert lesson["practice"] == {
         "lesson_key": "n1-lesson-01",
         "mode": "guided_practice",
-            "question_count": 9,
+            "question_count": 10,
         "available": False,
         "development_available": True,
         "unavailable_reason": "content_not_reviewed",
