@@ -60,9 +60,13 @@ def run(questions: dict, passages: dict, specs: list[dict]) -> tuple[list[str], 
     before = _finding_keys(old_models, old_passage_models)
     after = _finding_keys(old_models + new_models, old_passage_models + new_passages)
     problems += [f"new quality finding {key}" for key in sorted(after - before)]
-    for match in detect_english_duplicates(old_models + new_models):
-        if match.first_key in questions or match.second_key in questions:
-            problems.append(f"duplicate {match.first_key} ~ {match.second_key} {match.similarity}")
+    # Only pairs that include a new question matter; old pairs were checked when they landed.
+    for index, new in enumerate(new_models):
+        for other in old_models + new_models[index + 1 :]:
+            for match in detect_english_duplicates([new, other]):
+                problems.append(
+                    f"duplicate {match.first_key} ~ {match.second_key} {match.similarity}"
+                )
 
     kinds: Counter[str] = Counter()
     types: Counter[str] = Counter()
@@ -100,7 +104,9 @@ def run(questions: dict, passages: dict, specs: list[dict]) -> tuple[list[str], 
                 for answer in [response["canonical_answer"], *response["accepted_alternatives"]]:
                     # Short answers are copied from the passage, so each must appear word for word.
                     if not re.search(rf"(?<!\w){re.escape(answer)}(?!\w)", text, re.I):
-                        problems.append(f"{spec['key']}#{part['position']}: “{answer}” not in passage")
+                        problems.append(
+                            f"{spec['key']}#{part['position']}: “{answer}” not in passage"
+                        )
                 continue
             choice_total += 1
             keys[response["correct_key"]] += 1

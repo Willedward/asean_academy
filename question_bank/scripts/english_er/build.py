@@ -26,9 +26,9 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parent / "english_b030"))
 
-import checks  # noqa: E402
 import content_factual  # noqa: E402
 import content_narrative  # noqa: E402
+import er_checks  # noqa: E402
 from lib import ENGLISH, LETTERS, base_question, batch, make_passage, write_json  # noqa: E402
 
 BANK = "english-er-v1"
@@ -204,7 +204,7 @@ def main(argv=None):
     parser.add_argument("--check", action="store_true", help="check and report without writing")
     args = parser.parse_args(argv)
     questions, passages, batches = build_all()
-    problems, report = checks.run(questions, passages, specs())
+    problems, report = er_checks.run(questions, passages, specs())
     print(report)
     files = planned_files(questions, passages, batches)
     status = Counter(
