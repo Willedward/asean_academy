@@ -59,6 +59,17 @@ export function ChildAccessSummary({ access, lang, w }: { access: ChildAccess; l
   );
 }
 
+/** A pointer to the reading guide: we recommend what and where to read, and never set reading targets. */
+export function ReadingAtHomeCard({ lang, w }: { lang: Lang; w: Words }) {
+  return (
+    <section className={B.card} aria-labelledby="reading-at-home">
+      <h2 className={B.h2} id="reading-at-home">{w.t("Reading at home", "Membaca di rumah")}</h2>
+      <p>{w.t("Reading for fun is one of the best ways to grow English. Our short guide suggests books by interest, free places to read, and how to encourage it without forcing it.", "Membaca untuk kesenangan adalah salah satu cara terbaik untuk mengembangkan bahasa Inggris. Panduan singkat kami menyarankan buku sesuai minat, tempat membaca gratis, dan cara mendorong anak tanpa memaksa.")}</p>
+      <a className={`${B.btnG} self-start`} href={`/reading-at-home${lang === "id" ? "?lang=id" : ""}`}>{w.t("Read the guide", "Baca panduannya")}</a>
+    </section>
+  );
+}
+
 async function call<T>(path: string, init?: RequestInit): Promise<T> {
   const response = await fetch(`/api/v1/${path}`, {
     ...init,
@@ -191,6 +202,8 @@ export function ParentApp({ lang: startLang }: { lang: Lang }) {
           </section>
         );
       })}
+
+      <ReadingAtHomeCard lang={lang} w={w} />
 
       <section className={B.card} aria-labelledby="link-child">
         <h2 className={B.h2} id="link-child">{children?.length ? w.t("Link another child", "Hubungkan anak lain") : w.t("Link your child", "Hubungkan anak Anda")}</h2>

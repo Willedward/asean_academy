@@ -447,7 +447,7 @@ function useInterest({ state = "page", lang: lang0 = "en", dev, compact, onJoin,
           onWhatsApp={() => setToast(t("In the real page this opens WhatsApp with the alumnus.", "Di halaman asli, ini membuka WhatsApp dengan alumni."))}
           form={<div ref={formBox} className="scroll-mt-20">{form}</div>} />
       </PageMain>
-      <FooterV4 t={t} onPrivacy={openSheet} onSignIn={toSignIn} onCheck={toCheck} />
+      <FooterV4 t={t} lang={lang} onPrivacy={openSheet} onSignIn={toSignIn} onCheck={toCheck} />
       {/* phone: the slim join bar, sticky to the bottom of the page's own scroll box (zero height, so it takes no room) */}
       <div className="sticky bottom-0 z-[3] h-0 in-[.in-desk]:hidden">
         <div className={`absolute inset-x-0 bottom-0 border-t border-[#e4e1d8] bg-[#fffaf0]/95 px-4 pt-2 pb-[max(8px,env(safe-area-inset-bottom))] backdrop-blur transition-[translate,opacity] duration-200 ease-out motion-reduce:transition-none ${bar ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-full opacity-0"}`} aria-hidden={!bar}>
