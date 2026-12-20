@@ -8,15 +8,59 @@
     "school_level": "secondary_1",
     "topic_code": "G5",
     "primary_outcome": "5.1",
-    "title": "A parallelogram's two heights",
+    "title": "A triangle inside a parallelogram",
     "difficulty": 4,
     "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
     "stem": [
       {
+        "type": "inline_math",
+        "latex": "ABCD"
+      },
+      {
         "type": "text",
-        "text": "A parallelogram has sides 12 cm and 10 cm. The distance between the two 10 cm sides is 9 cm."
+        "text": " is a parallelogram with an area of 72 cm². "
+      },
+      {
+        "type": "inline_math",
+        "latex": "E"
+      },
+      {
+        "type": "text",
+        "text": " is a point on "
+      },
+      {
+        "type": "inline_math",
+        "latex": "BC"
+      },
+      {
+        "type": "text",
+        "text": " and "
+      },
+      {
+        "type": "inline_math",
+        "latex": "F"
+      },
+      {
+        "type": "text",
+        "text": " is a point on "
+      },
+      {
+        "type": "inline_math",
+        "latex": "CD"
+      },
+      {
+        "type": "text",
+        "text": ". The triangle "
+      },
+      {
+        "type": "inline_math",
+        "latex": "AEF"
+      },
+      {
+        "type": "text",
+        "text": " is drawn."
       }
     ],
     "parts": [
@@ -25,8 +69,44 @@
         "label": "a",
         "prompt": [
           {
+            "type": "inline_math",
+            "latex": "E"
+          },
+          {
             "type": "text",
-            "text": "Find the distance between the two 12 cm sides, in cm."
+            "text": " and "
+          },
+          {
+            "type": "inline_math",
+            "latex": "F"
+          },
+          {
+            "type": "text",
+            "text": " are the midpoints of "
+          },
+          {
+            "type": "inline_math",
+            "latex": "BC"
+          },
+          {
+            "type": "text",
+            "text": " and "
+          },
+          {
+            "type": "inline_math",
+            "latex": "CD"
+          },
+          {
+            "type": "text",
+            "text": ". Find the area of triangle "
+          },
+          {
+            "type": "inline_math",
+            "latex": "AEF"
+          },
+          {
+            "type": "text",
+            "text": ", in cm²."
           }
         ],
         "marks": 3,
@@ -35,15 +115,15 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "7.5",
-          "canonical_latex": "7.5",
+          "canonical_answer": "27",
+          "canonical_latex": "27",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
           "unit": {
-            "canonical": "cm",
+            "canonical": "cm²",
             "accepted": [
-              "cm"
+              "cm²"
             ],
             "required": false
           }
@@ -54,7 +134,15 @@
             "content": [
               {
                 "type": "text",
-                "text": "Find the area using the 10 cm side as the base."
+                "text": "Triangle "
+              },
+              {
+                "type": "inline_math",
+                "latex": "AEF"
+              },
+              {
+                "type": "text",
+                "text": " is what is left when three triangles are cut from the corners of the parallelogram."
               }
             ]
           },
@@ -63,11 +151,203 @@
             "content": [
               {
                 "type": "text",
-                "text": "Then the same area "
+                "text": "Triangle "
               },
               {
                 "type": "inline_math",
-                "latex": "=12\\times h"
+                "latex": "ABE"
+              },
+              {
+                "type": "text",
+                "text": " has base "
+              },
+              {
+                "type": "inline_math",
+                "latex": "BE=\\frac12BC"
+              },
+              {
+                "type": "text",
+                "text": " and the same height as the parallelogram on base "
+              },
+              {
+                "type": "inline_math",
+                "latex": "BC"
+              },
+              {
+                "type": "text",
+                "text": ". What fraction of 72 is it?"
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Area "
+              },
+              {
+                "type": "inline_math",
+                "latex": "ABE=\\frac12\\times\\frac12\\times72=18"
+              },
+              {
+                "type": "text",
+                "text": " cm², and likewise area "
+              },
+              {
+                "type": "inline_math",
+                "latex": "ADF=18"
+              },
+              {
+                "type": "text",
+                "text": " cm²."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Area "
+              },
+              {
+                "type": "inline_math",
+                "latex": "ECF=\\frac12\\times\\frac12\\times\\frac12\\times72=9"
+              },
+              {
+                "type": "text",
+                "text": " cm² (half of triangle "
+              },
+              {
+                "type": "inline_math",
+                "latex": "BCD"
+              },
+              {
+                "type": "text",
+                "text": " halved again)."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 3,
+            "content": [
+              {
+                "type": "text",
+                "text": "Area "
+              },
+              {
+                "type": "inline_math",
+                "latex": "AEF=72-18-18-9=27"
+              },
+              {
+                "type": "text",
+                "text": " cm²"
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
+      },
+      {
+        "position": 2,
+        "label": "b",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "Now "
+          },
+          {
+            "type": "inline_math",
+            "latex": "BE=2EC"
+          },
+          {
+            "type": "text",
+            "text": " and "
+          },
+          {
+            "type": "inline_math",
+            "latex": "DF=2FC"
+          },
+          {
+            "type": "text",
+            "text": ". Find the area of triangle "
+          },
+          {
+            "type": "inline_math",
+            "latex": "AEF"
+          },
+          {
+            "type": "text",
+            "text": ", in cm²."
+          }
+        ],
+        "marks": 3,
+        "primary_outcome": "5.1",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "20",
+          "canonical_latex": "20",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": {
+            "canonical": "cm²",
+            "accepted": [
+              "cm²"
+            ],
+            "required": false
+          }
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Use the same three corner triangles."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "inline_math",
+                "latex": "BE=\\frac23BC"
+              },
+              {
+                "type": "text",
+                "text": ", "
+              },
+              {
+                "type": "inline_math",
+                "latex": "DF=\\frac23DC"
+              },
+              {
+                "type": "text",
+                "text": ", and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "CE=\\frac13CB"
+              },
+              {
+                "type": "text",
+                "text": ", "
+              },
+              {
+                "type": "inline_math",
+                "latex": "CF=\\frac13CD"
               },
               {
                 "type": "text",
@@ -86,7 +366,15 @@
               },
               {
                 "type": "inline_math",
-                "latex": "=10\\times9=90"
+                "latex": "ABE=\\frac12\\times\\frac23\\times72=24"
+              },
+              {
+                "type": "text",
+                "text": " cm², and area "
+              },
+              {
+                "type": "inline_math",
+                "latex": "ADF=24"
               },
               {
                 "type": "text",
@@ -100,8 +388,48 @@
             "position": 2,
             "content": [
               {
-                "type": "display_math",
-                "latex": "12h=90"
+                "type": "text",
+                "text": "Triangle "
+              },
+              {
+                "type": "inline_math",
+                "latex": "BCD"
+              },
+              {
+                "type": "text",
+                "text": " is 36 cm²; triangle "
+              },
+              {
+                "type": "inline_math",
+                "latex": "ECD"
+              },
+              {
+                "type": "text",
+                "text": " is "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\frac13"
+              },
+              {
+                "type": "text",
+                "text": " of it, 12 cm², and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "ECF"
+              },
+              {
+                "type": "text",
+                "text": " is "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\frac13"
+              },
+              {
+                "type": "text",
+                "text": " of that: 4 cm²."
               }
             ],
             "mark_type": "M",
@@ -111,112 +439,16 @@
             "position": 3,
             "content": [
               {
-                "type": "display_math",
-                "latex": "h=7.5"
-              }
-            ],
-            "mark_type": "A",
-            "mark_value": 1
-          }
-        ]
-      },
-      {
-        "position": 2,
-        "label": "b",
-        "prompt": [
-          {
-            "type": "text",
-            "text": "A trapezium has the same area and a height of 7.5 cm. One of its parallel sides is 4 cm longer than the other. Find the length of the longer parallel side, in cm."
-          }
-        ],
-        "marks": 3,
-        "primary_outcome": "5.1",
-        "secondary_outcomes": [],
-        "response": {
-          "type": "numeric",
-          "comparison_mode": "exact_numeric",
-          "canonical_answer": "14",
-          "canonical_latex": "14",
-          "accepted_answers": [],
-          "absolute_tolerance": null,
-          "rounding_precision": null,
-          "unit": {
-            "canonical": "cm",
-            "accepted": [
-              "cm"
-            ],
-            "required": false
-          }
-        },
-        "hints": [
-          {
-            "stage": 1,
-            "content": [
-              {
                 "type": "text",
-                "text": "Let the shorter side be "
+                "text": "Area "
               },
               {
                 "type": "inline_math",
-                "latex": "a"
+                "latex": "AEF=72-24-24-4=20"
               },
               {
                 "type": "text",
-                "text": " cm. Then "
-              },
-              {
-                "type": "inline_math",
-                "latex": "\\frac{1}{2}(2a+4)\\times7.5=90"
-              },
-              {
-                "type": "text",
-                "text": "."
-              }
-            ]
-          },
-          {
-            "stage": 2,
-            "content": [
-              {
-                "type": "inline_math",
-                "latex": "(a+2)\\times7.5=90"
-              },
-              {
-                "type": "text",
-                "text": "."
-              }
-            ]
-          }
-        ],
-        "solution": [
-          {
-            "position": 1,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "\\frac{1}{2}(a+a+4)\\times7.5=90"
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 1
-          },
-          {
-            "position": 2,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "a+2=12\\;\\Rightarrow\\;a=10"
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 1
-          },
-          {
-            "position": 3,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "10+4=14"
+                "text": " cm²"
               }
             ],
             "mark_type": "A",
@@ -237,7 +469,7 @@
       "authored_by": "Claude",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": null
+      "review_notes": "Rewritten on 20 Dec 2026 (stage 3, round 3) to be a genuine hard question; needs re-approval before publishing."
     }
   },
   {
@@ -249,23 +481,19 @@
     "school_level": "secondary_1",
     "topic_code": "G5",
     "primary_outcome": "5.1",
-    "title": "A trapezium and a parallelogram",
+    "title": "Four triangles in a trapezium",
     "difficulty": 5,
     "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
     "stem": [
       {
-        "type": "text",
-        "text": "A trapezium "
-      },
-      {
         "type": "inline_math",
         "latex": "ABCD"
       },
       {
         "type": "text",
-        "text": " has "
+        "text": " is a trapezium with "
       },
       {
         "type": "inline_math",
@@ -281,35 +509,11 @@
       },
       {
         "type": "text",
-        "text": ", with "
+        "text": ". Its diagonals "
       },
       {
         "type": "inline_math",
-        "latex": "AB=(x+4)"
-      },
-      {
-        "type": "text",
-        "text": " cm and "
-      },
-      {
-        "type": "inline_math",
-        "latex": "DC=2x"
-      },
-      {
-        "type": "text",
-        "text": " cm, where "
-      },
-      {
-        "type": "inline_math",
-        "latex": "x>4"
-      },
-      {
-        "type": "text",
-        "text": ". The distance between "
-      },
-      {
-        "type": "inline_math",
-        "latex": "AB"
+        "latex": "AC"
       },
       {
         "type": "text",
@@ -317,19 +521,35 @@
       },
       {
         "type": "inline_math",
-        "latex": "DC"
+        "latex": "BD"
       },
       {
         "type": "text",
-        "text": " is 8 cm. A parallelogram with base "
+        "text": " meet at "
       },
       {
         "type": "inline_math",
-        "latex": "x"
+        "latex": "O"
       },
       {
         "type": "text",
-        "text": " cm and height 14 cm has the same area as the trapezium."
+        "text": ". The area of triangle "
+      },
+      {
+        "type": "inline_math",
+        "latex": "AOB"
+      },
+      {
+        "type": "text",
+        "text": " is 8 cm² and the area of triangle "
+      },
+      {
+        "type": "inline_math",
+        "latex": "AOD"
+      },
+      {
+        "type": "text",
+        "text": " is 12 cm²."
       }
     ],
     "parts": [
@@ -339,15 +559,15 @@
         "prompt": [
           {
             "type": "text",
-            "text": "Find "
+            "text": "Find the area of triangle "
           },
           {
             "type": "inline_math",
-            "latex": "x"
+            "latex": "BOC"
           },
           {
             "type": "text",
-            "text": "."
+            "text": ", in cm²."
           }
         ],
         "marks": 3,
@@ -356,12 +576,18 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "8",
-          "canonical_latex": "8",
+          "canonical_answer": "12",
+          "canonical_latex": "12",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
-          "unit": null
+          "unit": {
+            "canonical": "cm²",
+            "accepted": [
+              "cm²"
+            ],
+            "required": false
+          }
         },
         "hints": [
           {
@@ -369,15 +595,31 @@
             "content": [
               {
                 "type": "text",
-                "text": "Write both areas in terms of "
+                "text": "Compare triangles "
               },
               {
                 "type": "inline_math",
-                "latex": "x"
+                "latex": "ABD"
               },
               {
                 "type": "text",
-                "text": " and set them equal."
+                "text": " and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "ABC"
+              },
+              {
+                "type": "text",
+                "text": ". They share the base "
+              },
+              {
+                "type": "inline_math",
+                "latex": "AB"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ]
           },
@@ -385,12 +627,32 @@
             "stage": 2,
             "content": [
               {
+                "type": "text",
+                "text": "Their third vertices "
+              },
+              {
                 "type": "inline_math",
-                "latex": "\\frac{1}{2}(3x+4)\\times8=14x"
+                "latex": "D"
               },
               {
                 "type": "text",
-                "text": "."
+                "text": " and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "C"
+              },
+              {
+                "type": "text",
+                "text": " are on a line parallel to "
+              },
+              {
+                "type": "inline_math",
+                "latex": "AB"
+              },
+              {
+                "type": "text",
+                "text": ", so the heights are equal."
               }
             ]
           }
@@ -400,8 +662,32 @@
             "position": 1,
             "content": [
               {
-                "type": "display_math",
-                "latex": "4(3x+4)=14x"
+                "type": "text",
+                "text": "Triangles "
+              },
+              {
+                "type": "inline_math",
+                "latex": "ABD"
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "ABC"
+              },
+              {
+                "type": "text",
+                "text": " have the same base "
+              },
+              {
+                "type": "inline_math",
+                "latex": "AB"
+              },
+              {
+                "type": "text",
+                "text": " and the same height, so they have equal areas."
               }
             ],
             "mark_type": "M",
@@ -411,8 +697,16 @@
             "position": 2,
             "content": [
               {
-                "type": "display_math",
-                "latex": "12x+16=14x"
+                "type": "text",
+                "text": "Take away triangle "
+              },
+              {
+                "type": "inline_math",
+                "latex": "AOB"
+              },
+              {
+                "type": "text",
+                "text": " from both."
               }
             ],
             "mark_type": "M",
@@ -422,8 +716,24 @@
             "position": 3,
             "content": [
               {
-                "type": "display_math",
-                "latex": "x=8"
+                "type": "text",
+                "text": "Area "
+              },
+              {
+                "type": "inline_math",
+                "latex": "BOC="
+              },
+              {
+                "type": "text",
+                "text": " area "
+              },
+              {
+                "type": "inline_math",
+                "latex": "AOD=12"
+              },
+              {
+                "type": "text",
+                "text": " cm²"
               }
             ],
             "mark_type": "A",
@@ -437,7 +747,15 @@
         "prompt": [
           {
             "type": "text",
-            "text": "Find the area of the trapezium, in cm²."
+            "text": "Find the area of triangle "
+          },
+          {
+            "type": "inline_math",
+            "latex": "ABC"
+          },
+          {
+            "type": "text",
+            "text": ", in cm²."
           }
         ],
         "marks": 1,
@@ -446,8 +764,8 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "112",
-          "canonical_latex": "112",
+          "canonical_answer": "20",
+          "canonical_latex": "20",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
@@ -465,15 +783,15 @@
             "content": [
               {
                 "type": "text",
-                "text": "Use the parallelogram: base "
+                "text": "Triangle "
               },
               {
                 "type": "inline_math",
-                "latex": "\\times"
+                "latex": "ABC"
               },
               {
                 "type": "text",
-                "text": " height."
+                "text": " is made of two of the four small triangles."
               }
             ]
           },
@@ -482,7 +800,15 @@
             "content": [
               {
                 "type": "inline_math",
-                "latex": "8\\times14"
+                "latex": "AOB"
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "BOC"
               },
               {
                 "type": "text",
@@ -496,11 +822,15 @@
             "position": 1,
             "content": [
               {
-                "type": "display_math",
-                "latex": "8\\times14=112"
+                "type": "inline_math",
+                "latex": "8+12=20"
+              },
+              {
+                "type": "text",
+                "text": " cm²"
               }
             ],
-            "mark_type": "B",
+            "mark_type": "A",
             "mark_value": 1
           }
         ]
@@ -511,63 +841,7 @@
         "prompt": [
           {
             "type": "text",
-            "text": "A line is drawn from "
-          },
-          {
-            "type": "inline_math",
-            "latex": "A"
-          },
-          {
-            "type": "text",
-            "text": " parallel to "
-          },
-          {
-            "type": "inline_math",
-            "latex": "BC"
-          },
-          {
-            "type": "text",
-            "text": ", meeting "
-          },
-          {
-            "type": "inline_math",
-            "latex": "DC"
-          },
-          {
-            "type": "text",
-            "text": " at "
-          },
-          {
-            "type": "inline_math",
-            "latex": "E"
-          },
-          {
-            "type": "text",
-            "text": ". This cuts the trapezium into the parallelogram "
-          },
-          {
-            "type": "inline_math",
-            "latex": "ABCE"
-          },
-          {
-            "type": "text",
-            "text": " and the triangle "
-          },
-          {
-            "type": "inline_math",
-            "latex": "AED"
-          },
-          {
-            "type": "text",
-            "text": ". Find the area of triangle "
-          },
-          {
-            "type": "inline_math",
-            "latex": "AED"
-          },
-          {
-            "type": "text",
-            "text": ", in cm²."
+            "text": "Find the area of the whole trapezium, in cm²."
           }
         ],
         "marks": 3,
@@ -576,8 +850,8 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "16",
-          "canonical_latex": "16",
+          "canonical_answer": "50",
+          "canonical_latex": "50",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
@@ -594,20 +868,40 @@
             "stage": 1,
             "content": [
               {
-                "type": "inline_math",
-                "latex": "EC=AB=12"
-              },
-              {
                 "type": "text",
-                "text": " cm, because "
+                "text": "Triangles with the same height have areas in the ratio of their bases. Compare "
               },
               {
                 "type": "inline_math",
-                "latex": "ABCE"
+                "latex": "AOB"
               },
               {
                 "type": "text",
-                "text": " is a parallelogram."
+                "text": " with "
+              },
+              {
+                "type": "inline_math",
+                "latex": "AOD"
+              },
+              {
+                "type": "text",
+                "text": ", and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "BOC"
+              },
+              {
+                "type": "text",
+                "text": " with "
+              },
+              {
+                "type": "inline_math",
+                "latex": "DOC"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ]
           },
@@ -616,15 +910,39 @@
             "content": [
               {
                 "type": "text",
-                "text": "So "
+                "text": "Both pairs share a height from "
               },
               {
                 "type": "inline_math",
-                "latex": "DE=16-12"
+                "latex": "A"
               },
               {
                 "type": "text",
-                "text": ", and the triangle has height 8 cm."
+                "text": " or from "
+              },
+              {
+                "type": "inline_math",
+                "latex": "C"
+              },
+              {
+                "type": "text",
+                "text": " onto the line "
+              },
+              {
+                "type": "inline_math",
+                "latex": "BD"
+              },
+              {
+                "type": "text",
+                "text": ", so both ratios equal "
+              },
+              {
+                "type": "inline_math",
+                "latex": "OB:OD"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ]
           }
@@ -634,28 +952,40 @@
             "position": 1,
             "content": [
               {
-                "type": "inline_math",
-                "latex": "AB=12"
-              },
-              {
                 "type": "text",
-                "text": ", "
+                "text": "Area "
               },
               {
                 "type": "inline_math",
-                "latex": "DC=16"
+                "latex": "AOB"
               },
               {
                 "type": "text",
-                "text": ", so "
+                "text": " : area "
               },
               {
                 "type": "inline_math",
-                "latex": "DE=4"
+                "latex": "AOD=OB:OD"
               },
               {
                 "type": "text",
-                "text": " cm."
+                "text": ", and area "
+              },
+              {
+                "type": "inline_math",
+                "latex": "BOC"
+              },
+              {
+                "type": "text",
+                "text": " : area "
+              },
+              {
+                "type": "inline_math",
+                "latex": "DOC=OB:OD"
+              },
+              {
+                "type": "text",
+                "text": " (same heights)."
               }
             ],
             "mark_type": "M",
@@ -665,8 +995,20 @@
             "position": 2,
             "content": [
               {
-                "type": "display_math",
-                "latex": "\\frac{1}{2}\\times4\\times8"
+                "type": "inline_math",
+                "latex": "8:12=12:\\text{area }DOC"
+              },
+              {
+                "type": "text",
+                "text": ", so area "
+              },
+              {
+                "type": "inline_math",
+                "latex": "DOC=18"
+              },
+              {
+                "type": "text",
+                "text": " cm²."
               }
             ],
             "mark_type": "M",
@@ -676,8 +1018,16 @@
             "position": 3,
             "content": [
               {
-                "type": "display_math",
-                "latex": "16"
+                "type": "text",
+                "text": "Trapezium "
+              },
+              {
+                "type": "inline_math",
+                "latex": "=8+12+12+18=50"
+              },
+              {
+                "type": "text",
+                "text": " cm²"
               }
             ],
             "mark_type": "A",
@@ -698,7 +1048,7 @@
       "authored_by": "Claude",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": null
+      "review_notes": "Rewritten on 20 Dec 2026 (stage 3, round 3) to be a genuine hard question; needs re-approval before publishing."
     }
   },
   {
@@ -710,23 +1060,67 @@
     "school_level": "secondary_1",
     "topic_code": "G5",
     "primary_outcome": "5.2",
-    "title": "A running track",
+    "title": "A leaf in a square",
     "difficulty": 4,
     "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
     "stem": [
       {
+        "type": "inline_math",
+        "latex": "ABCD"
+      },
+      {
         "type": "text",
-        "text": "A running track is made of two straight sides of length "
+        "text": " is a square of side 14 cm. Two quarter circles of radius 14 cm are drawn inside the square: one with centre "
       },
       {
         "type": "inline_math",
-        "latex": "L"
+        "latex": "A"
       },
       {
         "type": "text",
-        "text": " m and two semicircular ends, each with a diameter of 70 m. The inner edge of the track measures 420 m. Take "
+        "text": ", joining "
+      },
+      {
+        "type": "inline_math",
+        "latex": "B"
+      },
+      {
+        "type": "text",
+        "text": " to "
+      },
+      {
+        "type": "inline_math",
+        "latex": "D"
+      },
+      {
+        "type": "text",
+        "text": ", and one with centre "
+      },
+      {
+        "type": "inline_math",
+        "latex": "C"
+      },
+      {
+        "type": "text",
+        "text": ", also joining "
+      },
+      {
+        "type": "inline_math",
+        "latex": "B"
+      },
+      {
+        "type": "text",
+        "text": " to "
+      },
+      {
+        "type": "inline_math",
+        "latex": "D"
+      },
+      {
+        "type": "text",
+        "text": ". The leaf-shaped region between the two arcs is shaded. Take "
       },
       {
         "type": "inline_math",
@@ -752,15 +1146,7 @@
         "prompt": [
           {
             "type": "text",
-            "text": "Find "
-          },
-          {
-            "type": "inline_math",
-            "latex": "L"
-          },
-          {
-            "type": "text",
-            "text": "."
+            "text": "Find the area of the leaf, in cm²."
           }
         ],
         "marks": 3,
@@ -769,15 +1155,15 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "100",
-          "canonical_latex": "100",
+          "canonical_answer": "112",
+          "canonical_latex": "112",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
           "unit": {
-            "canonical": "m",
+            "canonical": "cm²",
             "accepted": [
-              "m"
+              "cm²"
             ],
             "required": false
           }
@@ -788,7 +1174,15 @@
             "content": [
               {
                 "type": "text",
-                "text": "The two semicircles make one whole circle of diameter 70 m."
+                "text": "The diagonal "
+              },
+              {
+                "type": "inline_math",
+                "latex": "BD"
+              },
+              {
+                "type": "text",
+                "text": " cuts the leaf into two equal halves."
               }
             ]
           },
@@ -797,15 +1191,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Solve "
-              },
-              {
-                "type": "inline_math",
-                "latex": "2L+\\pi\\times70=420"
-              },
-              {
-                "type": "text",
-                "text": "."
+                "text": "Each half is a quarter circle with a triangle taken away."
               }
             ]
           }
@@ -815,16 +1201,28 @@
             "position": 1,
             "content": [
               {
+                "type": "inline_math",
+                "latex": "BD"
+              },
+              {
                 "type": "text",
-                "text": "Two semicircles: "
+                "text": " cuts the leaf into two equal parts. One part is quarter circle "
               },
               {
                 "type": "inline_math",
-                "latex": "\\frac{22}{7}\\times70=220"
+                "latex": "ABD"
               },
               {
                 "type": "text",
-                "text": " m."
+                "text": " minus triangle "
+              },
+              {
+                "type": "inline_math",
+                "latex": "ABD"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ],
             "mark_type": "M",
@@ -834,8 +1232,24 @@
             "position": 2,
             "content": [
               {
-                "type": "display_math",
-                "latex": "2L+220=420"
+                "type": "text",
+                "text": "Quarter circle "
+              },
+              {
+                "type": "inline_math",
+                "latex": "=\\frac14\\times\\frac{22}{7}\\times14^2=154"
+              },
+              {
+                "type": "text",
+                "text": " cm²; triangle "
+              },
+              {
+                "type": "inline_math",
+                "latex": "=\\frac12\\times14\\times14=98"
+              },
+              {
+                "type": "text",
+                "text": " cm²."
               }
             ],
             "mark_type": "M",
@@ -845,8 +1259,16 @@
             "position": 3,
             "content": [
               {
-                "type": "display_math",
-                "latex": "L=100"
+                "type": "text",
+                "text": "Leaf "
+              },
+              {
+                "type": "inline_math",
+                "latex": "=2\\times(154-98)=112"
+              },
+              {
+                "type": "text",
+                "text": " cm²"
               }
             ],
             "mark_type": "A",
@@ -860,7 +1282,7 @@
         "prompt": [
           {
             "type": "text",
-            "text": "Find the area enclosed by the inner edge, in m²."
+            "text": "Find the perimeter of the leaf, in cm."
           }
         ],
         "marks": 2,
@@ -869,15 +1291,15 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "10850",
-          "canonical_latex": "10850",
+          "canonical_answer": "44",
+          "canonical_latex": "44",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
           "unit": {
-            "canonical": "m²",
+            "canonical": "cm",
             "accepted": [
-              "m²"
+              "cm"
             ],
             "required": false
           }
@@ -888,7 +1310,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "It is a 100 m by 70 m rectangle plus a circle of radius 35 m."
+                "text": "The boundary of the leaf is made of two arcs."
               }
             ]
           },
@@ -896,12 +1318,8 @@
             "stage": 2,
             "content": [
               {
-                "type": "inline_math",
-                "latex": "\\frac{22}{7}\\times35^2=3850"
-              },
-              {
                 "type": "text",
-                "text": "."
+                "text": "Each is a quarter of a circle of radius 14 cm."
               }
             ]
           }
@@ -911,8 +1329,16 @@
             "position": 1,
             "content": [
               {
-                "type": "display_math",
-                "latex": "7000+\\frac{22}{7}\\times35\\times35"
+                "type": "text",
+                "text": "Each arc "
+              },
+              {
+                "type": "inline_math",
+                "latex": "=\\frac14\\times2\\times\\frac{22}{7}\\times14=22"
+              },
+              {
+                "type": "text",
+                "text": " cm."
               }
             ],
             "mark_type": "M",
@@ -922,8 +1348,16 @@
             "position": 2,
             "content": [
               {
-                "type": "display_math",
-                "latex": "7000+3850=10\\,850"
+                "type": "text",
+                "text": "Perimeter "
+              },
+              {
+                "type": "inline_math",
+                "latex": "=44"
+              },
+              {
+                "type": "text",
+                "text": " cm"
               }
             ],
             "mark_type": "A",
@@ -944,7 +1378,7 @@
       "authored_by": "Claude",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": null
+      "review_notes": "Rewritten on 20 Dec 2026 (stage 3, round 3) to be a genuine hard question; needs re-approval before publishing."
     }
   },
   {
@@ -956,23 +1390,15 @@
     "school_level": "secondary_1",
     "topic_code": "G5",
     "primary_outcome": "5.2",
-    "title": "Folding an open box",
-    "difficulty": 5,
+    "title": "Paths across a lawn",
+    "difficulty": 4,
     "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
     "stem": [
       {
         "type": "text",
-        "text": "A rectangular card is 30 cm by 20 cm. A square of side "
-      },
-      {
-        "type": "inline_math",
-        "latex": "x"
-      },
-      {
-        "type": "text",
-        "text": " cm is cut from each corner, and the sides are folded up to make an open box. The card left after cutting has an area of 536 cm²."
+        "text": "A rectangular lawn measures 30 m by 20 m."
       }
     ],
     "parts": [
@@ -982,15 +1408,7 @@
         "prompt": [
           {
             "type": "text",
-            "text": "Find "
-          },
-          {
-            "type": "inline_math",
-            "latex": "x"
-          },
-          {
-            "type": "text",
-            "text": "."
+            "text": "Two straight paths, each 2 m wide, are laid across the lawn: one runs parallel to the 30 m sides from one end of the lawn to the other, and the other runs parallel to the 20 m sides from one side to the other. You are not told where they are. Find the area of lawn that is left, in m²."
           }
         ],
         "marks": 3,
@@ -999,15 +1417,15 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "4",
-          "canonical_latex": "4",
+          "canonical_answer": "504",
+          "canonical_latex": "504",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
           "unit": {
-            "canonical": "cm",
+            "canonical": "m²",
             "accepted": [
-              "cm"
+              "m²"
             ],
             "required": false
           }
@@ -1018,15 +1436,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "The four squares removed have a total area of "
-              },
-              {
-                "type": "inline_math",
-                "latex": "600-536"
-              },
-              {
-                "type": "text",
-                "text": "."
+                "text": "Does the answer depend on where the paths are?"
               }
             ]
           },
@@ -1034,12 +1444,8 @@
             "stage": 2,
             "content": [
               {
-                "type": "inline_math",
-                "latex": "4x^2=64"
-              },
-              {
                 "type": "text",
-                "text": "."
+                "text": "Slide the paths to the edges of the lawn. What shape is the grass that is left?"
               }
             ]
           }
@@ -1049,8 +1455,8 @@
             "position": 1,
             "content": [
               {
-                "type": "display_math",
-                "latex": "600-4x^2=536"
+                "type": "text",
+                "text": "Sliding the paths to the edges does not change the grass area."
               }
             ],
             "mark_type": "M",
@@ -1060,8 +1466,24 @@
             "position": 2,
             "content": [
               {
-                "type": "display_math",
-                "latex": "x^2=16"
+                "type": "text",
+                "text": "The grass left is then one rectangle "
+              },
+              {
+                "type": "inline_math",
+                "latex": "(30-2)"
+              },
+              {
+                "type": "text",
+                "text": " m by "
+              },
+              {
+                "type": "inline_math",
+                "latex": "(20-2)"
+              },
+              {
+                "type": "text",
+                "text": " m."
               }
             ],
             "mark_type": "M",
@@ -1071,8 +1493,12 @@
             "position": 3,
             "content": [
               {
-                "type": "display_math",
-                "latex": "x=4"
+                "type": "inline_math",
+                "latex": "28\\times18=504"
+              },
+              {
+                "type": "text",
+                "text": " m²"
               }
             ],
             "mark_type": "A",
@@ -1086,7 +1512,7 @@
         "prompt": [
           {
             "type": "text",
-            "text": "Find the volume of the box, in cm³."
+            "text": "Instead, two slanting paths are laid, each shaped as a parallelogram. One runs from one 30 m side to the other, and its ends lie along those sides, each 2 m long. The other runs from one 20 m side to the other, with ends 3 m long along those sides. The paths overlap in a parallelogram of area 7 m². Find the area of lawn that is left, in m²."
           }
         ],
         "marks": 3,
@@ -1095,15 +1521,15 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "1056",
-          "canonical_latex": "1056",
+          "canonical_answer": "477",
+          "canonical_latex": "477",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
           "unit": {
-            "canonical": "cm³",
+            "canonical": "m²",
             "accepted": [
-              "cm³"
+              "m²"
             ],
             "required": false
           }
@@ -1114,31 +1540,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "The base of the box is "
-              },
-              {
-                "type": "inline_math",
-                "latex": "(30-2x)"
-              },
-              {
-                "type": "text",
-                "text": " by "
-              },
-              {
-                "type": "inline_math",
-                "latex": "(20-2x)"
-              },
-              {
-                "type": "text",
-                "text": ", and its height is "
-              },
-              {
-                "type": "inline_math",
-                "latex": "x"
-              },
-              {
-                "type": "text",
-                "text": "."
+                "text": "A parallelogram's area is its base times its perpendicular height. Take each path's end as the base."
               }
             ]
           },
@@ -1146,12 +1548,8 @@
             "stage": 2,
             "content": [
               {
-                "type": "inline_math",
-                "latex": "22\\times12\\times4"
-              },
-              {
                 "type": "text",
-                "text": "."
+                "text": "The first path has base 2 m and height 20 m. Do not count the overlap twice."
               }
             ]
           }
@@ -1162,7 +1560,23 @@
             "content": [
               {
                 "type": "text",
-                "text": "Base: 22 cm by 12 cm."
+                "text": "First path "
+              },
+              {
+                "type": "inline_math",
+                "latex": "=2\\times20=40"
+              },
+              {
+                "type": "text",
+                "text": " m²; second path "
+              },
+              {
+                "type": "inline_math",
+                "latex": "=3\\times30=90"
+              },
+              {
+                "type": "text",
+                "text": " m²."
               }
             ],
             "mark_type": "M",
@@ -1172,8 +1586,16 @@
             "position": 2,
             "content": [
               {
-                "type": "display_math",
-                "latex": "22\\times12\\times4"
+                "type": "text",
+                "text": "Area covered by paths "
+              },
+              {
+                "type": "inline_math",
+                "latex": "=40+90-7=123"
+              },
+              {
+                "type": "text",
+                "text": " m²."
               }
             ],
             "mark_type": "M",
@@ -1183,8 +1605,16 @@
             "position": 3,
             "content": [
               {
-                "type": "display_math",
-                "latex": "1056"
+                "type": "text",
+                "text": "Lawn left "
+              },
+              {
+                "type": "inline_math",
+                "latex": "=600-123=477"
+              },
+              {
+                "type": "text",
+                "text": " m²"
               }
             ],
             "mark_type": "A",
@@ -1198,7 +1628,7 @@
         "prompt": [
           {
             "type": "text",
-            "text": "How many litres does the box hold?"
+            "text": "Write your answer to part (a) in cm²."
           }
         ],
         "marks": 1,
@@ -1207,15 +1637,15 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "1.056",
-          "canonical_latex": "1.056",
+          "canonical_answer": "5040000",
+          "canonical_latex": "5040000",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
           "unit": {
-            "canonical": "litres",
+            "canonical": "cm²",
             "accepted": [
-              "litres"
+              "cm²"
             ],
             "required": false
           }
@@ -1226,15 +1656,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "1 litre "
-              },
-              {
-                "type": "inline_math",
-                "latex": "=1000"
-              },
-              {
-                "type": "text",
-                "text": " cm³."
+                "text": "How many cm² are there in 1 m²?"
               }
             ]
           },
@@ -1243,7 +1665,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Divide by 1000."
+                "text": "1 m² = 100 cm × 100 cm."
               }
             ]
           }
@@ -1253,11 +1675,15 @@
             "position": 1,
             "content": [
               {
-                "type": "display_math",
-                "latex": "1056\\div1000=1.056"
+                "type": "inline_math",
+                "latex": "504\\times10\\,000=5\\,040\\,000"
+              },
+              {
+                "type": "text",
+                "text": " cm²"
               }
             ],
-            "mark_type": "B",
+            "mark_type": "A",
             "mark_value": 1
           }
         ]
@@ -1275,7 +1701,7 @@
       "authored_by": "Claude",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": null
+      "review_notes": "Rewritten on 20 Dec 2026 (stage 3, round 3) to be a genuine hard question; needs re-approval before publishing."
     }
   },
   {
@@ -1545,7 +1971,7 @@
     "school_level": "secondary_1",
     "topic_code": "G5",
     "primary_outcome": "5.3",
-    "title": "Pouring between cylinders",
+    "title": "Tilting a tank",
     "difficulty": 5,
     "calculator_allowed": false,
     "question_type": "structured",
@@ -1553,39 +1979,7 @@
     "stem": [
       {
         "type": "text",
-        "text": "Cylinder "
-      },
-      {
-        "type": "inline_math",
-        "latex": "A"
-      },
-      {
-        "type": "text",
-        "text": " has radius 7 cm and height 20 cm, and is full of water. Cylinder "
-      },
-      {
-        "type": "inline_math",
-        "latex": "B"
-      },
-      {
-        "type": "text",
-        "text": " is empty, with radius 14 cm and height 15 cm. Take "
-      },
-      {
-        "type": "inline_math",
-        "latex": "\\pi"
-      },
-      {
-        "type": "text",
-        "text": " as "
-      },
-      {
-        "type": "inline_math",
-        "latex": "\\frac{22}{7}"
-      },
-      {
-        "type": "text",
-        "text": "."
+        "text": "An open cuboid tank (with no lid) is 40 cm long, 30 cm wide and 20 cm high, and holds water 15 cm deep. It is slowly tilted by raising one 30 cm by 20 cm end, so that it turns about the bottom edge of the other end."
       }
     ],
     "parts": [
@@ -1595,34 +1989,238 @@
         "prompt": [
           {
             "type": "text",
-            "text": "All the water in "
-          },
-          {
-            "type": "inline_math",
-            "latex": "A"
-          },
-          {
-            "type": "text",
-            "text": " is poured into "
-          },
-          {
-            "type": "inline_math",
-            "latex": "B"
-          },
-          {
-            "type": "text",
-            "text": ". Find the depth of the water in "
-          },
-          {
-            "type": "inline_math",
-            "latex": "B"
-          },
-          {
-            "type": "text",
-            "text": ", in cm."
+            "text": "The tank is tilted until the water just reaches the top edge of the lower end, without spilling. How far below the top of the raised end is the water surface, measured along that end, in cm?"
           }
         ],
         "marks": 3,
+        "primary_outcome": "5.3",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "10",
+          "canonical_latex": "10",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": {
+            "canonical": "cm",
+            "accepted": [
+              "cm"
+            ],
+            "required": false
+          }
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "The empty space above the water is a prism. What shape is its cross-section?"
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "The empty part is a triangular prism, 30 cm long, whose triangle has legs 40 cm (along the top) and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "h"
+              },
+              {
+                "type": "text",
+                "text": " cm (down the raised end)."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Water "
+              },
+              {
+                "type": "inline_math",
+                "latex": "=40\\times30\\times15=18\\,000"
+              },
+              {
+                "type": "text",
+                "text": " cm³, so the empty space is "
+              },
+              {
+                "type": "inline_math",
+                "latex": "24\\,000-18\\,000=6000"
+              },
+              {
+                "type": "text",
+                "text": " cm³."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "The empty space is a triangular prism: "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\frac12\\times40\\times h\\times30=600h"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 3,
+            "content": [
+              {
+                "type": "inline_math",
+                "latex": "600h=6000"
+              },
+              {
+                "type": "text",
+                "text": ", so "
+              },
+              {
+                "type": "inline_math",
+                "latex": "h=10"
+              },
+              {
+                "type": "text",
+                "text": " cm"
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
+      },
+      {
+        "position": 2,
+        "label": "b",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "The tank is tilted further, and water spills out, until the water surface runs from the top edge of the lower end to the middle of the base. How much water has spilled, in cm³?"
+          }
+        ],
+        "marks": 3,
+        "primary_outcome": "5.3",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "12000",
+          "canonical_latex": "12000",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": {
+            "canonical": "cm³",
+            "accepted": [
+              "cm³"
+            ],
+            "required": false
+          }
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Now the water itself is a triangular prism. What are the legs of its triangle?"
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "The legs are the full height of the lower end, 20 cm, and half the base, 20 cm."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "The water left is a triangular prism with legs 20 cm and 20 cm and length 30 cm."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Volume left "
+              },
+              {
+                "type": "inline_math",
+                "latex": "=\\frac12\\times20\\times20\\times30=6000"
+              },
+              {
+                "type": "text",
+                "text": " cm³."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 3,
+            "content": [
+              {
+                "type": "text",
+                "text": "Spilled "
+              },
+              {
+                "type": "inline_math",
+                "latex": "=18\\,000-6000=12\\,000"
+              },
+              {
+                "type": "text",
+                "text": " cm³"
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
+      },
+      {
+        "position": 3,
+        "label": "c",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "The tank is then set down flat again. Find the depth of the water, in cm."
+          }
+        ],
+        "marks": 2,
         "primary_outcome": "5.3",
         "secondary_outcomes": [],
         "response": {
@@ -1647,7 +2245,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "The volume of water stays the same."
+                "text": "The volume left is spread over the whole base."
               }
             ]
           },
@@ -1655,20 +2253,16 @@
             "stage": 2,
             "content": [
               {
-                "type": "inline_math",
-                "latex": "B"
-              },
-              {
                 "type": "text",
-                "text": "'s radius is twice "
+                "text": "Divide by "
               },
               {
                 "type": "inline_math",
-                "latex": "A"
+                "latex": "40\\times30"
               },
               {
                 "type": "text",
-                "text": "'s, so its base area is 4 times as large."
+                "text": "."
               }
             ]
           }
@@ -1679,38 +2273,11 @@
             "content": [
               {
                 "type": "text",
-                "text": "Water: "
+                "text": "Base area "
               },
               {
                 "type": "inline_math",
-                "latex": "\\frac{22}{7}\\times49\\times20=3080"
-              },
-              {
-                "type": "text",
-                "text": " cm³."
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 1
-          },
-          {
-            "position": 2,
-            "content": [
-              {
-                "type": "text",
-                "text": "Base of "
-              },
-              {
-                "type": "inline_math",
-                "latex": "B"
-              },
-              {
-                "type": "text",
-                "text": ": "
-              },
-              {
-                "type": "inline_math",
-                "latex": "\\frac{22}{7}\\times196=616"
+                "latex": "=1200"
               },
               {
                 "type": "text",
@@ -1721,200 +2288,19 @@
             "mark_value": 1
           },
           {
-            "position": 3,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "3080\\div616=5"
-              }
-            ],
-            "mark_type": "A",
-            "mark_value": 1
-          }
-        ]
-      },
-      {
-        "position": 2,
-        "label": "b",
-        "prompt": [
-          {
-            "type": "text",
-            "text": "A solid metal cuboid 11 cm by 7 cm by 8 cm is then placed in "
-          },
-          {
-            "type": "inline_math",
-            "latex": "B"
-          },
-          {
-            "type": "text",
-            "text": ", and is completely covered by the water. By how many cm does the water level rise?"
-          }
-        ],
-        "marks": 3,
-        "primary_outcome": "5.3",
-        "secondary_outcomes": [],
-        "response": {
-          "type": "numeric",
-          "comparison_mode": "exact_numeric",
-          "canonical_answer": "1",
-          "canonical_latex": "1",
-          "accepted_answers": [],
-          "absolute_tolerance": null,
-          "rounding_precision": null,
-          "unit": {
-            "canonical": "cm",
-            "accepted": [
-              "cm"
-            ],
-            "required": false
-          }
-        },
-        "hints": [
-          {
-            "stage": 1,
-            "content": [
-              {
-                "type": "text",
-                "text": "The water rises by the volume of the cuboid divided by the base area of "
-              },
-              {
-                "type": "inline_math",
-                "latex": "B"
-              },
-              {
-                "type": "text",
-                "text": "."
-              }
-            ]
-          },
-          {
-            "stage": 2,
-            "content": [
-              {
-                "type": "text",
-                "text": "The cuboid's volume is "
-              },
-              {
-                "type": "inline_math",
-                "latex": "11\\times7\\times8"
-              },
-              {
-                "type": "text",
-                "text": "."
-              }
-            ]
-          }
-        ],
-        "solution": [
-          {
-            "position": 1,
-            "content": [
-              {
-                "type": "text",
-                "text": "Cuboid: 616 cm³."
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 1
-          },
-          {
             "position": 2,
             "content": [
               {
-                "type": "display_math",
-                "latex": "616\\div616"
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 1
-          },
-          {
-            "position": 3,
-            "content": [
+                "type": "text",
+                "text": "Depth "
+              },
               {
-                "type": "display_math",
-                "latex": "1"
-              }
-            ],
-            "mark_type": "A",
-            "mark_value": 1
-          }
-        ]
-      },
-      {
-        "position": 3,
-        "label": "c",
-        "prompt": [
-          {
-            "type": "text",
-            "text": "How much more water, in cm³, is needed to fill "
-          },
-          {
-            "type": "inline_math",
-            "latex": "B"
-          },
-          {
-            "type": "text",
-            "text": " to the top?"
-          }
-        ],
-        "marks": 2,
-        "primary_outcome": "5.3",
-        "secondary_outcomes": [],
-        "response": {
-          "type": "numeric",
-          "comparison_mode": "exact_numeric",
-          "canonical_answer": "5544",
-          "canonical_latex": "5544",
-          "accepted_answers": [],
-          "absolute_tolerance": null,
-          "rounding_precision": null,
-          "unit": {
-            "canonical": "cm³",
-            "accepted": [
-              "cm³"
-            ],
-            "required": false
-          }
-        },
-        "hints": [
-          {
-            "stage": 1,
-            "content": [
+                "type": "inline_math",
+                "latex": "=6000\\div1200=5"
+              },
               {
                 "type": "text",
-                "text": "The water is now 6 cm deep, so 9 cm of height is left."
-              }
-            ]
-          },
-          {
-            "stage": 2,
-            "content": [
-              {
-                "type": "text",
-                "text": "Multiply the base area by 9."
-              }
-            ]
-          }
-        ],
-        "solution": [
-          {
-            "position": 1,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "15-6=9\\text{ cm}"
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 1
-          },
-          {
-            "position": 2,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "616\\times9=5544"
+                "text": " cm"
               }
             ],
             "mark_type": "A",
@@ -1935,7 +2321,7 @@
       "authored_by": "Claude",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": null
+      "review_notes": "Rewritten on 20 Dec 2026 (stage 3, round 3) to be a genuine hard question; needs re-approval before publishing."
     }
   },
   {
@@ -1947,7 +2333,7 @@
     "school_level": "secondary_1",
     "topic_code": "G5",
     "primary_outcome": "5.4",
-    "title": "Filling a tank",
+    "title": "A cubic metre of small cubes",
     "difficulty": 4,
     "calculator_allowed": false,
     "question_type": "structured",
@@ -1955,7 +2341,7 @@
     "stem": [
       {
         "type": "text",
-        "text": "A cuboid tank is 1.2 m long, 80 cm wide and 50 cm deep."
+        "text": "A solid cube of side 1 m is cut into small cubes of side 1 cm, with no waste."
       }
     ],
     "parts": [
@@ -1965,7 +2351,7 @@
         "prompt": [
           {
             "type": "text",
-            "text": "Find the volume of the tank, in m³."
+            "text": "The small cubes are placed in one straight line, touching. How long is the line, in km?"
           }
         ],
         "marks": 2,
@@ -1974,15 +2360,15 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "0.48",
-          "canonical_latex": "0.48",
+          "canonical_answer": "10",
+          "canonical_latex": "10",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
           "unit": {
-            "canonical": "m³",
+            "canonical": "km",
             "accepted": [
-              "m³"
+              "km"
             ],
             "required": false
           }
@@ -1993,7 +2379,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Change every length to metres first."
+                "text": "How many 1 cm cubes are there in 1 m³? Remember 1 m = 100 cm along each of three edges."
               }
             ]
           },
@@ -2001,12 +2387,8 @@
             "stage": 2,
             "content": [
               {
-                "type": "inline_math",
-                "latex": "1.2\\times0.8\\times0.5"
-              },
-              {
                 "type": "text",
-                "text": "."
+                "text": "Change the length in cm into km: 1 km = 100 000 cm."
               }
             ]
           }
@@ -2016,24 +2398,20 @@
             "position": 1,
             "content": [
               {
+                "type": "inline_math",
+                "latex": "100\\times100\\times100=1\\,000\\,000"
+              },
+              {
                 "type": "text",
-                "text": "80 cm "
+                "text": " cubes, making a line "
               },
               {
                 "type": "inline_math",
-                "latex": "=0.8"
+                "latex": "1\\,000\\,000"
               },
               {
                 "type": "text",
-                "text": " m, 50 cm "
-              },
-              {
-                "type": "inline_math",
-                "latex": "=0.5"
-              },
-              {
-                "type": "text",
-                "text": " m."
+                "text": " cm long."
               }
             ],
             "mark_type": "M",
@@ -2043,8 +2421,12 @@
             "position": 2,
             "content": [
               {
-                "type": "display_math",
-                "latex": "1.2\\times0.8\\times0.5=0.48"
+                "type": "inline_math",
+                "latex": "1\\,000\\,000\\div100\\,000=10"
+              },
+              {
+                "type": "text",
+                "text": " km"
               }
             ],
             "mark_type": "A",
@@ -2058,7 +2440,7 @@
         "prompt": [
           {
             "type": "text",
-            "text": "Water flows into the empty tank at 4 litres per minute. How many minutes does it take to fill the tank?"
+            "text": "Find the total surface area of all the small cubes, in m²."
           }
         ],
         "marks": 2,
@@ -2067,15 +2449,15 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "120",
-          "canonical_latex": "120",
+          "canonical_answer": "600",
+          "canonical_latex": "600",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
           "unit": {
-            "canonical": "minutes",
+            "canonical": "m²",
             "accepted": [
-              "minutes"
+              "m²"
             ],
             "required": false
           }
@@ -2086,15 +2468,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "1 m³ "
-              },
-              {
-                "type": "inline_math",
-                "latex": "=1000"
-              },
-              {
-                "type": "text",
-                "text": " litres."
+                "text": "Each small cube has a surface area of 6 cm²."
               }
             ]
           },
@@ -2103,7 +2477,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "0.48 m³ is 480 litres."
+                "text": "1 m² = 10 000 cm²."
               }
             ]
           }
@@ -2113,16 +2487,12 @@
             "position": 1,
             "content": [
               {
-                "type": "text",
-                "text": "0.48 m³ "
-              },
-              {
                 "type": "inline_math",
-                "latex": "=480"
+                "latex": "1\\,000\\,000\\times6=6\\,000\\,000"
               },
               {
                 "type": "text",
-                "text": " litres."
+                "text": " cm²."
               }
             ],
             "mark_type": "M",
@@ -2132,8 +2502,12 @@
             "position": 2,
             "content": [
               {
-                "type": "display_math",
-                "latex": "480\\div4=120"
+                "type": "inline_math",
+                "latex": "6\\,000\\,000\\div10\\,000=600"
+              },
+              {
+                "type": "text",
+                "text": " m²"
               }
             ],
             "mark_type": "A",
@@ -2147,7 +2521,7 @@
         "prompt": [
           {
             "type": "text",
-            "text": "Find the area of the base of the tank, in cm²."
+            "text": "If the cube were cut into cubes of side 1 mm instead and placed in a line, how long would the line be, in km?"
           }
         ],
         "marks": 1,
@@ -2156,15 +2530,15 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "9600",
-          "canonical_latex": "9600",
+          "canonical_answer": "1000",
+          "canonical_latex": "1000",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
           "unit": {
-            "canonical": "cm²",
+            "canonical": "km",
             "accepted": [
-              "cm²"
+              "km"
             ],
             "required": false
           }
@@ -2175,7 +2549,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Use centimetres: 120 cm by 80 cm."
+                "text": "How many 1 mm cubes are there in 1 m³?"
               }
             ]
           },
@@ -2183,12 +2557,8 @@
             "stage": 2,
             "content": [
               {
-                "type": "inline_math",
-                "latex": "120\\times80"
-              },
-              {
                 "type": "text",
-                "text": "."
+                "text": "Each edge of the big cube holds a thousand 1 mm cubes. Change mm to m, then m to km."
               }
             ]
           }
@@ -2198,11 +2568,39 @@
             "position": 1,
             "content": [
               {
-                "type": "display_math",
-                "latex": "120\\times80=9600"
+                "type": "inline_math",
+                "latex": "1000^3=10^9"
+              },
+              {
+                "type": "text",
+                "text": " cubes, a line "
+              },
+              {
+                "type": "inline_math",
+                "latex": "10^9"
+              },
+              {
+                "type": "text",
+                "text": " mm "
+              },
+              {
+                "type": "inline_math",
+                "latex": "=10^6"
+              },
+              {
+                "type": "text",
+                "text": " m "
+              },
+              {
+                "type": "inline_math",
+                "latex": "=1000"
+              },
+              {
+                "type": "text",
+                "text": " km."
               }
             ],
-            "mark_type": "B",
+            "mark_type": "A",
             "mark_value": 1
           }
         ]
@@ -2220,7 +2618,7 @@
       "authored_by": "Claude",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": null
+      "review_notes": "Rewritten on 20 Dec 2026 (stage 3, round 3) to be a genuine hard question; needs re-approval before publishing."
     }
   }
 ]

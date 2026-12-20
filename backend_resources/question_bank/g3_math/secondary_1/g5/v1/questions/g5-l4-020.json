@@ -7,7 +7,7 @@
   "school_level": "secondary_1",
   "topic_code": "G5",
   "primary_outcome": "5.2",
-  "title": "A path around a lawn",
+  "title": "Running in an outer lane",
   "difficulty": 4,
   "calculator_allowed": false,
   "question_type": "structured",
@@ -20,19 +20,19 @@
       "prompt": [
         {
           "type": "text",
-          "text": "A rectangular lawn is "
+          "text": "A running track has two equal straight sections and two semicircular ends. Ravi runs one lap round the inner line of the track. Mei runs one lap on a line that stays 1.4 m outside Ravi's all the way round: along the straights it is parallel to his line, and round the ends it follows semicircles with the same centres as his, of radius 1.4 m larger. You are not told the lengths of the straights or the radius of the ends. How many metres further than Ravi does Mei run? Take "
         },
         {
           "type": "inline_math",
-          "latex": "x"
+          "latex": "\\pi"
         },
         {
           "type": "text",
-          "text": " m long and 10 m wide. A path 2 m wide runs all the way around the outside of the lawn. The area of the path is 136 m². Find "
+          "text": " as "
         },
         {
           "type": "inline_math",
-          "latex": "x"
+          "latex": "\\frac{22}{7}"
         },
         {
           "type": "text",
@@ -45,12 +45,18 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "20",
-        "canonical_latex": "20",
+        "canonical_answer": "8.8",
+        "canonical_latex": "8.8",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
-        "unit": null
+        "unit": {
+          "canonical": "m",
+          "accepted": [
+            "m"
+          ],
+          "required": false
+        }
       },
       "hints": [
         {
@@ -58,15 +64,23 @@
           "content": [
             {
               "type": "text",
-              "text": "The lawn and path together form a rectangle "
+              "text": "Call the length of each straight "
             },
             {
               "type": "inline_math",
-              "latex": "(x+4)"
+              "latex": "L"
             },
             {
               "type": "text",
-              "text": " m by 14 m."
+              "text": " and the radius of Ravi's ends "
+            },
+            {
+              "type": "inline_math",
+              "latex": "r"
+            },
+            {
+              "type": "text",
+              "text": ". Write each lap length."
             }
           ]
         },
@@ -75,23 +89,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Path area = outer rectangle "
-            },
-            {
-              "type": "inline_math",
-              "latex": "-"
-            },
-            {
-              "type": "text",
-              "text": " lawn: "
-            },
-            {
-              "type": "inline_math",
-              "latex": "14(x+4)-10x=136"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": "The two semicircular ends together make one full circle."
             }
           ]
         }
@@ -104,23 +102,15 @@
           "content": [
             {
               "type": "text",
-              "text": "Outer rectangle: "
+              "text": "Ravi: "
             },
             {
               "type": "inline_math",
-              "latex": "(x+4)"
+              "latex": "2L+2\\pi r"
             },
             {
               "type": "text",
-              "text": " m by "
-            },
-            {
-              "type": "inline_math",
-              "latex": "14"
-            },
-            {
-              "type": "text",
-              "text": " m."
+              "text": ". The two ends together make a full circle."
             }
           ]
         },
@@ -130,8 +120,16 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "14(x+4)-10x=136"
+              "type": "text",
+              "text": "Mei: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "2L+2\\pi(r+1.4)"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -141,8 +139,32 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "4x+56=136"
+              "type": "text",
+              "text": "Difference "
+            },
+            {
+              "type": "inline_math",
+              "latex": "=2\\pi\\times1.4"
+            },
+            {
+              "type": "text",
+              "text": "; "
+            },
+            {
+              "type": "inline_math",
+              "latex": "L"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "r"
+            },
+            {
+              "type": "text",
+              "text": " cancel."
             }
           ]
         },
@@ -152,8 +174,12 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "x=20"
+              "type": "inline_math",
+              "latex": "2\\times\\frac{22}{7}\\times1.4=8.8"
+            },
+            {
+              "type": "text",
+              "text": " m"
             }
           ]
         }
@@ -172,6 +198,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten on 20 Dec 2026 (stage 3, round 3) to be a genuine hard question; needs re-approval before publishing."
   }
 }

@@ -8,7 +8,7 @@
     "school_level": "secondary_1",
     "topic_code": "G5",
     "primary_outcome": "5.1",
-    "title": "A trapezium from its area",
+    "title": "A point inside a parallelogram",
     "difficulty": 4,
     "calculator_allowed": false,
     "question_type": "structured",
@@ -20,24 +20,36 @@
         "label": null,
         "prompt": [
           {
+            "type": "inline_math",
+            "latex": "ABCD"
+          },
+          {
             "type": "text",
-            "text": "A trapezium has parallel sides of lengths "
+            "text": " is a parallelogram with an area of 120 cm². "
           },
           {
             "type": "inline_math",
-            "latex": "x"
+            "latex": "P"
           },
           {
             "type": "text",
-            "text": " cm and "
+            "text": " is a point inside it, and the area of triangle "
           },
           {
             "type": "inline_math",
-            "latex": "(x+6)"
+            "latex": "PAB"
           },
           {
             "type": "text",
-            "text": " cm, and the distance between them is 8 cm. Its area is 104 cm². Find the length of the longer parallel side, in cm."
+            "text": " is 26 cm². Find the area of triangle "
+          },
+          {
+            "type": "inline_math",
+            "latex": "PCD"
+          },
+          {
+            "type": "text",
+            "text": ", in cm²."
           }
         ],
         "marks": 4,
@@ -46,15 +58,15 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "16",
-          "canonical_latex": "16",
+          "canonical_answer": "34",
+          "canonical_latex": "34",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
           "unit": {
-            "canonical": "cm",
+            "canonical": "cm²",
             "accepted": [
-              "cm"
+              "cm²"
             ],
             "required": false
           }
@@ -65,11 +77,27 @@
             "content": [
               {
                 "type": "text",
-                "text": "Area of a trapezium "
+                "text": "You are not told where "
               },
               {
                 "type": "inline_math",
-                "latex": "=\\frac{1}{2}\\times(\\text{sum of parallel sides})\\times\\text{height}"
+                "latex": "P"
+              },
+              {
+                "type": "text",
+                "text": " is. Draw a line through "
+              },
+              {
+                "type": "inline_math",
+                "latex": "P"
+              },
+              {
+                "type": "text",
+                "text": " parallel to "
+              },
+              {
+                "type": "inline_math",
+                "latex": "AB"
               },
               {
                 "type": "text",
@@ -82,15 +110,31 @@
             "content": [
               {
                 "type": "text",
-                "text": "Solve "
+                "text": "Triangles "
               },
               {
                 "type": "inline_math",
-                "latex": "\\frac{1}{2}(2x+6)\\times8=104"
+                "latex": "PAB"
               },
               {
                 "type": "text",
-                "text": "."
+                "text": " and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "PCD"
+              },
+              {
+                "type": "text",
+                "text": " have equal bases "
+              },
+              {
+                "type": "inline_math",
+                "latex": "AB=CD"
+              },
+              {
+                "type": "text",
+                "text": ". What do their two heights add up to?"
               }
             ]
           }
@@ -100,8 +144,80 @@
             "position": 1,
             "content": [
               {
-                "type": "display_math",
-                "latex": "\\frac{1}{2}(x+x+6)\\times8=104"
+                "type": "text",
+                "text": "Let the distance between "
+              },
+              {
+                "type": "inline_math",
+                "latex": "AB"
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "DC"
+              },
+              {
+                "type": "text",
+                "text": " be "
+              },
+              {
+                "type": "inline_math",
+                "latex": "h"
+              },
+              {
+                "type": "text",
+                "text": ", and let "
+              },
+              {
+                "type": "inline_math",
+                "latex": "P"
+              },
+              {
+                "type": "text",
+                "text": " be "
+              },
+              {
+                "type": "inline_math",
+                "latex": "h_1"
+              },
+              {
+                "type": "text",
+                "text": " from "
+              },
+              {
+                "type": "inline_math",
+                "latex": "AB"
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "h_2"
+              },
+              {
+                "type": "text",
+                "text": " from "
+              },
+              {
+                "type": "inline_math",
+                "latex": "DC"
+              },
+              {
+                "type": "text",
+                "text": ", with "
+              },
+              {
+                "type": "inline_math",
+                "latex": "h_1+h_2=h"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ],
             "mark_type": "M",
@@ -111,8 +227,12 @@
             "position": 2,
             "content": [
               {
-                "type": "display_math",
-                "latex": "4(2x+6)=104\\;\\Rightarrow\\;2x+6=26"
+                "type": "inline_math",
+                "latex": "\\text{Area }PAB+\\text{Area }PCD=\\frac12AB\\,h_1+\\frac12AB\\,h_2=\\frac12AB\\,h"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ],
             "mark_type": "M",
@@ -122,8 +242,16 @@
             "position": 3,
             "content": [
               {
-                "type": "display_math",
-                "latex": "x=10"
+                "type": "text",
+                "text": "That is half the parallelogram: "
+              },
+              {
+                "type": "inline_math",
+                "latex": "60"
+              },
+              {
+                "type": "text",
+                "text": " cm²."
               }
             ],
             "mark_type": "M",
@@ -134,15 +262,15 @@
             "content": [
               {
                 "type": "text",
-                "text": "Longer side "
+                "text": "Area "
               },
               {
                 "type": "inline_math",
-                "latex": "=10+6=16"
+                "latex": "PCD=60-26=34"
               },
               {
                 "type": "text",
-                "text": "."
+                "text": " cm²"
               }
             ],
             "mark_type": "A",
@@ -163,7 +291,7 @@
       "authored_by": "Claude",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": null
+      "review_notes": "Rewritten on 20 Dec 2026 (stage 3, round 3) to be a genuine hard question; needs re-approval before publishing."
     }
   },
   {
@@ -175,7 +303,7 @@
     "school_level": "secondary_1",
     "topic_code": "G5",
     "primary_outcome": "5.2",
-    "title": "A path around a lawn",
+    "title": "Running in an outer lane",
     "difficulty": 4,
     "calculator_allowed": false,
     "question_type": "structured",
@@ -188,19 +316,19 @@
         "prompt": [
           {
             "type": "text",
-            "text": "A rectangular lawn is "
+            "text": "A running track has two equal straight sections and two semicircular ends. Ravi runs one lap round the inner line of the track. Mei runs one lap on a line that stays 1.4 m outside Ravi's all the way round: along the straights it is parallel to his line, and round the ends it follows semicircles with the same centres as his, of radius 1.4 m larger. You are not told the lengths of the straights or the radius of the ends. How many metres further than Ravi does Mei run? Take "
           },
           {
             "type": "inline_math",
-            "latex": "x"
+            "latex": "\\pi"
           },
           {
             "type": "text",
-            "text": " m long and 10 m wide. A path 2 m wide runs all the way around the outside of the lawn. The area of the path is 136 m². Find "
+            "text": " as "
           },
           {
             "type": "inline_math",
-            "latex": "x"
+            "latex": "\\frac{22}{7}"
           },
           {
             "type": "text",
@@ -213,12 +341,18 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "20",
-          "canonical_latex": "20",
+          "canonical_answer": "8.8",
+          "canonical_latex": "8.8",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
-          "unit": null
+          "unit": {
+            "canonical": "m",
+            "accepted": [
+              "m"
+            ],
+            "required": false
+          }
         },
         "hints": [
           {
@@ -226,15 +360,23 @@
             "content": [
               {
                 "type": "text",
-                "text": "The lawn and path together form a rectangle "
+                "text": "Call the length of each straight "
               },
               {
                 "type": "inline_math",
-                "latex": "(x+4)"
+                "latex": "L"
               },
               {
                 "type": "text",
-                "text": " m by 14 m."
+                "text": " and the radius of Ravi's ends "
+              },
+              {
+                "type": "inline_math",
+                "latex": "r"
+              },
+              {
+                "type": "text",
+                "text": ". Write each lap length."
               }
             ]
           },
@@ -243,23 +385,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Path area = outer rectangle "
-              },
-              {
-                "type": "inline_math",
-                "latex": "-"
-              },
-              {
-                "type": "text",
-                "text": " lawn: "
-              },
-              {
-                "type": "inline_math",
-                "latex": "14(x+4)-10x=136"
-              },
-              {
-                "type": "text",
-                "text": "."
+                "text": "The two semicircular ends together make one full circle."
               }
             ]
           }
@@ -270,23 +396,15 @@
             "content": [
               {
                 "type": "text",
-                "text": "Outer rectangle: "
+                "text": "Ravi: "
               },
               {
                 "type": "inline_math",
-                "latex": "(x+4)"
+                "latex": "2L+2\\pi r"
               },
               {
                 "type": "text",
-                "text": " m by "
-              },
-              {
-                "type": "inline_math",
-                "latex": "14"
-              },
-              {
-                "type": "text",
-                "text": " m."
+                "text": ". The two ends together make a full circle."
               }
             ],
             "mark_type": "M",
@@ -296,8 +414,16 @@
             "position": 2,
             "content": [
               {
-                "type": "display_math",
-                "latex": "14(x+4)-10x=136"
+                "type": "text",
+                "text": "Mei: "
+              },
+              {
+                "type": "inline_math",
+                "latex": "2L+2\\pi(r+1.4)"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ],
             "mark_type": "M",
@@ -307,8 +433,32 @@
             "position": 3,
             "content": [
               {
-                "type": "display_math",
-                "latex": "4x+56=136"
+                "type": "text",
+                "text": "Difference "
+              },
+              {
+                "type": "inline_math",
+                "latex": "=2\\pi\\times1.4"
+              },
+              {
+                "type": "text",
+                "text": "; "
+              },
+              {
+                "type": "inline_math",
+                "latex": "L"
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "r"
+              },
+              {
+                "type": "text",
+                "text": " cancel."
               }
             ],
             "mark_type": "M",
@@ -318,8 +468,12 @@
             "position": 4,
             "content": [
               {
-                "type": "display_math",
-                "latex": "x=20"
+                "type": "inline_math",
+                "latex": "2\\times\\frac{22}{7}\\times1.4=8.8"
+              },
+              {
+                "type": "text",
+                "text": " m"
               }
             ],
             "mark_type": "A",
@@ -340,7 +494,7 @@
       "authored_by": "Claude",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": null
+      "review_notes": "Rewritten on 20 Dec 2026 (stage 3, round 3) to be a genuine hard question; needs re-approval before publishing."
     }
   },
   {
@@ -352,7 +506,7 @@
     "school_level": "secondary_1",
     "topic_code": "G5",
     "primary_outcome": "5.3",
-    "title": "A cuboid from its surface area",
+    "title": "One cut, three ways",
     "difficulty": 4,
     "calculator_allowed": false,
     "question_type": "structured",
@@ -365,7 +519,7 @@
         "prompt": [
           {
             "type": "text",
-            "text": "A closed cuboid has a base 8 cm by 5 cm. Its total surface area is 236 cm². Find its volume, in cm³."
+            "text": "A solid cuboid can be cut into two smaller cuboids by one straight cut parallel to a pair of its faces. Three identical cuboids are each cut once, each parallel to a different pair of faces. The cuts increase the total surface area by 24 cm², 40 cm² and 30 cm² respectively. Find the volume of the cuboid, in cm³."
           }
         ],
         "marks": 5,
@@ -374,8 +528,8 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "240",
-          "canonical_latex": "240",
+          "canonical_answer": "60",
+          "canonical_latex": "60",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
@@ -393,39 +547,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Let the height be "
-              },
-              {
-                "type": "inline_math",
-                "latex": "h"
-              },
-              {
-                "type": "text",
-                "text": " cm. The six faces come in three pairs: "
-              },
-              {
-                "type": "inline_math",
-                "latex": "8\\times5"
-              },
-              {
-                "type": "text",
-                "text": ", "
-              },
-              {
-                "type": "inline_math",
-                "latex": "8\\times h"
-              },
-              {
-                "type": "text",
-                "text": " and "
-              },
-              {
-                "type": "inline_math",
-                "latex": "5\\times h"
-              },
-              {
-                "type": "text",
-                "text": "."
+                "text": "Cutting a solid in two makes two new faces. How big is each new face?"
               }
             ]
           },
@@ -434,15 +556,55 @@
             "content": [
               {
                 "type": "text",
-                "text": "Solve "
+                "text": "If the edges are "
               },
               {
                 "type": "inline_math",
-                "latex": "2(40+8h+5h)=236"
+                "latex": "a"
               },
               {
                 "type": "text",
-                "text": ", then find the volume."
+                "text": ", "
+              },
+              {
+                "type": "inline_math",
+                "latex": "b"
+              },
+              {
+                "type": "text",
+                "text": ", "
+              },
+              {
+                "type": "inline_math",
+                "latex": "c"
+              },
+              {
+                "type": "text",
+                "text": ", you know "
+              },
+              {
+                "type": "inline_math",
+                "latex": "ab"
+              },
+              {
+                "type": "text",
+                "text": ", "
+              },
+              {
+                "type": "inline_math",
+                "latex": "bc"
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "ca"
+              },
+              {
+                "type": "text",
+                "text": ". Multiply them together."
               }
             ]
           }
@@ -452,8 +614,8 @@
             "position": 1,
             "content": [
               {
-                "type": "display_math",
-                "latex": "2(40+8h+5h)=236"
+                "type": "text",
+                "text": "A cut makes two new faces, each the same size as the faces it is parallel to."
               }
             ],
             "mark_type": "M",
@@ -463,8 +625,56 @@
             "position": 2,
             "content": [
               {
-                "type": "display_math",
-                "latex": "80+26h=236"
+                "type": "text",
+                "text": "With edges "
+              },
+              {
+                "type": "inline_math",
+                "latex": "a"
+              },
+              {
+                "type": "text",
+                "text": ", "
+              },
+              {
+                "type": "inline_math",
+                "latex": "b"
+              },
+              {
+                "type": "text",
+                "text": ", "
+              },
+              {
+                "type": "inline_math",
+                "latex": "c"
+              },
+              {
+                "type": "text",
+                "text": " cm: "
+              },
+              {
+                "type": "inline_math",
+                "latex": "ab=12"
+              },
+              {
+                "type": "text",
+                "text": ", "
+              },
+              {
+                "type": "inline_math",
+                "latex": "bc=20"
+              },
+              {
+                "type": "text",
+                "text": ", "
+              },
+              {
+                "type": "inline_math",
+                "latex": "ca=15"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ],
             "mark_type": "M",
@@ -474,8 +684,12 @@
             "position": 3,
             "content": [
               {
-                "type": "display_math",
-                "latex": "h=6"
+                "type": "inline_math",
+                "latex": "(abc)^2=ab\\times bc\\times ca=12\\times20\\times15=3600"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ],
             "mark_type": "M",
@@ -485,8 +699,36 @@
             "position": 4,
             "content": [
               {
-                "type": "display_math",
-                "latex": "V=8\\times5\\times6"
+                "type": "inline_math",
+                "latex": "abc=60"
+              },
+              {
+                "type": "text",
+                "text": " (the edges are "
+              },
+              {
+                "type": "inline_math",
+                "latex": "3"
+              },
+              {
+                "type": "text",
+                "text": ", "
+              },
+              {
+                "type": "inline_math",
+                "latex": "4"
+              },
+              {
+                "type": "text",
+                "text": ", "
+              },
+              {
+                "type": "inline_math",
+                "latex": "5"
+              },
+              {
+                "type": "text",
+                "text": " cm)."
               }
             ],
             "mark_type": "M",
@@ -496,8 +738,16 @@
             "position": 5,
             "content": [
               {
-                "type": "display_math",
-                "latex": "240"
+                "type": "text",
+                "text": "Volume "
+              },
+              {
+                "type": "inline_math",
+                "latex": "=60"
+              },
+              {
+                "type": "text",
+                "text": " cm³"
               }
             ],
             "mark_type": "A",
@@ -518,7 +768,7 @@
       "authored_by": "Claude",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": null
+      "review_notes": "Rewritten on 20 Dec 2026 (stage 3, round 3) to be a genuine hard question; needs re-approval before publishing."
     }
   },
   {
@@ -530,8 +780,8 @@
     "school_level": "secondary_1",
     "topic_code": "G5",
     "primary_outcome": "5.5",
-    "title": "A cylinder on a block",
-    "difficulty": 5,
+    "title": "A cube with pieces taken out",
+    "difficulty": 4,
     "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
@@ -543,23 +793,7 @@
         "prompt": [
           {
             "type": "text",
-            "text": "A solid is made by standing a cylinder of radius 7 cm on top of a cuboid 14 cm by 14 cm by 10 cm tall, so the base of the cylinder is centred on the top of the cuboid. The volume of the solid is 3500 cm³. Find the total surface area of the solid, in cm². Take "
-          },
-          {
-            "type": "inline_math",
-            "latex": "\\pi"
-          },
-          {
-            "type": "text",
-            "text": " as "
-          },
-          {
-            "type": "inline_math",
-            "latex": "\\frac{22}{7}"
-          },
-          {
-            "type": "text",
-            "text": "."
+            "text": "A solid cube of side 5 cm is made of 1 cm cubes glued together. One small cube is removed from each of the 8 corners, one from the middle of each of the 12 edges, and one from the centre of each of the 6 faces. Find the total surface area of the solid that is left, in cm²."
           }
         ],
         "marks": 6,
@@ -568,8 +802,8 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "1392",
-          "canonical_latex": "1392",
+          "canonical_answer": "198",
+          "canonical_latex": "198",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
@@ -587,15 +821,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Use the volume to find the cylinder's height first: "
-              },
-              {
-                "type": "inline_math",
-                "latex": "1960+\\pi(7^2)h=3500"
-              },
-              {
-                "type": "text",
-                "text": "."
+                "text": "Do not count every face. Ask: when one small cube is removed, how many square faces of the surface disappear, and how many new ones appear?"
               }
             ]
           },
@@ -604,7 +830,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "The cylinder covers a circle on top of the cuboid, but its own top replaces that circle. So add only the curved surface to the cuboid's surface area."
+                "text": "A corner cube shows 3 faces, an edge cube shows 2 and a face cube shows 1. Each removed cube has 6 faces."
               }
             ]
           }
@@ -614,8 +840,16 @@
             "position": 1,
             "content": [
               {
-                "type": "display_math",
-                "latex": "1960+154h=3500\\;\\Rightarrow\\;h=10"
+                "type": "text",
+                "text": "The cube starts with surface area "
+              },
+              {
+                "type": "inline_math",
+                "latex": "6\\times25=150"
+              },
+              {
+                "type": "text",
+                "text": " cm²."
               }
             ],
             "mark_type": "M",
@@ -626,15 +860,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Cuboid surface "
-              },
-              {
-                "type": "inline_math",
-                "latex": "=2(196+140+140)=952"
-              },
-              {
-                "type": "text",
-                "text": "."
+                "text": "Removing a corner cube takes away 3 outside faces and uncovers 3 new ones: no change."
               }
             ],
             "mark_type": "M",
@@ -645,15 +871,23 @@
             "content": [
               {
                 "type": "text",
-                "text": "Curved surface "
+                "text": "Removing an edge cube takes away 2 faces and uncovers 4: "
               },
               {
                 "type": "inline_math",
-                "latex": "=2\\times\\frac{22}{7}\\times7\\times10=440"
+                "latex": "+2"
               },
               {
                 "type": "text",
-                "text": "."
+                "text": " cm² each, "
+              },
+              {
+                "type": "inline_math",
+                "latex": "12\\times2=24"
+              },
+              {
+                "type": "text",
+                "text": " cm²."
               }
             ],
             "mark_type": "M",
@@ -664,7 +898,23 @@
             "content": [
               {
                 "type": "text",
-                "text": "The covered circle (154) is replaced by the cylinder's top (154)."
+                "text": "Removing a face cube takes away 1 face and uncovers 5: "
+              },
+              {
+                "type": "inline_math",
+                "latex": "+4"
+              },
+              {
+                "type": "text",
+                "text": " cm² each, "
+              },
+              {
+                "type": "inline_math",
+                "latex": "6\\times4=24"
+              },
+              {
+                "type": "text",
+                "text": " cm²."
               }
             ],
             "mark_type": "M",
@@ -674,8 +924,8 @@
             "position": 5,
             "content": [
               {
-                "type": "display_math",
-                "latex": "952+440"
+                "type": "text",
+                "text": "None of the removed cubes touch each other, so the changes simply add."
               }
             ],
             "mark_type": "M",
@@ -685,8 +935,12 @@
             "position": 6,
             "content": [
               {
-                "type": "display_math",
-                "latex": "1392"
+                "type": "inline_math",
+                "latex": "150+0+24+24=198"
+              },
+              {
+                "type": "text",
+                "text": " cm²"
               }
             ],
             "mark_type": "A",
@@ -707,7 +961,7 @@
       "authored_by": "Claude",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": null
+      "review_notes": "Rewritten on 20 Dec 2026 (stage 3, round 3) to be a genuine hard question; needs re-approval before publishing."
     }
   }
 ]

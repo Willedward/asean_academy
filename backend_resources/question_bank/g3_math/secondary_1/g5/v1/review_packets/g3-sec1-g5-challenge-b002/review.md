@@ -7,7 +7,7 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 - Editorial reviewer:
 - Review date:
 
-## g5-l4-019 — A trapezium from its area
+## g5-l4-019 — A point inside a parallelogram
 
 [Open this question in the HTML preview](index.html#g5-l4-019)
 
@@ -18,7 +18,7 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
 
-## g5-l4-020 — A path around a lawn
+## g5-l4-020 — Running in an outer lane
 
 [Open this question in the HTML preview](index.html#g5-l4-020)
 
@@ -29,7 +29,7 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
 
-## g5-l4-021 — A cuboid from its surface area
+## g5-l4-021 — One cut, three ways
 
 [Open this question in the HTML preview](index.html#g5-l4-021)
 
@@ -40,12 +40,12 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
 
-## g5-l5-008 — A cylinder on a block
+## g5-l5-008 — A cube with pieces taken out
 
 [Open this question in the HTML preview](index.html#g5-l5-008)
 
 - Outcome: `5.5`
-- Difficulty: `5`
+- Difficulty: `4`
 - Marks: `6`
 - Mathematics decision: `pending`
 - Editorial decision: `pending`

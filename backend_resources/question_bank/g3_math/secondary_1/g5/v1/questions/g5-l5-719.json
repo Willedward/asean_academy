@@ -7,15 +7,15 @@
   "school_level": "secondary_1",
   "topic_code": "G5",
   "primary_outcome": "5.4",
-  "title": "Collecting rain from a roof",
-  "difficulty": 5,
+  "title": "Thin sheets and thin wire",
+  "difficulty": 4,
   "calculator_allowed": false,
   "question_type": "structured",
   "status": "draft",
   "stem": [
     {
       "type": "text",
-      "text": "1 cm of rain falls on a flat roof 12 m by 8 m. All of the rain runs into an empty cuboid tank whose base is 1.2 m by 0.8 m."
+      "text": "Metal and paint can be spread very thin. Give each answer in the units asked for."
     }
   ],
   "parts": [
@@ -25,7 +25,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Find the volume of rain that falls on the roof, in m³."
+          "text": "A cube of gold of side 10 cm is hammered into a flat sheet 0.02 mm thick, with no change in volume. Find the area of the sheet, in m²."
         }
       ],
       "marks": 2,
@@ -34,15 +34,15 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "0.96",
-        "canonical_latex": "0.96",
+        "canonical_answer": "50",
+        "canonical_latex": "50",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
         "unit": {
-          "canonical": "m³",
+          "canonical": "m²",
           "accepted": [
-            "m³"
+            "m²"
           ],
           "required": false
         }
@@ -53,7 +53,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Change 1 cm to metres."
+              "text": "Volume = area × thickness. Use centimetres throughout."
             }
           ]
         },
@@ -61,12 +61,8 @@
           "stage": 2,
           "content": [
             {
-              "type": "inline_math",
-              "latex": "12\\times8\\times0.01"
-            },
-            {
               "type": "text",
-              "text": "."
+              "text": "0.02 mm = 0.002 cm, and 1 m² = 10 000 cm²."
             }
           ]
         }
@@ -79,15 +75,15 @@
           "content": [
             {
               "type": "text",
-              "text": "1 cm "
+              "text": "Area "
             },
             {
               "type": "inline_math",
-              "latex": "=0.01"
+              "latex": "=1000\\div0.002=500\\,000"
             },
             {
               "type": "text",
-              "text": " m."
+              "text": " cm²."
             }
           ]
         },
@@ -97,8 +93,12 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "12\\times8\\times0.01=0.96"
+              "type": "inline_math",
+              "latex": "500\\,000\\div10\\,000=50"
+            },
+            {
+              "type": "text",
+              "text": " m²"
             }
           ]
         }
@@ -110,7 +110,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "How many litres is this?"
+          "text": "Write the area of the sheet in cm²."
         }
       ],
       "marks": 1,
@@ -119,15 +119,15 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "960",
-        "canonical_latex": "960",
+        "canonical_answer": "500000",
+        "canonical_latex": "500000",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
         "unit": {
-          "canonical": "litres",
+          "canonical": "cm²",
           "accepted": [
-            "litres"
+            "cm²"
           ],
           "required": false
         }
@@ -138,15 +138,7 @@
           "content": [
             {
               "type": "text",
-              "text": "1 m³ "
-            },
-            {
-              "type": "inline_math",
-              "latex": "=1000"
-            },
-            {
-              "type": "text",
-              "text": " litres."
+              "text": "Look at your working for part (a)."
             }
           ]
         },
@@ -154,12 +146,8 @@
           "stage": 2,
           "content": [
             {
-              "type": "inline_math",
-              "latex": "0.96\\times1000"
-            },
-            {
               "type": "text",
-              "text": "."
+              "text": "1 m² = 10 000 cm²."
             }
           ]
         }
@@ -167,12 +155,16 @@
       "solution": [
         {
           "position": 1,
-          "mark_type": "B",
+          "mark_type": "A",
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "960"
+              "type": "inline_math",
+              "latex": "500\\,000"
+            },
+            {
+              "type": "text",
+              "text": " cm²"
             }
           ]
         }
@@ -184,7 +176,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Find the depth of water in the tank, in cm."
+          "text": "One litre of paint is spread evenly in a layer 0.1 mm thick. What area does it cover, in m²?"
         }
       ],
       "marks": 2,
@@ -193,15 +185,15 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "100",
-        "canonical_latex": "100",
+        "canonical_answer": "10",
+        "canonical_latex": "10",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
         "unit": {
-          "canonical": "cm",
+          "canonical": "m²",
           "accepted": [
-            "cm"
+            "m²"
           ],
           "required": false
         }
@@ -212,15 +204,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Depth = volume "
-            },
-            {
-              "type": "inline_math",
-              "latex": "\\div"
-            },
-            {
-              "type": "text",
-              "text": " base area."
+              "text": "1 litre = 1000 cm³."
             }
           ]
         },
@@ -229,15 +213,7 @@
           "content": [
             {
               "type": "text",
-              "text": "The base area is "
-            },
-            {
-              "type": "inline_math",
-              "latex": "1.2\\times0.8=0.96"
-            },
-            {
-              "type": "text",
-              "text": " m²."
+              "text": "0.1 mm = 0.01 cm."
             }
           ]
         }
@@ -249,8 +225,16 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "0.96\\div0.96=1\\text{ m}"
+              "type": "text",
+              "text": "Area "
+            },
+            {
+              "type": "inline_math",
+              "latex": "=1000\\div0.01=100\\,000"
+            },
+            {
+              "type": "text",
+              "text": " cm²."
             }
           ]
         },
@@ -260,8 +244,12 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "1\\text{ m}=100\\text{ cm}"
+              "type": "inline_math",
+              "latex": "=10"
+            },
+            {
+              "type": "text",
+              "text": " m²"
             }
           ]
         }
@@ -273,7 +261,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "The tank is 1.5 m deep. Starting from empty, how many cm of rain on the roof would fill it exactly?"
+          "text": "A solid copper cylinder 1 m long with radius 7 cm is drawn out into a wire of radius 0.7 mm, with no change in volume. How long is the wire, in km?"
         }
       ],
       "marks": 2,
@@ -282,15 +270,15 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "1.5",
-        "canonical_latex": "1.5",
+        "canonical_answer": "10",
+        "canonical_latex": "10",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
         "unit": {
-          "canonical": "cm",
+          "canonical": "km",
           "accepted": [
-            "cm"
+            "km"
           ],
           "required": false
         }
@@ -301,7 +289,15 @@
           "content": [
             {
               "type": "text",
-              "text": "Each 1 cm of rain raises the tank's water by 1 m."
+              "text": "The volume is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\pi r^2\\times"
+            },
+            {
+              "type": "text",
+              "text": " length. Compare the two radii in the same unit."
             }
           ]
         },
@@ -310,7 +306,7 @@
           "content": [
             {
               "type": "text",
-              "text": "So the tank's depth in m equals the rain needed in cm."
+              "text": "7 cm = 70 mm, which is 100 times 0.7 mm. What happens to the length when the radius is divided by 100?"
             }
           ]
         }
@@ -323,15 +319,23 @@
           "content": [
             {
               "type": "text",
-              "text": "1 cm of rain "
+              "text": "The radius is divided by 100, so the cross-section is divided by "
             },
             {
               "type": "inline_math",
-              "latex": "\\to"
+              "latex": "100^2=10\\,000"
             },
             {
               "type": "text",
-              "text": " 1 m in the tank."
+              "text": " and the length is multiplied by "
+            },
+            {
+              "type": "inline_math",
+              "latex": "10\\,000"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -341,8 +345,20 @@
           "mark_value": 1,
           "content": [
             {
+              "type": "inline_math",
+              "latex": "1\\times10\\,000=10\\,000"
+            },
+            {
               "type": "text",
-              "text": "1.5 m needs 1.5 cm of rain."
+              "text": " m "
+            },
+            {
+              "type": "inline_math",
+              "latex": "=10"
+            },
+            {
+              "type": "text",
+              "text": " km"
             }
           ]
         }
@@ -361,6 +377,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten on 20 Dec 2026 (stage 3, round 3) to be a genuine hard question; needs re-approval before publishing."
   }
 }

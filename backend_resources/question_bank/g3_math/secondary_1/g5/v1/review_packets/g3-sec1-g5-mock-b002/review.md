@@ -7,7 +7,7 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 - Editorial reviewer:
 - Review date:
 
-## g5-l4-707 — A parallelogram's two heights
+## g5-l4-707 — A triangle inside a parallelogram
 
 [Open this question in the HTML preview](index.html#g5-l4-707)
 
@@ -18,7 +18,7 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
 
-## g5-l5-708 — A trapezium and a parallelogram
+## g5-l5-708 — Four triangles in a trapezium
 
 [Open this question in the HTML preview](index.html#g5-l5-708)
 
@@ -29,7 +29,7 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
 
-## g5-l4-709 — A running track
+## g5-l4-709 — A leaf in a square
 
 [Open this question in the HTML preview](index.html#g5-l4-709)
 
@@ -40,12 +40,12 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
 
-## g5-l5-710 — Folding an open box
+## g5-l5-710 — Paths across a lawn
 
 [Open this question in the HTML preview](index.html#g5-l5-710)
 
 - Outcome: `5.2`
-- Difficulty: `5`
+- Difficulty: `4`
 - Marks: `7`
 - Mathematics decision: `pending`
 - Editorial decision: `pending`
@@ -62,7 +62,7 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
 
-## g5-l5-712 — Pouring between cylinders
+## g5-l5-712 — Tilting a tank
 
 [Open this question in the HTML preview](index.html#g5-l5-712)
 
@@ -73,7 +73,7 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
 
-## g5-l4-713 — Filling a tank
+## g5-l4-713 — A cubic metre of small cubes
 
 [Open this question in the HTML preview](index.html#g5-l4-713)
 

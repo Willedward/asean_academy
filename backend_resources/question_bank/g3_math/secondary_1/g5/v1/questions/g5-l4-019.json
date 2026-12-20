@@ -7,7 +7,7 @@
   "school_level": "secondary_1",
   "topic_code": "G5",
   "primary_outcome": "5.1",
-  "title": "A trapezium from its area",
+  "title": "A point inside a parallelogram",
   "difficulty": 4,
   "calculator_allowed": false,
   "question_type": "structured",
@@ -19,24 +19,36 @@
       "label": null,
       "prompt": [
         {
+          "type": "inline_math",
+          "latex": "ABCD"
+        },
+        {
           "type": "text",
-          "text": "A trapezium has parallel sides of lengths "
+          "text": " is a parallelogram with an area of 120 cm². "
         },
         {
           "type": "inline_math",
-          "latex": "x"
+          "latex": "P"
         },
         {
           "type": "text",
-          "text": " cm and "
+          "text": " is a point inside it, and the area of triangle "
         },
         {
           "type": "inline_math",
-          "latex": "(x+6)"
+          "latex": "PAB"
         },
         {
           "type": "text",
-          "text": " cm, and the distance between them is 8 cm. Its area is 104 cm². Find the length of the longer parallel side, in cm."
+          "text": " is 26 cm². Find the area of triangle "
+        },
+        {
+          "type": "inline_math",
+          "latex": "PCD"
+        },
+        {
+          "type": "text",
+          "text": ", in cm²."
         }
       ],
       "marks": 4,
@@ -45,15 +57,15 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "16",
-        "canonical_latex": "16",
+        "canonical_answer": "34",
+        "canonical_latex": "34",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
         "unit": {
-          "canonical": "cm",
+          "canonical": "cm²",
           "accepted": [
-            "cm"
+            "cm²"
           ],
           "required": false
         }
@@ -64,11 +76,27 @@
           "content": [
             {
               "type": "text",
-              "text": "Area of a trapezium "
+              "text": "You are not told where "
             },
             {
               "type": "inline_math",
-              "latex": "=\\frac{1}{2}\\times(\\text{sum of parallel sides})\\times\\text{height}"
+              "latex": "P"
+            },
+            {
+              "type": "text",
+              "text": " is. Draw a line through "
+            },
+            {
+              "type": "inline_math",
+              "latex": "P"
+            },
+            {
+              "type": "text",
+              "text": " parallel to "
+            },
+            {
+              "type": "inline_math",
+              "latex": "AB"
             },
             {
               "type": "text",
@@ -81,15 +109,31 @@
           "content": [
             {
               "type": "text",
-              "text": "Solve "
+              "text": "Triangles "
             },
             {
               "type": "inline_math",
-              "latex": "\\frac{1}{2}(2x+6)\\times8=104"
+              "latex": "PAB"
             },
             {
               "type": "text",
-              "text": "."
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "PCD"
+            },
+            {
+              "type": "text",
+              "text": " have equal bases "
+            },
+            {
+              "type": "inline_math",
+              "latex": "AB=CD"
+            },
+            {
+              "type": "text",
+              "text": ". What do their two heights add up to?"
             }
           ]
         }
@@ -101,8 +145,80 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "\\frac{1}{2}(x+x+6)\\times8=104"
+              "type": "text",
+              "text": "Let the distance between "
+            },
+            {
+              "type": "inline_math",
+              "latex": "AB"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "DC"
+            },
+            {
+              "type": "text",
+              "text": " be "
+            },
+            {
+              "type": "inline_math",
+              "latex": "h"
+            },
+            {
+              "type": "text",
+              "text": ", and let "
+            },
+            {
+              "type": "inline_math",
+              "latex": "P"
+            },
+            {
+              "type": "text",
+              "text": " be "
+            },
+            {
+              "type": "inline_math",
+              "latex": "h_1"
+            },
+            {
+              "type": "text",
+              "text": " from "
+            },
+            {
+              "type": "inline_math",
+              "latex": "AB"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "h_2"
+            },
+            {
+              "type": "text",
+              "text": " from "
+            },
+            {
+              "type": "inline_math",
+              "latex": "DC"
+            },
+            {
+              "type": "text",
+              "text": ", with "
+            },
+            {
+              "type": "inline_math",
+              "latex": "h_1+h_2=h"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -112,8 +228,12 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "4(2x+6)=104\\;\\Rightarrow\\;2x+6=26"
+              "type": "inline_math",
+              "latex": "\\text{Area }PAB+\\text{Area }PCD=\\frac12AB\\,h_1+\\frac12AB\\,h_2=\\frac12AB\\,h"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -123,8 +243,16 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "x=10"
+              "type": "text",
+              "text": "That is half the parallelogram: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "60"
+            },
+            {
+              "type": "text",
+              "text": " cm²."
             }
           ]
         },
@@ -135,15 +263,15 @@
           "content": [
             {
               "type": "text",
-              "text": "Longer side "
+              "text": "Area "
             },
             {
               "type": "inline_math",
-              "latex": "=10+6=16"
+              "latex": "PCD=60-26=34"
             },
             {
               "type": "text",
-              "text": "."
+              "text": " cm²"
             }
           ]
         }
@@ -162,6 +290,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten on 20 Dec 2026 (stage 3, round 3) to be a genuine hard question; needs re-approval before publishing."
   }
 }

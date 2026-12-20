@@ -7,7 +7,7 @@
   "school_level": "secondary_1",
   "topic_code": "G5",
   "primary_outcome": "5.4",
-  "title": "Fertilising a field",
+  "title": "Rain on a catchment",
   "difficulty": 4,
   "calculator_allowed": false,
   "question_type": "structured",
@@ -15,7 +15,7 @@
   "stem": [
     {
       "type": "text",
-      "text": "A rectangular field is 0.6 km long and 250 m wide."
+      "text": "In a storm, 30 mm of rain falls evenly on a catchment area of 2 km²."
     }
   ],
   "parts": [
@@ -25,7 +25,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Find the area of the field, in km²."
+          "text": "Find the volume of rain that falls on the catchment, in m³."
         }
       ],
       "marks": 2,
@@ -34,15 +34,15 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "0.15",
-        "canonical_latex": "0.15",
+        "canonical_answer": "60000",
+        "canonical_latex": "60000",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
         "unit": {
-          "canonical": "km²",
+          "canonical": "m³",
           "accepted": [
-            "km²"
+            "m³"
           ],
           "required": false
         }
@@ -53,7 +53,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Change 250 m to km."
+              "text": "Change both measurements into metres first."
             }
           ]
         },
@@ -61,12 +61,8 @@
           "stage": 2,
           "content": [
             {
-              "type": "inline_math",
-              "latex": "0.6\\times0.25"
-            },
-            {
               "type": "text",
-              "text": "."
+              "text": "1 km² = 1 000 000 m², and 30 mm = 0.03 m."
             }
           ]
         }
@@ -78,16 +74,36 @@
           "mark_value": 1,
           "content": [
             {
+              "type": "inline_math",
+              "latex": "2"
+            },
+            {
               "type": "text",
-              "text": "250 m "
+              "text": " km² "
             },
             {
               "type": "inline_math",
-              "latex": "=0.25"
+              "latex": "=2\\,000\\,000"
             },
             {
               "type": "text",
-              "text": " km."
+              "text": " m² and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "30"
+            },
+            {
+              "type": "text",
+              "text": " mm "
+            },
+            {
+              "type": "inline_math",
+              "latex": "=0.03"
+            },
+            {
+              "type": "text",
+              "text": " m."
             }
           ]
         },
@@ -97,8 +113,12 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "0.6\\times0.25=0.15"
+              "type": "inline_math",
+              "latex": "2\\,000\\,000\\times0.03=60\\,000"
+            },
+            {
+              "type": "text",
+              "text": " m³"
             }
           ]
         }
@@ -110,7 +130,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Fertiliser is spread at 40 g per m². It is sold in 25 kg bags. How many bags are needed?"
+          "text": "40% of this rain flows into a reservoir with vertical sides and a surface area of 0.5 km². By how many cm does the water level in the reservoir rise?"
         }
       ],
       "marks": 3,
@@ -119,12 +139,18 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "240",
-        "canonical_latex": "240",
+        "canonical_answer": "4.8",
+        "canonical_latex": "4.8",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
-        "unit": null
+        "unit": {
+          "canonical": "cm",
+          "accepted": [
+            "cm"
+          ],
+          "required": false
+        }
       },
       "hints": [
         {
@@ -132,15 +158,7 @@
           "content": [
             {
               "type": "text",
-              "text": "The area is "
-            },
-            {
-              "type": "inline_math",
-              "latex": "600\\times250"
-            },
-            {
-              "type": "text",
-              "text": " m²."
+              "text": "Find the volume that reaches the reservoir, and the reservoir's area in m²."
             }
           ]
         },
@@ -149,7 +167,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Find the total mass in kg, then divide by 25."
+              "text": "Rise = volume ÷ surface area. Then change metres into centimetres."
             }
           ]
         }
@@ -161,16 +179,12 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "text",
-              "text": "Area "
-            },
-            {
               "type": "inline_math",
-              "latex": "=150\\,000"
+              "latex": "40\\%\\times60\\,000=24\\,000"
             },
             {
               "type": "text",
-              "text": " m²."
+              "text": " m³."
             }
           ]
         },
@@ -180,16 +194,28 @@
           "mark_value": 1,
           "content": [
             {
+              "type": "inline_math",
+              "latex": "0.5"
+            },
+            {
               "type": "text",
-              "text": "Fertiliser "
+              "text": " km² "
             },
             {
               "type": "inline_math",
-              "latex": "=150\\,000\\times40\\text{ g}=6000"
+              "latex": "=500\\,000"
             },
             {
               "type": "text",
-              "text": " kg."
+              "text": " m², so the rise is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "24\\,000\\div500\\,000=0.048"
+            },
+            {
+              "type": "text",
+              "text": " m."
             }
           ]
         },
@@ -199,8 +225,20 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "6000\\div25=240"
+              "type": "inline_math",
+              "latex": "0.048"
+            },
+            {
+              "type": "text",
+              "text": " m "
+            },
+            {
+              "type": "inline_math",
+              "latex": "=4.8"
+            },
+            {
+              "type": "text",
+              "text": " cm"
             }
           ]
         }
@@ -219,6 +257,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten on 20 Dec 2026 (stage 3, round 3) to be a genuine hard question; needs re-approval before publishing."
   }
 }

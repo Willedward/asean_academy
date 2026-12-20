@@ -7,7 +7,7 @@
   "school_level": "secondary_1",
   "topic_code": "G5",
   "primary_outcome": "5.5",
-  "title": "An L-shaped prism",
+  "title": "A staircase of cubes",
   "difficulty": 4,
   "calculator_allowed": false,
   "question_type": "structured",
@@ -15,7 +15,7 @@
   "stem": [
     {
       "type": "text",
-      "text": "A prism has an L-shaped cross-section: a rectangle 10 cm by 6 cm with a rectangle 4 cm by 3 cm cut from one corner. The prism is 15 cm long."
+      "text": "A solid staircase is made of 1 cm cubes. It has 6 steps, each 1 cm high and 1 cm deep, and the staircase is 5 cm wide. From the side, it looks like columns of 1, 2, 3, 4, 5 and 6 cubes standing next to each other."
     }
   ],
   "parts": [
@@ -25,7 +25,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Find the volume of the prism, in cm³."
+          "text": "Find the volume of the staircase, in cm³."
         }
       ],
       "marks": 2,
@@ -34,8 +34,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "720",
-        "canonical_latex": "720",
+        "canonical_answer": "105",
+        "canonical_latex": "105",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -53,15 +53,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Volume = area of cross-section "
-            },
-            {
-              "type": "inline_math",
-              "latex": "\\times"
-            },
-            {
-              "type": "text",
-              "text": " length."
+              "text": "Find the area of the side view first."
             }
           ]
         },
@@ -70,15 +62,15 @@
           "content": [
             {
               "type": "text",
-              "text": "Cross-section: "
+              "text": "The side view is "
             },
             {
               "type": "inline_math",
-              "latex": "60-12"
+              "latex": "1+2+3+4+5+6"
             },
             {
               "type": "text",
-              "text": "."
+              "text": " squares of 1 cm²."
             }
           ]
         }
@@ -91,15 +83,15 @@
           "content": [
             {
               "type": "text",
-              "text": "Cross-section "
+              "text": "Side face "
             },
             {
               "type": "inline_math",
-              "latex": "=60-12=48"
+              "latex": "=1+2+\\dots+6=21"
             },
             {
               "type": "text",
-              "text": " cm²."
+              "text": " cm², and the staircase is a prism of length 5 cm."
             }
           ]
         },
@@ -109,8 +101,16 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "48\\times15=720"
+              "type": "text",
+              "text": "Volume "
+            },
+            {
+              "type": "inline_math",
+              "latex": "=21\\times5=105"
+            },
+            {
+              "type": "text",
+              "text": " cm³"
             }
           ]
         }
@@ -122,7 +122,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Find the total surface area of the prism, in cm²."
+          "text": "Find the total surface area of the staircase, in cm²."
         }
       ],
       "marks": 3,
@@ -131,8 +131,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "576",
-        "canonical_latex": "576",
+        "canonical_answer": "162",
+        "canonical_latex": "162",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -150,7 +150,7 @@
           "content": [
             {
               "type": "text",
-              "text": "The perimeter of the L-shape is the same as the perimeter of the 10 by 6 rectangle."
+              "text": "Look at the staircase from each of the six directions. The two side faces are easy."
             }
           ]
         },
@@ -159,15 +159,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Surface area = 2 cross-sections + perimeter "
-            },
-            {
-              "type": "inline_math",
-              "latex": "\\times"
-            },
-            {
-              "type": "text",
-              "text": " length."
+              "text": "From above you see all the treads, and from the front all the risers. What total area do you see from above? From the front?"
             }
           ]
         }
@@ -180,15 +172,15 @@
           "content": [
             {
               "type": "text",
-              "text": "Perimeter "
+              "text": "The two side faces: "
             },
             {
               "type": "inline_math",
-              "latex": "=2(10+6)=32"
+              "latex": "2\\times21=42"
             },
             {
               "type": "text",
-              "text": " cm."
+              "text": " cm²."
             }
           ]
         },
@@ -198,8 +190,24 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "2\\times48+32\\times15"
+              "type": "text",
+              "text": "Seen from above, the treads cover "
+            },
+            {
+              "type": "inline_math",
+              "latex": "6\\times5=30"
+            },
+            {
+              "type": "text",
+              "text": " cm²; the bottom, the risers seen from the front, and the back are each "
+            },
+            {
+              "type": "inline_math",
+              "latex": "30"
+            },
+            {
+              "type": "text",
+              "text": " cm² too."
             }
           ]
         },
@@ -209,8 +217,16 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "96+480=576"
+              "type": "text",
+              "text": "Total "
+            },
+            {
+              "type": "inline_math",
+              "latex": "=42+4\\times30=162"
+            },
+            {
+              "type": "text",
+              "text": " cm²"
             }
           ]
         }
@@ -229,6 +245,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten on 20 Dec 2026 (stage 3, round 3) to be a genuine hard question; needs re-approval before publishing."
   }
 }

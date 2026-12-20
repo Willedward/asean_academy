@@ -7,23 +7,15 @@
   "school_level": "secondary_1",
   "topic_code": "G5",
   "primary_outcome": "5.2",
-  "title": "Folding an open box",
-  "difficulty": 5,
+  "title": "Paths across a lawn",
+  "difficulty": 4,
   "calculator_allowed": false,
   "question_type": "structured",
   "status": "draft",
   "stem": [
     {
       "type": "text",
-      "text": "A rectangular card is 30 cm by 20 cm. A square of side "
-    },
-    {
-      "type": "inline_math",
-      "latex": "x"
-    },
-    {
-      "type": "text",
-      "text": " cm is cut from each corner, and the sides are folded up to make an open box. The card left after cutting has an area of 536 cm²."
+      "text": "A rectangular lawn measures 30 m by 20 m."
     }
   ],
   "parts": [
@@ -33,15 +25,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Find "
-        },
-        {
-          "type": "inline_math",
-          "latex": "x"
-        },
-        {
-          "type": "text",
-          "text": "."
+          "text": "Two straight paths, each 2 m wide, are laid across the lawn: one runs parallel to the 30 m sides from one end of the lawn to the other, and the other runs parallel to the 20 m sides from one side to the other. You are not told where they are. Find the area of lawn that is left, in m²."
         }
       ],
       "marks": 3,
@@ -50,15 +34,15 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "4",
-        "canonical_latex": "4",
+        "canonical_answer": "504",
+        "canonical_latex": "504",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
         "unit": {
-          "canonical": "cm",
+          "canonical": "m²",
           "accepted": [
-            "cm"
+            "m²"
           ],
           "required": false
         }
@@ -69,15 +53,7 @@
           "content": [
             {
               "type": "text",
-              "text": "The four squares removed have a total area of "
-            },
-            {
-              "type": "inline_math",
-              "latex": "600-536"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": "Does the answer depend on where the paths are?"
             }
           ]
         },
@@ -85,12 +61,8 @@
           "stage": 2,
           "content": [
             {
-              "type": "inline_math",
-              "latex": "4x^2=64"
-            },
-            {
               "type": "text",
-              "text": "."
+              "text": "Slide the paths to the edges of the lawn. What shape is the grass that is left?"
             }
           ]
         }
@@ -102,8 +74,8 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "600-4x^2=536"
+              "type": "text",
+              "text": "Sliding the paths to the edges does not change the grass area."
             }
           ]
         },
@@ -113,8 +85,24 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "x^2=16"
+              "type": "text",
+              "text": "The grass left is then one rectangle "
+            },
+            {
+              "type": "inline_math",
+              "latex": "(30-2)"
+            },
+            {
+              "type": "text",
+              "text": " m by "
+            },
+            {
+              "type": "inline_math",
+              "latex": "(20-2)"
+            },
+            {
+              "type": "text",
+              "text": " m."
             }
           ]
         },
@@ -124,8 +112,12 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "x=4"
+              "type": "inline_math",
+              "latex": "28\\times18=504"
+            },
+            {
+              "type": "text",
+              "text": " m²"
             }
           ]
         }
@@ -137,7 +129,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Find the volume of the box, in cm³."
+          "text": "Instead, two slanting paths are laid, each shaped as a parallelogram. One runs from one 30 m side to the other, and its ends lie along those sides, each 2 m long. The other runs from one 20 m side to the other, with ends 3 m long along those sides. The paths overlap in a parallelogram of area 7 m². Find the area of lawn that is left, in m²."
         }
       ],
       "marks": 3,
@@ -146,15 +138,15 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "1056",
-        "canonical_latex": "1056",
+        "canonical_answer": "477",
+        "canonical_latex": "477",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
         "unit": {
-          "canonical": "cm³",
+          "canonical": "m²",
           "accepted": [
-            "cm³"
+            "m²"
           ],
           "required": false
         }
@@ -165,31 +157,7 @@
           "content": [
             {
               "type": "text",
-              "text": "The base of the box is "
-            },
-            {
-              "type": "inline_math",
-              "latex": "(30-2x)"
-            },
-            {
-              "type": "text",
-              "text": " by "
-            },
-            {
-              "type": "inline_math",
-              "latex": "(20-2x)"
-            },
-            {
-              "type": "text",
-              "text": ", and its height is "
-            },
-            {
-              "type": "inline_math",
-              "latex": "x"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": "A parallelogram's area is its base times its perpendicular height. Take each path's end as the base."
             }
           ]
         },
@@ -197,12 +165,8 @@
           "stage": 2,
           "content": [
             {
-              "type": "inline_math",
-              "latex": "22\\times12\\times4"
-            },
-            {
               "type": "text",
-              "text": "."
+              "text": "The first path has base 2 m and height 20 m. Do not count the overlap twice."
             }
           ]
         }
@@ -215,7 +179,23 @@
           "content": [
             {
               "type": "text",
-              "text": "Base: 22 cm by 12 cm."
+              "text": "First path "
+            },
+            {
+              "type": "inline_math",
+              "latex": "=2\\times20=40"
+            },
+            {
+              "type": "text",
+              "text": " m²; second path "
+            },
+            {
+              "type": "inline_math",
+              "latex": "=3\\times30=90"
+            },
+            {
+              "type": "text",
+              "text": " m²."
             }
           ]
         },
@@ -225,8 +205,16 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "22\\times12\\times4"
+              "type": "text",
+              "text": "Area covered by paths "
+            },
+            {
+              "type": "inline_math",
+              "latex": "=40+90-7=123"
+            },
+            {
+              "type": "text",
+              "text": " m²."
             }
           ]
         },
@@ -236,8 +224,16 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "1056"
+              "type": "text",
+              "text": "Lawn left "
+            },
+            {
+              "type": "inline_math",
+              "latex": "=600-123=477"
+            },
+            {
+              "type": "text",
+              "text": " m²"
             }
           ]
         }
@@ -249,7 +245,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "How many litres does the box hold?"
+          "text": "Write your answer to part (a) in cm²."
         }
       ],
       "marks": 1,
@@ -258,15 +254,15 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "1.056",
-        "canonical_latex": "1.056",
+        "canonical_answer": "5040000",
+        "canonical_latex": "5040000",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
         "unit": {
-          "canonical": "litres",
+          "canonical": "cm²",
           "accepted": [
-            "litres"
+            "cm²"
           ],
           "required": false
         }
@@ -277,15 +273,7 @@
           "content": [
             {
               "type": "text",
-              "text": "1 litre "
-            },
-            {
-              "type": "inline_math",
-              "latex": "=1000"
-            },
-            {
-              "type": "text",
-              "text": " cm³."
+              "text": "How many cm² are there in 1 m²?"
             }
           ]
         },
@@ -294,7 +282,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Divide by 1000."
+              "text": "1 m² = 100 cm × 100 cm."
             }
           ]
         }
@@ -302,12 +290,16 @@
       "solution": [
         {
           "position": 1,
-          "mark_type": "B",
+          "mark_type": "A",
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "1056\\div1000=1.056"
+              "type": "inline_math",
+              "latex": "504\\times10\\,000=5\\,040\\,000"
+            },
+            {
+              "type": "text",
+              "text": " cm²"
             }
           ]
         }
@@ -326,6 +318,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten on 20 Dec 2026 (stage 3, round 3) to be a genuine hard question; needs re-approval before publishing."
   }
 }

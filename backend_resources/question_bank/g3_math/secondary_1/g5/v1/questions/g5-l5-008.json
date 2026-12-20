@@ -7,8 +7,8 @@
   "school_level": "secondary_1",
   "topic_code": "G5",
   "primary_outcome": "5.5",
-  "title": "A cylinder on a block",
-  "difficulty": 5,
+  "title": "A cube with pieces taken out",
+  "difficulty": 4,
   "calculator_allowed": false,
   "question_type": "structured",
   "status": "draft",
@@ -20,23 +20,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "A solid is made by standing a cylinder of radius 7 cm on top of a cuboid 14 cm by 14 cm by 10 cm tall, so the base of the cylinder is centred on the top of the cuboid. The volume of the solid is 3500 cm³. Find the total surface area of the solid, in cm². Take "
-        },
-        {
-          "type": "inline_math",
-          "latex": "\\pi"
-        },
-        {
-          "type": "text",
-          "text": " as "
-        },
-        {
-          "type": "inline_math",
-          "latex": "\\frac{22}{7}"
-        },
-        {
-          "type": "text",
-          "text": "."
+          "text": "A solid cube of side 5 cm is made of 1 cm cubes glued together. One small cube is removed from each of the 8 corners, one from the middle of each of the 12 edges, and one from the centre of each of the 6 faces. Find the total surface area of the solid that is left, in cm²."
         }
       ],
       "marks": 6,
@@ -45,8 +29,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "1392",
-        "canonical_latex": "1392",
+        "canonical_answer": "198",
+        "canonical_latex": "198",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -64,15 +48,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Use the volume to find the cylinder's height first: "
-            },
-            {
-              "type": "inline_math",
-              "latex": "1960+\\pi(7^2)h=3500"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": "Do not count every face. Ask: when one small cube is removed, how many square faces of the surface disappear, and how many new ones appear?"
             }
           ]
         },
@@ -81,7 +57,7 @@
           "content": [
             {
               "type": "text",
-              "text": "The cylinder covers a circle on top of the cuboid, but its own top replaces that circle. So add only the curved surface to the cuboid's surface area."
+              "text": "A corner cube shows 3 faces, an edge cube shows 2 and a face cube shows 1. Each removed cube has 6 faces."
             }
           ]
         }
@@ -93,8 +69,16 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "1960+154h=3500\\;\\Rightarrow\\;h=10"
+              "type": "text",
+              "text": "The cube starts with surface area "
+            },
+            {
+              "type": "inline_math",
+              "latex": "6\\times25=150"
+            },
+            {
+              "type": "text",
+              "text": " cm²."
             }
           ]
         },
@@ -105,15 +89,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Cuboid surface "
-            },
-            {
-              "type": "inline_math",
-              "latex": "=2(196+140+140)=952"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": "Removing a corner cube takes away 3 outside faces and uncovers 3 new ones: no change."
             }
           ]
         },
@@ -124,15 +100,23 @@
           "content": [
             {
               "type": "text",
-              "text": "Curved surface "
+              "text": "Removing an edge cube takes away 2 faces and uncovers 4: "
             },
             {
               "type": "inline_math",
-              "latex": "=2\\times\\frac{22}{7}\\times7\\times10=440"
+              "latex": "+2"
             },
             {
               "type": "text",
-              "text": "."
+              "text": " cm² each, "
+            },
+            {
+              "type": "inline_math",
+              "latex": "12\\times2=24"
+            },
+            {
+              "type": "text",
+              "text": " cm²."
             }
           ]
         },
@@ -143,7 +127,23 @@
           "content": [
             {
               "type": "text",
-              "text": "The covered circle (154) is replaced by the cylinder's top (154)."
+              "text": "Removing a face cube takes away 1 face and uncovers 5: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "+4"
+            },
+            {
+              "type": "text",
+              "text": " cm² each, "
+            },
+            {
+              "type": "inline_math",
+              "latex": "6\\times4=24"
+            },
+            {
+              "type": "text",
+              "text": " cm²."
             }
           ]
         },
@@ -153,8 +153,8 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "952+440"
+              "type": "text",
+              "text": "None of the removed cubes touch each other, so the changes simply add."
             }
           ]
         },
@@ -164,8 +164,12 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "1392"
+              "type": "inline_math",
+              "latex": "150+0+24+24=198"
+            },
+            {
+              "type": "text",
+              "text": " cm²"
             }
           ]
         }
@@ -184,6 +188,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten on 20 Dec 2026 (stage 3, round 3) to be a genuine hard question; needs re-approval before publishing."
   }
 }
