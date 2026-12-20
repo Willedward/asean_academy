@@ -51,7 +51,7 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
 
-## n7-l4-719 — Two sales of school bags
+## n7-l4-719 — A number and the sum of its digits
 
 [Open this question in the HTML preview](index.html#n7-l4-719)
 

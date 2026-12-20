@@ -679,6 +679,27 @@ REWRITES["n6-l4-709"] = (
     [len(lattice), first_over])
 
 
+# ------------------------------------------------- N7 7.4, d4: digits that swap (replaces the bags)
+two_digit = [10 * a + b for a in range(1, 10) for b in range(10)]
+num719 = solve(lambda m: m == 4 * (m // 10 + m % 10) and m + 27 == 10 * (m % 10) + m // 10, two_digit)
+count719 = len([m for m in two_digit if m == 7 * (m // 10 + m % 10)])
+REWRITES["n7-l4-719"] = (
+    "A number and the sum of its digits",
+    r"A two-digit number has tens digit \(a\) and ones digit \(b\), so its value is \(10a+b\).",
+    [part("a", r"A two-digit number is 4 times the sum of its digits. When 27 is added to it, its digits swap places. Find the number.", 3, "7.4", num(str(num719)),
+          [r"Write both facts as equations in \(a\) and \(b\). The first one tells you how \(b\) depends on \(a\).",
+           r"\(10a+b=4(a+b)\) gives \(b=2a\). Substitute into the second equation, \(10a+b+27=10b+a\)."],
+          [("M", 1, r"\(10a+b=4(a+b)\Rightarrow6a=3b\Rightarrow b=2a\)."),
+           ("M", 1, r"\(10a+b+27=10b+a\Rightarrow b-a=3\), so \(2a-a=3\)."),
+           ("A", 1, r"\(a=3\), \(b=6\): the number is 36.")], "63"),
+     part("b", r"How many two-digit numbers are equal to 7 times the sum of their digits?", 2, "7.4", num(str(count719)),
+          [r"Solve \(10a+b=7(a+b)\) for the link between \(a\) and \(b\).",
+           r"Then list the digit pairs that work."],
+          [("M", 1, r"\(10a+b=7a+7b\Rightarrow3a=6b\Rightarrow a=2b\)."),
+           ("A", 1, r"\(21, 42, 63, 84\): 4 numbers.")], "1")],
+    [num719, count719])
+
+
 def rewrite(key, title, stem, parts):
     topic = key.split("-")[0]
     path = bank_root("secondary_1", topic) / "questions" / f"{key}.json"

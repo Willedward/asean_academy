@@ -7,7 +7,7 @@
   "school_level": "secondary_1",
   "topic_code": "N7",
   "primary_outcome": "7.4",
-  "title": "Two sales of school bags",
+  "title": "A number and the sum of its digits",
   "difficulty": 4,
   "calculator_allowed": false,
   "question_type": "structured",
@@ -15,23 +15,31 @@
   "stem": [
     {
       "type": "text",
-      "text": "In the morning a shop sells "
+      "text": "A two-digit number has tens digit "
     },
     {
       "type": "inline_math",
-      "latex": "\\frac{1}{3}"
+      "latex": "a"
     },
     {
       "type": "text",
-      "text": " of its school bags and then 4 more. In the afternoon it sells "
+      "text": " and ones digit "
     },
     {
       "type": "inline_math",
-      "latex": "\\frac{1}{2}"
+      "latex": "b"
     },
     {
       "type": "text",
-      "text": " of the bags that are left and then 3 more."
+      "text": ", so its value is "
+    },
+    {
+      "type": "inline_math",
+      "latex": "10a+b"
+    },
+    {
+      "type": "text",
+      "text": "."
     }
   ],
   "parts": [
@@ -41,7 +49,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "On Monday the shop has 9 bags left at the end of the day. How many bags did it have at the start of Monday?"
+          "text": "A two-digit number is 4 times the sum of its digits. When 27 is added to it, its digits swap places. Find the number."
         }
       ],
       "marks": 3,
@@ -50,8 +58,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "42",
-        "canonical_latex": "42",
+        "canonical_answer": "36",
+        "canonical_latex": "36",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -63,7 +71,39 @@
           "content": [
             {
               "type": "text",
-              "text": "Work backwards from the evening: before the last 3 were sold there were 12, which was half of the afternoon's stock."
+              "text": "Write both facts as equations in "
+            },
+            {
+              "type": "inline_math",
+              "latex": "a"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "b"
+            },
+            {
+              "type": "text",
+              "text": ". The first one tells you how "
+            },
+            {
+              "type": "inline_math",
+              "latex": "b"
+            },
+            {
+              "type": "text",
+              "text": " depends on "
+            },
+            {
+              "type": "inline_math",
+              "latex": "a"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -71,20 +111,24 @@
           "stage": 2,
           "content": [
             {
-              "type": "text",
-              "text": "Or let the shop start with "
-            },
-            {
               "type": "inline_math",
-              "latex": "x"
+              "latex": "10a+b=4(a+b)"
             },
             {
               "type": "text",
-              "text": " bags and write the number left after each sale in terms of "
+              "text": " gives "
             },
             {
               "type": "inline_math",
-              "latex": "x"
+              "latex": "b=2a"
+            },
+            {
+              "type": "text",
+              "text": ". Substitute into the second equation, "
+            },
+            {
+              "type": "inline_math",
+              "latex": "10a+b+27=10b+a"
             },
             {
               "type": "text",
@@ -100,12 +144,8 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "text",
-              "text": "After the morning: "
-            },
-            {
               "type": "inline_math",
-              "latex": "x-\\left(\\frac{x}{3}+4\\right)=\\frac{2x}{3}-4"
+              "latex": "10a+b=4(a+b)\\Rightarrow6a=3b\\Rightarrow b=2a"
             },
             {
               "type": "text",
@@ -119,12 +159,8 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "text",
-              "text": "After the afternoon: "
-            },
-            {
               "type": "inline_math",
-              "latex": "\\frac{1}{2}\\left(\\frac{2x}{3}-4\\right)-3=9"
+              "latex": "10a+b+27=10b+a\\Rightarrow b-a=3"
             },
             {
               "type": "text",
@@ -132,7 +168,7 @@
             },
             {
               "type": "inline_math",
-              "latex": "\\frac{2x}{3}-4=24"
+              "latex": "2a-a=3"
             },
             {
               "type": "text",
@@ -146,8 +182,20 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "x=42"
+              "type": "inline_math",
+              "latex": "a=3"
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "inline_math",
+              "latex": "b=6"
+            },
+            {
+              "type": "text",
+              "text": ": the number is 36."
             }
           ]
         }
@@ -159,7 +207,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "On Tuesday the shop sells in the same way and has no bags left at the end of the day. How many bags did it have at the start of Tuesday?"
+          "text": "How many two-digit numbers are equal to 7 times the sum of their digits?"
         }
       ],
       "marks": 2,
@@ -168,8 +216,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "15",
-        "canonical_latex": "15",
+        "canonical_answer": "4",
+        "canonical_latex": "4",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -181,19 +229,27 @@
           "content": [
             {
               "type": "text",
-              "text": "Nothing is left, so the afternoon stock "
+              "text": "Solve "
             },
             {
               "type": "inline_math",
-              "latex": "y"
+              "latex": "10a+b=7(a+b)"
             },
             {
               "type": "text",
-              "text": " satisfies "
+              "text": " for the link between "
             },
             {
               "type": "inline_math",
-              "latex": "\\frac{y}{2}-3=0"
+              "latex": "a"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "b"
             },
             {
               "type": "text",
@@ -206,15 +262,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Then "
-            },
-            {
-              "type": "inline_math",
-              "latex": "\\frac{2x}{3}-4=y"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": "Then list the digit pairs that work."
             }
           ]
         }
@@ -226,20 +274,8 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "text",
-              "text": "Afternoon stock "
-            },
-            {
               "type": "inline_math",
-              "latex": "6"
-            },
-            {
-              "type": "text",
-              "text": ", so "
-            },
-            {
-              "type": "inline_math",
-              "latex": "\\frac{2x}{3}-4=6"
+              "latex": "10a+b=7a+7b\\Rightarrow3a=6b\\Rightarrow a=2b"
             },
             {
               "type": "text",
@@ -253,8 +289,12 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "x=15"
+              "type": "inline_math",
+              "latex": "21, 42, 63, 84"
+            },
+            {
+              "type": "text",
+              "text": ": 4 numbers."
             }
           ]
         }

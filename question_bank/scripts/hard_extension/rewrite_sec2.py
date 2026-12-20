@@ -697,28 +697,26 @@ FOURTH.append(("g4", "g4-l4-762", "Two angles of elevation that add up to 90°",
            ("A", 1, r"\(QF=10\) m.")], "5")],
     [h762, q762], False))
 
-# ------------------------------------------------------------------ n2-l4-766 (d4): building a road
-leave766 = one(k for k in range(1, 12) if 12 * 5 + (12 - k) * (15 - 5 + 5) == 12 * 15)
-road_km = F(64, 10) * F(250000, 100000)
-km_per_cm_2 = road_km / 4
-lake = F(5, 10) * km_per_cm_2 ** 2
-FOURTH.append(("n2", "n2-l4-766", "Building a road",
-    r"A team of 12 workers is due to build a road in 15 days. All the workers work at the same rate.",
-    [part("a", r"After 5 days, some of the workers leave. The rest finish the road 5 days later than planned. How many workers leave?", 3, "2.5", num(str(leave766)),
-          [r"Count the work in worker-days: the whole road takes \(12\times15\) worker-days.",
-           r"After 5 days, \(12\times5\) worker-days are done. The rest is done in \(10+5=15\) more days."],
-          [("M", 1, r"Total work \(=12\times15=180\) worker-days; after 5 days, 60 are done."),
-           ("M", 1, r"The remaining 120 worker-days take 15 days, so \(\frac{120}{15}=8\) workers stay."),
-           ("A", 1, r"\(12-8=4\) workers leave.")], "6")],
-    [leave766], False))
+# ------------------------------------------------------------------ n2-l4-766 (d4): a crew speeds up
+crew766 = one(w for w in range(1, 50) if 15 * w == 10 * (w + 2))   # last 3/4: 15 days with w, 10 with w+2
+road_cm = F(6) / 2     # map B: 1 cm² is 4 km², so 1 cm is 2 km
+FOURTH.append(("n2", "n2-l4-766", "A road crew that speeds up",
+    r"A road crew planned to build a 6 km road in 20 days. After 5 days, exactly \(\frac{1}{4}\) of the road was built, as planned. Then 2 more workers joined, and the road was finished 5 days early. All workers work at the same rate.",
+    [part("a", r"How many workers were in the crew at the start?", 3, "2.5", num(str(crew766)),
+          [r"Without the extra workers, the remaining \(\frac{3}{4}\) would have taken 15 more days.",
+           r"With 2 more workers it took \(20-5-5=10\) days. The number of days is inversely proportional to the number of workers."],
+          [("M", 1, r"The remaining \(\frac{3}{4}\) would take \(w\) workers 15 days, but took \(w+2\) workers 10 days."),
+           ("M", 1, r"$$15w=10(w+2)$$"),
+           ("A", 1, r"$$w=4$$")], "6")],
+    [crew766], False))
 FOURTH[-1][4].append(
-     part("b", r"The road is 6.4 cm long on a map of scale \(1:250\,000\), and 4 cm long on a second map. A lake has an area of 0.5 cm² on the second map. Find the actual area of the lake, in km².", 3, "2.4", num(dec(lake), u="km²"),
-          [r"Find the actual length of the road, then what 1 cm on the second map stands for.",
-           r"Square that to find what 1 cm² stands for."],
-          [("M", 1, r"Road: \(6.4\times2.5=16\) km, so on the second map 1 cm stands for 4 km."),
-           ("M", 1, r"1 cm² stands for 16 km²."),
-           ("A", 1, r"\(0.5\times16=8\) km².")], "2"))
-FOURTH[-1] = FOURTH[-1][:5] + ([leave766, lake], False)
+     part("b", r"On a map, a lake has an area of 1.5 cm² and its actual area is 6 km². How long is the 6 km road on this map?", 3, "2.4", num(dec(road_cm), u="cm"),
+          [r"Find what 1 cm² on the map stands for, then what 1 cm stands for.",
+           r"1 cm² stands for \(6\div1.5=4\) km²."],
+          [("M", 1, r"1 cm² stands for \(\frac{6}{1.5}=4\) km²."),
+           ("M", 1, r"So 1 cm stands for \(\sqrt4=2\) km."),
+           ("A", 1, r"Road: \(6\div2=3\) cm.")], "1.5"))
+FOURTH[-1] = FOURTH[-1][:5] + ([crew766, road_cm], False)
 
 _fourth_keys = {entry[1] for entry in FOURTH}
 REWRITES[:] = [entry for entry in REWRITES if entry[1] not in _fourth_keys] + FOURTH

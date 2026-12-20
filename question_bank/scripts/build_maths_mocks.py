@@ -7,8 +7,9 @@ Deterministic: the same bank always gives the same files. Run from the repositor
 
 Rules (William, 9 and 15 December 2026):
 - Each paper: 120 minutes at 1 min 30 s per mark, so exactly 80 marks; 40 from Secondary 1, 40 from
-  Secondary 2. Marks by difficulty field (a question's hardest part) are d3/d4/d5 = 25/50/25, so
-  20/40/20; no difficulty 1-2 questions. Prefer multi-part questions. Spread across topics: within
+  Secondary 2. Marks by difficulty field (a question's hardest part) are d2/d3/hard = 10/30/60, so
+  8/24/48, where hard means difficulty 4 or 5 (William, 20 December 2026). Hard marks come only from
+  questions an independent audit confirmed (question_bank_audits/g3_math_verified_hard.json). Prefer multi-part questions. Spread across topics: within
   a paper and level a topic appears at most once, and across papers the least-used topics go first.
 - No question appears in two papers. No calculator questions.
 - Mock-only questions first: the -mock-b reserve (never in practice) and the mock bucket of the
@@ -56,8 +57,10 @@ LEVELS = ("secondary_1", "secondary_2")
 LEVEL_MARKS = 40
 DURATION_SECONDS = 120 * 60
 PRACTICE, CHECKPOINT = 8, 6
-# Marks per paper at each difficulty: 25% / 50% / 25% of 80.
-DIFFICULTY_MARKS = {3: 20, 4: 40, 5: 20}
+# Marks per paper: 10% difficulty 2 and 30% difficulty 3 of 80; the other 60% (48) is hard (4-5).
+DIFFICULTY_MARKS = {2: 8, 3: 24}
+HARD = (4, 5)
+VERIFIED_HARD = ROOT / "backend_resources/question_bank_audits/g3_math_verified_hard.json"
 # Where a question comes from, in order of preference. Only RESERVE and MIXED are mock-only.
 RESERVE, MIXED, BORROWED, PRACTISED = "reserve", "mixed", "borrowed", "practice"
 MOCK_ONLY = {RESERVE, MIXED}
@@ -296,8 +299,9 @@ def subsets(cands, target, taken, others_left, budget, start=0):
 
 
 def build_paper(n, candidates, mixed_mock, used, topic_use, pool_use, borrowed_from, topics_of):
-    """Exactly 40 marks per level and 20/40/20 marks at difficulty 3/4/5, with the fewest
+    """Exactly 40 marks per level and 8/24/48 marks at difficulty 2/3/hard, with the fewest
     questions that are not mock-only."""
+    verified = set(json.loads(VERIFIED_HARD.read_text())["keys"])
 
     def pairs(q):
         return frozenset((q.school_level, t) for t in topics_of(q))
@@ -314,11 +318,12 @@ def build_paper(n, candidates, mixed_mock, used, topic_use, pool_use, borrowed_f
             rank(q.stable_key, salt=str(n)),
         )
 
-    def pool(difficulty, level=None):
+    def pool(difficulties, level=None):
         found = [
             (q, s)
             for q, s in candidates
-            if q.difficulty == difficulty
+            if q.difficulty in difficulties
+            and (q.difficulty not in HARD or q.stable_key in verified)
             and q.stable_key not in used
             and (level is None or q.school_level == level)
             and (s != BORROWED or pool_use[borrowed_from[q.stable_key]] < MAX_BORROWED_PER_POOL)
@@ -335,17 +340,14 @@ def build_paper(n, candidates, mixed_mock, used, topic_use, pool_use, borrowed_f
     mixed_options = (
         [[a, b] for a in first for b in second] + [[q] for q in first + second] + [[]]
     )
-    hard, standard = pool(5), pool(3)
-    medium = {level: pool(4, level) for level in LEVELS}
+    easy, standard = pool((2,)), pool((3,))
+    hard = {level: pool(HARD, level) for level in LEVELS}
     for others in range(MAX_OTHERS + 1):
         for mixed in mixed_options:
             taken = frozenset().union(*(pairs(q) for q in mixed))
             mixed_marks = sum(q.total_marks for q in mixed)
             budget = [20000]
-            for top in subsets(hard, DIFFICULTY_MARKS[5], taken, others, budget):
-                # Hard marks from both levels.
-                if len({q.school_level for q, _ in top}) < len(LEVELS):
-                    continue
+            for top in subsets(easy, DIFFICULTY_MARKS[2], taken, others, budget):
                 spent = sum(s not in MOCK_ONLY for _, s in top)
                 after_top = taken.union(*(pairs(q) for q, _ in top))
                 for mid in subsets(
@@ -360,7 +362,7 @@ def build_paper(n, candidates, mixed_mock, used, topic_use, pool_use, borrowed_f
                     for level in LEVELS:
                         now = taken.union(*(pairs(q) for q, _ in chosen + rest))
                         part = next(
-                            subsets(medium[level], LEVEL_MARKS - marks[level], now, left, [5000]),
+                            subsets(hard[level], LEVEL_MARKS - marks[level], now, left, [5000]),
                             None,
                         )
                         if part is None:
@@ -398,7 +400,7 @@ def summary(catalogue, forms) -> str:
         lines.append(
             f"{path.name}: {len(qs)} questions, {sum(marks.values())} marks "
             f"(S1 {marks['secondary_1']}, S2 {marks['secondary_2']}); difficulty marks "
-            f"d3 {diff[3]}, d4 {diff[4]}, d5 {diff[5]}; mixed {mixed}; "
+            f"d2 {diff[2]}, d3 {diff[3]}, d4 {diff[4]}, d5 {diff[5]}; mixed {mixed}; "
             f"multi-part {sum(len(q.parts) > 1 for q in qs)}; topics "
             f"S1 {len({q.topic_code for q in qs if q.school_level == 'secondary_1'})}, "
             f"S2 {len({q.topic_code for q in qs if q.school_level == 'secondary_2'})}; "
