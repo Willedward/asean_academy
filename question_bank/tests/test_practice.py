@@ -44,6 +44,8 @@ def wrong_answer(response):
         return ":".join(["97", "89", "83"][: response.checker_config["terms"]])
     if mode == "exact_surd":
         return "1001\\sqrt{2}"
+    if mode == "symbolic_equivalence":
+        return "1001/1003"
     raise AssertionError(f"No well-formed wrong answer is defined for {mode}")
 
 
