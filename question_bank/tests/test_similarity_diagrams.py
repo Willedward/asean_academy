@@ -15,7 +15,7 @@ from question_bank.validation import validate_bank
 
 G2 = "backend_resources/question_bank/g3_math/secondary_2/g2/v1"
 NEW_FIGURES = {
-    "B001": ["g2-l2-507", "g2-l4-503"],
+    "B001": ["g2-l2-507"],
     "B002": ["g2-l4-505", "g2-l3-516"],
     "B003": ["g2-l3-520", "g2-l2-523", "g2-l4-509", "g2-l4-511", "g2-l4-512"],
     "B004": ["g2-l3-530"],
@@ -514,7 +514,7 @@ def test_every_listed_g2_question_is_drawn_or_refused(repository_root):
             diagram = render_question_asset(question, asset)
             assert diagram.content_findings == [], question["stable_key"]
             drawn += 1
-    assert drawn == 24
+    assert drawn == 23
 
 
 def copy_bank(repository_root, tmp_path):

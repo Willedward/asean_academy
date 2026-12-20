@@ -7,7 +7,7 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 - Editorial reviewer:
 - Review date:
 
-## g2-l4-751 — Enlarging and framing a photo
+## g2-l4-751 — Framing a photo
 
 [Open this question in the HTML preview](index.html#g2-l4-751)
 
@@ -29,7 +29,7 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
 
-## g2-l5-753 — Diagonals of a trapezium
+## g2-l5-753 — The four triangles of a trapezium
 
 [Open this question in the HTML preview](index.html#g2-l5-753)
 
@@ -62,7 +62,7 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
 
-## g2-l5-756 — A shadow under a street lamp
+## g2-l5-756 — A lamp of unknown height
 
 [Open this question in the HTML preview](index.html#g2-l5-756)
 

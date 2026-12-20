@@ -7,15 +7,15 @@
   "school_level": "secondary_1",
   "topic_code": "N3",
   "primary_outcome": "3.5",
-  "title": "Spending in stages",
-  "difficulty": 5,
+  "title": "Income tax in bands",
+  "difficulty": 3,
   "calculator_allowed": false,
   "question_type": "structured",
   "status": "draft",
   "stem": [
     {
       "type": "text",
-      "text": "Siti spends 30% of her money on a bag. She then spends 25% of the money she has left on shoes. She now has $210."
+      "text": "In a country, yearly income tax is worked out like this: there is no tax on the first $20 000 of income; the next $30 000 (the part from $20 000 to $50 000) is taxed at 10%; any income above $50 000 is taxed at 20%."
     }
   ],
   "parts": [
@@ -25,7 +25,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "How much money did Siti have at first, in dollars?"
+          "text": "Mei pays $5000 in tax for a year. Find her yearly income, in dollars."
         }
       ],
       "marks": 3,
@@ -34,8 +34,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "400",
-        "canonical_latex": "400",
+        "canonical_answer": "60000",
+        "canonical_latex": "60000",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -53,7 +53,7 @@
           "content": [
             {
               "type": "text",
-              "text": "$210 is 75% of the money left after buying the bag."
+              "text": "What is the most tax anyone with an income of $50 000 or less can pay?"
             }
           ]
         },
@@ -62,15 +62,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Work backwards: "
-            },
-            {
-              "type": "inline_math",
-              "latex": "210\\div0.75\\div0.7"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": "The rest of her tax comes from the 20% band."
             }
           ]
         }
@@ -83,15 +75,15 @@
           "content": [
             {
               "type": "text",
-              "text": "After the bag: "
+              "text": "The 10% band gives at most "
             },
             {
               "type": "inline_math",
-              "latex": "210\\div0.75=280"
+              "latex": "10\\%\\times30\\,000=\\$3000"
             },
             {
               "type": "text",
-              "text": "."
+              "text": ", so Mei earns more than $50 000."
             }
           ]
         },
@@ -101,8 +93,16 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "280\\div0.7"
+              "type": "text",
+              "text": "The other $2000 is 20% of her income above $50 000, which is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "2000\\div0.2=\\$10\\,000"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -112,8 +112,12 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "400"
+              "type": "text",
+              "text": "Income "
+            },
+            {
+              "type": "inline_math",
+              "latex": "=\\$60\\,000"
             }
           ]
         }
@@ -125,7 +129,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Find the price of the shoes, in dollars."
+          "text": "Her income then rises by 25%. Find the percentage increase in her tax."
         }
       ],
       "marks": 2,
@@ -134,81 +138,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "70",
-        "canonical_latex": "70",
-        "accepted_answers": [],
-        "absolute_tolerance": null,
-        "rounding_precision": null,
-        "unit": {
-          "canonical": "$",
-          "accepted": [
-            "$"
-          ],
-          "required": false
-        }
-      },
-      "hints": [
-        {
-          "stage": 1,
-          "content": [
-            {
-              "type": "text",
-              "text": "The shoes cost 25% of the money left after the bag."
-            }
-          ]
-        },
-        {
-          "stage": 2,
-          "content": [
-            {
-              "type": "text",
-              "text": "Find 25% of $280."
-            }
-          ]
-        }
-      ],
-      "solution": [
-        {
-          "position": 1,
-          "mark_type": "M",
-          "mark_value": 1,
-          "content": [
-            {
-              "type": "display_math",
-              "latex": "0.25\\times280"
-            }
-          ]
-        },
-        {
-          "position": 2,
-          "mark_type": "A",
-          "mark_value": 1,
-          "content": [
-            {
-              "type": "display_math",
-              "latex": "70"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "position": 3,
-      "label": "c",
-      "prompt": [
-        {
-          "type": "text",
-          "text": "She returns the shoes and is refunded 90% of their price. What percentage of her original money does she now have?"
-        }
-      ],
-      "marks": 2,
-      "primary_outcome": "3.5",
-      "secondary_outcomes": [],
-      "response": {
-        "type": "numeric",
-        "comparison_mode": "exact_numeric",
-        "canonical_answer": "68.25",
-        "canonical_latex": "68.25",
+        "canonical_answer": "60",
+        "canonical_latex": "60",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -226,7 +157,7 @@
           "content": [
             {
               "type": "text",
-              "text": "She gets back 90% of $70."
+              "text": "Find her new income and work out the tax band by band."
             }
           ]
         },
@@ -235,7 +166,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Add this to $210 and write the total as a percentage of $400."
+              "text": "Compare the new tax with $5000."
             }
           ]
         }
@@ -247,8 +178,24 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "210+63=273"
+              "type": "text",
+              "text": "New income "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\$75\\,000"
+            },
+            {
+              "type": "text",
+              "text": ": tax "
+            },
+            {
+              "type": "inline_math",
+              "latex": "=3000+20\\%\\times25\\,000=\\$8000"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -258,8 +205,105 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "\\frac{273}{400}\\times100\\%=68.25\\%"
+              "type": "text",
+              "text": "Increase "
+            },
+            {
+              "type": "inline_math",
+              "latex": "=\\frac{3000}{5000}\\times100\\%=60\\%"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "position": 3,
+      "label": "c",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Ben earns more than $20 000, and his tax is exactly 10% of his whole income. Find his yearly income, in dollars."
+        }
+      ],
+      "marks": 2,
+      "primary_outcome": "3.5",
+      "secondary_outcomes": [],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "70000",
+        "canonical_latex": "70000",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": {
+          "canonical": "$",
+          "accepted": [
+            "$"
+          ],
+          "required": false
+        }
+      },
+      "hints": [
+        {
+          "stage": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "If Ben earned $50 000 or less, could his tax be 10% of all his income?"
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Above $50 000, write his tax with an unknown income and set it equal to 10% of the income."
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Up to $50 000 the first $20 000 is untaxed, so the tax is less than 10% of the income. Above it: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "3000+0.2(I-50\\,000)=0.1I"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "mark_type": "A",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "inline_math",
+              "latex": "0.1I=7000"
+            },
+            {
+              "type": "text",
+              "text": ", so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "I=\\$70\\,000"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         }
@@ -278,6 +322,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten on 20 Dec 2026 (stage 3, round 2) to be a genuine hard question; needs re-approval before publishing."
   }
 }

@@ -7,15 +7,15 @@
   "school_level": "secondary_1",
   "topic_code": "N1",
   "primary_outcome": "1.2",
-  "title": "Remainder 1 every time",
-  "difficulty": 4,
+  "title": "Counting eggs",
+  "difficulty": 3,
   "calculator_allowed": false,
   "question_type": "structured",
   "status": "draft",
   "stem": [
     {
       "type": "text",
-      "text": "A whole number leaves a remainder of 1 when it is divided by 2, by 3, by 4, by 5 or by 6."
+      "text": "A farmer has fewer than 500 eggs. When she counts them in 4s, 3 are left over. In 5s, 4 are left over. In 6s, 5 are left over."
     }
   ],
   "parts": [
@@ -25,7 +25,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Find the LCM of 2, 3, 4, 5 and 6."
+          "text": "Find the LCM of 4, 5 and 6."
         }
       ],
       "marks": 1,
@@ -47,23 +47,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Use prime factors: "
-            },
-            {
-              "type": "inline_math",
-              "latex": "4=2^2"
-            },
-            {
-              "type": "text",
-              "text": " and "
-            },
-            {
-              "type": "inline_math",
-              "latex": "6=2\\times3"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": "Write each number as a product of primes."
             }
           ]
         },
@@ -80,11 +64,11 @@
       "solution": [
         {
           "position": 1,
-          "mark_type": "B",
+          "mark_type": "A",
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
+              "type": "inline_math",
               "latex": "2^2\\times3\\times5=60"
             }
           ]
@@ -97,7 +81,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "The number is also divisible by 7. Find the smallest such number."
+          "text": "When she counts the eggs in 7s, none are left over. How many eggs does she have?"
         }
       ],
       "marks": 4,
@@ -106,8 +90,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "301",
-        "canonical_latex": "301",
+        "canonical_answer": "119",
+        "canonical_latex": "119",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -119,7 +103,7 @@
           "content": [
             {
               "type": "text",
-              "text": "The number is 1 more than a multiple of 60: 61, 121, 181, …"
+              "text": "Each remainder is one less than the number she counts in. What if she had one more egg?"
             }
           ]
         },
@@ -128,7 +112,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Test each of these for division by 7."
+              "text": "One more egg would make every count exact. Use part (a), then test for 7."
             }
           ]
         }
@@ -141,15 +125,7 @@
           "content": [
             {
               "type": "text",
-              "text": "The number is "
-            },
-            {
-              "type": "inline_math",
-              "latex": "60k+1"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": "With one more egg each count would be exact, so the number of eggs plus 1 is a common multiple of 4, 5 and 6."
             }
           ]
         },
@@ -160,7 +136,15 @@
           "content": [
             {
               "type": "text",
-              "text": "61, 121, 181 and 241 are not multiples of 7."
+              "text": "So the number of eggs is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "60k-1"
+            },
+            {
+              "type": "text",
+              "text": ": 59, 119, 179, …"
             }
           ]
         },
@@ -170,8 +154,16 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "301=7\\times43"
+              "type": "text",
+              "text": "59 is not a multiple of 7, but "
+            },
+            {
+              "type": "inline_math",
+              "latex": "119=7\\times17"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -181,8 +173,16 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "301"
+              "type": "text",
+              "text": "119 eggs (the next one that works, "
+            },
+            {
+              "type": "inline_math",
+              "latex": "119+420=539"
+            },
+            {
+              "type": "text",
+              "text": ", is too many)."
             }
           ]
         }
@@ -201,6 +201,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten on 20 Dec 2026 (stage 3) and relabelled after an independent audit; needs re-approval before publishing."
   }
 }

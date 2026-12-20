@@ -7,7 +7,7 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 - Editorial reviewer:
 - Review date:
 
-## g4-l4-757 — A ship's route
+## g4-l4-757 — Two ships
 
 [Open this question in the HTML preview](index.html#g4-l4-757)
 
@@ -18,18 +18,18 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
 
-## g4-l4-758 — Heights of an isosceles triangle
+## g4-l4-758 — A triangle with sides 13, 14 and 15
 
 [Open this question in the HTML preview](index.html#g4-l4-758)
 
 - Outcome: `4.1`
-- Difficulty: `4`
+- Difficulty: `3`
 - Marks: `5`
 - Mathematics decision: `pending`
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
 
-## g4-l4-759 — A screen from its diagonal
+## g4-l4-759 — Three diagonals of a cuboid
 
 [Open this question in the HTML preview](index.html#g4-l4-759)
 
@@ -40,7 +40,7 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
 
-## g4-l4-760 — A right angle on a grid
+## g4-l4-760 — Three squares in a row
 
 [Open this question in the HTML preview](index.html#g4-l4-760)
 
@@ -51,7 +51,7 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
 
-## g4-l4-761 — A family of right-angled triangles
+## g4-l4-761 — A line to the midpoint
 
 [Open this question in the HTML preview](index.html#g4-l4-761)
 
@@ -62,7 +62,7 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
 
-## g4-l4-762 — A boat seen from a cliff
+## g4-l4-762 — Two angles of elevation that add up to 90°
 
 [Open this question in the HTML preview](index.html#g4-l4-762)
 
@@ -73,18 +73,18 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
 
-## g4-l4-763 — From a sine to an area
+## g4-l4-763 — A tower reflected in a lake
 
 [Open this question in the HTML preview](index.html#g4-l4-763)
 
 - Outcome: `4.3`
-- Difficulty: `4`
+- Difficulty: `3`
 - Marks: `5`
 - Mathematics decision: `pending`
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
 
-## g4-l4-764 — A wheelchair ramp
+## g4-l4-764 — A path across a slope
 
 [Open this question in the HTML preview](index.html#g4-l4-764)
 

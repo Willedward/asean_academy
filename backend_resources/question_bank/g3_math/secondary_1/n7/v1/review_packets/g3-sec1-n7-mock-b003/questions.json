@@ -1163,15 +1163,39 @@
     "school_level": "secondary_1",
     "topic_code": "N7",
     "primary_outcome": "7.4",
-    "title": "Turning a rectangle into a square",
-    "difficulty": 4,
+    "title": "A number and the sum of its digits",
+    "difficulty": 3,
     "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
     "stem": [
       {
         "type": "text",
-        "text": "A rectangle is 3 cm longer than twice its width. If its length is shortened by 5 cm and its width is increased by 4 cm, it becomes a square."
+        "text": "A two-digit number has tens digit "
+      },
+      {
+        "type": "inline_math",
+        "latex": "a"
+      },
+      {
+        "type": "text",
+        "text": " and ones digit "
+      },
+      {
+        "type": "inline_math",
+        "latex": "b"
+      },
+      {
+        "type": "text",
+        "text": ", so its value is "
+      },
+      {
+        "type": "inline_math",
+        "latex": "10a+b"
+      },
+      {
+        "type": "text",
+        "text": "."
       }
     ],
     "parts": [
@@ -1181,7 +1205,7 @@
         "prompt": [
           {
             "type": "text",
-            "text": "Find the width of the rectangle."
+            "text": "A two-digit number is 4 times the sum of its digits. When 27 is added to it, its digits swap places. Find the number."
           }
         ],
         "marks": 3,
@@ -1190,18 +1214,12 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "6",
-          "canonical_latex": "6",
+          "canonical_answer": "36",
+          "canonical_latex": "36",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
-          "unit": {
-            "canonical": "cm",
-            "accepted": [
-              "cm"
-            ],
-            "required": false
-          }
+          "unit": null
         },
         "hints": [
           {
@@ -1209,23 +1227,39 @@
             "content": [
               {
                 "type": "text",
-                "text": "Let the width be "
+                "text": "Write both facts as equations in "
               },
               {
                 "type": "inline_math",
-                "latex": "w"
+                "latex": "a"
               },
               {
                 "type": "text",
-                "text": " cm, so the length is "
+                "text": " and "
               },
               {
                 "type": "inline_math",
-                "latex": "2w+3"
+                "latex": "b"
               },
               {
                 "type": "text",
-                "text": " cm."
+                "text": ". The first one tells you how "
+              },
+              {
+                "type": "inline_math",
+                "latex": "b"
+              },
+              {
+                "type": "text",
+                "text": " depends on "
+              },
+              {
+                "type": "inline_math",
+                "latex": "a"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ]
           },
@@ -1233,12 +1267,24 @@
             "stage": 2,
             "content": [
               {
+                "type": "inline_math",
+                "latex": "10a+b=4(a+b)"
+              },
+              {
                 "type": "text",
-                "text": "The new length and new width are equal: "
+                "text": " gives "
               },
               {
                 "type": "inline_math",
-                "latex": "2w+3-5=w+4"
+                "latex": "b=2a"
+              },
+              {
+                "type": "text",
+                "text": ". Substitute into the second equation, "
+              },
+              {
+                "type": "inline_math",
+                "latex": "10a+b+27=10b+a"
               },
               {
                 "type": "text",
@@ -1252,8 +1298,12 @@
             "position": 1,
             "content": [
               {
-                "type": "display_math",
-                "latex": "2w-2=w+4"
+                "type": "inline_math",
+                "latex": "10a+b=4(a+b)\\Rightarrow6a=3b\\Rightarrow b=2a"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ],
             "mark_type": "M",
@@ -1263,16 +1313,20 @@
             "position": 2,
             "content": [
               {
+                "type": "inline_math",
+                "latex": "10a+b+27=10b+a\\Rightarrow b-a=3"
+              },
+              {
                 "type": "text",
-                "text": "Collect the "
+                "text": ", so "
               },
               {
                 "type": "inline_math",
-                "latex": "w"
+                "latex": "2a-a=3"
               },
               {
                 "type": "text",
-                "text": " terms on one side."
+                "text": "."
               }
             ],
             "mark_type": "M",
@@ -1282,8 +1336,20 @@
             "position": 3,
             "content": [
               {
-                "type": "display_math",
-                "latex": "w=6"
+                "type": "inline_math",
+                "latex": "a=3"
+              },
+              {
+                "type": "text",
+                "text": ", "
+              },
+              {
+                "type": "inline_math",
+                "latex": "b=6"
+              },
+              {
+                "type": "text",
+                "text": ": the number is 36."
               }
             ],
             "mark_type": "A",
@@ -1297,7 +1363,7 @@
         "prompt": [
           {
             "type": "text",
-            "text": "Find the area of the square."
+            "text": "How many two-digit numbers are equal to 7 times the sum of their digits?"
           }
         ],
         "marks": 2,
@@ -1306,18 +1372,12 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "100",
-          "canonical_latex": "100",
+          "canonical_answer": "4",
+          "canonical_latex": "4",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
-          "unit": {
-            "canonical": "cm²",
-            "accepted": [
-              "cm²"
-            ],
-            "required": false
-          }
+          "unit": null
         },
         "hints": [
           {
@@ -1325,11 +1385,27 @@
             "content": [
               {
                 "type": "text",
-                "text": "Its side is "
+                "text": "Solve "
               },
               {
                 "type": "inline_math",
-                "latex": "w+4"
+                "latex": "10a+b=7(a+b)"
+              },
+              {
+                "type": "text",
+                "text": " for the link between "
+              },
+              {
+                "type": "inline_math",
+                "latex": "a"
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "b"
               },
               {
                 "type": "text",
@@ -1342,7 +1418,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Square the side."
+                "text": "Then list the digit pairs that work."
               }
             ]
           }
@@ -1352,16 +1428,12 @@
             "position": 1,
             "content": [
               {
-                "type": "text",
-                "text": "Side "
-              },
-              {
                 "type": "inline_math",
-                "latex": "=10"
+                "latex": "10a+b=7a+7b\\Rightarrow3a=6b\\Rightarrow a=2b"
               },
               {
                 "type": "text",
-                "text": " cm."
+                "text": "."
               }
             ],
             "mark_type": "M",
@@ -1371,8 +1443,12 @@
             "position": 2,
             "content": [
               {
-                "type": "display_math",
-                "latex": "10^2=100"
+                "type": "inline_math",
+                "latex": "21, 42, 63, 84"
+              },
+              {
+                "type": "text",
+                "text": ": 4 numbers."
               }
             ],
             "mark_type": "A",
@@ -1393,7 +1469,7 @@
       "authored_by": "Claude",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": null
+      "review_notes": "Rewritten to be genuinely harder on 20 Dec 2026; needs re-approval before publishing again."
     }
   },
   {

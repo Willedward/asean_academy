@@ -7,15 +7,15 @@
   "school_level": "secondary_1",
   "topic_code": "N2",
   "primary_outcome": "2.1",
-  "title": "Scaling a recipe",
-  "difficulty": 4,
+  "title": "Which ingredient runs out",
+  "difficulty": 3,
   "calculator_allowed": false,
   "question_type": "structured",
   "status": "draft",
   "stem": [
     {
       "type": "text",
-      "text": "In a cake recipe, the masses of flour, sugar and butter are in the ratio "
+      "text": "A cake recipe uses flour, sugar and butter in the ratio "
     },
     {
       "type": "inline_math",
@@ -23,7 +23,7 @@
     },
     {
       "type": "text",
-      "text": ". The recipe uses 120 g of sugar."
+      "text": " by mass."
     }
   ],
   "parts": [
@@ -60,23 +60,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Use "
-            },
-            {
-              "type": "inline_math",
-              "latex": "2\\tfrac{1}{2}=\\frac{5}{2}"
-            },
-            {
-              "type": "text",
-              "text": " and "
-            },
-            {
-              "type": "inline_math",
-              "latex": "1\\tfrac{1}{4}=\\frac{5}{4}"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": "Multiply both terms by the same number to clear the fractions."
             }
           ]
         },
@@ -84,8 +68,8 @@
           "stage": 2,
           "content": [
             {
-              "type": "text",
-              "text": "Multiply both terms by 4, then simplify."
+              "type": "inline_math",
+              "latex": "\\frac{5}{2}:\\frac{5}{4}"
             }
           ]
         }
@@ -93,7 +77,7 @@
       "solution": [
         {
           "position": 1,
-          "mark_type": "B",
+          "mark_type": "A",
           "mark_value": 1,
           "content": [
             {
@@ -110,7 +94,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Find the total mass of the three ingredients in the recipe, in g."
+          "text": "Mei has 500 g of flour, 150 g of sugar and 220 g of butter. She makes as much mixture as she can in this ratio. Find its mass, in g."
         }
       ],
       "marks": 2,
@@ -119,8 +103,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "570",
-        "canonical_latex": "570",
+        "canonical_answer": "712.5",
+        "canonical_latex": "712.5",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -138,7 +122,7 @@
           "content": [
             {
               "type": "text",
-              "text": "One part of the ratio is the mass of sugar."
+              "text": "For each ingredient, work out how many grams of sugar it would allow."
             }
           ]
         },
@@ -147,23 +131,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Flour is "
-            },
-            {
-              "type": "inline_math",
-              "latex": "2\\tfrac{1}{2}"
-            },
-            {
-              "type": "text",
-              "text": " parts and butter is "
-            },
-            {
-              "type": "inline_math",
-              "latex": "1\\tfrac{1}{4}"
-            },
-            {
-              "type": "text",
-              "text": " parts."
+              "text": "The ingredient that allows the least decides the size of the mixture."
             }
           ]
         }
@@ -176,23 +144,23 @@
           "content": [
             {
               "type": "text",
-              "text": "Flour: "
+              "text": "Flour allows "
             },
             {
               "type": "inline_math",
-              "latex": "2.5\\times120=300"
+              "latex": "500\\div2.5=200"
             },
             {
               "type": "text",
-              "text": " g. Butter: "
+              "text": " g of sugar, butter allows "
             },
             {
               "type": "inline_math",
-              "latex": "1.25\\times120=150"
+              "latex": "220\\div1.25=176"
             },
             {
               "type": "text",
-              "text": " g."
+              "text": " g, and there are only 150 g of sugar: sugar runs out first."
             }
           ]
         },
@@ -202,8 +170,12 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "300+120+150=570"
+              "type": "inline_math",
+              "latex": "150\\times(2.5+1+1.25)=150\\times4.75=712.5"
+            },
+            {
+              "type": "text",
+              "text": " g"
             }
           ]
         }
@@ -215,7 +187,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Mei has 500 g of flour, 220 g of butter and plenty of sugar. She makes as large a mixture as she can in the same ratio. Find its total mass, in g."
+          "text": "Mei buys just enough extra sugar to make as much mixture as her flour and butter allow. Find the mass of the mixture she can now make, in g."
         }
       ],
       "marks": 2,
@@ -243,7 +215,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Work out how many times the recipe each ingredient allows."
+              "text": "With plenty of sugar, which of flour and butter runs out first?"
             }
           ]
         },
@@ -252,7 +224,7 @@
           "content": [
             {
               "type": "text",
-              "text": "The ingredient that allows the smaller number of recipes limits the mixture."
+              "text": "Use your working from part (b)."
             }
           ]
         }
@@ -265,23 +237,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Flour allows "
-            },
-            {
-              "type": "inline_math",
-              "latex": "\\frac{500}{300}=\\frac{5}{3}"
-            },
-            {
-              "type": "text",
-              "text": " recipes. Butter allows "
-            },
-            {
-              "type": "inline_math",
-              "latex": "\\frac{220}{150}=\\frac{22}{15}"
-            },
-            {
-              "type": "text",
-              "text": " recipes, which is fewer."
+              "text": "Now butter runs out first: it allows 176 g of sugar (flour allows 200 g)."
             }
           ]
         },
@@ -291,8 +247,12 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "570\\times\\frac{22}{15}=836"
+              "type": "inline_math",
+              "latex": "176\\times4.75=836"
+            },
+            {
+              "type": "text",
+              "text": " g"
             }
           ]
         }
@@ -311,6 +271,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten on 20 Dec 2026 (stage 3) and relabelled after an independent audit; needs re-approval before publishing."
   }
 }

@@ -7,15 +7,15 @@
   "school_level": "secondary_1",
   "topic_code": "N3",
   "primary_outcome": "3.1",
-  "title": "Girls in a class",
-  "difficulty": 5,
+  "title": "A rounded like rate",
+  "difficulty": 4,
   "calculator_allowed": false,
   "question_type": "structured",
   "status": "draft",
   "stem": [
     {
       "type": "text",
-      "text": "In a class, 40% of the students are girls. Then 6 more girls join the class, and now 50% of the students are girls."
+      "text": "A video shows the percentage of its votes that are likes, rounded to the nearest whole number (a half rounds up). Every vote is either a like or a dislike. The video shows 67%. Then one more person votes, with a like, and the video shows 70%."
     }
   ],
   "parts": [
@@ -25,7 +25,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "How many students were in the class at first?"
+          "text": "How many votes are there now?"
         }
       ],
       "marks": 3,
@@ -34,8 +34,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "30",
-        "canonical_latex": "30",
+        "canonical_answer": "10",
+        "canonical_latex": "10",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -47,23 +47,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Let there be "
-            },
-            {
-              "type": "inline_math",
-              "latex": "n"
-            },
-            {
-              "type": "text",
-              "text": " students at first, so "
-            },
-            {
-              "type": "inline_math",
-              "latex": "0.4n"
-            },
-            {
-              "type": "text",
-              "text": " girls."
+              "text": "One vote moved the percentage by about 3 percentage points. Is that a large or a small number of votes?"
             }
           ]
         },
@@ -72,15 +56,39 @@
           "content": [
             {
               "type": "text",
-              "text": "Solve "
+              "text": "With "
             },
             {
               "type": "inline_math",
-              "latex": "0.4n+6=0.5(n+6)"
+              "latex": "n"
             },
             {
               "type": "text",
-              "text": "."
+              "text": " votes before, the like rate was close to "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{2}{3}"
+            },
+            {
+              "type": "text",
+              "text": " and one like adds roughly "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{1}{3}\\div(n+1)"
+            },
+            {
+              "type": "text",
+              "text": " to it. Use this to narrow down "
+            },
+            {
+              "type": "inline_math",
+              "latex": "n"
+            },
+            {
+              "type": "text",
+              "text": ", then test."
             }
           ]
         }
@@ -92,8 +100,24 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "0.4n+6=0.5(n+6)"
+              "type": "text",
+              "text": "Before, the rate was in "
+            },
+            {
+              "type": "inline_math",
+              "latex": "[66.5\\%,\\,67.5\\%)"
+            },
+            {
+              "type": "text",
+              "text": "; after, in "
+            },
+            {
+              "type": "inline_math",
+              "latex": "[69.5\\%,\\,70.5\\%)"
+            },
+            {
+              "type": "text",
+              "text": ": one like raised it by between 2 and 4 percentage points."
             }
           ]
         },
@@ -103,8 +127,48 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "0.1n=3"
+              "type": "text",
+              "text": "One like raises "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{k}{n}"
+            },
+            {
+              "type": "text",
+              "text": " by "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{n-k}{n(n+1)}\\approx\\frac{1}{3(n+1)}"
+            },
+            {
+              "type": "text",
+              "text": ", so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "n+1"
+            },
+            {
+              "type": "text",
+              "text": " is about 8 to 16. Only "
+            },
+            {
+              "type": "inline_math",
+              "latex": "n=9,12,15"
+            },
+            {
+              "type": "text",
+              "text": " give a rate that rounds to 67% ("
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{6}{9},\\frac{8}{12},\\frac{10}{15}"
+            },
+            {
+              "type": "text",
+              "text": ")."
             }
           ]
         },
@@ -114,8 +178,28 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "n=30"
+              "type": "inline_math",
+              "latex": "\\frac{7}{10}=70\\%"
+            },
+            {
+              "type": "text",
+              "text": " works, but "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{9}{13}\\approx69.2\\%"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{11}{16}\\approx68.8\\%"
+            },
+            {
+              "type": "text",
+              "text": " do not. There are 10 votes now."
             }
           ]
         }
@@ -127,7 +211,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "After the 6 girls join, some boys leave the class, and now 60% of the students are girls. How many boys leave?"
+          "text": "After that, every new vote is a like. How many more likes are needed before the video first shows 80% or more?"
         }
       ],
       "marks": 3,
@@ -136,8 +220,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "6",
-        "canonical_latex": "6",
+        "canonical_answer": "5",
+        "canonical_latex": "5",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -149,7 +233,7 @@
           "content": [
             {
               "type": "text",
-              "text": "After part (a) there are 18 girls and 18 boys."
+              "text": "You now know there are 7 likes out of 10 votes."
             }
           ]
         },
@@ -158,23 +242,31 @@
           "content": [
             {
               "type": "text",
-              "text": "Let "
+              "text": "After "
             },
             {
               "type": "inline_math",
-              "latex": "b"
+              "latex": "m"
             },
             {
               "type": "text",
-              "text": " boys leave and solve "
+              "text": " more likes the rate is "
             },
             {
               "type": "inline_math",
-              "latex": "\\frac{18}{36-b}=0.6"
+              "latex": "\\frac{7+m}{10+m}"
             },
             {
               "type": "text",
-              "text": "."
+              "text": ". Test values of "
+            },
+            {
+              "type": "inline_math",
+              "latex": "m"
+            },
+            {
+              "type": "text",
+              "text": ", remembering the rounding."
             }
           ]
         }
@@ -187,7 +279,23 @@
           "content": [
             {
               "type": "text",
-              "text": "There are 18 girls and 18 boys."
+              "text": "After "
+            },
+            {
+              "type": "inline_math",
+              "latex": "m"
+            },
+            {
+              "type": "text",
+              "text": " more likes the rate is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{7+m}{10+m}"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -197,8 +305,20 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "36-b=18\\div0.6=30"
+              "type": "inline_math",
+              "latex": "m=4"
+            },
+            {
+              "type": "text",
+              "text": ": "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{11}{14}\\approx78.6\\%"
+            },
+            {
+              "type": "text",
+              "text": ", shown as 79%."
             }
           ]
         },
@@ -208,8 +328,20 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "b=6"
+              "type": "inline_math",
+              "latex": "m=5"
+            },
+            {
+              "type": "text",
+              "text": ": "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{12}{15}=80\\%"
+            },
+            {
+              "type": "text",
+              "text": ". 5 more likes."
             }
           ]
         }
@@ -221,7 +353,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "By what percentage did the number of girls increase from the start?"
+          "text": "What percentage does the video show after the first 2 of these new likes?"
         }
       ],
       "marks": 1,
@@ -230,8 +362,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "50",
-        "canonical_latex": "50",
+        "canonical_answer": "75",
+        "canonical_latex": "75",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -249,7 +381,7 @@
           "content": [
             {
               "type": "text",
-              "text": "There were 12 girls at first and 18 at the end."
+              "text": "Count the likes and the votes after 2 more likes."
             }
           ]
         },
@@ -258,7 +390,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Find the increase as a percentage of 12."
+              "text": "Write the fraction as a percentage."
             }
           ]
         }
@@ -266,12 +398,12 @@
       "solution": [
         {
           "position": 1,
-          "mark_type": "B",
+          "mark_type": "A",
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "\\frac{6}{12}\\times100\\%=50\\%"
+              "type": "inline_math",
+              "latex": "\\frac{9}{12}=75\\%"
             }
           ]
         }
@@ -290,6 +422,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten on 20 Dec 2026 (stage 3, round 2) to be a genuine hard question; needs re-approval before publishing."
   }
 }

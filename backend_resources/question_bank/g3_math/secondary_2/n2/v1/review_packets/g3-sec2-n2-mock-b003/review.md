@@ -18,12 +18,12 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
 
-## n2-l4-766 — A nature reserve
+## n2-l4-766 — A road crew that speeds up
 
 [Open this question in the HTML preview](index.html#n2-l4-766)
 
 - Outcome: `2.4`
-- Difficulty: `4`
+- Difficulty: `3`
 - Marks: `6`
 - Mathematics decision: `pending`
 - Editorial decision: `pending`
@@ -40,56 +40,56 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
 
-## n2-l5-768 — Sharing a boat
+## n2-l5-768 — Sharing a coach
 
 [Open this question in the HTML preview](index.html#n2-l5-768)
 
 - Outcome: `2.5`
-- Difficulty: `5`
+- Difficulty: `4`
 - Marks: `8`
 - Mathematics decision: `pending`
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
 
-## n2-l5-769 — A faster train
+## n2-l5-769 — A pendulum clock
 
 [Open this question in the HTML preview](index.html#n2-l5-769)
 
 - Outcome: `2.5`
-- Difficulty: `5`
+- Difficulty: `4`
 - Marks: `7`
 - Mathematics decision: `pending`
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
 
-## n2-l5-770 — Two pipes
+## n2-l5-770 — Gear wheels
 
 [Open this question in the HTML preview](index.html#n2-l5-770)
 
 - Outcome: `2.5`
-- Difficulty: `5`
+- Difficulty: `4`
 - Marks: `7`
 - Mathematics decision: `pending`
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
 
-## n2-l5-771 — A contractor's plan
+## n2-l5-771 — Pouring between two tanks
 
 [Open this question in the HTML preview](index.html#n2-l5-771)
 
 - Outcome: `2.5`
-- Difficulty: `5`
+- Difficulty: `3`
 - Marks: `7`
 - Mathematics decision: `pending`
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
 
-## n2-l5-772 — Printers in an office
+## n2-l5-772 — Pressure under a brick
 
 [Open this question in the HTML preview](index.html#n2-l5-772)
 
 - Outcome: `2.5`
-- Difficulty: `5`
+- Difficulty: `4`
 - Marks: `8`
 - Mathematics decision: `pending`
 - Editorial decision: `pending`

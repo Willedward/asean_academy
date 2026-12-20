@@ -7,8 +7,8 @@
   "school_level": "secondary_2",
   "topic_code": "G4",
   "primary_outcome": "4.1",
-  "title": "Three circles in a rectangle",
-  "difficulty": 5,
+  "title": "More circles in a rectangle",
+  "difficulty": 4,
   "calculator_allowed": false,
   "question_type": "structured",
   "status": "draft",
@@ -133,7 +133,7 @@
         },
         {
           "type": "text",
-          "text": "."
+          "text": ", in cm."
         }
       ],
       "marks": 1,
@@ -147,13 +147,7 @@
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
-        "unit": {
-          "canonical": "cm",
-          "accepted": [
-            "cm"
-          ],
-          "required": false
-        }
+        "unit": null
       },
       "hints": [
         {
@@ -161,7 +155,15 @@
           "content": [
             {
               "type": "text",
-              "text": "When two circles touch, the line joining their centres passes through the point where they touch."
+              "text": "The circles touch, so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "PQ"
+            },
+            {
+              "type": "text",
+              "text": " is the sum of the radii."
             }
           ]
         },
@@ -170,15 +172,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Add the two radii. The diameter of the large circle is "
-            },
-            {
-              "type": "inline_math",
-              "latex": "AD"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": "The large circle has radius 9 cm."
             }
           ]
         }
@@ -186,28 +180,12 @@
       "solution": [
         {
           "position": 1,
-          "mark_type": "B",
+          "mark_type": "A",
           "mark_value": 1,
           "content": [
             {
-              "type": "text",
-              "text": "The large circle has radius "
-            },
-            {
-              "type": "inline_math",
-              "latex": "18\\div2=9"
-            },
-            {
-              "type": "text",
-              "text": " cm, so "
-            },
-            {
               "type": "inline_math",
               "latex": "PQ=9+4=13"
-            },
-            {
-              "type": "text",
-              "text": " cm."
             }
           ]
         }
@@ -227,7 +205,7 @@
         },
         {
           "type": "text",
-          "text": "."
+          "text": ", in cm."
         }
       ],
       "marks": 4,
@@ -241,13 +219,7 @@
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
-        "unit": {
-          "canonical": "cm",
-          "accepted": [
-            "cm"
-          ],
-          "required": false
-        }
+        "unit": null
       },
       "hints": [
         {
@@ -255,7 +227,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Draw a right-angled triangle with hypotenuse "
+              "text": "Make a right-angled triangle with hypotenuse "
             },
             {
               "type": "inline_math",
@@ -263,49 +235,12 @@
             },
             {
               "type": "text",
-              "text": ", one side horizontal and one side vertical."
+              "text": ", one side vertical and one horizontal."
             }
           ]
         },
         {
           "stage": 2,
-          "content": [
-            {
-              "type": "text",
-              "text": "The vertical side is the difference between the heights of "
-            },
-            {
-              "type": "inline_math",
-              "latex": "P"
-            },
-            {
-              "type": "text",
-              "text": " and "
-            },
-            {
-              "type": "inline_math",
-              "latex": "Q"
-            },
-            {
-              "type": "text",
-              "text": " above "
-            },
-            {
-              "type": "inline_math",
-              "latex": "AB"
-            },
-            {
-              "type": "text",
-              "text": "."
-            }
-          ]
-        }
-      ],
-      "solution": [
-        {
-          "position": 1,
-          "mark_type": "M",
-          "mark_value": 1,
           "content": [
             {
               "type": "inline_math",
@@ -329,15 +264,28 @@
             },
             {
               "type": "text",
-              "text": " is 4 cm above "
+              "text": " is 4 cm above it."
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "The vertical side is "
             },
             {
               "type": "inline_math",
-              "latex": "AB"
+              "latex": "9-4=5"
             },
             {
               "type": "text",
-              "text": ", so the vertical side is 5 cm."
+              "text": " cm."
             }
           ]
         },
@@ -348,7 +296,7 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "\\text{horizontal side}=\\sqrt{13^2-5^2}=\\sqrt{144}=12"
+              "latex": "\\text{horizontal side}=\\sqrt{13^2-5^2}=12"
             }
           ]
         },
@@ -410,26 +358,30 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Find the shortest distance between the two small circles."
+          "text": "Another circle (not shown in the diagram) touches "
+        },
+        {
+          "type": "inline_math",
+          "latex": "BC"
+        },
+        {
+          "type": "text",
+          "text": " and touches both small circles. Find its radius, in cm. Give your answer as a fraction."
         }
       ],
       "marks": 2,
       "primary_outcome": "4.1",
       "secondary_outcomes": [],
       "response": {
-        "type": "numeric",
-        "comparison_mode": "exact_numeric",
-        "canonical_answer": "2",
-        "canonical_latex": "2",
-        "accepted_answers": [],
-        "absolute_tolerance": null,
-        "rounding_precision": null,
-        "unit": {
-          "canonical": "cm",
-          "accepted": [
-            "cm"
-          ],
-          "required": false
+        "type": "algebraic_expression",
+        "comparison_mode": "symbolic_equivalence",
+        "canonical_expression": "25/16",
+        "canonical_latex": "25/16",
+        "variables": [],
+        "domain_constraints": [],
+        "accepted_equivalents": [],
+        "checker_config": {
+          "form": "simplest_fraction"
         }
       },
       "hints": [
@@ -438,35 +390,27 @@
           "content": [
             {
               "type": "text",
-              "text": "Both small circles touch "
+              "text": "By symmetry its centre is level with "
             },
             {
               "type": "inline_math",
-              "latex": "BC"
+              "latex": "P"
             },
             {
               "type": "text",
-              "text": ", so "
+              "text": ", 9 cm above "
             },
             {
               "type": "inline_math",
-              "latex": "Q"
+              "latex": "AB"
             },
             {
               "type": "text",
-              "text": " and "
+              "text": ". Let its radius be "
             },
             {
               "type": "inline_math",
-              "latex": "S"
-            },
-            {
-              "type": "text",
-              "text": " lie on the same line parallel to "
-            },
-            {
-              "type": "inline_math",
-              "latex": "BC"
+              "latex": "r"
             },
             {
               "type": "text",
@@ -479,15 +423,23 @@
           "content": [
             {
               "type": "text",
-              "text": "Find "
+              "text": "Its centre is "
             },
             {
               "type": "inline_math",
-              "latex": "QS"
+              "latex": "r"
             },
             {
               "type": "text",
-              "text": " from the heights of "
+              "text": " cm from "
+            },
+            {
+              "type": "inline_math",
+              "latex": "BC"
+            },
+            {
+              "type": "text",
+              "text": ", and its distance from "
             },
             {
               "type": "inline_math",
@@ -495,23 +447,15 @@
             },
             {
               "type": "text",
-              "text": " and "
+              "text": " is "
             },
             {
               "type": "inline_math",
-              "latex": "S"
+              "latex": "4+r"
             },
             {
               "type": "text",
-              "text": " above "
-            },
-            {
-              "type": "inline_math",
-              "latex": "AB"
-            },
-            {
-              "type": "text",
-              "text": ", then subtract both radii."
+              "text": "."
             }
           ]
         }
@@ -523,52 +467,32 @@
           "mark_value": 1,
           "content": [
             {
+              "type": "text",
+              "text": "Centre to "
+            },
+            {
               "type": "inline_math",
               "latex": "Q"
             },
             {
               "type": "text",
-              "text": " is 4 cm above "
+              "text": ": "
             },
             {
               "type": "inline_math",
-              "latex": "AB"
+              "latex": "4-r"
             },
             {
               "type": "text",
-              "text": " and "
+              "text": " across and 5 up, so "
             },
             {
               "type": "inline_math",
-              "latex": "S"
+              "latex": "(4-r)^2+5^2=(4+r)^2"
             },
             {
               "type": "text",
-              "text": " is "
-            },
-            {
-              "type": "inline_math",
-              "latex": "18-4=14"
-            },
-            {
-              "type": "text",
-              "text": " cm above "
-            },
-            {
-              "type": "inline_math",
-              "latex": "AB"
-            },
-            {
-              "type": "text",
-              "text": ", so "
-            },
-            {
-              "type": "inline_math",
-              "latex": "QS=10"
-            },
-            {
-              "type": "text",
-              "text": " cm."
+              "text": "."
             }
           ]
         },
@@ -579,7 +503,7 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "10-4-4=2"
+              "latex": "25=16r,\\quad r=\\frac{25}{16}"
             }
           ]
         }
@@ -591,15 +515,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Find the area of the rectangle that is not covered by the three circles. Leave your answer in terms of "
-        },
-        {
-          "type": "inline_math",
-          "latex": "\\pi"
-        },
-        {
-          "type": "text",
-          "text": "."
+          "text": "A different circle (not shown) lies in the gap between the three circles and touches all three of them. Find its radius, in cm. Give your answer as a fraction."
         }
       ],
       "marks": 3,
@@ -607,13 +523,15 @@
       "secondary_outcomes": [],
       "response": {
         "type": "algebraic_expression",
-        "comparison_mode": "exact_surd",
-        "canonical_expression": "450-113\\pi",
-        "canonical_latex": "450-113\\pi",
+        "comparison_mode": "symbolic_equivalence",
+        "canonical_expression": "9/7",
+        "canonical_latex": "9/7",
         "variables": [],
         "domain_constraints": [],
         "accepted_equivalents": [],
-        "checker_config": {}
+        "checker_config": {
+          "form": "simplest_fraction"
+        }
       },
       "hints": [
         {
@@ -621,7 +539,23 @@
           "content": [
             {
               "type": "text",
-              "text": "Subtract the areas of all three circles from the area of the rectangle."
+              "text": "Its centre is level with "
+            },
+            {
+              "type": "inline_math",
+              "latex": "P"
+            },
+            {
+              "type": "text",
+              "text": ". Use the large circle to say how far the centre is from "
+            },
+            {
+              "type": "inline_math",
+              "latex": "P"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -630,23 +564,55 @@
           "content": [
             {
               "type": "text",
-              "text": "Use your length of "
+              "text": "If the radius is "
             },
             {
               "type": "inline_math",
-              "latex": "AB"
+              "latex": "r"
             },
             {
               "type": "text",
-              "text": " from (b) and "
+              "text": ", the centre is "
             },
             {
               "type": "inline_math",
-              "latex": "AD=18"
+              "latex": "9+r"
             },
             {
               "type": "text",
-              "text": " cm."
+              "text": " cm from "
+            },
+            {
+              "type": "inline_math",
+              "latex": "P"
+            },
+            {
+              "type": "text",
+              "text": ", so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "18+r"
+            },
+            {
+              "type": "text",
+              "text": " cm from "
+            },
+            {
+              "type": "inline_math",
+              "latex": "AD"
+            },
+            {
+              "type": "text",
+              "text": "; then use the distance to "
+            },
+            {
+              "type": "inline_math",
+              "latex": "Q"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         }
@@ -659,15 +625,55 @@
           "content": [
             {
               "type": "text",
-              "text": "Rectangle: "
+              "text": "The centre is level with "
             },
             {
               "type": "inline_math",
-              "latex": "18\\times25=450"
+              "latex": "P"
             },
             {
               "type": "text",
-              "text": " cm²."
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "9+r"
+            },
+            {
+              "type": "text",
+              "text": " from it, so it is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "18+r"
+            },
+            {
+              "type": "text",
+              "text": " cm from "
+            },
+            {
+              "type": "inline_math",
+              "latex": "AD"
+            },
+            {
+              "type": "text",
+              "text": ", and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "21-(18+r)=3-r"
+            },
+            {
+              "type": "text",
+              "text": " cm across from "
+            },
+            {
+              "type": "inline_math",
+              "latex": "Q"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -677,16 +683,8 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "text",
-              "text": "Circles: "
-            },
-            {
-              "type": "inline_math",
-              "latex": "\\pi\\times9^2+2\\times\\pi\\times4^2=81\\pi+32\\pi=113\\pi"
-            },
-            {
-              "type": "text",
-              "text": " cm²."
+              "type": "display_math",
+              "latex": "(3-r)^2+5^2=(4+r)^2\\;\\Rightarrow\\;34-6r=16+8r"
             }
           ]
         },
@@ -697,7 +695,7 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "450-113\\pi"
+              "latex": "r=\\frac{18}{14}=\\frac{9}{7}"
             }
           ]
         }
@@ -957,6 +955,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten on 20 Dec 2026 (stage 3); difficulty 4 after independent audit; needs re-approval before publishing again."
   }
 }

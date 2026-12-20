@@ -12,18 +12,18 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 [Open this question in the HTML preview](index.html#n1-l5-707)
 
 - Outcome: `1.1`
-- Difficulty: `5`
+- Difficulty: `4`
 - Marks: `8`
 - Mathematics decision: `pending`
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
 
-## n1-l4-708 — Remainder 1 every time
+## n1-l4-708 — Counting eggs
 
 [Open this question in the HTML preview](index.html#n1-l4-708)
 
 - Outcome: `1.2`
-- Difficulty: `4`
+- Difficulty: `3`
 - Marks: `5`
 - Mathematics decision: `pending`
 - Editorial decision: `pending`
@@ -40,18 +40,18 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
 
-## n1-l5-710 — Changing one light
+## n1-l5-710 — Equal remainders
 
 [Open this question in the HTML preview](index.html#n1-l5-710)
 
 - Outcome: `1.2`
-- Difficulty: `5`
+- Difficulty: `4`
 - Marks: `8`
 - Mathematics decision: `pending`
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
 
-## n1-l4-711 — Negative marking
+## n1-l4-711 — Five different integers
 
 [Open this question in the HTML preview](index.html#n1-l4-711)
 
@@ -73,7 +73,7 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
 
-## n1-l4-713 — Dividing a gap on the number line
+## n1-l4-713 — Twice as far on the number line
 
 [Open this question in the HTML preview](index.html#n1-l4-713)
 
@@ -84,12 +84,12 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
 
-## n1-l5-714 — A number from its roundings
+## n1-l5-714 — A rectangle from its roundings
 
 [Open this question in the HTML preview](index.html#n1-l5-714)
 
 - Outcome: `1.7`
-- Difficulty: `5`
+- Difficulty: `4`
 - Marks: `7`
 - Mathematics decision: `pending`
 - Editorial decision: `pending`

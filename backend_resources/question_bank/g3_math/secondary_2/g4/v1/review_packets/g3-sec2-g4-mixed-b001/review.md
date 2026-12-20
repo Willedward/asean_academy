@@ -7,7 +7,7 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 - Editorial reviewer:
 - Review date:
 
-## g4-l3-851 — Mixed: Pythagoras and a quadratic equation
+## g4-l3-851 — A right-angled triangle from its perimeter
 
 [Open this question in the HTML preview](index.html#g4-l3-851)
 

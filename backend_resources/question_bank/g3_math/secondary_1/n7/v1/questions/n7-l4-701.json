@@ -7,12 +7,37 @@
   "school_level": "secondary_1",
   "topic_code": "N7",
   "primary_outcome": "7.3",
-  "title": "Solving one equation to solve another",
+  "title": "When is the solution a whole number?",
   "difficulty": 4,
   "calculator_allowed": false,
   "question_type": "structured",
   "status": "draft",
-  "stem": [],
+  "stem": [
+    {
+      "type": "text",
+      "text": "Here is an equation in "
+    },
+    {
+      "type": "inline_math",
+      "latex": "x"
+    },
+    {
+      "type": "text",
+      "text": ", where "
+    },
+    {
+      "type": "inline_math",
+      "latex": "k"
+    },
+    {
+      "type": "text",
+      "text": " is an integer:"
+    },
+    {
+      "type": "display_math",
+      "latex": "\\frac{kx-1}{6}-\\frac{x-1}{3}=\\frac{x+7}{2}"
+    }
+  ],
   "parts": [
     {
       "position": 1,
@@ -20,15 +45,15 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Solve "
+          "text": "For how many values of "
         },
         {
           "type": "inline_math",
-          "latex": "\\frac{3x+1}{4}-\\frac{x-2}{3}=\\frac{x+5}{6}"
+          "latex": "k"
         },
         {
           "type": "text",
-          "text": "."
+          "text": " is the solution a positive whole number?"
         }
       ],
       "marks": 3,
@@ -37,8 +62,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "-1/3",
-        "canonical_latex": "-\\frac{1}{3}",
+        "canonical_answer": "6",
+        "canonical_latex": "6",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -50,7 +75,15 @@
           "content": [
             {
               "type": "text",
-              "text": "Multiply every term by the lowest common multiple of 4, 3 and 6."
+              "text": "Clear the fractions and write the equation as (something)"
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\times x="
+            },
+            {
+              "type": "text",
+              "text": " a number."
             }
           ]
         },
@@ -59,23 +92,23 @@
           "content": [
             {
               "type": "text",
-              "text": "Multiplying by 12 gives "
+              "text": "You should get "
             },
             {
               "type": "inline_math",
-              "latex": "3(3x+1)-4(x-2)=2(x+5)"
+              "latex": "(k-5)x=20"
             },
             {
               "type": "text",
-              "text": ". Expand and collect the "
+              "text": ". Then "
             },
             {
               "type": "inline_math",
-              "latex": "x"
+              "latex": "k-5"
             },
             {
               "type": "text",
-              "text": " terms."
+              "text": " must be a positive factor of 20."
             }
           ]
         }
@@ -87,8 +120,28 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "3(3x+1)-4(x-2)=2(x+5)"
+              "type": "inline_math",
+              "latex": "\\times6"
+            },
+            {
+              "type": "text",
+              "text": ": "
+            },
+            {
+              "type": "inline_math",
+              "latex": "kx-1-2x+2=3x+21"
+            },
+            {
+              "type": "text",
+              "text": ", so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "(k-5)x=20"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -98,8 +151,20 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "9x+3-4x+8=2x+10\\ \\Rightarrow\\ 3x=-1"
+              "type": "inline_math",
+              "latex": "x=\\frac{20}{k-5}"
+            },
+            {
+              "type": "text",
+              "text": " is a positive whole number when "
+            },
+            {
+              "type": "inline_math",
+              "latex": "k-5"
+            },
+            {
+              "type": "text",
+              "text": " is 1, 2, 4, 5, 10 or 20."
             }
           ]
         },
@@ -109,8 +174,8 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "x=-\\frac{1}{3}"
+              "type": "text",
+              "text": "6 values."
             }
           ]
         }
@@ -122,15 +187,15 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Using your answer to (a), solve "
+          "text": "Find the smallest integer "
         },
         {
           "type": "inline_math",
-          "latex": "\\frac{6y+1}{4}-\\frac{2y-2}{3}=\\frac{2y+5}{6}"
+          "latex": "k"
         },
         {
           "type": "text",
-          "text": "."
+          "text": " for which the solution is an integer."
         }
       ],
       "marks": 2,
@@ -139,8 +204,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "-1/6",
-        "canonical_latex": "-\\frac{1}{6}",
+        "canonical_answer": "-15",
+        "canonical_latex": "-15",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -152,7 +217,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Compare this equation with the one in (a). What has taken the place of "
+              "text": "Now "
             },
             {
               "type": "inline_math",
@@ -160,7 +225,15 @@
             },
             {
               "type": "text",
-              "text": "?"
+              "text": " may be negative, so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "k-5"
+            },
+            {
+              "type": "text",
+              "text": " may be a negative factor of 20."
             }
           ]
         },
@@ -169,31 +242,23 @@
           "content": [
             {
               "type": "text",
-              "text": "Each "
+              "text": "The smallest "
             },
             {
               "type": "inline_math",
-              "latex": "x"
+              "latex": "k"
             },
             {
               "type": "text",
-              "text": " in (a) has become "
+              "text": " comes from "
             },
             {
               "type": "inline_math",
-              "latex": "2y"
+              "latex": "k-5=-20"
             },
             {
               "type": "text",
-              "text": ", so "
-            },
-            {
-              "type": "inline_math",
-              "latex": "2y"
-            },
-            {
-              "type": "text",
-              "text": " equals your answer to (a)."
+              "text": "."
             }
           ]
         }
@@ -205,20 +270,16 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "text",
-              "text": "This is the equation in (a) with "
-            },
-            {
               "type": "inline_math",
-              "latex": "x=2y"
+              "latex": "k-5"
             },
             {
               "type": "text",
-              "text": ", so "
+              "text": " can be any factor of 20, positive or negative; the smallest is "
             },
             {
               "type": "inline_math",
-              "latex": "2y=-\\frac{1}{3}"
+              "latex": "-20"
             },
             {
               "type": "text",
@@ -232,8 +293,20 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "y=-\\frac{1}{6}"
+              "type": "inline_math",
+              "latex": "k=-15"
+            },
+            {
+              "type": "text",
+              "text": " (then "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x=-1"
+            },
+            {
+              "type": "text",
+              "text": ")."
             }
           ]
         }
@@ -252,6 +325,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten to be genuinely harder on 20 Dec 2026; needs re-approval before publishing again."
   }
 }

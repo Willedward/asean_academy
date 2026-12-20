@@ -2700,7 +2700,7 @@
     "school_level": "secondary_1",
     "topic_code": "G1",
     "primary_outcome": "1.6",
-    "title": "A regular polygon with 156° angles",
+    "title": "Doubling the sides of a regular polygon",
     "difficulty": 4,
     "calculator_allowed": false,
     "question_type": "structured",
@@ -2708,15 +2708,31 @@
     "stem": [
       {
         "type": "text",
-        "text": "Each interior angle of a regular polygon is "
+        "text": "A regular polygon has "
       },
       {
         "type": "inline_math",
-        "latex": "156^\\circ"
+        "latex": "n"
       },
       {
         "type": "text",
-        "text": "."
+        "text": " sides. A second regular polygon has "
+      },
+      {
+        "type": "inline_math",
+        "latex": "2n"
+      },
+      {
+        "type": "text",
+        "text": " sides. Each interior angle of the second polygon is "
+      },
+      {
+        "type": "inline_math",
+        "latex": "12^\\circ"
+      },
+      {
+        "type": "text",
+        "text": " larger than each interior angle of the first."
       }
     ],
     "parts": [
@@ -2726,10 +2742,18 @@
         "prompt": [
           {
             "type": "text",
-            "text": "How many sides does it have?"
+            "text": "Find "
+          },
+          {
+            "type": "inline_math",
+            "latex": "n"
+          },
+          {
+            "type": "text",
+            "text": "."
           }
         ],
-        "marks": 2,
+        "marks": 3,
         "primary_outcome": "1.6",
         "secondary_outcomes": [],
         "response": {
@@ -2748,15 +2772,15 @@
             "content": [
               {
                 "type": "text",
-                "text": "Each exterior angle is "
+                "text": "Work with exterior angles: each interior angle is "
               },
               {
                 "type": "inline_math",
-                "latex": "180-156"
+                "latex": "180^\\circ"
               },
               {
                 "type": "text",
-                "text": "."
+                "text": " minus the exterior angle."
               }
             ]
           },
@@ -2765,11 +2789,129 @@
             "content": [
               {
                 "type": "text",
-                "text": "The exterior angles add up to "
+                "text": "The exterior angles are "
               },
               {
                 "type": "inline_math",
-                "latex": "360^\\circ"
+                "latex": "\\frac{360^\\circ}{n}"
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\frac{360^\\circ}{2n}"
+              },
+              {
+                "type": "text",
+                "text": ", and they differ by "
+              },
+              {
+                "type": "inline_math",
+                "latex": "12^\\circ"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "The interior angles differ by as much as the exterior angles do, so "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\frac{360}{n}-\\frac{360}{2n}=12"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "display_math",
+                "latex": "\\frac{180}{n}=12"
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 3,
+            "content": [
+              {
+                "type": "display_math",
+                "latex": "n=15"
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
+      },
+      {
+        "position": 2,
+        "label": "b",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "A third regular polygon has interior angles equal to the mean of the interior angles of the first two polygons. How many sides does it have?"
+          }
+        ],
+        "marks": 2,
+        "primary_outcome": "1.6",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "20",
+          "canonical_latex": "20",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": null
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "The exterior angle of the third polygon is the mean of the other two exterior angles."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "The exterior angles of the first two polygons are "
+              },
+              {
+                "type": "inline_math",
+                "latex": "24^\\circ"
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "12^\\circ"
               },
               {
                 "type": "text",
@@ -2788,7 +2930,7 @@
               },
               {
                 "type": "inline_math",
-                "latex": "=24^\\circ"
+                "latex": "=\\frac{24+12}{2}=18^\\circ"
               },
               {
                 "type": "text",
@@ -2803,194 +2945,7 @@
             "content": [
               {
                 "type": "display_math",
-                "latex": "360\\div24=15"
-              }
-            ],
-            "mark_type": "A",
-            "mark_value": 1
-          }
-        ]
-      },
-      {
-        "position": 2,
-        "label": "b",
-        "prompt": [
-          {
-            "type": "text",
-            "text": "Find the sum of its interior angles, in degrees."
-          }
-        ],
-        "marks": 1,
-        "primary_outcome": "1.6",
-        "secondary_outcomes": [],
-        "response": {
-          "type": "numeric",
-          "comparison_mode": "exact_numeric",
-          "canonical_answer": "2340",
-          "canonical_latex": "2340",
-          "accepted_answers": [],
-          "absolute_tolerance": null,
-          "rounding_precision": null,
-          "unit": {
-            "canonical": "°",
-            "accepted": [
-              "°"
-            ],
-            "required": false
-          }
-        },
-        "hints": [
-          {
-            "stage": 1,
-            "content": [
-              {
-                "type": "text",
-                "text": "Use "
-              },
-              {
-                "type": "inline_math",
-                "latex": "180(n-2)"
-              },
-              {
-                "type": "text",
-                "text": " or "
-              },
-              {
-                "type": "inline_math",
-                "latex": "15\\times156"
-              },
-              {
-                "type": "text",
-                "text": "."
-              }
-            ]
-          },
-          {
-            "stage": 2,
-            "content": [
-              {
-                "type": "inline_math",
-                "latex": "180\\times13"
-              },
-              {
-                "type": "text",
-                "text": "."
-              }
-            ]
-          }
-        ],
-        "solution": [
-          {
-            "position": 1,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "180\\times13=2340"
-              }
-            ],
-            "mark_type": "B",
-            "mark_value": 1
-          }
-        ]
-      },
-      {
-        "position": 3,
-        "label": "c",
-        "prompt": [
-          {
-            "type": "text",
-            "text": "A regular polygon with one more side is drawn. By how many degrees is each of its interior angles larger?"
-          }
-        ],
-        "marks": 2,
-        "primary_outcome": "1.6",
-        "secondary_outcomes": [],
-        "response": {
-          "type": "numeric",
-          "comparison_mode": "exact_numeric",
-          "canonical_answer": "1.5",
-          "canonical_latex": "1.5",
-          "accepted_answers": [],
-          "absolute_tolerance": null,
-          "rounding_precision": null,
-          "unit": {
-            "canonical": "°",
-            "accepted": [
-              "°"
-            ],
-            "required": false
-          }
-        },
-        "hints": [
-          {
-            "stage": 1,
-            "content": [
-              {
-                "type": "text",
-                "text": "With 16 sides, each exterior angle is "
-              },
-              {
-                "type": "inline_math",
-                "latex": "360\\div16"
-              },
-              {
-                "type": "text",
-                "text": "."
-              }
-            ]
-          },
-          {
-            "stage": 2,
-            "content": [
-              {
-                "type": "text",
-                "text": "Find the new interior angle and compare it with "
-              },
-              {
-                "type": "inline_math",
-                "latex": "156^\\circ"
-              },
-              {
-                "type": "text",
-                "text": "."
-              }
-            ]
-          }
-        ],
-        "solution": [
-          {
-            "position": 1,
-            "content": [
-              {
-                "type": "text",
-                "text": "Exterior "
-              },
-              {
-                "type": "inline_math",
-                "latex": "=22.5^\\circ"
-              },
-              {
-                "type": "text",
-                "text": ", interior "
-              },
-              {
-                "type": "inline_math",
-                "latex": "=157.5^\\circ"
-              },
-              {
-                "type": "text",
-                "text": "."
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 1
-          },
-          {
-            "position": 2,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "157.5-156=1.5"
+                "latex": "\\frac{360}{18}=20"
               }
             ],
             "mark_type": "A",
@@ -3011,7 +2966,7 @@
       "authored_by": "Claude",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": null
+      "review_notes": "Rewritten to be genuinely harder on 20 Dec 2026; needs re-approval before publishing again."
     }
   }
 ]

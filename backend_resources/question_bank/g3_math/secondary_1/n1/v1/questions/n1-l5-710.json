@@ -7,15 +7,31 @@
   "school_level": "secondary_1",
   "topic_code": "N1",
   "primary_outcome": "1.2",
-  "title": "Changing one light",
-  "difficulty": 5,
+  "title": "Equal remainders",
+  "difficulty": 4,
   "calculator_allowed": false,
   "question_type": "structured",
   "status": "draft",
   "stem": [
     {
       "type": "text",
-      "text": "Three lights flash every 8 seconds, every 12 seconds and every 20 seconds. They all flash together at time 0."
+      "text": "When each of the numbers 398, 437 and 554 is divided by the same whole number "
+    },
+    {
+      "type": "inline_math",
+      "latex": "d"
+    },
+    {
+      "type": "text",
+      "text": ", where "
+    },
+    {
+      "type": "inline_math",
+      "latex": "d>1"
+    },
+    {
+      "type": "text",
+      "text": ", the three remainders are equal."
     }
   ],
   "parts": [
@@ -25,7 +41,15 @@
       "prompt": [
         {
           "type": "text",
-          "text": "After how many seconds do all three next flash together?"
+          "text": "Find the largest possible value of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "d"
+        },
+        {
+          "type": "text",
+          "text": "."
         }
       ],
       "marks": 2,
@@ -34,18 +58,12 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "120",
-        "canonical_latex": "120",
+        "canonical_answer": "39",
+        "canonical_latex": "39",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
-        "unit": {
-          "canonical": "s",
-          "accepted": [
-            "s"
-          ],
-          "required": false
-        }
+        "unit": null
       },
       "hints": [
         {
@@ -53,7 +71,15 @@
           "content": [
             {
               "type": "text",
-              "text": "Find the LCM of 8, 12 and 20."
+              "text": "If two numbers leave the same remainder when divided by "
+            },
+            {
+              "type": "inline_math",
+              "latex": "d"
+            },
+            {
+              "type": "text",
+              "text": ", what can you say about their difference?"
             }
           ]
         },
@@ -61,28 +87,8 @@
           "stage": 2,
           "content": [
             {
-              "type": "inline_math",
-              "latex": "8=2^3"
-            },
-            {
               "type": "text",
-              "text": ", "
-            },
-            {
-              "type": "inline_math",
-              "latex": "12=2^2\\times3"
-            },
-            {
-              "type": "text",
-              "text": ", "
-            },
-            {
-              "type": "inline_math",
-              "latex": "20=2^2\\times5"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": "Find the HCF of the differences using prime factors."
             }
           ]
         }
@@ -94,12 +100,24 @@
           "mark_value": 1,
           "content": [
             {
+              "type": "inline_math",
+              "latex": "d"
+            },
+            {
               "type": "text",
-              "text": "LCM "
+              "text": " divides each difference: "
             },
             {
               "type": "inline_math",
-              "latex": "=2^3\\times3\\times5"
+              "latex": "437-398=39"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "554-437=117"
             },
             {
               "type": "text",
@@ -113,8 +131,20 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "120"
+              "type": "inline_math",
+              "latex": "\\text{HCF}(39,117)=39"
+            },
+            {
+              "type": "text",
+              "text": ", and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "d=39"
+            },
+            {
+              "type": "text",
+              "text": " works (each remainder is 8)."
             }
           ]
         }
@@ -126,27 +156,11 @@
       "prompt": [
         {
           "type": "text",
-          "text": "The third light is changed to flash every "
+          "text": "Find the sum of all the possible values of "
         },
         {
           "type": "inline_math",
-          "latex": "k"
-        },
-        {
-          "type": "text",
-          "text": " seconds, where "
-        },
-        {
-          "type": "inline_math",
-          "latex": "k"
-        },
-        {
-          "type": "text",
-          "text": " is a whole number between 10 and 20. Now all three next flash together after 48 seconds. Find "
-        },
-        {
-          "type": "inline_math",
-          "latex": "k"
+          "latex": "d"
         },
         {
           "type": "text",
@@ -159,8 +173,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "16",
-        "canonical_latex": "16",
+        "canonical_answer": "55",
+        "canonical_latex": "55",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -171,20 +185,8 @@
           "stage": 1,
           "content": [
             {
-              "type": "inline_math",
-              "latex": "k"
-            },
-            {
               "type": "text",
-              "text": " must be a factor of 48, and the LCM of 8, 12 and "
-            },
-            {
-              "type": "inline_math",
-              "latex": "k"
-            },
-            {
-              "type": "text",
-              "text": " must be exactly 48."
+              "text": "Any common factor of the differences, other than 1, works."
             }
           ]
         },
@@ -193,7 +195,7 @@
           "content": [
             {
               "type": "text",
-              "text": "The factors of 48 between 10 and 20 are 12 and 16. Test both."
+              "text": "List the factors of 39."
             }
           ]
         }
@@ -206,27 +208,11 @@
           "content": [
             {
               "type": "inline_math",
-              "latex": "k"
+              "latex": "d"
             },
             {
               "type": "text",
-              "text": " divides 48, so "
-            },
-            {
-              "type": "inline_math",
-              "latex": "k=12"
-            },
-            {
-              "type": "text",
-              "text": " or "
-            },
-            {
-              "type": "inline_math",
-              "latex": "k=16"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": " must be a factor of 39 that is greater than 1."
             }
           ]
         },
@@ -237,15 +223,7 @@
           "content": [
             {
               "type": "text",
-              "text": "LCM"
-            },
-            {
-              "type": "inline_math",
-              "latex": "(8,12,12)=24"
-            },
-            {
-              "type": "text",
-              "text": ", not 48."
+              "text": "These are 3, 13 and 39; each divides both differences, so each works."
             }
           ]
         },
@@ -255,24 +233,8 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "text",
-              "text": "LCM"
-            },
-            {
               "type": "inline_math",
-              "latex": "(8,12,16)=48"
-            },
-            {
-              "type": "text",
-              "text": ", so "
-            },
-            {
-              "type": "inline_math",
-              "latex": "k=16"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "latex": "3+13+39=55"
             }
           ]
         }
@@ -284,7 +246,47 @@
       "prompt": [
         {
           "type": "text",
-          "text": "After the change, count the times from 0 to 600 seconds, including both, when the 8-second and 12-second lights flash together but the third light does not flash."
+          "text": "A whole number "
+        },
+        {
+          "type": "inline_math",
+          "latex": "N"
+        },
+        {
+          "type": "text",
+          "text": " is between 1000 and 1050. For every possible value of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "d"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "N"
+        },
+        {
+          "type": "text",
+          "text": " leaves the same remainder as 398 when divided by "
+        },
+        {
+          "type": "inline_math",
+          "latex": "d"
+        },
+        {
+          "type": "text",
+          "text": ". Find "
+        },
+        {
+          "type": "inline_math",
+          "latex": "N"
+        },
+        {
+          "type": "text",
+          "text": "."
         }
       ],
       "marks": 3,
@@ -293,8 +295,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "13",
-        "canonical_latex": "13",
+        "canonical_answer": "1022",
+        "canonical_latex": "1022",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -305,8 +307,20 @@
           "stage": 1,
           "content": [
             {
+              "type": "inline_math",
+              "latex": "N"
+            },
+            {
               "type": "text",
-              "text": "The first two lights flash together every 24 seconds. All three flash together every 48 seconds."
+              "text": " and 398 leave the same remainder, so what is true of "
+            },
+            {
+              "type": "inline_math",
+              "latex": "N-398"
+            },
+            {
+              "type": "text",
+              "text": "?"
             }
           ]
         },
@@ -314,8 +328,20 @@
           "stage": 2,
           "content": [
             {
+              "type": "inline_math",
+              "latex": "N-398"
+            },
+            {
               "type": "text",
-              "text": "Count the multiples of 24 from 0 to 600, then take away the multiples of 48."
+              "text": " is a multiple of every possible "
+            },
+            {
+              "type": "inline_math",
+              "latex": "d"
+            },
+            {
+              "type": "text",
+              "text": ". What is their LCM?"
             }
           ]
         }
@@ -327,16 +353,12 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "text",
-              "text": "Multiples of 24 from 0 to 600: "
-            },
-            {
               "type": "inline_math",
-              "latex": "25+1=26"
+              "latex": "N-398"
             },
             {
               "type": "text",
-              "text": "."
+              "text": " is divisible by 3, by 13 and by 39."
             }
           ]
         },
@@ -347,11 +369,27 @@
           "content": [
             {
               "type": "text",
-              "text": "Multiples of 48 from 0 to 600: "
+              "text": "Their LCM is 39, so "
             },
             {
               "type": "inline_math",
-              "latex": "12+1=13"
+              "latex": "N=398+39k"
+            },
+            {
+              "type": "text",
+              "text": ": "
+            },
+            {
+              "type": "inline_math",
+              "latex": "398+39\\times15=983"
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "inline_math",
+              "latex": "398+39\\times16=1022"
             },
             {
               "type": "text",
@@ -365,8 +403,8 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "26-13=13"
+              "type": "inline_math",
+              "latex": "N=1022"
             }
           ]
         }
@@ -385,6 +423,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten on 20 Dec 2026 (stage 3) and relabelled after an independent audit; needs re-approval before publishing."
   }
 }

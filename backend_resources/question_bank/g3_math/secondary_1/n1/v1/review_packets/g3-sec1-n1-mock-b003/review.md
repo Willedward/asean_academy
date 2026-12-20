@@ -7,7 +7,7 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 - Editorial reviewer:
 - Review date:
 
-## n1-l4-715 — Two primes 15 apart
+## n1-l4-715 — Primes with a given sum
 
 [Open this question in the HTML preview](index.html#n1-l4-715)
 
@@ -23,13 +23,13 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 [Open this question in the HTML preview](index.html#n1-l5-716)
 
 - Outcome: `1.1`
-- Difficulty: `5`
+- Difficulty: `4`
 - Marks: `7`
 - Mathematics decision: `pending`
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
 
-## n1-l4-717 — Average of temperatures
+## n1-l4-717 — Falling temperatures
 
 [Open this question in the HTML preview](index.html#n1-l4-717)
 
@@ -45,46 +45,46 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 [Open this question in the HTML preview](index.html#n1-l5-718)
 
 - Outcome: `1.3`
-- Difficulty: `5`
+- Difficulty: `3`
 - Marks: `7`
 - Mathematics decision: `pending`
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
 
-## n1-l4-719 — Extreme values from inequalities
+## n1-l4-719 — Reciprocals of negative numbers
 
 [Open this question in the HTML preview](index.html#n1-l4-719)
 
 - Outcome: `1.6`
-- Difficulty: `4`
+- Difficulty: `3`
 - Marks: `5`
 - Mathematics decision: `pending`
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
 
-## n1-l4-720 — Fractions between two fractions
+## n1-l4-720 — A narrow gap between two fractions
 
 [Open this question in the HTML preview](index.html#n1-l4-720)
 
 - Outcome: `1.6`
-- Difficulty: `4`
+- Difficulty: `3`
 - Marks: `5`
 - Mathematics decision: `pending`
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
 
-## n1-l5-721 — Pairs of integers
+## n1-l5-721 — A negative product, a positive sum
 
 [Open this question in the HTML preview](index.html#n1-l5-721)
 
 - Outcome: `1.6`
-- Difficulty: `5`
+- Difficulty: `3`
 - Marks: `7`
 - Mathematics decision: `pending`
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
 
-## n1-l4-722 — Estimates and roundings
+## n1-l4-722 — Rounding twice
 
 [Open this question in the HTML preview](index.html#n1-l4-722)
 

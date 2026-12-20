@@ -7,7 +7,7 @@
   "school_level": "secondary_2",
   "topic_code": "G4",
   "primary_outcome": "4.1",
-  "title": "A ship's route",
+  "title": "Two ships",
   "difficulty": 4,
   "calculator_allowed": false,
   "question_type": "structured",
@@ -15,7 +15,23 @@
   "stem": [
     {
       "type": "text",
-      "text": "A ship sails 5 km due north, then 9 km due east, then 7 km due north."
+      "text": "At noon, ship "
+    },
+    {
+      "type": "inline_math",
+      "latex": "A"
+    },
+    {
+      "type": "text",
+      "text": " is 50 km due west of a port. It sails due east, towards the port, at 6 km/h. At the same moment ship "
+    },
+    {
+      "type": "inline_math",
+      "latex": "B"
+    },
+    {
+      "type": "text",
+      "text": " leaves the port and sails due north at 8 km/h. Both keep the same speed and direction."
     }
   ],
   "parts": [
@@ -25,7 +41,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Find the straight-line distance from its starting point, in km."
+          "text": "At noon the ships are 50 km apart. After how many hours are they 50 km apart again?"
         }
       ],
       "marks": 3,
@@ -34,18 +50,12 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "15",
-        "canonical_latex": "15",
+        "canonical_answer": "6",
+        "canonical_latex": "6",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
-        "unit": {
-          "canonical": "km",
-          "accepted": [
-            "km"
-          ],
-          "required": false
-        }
+        "unit": null
       },
       "hints": [
         {
@@ -53,7 +63,31 @@
           "content": [
             {
               "type": "text",
-              "text": "Add the two northward stages."
+              "text": "After "
+            },
+            {
+              "type": "inline_math",
+              "latex": "t"
+            },
+            {
+              "type": "text",
+              "text": " hours, how far is ship "
+            },
+            {
+              "type": "inline_math",
+              "latex": "A"
+            },
+            {
+              "type": "text",
+              "text": " from the port, and how far is ship "
+            },
+            {
+              "type": "inline_math",
+              "latex": "B"
+            },
+            {
+              "type": "text",
+              "text": "?"
             }
           ]
         },
@@ -62,7 +96,23 @@
           "content": [
             {
               "type": "text",
-              "text": "The ship ends 12 km north and 9 km east of its start."
+              "text": "The distance between them is the hypotenuse of a right-angled triangle with sides "
+            },
+            {
+              "type": "inline_math",
+              "latex": "50-6t"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "8t"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         }
@@ -74,16 +124,8 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "text",
-              "text": "North: "
-            },
-            {
-              "type": "inline_math",
-              "latex": "5+7=12"
-            },
-            {
-              "type": "text",
-              "text": " km; east: 9 km."
+              "type": "display_math",
+              "latex": "d^2=(50-6t)^2+(8t)^2=2500-600t+100t^2"
             }
           ]
         },
@@ -94,7 +136,7 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "\\sqrt{12^2+9^2}=\\sqrt{225}"
+              "latex": "2500-600t+100t^2=2500\\;\\Rightarrow\\;100t(t-6)=0"
             }
           ]
         },
@@ -104,8 +146,12 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "15"
+              "type": "inline_math",
+              "latex": "t=6"
+            },
+            {
+              "type": "text",
+              "text": " hours"
             }
           ]
         }
@@ -117,7 +163,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "The ship then sails straight back to its start at 30 km/h. How many minutes does this take?"
+          "text": "Find the least distance between the ships, in km."
         }
       ],
       "marks": 2,
@@ -126,18 +172,12 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "30",
-        "canonical_latex": "30",
+        "canonical_answer": "40",
+        "canonical_latex": "40",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
-        "unit": {
-          "canonical": "min",
-          "accepted": [
-            "min"
-          ],
-          "required": false
-        }
+        "unit": null
       },
       "hints": [
         {
@@ -145,15 +185,23 @@
           "content": [
             {
               "type": "text",
-              "text": "Time = distance "
+              "text": "The distance is 50 km at "
             },
             {
               "type": "inline_math",
-              "latex": "\\div"
+              "latex": "t=0"
             },
             {
               "type": "text",
-              "text": " speed."
+              "text": " and at "
+            },
+            {
+              "type": "inline_math",
+              "latex": "t=6"
+            },
+            {
+              "type": "text",
+              "text": ". When do you expect it to be least?"
             }
           ]
         },
@@ -162,7 +210,15 @@
           "content": [
             {
               "type": "text",
-              "text": "Change hours to minutes."
+              "text": "Complete the square: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "100t^2-600t+2500=100(t-3)^2+1600"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         }
@@ -174,8 +230,20 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "15\\div30=0.5\\text{ h}"
+              "type": "inline_math",
+              "latex": "d^2=100(t-3)^2+1600"
+            },
+            {
+              "type": "text",
+              "text": ", which is least when "
+            },
+            {
+              "type": "inline_math",
+              "latex": "t=3"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -186,7 +254,7 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "30"
+              "latex": "d=\\sqrt{1600}=40"
             }
           ]
         }
@@ -205,6 +273,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten on 20 Dec 2026 (stage 3); difficulty 4 after independent audit; needs re-approval before publishing again."
   }
 }

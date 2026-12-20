@@ -7,19 +7,19 @@
   "school_level": "secondary_1",
   "topic_code": "N4",
   "primary_outcome": "4.3",
-  "title": "Two cars cross",
-  "difficulty": 5,
+  "title": "How many trains go by",
+  "difficulty": 4,
   "calculator_allowed": false,
   "question_type": "structured",
   "status": "draft",
   "stem": [
     {
       "type": "text",
-      "text": "Towns "
+      "text": "Trains run both ways on a line between "
     },
     {
       "type": "inline_math",
-      "latex": "A"
+      "latex": "P"
     },
     {
       "type": "text",
@@ -27,27 +27,43 @@
     },
     {
       "type": "inline_math",
-      "latex": "B"
+      "latex": "Q"
     },
     {
       "type": "text",
-      "text": " are 400 km apart. Two cars start at the same time, one from each town, and drive towards each other. They meet after 4 hours. The car from "
+      "text": ". A train leaves "
     },
     {
       "type": "inline_math",
-      "latex": "A"
+      "latex": "P"
     },
     {
       "type": "text",
-      "text": " is 20 km/h faster than the car from "
+      "text": " for "
     },
     {
       "type": "inline_math",
-      "latex": "B"
+      "latex": "Q"
     },
     {
       "type": "text",
-      "text": "."
+      "text": " every hour, on the hour, and a train leaves "
+    },
+    {
+      "type": "inline_math",
+      "latex": "Q"
+    },
+    {
+      "type": "text",
+      "text": " for "
+    },
+    {
+      "type": "inline_math",
+      "latex": "P"
+    },
+    {
+      "type": "text",
+      "text": " every hour, on the hour. Every journey takes exactly 5 hours at a constant speed."
     }
   ],
   "parts": [
@@ -57,15 +73,23 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Find the speed of the car from "
+          "text": "A train leaves "
         },
         {
           "type": "inline_math",
-          "latex": "A"
+          "latex": "P"
         },
         {
           "type": "text",
-          "text": ", in km/h."
+          "text": " at 12 noon. How many trains travelling from "
+        },
+        {
+          "type": "inline_math",
+          "latex": "Q"
+        },
+        {
+          "type": "text",
+          "text": " does it pass on the way, not counting any it sees at the stations?"
         }
       ],
       "marks": 3,
@@ -74,18 +98,12 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "60",
-        "canonical_latex": "60",
+        "canonical_answer": "9",
+        "canonical_latex": "9",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
-        "unit": {
-          "canonical": "km/h",
-          "accepted": [
-            "km/h"
-          ],
-          "required": false
-        }
+        "unit": null
       },
       "hints": [
         {
@@ -93,7 +111,15 @@
           "content": [
             {
               "type": "text",
-              "text": "In 4 hours they cover 400 km together, so their speeds add up to 100 km/h."
+              "text": "Which trains from "
+            },
+            {
+              "type": "inline_math",
+              "latex": "Q"
+            },
+            {
+              "type": "text",
+              "text": " are on the line at some time between 12 noon and 5 pm?"
             }
           ]
         },
@@ -102,23 +128,31 @@
           "content": [
             {
               "type": "text",
-              "text": "Let the slower speed be "
+              "text": "A train from "
             },
             {
               "type": "inline_math",
-              "latex": "v"
+              "latex": "Q"
             },
             {
               "type": "text",
-              "text": ": "
+              "text": " that left at 7 am arrives at "
             },
             {
               "type": "inline_math",
-              "latex": "v+(v+20)=100"
+              "latex": "P"
             },
             {
               "type": "text",
-              "text": "."
+              "text": " just as the noon train leaves. Which departure times from "
+            },
+            {
+              "type": "inline_math",
+              "latex": "Q"
+            },
+            {
+              "type": "text",
+              "text": " give a meeting strictly between the stations?"
             }
           ]
         }
@@ -131,15 +165,15 @@
           "content": [
             {
               "type": "text",
-              "text": "Sum of speeds "
+              "text": "A train from "
             },
             {
               "type": "inline_math",
-              "latex": "=400\\div4=100"
+              "latex": "Q"
             },
             {
               "type": "text",
-              "text": "."
+              "text": " is on the line for the 5 hours after it leaves. It meets the noon train on the way if it leaves after 7 am and before 5 pm."
             }
           ]
         },
@@ -149,8 +183,24 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "2v+20=100\\;\\Rightarrow\\;v=40"
+              "type": "text",
+              "text": "The 7 am train arrives at "
+            },
+            {
+              "type": "inline_math",
+              "latex": "P"
+            },
+            {
+              "type": "text",
+              "text": " as the noon train leaves, and the 5 pm train leaves "
+            },
+            {
+              "type": "inline_math",
+              "latex": "Q"
+            },
+            {
+              "type": "text",
+              "text": " as it arrives: both are at stations."
             }
           ]
         },
@@ -160,8 +210,8 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "v+20=60"
+              "type": "text",
+              "text": "Departures 8 am to 4 pm: 9 trains."
             }
           ]
         }
@@ -173,23 +223,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "After they meet, how many minutes does the car from "
-        },
-        {
-          "type": "inline_math",
-          "latex": "A"
-        },
-        {
-          "type": "text",
-          "text": " take to reach "
-        },
-        {
-          "type": "inline_math",
-          "latex": "B"
-        },
-        {
-          "type": "text",
-          "text": "?"
+          "text": "How many minutes are there between one of these passings and the next?"
         }
       ],
       "marks": 2,
@@ -198,8 +232,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "160",
-        "canonical_latex": "160",
+        "canonical_answer": "30",
+        "canonical_latex": "30",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -217,15 +251,7 @@
           "content": [
             {
               "type": "text",
-              "text": "The car from "
-            },
-            {
-              "type": "inline_math",
-              "latex": "A"
-            },
-            {
-              "type": "text",
-              "text": " still has to cover the distance the other car has already driven."
+              "text": "The noon train passes 9 trains during its 5-hour journey. Are the passings evenly spaced?"
             }
           ]
         },
@@ -234,15 +260,15 @@
           "content": [
             {
               "type": "text",
-              "text": "Find how far the car from "
+              "text": "Two trains from "
             },
             {
               "type": "inline_math",
-              "latex": "B"
+              "latex": "Q"
             },
             {
               "type": "text",
-              "text": " drove in 4 hours at 40 km/h."
+              "text": " are an hour apart, and the gap between them is closed at twice the speed of one train."
             }
           ]
         }
@@ -255,15 +281,15 @@
           "content": [
             {
               "type": "text",
-              "text": "Remaining: 160 km at 60 km/h "
+              "text": "Trains from "
             },
             {
               "type": "inline_math",
-              "latex": "=\\frac{8}{3}"
+              "latex": "Q"
             },
             {
               "type": "text",
-              "text": " h."
+              "text": " are one hour of travel apart, and the gap closes at twice one train's speed."
             }
           ]
         },
@@ -273,8 +299,16 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "\\frac{8}{3}\\times60=160"
+              "type": "text",
+              "text": "So the passings are "
+            },
+            {
+              "type": "inline_math",
+              "latex": "60\\div2=30"
+            },
+            {
+              "type": "text",
+              "text": " minutes apart."
             }
           ]
         }
@@ -286,39 +320,31 @@
       "prompt": [
         {
           "type": "text",
-          "text": "How many minutes after the car from "
+          "text": "Suppose instead that trains leave "
         },
         {
           "type": "inline_math",
-          "latex": "A"
+          "latex": "Q"
         },
         {
           "type": "text",
-          "text": " reaches "
+          "text": " every 40 minutes, all day (at 12:00, 12:40, 1:20 pm and so on), still taking 5 hours. How many trains from "
         },
         {
           "type": "inline_math",
-          "latex": "B"
+          "latex": "Q"
         },
         {
           "type": "text",
-          "text": " does the car from "
+          "text": " does the noon train from "
         },
         {
           "type": "inline_math",
-          "latex": "B"
+          "latex": "P"
         },
         {
           "type": "text",
-          "text": " reach "
-        },
-        {
-          "type": "inline_math",
-          "latex": "A"
-        },
-        {
-          "type": "text",
-          "text": "?"
+          "text": " pass on the way, not counting at stations?"
         }
       ],
       "marks": 3,
@@ -327,18 +353,12 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "200",
-        "canonical_latex": "200",
+        "canonical_answer": "15",
+        "canonical_latex": "15",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
-        "unit": {
-          "canonical": "minutes",
-          "accepted": [
-            "minutes"
-          ],
-          "required": false
-        }
+        "unit": null
       },
       "hints": [
         {
@@ -346,15 +366,15 @@
           "content": [
             {
               "type": "text",
-              "text": "After meeting, the car from "
+              "text": "The same rule applies: count the trains leaving "
             },
             {
               "type": "inline_math",
-              "latex": "B"
+              "latex": "Q"
             },
             {
               "type": "text",
-              "text": " has 240 km left at 40 km/h."
+              "text": " after 7 am and before 5 pm."
             }
           ]
         },
@@ -363,7 +383,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Compare its remaining time with 160 minutes."
+              "text": "List the departure times in that window, going back from noon and forward from noon in steps of 40 minutes."
             }
           ]
         }
@@ -376,23 +396,15 @@
           "content": [
             {
               "type": "text",
-              "text": "Remaining: 240 km at 40 km/h "
+              "text": "It passes the trains leaving "
             },
             {
               "type": "inline_math",
-              "latex": "=6"
+              "latex": "Q"
             },
             {
               "type": "text",
-              "text": " h "
-            },
-            {
-              "type": "inline_math",
-              "latex": "=360"
-            },
-            {
-              "type": "text",
-              "text": " min."
+              "text": " strictly between 7 am and 5 pm."
             }
           ]
         },
@@ -402,8 +414,8 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "360-160"
+              "type": "text",
+              "text": "Going back from noon: 11:20, 10:40, 10:00, 9:20, 8:40, 8:00, 7:20 (7 trains); 6:40 is too early."
             }
           ]
         },
@@ -413,8 +425,24 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "200"
+              "type": "text",
+              "text": "Noon itself, then 12:40 to 4:40 pm: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "1+7"
+            },
+            {
+              "type": "text",
+              "text": " more. Total "
+            },
+            {
+              "type": "inline_math",
+              "latex": "7+1+7=15"
+            },
+            {
+              "type": "text",
+              "text": " trains."
             }
           ]
         }
@@ -433,6 +461,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten on 20 Dec 2026 (stage 3, round 2) to be a genuine hard question; needs re-approval before publishing."
   }
 }

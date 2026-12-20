@@ -7,49 +7,12 @@
   "school_level": "secondary_2",
   "topic_code": "G4",
   "primary_outcome": "4.2",
-  "title": "A family of right-angled triangles",
+  "title": "A line to the midpoint",
   "difficulty": 4,
   "calculator_allowed": false,
   "question_type": "structured",
   "status": "draft",
-  "stem": [
-    {
-      "type": "text",
-      "text": "For every whole number "
-    },
-    {
-      "type": "inline_math",
-      "latex": "n\\ge2"
-    },
-    {
-      "type": "text",
-      "text": ", a triangle with sides "
-    },
-    {
-      "type": "inline_math",
-      "latex": "n^2-1"
-    },
-    {
-      "type": "text",
-      "text": ", "
-    },
-    {
-      "type": "inline_math",
-      "latex": "2n"
-    },
-    {
-      "type": "text",
-      "text": " and "
-    },
-    {
-      "type": "inline_math",
-      "latex": "n^2+1"
-    },
-    {
-      "type": "text",
-      "text": " is right-angled."
-    }
-  ],
+  "stem": [],
   "parts": [
     {
       "position": 1,
@@ -57,101 +20,66 @@
       "prompt": [
         {
           "type": "text",
-          "text": "The shortest side of one of these triangles is 20. Find its longest side."
-        }
-      ],
-      "marks": 2,
-      "primary_outcome": "4.2",
-      "secondary_outcomes": [],
-      "response": {
-        "type": "numeric",
-        "comparison_mode": "exact_numeric",
-        "canonical_answer": "101",
-        "canonical_latex": "101",
-        "accepted_answers": [],
-        "absolute_tolerance": null,
-        "rounding_precision": null,
-        "unit": null
-      },
-      "hints": [
-        {
-          "stage": 1,
-          "content": [
-            {
-              "type": "text",
-              "text": "Try "
-            },
-            {
-              "type": "inline_math",
-              "latex": "2n=20"
-            },
-            {
-              "type": "text",
-              "text": ", so "
-            },
-            {
-              "type": "inline_math",
-              "latex": "n=10"
-            },
-            {
-              "type": "text",
-              "text": "."
-            }
-          ]
-        },
-        {
-          "stage": 2,
-          "content": [
-            {
-              "type": "text",
-              "text": "Then the sides are 99, 20 and 101; 20 is indeed the shortest."
-            }
-          ]
-        }
-      ],
-      "solution": [
-        {
-          "position": 1,
-          "mark_type": "M",
-          "mark_value": 1,
-          "content": [
-            {
-              "type": "display_math",
-              "latex": "2n=20,\\quad n=10"
-            }
-          ]
-        },
-        {
-          "position": 2,
-          "mark_type": "A",
-          "mark_value": 1,
-          "content": [
-            {
-              "type": "display_math",
-              "latex": "10^2+1=101"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "position": 2,
-      "label": "b",
-      "prompt": [
-        {
-          "type": "text",
-          "text": "Another of these triangles has a perimeter of 60. Find "
+          "text": "Triangle "
         },
         {
           "type": "inline_math",
-          "latex": "n"
+          "latex": "ABC"
         },
         {
           "type": "text",
-          "text": "."
+          "text": " has "
+        },
+        {
+          "type": "inline_math",
+          "latex": "AB=6"
+        },
+        {
+          "type": "text",
+          "text": " cm, "
+        },
+        {
+          "type": "inline_math",
+          "latex": "AC=8"
+        },
+        {
+          "type": "text",
+          "text": " cm and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "BC=10"
+        },
+        {
+          "type": "text",
+          "text": " cm. "
+        },
+        {
+          "type": "inline_math",
+          "latex": "M"
+        },
+        {
+          "type": "text",
+          "text": " is the midpoint of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "BC"
+        },
+        {
+          "type": "text",
+          "text": ". Find the length of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "AM"
+        },
+        {
+          "type": "text",
+          "text": ", in cm."
         }
       ],
-      "marks": 3,
+      "marks": 2,
       "primary_outcome": "4.2",
       "secondary_outcomes": [],
       "response": {
@@ -170,11 +98,234 @@
           "content": [
             {
               "type": "text",
-              "text": "The perimeter is "
+              "text": "Is triangle "
             },
             {
               "type": "inline_math",
-              "latex": "(n^2-1)+2n+(n^2+1)=2n^2+2n"
+              "latex": "ABC"
+            },
+            {
+              "type": "text",
+              "text": " right-angled? Where is the right angle?"
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Put "
+            },
+            {
+              "type": "inline_math",
+              "latex": "A"
+            },
+            {
+              "type": "text",
+              "text": " at the corner of a rectangle with sides "
+            },
+            {
+              "type": "inline_math",
+              "latex": "AB"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "AC"
+            },
+            {
+              "type": "text",
+              "text": ". Where is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "M"
+            },
+            {
+              "type": "text",
+              "text": "?"
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "inline_math",
+              "latex": "6^2+8^2=100=10^2"
+            },
+            {
+              "type": "text",
+              "text": ", so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\angle BAC=90^\\circ"
+            },
+            {
+              "type": "text",
+              "text": ". Completing the rectangle "
+            },
+            {
+              "type": "inline_math",
+              "latex": "ABDC"
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "inline_math",
+              "latex": "M"
+            },
+            {
+              "type": "text",
+              "text": " is the midpoint of its diagonal "
+            },
+            {
+              "type": "inline_math",
+              "latex": "BC"
+            },
+            {
+              "type": "text",
+              "text": ", which is also the midpoint of the other diagonal "
+            },
+            {
+              "type": "inline_math",
+              "latex": "AD"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "mark_type": "A",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "The diagonals are equal, so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "AM=\\frac{1}{2}AD=\\frac{1}{2}BC=5"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "position": 2,
+      "label": "b",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Triangle "
+        },
+        {
+          "type": "inline_math",
+          "latex": "PQR"
+        },
+        {
+          "type": "text",
+          "text": " has "
+        },
+        {
+          "type": "inline_math",
+          "latex": "QR=13"
+        },
+        {
+          "type": "text",
+          "text": " cm and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "PQ=5"
+        },
+        {
+          "type": "text",
+          "text": " cm. "
+        },
+        {
+          "type": "inline_math",
+          "latex": "N"
+        },
+        {
+          "type": "text",
+          "text": " is the midpoint of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "QR"
+        },
+        {
+          "type": "text",
+          "text": ", and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "PN=6.5"
+        },
+        {
+          "type": "text",
+          "text": " cm. Find the area of triangle "
+        },
+        {
+          "type": "inline_math",
+          "latex": "PQR"
+        },
+        {
+          "type": "text",
+          "text": ", in cm²."
+        }
+      ],
+      "marks": 3,
+      "primary_outcome": "4.2",
+      "secondary_outcomes": [],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "30",
+        "canonical_latex": "30",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "hints": [
+        {
+          "stage": 1,
+          "content": [
+            {
+              "type": "inline_math",
+              "latex": "NP=NQ=NR"
+            },
+            {
+              "type": "text",
+              "text": ". Look at the two isosceles triangles "
+            },
+            {
+              "type": "inline_math",
+              "latex": "NPQ"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "NPR"
             },
             {
               "type": "text",
@@ -187,19 +338,11 @@
           "content": [
             {
               "type": "text",
-              "text": "Solve "
+              "text": "Use the base angles to show "
             },
             {
               "type": "inline_math",
-              "latex": "2n^2+2n=60"
-            },
-            {
-              "type": "text",
-              "text": ", which is "
-            },
-            {
-              "type": "inline_math",
-              "latex": "n^2+n-30=0"
+              "latex": "\\angle QPR=90^\\circ"
             },
             {
               "type": "text",
@@ -215,8 +358,44 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "2n^2+2n=60"
+              "type": "inline_math",
+              "latex": "NP=NQ"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "NP=NR"
+            },
+            {
+              "type": "text",
+              "text": ", so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\angle NPQ=\\angle Q"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\angle NPR=\\angle R"
+            },
+            {
+              "type": "text",
+              "text": ". Then "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\angle QPR=\\angle Q+\\angle R=\\frac{180^\\circ}{2}=90^\\circ"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -227,7 +406,7 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "(n+6)(n-5)=0"
+              "latex": "PR=\\sqrt{13^2-5^2}=12"
             }
           ]
         },
@@ -238,7 +417,7 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "n=5"
+              "latex": "\\frac{1}{2}\\times5\\times12=30"
             }
           ]
         }
@@ -257,6 +436,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten on 20 Dec 2026 (stage 3); difficulty 4 after independent audit; needs re-approval before publishing again."
   }
 }

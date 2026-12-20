@@ -7,8 +7,8 @@
   "school_level": "secondary_1",
   "topic_code": "N2",
   "primary_outcome": "2.3",
-  "title": "Swapping a ratio round",
-  "difficulty": 4,
+  "title": "Adding beads again and again",
+  "difficulty": 3,
   "calculator_allowed": false,
   "question_type": "structured",
   "status": "draft",
@@ -20,23 +20,31 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Amir and Bala share some money in the ratio "
+          "text": "A box holds red and blue beads in the ratio "
         },
         {
           "type": "inline_math",
-          "latex": "7:5"
+          "latex": "3:7"
         },
         {
           "type": "text",
-          "text": ". Amir then gives Bala $18, and the ratio of Amir's money to Bala's becomes "
+          "text": ". Some red beads and the same number of blue beads are added, and the ratio of red to blue becomes "
         },
         {
           "type": "inline_math",
-          "latex": "5:7"
+          "latex": "1:2"
         },
         {
           "type": "text",
-          "text": ". How much money did Amir have at first?"
+          "text": ". This is then repeated: each time, the same number of red beads and the same number of blue beads as the first time are added. Counting the first time, after how many additions is the ratio of red to blue first greater than "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2:3"
+        },
+        {
+          "type": "text",
+          "text": "?"
         }
       ],
       "marks": 4,
@@ -45,18 +53,12 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "63",
-        "canonical_latex": "63",
+        "canonical_answer": "6",
+        "canonical_latex": "6",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
-        "unit": {
-          "canonical": "$",
-          "accepted": [
-            "$"
-          ],
-          "required": false
-        }
+        "unit": null
       },
       "hints": [
         {
@@ -64,7 +66,15 @@
           "content": [
             {
               "type": "text",
-              "text": "Let Amir have "
+              "text": "Call the beads "
+            },
+            {
+              "type": "inline_math",
+              "latex": "3k"
+            },
+            {
+              "type": "text",
+              "text": " red and "
             },
             {
               "type": "inline_math",
@@ -72,15 +82,31 @@
             },
             {
               "type": "text",
-              "text": " and Bala "
+              "text": " blue, and the number added each time "
             },
             {
               "type": "inline_math",
-              "latex": "5k"
+              "latex": "x"
             },
             {
               "type": "text",
-              "text": "."
+              "text": ". How is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x"
+            },
+            {
+              "type": "text",
+              "text": " related to "
+            },
+            {
+              "type": "inline_math",
+              "latex": "k"
+            },
+            {
+              "type": "text",
+              "text": "?"
             }
           ]
         },
@@ -89,11 +115,27 @@
           "content": [
             {
               "type": "text",
-              "text": "Solve "
+              "text": "Write the ratio after "
             },
             {
               "type": "inline_math",
-              "latex": "7(7k-18)=5(5k+18)"
+              "latex": "n"
+            },
+            {
+              "type": "text",
+              "text": " additions in terms of "
+            },
+            {
+              "type": "inline_math",
+              "latex": "k"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "n"
             },
             {
               "type": "text",
@@ -109,8 +151,20 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "\\frac{7k-18}{5k+18}=\\frac{5}{7}"
+              "type": "inline_math",
+              "latex": "2(3k+x)=7k+x"
+            },
+            {
+              "type": "text",
+              "text": ", so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x=k"
+            },
+            {
+              "type": "text",
+              "text": ": each addition is one unit of each colour."
             }
           ]
         },
@@ -120,8 +174,32 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "49k-126=25k+90"
+              "type": "text",
+              "text": "After "
+            },
+            {
+              "type": "inline_math",
+              "latex": "n"
+            },
+            {
+              "type": "text",
+              "text": " additions: red "
+            },
+            {
+              "type": "inline_math",
+              "latex": "(3+n)k"
+            },
+            {
+              "type": "text",
+              "text": ", blue "
+            },
+            {
+              "type": "inline_math",
+              "latex": "(7+n)k"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -131,8 +209,28 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "k=9"
+              "type": "inline_math",
+              "latex": "\\frac{3+n}{7+n}=\\frac{2}{3}"
+            },
+            {
+              "type": "text",
+              "text": " when "
+            },
+            {
+              "type": "inline_math",
+              "latex": "9+3n=14+2n"
+            },
+            {
+              "type": "text",
+              "text": ", that is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "n=5"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -142,8 +240,16 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "7\\times9=63"
+              "type": "text",
+              "text": "After 5 additions the ratio is exactly "
+            },
+            {
+              "type": "inline_math",
+              "latex": "2:3"
+            },
+            {
+              "type": "text",
+              "text": ", so it is first greater after 6 additions."
             }
           ]
         }
@@ -162,6 +268,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten on 20 Dec 2026 (stage 3) and relabelled after an independent audit; needs re-approval before publishing."
   }
 }

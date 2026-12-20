@@ -1632,7 +1632,7 @@
     "school_level": "secondary_2",
     "topic_code": "N7",
     "primary_outcome": "7.8",
-    "title": "When there is no solution",
+    "title": "No solution, or too many",
     "difficulty": 5,
     "calculator_allowed": false,
     "question_type": "structured",
@@ -1644,7 +1644,7 @@
       },
       {
         "type": "inline_math",
-        "latex": "kx+2y=7"
+        "latex": "kx+2y=-18"
       },
       {
         "type": "text",
@@ -1652,11 +1652,19 @@
       },
       {
         "type": "inline_math",
-        "latex": "3x+6y=9"
+        "latex": "3x+(k+5)y=9"
       },
       {
         "type": "text",
-        "text": "."
+        "text": ", where "
+      },
+      {
+        "type": "inline_math",
+        "latex": "k"
+      },
+      {
+        "type": "text",
+        "text": " is a constant."
       }
     ],
     "parts": [
@@ -1677,7 +1685,7 @@
             "text": " for which the equations have no solution."
           }
         ],
-        "marks": 3,
+        "marks": 4,
         "primary_outcome": "7.7",
         "secondary_outcomes": [],
         "response": {
@@ -1696,7 +1704,23 @@
             "content": [
               {
                 "type": "text",
-                "text": "There is no solution when the two lines are parallel but different."
+                "text": "With no solution, the two lines are parallel: the "
+              },
+              {
+                "type": "inline_math",
+                "latex": "x"
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "y"
+              },
+              {
+                "type": "text",
+                "text": " coefficients are in the same ratio, but the constants are not."
               }
             ]
           },
@@ -1705,23 +1729,15 @@
             "content": [
               {
                 "type": "text",
-                "text": "Write each line as "
+                "text": "Solve "
               },
               {
                 "type": "inline_math",
-                "latex": "y=mx+c"
+                "latex": "\\frac{k}{3}=\\frac{2}{k+5}"
               },
               {
                 "type": "text",
-                "text": " and set the gradients equal: "
-              },
-              {
-                "type": "inline_math",
-                "latex": "-\\frac{k}{2}=-\\frac{3}{6}"
-              },
-              {
-                "type": "text",
-                "text": "."
+                "text": ", then check the constants for each value you find."
               }
             ]
           }
@@ -1732,19 +1748,19 @@
             "content": [
               {
                 "type": "text",
-                "text": "Gradients: "
+                "text": "Parallel lines: "
               },
               {
                 "type": "inline_math",
-                "latex": "-\\frac{k}{2}"
+                "latex": "\\frac{k}{3}=\\frac{2}{k+5}"
               },
               {
                 "type": "text",
-                "text": " and "
+                "text": ", so "
               },
               {
                 "type": "inline_math",
-                "latex": "-\\frac{1}{2}"
+                "latex": "k^2+5k-6=0"
               },
               {
                 "type": "text",
@@ -1759,7 +1775,7 @@
             "content": [
               {
                 "type": "display_math",
-                "latex": "\\frac{k}{2}=\\frac{1}{2}"
+                "latex": "(k+6)(k-1)=0\\;\\Rightarrow\\;k=-6\\text{ or }k=1"
               }
             ],
             "mark_type": "M",
@@ -1770,15 +1786,54 @@
             "content": [
               {
                 "type": "inline_math",
+                "latex": "k=-6"
+              },
+              {
+                "type": "text",
+                "text": " gives "
+              },
+              {
+                "type": "inline_math",
+                "latex": "-6x+2y=-18"
+              },
+              {
+                "type": "text",
+                "text": ", which is "
+              },
+              {
+                "type": "inline_math",
+                "latex": "-2"
+              },
+              {
+                "type": "text",
+                "text": " times "
+              },
+              {
+                "type": "inline_math",
+                "latex": "3x-y=9"
+              },
+              {
+                "type": "text",
+                "text": ": the same line, so infinitely many solutions."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 4,
+            "content": [
+              {
+                "type": "inline_math",
                 "latex": "k=1"
               },
               {
                 "type": "text",
-                "text": "; then the lines "
+                "text": ": "
               },
               {
                 "type": "inline_math",
-                "latex": "y=-\\frac{1}{2}x+3.5"
+                "latex": "x+2y=-18"
               },
               {
                 "type": "text",
@@ -1786,11 +1841,19 @@
               },
               {
                 "type": "inline_math",
-                "latex": "y=-\\frac{1}{2}x+1.5"
+                "latex": "x+2y=3"
               },
               {
                 "type": "text",
-                "text": " never meet."
+                "text": " are parallel and different, so "
+              },
+              {
+                "type": "inline_math",
+                "latex": "k=1"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ],
             "mark_type": "A",
@@ -1804,19 +1867,27 @@
         "prompt": [
           {
             "type": "text",
-            "text": "Now take "
+            "text": "For a certain value of "
           },
           {
             "type": "inline_math",
-            "latex": "k=2"
+            "latex": "k"
           },
           {
             "type": "text",
-            "text": ". Solve the equations and give the value of "
+            "text": ", the equations have exactly one solution, and in it "
           },
           {
             "type": "inline_math",
-            "latex": "x"
+            "latex": "x=6"
+          },
+          {
+            "type": "text",
+            "text": ". Find this value of "
+          },
+          {
+            "type": "inline_math",
+            "latex": "k"
           },
           {
             "type": "text",
@@ -1829,8 +1900,8 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "4",
-          "canonical_latex": "4",
+          "canonical_answer": "-2",
+          "canonical_latex": "-2",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
@@ -1842,19 +1913,19 @@
             "content": [
               {
                 "type": "text",
-                "text": "Multiply "
+                "text": "Put "
               },
               {
                 "type": "inline_math",
-                "latex": "2x+2y=7"
+                "latex": "x=6"
               },
               {
                 "type": "text",
-                "text": " by 3 to get "
+                "text": " into both equations and eliminate "
               },
               {
                 "type": "inline_math",
-                "latex": "6x+6y=21"
+                "latex": "y"
               },
               {
                 "type": "text",
@@ -1867,15 +1938,15 @@
             "content": [
               {
                 "type": "text",
-                "text": "Subtract "
+                "text": "You get a quadratic in "
               },
               {
                 "type": "inline_math",
-                "latex": "3x+6y=9"
+                "latex": "k"
               },
               {
                 "type": "text",
-                "text": "."
+                "text": ". One of its roots gives the same line twice, as in part (a)."
               }
             ]
           }
@@ -1885,8 +1956,28 @@
             "position": 1,
             "content": [
               {
-                "type": "display_math",
-                "latex": "6x+6y=21"
+                "type": "inline_math",
+                "latex": "x=6"
+              },
+              {
+                "type": "text",
+                "text": ": "
+              },
+              {
+                "type": "inline_math",
+                "latex": "6k+2y=-18"
+              },
+              {
+                "type": "text",
+                "text": ", so "
+              },
+              {
+                "type": "inline_math",
+                "latex": "y=-3k-9"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ],
             "mark_type": "M",
@@ -1896,8 +1987,8 @@
             "position": 2,
             "content": [
               {
-                "type": "display_math",
-                "latex": "3x=12"
+                "type": "inline_math",
+                "latex": "18+(k+5)(-3k-9)=9\\;\\Rightarrow\\;k^2+8k+12=0\\;\\Rightarrow\\;(k+2)(k+6)=0"
               }
             ],
             "mark_type": "M",
@@ -1907,95 +1998,23 @@
             "position": 3,
             "content": [
               {
-                "type": "display_math",
-                "latex": "x=4"
+                "type": "inline_math",
+                "latex": "k=-6"
+              },
+              {
+                "type": "text",
+                "text": " gives infinitely many solutions, so "
+              },
+              {
+                "type": "inline_math",
+                "latex": "k=-2"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ],
             "mark_type": "A",
-            "mark_value": 1
-          }
-        ]
-      },
-      {
-        "position": 3,
-        "label": "c",
-        "prompt": [
-          {
-            "type": "text",
-            "text": "Find the value of "
-          },
-          {
-            "type": "inline_math",
-            "latex": "y"
-          },
-          {
-            "type": "text",
-            "text": "."
-          }
-        ],
-        "marks": 1,
-        "primary_outcome": "7.8",
-        "secondary_outcomes": [],
-        "response": {
-          "type": "numeric",
-          "comparison_mode": "exact_numeric",
-          "canonical_answer": "-1/2",
-          "canonical_latex": "-1/2",
-          "accepted_answers": [],
-          "absolute_tolerance": null,
-          "rounding_precision": null,
-          "unit": null
-        },
-        "hints": [
-          {
-            "stage": 1,
-            "content": [
-              {
-                "type": "text",
-                "text": "Substitute "
-              },
-              {
-                "type": "inline_math",
-                "latex": "x=4"
-              },
-              {
-                "type": "text",
-                "text": " into "
-              },
-              {
-                "type": "inline_math",
-                "latex": "2x+2y=7"
-              },
-              {
-                "type": "text",
-                "text": "."
-              }
-            ]
-          },
-          {
-            "stage": 2,
-            "content": [
-              {
-                "type": "inline_math",
-                "latex": "2y=-1"
-              },
-              {
-                "type": "text",
-                "text": "."
-              }
-            ]
-          }
-        ],
-        "solution": [
-          {
-            "position": 1,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "y=-0.5"
-              }
-            ],
-            "mark_type": "B",
             "mark_value": 1
           }
         ]
@@ -2013,7 +2032,7 @@
       "authored_by": "Claude",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": null
+      "review_notes": "Rewritten to be genuinely harder on 20 Dec 2026; needs re-approval before publishing again."
     }
   },
   {

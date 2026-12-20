@@ -7,15 +7,15 @@
   "school_level": "secondary_1",
   "topic_code": "N3",
   "primary_outcome": "3.3",
-  "title": "A fast-growing plant",
-  "difficulty": 5,
+  "title": "A quiz where scores multiply",
+  "difficulty": 4,
   "calculator_allowed": false,
   "question_type": "structured",
   "status": "draft",
   "stem": [
     {
       "type": "text",
-      "text": "In its first month, a plant's height increases by 150%. In its second month, its height increases by 40%. It is then 70 cm tall."
+      "text": "In a quiz game, each right answer makes a player's score 150% of what it was just before, and each wrong answer makes it 50% of what it was just before."
     }
   ],
   "parts": [
@@ -25,7 +25,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Find the plant's height at the start, in cm."
+          "text": "Ali starts with 64 points and answers 6 questions. He ends with 27 points. How many of the 6 questions did he answer correctly?"
         }
       ],
       "marks": 3,
@@ -34,15 +34,153 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "20",
-        "canonical_latex": "20",
+        "canonical_answer": "3",
+        "canonical_latex": "3",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "hints": [
+        {
+          "stage": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Write 150% and 50% as fractions. Does the order of the answers matter?"
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "With "
+            },
+            {
+              "type": "inline_math",
+              "latex": "r"
+            },
+            {
+              "type": "text",
+              "text": " right answers, the score is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "64\\times\\left(\\frac{3}{2}\\right)^r\\times\\left(\\frac{1}{2}\\right)^{6-r}"
+            },
+            {
+              "type": "text",
+              "text": ". Simplify."
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Each right answer multiplies by "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{3}{2}"
+            },
+            {
+              "type": "text",
+              "text": " and each wrong one by "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{1}{2}"
+            },
+            {
+              "type": "text",
+              "text": ", in any order."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "With "
+            },
+            {
+              "type": "inline_math",
+              "latex": "r"
+            },
+            {
+              "type": "text",
+              "text": " right answers: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "64\\times\\frac{3^r}{2^6}=3^r"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "mark_type": "A",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "inline_math",
+              "latex": "3^r=27"
+            },
+            {
+              "type": "text",
+              "text": ", so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "r=3"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "position": 2,
+      "label": "b",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Mei answers 4 questions and gets exactly 2 right. Her final score is what percentage of her starting score?"
+        }
+      ],
+      "marks": 2,
+      "primary_outcome": "3.3",
+      "secondary_outcomes": [],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "56.25",
+        "canonical_latex": "56.25",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
         "unit": {
-          "canonical": "cm",
+          "canonical": "%",
           "accepted": [
-            "cm"
+            "%"
           ],
           "required": false
         }
@@ -53,7 +191,86 @@
           "content": [
             {
               "type": "text",
-              "text": "An increase of 150% means the height becomes 250% of what it was."
+              "text": "Multiply the four multipliers together."
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "inline_math",
+              "latex": "\\frac{3}{2}\\times\\frac{3}{2}\\times\\frac{1}{2}\\times\\frac{1}{2}"
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "inline_math",
+              "latex": "\\left(\\frac{3}{2}\\right)^2\\left(\\frac{1}{2}\\right)^2=\\frac{9}{16}"
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "mark_type": "A",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "inline_math",
+              "latex": "56.25\\%"
+            },
+            {
+              "type": "text",
+              "text": ": getting half right still loses points."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "position": 3,
+      "label": "c",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "A player answers 10 questions. What is the least number of right answers needed for the final score to be at least as large as the starting score?"
+        }
+      ],
+      "marks": 3,
+      "primary_outcome": "3.3",
+      "secondary_outcomes": [],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "7",
+        "canonical_latex": "7",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "hints": [
+        {
+          "stage": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "With "
+            },
+            {
+              "type": "inline_math",
+              "latex": "r"
+            },
+            {
+              "type": "text",
+              "text": " right answers out of 10, write the overall multiplier as one fraction."
             }
           ]
         },
@@ -62,11 +279,19 @@
           "content": [
             {
               "type": "text",
-              "text": "Work backwards: "
+              "text": "You need "
             },
             {
               "type": "inline_math",
-              "latex": "70\\div1.4\\div2.5"
+              "latex": "3^r"
+            },
+            {
+              "type": "text",
+              "text": " to be at least "
+            },
+            {
+              "type": "inline_math",
+              "latex": "2^{10}"
             },
             {
               "type": "text",
@@ -83,15 +308,15 @@
           "content": [
             {
               "type": "text",
-              "text": "After month 1: "
+              "text": "The overall multiplier is "
             },
             {
               "type": "inline_math",
-              "latex": "70\\div1.4=50"
+              "latex": "\\frac{3^r}{2^{10}}=\\frac{3^r}{1024}"
             },
             {
               "type": "text",
-              "text": " cm."
+              "text": "."
             }
           ]
         },
@@ -101,8 +326,8 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "50\\div2.5"
+              "type": "inline_math",
+              "latex": "3^6=729<1024"
             }
           ]
         },
@@ -112,173 +337,12 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "20"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "position": 2,
-      "label": "b",
-      "prompt": [
-        {
-          "type": "text",
-          "text": "Find the percentage increase in height over the two months."
-        }
-      ],
-      "marks": 2,
-      "primary_outcome": "3.3",
-      "secondary_outcomes": [],
-      "response": {
-        "type": "numeric",
-        "comparison_mode": "exact_numeric",
-        "canonical_answer": "250",
-        "canonical_latex": "250",
-        "accepted_answers": [],
-        "absolute_tolerance": null,
-        "rounding_precision": null,
-        "unit": {
-          "canonical": "%",
-          "accepted": [
-            "%"
-          ],
-          "required": false
-        }
-      },
-      "hints": [
-        {
-          "stage": 1,
-          "content": [
-            {
-              "type": "text",
-              "text": "Compare 70 cm with the height at the start."
-            }
-          ]
-        },
-        {
-          "stage": 2,
-          "content": [
-            {
-              "type": "text",
-              "text": "The increase is 50 cm."
-            }
-          ]
-        }
-      ],
-      "solution": [
-        {
-          "position": 1,
-          "mark_type": "M",
-          "mark_value": 1,
-          "content": [
-            {
-              "type": "display_math",
-              "latex": "\\frac{70-20}{20}\\times100\\%"
-            }
-          ]
-        },
-        {
-          "position": 2,
-          "mark_type": "A",
-          "mark_value": 1,
-          "content": [
-            {
-              "type": "display_math",
-              "latex": "250\\%"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "position": 3,
-      "label": "c",
-      "prompt": [
-        {
-          "type": "text",
-          "text": "At the end of the third month, the plant's height is 525% of its height at the start. Find the percentage increase in height during the third month."
-        }
-      ],
-      "marks": 3,
-      "primary_outcome": "3.3",
-      "secondary_outcomes": [],
-      "response": {
-        "type": "numeric",
-        "comparison_mode": "exact_numeric",
-        "canonical_answer": "50",
-        "canonical_latex": "50",
-        "accepted_answers": [],
-        "absolute_tolerance": null,
-        "rounding_precision": null,
-        "unit": {
-          "canonical": "%",
-          "accepted": [
-            "%"
-          ],
-          "required": false
-        }
-      },
-      "hints": [
-        {
-          "stage": 1,
-          "content": [
-            {
-              "type": "text",
-              "text": "525% of 20 cm is the height after three months."
-            }
-          ]
-        },
-        {
-          "stage": 2,
-          "content": [
-            {
-              "type": "text",
-              "text": "Compare it with the 70 cm at the end of month 2."
-            }
-          ]
-        }
-      ],
-      "solution": [
-        {
-          "position": 1,
-          "mark_type": "M",
-          "mark_value": 1,
-          "content": [
-            {
-              "type": "text",
-              "text": "Height "
-            },
-            {
               "type": "inline_math",
-              "latex": "=5.25\\times20=105"
+              "latex": "3^7=2187\\ge1024"
             },
             {
               "type": "text",
-              "text": " cm."
-            }
-          ]
-        },
-        {
-          "position": 2,
-          "mark_type": "M",
-          "mark_value": 1,
-          "content": [
-            {
-              "type": "display_math",
-              "latex": "\\frac{105-70}{70}\\times100\\%"
-            }
-          ]
-        },
-        {
-          "position": 3,
-          "mark_type": "A",
-          "mark_value": 1,
-          "content": [
-            {
-              "type": "display_math",
-              "latex": "50\\%"
+              "text": ": at least 7 right answers."
             }
           ]
         }
@@ -297,6 +361,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten on 20 Dec 2026 (stage 3, round 2) to be a genuine hard question; needs re-approval before publishing."
   }
 }

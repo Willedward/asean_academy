@@ -7,23 +7,31 @@
   "school_level": "secondary_1",
   "topic_code": "N2",
   "primary_outcome": "2.3",
-  "title": "Passing a test",
-  "difficulty": 4,
+  "title": "As many boys as girls failed",
+  "difficulty": 3,
   "calculator_allowed": false,
   "question_type": "structured",
   "status": "draft",
   "stem": [
     {
       "type": "text",
-      "text": "In a class the ratio of boys to girls is "
+      "text": "In a class, "
     },
     {
       "type": "inline_math",
-      "latex": "4:5"
+      "latex": "\\frac{2}{3}"
     },
     {
       "type": "text",
-      "text": ". Three quarters of the boys and two fifths of the girls passed a test. Altogether 32 students failed."
+      "text": " of the boys and "
+    },
+    {
+      "type": "inline_math",
+      "latex": "\\frac{3}{5}"
+    },
+    {
+      "type": "text",
+      "text": " of the girls passed a test. The number of boys who failed is the same as the number of girls who failed. Altogether 84 pupils passed."
     }
   ],
   "parts": [
@@ -33,7 +41,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "How many students are in the class?"
+          "text": "How many pupils are in the class?"
         }
       ],
       "marks": 3,
@@ -42,8 +50,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "72",
-        "canonical_latex": "72",
+        "canonical_answer": "132",
+        "canonical_latex": "132",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -55,39 +63,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Let there be "
-            },
-            {
-              "type": "inline_math",
-              "latex": "4k"
-            },
-            {
-              "type": "text",
-              "text": " boys and "
-            },
-            {
-              "type": "inline_math",
-              "latex": "5k"
-            },
-            {
-              "type": "text",
-              "text": " girls. "
-            },
-            {
-              "type": "inline_math",
-              "latex": "\\frac{1}{4}"
-            },
-            {
-              "type": "text",
-              "text": " of the boys and "
-            },
-            {
-              "type": "inline_math",
-              "latex": "\\frac{3}{5}"
-            },
-            {
-              "type": "text",
-              "text": " of the girls failed."
+              "text": "What fraction of the boys failed? What fraction of the girls failed?"
             }
           ]
         },
@@ -96,15 +72,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Failures: "
-            },
-            {
-              "type": "inline_math",
-              "latex": "k+3k=32"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": "These two numbers are equal. Make the numerators of the fractions the same."
             }
           ]
         }
@@ -116,24 +84,36 @@
           "mark_value": 1,
           "content": [
             {
+              "type": "inline_math",
+              "latex": "\\frac{1}{3}"
+            },
+            {
               "type": "text",
-              "text": "Boys failed: "
+              "text": " of the boys "
             },
             {
               "type": "inline_math",
-              "latex": "k"
+              "latex": "=\\frac{2}{5}"
             },
             {
               "type": "text",
-              "text": "; girls failed: "
+              "text": " of the girls, that is "
             },
             {
               "type": "inline_math",
-              "latex": "3k"
+              "latex": "\\frac{2}{6}"
             },
             {
               "type": "text",
-              "text": "."
+              "text": " of the boys "
+            },
+            {
+              "type": "inline_math",
+              "latex": "=\\frac{2}{5}"
+            },
+            {
+              "type": "text",
+              "text": " of the girls."
             }
           ]
         },
@@ -143,8 +123,24 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "4k=32\\;\\Rightarrow\\;k=8"
+              "type": "text",
+              "text": "Boys 6 units, girls 5 units; 2 units of each failed, so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "4+3=7"
+            },
+            {
+              "type": "text",
+              "text": " units passed: 7 units "
+            },
+            {
+              "type": "inline_math",
+              "latex": "=84"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -154,8 +150,24 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "9\\times8=72"
+              "type": "text",
+              "text": "1 unit "
+            },
+            {
+              "type": "inline_math",
+              "latex": "=12"
+            },
+            {
+              "type": "text",
+              "text": ", so the class has "
+            },
+            {
+              "type": "inline_math",
+              "latex": "11\\times12=132"
+            },
+            {
+              "type": "text",
+              "text": " pupils."
             }
           ]
         }
@@ -167,7 +179,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Find the ratio of students who passed to students who failed, in its simplest form."
+          "text": "Find the ratio of the number of boys who passed to the number of girls who passed, in its simplest form."
         }
       ],
       "marks": 2,
@@ -176,8 +188,8 @@
       "response": {
         "type": "algebraic_expression",
         "comparison_mode": "exact_ratio",
-        "canonical_expression": "5:4",
-        "canonical_latex": "5:4",
+        "canonical_expression": "4:3",
+        "canonical_latex": "4:3",
         "variables": [],
         "domain_constraints": [
           "positive ratio terms"
@@ -193,12 +205,8 @@
           "stage": 1,
           "content": [
             {
-              "type": "inline_math",
-              "latex": "72-32"
-            },
-            {
               "type": "text",
-              "text": " students passed."
+              "text": "Use the units from part (a)."
             }
           ]
         },
@@ -207,15 +215,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Simplify "
-            },
-            {
-              "type": "inline_math",
-              "latex": "40:32"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": "4 units of boys and 3 units of girls passed."
             }
           ]
         }
@@ -228,7 +228,7 @@
           "content": [
             {
               "type": "text",
-              "text": "40 passed."
+              "text": "Boys passed: 48; girls passed: 36."
             }
           ]
         },
@@ -238,8 +238,8 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "40:32=5:4"
+              "type": "inline_math",
+              "latex": "48:36=4:3"
             }
           ]
         }
@@ -258,6 +258,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten on 20 Dec 2026 (stage 3) and relabelled after an independent audit; needs re-approval before publishing."
   }
 }

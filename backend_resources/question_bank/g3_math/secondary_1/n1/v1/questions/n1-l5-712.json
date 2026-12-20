@@ -33,17 +33,25 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Ali answers every question and scores 50. How many does he get right?"
+          "text": "Fay scores "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-15"
+        },
+        {
+          "type": "text",
+          "text": ". She gets 3 times as many questions wrong as she leaves unanswered. How many questions does she get right?"
         }
       ],
-      "marks": 3,
+      "marks": 4,
       "primary_outcome": "1.3",
       "secondary_outcomes": [],
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "20",
-        "canonical_latex": "20",
+        "canonical_answer": "2",
+        "canonical_latex": "2",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -55,23 +63,23 @@
           "content": [
             {
               "type": "text",
-              "text": "If he gets "
+              "text": "Let her leave "
             },
             {
               "type": "inline_math",
-              "latex": "c"
+              "latex": "u"
             },
             {
               "type": "text",
-              "text": " right, he gets "
+              "text": " unanswered. Then she gets "
             },
             {
               "type": "inline_math",
-              "latex": "30-c"
+              "latex": "3u"
             },
             {
               "type": "text",
-              "text": " wrong."
+              "text": " wrong, and the rest right."
             }
           ]
         },
@@ -80,11 +88,19 @@
           "content": [
             {
               "type": "text",
-              "text": "Solve "
+              "text": "She gets "
             },
             {
               "type": "inline_math",
-              "latex": "3c-(30-c)=50"
+              "latex": "30-4u"
+            },
+            {
+              "type": "text",
+              "text": " right, so her score is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "3(30-4u)-3u"
             },
             {
               "type": "text",
@@ -100,8 +116,32 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "3c-(30-c)=50"
+              "type": "text",
+              "text": "Unanswered "
+            },
+            {
+              "type": "inline_math",
+              "latex": "u"
+            },
+            {
+              "type": "text",
+              "text": ", wrong "
+            },
+            {
+              "type": "inline_math",
+              "latex": "3u"
+            },
+            {
+              "type": "text",
+              "text": ", right "
+            },
+            {
+              "type": "inline_math",
+              "latex": "30-4u"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -112,18 +152,37 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "4c=80"
+              "latex": "3(30-4u)-3u=-15"
             }
           ]
         },
         {
           "position": 3,
-          "mark_type": "A",
+          "mark_type": "M",
           "mark_value": 1,
           "content": [
             {
               "type": "display_math",
-              "latex": "c=20"
+              "latex": "90-15u=-15,\\quad u=7"
+            }
+          ]
+        },
+        {
+          "position": 4,
+          "mark_type": "A",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Right "
+            },
+            {
+              "type": "inline_math",
+              "latex": "=30-28=2"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         }
@@ -135,17 +194,33 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Ben leaves 5 questions unanswered and scores 3 marks less than Ali. How many does Ben get right?"
+          "text": "Every score from "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-30"
+        },
+        {
+          "type": "text",
+          "text": " to 90 can be made except a few. Find the sum of the scores from "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-30"
+        },
+        {
+          "type": "text",
+          "text": " to 90 that cannot be made."
         }
       ],
-      "marks": 4,
+      "marks": 5,
       "primary_outcome": "1.3",
       "secondary_outcomes": [],
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "18",
-        "canonical_latex": "18",
+        "canonical_answer": "262",
+        "canonical_latex": "262",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -157,7 +232,31 @@
           "content": [
             {
               "type": "text",
-              "text": "Ben scores 47 from 25 answered questions."
+              "text": "With "
+            },
+            {
+              "type": "inline_math",
+              "latex": "c"
+            },
+            {
+              "type": "text",
+              "text": " right, the score can be anything from "
+            },
+            {
+              "type": "inline_math",
+              "latex": "3c-(30-c)=4c-30"
+            },
+            {
+              "type": "text",
+              "text": " up to "
+            },
+            {
+              "type": "inline_math",
+              "latex": "3c"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -166,7 +265,7 @@
           "content": [
             {
               "type": "text",
-              "text": "If he gets "
+              "text": "These ranges overlap for small "
             },
             {
               "type": "inline_math",
@@ -174,23 +273,15 @@
             },
             {
               "type": "text",
-              "text": " right, he gets "
+              "text": ". Look at "
             },
             {
               "type": "inline_math",
-              "latex": "25-c"
+              "latex": "c=30,\\,29,\\,28,\\,27"
             },
             {
               "type": "text",
-              "text": " wrong. Solve "
-            },
-            {
-              "type": "inline_math",
-              "latex": "3c-(25-c)=47"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": " to see where the gaps are."
             }
           ]
         }
@@ -203,11 +294,27 @@
           "content": [
             {
               "type": "text",
-              "text": "Ben scores "
+              "text": "With "
             },
             {
               "type": "inline_math",
-              "latex": "50-3=47"
+              "latex": "c"
+            },
+            {
+              "type": "text",
+              "text": " right the scores are "
+            },
+            {
+              "type": "inline_math",
+              "latex": "4c-30"
+            },
+            {
+              "type": "text",
+              "text": " to "
+            },
+            {
+              "type": "inline_math",
+              "latex": "3c"
             },
             {
               "type": "text",
@@ -221,8 +328,36 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "3c-(25-c)=47"
+              "type": "inline_math",
+              "latex": "c=30"
+            },
+            {
+              "type": "text",
+              "text": ": 90. "
+            },
+            {
+              "type": "inline_math",
+              "latex": "c=29"
+            },
+            {
+              "type": "text",
+              "text": ": 86 to 87. "
+            },
+            {
+              "type": "inline_math",
+              "latex": "c=28"
+            },
+            {
+              "type": "text",
+              "text": ": 82 to 84. "
+            },
+            {
+              "type": "inline_math",
+              "latex": "c=27"
+            },
+            {
+              "type": "text",
+              "text": ": 78 to 81."
             }
           ]
         },
@@ -232,98 +367,62 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "4c=72"
+              "type": "text",
+              "text": "For "
+            },
+            {
+              "type": "inline_math",
+              "latex": "c\\le28"
+            },
+            {
+              "type": "text",
+              "text": " the top of one range, "
+            },
+            {
+              "type": "inline_math",
+              "latex": "3(c-1)"
+            },
+            {
+              "type": "text",
+              "text": ", is at least "
+            },
+            {
+              "type": "inline_math",
+              "latex": "4c-31"
+            },
+            {
+              "type": "text",
+              "text": ", one below the bottom of the next, so every score from "
+            },
+            {
+              "type": "inline_math",
+              "latex": "-30"
+            },
+            {
+              "type": "text",
+              "text": " to 84 can be made."
             }
           ]
         },
         {
           "position": 4,
-          "mark_type": "A",
-          "mark_value": 1,
-          "content": [
-            {
-              "type": "display_math",
-              "latex": "c=18"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "position": 3,
-      "label": "c",
-      "prompt": [
-        {
-          "type": "text",
-          "text": "Chen answers every question. What is the least number he must get right to score at least 60?"
-        }
-      ],
-      "marks": 2,
-      "primary_outcome": "1.3",
-      "secondary_outcomes": [],
-      "response": {
-        "type": "numeric",
-        "comparison_mode": "exact_numeric",
-        "canonical_answer": "23",
-        "canonical_latex": "23",
-        "accepted_answers": [],
-        "absolute_tolerance": null,
-        "rounding_precision": null,
-        "unit": null
-      },
-      "hints": [
-        {
-          "stage": 1,
-          "content": [
-            {
-              "type": "text",
-              "text": "Solve "
-            },
-            {
-              "type": "inline_math",
-              "latex": "4c-30=60"
-            },
-            {
-              "type": "text",
-              "text": " and think about whole numbers."
-            }
-          ]
-        },
-        {
-          "stage": 2,
-          "content": [
-            {
-              "type": "inline_math",
-              "latex": "c=22.5"
-            },
-            {
-              "type": "text",
-              "text": " is not possible, so round in the right direction."
-            }
-          ]
-        }
-      ],
-      "solution": [
-        {
-          "position": 1,
           "mark_type": "M",
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "4c-30\\ge60\\;\\Rightarrow\\;c\\ge22.5"
+              "type": "text",
+              "text": "Missing: 85, 88, 89."
             }
           ]
         },
         {
-          "position": 2,
+          "position": 5,
           "mark_type": "A",
           "mark_value": 1,
           "content": [
             {
               "type": "display_math",
-              "latex": "c=23"
+              "latex": "85+88+89=262"
             }
           ]
         }
@@ -342,6 +441,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten to be genuinely harder on 20 Dec 2026; needs re-approval before publishing again."
   }
 }

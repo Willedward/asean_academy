@@ -7,31 +7,23 @@
   "school_level": "secondary_2",
   "topic_code": "N2",
   "primary_outcome": "2.4",
-  "title": "One map, two prints",
-  "difficulty": 5,
+  "title": "A park on three maps",
+  "difficulty": 4,
   "calculator_allowed": false,
   "question_type": "structured",
   "status": "draft",
   "stem": [
     {
       "type": "text",
-      "text": "A town map is printed at two scales, "
+      "text": "Map A has a scale of "
     },
     {
       "type": "inline_math",
-      "latex": "1:n"
+      "latex": "1:20\\,000"
     },
     {
       "type": "text",
-      "text": " and "
-    },
-    {
-      "type": "inline_math",
-      "latex": "1:(n+10\\,000)"
-    },
-    {
-      "type": "text",
-      "text": ". A park has an area of 25 cm² on the first print and 16 cm² on the second print."
+      "text": ". On map B, 1 cm² represents 0.25 km². A rectangular park has an area 42 cm² larger on map A than on map B."
     }
   ],
   "parts": [
@@ -41,135 +33,17 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Find "
-        },
-        {
-          "type": "inline_math",
-          "latex": "n"
-        },
-        {
-          "type": "text",
-          "text": "."
-        }
-      ],
-      "marks": 3,
-      "primary_outcome": "2.4",
-      "secondary_outcomes": [],
-      "response": {
-        "type": "numeric",
-        "comparison_mode": "exact_numeric",
-        "canonical_answer": "40000",
-        "canonical_latex": "40\\,000",
-        "accepted_answers": [],
-        "absolute_tolerance": null,
-        "rounding_precision": null,
-        "unit": null
-      },
-      "hints": [
-        {
-          "stage": 1,
-          "content": [
-            {
-              "type": "text",
-              "text": "The ratio of the areas is "
-            },
-            {
-              "type": "inline_math",
-              "latex": "25:16"
-            },
-            {
-              "type": "text",
-              "text": ", so find the ratio of the lengths."
-            }
-          ]
-        },
-        {
-          "stage": 2,
-          "content": [
-            {
-              "type": "text",
-              "text": "Lengths on the first print are "
-            },
-            {
-              "type": "inline_math",
-              "latex": "\\frac{5}{4}"
-            },
-            {
-              "type": "text",
-              "text": " of those on the second, so "
-            },
-            {
-              "type": "inline_math",
-              "latex": "\\frac{n+10\\,000}{n}=\\frac{5}{4}"
-            },
-            {
-              "type": "text",
-              "text": "."
-            }
-          ]
-        }
-      ],
-      "solution": [
-        {
-          "position": 1,
-          "mark_type": "M",
-          "mark_value": 1,
-          "content": [
-            {
-              "type": "text",
-              "text": "Length ratio "
-            },
-            {
-              "type": "inline_math",
-              "latex": "=\\sqrt{25}:\\sqrt{16}=5:4"
-            },
-            {
-              "type": "text",
-              "text": "."
-            }
-          ]
-        },
-        {
-          "position": 2,
-          "mark_type": "M",
-          "mark_value": 1,
-          "content": [
-            {
-              "type": "display_math",
-              "latex": "4(n+10\\,000)=5n"
-            }
-          ]
-        },
-        {
-          "position": 3,
-          "mark_type": "A",
-          "mark_value": 1,
-          "content": [
-            {
-              "type": "display_math",
-              "latex": "n=40\\,000"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "position": 2,
-      "label": "b",
-      "prompt": [
-        {
-          "type": "text",
           "text": "Find the actual area of the park, in km²."
         }
       ],
-      "marks": 2,
+      "marks": 4,
       "primary_outcome": "2.4",
       "secondary_outcomes": [],
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "4",
-        "canonical_latex": "4",
+        "canonical_answer": "2",
+        "canonical_latex": "2",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -187,23 +61,7 @@
           "content": [
             {
               "type": "text",
-              "text": "On the first print, 1 cm stands for "
-            },
-            {
-              "type": "inline_math",
-              "latex": "40\\,000"
-            },
-            {
-              "type": "text",
-              "text": " cm "
-            },
-            {
-              "type": "inline_math",
-              "latex": "=0.4"
-            },
-            {
-              "type": "text",
-              "text": " km."
+              "text": "Work out what 1 cm² stands for on map A."
             }
           ]
         },
@@ -212,15 +70,23 @@
           "content": [
             {
               "type": "text",
-              "text": "So 1 cm² stands for "
+              "text": "If the park's area is "
             },
             {
               "type": "inline_math",
-              "latex": "0.4^2"
+              "latex": "P"
             },
             {
               "type": "text",
-              "text": " km²."
+              "text": " km², its area on a map is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "P"
+            },
+            {
+              "type": "text",
+              "text": " divided by what 1 cm² stands for."
             }
           ]
         }
@@ -233,66 +99,82 @@
           "content": [
             {
               "type": "text",
-              "text": "1 cm² stands for "
-            },
-            {
-              "type": "inline_math",
-              "latex": "0.16"
-            },
-            {
-              "type": "text",
-              "text": " km²."
+              "text": "On map A, 1 cm stands for 0.2 km, so 1 cm² stands for 0.04 km²."
             }
           ]
         },
         {
           "position": 2,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "display_math",
+              "latex": "\\frac{P}{0.04}-\\frac{P}{0.25}=42"
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "display_math",
+              "latex": "25P-4P=42"
+            }
+          ]
+        },
+        {
+          "position": 4,
           "mark_type": "A",
           "mark_value": 1,
           "content": [
             {
               "type": "display_math",
-              "latex": "25\\times0.16=4"
+              "latex": "P=2\\text{ km}^2"
             }
           ]
         }
       ]
     },
     {
-      "position": 3,
-      "label": "c",
+      "position": 2,
+      "label": "b",
       "prompt": [
         {
           "type": "text",
-          "text": "A straight road is "
+          "text": "The park is twice as long as it is wide. On map C its perimeter is 4 cm shorter than on map B. The scale of map C is "
         },
         {
           "type": "inline_math",
-          "latex": "1.5"
+          "latex": "1:n"
         },
         {
           "type": "text",
-          "text": " cm shorter on the second print than on the first. Find the actual length of the road, in km."
+          "text": ". Find "
+        },
+        {
+          "type": "inline_math",
+          "latex": "n"
+        },
+        {
+          "type": "text",
+          "text": "."
         }
       ],
-      "marks": 3,
+      "marks": 4,
       "primary_outcome": "2.4",
       "secondary_outcomes": [],
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "3",
-        "canonical_latex": "3",
+        "canonical_answer": "75000",
+        "canonical_latex": "75000",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
-        "unit": {
-          "canonical": "km",
-          "accepted": [
-            "km"
-          ],
-          "required": false
-        }
+        "unit": null
       },
       "hints": [
         {
@@ -300,23 +182,15 @@
           "content": [
             {
               "type": "text",
-              "text": "Let the actual length be "
+              "text": "On map B the park has an area of 8 cm². Use length "
             },
             {
               "type": "inline_math",
-              "latex": "L"
+              "latex": "=2\\times"
             },
             {
               "type": "text",
-              "text": " cm. Write its length on each print in terms of "
-            },
-            {
-              "type": "inline_math",
-              "latex": "L"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": " width to find its sides on map B."
             }
           ]
         },
@@ -325,15 +199,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Solve "
-            },
-            {
-              "type": "inline_math",
-              "latex": "\\frac{L}{40\\,000}-\\frac{L}{50\\,000}=1.5"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": "Find the actual perimeter, then what 1 cm on map C stands for."
             }
           ]
         }
@@ -345,8 +211,32 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "\\frac{L}{40\\,000}-\\frac{L}{50\\,000}=1.5"
+              "type": "text",
+              "text": "On map B: area "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{2}{0.25}=8"
+            },
+            {
+              "type": "text",
+              "text": " cm², so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "2w^2=8"
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "inline_math",
+              "latex": "w=2"
+            },
+            {
+              "type": "text",
+              "text": " cm, length 4 cm, perimeter 12 cm."
             }
           ]
         },
@@ -356,23 +246,38 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "\\frac{L}{200\\,000}=1.5,\\quad L=300\\,000"
+              "type": "text",
+              "text": "1 cm² stands for 0.25 km², so 1 cm stands for 0.5 km: actual perimeter 6 km."
             }
           ]
         },
         {
           "position": 3,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "On map C the perimeter is 8 cm, so 1 cm stands for 0.75 km "
+            },
+            {
+              "type": "inline_math",
+              "latex": "=75\\,000"
+            },
+            {
+              "type": "text",
+              "text": " cm."
+            }
+          ]
+        },
+        {
+          "position": 4,
           "mark_type": "A",
           "mark_value": 1,
           "content": [
             {
-              "type": "inline_math",
-              "latex": "300\\,000"
-            },
-            {
-              "type": "text",
-              "text": " cm is 3 km."
+              "type": "display_math",
+              "latex": "n=75\\,000"
             }
           ]
         }
@@ -391,6 +296,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten to be genuinely harder on 20 Dec 2026; needs re-approval before publishing again."
   }
 }

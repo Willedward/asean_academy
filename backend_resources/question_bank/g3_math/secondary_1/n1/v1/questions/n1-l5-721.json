@@ -7,8 +7,8 @@
   "school_level": "secondary_1",
   "topic_code": "N1",
   "primary_outcome": "1.6",
-  "title": "Pairs of integers",
-  "difficulty": 5,
+  "title": "A negative product, a positive sum",
+  "difficulty": 3,
   "calculator_allowed": false,
   "question_type": "structured",
   "status": "draft",
@@ -31,7 +31,7 @@
     },
     {
       "type": "inline_math",
-      "latex": "-3\\le x<2"
+      "latex": "-4\\le x\\le4"
     },
     {
       "type": "text",
@@ -39,7 +39,23 @@
     },
     {
       "type": "inline_math",
-      "latex": "-1<y\\le4"
+      "latex": "-4\\le y\\le4"
+    },
+    {
+      "type": "text",
+      "text": ". Their product is negative, "
+    },
+    {
+      "type": "inline_math",
+      "latex": "xy<0"
+    },
+    {
+      "type": "text",
+      "text": ", and their sum is greater than 1, "
+    },
+    {
+      "type": "inline_math",
+      "latex": "x+y>1"
     },
     {
       "type": "text",
@@ -70,8 +86,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "1",
-        "canonical_latex": "1",
+        "canonical_answer": "6",
+        "canonical_latex": "6",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -83,7 +99,15 @@
           "content": [
             {
               "type": "text",
-              "text": "List the possible values: "
+              "text": "What does "
+            },
+            {
+              "type": "inline_math",
+              "latex": "xy<0"
+            },
+            {
+              "type": "text",
+              "text": " tell you about the signs of "
             },
             {
               "type": "inline_math",
@@ -91,15 +115,7 @@
             },
             {
               "type": "text",
-              "text": " is from "
-            },
-            {
-              "type": "inline_math",
-              "latex": "-3"
-            },
-            {
-              "type": "text",
-              "text": " to 1 and "
+              "text": " and "
             },
             {
               "type": "inline_math",
@@ -107,7 +123,7 @@
             },
             {
               "type": "text",
-              "text": " is from 0 to 4."
+              "text": "?"
             }
           ]
         },
@@ -116,47 +132,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Take care: "
-            },
-            {
-              "type": "inline_math",
-              "latex": "x<2"
-            },
-            {
-              "type": "text",
-              "text": " means "
-            },
-            {
-              "type": "inline_math",
-              "latex": "x"
-            },
-            {
-              "type": "text",
-              "text": " cannot be 2, and "
-            },
-            {
-              "type": "inline_math",
-              "latex": "y>-1"
-            },
-            {
-              "type": "text",
-              "text": " means "
-            },
-            {
-              "type": "inline_math",
-              "latex": "y"
-            },
-            {
-              "type": "text",
-              "text": " cannot be "
-            },
-            {
-              "type": "inline_math",
-              "latex": "-1"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": "How negative can the negative number be, if the sum must be at least 2?"
             }
           ]
         }
@@ -169,19 +145,19 @@
           "content": [
             {
               "type": "text",
-              "text": "Largest "
+              "text": "One number is positive and the other negative; for "
             },
             {
               "type": "inline_math",
-              "latex": "x=1"
+              "latex": "x-y"
             },
             {
               "type": "text",
-              "text": ", smallest "
+              "text": " to be large, "
             },
             {
               "type": "inline_math",
-              "latex": "y=0"
+              "latex": "x>0>y"
             },
             {
               "type": "text",
@@ -195,8 +171,36 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "1-0=1"
+              "type": "inline_math",
+              "latex": "x+y\\ge2"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x\\le4"
+            },
+            {
+              "type": "text",
+              "text": " give "
+            },
+            {
+              "type": "inline_math",
+              "latex": "y\\ge-2"
+            },
+            {
+              "type": "text",
+              "text": ": "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x-y=4-(-2)=6"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         }
@@ -225,8 +229,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "-12",
-        "canonical_latex": "-12",
+        "canonical_answer": "-8",
+        "canonical_latex": "-8",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -238,23 +242,7 @@
           "content": [
             {
               "type": "text",
-              "text": "For a negative product use a negative "
-            },
-            {
-              "type": "inline_math",
-              "latex": "x"
-            },
-            {
-              "type": "text",
-              "text": " and a positive "
-            },
-            {
-              "type": "inline_math",
-              "latex": "y"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": "The sum condition limits the size of the negative number."
             }
           ]
         },
@@ -263,19 +251,11 @@
           "content": [
             {
               "type": "text",
-              "text": "Use the most negative "
+              "text": "The negative number is at least "
             },
             {
               "type": "inline_math",
-              "latex": "x"
-            },
-            {
-              "type": "text",
-              "text": " and the largest "
-            },
-            {
-              "type": "inline_math",
-              "latex": "y"
+              "latex": "2-4"
             },
             {
               "type": "text",
@@ -291,20 +271,16 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "inline_math",
-              "latex": "x=-3"
-            },
-            {
               "type": "text",
-              "text": ", "
+              "text": "The negative number is at least "
             },
             {
               "type": "inline_math",
-              "latex": "y=4"
+              "latex": "2-4=-2"
             },
             {
               "type": "text",
-              "text": "."
+              "text": ", and the positive one is at most 4."
             }
           ]
         },
@@ -314,8 +290,16 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "-12"
+              "type": "text",
+              "text": "Least product "
+            },
+            {
+              "type": "inline_math",
+              "latex": "4\\times(-2)=-8"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         }
@@ -335,15 +319,7 @@
         },
         {
           "type": "text",
-          "text": " have "
-        },
-        {
-          "type": "inline_math",
-          "latex": "x+y=0"
-        },
-        {
-          "type": "text",
-          "text": "?"
+          "text": " satisfy all the conditions?"
         }
       ],
       "marks": 3,
@@ -352,8 +328,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "4",
-        "canonical_latex": "4",
+        "canonical_answer": "6",
+        "canonical_latex": "6",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -364,20 +340,16 @@
           "stage": 1,
           "content": [
             {
-              "type": "inline_math",
-              "latex": "x+y=0"
-            },
-            {
               "type": "text",
-              "text": " means "
+              "text": "Take "
             },
             {
               "type": "inline_math",
-              "latex": "y=-x"
+              "latex": "x"
             },
             {
               "type": "text",
-              "text": ". "
+              "text": " positive first and list the possible negative "
             },
             {
               "type": "inline_math",
@@ -385,11 +357,11 @@
             },
             {
               "type": "text",
-              "text": " is never negative, so "
+              "text": " for each "
             },
             {
               "type": "inline_math",
-              "latex": "x\\le0"
+              "latex": "x"
             },
             {
               "type": "text",
@@ -402,7 +374,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Check each "
+              "text": "The conditions treat "
             },
             {
               "type": "inline_math",
@@ -410,15 +382,15 @@
             },
             {
               "type": "text",
-              "text": " from "
+              "text": " and "
             },
             {
               "type": "inline_math",
-              "latex": "-3"
+              "latex": "y"
             },
             {
               "type": "text",
-              "text": " to 0."
+              "text": " in the same way."
             }
           ]
         }
@@ -431,27 +403,51 @@
           "content": [
             {
               "type": "inline_math",
-              "latex": "y=-x"
+              "latex": "x=3"
             },
             {
               "type": "text",
-              "text": " with "
+              "text": ": "
             },
             {
               "type": "inline_math",
-              "latex": "0\\le y\\le4"
+              "latex": "y=-1"
             },
             {
               "type": "text",
-              "text": ", so "
+              "text": ". "
             },
             {
               "type": "inline_math",
-              "latex": "x\\le0"
+              "latex": "x=4"
             },
             {
               "type": "text",
-              "text": "."
+              "text": ": "
+            },
+            {
+              "type": "inline_math",
+              "latex": "y=-1"
+            },
+            {
+              "type": "text",
+              "text": " or "
+            },
+            {
+              "type": "inline_math",
+              "latex": "-2"
+            },
+            {
+              "type": "text",
+              "text": ". ("
+            },
+            {
+              "type": "inline_math",
+              "latex": "x=1"
+            },
+            {
+              "type": "text",
+              "text": " or 2 is too small.)"
             }
           ]
         },
@@ -462,39 +458,15 @@
           "content": [
             {
               "type": "text",
-              "text": "Pairs: "
+              "text": "That is 3 pairs with "
             },
             {
               "type": "inline_math",
-              "latex": "(-3,3)"
+              "latex": "x"
             },
             {
               "type": "text",
-              "text": ", "
-            },
-            {
-              "type": "inline_math",
-              "latex": "(-2,2)"
-            },
-            {
-              "type": "text",
-              "text": ", "
-            },
-            {
-              "type": "inline_math",
-              "latex": "(-1,1)"
-            },
-            {
-              "type": "text",
-              "text": ", "
-            },
-            {
-              "type": "inline_math",
-              "latex": "(0,0)"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": " positive."
             }
           ]
         },
@@ -504,8 +476,24 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "4"
+              "type": "text",
+              "text": "Swapping "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "y"
+            },
+            {
+              "type": "text",
+              "text": " gives 3 more: 6 pairs."
             }
           ]
         }
@@ -524,6 +512,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten on 20 Dec 2026 (stage 3) and relabelled after an independent audit; needs re-approval before publishing."
   }
 }

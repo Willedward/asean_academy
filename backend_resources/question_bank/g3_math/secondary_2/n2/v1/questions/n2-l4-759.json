@@ -7,7 +7,7 @@
   "school_level": "secondary_2",
   "topic_code": "N2",
   "primary_outcome": "2.4",
-  "title": "Two cars meet",
+  "title": "Two centimetres apart",
   "difficulty": 4,
   "calculator_allowed": false,
   "question_type": "structured",
@@ -19,7 +19,7 @@
     },
     {
       "type": "inline_math",
-      "latex": "1:250\\,000"
+      "latex": "1:n"
     },
     {
       "type": "text",
@@ -39,7 +39,7 @@
     },
     {
       "type": "text",
-      "text": " are 18 cm apart. A car leaves "
+      "text": " are 18 cm apart along a straight road. A car leaves "
     },
     {
       "type": "inline_math",
@@ -55,7 +55,7 @@
     },
     {
       "type": "text",
-      "text": " at 60 km/h. 15 minutes later, a van leaves "
+      "text": " at 60 km/h. At the same moment, a van leaves "
     },
     {
       "type": "inline_math",
@@ -71,7 +71,31 @@
     },
     {
       "type": "text",
-      "text": " along the same road at 40 km/h."
+      "text": " along the same road at 40 km/h. Exactly 1 hour later, the car and the van are 2 cm apart on the map. The van takes less than "
+    },
+    {
+      "type": "inline_math",
+      "latex": "2\\frac{1}{2}"
+    },
+    {
+      "type": "text",
+      "text": " hours to travel from "
+    },
+    {
+      "type": "inline_math",
+      "latex": "B"
+    },
+    {
+      "type": "text",
+      "text": " to "
+    },
+    {
+      "type": "inline_math",
+      "latex": "A"
+    },
+    {
+      "type": "text",
+      "text": "."
     }
   ],
   "parts": [
@@ -81,7 +105,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Find the actual distance between the towns, in km."
+          "text": "How far, in km, do the car and the van travel altogether in that hour?"
         }
       ],
       "marks": 1,
@@ -90,8 +114,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "45",
-        "canonical_latex": "45",
+        "canonical_answer": "100",
+        "canonical_latex": "100",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -109,15 +133,7 @@
           "content": [
             {
               "type": "text",
-              "text": "1 cm on the map stands for "
-            },
-            {
-              "type": "inline_math",
-              "latex": "250\\,000"
-            },
-            {
-              "type": "text",
-              "text": " cm."
+              "text": "Each of them travels at a steady speed for 1 hour."
             }
           ]
         },
@@ -125,12 +141,8 @@
           "stage": 2,
           "content": [
             {
-              "type": "inline_math",
-              "latex": "250\\,000"
-            },
-            {
               "type": "text",
-              "text": " cm is 2.5 km."
+              "text": "Add the distance the car travels to the distance the van travels."
             }
           ]
         }
@@ -143,7 +155,7 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "18\\times2.5=45"
+              "latex": "60+40=100"
             }
           ]
         }
@@ -155,31 +167,15 @@
       "prompt": [
         {
           "type": "text",
-          "text": "The car and the van meet at a point "
+          "text": "Find "
         },
         {
           "type": "inline_math",
-          "latex": "M"
+          "latex": "n"
         },
         {
           "type": "text",
-          "text": ". Find the distance from "
-        },
-        {
-          "type": "inline_math",
-          "latex": "A"
-        },
-        {
-          "type": "text",
-          "text": " to "
-        },
-        {
-          "type": "inline_math",
-          "latex": "M"
-        },
-        {
-          "type": "text",
-          "text": " on the map, in cm."
+          "text": "."
         }
       ],
       "marks": 4,
@@ -188,18 +184,12 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "13.2",
-        "canonical_latex": "13.2",
+        "canonical_answer": "500000",
+        "canonical_latex": "500000",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
-        "unit": {
-          "canonical": "cm",
-          "accepted": [
-            "cm"
-          ],
-          "required": false
-        }
+        "unit": null
       },
       "hints": [
         {
@@ -207,23 +197,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Let the car travel for "
-            },
-            {
-              "type": "inline_math",
-              "latex": "t"
-            },
-            {
-              "type": "text",
-              "text": " hours. The van travels for "
-            },
-            {
-              "type": "inline_math",
-              "latex": "\\left(t-\\frac{1}{4}\\right)"
-            },
-            {
-              "type": "text",
-              "text": " hours."
+              "text": "After 1 hour, are the car and the van still coming towards each other, or have they already passed?"
             }
           ]
         },
@@ -232,15 +206,15 @@
           "content": [
             {
               "type": "text",
-              "text": "Together they cover 45 km: "
+              "text": "Use the van's time to show that "
             },
             {
               "type": "inline_math",
-              "latex": "60t+40\\left(t-\\frac{1}{4}\\right)=45"
+              "latex": "AB"
             },
             {
               "type": "text",
-              "text": "."
+              "text": " is less than 100 km."
             }
           ]
         }
@@ -252,8 +226,16 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "60t+40\\left(t-\\frac{1}{4}\\right)=45"
+              "type": "text",
+              "text": "The van takes under 2.5 hours, so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "AB<40\\times2.5=100"
+            },
+            {
+              "type": "text",
+              "text": " km. So after 1 hour they have already passed each other."
             }
           ]
         },
@@ -263,8 +245,24 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "100t=55,\\quad t=0.55"
+              "type": "text",
+              "text": "Together they have covered "
+            },
+            {
+              "type": "inline_math",
+              "latex": "AB"
+            },
+            {
+              "type": "text",
+              "text": " and then 2 cm more: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "18+2=20"
+            },
+            {
+              "type": "text",
+              "text": " cm on the map stands for 100 km."
             }
           ]
         },
@@ -275,15 +273,15 @@
           "content": [
             {
               "type": "text",
-              "text": "The car travels "
+              "text": "So 1 cm stands for 5 km "
             },
             {
               "type": "inline_math",
-              "latex": "60\\times0.55=33"
+              "latex": "=500\\,000"
             },
             {
               "type": "text",
-              "text": " km."
+              "text": " cm."
             }
           ]
         },
@@ -294,7 +292,7 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "33\\div2.5=13.2"
+              "latex": "n=500\\,000"
             }
           ]
         }
@@ -313,6 +311,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten on 20 Dec 2026 (stage 3); difficulty 4 after independent audit; needs re-approval before publishing again."
   }
 }

@@ -7,7 +7,7 @@
   "school_level": "secondary_1",
   "topic_code": "G5",
   "primary_outcome": "5.3",
-  "title": "Water in a cylinder",
+  "title": "Is the block under water?",
   "difficulty": 4,
   "calculator_allowed": false,
   "question_type": "structured",
@@ -15,7 +15,7 @@
   "stem": [
     {
       "type": "text",
-      "text": "A cylinder of radius 7 cm holds 1540 cm³ of water when full. Take "
+      "text": "A tall cylindrical tank of radius 7 cm stands upright and holds water to a depth of 9 cm. A solid cuboid with a base 7 cm by 11 cm is stood upright on the bottom of the tank. Take "
     },
     {
       "type": "inline_math",
@@ -41,17 +41,17 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Find the height of the cylinder, in cm."
+          "text": "The cuboid is 12 cm tall. Find the new depth of the water, in cm."
         }
       ],
-      "marks": 2,
+      "marks": 3,
       "primary_outcome": "5.3",
       "secondary_outcomes": [],
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "10",
-        "canonical_latex": "10",
+        "canonical_answer": "15",
+        "canonical_latex": "15",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -69,15 +69,15 @@
           "content": [
             {
               "type": "text",
-              "text": "Volume "
+              "text": "First decide whether the water covers the block. If the block stuck out, the water would stand on "
             },
             {
               "type": "inline_math",
-              "latex": "=\\pi r^2h"
+              "latex": "154-77=77"
             },
             {
               "type": "text",
-              "text": "."
+              "text": " cm² only."
             }
           ]
         },
@@ -85,20 +85,8 @@
           "stage": 2,
           "content": [
             {
-              "type": "inline_math",
-              "latex": "\\frac{22}{7}\\times49=154"
-            },
-            {
               "type": "text",
-              "text": ", so solve "
-            },
-            {
-              "type": "inline_math",
-              "latex": "154h=1540"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": "On 77 cm² the water would be 18 cm deep, more than 12 cm, so the block is under water and its whole volume pushes the water up."
             }
           ]
         }
@@ -110,19 +98,54 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "154h=1540"
+              "type": "text",
+              "text": "Tank base "
+            },
+            {
+              "type": "inline_math",
+              "latex": "=\\frac{22}{7}\\times7^2=154"
+            },
+            {
+              "type": "text",
+              "text": " cm². If the block stuck out, depth "
+            },
+            {
+              "type": "inline_math",
+              "latex": "=\\frac{154\\times9}{77}=18>12"
+            },
+            {
+              "type": "text",
+              "text": ", so the block is covered."
             }
           ]
         },
         {
           "position": 2,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Water and block together: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "154\\times9+7\\times11\\times12=1386+924=2310"
+            },
+            {
+              "type": "text",
+              "text": " cm³."
+            }
+          ]
+        },
+        {
+          "position": 3,
           "mark_type": "A",
           "mark_value": 1,
           "content": [
             {
               "type": "display_math",
-              "latex": "h=10"
+              "latex": "2310\\div154=15"
             }
           ]
         }
@@ -134,7 +157,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Find the curved surface area of the cylinder, in cm²."
+          "text": "What is the greatest height, in cm, that a cuboid with this base can have if it is to be completely covered by the water?"
         }
       ],
       "marks": 2,
@@ -143,93 +166,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "440",
-        "canonical_latex": "440",
-        "accepted_answers": [],
-        "absolute_tolerance": null,
-        "rounding_precision": null,
-        "unit": {
-          "canonical": "cm²",
-          "accepted": [
-            "cm²"
-          ],
-          "required": false
-        }
-      },
-      "hints": [
-        {
-          "stage": 1,
-          "content": [
-            {
-              "type": "text",
-              "text": "Curved surface area "
-            },
-            {
-              "type": "inline_math",
-              "latex": "=2\\pi rh"
-            },
-            {
-              "type": "text",
-              "text": "."
-            }
-          ]
-        },
-        {
-          "stage": 2,
-          "content": [
-            {
-              "type": "inline_math",
-              "latex": "2\\times\\frac{22}{7}\\times7\\times10"
-            },
-            {
-              "type": "text",
-              "text": "."
-            }
-          ]
-        }
-      ],
-      "solution": [
-        {
-          "position": 1,
-          "mark_type": "M",
-          "mark_value": 1,
-          "content": [
-            {
-              "type": "display_math",
-              "latex": "2\\times22\\times10"
-            }
-          ]
-        },
-        {
-          "position": 2,
-          "mark_type": "A",
-          "mark_value": 1,
-          "content": [
-            {
-              "type": "display_math",
-              "latex": "440"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "position": 3,
-      "label": "c",
-      "prompt": [
-        {
-          "type": "text",
-          "text": "All the water is poured into an empty cuboid tank with a base 20 cm by 11 cm. Find the depth of the water, in cm."
-        }
-      ],
-      "marks": 1,
-      "primary_outcome": "5.3",
-      "secondary_outcomes": [],
-      "response": {
-        "type": "numeric",
-        "comparison_mode": "exact_numeric",
-        "canonical_answer": "7",
-        "canonical_latex": "7",
+        "canonical_answer": "18",
+        "canonical_latex": "18",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -247,7 +185,7 @@
           "content": [
             {
               "type": "text",
-              "text": "The volume stays 1540 cm³."
+              "text": "If the block is just covered, the water depth equals the block's height."
             }
           ]
         },
@@ -256,15 +194,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Divide by the base area "
-            },
-            {
-              "type": "inline_math",
-              "latex": "20\\times11"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": "The water then stands on 77 cm² of the base."
             }
           ]
         }
@@ -272,12 +202,39 @@
       "solution": [
         {
           "position": 1,
-          "mark_type": "B",
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Just covered: the 1386 cm³ of water fills "
+            },
+            {
+              "type": "inline_math",
+              "latex": "77t"
+            },
+            {
+              "type": "text",
+              "text": " cm², so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "77t=1386"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "mark_type": "A",
           "mark_value": 1,
           "content": [
             {
               "type": "display_math",
-              "latex": "1540\\div220=7"
+              "latex": "t=18"
             }
           ]
         }
@@ -296,6 +253,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten to be genuinely harder on 20 Dec 2026; needs re-approval before publishing again."
   }
 }

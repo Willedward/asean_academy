@@ -7,9 +7,9 @@
   "school_level": "secondary_1",
   "topic_code": "N2",
   "primary_outcome": "2.2",
-  "title": "Deducing a hidden term in a three-part ratio",
-  "difficulty": 4,
-  "calculator_allowed": true,
+  "title": "A fourth glass",
+  "difficulty": 3,
+  "calculator_allowed": false,
   "question_type": "structured",
   "status": "draft",
   "stem": [],
@@ -20,7 +20,31 @@
       "prompt": [
         {
           "type": "text",
-          "text": "A:B = 2.4:3.6. When the same positive quantity C is added to both A and B, (A + C):(B + C) = 5:6. Write A:B:C in its simplest form."
+          "text": "Four identical glasses are full of drink. In the first, orange juice and water are in the ratio "
+        },
+        {
+          "type": "inline_math",
+          "latex": "1:1"
+        },
+        {
+          "type": "text",
+          "text": "; in the second, "
+        },
+        {
+          "type": "inline_math",
+          "latex": "1:2"
+        },
+        {
+          "type": "text",
+          "text": "; in the third, "
+        },
+        {
+          "type": "inline_math",
+          "latex": "1:3"
+        },
+        {
+          "type": "text",
+          "text": ". All four glasses are poured into a jug, and the jug then holds equal amounts of orange juice and water. Find the ratio of orange juice to water in the fourth glass, in its simplest form."
         }
       ],
       "marks": 5,
@@ -29,15 +53,15 @@
       "response": {
         "type": "algebraic_expression",
         "comparison_mode": "exact_ratio",
-        "canonical_expression": "2:3:3",
-        "canonical_latex": "2:3:3",
+        "canonical_expression": "11:1",
+        "canonical_latex": "11:1",
         "variables": [],
         "domain_constraints": [
           "positive ratio terms"
         ],
         "accepted_equivalents": [],
         "checker_config": {
-          "terms": 3,
+          "terms": 2,
           "require_simplest_integer_terms": true
         }
       },
@@ -47,7 +71,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Simplify A:B and represent A and B with a common multiplier."
+              "text": "You cannot add the ratios. Work out what fraction of each glass is juice."
             }
           ]
         },
@@ -56,7 +80,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Let A = 2k and B = 3k. Cross-multiply (2k + C)/(3k + C) = 5/6."
+              "text": "The jug holds 4 glasses, so it must hold 2 glasses of juice."
             }
           ]
         }
@@ -64,58 +88,106 @@
       "solution": [
         {
           "position": 1,
+          "mark_type": "M",
+          "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "A:B=2.4:3.6=2:3\\Rightarrow A=2k,\\ B=3k"
+              "type": "text",
+              "text": "Juice in the first three glasses: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{1}{2}"
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{1}{3}"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{1}{4}"
+            },
+            {
+              "type": "text",
+              "text": " of a glass."
             }
-          ],
-          "mark_type": "M",
-          "mark_value": 1
+          ]
         },
         {
           "position": 2,
+          "mark_type": "M",
+          "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "\\frac{2k+C}{3k+C}=\\frac56"
+              "type": "text",
+              "text": "Together: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{1}{2}+\\frac{1}{3}+\\frac{1}{4}=\\frac{13}{12}"
+            },
+            {
+              "type": "text",
+              "text": " of a glass."
             }
-          ],
-          "mark_type": "M",
-          "mark_value": 1
+          ]
         },
         {
           "position": 3,
+          "mark_type": "M",
+          "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "12k+6C=15k+5C"
+              "type": "text",
+              "text": "The jug holds 4 glasses, half juice: 2 glasses of juice."
             }
-          ],
-          "mark_type": "M",
-          "mark_value": 1
+          ]
         },
         {
           "position": 4,
+          "mark_type": "M",
+          "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "C=3k"
+              "type": "text",
+              "text": "The fourth glass gives "
+            },
+            {
+              "type": "inline_math",
+              "latex": "2-\\frac{13}{12}=\\frac{11}{12}"
+            },
+            {
+              "type": "text",
+              "text": " of a glass of juice and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{1}{12}"
+            },
+            {
+              "type": "text",
+              "text": " of water."
             }
-          ],
-          "mark_type": "A",
-          "mark_value": 1
+          ]
         },
         {
           "position": 5,
+          "mark_type": "A",
+          "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "A:B:C=2:3:3"
+              "type": "inline_math",
+              "latex": "11:1"
             }
-          ],
-          "mark_type": "A",
-          "mark_value": 1
+          ]
         }
       ]
     }
@@ -133,6 +205,6 @@
     "authored_by": "OpenAI Codex",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": "Difficulty re-rated on 19 Dec 2026 under the agreed scale; needs re-approval before publishing again."
+    "review_notes": "Rewritten on 20 Dec 2026 (stage 3) and relabelled after an independent audit; needs re-approval before publishing."
   }
 }

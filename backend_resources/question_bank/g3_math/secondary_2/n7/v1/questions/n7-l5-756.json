@@ -15,7 +15,7 @@
   "stem": [
     {
       "type": "text",
-      "text": "A rectangular garden is 20 m long and 15 m wide. A path of width "
+      "text": "A rectangular garden is 20 m long and 15 m wide. A path of the same width "
     },
     {
       "type": "inline_math",
@@ -23,7 +23,7 @@
     },
     {
       "type": "text",
-      "text": " m runs all the way round the inside edge of the garden. The area of the garden inside the path is 176 m²."
+      "text": " m runs all the way round the inside edge of the garden. The path is paved at $25 per m² and the lawn inside the path is turfed at $15 per m². The total cost is $5740."
     }
   ],
   "parts": [
@@ -33,7 +33,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "The equation for "
+          "text": "Find "
         },
         {
           "type": "inline_math",
@@ -41,33 +41,17 @@
         },
         {
           "type": "text",
-          "text": " can be written as "
-        },
-        {
-          "type": "inline_math",
-          "latex": "2x^2-35x+c=0"
-        },
-        {
-          "type": "text",
-          "text": ". Find the value of "
-        },
-        {
-          "type": "inline_math",
-          "latex": "c"
-        },
-        {
-          "type": "text",
           "text": "."
         }
       ],
-      "marks": 2,
+      "marks": 4,
       "primary_outcome": "7.9",
       "secondary_outcomes": [],
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "62",
-        "canonical_latex": "62",
+        "canonical_answer": "2",
+        "canonical_latex": "2",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -79,23 +63,7 @@
           "content": [
             {
               "type": "text",
-              "text": "The inner rectangle is "
-            },
-            {
-              "type": "inline_math",
-              "latex": "(20-2x)"
-            },
-            {
-              "type": "text",
-              "text": " m by "
-            },
-            {
-              "type": "inline_math",
-              "latex": "(15-2x)"
-            },
-            {
-              "type": "text",
-              "text": " m."
+              "text": "Think of the whole garden costing $15 per m², with an extra $10 per m² on the path."
             }
           ]
         },
@@ -103,16 +71,12 @@
           "stage": 2,
           "content": [
             {
-              "type": "text",
-              "text": "Expand "
-            },
-            {
               "type": "inline_math",
-              "latex": "(20-2x)(15-2x)=176"
+              "latex": "15\\times300+10\\times(\\text{path area})=5740"
             },
             {
               "type": "text",
-              "text": ", collect terms, then divide by 2."
+              "text": " gives the path area, and so the lawn area."
             }
           ]
         }
@@ -124,31 +88,53 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "300-70x+4x^2=176"
+              "type": "inline_math",
+              "latex": "4500+10\\times\\text{path}=5740"
+            },
+            {
+              "type": "text",
+              "text": ", so the path is 124 m² and the lawn is 176 m²."
             }
           ]
         },
         {
           "position": 2,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "display_math",
+              "latex": "(20-2x)(15-2x)=176"
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "display_math",
+              "latex": "2x^2-35x+62=0\\;\\Rightarrow\\;(2x-31)(x-2)=0"
+            }
+          ]
+        },
+        {
+          "position": 4,
           "mark_type": "A",
           "mark_value": 1,
           "content": [
             {
-              "type": "text",
-              "text": "Dividing "
-            },
-            {
               "type": "inline_math",
-              "latex": "4x^2-70x+124=0"
+              "latex": "x=15.5"
             },
             {
               "type": "text",
-              "text": " by 2 gives "
+              "text": " is wider than the garden allows, so "
             },
             {
               "type": "inline_math",
-              "latex": "c=62"
+              "latex": "x=2"
             },
             {
               "type": "text",
@@ -164,111 +150,17 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Solve the equation. Give both solutions in increasing order."
+          "text": "The owner wants the path and the lawn to have equal areas instead. Find the width the path must have, in m."
         }
       ],
-      "marks": 2,
-      "primary_outcome": "7.9",
-      "secondary_outcomes": [],
-      "response": {
-        "type": "algebraic_expression",
-        "comparison_mode": "ordered_numeric_list",
-        "canonical_expression": "[2,15.5]",
-        "canonical_latex": "2,\\;15.5",
-        "variables": [],
-        "domain_constraints": [],
-        "accepted_equivalents": [],
-        "checker_config": {
-          "order": "ascending",
-          "allow_equivalent_fractions": true
-        }
-      },
-      "hints": [
-        {
-          "stage": 1,
-          "content": [
-            {
-              "type": "text",
-              "text": "Factorise "
-            },
-            {
-              "type": "inline_math",
-              "latex": "2x^2-35x+62"
-            },
-            {
-              "type": "text",
-              "text": "."
-            }
-          ]
-        },
-        {
-          "stage": 2,
-          "content": [
-            {
-              "type": "text",
-              "text": "Look for "
-            },
-            {
-              "type": "inline_math",
-              "latex": "(2x+p)(x+q)"
-            },
-            {
-              "type": "text",
-              "text": " with "
-            },
-            {
-              "type": "inline_math",
-              "latex": "pq=62"
-            },
-            {
-              "type": "text",
-              "text": "."
-            }
-          ]
-        }
-      ],
-      "solution": [
-        {
-          "position": 1,
-          "mark_type": "M",
-          "mark_value": 1,
-          "content": [
-            {
-              "type": "display_math",
-              "latex": "(2x-31)(x-2)=0"
-            }
-          ]
-        },
-        {
-          "position": 2,
-          "mark_type": "A",
-          "mark_value": 1,
-          "content": [
-            {
-              "type": "display_math",
-              "latex": "x=2\\text{ or }x=15.5"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "position": 3,
-      "label": "c",
-      "prompt": [
-        {
-          "type": "text",
-          "text": "Find the width of the path, in m."
-        }
-      ],
-      "marks": 1,
+      "marks": 3,
       "primary_outcome": "7.9",
       "secondary_outcomes": [],
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "2",
-        "canonical_latex": "2",
+        "canonical_answer": "2.5",
+        "canonical_latex": "2.5",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -286,7 +178,7 @@
           "content": [
             {
               "type": "text",
-              "text": "The path must leave a garden inside it."
+              "text": "The lawn must then be half the garden, 150 m²."
             }
           ]
         },
@@ -294,92 +186,16 @@
           "stage": 2,
           "content": [
             {
-              "type": "inline_math",
-              "latex": "15-2x"
-            },
-            {
               "type": "text",
-              "text": " must be positive."
-            }
-          ]
-        }
-      ],
-      "solution": [
-        {
-          "position": 1,
-          "mark_type": "B",
-          "mark_value": 1,
-          "content": [
-            {
-              "type": "inline_math",
-              "latex": "x=15.5"
-            },
-            {
-              "type": "text",
-              "text": " would make "
+              "text": "Solve "
             },
             {
               "type": "inline_math",
-              "latex": "15-2x"
+              "latex": "(20-2x)(15-2x)=150"
             },
             {
               "type": "text",
-              "text": " negative, so "
-            },
-            {
-              "type": "inline_math",
-              "latex": "x=2"
-            },
-            {
-              "type": "text",
-              "text": "."
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "position": 4,
-      "label": "d",
-      "prompt": [
-        {
-          "type": "text",
-          "text": "The path is paved at $25 per m². Find the cost of paving it, in dollars."
-        }
-      ],
-      "marks": 2,
-      "primary_outcome": "7.9",
-      "secondary_outcomes": [],
-      "response": {
-        "type": "numeric",
-        "comparison_mode": "exact_numeric",
-        "canonical_answer": "3100",
-        "canonical_latex": "3100",
-        "accepted_answers": [],
-        "absolute_tolerance": null,
-        "rounding_precision": null,
-        "unit": null
-      },
-      "hints": [
-        {
-          "stage": 1,
-          "content": [
-            {
-              "type": "text",
-              "text": "The area of the path is the garden minus the inner part."
-            }
-          ]
-        },
-        {
-          "stage": 2,
-          "content": [
-            {
-              "type": "inline_math",
-              "latex": "300-176"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": " and reject the root that is too wide."
             }
           ]
         }
@@ -391,27 +207,42 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "text",
-              "text": "Path area: "
-            },
-            {
-              "type": "inline_math",
-              "latex": "300-176=124"
-            },
-            {
-              "type": "text",
-              "text": " m²."
+              "type": "display_math",
+              "latex": "(20-2x)(15-2x)=150"
             }
           ]
         },
         {
           "position": 2,
-          "mark_type": "A",
+          "mark_type": "M",
           "mark_value": 1,
           "content": [
             {
               "type": "display_math",
-              "latex": "124\\times25=3100"
+              "latex": "2x^2-35x+75=0\\;\\Rightarrow\\;(2x-5)(x-15)=0"
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "mark_type": "A",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "inline_math",
+              "latex": "x=15"
+            },
+            {
+              "type": "text",
+              "text": " is too wide, so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x=2.5"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         }
@@ -430,6 +261,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten to be genuinely harder on 20 Dec 2026; needs re-approval before publishing again."
   }
 }

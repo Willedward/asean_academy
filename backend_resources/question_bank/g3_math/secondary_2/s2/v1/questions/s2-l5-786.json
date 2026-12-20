@@ -7,23 +7,23 @@
   "school_level": "secondary_2",
   "topic_code": "S2",
   "primary_outcome": "2.2",
-  "title": "Two ways to change a bag",
-  "difficulty": 5,
+  "title": "Swapping balls in a bag",
+  "difficulty": 4,
   "calculator_allowed": false,
   "question_type": "structured",
   "status": "draft",
   "stem": [
     {
       "type": "text",
-      "text": "A bag holds some red balls and some green balls only. If 5 red balls were added to the bag, the probability of taking a red ball at random would be "
+      "text": "A bag contains "
     },
     {
       "type": "inline_math",
-      "latex": "\\frac{1}{2}"
+      "latex": "n"
     },
     {
       "type": "text",
-      "text": ". If instead 5 green balls were added to the original bag, the probability of taking a red ball at random would be "
+      "text": " balls, which are red, blue or white. One ball is taken at random. The probability that it is red is "
     },
     {
       "type": "inline_math",
@@ -31,7 +31,15 @@
     },
     {
       "type": "text",
-      "text": "."
+      "text": " and the probability that it is blue is "
+    },
+    {
+      "type": "inline_math",
+      "latex": "\\frac{1}{6}"
+    },
+    {
+      "type": "text",
+      "text": ". Some red balls are then taken out and the same number of blue balls are put in. Now a blue ball is twice as likely as a red ball."
     }
   ],
   "parts": [
@@ -41,17 +49,25 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Find the number of red balls in the original bag."
+          "text": "Find the smallest possible value of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "n"
+        },
+        {
+          "type": "text",
+          "text": "."
         }
       ],
-      "marks": 4,
+      "marks": 3,
       "primary_outcome": "2.2",
       "secondary_outcomes": [],
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "5",
-        "canonical_latex": "5",
+        "canonical_answer": "36",
+        "canonical_latex": "36",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -63,11 +79,11 @@
           "content": [
             {
               "type": "text",
-              "text": "Let the bag hold "
+              "text": "There are "
             },
             {
               "type": "inline_math",
-              "latex": "r"
+              "latex": "\\frac{n}{4}"
             },
             {
               "type": "text",
@@ -75,11 +91,19 @@
             },
             {
               "type": "inline_math",
-              "latex": "g"
+              "latex": "\\frac{n}{6}"
             },
             {
               "type": "text",
-              "text": " green balls. Each change gives an equation with 5 more balls in the bag."
+              "text": " blue balls. Let "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x"
+            },
+            {
+              "type": "text",
+              "text": " red balls be swapped for blue ones."
             }
           ]
         },
@@ -87,24 +111,28 @@
           "stage": 2,
           "content": [
             {
+              "type": "inline_math",
+              "latex": "\\frac{n}{6}+x=2\\left(\\frac{n}{4}-x\\right)"
+            },
+            {
               "type": "text",
-              "text": "Use "
+              "text": " gives "
             },
             {
               "type": "inline_math",
-              "latex": "\\frac{r+5}{r+g+5}=\\frac{1}{2}"
+              "latex": "x"
             },
             {
               "type": "text",
-              "text": " and "
+              "text": " in terms of "
             },
             {
               "type": "inline_math",
-              "latex": "\\frac{r}{r+g+5}=\\frac{1}{4}"
+              "latex": "n"
             },
             {
               "type": "text",
-              "text": "."
+              "text": ". Every count must be a whole number."
             }
           ]
         }
@@ -117,7 +145,7 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "2(r+5)=r+g+5\\;\\Rightarrow\\;g=r+5"
+              "latex": "\\frac{n}{6}+x=2\\left(\\frac{n}{4}-x\\right)\\;\\Rightarrow\\;3x=\\frac{n}{3},\\quad x=\\frac{n}{9}"
             }
           ]
         },
@@ -127,30 +155,55 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "4r=r+g+5"
+              "type": "inline_math",
+              "latex": "\\frac{n}{4}"
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{n}{6}"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{n}{9}"
+            },
+            {
+              "type": "text",
+              "text": " must all be whole numbers, so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "n"
+            },
+            {
+              "type": "text",
+              "text": " is a multiple of 4, 6 and 9."
             }
           ]
         },
         {
           "position": 3,
-          "mark_type": "M",
-          "mark_value": 1,
-          "content": [
-            {
-              "type": "display_math",
-              "latex": "4r=r+(r+5)+5\\;\\Rightarrow\\;2r=10"
-            }
-          ]
-        },
-        {
-          "position": 4,
           "mark_type": "A",
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "r=5"
+              "type": "text",
+              "text": "Smallest "
+            },
+            {
+              "type": "inline_math",
+              "latex": "n=36"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         }
@@ -162,25 +215,17 @@
       "prompt": [
         {
           "type": "text",
-          "text": "How many red balls must be added to the original bag so that the probability of taking a green ball at random is "
-        },
-        {
-          "type": "inline_math",
-          "latex": "\\frac{2}{5}"
-        },
-        {
-          "type": "text",
-          "text": "?"
+          "text": "For this smallest bag, after the swap, some white balls are painted red. Now a red ball and a white ball are equally likely. How many white balls are painted?"
         }
       ],
-      "marks": 2,
+      "marks": 3,
       "primary_outcome": "2.2",
       "secondary_outcomes": [],
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "10",
-        "canonical_latex": "10",
+        "canonical_answer": "8",
+        "canonical_latex": "8",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -192,7 +237,7 @@
           "content": [
             {
               "type": "text",
-              "text": "From part (a), the original bag holds 5 red and 10 green balls."
+              "text": "Work out how many balls of each colour there are after the swap."
             }
           ]
         },
@@ -201,15 +246,31 @@
           "content": [
             {
               "type": "text",
-              "text": "Solve "
+              "text": "Painting "
             },
             {
               "type": "inline_math",
-              "latex": "\\frac{10}{15+x}=\\frac{2}{5}"
+              "latex": "w"
             },
             {
               "type": "text",
-              "text": "."
+              "text": " white balls red adds "
+            },
+            {
+              "type": "inline_math",
+              "latex": "w"
+            },
+            {
+              "type": "text",
+              "text": " to the red count and takes "
+            },
+            {
+              "type": "inline_math",
+              "latex": "w"
+            },
+            {
+              "type": "text",
+              "text": " from the white count."
             }
           ]
         }
@@ -221,19 +282,58 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "\\frac{10}{15+x}=\\frac{2}{5}\\;\\Rightarrow\\;15+x=25"
+              "type": "inline_math",
+              "latex": "x=4"
+            },
+            {
+              "type": "text",
+              "text": ": red "
+            },
+            {
+              "type": "inline_math",
+              "latex": "9-4=5"
+            },
+            {
+              "type": "text",
+              "text": ", blue "
+            },
+            {
+              "type": "inline_math",
+              "latex": "6+4=10"
+            },
+            {
+              "type": "text",
+              "text": ", white "
+            },
+            {
+              "type": "inline_math",
+              "latex": "36-9-6=21"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
         {
           "position": 2,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "display_math",
+              "latex": "5+w=21-w"
+            }
+          ]
+        },
+        {
+          "position": 3,
           "mark_type": "A",
           "mark_value": 1,
           "content": [
             {
               "type": "display_math",
-              "latex": "x=10"
+              "latex": "w=8"
             }
           ]
         }
@@ -252,6 +352,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten to be genuinely harder on 20 Dec 2026; needs re-approval before publishing again."
   }
 }

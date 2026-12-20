@@ -8,11 +8,16 @@
   "topic_code": "N1",
   "primary_outcome": "1.1",
   "title": "Squares and cubes from 1440",
-  "difficulty": 5,
+  "difficulty": 4,
   "calculator_allowed": false,
   "question_type": "structured",
   "status": "draft",
-  "stem": [],
+  "stem": [
+    {
+      "type": "text",
+      "text": "This question is about the number 1440."
+    }
+  ],
   "parts": [
     {
       "position": 1,
@@ -45,15 +50,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Divide by small primes repeatedly: "
-            },
-            {
-              "type": "inline_math",
-              "latex": "1440=144\\times10"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": "Divide by 2 as many times as you can, then by 3, and so on."
             }
           ]
         },
@@ -62,15 +59,7 @@
           "content": [
             {
               "type": "inline_math",
-              "latex": "144=2^4\\times3^2"
-            },
-            {
-              "type": "text",
-              "text": " and "
-            },
-            {
-              "type": "inline_math",
-              "latex": "10=2\\times5"
+              "latex": "1440=144\\times10"
             },
             {
               "type": "text",
@@ -86,8 +75,12 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "1440=2^4\\times3^2\\times2\\times5"
+              "type": "inline_math",
+              "latex": "1440=144\\times10=2^4\\times3^2\\times2\\times5"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -98,7 +91,7 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "2^5\\times3^2\\times5"
+              "latex": "1440=2^5\\times3^2\\times5"
             }
           ]
         }
@@ -110,7 +103,106 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Find the smallest positive whole number "
+          "text": "Find the largest perfect square that is a factor of 1440."
+        }
+      ],
+      "marks": 2,
+      "primary_outcome": "1.2",
+      "secondary_outcomes": [],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "144",
+        "canonical_latex": "144",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "hints": [
+        {
+          "stage": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "In a perfect square, every power in the prime factorisation is even."
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Use the largest even power of each prime that 1440 allows."
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Even powers no bigger than those in "
+            },
+            {
+              "type": "inline_math",
+              "latex": "2^5\\times3^2\\times5"
+            },
+            {
+              "type": "text",
+              "text": ": "
+            },
+            {
+              "type": "inline_math",
+              "latex": "2^4"
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "inline_math",
+              "latex": "3^2"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "5^0"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "mark_type": "A",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "inline_math",
+              "latex": "2^4\\times3^2=144"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "position": 3,
+      "label": "c",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Find the smallest whole number "
         },
         {
           "type": "inline_math",
@@ -129,7 +221,7 @@
           "text": " is a perfect square."
         }
       ],
-      "marks": 2,
+      "marks": 1,
       "primary_outcome": "1.2",
       "secondary_outcomes": [],
       "response": {
@@ -148,7 +240,15 @@
           "content": [
             {
               "type": "text",
-              "text": "In a perfect square every prime has an even power."
+              "text": "Which powers in "
+            },
+            {
+              "type": "inline_math",
+              "latex": "2^5\\times3^2\\times5"
+            },
+            {
+              "type": "text",
+              "text": " are odd?"
             }
           ]
         },
@@ -157,7 +257,7 @@
           "content": [
             {
               "type": "text",
-              "text": "The powers of 2 and of 5 are odd."
+              "text": "Multiply by one more of each prime with an odd power."
             }
           ]
         }
@@ -165,107 +265,20 @@
       "solution": [
         {
           "position": 1,
-          "mark_type": "M",
-          "mark_value": 1,
-          "content": [
-            {
-              "type": "text",
-              "text": "Multiply by "
-            },
-            {
-              "type": "inline_math",
-              "latex": "2\\times5"
-            },
-            {
-              "type": "text",
-              "text": " to make the powers even."
-            }
-          ]
-        },
-        {
-          "position": 2,
           "mark_type": "A",
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "k=10"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "position": 3,
-      "label": "c",
-      "prompt": [
-        {
-          "type": "text",
-          "text": "Use your value of "
-        },
-        {
-          "type": "inline_math",
-          "latex": "k"
-        },
-        {
-          "type": "text",
-          "text": " to find the value of "
-        },
-        {
-          "type": "inline_math",
-          "latex": "\\sqrt{1440k}"
-        },
-        {
-          "type": "text",
-          "text": "."
-        }
-      ],
-      "marks": 1,
-      "primary_outcome": "1.2",
-      "secondary_outcomes": [],
-      "response": {
-        "type": "numeric",
-        "comparison_mode": "exact_numeric",
-        "canonical_answer": "120",
-        "canonical_latex": "120",
-        "accepted_answers": [],
-        "absolute_tolerance": null,
-        "rounding_precision": null,
-        "unit": null
-      },
-      "hints": [
-        {
-          "stage": 1,
-          "content": [
+              "type": "text",
+              "text": "The powers of 2 and 5 are odd, so "
+            },
             {
               "type": "inline_math",
-              "latex": "1440k=2^6\\times3^2\\times5^2"
+              "latex": "k=2\\times5=10"
             },
             {
               "type": "text",
               "text": "."
-            }
-          ]
-        },
-        {
-          "stage": 2,
-          "content": [
-            {
-              "type": "text",
-              "text": "Halve each power."
-            }
-          ]
-        }
-      ],
-      "solution": [
-        {
-          "position": 1,
-          "mark_type": "B",
-          "mark_value": 1,
-          "content": [
-            {
-              "type": "display_math",
-              "latex": "2^3\\times3\\times5=120"
             }
           ]
         }
@@ -276,24 +289,28 @@
       "label": "d",
       "prompt": [
         {
+          "type": "inline_math",
+          "latex": "n"
+        },
+        {
           "type": "text",
-          "text": "Find the smallest positive whole number "
+          "text": " is the smallest whole number for which "
         },
         {
           "type": "inline_math",
-          "latex": "m"
+          "latex": "1440n"
         },
         {
           "type": "text",
-          "text": " for which "
+          "text": " is both a perfect square and a perfect cube. Find the square root of "
         },
         {
           "type": "inline_math",
-          "latex": "\\frac{1440}{m}"
+          "latex": "1440n"
         },
         {
           "type": "text",
-          "text": " is a perfect cube."
+          "text": "."
         }
       ],
       "marks": 3,
@@ -302,8 +319,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "180",
-        "canonical_latex": "180",
+        "canonical_answer": "27000",
+        "canonical_latex": "27000",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -315,15 +332,7 @@
           "content": [
             {
               "type": "text",
-              "text": "To make "
-            },
-            {
-              "type": "inline_math",
-              "latex": "m"
-            },
-            {
-              "type": "text",
-              "text": " as small as possible, keep the largest perfect cube that divides 1440."
+              "text": "For a number to be both a square and a cube, what must be true of every power in its prime factorisation?"
             }
           ]
         },
@@ -332,23 +341,7 @@
           "content": [
             {
               "type": "text",
-              "text": "From "
-            },
-            {
-              "type": "inline_math",
-              "latex": "2^5\\times3^2\\times5"
-            },
-            {
-              "type": "text",
-              "text": ", the largest cube factor is "
-            },
-            {
-              "type": "inline_math",
-              "latex": "2^3"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": "Each power must be a multiple of both 2 and 3."
             }
           ]
         }
@@ -361,15 +354,7 @@
           "content": [
             {
               "type": "text",
-              "text": "The largest cube factor of 1440 is "
-            },
-            {
-              "type": "inline_math",
-              "latex": "2^3=8"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": "Every power must be a multiple of 2 and of 3, so a multiple of 6."
             }
           ]
         },
@@ -379,8 +364,32 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "m=1440\\div8"
+              "type": "text",
+              "text": "Raise each power of "
+            },
+            {
+              "type": "inline_math",
+              "latex": "2^5\\times3^2\\times5"
+            },
+            {
+              "type": "text",
+              "text": " to 6: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "1440n=2^6\\times3^6\\times5^6"
+            },
+            {
+              "type": "text",
+              "text": " (so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "n=2\\times3^4\\times5^5"
+            },
+            {
+              "type": "text",
+              "text": ")."
             }
           ]
         },
@@ -390,8 +399,16 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "m=180"
+              "type": "text",
+              "text": "Square root "
+            },
+            {
+              "type": "inline_math",
+              "latex": "=2^3\\times3^3\\times5^3=30^3=27000"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         }
@@ -410,6 +427,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten on 20 Dec 2026 (stage 3) and relabelled after an independent audit; needs re-approval before publishing."
   }
 }

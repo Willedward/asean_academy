@@ -18,40 +18,40 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
 
-## g2-l5-766 — Extending a side of a parallelogram
+## g2-l5-766 — Two overlapping squares
 
 [Open this question in the HTML preview](index.html#g2-l5-766)
 
 - Outcome: `2.1`
-- Difficulty: `5`
+- Difficulty: `4`
 - Marks: `7`
 - Mathematics decision: `pending`
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
 
-## g2-l5-767 — Three similar pentagons
+## g2-l5-767 — Two squares in a right-angled triangle
 
 [Open this question in the HTML preview](index.html#g2-l5-767)
 
 - Outcome: `2.2`
-- Difficulty: `5`
+- Difficulty: `4`
 - Marks: `8`
 - Mathematics decision: `pending`
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
 
-## g2-l5-768 — Equal angles in a triangle
+## g2-l5-768 — Seeing yourself in a mirror
 
 [Open this question in the HTML preview](index.html#g2-l5-768)
 
 - Outcome: `2.3`
-- Difficulty: `5`
+- Difficulty: `3`
 - Marks: `8`
 - Mathematics decision: `pending`
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
 
-## g2-l4-769 — Enlarging a photo
+## g2-l4-769 — Cutting a strip from a card
 
 [Open this question in the HTML preview](index.html#g2-l4-769)
 
@@ -62,7 +62,7 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
 
-## g2-l4-770 — Enlarging from an outside centre
+## g2-l4-770 — Three reductions of one triangle
 
 [Open this question in the HTML preview](index.html#g2-l4-770)
 
@@ -84,12 +84,12 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
 
-## g2-l5-772 — A rectangle in a triangle
+## g2-l5-772 — Folding a corner onto a corner
 
 [Open this question in the HTML preview](index.html#g2-l5-772)
 
 - Outcome: `2.5`
-- Difficulty: `5`
+- Difficulty: `4`
 - Marks: `8`
 - Mathematics decision: `pending`
 - Editorial decision: `pending`

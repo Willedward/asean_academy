@@ -7,7 +7,7 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 - Editorial reviewer:
 - Review date:
 
-## n2-l4-757 — Two roads on a map
+## n2-l4-757 — A field in whole centimetres
 
 [Open this question in the HTML preview](index.html#n2-l4-757)
 
@@ -18,18 +18,18 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
 
-## n2-l4-758 — A trail in a park
+## n2-l4-758 — Two unusual map scales
 
 [Open this question in the HTML preview](index.html#n2-l4-758)
 
 - Outcome: `2.4`
-- Difficulty: `4`
+- Difficulty: `3`
 - Marks: `5`
 - Mathematics decision: `pending`
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
 
-## n2-l4-759 — Two cars meet
+## n2-l4-759 — Two centimetres apart
 
 [Open this question in the HTML preview](index.html#n2-l4-759)
 
@@ -40,29 +40,29 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
 
-## n2-l5-760 — One map, two prints
+## n2-l5-760 — A park on three maps
 
 [Open this question in the HTML preview](index.html#n2-l5-760)
 
 - Outcome: `2.4`
-- Difficulty: `5`
+- Difficulty: `4`
 - Marks: `8`
 - Mathematics decision: `pending`
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
 
-## n2-l4-761 — A twenty per cent drop
+## n2-l4-761 — Whole-number points on a curve
 
 [Open this question in the HTML preview](index.html#n2-l4-761)
 
 - Outcome: `2.5`
-- Difficulty: `4`
+- Difficulty: `3`
 - Marks: `5`
 - Mathematics decision: `pending`
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
 
-## n2-l4-762 — A job that runs late
+## n2-l4-762 — Two springs
 
 [Open this question in the HTML preview](index.html#n2-l4-762)
 
@@ -73,7 +73,7 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
 
-## n2-l4-763 — Painting two walls
+## n2-l4-763 — Round cakes
 
 [Open this question in the HTML preview](index.html#n2-l4-763)
 
@@ -84,7 +84,7 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
 
-## n2-l4-764 — Building a road
+## n2-l4-764 — Two loudspeakers
 
 [Open this question in the HTML preview](index.html#n2-l4-764)
 

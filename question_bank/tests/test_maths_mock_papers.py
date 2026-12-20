@@ -69,20 +69,23 @@ def test_each_paper_is_80_marks_in_120_minutes_split_by_level(papers):
         assert form.duration_seconds == sum(marks.values()) * 90
 
 
-def test_difficulty_marks_are_25_50_25_with_mixed_multipart_and_topics(papers):
+def test_difficulty_marks_are_50_50_with_mixed_multipart_and_topics(papers):
     links = builder.mixed_topics()
+    verified = set(json.loads(builder.VERIFIED_HARD.read_text())["keys"])
     for _, questions in papers:
         assert all(q.difficulty >= 3 and not q.calculator_allowed for q in questions)
         by_difficulty = Counter()
         for q in questions:
-            by_difficulty[q.difficulty] += q.total_marks
-        # William, 15 December 2026: d3/d4/d5 = 25% / 50% / 25% of the 80 marks.
-        assert by_difficulty == {3: 20, 4: 40, 5: 20}
+            by_difficulty[min(q.difficulty, 4)] += q.total_marks
+        # William, 20 December 2026: d3/hard (d4-5) = 50% / 50% of the 80 marks.
+        assert by_difficulty == {3: 40, 4: 40}
+        # Hard marks come only from questions an independent audit confirmed.
+        assert all(q.stable_key in verified for q in questions if q.difficulty >= 4)
         assert sum(len(q.parts) > 1 for q in questions) >= len(questions) * 3 / 4
         assert sum(builder.is_mixed_key(q.stable_key) for q in questions) >= 1
         for level in ("secondary_1", "secondary_2"):
             own = [q for q in questions if q.school_level == level]
-            assert any(q.difficulty == 5 for q in own)
+            assert any(q.difficulty >= 4 for q in own)
             # A topic appears at most once per level and paper, mixed questions counting each link.
             topics = [t for q in own for t in links.get(q.stable_key, {q.topic_code: None})]
             assert len(topics) == len(set(topics))
@@ -135,7 +138,8 @@ def test_islands_prefer_the_approved_pilot_questions(catalogue):
     for edition in editions().values():
         # About half of each set, as the partition allows (William, 9 December 2026).
         assert sum(item.key in pilots for item in edition.practice) == 4
-        assert sum(item.key in pilots for item in edition.checkpoint) == 3
+        # 3 or 4: the December 2026 rewrites moved some non-pilot d3 questions out.
+        assert sum(item.key in pilots for item in edition.checkpoint) in (3, 4)
         hard = [item for item in edition.checkpoint if difficulty[item.key] >= 4]
         # At most one hard question; since the December 2026 re-rating Sec 1 has none.
         assert len(hard) <= 1 and all(item.key in pilots for item in hard)
@@ -205,8 +209,7 @@ def test_papers_use_mock_only_questions_first(papers, catalogue):
         others = [
             i for i in form.items if i.key not in reserve and not builder.is_mixed_key(i.key)
         ]
-        # Every question is mock-only (19 December 2026: four short d5 mock questions closed the
-        # last gap, which lesson challenge questions had filled).
+        # Every question is mock-only.
         assert others == []
         for i in form.items:
             if i.key in reserve:
@@ -222,23 +225,22 @@ def test_papers_use_mock_only_questions_first(papers, catalogue):
     assert max(lent.values(), default=0) <= 2
 
 
-def test_mock_reserve_questions_need_difficulty_3(papers, catalogue):
-    form, questions = papers[0]
+def test_mock_reserve_questions_need_difficulty_2(papers, catalogue):
+    # William, 20 December 2026: mocks include difficulty 2 (10% of the marks), so a difficulty 2
+    # mock-reserve question resolves; difficulty 1 is still refused.
+    form, _ = papers[0]
     reserve = {k for r in catalogue.reports.values() for k in r.mock_reserve_keys}
-    pinned = next(i for i in form.items if i.key in reserve)
-    by_key = {q.stable_key: q for q in questions}
-    assert resolve_form(form.model_copy(update={"items": [pinned]}), catalogue, published=False)
-    easy = next(
-        q
-        for r in catalogue.reports.values()
-        for b in r.bank_reports.values()
-        for q in b.questions
-        if q.stable_key in reserve and q.difficulty <= 2
-    )
-    item = MockItem(key=easy.stable_key, revision=easy.revision, sha256=content_hash(easy))
-    with pytest.raises(ValueError, match="Mock-reserve question"):
-        resolve_form(form.model_copy(update={"items": [item]}), catalogue, published=False)
-    assert by_key[pinned.key].difficulty >= 3
+    bank = [q for r in catalogue.reports.values() for b in r.bank_reports.values() for q in b.questions]
+    for q in bank:
+        if q.stable_key in reserve and q.difficulty <= 2 and not q.calculator_allowed:
+            item = MockItem(key=q.stable_key, revision=q.revision, sha256=content_hash(q))
+            one = form.model_copy(update={"items": [item]})
+            if q.difficulty == 2:
+                assert resolve_form(one, catalogue, published=False)
+            else:
+                with pytest.raises(ValueError, match="Mock-reserve question"):
+                    resolve_form(one, catalogue, published=False)
+    assert all(q.difficulty >= 2 for _, qs in papers for q in qs)
 
 
 def test_borrowing_rules_are_enforced(papers, catalogue, tmp_path):

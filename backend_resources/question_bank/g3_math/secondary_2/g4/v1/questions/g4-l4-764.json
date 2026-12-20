@@ -7,7 +7,7 @@
   "school_level": "secondary_2",
   "topic_code": "G4",
   "primary_outcome": "4.3",
-  "title": "A wheelchair ramp",
+  "title": "A path across a slope",
   "difficulty": 4,
   "calculator_allowed": false,
   "question_type": "structured",
@@ -15,15 +15,39 @@
   "stem": [
     {
       "type": "text",
-      "text": "A straight ramp rises "
+      "text": "A rectangular slope "
     },
     {
       "type": "inline_math",
-      "latex": "1.4"
+      "latex": "ABCD"
     },
     {
       "type": "text",
-      "text": " m. The angle "
+      "text": " is part of a hillside. Its bottom edge "
+    },
+    {
+      "type": "inline_math",
+      "latex": "AB"
+    },
+    {
+      "type": "text",
+      "text": " is horizontal and 12 m long. The edge "
+    },
+    {
+      "type": "inline_math",
+      "latex": "AD"
+    },
+    {
+      "type": "text",
+      "text": " runs straight up the slope at right angles to "
+    },
+    {
+      "type": "inline_math",
+      "latex": "AB"
+    },
+    {
+      "type": "text",
+      "text": ", is 15 m long, and makes an angle "
     },
     {
       "type": "inline_math",
@@ -31,11 +55,27 @@
     },
     {
       "type": "text",
-      "text": " between the ramp and the level ground has "
+      "text": " with the horizontal, where "
     },
     {
       "type": "inline_math",
-      "latex": "\\sin\\theta=0.28"
+      "latex": "\\tan\\theta=\\frac{4}{3}"
+    },
+    {
+      "type": "text",
+      "text": ". A straight path goes across the slope from "
+    },
+    {
+      "type": "inline_math",
+      "latex": "A"
+    },
+    {
+      "type": "text",
+      "text": " to "
+    },
+    {
+      "type": "inline_math",
+      "latex": "C"
     },
     {
       "type": "text",
@@ -49,7 +89,23 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Find the length of the ramp, in m."
+          "text": "Find the height of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "D"
+        },
+        {
+          "type": "text",
+          "text": " above the level of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "AB"
+        },
+        {
+          "type": "text",
+          "text": ", in m."
         }
       ],
       "marks": 2,
@@ -58,26 +114,40 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "5",
-        "canonical_latex": "5",
+        "canonical_answer": "12",
+        "canonical_latex": "12",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
-        "unit": {
-          "canonical": "m",
-          "accepted": [
-            "m"
-          ],
-          "required": false
-        }
+        "unit": null
       },
       "hints": [
         {
           "stage": 1,
           "content": [
             {
+              "type": "text",
+              "text": "If "
+            },
+            {
               "type": "inline_math",
-              "latex": "\\sin\\theta=\\frac{\\text{rise}}{\\text{length}}"
+              "latex": "\\tan\\theta=\\frac{4}{3}"
+            },
+            {
+              "type": "text",
+              "text": ", the sides of a right-angled triangle with angle "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\theta"
+            },
+            {
+              "type": "text",
+              "text": " are in the ratio "
+            },
+            {
+              "type": "inline_math",
+              "latex": "3:4:5"
             },
             {
               "type": "text",
@@ -89,8 +159,12 @@
           "stage": 2,
           "content": [
             {
+              "type": "text",
+              "text": "So "
+            },
+            {
               "type": "inline_math",
-              "latex": "\\frac{1.4}{L}=0.28"
+              "latex": "\\sin\\theta=\\frac{4}{5}"
             },
             {
               "type": "text",
@@ -106,8 +180,20 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "L=\\frac{1.4}{0.28}"
+              "type": "inline_math",
+              "latex": "\\tan\\theta=\\frac{4}{3}"
+            },
+            {
+              "type": "text",
+              "text": " gives "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\sin\\theta=\\frac{4}{5}"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -118,7 +204,7 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "L=5"
+              "latex": "15\\times\\frac{4}{5}=12"
             }
           ]
         }
@@ -130,7 +216,23 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Find the horizontal distance covered by the ramp, in m."
+          "text": "Find the horizontal distance between "
+        },
+        {
+          "type": "inline_math",
+          "latex": "A"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "C"
+        },
+        {
+          "type": "text",
+          "text": ", measured on a map, in m."
         }
       ],
       "marks": 2,
@@ -139,18 +241,12 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "24/5",
-        "canonical_latex": "24/5",
+        "canonical_answer": "15",
+        "canonical_latex": "15",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
-        "unit": {
-          "canonical": "m",
-          "accepted": [
-            "m"
-          ],
-          "required": false
-        }
+        "unit": null
       },
       "hints": [
         {
@@ -158,7 +254,23 @@
           "content": [
             {
               "type": "text",
-              "text": "Use Pythagoras' theorem with the length and the rise."
+              "text": "On a map, "
+            },
+            {
+              "type": "inline_math",
+              "latex": "AB"
+            },
+            {
+              "type": "text",
+              "text": " keeps its length 12 m. What does "
+            },
+            {
+              "type": "inline_math",
+              "latex": "AD"
+            },
+            {
+              "type": "text",
+              "text": " become?"
             }
           ]
         },
@@ -166,8 +278,28 @@
           "stage": 2,
           "content": [
             {
+              "type": "text",
+              "text": "Seen from above, "
+            },
+            {
               "type": "inline_math",
-              "latex": "\\sqrt{5^2-1.4^2}=\\sqrt{23.04}"
+              "latex": "AD"
+            },
+            {
+              "type": "text",
+              "text": " covers "
+            },
+            {
+              "type": "inline_math",
+              "latex": "15\\times\\frac{3}{5}=9"
+            },
+            {
+              "type": "text",
+              "text": " m, at right angles to "
+            },
+            {
+              "type": "inline_math",
+              "latex": "AB"
             },
             {
               "type": "text",
@@ -183,8 +315,40 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "\\sqrt{25-1.96}=\\sqrt{23.04}"
+              "type": "text",
+              "text": "Seen from above, "
+            },
+            {
+              "type": "inline_math",
+              "latex": "AD"
+            },
+            {
+              "type": "text",
+              "text": " covers 9 m at right angles to "
+            },
+            {
+              "type": "inline_math",
+              "latex": "AB"
+            },
+            {
+              "type": "text",
+              "text": ", so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "C"
+            },
+            {
+              "type": "text",
+              "text": " is 12 m along and 9 m across from "
+            },
+            {
+              "type": "inline_math",
+              "latex": "A"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -195,7 +359,7 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "4.8"
+              "latex": "\\sqrt{12^2+9^2}=15"
             }
           ]
         }
@@ -207,11 +371,27 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Find "
+          "text": "The path "
         },
         {
           "type": "inline_math",
-          "latex": "\\tan\\theta"
+          "latex": "AC"
+        },
+        {
+          "type": "text",
+          "text": " makes an angle "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\phi"
+        },
+        {
+          "type": "text",
+          "text": " with the horizontal. Find "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\tan\\phi"
         },
         {
           "type": "text",
@@ -224,8 +404,8 @@
       "response": {
         "type": "algebraic_expression",
         "comparison_mode": "symbolic_equivalence",
-        "canonical_expression": "7/24",
-        "canonical_latex": "\\frac{7}{24}",
+        "canonical_expression": "4/5",
+        "canonical_latex": "4/5",
         "variables": [],
         "domain_constraints": [],
         "accepted_equivalents": [],
@@ -239,7 +419,15 @@
           "content": [
             {
               "type": "inline_math",
-              "latex": "\\tan\\theta=\\frac{\\text{rise}}{\\text{horizontal distance}}"
+              "latex": "C"
+            },
+            {
+              "type": "text",
+              "text": " is as high as "
+            },
+            {
+              "type": "inline_math",
+              "latex": "D"
             },
             {
               "type": "text",
@@ -251,12 +439,8 @@
           "stage": 2,
           "content": [
             {
-              "type": "inline_math",
-              "latex": "\\frac{1.4}{4.8}"
-            },
-            {
               "type": "text",
-              "text": "."
+              "text": "Rise over horizontal distance."
             }
           ]
         }
@@ -264,12 +448,28 @@
       "solution": [
         {
           "position": 1,
-          "mark_type": "B",
+          "mark_type": "A",
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "\\frac{1.4}{4.8}=\\frac{14}{48}=\\frac{7}{24}"
+              "type": "inline_math",
+              "latex": "C"
+            },
+            {
+              "type": "text",
+              "text": " is 12 m higher than "
+            },
+            {
+              "type": "inline_math",
+              "latex": "A"
+            },
+            {
+              "type": "text",
+              "text": ": "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\tan\\phi=\\frac{12}{15}=\\frac{4}{5}"
             }
           ]
         }
@@ -288,6 +488,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten on 20 Dec 2026 (stage 3); difficulty 4 after independent audit; needs re-approval before publishing again."
   }
 }

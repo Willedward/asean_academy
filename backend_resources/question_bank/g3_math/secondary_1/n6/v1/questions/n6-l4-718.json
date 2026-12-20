@@ -15,15 +15,15 @@
   "stem": [
     {
       "type": "text",
-      "text": "A straight line passes through "
+      "text": "A straight line has gradient "
     },
     {
       "type": "inline_math",
-      "latex": "(0,\\,6)"
+      "latex": "-\\frac{2}{3}"
     },
     {
       "type": "text",
-      "text": " and meets the positive "
+      "text": ". It meets the positive "
     },
     {
       "type": "inline_math",
@@ -35,11 +35,43 @@
     },
     {
       "type": "inline_math",
-      "latex": "(k,\\,0)"
+      "latex": "A"
     },
     {
       "type": "text",
-      "text": ". The line and the two axes enclose a triangle of area 27 square units."
+      "text": " and the positive "
+    },
+    {
+      "type": "inline_math",
+      "latex": "y"
+    },
+    {
+      "type": "text",
+      "text": "-axis at "
+    },
+    {
+      "type": "inline_math",
+      "latex": "B"
+    },
+    {
+      "type": "text",
+      "text": ". Triangle "
+    },
+    {
+      "type": "inline_math",
+      "latex": "OAB"
+    },
+    {
+      "type": "text",
+      "text": ", where "
+    },
+    {
+      "type": "inline_math",
+      "latex": "O"
+    },
+    {
+      "type": "text",
+      "text": " is the origin, has area 27 square units."
     }
   ],
   "parts": [
@@ -49,86 +81,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Find "
-        },
-        {
-          "type": "inline_math",
-          "latex": "k"
-        },
-        {
-          "type": "text",
-          "text": "."
-        }
-      ],
-      "marks": 2,
-      "primary_outcome": "6.4",
-      "secondary_outcomes": [],
-      "response": {
-        "type": "numeric",
-        "comparison_mode": "exact_numeric",
-        "canonical_answer": "9",
-        "canonical_latex": "9",
-        "accepted_answers": [],
-        "absolute_tolerance": null,
-        "rounding_precision": null,
-        "unit": null
-      },
-      "hints": [
-        {
-          "stage": 1,
-          "content": [
-            {
-              "type": "text",
-              "text": "The triangle has a right angle at the origin."
-            }
-          ]
-        },
-        {
-          "stage": 2,
-          "content": [
-            {
-              "type": "inline_math",
-              "latex": "\\frac{1}{2}\\times6\\times k=27"
-            },
-            {
-              "type": "text",
-              "text": "."
-            }
-          ]
-        }
-      ],
-      "solution": [
-        {
-          "position": 1,
-          "mark_type": "M",
-          "mark_value": 1,
-          "content": [
-            {
-              "type": "display_math",
-              "latex": "3k=27"
-            }
-          ]
-        },
-        {
-          "position": 2,
-          "mark_type": "A",
-          "mark_value": 1,
-          "content": [
-            {
-              "type": "display_math",
-              "latex": "k=9"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "position": 2,
-      "label": "b",
-      "prompt": [
-        {
-          "type": "text",
-          "text": "Write "
+          "text": "Find the equation of the line. Write "
         },
         {
           "type": "inline_math",
@@ -144,10 +97,10 @@
         },
         {
           "type": "text",
-          "text": " for the line."
+          "text": "."
         }
       ],
-      "marks": 2,
+      "marks": 3,
       "primary_outcome": "6.4",
       "secondary_outcomes": [],
       "response": {
@@ -170,23 +123,7 @@
           "content": [
             {
               "type": "text",
-              "text": "From "
-            },
-            {
-              "type": "inline_math",
-              "latex": "(0,\\,6)"
-            },
-            {
-              "type": "text",
-              "text": " to "
-            },
-            {
-              "type": "inline_math",
-              "latex": "(9,\\,0)"
-            },
-            {
-              "type": "text",
-              "text": ", "
+              "text": "If the line meets the "
             },
             {
               "type": "inline_math",
@@ -194,7 +131,15 @@
             },
             {
               "type": "text",
-              "text": " falls 6 while "
+              "text": "-axis at "
+            },
+            {
+              "type": "inline_math",
+              "latex": "(0,\\,c)"
+            },
+            {
+              "type": "text",
+              "text": ", the gradient tells you where it meets the "
             },
             {
               "type": "inline_math",
@@ -202,7 +147,7 @@
             },
             {
               "type": "text",
-              "text": " rises 9."
+              "text": "-axis."
             }
           ]
         },
@@ -211,23 +156,31 @@
           "content": [
             {
               "type": "text",
-              "text": "The gradient is "
+              "text": "Going down "
             },
             {
               "type": "inline_math",
-              "latex": "-\\frac{6}{9}"
+              "latex": "c"
             },
             {
               "type": "text",
-              "text": " and the "
+              "text": " means going across "
             },
             {
               "type": "inline_math",
-              "latex": "y"
+              "latex": "\\frac{3}{2}c"
             },
             {
               "type": "text",
-              "text": "-intercept is 6."
+              "text": ", so the area is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{1}{2}\\times c\\times\\frac{3}{2}c"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         }
@@ -239,12 +192,16 @@
           "mark_value": 1,
           "content": [
             {
+              "type": "inline_math",
+              "latex": "B=(0,\\,c)"
+            },
+            {
               "type": "text",
-              "text": "Gradient "
+              "text": " and "
             },
             {
               "type": "inline_math",
-              "latex": "=-\\frac{2}{3}"
+              "latex": "A=(\\frac{3}{2}c,\\,0)"
             },
             {
               "type": "text",
@@ -254,40 +211,59 @@
         },
         {
           "position": 2,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "display_math",
+              "latex": "\\frac{1}{2}\\times\\frac{3}{2}c\\times c=27,\\quad c^2=36"
+            }
+          ]
+        },
+        {
+          "position": 3,
           "mark_type": "A",
           "mark_value": 1,
           "content": [
             {
               "type": "display_math",
-              "latex": "y=-\\frac{2}{3}x+6"
+              "latex": "c=6,\\quad y=-\\frac{2}{3}x+6"
             }
           ]
         }
       ]
     },
     {
-      "position": 3,
-      "label": "c",
+      "position": 2,
+      "label": "b",
       "prompt": [
         {
           "type": "text",
-          "text": "The line meets the line "
+          "text": "A straight line through "
         },
         {
           "type": "inline_math",
-          "latex": "y=x"
+          "latex": "O"
         },
         {
           "type": "text",
-          "text": " at the point "
+          "text": ", "
         },
         {
           "type": "inline_math",
-          "latex": "P"
+          "latex": "y=mx"
         },
         {
           "type": "text",
-          "text": ". Find the "
+          "text": ", cuts triangle "
+        },
+        {
+          "type": "inline_math",
+          "latex": "OAB"
+        },
+        {
+          "type": "text",
+          "text": " into two parts. The part next to the "
         },
         {
           "type": "inline_math",
@@ -295,31 +271,29 @@
         },
         {
           "type": "text",
-          "text": "-coordinate of "
+          "text": "-axis has area 9 square units. Find "
         },
         {
           "type": "inline_math",
-          "latex": "P"
+          "latex": "m"
         },
         {
           "type": "text",
-          "text": ". Give your answer as a fraction."
+          "text": "."
         }
       ],
-      "marks": 2,
+      "marks": 3,
       "primary_outcome": "6.4",
       "secondary_outcomes": [],
       "response": {
-        "type": "algebraic_expression",
-        "comparison_mode": "symbolic_equivalence",
-        "canonical_expression": "18/5",
-        "canonical_latex": "\\frac{18}{5}",
-        "variables": [],
-        "domain_constraints": [],
-        "accepted_equivalents": [],
-        "checker_config": {
-          "form": "simplest_fraction"
-        }
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "1/3",
+        "canonical_latex": "\\frac{1}{3}",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
       },
       "hints": [
         {
@@ -327,7 +301,23 @@
           "content": [
             {
               "type": "text",
-              "text": "At "
+              "text": "The part next to the "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x"
+            },
+            {
+              "type": "text",
+              "text": "-axis is a triangle "
+            },
+            {
+              "type": "inline_math",
+              "latex": "OAP"
+            },
+            {
+              "type": "text",
+              "text": ", where "
             },
             {
               "type": "inline_math",
@@ -335,23 +325,23 @@
             },
             {
               "type": "text",
-              "text": ", "
+              "text": " is on "
             },
             {
               "type": "inline_math",
-              "latex": "y=x"
+              "latex": "AB"
             },
             {
               "type": "text",
-              "text": ", so put "
+              "text": ". Its base is "
             },
             {
               "type": "inline_math",
-              "latex": "y=x"
+              "latex": "OA"
             },
             {
               "type": "text",
-              "text": " into your rule."
+              "text": "."
             }
           ]
         },
@@ -360,15 +350,31 @@
           "content": [
             {
               "type": "text",
-              "text": "Solve "
+              "text": "Its height is the "
             },
             {
               "type": "inline_math",
-              "latex": "x=-\\frac{2}{3}x+6"
+              "latex": "y"
             },
             {
               "type": "text",
-              "text": "; multiply by 3 first."
+              "text": "-coordinate of "
+            },
+            {
+              "type": "inline_math",
+              "latex": "P"
+            },
+            {
+              "type": "text",
+              "text": ". Find it from the area, then find "
+            },
+            {
+              "type": "inline_math",
+              "latex": "P"
+            },
+            {
+              "type": "text",
+              "text": " on the line."
             }
           ]
         }
@@ -380,19 +386,78 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "3x=-2x+18"
+              "type": "inline_math",
+              "latex": "A=(9,\\,0)"
+            },
+            {
+              "type": "text",
+              "text": "; triangle "
+            },
+            {
+              "type": "inline_math",
+              "latex": "OAP"
+            },
+            {
+              "type": "text",
+              "text": " has area "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{1}{2}\\times9\\times y_P=9"
+            },
+            {
+              "type": "text",
+              "text": ", so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "y_P=2"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
         {
           "position": 2,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "inline_math",
+              "latex": "P"
+            },
+            {
+              "type": "text",
+              "text": " is on the line: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "2=-\\frac{2}{3}x+6"
+            },
+            {
+              "type": "text",
+              "text": ", so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "P=(6,\\,2)"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "position": 3,
           "mark_type": "A",
           "mark_value": 1,
           "content": [
             {
               "type": "display_math",
-              "latex": "x=\\frac{18}{5}"
+              "latex": "m=\\frac{2}{6}=\\frac{1}{3}"
             }
           ]
         }
@@ -411,6 +476,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten to be genuinely harder on 20 Dec 2026; needs re-approval before publishing again."
   }
 }

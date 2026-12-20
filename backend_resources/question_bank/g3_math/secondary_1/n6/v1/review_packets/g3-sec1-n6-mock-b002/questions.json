@@ -859,7 +859,7 @@
     "school_level": "secondary_1",
     "topic_code": "N6",
     "primary_outcome": "6.2",
-    "title": "Points on a straight-line graph",
+    "title": "Whole-number points on a line",
     "difficulty": 4,
     "calculator_allowed": false,
     "question_type": "structured",
@@ -867,27 +867,11 @@
     "stem": [
       {
         "type": "text",
-        "text": "The points "
+        "text": "A straight-line graph passes through the points "
       },
       {
         "type": "inline_math",
-        "latex": "(1,\\,7)"
-      },
-      {
-        "type": "text",
-        "text": ", "
-      },
-      {
-        "type": "inline_math",
-        "latex": "(3,\\,13)"
-      },
-      {
-        "type": "text",
-        "text": ", "
-      },
-      {
-        "type": "inline_math",
-        "latex": "(p,\\,22)"
+        "latex": "(0,\\,3)"
       },
       {
         "type": "text",
@@ -895,11 +879,11 @@
       },
       {
         "type": "inline_math",
-        "latex": "(8,\\,q)"
+        "latex": "(12,\\,11)"
       },
       {
         "type": "text",
-        "text": " all lie on the same straight-line graph."
+        "text": "."
       }
     ],
     "parts": [
@@ -909,15 +893,23 @@
         "prompt": [
           {
             "type": "text",
-            "text": "Find "
+            "text": "How many points with whole-number coordinates lie on the line from "
           },
           {
             "type": "inline_math",
-            "latex": "p"
+            "latex": "x=0"
           },
           {
             "type": "text",
-            "text": "."
+            "text": " to "
+          },
+          {
+            "type": "inline_math",
+            "latex": "x=12"
+          },
+          {
+            "type": "text",
+            "text": ", including both ends?"
           }
         ],
         "marks": 3,
@@ -926,8 +918,8 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "6",
-          "canonical_latex": "6",
+          "canonical_answer": "5",
+          "canonical_latex": "5",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
@@ -939,23 +931,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Find how much "
-              },
-              {
-                "type": "inline_math",
-                "latex": "y"
-              },
-              {
-                "type": "text",
-                "text": " goes up for each increase of 1 in "
-              },
-              {
-                "type": "inline_math",
-                "latex": "x"
-              },
-              {
-                "type": "text",
-                "text": "."
+                "text": "Find the equation of the line first."
               }
             ]
           },
@@ -964,19 +940,19 @@
             "content": [
               {
                 "type": "inline_math",
-                "latex": "y"
+                "latex": "y=3+\\frac{2}{3}x"
               },
               {
                 "type": "text",
-                "text": " goes up by 3 for each 1 across, so the rule is "
+                "text": " is a whole number only when "
               },
               {
                 "type": "inline_math",
-                "latex": "y=3x+4"
+                "latex": "x"
               },
               {
                 "type": "text",
-                "text": "."
+                "text": " is a multiple of 3."
               }
             ]
           }
@@ -991,7 +967,15 @@
               },
               {
                 "type": "inline_math",
-                "latex": "=\\frac{13-7}{3-1}=3"
+                "latex": "\\frac{11-3}{12}=\\frac{2}{3}"
+              },
+              {
+                "type": "text",
+                "text": ", so "
+              },
+              {
+                "type": "inline_math",
+                "latex": "y=\\frac{2}{3}x+3"
               },
               {
                 "type": "text",
@@ -1005,12 +989,24 @@
             "position": 2,
             "content": [
               {
+                "type": "inline_math",
+                "latex": "y"
+              },
+              {
                 "type": "text",
-                "text": "The rule is "
+                "text": " is whole exactly when "
               },
               {
                 "type": "inline_math",
-                "latex": "y=3x+4"
+                "latex": "x"
+              },
+              {
+                "type": "text",
+                "text": " is a multiple of 3: "
+              },
+              {
+                "type": "inline_math",
+                "latex": "x=0,3,6,9,12"
               },
               {
                 "type": "text",
@@ -1024,8 +1020,8 @@
             "position": 3,
             "content": [
               {
-                "type": "display_math",
-                "latex": "3p+4=22\\;\\Rightarrow\\;p=6"
+                "type": "text",
+                "text": "5 points."
               }
             ],
             "mark_type": "A",
@@ -1039,25 +1035,33 @@
         "prompt": [
           {
             "type": "text",
-            "text": "Find "
+            "text": "The line is extended. Find the "
           },
           {
             "type": "inline_math",
-            "latex": "q"
+            "latex": "x"
           },
           {
             "type": "text",
-            "text": "."
+            "text": "-coordinate of the first point with whole-number coordinates on the line where "
+          },
+          {
+            "type": "inline_math",
+            "latex": "y"
+          },
+          {
+            "type": "text",
+            "text": " is greater than 100."
           }
         ],
-        "marks": 1,
+        "marks": 3,
         "primary_outcome": "6.2",
         "secondary_outcomes": [],
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "28",
-          "canonical_latex": "28",
+          "canonical_answer": "147",
+          "canonical_latex": "147",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
@@ -1069,11 +1073,19 @@
             "content": [
               {
                 "type": "text",
-                "text": "Use "
+                "text": "Write "
               },
               {
                 "type": "inline_math",
-                "latex": "y=3x+4"
+                "latex": "x=3t"
+              },
+              {
+                "type": "text",
+                "text": "; then "
+              },
+              {
+                "type": "inline_math",
+                "latex": "y=2t+3"
               },
               {
                 "type": "text",
@@ -1085,16 +1097,12 @@
             "stage": 2,
             "content": [
               {
-                "type": "text",
-                "text": "Put "
-              },
-              {
                 "type": "inline_math",
-                "latex": "x=8"
+                "latex": "y"
               },
               {
                 "type": "text",
-                "text": "."
+                "text": " goes up in steps of 2, and it is always odd."
               }
             ]
           }
@@ -1104,112 +1112,24 @@
             "position": 1,
             "content": [
               {
-                "type": "display_math",
-                "latex": "q=3(8)+4=28"
-              }
-            ],
-            "mark_type": "B",
-            "mark_value": 1
-          }
-        ]
-      },
-      {
-        "position": 3,
-        "label": "c",
-        "prompt": [
-          {
-            "type": "text",
-            "text": "The point "
-          },
-          {
-            "type": "inline_math",
-            "latex": "(r,\\,2r)"
-          },
-          {
-            "type": "text",
-            "text": " also lies on the graph. Find "
-          },
-          {
-            "type": "inline_math",
-            "latex": "r"
-          },
-          {
-            "type": "text",
-            "text": "."
-          }
-        ],
-        "marks": 2,
-        "primary_outcome": "6.2",
-        "secondary_outcomes": [],
-        "response": {
-          "type": "numeric",
-          "comparison_mode": "exact_numeric",
-          "canonical_answer": "-4",
-          "canonical_latex": "-4",
-          "accepted_answers": [],
-          "absolute_tolerance": null,
-          "rounding_precision": null,
-          "unit": null
-        },
-        "hints": [
-          {
-            "stage": 1,
-            "content": [
-              {
                 "type": "text",
-                "text": "Put "
+                "text": "Whole-number points: "
               },
               {
                 "type": "inline_math",
-                "latex": "x=r"
+                "latex": "x=3t"
               },
               {
                 "type": "text",
-                "text": " and "
+                "text": ", "
               },
               {
                 "type": "inline_math",
-                "latex": "y=2r"
-              },
-              {
-                "type": "text",
-                "text": " into "
-              },
-              {
-                "type": "inline_math",
-                "latex": "y=3x+4"
+                "latex": "y=2t+3"
               },
               {
                 "type": "text",
                 "text": "."
-              }
-            ]
-          },
-          {
-            "stage": 2,
-            "content": [
-              {
-                "type": "text",
-                "text": "Solve "
-              },
-              {
-                "type": "inline_math",
-                "latex": "2r=3r+4"
-              },
-              {
-                "type": "text",
-                "text": "."
-              }
-            ]
-          }
-        ],
-        "solution": [
-          {
-            "position": 1,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "2r=3r+4"
               }
             ],
             "mark_type": "M",
@@ -1219,8 +1139,51 @@
             "position": 2,
             "content": [
               {
-                "type": "display_math",
-                "latex": "r=-4"
+                "type": "inline_math",
+                "latex": "2t+3>100"
+              },
+              {
+                "type": "text",
+                "text": " gives "
+              },
+              {
+                "type": "inline_math",
+                "latex": "t>48.5"
+              },
+              {
+                "type": "text",
+                "text": ", so "
+              },
+              {
+                "type": "inline_math",
+                "latex": "t=49"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 3,
+            "content": [
+              {
+                "type": "inline_math",
+                "latex": "x=147"
+              },
+              {
+                "type": "text",
+                "text": " (the point is "
+              },
+              {
+                "type": "inline_math",
+                "latex": "(147,\\,101)"
+              },
+              {
+                "type": "text",
+                "text": ")."
               }
             ],
             "mark_type": "A",
@@ -1241,7 +1204,7 @@
       "authored_by": "Claude",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": null
+      "review_notes": "Rewritten to be genuinely harder on 20 Dec 2026; needs re-approval before publishing again."
     }
   },
   {

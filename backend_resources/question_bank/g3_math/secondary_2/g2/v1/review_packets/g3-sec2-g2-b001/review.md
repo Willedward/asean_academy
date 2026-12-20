@@ -227,7 +227,7 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
 
-## g2-l4-503 — Centre of enlargement on a line
+## g2-l4-503 — Whole-number centres of enlargement
 
 [Open this question in the HTML preview](index.html#g2-l4-503)
 

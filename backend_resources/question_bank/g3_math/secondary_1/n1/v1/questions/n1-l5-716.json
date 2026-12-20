@@ -8,14 +8,14 @@
   "topic_code": "N1",
   "primary_outcome": "1.1",
   "title": "Lockers in a corridor",
-  "difficulty": 5,
+  "difficulty": 4,
   "calculator_allowed": false,
   "question_type": "structured",
   "status": "draft",
   "stem": [
     {
       "type": "text",
-      "text": "A corridor has 100 closed lockers, numbered 1 to 100. Student 1 opens every locker. Student 2 changes every 2nd locker (closing it if open, opening it if closed). Student 3 changes every 3rd locker, and so on, until student 100 changes locker 100."
+      "text": "A corridor has 100 closed lockers, numbered 1 to 100. Student 1 opens every locker. Student 2 changes every 2nd locker (closing it if it is open, opening it if it is closed). Student 3 changes every 3rd locker, and so on, until student 100 changes locker 100."
     }
   ],
   "parts": [
@@ -47,7 +47,16 @@
           "content": [
             {
               "type": "text",
-              "text": "Locker 36 is changed by student "
+              "text": "Which students change locker 36?"
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Student "
             },
             {
               "type": "inline_math",
@@ -55,7 +64,7 @@
             },
             {
               "type": "text",
-              "text": " exactly when "
+              "text": " changes locker 36 exactly when "
             },
             {
               "type": "inline_math",
@@ -64,19 +73,6 @@
             {
               "type": "text",
               "text": " is a factor of 36."
-            }
-          ]
-        },
-        {
-          "stage": 2,
-          "content": [
-            {
-              "type": "inline_math",
-              "latex": "36=2^2\\times3^2"
-            },
-            {
-              "type": "text",
-              "text": ". List or count its factors."
             }
           ]
         }
@@ -89,7 +85,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Factors: 1, 2, 3, 4, 6, 9, 12, 18, 36."
+              "text": "Locker 36 is changed by each student whose number is a factor of 36."
             }
           ]
         },
@@ -100,7 +96,7 @@
           "content": [
             {
               "type": "text",
-              "text": "9 times."
+              "text": "1, 2, 3, 4, 6, 9, 12, 18, 36: 9 times."
             }
           ]
         }
@@ -134,7 +130,7 @@
           "content": [
             {
               "type": "text",
-              "text": "A locker ends up open if it is changed an odd number of times."
+              "text": "A locker ends open when it has been changed an odd number of times."
             }
           ]
         },
@@ -143,7 +139,23 @@
           "content": [
             {
               "type": "text",
-              "text": "Factors come in pairs, except when a number is a perfect square."
+              "text": "Factors come in pairs "
+            },
+            {
+              "type": "inline_math",
+              "latex": "k"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{n}{k}"
+            },
+            {
+              "type": "text",
+              "text": ". When can the number of factors be odd?"
             }
           ]
         }
@@ -156,7 +168,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Open lockers have an odd number of factors."
+              "text": "A locker ends open when it has an odd number of factors."
             }
           ]
         },
@@ -167,7 +179,39 @@
           "content": [
             {
               "type": "text",
-              "text": "Only perfect squares have an odd number of factors."
+              "text": "Factors pair up as "
+            },
+            {
+              "type": "inline_math",
+              "latex": "k"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{n}{k}"
+            },
+            {
+              "type": "text",
+              "text": "; the count is odd only if one pair is a repeat, "
+            },
+            {
+              "type": "inline_math",
+              "latex": "k=\\frac{n}{k}"
+            },
+            {
+              "type": "text",
+              "text": ", so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "n"
+            },
+            {
+              "type": "text",
+              "text": " is a perfect square."
             }
           ]
         },
@@ -178,7 +222,7 @@
           "content": [
             {
               "type": "text",
-              "text": "The squares 1, 4, 9, …, 100: 10 lockers."
+              "text": "1, 4, 9, …, 100: 10 lockers."
             }
           ]
         }
@@ -190,7 +234,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Find the greatest number of times any one locker is changed."
+          "text": "How many lockers are changed exactly 3 times?"
         }
       ],
       "marks": 2,
@@ -199,8 +243,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "12",
-        "canonical_latex": "12",
+        "canonical_answer": "4",
+        "canonical_latex": "4",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -212,7 +256,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Look for numbers up to 100 with many small prime factors, such as 60, 72, 90 or 96."
+              "text": "From part (b), a number with an odd number of factors is a perfect square."
             }
           ]
         },
@@ -220,20 +264,40 @@
           "stage": 2,
           "content": [
             {
-              "type": "inline_math",
-              "latex": "60=2^2\\times3\\times5"
-            },
-            {
               "type": "text",
-              "text": " has "
+              "text": "If "
             },
             {
               "type": "inline_math",
-              "latex": "3\\times2\\times2"
+              "latex": "n=m^2"
             },
             {
               "type": "text",
-              "text": " factors."
+              "text": " has exactly three factors 1, "
+            },
+            {
+              "type": "inline_math",
+              "latex": "m"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "n"
+            },
+            {
+              "type": "text",
+              "text": ", what must "
+            },
+            {
+              "type": "inline_math",
+              "latex": "m"
+            },
+            {
+              "type": "text",
+              "text": " be?"
             }
           ]
         }
@@ -246,15 +310,31 @@
           "content": [
             {
               "type": "text",
-              "text": "For example "
+              "text": "Exactly 3 factors means 1, "
             },
             {
               "type": "inline_math",
-              "latex": "60"
+              "latex": "m"
             },
             {
               "type": "text",
-              "text": ": 1, 2, 3, 4, 5, 6, 10, 12, 15, 20, 30, 60."
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "m^2"
+            },
+            {
+              "type": "text",
+              "text": " only, so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "m"
+            },
+            {
+              "type": "text",
+              "text": " is prime."
             }
           ]
         },
@@ -264,8 +344,12 @@
           "mark_value": 1,
           "content": [
             {
+              "type": "inline_math",
+              "latex": "2^2,3^2,5^2,7^2"
+            },
+            {
               "type": "text",
-              "text": "12 times (no number up to 100 has more factors)."
+              "text": ": 4 lockers."
             }
           ]
         }
@@ -284,6 +368,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten on 20 Dec 2026 (stage 3) and relabelled after an independent audit; needs re-approval before publishing."
   }
 }

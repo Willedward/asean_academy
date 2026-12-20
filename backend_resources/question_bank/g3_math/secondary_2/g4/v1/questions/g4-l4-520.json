@@ -7,12 +7,65 @@
   "school_level": "secondary_2",
   "topic_code": "G4",
   "primary_outcome": "4.2",
-  "title": "Which sides make a right angle?",
+  "title": "Right angles with a point on the x-axis",
   "difficulty": 4,
   "calculator_allowed": false,
   "question_type": "structured",
   "status": "draft",
-  "stem": [],
+  "stem": [
+    {
+      "type": "text",
+      "text": "The points "
+    },
+    {
+      "type": "inline_math",
+      "latex": "A(1,2)"
+    },
+    {
+      "type": "text",
+      "text": " and "
+    },
+    {
+      "type": "inline_math",
+      "latex": "B(9,6)"
+    },
+    {
+      "type": "text",
+      "text": " are fixed. The point "
+    },
+    {
+      "type": "inline_math",
+      "latex": "C(k,0)"
+    },
+    {
+      "type": "text",
+      "text": " lies on the "
+    },
+    {
+      "type": "inline_math",
+      "latex": "x"
+    },
+    {
+      "type": "text",
+      "text": "-axis. For some values of "
+    },
+    {
+      "type": "inline_math",
+      "latex": "k"
+    },
+    {
+      "type": "text",
+      "text": ", triangle "
+    },
+    {
+      "type": "inline_math",
+      "latex": "ABC"
+    },
+    {
+      "type": "text",
+      "text": " is right-angled."
+    }
+  ],
   "parts": [
     {
       "position": 1,
@@ -20,39 +73,23 @@
       "prompt": [
         {
           "type": "text",
-          "text": "A triangle has sides "
+          "text": "Find the sum of all the values of "
         },
         {
           "type": "inline_math",
-          "latex": "x"
+          "latex": "k"
         },
         {
           "type": "text",
-          "text": " cm, "
+          "text": " for which triangle "
         },
         {
           "type": "inline_math",
-          "latex": "(x+7)"
+          "latex": "ABC"
         },
         {
           "type": "text",
-          "text": " cm and "
-        },
-        {
-          "type": "inline_math",
-          "latex": "(x+8)"
-        },
-        {
-          "type": "text",
-          "text": " cm. It is a right-angled triangle. Find "
-        },
-        {
-          "type": "inline_math",
-          "latex": "x"
-        },
-        {
-          "type": "text",
-          "text": "."
+          "text": " is right-angled."
         }
       ],
       "marks": 4,
@@ -61,8 +98,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "5",
-        "canonical_latex": "5",
+        "canonical_answer": "24",
+        "canonical_latex": "24",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -74,15 +111,63 @@
           "content": [
             {
               "type": "text",
-              "text": "The longest side, "
+              "text": "The right angle could be at "
             },
             {
               "type": "inline_math",
-              "latex": "x+8"
+              "latex": "A"
             },
             {
               "type": "text",
-              "text": ", must be the hypotenuse."
+              "text": ", at "
+            },
+            {
+              "type": "inline_math",
+              "latex": "B"
+            },
+            {
+              "type": "text",
+              "text": " or at "
+            },
+            {
+              "type": "inline_math",
+              "latex": "C"
+            },
+            {
+              "type": "text",
+              "text": ". Write "
+            },
+            {
+              "type": "inline_math",
+              "latex": "AB^2"
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "inline_math",
+              "latex": "AC^2"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "BC^2"
+            },
+            {
+              "type": "text",
+              "text": " in terms of "
+            },
+            {
+              "type": "inline_math",
+              "latex": "k"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -91,23 +176,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Solve "
-            },
-            {
-              "type": "inline_math",
-              "latex": "x^2+(x+7)^2=(x+8)^2"
-            },
-            {
-              "type": "text",
-              "text": ". It simplifies to "
-            },
-            {
-              "type": "inline_math",
-              "latex": "x^2-2x-15=0"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": "For each vertex, the square of the opposite side equals the sum of the squares of the other two. One case gives a quadratic equation."
             }
           ]
         }
@@ -119,8 +188,28 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "x^2+(x+7)^2=(x+8)^2"
+              "type": "inline_math",
+              "latex": "AB^2=80"
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "inline_math",
+              "latex": "AC^2=(k-1)^2+4"
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "inline_math",
+              "latex": "BC^2=(k-9)^2+36"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -130,8 +219,56 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "x^2+14x+49+x^2=x^2+16x+64,\\quad x^2-2x-15=0"
+              "type": "text",
+              "text": "Right angle at "
+            },
+            {
+              "type": "inline_math",
+              "latex": "A"
+            },
+            {
+              "type": "text",
+              "text": ": "
+            },
+            {
+              "type": "inline_math",
+              "latex": "BC^2=AB^2+AC^2"
+            },
+            {
+              "type": "text",
+              "text": " simplifies to a linear equation, giving "
+            },
+            {
+              "type": "inline_math",
+              "latex": "C=(2,0)"
+            },
+            {
+              "type": "text",
+              "text": ". Right angle at "
+            },
+            {
+              "type": "inline_math",
+              "latex": "B"
+            },
+            {
+              "type": "text",
+              "text": ": "
+            },
+            {
+              "type": "inline_math",
+              "latex": "AC^2=AB^2+BC^2"
+            },
+            {
+              "type": "text",
+              "text": " gives "
+            },
+            {
+              "type": "inline_math",
+              "latex": "C=(12,0)"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -141,8 +278,40 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "(x-5)(x+3)=0"
+              "type": "text",
+              "text": "Right angle at "
+            },
+            {
+              "type": "inline_math",
+              "latex": "C"
+            },
+            {
+              "type": "text",
+              "text": ": "
+            },
+            {
+              "type": "inline_math",
+              "latex": "AC^2+BC^2=AB^2"
+            },
+            {
+              "type": "text",
+              "text": " simplifies to a quadratic with roots 3 and 7, so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "C=(3,0)"
+            },
+            {
+              "type": "text",
+              "text": " or "
+            },
+            {
+              "type": "inline_math",
+              "latex": "C=(7,0)"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -152,20 +321,8 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "inline_math",
-              "latex": "x>0"
-            },
-            {
-              "type": "text",
-              "text": ", so "
-            },
-            {
-              "type": "inline_math",
-              "latex": "x=5"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "type": "display_math",
+              "latex": "2+12+3+7=24"
             }
           ]
         }
@@ -184,6 +341,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten on 20 Dec 2026 (stage 3); difficulty 4 after independent audit; needs re-approval before publishing again."
   }
 }

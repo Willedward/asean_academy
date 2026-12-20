@@ -7,7 +7,7 @@
   "school_level": "secondary_2",
   "topic_code": "G5",
   "primary_outcome": "5.6",
-  "title": "A sphere cut in half",
+  "title": "A cone inside a sphere",
   "difficulty": 4,
   "calculator_allowed": false,
   "question_type": "structured",
@@ -15,7 +15,7 @@
   "stem": [
     {
       "type": "text",
-      "text": "The volume of a solid sphere, in cm³, is twice its surface area, in cm²."
+      "text": "A solid cone has base radius 8 cm and height 16 cm. Its vertex and the whole circle of its base lie on the surface of a sphere."
     }
   ],
   "parts": [
@@ -34,8 +34,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "6",
-        "canonical_latex": "6",
+        "canonical_answer": "10",
+        "canonical_latex": "10",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -53,15 +53,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Set "
-            },
-            {
-              "type": "inline_math",
-              "latex": "\\frac{4}{3}\\pi r^3=2\\times4\\pi r^2"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": "Draw the cross-section through the vertex and the centre of the base. The centre of the sphere lies on the cone's axis."
             }
           ]
         },
@@ -70,15 +62,23 @@
           "content": [
             {
               "type": "text",
-              "text": "Divide both sides by "
+              "text": "If the sphere's radius is "
             },
             {
               "type": "inline_math",
-              "latex": "\\pi r^2"
+              "latex": "R"
             },
             {
               "type": "text",
-              "text": "."
+              "text": ", its centre is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "16-R"
+            },
+            {
+              "type": "text",
+              "text": " cm above the centre of the base. Join the centre to the edge of the base."
             }
           ]
         }
@@ -90,8 +90,32 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "\\frac{4}{3}\\pi r^3=8\\pi r^2"
+              "type": "text",
+              "text": "The centre "
+            },
+            {
+              "type": "inline_math",
+              "latex": "O"
+            },
+            {
+              "type": "text",
+              "text": " of the sphere is on the axis, "
+            },
+            {
+              "type": "inline_math",
+              "latex": "R"
+            },
+            {
+              "type": "text",
+              "text": " cm below the vertex, so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "16-R"
+            },
+            {
+              "type": "text",
+              "text": " cm above the centre of the base."
             }
           ]
         },
@@ -101,8 +125,28 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "\\frac{4}{3}r=8"
+              "type": "inline_math",
+              "latex": "O"
+            },
+            {
+              "type": "text",
+              "text": " is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "R"
+            },
+            {
+              "type": "text",
+              "text": " cm from the edge of the base: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "(16-R)^2+8^2=R^2"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -112,8 +156,20 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "r=6"
+              "type": "inline_math",
+              "latex": "256-32R+64=0"
+            },
+            {
+              "type": "text",
+              "text": ", so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "R=10"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         }
@@ -125,15 +181,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "The sphere is cut into two equal hemispheres. Find the total surface area of the two hemispheres. Leave your answer in terms of "
-        },
-        {
-          "type": "inline_math",
-          "latex": "\\pi"
-        },
-        {
-          "type": "text",
-          "text": "."
+          "text": "What fraction of the volume of the sphere does the cone take up? Give your answer as a fraction in its simplest form."
         }
       ],
       "marks": 2,
@@ -141,13 +189,15 @@
       "secondary_outcomes": [],
       "response": {
         "type": "algebraic_expression",
-        "comparison_mode": "exact_surd",
-        "canonical_expression": "216\\pi",
-        "canonical_latex": "216\\pi",
+        "comparison_mode": "symbolic_equivalence",
+        "canonical_expression": "32/125",
+        "canonical_latex": "\\frac{32}{125}",
         "variables": [],
         "domain_constraints": [],
         "accepted_equivalents": [],
-        "checker_config": {}
+        "checker_config": {
+          "form": "simplest_fraction"
+        }
       },
       "hints": [
         {
@@ -155,19 +205,11 @@
           "content": [
             {
               "type": "text",
-              "text": "Each hemisphere has a curved surface "
+              "text": "Find the volume of the cone and the volume of the sphere, both in terms of "
             },
             {
               "type": "inline_math",
-              "latex": "2\\pi r^2"
-            },
-            {
-              "type": "text",
-              "text": " and a new flat face "
-            },
-            {
-              "type": "inline_math",
-              "latex": "\\pi r^2"
+              "latex": "\\pi"
             },
             {
               "type": "text",
@@ -180,7 +222,23 @@
           "content": [
             {
               "type": "text",
-              "text": "Double the total for one hemisphere."
+              "text": "Cone: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{1}{3}\\pi\\times8^2\\times16"
+            },
+            {
+              "type": "text",
+              "text": ". Sphere: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{4}{3}\\pi\\times10^3"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         }
@@ -192,16 +250,8 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "text",
-              "text": "One hemisphere: "
-            },
-            {
-              "type": "inline_math",
-              "latex": "3\\pi(6)^2=108\\pi"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "type": "display_math",
+              "latex": "\\frac{\\frac{1}{3}\\pi\\times64\\times16}{\\frac{4}{3}\\pi\\times1\\,000}=\\frac{1\\,024}{4\\,000}"
             }
           ]
         },
@@ -212,7 +262,7 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "2\\times108\\pi=216\\pi"
+              "latex": "\\frac{32}{125}"
             }
           ]
         }
@@ -231,6 +281,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten on 20 Dec 2026 (stage 3); difficulty 4 after independent audit; needs re-approval before publishing again."
   }
 }

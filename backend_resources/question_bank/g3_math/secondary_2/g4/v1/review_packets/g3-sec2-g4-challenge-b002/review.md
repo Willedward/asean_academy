@@ -7,7 +7,7 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 - Editorial reviewer:
 - Review date:
 
-## g4-l4-519 — A slipping ladder
+## g4-l4-519 — A rope pegged to the ground
 
 [Open this question in the HTML preview](index.html#g4-l4-519)
 
@@ -23,13 +23,13 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 [Open this question in the HTML preview](index.html#g4-l5-508)
 
 - Outcome: `4.1`
-- Difficulty: `5`
+- Difficulty: `4`
 - Marks: `6`
 - Mathematics decision: `pending`
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
 
-## g4-l4-520 — Which sides make a right angle?
+## g4-l4-520 — Right angles with a point on the x-axis
 
 [Open this question in the HTML preview](index.html#g4-l4-520)
 
@@ -40,7 +40,7 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
 
-## g4-l4-521 — A perimeter from a tangent
+## g4-l4-521 — Half the angle of elevation
 
 [Open this question in the HTML preview](index.html#g4-l4-521)
 

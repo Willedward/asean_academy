@@ -7,12 +7,12 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 - Editorial reviewer:
 - Review date:
 
-## n2-l4-701 — Scaling a recipe
+## n2-l4-701 — Which ingredient runs out
 
 [Open this question in the HTML preview](index.html#n2-l4-701)
 
 - Outcome: `2.1`
-- Difficulty: `4`
+- Difficulty: `3`
 - Marks: `5`
 - Mathematics decision: `pending`
 - Editorial decision: `pending`
@@ -29,12 +29,12 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
 
-## n2-l4-703 — Changing a rectangle
+## n2-l4-703 — Swapping fruit
 
 [Open this question in the HTML preview](index.html#n2-l4-703)
 
 - Outcome: `2.2`
-- Difficulty: `4`
+- Difficulty: `2`
 - Marks: `5`
 - Mathematics decision: `pending`
 - Editorial decision: `pending`

@@ -7,8 +7,8 @@
   "school_level": "secondary_1",
   "topic_code": "N2",
   "primary_outcome": "2.1",
-  "title": "Linking two ratios with fractions",
-  "difficulty": 4,
+  "title": "A will that does not add up",
+  "difficulty": 3,
   "calculator_allowed": false,
   "question_type": "structured",
   "status": "draft",
@@ -20,55 +20,39 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Three numbers "
+          "text": "A will says that some gold coins are to be shared among three children: the eldest gets "
         },
         {
           "type": "inline_math",
-          "latex": "x"
+          "latex": "\\frac{1}{2}"
         },
         {
           "type": "text",
-          "text": ", "
+          "text": " of the coins, the middle child "
         },
         {
           "type": "inline_math",
-          "latex": "y"
+          "latex": "\\frac{1}{3}"
         },
         {
           "type": "text",
-          "text": " and "
+          "text": " and the youngest "
         },
         {
           "type": "inline_math",
-          "latex": "z"
+          "latex": "\\frac{1}{9}"
         },
         {
           "type": "text",
-          "text": " satisfy "
+          "text": ". These fractions do not add up to 1, so instead all the coins are shared in the ratio "
         },
         {
           "type": "inline_math",
-          "latex": "x:y=\\frac{2}{3}:\\frac{3}{4}"
+          "latex": "\\frac{1}{2}:\\frac{1}{3}:\\frac{1}{9}"
         },
         {
           "type": "text",
-          "text": " and "
-        },
-        {
-          "type": "inline_math",
-          "latex": "y:z=1.5:2"
-        },
-        {
-          "type": "text",
-          "text": ". Their sum is 116. Find "
-        },
-        {
-          "type": "inline_math",
-          "latex": "z"
-        },
-        {
-          "type": "text",
-          "text": "."
+          "text": ". The youngest child then gets 4 more coins than the will said. How many coins are there?"
         }
       ],
       "marks": 5,
@@ -77,8 +61,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "48",
-        "canonical_latex": "48",
+        "canonical_answer": "612",
+        "canonical_latex": "612",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -90,23 +74,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Write each ratio with whole numbers: "
-            },
-            {
-              "type": "inline_math",
-              "latex": "x:y=8:9"
-            },
-            {
-              "type": "text",
-              "text": " and "
-            },
-            {
-              "type": "inline_math",
-              "latex": "y:z=3:4"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": "Write the ratio with whole numbers. What fraction of the coins does the youngest get now?"
             }
           ]
         },
@@ -115,31 +83,15 @@
           "content": [
             {
               "type": "text",
-              "text": "Make the "
+              "text": "Compare that fraction with "
             },
             {
               "type": "inline_math",
-              "latex": "y"
+              "latex": "\\frac{1}{9}"
             },
             {
               "type": "text",
-              "text": " terms match: "
-            },
-            {
-              "type": "inline_math",
-              "latex": "y:z=9:12"
-            },
-            {
-              "type": "text",
-              "text": ", so "
-            },
-            {
-              "type": "inline_math",
-              "latex": "x:y:z=8:9:12"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": ". The difference is 4 coins."
             }
           ]
         }
@@ -151,12 +103,16 @@
           "mark_value": 1,
           "content": [
             {
+              "type": "text",
+              "text": "Multiply by 18: "
+            },
+            {
               "type": "inline_math",
-              "latex": "x:y=8:9"
+              "latex": "\\frac{1}{2}:\\frac{1}{3}:\\frac{1}{9}=9:6:2"
             },
             {
               "type": "text",
-              "text": " (multiply by 12)."
+              "text": ", which is 17 parts."
             }
           ]
         },
@@ -166,8 +122,20 @@
           "mark_value": 1,
           "content": [
             {
+              "type": "text",
+              "text": "The youngest gets "
+            },
+            {
               "type": "inline_math",
-              "latex": "y:z=3:4=9:12"
+              "latex": "\\frac{2}{17}"
+            },
+            {
+              "type": "text",
+              "text": " of the coins instead of "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{1}{9}"
             },
             {
               "type": "text",
@@ -181,12 +149,8 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "inline_math",
-              "latex": "x:y:z=8:9:12"
-            },
-            {
-              "type": "text",
-              "text": ", 29 parts in all."
+              "type": "display_math",
+              "latex": "\\frac{2}{17}-\\frac{1}{9}=\\frac{18-17}{153}=\\frac{1}{153}"
             }
           ]
         },
@@ -197,15 +161,15 @@
           "content": [
             {
               "type": "text",
-              "text": "One part is "
+              "text": "So "
             },
             {
               "type": "inline_math",
-              "latex": "116\\div29=4"
+              "latex": "\\frac{1}{153}"
             },
             {
               "type": "text",
-              "text": "."
+              "text": " of the coins is 4 coins."
             }
           ]
         },
@@ -215,8 +179,12 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "z=12\\times4=48"
+              "type": "inline_math",
+              "latex": "153\\times4=612"
+            },
+            {
+              "type": "text",
+              "text": " coins."
             }
           ]
         }
@@ -235,6 +203,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten on 20 Dec 2026 (stage 3) and relabelled after an independent audit; needs re-approval before publishing."
   }
 }

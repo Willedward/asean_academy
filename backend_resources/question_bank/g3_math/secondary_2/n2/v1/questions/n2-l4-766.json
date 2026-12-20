@@ -7,31 +7,23 @@
   "school_level": "secondary_2",
   "topic_code": "N2",
   "primary_outcome": "2.4",
-  "title": "A nature reserve",
-  "difficulty": 4,
+  "title": "A road crew that speeds up",
+  "difficulty": 3,
   "calculator_allowed": false,
   "question_type": "structured",
   "status": "draft",
   "stem": [
     {
       "type": "text",
-      "text": "On a map with scale "
+      "text": "A road crew planned to build a 6 km road in 20 days. After 5 days, exactly "
     },
     {
       "type": "inline_math",
-      "latex": "1:n"
+      "latex": "\\frac{1}{4}"
     },
     {
       "type": "text",
-      "text": ", a rectangular nature reserve has an area of 8 cm². Its length on the map is twice its width. The actual area of the reserve is "
-    },
-    {
-      "type": "inline_math",
-      "latex": "0.72"
-    },
-    {
-      "type": "text",
-      "text": " km²."
+      "text": " of the road was built, as planned. Then 2 more workers joined, and the road was finished 5 days early. All workers work at the same rate."
     }
   ],
   "parts": [
@@ -41,25 +33,17 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Find "
-        },
-        {
-          "type": "inline_math",
-          "latex": "n"
-        },
-        {
-          "type": "text",
-          "text": "."
+          "text": "How many workers were in the crew at the start?"
         }
       ],
       "marks": 3,
-      "primary_outcome": "2.4",
+      "primary_outcome": "2.5",
       "secondary_outcomes": [],
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "30000",
-        "canonical_latex": "30\\,000",
+        "canonical_answer": "4",
+        "canonical_latex": "4",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -71,7 +55,131 @@
           "content": [
             {
               "type": "text",
-              "text": "Find the actual area that 1 cm² on the map stands for."
+              "text": "Without the extra workers, the remaining "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{3}{4}"
+            },
+            {
+              "type": "text",
+              "text": " would have taken 15 more days."
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "With 2 more workers it took "
+            },
+            {
+              "type": "inline_math",
+              "latex": "20-5-5=10"
+            },
+            {
+              "type": "text",
+              "text": " days. The number of days is inversely proportional to the number of workers."
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "The remaining "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{3}{4}"
+            },
+            {
+              "type": "text",
+              "text": " would take "
+            },
+            {
+              "type": "inline_math",
+              "latex": "w"
+            },
+            {
+              "type": "text",
+              "text": " workers 15 days, but took "
+            },
+            {
+              "type": "inline_math",
+              "latex": "w+2"
+            },
+            {
+              "type": "text",
+              "text": " workers 10 days."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "display_math",
+              "latex": "15w=10(w+2)"
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "mark_type": "A",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "display_math",
+              "latex": "w=4"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "position": 2,
+      "label": "b",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "On a map, a lake has an area of 1.5 cm² and its actual area is 6 km². How long is the 6 km road on this map?"
+        }
+      ],
+      "marks": 3,
+      "primary_outcome": "2.4",
+      "secondary_outcomes": [],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "3",
+        "canonical_latex": "3",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": {
+          "canonical": "cm",
+          "accepted": [
+            "cm"
+          ],
+          "required": false
+        }
+      },
+      "hints": [
+        {
+          "stage": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Find what 1 cm² on the map stands for, then what 1 cm stands for."
             }
           ]
         },
@@ -84,19 +192,11 @@
             },
             {
               "type": "inline_math",
-              "latex": "0.09"
+              "latex": "6\\div1.5=4"
             },
             {
               "type": "text",
-              "text": " km², so 1 cm stands for "
-            },
-            {
-              "type": "inline_math",
-              "latex": "0.3"
-            },
-            {
-              "type": "text",
-              "text": " km."
+              "text": " km²."
             }
           ]
         }
@@ -113,7 +213,7 @@
             },
             {
               "type": "inline_math",
-              "latex": "0.72\\div8=0.09"
+              "latex": "\\frac{6}{1.5}=4"
             },
             {
               "type": "text",
@@ -128,23 +228,15 @@
           "content": [
             {
               "type": "text",
-              "text": "1 cm stands for "
+              "text": "So 1 cm stands for "
             },
             {
               "type": "inline_math",
-              "latex": "0.3"
+              "latex": "\\sqrt4=2"
             },
             {
               "type": "text",
-              "text": " km "
-            },
-            {
-              "type": "inline_math",
-              "latex": "=30\\,000"
-            },
-            {
-              "type": "text",
-              "text": " cm."
+              "text": " km."
             }
           ]
         },
@@ -154,128 +246,16 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "n=30\\,000"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "position": 2,
-      "label": "b",
-      "prompt": [
-        {
-          "type": "text",
-          "text": "Find the actual perimeter of the reserve, in km."
-        }
-      ],
-      "marks": 3,
-      "primary_outcome": "2.4",
-      "secondary_outcomes": [],
-      "response": {
-        "type": "numeric",
-        "comparison_mode": "exact_numeric",
-        "canonical_answer": "3.6",
-        "canonical_latex": "3.6",
-        "accepted_answers": [],
-        "absolute_tolerance": null,
-        "rounding_precision": null,
-        "unit": {
-          "canonical": "km",
-          "accepted": [
-            "km"
-          ],
-          "required": false
-        }
-      },
-      "hints": [
-        {
-          "stage": 1,
-          "content": [
-            {
               "type": "text",
-              "text": "Let the width on the map be "
+              "text": "Road: "
             },
             {
               "type": "inline_math",
-              "latex": "w"
-            },
-            {
-              "type": "text",
-              "text": " cm, so "
-            },
-            {
-              "type": "inline_math",
-              "latex": "2w\\times w=8"
-            },
-            {
-              "type": "text",
-              "text": "."
-            }
-          ]
-        },
-        {
-          "stage": 2,
-          "content": [
-            {
-              "type": "text",
-              "text": "Find the perimeter on the map, then use the scale."
-            }
-          ]
-        }
-      ],
-      "solution": [
-        {
-          "position": 1,
-          "mark_type": "M",
-          "mark_value": 1,
-          "content": [
-            {
-              "type": "inline_math",
-              "latex": "2w^2=8"
-            },
-            {
-              "type": "text",
-              "text": ", so "
-            },
-            {
-              "type": "inline_math",
-              "latex": "w=2"
-            },
-            {
-              "type": "text",
-              "text": " and the length is 4 cm."
-            }
-          ]
-        },
-        {
-          "position": 2,
-          "mark_type": "M",
-          "mark_value": 1,
-          "content": [
-            {
-              "type": "text",
-              "text": "Perimeter on the map: "
-            },
-            {
-              "type": "inline_math",
-              "latex": "2(4+2)=12"
+              "latex": "6\\div2=3"
             },
             {
               "type": "text",
               "text": " cm."
-            }
-          ]
-        },
-        {
-          "position": 3,
-          "mark_type": "A",
-          "mark_value": 1,
-          "content": [
-            {
-              "type": "display_math",
-              "latex": "12\\times0.3=3.6"
             }
           ]
         }
@@ -294,6 +274,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten to be genuinely harder on 20 Dec 2026; needs re-approval before publishing again."
   }
 }

@@ -1895,47 +1895,19 @@
     "school_level": "secondary_2",
     "topic_code": "N5",
     "primary_outcome": "5.14",
-    "title": "Which values of k?",
+    "title": "When is it a perfect square?",
     "difficulty": 5,
     "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
     "stem": [
       {
-        "type": "text",
-        "text": "The expression "
-      },
-      {
         "type": "inline_math",
-        "latex": "x^2+kx-12"
+        "latex": "n"
       },
       {
         "type": "text",
-        "text": " can be factorised as "
-      },
-      {
-        "type": "inline_math",
-        "latex": "(x+p)(x+q)"
-      },
-      {
-        "type": "text",
-        "text": ", where "
-      },
-      {
-        "type": "inline_math",
-        "latex": "p"
-      },
-      {
-        "type": "text",
-        "text": " and "
-      },
-      {
-        "type": "inline_math",
-        "latex": "q"
-      },
-      {
-        "type": "text",
-        "text": " are whole numbers (positive or negative)."
+        "text": " is an integer. A perfect square is the square of an integer, such as 0, 1, 4, 9, 16, ..."
       }
     ],
     "parts": [
@@ -1945,25 +1917,33 @@
         "prompt": [
           {
             "type": "text",
-            "text": "Find the largest possible value of "
+            "text": "There is exactly one positive integer "
           },
           {
             "type": "inline_math",
-            "latex": "k"
+            "latex": "n"
           },
           {
             "type": "text",
-            "text": "."
+            "text": " for which "
+          },
+          {
+            "type": "inline_math",
+            "latex": "n^2+20n"
+          },
+          {
+            "type": "text",
+            "text": " is a perfect square. Find it."
           }
         ],
-        "marks": 3,
+        "marks": 4,
         "primary_outcome": "5.14",
         "secondary_outcomes": [],
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "11",
-          "canonical_latex": "11",
+          "canonical_answer": "16",
+          "canonical_latex": "16",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
@@ -1975,23 +1955,31 @@
             "content": [
               {
                 "type": "text",
-                "text": "Expanding gives "
+                "text": "Write "
               },
               {
                 "type": "inline_math",
-                "latex": "pq=-12"
+                "latex": "n^2+20n"
               },
               {
                 "type": "text",
-                "text": " and "
+                "text": " as "
               },
               {
                 "type": "inline_math",
-                "latex": "k=p+q"
+                "latex": "(n+10)^2"
               },
               {
                 "type": "text",
-                "text": "."
+                "text": " minus a number. If it equals "
+              },
+              {
+                "type": "inline_math",
+                "latex": "m^2"
+              },
+              {
+                "type": "text",
+                "text": ", factorise the difference of two squares."
               }
             ]
           },
@@ -1999,16 +1987,20 @@
             "stage": 2,
             "content": [
               {
+                "type": "inline_math",
+                "latex": "(n+10-m)(n+10+m)=100"
+              },
+              {
                 "type": "text",
-                "text": "List the pairs of whole numbers with product "
+                "text": ". The two factors differ by "
               },
               {
                 "type": "inline_math",
-                "latex": "-12"
+                "latex": "2m"
               },
               {
                 "type": "text",
-                "text": ": one is positive and one is negative."
+                "text": ", so they are both odd or both even."
               }
             ]
           }
@@ -2018,8 +2010,20 @@
             "position": 1,
             "content": [
               {
-                "type": "display_math",
-                "latex": "pq=-12,\\quad k=p+q"
+                "type": "inline_math",
+                "latex": "n^2+20n=(n+10)^2-100"
+              },
+              {
+                "type": "text",
+                "text": ", so "
+              },
+              {
+                "type": "inline_math",
+                "latex": "(n+10)^2-m^2=100"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ],
             "mark_type": "M",
@@ -2029,32 +2033,8 @@
             "position": 2,
             "content": [
               {
-                "type": "text",
-                "text": "Pairs: "
-              },
-              {
-                "type": "inline_math",
-                "latex": "12,-1"
-              },
-              {
-                "type": "text",
-                "text": "; "
-              },
-              {
-                "type": "inline_math",
-                "latex": "6,-2"
-              },
-              {
-                "type": "text",
-                "text": "; "
-              },
-              {
-                "type": "inline_math",
-                "latex": "4,-3"
-              },
-              {
-                "type": "text",
-                "text": "; and the same with signs swapped."
+                "type": "display_math",
+                "latex": "(n+10-m)(n+10+m)=100"
               }
             ],
             "mark_type": "M",
@@ -2064,8 +2044,79 @@
             "position": 3,
             "content": [
               {
-                "type": "display_math",
-                "latex": "k=12+(-1)=11"
+                "type": "text",
+                "text": "Both factors are even: "
+              },
+              {
+                "type": "inline_math",
+                "latex": "2\\times50"
+              },
+              {
+                "type": "text",
+                "text": " or "
+              },
+              {
+                "type": "inline_math",
+                "latex": "10\\times10"
+              },
+              {
+                "type": "text",
+                "text": ". "
+              },
+              {
+                "type": "inline_math",
+                "latex": "10\\times10"
+              },
+              {
+                "type": "text",
+                "text": " gives "
+              },
+              {
+                "type": "inline_math",
+                "latex": "m=0"
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "n=0"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 4,
+            "content": [
+              {
+                "type": "inline_math",
+                "latex": "2\\times50"
+              },
+              {
+                "type": "text",
+                "text": ": "
+              },
+              {
+                "type": "inline_math",
+                "latex": "n+10=\\frac{2+50}{2}=26"
+              },
+              {
+                "type": "text",
+                "text": ", so "
+              },
+              {
+                "type": "inline_math",
+                "latex": "n=16"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ],
             "mark_type": "A",
@@ -2079,25 +2130,33 @@
         "prompt": [
           {
             "type": "text",
-            "text": "How many different values can "
+            "text": "How many integers "
           },
           {
             "type": "inline_math",
-            "latex": "k"
+            "latex": "n"
           },
           {
             "type": "text",
-            "text": " take?"
+            "text": " (positive, negative or zero) make "
+          },
+          {
+            "type": "inline_math",
+            "latex": "n^2+20n"
+          },
+          {
+            "type": "text",
+            "text": " a perfect square?"
           }
         ],
-        "marks": 2,
+        "marks": 3,
         "primary_outcome": "5.14",
         "secondary_outcomes": [],
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "6",
-          "canonical_latex": "6",
+          "canonical_answer": "4",
+          "canonical_latex": "4",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
@@ -2109,15 +2168,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Each pair gives a value of "
-              },
-              {
-                "type": "inline_math",
-                "latex": "k"
-              },
-              {
-                "type": "text",
-                "text": "; swapping the signs gives its negative."
+                "text": "Use the same factor pairs of 100, now allowing both factors to be negative."
               }
             ]
           },
@@ -2126,11 +2177,11 @@
             "content": [
               {
                 "type": "text",
-                "text": "The values are "
+                "text": "The pairs are "
               },
               {
                 "type": "inline_math",
-                "latex": "\\pm11"
+                "latex": "2\\times50"
               },
               {
                 "type": "text",
@@ -2138,7 +2189,15 @@
               },
               {
                 "type": "inline_math",
-                "latex": "\\pm4"
+                "latex": "10\\times10"
+              },
+              {
+                "type": "text",
+                "text": ", "
+              },
+              {
+                "type": "inline_math",
+                "latex": "(-50)\\times(-2)"
               },
               {
                 "type": "text",
@@ -2146,11 +2205,19 @@
               },
               {
                 "type": "inline_math",
-                "latex": "\\pm1"
+                "latex": "(-10)\\times(-10)"
               },
               {
                 "type": "text",
-                "text": "."
+                "text": "; "
+              },
+              {
+                "type": "inline_math",
+                "latex": "n+10"
+              },
+              {
+                "type": "text",
+                "text": " is half their sum."
               }
             ]
           }
@@ -2160,107 +2227,17 @@
             "position": 1,
             "content": [
               {
-                "type": "display_math",
-                "latex": "k=\\pm11,\\ \\pm4,\\ \\pm1"
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 1
-          },
-          {
-            "position": 2,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "6"
-              }
-            ],
-            "mark_type": "A",
-            "mark_value": 1
-          }
-        ]
-      },
-      {
-        "position": 3,
-        "label": "c",
-        "prompt": [
-          {
-            "type": "text",
-            "text": "For the value "
-          },
-          {
-            "type": "inline_math",
-            "latex": "k=4"
-          },
-          {
-            "type": "text",
-            "text": ", solve "
-          },
-          {
-            "type": "inline_math",
-            "latex": "x^2+4x-12=0"
-          },
-          {
-            "type": "text",
-            "text": "."
-          }
-        ],
-        "marks": 2,
-        "primary_outcome": "5.14",
-        "secondary_outcomes": [],
-        "response": {
-          "type": "algebraic_expression",
-          "comparison_mode": "ordered_numeric_list",
-          "canonical_expression": "[-6,2]",
-          "canonical_latex": "-6,\\;2",
-          "variables": [],
-          "domain_constraints": [],
-          "accepted_equivalents": [],
-          "checker_config": {
-            "order": "ascending",
-            "allow_equivalent_fractions": true
-          }
-        },
-        "hints": [
-          {
-            "stage": 1,
-            "content": [
-              {
                 "type": "text",
-                "text": "Use the pair with product "
+                "text": "Even pairs: "
               },
               {
                 "type": "inline_math",
-                "latex": "-12"
-              },
-              {
-                "type": "text",
-                "text": " and sum 4."
-              }
-            ]
-          },
-          {
-            "stage": 2,
-            "content": [
-              {
-                "type": "inline_math",
-                "latex": "(x+6)(x-2)=0"
+                "latex": "2\\times50,\\;10\\times10,\\;(-50)\\times(-2),\\;(-10)\\times(-10)"
               },
               {
                 "type": "text",
                 "text": "."
               }
-            ]
-          }
-        ],
-        "solution": [
-          {
-            "position": 1,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "(x+6)(x-2)=0"
-              }
             ],
             "mark_type": "M",
             "mark_value": 1
@@ -2269,8 +2246,31 @@
             "position": 2,
             "content": [
               {
+                "type": "inline_math",
+                "latex": "n+10=26,\\;10,\\;-26,\\;-10"
+              },
+              {
+                "type": "text",
+                "text": ", so "
+              },
+              {
+                "type": "inline_math",
+                "latex": "n=16,\\;0,\\;-36,\\;-20"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 3,
+            "content": [
+              {
                 "type": "display_math",
-                "latex": "x=-6\\text{ or }x=2"
+                "latex": "4"
               }
             ],
             "mark_type": "A",
@@ -2291,7 +2291,7 @@
       "authored_by": "Claude",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": null
+      "review_notes": "Rewritten to be genuinely harder on 20 Dec 2026; needs re-approval before publishing again."
     }
   },
   {

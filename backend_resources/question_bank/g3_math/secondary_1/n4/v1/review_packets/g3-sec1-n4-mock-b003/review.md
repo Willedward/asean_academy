@@ -7,7 +7,7 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 - Editorial reviewer:
 - Review date:
 
-## n4-l4-715 — The speed on the last leg
+## n4-l4-715 — Walking there, running back
 
 [Open this question in the HTML preview](index.html#n4-l4-715)
 
@@ -29,51 +29,51 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
 
-## n4-l5-717 — Two ways to mix speeds
+## n4-l5-717 — Two friends, one bicycle
 
 [Open this question in the HTML preview](index.html#n4-l5-717)
 
 - Outcome: `4.1`
-- Difficulty: `5`
+- Difficulty: `4`
 - Marks: `7`
 - Mathematics decision: `pending`
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
 
-## n4-l5-718 — Fuel at two speeds
+## n4-l5-718 — A pump that rests
 
 [Open this question in the HTML preview](index.html#n4-l5-718)
 
 - Outcome: `4.1`
-- Difficulty: `5`
+- Difficulty: `4`
 - Marks: `7`
 - Mathematics decision: `pending`
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
 
-## n4-l4-719 — A sprinter and a cheetah
+## n4-l4-719 — An echo from a cliff
 
 [Open this question in the HTML preview](index.html#n4-l4-719)
 
 - Outcome: `4.2`
-- Difficulty: `4`
+- Difficulty: `3`
 - Marks: `5`
 - Mathematics decision: `pending`
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
 
-## n4-l5-720 — A train and two walkers
+## n4-l5-720 — Two trains passing
 
 [Open this question in the HTML preview](index.html#n4-l5-720)
 
 - Outcome: `4.2`
-- Difficulty: `5`
+- Difficulty: `3`
 - Marks: `7`
 - Mathematics decision: `pending`
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
 
-## n4-l4-721 — A boat on a river
+## n4-l4-721 — A hat in the river
 
 [Open this question in the HTML preview](index.html#n4-l4-721)
 
@@ -84,12 +84,12 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
 
-## n4-l5-722 — A forgotten book
+## n4-l5-722 — Winning margins
 
 [Open this question in the HTML preview](index.html#n4-l5-722)
 
 - Outcome: `4.3`
-- Difficulty: `5`
+- Difficulty: `3`
 - Marks: `8`
 - Mathematics decision: `pending`
 - Editorial decision: `pending`

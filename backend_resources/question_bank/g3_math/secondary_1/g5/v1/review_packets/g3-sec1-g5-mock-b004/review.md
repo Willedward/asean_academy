@@ -7,7 +7,7 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 - Editorial reviewer:
 - Review date:
 
-## g5-l5-723 — A pipe section
+## g5-l5-723 — A painted cuboid of small cubes
 
 [Open this question in the HTML preview](index.html#g5-l5-723)
 

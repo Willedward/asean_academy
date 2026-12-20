@@ -7,55 +7,15 @@
   "school_level": "secondary_1",
   "topic_code": "S1",
   "primary_outcome": "1.4",
-  "title": "Reading a cut-off axis",
-  "difficulty": 5,
+  "title": "A bar chart that starts above zero",
+  "difficulty": 4,
   "calculator_allowed": false,
   "question_type": "structured",
   "status": "draft",
   "stem": [
     {
       "type": "text",
-      "text": "On a bar chart, the vertical axis starts at "
-    },
-    {
-      "type": "inline_math",
-      "latex": "k"
-    },
-    {
-      "type": "text",
-      "text": " instead of 0. Bar "
-    },
-    {
-      "type": "inline_math",
-      "latex": "B"
-    },
-    {
-      "type": "text",
-      "text": " shows a value of 60, and bar "
-    },
-    {
-      "type": "inline_math",
-      "latex": "C"
-    },
-    {
-      "type": "text",
-      "text": " shows a value of 90. On the chart, bar "
-    },
-    {
-      "type": "inline_math",
-      "latex": "C"
-    },
-    {
-      "type": "text",
-      "text": " looks 4 times as tall as bar "
-    },
-    {
-      "type": "inline_math",
-      "latex": "B"
-    },
-    {
-      "type": "text",
-      "text": "."
+      "text": "A shop draws a bar chart of its sales in January, February and March. The vertical axis starts at a value above 0. On this chart the February bar is 3 times as tall as the January bar, and the March bar is 5 times as tall as the January bar. In fact, March sales were 1.5 times January sales."
     }
   ],
   "parts": [
@@ -65,29 +25,27 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Find "
-        },
-        {
-          "type": "inline_math",
-          "latex": "k"
-        },
-        {
-          "type": "text",
-          "text": "."
+          "text": "By what percentage did sales really increase from January to February?"
         }
       ],
-      "marks": 3,
+      "marks": 4,
       "primary_outcome": "1.4",
       "secondary_outcomes": [],
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "50",
-        "canonical_latex": "50",
+        "canonical_answer": "25",
+        "canonical_latex": "25",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
-        "unit": null
+        "unit": {
+          "canonical": "%",
+          "accepted": [
+            "%"
+          ],
+          "required": false
+        }
       },
       "hints": [
         {
@@ -95,11 +53,27 @@
           "content": [
             {
               "type": "text",
-              "text": "Each drawn height stands for the value minus "
+              "text": "Call January's sales "
             },
             {
               "type": "inline_math",
-              "latex": "k"
+              "latex": "J"
+            },
+            {
+              "type": "text",
+              "text": " and the value where the axis starts "
+            },
+            {
+              "type": "inline_math",
+              "latex": "s"
+            },
+            {
+              "type": "text",
+              "text": ". Each bar's height is its sales minus "
+            },
+            {
+              "type": "inline_math",
+              "latex": "s"
             },
             {
               "type": "text",
@@ -112,15 +86,23 @@
           "content": [
             {
               "type": "text",
-              "text": "Solve "
+              "text": "Use the March information to find "
             },
             {
               "type": "inline_math",
-              "latex": "90-k=4(60-k)"
+              "latex": "s"
             },
             {
               "type": "text",
-              "text": "."
+              "text": " in terms of "
+            },
+            {
+              "type": "inline_math",
+              "latex": "J"
+            },
+            {
+              "type": "text",
+              "text": " first."
             }
           ]
         }
@@ -132,8 +114,16 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "90-k=4(60-k)"
+              "type": "text",
+              "text": "March: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "1.5J-s=5(J-s)"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -144,18 +134,53 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "3k=150"
+              "latex": "4s=3.5J,\\quad s=0.875J"
             }
           ]
         },
         {
           "position": 3,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "February: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "F-s=3(J-s)"
+            },
+            {
+              "type": "text",
+              "text": ", so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "F=3J-2s=1.25J"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "position": 4,
           "mark_type": "A",
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "k=50"
+              "type": "text",
+              "text": "An increase of "
+            },
+            {
+              "type": "inline_math",
+              "latex": "25\\%"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         }
@@ -167,41 +192,17 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Bar "
-        },
-        {
-          "type": "inline_math",
-          "latex": "A"
-        },
-        {
-          "type": "text",
-          "text": " looks twice as tall as bar "
-        },
-        {
-          "type": "inline_math",
-          "latex": "B"
-        },
-        {
-          "type": "text",
-          "text": ". Find the value that bar "
-        },
-        {
-          "type": "inline_math",
-          "latex": "A"
-        },
-        {
-          "type": "text",
-          "text": " shows."
+          "text": "March sales were $1800. The shop wants a new chart on which the March bar is exactly twice as tall as the January bar. At what value should its vertical axis start?"
         }
       ],
-      "marks": 2,
+      "marks": 3,
       "primary_outcome": "1.4",
       "secondary_outcomes": [],
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "70",
-        "canonical_latex": "70",
+        "canonical_answer": "600",
+        "canonical_latex": "600",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -213,19 +214,11 @@
           "content": [
             {
               "type": "text",
-              "text": "Bar "
+              "text": "January sales were "
             },
             {
               "type": "inline_math",
-              "latex": "B"
-            },
-            {
-              "type": "text",
-              "text": "'s drawn height stands for "
-            },
-            {
-              "type": "inline_math",
-              "latex": "60-50=10"
+              "latex": "1800\\div1.5"
             },
             {
               "type": "text",
@@ -238,19 +231,19 @@
           "content": [
             {
               "type": "text",
-              "text": "Bar "
+              "text": "With the axis starting at "
             },
             {
               "type": "inline_math",
-              "latex": "A"
+              "latex": "t"
             },
             {
               "type": "text",
-              "text": "'s drawn height stands for 20, measured from "
+              "text": ": "
             },
             {
               "type": "inline_math",
-              "latex": "k"
+              "latex": "1800-t=2(\\text{January}-t)"
             },
             {
               "type": "text",
@@ -267,19 +260,11 @@
           "content": [
             {
               "type": "text",
-              "text": "Drawn height of "
+              "text": "January sales "
             },
             {
               "type": "inline_math",
-              "latex": "A"
-            },
-            {
-              "type": "text",
-              "text": " stands for "
-            },
-            {
-              "type": "inline_math",
-              "latex": "2\\times10=20"
+              "latex": "=1800\\div1.5=1200"
             },
             {
               "type": "text",
@@ -289,95 +274,23 @@
         },
         {
           "position": 2,
-          "mark_type": "A",
-          "mark_value": 1,
-          "content": [
-            {
-              "type": "display_math",
-              "latex": "50+20=70"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "position": 3,
-      "label": "c",
-      "prompt": [
-        {
-          "type": "text",
-          "text": "If the axis started at 0, how many times as tall as bar "
-        },
-        {
-          "type": "inline_math",
-          "latex": "B"
-        },
-        {
-          "type": "text",
-          "text": " would bar "
-        },
-        {
-          "type": "inline_math",
-          "latex": "C"
-        },
-        {
-          "type": "text",
-          "text": " look?"
-        }
-      ],
-      "marks": 2,
-      "primary_outcome": "1.4",
-      "secondary_outcomes": [],
-      "response": {
-        "type": "numeric",
-        "comparison_mode": "exact_numeric",
-        "canonical_answer": "1.5",
-        "canonical_latex": "1.5",
-        "accepted_answers": [],
-        "absolute_tolerance": null,
-        "rounding_precision": null,
-        "unit": null
-      },
-      "hints": [
-        {
-          "stage": 1,
-          "content": [
-            {
-              "type": "text",
-              "text": "With the axis from 0, heights are proportional to the values."
-            }
-          ]
-        },
-        {
-          "stage": 2,
-          "content": [
-            {
-              "type": "text",
-              "text": "Compare 90 with 60."
-            }
-          ]
-        }
-      ],
-      "solution": [
-        {
-          "position": 1,
           "mark_type": "M",
           "mark_value": 1,
           "content": [
             {
               "type": "display_math",
-              "latex": "\\frac{90}{60}"
+              "latex": "1800-t=2(1200-t)"
             }
           ]
         },
         {
-          "position": 2,
+          "position": 3,
           "mark_type": "A",
           "mark_value": 1,
           "content": [
             {
               "type": "display_math",
-              "latex": "1.5"
+              "latex": "t=600"
             }
           ]
         }
@@ -396,6 +309,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten to be genuinely harder on 20 Dec 2026; needs re-approval before publishing again."
   }
 }

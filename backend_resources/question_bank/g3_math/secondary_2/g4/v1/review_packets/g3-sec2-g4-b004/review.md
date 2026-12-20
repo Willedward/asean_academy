@@ -282,7 +282,7 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
 
-## g4-l5-505 — Two-position angle-of-elevation problem
+## g4-l5-505 — Walking at right angles to a tower
 
 [Open this question in the HTML preview](index.html#g4-l5-505)
 

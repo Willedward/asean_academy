@@ -7,15 +7,15 @@
   "school_level": "secondary_1",
   "topic_code": "N4",
   "primary_outcome": "4.1",
-  "title": "A journey with a rest",
-  "difficulty": 4,
+  "title": "The middle hour",
+  "difficulty": 3,
   "calculator_allowed": false,
   "question_type": "structured",
   "status": "draft",
   "stem": [
     {
       "type": "text",
-      "text": "A driver travels for 2 hours at 54 km/h, then drives a further 30 km at 45 km/h, and then rests for 20 minutes at the end of the journey."
+      "text": "A car travels for exactly 3 hours. Its average speed over the first 2 hours is 60 km/h. Its average speed over the last 2 hours is 70 km/h. Its average speed over the whole 3 hours is 64 km/h."
     }
   ],
   "parts": [
@@ -25,7 +25,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Find the average speed for the whole journey, including the rest, in km/h."
+          "text": "Find its average speed during the middle hour, in km/h."
         }
       ],
       "marks": 3,
@@ -34,8 +34,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "46",
-        "canonical_latex": "46",
+        "canonical_answer": "68",
+        "canonical_latex": "68",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -53,7 +53,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Find the total distance and the total time, including the 20-minute rest."
+              "text": "Turn each average speed into a distance."
             }
           ]
         },
@@ -62,23 +62,7 @@
           "content": [
             {
               "type": "text",
-              "text": "30 km at 45 km/h takes "
-            },
-            {
-              "type": "inline_math",
-              "latex": "\\frac{2}{3}"
-            },
-            {
-              "type": "text",
-              "text": " h; the rest is "
-            },
-            {
-              "type": "inline_math",
-              "latex": "\\frac{1}{3}"
-            },
-            {
-              "type": "text",
-              "text": " h."
+              "text": "The first 2 hours and the last 2 hours together cover the whole journey, but one hour is counted twice."
             }
           ]
         }
@@ -91,15 +75,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Distance "
-            },
-            {
-              "type": "inline_math",
-              "latex": "=108+30=138"
-            },
-            {
-              "type": "text",
-              "text": " km."
+              "text": "First 2 hours: 120 km. Last 2 hours: 140 km. Whole 3 hours: 192 km."
             }
           ]
         },
@@ -109,16 +85,20 @@
           "mark_value": 1,
           "content": [
             {
+              "type": "inline_math",
+              "latex": "120+140=260"
+            },
+            {
               "type": "text",
-              "text": "Time "
+              "text": " km counts the middle hour twice, so the middle hour covers "
             },
             {
               "type": "inline_math",
-              "latex": "=2+\\frac{2}{3}+\\frac{1}{3}=3"
+              "latex": "260-192=68"
             },
             {
               "type": "text",
-              "text": " h."
+              "text": " km."
             }
           ]
         },
@@ -128,8 +108,16 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "138\\div3=46"
+              "type": "text",
+              "text": "Average speed in the middle hour "
+            },
+            {
+              "type": "inline_math",
+              "latex": "=68"
+            },
+            {
+              "type": "text",
+              "text": " km/h"
             }
           ]
         }
@@ -141,7 +129,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Find the average speed while the car was moving, in km/h."
+          "text": "Find its average speed during the first hour, in km/h."
         }
       ],
       "marks": 2,
@@ -150,8 +138,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "51.75",
-        "canonical_latex": "51.75",
+        "canonical_answer": "52",
+        "canonical_latex": "52",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -169,15 +157,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Leave out the rest: the driving time is "
-            },
-            {
-              "type": "inline_math",
-              "latex": "2\\frac{2}{3}"
-            },
-            {
-              "type": "text",
-              "text": " h."
+              "text": "Use the first 2 hours."
             }
           ]
         },
@@ -185,12 +165,8 @@
           "stage": 2,
           "content": [
             {
-              "type": "inline_math",
-              "latex": "138\\div\\frac{8}{3}"
-            },
-            {
               "type": "text",
-              "text": "."
+              "text": "Take away the middle hour's distance."
             }
           ]
         }
@@ -202,8 +178,16 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "138\\times\\frac{3}{8}"
+              "type": "text",
+              "text": "First hour "
+            },
+            {
+              "type": "inline_math",
+              "latex": "=120-68=52"
+            },
+            {
+              "type": "text",
+              "text": " km."
             }
           ]
         },
@@ -213,8 +197,8 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "51.75"
+              "type": "text",
+              "text": "52 km/h"
             }
           ]
         }
@@ -233,6 +217,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten on 20 Dec 2026 (stage 3, round 2) to be a genuine hard question; needs re-approval before publishing."
   }
 }

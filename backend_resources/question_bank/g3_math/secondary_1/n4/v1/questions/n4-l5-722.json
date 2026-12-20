@@ -7,15 +7,63 @@
   "school_level": "secondary_1",
   "topic_code": "N4",
   "primary_outcome": "4.3",
-  "title": "A forgotten book",
-  "difficulty": 5,
+  "title": "Winning margins",
+  "difficulty": 3,
   "calculator_allowed": false,
   "question_type": "structured",
   "status": "draft",
   "stem": [
     {
       "type": "text",
-      "text": "Siti leaves home at 7:00 am and walks to school at 4 km/h. Her brother leaves home at 7:30 am on his bicycle at 12 km/h to bring her a book she forgot. When he reaches her, he gives her the book and at once cycles home at the same speed."
+      "text": "In a 100 m race, "
+    },
+    {
+      "type": "inline_math",
+      "latex": "A"
+    },
+    {
+      "type": "text",
+      "text": " beats "
+    },
+    {
+      "type": "inline_math",
+      "latex": "B"
+    },
+    {
+      "type": "text",
+      "text": " by 20 m: when "
+    },
+    {
+      "type": "inline_math",
+      "latex": "A"
+    },
+    {
+      "type": "text",
+      "text": " finishes, "
+    },
+    {
+      "type": "inline_math",
+      "latex": "B"
+    },
+    {
+      "type": "text",
+      "text": " has run 80 m. In another 100 m race, "
+    },
+    {
+      "type": "inline_math",
+      "latex": "B"
+    },
+    {
+      "type": "text",
+      "text": " beats "
+    },
+    {
+      "type": "inline_math",
+      "latex": "C"
+    },
+    {
+      "type": "text",
+      "text": " by 25 m. Each runner always runs at his own constant speed."
     }
   ],
   "parts": [
@@ -25,7 +73,39 @@
       "prompt": [
         {
           "type": "text",
-          "text": "How far from home does he catch up with Siti, in km?"
+          "text": "In a 100 m race between "
+        },
+        {
+          "type": "inline_math",
+          "latex": "A"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "C"
+        },
+        {
+          "type": "text",
+          "text": ", by how many metres does "
+        },
+        {
+          "type": "inline_math",
+          "latex": "A"
+        },
+        {
+          "type": "text",
+          "text": " beat "
+        },
+        {
+          "type": "inline_math",
+          "latex": "C"
+        },
+        {
+          "type": "text",
+          "text": "?"
         }
       ],
       "marks": 3,
@@ -34,15 +114,15 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "3",
-        "canonical_latex": "3",
+        "canonical_answer": "40",
+        "canonical_latex": "40",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
         "unit": {
-          "canonical": "km",
+          "canonical": "m",
           "accepted": [
-            "km"
+            "m"
           ],
           "required": false
         }
@@ -53,23 +133,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Let Siti walk for "
-            },
-            {
-              "type": "inline_math",
-              "latex": "t"
-            },
-            {
-              "type": "text",
-              "text": " hours. Her brother cycles for "
-            },
-            {
-              "type": "inline_math",
-              "latex": "(t-0.5)"
-            },
-            {
-              "type": "text",
-              "text": " hours."
+              "text": "The margins do not simply add. Compare speeds instead."
             }
           ]
         },
@@ -78,15 +142,39 @@
           "content": [
             {
               "type": "text",
-              "text": "Solve "
+              "text": "While "
             },
             {
               "type": "inline_math",
-              "latex": "4t=12(t-0.5)"
+              "latex": "A"
             },
             {
               "type": "text",
-              "text": "."
+              "text": " runs 100 m, "
+            },
+            {
+              "type": "inline_math",
+              "latex": "B"
+            },
+            {
+              "type": "text",
+              "text": " runs 80 m. While "
+            },
+            {
+              "type": "inline_math",
+              "latex": "B"
+            },
+            {
+              "type": "text",
+              "text": " runs 80 m, how far does "
+            },
+            {
+              "type": "inline_math",
+              "latex": "C"
+            },
+            {
+              "type": "text",
+              "text": " run?"
             }
           ]
         }
@@ -98,8 +186,52 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "4t=12t-6"
+              "type": "inline_math",
+              "latex": "B"
+            },
+            {
+              "type": "text",
+              "text": " runs "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{80}{100}"
+            },
+            {
+              "type": "text",
+              "text": " as far as "
+            },
+            {
+              "type": "inline_math",
+              "latex": "A"
+            },
+            {
+              "type": "text",
+              "text": ", and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "C"
+            },
+            {
+              "type": "text",
+              "text": " runs "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{75}{100}"
+            },
+            {
+              "type": "text",
+              "text": " as far as "
+            },
+            {
+              "type": "inline_math",
+              "latex": "B"
+            },
+            {
+              "type": "text",
+              "text": ", in the same time."
             }
           ]
         },
@@ -109,8 +241,32 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "t=0.75"
+              "type": "text",
+              "text": "While "
+            },
+            {
+              "type": "inline_math",
+              "latex": "A"
+            },
+            {
+              "type": "text",
+              "text": " runs 100 m, "
+            },
+            {
+              "type": "inline_math",
+              "latex": "C"
+            },
+            {
+              "type": "text",
+              "text": " runs "
+            },
+            {
+              "type": "inline_math",
+              "latex": "100\\times0.8\\times0.75=60"
+            },
+            {
+              "type": "text",
+              "text": " m."
             }
           ]
         },
@@ -120,8 +276,12 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "4\\times0.75=3"
+              "type": "inline_math",
+              "latex": "A"
+            },
+            {
+              "type": "text",
+              "text": " wins by 40 m."
             }
           ]
         }
@@ -133,7 +293,31 @@
       "prompt": [
         {
           "type": "text",
-          "text": "How many minutes after 7:00 am does her brother get back home?"
+          "text": "In a 200 m race between "
+        },
+        {
+          "type": "inline_math",
+          "latex": "A"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "B"
+        },
+        {
+          "type": "text",
+          "text": ", by how many metres does "
+        },
+        {
+          "type": "inline_math",
+          "latex": "A"
+        },
+        {
+          "type": "text",
+          "text": " win?"
         }
       ],
       "marks": 2,
@@ -142,15 +326,15 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "60",
-        "canonical_latex": "60",
+        "canonical_answer": "40",
+        "canonical_latex": "40",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
         "unit": {
-          "canonical": "minutes",
+          "canonical": "m",
           "accepted": [
-            "minutes"
+            "m"
           ],
           "required": false
         }
@@ -161,7 +345,7 @@
           "content": [
             {
               "type": "text",
-              "text": "He catches her at 7:45 am. The ride back is the same as the ride out."
+              "text": "The ratio of their speeds stays the same."
             }
           ]
         },
@@ -170,7 +354,23 @@
           "content": [
             {
               "type": "text",
-              "text": "He rode out for 15 minutes."
+              "text": "While "
+            },
+            {
+              "type": "inline_math",
+              "latex": "A"
+            },
+            {
+              "type": "text",
+              "text": " runs 200 m, how far does "
+            },
+            {
+              "type": "inline_math",
+              "latex": "B"
+            },
+            {
+              "type": "text",
+              "text": " run?"
             }
           ]
         }
@@ -183,7 +383,31 @@
           "content": [
             {
               "type": "text",
-              "text": "Out: 7:30 to 7:45; back: another 15 minutes."
+              "text": "While "
+            },
+            {
+              "type": "inline_math",
+              "latex": "A"
+            },
+            {
+              "type": "text",
+              "text": " runs 200 m, "
+            },
+            {
+              "type": "inline_math",
+              "latex": "B"
+            },
+            {
+              "type": "text",
+              "text": " runs "
+            },
+            {
+              "type": "inline_math",
+              "latex": "0.8\\times200=160"
+            },
+            {
+              "type": "text",
+              "text": " m."
             }
           ]
         },
@@ -193,8 +417,12 @@
           "mark_value": 1,
           "content": [
             {
+              "type": "inline_math",
+              "latex": "A"
+            },
+            {
               "type": "text",
-              "text": "He is home at 8:00 am, 60 minutes after 7:00."
+              "text": " wins by 40 m."
             }
           ]
         }
@@ -205,8 +433,44 @@
       "label": "c",
       "prompt": [
         {
+          "type": "inline_math",
+          "latex": "A"
+        },
+        {
           "type": "text",
-          "text": "School is 5 km from home. Suppose instead that he had given Siti a ride to school from the meeting point, at 12 km/h. How many minutes earlier would she reach school than if she walked all the way?"
+          "text": " runs 100 m in 15 seconds. In a 100 m race between "
+        },
+        {
+          "type": "inline_math",
+          "latex": "A"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "C"
+        },
+        {
+          "type": "text",
+          "text": ", how many seconds after "
+        },
+        {
+          "type": "inline_math",
+          "latex": "A"
+        },
+        {
+          "type": "text",
+          "text": " does "
+        },
+        {
+          "type": "inline_math",
+          "latex": "C"
+        },
+        {
+          "type": "text",
+          "text": " finish?"
         }
       ],
       "marks": 3,
@@ -215,15 +479,15 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "20",
-        "canonical_latex": "20",
+        "canonical_answer": "10",
+        "canonical_latex": "10",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
         "unit": {
-          "canonical": "minutes",
+          "canonical": "s",
           "accepted": [
-            "minutes"
+            "s"
           ],
           "required": false
         }
@@ -234,7 +498,15 @@
           "content": [
             {
               "type": "text",
-              "text": "From the meeting point, 2 km are left."
+              "text": "Use part (a) to find "
+            },
+            {
+              "type": "inline_math",
+              "latex": "C"
+            },
+            {
+              "type": "text",
+              "text": "'s speed."
             }
           ]
         },
@@ -242,8 +514,12 @@
           "stage": 2,
           "content": [
             {
+              "type": "inline_math",
+              "latex": "C"
+            },
+            {
               "type": "text",
-              "text": "Compare 2 km at 4 km/h with 2 km at 12 km/h."
+              "text": " runs 60 m in 15 seconds."
             }
           ]
         }
@@ -255,24 +531,20 @@
           "mark_value": 1,
           "content": [
             {
+              "type": "inline_math",
+              "latex": "C"
+            },
+            {
               "type": "text",
-              "text": "Walking: "
+              "text": " runs 60 m in 15 s, so "
             },
             {
               "type": "inline_math",
-              "latex": "2\\div4=0.5"
+              "latex": "C"
             },
             {
               "type": "text",
-              "text": " h "
-            },
-            {
-              "type": "inline_math",
-              "latex": "=30"
-            },
-            {
-              "type": "text",
-              "text": " min."
+              "text": "'s speed is 4 m/s."
             }
           ]
         },
@@ -282,24 +554,20 @@
           "mark_value": 1,
           "content": [
             {
+              "type": "inline_math",
+              "latex": "C"
+            },
+            {
               "type": "text",
-              "text": "Riding: "
+              "text": " takes "
             },
             {
               "type": "inline_math",
-              "latex": "2\\div12=\\frac{1}{6}"
+              "latex": "100\\div4=25"
             },
             {
               "type": "text",
-              "text": " h "
-            },
-            {
-              "type": "inline_math",
-              "latex": "=10"
-            },
-            {
-              "type": "text",
-              "text": " min."
+              "text": " s for 100 m."
             }
           ]
         },
@@ -309,8 +577,16 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "30-10=20"
+              "type": "inline_math",
+              "latex": "25-15=10"
+            },
+            {
+              "type": "text",
+              "text": " s after "
+            },
+            {
+              "type": "inline_math",
+              "latex": "A"
             }
           ]
         }
@@ -329,6 +605,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten on 20 Dec 2026 (stage 3, round 2) to be a genuine hard question; needs re-approval before publishing."
   }
 }
