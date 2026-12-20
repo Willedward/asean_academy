@@ -275,7 +275,9 @@ function useInterest({ state = "page", lang: lang0 = "en", dev, compact, onJoin,
     const el = scroll.current; if (!el) return;
     el.style.scrollPaddingTop = scr === "page" ? "88px" : "";
     el.style.scrollPaddingBottom = bar ? "80px" : "";
-    el.style.paddingBottom = bar ? "72px" : "";
+    /* 20 Dec 2026: no bottom padding for the bar. A sticky element stops at the scroll box's padding edge, so the
+       old 72px padding lifted the bar 72px off the bottom with text showing under it. The bar is hidden by the end
+       of the page anyway (it hides once the form is reached). */
   }, [bar, scr, compact]);
 
   /* privacy sheet: focus moves in when it opens, Tab stays inside, focus goes back when it closes */
@@ -449,8 +451,10 @@ function useInterest({ state = "page", lang: lang0 = "en", dev, compact, onJoin,
       <FooterV4 t={t} onPrivacy={openSheet} onSignIn={toSignIn} onCheck={toCheck} onCanApply={() => onAction?.(lang === "id" ? "can-apply:id" : "can-apply")} />
       {/* phone: the slim join bar, sticky to the bottom of the page's own scroll box (zero height, so it takes no room) */}
       <div className="sticky bottom-0 z-[3] h-0 in-[.in-desk]:hidden">
-        <div className={`absolute inset-x-0 bottom-0 border-t border-[#e4e1d8] bg-[#fffaf0]/95 px-4 pt-2 pb-[max(8px,env(safe-area-inset-bottom))] backdrop-blur transition-[translate,opacity] duration-200 ease-out motion-reduce:transition-none ${bar ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-full opacity-0"}`} aria-hidden={!bar}>
-          <button type="button" tabIndex={bar ? 0 : -1} className={`${CTA} w-full`} onClick={toForm}>{t("Join the list", "Daftar sekarang")}<Arrow /></button>
+        {/* 20 Dec 2026 (Alvaro: "it's not really floating, there's background around it"): no cream band any more,
+            just the button floating over the page, with a soft shadow so it still reads on the dark sections */}
+        <div className={`pointer-events-none absolute inset-x-0 bottom-0 px-4 pb-[max(16px,calc(env(safe-area-inset-bottom)+8px))] transition-[translate,opacity] duration-200 ease-out motion-reduce:transition-none ${bar ? "translate-y-0 opacity-100" : "translate-y-[calc(100%+8px)] opacity-0"}`} aria-hidden={!bar}>
+          <button type="button" tabIndex={bar ? 0 : -1} className={`${CTA} w-full shadow-[0_4px_0_#0a2a2c,0_12px_28px_rgba(10,42,44,.28)] ${bar ? "pointer-events-auto" : ""}`} onClick={toForm}>{t("Join the list", "Daftar sekarang")}<Arrow /></button>
         </div>
       </div>
     </>

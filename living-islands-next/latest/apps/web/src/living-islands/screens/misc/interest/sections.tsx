@@ -25,6 +25,7 @@ import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from 
 import { BandScale, MapScreen, MockScreen, PaperScreen, PhoneFrame, ReportScreen, RetryScreen, SAMPLE_BAND, WhatsAppCard } from "./mockups";
 import { Avatar, Band, CT, DarkBand, FOCUS, FOCUS_DARK, Header, JoinButton, Label, QUIET, SERIF, SeaLine, Ticks, V, WRAP, accent } from "./calm-ui";
 import { GatPuzzle, HornbillFlag, ScreenCrop, Sticker } from "./stickers";
+import { HERO_CSS, useHeroMotion } from "./landing-motion";
 
 export type Lang = "en" | "id";
 export type T = (en: string, id: string) => string;
@@ -54,27 +55,27 @@ function HeroStickers({ t, lang }: { t: T; lang: Lang }) {
     <>
       {/* laptop: five stickers around the headline */}
       <div className="pointer-events-none absolute inset-0 hidden in-[.in-desk]:block">
-        <Sticker tone="sea" tilt={-6} className="top-[34px] left-[-8px]" caption={t("Island map", "Peta pulau")}>
-          <ScreenCrop w={176} h={214} top={104}><MapScreen /></ScreenCrop>
+        <Sticker drift={0} tone="sea" tilt={-6} className="top-[34px] left-[-8px]" caption={t("Island map", "Peta pulau")}>
+          <ScreenCrop pan w={176} h={214} top={104}><MapScreen /></ScreenCrop>
         </Sticker>
-        <Sticker tone="gold" tilt={5} className="top-[352px] left-[34px]" caption={t("Marked like the exam", "Dinilai seperti ujian")}>
-          <ScreenCrop w={168} h={196} top={236}><PaperScreen /></ScreenCrop>
+        <Sticker drift={1} tone="gold" tilt={5} className="top-[352px] left-[34px]" caption={t("Marked like the exam", "Dinilai seperti ujian")}>
+          <ScreenCrop pan w={168} h={196} top={236}><PaperScreen /></ScreenCrop>
         </Sticker>
-        <Sticker tone="coral" tilt={6} className="top-[24px] right-[-4px]" caption={t("Sample parent report", "Contoh laporan orang tua")}>
-          <ScreenCrop w={176} h={206} top={44}><ReportScreen lang={lang} /></ScreenCrop>
+        <Sticker drift={2} tone="coral" tilt={6} className="top-[24px] right-[-4px]" caption={t("Sample parent report", "Contoh laporan orang tua")}>
+          <ScreenCrop pan w={176} h={206} top={44}><ReportScreen lang={lang} /></ScreenCrop>
         </Sticker>
-        <Sticker tone="cream" tilt={-4} className="top-[372px] right-[40px]">
+        <Sticker drift={3} tone="cream" tilt={-4} className="top-[372px] right-[40px]">
           <GatPuzzle w={164} />
         </Sticker>
-        <Sticker tone="white" tilt={-3} className="top-[540px] right-[262px]">
+        <Sticker drift={4} tone="white" tilt={-3} className="top-[540px] right-[262px]">
           <HornbillFlag size={128} />
         </Sticker>
       </div>
       {/* phone: the other three below the button (the map and the report sit above the headline, PhoneTopStickers) */}
       <div className="pointer-events-none relative mx-auto mt-8 h-[268px] w-full max-w-[380px] in-[.in-desk]:hidden">
-        <Sticker tone="cream" tilt={-5} className="top-[14px] left-[-2px]"><GatPuzzle w={132} /></Sticker>
-        <Sticker tone="gold" tilt={5} className="top-[0px] right-[-2px]"><ScreenCrop w={132} h={150} top={392}><PaperScreen /></ScreenCrop></Sticker>
-        <Sticker tone="white" tilt={-2} className="top-[124px] left-[calc(50%-74px)] z-[1]"><HornbillFlag size={128} /></Sticker>
+        <Sticker drift={3} tone="cream" tilt={-5} className="top-[14px] left-[-2px]"><GatPuzzle w={132} /></Sticker>
+        <Sticker drift={1} tone="gold" tilt={5} className="top-[0px] right-[-2px]"><ScreenCrop w={132} h={150} top={392}><PaperScreen /></ScreenCrop></Sticker>
+        <Sticker drift={4} tone="white" tilt={-2} className="top-[124px] left-[calc(50%-74px)] z-[1]"><HornbillFlag size={128} /></Sticker>
       </div>
     </>
   );
@@ -85,15 +86,18 @@ function HeroStickers({ t, lang }: { t: T; lang: Lang }) {
 function PhoneTopStickers({ lang }: { lang: Lang }) {
   return (
     <div aria-hidden="true" className="pointer-events-none relative mx-auto h-[146px] w-full max-w-[300px] in-[.in-desk]:hidden">
-      <Sticker tone="sea" tilt={-5} className="top-[8px] left-[6px]"><ScreenCrop w={112} h={116} top={150}><MapScreen /></ScreenCrop></Sticker>
-      <Sticker tone="coral" tilt={4} className="top-[0px] right-[6px]"><ScreenCrop w={128} h={116} top={150}><ReportScreen lang={lang} /></ScreenCrop></Sticker>
+      <Sticker drift={0} tone="sea" tilt={-5} className="top-[8px] left-[6px]"><ScreenCrop pan w={112} h={116} top={150}><MapScreen /></ScreenCrop></Sticker>
+      <Sticker drift={2} tone="coral" tilt={4} className="top-[0px] right-[6px]"><ScreenCrop pan w={128} h={116} top={150}><ReportScreen lang={lang} /></ScreenCrop></Sticker>
     </div>
   );
 }
 
 export function Hero({ t, lang, full, onJoin, onCheck }: { t: T; lang: Lang; full: boolean; onJoin: () => void; onCheck: () => void }) {
+  const box = useRef<HTMLElement>(null);
+  useHeroMotion(box);
   return (
-    <section className="relative overflow-hidden bg-[#fffaf0] pt-4 text-[#0f3d40] in-[.in-desk]:pt-6" aria-labelledby="inHeroH">
+    <section ref={box} className="ns-hero relative overflow-hidden bg-[#fffaf0] pt-4 text-[#0f3d40] in-[.in-desk]:pt-6" aria-labelledby="inHeroH">
+      <style>{HERO_CSS}</style>
       <div className={`${WRAP} relative in-[.in-desk]:h-[720px]`}>
         <PhoneTopStickers lang={lang} />
         <div className="relative z-[1] mx-auto flex max-w-[640px] flex-col items-center gap-4 pt-3 text-center in-[.in-desk]:gap-6 in-[.in-desk]:pt-[84px]">

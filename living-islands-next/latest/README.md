@@ -23,7 +23,7 @@ Paths are inside `apps/web/src/living-islands/`. "Demo" is the group in the Jump
 |---|---|---|---|
 | **AI essay feedback** (student): comments on the essay, where my essay is, checks failed, safety message, check the photo text, rewrite, error log | `screens/english/essay-review-*`, `essay-screens.tsx`, `screens/mocks/essay-checkpoint.tsx` | Essay feedback (AI) | Your essay feedback API and its states; "this comment looks wrong" reports; photo to text |
 | **Essay monitor** (admin): automatic checks, held back, safety check, release gate | `screens/essay-review/essay-monitor.tsx` | Essay feedback (AI) | Attempt log, weekly sample run, the on/off state, gate results |
-| **Landing page, Version 4** (English and Bahasa) | `screens/misc/interest-page.tsx`, `screens/misc/interest/sections-v4.tsx`, `landing-css.ts` | Interest page | The waitlist route (`onJoin`); real values for the dashed placeholder chips |
+| **Landing page, Version 4** (English and Bahasa), with light animations (20 Dec: scroll reveal, floating hero cards, count-ups, two tiny demo loops; all off under reduced motion and Lite mode; one button style; the phone join button floats) | `screens/misc/interest-page.tsx`, `screens/misc/interest/sections-v4.tsx`, `landing-css.ts`, `landing-motion.ts` | Interest page | The waitlist route (`onJoin`); real values for the dashed placeholder chips |
 | **Welcome questions** | `screens/start/first-visit.tsx`, `welcome-*` | Start over | Save the answers |
 | **Application helper** (parent, and the child's part) | `screens/application/` | Application helper | Save ticks and the child's best 5 |
 | **Can my child apply?, test day, waiting and the result** | `screens/season/` | Applying and test day; After the test | The family's reported result |

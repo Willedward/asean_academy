@@ -13,11 +13,12 @@
  *   - sample numbers say "sample"; no user counts, ratings or made-up quotes
  * PLACEHOLDERS: PH in ./sections.tsx (A108 to A112). Each shows as a dashed chip.
  * ---------------------------------------------------------------------------------------------- */
-import { useState, type KeyboardEvent, type ReactNode } from "react";
+import { useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 
-import { HornbillPortrait } from "../../../components/hornbills";
+import { standingHornbillMarkup } from "../../../art/hornbill-art";
 import { PaperScreen, ReportScreen } from "./mockups";
 import { LANDING_CSS } from "./landing-css";
+import { MOTION_CSS, useLandingMotion } from "./landing-motion";
 import { PH, stepItems, type Lang, type T } from "./sections";
 
 const MOE_URL = "https://www.moe.gov.sg/financial-matters/awards-scholarships/asean-scholarship/indonesia";
@@ -27,7 +28,9 @@ const Chip = ({ v }: { v: string }) => <span className="chip">{v.replace(/^\[|\]
 const Val = ({ v }: { v: string }) => { const m = v.match(/^(.*?)(\[[^\]]+\])$/); return m ? <>{m[1]}<Chip v={m[2]!} /></> : <>{v}</>; };
 const Tick = ({ w = 2.2 }: { w?: number }) => <svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-6.5" fill="none" stroke="currentColor" strokeWidth={w} strokeLinecap="round" strokeLinejoin="round" /></svg>;
 const Go = () => <i aria-hidden="true"><svg width="14" height="14" viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="#fff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg></i>;
-const Mascot = ({ size, className = "" }: { size: number; className?: string }) => <div className={`mas ${className}`} aria-hidden="true"><div className="nk flex justify-center"><HornbillPortrait stage={3} size={size} mood="happy" /></div></div>;
+/* The happy hornbill, the same drawing as HornbillPortrait, with its eye in its own group so it can blink (landing-motion.ts). */
+const MASCOT_SVG = standingHornbillMarkup(3, "happy").replace(/<path d="[^"]*" stroke="#FBFAF7" stroke-width="5" stroke-linecap="round" fill="none"\/>(?!.*stroke="#FBFAF7" stroke-width="5")/, '<g class="hb-eye">$&</g>');
+const Mascot = ({ size, className = "" }: { size: number; className?: string }) => <div className={`mas ${className}`} aria-hidden="true"><div className="nk flex justify-center"><svg viewBox="0 0 200 210" width={size} height={size * 1.05} style={{ overflow: "visible" }} aria-hidden dangerouslySetInnerHTML={{ __html: MASCOT_SVG }} /></div></div>;
 
 /** Tabs with arrow keys, one panel. */
 function Tabs({ id, label, tabs, children }: { id: string; label: string; tabs: string[]; children: (i: number) => ReactNode }) {
@@ -43,7 +46,7 @@ function Tabs({ id, label, tabs, children }: { id: string; label: string; tabs: 
       <div className="tabs" role="tablist" aria-label={label} onKeyDown={key}>
         {tabs.map((x, i) => <button key={x} type="button" role="tab" id={`${id}-t${i}`} aria-controls={`${id}-p`} aria-selected={i === on} tabIndex={i === on ? 0 : -1} onClick={() => setOn(i)}>{x}</button>)}
       </div>
-      <div role="tabpanel" id={`${id}-p`} aria-labelledby={`${id}-t${on}`}>{children(on)}</div>
+      <div key={on} role="tabpanel" id={`${id}-p`} aria-labelledby={`${id}-t${on}`}>{children(on)}</div>
     </>
   );
 }
@@ -129,11 +132,11 @@ function Parts({ t }: { t: T }) {
             <div className="ph"><div className="phone" aria-hidden="true"><div className="nk origin-top-left [transform:scale(var(--s))]"><PaperScreen /></div></div></div>
           </div>
           <div className="card b-eng"><h3>{names[1]}</h3><p>{t("Reading, grammar and writing, with AI feedback on essays.", "Membaca, tata bahasa, dan menulis, dengan masukan AI untuk esai.")}</p>
-            <div className="frag" role="img" aria-label={t("Example essay feedback", "Contoh masukan esai")}>I want to study in Singapore because it is <s>very good</s>.<span className="note">Say what is good. Give one example.</span></div>
+            <div className="frag loop" role="img" aria-label={t("Example essay feedback", "Contoh masukan esai")}>I want to study in Singapore because it is <s>very good</s>.<span className="note">Say what is good. Give one example.</span></div>
           </div>
           <div className="card b-gat"><span className="sticker">{t("100 in 60 min", "100 dalam 60 menit")}</span><h3>GAT</h3><p>{t("Picture patterns against the clock, so pace becomes normal.", "Pola gambar dengan batas waktu, agar kecepatannya terasa biasa.")}</p>
-            <div className="frag gatw" role="img" aria-label={t("Example pattern question", "Contoh soal pola")}>
-              <span className="gat"><i className="f" /><i className="h" /><i /><i className="h" /><i /><i className="f" /><i /><i className="f" /><i className="q">?</i></span><span>{t("Question 12 of 100", "Soal 12 dari 100")}</span>
+            <div className="frag gatw loop" role="img" aria-label={t("Example pattern question", "Contoh soal pola")}>
+              <span className="gat"><i className="f" /><i className="h" /><i /><i className="h" /><i /><i className="f" /><i /><i className="f" /><i className="q"><span className="qm">?</span><b className="ans" /><span className="ok"><svg width="9" height="9" viewBox="0 0 16 16"><path d="M3 8.5l3.2 3.2L13 5" fill="none" stroke="#fff" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" /></svg></span><em className="spk" /><em className="spk" /><em className="spk" /></i></span><span>{t("Question 12 of 100", "Soal 12 dari 100")}</span>
             </div>
           </div>
           <div className="card b-int"><h3>{names[3]}</h3><p>{t("Mock interviews with former scholars, so talking about yourself feels normal.", "Simulasi wawancara dengan alumni penerima beasiswa, agar bercerita tentang diri sendiri terasa biasa.")}</p>
@@ -172,6 +175,7 @@ function WeekAndWins({ t, lang }: { t: T; lang: Lang }) {
           <p className="lede">{t("The plan fits around school and works back from the test date. You set up the account, your child practises, and you get a note each week.", "Rencana belajar menyesuaikan jadwal sekolah dan dihitung mundur dari tanggal tes. Anda membuat akun, anak Anda berlatih, dan Anda mendapat catatan setiap minggu.")}</p>
           <div className="wk-visual">
             <div className="phone" aria-hidden="true"><div className="nk origin-top-left [transform:scale(var(--s))]"><ReportScreen lang={lang} /></div></div>
+            <span className="typing" aria-hidden="true"><i /><i /><i /></span>
             <div className="wa" role="group" aria-label={t("Sample WhatsApp note", "Contoh catatan WhatsApp")}>
               <p>{t("Adi practised on 19 days this month. Strongest: Numbers. Next focus: Ratio. Full report in the app.", "Adi berlatih 19 hari bulan ini. Terkuat: Bilangan. Fokus berikutnya: Rasio. Laporan lengkap ada di aplikasi.")}</p>
               <div className="meta"><span>{t("Sample, made-up numbers", "Contoh, angka rekaan")}</span><span>08:00</span></div>
@@ -317,9 +321,11 @@ export function BelowHero({ t, lang, form, onJoin, onCheck, onPrivacy, onWhatsAp
   /** Opens the mentor page. Leave it out until real mentors are on it (A108). */
   onMentors?: () => void;
 }) {
+  const box = useRef<HTMLDivElement>(null);
+  useLandingMotion(box);
   return (
-    <div className="nx">
-      <style>{LANDING_CSS}</style>
+    <div className="nx" ref={box}>
+      <style>{LANDING_CSS + MOTION_CSS}</style>
       <Timeline t={t} />
       <Why t={t} />
       <Parts t={t} />
@@ -333,9 +339,11 @@ export function BelowHero({ t, lang, form, onJoin, onCheck, onPrivacy, onWhatsAp
 }
 
 export function FooterV4({ t, onPrivacy, onSignIn, onCheck, onCanApply }: { t: T; onPrivacy: () => void; onSignIn: () => void; onCheck: () => void; onCanApply: () => void }) {
+  const box = useRef<HTMLDivElement>(null);
+  useLandingMotion(box);
   const links: [string, () => void][] = [[t("Can my child apply?", "Bisakah anak saya mendaftar?"), onCanApply], [t("Free maths check", "Cek matematika gratis"), onCheck], [t("Sign in", "Masuk"), onSignIn], [t("Privacy notice", "Pemberitahuan privasi"), onPrivacy]];
   return (
-    <div className="nx">
+    <div className="nx" ref={box}>
       <footer>
         <div className="w">
           <div><span className="logo"><b>Next</b>Scholar</span><p style={{ fontSize: 15, maxWidth: "40ch" }}>{t("Practice for the ASEAN Scholarship, made by former ASEAN scholars, for families in Indonesia.", "Latihan Beasiswa ASEAN, dibuat oleh alumni penerima Beasiswa ASEAN, untuk keluarga di Indonesia.")}</p></div>
