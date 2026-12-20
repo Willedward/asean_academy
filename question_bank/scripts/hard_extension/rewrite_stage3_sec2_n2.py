@@ -21,7 +21,7 @@ TOPICS_OVERRIDE = {}
 # ------------------------------------------------------------------ n2-l4-519 (d4): map sheets
 # Paper area is proportional to map area, which is proportional to 1/n^2.
 n519 = one(n for n in range(1000, 10**6, 1000) if F(n, 25000) ** 2 == F(72, 8))
-REWRITES.append(("n2-l4-519", 4, "Printing a map on sheets",
+REWRITES.append(("n2-l4-519", 3, "Printing a map on sheets",
     r"A map of a district at scale \(1:25\,000\) exactly fills 72 sheets of paper, all the same size, placed edge to edge with no gaps or overlaps. A map of the same district at scale \(1:n\), printed in the same way on sheets of the same size, exactly fills 8 sheets.",
     [part("a", r"Find \(n\).", 4, "2.4", num(str(n519)),
           [r"The amount of paper needed is proportional to the area of the district on the map.",
@@ -60,7 +60,7 @@ kP = one(F(k, 10) for k in range(1, 1000) if F(k, 10) ** 2 == 4 * F(k, 10))   # 
 kQ = one(F(k, 10) for k in range(1, 1000) if F(k, 10) ** 2 == kP)             # km per cm on Q
 nQ = kQ * 100000
 lakeQ = F(25, 10) * kP ** 2 / kQ ** 2
-REWRITES.append(("n2-l4-758", 4, "Two unusual map scales",
+REWRITES.append(("n2-l4-758", 3, "Two unusual map scales",
     r"On map \(P\), the number of km² that 1 cm² stands for is equal to the number of km that 4 cm stands for. On map \(Q\), the number of km² that 1 cm² stands for is equal to the number of km that 1 cm on map \(P\) stands for.",
     [part("a", r"The scale of map \(Q\) is \(1:n\). Find \(n\).", 3, "2.4", num(str(nQ)),
           [r"Suppose 1 cm on map \(P\) stands for \(k\) km. What does 1 cm² stand for?",
@@ -105,7 +105,7 @@ TOPICS_OVERRIDE["n2-l4-759"] = (["N2", "N4"], ["2.4", "4.3"])
 PARK_CM2 = 36 * 10**8                              # 0.36 km^2 in cm^2
 n508 = [n for n in range(1, 300001) if 300000 % n == 0 and 300000 // n < 40
         and PARK_CM2 % (n * n) == 0]
-REWRITES.append(("n2-l5-508", 5, "Whole numbers on a map",
+REWRITES.append(("n2-l5-508", 4, "Whole numbers on a map",
     r"A map has scale \(1:n\), where \(n\) is a whole number. A straight road is 3 km long. On the map, the road is shorter than 40 cm and its length is a whole number of centimetres. A park has an actual area of 0.36 km², and its area on the map is also a whole number of cm².",
     [part("a", r"How many different values of \(n\) are possible?", 6, "2.4", num(str(len(n508))),
           [r"Let the road be \(L\) cm long on the map. Write what 1 cm and 1 cm² on the map stand for in terms of \(L\).",
@@ -137,7 +137,7 @@ REWRITES.append(("n2-l4-520", 4, "A shadow on a wall",
 # ------------------------------------------------------------------ n2-l4-761 (d4): whole-number points
 k761 = 6 ** 2 * 4
 pts = [(x, k761 // (x * x)) for x in range(1, 500) if k761 % (x * x) == 0]
-REWRITES.append(("n2-l4-761", 4, "Whole-number points on a curve",
+REWRITES.append(("n2-l4-761", 3, "Whole-number points on a curve",
     r"\(y\) is inversely proportional to \(x^2\), and \(y=4\) when \(x=6\).",
     [part("a", r"How many points \((x,y)\) on the graph of \(y\) against \(x\) have both \(x\) and \(y\) positive whole numbers?", 3, "2.5",
           num(str(len(pts))),
@@ -229,7 +229,7 @@ factors = [n for n in range(1, 721) if 720 % n == 0]
 pairs768 = [n for n in factors if n >= 10 and (n + 4) in factors]
 n768 = one(n for n in pairs768 if 720 // n - 720 // (n + 4) == 9)
 join768 = min(p for p in factors if p > n768 and 720 // p <= 25) - n768
-REWRITES.append(("n2-l5-768", 5, "Sharing a coach",
+REWRITES.append(("n2-l5-768", 4, "Sharing a coach",
     r"A coach costs $720 to hire for a trip. The cost is shared equally by everyone who goes, so each person's share is inversely proportional to the number of people. The club only runs the trip if each share is a whole number of dollars.",
     [part("a", r"For how many whole numbers \(n\), with \(n\ge10\), would a group of \(n\) people and a group of \(n+4\) people both give whole-number shares?", 4, "2.5",
           num(str(len(pairs768))),
@@ -266,7 +266,7 @@ def shown(length, real):
 L769 = one(L for L in (m * m for m in range(1, 40)) if shown(L, 24) == 20)
 gain769 = shown(64, 60) - 60
 assert 100 * F(64, 100) == 64                 # shortened by 36%
-REWRITES.append(("n2-l5-769", 5, "A pendulum clock",
+REWRITES.append(("n2-l5-769", 4, "A pendulum clock",
     r"The time taken for one swing of a pendulum is directly proportional to the square root of its length. A clock is driven by a pendulum: its hands move on by the same amount at every swing. The clock keeps the correct time when its pendulum is 100 cm long.",
     [part("a", r"The length of the pendulum is changed, and now the clock loses 4 hours every day: when 24 hours have really passed, the clock shows that only 20 hours have passed. Find the new length of the pendulum, in cm.", 4, "2.5",
           num(str(L769), u="cm"),
@@ -290,7 +290,7 @@ TEETH = {"A": 40, "B": 25, "C": 16}
 c_turns = F(30 * TEETH["A"], TEETH["B"]) * TEETH["B"] / TEETH["C"]   # through B, which cancels
 a_turns = min(k for k in range(1, 1000)
               if all((k * TEETH["A"]) % t == 0 for t in TEETH.values()))
-REWRITES.append(("n2-l5-770", 5, "Gear wheels",
+REWRITES.append(("n2-l5-770", 4, "Gear wheels",
     r"Three gear wheels \(A\), \(B\) and \(C\) are in a row: \(A\) turns \(B\), and \(B\) turns \(C\). \(A\) has 40 teeth, \(B\) has 25 teeth and \(C\) has 16 teeth. Where two gears meet, the same number of teeth of each gear pass the meeting point, so for two gears that meet, the number of turns is inversely proportional to the number of teeth.",
     [part("a", r"\(A\) makes 30 turns every minute. How many turns does \(C\) make every minute?", 4, "2.5",
           num(str(c_turns)),
@@ -316,7 +316,7 @@ area_ratio = one(F(a, b) for a in range(1, 20) for b in range(1, 20)
 level = one(F(h, 10) for h in range(1, 600) if F(h, 10) * (area_ratio + 1) == 24 * area_ratio + 17)
 depthA = one(F(x, 10) + 14 for x in range(1, 600)
              if area_ratio * (F(x, 10) + 14) + F(x, 10) == 24 * area_ratio + 17)
-REWRITES.append(("n2-l5-771", 4, "Pouring between two tanks",
+REWRITES.append(("n2-l5-771", 3, "Pouring between two tanks",
     r"Tanks \(A\) and \(B\) are upright and have flat, level bases of different areas. For a fixed volume of water, the depth of the water in a tank is inversely proportional to the area of the tank's base. Tank \(A\) holds water 24 cm deep and tank \(B\) holds water 17 cm deep. When all the water from \(A\) is poured into \(B\), the water in \(B\) is 49 cm deep. Neither tank ever overflows.",
     [part("a", r"Find the ratio of the base area of \(A\) to the base area of \(B\). Give your answer in its simplest form.", 3, "2.5",
           ratio(f"{area_ratio.numerator}:{area_ratio.denominator}"),
@@ -346,7 +346,7 @@ faces = sorted(F(k772, p) for p in (32, 24, 16))
 dims = one(tuple(sorted((a, b, c))) for a in range(1, 60) for b in range(a, 60) for c in range(b, 60)
            if sorted((a * b, b * c, a * c)) == faces)
 vol772 = dims[0] * dims[1] * dims[2]
-REWRITES.append(("n2-l5-772", 5, "Pressure under a brick",
+REWRITES.append(("n2-l5-772", 4, "Pressure under a brick",
     r"A solid brick is a cuboid. When it rests on one of its faces on level ground, the pressure on the ground, in g/cm², is inversely proportional to the area of that face, in cm². When the brick rests on each of its three different faces in turn, the pressures are 32 g/cm², 24 g/cm² and 16 g/cm². The smallest face of the brick has an area of 150 cm².",
     [part("a", r"Find the area of the largest face of the brick, in cm².", 2, "2.5", num(str(faces[-1]), u="cm²"),
           [r"The largest face gives the smallest pressure.",

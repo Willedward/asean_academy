@@ -13,7 +13,7 @@ import sys
 from fractions import Fraction as F
 from math import isqrt
 
-from lib import alg, frac, num, part, surd
+from lib import alg, frac, num, part
 from stage3_sec2_common import one, run
 
 REWRITES = []  # (key, difficulty, title, stem, parts, check); title None = kept as it is
@@ -68,7 +68,7 @@ REWRITES.append(("g5-l4-519", 4, "A sphere cut into eight",
 # ------------------------------------------------------------------ g5-l4-521 (d4): many small balls
 # n balls of radius R/k need n = k^3; their total surface area is n/k^2 = k times the original.
 n521 = one(k ** 3 for k in range(1, 30) if F(k ** 3, k * k) == 4)
-REWRITES.append(("g5-l4-521", 4, "Recasting into small balls",
+REWRITES.append(("g5-l4-521", 3, "Recasting into small balls",
     r"A solid metal sphere is melted down and recast into \(n\) identical smaller solid spheres. No metal is lost. The total surface area of the \(n\) small spheres is 4 times the surface area of the original sphere.",
     [part("a", r"Find \(n\).", 4, "5.6", num(str(n521)),
           [r"Let the radii be \(R\) and \(r\). Write one equation for the volumes and one for the surface areas.",
@@ -84,7 +84,7 @@ rh508 = one((r, h) for r in range(1, 300) for h in range(1, 300)
             if r * r * h - cone_vol_pi(r, h) == 192 and isqrt(r * r + h * h) ** 2 == r * r + h * h)
 l508 = isqrt(rh508[0] ** 2 + rh508[1] ** 2)
 tsa508 = rh508[0] * l508 + rh508[0] ** 2
-REWRITES.append(("g5-l5-508", 5, "A cone and a cylinder",
+REWRITES.append(("g5-l5-508", 4, "A cone and a cylinder",
     r"A solid cylinder and a solid cone have the same base radius, \(r\) cm, and the same height, \(h\) cm, where \(r\) and \(h\) are whole numbers. The volume of the cylinder is \(192\pi\) cm³ more than the volume of the cone. The slant height of the cone is also a whole number of cm.",
     [part("a", r"Find the total surface area of the cone, including its base. Leave your answer in terms of \(\pi\).", 6, "5.6",
           pi_ans(tsa508),
@@ -150,7 +150,7 @@ def cone_radius_at(y):          # cone of radius 6, height 12, at height y above
 h759 = one(F(t, 10) for t in range(1, 120) if cone_radius_at(F(t, 10)) == 2)
 x759 = one(F(t, 10) for t in range(1, 60)
            if 2 * F(t, 10) * one(F(u, 10) for u in range(0, 121) if cone_radius_at(F(u, 10)) == F(t, 10)) == 36)
-REWRITES.append(("g5-l4-759", 4, "A cylinder inside a cone",
+REWRITES.append(("g5-l4-759", 3, "A cylinder inside a cone",
     r"A solid cone has base radius 6 cm and height 12 cm. A cylinder stands on the base of the cone, with the same axis as the cone, and the circle at the top of the cylinder touches the curved surface of the cone all the way round.",
     [part("a", r"The cylinder has radius 2 cm. Find its height, in cm.", 2, "5.6", num(str(h759), u="cm"),
           [r"Look at the cross-section through the axis. The top corner of the cylinder lies on the slant edge of the cone.",
@@ -263,7 +263,7 @@ cut = F(AC * AC, AB)                                       # foot of the perpend
 vol766 = cone_vol_pi(d766, cut) + cone_vol_pi(d766, AB - cut)
 sa766 = d766 * AC + d766 * BC
 diff766 = cone_vol_pi(BC, AC) - vol766
-REWRITES.append(("g5-l5-766", 5, "A triangle spun about its longest side",
+REWRITES.append(("g5-l5-766", 4, "A triangle spun about its longest side",
     r"Triangle \(ABC\) has a right angle at \(C\), with \(AC=15\) cm, \(BC=20\) cm and \(AB=25\) cm. The triangle is turned through a full circle about the line \(AB\), so that it sweeps out a solid. Leave your answers in terms of \(\pi\).",
     [part("a", r"Find the volume of the solid.", 4, "5.6", pi_ans(vol766),
           [r"The solid is two cones joined base to base. Their common radius is the distance from \(C\) to \(AB\).",
@@ -334,7 +334,7 @@ Rr770 = one((F(a, 2), F(b, 2)) for a in range(1, 60) for b in range(1, a)
             if F(a, 2) ** 3 - F(b, 2) ** 3 == 7 * F(b, 2) ** 3 and 4 * (F(a, 2) ** 2 - F(b, 2) ** 2) == 108)
 metal770 = sphere_vol_pi(Rr770[0]) - sphere_vol_pi(Rr770[1])
 h770 = one(h for h in range(1, 200) if cone_vol_pi(6, h) == metal770)
-REWRITES.append(("g5-l5-770", 4, "A hollow metal ball",
+REWRITES.append(("g5-l5-770", 3, "A hollow metal ball",
     r"A hollow metal ball has outer radius \(R\) cm. The hollow space inside it is a sphere of radius \(r\) cm with the same centre. The volume of the metal is 7 times the volume of the hollow space. The outer surface area of the ball is \(108\pi\) cm² more than the inner surface area.",
     [part("a", r"Find the thickness of the metal, \(R-r\), in cm.", 5, "5.6", num(str(Rr770[0] - Rr770[1]), u="cm"),
           [r"The whole ball, hollow included, has a volume 8 times that of the hollow space. What does that tell you about \(R\) and \(r\)?",
@@ -362,7 +362,8 @@ corner771 = F(1, 3) * F(1, 2) * 6 * 6 * 6
 left771 = 6 ** 3 - 4 * corner771
 dist_sq = F(12 ** 2, 3)                                    # distance from O to x+y+z=12, squared
 assert dist_sq == 48                                       # = (4*sqrt3)^2
-face_sq = F(3, 16) * 72 ** 2                               # (sqrt3/4 * side^2)^2 with side^2 = 72
+face_sq = F(1, 4) * 72 * (72 - 18)                          # (half base x height)^2, side^2 = 72
+assert face_sq == F(3, 16) * 72 ** 2
 assert F(1, 9) * face_sq * dist_sq == left771 ** 2         # V = (1/3) * face * distance
 REWRITES.append(("g5-l5-771", 5, "A tetrahedron cut from a cube",
     r"A solid cube has edges of 6 cm. Four of its corners are chosen so that no two of them are at the two ends of the same edge. Each of the other four corners is sliced off by a flat cut through the three chosen corners nearest to it. The solid that is left has four faces, and each face is an equilateral triangle.",
@@ -376,15 +377,15 @@ REWRITES.append(("g5-l5-771", 5, "A tetrahedron cut from a cube",
            r"Subtract the four pieces from the volume of the cube."],
           [("M", 1, r"$$6^3-4\times36$$"),
            ("A", 1, r"$$=72$$")], "144"),
-     part("c", r"Find the perpendicular distance from one corner of the solid that is left to the face opposite it. Give your answer in the form \(a\sqrt{3}\).", 4, "5.6",
-          surd("4\\sqrt{3}", "4\\sqrt{3}"),
-          [r"Find the area of one face, then use the volume from part (b).",
-           r"Volume \(=\frac{1}{3}\times\text{area of a face}\times\text{perpendicular distance}\)."],
-          [("M", 1, r"Each edge of the solid is a diagonal of a face of the cube: \(\sqrt{6^2+6^2}=6\sqrt{2}\) cm."),
-           ("M", 1, r"Height of a face \(=\sqrt{72-18}=\sqrt{54}=3\sqrt{6}\), so its area is \(\frac{1}{2}\times6\sqrt{2}\times3\sqrt{6}=9\sqrt{12}=18\sqrt{3}\) cm²."),
-           ("M", 1, r"\(\frac{1}{3}\times18\sqrt{3}\times d=72\), so \(d=\frac{12}{\sqrt{3}}\)."),
-           ("A", 1, r"\(d=\frac{12\sqrt{3}}{3}=4\sqrt{3}\) cm")], "6\\sqrt{3}")],
-    [corner771, left771, "4\\sqrt{3}"]))
+     part("c", r"The perpendicular distance from one corner of the solid that is left to the face opposite it is \(d\) cm. Find \(d^2\).", 4, "5.6",
+          num(str(dist_sq)),
+          [r"Find the square of the area of one face, then use the volume from part (b).",
+           r"Volume \(=\frac{1}{3}\times\text{area of a face}\times d\), so \(d=\frac{3\times72}{\text{area}}\). Square both sides."],
+          [("M", 1, r"Each edge of the solid is a diagonal of a face of the cube, so its square is \(6^2+6^2=72\)."),
+           ("M", 1, r"Each face is equilateral: (height)\(^2=72-18=54\), so (area)\(^2=\frac{1}{4}\times72\times54=972\)."),
+           ("M", 1, r"\(\frac{1}{3}\times\text{area}\times d=72\), so \(d=\frac{216}{\text{area}}\) and \(d^2=\frac{216^2}{972}=\frac{46\,656}{972}\)."),
+           ("A", 1, r"$$d^2=48$$")], "108")],
+    [corner771, left771, dist_sq]))
 
 # ------------------------------------------------------------------ g5-l5-772 (d4): a cone inside a pyramid
 side772, height772 = one((s, h) for s in range(1, 40) for h in range(1, 40)

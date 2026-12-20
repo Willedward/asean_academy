@@ -17,7 +17,7 @@ from question_bank.authoring import export_reviewer_batch
 from question_bank.models import Question
 from question_bank.repository import content_hash
 
-NOTE = ("Rewritten on 20 Dec 2026 (stage 3) to be a genuine difficulty {d}; "
+NOTE = ("Rewritten on 20 Dec 2026 (stage 3); difficulty {d} after independent audit; "
         "needs re-approval before publishing again.")
 MOCKS = ROOT / "backend_resources/courses/g3_math/mocks"
 
@@ -58,7 +58,7 @@ def build(topic, key, difficulty, title, stem, parts):
     if title is None:
         return keep(topic, key, difficulty)
     old = json.loads(path_of(topic, key).read_text())
-    assert difficulty in (4, 5), key
+    assert difficulty in (3, 4, 5), key
     assert not old["assets"], key
     parts = [dict(p) for p in parts]
     wrong = {}

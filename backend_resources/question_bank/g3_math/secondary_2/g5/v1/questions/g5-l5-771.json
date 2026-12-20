@@ -187,11 +187,19 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Find the perpendicular distance from one corner of the solid that is left to the face opposite it. Give your answer in the form "
+          "text": "The perpendicular distance from one corner of the solid that is left to the face opposite it is "
         },
         {
           "type": "inline_math",
-          "latex": "a\\sqrt{3}"
+          "latex": "d"
+        },
+        {
+          "type": "text",
+          "text": " cm. Find "
+        },
+        {
+          "type": "inline_math",
+          "latex": "d^2"
         },
         {
           "type": "text",
@@ -202,14 +210,14 @@
       "primary_outcome": "5.6",
       "secondary_outcomes": [],
       "response": {
-        "type": "algebraic_expression",
-        "comparison_mode": "exact_surd",
-        "canonical_expression": "4\\sqrt{3}",
-        "canonical_latex": "4\\sqrt{3}",
-        "variables": [],
-        "domain_constraints": [],
-        "accepted_equivalents": [],
-        "checker_config": {}
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "48",
+        "canonical_latex": "48",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
       },
       "hints": [
         {
@@ -217,7 +225,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Find the area of one face, then use the volume from part (b)."
+              "text": "Find the square of the area of one face, then use the volume from part (b)."
             }
           ]
         },
@@ -230,11 +238,19 @@
             },
             {
               "type": "inline_math",
-              "latex": "=\\frac{1}{3}\\times\\text{area of a face}\\times\\text{perpendicular distance}"
+              "latex": "=\\frac{1}{3}\\times\\text{area of a face}\\times d"
             },
             {
               "type": "text",
-              "text": "."
+              "text": ", so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "d=\\frac{3\\times72}{\\text{area}}"
+            },
+            {
+              "type": "text",
+              "text": ". Square both sides."
             }
           ]
         }
@@ -247,15 +263,15 @@
           "content": [
             {
               "type": "text",
-              "text": "Each edge of the solid is a diagonal of a face of the cube: "
+              "text": "Each edge of the solid is a diagonal of a face of the cube, so its square is "
             },
             {
               "type": "inline_math",
-              "latex": "\\sqrt{6^2+6^2}=6\\sqrt{2}"
+              "latex": "6^2+6^2=72"
             },
             {
               "type": "text",
-              "text": " cm."
+              "text": "."
             }
           ]
         },
@@ -266,23 +282,23 @@
           "content": [
             {
               "type": "text",
-              "text": "Height of a face "
+              "text": "Each face is equilateral: (height)"
             },
             {
               "type": "inline_math",
-              "latex": "=\\sqrt{72-18}=\\sqrt{54}=3\\sqrt{6}"
+              "latex": "^2=72-18=54"
             },
             {
               "type": "text",
-              "text": ", so its area is "
+              "text": ", so (area)"
             },
             {
               "type": "inline_math",
-              "latex": "\\frac{1}{2}\\times6\\sqrt{2}\\times3\\sqrt{6}=9\\sqrt{12}=18\\sqrt{3}"
+              "latex": "^2=\\frac{1}{4}\\times72\\times54=972"
             },
             {
               "type": "text",
-              "text": " cm²."
+              "text": "."
             }
           ]
         },
@@ -293,7 +309,7 @@
           "content": [
             {
               "type": "inline_math",
-              "latex": "\\frac{1}{3}\\times18\\sqrt{3}\\times d=72"
+              "latex": "\\frac{1}{3}\\times\\text{area}\\times d=72"
             },
             {
               "type": "text",
@@ -301,7 +317,15 @@
             },
             {
               "type": "inline_math",
-              "latex": "d=\\frac{12}{\\sqrt{3}}"
+              "latex": "d=\\frac{216}{\\text{area}}"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "d^2=\\frac{216^2}{972}=\\frac{46\\,656}{972}"
             },
             {
               "type": "text",
@@ -315,12 +339,8 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "inline_math",
-              "latex": "d=\\frac{12\\sqrt{3}}{3}=4\\sqrt{3}"
-            },
-            {
-              "type": "text",
-              "text": " cm"
+              "type": "display_math",
+              "latex": "d^2=48"
             }
           ]
         }
@@ -339,6 +359,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": "Rewritten on 20 Dec 2026 (stage 3) to be a genuine difficulty 5; needs re-approval before publishing again."
+    "review_notes": "Rewritten on 20 Dec 2026 (stage 3); difficulty 5 after independent audit; needs re-approval before publishing again."
   }
 }
