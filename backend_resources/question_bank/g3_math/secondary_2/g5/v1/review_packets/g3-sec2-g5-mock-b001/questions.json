@@ -1174,7 +1174,7 @@
     "school_level": "secondary_2",
     "topic_code": "G5",
     "primary_outcome": "5.6",
-    "title": "Cutting the top off a cone",
+    "title": "A lampshade",
     "difficulty": 4,
     "calculator_allowed": false,
     "question_type": "structured",
@@ -1182,7 +1182,15 @@
     "stem": [
       {
         "type": "text",
-        "text": "A solid cone has base radius 9 cm and height 12 cm. A small cone of height 4 cm is cut off the top by a cut parallel to the base, leaving a frustum. Leave answers in terms of "
+        "text": "A lampshade is the curved surface of a frustum: a cone with its top cut off by a cut parallel to its base. The top circle of the lampshade has radius 6 cm and the bottom circle has radius 9 cm. The area of the curved surface is "
+      },
+      {
+        "type": "inline_math",
+        "latex": "75\\pi"
+      },
+      {
+        "type": "text",
+        "text": " cm². Leave your answers in terms of "
       },
       {
         "type": "inline_math",
@@ -1200,17 +1208,17 @@
         "prompt": [
           {
             "type": "text",
-            "text": "Find the base radius of the small cone, in cm."
+            "text": "Find the slant length of the lampshade (the distance between its two circles, measured along the surface), in cm."
           }
         ],
-        "marks": 2,
+        "marks": 3,
         "primary_outcome": "5.6",
         "secondary_outcomes": [],
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "3",
-          "canonical_latex": "3",
+          "canonical_answer": "5",
+          "canonical_latex": "5",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
@@ -1228,7 +1236,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "The small cone is similar to the whole cone."
+                "text": "Complete the cone. The small cone that was cut off is similar to the whole cone."
               }
             ]
           },
@@ -1237,15 +1245,31 @@
             "content": [
               {
                 "type": "text",
-                "text": "Its height is "
+                "text": "If the slant length is "
               },
               {
                 "type": "inline_math",
-                "latex": "\\frac{4}{12}"
+                "latex": "s"
               },
               {
                 "type": "text",
-                "text": " of the whole height."
+                "text": ", the whole cone has slant height "
+              },
+              {
+                "type": "inline_math",
+                "latex": "3s"
+              },
+              {
+                "type": "text",
+                "text": " and the small cone "
+              },
+              {
+                "type": "inline_math",
+                "latex": "2s"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ]
           }
@@ -1255,8 +1279,24 @@
             "position": 1,
             "content": [
               {
-                "type": "display_math",
-                "latex": "\\frac{r}{9}=\\frac{4}{12}"
+                "type": "text",
+                "text": "The two cones are similar with radii 6 and 9, so their slant heights are "
+              },
+              {
+                "type": "inline_math",
+                "latex": "2s"
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "3s"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ],
             "mark_type": "M",
@@ -1267,7 +1307,18 @@
             "content": [
               {
                 "type": "display_math",
-                "latex": "r=3"
+                "latex": "\\pi\\times9\\times3s-\\pi\\times6\\times2s=15\\pi s=75\\pi"
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 3,
+            "content": [
+              {
+                "type": "display_math",
+                "latex": "s=5"
               }
             ],
             "mark_type": "A",
@@ -1281,21 +1332,27 @@
         "prompt": [
           {
             "type": "text",
-            "text": "Find the volume of the small cone, in cm³."
+            "text": "Find the height of the lampshade, in cm."
           }
         ],
         "marks": 1,
         "primary_outcome": "5.6",
         "secondary_outcomes": [],
         "response": {
-          "type": "algebraic_expression",
-          "comparison_mode": "exact_surd",
-          "canonical_expression": "12\\pi",
-          "canonical_latex": "12\\pi",
-          "variables": [],
-          "domain_constraints": [],
-          "accepted_equivalents": [],
-          "checker_config": {}
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "4",
+          "canonical_latex": "4",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": {
+            "canonical": "cm",
+            "accepted": [
+              "cm"
+            ],
+            "required": false
+          }
         },
         "hints": [
           {
@@ -1303,31 +1360,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Use "
-              },
-              {
-                "type": "inline_math",
-                "latex": "\\frac{1}{3}\\pi r^2h"
-              },
-              {
-                "type": "text",
-                "text": " with "
-              },
-              {
-                "type": "inline_math",
-                "latex": "r=3"
-              },
-              {
-                "type": "text",
-                "text": " and "
-              },
-              {
-                "type": "inline_math",
-                "latex": "h=4"
-              },
-              {
-                "type": "text",
-                "text": "."
+                "text": "In the cross-section, the slant side is 5 cm and the radius changes by 3 cm."
               }
             ]
           },
@@ -1335,12 +1368,8 @@
             "stage": 2,
             "content": [
               {
-                "type": "inline_math",
-                "latex": "3^2=9"
-              },
-              {
                 "type": "text",
-                "text": "."
+                "text": "Use Pythagoras' theorem."
               }
             ]
           }
@@ -1351,7 +1380,7 @@
             "content": [
               {
                 "type": "display_math",
-                "latex": "\\frac{1}{3}\\pi(3)^2(4)=12\\pi"
+                "latex": "\\sqrt{5^2-(9-6)^2}=4"
               }
             ],
             "mark_type": "B",
@@ -1365,7 +1394,157 @@
         "prompt": [
           {
             "type": "text",
-            "text": "Find the volume of the frustum, in cm³."
+            "text": "Find the height of the whole cone before its top was cut off, in cm."
+          }
+        ],
+        "marks": 1,
+        "primary_outcome": "5.6",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "12",
+          "canonical_latex": "12",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": {
+            "canonical": "cm",
+            "accepted": [
+              "cm"
+            ],
+            "required": false
+          }
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "The whole cone's slant height is 3 times the slant length of the lampshade."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Heights scale in the same way as slant heights."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "The whole cone's slant height is "
+              },
+              {
+                "type": "inline_math",
+                "latex": "3\\times5=15"
+              },
+              {
+                "type": "text",
+                "text": " cm, so its height is "
+              },
+              {
+                "type": "inline_math",
+                "latex": "3\\times4=12"
+              },
+              {
+                "type": "text",
+                "text": " cm."
+              }
+            ],
+            "mark_type": "B",
+            "mark_value": 1
+          }
+        ]
+      },
+      {
+        "position": 4,
+        "label": "d",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "Find the volume of the small cone that was cut off."
+          }
+        ],
+        "marks": 1,
+        "primary_outcome": "5.6",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "algebraic_expression",
+          "comparison_mode": "exact_surd",
+          "canonical_expression": "96\\pi",
+          "canonical_latex": "96\\pi",
+          "variables": [],
+          "domain_constraints": [],
+          "accepted_equivalents": [],
+          "checker_config": {}
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "The small cone has radius 6 cm."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Its height is the height of the whole cone minus the height of the lampshade."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Height "
+              },
+              {
+                "type": "inline_math",
+                "latex": "12-4=8"
+              },
+              {
+                "type": "text",
+                "text": " cm: "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\frac{1}{3}\\pi\\times6^2\\times8=96\\pi"
+              },
+              {
+                "type": "text",
+                "text": " cm³."
+              }
+            ],
+            "mark_type": "B",
+            "mark_value": 1
+          }
+        ]
+      },
+      {
+        "position": 5,
+        "label": "e",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "Find the volume of the space inside the lampshade, between its two circles."
           }
         ],
         "marks": 2,
@@ -1374,8 +1553,8 @@
         "response": {
           "type": "algebraic_expression",
           "comparison_mode": "exact_surd",
-          "canonical_expression": "312\\pi",
-          "canonical_latex": "312\\pi",
+          "canonical_expression": "228\\pi",
+          "canonical_latex": "228\\pi",
           "variables": [],
           "domain_constraints": [],
           "accepted_equivalents": [],
@@ -1396,15 +1575,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "The whole cone has volume "
-              },
-              {
-                "type": "inline_math",
-                "latex": "\\frac{1}{3}\\pi(9)^2(12)"
-              },
-              {
-                "type": "text",
-                "text": "."
+                "text": "The whole cone has radius 9 cm and height 12 cm."
               }
             ]
           }
@@ -1419,7 +1590,7 @@
               },
               {
                 "type": "inline_math",
-                "latex": "324\\pi"
+                "latex": "\\frac{1}{3}\\pi\\times9^2\\times12=324\\pi"
               },
               {
                 "type": "text",
@@ -1434,148 +1605,7 @@
             "content": [
               {
                 "type": "display_math",
-                "latex": "324\\pi-12\\pi=312\\pi"
-              }
-            ],
-            "mark_type": "A",
-            "mark_value": 1
-          }
-        ]
-      },
-      {
-        "position": 4,
-        "label": "d",
-        "prompt": [
-          {
-            "type": "text",
-            "text": "Find the slant height of the whole cone, in cm."
-          }
-        ],
-        "marks": 1,
-        "primary_outcome": "5.6",
-        "secondary_outcomes": [],
-        "response": {
-          "type": "numeric",
-          "comparison_mode": "exact_numeric",
-          "canonical_answer": "15",
-          "canonical_latex": "15",
-          "accepted_answers": [],
-          "absolute_tolerance": null,
-          "rounding_precision": null,
-          "unit": {
-            "canonical": "cm",
-            "accepted": [
-              "cm"
-            ],
-            "required": false
-          }
-        },
-        "hints": [
-          {
-            "stage": 1,
-            "content": [
-              {
-                "type": "text",
-                "text": "The radius, height and slant height form a right-angled triangle."
-              }
-            ]
-          },
-          {
-            "stage": 2,
-            "content": [
-              {
-                "type": "inline_math",
-                "latex": "9^2+12^2"
-              },
-              {
-                "type": "text",
-                "text": "."
-              }
-            ]
-          }
-        ],
-        "solution": [
-          {
-            "position": 1,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "\\sqrt{9^2+12^2}=\\sqrt{225}=15"
-              }
-            ],
-            "mark_type": "B",
-            "mark_value": 1
-          }
-        ]
-      },
-      {
-        "position": 5,
-        "label": "e",
-        "prompt": [
-          {
-            "type": "text",
-            "text": "Find the area of the curved surface of the frustum, in cm²."
-          }
-        ],
-        "marks": 2,
-        "primary_outcome": "5.6",
-        "secondary_outcomes": [],
-        "response": {
-          "type": "algebraic_expression",
-          "comparison_mode": "exact_surd",
-          "canonical_expression": "120\\pi",
-          "canonical_latex": "120\\pi",
-          "variables": [],
-          "domain_constraints": [],
-          "accepted_equivalents": [],
-          "checker_config": {}
-        },
-        "hints": [
-          {
-            "stage": 1,
-            "content": [
-              {
-                "type": "text",
-                "text": "Subtract the curved surface of the small cone from that of the whole cone."
-              }
-            ]
-          },
-          {
-            "stage": 2,
-            "content": [
-              {
-                "type": "text",
-                "text": "The small cone has slant height "
-              },
-              {
-                "type": "inline_math",
-                "latex": "\\frac{1}{3}\\times15"
-              },
-              {
-                "type": "text",
-                "text": "."
-              }
-            ]
-          }
-        ],
-        "solution": [
-          {
-            "position": 1,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "\\pi(9)(15)-\\pi(3)(5)=135\\pi-15\\pi"
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 1
-          },
-          {
-            "position": 2,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "120\\pi"
+                "latex": "324\\pi-96\\pi=228\\pi"
               }
             ],
             "mark_type": "A",
@@ -1596,7 +1626,7 @@
       "authored_by": "Claude",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": null
+      "review_notes": "Rewritten on 20 Dec 2026 (stage 3) to be a genuine difficulty 4; needs re-approval before publishing again."
     }
   },
   {

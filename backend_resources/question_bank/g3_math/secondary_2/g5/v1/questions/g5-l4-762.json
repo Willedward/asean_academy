@@ -7,7 +7,7 @@
   "school_level": "secondary_2",
   "topic_code": "G5",
   "primary_outcome": "5.6",
-  "title": "Raising the water level",
+  "title": "A pyramid leaning over a corner",
   "difficulty": 4,
   "calculator_allowed": false,
   "question_type": "structured",
@@ -15,7 +15,63 @@
   "stem": [
     {
       "type": "text",
-      "text": "A cylindrical tank of radius 9 cm stands upright and holds water to a depth of 10 cm. Identical solid metal spheres of radius 3 cm are dropped into the tank and sink."
+      "text": "A solid pyramid "
+    },
+    {
+      "type": "inline_math",
+      "latex": "VABCD"
+    },
+    {
+      "type": "text",
+      "text": " has a rectangular base "
+    },
+    {
+      "type": "inline_math",
+      "latex": "ABCD"
+    },
+    {
+      "type": "text",
+      "text": " with "
+    },
+    {
+      "type": "inline_math",
+      "latex": "AB=6"
+    },
+    {
+      "type": "text",
+      "text": " cm and "
+    },
+    {
+      "type": "inline_math",
+      "latex": "BC=15"
+    },
+    {
+      "type": "text",
+      "text": " cm. Its vertex "
+    },
+    {
+      "type": "inline_math",
+      "latex": "V"
+    },
+    {
+      "type": "text",
+      "text": " is directly above the corner "
+    },
+    {
+      "type": "inline_math",
+      "latex": "A"
+    },
+    {
+      "type": "text",
+      "text": ", with "
+    },
+    {
+      "type": "inline_math",
+      "latex": "VA=8"
+    },
+    {
+      "type": "text",
+      "text": " cm."
     }
   ],
   "parts": [
@@ -25,109 +81,15 @@
       "prompt": [
         {
           "type": "text",
-          "text": "How many spheres must be dropped in to raise the water level to 14 cm?"
-        }
-      ],
-      "marks": 3,
-      "primary_outcome": "5.6",
-      "secondary_outcomes": [],
-      "response": {
-        "type": "numeric",
-        "comparison_mode": "exact_numeric",
-        "canonical_answer": "9",
-        "canonical_latex": "9",
-        "accepted_answers": [],
-        "absolute_tolerance": null,
-        "rounding_precision": null,
-        "unit": null
-      },
-      "hints": [
-        {
-          "stage": 1,
-          "content": [
-            {
-              "type": "text",
-              "text": "Raising the level by 4 cm needs a volume equal to a cylinder of radius 9 cm and height 4 cm."
-            }
-          ]
+          "text": "Find the area of triangle "
         },
         {
-          "stage": 2,
-          "content": [
-            {
-              "type": "text",
-              "text": "Each sphere has volume "
-            },
-            {
-              "type": "inline_math",
-              "latex": "\\frac{4}{3}\\pi(3)^3=36\\pi"
-            },
-            {
-              "type": "text",
-              "text": " cm³."
-            }
-          ]
-        }
-      ],
-      "solution": [
-        {
-          "position": 1,
-          "mark_type": "M",
-          "mark_value": 1,
-          "content": [
-            {
-              "type": "text",
-              "text": "Extra volume: "
-            },
-            {
-              "type": "inline_math",
-              "latex": "\\pi(9)^2(4)=324\\pi"
-            },
-            {
-              "type": "text",
-              "text": " cm³."
-            }
-          ]
+          "type": "inline_math",
+          "latex": "VBC"
         },
-        {
-          "position": 2,
-          "mark_type": "M",
-          "mark_value": 1,
-          "content": [
-            {
-              "type": "text",
-              "text": "One sphere: "
-            },
-            {
-              "type": "inline_math",
-              "latex": "36\\pi"
-            },
-            {
-              "type": "text",
-              "text": " cm³."
-            }
-          ]
-        },
-        {
-          "position": 3,
-          "mark_type": "A",
-          "mark_value": 1,
-          "content": [
-            {
-              "type": "display_math",
-              "latex": "\\frac{324\\pi}{36\\pi}=9"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "position": 2,
-      "label": "b",
-      "prompt": [
         {
           "type": "text",
-          "text": "A solid cone of base radius 6 cm is then lowered into the water until it is completely under water. The water level rises from 14 cm to 16 cm. Find the height of the cone, in cm."
+          "text": ", in cm²."
         }
       ],
       "marks": 3,
@@ -136,15 +98,15 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "13.5",
-        "canonical_latex": "13.5",
+        "canonical_answer": "75",
+        "canonical_latex": "75",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
         "unit": {
-          "canonical": "cm",
+          "canonical": "cm²",
           "accepted": [
-            "cm"
+            "cm²"
           ],
           "required": false
         }
@@ -155,7 +117,31 @@
           "content": [
             {
               "type": "text",
-              "text": "The volume of the cone equals the volume of water raised by 2 cm."
+              "text": "Find "
+            },
+            {
+              "type": "inline_math",
+              "latex": "VB"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "VC"
+            },
+            {
+              "type": "text",
+              "text": ". Then check whether triangle "
+            },
+            {
+              "type": "inline_math",
+              "latex": "VBC"
+            },
+            {
+              "type": "text",
+              "text": " has a right angle."
             }
           ]
         },
@@ -164,11 +150,19 @@
           "content": [
             {
               "type": "text",
-              "text": "Solve "
+              "text": "Compare "
             },
             {
               "type": "inline_math",
-              "latex": "\\frac{1}{3}\\pi(6)^2h=\\pi(9)^2(2)"
+              "latex": "VB^2+BC^2"
+            },
+            {
+              "type": "text",
+              "text": " with "
+            },
+            {
+              "type": "inline_math",
+              "latex": "VC^2"
             },
             {
               "type": "text",
@@ -184,16 +178,20 @@
           "mark_value": 1,
           "content": [
             {
+              "type": "inline_math",
+              "latex": "VB=\\sqrt{8^2+6^2}=10"
+            },
+            {
               "type": "text",
-              "text": "Raised volume: "
+              "text": ", and "
             },
             {
               "type": "inline_math",
-              "latex": "162\\pi"
+              "latex": "VC^2=VA^2+AC^2=64+(36+225)=325"
             },
             {
               "type": "text",
-              "text": " cm³."
+              "text": "."
             }
           ]
         },
@@ -203,8 +201,192 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "12\\pi h=162\\pi"
+              "type": "inline_math",
+              "latex": "VB^2+BC^2=100+225=325=VC^2"
+            },
+            {
+              "type": "text",
+              "text": ", so angle "
+            },
+            {
+              "type": "inline_math",
+              "latex": "VBC=90^\\circ"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "mark_type": "A",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Area "
+            },
+            {
+              "type": "inline_math",
+              "latex": "=\\frac{1}{2}\\times15\\times10=75"
+            },
+            {
+              "type": "text",
+              "text": " cm²."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "position": 2,
+      "label": "b",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Find the total surface area of the pyramid, in cm²."
+        }
+      ],
+      "marks": 3,
+      "primary_outcome": "5.6",
+      "secondary_outcomes": [],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "300",
+        "canonical_latex": "300",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": {
+          "canonical": "cm²",
+          "accepted": [
+            "cm²"
+          ],
+          "required": false
+        }
+      },
+      "hints": [
+        {
+          "stage": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "The pyramid has five faces. Two of the triangles have a right angle at "
+            },
+            {
+              "type": "inline_math",
+              "latex": "A"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Triangle "
+            },
+            {
+              "type": "inline_math",
+              "latex": "VCD"
+            },
+            {
+              "type": "text",
+              "text": " has a right angle at "
+            },
+            {
+              "type": "inline_math",
+              "latex": "D"
+            },
+            {
+              "type": "text",
+              "text": ", just as triangle "
+            },
+            {
+              "type": "inline_math",
+              "latex": "VBC"
+            },
+            {
+              "type": "text",
+              "text": " has one at "
+            },
+            {
+              "type": "inline_math",
+              "latex": "B"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "inline_math",
+              "latex": "VAB=\\frac{1}{2}\\times6\\times8=24"
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "inline_math",
+              "latex": "VAD=\\frac{1}{2}\\times15\\times8=60"
+            },
+            {
+              "type": "text",
+              "text": ", base "
+            },
+            {
+              "type": "inline_math",
+              "latex": "=6\\times15=90"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "inline_math",
+              "latex": "VD=\\sqrt{8^2+15^2}=17"
+            },
+            {
+              "type": "text",
+              "text": " and angle "
+            },
+            {
+              "type": "inline_math",
+              "latex": "VDC=90^\\circ"
+            },
+            {
+              "type": "text",
+              "text": ", so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "VCD=\\frac{1}{2}\\times6\\times17=51"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -215,7 +397,7 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "h=13.5"
+              "latex": "24+60+75+51+90=300"
             }
           ]
         }
@@ -234,6 +416,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten on 20 Dec 2026 (stage 3) to be a genuine difficulty 4; needs re-approval before publishing again."
   }
 }

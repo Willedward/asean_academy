@@ -7,7 +7,7 @@
   "school_level": "secondary_2",
   "topic_code": "G5",
   "primary_outcome": "5.6",
-  "title": "Cutting the corners off a cube",
+  "title": "A tetrahedron cut from a cube",
   "difficulty": 5,
   "calculator_allowed": false,
   "question_type": "structured",
@@ -15,7 +15,7 @@
   "stem": [
     {
       "type": "text",
-      "text": "A solid cube has edges of 6 cm. Each of its 8 corners is cut off by a flat cut through the three points on the edges that are 3 cm from that corner."
+      "text": "A solid cube has edges of 6 cm. Four of its corners are chosen so that no two of them are at the two ends of the same edge. Each of the other four corners is sliced off by a flat cut through the three chosen corners nearest to it. The solid that is left has four faces, and each face is an equilateral triangle."
     }
   ],
   "parts": [
@@ -25,7 +25,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Find the volume of one corner piece, in cm³."
+          "text": "Find the volume of one of the pieces that is sliced off, in cm³."
         }
       ],
       "marks": 2,
@@ -34,8 +34,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "4.5",
-        "canonical_latex": "4.5",
+        "canonical_answer": "36",
+        "canonical_latex": "36",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -53,7 +53,7 @@
           "content": [
             {
               "type": "text",
-              "text": "A corner piece is a pyramid. Its base is a right-angled triangle with shorter sides 3 cm, and its height is 3 cm."
+              "text": "Each piece is a pyramid. Its base can be taken as a right-angled triangle on one face of the cube."
             }
           ]
         },
@@ -61,12 +61,8 @@
           "stage": 2,
           "content": [
             {
-              "type": "inline_math",
-              "latex": "V=\\frac{1}{3}\\times\\text{base area}\\times\\text{height}"
-            },
-            {
               "type": "text",
-              "text": "."
+              "text": "The base is half of a face of the cube, and the height is an edge of the cube."
             }
           ]
         }
@@ -79,15 +75,23 @@
           "content": [
             {
               "type": "text",
-              "text": "Base area: "
+              "text": "Base "
             },
             {
               "type": "inline_math",
-              "latex": "\\frac{1}{2}\\times3\\times3=4.5"
+              "latex": "=\\frac{1}{2}\\times6\\times6=18"
             },
             {
               "type": "text",
-              "text": " cm²."
+              "text": " cm², height "
+            },
+            {
+              "type": "inline_math",
+              "latex": "=6"
+            },
+            {
+              "type": "text",
+              "text": " cm."
             }
           ]
         },
@@ -98,7 +102,7 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "\\frac{1}{3}\\times4.5\\times3=4.5"
+              "latex": "\\frac{1}{3}\\times18\\times6=36"
             }
           ]
         }
@@ -119,8 +123,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "180",
-        "canonical_latex": "180",
+        "canonical_answer": "72",
+        "canonical_latex": "72",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -138,7 +142,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Eight corner pieces are removed from the cube."
+              "text": "Four pieces are sliced off the cube."
             }
           ]
         },
@@ -147,15 +151,7 @@
           "content": [
             {
               "type": "text",
-              "text": "The cube has volume "
-            },
-            {
-              "type": "inline_math",
-              "latex": "6^3"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": "Subtract the four pieces from the volume of the cube."
             }
           ]
         }
@@ -168,7 +164,7 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "216-8\\times4.5"
+              "latex": "6^3-4\\times36"
             }
           ]
         },
@@ -179,7 +175,7 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "180"
+              "latex": "=72"
             }
           ]
         }
@@ -191,11 +187,11 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Find the total surface area of the solid that is left. Give your answer in the form "
+          "text": "Find the perpendicular distance from one corner of the solid that is left to the face opposite it. Give your answer in the form "
         },
         {
           "type": "inline_math",
-          "latex": "a+b\\sqrt{3}"
+          "latex": "a\\sqrt{3}"
         },
         {
           "type": "text",
@@ -208,8 +204,8 @@
       "response": {
         "type": "algebraic_expression",
         "comparison_mode": "exact_surd",
-        "canonical_expression": "108+36\\sqrt{3}",
-        "canonical_latex": "108+36\\sqrt{3}",
+        "canonical_expression": "4\\sqrt{3}",
+        "canonical_latex": "4\\sqrt{3}",
         "variables": [],
         "domain_constraints": [],
         "accepted_equivalents": [],
@@ -221,7 +217,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Each face of the cube loses four corner triangles and becomes a square of area 18 cm². Each cut makes a new equilateral triangle face."
+              "text": "Find the area of one face, then use the volume from part (b)."
             }
           ]
         },
@@ -230,27 +226,11 @@
           "content": [
             {
               "type": "text",
-              "text": "The side of each new triangle is "
+              "text": "Volume "
             },
             {
               "type": "inline_math",
-              "latex": "\\sqrt{3^2+3^2}=3\\sqrt{2}"
-            },
-            {
-              "type": "text",
-              "text": " cm. An equilateral triangle of side "
-            },
-            {
-              "type": "inline_math",
-              "latex": "a"
-            },
-            {
-              "type": "text",
-              "text": " has height "
-            },
-            {
-              "type": "inline_math",
-              "latex": "\\frac{\\sqrt{3}}{2}a"
+              "latex": "=\\frac{1}{3}\\times\\text{area of a face}\\times\\text{perpendicular distance}"
             },
             {
               "type": "text",
@@ -267,15 +247,15 @@
           "content": [
             {
               "type": "text",
-              "text": "Square faces: "
+              "text": "Each edge of the solid is a diagonal of a face of the cube: "
             },
             {
               "type": "inline_math",
-              "latex": "6\\times(36-4\\times4.5)=108"
+              "latex": "\\sqrt{6^2+6^2}=6\\sqrt{2}"
             },
             {
               "type": "text",
-              "text": " cm²."
+              "text": " cm."
             }
           ]
         },
@@ -286,23 +266,23 @@
           "content": [
             {
               "type": "text",
-              "text": "Side of a triangle: "
+              "text": "Height of a face "
             },
             {
               "type": "inline_math",
-              "latex": "3\\sqrt{2}"
+              "latex": "=\\sqrt{72-18}=\\sqrt{54}=3\\sqrt{6}"
             },
             {
               "type": "text",
-              "text": " cm, height "
+              "text": ", so its area is "
             },
             {
               "type": "inline_math",
-              "latex": "\\frac{\\sqrt{3}}{2}\\times3\\sqrt{2}=\\frac{3\\sqrt{6}}{2}"
+              "latex": "\\frac{1}{2}\\times6\\sqrt{2}\\times3\\sqrt{6}=9\\sqrt{12}=18\\sqrt{3}"
             },
             {
               "type": "text",
-              "text": " cm."
+              "text": " cm²."
             }
           ]
         },
@@ -312,16 +292,20 @@
           "mark_value": 1,
           "content": [
             {
+              "type": "inline_math",
+              "latex": "\\frac{1}{3}\\times18\\sqrt{3}\\times d=72"
+            },
+            {
               "type": "text",
-              "text": "Area of one triangle: "
+              "text": ", so "
             },
             {
               "type": "inline_math",
-              "latex": "\\frac{1}{2}\\times3\\sqrt{2}\\times\\frac{3\\sqrt{6}}{2}=\\frac{9\\sqrt{3}}{2}"
+              "latex": "d=\\frac{12}{\\sqrt{3}}"
             },
             {
               "type": "text",
-              "text": " cm²."
+              "text": "."
             }
           ]
         },
@@ -331,8 +315,12 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "108+8\\times\\frac{9\\sqrt{3}}{2}=108+36\\sqrt{3}"
+              "type": "inline_math",
+              "latex": "d=\\frac{12\\sqrt{3}}{3}=4\\sqrt{3}"
+            },
+            {
+              "type": "text",
+              "text": " cm"
             }
           ]
         }
@@ -351,6 +339,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten on 20 Dec 2026 (stage 3) to be a genuine difficulty 5; needs re-approval before publishing again."
   }
 }

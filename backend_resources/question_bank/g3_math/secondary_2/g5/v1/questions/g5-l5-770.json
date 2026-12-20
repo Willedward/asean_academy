@@ -8,14 +8,14 @@
   "topic_code": "G5",
   "primary_outcome": "5.6",
   "title": "A hollow metal ball",
-  "difficulty": 5,
+  "difficulty": 4,
   "calculator_allowed": false,
   "question_type": "structured",
   "status": "draft",
   "stem": [
     {
       "type": "text",
-      "text": "A hollow metal ball has walls 3 cm thick. The outer radius is "
+      "text": "A hollow metal ball has outer radius "
     },
     {
       "type": "inline_math",
@@ -23,15 +23,23 @@
     },
     {
       "type": "text",
-      "text": " cm. The volume of metal in the ball is "
+      "text": " cm. The hollow space inside it is a sphere of radius "
     },
     {
       "type": "inline_math",
-      "latex": "252\\pi"
+      "latex": "r"
     },
     {
       "type": "text",
-      "text": " cm³."
+      "text": " cm with the same centre. The volume of the metal is 7 times the volume of the hollow space. The outer surface area of the ball is "
+    },
+    {
+      "type": "inline_math",
+      "latex": "108\\pi"
+    },
+    {
+      "type": "text",
+      "text": " cm² more than the inner surface area."
     }
   ],
   "parts": [
@@ -41,15 +49,15 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Find "
+          "text": "Find the thickness of the metal, "
         },
         {
           "type": "inline_math",
-          "latex": "R"
+          "latex": "R-r"
         },
         {
           "type": "text",
-          "text": "."
+          "text": ", in cm."
         }
       ],
       "marks": 5,
@@ -58,12 +66,18 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "6",
-        "canonical_latex": "6",
+        "canonical_answer": "3",
+        "canonical_latex": "3",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
-        "unit": null
+        "unit": {
+          "canonical": "cm",
+          "accepted": [
+            "cm"
+          ],
+          "required": false
+        }
       },
       "hints": [
         {
@@ -71,23 +85,23 @@
           "content": [
             {
               "type": "text",
-              "text": "Volume of metal = volume of the outer sphere "
+              "text": "The whole ball, hollow included, has a volume 8 times that of the hollow space. What does that tell you about "
             },
             {
               "type": "inline_math",
-              "latex": "-"
+              "latex": "R"
             },
             {
               "type": "text",
-              "text": " volume of the inner sphere, of radius "
+              "text": " and "
             },
             {
               "type": "inline_math",
-              "latex": "R-3"
+              "latex": "r"
             },
             {
               "type": "text",
-              "text": "."
+              "text": "?"
             }
           ]
         },
@@ -96,19 +110,11 @@
           "content": [
             {
               "type": "inline_math",
-              "latex": "R^3-(R-3)^3=9R^2-27R+27"
+              "latex": "R^3=8r^3"
             },
             {
               "type": "text",
-              "text": ". The "
-            },
-            {
-              "type": "inline_math",
-              "latex": "R^3"
-            },
-            {
-              "type": "text",
-              "text": " terms cancel and leave a quadratic."
+              "text": ". Now use the surface areas."
             }
           ]
         }
@@ -120,8 +126,16 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "\\frac{4}{3}\\pi R^3-\\frac{4}{3}\\pi(R-3)^3=252\\pi"
+              "type": "text",
+              "text": "Metal and hollow together make the whole ball, so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{4}{3}\\pi R^3=8\\times\\frac{4}{3}\\pi r^3"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -131,8 +145,20 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "R^3-(R-3)^3=189"
+              "type": "inline_math",
+              "latex": "R^3=8r^3"
+            },
+            {
+              "type": "text",
+              "text": ", so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "R=2r"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -142,8 +168,20 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "9R^2-27R+27=189,\\quad R^2-3R-18=0"
+              "type": "inline_math",
+              "latex": "4\\pi R^2-4\\pi r^2=108\\pi"
+            },
+            {
+              "type": "text",
+              "text": ", so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "R^2-r^2=27"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -153,8 +191,28 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "(R-6)(R+3)=0"
+              "type": "inline_math",
+              "latex": "4r^2-r^2=27"
+            },
+            {
+              "type": "text",
+              "text": ", so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "r=3"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "R=6"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -164,20 +222,16 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "inline_math",
-              "latex": "R>0"
-            },
-            {
               "type": "text",
-              "text": ", so "
+              "text": "Thickness "
             },
             {
               "type": "inline_math",
-              "latex": "R=6"
+              "latex": "=6-3=3"
             },
             {
               "type": "text",
-              "text": "."
+              "text": " cm."
             }
           ]
         }
@@ -189,7 +243,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Find the volume of the space inside the ball. Leave your answer in terms of "
+          "text": "Find the volume of the metal. Leave your answer in terms of "
         },
         {
           "type": "inline_math",
@@ -206,8 +260,8 @@
       "response": {
         "type": "algebraic_expression",
         "comparison_mode": "exact_surd",
-        "canonical_expression": "36\\pi",
-        "canonical_latex": "36\\pi",
+        "canonical_expression": "252\\pi",
+        "canonical_latex": "252\\pi",
         "variables": [],
         "domain_constraints": [],
         "accepted_equivalents": [],
@@ -219,15 +273,7 @@
           "content": [
             {
               "type": "text",
-              "text": "The inner radius is "
-            },
-            {
-              "type": "inline_math",
-              "latex": "R-3"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": "The hollow is a sphere of radius 3 cm."
             }
           ]
         },
@@ -235,12 +281,8 @@
           "stage": 2,
           "content": [
             {
-              "type": "inline_math",
-              "latex": "\\frac{4}{3}\\pi(3)^3"
-            },
-            {
               "type": "text",
-              "text": "."
+              "text": "The metal is 7 times the hollow space."
             }
           ]
         }
@@ -252,8 +294,12 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "\\frac{4}{3}\\pi(3)^3=36\\pi"
+              "type": "inline_math",
+              "latex": "7\\times\\frac{4}{3}\\pi\\times3^3=252\\pi"
+            },
+            {
+              "type": "text",
+              "text": " cm³"
             }
           ]
         }
@@ -265,7 +311,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "The ball is melted down and the metal is recast into a solid cone of base radius 6 cm. Find the height of the cone, in cm."
+          "text": "The ball is melted down and all the metal is recast into a solid cone with base radius 6 cm. Find the height of the cone, in cm."
         }
       ],
       "marks": 2,
@@ -293,15 +339,7 @@
           "content": [
             {
               "type": "text",
-              "text": "The cone has the same volume as the metal, "
-            },
-            {
-              "type": "inline_math",
-              "latex": "252\\pi"
-            },
-            {
-              "type": "text",
-              "text": " cm³."
+              "text": "The cone's volume equals the volume of the metal."
             }
           ]
         },
@@ -310,15 +348,23 @@
           "content": [
             {
               "type": "text",
-              "text": "Solve "
+              "text": "The volume of a cone is "
             },
             {
               "type": "inline_math",
-              "latex": "\\frac{1}{3}\\pi(6)^2h=252\\pi"
+              "latex": "\\frac{1}{3}\\pi r^2h"
             },
             {
               "type": "text",
-              "text": "."
+              "text": ", with "
+            },
+            {
+              "type": "inline_math",
+              "latex": "r=6"
+            },
+            {
+              "type": "text",
+              "text": " here."
             }
           ]
         }
@@ -330,8 +376,20 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "12\\pi h=252\\pi"
+              "type": "inline_math",
+              "latex": "\\frac{1}{3}\\pi\\times6^2\\times h=252\\pi"
+            },
+            {
+              "type": "text",
+              "text": ", so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "12h=252"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -361,6 +419,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten on 20 Dec 2026 (stage 3) to be a genuine difficulty 4; needs re-approval before publishing again."
   }
 }

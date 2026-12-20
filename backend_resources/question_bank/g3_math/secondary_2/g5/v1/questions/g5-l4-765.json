@@ -7,7 +7,7 @@
   "school_level": "secondary_2",
   "topic_code": "G5",
   "primary_outcome": "5.6",
-  "title": "A cone-shaped glass",
+  "title": "A rolling cone",
   "difficulty": 4,
   "calculator_allowed": false,
   "question_type": "structured",
@@ -15,7 +15,7 @@
   "stem": [
     {
       "type": "text",
-      "text": "A glass is in the shape of a cone, held with its vertex down. It is 15 cm deep and holds 250 ml when full."
+      "text": "A solid cone has base radius 6 cm and height 8 cm. It lies on its side on a flat table and rolls without slipping, with its vertex staying at the same point on the table."
     }
   ],
   "parts": [
@@ -25,27 +25,29 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Water is poured in to a depth of 12 cm. Find the volume of the water, in ml."
+          "text": "As the cone rolls once all the way round, its curved surface touches a region of the table. Find the area of this region. Leave your answer in terms of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\pi"
+        },
+        {
+          "type": "text",
+          "text": "."
         }
       ],
       "marks": 2,
       "primary_outcome": "5.6",
       "secondary_outcomes": [],
       "response": {
-        "type": "numeric",
-        "comparison_mode": "exact_numeric",
-        "canonical_answer": "128",
-        "canonical_latex": "128",
-        "accepted_answers": [],
-        "absolute_tolerance": null,
-        "rounding_precision": null,
-        "unit": {
-          "canonical": "ml",
-          "accepted": [
-            "ml"
-          ],
-          "required": false
-        }
+        "type": "algebraic_expression",
+        "comparison_mode": "exact_surd",
+        "canonical_expression": "100\\pi",
+        "canonical_latex": "100\\pi",
+        "variables": [],
+        "domain_constraints": [],
+        "accepted_equivalents": [],
+        "checker_config": {}
       },
       "hints": [
         {
@@ -53,15 +55,7 @@
           "content": [
             {
               "type": "text",
-              "text": "The water forms a cone similar to the glass, with depth ratio "
-            },
-            {
-              "type": "inline_math",
-              "latex": "\\frac{12}{15}=\\frac{4}{5}"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": "The cone touches the table along a straight line from its vertex to the edge of its base. How long is that line?"
             }
           ]
         },
@@ -70,7 +64,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Volumes scale by the cube of the length ratio."
+              "text": "The region is a circle, and its radius is the slant height of the cone."
             }
           ]
         }
@@ -82,8 +76,16 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "\\left(\\frac{4}{5}\\right)^3=\\frac{64}{125}"
+              "type": "text",
+              "text": "The cone touches the table along a slant height, "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\sqrt{6^2+8^2}=10"
+            },
+            {
+              "type": "text",
+              "text": " cm, which sweeps round the vertex."
             }
           ]
         },
@@ -93,8 +95,16 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "250\\times\\frac{64}{125}=128"
+              "type": "text",
+              "text": "Area "
+            },
+            {
+              "type": "inline_math",
+              "latex": "=\\pi\\times10^2=100\\pi"
+            },
+            {
+              "type": "text",
+              "text": " cm²."
             }
           ]
         }
@@ -106,7 +116,23 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Siti then drinks 74 ml of the water. Find the new depth of the water, in cm."
+          "text": "At the start, a point "
+        },
+        {
+          "type": "inline_math",
+          "latex": "P"
+        },
+        {
+          "type": "text",
+          "text": " on the edge of the base touches the table. What is the smallest number of complete trips round that the cone must make for "
+        },
+        {
+          "type": "inline_math",
+          "latex": "P"
+        },
+        {
+          "type": "text",
+          "text": " to touch the table again at the same point where it started?"
         }
       ],
       "marks": 3,
@@ -115,30 +141,20 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "9",
-        "canonical_latex": "9",
+        "canonical_answer": "3",
+        "canonical_latex": "3",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
-        "unit": {
-          "canonical": "cm",
-          "accepted": [
-            "cm"
-          ],
-          "required": false
-        }
+        "unit": null
       },
       "hints": [
         {
           "stage": 1,
           "content": [
             {
-              "type": "inline_math",
-              "latex": "128-74=54"
-            },
-            {
               "type": "text",
-              "text": " ml is left. Find what fraction of the full glass this is."
+              "text": "In one trip round, the edge of the base rolls along a circle of radius 10 cm. Compare that distance with the circumference of the base."
             }
           ]
         },
@@ -147,7 +163,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Take the cube root of the volume ratio to find the depth ratio."
+              "text": "Find how many times the base turns in one trip."
             }
           ]
         }
@@ -159,8 +175,16 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "\\frac{54}{250}=\\frac{27}{125}"
+              "type": "text",
+              "text": "In one trip, the edge of the base rolls "
+            },
+            {
+              "type": "inline_math",
+              "latex": "2\\pi\\times10=20\\pi"
+            },
+            {
+              "type": "text",
+              "text": " cm."
             }
           ]
         },
@@ -171,15 +195,23 @@
           "content": [
             {
               "type": "text",
-              "text": "Depth ratio: "
+              "text": "The base has circumference "
             },
             {
               "type": "inline_math",
-              "latex": "\\sqrt[3]{\\frac{27}{125}}=\\frac{3}{5}"
+              "latex": "12\\pi"
             },
             {
               "type": "text",
-              "text": "."
+              "text": " cm, so it turns "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{20\\pi}{12\\pi}=\\frac{5}{3}"
+            },
+            {
+              "type": "text",
+              "text": " times in each trip."
             }
           ]
         },
@@ -189,8 +221,12 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "\\frac{3}{5}\\times15=9"
+              "type": "inline_math",
+              "latex": "P"
+            },
+            {
+              "type": "text",
+              "text": " is back at its starting point when the number of turns is a whole number: after 3 trips (5 turns)."
             }
           ]
         }
@@ -209,6 +245,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten on 20 Dec 2026 (stage 3) to be a genuine difficulty 4; needs re-approval before publishing again."
   }
 }

@@ -7,12 +7,25 @@
   "school_level": "secondary_2",
   "topic_code": "G5",
   "primary_outcome": "5.6",
-  "title": "A cone and a hemisphere",
+  "title": "A sphere cut into eight",
   "difficulty": 4,
   "calculator_allowed": false,
   "question_type": "structured",
   "status": "draft",
-  "stem": [],
+  "stem": [
+    {
+      "type": "text",
+      "text": "A solid sphere is cut into 8 identical pieces by three flat cuts through its centre, each cut at right angles to the other two. The total surface area of the 8 pieces is "
+    },
+    {
+      "type": "inline_math",
+      "latex": "360\\pi"
+    },
+    {
+      "type": "text",
+      "text": " cm²."
+    }
+  ],
   "parts": [
     {
       "position": 1,
@@ -20,7 +33,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "A solid cone and a solid hemisphere have the same base radius and the same volume. The height of the cone is 12 cm. Find the total surface area of the solid hemisphere, including its flat face. Leave your answer in terms of "
+          "text": "Find the volume of the sphere. Leave your answer in terms of "
         },
         {
           "type": "inline_math",
@@ -37,8 +50,8 @@
       "response": {
         "type": "algebraic_expression",
         "comparison_mode": "exact_surd",
-        "canonical_expression": "108\\pi",
-        "canonical_latex": "108\\pi",
+        "canonical_expression": "288\\pi",
+        "canonical_latex": "288\\pi",
         "variables": [],
         "domain_constraints": [],
         "accepted_equivalents": [],
@@ -50,23 +63,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Let the common radius be "
-            },
-            {
-              "type": "inline_math",
-              "latex": "r"
-            },
-            {
-              "type": "text",
-              "text": " cm. Set "
-            },
-            {
-              "type": "inline_math",
-              "latex": "\\frac{1}{3}\\pi r^2(12)=\\frac{2}{3}\\pi r^3"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": "Each cut makes new flat faces. What shape are they, and how big are they?"
             }
           ]
         },
@@ -75,15 +72,15 @@
           "content": [
             {
               "type": "text",
-              "text": "The total surface area of a solid hemisphere is "
+              "text": "Each cut adds two circles of radius "
             },
             {
               "type": "inline_math",
-              "latex": "2\\pi r^2+\\pi r^2=3\\pi r^2"
+              "latex": "r"
             },
             {
               "type": "text",
-              "text": "."
+              "text": " to the surface area."
             }
           ]
         }
@@ -95,8 +92,24 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "\\frac{1}{3}\\pi r^2(12)=\\frac{2}{3}\\pi r^3"
+              "type": "text",
+              "text": "Each cut adds two flat circles of radius "
+            },
+            {
+              "type": "inline_math",
+              "latex": "r"
+            },
+            {
+              "type": "text",
+              "text": ", so the three cuts add "
+            },
+            {
+              "type": "inline_math",
+              "latex": "3\\times2\\pi r^2=6\\pi r^2"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -107,7 +120,7 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "4r^2=\\frac{2}{3}r^3,\\quad r=6"
+              "latex": "4\\pi r^2+6\\pi r^2=360\\pi\\;\\Rightarrow\\;r^2=36"
             }
           ]
         },
@@ -118,7 +131,7 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "2\\pi(6)^2+\\pi(6)^2"
+              "latex": "r=6"
             }
           ]
         },
@@ -129,7 +142,7 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "108\\pi"
+              "latex": "V=\\frac{4}{3}\\pi\\times6^3=288\\pi"
             }
           ]
         }
@@ -148,6 +161,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten on 20 Dec 2026 (stage 3) to be a genuine difficulty 4; needs re-approval before publishing again."
   }
 }

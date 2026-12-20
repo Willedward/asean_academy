@@ -7,7 +7,7 @@
   "school_level": "secondary_2",
   "topic_code": "G5",
   "primary_outcome": "5.6",
-  "title": "A closed cone and a smaller copy",
+  "title": "A triangle spun about its longest side",
   "difficulty": 5,
   "calculator_allowed": false,
   "question_type": "structured",
@@ -15,23 +15,63 @@
   "stem": [
     {
       "type": "text",
-      "text": "A solid cone has slant height 13 cm and base radius "
+      "text": "Triangle "
     },
     {
       "type": "inline_math",
-      "latex": "r"
+      "latex": "ABC"
     },
     {
       "type": "text",
-      "text": " cm. Its total surface area, including the base, is "
+      "text": " has a right angle at "
     },
     {
       "type": "inline_math",
-      "latex": "90\\pi"
+      "latex": "C"
     },
     {
       "type": "text",
-      "text": " cm²."
+      "text": ", with "
+    },
+    {
+      "type": "inline_math",
+      "latex": "AC=15"
+    },
+    {
+      "type": "text",
+      "text": " cm, "
+    },
+    {
+      "type": "inline_math",
+      "latex": "BC=20"
+    },
+    {
+      "type": "text",
+      "text": " cm and "
+    },
+    {
+      "type": "inline_math",
+      "latex": "AB=25"
+    },
+    {
+      "type": "text",
+      "text": " cm. The triangle is turned through a full circle about the line "
+    },
+    {
+      "type": "inline_math",
+      "latex": "AB"
+    },
+    {
+      "type": "text",
+      "text": ", so that it sweeps out a solid. Leave your answers in terms of "
+    },
+    {
+      "type": "inline_math",
+      "latex": "\\pi"
+    },
+    {
+      "type": "text",
+      "text": "."
     }
   ],
   "parts": [
@@ -41,29 +81,21 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Find "
-        },
-        {
-          "type": "inline_math",
-          "latex": "r"
-        },
-        {
-          "type": "text",
-          "text": "."
+          "text": "Find the volume of the solid."
         }
       ],
       "marks": 4,
       "primary_outcome": "5.6",
       "secondary_outcomes": [],
       "response": {
-        "type": "numeric",
-        "comparison_mode": "exact_numeric",
-        "canonical_answer": "5",
-        "canonical_latex": "5",
-        "accepted_answers": [],
-        "absolute_tolerance": null,
-        "rounding_precision": null,
-        "unit": null
+        "type": "algebraic_expression",
+        "comparison_mode": "exact_surd",
+        "canonical_expression": "1200\\pi",
+        "canonical_latex": "1200\\pi",
+        "variables": [],
+        "domain_constraints": [],
+        "accepted_equivalents": [],
+        "checker_config": {}
       },
       "hints": [
         {
@@ -71,19 +103,19 @@
           "content": [
             {
               "type": "text",
-              "text": "Total surface area "
+              "text": "The solid is two cones joined base to base. Their common radius is the distance from "
             },
             {
               "type": "inline_math",
-              "latex": "=\\pi rl+\\pi r^2"
+              "latex": "C"
             },
             {
               "type": "text",
-              "text": ", with "
+              "text": " to "
             },
             {
               "type": "inline_math",
-              "latex": "l=13"
+              "latex": "AB"
             },
             {
               "type": "text",
@@ -96,15 +128,15 @@
           "content": [
             {
               "type": "text",
-              "text": "Form a quadratic equation in "
+              "text": "Find that distance using two ways of writing the area of triangle "
             },
             {
               "type": "inline_math",
-              "latex": "r"
+              "latex": "ABC"
             },
             {
               "type": "text",
-              "text": " and factorise it."
+              "text": "."
             }
           ]
         }
@@ -116,8 +148,32 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "13\\pi r+\\pi r^2=90\\pi"
+              "type": "text",
+              "text": "The solid is two cones with a common circular base, whose radius is the perpendicular distance "
+            },
+            {
+              "type": "inline_math",
+              "latex": "d"
+            },
+            {
+              "type": "text",
+              "text": " from "
+            },
+            {
+              "type": "inline_math",
+              "latex": "C"
+            },
+            {
+              "type": "text",
+              "text": " to "
+            },
+            {
+              "type": "inline_math",
+              "latex": "AB"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -127,8 +183,24 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "r^2+13r-90=0"
+              "type": "text",
+              "text": "Area of the triangle: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{1}{2}\\times25\\times d=\\frac{1}{2}\\times15\\times20"
+            },
+            {
+              "type": "text",
+              "text": ", so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "d=12"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -138,8 +210,24 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "(r+18)(r-5)=0"
+              "type": "text",
+              "text": "The two heights add up to "
+            },
+            {
+              "type": "inline_math",
+              "latex": "AB=25"
+            },
+            {
+              "type": "text",
+              "text": ", so the volume is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{1}{3}\\pi\\times12^2\\times25"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -149,20 +237,8 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "inline_math",
-              "latex": "r>0"
-            },
-            {
-              "type": "text",
-              "text": ", so "
-            },
-            {
-              "type": "inline_math",
-              "latex": "r=5"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "type": "display_math",
+              "latex": "1\\,200\\pi"
             }
           ]
         }
@@ -174,15 +250,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Find the volume of the cone. Leave your answer in terms of "
-        },
-        {
-          "type": "inline_math",
-          "latex": "\\pi"
-        },
-        {
-          "type": "text",
-          "text": "."
+          "text": "Find the surface area of the solid."
         }
       ],
       "marks": 2,
@@ -191,8 +259,8 @@
       "response": {
         "type": "algebraic_expression",
         "comparison_mode": "exact_surd",
-        "canonical_expression": "100\\pi",
-        "canonical_latex": "100\\pi",
+        "canonical_expression": "420\\pi",
+        "canonical_latex": "420\\pi",
         "variables": [],
         "domain_constraints": [],
         "accepted_equivalents": [],
@@ -204,7 +272,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Find the height from the slant height and radius."
+              "text": "The surface is made of the curved surfaces of the two cones."
             }
           ]
         },
@@ -212,12 +280,8 @@
           "stage": 2,
           "content": [
             {
-              "type": "inline_math",
-              "latex": "h=\\sqrt{13^2-5^2}"
-            },
-            {
               "type": "text",
-              "text": "."
+              "text": "Their slant heights are 15 cm and 20 cm."
             }
           ]
         }
@@ -229,12 +293,8 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "inline_math",
-              "latex": "h=12"
-            },
-            {
-              "type": "text",
-              "text": " cm."
+              "type": "display_math",
+              "latex": "\\pi\\times12\\times15+\\pi\\times12\\times20"
             }
           ]
         },
@@ -245,7 +305,7 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "\\frac{1}{3}\\pi(5)^2(12)=100\\pi"
+              "latex": "420\\pi"
             }
           ]
         }
@@ -257,23 +317,15 @@
       "prompt": [
         {
           "type": "text",
-          "text": "A smaller cone is similar to this cone and has total surface area "
+          "text": "Instead, the triangle is turned through a full circle about "
         },
         {
           "type": "inline_math",
-          "latex": "22.5\\pi"
+          "latex": "AC"
         },
         {
           "type": "text",
-          "text": " cm². Find the volume of the smaller cone. Leave your answer in terms of "
-        },
-        {
-          "type": "inline_math",
-          "latex": "\\pi"
-        },
-        {
-          "type": "text",
-          "text": "."
+          "text": ". How much greater is the volume of this solid than the volume of the solid in part (a)?"
         }
       ],
       "marks": 2,
@@ -282,8 +334,8 @@
       "response": {
         "type": "algebraic_expression",
         "comparison_mode": "exact_surd",
-        "canonical_expression": "12.5\\pi",
-        "canonical_latex": "12.5\\pi",
+        "canonical_expression": "800\\pi",
+        "canonical_latex": "800\\pi",
         "variables": [],
         "domain_constraints": [],
         "accepted_equivalents": [],
@@ -295,15 +347,15 @@
           "content": [
             {
               "type": "text",
-              "text": "The area ratio is "
+              "text": "Turning about "
             },
             {
               "type": "inline_math",
-              "latex": "\\frac{22.5}{90}=\\frac{1}{4}"
+              "latex": "AC"
             },
             {
               "type": "text",
-              "text": ". Find the length ratio."
+              "text": " gives a single cone. What are its radius and height?"
             }
           ]
         },
@@ -312,7 +364,23 @@
           "content": [
             {
               "type": "text",
-              "text": "The volume ratio is the cube of the length ratio."
+              "text": "Its radius is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "BC"
+            },
+            {
+              "type": "text",
+              "text": " and its height is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "AC"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         }
@@ -325,19 +393,11 @@
           "content": [
             {
               "type": "text",
-              "text": "Length ratio "
+              "text": "A cone of radius 20 cm and height 15 cm: "
             },
             {
               "type": "inline_math",
-              "latex": "\\frac{1}{2}"
-            },
-            {
-              "type": "text",
-              "text": ", so volume ratio "
-            },
-            {
-              "type": "inline_math",
-              "latex": "\\frac{1}{8}"
+              "latex": "\\frac{1}{3}\\pi\\times20^2\\times15=2\\,000\\pi"
             },
             {
               "type": "text",
@@ -352,7 +412,7 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "100\\pi\\times\\frac{1}{8}=12.5\\pi"
+              "latex": "2\\,000\\pi-1\\,200\\pi=800\\pi"
             }
           ]
         }
@@ -371,6 +431,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten on 20 Dec 2026 (stage 3) to be a genuine difficulty 5; needs re-approval before publishing again."
   }
 }
