@@ -7,27 +7,23 @@
   "school_level": "secondary_2",
   "topic_code": "G4",
   "primary_outcome": "4.3",
-  "title": "Ratios in an isosceles triangle",
-  "difficulty": 5,
+  "title": "An angle at a midpoint",
+  "difficulty": 4,
   "calculator_allowed": false,
   "question_type": "structured",
   "status": "draft",
   "stem": [
     {
-      "type": "text",
-      "text": "Triangle "
-    },
-    {
       "type": "inline_math",
-      "latex": "ABC"
+      "latex": "ABCD"
     },
     {
       "type": "text",
-      "text": " has "
+      "text": " is a rectangle, with the corners in order, "
     },
     {
       "type": "inline_math",
-      "latex": "AB=AC=10"
+      "latex": "AB=6"
     },
     {
       "type": "text",
@@ -35,7 +31,7 @@
     },
     {
       "type": "inline_math",
-      "latex": "BC=12"
+      "latex": "BC=16"
     },
     {
       "type": "text",
@@ -43,23 +39,15 @@
     },
     {
       "type": "inline_math",
-      "latex": "N"
+      "latex": "M"
     },
     {
       "type": "text",
-      "text": " is the foot of the perpendicular from "
+      "text": " is the midpoint of "
     },
     {
       "type": "inline_math",
-      "latex": "C"
-    },
-    {
-      "type": "text",
-      "text": " to "
-    },
-    {
-      "type": "inline_math",
-      "latex": "AB"
+      "latex": "BC"
     },
     {
       "type": "text",
@@ -73,19 +61,11 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Find the height of the triangle from "
+          "text": "Find the length of "
         },
         {
           "type": "inline_math",
-          "latex": "A"
-        },
-        {
-          "type": "text",
-          "text": " to "
-        },
-        {
-          "type": "inline_math",
-          "latex": "BC"
+          "latex": "AM"
         },
         {
           "type": "text",
@@ -98,18 +78,12 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "8",
-        "canonical_latex": "8",
+        "canonical_answer": "10",
+        "canonical_latex": "10",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
-        "unit": {
-          "canonical": "cm",
-          "accepted": [
-            "cm"
-          ],
-          "required": false
-        }
+        "unit": null
       },
       "hints": [
         {
@@ -117,23 +91,23 @@
           "content": [
             {
               "type": "text",
-              "text": "The height from "
+              "text": "Triangle "
             },
             {
               "type": "inline_math",
-              "latex": "A"
+              "latex": "ABM"
             },
             {
               "type": "text",
-              "text": " meets "
+              "text": " has a right angle at "
             },
             {
               "type": "inline_math",
-              "latex": "BC"
+              "latex": "B"
             },
             {
               "type": "text",
-              "text": " at its midpoint."
+              "text": "."
             }
           ]
         },
@@ -142,7 +116,7 @@
           "content": [
             {
               "type": "inline_math",
-              "latex": "\\sqrt{10^2-6^2}"
+              "latex": "BM=8"
             },
             {
               "type": "text",
@@ -159,7 +133,7 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "\\sqrt{100-36}"
+              "latex": "AM^2=6^2+8^2=100"
             }
           ]
         },
@@ -170,7 +144,7 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "8"
+              "latex": "AM=10"
             }
           ]
         }
@@ -186,11 +160,11 @@
         },
         {
           "type": "inline_math",
-          "latex": "\\sin B"
+          "latex": "\\sin\\angle AMB"
         },
         {
           "type": "text",
-          "text": ". Give your answer as a fraction in its simplest form."
+          "text": " as a fraction in its simplest form."
         }
       ],
       "marks": 1,
@@ -199,8 +173,8 @@
       "response": {
         "type": "algebraic_expression",
         "comparison_mode": "symbolic_equivalence",
-        "canonical_expression": "4/5",
-        "canonical_latex": "\\frac{4}{5}",
+        "canonical_expression": "3/5",
+        "canonical_latex": "3/5",
         "variables": [],
         "domain_constraints": [],
         "accepted_equivalents": [],
@@ -214,27 +188,11 @@
           "content": [
             {
               "type": "text",
-              "text": "Use the right-angled triangle formed by "
+              "text": "Opposite over hypotenuse in triangle "
             },
             {
               "type": "inline_math",
-              "latex": "A"
-            },
-            {
-              "type": "text",
-              "text": ", "
-            },
-            {
-              "type": "inline_math",
-              "latex": "B"
-            },
-            {
-              "type": "text",
-              "text": " and the midpoint of "
-            },
-            {
-              "type": "inline_math",
-              "latex": "BC"
+              "latex": "ABM"
             },
             {
               "type": "text",
@@ -247,7 +205,7 @@
           "content": [
             {
               "type": "inline_math",
-              "latex": "\\sin B=\\frac{8}{10}"
+              "latex": "\\frac{AB}{AM}"
             },
             {
               "type": "text",
@@ -259,12 +217,12 @@
       "solution": [
         {
           "position": 1,
-          "mark_type": "B",
+          "mark_type": "A",
           "mark_value": 1,
           "content": [
             {
               "type": "display_math",
-              "latex": "\\frac{8}{10}=\\frac{4}{5}"
+              "latex": "\\frac{6}{10}=\\frac{3}{5}"
             }
           ]
         }
@@ -276,34 +234,30 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Find the length of "
+          "text": "Find "
         },
         {
           "type": "inline_math",
-          "latex": "CN"
+          "latex": "\\sin\\angle AMD"
         },
         {
           "type": "text",
-          "text": ", in cm."
+          "text": " as a fraction in its simplest form."
         }
       ],
       "marks": 2,
       "primary_outcome": "4.3",
       "secondary_outcomes": [],
       "response": {
-        "type": "numeric",
-        "comparison_mode": "exact_numeric",
-        "canonical_answer": "48/5",
-        "canonical_latex": "48/5",
-        "accepted_answers": [],
-        "absolute_tolerance": null,
-        "rounding_precision": null,
-        "unit": {
-          "canonical": "cm",
-          "accepted": [
-            "cm"
-          ],
-          "required": false
+        "type": "algebraic_expression",
+        "comparison_mode": "symbolic_equivalence",
+        "canonical_expression": "24/25",
+        "canonical_latex": "24/25",
+        "variables": [],
+        "domain_constraints": [],
+        "accepted_equivalents": [],
+        "checker_config": {
+          "form": "simplest_fraction"
         }
       },
       "hints": [
@@ -316,23 +270,31 @@
             },
             {
               "type": "inline_math",
-              "latex": "BNC"
+              "latex": "AMD"
             },
             {
               "type": "text",
-              "text": " has a right angle at "
+              "text": " has no right angle. Make one: drop the perpendicular "
             },
             {
               "type": "inline_math",
-              "latex": "N"
+              "latex": "DH"
             },
             {
               "type": "text",
-              "text": " and hypotenuse "
+              "text": " from "
             },
             {
               "type": "inline_math",
-              "latex": "BC=12"
+              "latex": "D"
+            },
+            {
+              "type": "text",
+              "text": " to the line "
+            },
+            {
+              "type": "inline_math",
+              "latex": "AM"
             },
             {
               "type": "text",
@@ -344,12 +306,24 @@
           "stage": 2,
           "content": [
             {
+              "type": "text",
+              "text": "Find "
+            },
+            {
               "type": "inline_math",
-              "latex": "CN=BC\\sin B"
+              "latex": "DH"
             },
             {
               "type": "text",
-              "text": "."
+              "text": " from the area of triangle "
+            },
+            {
+              "type": "inline_math",
+              "latex": "AMD"
+            },
+            {
+              "type": "text",
+              "text": ", which is half the rectangle."
             }
           ]
         }
@@ -361,8 +335,32 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "CN=12\\times\\frac{4}{5}"
+              "type": "text",
+              "text": "Area of "
+            },
+            {
+              "type": "inline_math",
+              "latex": "AMD=\\frac{1}{2}\\times16\\times6=48"
+            },
+            {
+              "type": "text",
+              "text": ", so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{1}{2}\\times AM\\times DH=48"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "DH=9.6"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -372,8 +370,16 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "9.6"
+              "type": "inline_math",
+              "latex": "DM=10"
+            },
+            {
+              "type": "text",
+              "text": ", so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\sin\\angle AMD=\\frac{9.6}{10}=\\frac{24}{25}"
             }
           ]
         }
@@ -385,34 +391,30 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Find the length of "
+          "text": "Find "
         },
         {
           "type": "inline_math",
-          "latex": "BN"
+          "latex": "\\tan\\angle AMD"
         },
         {
           "type": "text",
-          "text": ", in cm."
+          "text": " as a fraction in its simplest form."
         }
       ],
       "marks": 2,
       "primary_outcome": "4.3",
       "secondary_outcomes": [],
       "response": {
-        "type": "numeric",
-        "comparison_mode": "exact_numeric",
-        "canonical_answer": "36/5",
-        "canonical_latex": "36/5",
-        "accepted_answers": [],
-        "absolute_tolerance": null,
-        "rounding_precision": null,
-        "unit": {
-          "canonical": "cm",
-          "accepted": [
-            "cm"
-          ],
-          "required": false
+        "type": "algebraic_expression",
+        "comparison_mode": "symbolic_equivalence",
+        "canonical_expression": "24/7",
+        "canonical_latex": "24/7",
+        "variables": [],
+        "domain_constraints": [],
+        "accepted_equivalents": [],
+        "checker_config": {
+          "form": "simplest_fraction"
         }
       },
       "hints": [
@@ -420,12 +422,16 @@
           "stage": 1,
           "content": [
             {
+              "type": "text",
+              "text": "Use the right-angled triangle "
+            },
+            {
               "type": "inline_math",
-              "latex": "\\cos B=\\frac{6}{10}"
+              "latex": "DHM"
             },
             {
               "type": "text",
-              "text": "."
+              "text": " from part (c)."
             }
           ]
         },
@@ -434,7 +440,7 @@
           "content": [
             {
               "type": "inline_math",
-              "latex": "BN=BC\\cos B"
+              "latex": "MH^2=DM^2-DH^2"
             },
             {
               "type": "text",
@@ -451,7 +457,7 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "BN=12\\times\\frac{3}{5}"
+              "latex": "MH=\\sqrt{10^2-9.6^2}=\\sqrt{7.84}=2.8"
             }
           ]
         },
@@ -462,7 +468,7 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "7.2"
+              "latex": "\\tan\\angle AMD=\\frac{9.6}{2.8}=\\frac{24}{7}"
             }
           ]
         }
@@ -481,6 +487,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten on 20 Dec 2026 (stage 3); difficulty 4 after independent audit; needs re-approval before publishing again."
   }
 }

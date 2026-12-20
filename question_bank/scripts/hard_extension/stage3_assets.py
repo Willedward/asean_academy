@@ -10,10 +10,18 @@ import json
 import stage3_sec2_common as common
 
 
-def install(assets):
+def install(assets, keep_wrong=None):
+    """keep_wrong gives the wrong answer of a kept question that has no metadata record."""
     original = common.build
+    keep_wrong = keep_wrong or {}
 
     def build(topic, key, difficulty, title, stem, parts):
+        if title is None and key in keep_wrong and common.metadata_record(topic, key) is None:
+            old = json.loads(common.path_of(topic, key).read_text())
+            q = dict(old, difficulty=difficulty, status="draft")
+            q["provenance"] = {**old["provenance"], "reviewed_at": None, "reviewed_by": None,
+                               "review_notes": common.KEPT_NOTE.format(d=difficulty)}
+            return q, {None: keep_wrong[key]}
         if key not in assets or title is None:
             return original(topic, key, difficulty, title, stem, parts)
         path = common.path_of(topic, key)

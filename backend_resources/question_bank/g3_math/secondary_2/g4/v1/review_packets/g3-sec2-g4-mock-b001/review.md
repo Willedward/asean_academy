@@ -7,7 +7,7 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 - Editorial reviewer:
 - Review date:
 
-## g4-l4-751 — Equal distances on a grid
+## g4-l4-751 — Right-angled triangles with a side of 12
 
 [Open this question in the HTML preview](index.html#g4-l4-751)
 
@@ -29,18 +29,18 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
 
-## g4-l5-753 — Three circles in a rectangle
+## g4-l5-753 — More circles in a rectangle
 
 [Open this question in the HTML preview](index.html#g4-l5-753)
 
 - Outcome: `4.1`
-- Difficulty: `5`
+- Difficulty: `4`
 - Marks: `10`
 - Mathematics decision: `pending`
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
 
-## g4-l5-754 — Perpendiculars in a right-angled triangle
+## g4-l5-754 — Moons on a right-angled triangle
 
 [Open this question in the HTML preview](index.html#g4-l5-754)
 

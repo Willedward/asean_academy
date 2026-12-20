@@ -7,8 +7,8 @@
   "school_level": "secondary_2",
   "topic_code": "G4",
   "primary_outcome": "4.1",
-  "title": "A point inside a rectangle",
-  "difficulty": 5,
+  "title": "A point and the corners of a rectangle",
+  "difficulty": 4,
   "calculator_allowed": false,
   "question_type": "structured",
   "status": "draft",
@@ -31,7 +31,7 @@
     },
     {
       "type": "inline_math",
-      "latex": "PA=3"
+      "latex": "PA=2"
     },
     {
       "type": "text",
@@ -39,7 +39,7 @@
     },
     {
       "type": "inline_math",
-      "latex": "PB=4"
+      "latex": "PB=5"
     },
     {
       "type": "text",
@@ -47,7 +47,7 @@
     },
     {
       "type": "inline_math",
-      "latex": "PC=5"
+      "latex": "PC=11"
     },
     {
       "type": "text",
@@ -65,11 +65,11 @@
         },
         {
           "type": "inline_math",
-          "latex": "PD^2"
+          "latex": "PD"
         },
         {
           "type": "text",
-          "text": "."
+          "text": ", in cm."
         }
       ],
       "marks": 4,
@@ -78,8 +78,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "18",
-        "canonical_latex": "18",
+        "canonical_answer": "10",
+        "canonical_latex": "10",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -99,55 +99,39 @@
             },
             {
               "type": "text",
-              "text": " parallel to the sides. Let "
+              "text": " parallel to the sides. Each of "
             },
             {
               "type": "inline_math",
-              "latex": "P"
+              "latex": "PA"
             },
             {
               "type": "text",
-              "text": " be "
+              "text": ", "
             },
             {
               "type": "inline_math",
-              "latex": "a"
+              "latex": "PB"
             },
             {
               "type": "text",
-              "text": " and "
+              "text": ", "
             },
             {
               "type": "inline_math",
-              "latex": "b"
+              "latex": "PC"
             },
             {
               "type": "text",
-              "text": " from the sides through "
+              "text": ", "
             },
             {
               "type": "inline_math",
-              "latex": "A"
+              "latex": "PD"
             },
             {
               "type": "text",
-              "text": ", and "
-            },
-            {
-              "type": "inline_math",
-              "latex": "c"
-            },
-            {
-              "type": "text",
-              "text": " and "
-            },
-            {
-              "type": "inline_math",
-              "latex": "d"
-            },
-            {
-              "type": "text",
-              "text": " from the other two sides."
+              "text": " is the hypotenuse of a right-angled triangle."
             }
           ]
         },
@@ -156,35 +140,19 @@
           "content": [
             {
               "type": "text",
-              "text": "Then "
+              "text": "Call the distances from "
             },
             {
               "type": "inline_math",
-              "latex": "PA^2=a^2+b^2"
+              "latex": "P"
             },
             {
               "type": "text",
-              "text": ", "
+              "text": " to the four sides "
             },
             {
               "type": "inline_math",
-              "latex": "PC^2=c^2+d^2"
-            },
-            {
-              "type": "text",
-              "text": ", "
-            },
-            {
-              "type": "inline_math",
-              "latex": "PB^2=c^2+b^2"
-            },
-            {
-              "type": "text",
-              "text": " and "
-            },
-            {
-              "type": "inline_math",
-              "latex": "PD^2=a^2+d^2"
+              "latex": "p,q,r,s"
             },
             {
               "type": "text",
@@ -217,7 +185,79 @@
           "content": [
             {
               "type": "text",
-              "text": "Each distance is the hypotenuse of a right-angled triangle with sides along the parallel lines."
+              "text": "Let "
+            },
+            {
+              "type": "inline_math",
+              "latex": "P"
+            },
+            {
+              "type": "text",
+              "text": " be "
+            },
+            {
+              "type": "inline_math",
+              "latex": "p"
+            },
+            {
+              "type": "text",
+              "text": " from "
+            },
+            {
+              "type": "inline_math",
+              "latex": "AD"
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "inline_math",
+              "latex": "q"
+            },
+            {
+              "type": "text",
+              "text": " from "
+            },
+            {
+              "type": "inline_math",
+              "latex": "BC"
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "inline_math",
+              "latex": "r"
+            },
+            {
+              "type": "text",
+              "text": " from "
+            },
+            {
+              "type": "inline_math",
+              "latex": "AB"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "s"
+            },
+            {
+              "type": "text",
+              "text": " from "
+            },
+            {
+              "type": "inline_math",
+              "latex": "DC"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -227,8 +267,36 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "PA^2+PC^2=a^2+b^2+c^2+d^2=PB^2+PD^2"
+              "type": "inline_math",
+              "latex": "PA^2=p^2+r^2"
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "inline_math",
+              "latex": "PC^2=q^2+s^2"
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "inline_math",
+              "latex": "PB^2=q^2+r^2"
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "inline_math",
+              "latex": "PD^2=p^2+s^2"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -238,8 +306,24 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "9+25=16+PD^2"
+              "type": "text",
+              "text": "So "
+            },
+            {
+              "type": "inline_math",
+              "latex": "PA^2+PC^2=PB^2+PD^2"
+            },
+            {
+              "type": "text",
+              "text": ": "
+            },
+            {
+              "type": "inline_math",
+              "latex": "4+121=25+PD^2"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -249,8 +333,16 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "PD^2=18"
+              "type": "inline_math",
+              "latex": "PD^2=100"
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "inline_math",
+              "latex": "PD=10"
             }
           ]
         }
@@ -259,86 +351,6 @@
     {
       "position": 2,
       "label": "b",
-      "prompt": [
-        {
-          "type": "text",
-          "text": "Find "
-        },
-        {
-          "type": "inline_math",
-          "latex": "PD"
-        },
-        {
-          "type": "text",
-          "text": ". Give your answer in the form "
-        },
-        {
-          "type": "inline_math",
-          "latex": "a\\sqrt{b}"
-        },
-        {
-          "type": "text",
-          "text": "."
-        }
-      ],
-      "marks": 1,
-      "primary_outcome": "4.1",
-      "secondary_outcomes": [],
-      "response": {
-        "type": "algebraic_expression",
-        "comparison_mode": "exact_surd",
-        "canonical_expression": "3\\sqrt{2}",
-        "canonical_latex": "3\\sqrt{2}",
-        "variables": [],
-        "domain_constraints": [],
-        "accepted_equivalents": [],
-        "checker_config": {}
-      },
-      "hints": [
-        {
-          "stage": 1,
-          "content": [
-            {
-              "type": "inline_math",
-              "latex": "PD=\\sqrt{18}"
-            },
-            {
-              "type": "text",
-              "text": "."
-            }
-          ]
-        },
-        {
-          "stage": 2,
-          "content": [
-            {
-              "type": "inline_math",
-              "latex": "18=9\\times2"
-            },
-            {
-              "type": "text",
-              "text": "."
-            }
-          ]
-        }
-      ],
-      "solution": [
-        {
-          "position": 1,
-          "mark_type": "B",
-          "mark_value": 1,
-          "content": [
-            {
-              "type": "display_math",
-              "latex": "\\sqrt{18}=3\\sqrt{2}"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "position": 3,
-      "label": "c",
       "prompt": [
         {
           "type": "text",
@@ -366,7 +378,7 @@
         },
         {
           "type": "text",
-          "text": ", "
+          "text": " cm, "
         },
         {
           "type": "inline_math",
@@ -374,7 +386,7 @@
         },
         {
           "type": "text",
-          "text": " and "
+          "text": " cm and "
         },
         {
           "type": "inline_math",
@@ -382,7 +394,7 @@
         },
         {
           "type": "text",
-          "text": ". Find "
+          "text": " cm. Find "
         },
         {
           "type": "inline_math",
@@ -393,7 +405,7 @@
           "text": "."
         }
       ],
-      "marks": 2,
+      "marks": 1,
       "primary_outcome": "4.1",
       "secondary_outcomes": [],
       "response": {
@@ -412,8 +424,13 @@
           "content": [
             {
               "type": "text",
-              "text": "The same result holds: "
-            },
+              "text": "Use the result of part (a)."
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
             {
               "type": "inline_math",
               "latex": "QE^2+QG^2=QF^2+QH^2"
@@ -423,13 +440,120 @@
               "text": "."
             }
           ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "mark_type": "A",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "display_math",
+              "latex": "36+81-49=68"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "position": 3,
+      "label": "c",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "A point "
+        },
+        {
+          "type": "inline_math",
+          "latex": "R"
+        },
+        {
+          "type": "text",
+          "text": " lies outside a rectangle "
+        },
+        {
+          "type": "inline_math",
+          "latex": "WXYZ"
+        },
+        {
+          "type": "text",
+          "text": ", with the corners in order, and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "RW=4"
+        },
+        {
+          "type": "text",
+          "text": " cm, "
+        },
+        {
+          "type": "inline_math",
+          "latex": "RX=8"
+        },
+        {
+          "type": "text",
+          "text": " cm and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "RY=9"
+        },
+        {
+          "type": "text",
+          "text": " cm. Find "
+        },
+        {
+          "type": "inline_math",
+          "latex": "RZ^2"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ],
+      "marks": 2,
+      "primary_outcome": "4.1",
+      "secondary_outcomes": [],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "33",
+        "canonical_latex": "33",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "hints": [
+        {
+          "stage": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Do the right-angled triangles of part (a) still work when the point is outside?"
+            }
+          ]
         },
         {
           "stage": 2,
           "content": [
             {
+              "type": "text",
+              "text": "The lines through "
+            },
+            {
               "type": "inline_math",
-              "latex": "36+81=49+QH^2"
+              "latex": "R"
+            },
+            {
+              "type": "text",
+              "text": " parallel to the sides still give "
+            },
+            {
+              "type": "inline_math",
+              "latex": "RW^2+RY^2=RX^2+RZ^2"
             },
             {
               "type": "text",
@@ -445,8 +569,24 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "36+81=49+QH^2"
+              "type": "text",
+              "text": "The distances from "
+            },
+            {
+              "type": "inline_math",
+              "latex": "R"
+            },
+            {
+              "type": "text",
+              "text": " to the lines of the sides still give "
+            },
+            {
+              "type": "inline_math",
+              "latex": "RW^2+RY^2=RX^2+RZ^2"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -457,7 +597,7 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "QH^2=68"
+              "latex": "16+81-64=33"
             }
           ]
         }
@@ -476,6 +616,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten on 20 Dec 2026 (stage 3); difficulty 4 after independent audit; needs re-approval before publishing again."
   }
 }

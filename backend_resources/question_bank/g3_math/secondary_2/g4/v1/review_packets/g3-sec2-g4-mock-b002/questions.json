@@ -8,7 +8,7 @@
     "school_level": "secondary_2",
     "topic_code": "G4",
     "primary_outcome": "4.1",
-    "title": "A ship's route",
+    "title": "Two ships",
     "difficulty": 4,
     "calculator_allowed": false,
     "question_type": "structured",
@@ -16,7 +16,23 @@
     "stem": [
       {
         "type": "text",
-        "text": "A ship sails 5 km due north, then 9 km due east, then 7 km due north."
+        "text": "At noon, ship "
+      },
+      {
+        "type": "inline_math",
+        "latex": "A"
+      },
+      {
+        "type": "text",
+        "text": " is 50 km due west of a port. It sails due east, towards the port, at 6 km/h. At the same moment ship "
+      },
+      {
+        "type": "inline_math",
+        "latex": "B"
+      },
+      {
+        "type": "text",
+        "text": " leaves the port and sails due north at 8 km/h. Both keep the same speed and direction."
       }
     ],
     "parts": [
@@ -26,7 +42,7 @@
         "prompt": [
           {
             "type": "text",
-            "text": "Find the straight-line distance from its starting point, in km."
+            "text": "At noon the ships are 50 km apart. After how many hours are they 50 km apart again?"
           }
         ],
         "marks": 3,
@@ -35,18 +51,12 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "15",
-          "canonical_latex": "15",
+          "canonical_answer": "6",
+          "canonical_latex": "6",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
-          "unit": {
-            "canonical": "km",
-            "accepted": [
-              "km"
-            ],
-            "required": false
-          }
+          "unit": null
         },
         "hints": [
           {
@@ -54,7 +64,31 @@
             "content": [
               {
                 "type": "text",
-                "text": "Add the two northward stages."
+                "text": "After "
+              },
+              {
+                "type": "inline_math",
+                "latex": "t"
+              },
+              {
+                "type": "text",
+                "text": " hours, how far is ship "
+              },
+              {
+                "type": "inline_math",
+                "latex": "A"
+              },
+              {
+                "type": "text",
+                "text": " from the port, and how far is ship "
+              },
+              {
+                "type": "inline_math",
+                "latex": "B"
+              },
+              {
+                "type": "text",
+                "text": "?"
               }
             ]
           },
@@ -63,7 +97,23 @@
             "content": [
               {
                 "type": "text",
-                "text": "The ship ends 12 km north and 9 km east of its start."
+                "text": "The distance between them is the hypotenuse of a right-angled triangle with sides "
+              },
+              {
+                "type": "inline_math",
+                "latex": "50-6t"
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "8t"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ]
           }
@@ -73,16 +123,8 @@
             "position": 1,
             "content": [
               {
-                "type": "text",
-                "text": "North: "
-              },
-              {
-                "type": "inline_math",
-                "latex": "5+7=12"
-              },
-              {
-                "type": "text",
-                "text": " km; east: 9 km."
+                "type": "display_math",
+                "latex": "d^2=(50-6t)^2+(8t)^2=2500-600t+100t^2"
               }
             ],
             "mark_type": "M",
@@ -93,7 +135,7 @@
             "content": [
               {
                 "type": "display_math",
-                "latex": "\\sqrt{12^2+9^2}=\\sqrt{225}"
+                "latex": "2500-600t+100t^2=2500\\;\\Rightarrow\\;100t(t-6)=0"
               }
             ],
             "mark_type": "M",
@@ -103,8 +145,12 @@
             "position": 3,
             "content": [
               {
-                "type": "display_math",
-                "latex": "15"
+                "type": "inline_math",
+                "latex": "t=6"
+              },
+              {
+                "type": "text",
+                "text": " hours"
               }
             ],
             "mark_type": "A",
@@ -118,7 +164,7 @@
         "prompt": [
           {
             "type": "text",
-            "text": "The ship then sails straight back to its start at 30 km/h. How many minutes does this take?"
+            "text": "Find the least distance between the ships, in km."
           }
         ],
         "marks": 2,
@@ -127,18 +173,12 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "30",
-          "canonical_latex": "30",
+          "canonical_answer": "40",
+          "canonical_latex": "40",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
-          "unit": {
-            "canonical": "min",
-            "accepted": [
-              "min"
-            ],
-            "required": false
-          }
+          "unit": null
         },
         "hints": [
           {
@@ -146,15 +186,23 @@
             "content": [
               {
                 "type": "text",
-                "text": "Time = distance "
+                "text": "The distance is 50 km at "
               },
               {
                 "type": "inline_math",
-                "latex": "\\div"
+                "latex": "t=0"
               },
               {
                 "type": "text",
-                "text": " speed."
+                "text": " and at "
+              },
+              {
+                "type": "inline_math",
+                "latex": "t=6"
+              },
+              {
+                "type": "text",
+                "text": ". When do you expect it to be least?"
               }
             ]
           },
@@ -163,7 +211,15 @@
             "content": [
               {
                 "type": "text",
-                "text": "Change hours to minutes."
+                "text": "Complete the square: "
+              },
+              {
+                "type": "inline_math",
+                "latex": "100t^2-600t+2500=100(t-3)^2+1600"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ]
           }
@@ -173,8 +229,20 @@
             "position": 1,
             "content": [
               {
-                "type": "display_math",
-                "latex": "15\\div30=0.5\\text{ h}"
+                "type": "inline_math",
+                "latex": "d^2=100(t-3)^2+1600"
+              },
+              {
+                "type": "text",
+                "text": ", which is least when "
+              },
+              {
+                "type": "inline_math",
+                "latex": "t=3"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ],
             "mark_type": "M",
@@ -185,7 +253,7 @@
             "content": [
               {
                 "type": "display_math",
-                "latex": "30"
+                "latex": "d=\\sqrt{1600}=40"
               }
             ],
             "mark_type": "A",
@@ -206,7 +274,7 @@
       "authored_by": "Claude",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": null
+      "review_notes": "Rewritten on 20 Dec 2026 (stage 3); difficulty 4 after independent audit; needs re-approval before publishing again."
     }
   },
   {
@@ -218,7 +286,7 @@
     "school_level": "secondary_2",
     "topic_code": "G4",
     "primary_outcome": "4.1",
-    "title": "Heights of an isosceles triangle",
+    "title": "A triangle with sides 13, 14 and 15",
     "difficulty": 4,
     "calculator_allowed": false,
     "question_type": "structured",
@@ -230,7 +298,7 @@
       },
       {
         "type": "inline_math",
-        "latex": "PQR"
+        "latex": "ABC"
       },
       {
         "type": "text",
@@ -238,7 +306,15 @@
       },
       {
         "type": "inline_math",
-        "latex": "PQ=PR=13"
+        "latex": "AB=13"
+      },
+      {
+        "type": "text",
+        "text": " cm, "
+      },
+      {
+        "type": "inline_math",
+        "latex": "BC=14"
       },
       {
         "type": "text",
@@ -246,7 +322,7 @@
       },
       {
         "type": "inline_math",
-        "latex": "QR=10"
+        "latex": "CA=15"
       },
       {
         "type": "text",
@@ -269,18 +345,12 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "60",
-          "canonical_latex": "60",
+          "canonical_answer": "84",
+          "canonical_latex": "84",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
-          "unit": {
-            "canonical": "cm²",
-            "accepted": [
-              "cm²"
-            ],
-            "required": false
-          }
+          "unit": null
         },
         "hints": [
           {
@@ -288,23 +358,39 @@
             "content": [
               {
                 "type": "text",
-                "text": "The height from "
+                "text": "Drop the perpendicular "
               },
               {
                 "type": "inline_math",
-                "latex": "P"
+                "latex": "AD"
               },
               {
                 "type": "text",
-                "text": " meets "
+                "text": " to "
               },
               {
                 "type": "inline_math",
-                "latex": "QR"
+                "latex": "BC"
               },
               {
                 "type": "text",
-                "text": " at its midpoint."
+                "text": ". Let "
+              },
+              {
+                "type": "inline_math",
+                "latex": "BD=x"
+              },
+              {
+                "type": "text",
+                "text": ", so "
+              },
+              {
+                "type": "inline_math",
+                "latex": "DC=14-x"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ]
           },
@@ -312,8 +398,28 @@
             "stage": 2,
             "content": [
               {
+                "type": "text",
+                "text": "Write "
+              },
+              {
                 "type": "inline_math",
-                "latex": "h=\\sqrt{13^2-5^2}"
+                "latex": "AD^2"
+              },
+              {
+                "type": "text",
+                "text": " in two ways, from triangles "
+              },
+              {
+                "type": "inline_math",
+                "latex": "ABD"
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "ACD"
               },
               {
                 "type": "text",
@@ -328,7 +434,7 @@
             "content": [
               {
                 "type": "display_math",
-                "latex": "h=\\sqrt{169-25}=12"
+                "latex": "AD^2=13^2-x^2=15^2-(14-x)^2"
               }
             ],
             "mark_type": "M",
@@ -339,7 +445,7 @@
             "content": [
               {
                 "type": "display_math",
-                "latex": "\\frac{1}{2}\\times10\\times12"
+                "latex": "169-x^2=29+28x-x^2\\;\\Rightarrow\\;x=5,\\quad AD=\\sqrt{169-25}=12"
               }
             ],
             "mark_type": "M",
@@ -350,7 +456,7 @@
             "content": [
               {
                 "type": "display_math",
-                "latex": "60"
+                "latex": "\\frac{1}{2}\\times14\\times12=84"
               }
             ],
             "mark_type": "A",
@@ -363,40 +469,42 @@
         "label": "b",
         "prompt": [
           {
+            "type": "inline_math",
+            "latex": "M"
+          },
+          {
             "type": "text",
-            "text": "Find the perpendicular distance from "
+            "text": " is the midpoint of "
           },
           {
             "type": "inline_math",
-            "latex": "Q"
+            "latex": "BC"
           },
           {
             "type": "text",
-            "text": " to the line "
+            "text": ". Find "
           },
           {
             "type": "inline_math",
-            "latex": "PR"
+            "latex": "AM^2"
           },
           {
             "type": "text",
-            "text": ". Give your answer as a fraction."
+            "text": "."
           }
         ],
         "marks": 2,
         "primary_outcome": "4.1",
         "secondary_outcomes": [],
         "response": {
-          "type": "algebraic_expression",
-          "comparison_mode": "symbolic_equivalence",
-          "canonical_expression": "120/13",
-          "canonical_latex": "\\frac{120}{13}",
-          "variables": [],
-          "domain_constraints": [],
-          "accepted_equivalents": [],
-          "checker_config": {
-            "form": "simplest_fraction"
-          }
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "148",
+          "canonical_latex": "148",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": null
         },
         "hints": [
           {
@@ -404,15 +512,15 @@
             "content": [
               {
                 "type": "text",
-                "text": "The area is also "
+                "text": "Use the perpendicular "
               },
               {
                 "type": "inline_math",
-                "latex": "\\frac{1}{2}\\times PR\\times\\text{(distance from }Q\\text{ to }PR)"
+                "latex": "AD"
               },
               {
                 "type": "text",
-                "text": "."
+                "text": " from part (a)."
               }
             ]
           },
@@ -421,11 +529,11 @@
             "content": [
               {
                 "type": "inline_math",
-                "latex": "\\frac{1}{2}\\times13\\times d=60"
+                "latex": "DM=7-5=2"
               },
               {
                 "type": "text",
-                "text": "."
+                "text": " cm."
               }
             ]
           }
@@ -435,8 +543,20 @@
             "position": 1,
             "content": [
               {
-                "type": "display_math",
-                "latex": "\\frac{13d}{2}=60"
+                "type": "inline_math",
+                "latex": "BM=7"
+              },
+              {
+                "type": "text",
+                "text": ", so "
+              },
+              {
+                "type": "inline_math",
+                "latex": "DM=2"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ],
             "mark_type": "M",
@@ -447,7 +567,7 @@
             "content": [
               {
                 "type": "display_math",
-                "latex": "d=\\frac{120}{13}"
+                "latex": "AM^2=12^2+2^2=148"
               }
             ],
             "mark_type": "A",
@@ -468,7 +588,7 @@
       "authored_by": "Claude",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": null
+      "review_notes": "Rewritten on 20 Dec 2026 (stage 3); difficulty 4 after independent audit; needs re-approval before publishing again."
     }
   },
   {
@@ -480,7 +600,7 @@
     "school_level": "secondary_2",
     "topic_code": "G4",
     "primary_outcome": "4.1",
-    "title": "A screen from its diagonal",
+    "title": "Three diagonals of a cuboid",
     "difficulty": 4,
     "calculator_allowed": false,
     "question_type": "structured",
@@ -488,15 +608,31 @@
     "stem": [
       {
         "type": "text",
-        "text": "The width and height of a rectangular screen are in the ratio "
+        "text": "The diagonals of three different faces of a cuboid have lengths "
       },
       {
         "type": "inline_math",
-        "latex": "4:3"
+        "latex": "\\sqrt{34}"
       },
       {
         "type": "text",
-        "text": ". The diagonal of the screen is 50 inches."
+        "text": " cm, "
+      },
+      {
+        "type": "inline_math",
+        "latex": "\\sqrt{58}"
+      },
+      {
+        "type": "text",
+        "text": " cm and "
+      },
+      {
+        "type": "inline_math",
+        "latex": "\\sqrt{74}"
+      },
+      {
+        "type": "text",
+        "text": " cm."
       }
     ],
     "parts": [
@@ -506,7 +642,7 @@
         "prompt": [
           {
             "type": "text",
-            "text": "Find the width of the screen, in inches."
+            "text": "The diagonal of the cuboid joins a corner to the opposite corner, through the inside. Find the square of its length."
           }
         ],
         "marks": 3,
@@ -515,8 +651,8 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "40",
-          "canonical_latex": "40",
+          "canonical_answer": "83",
+          "canonical_latex": "83",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
@@ -528,23 +664,31 @@
             "content": [
               {
                 "type": "text",
-                "text": "Let the width be "
+                "text": "Let the edges be "
               },
               {
                 "type": "inline_math",
-                "latex": "4k"
+                "latex": "a"
               },
               {
                 "type": "text",
-                "text": " and the height be "
+                "text": ", "
               },
               {
                 "type": "inline_math",
-                "latex": "3k"
+                "latex": "b"
               },
               {
                 "type": "text",
-                "text": "."
+                "text": " and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "c"
+              },
+              {
+                "type": "text",
+                "text": ". Write the three face diagonals using Pythagoras' theorem."
               }
             ]
           },
@@ -552,12 +696,16 @@
             "stage": 2,
             "content": [
               {
+                "type": "text",
+                "text": "The diagonal of the cuboid has square "
+              },
+              {
                 "type": "inline_math",
-                "latex": "(4k)^2+(3k)^2=50^2"
+                "latex": "a^2+b^2+c^2"
               },
               {
                 "type": "text",
-                "text": "."
+                "text": ". Add the three equations."
               }
             ]
           }
@@ -567,8 +715,28 @@
             "position": 1,
             "content": [
               {
-                "type": "display_math",
-                "latex": "16k^2+9k^2=2\\,500"
+                "type": "inline_math",
+                "latex": "a^2+b^2=34"
+              },
+              {
+                "type": "text",
+                "text": ", "
+              },
+              {
+                "type": "inline_math",
+                "latex": "b^2+c^2=74"
+              },
+              {
+                "type": "text",
+                "text": ", "
+              },
+              {
+                "type": "inline_math",
+                "latex": "a^2+c^2=58"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ],
             "mark_type": "M",
@@ -578,8 +746,16 @@
             "position": 2,
             "content": [
               {
-                "type": "display_math",
-                "latex": "k^2=100,\\quad k=10"
+                "type": "text",
+                "text": "Adding: "
+              },
+              {
+                "type": "inline_math",
+                "latex": "2(a^2+b^2+c^2)=166"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ],
             "mark_type": "M",
@@ -590,7 +766,7 @@
             "content": [
               {
                 "type": "display_math",
-                "latex": "40"
+                "latex": "a^2+b^2+c^2=83"
               }
             ],
             "mark_type": "A",
@@ -604,7 +780,7 @@
         "prompt": [
           {
             "type": "text",
-            "text": "Find the area of the screen, in square inches."
+            "text": "Find the volume of the cuboid, in cm³."
           }
         ],
         "marks": 2,
@@ -613,8 +789,8 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "1200",
-          "canonical_latex": "1\\,200",
+          "canonical_answer": "105",
+          "canonical_latex": "105",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
@@ -626,15 +802,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "The height is "
-              },
-              {
-                "type": "inline_math",
-                "latex": "3k"
-              },
-              {
-                "type": "text",
-                "text": "."
+                "text": "Subtract each face equation from part (a)."
               }
             ]
           },
@@ -642,8 +810,12 @@
             "stage": 2,
             "content": [
               {
+                "type": "inline_math",
+                "latex": "c^2=83-34"
+              },
+              {
                 "type": "text",
-                "text": "Multiply width by height."
+                "text": ", and so on."
               }
             ]
           }
@@ -653,16 +825,28 @@
             "position": 1,
             "content": [
               {
+                "type": "inline_math",
+                "latex": "c^2=83-34=49"
+              },
+              {
                 "type": "text",
-                "text": "Height "
+                "text": ", "
               },
               {
                 "type": "inline_math",
-                "latex": "=30"
+                "latex": "a^2=83-74=9"
               },
               {
                 "type": "text",
-                "text": "."
+                "text": ", "
+              },
+              {
+                "type": "inline_math",
+                "latex": "b^2=83-58=25"
+              },
+              {
+                "type": "text",
+                "text": ": edges 3, 5 and 7 cm."
               }
             ],
             "mark_type": "M",
@@ -673,7 +857,7 @@
             "content": [
               {
                 "type": "display_math",
-                "latex": "40\\times30=1\\,200"
+                "latex": "3\\times5\\times7=105"
               }
             ],
             "mark_type": "A",
@@ -694,7 +878,7 @@
       "authored_by": "Claude",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": null
+      "review_notes": "Rewritten on 20 Dec 2026 (stage 3); difficulty 4 after independent audit; needs re-approval before publishing again."
     }
   },
   {
@@ -706,7 +890,7 @@
     "school_level": "secondary_2",
     "topic_code": "G4",
     "primary_outcome": "4.2",
-    "title": "A right angle on a grid",
+    "title": "Three squares in a row",
     "difficulty": 4,
     "calculator_allowed": false,
     "question_type": "structured",
@@ -714,11 +898,19 @@
     "stem": [
       {
         "type": "text",
-        "text": "The points "
+        "text": "On a square grid, "
       },
       {
         "type": "inline_math",
-        "latex": "A(1,2)"
+        "latex": "O"
+      },
+      {
+        "type": "text",
+        "text": " is the point "
+      },
+      {
+        "type": "inline_math",
+        "latex": "(0,0)"
       },
       {
         "type": "text",
@@ -726,7 +918,15 @@
       },
       {
         "type": "inline_math",
-        "latex": "B(5,4)"
+        "latex": "A"
+      },
+      {
+        "type": "text",
+        "text": " is "
+      },
+      {
+        "type": "inline_math",
+        "latex": "(2,1)"
       },
       {
         "type": "text",
@@ -734,15 +934,15 @@
       },
       {
         "type": "inline_math",
-        "latex": "C(3,8)"
+        "latex": "C"
       },
       {
         "type": "text",
-        "text": " are joined to make triangle "
+        "text": " is "
       },
       {
         "type": "inline_math",
-        "latex": "ABC"
+        "latex": "(1,3)"
       },
       {
         "type": "text",
@@ -756,15 +956,15 @@
         "prompt": [
           {
             "type": "text",
-            "text": "Find "
+            "text": "Find the size of "
           },
           {
             "type": "inline_math",
-            "latex": "AB^2+BC^2"
+            "latex": "\\angle AOC"
           },
           {
             "type": "text",
-            "text": "."
+            "text": ", in degrees."
           }
         ],
         "marks": 2,
@@ -773,8 +973,8 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "40",
-          "canonical_latex": "40",
+          "canonical_answer": "45",
+          "canonical_latex": "45",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
@@ -785,8 +985,28 @@
             "stage": 1,
             "content": [
               {
+                "type": "text",
+                "text": "Find "
+              },
+              {
                 "type": "inline_math",
-                "latex": "AB^2=(5-1)^2+(4-2)^2"
+                "latex": "OA^2"
+              },
+              {
+                "type": "text",
+                "text": ", "
+              },
+              {
+                "type": "inline_math",
+                "latex": "AC^2"
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "OC^2"
               },
               {
                 "type": "text",
@@ -799,15 +1019,15 @@
             "content": [
               {
                 "type": "text",
-                "text": "Find "
+                "text": "Is triangle "
               },
               {
                 "type": "inline_math",
-                "latex": "BC^2"
+                "latex": "OAC"
               },
               {
                 "type": "text",
-                "text": " the same way and add."
+                "text": " right-angled? Is it isosceles?"
               }
             ]
           }
@@ -818,7 +1038,7 @@
             "content": [
               {
                 "type": "inline_math",
-                "latex": "AB^2=20"
+                "latex": "OA^2=5"
               },
               {
                 "type": "text",
@@ -826,7 +1046,31 @@
               },
               {
                 "type": "inline_math",
-                "latex": "BC^2=20"
+                "latex": "AC^2=1+4=5"
+              },
+              {
+                "type": "text",
+                "text": ", "
+              },
+              {
+                "type": "inline_math",
+                "latex": "OC^2=10"
+              },
+              {
+                "type": "text",
+                "text": ". Since "
+              },
+              {
+                "type": "inline_math",
+                "latex": "OA^2+AC^2=OC^2"
+              },
+              {
+                "type": "text",
+                "text": ", "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\angle OAC=90^\\circ"
               },
               {
                 "type": "text",
@@ -840,8 +1084,20 @@
             "position": 2,
             "content": [
               {
-                "type": "display_math",
-                "latex": "40"
+                "type": "inline_math",
+                "latex": "OA=AC"
+              },
+              {
+                "type": "text",
+                "text": ", so the triangle is isosceles and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\angle AOC=45^\\circ"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ],
             "mark_type": "A",
@@ -854,12 +1110,48 @@
         "label": "b",
         "prompt": [
           {
+            "type": "text",
+            "text": "Three identical squares are placed side by side in a row to make a rectangle. The bottom-left corner of the rectangle is "
+          },
+          {
             "type": "inline_math",
-            "latex": "AC^2=40"
+            "latex": "O"
           },
           {
             "type": "text",
-            "text": ", so the triangle has a right angle. Find the area of the triangle."
+            "text": " and its top-left corner is "
+          },
+          {
+            "type": "inline_math",
+            "latex": "T"
+          },
+          {
+            "type": "text",
+            "text": ". Along the bottom edge, "
+          },
+          {
+            "type": "inline_math",
+            "latex": "Q"
+          },
+          {
+            "type": "text",
+            "text": " is the point where the second and third squares meet, and "
+          },
+          {
+            "type": "inline_math",
+            "latex": "R"
+          },
+          {
+            "type": "text",
+            "text": " is the bottom-right corner of the rectangle. Find "
+          },
+          {
+            "type": "inline_math",
+            "latex": "\\angle TQO+\\angle TRO"
+          },
+          {
+            "type": "text",
+            "text": ", in degrees."
           }
         ],
         "marks": 3,
@@ -868,8 +1160,8 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "10",
-          "canonical_latex": "10",
+          "canonical_answer": "45",
+          "canonical_latex": "45",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
@@ -881,19 +1173,11 @@
             "content": [
               {
                 "type": "text",
-                "text": "The right angle is at "
+                "text": "Take each square to have side 1. What are "
               },
               {
                 "type": "inline_math",
-                "latex": "B"
-              },
-              {
-                "type": "text",
-                "text": ", between "
-              },
-              {
-                "type": "inline_math",
-                "latex": "AB"
+                "latex": "\\tan\\angle TQO"
               },
               {
                 "type": "text",
@@ -901,11 +1185,11 @@
               },
               {
                 "type": "inline_math",
-                "latex": "BC"
+                "latex": "\\tan\\angle TRO"
               },
               {
                 "type": "text",
-                "text": "."
+                "text": "?"
               }
             ]
           },
@@ -913,12 +1197,24 @@
             "stage": 2,
             "content": [
               {
+                "type": "text",
+                "text": "Place two angles with tangents "
+              },
+              {
                 "type": "inline_math",
-                "latex": "AB=BC=\\sqrt{20}"
+                "latex": "\\frac{1}{2}"
               },
               {
                 "type": "text",
-                "text": "."
+                "text": " and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\frac{1}{3}"
+              },
+              {
+                "type": "text",
+                "text": " next to each other at one grid point, as in part (a)."
               }
             ]
           }
@@ -929,19 +1225,19 @@
             "content": [
               {
                 "type": "text",
-                "text": "The right angle is at "
+                "text": "With squares of side 1: "
               },
               {
                 "type": "inline_math",
-                "latex": "B"
+                "latex": "\\tan\\angle TQO=\\frac{1}{2}"
               },
               {
                 "type": "text",
-                "text": " because "
+                "text": " and "
               },
               {
                 "type": "inline_math",
-                "latex": "AB^2+BC^2=AC^2"
+                "latex": "\\tan\\angle TRO=\\frac{1}{3}"
               },
               {
                 "type": "text",
@@ -955,8 +1251,56 @@
             "position": 2,
             "content": [
               {
-                "type": "display_math",
-                "latex": "\\frac{1}{2}\\times\\sqrt{20}\\times\\sqrt{20}"
+                "type": "text",
+                "text": "On the grid of part (a), "
+              },
+              {
+                "type": "inline_math",
+                "latex": "OA"
+              },
+              {
+                "type": "text",
+                "text": " (2 across, 1 up) makes an angle with "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\tan=\\frac{1}{2}"
+              },
+              {
+                "type": "text",
+                "text": " with the "
+              },
+              {
+                "type": "inline_math",
+                "latex": "x"
+              },
+              {
+                "type": "text",
+                "text": "-axis, and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "OC"
+              },
+              {
+                "type": "text",
+                "text": " (1 across, 3 up) makes an angle with "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\tan=\\frac{1}{3}"
+              },
+              {
+                "type": "text",
+                "text": " with the "
+              },
+              {
+                "type": "inline_math",
+                "latex": "y"
+              },
+              {
+                "type": "text",
+                "text": "-axis."
               }
             ],
             "mark_type": "M",
@@ -966,8 +1310,24 @@
             "position": 3,
             "content": [
               {
-                "type": "display_math",
-                "latex": "10"
+                "type": "text",
+                "text": "These two angles and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\angle AOC=45^\\circ"
+              },
+              {
+                "type": "text",
+                "text": " fill the right angle between the axes, so "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\angle TQO+\\angle TRO=90^\\circ-45^\\circ=45^\\circ"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ],
             "mark_type": "A",
@@ -988,7 +1348,7 @@
       "authored_by": "Claude",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": null
+      "review_notes": "Rewritten on 20 Dec 2026 (stage 3); difficulty 4 after independent audit; needs re-approval before publishing again."
     }
   },
   {
@@ -1000,49 +1360,12 @@
     "school_level": "secondary_2",
     "topic_code": "G4",
     "primary_outcome": "4.2",
-    "title": "A family of right-angled triangles",
+    "title": "A line to the midpoint",
     "difficulty": 4,
     "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
-    "stem": [
-      {
-        "type": "text",
-        "text": "For every whole number "
-      },
-      {
-        "type": "inline_math",
-        "latex": "n\\ge2"
-      },
-      {
-        "type": "text",
-        "text": ", a triangle with sides "
-      },
-      {
-        "type": "inline_math",
-        "latex": "n^2-1"
-      },
-      {
-        "type": "text",
-        "text": ", "
-      },
-      {
-        "type": "inline_math",
-        "latex": "2n"
-      },
-      {
-        "type": "text",
-        "text": " and "
-      },
-      {
-        "type": "inline_math",
-        "latex": "n^2+1"
-      },
-      {
-        "type": "text",
-        "text": " is right-angled."
-      }
-    ],
+    "stem": [],
     "parts": [
       {
         "position": 1,
@@ -1050,101 +1373,66 @@
         "prompt": [
           {
             "type": "text",
-            "text": "The shortest side of one of these triangles is 20. Find its longest side."
-          }
-        ],
-        "marks": 2,
-        "primary_outcome": "4.2",
-        "secondary_outcomes": [],
-        "response": {
-          "type": "numeric",
-          "comparison_mode": "exact_numeric",
-          "canonical_answer": "101",
-          "canonical_latex": "101",
-          "accepted_answers": [],
-          "absolute_tolerance": null,
-          "rounding_precision": null,
-          "unit": null
-        },
-        "hints": [
-          {
-            "stage": 1,
-            "content": [
-              {
-                "type": "text",
-                "text": "Try "
-              },
-              {
-                "type": "inline_math",
-                "latex": "2n=20"
-              },
-              {
-                "type": "text",
-                "text": ", so "
-              },
-              {
-                "type": "inline_math",
-                "latex": "n=10"
-              },
-              {
-                "type": "text",
-                "text": "."
-              }
-            ]
-          },
-          {
-            "stage": 2,
-            "content": [
-              {
-                "type": "text",
-                "text": "Then the sides are 99, 20 and 101; 20 is indeed the shortest."
-              }
-            ]
-          }
-        ],
-        "solution": [
-          {
-            "position": 1,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "2n=20,\\quad n=10"
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 1
-          },
-          {
-            "position": 2,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "10^2+1=101"
-              }
-            ],
-            "mark_type": "A",
-            "mark_value": 1
-          }
-        ]
-      },
-      {
-        "position": 2,
-        "label": "b",
-        "prompt": [
-          {
-            "type": "text",
-            "text": "Another of these triangles has a perimeter of 60. Find "
+            "text": "Triangle "
           },
           {
             "type": "inline_math",
-            "latex": "n"
+            "latex": "ABC"
           },
           {
             "type": "text",
-            "text": "."
+            "text": " has "
+          },
+          {
+            "type": "inline_math",
+            "latex": "AB=6"
+          },
+          {
+            "type": "text",
+            "text": " cm, "
+          },
+          {
+            "type": "inline_math",
+            "latex": "AC=8"
+          },
+          {
+            "type": "text",
+            "text": " cm and "
+          },
+          {
+            "type": "inline_math",
+            "latex": "BC=10"
+          },
+          {
+            "type": "text",
+            "text": " cm. "
+          },
+          {
+            "type": "inline_math",
+            "latex": "M"
+          },
+          {
+            "type": "text",
+            "text": " is the midpoint of "
+          },
+          {
+            "type": "inline_math",
+            "latex": "BC"
+          },
+          {
+            "type": "text",
+            "text": ". Find the length of "
+          },
+          {
+            "type": "inline_math",
+            "latex": "AM"
+          },
+          {
+            "type": "text",
+            "text": ", in cm."
           }
         ],
-        "marks": 3,
+        "marks": 2,
         "primary_outcome": "4.2",
         "secondary_outcomes": [],
         "response": {
@@ -1163,11 +1451,234 @@
             "content": [
               {
                 "type": "text",
-                "text": "The perimeter is "
+                "text": "Is triangle "
               },
               {
                 "type": "inline_math",
-                "latex": "(n^2-1)+2n+(n^2+1)=2n^2+2n"
+                "latex": "ABC"
+              },
+              {
+                "type": "text",
+                "text": " right-angled? Where is the right angle?"
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Put "
+              },
+              {
+                "type": "inline_math",
+                "latex": "A"
+              },
+              {
+                "type": "text",
+                "text": " at the corner of a rectangle with sides "
+              },
+              {
+                "type": "inline_math",
+                "latex": "AB"
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "AC"
+              },
+              {
+                "type": "text",
+                "text": ". Where is "
+              },
+              {
+                "type": "inline_math",
+                "latex": "M"
+              },
+              {
+                "type": "text",
+                "text": "?"
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "inline_math",
+                "latex": "6^2+8^2=100=10^2"
+              },
+              {
+                "type": "text",
+                "text": ", so "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\angle BAC=90^\\circ"
+              },
+              {
+                "type": "text",
+                "text": ". Completing the rectangle "
+              },
+              {
+                "type": "inline_math",
+                "latex": "ABDC"
+              },
+              {
+                "type": "text",
+                "text": ", "
+              },
+              {
+                "type": "inline_math",
+                "latex": "M"
+              },
+              {
+                "type": "text",
+                "text": " is the midpoint of its diagonal "
+              },
+              {
+                "type": "inline_math",
+                "latex": "BC"
+              },
+              {
+                "type": "text",
+                "text": ", which is also the midpoint of the other diagonal "
+              },
+              {
+                "type": "inline_math",
+                "latex": "AD"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "The diagonals are equal, so "
+              },
+              {
+                "type": "inline_math",
+                "latex": "AM=\\frac{1}{2}AD=\\frac{1}{2}BC=5"
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
+      },
+      {
+        "position": 2,
+        "label": "b",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "Triangle "
+          },
+          {
+            "type": "inline_math",
+            "latex": "PQR"
+          },
+          {
+            "type": "text",
+            "text": " has "
+          },
+          {
+            "type": "inline_math",
+            "latex": "QR=13"
+          },
+          {
+            "type": "text",
+            "text": " cm and "
+          },
+          {
+            "type": "inline_math",
+            "latex": "PQ=5"
+          },
+          {
+            "type": "text",
+            "text": " cm. "
+          },
+          {
+            "type": "inline_math",
+            "latex": "N"
+          },
+          {
+            "type": "text",
+            "text": " is the midpoint of "
+          },
+          {
+            "type": "inline_math",
+            "latex": "QR"
+          },
+          {
+            "type": "text",
+            "text": ", and "
+          },
+          {
+            "type": "inline_math",
+            "latex": "PN=6.5"
+          },
+          {
+            "type": "text",
+            "text": " cm. Find the area of triangle "
+          },
+          {
+            "type": "inline_math",
+            "latex": "PQR"
+          },
+          {
+            "type": "text",
+            "text": ", in cm²."
+          }
+        ],
+        "marks": 3,
+        "primary_outcome": "4.2",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "30",
+          "canonical_latex": "30",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": null
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "inline_math",
+                "latex": "NP=NQ=NR"
+              },
+              {
+                "type": "text",
+                "text": ". Look at the two isosceles triangles "
+              },
+              {
+                "type": "inline_math",
+                "latex": "NPQ"
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "NPR"
               },
               {
                 "type": "text",
@@ -1180,19 +1691,11 @@
             "content": [
               {
                 "type": "text",
-                "text": "Solve "
+                "text": "Use the base angles to show "
               },
               {
                 "type": "inline_math",
-                "latex": "2n^2+2n=60"
-              },
-              {
-                "type": "text",
-                "text": ", which is "
-              },
-              {
-                "type": "inline_math",
-                "latex": "n^2+n-30=0"
+                "latex": "\\angle QPR=90^\\circ"
               },
               {
                 "type": "text",
@@ -1206,8 +1709,44 @@
             "position": 1,
             "content": [
               {
-                "type": "display_math",
-                "latex": "2n^2+2n=60"
+                "type": "inline_math",
+                "latex": "NP=NQ"
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "NP=NR"
+              },
+              {
+                "type": "text",
+                "text": ", so "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\angle NPQ=\\angle Q"
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\angle NPR=\\angle R"
+              },
+              {
+                "type": "text",
+                "text": ". Then "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\angle QPR=\\angle Q+\\angle R=\\frac{180^\\circ}{2}=90^\\circ"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ],
             "mark_type": "M",
@@ -1218,7 +1757,7 @@
             "content": [
               {
                 "type": "display_math",
-                "latex": "(n+6)(n-5)=0"
+                "latex": "PR=\\sqrt{13^2-5^2}=12"
               }
             ],
             "mark_type": "M",
@@ -1229,7 +1768,7 @@
             "content": [
               {
                 "type": "display_math",
-                "latex": "n=5"
+                "latex": "\\frac{1}{2}\\times5\\times12=30"
               }
             ],
             "mark_type": "A",
@@ -1250,7 +1789,7 @@
       "authored_by": "Claude",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": null
+      "review_notes": "Rewritten on 20 Dec 2026 (stage 3); difficulty 4 after independent audit; needs re-approval before publishing again."
     }
   },
   {
@@ -1652,7 +2191,7 @@
     "school_level": "secondary_2",
     "topic_code": "G4",
     "primary_outcome": "4.3",
-    "title": "From a sine to an area",
+    "title": "A tower reflected in a lake",
     "difficulty": 4,
     "calculator_allowed": false,
     "question_type": "structured",
@@ -1660,39 +2199,39 @@
     "stem": [
       {
         "type": "text",
-        "text": "Triangle "
+        "text": "A tower stands at the edge of a calm lake, across the water from a building. Mei looks out of a window 12 m above the water. The angle of elevation of the top of the tower is "
       },
       {
         "type": "inline_math",
-        "latex": "XYZ"
+        "latex": "\\alpha"
       },
       {
         "type": "text",
-        "text": " has a right angle at "
+        "text": ", where "
       },
       {
         "type": "inline_math",
-        "latex": "Y"
+        "latex": "\\tan\\alpha=\\frac{1}{4}"
       },
       {
         "type": "text",
-        "text": ". "
+        "text": ". She also sees the reflection of the top of the tower in the water; its angle of depression is "
       },
       {
         "type": "inline_math",
-        "latex": "\\sin X=\\frac{5}{13}"
+        "latex": "\\beta"
       },
       {
         "type": "text",
-        "text": " and "
+        "text": ", where "
       },
       {
         "type": "inline_math",
-        "latex": "YZ=10"
+        "latex": "\\tan\\beta=\\frac{3}{4}"
       },
       {
         "type": "text",
-        "text": " cm."
+        "text": ". The reflection of a point appears as far below the water surface as the point is above it."
       }
     ],
     "parts": [
@@ -1702,43 +2241,45 @@
         "prompt": [
           {
             "type": "text",
-            "text": "Find "
-          },
-          {
-            "type": "inline_math",
-            "latex": "\\cos X"
-          },
-          {
-            "type": "text",
-            "text": ". Give your answer as a fraction."
+            "text": "Find the horizontal distance from the window to the tower, in m."
           }
         ],
         "marks": 2,
         "primary_outcome": "4.3",
         "secondary_outcomes": [],
         "response": {
-          "type": "algebraic_expression",
-          "comparison_mode": "symbolic_equivalence",
-          "canonical_expression": "12/13",
-          "canonical_latex": "\\frac{12}{13}",
-          "variables": [],
-          "domain_constraints": [],
-          "accepted_equivalents": [],
-          "checker_config": {
-            "form": "simplest_fraction"
-          }
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "48",
+          "canonical_latex": "48",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": null
         },
         "hints": [
           {
             "stage": 1,
             "content": [
               {
+                "type": "text",
+                "text": "Let the distance be "
+              },
+              {
                 "type": "inline_math",
-                "latex": "\\sin X=\\frac{\\text{opposite}}{\\text{hypotenuse}}"
+                "latex": "d"
               },
               {
                 "type": "text",
-                "text": ". Take sides 5 and 13 and find the third side."
+                "text": " and the height of the tower "
+              },
+              {
+                "type": "inline_math",
+                "latex": "h"
+              },
+              {
+                "type": "text",
+                "text": ". How far above the window is the top, and how far below the window is the reflection?"
               }
             ]
           },
@@ -1747,11 +2288,19 @@
             "content": [
               {
                 "type": "inline_math",
-                "latex": "\\sqrt{13^2-5^2}=12"
+                "latex": "h-12=\\frac{d}{4}"
               },
               {
                 "type": "text",
-                "text": "."
+                "text": " and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "h+12=\\frac{3d}{4}"
+              },
+              {
+                "type": "text",
+                "text": ". Subtract."
               }
             ]
           }
@@ -1762,15 +2311,39 @@
             "content": [
               {
                 "type": "text",
-                "text": "Adjacent side "
+                "text": "The top is "
               },
               {
                 "type": "inline_math",
-                "latex": "=\\sqrt{169-25}=12"
+                "latex": "h-12"
               },
               {
                 "type": "text",
-                "text": " (in the same units)."
+                "text": " above the window, and its reflection is "
+              },
+              {
+                "type": "inline_math",
+                "latex": "h+12"
+              },
+              {
+                "type": "text",
+                "text": " below it: "
+              },
+              {
+                "type": "inline_math",
+                "latex": "h-12=\\frac{d}{4}"
+              },
+              {
+                "type": "text",
+                "text": ", "
+              },
+              {
+                "type": "inline_math",
+                "latex": "h+12=\\frac{3d}{4}"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ],
             "mark_type": "M",
@@ -1780,8 +2353,20 @@
             "position": 2,
             "content": [
               {
-                "type": "display_math",
-                "latex": "\\cos X=\\frac{12}{13}"
+                "type": "text",
+                "text": "Subtracting: "
+              },
+              {
+                "type": "inline_math",
+                "latex": "24=\\frac{d}{2}"
+              },
+              {
+                "type": "text",
+                "text": ", so "
+              },
+              {
+                "type": "inline_math",
+                "latex": "d=48"
               }
             ],
             "mark_type": "A",
@@ -1795,34 +2380,22 @@
         "prompt": [
           {
             "type": "text",
-            "text": "Find the area of triangle "
-          },
-          {
-            "type": "inline_math",
-            "latex": "XYZ"
-          },
-          {
-            "type": "text",
-            "text": ", in cm²."
+            "text": "Mei goes to a window in the same building 18 m above the water. Find the tangent of the angle of depression of the reflection of the top of the tower from there. Give your answer as a fraction in its simplest form."
           }
         ],
         "marks": 3,
         "primary_outcome": "4.3",
         "secondary_outcomes": [],
         "response": {
-          "type": "numeric",
-          "comparison_mode": "exact_numeric",
-          "canonical_answer": "120",
-          "canonical_latex": "120",
-          "accepted_answers": [],
-          "absolute_tolerance": null,
-          "rounding_precision": null,
-          "unit": {
-            "canonical": "cm²",
-            "accepted": [
-              "cm²"
-            ],
-            "required": false
+          "type": "algebraic_expression",
+          "comparison_mode": "symbolic_equivalence",
+          "canonical_expression": "7/8",
+          "canonical_latex": "7/8",
+          "variables": [],
+          "domain_constraints": [],
+          "accepted_equivalents": [],
+          "checker_config": {
+            "form": "simplest_fraction"
           }
         },
         "hints": [
@@ -1830,28 +2403,8 @@
             "stage": 1,
             "content": [
               {
-                "type": "inline_math",
-                "latex": "YZ"
-              },
-              {
                 "type": "text",
-                "text": " is opposite "
-              },
-              {
-                "type": "inline_math",
-                "latex": "X"
-              },
-              {
-                "type": "text",
-                "text": ", so "
-              },
-              {
-                "type": "inline_math",
-                "latex": "\\frac{10}{XZ}=\\frac{5}{13}"
-              },
-              {
-                "type": "text",
-                "text": "."
+                "text": "Find the height of the tower first."
               }
             ]
           },
@@ -1860,23 +2413,15 @@
             "content": [
               {
                 "type": "text",
-                "text": "Find "
+                "text": "The reflection of the top is 24 m below the water, so "
               },
               {
                 "type": "inline_math",
-                "latex": "XZ"
+                "latex": "24+18"
               },
               {
                 "type": "text",
-                "text": ", then "
-              },
-              {
-                "type": "inline_math",
-                "latex": "XY"
-              },
-              {
-                "type": "text",
-                "text": "."
+                "text": " m below the new window."
               }
             ]
           }
@@ -1887,7 +2432,7 @@
             "content": [
               {
                 "type": "display_math",
-                "latex": "XZ=26"
+                "latex": "h=12+\\frac{48}{4}=24"
               }
             ],
             "mark_type": "M",
@@ -1897,8 +2442,16 @@
             "position": 2,
             "content": [
               {
-                "type": "display_math",
-                "latex": "XY=\\sqrt{26^2-10^2}=24"
+                "type": "text",
+                "text": "From 18 m up, the reflection is "
+              },
+              {
+                "type": "inline_math",
+                "latex": "24+18=42"
+              },
+              {
+                "type": "text",
+                "text": " m below the window and 48 m away."
               }
             ],
             "mark_type": "M",
@@ -1909,7 +2462,7 @@
             "content": [
               {
                 "type": "display_math",
-                "latex": "\\frac{1}{2}\\times24\\times10=120"
+                "latex": "\\frac{42}{48}=\\frac{7}{8}"
               }
             ],
             "mark_type": "A",
@@ -1930,7 +2483,7 @@
       "authored_by": "Claude",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": null
+      "review_notes": "Rewritten on 20 Dec 2026 (stage 3); difficulty 4 after independent audit; needs re-approval before publishing again."
     }
   },
   {
@@ -1942,7 +2495,7 @@
     "school_level": "secondary_2",
     "topic_code": "G4",
     "primary_outcome": "4.3",
-    "title": "A wheelchair ramp",
+    "title": "A path across a slope",
     "difficulty": 4,
     "calculator_allowed": false,
     "question_type": "structured",
@@ -1950,15 +2503,39 @@
     "stem": [
       {
         "type": "text",
-        "text": "A straight ramp rises "
+        "text": "A rectangular slope "
       },
       {
         "type": "inline_math",
-        "latex": "1.4"
+        "latex": "ABCD"
       },
       {
         "type": "text",
-        "text": " m. The angle "
+        "text": " is part of a hillside. Its bottom edge "
+      },
+      {
+        "type": "inline_math",
+        "latex": "AB"
+      },
+      {
+        "type": "text",
+        "text": " is horizontal and 12 m long. The edge "
+      },
+      {
+        "type": "inline_math",
+        "latex": "AD"
+      },
+      {
+        "type": "text",
+        "text": " runs straight up the slope at right angles to "
+      },
+      {
+        "type": "inline_math",
+        "latex": "AB"
+      },
+      {
+        "type": "text",
+        "text": ", is 15 m long, and makes an angle "
       },
       {
         "type": "inline_math",
@@ -1966,11 +2543,27 @@
       },
       {
         "type": "text",
-        "text": " between the ramp and the level ground has "
+        "text": " with the horizontal, where "
       },
       {
         "type": "inline_math",
-        "latex": "\\sin\\theta=0.28"
+        "latex": "\\tan\\theta=\\frac{4}{3}"
+      },
+      {
+        "type": "text",
+        "text": ". A straight path goes across the slope from "
+      },
+      {
+        "type": "inline_math",
+        "latex": "A"
+      },
+      {
+        "type": "text",
+        "text": " to "
+      },
+      {
+        "type": "inline_math",
+        "latex": "C"
       },
       {
         "type": "text",
@@ -1984,7 +2577,23 @@
         "prompt": [
           {
             "type": "text",
-            "text": "Find the length of the ramp, in m."
+            "text": "Find the height of "
+          },
+          {
+            "type": "inline_math",
+            "latex": "D"
+          },
+          {
+            "type": "text",
+            "text": " above the level of "
+          },
+          {
+            "type": "inline_math",
+            "latex": "AB"
+          },
+          {
+            "type": "text",
+            "text": ", in m."
           }
         ],
         "marks": 2,
@@ -1993,26 +2602,40 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "5",
-          "canonical_latex": "5",
+          "canonical_answer": "12",
+          "canonical_latex": "12",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
-          "unit": {
-            "canonical": "m",
-            "accepted": [
-              "m"
-            ],
-            "required": false
-          }
+          "unit": null
         },
         "hints": [
           {
             "stage": 1,
             "content": [
               {
+                "type": "text",
+                "text": "If "
+              },
+              {
                 "type": "inline_math",
-                "latex": "\\sin\\theta=\\frac{\\text{rise}}{\\text{length}}"
+                "latex": "\\tan\\theta=\\frac{4}{3}"
+              },
+              {
+                "type": "text",
+                "text": ", the sides of a right-angled triangle with angle "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\theta"
+              },
+              {
+                "type": "text",
+                "text": " are in the ratio "
+              },
+              {
+                "type": "inline_math",
+                "latex": "3:4:5"
               },
               {
                 "type": "text",
@@ -2024,8 +2647,12 @@
             "stage": 2,
             "content": [
               {
+                "type": "text",
+                "text": "So "
+              },
+              {
                 "type": "inline_math",
-                "latex": "\\frac{1.4}{L}=0.28"
+                "latex": "\\sin\\theta=\\frac{4}{5}"
               },
               {
                 "type": "text",
@@ -2039,8 +2666,20 @@
             "position": 1,
             "content": [
               {
-                "type": "display_math",
-                "latex": "L=\\frac{1.4}{0.28}"
+                "type": "inline_math",
+                "latex": "\\tan\\theta=\\frac{4}{3}"
+              },
+              {
+                "type": "text",
+                "text": " gives "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\sin\\theta=\\frac{4}{5}"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ],
             "mark_type": "M",
@@ -2051,7 +2690,7 @@
             "content": [
               {
                 "type": "display_math",
-                "latex": "L=5"
+                "latex": "15\\times\\frac{4}{5}=12"
               }
             ],
             "mark_type": "A",
@@ -2065,7 +2704,23 @@
         "prompt": [
           {
             "type": "text",
-            "text": "Find the horizontal distance covered by the ramp, in m."
+            "text": "Find the horizontal distance between "
+          },
+          {
+            "type": "inline_math",
+            "latex": "A"
+          },
+          {
+            "type": "text",
+            "text": " and "
+          },
+          {
+            "type": "inline_math",
+            "latex": "C"
+          },
+          {
+            "type": "text",
+            "text": ", measured on a map, in m."
           }
         ],
         "marks": 2,
@@ -2074,18 +2729,12 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "24/5",
-          "canonical_latex": "24/5",
+          "canonical_answer": "15",
+          "canonical_latex": "15",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
-          "unit": {
-            "canonical": "m",
-            "accepted": [
-              "m"
-            ],
-            "required": false
-          }
+          "unit": null
         },
         "hints": [
           {
@@ -2093,7 +2742,23 @@
             "content": [
               {
                 "type": "text",
-                "text": "Use Pythagoras' theorem with the length and the rise."
+                "text": "On a map, "
+              },
+              {
+                "type": "inline_math",
+                "latex": "AB"
+              },
+              {
+                "type": "text",
+                "text": " keeps its length 12 m. What does "
+              },
+              {
+                "type": "inline_math",
+                "latex": "AD"
+              },
+              {
+                "type": "text",
+                "text": " become?"
               }
             ]
           },
@@ -2101,8 +2766,28 @@
             "stage": 2,
             "content": [
               {
+                "type": "text",
+                "text": "Seen from above, "
+              },
+              {
                 "type": "inline_math",
-                "latex": "\\sqrt{5^2-1.4^2}=\\sqrt{23.04}"
+                "latex": "AD"
+              },
+              {
+                "type": "text",
+                "text": " covers "
+              },
+              {
+                "type": "inline_math",
+                "latex": "15\\times\\frac{3}{5}=9"
+              },
+              {
+                "type": "text",
+                "text": " m, at right angles to "
+              },
+              {
+                "type": "inline_math",
+                "latex": "AB"
               },
               {
                 "type": "text",
@@ -2116,8 +2801,40 @@
             "position": 1,
             "content": [
               {
-                "type": "display_math",
-                "latex": "\\sqrt{25-1.96}=\\sqrt{23.04}"
+                "type": "text",
+                "text": "Seen from above, "
+              },
+              {
+                "type": "inline_math",
+                "latex": "AD"
+              },
+              {
+                "type": "text",
+                "text": " covers 9 m at right angles to "
+              },
+              {
+                "type": "inline_math",
+                "latex": "AB"
+              },
+              {
+                "type": "text",
+                "text": ", so "
+              },
+              {
+                "type": "inline_math",
+                "latex": "C"
+              },
+              {
+                "type": "text",
+                "text": " is 12 m along and 9 m across from "
+              },
+              {
+                "type": "inline_math",
+                "latex": "A"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ],
             "mark_type": "M",
@@ -2128,7 +2845,7 @@
             "content": [
               {
                 "type": "display_math",
-                "latex": "4.8"
+                "latex": "\\sqrt{12^2+9^2}=15"
               }
             ],
             "mark_type": "A",
@@ -2142,11 +2859,27 @@
         "prompt": [
           {
             "type": "text",
-            "text": "Find "
+            "text": "The path "
           },
           {
             "type": "inline_math",
-            "latex": "\\tan\\theta"
+            "latex": "AC"
+          },
+          {
+            "type": "text",
+            "text": " makes an angle "
+          },
+          {
+            "type": "inline_math",
+            "latex": "\\phi"
+          },
+          {
+            "type": "text",
+            "text": " with the horizontal. Find "
+          },
+          {
+            "type": "inline_math",
+            "latex": "\\tan\\phi"
           },
           {
             "type": "text",
@@ -2159,8 +2892,8 @@
         "response": {
           "type": "algebraic_expression",
           "comparison_mode": "symbolic_equivalence",
-          "canonical_expression": "7/24",
-          "canonical_latex": "\\frac{7}{24}",
+          "canonical_expression": "4/5",
+          "canonical_latex": "4/5",
           "variables": [],
           "domain_constraints": [],
           "accepted_equivalents": [],
@@ -2174,7 +2907,15 @@
             "content": [
               {
                 "type": "inline_math",
-                "latex": "\\tan\\theta=\\frac{\\text{rise}}{\\text{horizontal distance}}"
+                "latex": "C"
+              },
+              {
+                "type": "text",
+                "text": " is as high as "
+              },
+              {
+                "type": "inline_math",
+                "latex": "D"
               },
               {
                 "type": "text",
@@ -2186,12 +2927,8 @@
             "stage": 2,
             "content": [
               {
-                "type": "inline_math",
-                "latex": "\\frac{1.4}{4.8}"
-              },
-              {
                 "type": "text",
-                "text": "."
+                "text": "Rise over horizontal distance."
               }
             ]
           }
@@ -2201,11 +2938,27 @@
             "position": 1,
             "content": [
               {
-                "type": "display_math",
-                "latex": "\\frac{1.4}{4.8}=\\frac{14}{48}=\\frac{7}{24}"
+                "type": "inline_math",
+                "latex": "C"
+              },
+              {
+                "type": "text",
+                "text": " is 12 m higher than "
+              },
+              {
+                "type": "inline_math",
+                "latex": "A"
+              },
+              {
+                "type": "text",
+                "text": ": "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\tan\\phi=\\frac{12}{15}=\\frac{4}{5}"
               }
             ],
-            "mark_type": "B",
+            "mark_type": "A",
             "mark_value": 1
           }
         ]
@@ -2223,7 +2976,7 @@
       "authored_by": "Claude",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": null
+      "review_notes": "Rewritten on 20 Dec 2026 (stage 3); difficulty 4 after independent audit; needs re-approval before publishing again."
     }
   }
 ]

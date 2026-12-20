@@ -7,7 +7,7 @@
   "school_level": "secondary_2",
   "topic_code": "G4",
   "primary_outcome": "4.1",
-  "title": "A screen from its diagonal",
+  "title": "Three diagonals of a cuboid",
   "difficulty": 4,
   "calculator_allowed": false,
   "question_type": "structured",
@@ -15,15 +15,31 @@
   "stem": [
     {
       "type": "text",
-      "text": "The width and height of a rectangular screen are in the ratio "
+      "text": "The diagonals of three different faces of a cuboid have lengths "
     },
     {
       "type": "inline_math",
-      "latex": "4:3"
+      "latex": "\\sqrt{34}"
     },
     {
       "type": "text",
-      "text": ". The diagonal of the screen is 50 inches."
+      "text": " cm, "
+    },
+    {
+      "type": "inline_math",
+      "latex": "\\sqrt{58}"
+    },
+    {
+      "type": "text",
+      "text": " cm and "
+    },
+    {
+      "type": "inline_math",
+      "latex": "\\sqrt{74}"
+    },
+    {
+      "type": "text",
+      "text": " cm."
     }
   ],
   "parts": [
@@ -33,7 +49,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Find the width of the screen, in inches."
+          "text": "The diagonal of the cuboid joins a corner to the opposite corner, through the inside. Find the square of its length."
         }
       ],
       "marks": 3,
@@ -42,8 +58,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "40",
-        "canonical_latex": "40",
+        "canonical_answer": "83",
+        "canonical_latex": "83",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -55,23 +71,31 @@
           "content": [
             {
               "type": "text",
-              "text": "Let the width be "
+              "text": "Let the edges be "
             },
             {
               "type": "inline_math",
-              "latex": "4k"
+              "latex": "a"
             },
             {
               "type": "text",
-              "text": " and the height be "
+              "text": ", "
             },
             {
               "type": "inline_math",
-              "latex": "3k"
+              "latex": "b"
             },
             {
               "type": "text",
-              "text": "."
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "c"
+            },
+            {
+              "type": "text",
+              "text": ". Write the three face diagonals using Pythagoras' theorem."
             }
           ]
         },
@@ -79,12 +103,16 @@
           "stage": 2,
           "content": [
             {
+              "type": "text",
+              "text": "The diagonal of the cuboid has square "
+            },
+            {
               "type": "inline_math",
-              "latex": "(4k)^2+(3k)^2=50^2"
+              "latex": "a^2+b^2+c^2"
             },
             {
               "type": "text",
-              "text": "."
+              "text": ". Add the three equations."
             }
           ]
         }
@@ -96,8 +124,28 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "16k^2+9k^2=2\\,500"
+              "type": "inline_math",
+              "latex": "a^2+b^2=34"
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "inline_math",
+              "latex": "b^2+c^2=74"
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "inline_math",
+              "latex": "a^2+c^2=58"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -107,8 +155,16 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "k^2=100,\\quad k=10"
+              "type": "text",
+              "text": "Adding: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "2(a^2+b^2+c^2)=166"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -119,7 +175,7 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "40"
+              "latex": "a^2+b^2+c^2=83"
             }
           ]
         }
@@ -131,7 +187,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Find the area of the screen, in square inches."
+          "text": "Find the volume of the cuboid, in cm³."
         }
       ],
       "marks": 2,
@@ -140,8 +196,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "1200",
-        "canonical_latex": "1\\,200",
+        "canonical_answer": "105",
+        "canonical_latex": "105",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -153,15 +209,7 @@
           "content": [
             {
               "type": "text",
-              "text": "The height is "
-            },
-            {
-              "type": "inline_math",
-              "latex": "3k"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": "Subtract each face equation from part (a)."
             }
           ]
         },
@@ -169,8 +217,12 @@
           "stage": 2,
           "content": [
             {
+              "type": "inline_math",
+              "latex": "c^2=83-34"
+            },
+            {
               "type": "text",
-              "text": "Multiply width by height."
+              "text": ", and so on."
             }
           ]
         }
@@ -182,16 +234,28 @@
           "mark_value": 1,
           "content": [
             {
+              "type": "inline_math",
+              "latex": "c^2=83-34=49"
+            },
+            {
               "type": "text",
-              "text": "Height "
+              "text": ", "
             },
             {
               "type": "inline_math",
-              "latex": "=30"
+              "latex": "a^2=83-74=9"
             },
             {
               "type": "text",
-              "text": "."
+              "text": ", "
+            },
+            {
+              "type": "inline_math",
+              "latex": "b^2=83-58=25"
+            },
+            {
+              "type": "text",
+              "text": ": edges 3, 5 and 7 cm."
             }
           ]
         },
@@ -202,7 +266,7 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "40\\times30=1\\,200"
+              "latex": "3\\times5\\times7=105"
             }
           ]
         }
@@ -221,6 +285,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten on 20 Dec 2026 (stage 3); difficulty 4 after independent audit; needs re-approval before publishing again."
   }
 }

@@ -7,7 +7,7 @@
   "school_level": "secondary_2",
   "topic_code": "G4",
   "primary_outcome": "4.1",
-  "title": "Perpendiculars in a right-angled triangle",
+  "title": "Moons on a right-angled triangle",
   "difficulty": 4,
   "calculator_allowed": false,
   "question_type": "structured",
@@ -15,7 +15,7 @@
   "stem": [
     {
       "type": "text",
-      "text": "In the diagram, triangle "
+      "text": "Triangle "
     },
     {
       "type": "inline_math",
@@ -27,35 +27,11 @@
     },
     {
       "type": "inline_math",
-      "latex": "B"
+      "latex": "C"
     },
     {
       "type": "text",
-      "text": ", "
-    },
-    {
-      "type": "inline_math",
-      "latex": "AB=15"
-    },
-    {
-      "type": "text",
-      "text": " cm and "
-    },
-    {
-      "type": "inline_math",
-      "latex": "BC=20"
-    },
-    {
-      "type": "text",
-      "text": " cm. "
-    },
-    {
-      "type": "inline_math",
-      "latex": "D"
-    },
-    {
-      "type": "text",
-      "text": " is the point on "
+      "text": ". A semicircle is drawn outwards on each of "
     },
     {
       "type": "inline_math",
@@ -63,31 +39,7 @@
     },
     {
       "type": "text",
-      "text": " such that "
-    },
-    {
-      "type": "inline_math",
-      "latex": "BD"
-    },
-    {
-      "type": "text",
-      "text": " is perpendicular to "
-    },
-    {
-      "type": "inline_math",
-      "latex": "AC"
-    },
-    {
-      "type": "text",
-      "text": ". "
-    },
-    {
-      "type": "inline_math",
-      "latex": "E"
-    },
-    {
-      "type": "text",
-      "text": " is the point on "
+      "text": " and "
     },
     {
       "type": "inline_math",
@@ -95,27 +47,47 @@
     },
     {
       "type": "text",
-      "text": " such that "
+      "text": ", with that side as its diameter. A third semicircle is drawn on "
     },
     {
       "type": "inline_math",
-      "latex": "DE"
+      "latex": "AB"
     },
     {
       "type": "text",
-      "text": " is perpendicular to "
+      "text": " as its diameter, on the same side of "
     },
     {
       "type": "inline_math",
-      "latex": "BC"
+      "latex": "AB"
     },
     {
       "type": "text",
-      "text": "."
+      "text": " as "
     },
     {
-      "type": "asset_ref",
-      "asset_key": "g4-l5-754-diagram"
+      "type": "inline_math",
+      "latex": "C"
+    },
+    {
+      "type": "text",
+      "text": "; it passes through "
+    },
+    {
+      "type": "inline_math",
+      "latex": "C"
+    },
+    {
+      "type": "text",
+      "text": ". The two parts of the smaller semicircles that lie outside the semicircle on "
+    },
+    {
+      "type": "inline_math",
+      "latex": "AB"
+    },
+    {
+      "type": "text",
+      "text": " are crescent-shaped regions called lunes."
     }
   ],
   "parts": [
@@ -124,16 +96,28 @@
       "label": "a",
       "prompt": [
         {
+          "type": "inline_math",
+          "latex": "AC=9"
+        },
+        {
           "type": "text",
-          "text": "Find the length of "
+          "text": " cm and "
         },
         {
           "type": "inline_math",
-          "latex": "BD"
+          "latex": "BC=12"
         },
         {
           "type": "text",
-          "text": "."
+          "text": " cm. Find "
+        },
+        {
+          "type": "inline_math",
+          "latex": "AB"
+        },
+        {
+          "type": "text",
+          "text": ", in cm."
         }
       ],
       "marks": 2,
@@ -142,18 +126,12 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "12",
-        "canonical_latex": "12",
+        "canonical_answer": "15",
+        "canonical_latex": "15",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
-        "unit": {
-          "canonical": "cm",
-          "accepted": [
-            "cm"
-          ],
-          "required": false
-        }
+        "unit": null
       },
       "hints": [
         {
@@ -161,23 +139,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Find "
-            },
-            {
-              "type": "inline_math",
-              "latex": "AC"
-            },
-            {
-              "type": "text",
-              "text": " first. Then write the area of triangle "
-            },
-            {
-              "type": "inline_math",
-              "latex": "ABC"
-            },
-            {
-              "type": "text",
-              "text": " in two ways."
+              "text": "Use Pythagoras' theorem."
             }
           ]
         },
@@ -185,20 +147,8 @@
           "stage": 2,
           "content": [
             {
-              "type": "text",
-              "text": "The area is "
-            },
-            {
               "type": "inline_math",
-              "latex": "\\frac{1}{2}\\times AB\\times BC"
-            },
-            {
-              "type": "text",
-              "text": ", and also "
-            },
-            {
-              "type": "inline_math",
-              "latex": "\\frac{1}{2}\\times AC\\times BD"
+              "latex": "AB^2=9^2+12^2"
             },
             {
               "type": "text",
@@ -214,20 +164,8 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "inline_math",
-              "latex": "AC=\\sqrt{15^2+20^2}=25"
-            },
-            {
-              "type": "text",
-              "text": " cm, and "
-            },
-            {
-              "type": "inline_math",
-              "latex": "\\frac{1}{2}\\times25\\times BD=\\frac{1}{2}\\times15\\times20"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "type": "display_math",
+              "latex": "AB^2=81+144=225"
             }
           ]
         },
@@ -238,7 +176,7 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "BD=\\frac{300}{25}=12"
+              "latex": "AB=15"
             }
           ]
         }
@@ -250,15 +188,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Find the length of "
-        },
-        {
-          "type": "inline_math",
-          "latex": "AD"
-        },
-        {
-          "type": "text",
-          "text": "."
+          "text": "Find the total area of the two lunes, in cm²."
         }
       ],
       "marks": 2,
@@ -267,18 +197,12 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "9",
-        "canonical_latex": "9",
+        "canonical_answer": "54",
+        "canonical_latex": "54",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
-        "unit": {
-          "canonical": "cm",
-          "accepted": [
-            "cm"
-          ],
-          "required": false
-        }
+        "unit": null
       },
       "hints": [
         {
@@ -286,23 +210,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Triangle "
-            },
-            {
-              "type": "inline_math",
-              "latex": "ABD"
-            },
-            {
-              "type": "text",
-              "text": " has a right angle at "
-            },
-            {
-              "type": "inline_math",
-              "latex": "D"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": "The two small semicircles together with the triangle make a shape. Take away the large semicircle from it."
             }
           ]
         },
@@ -311,7 +219,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Use "
+              "text": "Compare the area of the semicircle on "
             },
             {
               "type": "inline_math",
@@ -319,7 +227,15 @@
             },
             {
               "type": "text",
-              "text": " as the hypotenuse, with your answer to (a)."
+              "text": " with the areas of the other two, using "
+            },
+            {
+              "type": "inline_math",
+              "latex": "AB^2=AC^2+BC^2"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         }
@@ -331,8 +247,48 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "AD=\\sqrt{15^2-12^2}=\\sqrt{81}"
+              "type": "text",
+              "text": "Lunes = (small semicircles) + (triangle) "
+            },
+            {
+              "type": "inline_math",
+              "latex": "-"
+            },
+            {
+              "type": "text",
+              "text": " (semicircle on "
+            },
+            {
+              "type": "inline_math",
+              "latex": "AB"
+            },
+            {
+              "type": "text",
+              "text": "). A semicircle on a side "
+            },
+            {
+              "type": "inline_math",
+              "latex": "s"
+            },
+            {
+              "type": "text",
+              "text": " has area "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{\\pi s^2}{8}"
+            },
+            {
+              "type": "text",
+              "text": ", and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "AC^2+BC^2=AB^2"
+            },
+            {
+              "type": "text",
+              "text": ", so the semicircles cancel."
             }
           ]
         },
@@ -342,8 +298,12 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "AD=9"
+              "type": "text",
+              "text": "Lunes = triangle "
+            },
+            {
+              "type": "inline_math",
+              "latex": "=\\frac{1}{2}\\times9\\times12=54"
             }
           ]
         }
@@ -355,42 +315,21 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Find the ratio of the area of triangle "
-        },
-        {
-          "type": "inline_math",
-          "latex": "ABD"
-        },
-        {
-          "type": "text",
-          "text": " to the area of triangle "
-        },
-        {
-          "type": "inline_math",
-          "latex": "CBD"
-        },
-        {
-          "type": "text",
-          "text": "."
+          "text": "For a different right-angled triangle drawn in the same way, the longest side is 13 cm and the total area of the two lunes is 30 cm². Find the perimeter of the triangle, in cm."
         }
       ],
       "marks": 2,
       "primary_outcome": "4.1",
       "secondary_outcomes": [],
       "response": {
-        "type": "algebraic_expression",
-        "comparison_mode": "exact_ratio",
-        "canonical_expression": "9:16",
-        "canonical_latex": "9:16",
-        "variables": [],
-        "domain_constraints": [
-          "positive ratio terms"
-        ],
-        "accepted_equivalents": [],
-        "checker_config": {
-          "terms": 2,
-          "require_simplest_integer_terms": true
-        }
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "30",
+        "canonical_latex": "30",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
       },
       "hints": [
         {
@@ -398,11 +337,19 @@
           "content": [
             {
               "type": "text",
-              "text": "The two triangles have the same height "
+              "text": "By part (b), the area of the triangle equals the total area of the lunes. Call the two shorter sides "
             },
             {
               "type": "inline_math",
-              "latex": "BD"
+              "latex": "a"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "b"
             },
             {
               "type": "text",
@@ -414,20 +361,8 @@
           "stage": 2,
           "content": [
             {
-              "type": "text",
-              "text": "So their areas are in the same ratio as their bases "
-            },
-            {
               "type": "inline_math",
-              "latex": "AD"
-            },
-            {
-              "type": "text",
-              "text": " and "
-            },
-            {
-              "type": "inline_math",
-              "latex": "DC"
+              "latex": "(a+b)^2=a^2+b^2+2ab"
             },
             {
               "type": "text",
@@ -444,15 +379,31 @@
           "content": [
             {
               "type": "inline_math",
-              "latex": "DC=25-9=16"
+              "latex": "ab=60"
             },
             {
               "type": "text",
-              "text": " cm, and both triangles have height "
+              "text": " and "
             },
             {
               "type": "inline_math",
-              "latex": "BD"
+              "latex": "a^2+b^2=169"
+            },
+            {
+              "type": "text",
+              "text": ", so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "(a+b)^2=169+120=289"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "a+b=17"
             },
             {
               "type": "text",
@@ -467,7 +418,7 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "9:16"
+              "latex": "17+13=30"
             }
           ]
         }
@@ -479,11 +430,27 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Find the length of "
+          "text": "For a right-angled triangle with "
         },
         {
           "type": "inline_math",
-          "latex": "DE"
+          "latex": "AC=BC"
+        },
+        {
+          "type": "text",
+          "text": ", drawn in the same way, the total area of the two lunes is 50 cm². Find the area of the semicircle on "
+        },
+        {
+          "type": "inline_math",
+          "latex": "AB"
+        },
+        {
+          "type": "text",
+          "text": ", in cm². Leave your answer in terms of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\pi"
         },
         {
           "type": "text",
@@ -494,62 +461,26 @@
       "primary_outcome": "4.1",
       "secondary_outcomes": [],
       "response": {
-        "type": "numeric",
-        "comparison_mode": "exact_numeric",
-        "canonical_answer": "9.6",
-        "canonical_latex": "9.6",
-        "accepted_answers": [
-          "48/5"
-        ],
-        "absolute_tolerance": null,
-        "rounding_precision": null,
-        "unit": {
-          "canonical": "cm",
-          "accepted": [
-            "cm"
-          ],
-          "required": false
-        }
+        "type": "algebraic_expression",
+        "comparison_mode": "exact_surd",
+        "canonical_expression": "25\\pi",
+        "canonical_latex": "25\\pi",
+        "variables": [],
+        "domain_constraints": [],
+        "accepted_equivalents": [],
+        "checker_config": {}
       },
       "hints": [
         {
           "stage": 1,
           "content": [
             {
-              "type": "inline_math",
-              "latex": "DE"
-            },
-            {
               "type": "text",
-              "text": " and "
+              "text": "The triangle has area 50 cm², so "
             },
             {
               "type": "inline_math",
-              "latex": "AB"
-            },
-            {
-              "type": "text",
-              "text": " are both perpendicular to "
-            },
-            {
-              "type": "inline_math",
-              "latex": "BC"
-            },
-            {
-              "type": "text",
-              "text": ", so "
-            },
-            {
-              "type": "inline_math",
-              "latex": "DE"
-            },
-            {
-              "type": "text",
-              "text": " is parallel to "
-            },
-            {
-              "type": "inline_math",
-              "latex": "AB"
+              "latex": "\\frac{1}{2}AC^2=50"
             },
             {
               "type": "text",
@@ -561,28 +492,24 @@
           "stage": 2,
           "content": [
             {
-              "type": "text",
-              "text": "Triangle "
-            },
-            {
               "type": "inline_math",
-              "latex": "CDE"
+              "latex": "AB^2=AC^2+BC^2"
             },
             {
               "type": "text",
-              "text": " is similar to triangle "
+              "text": ", and the semicircle on "
             },
             {
               "type": "inline_math",
-              "latex": "CAB"
+              "latex": "AB"
             },
             {
               "type": "text",
-              "text": ". Use the ratio "
+              "text": " has area "
             },
             {
               "type": "inline_math",
-              "latex": "\\frac{CD}{CA}"
+              "latex": "\\frac{\\pi AB^2}{8}"
             },
             {
               "type": "text",
@@ -598,8 +525,28 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "\\frac{DE}{15}=\\frac{16}{25}"
+              "type": "inline_math",
+              "latex": "\\frac{1}{2}AC^2=50"
+            },
+            {
+              "type": "text",
+              "text": ", so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "AC^2=BC^2=100"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "AB^2=200"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -610,7 +557,7 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "DE=9.6"
+              "latex": "\\frac{\\pi\\times200}{8}=25\\pi"
             }
           ]
         }
@@ -618,239 +565,7 @@
     }
   ],
   "total_marks": 8,
-  "assets": [
-    {
-      "asset_key": "g4-l5-754-diagram",
-      "kind": "geometry",
-      "format": "svg",
-      "path": "assets/g4-l5-754-diagram.svg",
-      "alt_text": "Triangle ABC with a right angle at B, AB = 15 cm and BC = 20 cm. D is on AC with BD perpendicular to AC, marked with a right angle. E is on BC with DE perpendicular to BC, also marked with a right angle.",
-      "generation_spec": {
-        "renderer": "nextscholar-composite-figure-svg-v1",
-        "diagram_kind": "composite_figure",
-        "question_key": "g4-l5-754",
-        "outcome": "4.1",
-        "template": "altitude_foot_perpendicular",
-        "inputs": {
-          "ab": {
-            "value": 15,
-            "unit": "cm"
-          },
-          "bc": {
-            "value": 20,
-            "unit": "cm"
-          }
-        },
-        "not_to_scale": true,
-        "dimensions": {
-          "ab": {
-            "value": 15,
-            "unit": "cm"
-          },
-          "bc": {
-            "value": 20,
-            "unit": "cm"
-          }
-        },
-        "forbidden_visible_labels": [
-          "12",
-          "9",
-          "9.6",
-          "48/5",
-          "25",
-          "16",
-          "9.60",
-          "7.2",
-          "7.20"
-        ],
-        "unknowns": [],
-        "drawn_to_scale": true,
-        "viewbox": [
-          600.0,
-          438.0
-        ],
-        "points": {
-          "A": [
-            150.0,
-            48.0
-          ],
-          "B": [
-            150.0,
-            318.0
-          ],
-          "C": [
-            510.0,
-            318.0
-          ],
-          "D": [
-            279.6,
-            145.2
-          ],
-          "E": [
-            279.6,
-            318.0
-          ],
-          "dim-BC-1": [
-            150.0,
-            376.0
-          ],
-          "dim-BC-2": [
-            510.0,
-            376.0
-          ]
-        },
-        "segments": [
-          {
-            "key": "AB",
-            "from": "A",
-            "to": "B",
-            "hidden": false,
-            "role": "edge"
-          },
-          {
-            "key": "BC",
-            "from": "B",
-            "to": "C",
-            "hidden": false,
-            "role": "edge"
-          },
-          {
-            "key": "AC",
-            "from": "A",
-            "to": "C",
-            "hidden": false,
-            "role": "edge"
-          },
-          {
-            "key": "BD",
-            "from": "B",
-            "to": "D",
-            "hidden": false,
-            "role": "edge"
-          },
-          {
-            "key": "DE",
-            "from": "D",
-            "to": "E",
-            "hidden": false,
-            "role": "edge"
-          },
-          {
-            "key": "dim-BC",
-            "from": "dim-BC-1",
-            "to": "dim-BC-2",
-            "hidden": false,
-            "role": "dimension"
-          }
-        ],
-        "right_angles": [
-          {
-            "vertex": "B",
-            "arms": [
-              "A",
-              "E"
-            ],
-            "marker_size": 22
-          },
-          {
-            "vertex": "D",
-            "arms": [
-              "B",
-              "C"
-            ],
-            "marker_size": 22
-          },
-          {
-            "vertex": "E",
-            "arms": [
-              "D",
-              "C"
-            ],
-            "marker_size": 22
-          }
-        ],
-        "dimension_lines": [
-          {
-            "segment": "dim-BC",
-            "measures": "BC"
-          }
-        ],
-        "labels": [
-          {
-            "text": "15 cm",
-            "target": "segment:AB"
-          },
-          {
-            "text": "20 cm",
-            "target": "segment:BC"
-          },
-          {
-            "text": "A",
-            "target": "point:A"
-          },
-          {
-            "text": "B",
-            "target": "point:B"
-          },
-          {
-            "text": "C",
-            "target": "point:C"
-          },
-          {
-            "text": "D",
-            "target": "point:D"
-          },
-          {
-            "text": "E",
-            "target": "point:E"
-          }
-        ],
-        "relationships": [
-          {
-            "type": "collinear",
-            "points": [
-              "A",
-              "D",
-              "C"
-            ]
-          },
-          {
-            "type": "collinear",
-            "points": [
-              "B",
-              "E",
-              "C"
-            ]
-          },
-          {
-            "type": "perpendicular",
-            "segments": [
-              "BD",
-              "AC"
-            ]
-          },
-          {
-            "type": "perpendicular",
-            "segments": [
-              "DE",
-              "BC"
-            ]
-          },
-          {
-            "type": "parallel",
-            "segments": [
-              "DE",
-              "AB"
-            ]
-          }
-        ],
-        "min_phone_font_px": 13.13
-      },
-      "sha256": "b8a53bb2d2946913d99a6b25471629b6ce7ff9e7973a3ce1075679651db7d127",
-      "width": 600,
-      "height": 438
-    }
-  ],
+  "assets": [],
   "provenance": {
     "authoring_method": "original_generated",
     "style_references": [
@@ -861,6 +576,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten on 20 Dec 2026 (stage 3); difficulty 4 after independent audit; needs re-approval before publishing again."
   }
 }
