@@ -7,7 +7,7 @@
   "school_level": "secondary_1",
   "topic_code": "G1",
   "primary_outcome": "1.3",
-  "title": "A point between parallel lines",
+  "title": "A hexagon with parallel opposite sides",
   "difficulty": 4,
   "calculator_allowed": false,
   "question_type": "structured",
@@ -15,79 +15,15 @@
   "stem": [
     {
       "type": "inline_math",
-      "latex": "AB"
+      "latex": "ABCDEF"
     },
     {
       "type": "text",
-      "text": " and "
+      "text": " is a convex hexagon in which each side is parallel to the opposite side: "
     },
     {
       "type": "inline_math",
-      "latex": "CD"
-    },
-    {
-      "type": "text",
-      "text": " are parallel lines, with "
-    },
-    {
-      "type": "inline_math",
-      "latex": "A"
-    },
-    {
-      "type": "text",
-      "text": " to the left of "
-    },
-    {
-      "type": "inline_math",
-      "latex": "B"
-    },
-    {
-      "type": "text",
-      "text": " and "
-    },
-    {
-      "type": "inline_math",
-      "latex": "C"
-    },
-    {
-      "type": "text",
-      "text": " to the left of "
-    },
-    {
-      "type": "inline_math",
-      "latex": "D"
-    },
-    {
-      "type": "text",
-      "text": ". The point "
-    },
-    {
-      "type": "inline_math",
-      "latex": "E"
-    },
-    {
-      "type": "text",
-      "text": " lies between the lines, to the left of both "
-    },
-    {
-      "type": "inline_math",
-      "latex": "B"
-    },
-    {
-      "type": "text",
-      "text": " and "
-    },
-    {
-      "type": "inline_math",
-      "latex": "D"
-    },
-    {
-      "type": "text",
-      "text": ". "
-    },
-    {
-      "type": "inline_math",
-      "latex": "\\angle ABE=2x^\\circ"
+      "latex": "AB\\parallel DE"
     },
     {
       "type": "text",
@@ -95,7 +31,7 @@
     },
     {
       "type": "inline_math",
-      "latex": "\\angle CDE=3x^\\circ"
+      "latex": "BC\\parallel EF"
     },
     {
       "type": "text",
@@ -103,11 +39,27 @@
     },
     {
       "type": "inline_math",
-      "latex": "\\angle BED=100^\\circ"
+      "latex": "CD\\parallel FA"
     },
     {
       "type": "text",
-      "text": ". Give the angles in (b), (c) and (d) in degrees."
+      "text": ". "
+    },
+    {
+      "type": "inline_math",
+      "latex": "\\angle ABC=120^\\circ"
+    },
+    {
+      "type": "text",
+      "text": " and "
+    },
+    {
+      "type": "inline_math",
+      "latex": "\\angle FAB=2\\angle BCD"
+    },
+    {
+      "type": "text",
+      "text": ". Give each angle in degrees."
     }
   ],
   "parts": [
@@ -117,11 +69,11 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Find the value of "
+          "text": "Find "
         },
         {
           "type": "inline_math",
-          "latex": "x"
+          "latex": "\\angle DEF"
         },
         {
           "type": "text",
@@ -134,12 +86,18 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "20",
-        "canonical_latex": "20",
+        "canonical_answer": "120",
+        "canonical_latex": "120",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
-        "unit": null
+        "unit": {
+          "canonical": "°",
+          "accepted": [
+            "°"
+          ],
+          "required": false
+        }
       },
       "hints": [
         {
@@ -147,19 +105,11 @@
           "content": [
             {
               "type": "text",
-              "text": "Draw a line through "
+              "text": "Join the diagonal "
             },
             {
               "type": "inline_math",
-              "latex": "E"
-            },
-            {
-              "type": "text",
-              "text": " parallel to "
-            },
-            {
-              "type": "inline_math",
-              "latex": "AB"
+              "latex": "BE"
             },
             {
               "type": "text",
@@ -171,16 +121,28 @@
           "stage": 2,
           "content": [
             {
+              "type": "inline_math",
+              "latex": "BE"
+            },
+            {
               "type": "text",
-              "text": "Alternate angles show that "
+              "text": " is a transversal of "
             },
             {
               "type": "inline_math",
-              "latex": "\\angle BED=\\angle ABE+\\angle CDE"
+              "latex": "AB\\parallel DE"
             },
             {
               "type": "text",
-              "text": "."
+              "text": " and of "
+            },
+            {
+              "type": "inline_math",
+              "latex": "BC\\parallel EF"
+            },
+            {
+              "type": "text",
+              "text": ". Look for alternate angles."
             }
           ]
         }
@@ -193,27 +155,27 @@
           "content": [
             {
               "type": "text",
-              "text": "With a line through "
+              "text": "Join "
             },
             {
               "type": "inline_math",
-              "latex": "E"
+              "latex": "BE"
             },
             {
               "type": "text",
-              "text": " parallel to "
+              "text": ". Alternate angles: "
             },
             {
               "type": "inline_math",
-              "latex": "AB"
+              "latex": "\\angle ABE=\\angle BED"
             },
             {
               "type": "text",
-              "text": ", alternate angles give "
+              "text": " and "
             },
             {
               "type": "inline_math",
-              "latex": "2x+3x=100"
+              "latex": "\\angle CBE=\\angle BEF"
             },
             {
               "type": "text",
@@ -227,8 +189,16 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "x=20"
+              "type": "text",
+              "text": "Adding, "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\angle DEF=\\angle ABC=120^\\circ"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         }
@@ -240,35 +210,11 @@
       "prompt": [
         {
           "type": "text",
-          "text": "The line "
+          "text": "Find "
         },
         {
           "type": "inline_math",
-          "latex": "BE"
-        },
-        {
-          "type": "text",
-          "text": " is extended to meet "
-        },
-        {
-          "type": "inline_math",
-          "latex": "CD"
-        },
-        {
-          "type": "text",
-          "text": " at "
-        },
-        {
-          "type": "inline_math",
-          "latex": "F"
-        },
-        {
-          "type": "text",
-          "text": ". Find "
-        },
-        {
-          "type": "inline_math",
-          "latex": "\\angle BFD"
+          "latex": "\\angle FAB"
         },
         {
           "type": "text",
@@ -281,20 +227,30 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "40",
-        "canonical_latex": "40",
+        "canonical_answer": "160",
+        "canonical_latex": "160",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
-        "unit": null
+        "unit": {
+          "canonical": "°",
+          "accepted": [
+            "°"
+          ],
+          "required": false
+        }
       },
       "hints": [
         {
           "stage": 1,
           "content": [
             {
+              "type": "text",
+              "text": "In the same way, "
+            },
+            {
               "type": "inline_math",
-              "latex": "\\angle ABF"
+              "latex": "\\angle FAB=\\angle CDE"
             },
             {
               "type": "text",
@@ -302,19 +258,11 @@
             },
             {
               "type": "inline_math",
-              "latex": "\\angle BFD"
+              "latex": "\\angle BCD=\\angle EFA"
             },
             {
               "type": "text",
-              "text": " are on opposite sides of the transversal "
-            },
-            {
-              "type": "inline_math",
-              "latex": "BF"
-            },
-            {
-              "type": "text",
-              "text": ", between the parallel lines."
+              "text": "."
             }
           ]
         },
@@ -323,7 +271,15 @@
           "content": [
             {
               "type": "text",
-              "text": "Alternate angles are equal."
+              "text": "The six angles add up to "
+            },
+            {
+              "type": "inline_math",
+              "latex": "720^\\circ"
+            },
+            {
+              "type": "text",
+              "text": ", and they come in three equal pairs."
             }
           ]
         }
@@ -335,8 +291,20 @@
           "mark_value": 1,
           "content": [
             {
+              "type": "text",
+              "text": "Opposite angles are equal, so "
+            },
+            {
               "type": "inline_math",
-              "latex": "\\angle ABF=\\angle ABE=2(20)=40^\\circ"
+              "latex": "2(\\angle A+\\angle B+\\angle C)=720^\\circ"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\angle A+\\angle C=360^\\circ-120^\\circ=240^\\circ"
             },
             {
               "type": "text",
@@ -351,11 +319,35 @@
           "content": [
             {
               "type": "inline_math",
-              "latex": "\\angle BFD=\\angle ABF=40^\\circ"
+              "latex": "\\angle A=2\\angle C"
             },
             {
               "type": "text",
-              "text": " (alternate angles)."
+              "text": ": "
+            },
+            {
+              "type": "inline_math",
+              "latex": "3\\angle C=240^\\circ"
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\angle C=80^\\circ"
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\angle FAB=160^\\circ"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         }
@@ -367,11 +359,160 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Find "
+          "text": "Also "
         },
         {
           "type": "inline_math",
-          "latex": "\\angle DEF"
+          "latex": "AB=BC"
+        },
+        {
+          "type": "text",
+          "text": ". The diagonal "
+        },
+        {
+          "type": "inline_math",
+          "latex": "AC"
+        },
+        {
+          "type": "text",
+          "text": " is drawn. Find "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\angle CAF"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ],
+      "marks": 2,
+      "primary_outcome": "1.4",
+      "secondary_outcomes": [],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "130",
+        "canonical_latex": "130",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": {
+          "canonical": "°",
+          "accepted": [
+            "°"
+          ],
+          "required": false
+        }
+      },
+      "hints": [
+        {
+          "stage": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Triangle "
+            },
+            {
+              "type": "inline_math",
+              "latex": "ABC"
+            },
+            {
+              "type": "text",
+              "text": " is isosceles with "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\angle B=120^\\circ"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Find "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\angle BAC"
+            },
+            {
+              "type": "text",
+              "text": " and subtract it from "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\angle FAB"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "inline_math",
+              "latex": "\\angle BAC=\\frac{180^\\circ-120^\\circ}{2}=30^\\circ"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "mark_type": "A",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "inline_math",
+              "latex": "\\angle CAF=160^\\circ-30^\\circ=130^\\circ"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "position": 4,
+      "label": "d",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Also "
+        },
+        {
+          "type": "inline_math",
+          "latex": "EF=FA"
+        },
+        {
+          "type": "text",
+          "text": ". The diagonal "
+        },
+        {
+          "type": "inline_math",
+          "latex": "AE"
+        },
+        {
+          "type": "text",
+          "text": " is drawn. Find "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\angle CAE"
         },
         {
           "type": "text",
@@ -389,7 +530,13 @@
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
-        "unit": null
+        "unit": {
+          "canonical": "°",
+          "accepted": [
+            "°"
+          ],
+          "required": false
+        }
       },
       "hints": [
         {
@@ -397,47 +544,15 @@
           "content": [
             {
               "type": "text",
-              "text": "Use triangle "
+              "text": "Which angle of the hexagon is "
             },
             {
               "type": "inline_math",
-              "latex": "DEF"
+              "latex": "\\angle EFA"
             },
             {
               "type": "text",
-              "text": ". Its angle at "
-            },
-            {
-              "type": "inline_math",
-              "latex": "D"
-            },
-            {
-              "type": "text",
-              "text": " is "
-            },
-            {
-              "type": "inline_math",
-              "latex": "\\angle CDE"
-            },
-            {
-              "type": "text",
-              "text": ", because "
-            },
-            {
-              "type": "inline_math",
-              "latex": "F"
-            },
-            {
-              "type": "text",
-              "text": " lies on "
-            },
-            {
-              "type": "inline_math",
-              "latex": "DC"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": "? Use part (b)."
             }
           ]
         },
@@ -446,15 +561,15 @@
           "content": [
             {
               "type": "text",
-              "text": "Use the angle sum of a triangle, or angles on the straight line "
+              "text": "Triangle "
             },
             {
               "type": "inline_math",
-              "latex": "BEF"
+              "latex": "EFA"
             },
             {
               "type": "text",
-              "text": "."
+              "text": " is isosceles."
             }
           ]
         }
@@ -466,28 +581,16 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "text",
-              "text": "In triangle "
-            },
-            {
               "type": "inline_math",
-              "latex": "DEF"
+              "latex": "\\angle EFA=\\angle BCD=80^\\circ"
             },
             {
               "type": "text",
-              "text": ", "
+              "text": ", so "
             },
             {
               "type": "inline_math",
-              "latex": "\\angle EFD=40^\\circ"
-            },
-            {
-              "type": "text",
-              "text": " and "
-            },
-            {
-              "type": "inline_math",
-              "latex": "\\angle EDF=3(20)=60^\\circ"
+              "latex": "\\angle FAE=\\frac{180^\\circ-80^\\circ}{2}=50^\\circ"
             },
             {
               "type": "text",
@@ -501,191 +604,8 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "\\angle DEF=180^\\circ-40^\\circ-60^\\circ=80^\\circ"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "position": 4,
-      "label": "d",
-      "prompt": [
-        {
-          "type": "text",
-          "text": "The bisector of "
-        },
-        {
-          "type": "inline_math",
-          "latex": "\\angle BED"
-        },
-        {
-          "type": "text",
-          "text": " meets the line "
-        },
-        {
-          "type": "inline_math",
-          "latex": "CD"
-        },
-        {
-          "type": "text",
-          "text": " at "
-        },
-        {
-          "type": "inline_math",
-          "latex": "H"
-        },
-        {
-          "type": "text",
-          "text": ", to the right of "
-        },
-        {
-          "type": "inline_math",
-          "latex": "D"
-        },
-        {
-          "type": "text",
-          "text": ". Find "
-        },
-        {
-          "type": "inline_math",
-          "latex": "\\angle EHD"
-        },
-        {
-          "type": "text",
-          "text": "."
-        }
-      ],
-      "marks": 2,
-      "primary_outcome": "1.4",
-      "secondary_outcomes": [],
-      "response": {
-        "type": "numeric",
-        "comparison_mode": "exact_numeric",
-        "canonical_answer": "10",
-        "canonical_latex": "10",
-        "accepted_answers": [],
-        "absolute_tolerance": null,
-        "rounding_precision": null,
-        "unit": null
-      },
-      "hints": [
-        {
-          "stage": 1,
-          "content": [
-            {
-              "type": "text",
-              "text": "Find "
-            },
-            {
               "type": "inline_math",
-              "latex": "\\angle DEH"
-            },
-            {
-              "type": "text",
-              "text": " first, then use triangle "
-            },
-            {
-              "type": "inline_math",
-              "latex": "EDH"
-            },
-            {
-              "type": "text",
-              "text": "."
-            }
-          ]
-        },
-        {
-          "stage": 2,
-          "content": [
-            {
-              "type": "text",
-              "text": "The angle of triangle "
-            },
-            {
-              "type": "inline_math",
-              "latex": "EDH"
-            },
-            {
-              "type": "text",
-              "text": " at "
-            },
-            {
-              "type": "inline_math",
-              "latex": "D"
-            },
-            {
-              "type": "text",
-              "text": " is "
-            },
-            {
-              "type": "inline_math",
-              "latex": "180^\\circ-\\angle CDE"
-            },
-            {
-              "type": "text",
-              "text": ", because "
-            },
-            {
-              "type": "inline_math",
-              "latex": "H"
-            },
-            {
-              "type": "text",
-              "text": " is on the other side of "
-            },
-            {
-              "type": "inline_math",
-              "latex": "D"
-            },
-            {
-              "type": "text",
-              "text": " from "
-            },
-            {
-              "type": "inline_math",
-              "latex": "C"
-            },
-            {
-              "type": "text",
-              "text": "."
-            }
-          ]
-        }
-      ],
-      "solution": [
-        {
-          "position": 1,
-          "mark_type": "M",
-          "mark_value": 1,
-          "content": [
-            {
-              "type": "inline_math",
-              "latex": "\\angle DEH=50^\\circ"
-            },
-            {
-              "type": "text",
-              "text": " and "
-            },
-            {
-              "type": "inline_math",
-              "latex": "\\angle EDH=180^\\circ-60^\\circ=120^\\circ"
-            },
-            {
-              "type": "text",
-              "text": "."
-            }
-          ]
-        },
-        {
-          "position": 2,
-          "mark_type": "A",
-          "mark_value": 1,
-          "content": [
-            {
-              "type": "display_math",
-              "latex": "\\angle EHD=180^\\circ-50^\\circ-120^\\circ=10^\\circ"
+              "latex": "\\angle CAE=160^\\circ-30^\\circ-50^\\circ=80^\\circ"
             }
           ]
         }
@@ -704,6 +624,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten on 20 Dec 2026 (stage 3, round 3) to be a genuine hard question; needs re-approval before publishing."
   }
 }

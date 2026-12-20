@@ -7,7 +7,7 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 - Editorial reviewer:
 - Review date:
 
-## g1-l4-017 — A bend between parallel lines
+## g1-l4-017 — Which sides are parallel?
 
 [Open this question in the HTML preview](index.html#g1-l4-017)
 
@@ -40,7 +40,7 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
 
-## g1-l5-007 — Doubling the number of sides
+## g1-l5-007 — Whole-number angles
 
 [Open this question in the HTML preview](index.html#g1-l5-007)
 

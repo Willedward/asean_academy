@@ -8,7 +8,7 @@
     "school_level": "secondary_1",
     "topic_code": "G1",
     "primary_outcome": "1.2",
-    "title": "Four angles at a point",
+    "title": "Eight different angles",
     "difficulty": 4,
     "calculator_allowed": false,
     "question_type": "structured",
@@ -21,39 +21,7 @@
         "prompt": [
           {
             "type": "text",
-            "text": "Four angles meet at a point. They are "
-          },
-          {
-            "type": "inline_math",
-            "latex": "(3x+10)^\\circ"
-          },
-          {
-            "type": "text",
-            "text": ", "
-          },
-          {
-            "type": "inline_math",
-            "latex": "(2x-5)^\\circ"
-          },
-          {
-            "type": "text",
-            "text": ", "
-          },
-          {
-            "type": "inline_math",
-            "latex": "(x+35)^\\circ"
-          },
-          {
-            "type": "text",
-            "text": " and "
-          },
-          {
-            "type": "inline_math",
-            "latex": "4x^\\circ"
-          },
-          {
-            "type": "text",
-            "text": ". Find the size of the largest angle, in degrees."
+            "text": "Eight angles fit together exactly around a point. Each of them is a whole number of degrees, and no two of them are equal. Find the smallest possible size of the largest of the eight angles, in degrees."
           }
         ],
         "marks": 4,
@@ -62,8 +30,8 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "128",
-          "canonical_latex": "128",
+          "canonical_answer": "49",
+          "canonical_latex": "49",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
@@ -81,7 +49,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Angles at a point add up to "
+                "text": "The eight angles add up to "
               },
               {
                 "type": "inline_math",
@@ -89,7 +57,15 @@
               },
               {
                 "type": "text",
-                "text": "."
+                "text": ". If the largest angle is "
+              },
+              {
+                "type": "inline_math",
+                "latex": "L^\\circ"
+              },
+              {
+                "type": "text",
+                "text": ", how big can the other seven be at most?"
               }
             ]
           },
@@ -98,15 +74,23 @@
             "content": [
               {
                 "type": "text",
-                "text": "Solve "
+                "text": "With the largest angle "
               },
               {
                 "type": "inline_math",
-                "latex": "10x+40=360"
+                "latex": "L"
               },
               {
                 "type": "text",
-                "text": ", then work out all four angles."
+                "text": ", the eight angles add up to at most "
+              },
+              {
+                "type": "inline_math",
+                "latex": "L+(L-1)+\\dots+(L-7)"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ]
           }
@@ -116,8 +100,24 @@
             "position": 1,
             "content": [
               {
-                "type": "display_math",
-                "latex": "(3x+10)+(2x-5)+(x+35)+4x=360"
+                "type": "text",
+                "text": "If the largest angle is "
+              },
+              {
+                "type": "inline_math",
+                "latex": "L^\\circ"
+              },
+              {
+                "type": "text",
+                "text": ", the angles are different whole numbers, so their total is at most "
+              },
+              {
+                "type": "inline_math",
+                "latex": "L+(L-1)+\\dots+(L-7)=8L-28"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ],
             "mark_type": "M",
@@ -127,8 +127,24 @@
             "position": 2,
             "content": [
               {
-                "type": "display_math",
-                "latex": "10x+40=360\\;\\Rightarrow\\;x=32"
+                "type": "text",
+                "text": "The total is 360, so "
+              },
+              {
+                "type": "inline_math",
+                "latex": "8L-28\\ge360"
+              },
+              {
+                "type": "text",
+                "text": ", "
+              },
+              {
+                "type": "inline_math",
+                "latex": "L\\ge48.5"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ],
             "mark_type": "M",
@@ -138,36 +154,16 @@
             "position": 3,
             "content": [
               {
-                "type": "text",
-                "text": "The angles are "
-              },
-              {
                 "type": "inline_math",
-                "latex": "106^\\circ"
+                "latex": "L=49"
               },
               {
                 "type": "text",
-                "text": ", "
+                "text": " works: "
               },
               {
                 "type": "inline_math",
-                "latex": "59^\\circ"
-              },
-              {
-                "type": "text",
-                "text": ", "
-              },
-              {
-                "type": "inline_math",
-                "latex": "67^\\circ"
-              },
-              {
-                "type": "text",
-                "text": " and "
-              },
-              {
-                "type": "inline_math",
-                "latex": "128^\\circ"
+                "latex": "49+48+47+46+45+44+43+38=360"
               },
               {
                 "type": "text",
@@ -181,8 +177,16 @@
             "position": 4,
             "content": [
               {
-                "type": "display_math",
-                "latex": "128"
+                "type": "text",
+                "text": "Smallest possible largest angle "
+              },
+              {
+                "type": "inline_math",
+                "latex": "=49^\\circ"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ],
             "mark_type": "A",
@@ -203,7 +207,7 @@
       "authored_by": "Claude",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": null
+      "review_notes": "Rewritten on 20 Dec 2026 (stage 3, round 3) to be a genuine hard question; needs re-approval before publishing."
     }
   },
   {
@@ -215,7 +219,7 @@
     "school_level": "secondary_1",
     "topic_code": "G1",
     "primary_outcome": "1.3",
-    "title": "Interior angles between parallel lines",
+    "title": "Two mirrors",
     "difficulty": 4,
     "calculator_allowed": false,
     "question_type": "structured",
@@ -228,39 +232,39 @@
         "prompt": [
           {
             "type": "text",
-            "text": "Lines "
+            "text": "Two flat mirrors meet along a line at "
           },
           {
             "type": "inline_math",
-            "latex": "AB"
+            "latex": "O"
           },
           {
             "type": "text",
-            "text": " and "
+            "text": ", with an angle of "
           },
           {
             "type": "inline_math",
-            "latex": "CD"
+            "latex": "\\theta^\\circ"
           },
           {
             "type": "text",
-            "text": " are parallel. A transversal crosses them, making a pair of interior angles (on the same side of the transversal, between the parallel lines) of "
+            "text": " between them. A ray of light, travelling in the space between the mirrors, strikes the first mirror at an angle of "
           },
           {
             "type": "inline_math",
-            "latex": "(5x-20)^\\circ"
+            "latex": "24^\\circ"
           },
           {
             "type": "text",
-            "text": " and "
+            "text": " to the mirror. It reflects, strikes the second mirror and reflects again. At each reflection the ray makes equal angles with the mirror before and after it. After the second reflection the ray travels parallel to the first mirror. Find "
           },
           {
             "type": "inline_math",
-            "latex": "(3x+40)^\\circ"
+            "latex": "\\theta"
           },
           {
             "type": "text",
-            "text": ". Find the larger of these two angles, in degrees."
+            "text": "."
           }
         ],
         "marks": 4,
@@ -269,8 +273,8 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "100",
-          "canonical_latex": "100",
+          "canonical_answer": "78",
+          "canonical_latex": "78",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
@@ -288,15 +292,15 @@
             "content": [
               {
                 "type": "text",
-                "text": "Interior angles between parallel lines add up to "
+                "text": "Draw the triangle formed by "
               },
               {
                 "type": "inline_math",
-                "latex": "180^\\circ"
+                "latex": "O"
               },
               {
                 "type": "text",
-                "text": "."
+                "text": " and the two points where the ray strikes the mirrors. What is its angle at the first mirror?"
               }
             ]
           },
@@ -305,15 +309,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Solve "
-              },
-              {
-                "type": "inline_math",
-                "latex": "8x+20=180"
-              },
-              {
-                "type": "text",
-                "text": "."
+                "text": "The final ray is parallel to the first mirror, so it makes the same angle with the second mirror as the first mirror does."
               }
             ]
           }
@@ -323,8 +319,64 @@
             "position": 1,
             "content": [
               {
-                "type": "display_math",
-                "latex": "(5x-20)+(3x+40)=180"
+                "type": "text",
+                "text": "Let the ray strike the first mirror at "
+              },
+              {
+                "type": "inline_math",
+                "latex": "P"
+              },
+              {
+                "type": "text",
+                "text": " and the second at "
+              },
+              {
+                "type": "inline_math",
+                "latex": "Q"
+              },
+              {
+                "type": "text",
+                "text": ". After reflecting, it leaves "
+              },
+              {
+                "type": "inline_math",
+                "latex": "P"
+              },
+              {
+                "type": "text",
+                "text": " at "
+              },
+              {
+                "type": "inline_math",
+                "latex": "24^\\circ"
+              },
+              {
+                "type": "text",
+                "text": " to the mirror, so in triangle "
+              },
+              {
+                "type": "inline_math",
+                "latex": "OPQ"
+              },
+              {
+                "type": "text",
+                "text": ", "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\angle OPQ=24^\\circ"
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\angle OQP=180^\\circ-\\theta-24^\\circ"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ],
             "mark_type": "M",
@@ -334,8 +386,24 @@
             "position": 2,
             "content": [
               {
-                "type": "display_math",
-                "latex": "8x=160\\;\\Rightarrow\\;x=20"
+                "type": "text",
+                "text": "The ray leaves "
+              },
+              {
+                "type": "inline_math",
+                "latex": "Q"
+              },
+              {
+                "type": "text",
+                "text": " at the same angle to the second mirror: "
+              },
+              {
+                "type": "inline_math",
+                "latex": "156^\\circ-\\theta"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ],
             "mark_type": "M",
@@ -346,19 +414,27 @@
             "content": [
               {
                 "type": "text",
-                "text": "The angles are "
+                "text": "It leaves parallel to "
               },
               {
                 "type": "inline_math",
-                "latex": "80^\\circ"
+                "latex": "OP"
               },
               {
                 "type": "text",
-                "text": " and "
+                "text": ", so by corresponding angles it makes an angle "
               },
               {
                 "type": "inline_math",
-                "latex": "100^\\circ"
+                "latex": "\\theta"
+              },
+              {
+                "type": "text",
+                "text": " with the second mirror: "
+              },
+              {
+                "type": "inline_math",
+                "latex": "156-\\theta=\\theta"
               },
               {
                 "type": "text",
@@ -372,8 +448,8 @@
             "position": 4,
             "content": [
               {
-                "type": "display_math",
-                "latex": "100"
+                "type": "inline_math",
+                "latex": "\\theta=78"
               }
             ],
             "mark_type": "A",
@@ -394,7 +470,7 @@
       "authored_by": "Claude",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": null
+      "review_notes": "Rewritten on 20 Dec 2026 (stage 3, round 3) to be a genuine hard question; needs re-approval before publishing."
     }
   },
   {
@@ -406,7 +482,7 @@
     "school_level": "secondary_1",
     "topic_code": "G1",
     "primary_outcome": "1.4",
-    "title": "An isosceles triangle",
+    "title": "One angle five times another",
     "difficulty": 4,
     "calculator_allowed": false,
     "question_type": "structured",
@@ -419,11 +495,11 @@
         "prompt": [
           {
             "type": "text",
-            "text": "In triangle "
+            "text": "The angles of a triangle are "
           },
           {
             "type": "inline_math",
-            "latex": "ABC"
+            "latex": "A^\\circ"
           },
           {
             "type": "text",
@@ -431,11 +507,19 @@
           },
           {
             "type": "inline_math",
-            "latex": "AB=AC"
+            "latex": "B^\\circ"
           },
           {
             "type": "text",
-            "text": ". Angle "
+            "text": " and "
+          },
+          {
+            "type": "inline_math",
+            "latex": "C^\\circ"
+          },
+          {
+            "type": "text",
+            "text": ", where "
           },
           {
             "type": "inline_math",
@@ -443,15 +527,7 @@
           },
           {
             "type": "text",
-            "text": " is "
-          },
-          {
-            "type": "inline_math",
-            "latex": "30^\\circ"
-          },
-          {
-            "type": "text",
-            "text": " more than twice angle "
+            "text": ", "
           },
           {
             "type": "inline_math",
@@ -459,7 +535,7 @@
           },
           {
             "type": "text",
-            "text": ". Find angle "
+            "text": " and "
           },
           {
             "type": "inline_math",
@@ -467,7 +543,23 @@
           },
           {
             "type": "text",
-            "text": ", in degrees."
+            "text": " are whole numbers and "
+          },
+          {
+            "type": "inline_math",
+            "latex": "A<B<C"
+          },
+          {
+            "type": "text",
+            "text": ". The largest angle is 5 times the smallest: "
+          },
+          {
+            "type": "inline_math",
+            "latex": "C=5A"
+          },
+          {
+            "type": "text",
+            "text": ". How many different triangles' angles are possible?"
           }
         ],
         "marks": 4,
@@ -476,30 +568,20 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "37.5",
-          "canonical_latex": "37.5",
+          "canonical_answer": "9",
+          "canonical_latex": "9",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
-          "unit": {
-            "canonical": "°",
-            "accepted": [
-              "°"
-            ],
-            "required": false
-          }
+          "unit": null
         },
         "hints": [
           {
             "stage": 1,
             "content": [
               {
-                "type": "inline_math",
-                "latex": "AB=AC"
-              },
-              {
                 "type": "text",
-                "text": ", so the base angles "
+                "text": "Write "
               },
               {
                 "type": "inline_math",
@@ -507,15 +589,15 @@
               },
               {
                 "type": "text",
-                "text": " and "
+                "text": " in terms of "
               },
               {
                 "type": "inline_math",
-                "latex": "C"
+                "latex": "A"
               },
               {
                 "type": "text",
-                "text": " are equal."
+                "text": " using the angle sum."
               }
             ]
           },
@@ -524,19 +606,27 @@
             "content": [
               {
                 "type": "text",
-                "text": "Let "
+                "text": "Now use "
               },
               {
                 "type": "inline_math",
-                "latex": "\\angle B=\\angle C=b^\\circ"
+                "latex": "A<B"
               },
               {
                 "type": "text",
-                "text": ". Then "
+                "text": " and "
               },
               {
                 "type": "inline_math",
-                "latex": "(2b+30)+b+b=180"
+                "latex": "B<C"
+              },
+              {
+                "type": "text",
+                "text": " to find the smallest and largest possible values of "
+              },
+              {
+                "type": "inline_math",
+                "latex": "A"
               },
               {
                 "type": "text",
@@ -551,15 +641,15 @@
             "content": [
               {
                 "type": "inline_math",
-                "latex": "\\angle B=\\angle C=b"
+                "latex": "A+B+5A=180"
               },
               {
                 "type": "text",
-                "text": ", "
+                "text": ", so "
               },
               {
                 "type": "inline_math",
-                "latex": "\\angle A=2b+30"
+                "latex": "B=180-6A"
               },
               {
                 "type": "text",
@@ -573,8 +663,28 @@
             "position": 2,
             "content": [
               {
-                "type": "display_math",
-                "latex": "4b+30=180"
+                "type": "inline_math",
+                "latex": "A<B"
+              },
+              {
+                "type": "text",
+                "text": ": "
+              },
+              {
+                "type": "inline_math",
+                "latex": "7A<180"
+              },
+              {
+                "type": "text",
+                "text": ", so "
+              },
+              {
+                "type": "inline_math",
+                "latex": "A\\le25"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ],
             "mark_type": "M",
@@ -584,8 +694,36 @@
             "position": 3,
             "content": [
               {
-                "type": "display_math",
-                "latex": "b=37.5"
+                "type": "inline_math",
+                "latex": "B<C"
+              },
+              {
+                "type": "text",
+                "text": ": "
+              },
+              {
+                "type": "inline_math",
+                "latex": "180-6A<5A"
+              },
+              {
+                "type": "text",
+                "text": ", so "
+              },
+              {
+                "type": "inline_math",
+                "latex": "11A>180"
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "A\\ge17"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ],
             "mark_type": "M",
@@ -595,8 +733,12 @@
             "position": 4,
             "content": [
               {
-                "type": "display_math",
-                "latex": "\\angle C=37.5^\\circ"
+                "type": "inline_math",
+                "latex": "A=17,18,\\dots,25"
+              },
+              {
+                "type": "text",
+                "text": ": 9 possibilities."
               }
             ],
             "mark_type": "A",
@@ -617,7 +759,7 @@
       "authored_by": "Claude",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": null
+      "review_notes": "Rewritten on 20 Dec 2026 (stage 3, round 3) to be a genuine hard question; needs re-approval before publishing."
     }
   },
   {
@@ -629,8 +771,8 @@
     "school_level": "secondary_1",
     "topic_code": "G1",
     "primary_outcome": "1.6",
-    "title": "Two regular polygons",
-    "difficulty": 5,
+    "title": "Three acute angles",
+    "difficulty": 4,
     "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
@@ -642,15 +784,15 @@
         "prompt": [
           {
             "type": "text",
-            "text": "One regular polygon has 3 more sides than another. Each exterior angle of the polygon with fewer sides is "
+            "text": "A convex polygon has exactly three acute interior angles. Every one of its other interior angles is "
           },
           {
             "type": "inline_math",
-            "latex": "10^\\circ"
+            "latex": "170^\\circ"
           },
           {
             "type": "text",
-            "text": " larger than each exterior angle of the other polygon. Find the size of each interior angle of the polygon with more sides, in degrees."
+            "text": ". Find the greatest number of sides the polygon can have."
           }
         ],
         "marks": 5,
@@ -659,18 +801,12 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "150",
-          "canonical_latex": "150",
+          "canonical_answer": "11",
+          "canonical_latex": "11",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
-          "unit": {
-            "canonical": "°",
-            "accepted": [
-              "°"
-            ],
-            "required": false
-          }
+          "unit": null
         },
         "hints": [
           {
@@ -678,31 +814,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "A regular "
-              },
-              {
-                "type": "inline_math",
-                "latex": "n"
-              },
-              {
-                "type": "text",
-                "text": "-sided polygon has exterior angles of "
-              },
-              {
-                "type": "inline_math",
-                "latex": "\\frac{360}{n}"
-              },
-              {
-                "type": "text",
-                "text": " degrees. Write "
-              },
-              {
-                "type": "inline_math",
-                "latex": "\\frac{360}{n}-\\frac{360}{n+3}=10"
-              },
-              {
-                "type": "text",
-                "text": "."
+                "text": "Use exterior angles. At a vertex with an acute interior angle, how big is the exterior angle?"
               }
             ]
           },
@@ -711,19 +823,19 @@
             "content": [
               {
                 "type": "text",
-                "text": "Clear the fractions to get "
+                "text": "The exterior angles add up to "
               },
               {
                 "type": "inline_math",
-                "latex": "n(n+3)=108"
+                "latex": "360^\\circ"
               },
               {
                 "type": "text",
-                "text": ". Try whole numbers for "
+                "text": ". The three at the acute vertices are each more than "
               },
               {
                 "type": "inline_math",
-                "latex": "n"
+                "latex": "90^\\circ"
               },
               {
                 "type": "text",
@@ -737,8 +849,40 @@
             "position": 1,
             "content": [
               {
-                "type": "display_math",
-                "latex": "\\frac{360}{n}-\\frac{360}{n+3}=10"
+                "type": "text",
+                "text": "With "
+              },
+              {
+                "type": "inline_math",
+                "latex": "n"
+              },
+              {
+                "type": "text",
+                "text": " sides there are "
+              },
+              {
+                "type": "inline_math",
+                "latex": "n-3"
+              },
+              {
+                "type": "text",
+                "text": " angles of "
+              },
+              {
+                "type": "inline_math",
+                "latex": "170^\\circ"
+              },
+              {
+                "type": "text",
+                "text": ", each with exterior angle "
+              },
+              {
+                "type": "inline_math",
+                "latex": "10^\\circ"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ],
             "mark_type": "M",
@@ -748,8 +892,16 @@
             "position": 2,
             "content": [
               {
-                "type": "display_math",
-                "latex": "360(n+3)-360n=10n(n+3)\\;\\Rightarrow\\;n(n+3)=108"
+                "type": "text",
+                "text": "The three acute vertices have exterior angles that add up to "
+              },
+              {
+                "type": "inline_math",
+                "latex": "360-10(n-3)"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ],
             "mark_type": "M",
@@ -759,20 +911,24 @@
             "position": 3,
             "content": [
               {
-                "type": "inline_math",
-                "latex": "n=9"
-              },
-              {
                 "type": "text",
-                "text": ", since "
+                "text": "Each acute interior angle has an exterior angle greater than "
               },
               {
                 "type": "inline_math",
-                "latex": "9\\times12=108"
+                "latex": "90^\\circ"
               },
               {
                 "type": "text",
-                "text": ". The polygons have 9 and 12 sides."
+                "text": ", so "
+              },
+              {
+                "type": "inline_math",
+                "latex": "360-10(n-3)>270"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ],
             "mark_type": "M",
@@ -782,12 +938,16 @@
             "position": 4,
             "content": [
               {
+                "type": "inline_math",
+                "latex": "10(n-3)<90"
+              },
+              {
                 "type": "text",
-                "text": "Each exterior angle of the 12-sided polygon is "
+                "text": ", so "
               },
               {
                 "type": "inline_math",
-                "latex": "360\\div12=30^\\circ"
+                "latex": "n-3\\le8"
               },
               {
                 "type": "text",
@@ -801,8 +961,28 @@
             "position": 5,
             "content": [
               {
-                "type": "display_math",
-                "latex": "180-30=150"
+                "type": "inline_math",
+                "latex": "n=11"
+              },
+              {
+                "type": "text",
+                "text": " works, e.g. acute angles "
+              },
+              {
+                "type": "inline_math",
+                "latex": "86^\\circ,87^\\circ,87^\\circ"
+              },
+              {
+                "type": "text",
+                "text": " (exterior angles "
+              },
+              {
+                "type": "inline_math",
+                "latex": "94+93+93=280"
+              },
+              {
+                "type": "text",
+                "text": "). Greatest number: 11."
               }
             ],
             "mark_type": "A",
@@ -823,7 +1003,7 @@
       "authored_by": "Claude",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": null
+      "review_notes": "Rewritten on 20 Dec 2026 (stage 3, round 3) to be a genuine hard question; needs re-approval before publishing."
     }
   }
 ]

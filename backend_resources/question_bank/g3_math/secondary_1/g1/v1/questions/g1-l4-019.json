@@ -7,7 +7,7 @@
   "school_level": "secondary_1",
   "topic_code": "G1",
   "primary_outcome": "1.2",
-  "title": "Four angles at a point",
+  "title": "Eight different angles",
   "difficulty": 4,
   "calculator_allowed": false,
   "question_type": "structured",
@@ -20,39 +20,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Four angles meet at a point. They are "
-        },
-        {
-          "type": "inline_math",
-          "latex": "(3x+10)^\\circ"
-        },
-        {
-          "type": "text",
-          "text": ", "
-        },
-        {
-          "type": "inline_math",
-          "latex": "(2x-5)^\\circ"
-        },
-        {
-          "type": "text",
-          "text": ", "
-        },
-        {
-          "type": "inline_math",
-          "latex": "(x+35)^\\circ"
-        },
-        {
-          "type": "text",
-          "text": " and "
-        },
-        {
-          "type": "inline_math",
-          "latex": "4x^\\circ"
-        },
-        {
-          "type": "text",
-          "text": ". Find the size of the largest angle, in degrees."
+          "text": "Eight angles fit together exactly around a point. Each of them is a whole number of degrees, and no two of them are equal. Find the smallest possible size of the largest of the eight angles, in degrees."
         }
       ],
       "marks": 4,
@@ -61,8 +29,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "128",
-        "canonical_latex": "128",
+        "canonical_answer": "49",
+        "canonical_latex": "49",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -80,7 +48,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Angles at a point add up to "
+              "text": "The eight angles add up to "
             },
             {
               "type": "inline_math",
@@ -88,7 +56,15 @@
             },
             {
               "type": "text",
-              "text": "."
+              "text": ". If the largest angle is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "L^\\circ"
+            },
+            {
+              "type": "text",
+              "text": ", how big can the other seven be at most?"
             }
           ]
         },
@@ -97,15 +73,23 @@
           "content": [
             {
               "type": "text",
-              "text": "Solve "
+              "text": "With the largest angle "
             },
             {
               "type": "inline_math",
-              "latex": "10x+40=360"
+              "latex": "L"
             },
             {
               "type": "text",
-              "text": ", then work out all four angles."
+              "text": ", the eight angles add up to at most "
+            },
+            {
+              "type": "inline_math",
+              "latex": "L+(L-1)+\\dots+(L-7)"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         }
@@ -117,8 +101,24 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "(3x+10)+(2x-5)+(x+35)+4x=360"
+              "type": "text",
+              "text": "If the largest angle is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "L^\\circ"
+            },
+            {
+              "type": "text",
+              "text": ", the angles are different whole numbers, so their total is at most "
+            },
+            {
+              "type": "inline_math",
+              "latex": "L+(L-1)+\\dots+(L-7)=8L-28"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -128,8 +128,24 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "10x+40=360\\;\\Rightarrow\\;x=32"
+              "type": "text",
+              "text": "The total is 360, so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "8L-28\\ge360"
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "inline_math",
+              "latex": "L\\ge48.5"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -139,36 +155,16 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "text",
-              "text": "The angles are "
-            },
-            {
               "type": "inline_math",
-              "latex": "106^\\circ"
+              "latex": "L=49"
             },
             {
               "type": "text",
-              "text": ", "
+              "text": " works: "
             },
             {
               "type": "inline_math",
-              "latex": "59^\\circ"
-            },
-            {
-              "type": "text",
-              "text": ", "
-            },
-            {
-              "type": "inline_math",
-              "latex": "67^\\circ"
-            },
-            {
-              "type": "text",
-              "text": " and "
-            },
-            {
-              "type": "inline_math",
-              "latex": "128^\\circ"
+              "latex": "49+48+47+46+45+44+43+38=360"
             },
             {
               "type": "text",
@@ -182,8 +178,16 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "128"
+              "type": "text",
+              "text": "Smallest possible largest angle "
+            },
+            {
+              "type": "inline_math",
+              "latex": "=49^\\circ"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         }
@@ -202,6 +206,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten on 20 Dec 2026 (stage 3, round 3) to be a genuine hard question; needs re-approval before publishing."
   }
 }

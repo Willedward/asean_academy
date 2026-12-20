@@ -7,7 +7,7 @@
   "school_level": "secondary_1",
   "topic_code": "G1",
   "primary_outcome": "1.3",
-  "title": "A bend between parallel lines",
+  "title": "Which sides are parallel?",
   "difficulty": 4,
   "calculator_allowed": false,
   "question_type": "structured",
@@ -20,99 +20,43 @@
       "prompt": [
         {
           "type": "inline_math",
-          "latex": "AB"
+          "latex": "ABCD"
         },
         {
           "type": "text",
-          "text": " and "
+          "text": " is a trapezium: exactly one pair of its opposite sides is parallel, but you are not told which pair. "
         },
         {
           "type": "inline_math",
-          "latex": "CD"
+          "latex": "\\angle DAB"
         },
         {
           "type": "text",
-          "text": " are parallel lines, with "
+          "text": " is 3 times "
         },
         {
           "type": "inline_math",
-          "latex": "B"
+          "latex": "\\angle BCD"
         },
         {
           "type": "text",
-          "text": " to the right of "
+          "text": ", and "
         },
         {
           "type": "inline_math",
-          "latex": "A"
+          "latex": "\\angle ABC"
         },
         {
           "type": "text",
-          "text": " and "
+          "text": " is 2 times "
         },
         {
           "type": "inline_math",
-          "latex": "D"
+          "latex": "\\angle CDA"
         },
         {
           "type": "text",
-          "text": " to the right of "
-        },
-        {
-          "type": "inline_math",
-          "latex": "C"
-        },
-        {
-          "type": "text",
-          "text": ". The point "
-        },
-        {
-          "type": "inline_math",
-          "latex": "P"
-        },
-        {
-          "type": "text",
-          "text": " lies between the two lines, to the right of both "
-        },
-        {
-          "type": "inline_math",
-          "latex": "A"
-        },
-        {
-          "type": "text",
-          "text": " and "
-        },
-        {
-          "type": "inline_math",
-          "latex": "C"
-        },
-        {
-          "type": "text",
-          "text": ". "
-        },
-        {
-          "type": "inline_math",
-          "latex": "\\angle BAP=38^\\circ"
-        },
-        {
-          "type": "text",
-          "text": " and "
-        },
-        {
-          "type": "inline_math",
-          "latex": "\\angle DCP=47^\\circ"
-        },
-        {
-          "type": "text",
-          "text": ". Find the reflex angle "
-        },
-        {
-          "type": "inline_math",
-          "latex": "APC"
-        },
-        {
-          "type": "text",
-          "text": ", in degrees."
+          "text": ". Find the largest angle of the trapezium, in degrees."
         }
       ],
       "marks": 4,
@@ -121,12 +65,18 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "275",
-        "canonical_latex": "275",
+        "canonical_answer": "144",
+        "canonical_latex": "144",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
-        "unit": null
+        "unit": {
+          "canonical": "°",
+          "accepted": [
+            "°"
+          ],
+          "required": false
+        }
       },
       "hints": [
         {
@@ -134,31 +84,39 @@
           "content": [
             {
               "type": "text",
-              "text": "Draw a line through "
+              "text": "Between two parallel sides, the two angles on the same side of a transversal add up to "
             },
             {
               "type": "inline_math",
-              "latex": "P"
+              "latex": "180^\\circ"
             },
             {
               "type": "text",
-              "text": " parallel to "
+              "text": ". Which pairs of angles add to "
             },
             {
               "type": "inline_math",
-              "latex": "AB"
+              "latex": "180^\\circ"
             },
             {
               "type": "text",
-              "text": " and "
+              "text": " if "
             },
             {
               "type": "inline_math",
-              "latex": "CD"
+              "latex": "AB\\parallel DC"
             },
             {
               "type": "text",
-              "text": "."
+              "text": "? Which if "
+            },
+            {
+              "type": "inline_math",
+              "latex": "AD\\parallel BC"
+            },
+            {
+              "type": "text",
+              "text": "?"
             }
           ]
         },
@@ -167,15 +125,39 @@
           "content": [
             {
               "type": "text",
-              "text": "Use alternate angles to split "
+              "text": "Write "
             },
             {
               "type": "inline_math",
-              "latex": "\\angle APC"
+              "latex": "\\angle C=c"
             },
             {
               "type": "text",
-              "text": " into two parts, then use angles at a point."
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\angle D=d"
+            },
+            {
+              "type": "text",
+              "text": ", so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\angle A=3c"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\angle B=2d"
+            },
+            {
+              "type": "text",
+              "text": ". Try each case and check whether the angles make sense."
             }
           ]
         }
@@ -188,43 +170,51 @@
           "content": [
             {
               "type": "text",
-              "text": "Draw "
+              "text": "If "
             },
             {
               "type": "inline_math",
-              "latex": "PX"
+              "latex": "AD\\parallel BC"
             },
             {
               "type": "text",
-              "text": " through "
+              "text": ": "
             },
             {
               "type": "inline_math",
-              "latex": "P"
+              "latex": "\\angle C+\\angle D=180^\\circ"
             },
             {
               "type": "text",
-              "text": ", parallel to "
+              "text": " and "
             },
             {
               "type": "inline_math",
-              "latex": "AB"
+              "latex": "\\angle A+\\angle B=180^\\circ"
             },
             {
               "type": "text",
-              "text": ", with "
+              "text": ", so "
             },
             {
               "type": "inline_math",
-              "latex": "X"
+              "latex": "3c+2d=180=c+d"
             },
             {
               "type": "text",
-              "text": " to the right of "
+              "text": ", giving "
             },
             {
               "type": "inline_math",
-              "latex": "P"
+              "latex": "2c+d=0"
+            },
+            {
+              "type": "text",
+              "text": ": impossible. So "
+            },
+            {
+              "type": "inline_math",
+              "latex": "AB\\parallel DC"
             },
             {
               "type": "text",
@@ -239,11 +229,11 @@
           "content": [
             {
               "type": "text",
-              "text": "Alternate angles: "
+              "text": "Then "
             },
             {
               "type": "inline_math",
-              "latex": "\\angle APX=\\angle BAP=38^\\circ"
+              "latex": "\\angle A+\\angle D=180^\\circ"
             },
             {
               "type": "text",
@@ -251,7 +241,23 @@
             },
             {
               "type": "inline_math",
-              "latex": "\\angle CPX=\\angle DCP=47^\\circ"
+              "latex": "\\angle B+\\angle C=180^\\circ"
+            },
+            {
+              "type": "text",
+              "text": ": "
+            },
+            {
+              "type": "inline_math",
+              "latex": "3c+d=180"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "2d+c=180"
             },
             {
               "type": "text",
@@ -266,27 +272,35 @@
           "content": [
             {
               "type": "text",
-              "text": "So the angle "
+              "text": "From the second, "
             },
             {
               "type": "inline_math",
-              "latex": "APC"
+              "latex": "c=180-2d"
             },
             {
               "type": "text",
-              "text": " that is less than "
+              "text": "; so "
             },
             {
               "type": "inline_math",
-              "latex": "180^\\circ"
+              "latex": "540-6d+d=180"
             },
             {
               "type": "text",
-              "text": " is "
+              "text": ", "
             },
             {
               "type": "inline_math",
-              "latex": "38^\\circ+47^\\circ=85^\\circ"
+              "latex": "d=72"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "c=36"
             },
             {
               "type": "text",
@@ -300,8 +314,24 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "360^\\circ-85^\\circ=275^\\circ"
+              "type": "text",
+              "text": "The angles are "
+            },
+            {
+              "type": "inline_math",
+              "latex": "108^\\circ,144^\\circ,36^\\circ,72^\\circ"
+            },
+            {
+              "type": "text",
+              "text": "; the largest is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\angle ABC=144^\\circ"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         }
@@ -320,6 +350,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten on 20 Dec 2026 (stage 3, round 3) to be a genuine hard question; needs re-approval before publishing."
   }
 }

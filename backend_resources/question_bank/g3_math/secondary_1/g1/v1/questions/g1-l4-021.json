@@ -7,7 +7,7 @@
   "school_level": "secondary_1",
   "topic_code": "G1",
   "primary_outcome": "1.4",
-  "title": "An isosceles triangle",
+  "title": "One angle five times another",
   "difficulty": 4,
   "calculator_allowed": false,
   "question_type": "structured",
@@ -20,11 +20,11 @@
       "prompt": [
         {
           "type": "text",
-          "text": "In triangle "
+          "text": "The angles of a triangle are "
         },
         {
           "type": "inline_math",
-          "latex": "ABC"
+          "latex": "A^\\circ"
         },
         {
           "type": "text",
@@ -32,11 +32,19 @@
         },
         {
           "type": "inline_math",
-          "latex": "AB=AC"
+          "latex": "B^\\circ"
         },
         {
           "type": "text",
-          "text": ". Angle "
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "C^\\circ"
+        },
+        {
+          "type": "text",
+          "text": ", where "
         },
         {
           "type": "inline_math",
@@ -44,15 +52,7 @@
         },
         {
           "type": "text",
-          "text": " is "
-        },
-        {
-          "type": "inline_math",
-          "latex": "30^\\circ"
-        },
-        {
-          "type": "text",
-          "text": " more than twice angle "
+          "text": ", "
         },
         {
           "type": "inline_math",
@@ -60,7 +60,7 @@
         },
         {
           "type": "text",
-          "text": ". Find angle "
+          "text": " and "
         },
         {
           "type": "inline_math",
@@ -68,7 +68,23 @@
         },
         {
           "type": "text",
-          "text": ", in degrees."
+          "text": " are whole numbers and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "A<B<C"
+        },
+        {
+          "type": "text",
+          "text": ". The largest angle is 5 times the smallest: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "C=5A"
+        },
+        {
+          "type": "text",
+          "text": ". How many different triangles' angles are possible?"
         }
       ],
       "marks": 4,
@@ -77,30 +93,20 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "37.5",
-        "canonical_latex": "37.5",
+        "canonical_answer": "9",
+        "canonical_latex": "9",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
-        "unit": {
-          "canonical": "°",
-          "accepted": [
-            "°"
-          ],
-          "required": false
-        }
+        "unit": null
       },
       "hints": [
         {
           "stage": 1,
           "content": [
             {
-              "type": "inline_math",
-              "latex": "AB=AC"
-            },
-            {
               "type": "text",
-              "text": ", so the base angles "
+              "text": "Write "
             },
             {
               "type": "inline_math",
@@ -108,15 +114,15 @@
             },
             {
               "type": "text",
-              "text": " and "
+              "text": " in terms of "
             },
             {
               "type": "inline_math",
-              "latex": "C"
+              "latex": "A"
             },
             {
               "type": "text",
-              "text": " are equal."
+              "text": " using the angle sum."
             }
           ]
         },
@@ -125,19 +131,27 @@
           "content": [
             {
               "type": "text",
-              "text": "Let "
+              "text": "Now use "
             },
             {
               "type": "inline_math",
-              "latex": "\\angle B=\\angle C=b^\\circ"
+              "latex": "A<B"
             },
             {
               "type": "text",
-              "text": ". Then "
+              "text": " and "
             },
             {
               "type": "inline_math",
-              "latex": "(2b+30)+b+b=180"
+              "latex": "B<C"
+            },
+            {
+              "type": "text",
+              "text": " to find the smallest and largest possible values of "
+            },
+            {
+              "type": "inline_math",
+              "latex": "A"
             },
             {
               "type": "text",
@@ -154,15 +168,15 @@
           "content": [
             {
               "type": "inline_math",
-              "latex": "\\angle B=\\angle C=b"
+              "latex": "A+B+5A=180"
             },
             {
               "type": "text",
-              "text": ", "
+              "text": ", so "
             },
             {
               "type": "inline_math",
-              "latex": "\\angle A=2b+30"
+              "latex": "B=180-6A"
             },
             {
               "type": "text",
@@ -176,8 +190,28 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "4b+30=180"
+              "type": "inline_math",
+              "latex": "A<B"
+            },
+            {
+              "type": "text",
+              "text": ": "
+            },
+            {
+              "type": "inline_math",
+              "latex": "7A<180"
+            },
+            {
+              "type": "text",
+              "text": ", so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "A\\le25"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -187,8 +221,36 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "b=37.5"
+              "type": "inline_math",
+              "latex": "B<C"
+            },
+            {
+              "type": "text",
+              "text": ": "
+            },
+            {
+              "type": "inline_math",
+              "latex": "180-6A<5A"
+            },
+            {
+              "type": "text",
+              "text": ", so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "11A>180"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "A\\ge17"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -198,8 +260,12 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "\\angle C=37.5^\\circ"
+              "type": "inline_math",
+              "latex": "A=17,18,\\dots,25"
+            },
+            {
+              "type": "text",
+              "text": ": 9 possibilities."
             }
           ]
         }
@@ -218,6 +284,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten on 20 Dec 2026 (stage 3, round 3) to be a genuine hard question; needs re-approval before publishing."
   }
 }

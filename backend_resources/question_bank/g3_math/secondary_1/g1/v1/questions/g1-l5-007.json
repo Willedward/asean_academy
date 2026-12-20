@@ -7,7 +7,7 @@
   "school_level": "secondary_1",
   "topic_code": "G1",
   "primary_outcome": "1.6",
-  "title": "Doubling the number of sides",
+  "title": "Whole-number angles",
   "difficulty": 4,
   "calculator_allowed": false,
   "question_type": "structured",
@@ -15,23 +15,15 @@
   "stem": [
     {
       "type": "text",
-      "text": "A regular polygon has "
+      "text": "Some regular polygons have interior angles that are a whole number of degrees, such as the regular hexagon with "
     },
     {
       "type": "inline_math",
-      "latex": "n"
+      "latex": "120^\\circ"
     },
     {
       "type": "text",
-      "text": " sides. When the number of sides is doubled, each interior angle of the new regular polygon is "
-    },
-    {
-      "type": "inline_math",
-      "latex": "15^\\circ"
-    },
-    {
-      "type": "text",
-      "text": " larger."
+      "text": ". Others do not."
     }
   ],
   "parts": [
@@ -41,15 +33,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Find the value of "
-        },
-        {
-          "type": "inline_math",
-          "latex": "n"
-        },
-        {
-          "type": "text",
-          "text": "."
+          "text": "How many different regular polygons have each interior angle a whole number of degrees?"
         }
       ],
       "marks": 3,
@@ -58,8 +42,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "12",
-        "canonical_latex": "12",
+        "canonical_answer": "22",
+        "canonical_latex": "22",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -71,15 +55,15 @@
           "content": [
             {
               "type": "text",
-              "text": "Work with exterior angles: they add up to "
+              "text": "Look at the exterior angle "
             },
             {
               "type": "inline_math",
-              "latex": "360^\\circ"
+              "latex": "\\frac{360^\\circ}{n}"
             },
             {
               "type": "text",
-              "text": " in any convex polygon."
+              "text": " instead."
             }
           ]
         },
@@ -88,31 +72,15 @@
           "content": [
             {
               "type": "text",
-              "text": "The interior angle grows by "
+              "text": "The interior angle is a whole number exactly when "
             },
             {
               "type": "inline_math",
-              "latex": "15^\\circ"
+              "latex": "n"
             },
             {
               "type": "text",
-              "text": ", so the exterior angle shrinks by "
-            },
-            {
-              "type": "inline_math",
-              "latex": "15^\\circ"
-            },
-            {
-              "type": "text",
-              "text": ". Write "
-            },
-            {
-              "type": "inline_math",
-              "latex": "\\frac{360}{n}-\\frac{360}{2n}=15"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": " is a factor of 360. List the factors of 360 in pairs."
             }
           ]
         }
@@ -125,31 +93,23 @@
           "content": [
             {
               "type": "text",
-              "text": "Each exterior angle changes from "
+              "text": "Interior angle "
             },
             {
               "type": "inline_math",
-              "latex": "\\frac{360^\\circ}{n}"
+              "latex": "=180^\\circ-\\frac{360^\\circ}{n}"
             },
             {
               "type": "text",
-              "text": " to "
+              "text": " is a whole number exactly when "
             },
             {
               "type": "inline_math",
-              "latex": "\\frac{360^\\circ}{2n}"
+              "latex": "n"
             },
             {
               "type": "text",
-              "text": ", a fall of "
-            },
-            {
-              "type": "inline_math",
-              "latex": "15^\\circ"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": " divides 360."
             }
           ]
         },
@@ -159,8 +119,12 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "\\frac{360}{n}-\\frac{180}{n}=\\frac{180}{n}=15"
+              "type": "inline_math",
+              "latex": "360"
+            },
+            {
+              "type": "text",
+              "text": " has 24 factors: 1, 2, 3, 4, 5, 6, 8, 9, 10, 12, 15, 18, 20, 24, 30, 36, 40, 45, 60, 72, 90, 120, 180, 360."
             }
           ]
         },
@@ -170,8 +134,16 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "n=12"
+              "type": "text",
+              "text": "A polygon needs "
+            },
+            {
+              "type": "inline_math",
+              "latex": "n\\ge3"
+            },
+            {
+              "type": "text",
+              "text": ", so leave out 1 and 2: 22 polygons."
             }
           ]
         }
@@ -183,15 +155,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Find the size of one interior angle of the polygon with "
-        },
-        {
-          "type": "inline_math",
-          "latex": "2n"
-        },
-        {
-          "type": "text",
-          "text": " sides, in degrees."
+          "text": "Of these polygons, find the largest interior angle, in degrees."
         }
       ],
       "marks": 1,
@@ -200,12 +164,18 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "165",
-        "canonical_latex": "165",
+        "canonical_answer": "179",
+        "canonical_latex": "179",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
-        "unit": null
+        "unit": {
+          "canonical": "°",
+          "accepted": [
+            "°"
+          ],
+          "required": false
+        }
       },
       "hints": [
         {
@@ -213,7 +183,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Find one exterior angle first."
+              "text": "Which of these polygons has the smallest exterior angle?"
             }
           ]
         },
@@ -222,7 +192,15 @@
           "content": [
             {
               "type": "text",
-              "text": "The new polygon has 24 sides."
+              "text": "Take "
+            },
+            {
+              "type": "inline_math",
+              "latex": "n=360"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         }
@@ -230,24 +208,28 @@
       "solution": [
         {
           "position": 1,
-          "mark_type": "B",
+          "mark_type": "A",
           "mark_value": 1,
           "content": [
             {
-              "type": "text",
-              "text": "Each exterior angle is "
-            },
-            {
               "type": "inline_math",
-              "latex": "360^\\circ\\div24=15^\\circ"
+              "latex": "n=360"
             },
             {
               "type": "text",
-              "text": ", so each interior angle is "
+              "text": " gives exterior angle "
             },
             {
               "type": "inline_math",
-              "latex": "165^\\circ"
+              "latex": "1^\\circ"
+            },
+            {
+              "type": "text",
+              "text": ", interior angle "
+            },
+            {
+              "type": "inline_math",
+              "latex": "179^\\circ"
             },
             {
               "type": "text",
@@ -263,15 +245,15 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Find the sum of the interior angles of the polygon with "
+          "text": "How many of these polygons have an interior angle that is a multiple of "
         },
         {
           "type": "inline_math",
-          "latex": "n"
+          "latex": "10^\\circ"
         },
         {
           "type": "text",
-          "text": " sides, in degrees."
+          "text": "?"
         }
       ],
       "marks": 1,
@@ -280,8 +262,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "1800",
-        "canonical_latex": "1800",
+        "canonical_answer": "7",
+        "canonical_latex": "7",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -293,23 +275,7 @@
           "content": [
             {
               "type": "text",
-              "text": "A polygon with "
-            },
-            {
-              "type": "inline_math",
-              "latex": "n"
-            },
-            {
-              "type": "text",
-              "text": " sides can be split into "
-            },
-            {
-              "type": "inline_math",
-              "latex": "n-2"
-            },
-            {
-              "type": "text",
-              "text": " triangles from one vertex."
+              "text": "The exterior angle must also be a multiple of 10."
             }
           ]
         },
@@ -317,8 +283,12 @@
           "stage": 2,
           "content": [
             {
+              "type": "inline_math",
+              "latex": "\\frac{360}{n}=10k"
+            },
+            {
               "type": "text",
-              "text": "Use your value of "
+              "text": " means "
             },
             {
               "type": "inline_math",
@@ -326,7 +296,7 @@
             },
             {
               "type": "text",
-              "text": " from (a)."
+              "text": " divides 36."
             }
           ]
         }
@@ -334,12 +304,24 @@
       "solution": [
         {
           "position": 1,
-          "mark_type": "B",
+          "mark_type": "A",
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "(12-2)\\times180^\\circ=1800^\\circ"
+              "type": "inline_math",
+              "latex": "n"
+            },
+            {
+              "type": "text",
+              "text": " must divide 36 with "
+            },
+            {
+              "type": "inline_math",
+              "latex": "n\\ge3"
+            },
+            {
+              "type": "text",
+              "text": ": 3, 4, 6, 9, 12, 18, 36, so 7 polygons."
             }
           ]
         }
@@ -358,6 +340,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten on 20 Dec 2026 (stage 3, round 3) to be a genuine hard question; needs re-approval before publishing."
   }
 }

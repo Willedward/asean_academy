@@ -8,7 +8,7 @@
     "school_level": "secondary_1",
     "topic_code": "G1",
     "primary_outcome": "1.2",
-    "title": "Four angles in a ratio",
+    "title": "Six angles, evenly spaced",
     "difficulty": 4,
     "calculator_allowed": false,
     "question_type": "structured",
@@ -16,31 +16,15 @@
     "stem": [
       {
         "type": "text",
-        "text": "Four angles "
+        "text": "Six angles fit together exactly around a point. Each is a whole number of degrees, no two are equal, and the smallest is at least "
       },
       {
         "type": "inline_math",
-        "latex": "a"
+        "latex": "20^\\circ"
       },
       {
         "type": "text",
-        "text": ", "
-      },
-      {
-        "type": "inline_math",
-        "latex": "b"
-      },
-      {
-        "type": "text",
-        "text": ", "
-      },
-      {
-        "type": "inline_math",
-        "latex": "c"
-      },
-      {
-        "type": "text",
-        "text": " and "
+        "text": ". Arranged in order of size, each angle is the same number of degrees, "
       },
       {
         "type": "inline_math",
@@ -48,31 +32,7 @@
       },
       {
         "type": "text",
-        "text": " meet at a point. "
-      },
-      {
-        "type": "inline_math",
-        "latex": "a:b=2:3"
-      },
-      {
-        "type": "text",
-        "text": ", "
-      },
-      {
-        "type": "inline_math",
-        "latex": "c=a+b"
-      },
-      {
-        "type": "text",
-        "text": " and "
-      },
-      {
-        "type": "inline_math",
-        "latex": "d=60^\\circ"
-      },
-      {
-        "type": "text",
-        "text": "."
+        "text": ", larger than the one before."
       }
     ],
     "parts": [
@@ -82,15 +42,15 @@
         "prompt": [
           {
             "type": "text",
-            "text": "Find "
+            "text": "How many different values can "
           },
           {
             "type": "inline_math",
-            "latex": "b"
+            "latex": "d"
           },
           {
             "type": "text",
-            "text": ", in degrees."
+            "text": " take?"
           }
         ],
         "marks": 4,
@@ -99,34 +59,40 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "90",
-          "canonical_latex": "90",
+          "canonical_answer": "8",
+          "canonical_latex": "8",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
-          "unit": {
-            "canonical": "°",
-            "accepted": [
-              "°"
-            ],
-            "required": false
-          }
+          "unit": null
         },
         "hints": [
           {
             "stage": 1,
             "content": [
               {
+                "type": "text",
+                "text": "Call the smallest angle "
+              },
+              {
                 "type": "inline_math",
-                "latex": "a+b+c=360-60=300"
+                "latex": "a"
               },
               {
                 "type": "text",
-                "text": ", and "
+                "text": ". Write the total of the six angles in terms of "
               },
               {
                 "type": "inline_math",
-                "latex": "c=a+b"
+                "latex": "a"
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "d"
               },
               {
                 "type": "text",
@@ -139,23 +105,47 @@
             "content": [
               {
                 "type": "text",
-                "text": "So "
+                "text": "You should get "
               },
               {
                 "type": "inline_math",
-                "latex": "a+b=150"
+                "latex": "2a+5d=120"
               },
               {
                 "type": "text",
-                "text": ". Share 150 in the ratio "
+                "text": ". Since "
               },
               {
                 "type": "inline_math",
-                "latex": "2:3"
+                "latex": "a"
               },
               {
                 "type": "text",
-                "text": "."
+                "text": " is a whole number, what must be true of "
+              },
+              {
+                "type": "inline_math",
+                "latex": "d"
+              },
+              {
+                "type": "text",
+                "text": "? And how large can "
+              },
+              {
+                "type": "inline_math",
+                "latex": "d"
+              },
+              {
+                "type": "text",
+                "text": " be if "
+              },
+              {
+                "type": "inline_math",
+                "latex": "a\\ge20"
+              },
+              {
+                "type": "text",
+                "text": "?"
               }
             ]
           }
@@ -165,8 +155,20 @@
             "position": 1,
             "content": [
               {
-                "type": "display_math",
-                "latex": "a+b+c=300"
+                "type": "inline_math",
+                "latex": "a+(a+d)+\\dots+(a+5d)=6a+15d=360"
+              },
+              {
+                "type": "text",
+                "text": ", so "
+              },
+              {
+                "type": "inline_math",
+                "latex": "2a+5d=120"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ],
             "mark_type": "M",
@@ -176,8 +178,20 @@
             "position": 2,
             "content": [
               {
-                "type": "display_math",
-                "latex": "2(a+b)=300\\;\\Rightarrow\\;a+b=150"
+                "type": "inline_math",
+                "latex": "5d=120-2a"
+              },
+              {
+                "type": "text",
+                "text": " is even, so "
+              },
+              {
+                "type": "inline_math",
+                "latex": "d"
+              },
+              {
+                "type": "text",
+                "text": " is even."
               }
             ],
             "mark_type": "M",
@@ -187,8 +201,28 @@
             "position": 3,
             "content": [
               {
-                "type": "display_math",
-                "latex": "b=\\frac{3}{5}\\times150"
+                "type": "inline_math",
+                "latex": "a\\ge20"
+              },
+              {
+                "type": "text",
+                "text": " gives "
+              },
+              {
+                "type": "inline_math",
+                "latex": "5d\\le80"
+              },
+              {
+                "type": "text",
+                "text": ", so "
+              },
+              {
+                "type": "inline_math",
+                "latex": "d\\le16"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ],
             "mark_type": "M",
@@ -198,8 +232,12 @@
             "position": 4,
             "content": [
               {
-                "type": "display_math",
-                "latex": "90"
+                "type": "inline_math",
+                "latex": "d=2,4,6,\\dots,16"
+              },
+              {
+                "type": "text",
+                "text": ": 8 values."
               }
             ],
             "mark_type": "A",
@@ -213,15 +251,7 @@
         "prompt": [
           {
             "type": "text",
-            "text": "Find "
-          },
-          {
-            "type": "inline_math",
-            "latex": "c"
-          },
-          {
-            "type": "text",
-            "text": ", in degrees."
+            "text": "Find the largest that any one of the angles can be, in degrees."
           }
         ],
         "marks": 1,
@@ -230,8 +260,8 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "150",
-          "canonical_latex": "150",
+          "canonical_answer": "100",
+          "canonical_latex": "100",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
@@ -248,8 +278,20 @@
             "stage": 1,
             "content": [
               {
+                "type": "text",
+                "text": "The largest angle is "
+              },
+              {
                 "type": "inline_math",
-                "latex": "c=a+b"
+                "latex": "a+5d"
+              },
+              {
+                "type": "text",
+                "text": ". Use "
+              },
+              {
+                "type": "inline_math",
+                "latex": "2a+5d=120"
               },
               {
                 "type": "text",
@@ -262,11 +304,19 @@
             "content": [
               {
                 "type": "inline_math",
-                "latex": "60+90"
+                "latex": "a+5d=60+2.5d"
               },
               {
                 "type": "text",
-                "text": "."
+                "text": ": make "
+              },
+              {
+                "type": "inline_math",
+                "latex": "d"
+              },
+              {
+                "type": "text",
+                "text": " as large as possible."
               }
             ]
           }
@@ -276,11 +326,39 @@
             "position": 1,
             "content": [
               {
-                "type": "display_math",
-                "latex": "150"
+                "type": "inline_math",
+                "latex": "a+5d=60+2.5d"
+              },
+              {
+                "type": "text",
+                "text": ", largest when "
+              },
+              {
+                "type": "inline_math",
+                "latex": "d=16"
+              },
+              {
+                "type": "text",
+                "text": " ("
+              },
+              {
+                "type": "inline_math",
+                "latex": "a=20"
+              },
+              {
+                "type": "text",
+                "text": "): "
+              },
+              {
+                "type": "inline_math",
+                "latex": "100^\\circ"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ],
-            "mark_type": "B",
+            "mark_type": "A",
             "mark_value": 1
           }
         ]
@@ -298,7 +376,7 @@
       "authored_by": "Claude",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": null
+      "review_notes": "Rewritten on 20 Dec 2026 (stage 3, round 3) to be a genuine hard question; needs re-approval before publishing."
     }
   },
   {
@@ -310,15 +388,15 @@
     "school_level": "secondary_1",
     "topic_code": "G1",
     "primary_outcome": "1.2",
-    "title": "Bisectors of neighbouring angles",
-    "difficulty": 5,
+    "title": "Two bisectors in a straight line",
+    "difficulty": 4,
     "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
     "stem": [
       {
         "type": "text",
-        "text": "Three rays "
+        "text": "Four rays "
       },
       {
         "type": "inline_math",
@@ -334,7 +412,7 @@
       },
       {
         "type": "text",
-        "text": " and "
+        "text": ", "
       },
       {
         "type": "inline_math",
@@ -342,7 +420,15 @@
       },
       {
         "type": "text",
-        "text": " start from "
+        "text": " and "
+      },
+      {
+        "type": "inline_math",
+        "latex": "OD"
+      },
+      {
+        "type": "text",
+        "text": " go round the point "
       },
       {
         "type": "inline_math",
@@ -350,35 +436,11 @@
       },
       {
         "type": "text",
-        "text": ", with "
+        "text": " in that order, so "
       },
       {
         "type": "inline_math",
-        "latex": "OB"
-      },
-      {
-        "type": "text",
-        "text": " between "
-      },
-      {
-        "type": "inline_math",
-        "latex": "OA"
-      },
-      {
-        "type": "text",
-        "text": " and "
-      },
-      {
-        "type": "inline_math",
-        "latex": "OC"
-      },
-      {
-        "type": "text",
-        "text": ", and "
-      },
-      {
-        "type": "inline_math",
-        "latex": "\\angle AOB+\\angle BOC<360^\\circ"
+        "latex": "\\angle AOB+\\angle BOC+\\angle COD+\\angle DOA=360^\\circ"
       },
       {
         "type": "text",
@@ -410,11 +472,35 @@
       },
       {
         "type": "inline_math",
-        "latex": "\\angle BOC"
+        "latex": "\\angle COD"
       },
       {
         "type": "text",
-        "text": "."
+        "text": ", and "
+      },
+      {
+        "type": "inline_math",
+        "latex": "P"
+      },
+      {
+        "type": "text",
+        "text": ", "
+      },
+      {
+        "type": "inline_math",
+        "latex": "O"
+      },
+      {
+        "type": "text",
+        "text": " and "
+      },
+      {
+        "type": "inline_math",
+        "latex": "Q"
+      },
+      {
+        "type": "text",
+        "text": " lie on a straight line."
       }
     ],
     "parts": [
@@ -423,12 +509,8 @@
         "label": "a",
         "prompt": [
           {
-            "type": "text",
-            "text": "Given that "
-          },
-          {
             "type": "inline_math",
-            "latex": "\\angle AOB=110^\\circ"
+            "latex": "\\angle BOC=(3x+10)^\\circ"
           },
           {
             "type": "text",
@@ -436,127 +518,7 @@
           },
           {
             "type": "inline_math",
-            "latex": "\\angle BOC=130^\\circ"
-          },
-          {
-            "type": "text",
-            "text": ", find "
-          },
-          {
-            "type": "inline_math",
-            "latex": "\\angle POQ"
-          },
-          {
-            "type": "text",
-            "text": ", in degrees."
-          }
-        ],
-        "marks": 3,
-        "primary_outcome": "1.2",
-        "secondary_outcomes": [],
-        "response": {
-          "type": "numeric",
-          "comparison_mode": "exact_numeric",
-          "canonical_answer": "120",
-          "canonical_latex": "120",
-          "accepted_answers": [],
-          "absolute_tolerance": null,
-          "rounding_precision": null,
-          "unit": {
-            "canonical": "°",
-            "accepted": [
-              "°"
-            ],
-            "required": false
-          }
-        },
-        "hints": [
-          {
-            "stage": 1,
-            "content": [
-              {
-                "type": "inline_math",
-                "latex": "\\angle POQ=\\angle POB+\\angle BOQ"
-              },
-              {
-                "type": "text",
-                "text": "."
-              }
-            ]
-          },
-          {
-            "stage": 2,
-            "content": [
-              {
-                "type": "text",
-                "text": "Each part is half of its angle."
-              }
-            ]
-          }
-        ],
-        "solution": [
-          {
-            "position": 1,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "\\angle POB=55^\\circ"
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 1
-          },
-          {
-            "position": 2,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "\\angle BOQ=65^\\circ"
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 1
-          },
-          {
-            "position": 3,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "55+65=120"
-              }
-            ],
-            "mark_type": "A",
-            "mark_value": 1
-          }
-        ]
-      },
-      {
-        "position": 2,
-        "label": "b",
-        "prompt": [
-          {
-            "type": "text",
-            "text": "Now "
-          },
-          {
-            "type": "inline_math",
-            "latex": "\\angle AOB=x^\\circ"
-          },
-          {
-            "type": "text",
-            "text": ", "
-          },
-          {
-            "type": "inline_math",
-            "latex": "\\angle BOC=2x^\\circ"
-          },
-          {
-            "type": "text",
-            "text": " and "
-          },
-          {
-            "type": "inline_math",
-            "latex": "\\angle POQ=105^\\circ"
+            "latex": "\\angle DOA=(5x-30)^\\circ"
           },
           {
             "type": "text",
@@ -571,14 +533,14 @@
             "text": "."
           }
         ],
-        "marks": 2,
+        "marks": 3,
         "primary_outcome": "1.2",
         "secondary_outcomes": [],
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "70",
-          "canonical_latex": "70",
+          "canonical_answer": "20",
+          "canonical_latex": "20",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
@@ -589,12 +551,72 @@
             "stage": 1,
             "content": [
               {
+                "type": "text",
+                "text": "Let "
+              },
+              {
                 "type": "inline_math",
-                "latex": "\\angle POQ=\\frac{x}{2}+\\frac{2x}{2}"
+                "latex": "\\angle AOB=2p"
               },
               {
                 "type": "text",
-                "text": "."
+                "text": " and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\angle COD=2q"
+              },
+              {
+                "type": "text",
+                "text": ". Write "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\angle POQ"
+              },
+              {
+                "type": "text",
+                "text": " (through "
+              },
+              {
+                "type": "inline_math",
+                "latex": "B"
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "C"
+              },
+              {
+                "type": "text",
+                "text": ") and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\angle QOP"
+              },
+              {
+                "type": "text",
+                "text": " (through "
+              },
+              {
+                "type": "inline_math",
+                "latex": "D"
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "A"
+              },
+              {
+                "type": "text",
+                "text": ")."
               }
             ]
           },
@@ -603,15 +625,31 @@
             "content": [
               {
                 "type": "text",
-                "text": "Solve "
+                "text": "Both of these are "
               },
               {
                 "type": "inline_math",
-                "latex": "1.5x=105"
+                "latex": "180^\\circ"
               },
               {
                 "type": "text",
-                "text": "."
+                "text": ". What does that tell you about "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\angle BOC"
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\angle DOA"
+              },
+              {
+                "type": "text",
+                "text": "?"
               }
             ]
           }
@@ -621,8 +659,48 @@
             "position": 1,
             "content": [
               {
-                "type": "display_math",
-                "latex": "\\frac{x}{2}+x=105"
+                "type": "text",
+                "text": "Let "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\angle AOB=2p"
+              },
+              {
+                "type": "text",
+                "text": ", "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\angle COD=2q"
+              },
+              {
+                "type": "text",
+                "text": ". Going round through "
+              },
+              {
+                "type": "inline_math",
+                "latex": "B"
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "C"
+              },
+              {
+                "type": "text",
+                "text": ": "
+              },
+              {
+                "type": "inline_math",
+                "latex": "p+\\angle BOC+q=180^\\circ"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ],
             "mark_type": "M",
@@ -632,8 +710,63 @@
             "position": 2,
             "content": [
               {
-                "type": "display_math",
-                "latex": "x=70"
+                "type": "text",
+                "text": "Going round the other way through "
+              },
+              {
+                "type": "inline_math",
+                "latex": "D"
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "A"
+              },
+              {
+                "type": "text",
+                "text": ": "
+              },
+              {
+                "type": "inline_math",
+                "latex": "q+\\angle DOA+p=180^\\circ"
+              },
+              {
+                "type": "text",
+                "text": ". So "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\angle BOC=\\angle DOA"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 3,
+            "content": [
+              {
+                "type": "inline_math",
+                "latex": "3x+10=5x-30"
+              },
+              {
+                "type": "text",
+                "text": ", so "
+              },
+              {
+                "type": "inline_math",
+                "latex": "x=20"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ],
             "mark_type": "A",
@@ -642,24 +775,36 @@
         ]
       },
       {
-        "position": 3,
-        "label": "c",
+        "position": 2,
+        "label": "b",
         "prompt": [
           {
-            "type": "text",
-            "text": "For the angles in part (b), find the angle "
-          },
-          {
             "type": "inline_math",
-            "latex": "\\angle COA"
+            "latex": "\\angle AOB"
           },
           {
             "type": "text",
-            "text": " that does not contain "
+            "text": " is "
           },
           {
             "type": "inline_math",
-            "latex": "OB"
+            "latex": "40^\\circ"
+          },
+          {
+            "type": "text",
+            "text": " larger than "
+          },
+          {
+            "type": "inline_math",
+            "latex": "\\angle COD"
+          },
+          {
+            "type": "text",
+            "text": ". Find "
+          },
+          {
+            "type": "inline_math",
+            "latex": "\\angle COD"
           },
           {
             "type": "text",
@@ -672,8 +817,8 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "150",
-          "canonical_latex": "150",
+          "canonical_answer": "90",
+          "canonical_latex": "90",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
@@ -690,24 +835,12 @@
             "stage": 1,
             "content": [
               {
-                "type": "text",
-                "text": "The three angles around "
-              },
-              {
                 "type": "inline_math",
-                "latex": "O"
+                "latex": "\\angle BOC=\\angle DOA=70^\\circ"
               },
               {
                 "type": "text",
-                "text": " add up to "
-              },
-              {
-                "type": "inline_math",
-                "latex": "360^\\circ"
-              },
-              {
-                "type": "text",
-                "text": "."
+                "text": ". What is left for the other two angles?"
               }
             ]
           },
@@ -716,7 +849,7 @@
             "content": [
               {
                 "type": "inline_math",
-                "latex": "360-70-140"
+                "latex": "\\angle AOB+\\angle COD=220^\\circ"
               },
               {
                 "type": "text",
@@ -730,8 +863,12 @@
             "position": 1,
             "content": [
               {
-                "type": "display_math",
-                "latex": "\\angle AOB+\\angle BOC=210"
+                "type": "inline_math",
+                "latex": "\\angle AOB+\\angle COD=360^\\circ-70^\\circ-70^\\circ=220^\\circ"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ],
             "mark_type": "M",
@@ -741,8 +878,121 @@
             "position": 2,
             "content": [
               {
-                "type": "display_math",
-                "latex": "360-210=150"
+                "type": "inline_math",
+                "latex": "2\\angle COD+40^\\circ=220^\\circ"
+              },
+              {
+                "type": "text",
+                "text": ", so "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\angle COD=90^\\circ"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
+      },
+      {
+        "position": 3,
+        "label": "c",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "Find "
+          },
+          {
+            "type": "inline_math",
+            "latex": "\\angle POC"
+          },
+          {
+            "type": "text",
+            "text": ", in degrees."
+          }
+        ],
+        "marks": 2,
+        "primary_outcome": "1.2",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "135",
+          "canonical_latex": "135",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": {
+            "canonical": "°",
+            "accepted": [
+              "°"
+            ],
+            "required": false
+          }
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "inline_math",
+                "latex": "\\angle POC=\\angle POB+\\angle BOC"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "inline_math",
+                "latex": "\\angle AOB=130^\\circ"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "inline_math",
+                "latex": "\\angle AOB=130^\\circ"
+              },
+              {
+                "type": "text",
+                "text": ", so "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\angle POB=65^\\circ"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "inline_math",
+                "latex": "\\angle POC=65^\\circ+70^\\circ=135^\\circ"
               }
             ],
             "mark_type": "A",
@@ -763,7 +1013,7 @@
       "authored_by": "Claude",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": null
+      "review_notes": "Rewritten on 20 Dec 2026 (stage 3, round 3) to be a genuine hard question; needs re-approval before publishing."
     }
   },
   {
@@ -775,115 +1025,67 @@
     "school_level": "secondary_1",
     "topic_code": "G1",
     "primary_outcome": "1.3",
-    "title": "A line through a vertex",
-    "difficulty": 5,
+    "title": "Folding a strip of paper",
+    "difficulty": 4,
     "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
     "stem": [
       {
         "type": "text",
-        "text": "In triangle "
+        "text": "A long strip of paper has straight, parallel top and bottom edges. It is folded along a straight crease "
       },
       {
         "type": "inline_math",
-        "latex": "ABC"
+        "latex": "PQ"
       },
       {
         "type": "text",
-        "text": ", a straight line "
+        "text": ", with "
       },
       {
         "type": "inline_math",
-        "latex": "l"
+        "latex": "P"
       },
       {
         "type": "text",
-        "text": " is drawn through "
+        "text": " on the top edge and "
       },
       {
         "type": "inline_math",
-        "latex": "A"
+        "latex": "Q"
       },
       {
         "type": "text",
-        "text": ", parallel to "
+        "text": " on the bottom edge. The part of the strip to the right of "
       },
       {
         "type": "inline_math",
-        "latex": "BC"
+        "latex": "PQ"
       },
       {
         "type": "text",
-        "text": ". The angle between "
+        "text": " is folded over on top of the rest. After folding, the part of the top edge that was to the right of "
       },
       {
         "type": "inline_math",
-        "latex": "l"
+        "latex": "P"
       },
       {
         "type": "text",
-        "text": " and "
+        "text": " runs from "
       },
       {
         "type": "inline_math",
-        "latex": "AB"
+        "latex": "P"
       },
       {
         "type": "text",
-        "text": " (on the same side as "
+        "text": " down to the bottom edge, meeting it at "
       },
       {
         "type": "inline_math",
-        "latex": "B"
-      },
-      {
-        "type": "text",
-        "text": ") is "
-      },
-      {
-        "type": "inline_math",
-        "latex": "2x^\\circ"
-      },
-      {
-        "type": "text",
-        "text": ". The angle between "
-      },
-      {
-        "type": "inline_math",
-        "latex": "l"
-      },
-      {
-        "type": "text",
-        "text": " and "
-      },
-      {
-        "type": "inline_math",
-        "latex": "AC"
-      },
-      {
-        "type": "text",
-        "text": " (on the same side as "
-      },
-      {
-        "type": "inline_math",
-        "latex": "C"
-      },
-      {
-        "type": "text",
-        "text": ") is "
-      },
-      {
-        "type": "inline_math",
-        "latex": "3x^\\circ"
-      },
-      {
-        "type": "text",
-        "text": ". Also "
-      },
-      {
-        "type": "inline_math",
-        "latex": "\\angle BAC=(x+30)^\\circ"
+        "latex": "R"
       },
       {
         "type": "text",
@@ -897,15 +1099,23 @@
         "prompt": [
           {
             "type": "text",
-            "text": "Find "
+            "text": "The crease makes an acute angle of "
           },
           {
             "type": "inline_math",
-            "latex": "x"
+            "latex": "64^\\circ"
           },
           {
             "type": "text",
-            "text": "."
+            "text": " with each edge. Find "
+          },
+          {
+            "type": "inline_math",
+            "latex": "\\angle PRQ"
+          },
+          {
+            "type": "text",
+            "text": ", in degrees."
           }
         ],
         "marks": 3,
@@ -914,12 +1124,18 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "25",
-          "canonical_latex": "25",
+          "canonical_answer": "52",
+          "canonical_latex": "52",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
-          "unit": null
+          "unit": {
+            "canonical": "°",
+            "accepted": [
+              "°"
+            ],
+            "required": false
+          }
         },
         "hints": [
           {
@@ -927,23 +1143,15 @@
             "content": [
               {
                 "type": "text",
-                "text": "The three angles at "
+                "text": "Folding does not change angles. What is "
               },
               {
                 "type": "inline_math",
-                "latex": "A"
+                "latex": "\\angle QPR"
               },
               {
                 "type": "text",
-                "text": " lie along the straight line "
-              },
-              {
-                "type": "inline_math",
-                "latex": "l"
-              },
-              {
-                "type": "text",
-                "text": "."
+                "text": "?"
               }
             ]
           },
@@ -952,11 +1160,19 @@
             "content": [
               {
                 "type": "text",
-                "text": "Solve "
+                "text": "Use alternate angles to find "
               },
               {
                 "type": "inline_math",
-                "latex": "2x+(x+30)+3x=180"
+                "latex": "\\angle PQR"
+              },
+              {
+                "type": "text",
+                "text": ", then the angle sum of triangle "
+              },
+              {
+                "type": "inline_math",
+                "latex": "PQR"
               },
               {
                 "type": "text",
@@ -970,8 +1186,40 @@
             "position": 1,
             "content": [
               {
-                "type": "display_math",
-                "latex": "2x+(x+30)+3x=180"
+                "type": "text",
+                "text": "Before folding, the top edge to the right of "
+              },
+              {
+                "type": "inline_math",
+                "latex": "P"
+              },
+              {
+                "type": "text",
+                "text": " made "
+              },
+              {
+                "type": "inline_math",
+                "latex": "64^\\circ"
+              },
+              {
+                "type": "text",
+                "text": " with "
+              },
+              {
+                "type": "inline_math",
+                "latex": "PQ"
+              },
+              {
+                "type": "text",
+                "text": ", so after folding "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\angle QPR=64^\\circ"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ],
             "mark_type": "M",
@@ -981,8 +1229,16 @@
             "position": 2,
             "content": [
               {
-                "type": "display_math",
-                "latex": "6x=150"
+                "type": "text",
+                "text": "Alternate angles (the edges are parallel): "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\angle PQR=64^\\circ"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ],
             "mark_type": "M",
@@ -992,8 +1248,8 @@
             "position": 3,
             "content": [
               {
-                "type": "display_math",
-                "latex": "x=25"
+                "type": "inline_math",
+                "latex": "\\angle PRQ=180^\\circ-128^\\circ=52^\\circ"
               }
             ],
             "mark_type": "A",
@@ -1006,16 +1262,20 @@
         "label": "b",
         "prompt": [
           {
+            "type": "inline_math",
+            "latex": "PR=7.5"
+          },
+          {
             "type": "text",
-            "text": "Find "
+            "text": " cm. Find the length of "
           },
           {
             "type": "inline_math",
-            "latex": "\\angle ABC"
+            "latex": "QR"
           },
           {
             "type": "text",
-            "text": ", in degrees."
+            "text": ", in cm."
           }
         ],
         "marks": 2,
@@ -1024,15 +1284,15 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "50",
-          "canonical_latex": "50",
+          "canonical_answer": "7.5",
+          "canonical_latex": "7.5",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
           "unit": {
-            "canonical": "°",
+            "canonical": "cm",
             "accepted": [
-              "°"
+              "cm"
             ],
             "required": false
           }
@@ -1042,28 +1302,8 @@
             "stage": 1,
             "content": [
               {
-                "type": "inline_math",
-                "latex": "\\angle ABC"
-              },
-              {
                 "type": "text",
-                "text": " and the angle between "
-              },
-              {
-                "type": "inline_math",
-                "latex": "l"
-              },
-              {
-                "type": "text",
-                "text": " and "
-              },
-              {
-                "type": "inline_math",
-                "latex": "AB"
-              },
-              {
-                "type": "text",
-                "text": " are alternate angles."
+                "text": "Look at the two angles you found in part (a)."
               }
             ]
           },
@@ -1071,20 +1311,16 @@
             "stage": 2,
             "content": [
               {
-                "type": "inline_math",
-                "latex": "2x"
-              },
-              {
                 "type": "text",
-                "text": " with "
+                "text": "Triangle "
               },
               {
                 "type": "inline_math",
-                "latex": "x=25"
+                "latex": "PQR"
               },
               {
                 "type": "text",
-                "text": "."
+                "text": " has two equal angles."
               }
             ]
           }
@@ -1095,11 +1331,27 @@
             "content": [
               {
                 "type": "inline_math",
-                "latex": "\\angle ABC=2x"
+                "latex": "\\angle QPR=\\angle PQR"
               },
               {
                 "type": "text",
-                "text": " (alternate angles)."
+                "text": ", so triangle "
+              },
+              {
+                "type": "inline_math",
+                "latex": "PQR"
+              },
+              {
+                "type": "text",
+                "text": " is isosceles with "
+              },
+              {
+                "type": "inline_math",
+                "latex": "RP=RQ"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ],
             "mark_type": "M",
@@ -1109,8 +1361,12 @@
             "position": 2,
             "content": [
               {
-                "type": "display_math",
-                "latex": "50"
+                "type": "inline_math",
+                "latex": "QR=7.5"
+              },
+              {
+                "type": "text",
+                "text": " cm"
               }
             ],
             "mark_type": "A",
@@ -1123,28 +1379,24 @@
         "label": "c",
         "prompt": [
           {
-            "type": "inline_math",
-            "latex": "BC"
-          },
-          {
             "type": "text",
-            "text": " is extended beyond "
+            "text": "A second strip is folded in the same way, and this time "
           },
           {
             "type": "inline_math",
-            "latex": "C"
+            "latex": "\\angle PRQ"
           },
           {
             "type": "text",
-            "text": ". Find the exterior angle at "
+            "text": " is 4 times "
           },
           {
             "type": "inline_math",
-            "latex": "C"
+            "latex": "\\angle QPR"
           },
           {
             "type": "text",
-            "text": ", in degrees."
+            "text": ". Find the acute angle between the crease and the edges, in degrees."
           }
         ],
         "marks": 2,
@@ -1153,8 +1405,8 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "105",
-          "canonical_latex": "105",
+          "canonical_answer": "30",
+          "canonical_latex": "30",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
@@ -1171,12 +1423,24 @@
             "stage": 1,
             "content": [
               {
+                "type": "text",
+                "text": "Call the acute angle "
+              },
+              {
                 "type": "inline_math",
-                "latex": "\\angle ACB=3x=75^\\circ"
+                "latex": "\\theta"
               },
               {
                 "type": "text",
-                "text": " (alternate angles)."
+                "text": ". Part (a) shows "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\angle QPR=\\angle PQR=\\theta"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ]
           },
@@ -1185,11 +1449,11 @@
             "content": [
               {
                 "type": "text",
-                "text": "The exterior angle is "
+                "text": "Then "
               },
               {
                 "type": "inline_math",
-                "latex": "180-75"
+                "latex": "\\angle PRQ=180^\\circ-2\\theta"
               },
               {
                 "type": "text",
@@ -1203,8 +1467,8 @@
             "position": 1,
             "content": [
               {
-                "type": "display_math",
-                "latex": "\\angle ACB=75^\\circ"
+                "type": "inline_math",
+                "latex": "180-2\\theta=4\\theta"
               }
             ],
             "mark_type": "M",
@@ -1214,8 +1478,8 @@
             "position": 2,
             "content": [
               {
-                "type": "display_math",
-                "latex": "180-75=105"
+                "type": "inline_math",
+                "latex": "\\theta=30^\\circ"
               }
             ],
             "mark_type": "A",
@@ -1236,7 +1500,7 @@
       "authored_by": "Claude",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": null
+      "review_notes": "Rewritten on 20 Dec 2026 (stage 3, round 3) to be a genuine hard question; needs re-approval before publishing."
     }
   },
   {
@@ -1248,19 +1512,15 @@
     "school_level": "secondary_1",
     "topic_code": "G1",
     "primary_outcome": "1.4",
-    "title": "Angles in a rhombus",
+    "title": "Diagonals of a regular polygon",
     "difficulty": 4,
     "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
     "stem": [
       {
-        "type": "text",
-        "text": "In rhombus "
-      },
-      {
         "type": "inline_math",
-        "latex": "ABCD"
+        "latex": "A"
       },
       {
         "type": "text",
@@ -1268,7 +1528,15 @@
       },
       {
         "type": "inline_math",
-        "latex": "\\angle ABC=(2x+10)^\\circ"
+        "latex": "B"
+      },
+      {
+        "type": "text",
+        "text": ", "
+      },
+      {
+        "type": "inline_math",
+        "latex": "C"
       },
       {
         "type": "text",
@@ -1276,7 +1544,15 @@
       },
       {
         "type": "inline_math",
-        "latex": "\\angle BCD=(3x-5)^\\circ"
+        "latex": "D"
+      },
+      {
+        "type": "text",
+        "text": " are four consecutive vertices of a regular polygon, and "
+      },
+      {
+        "type": "inline_math",
+        "latex": "\\angle BAC=12^\\circ"
       },
       {
         "type": "text",
@@ -1290,15 +1566,7 @@
         "prompt": [
           {
             "type": "text",
-            "text": "Find "
-          },
-          {
-            "type": "inline_math",
-            "latex": "\\angle ABC"
-          },
-          {
-            "type": "text",
-            "text": ", in degrees."
+            "text": "How many sides does the polygon have?"
           }
         ],
         "marks": 3,
@@ -1307,54 +1575,28 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "80",
-          "canonical_latex": "80",
+          "canonical_answer": "15",
+          "canonical_latex": "15",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
-          "unit": {
-            "canonical": "°",
-            "accepted": [
-              "°"
-            ],
-            "required": false
-          }
+          "unit": null
         },
         "hints": [
           {
             "stage": 1,
             "content": [
               {
-                "type": "inline_math",
-                "latex": "AB\\parallel DC"
-              },
-              {
                 "type": "text",
-                "text": ", so "
+                "text": "Triangle "
               },
               {
                 "type": "inline_math",
-                "latex": "\\angle ABC"
+                "latex": "ABC"
               },
               {
                 "type": "text",
-                "text": " and "
-              },
-              {
-                "type": "inline_math",
-                "latex": "\\angle BCD"
-              },
-              {
-                "type": "text",
-                "text": " are interior angles adding up to "
-              },
-              {
-                "type": "inline_math",
-                "latex": "180^\\circ"
-              },
-              {
-                "type": "text",
-                "text": "."
+                "text": " is isosceles. Which two of its sides are equal?"
               }
             ]
           },
@@ -1363,15 +1605,23 @@
             "content": [
               {
                 "type": "text",
-                "text": "Solve "
+                "text": "Use "
               },
               {
                 "type": "inline_math",
-                "latex": "5x+5=180"
+                "latex": "\\angle BAC"
               },
               {
                 "type": "text",
-                "text": "."
+                "text": " to find "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\angle ABC"
+              },
+              {
+                "type": "text",
+                "text": ", the interior angle, and then the exterior angle."
               }
             ]
           }
@@ -1381,8 +1631,28 @@
             "position": 1,
             "content": [
               {
-                "type": "display_math",
-                "latex": "5x+5=180"
+                "type": "inline_math",
+                "latex": "AB=BC"
+              },
+              {
+                "type": "text",
+                "text": ", so "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\angle BCA=\\angle BAC=12^\\circ"
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\angle ABC=180^\\circ-24^\\circ=156^\\circ"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ],
             "mark_type": "M",
@@ -1392,8 +1662,16 @@
             "position": 2,
             "content": [
               {
-                "type": "display_math",
-                "latex": "x=35"
+                "type": "text",
+                "text": "Each exterior angle is "
+              },
+              {
+                "type": "inline_math",
+                "latex": "180^\\circ-156^\\circ=24^\\circ"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ],
             "mark_type": "M",
@@ -1403,8 +1681,12 @@
             "position": 3,
             "content": [
               {
-                "type": "display_math",
-                "latex": "2(35)+10=80"
+                "type": "inline_math",
+                "latex": "360\\div24=15"
+              },
+              {
+                "type": "text",
+                "text": " sides"
               }
             ],
             "mark_type": "A",
@@ -1418,7 +1700,7 @@
         "prompt": [
           {
             "type": "text",
-            "text": "The diagonal "
+            "text": "The diagonals "
           },
           {
             "type": "inline_math",
@@ -1426,15 +1708,23 @@
           },
           {
             "type": "text",
-            "text": " is drawn. Find "
+            "text": " and "
           },
           {
             "type": "inline_math",
-            "latex": "\\angle BAC"
+            "latex": "BD"
           },
           {
             "type": "text",
-            "text": ", in degrees."
+            "text": " cross at "
+          },
+          {
+            "type": "inline_math",
+            "latex": "X"
+          },
+          {
+            "type": "text",
+            "text": ". Find the acute angle between them, in degrees."
           }
         ],
         "marks": 2,
@@ -1443,8 +1733,8 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "50",
-          "canonical_latex": "50",
+          "canonical_answer": "24",
+          "canonical_latex": "24",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
@@ -1461,20 +1751,24 @@
             "stage": 1,
             "content": [
               {
-                "type": "inline_math",
-                "latex": "AB=BC"
-              },
-              {
                 "type": "text",
-                "text": ", so triangle "
+                "text": "Triangle "
               },
               {
                 "type": "inline_math",
-                "latex": "ABC"
+                "latex": "BCD"
               },
               {
                 "type": "text",
-                "text": " is isosceles."
+                "text": " is also isosceles. What is "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\angle CBD"
+              },
+              {
+                "type": "text",
+                "text": "?"
               }
             ]
           },
@@ -1483,11 +1777,11 @@
             "content": [
               {
                 "type": "text",
-                "text": "The base angles are "
+                "text": "Look at triangle "
               },
               {
                 "type": "inline_math",
-                "latex": "\\frac{180-80}{2}"
+                "latex": "BXC"
               },
               {
                 "type": "text",
@@ -1502,19 +1796,27 @@
             "content": [
               {
                 "type": "text",
-                "text": "Triangle "
+                "text": "By the same reasoning "
               },
               {
                 "type": "inline_math",
-                "latex": "ABC"
+                "latex": "\\angle CBD=12^\\circ"
               },
               {
                 "type": "text",
-                "text": " has "
+                "text": ", so in triangle "
               },
               {
                 "type": "inline_math",
-                "latex": "AB=BC"
+                "latex": "BXC"
+              },
+              {
+                "type": "text",
+                "text": ", "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\angle BXC=180^\\circ-12^\\circ-12^\\circ=156^\\circ"
               },
               {
                 "type": "text",
@@ -1528,8 +1830,16 @@
             "position": 2,
             "content": [
               {
-                "type": "display_math",
-                "latex": "\\frac{180-80}{2}=50"
+                "type": "text",
+                "text": "The acute angle is "
+              },
+              {
+                "type": "inline_math",
+                "latex": "180^\\circ-156^\\circ=24^\\circ"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ],
             "mark_type": "A",
@@ -1550,7 +1860,7 @@
       "authored_by": "Claude",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": null
+      "review_notes": "Rewritten on 20 Dec 2026 (stage 3, round 3) to be a genuine hard question; needs re-approval before publishing."
     }
   },
   {
@@ -1562,7 +1872,7 @@
     "school_level": "secondary_1",
     "topic_code": "G1",
     "primary_outcome": "1.4",
-    "title": "Three isosceles triangles in one",
+    "title": "One cut, two isosceles triangles",
     "difficulty": 5,
     "calculator_allowed": false,
     "question_type": "structured",
@@ -1586,31 +1896,7 @@
       },
       {
         "type": "text",
-        "text": ". The point "
-      },
-      {
-        "type": "inline_math",
-        "latex": "D"
-      },
-      {
-        "type": "text",
-        "text": " lies on "
-      },
-      {
-        "type": "inline_math",
-        "latex": "AC"
-      },
-      {
-        "type": "text",
-        "text": ", and "
-      },
-      {
-        "type": "inline_math",
-        "latex": "AD=BD=BC"
-      },
-      {
-        "type": "text",
-        "text": "."
+        "text": ". One straight cut through a vertex divides the triangle into two smaller triangles, and both of them are isosceles. Give each answer in degrees."
       }
     ],
     "parts": [
@@ -1620,7 +1906,31 @@
         "prompt": [
           {
             "type": "text",
-            "text": "Find "
+            "text": "The cut goes from "
+          },
+          {
+            "type": "inline_math",
+            "latex": "B"
+          },
+          {
+            "type": "text",
+            "text": " to a point "
+          },
+          {
+            "type": "inline_math",
+            "latex": "D"
+          },
+          {
+            "type": "text",
+            "text": " on "
+          },
+          {
+            "type": "inline_math",
+            "latex": "AC"
+          },
+          {
+            "type": "text",
+            "text": ". There are two possible values of "
           },
           {
             "type": "inline_math",
@@ -1628,7 +1938,7 @@
           },
           {
             "type": "text",
-            "text": ", in degrees."
+            "text": ". Find the larger one."
           }
         ],
         "marks": 4,
@@ -1660,11 +1970,27 @@
               },
               {
                 "type": "inline_math",
-                "latex": "\\angle BAC=x"
+                "latex": "\\angle BAC=a"
               },
               {
                 "type": "text",
-                "text": ". Triangle "
+                "text": ". In triangle "
+              },
+              {
+                "type": "inline_math",
+                "latex": "BDC"
+              },
+              {
+                "type": "text",
+                "text": ", "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\angle BDC"
+              },
+              {
+                "type": "text",
+                "text": " is an exterior angle of triangle "
               },
               {
                 "type": "inline_math",
@@ -1672,31 +1998,15 @@
               },
               {
                 "type": "text",
-                "text": " is isosceles with "
+                "text": ", so it is larger than "
               },
               {
                 "type": "inline_math",
-                "latex": "AD=BD"
+                "latex": "a"
               },
               {
                 "type": "text",
-                "text": ", so "
-              },
-              {
-                "type": "inline_math",
-                "latex": "\\angle ABD=x"
-              },
-              {
-                "type": "text",
-                "text": ", and the exterior angle "
-              },
-              {
-                "type": "inline_math",
-                "latex": "\\angle BDC=2x"
-              },
-              {
-                "type": "text",
-                "text": "."
+                "text": ". Which pairs of angles could be equal in each small triangle?"
               }
             ]
           },
@@ -1705,15 +2015,31 @@
             "content": [
               {
                 "type": "text",
-                "text": "Triangle "
+                "text": "Try "
               },
               {
                 "type": "inline_math",
-                "latex": "BDC"
+                "latex": "DA=DB"
               },
               {
                 "type": "text",
-                "text": " is isosceles with "
+                "text": " in triangle "
+              },
+              {
+                "type": "inline_math",
+                "latex": "ABD"
+              },
+              {
+                "type": "text",
+                "text": ", which gives "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\angle BDC=2a"
+              },
+              {
+                "type": "text",
+                "text": ", with either "
               },
               {
                 "type": "inline_math",
@@ -1721,19 +2047,19 @@
               },
               {
                 "type": "text",
-                "text": ", so "
+                "text": " or "
               },
               {
                 "type": "inline_math",
-                "latex": "\\angle BCD=2x"
+                "latex": "CB=CD"
               },
               {
                 "type": "text",
-                "text": ". And "
+                "text": " in triangle "
               },
               {
                 "type": "inline_math",
-                "latex": "\\angle ABC=\\angle ACB=2x"
+                "latex": "BDC"
               },
               {
                 "type": "text",
@@ -1747,8 +2073,12 @@
             "position": 1,
             "content": [
               {
+                "type": "text",
+                "text": "Let "
+              },
+              {
                 "type": "inline_math",
-                "latex": "\\angle ABD=x"
+                "latex": "\\angle BAC=a"
               },
               {
                 "type": "text",
@@ -1756,30 +2086,79 @@
               },
               {
                 "type": "inline_math",
-                "latex": "\\angle BDC=2x"
+                "latex": "\\angle C=90^\\circ-\\frac a2"
               },
               {
                 "type": "text",
-                "text": " (exterior angle)."
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 1
-          },
-          {
-            "position": 2,
-            "content": [
+                "text": ". The only choice for triangle "
+              },
               {
                 "type": "inline_math",
-                "latex": "BD=BC"
+                "latex": "ABD"
               },
               {
                 "type": "text",
-                "text": ", so "
+                "text": " that leads to an answer is "
               },
               {
                 "type": "inline_math",
-                "latex": "\\angle BCA=\\angle BDC=2x"
+                "latex": "DA=DB"
+              },
+              {
+                "type": "text",
+                "text": " ("
+              },
+              {
+                "type": "inline_math",
+                "latex": "BA=BD"
+              },
+              {
+                "type": "text",
+                "text": " leaves no isosceles triangle "
+              },
+              {
+                "type": "inline_math",
+                "latex": "BDC"
+              },
+              {
+                "type": "text",
+                "text": ", and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "AB=AD"
+              },
+              {
+                "type": "text",
+                "text": " puts "
+              },
+              {
+                "type": "inline_math",
+                "latex": "D"
+              },
+              {
+                "type": "text",
+                "text": " at "
+              },
+              {
+                "type": "inline_math",
+                "latex": "C"
+              },
+              {
+                "type": "text",
+                "text": "), so "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\angle ABD=a"
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\angle BDC=2a"
               },
               {
                 "type": "text",
@@ -1790,27 +2169,94 @@
             "mark_value": 1
           },
           {
+            "position": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "In triangle "
+              },
+              {
+                "type": "inline_math",
+                "latex": "BDC"
+              },
+              {
+                "type": "text",
+                "text": ", "
+              },
+              {
+                "type": "inline_math",
+                "latex": "CB=CD"
+              },
+              {
+                "type": "text",
+                "text": " gives "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\angle CBD=\\angle BDC=2a"
+              },
+              {
+                "type": "text",
+                "text": ", and the angle sum of triangle "
+              },
+              {
+                "type": "inline_math",
+                "latex": "BDC"
+              },
+              {
+                "type": "text",
+                "text": " then makes "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\angle BAC=\\frac{180}{7}^\\circ"
+              },
+              {
+                "type": "text",
+                "text": " (see part (b)). ("
+              },
+              {
+                "type": "inline_math",
+                "latex": "DB=DC"
+              },
+              {
+                "type": "text",
+                "text": " would need "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\angle BDC=180-2C=a"
+              },
+              {
+                "type": "text",
+                "text": ", not "
+              },
+              {
+                "type": "inline_math",
+                "latex": "2a"
+              },
+              {
+                "type": "text",
+                "text": ".)"
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
             "position": 3,
             "content": [
               {
                 "type": "inline_math",
-                "latex": "AB=AC"
+                "latex": "BD=BC"
               },
               {
                 "type": "text",
-                "text": ", so "
+                "text": " gives "
               },
               {
                 "type": "inline_math",
-                "latex": "\\angle ABC=2x"
-              },
-              {
-                "type": "text",
-                "text": "; in triangle "
-              },
-              {
-                "type": "inline_math",
-                "latex": "ABC"
+                "latex": "\\angle BDC=\\angle C"
               },
               {
                 "type": "text",
@@ -1818,7 +2264,15 @@
               },
               {
                 "type": "inline_math",
-                "latex": "x+2x+2x=180"
+                "latex": "2a=90-\\frac a2"
+              },
+              {
+                "type": "text",
+                "text": ", so "
+              },
+              {
+                "type": "inline_math",
+                "latex": "a=36"
               },
               {
                 "type": "text",
@@ -1832,8 +2286,16 @@
             "position": 4,
             "content": [
               {
-                "type": "display_math",
-                "latex": "x=36"
+                "type": "text",
+                "text": "The larger value is "
+              },
+              {
+                "type": "inline_math",
+                "latex": "36^\\circ"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ],
             "mark_type": "A",
@@ -1847,34 +2309,30 @@
         "prompt": [
           {
             "type": "text",
-            "text": "Find "
+            "text": "Find the smaller possible value of "
           },
           {
             "type": "inline_math",
-            "latex": "\\angle DBC"
+            "latex": "\\angle BAC"
           },
           {
             "type": "text",
-            "text": ", in degrees."
+            "text": " in part (a), as a fraction in its simplest form."
           }
         ],
         "marks": 2,
         "primary_outcome": "1.4",
         "secondary_outcomes": [],
         "response": {
-          "type": "numeric",
-          "comparison_mode": "exact_numeric",
-          "canonical_answer": "36",
-          "canonical_latex": "36",
-          "accepted_answers": [],
-          "absolute_tolerance": null,
-          "rounding_precision": null,
-          "unit": {
-            "canonical": "°",
-            "accepted": [
-              "°"
-            ],
-            "required": false
+          "type": "algebraic_expression",
+          "comparison_mode": "symbolic_equivalence",
+          "canonical_expression": "180/7",
+          "canonical_latex": "\\frac{180}{7}",
+          "variables": [],
+          "domain_constraints": [],
+          "accepted_equivalents": [],
+          "checker_config": {
+            "form": "simplest_fraction"
           }
         },
         "hints": [
@@ -1882,8 +2340,20 @@
             "stage": 1,
             "content": [
               {
+                "type": "text",
+                "text": "Look again at the case "
+              },
+              {
                 "type": "inline_math",
-                "latex": "\\angle DBC=\\angle ABC-\\angle ABD"
+                "latex": "CB=CD"
+              },
+              {
+                "type": "text",
+                "text": " in triangle "
+              },
+              {
+                "type": "inline_math",
+                "latex": "BDC"
               },
               {
                 "type": "text",
@@ -1895,8 +2365,36 @@
             "stage": 2,
             "content": [
               {
+                "type": "text",
+                "text": "The angles of triangle "
+              },
+              {
                 "type": "inline_math",
-                "latex": "72-36"
+                "latex": "BDC"
+              },
+              {
+                "type": "text",
+                "text": " are "
+              },
+              {
+                "type": "inline_math",
+                "latex": "2a"
+              },
+              {
+                "type": "text",
+                "text": ", "
+              },
+              {
+                "type": "inline_math",
+                "latex": "2a"
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "90-\\frac a2"
               },
               {
                 "type": "text",
@@ -1911,15 +2409,15 @@
             "content": [
               {
                 "type": "inline_math",
-                "latex": "\\angle ABC=72^\\circ"
+                "latex": "2a+2a+90-\\frac a2=180"
               },
               {
                 "type": "text",
-                "text": ", "
+                "text": ", so "
               },
               {
                 "type": "inline_math",
-                "latex": "\\angle ABD=36^\\circ"
+                "latex": "\\frac72a=90"
               },
               {
                 "type": "text",
@@ -1933,8 +2431,8 @@
             "position": 2,
             "content": [
               {
-                "type": "display_math",
-                "latex": "72-36=36"
+                "type": "inline_math",
+                "latex": "a=\\frac{180}{7}"
               }
             ],
             "mark_type": "A",
@@ -1948,15 +2446,39 @@
         "prompt": [
           {
             "type": "text",
-            "text": "Find "
+            "text": "Instead, the cut goes from "
           },
           {
             "type": "inline_math",
-            "latex": "\\angle ABC"
+            "latex": "A"
           },
           {
             "type": "text",
-            "text": ", in degrees."
+            "text": " to a point on "
+          },
+          {
+            "type": "inline_math",
+            "latex": "BC"
+          },
+          {
+            "type": "text",
+            "text": ", and "
+          },
+          {
+            "type": "inline_math",
+            "latex": "\\angle BAC"
+          },
+          {
+            "type": "text",
+            "text": " is obtuse. Find "
+          },
+          {
+            "type": "inline_math",
+            "latex": "\\angle BAC"
+          },
+          {
+            "type": "text",
+            "text": "."
           }
         ],
         "marks": 1,
@@ -1965,8 +2487,8 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "72",
-          "canonical_latex": "72",
+          "canonical_answer": "108",
+          "canonical_latex": "108",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
@@ -1984,11 +2506,35 @@
             "content": [
               {
                 "type": "text",
-                "text": "It is "
+                "text": "Let the cut be "
               },
               {
                 "type": "inline_math",
-                "latex": "2x"
+                "latex": "AD"
+              },
+              {
+                "type": "text",
+                "text": ". Try making triangle "
+              },
+              {
+                "type": "inline_math",
+                "latex": "ABD"
+              },
+              {
+                "type": "text",
+                "text": " have equal angles at "
+              },
+              {
+                "type": "inline_math",
+                "latex": "A"
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "B"
               },
               {
                 "type": "text",
@@ -2000,8 +2546,20 @@
             "stage": 2,
             "content": [
               {
+                "type": "text",
+                "text": "If "
+              },
+              {
                 "type": "inline_math",
-                "latex": "2\\times36"
+                "latex": "\\angle BAD=\\angle B"
+              },
+              {
+                "type": "text",
+                "text": ", then the other triangle must have "
+              },
+              {
+                "type": "inline_math",
+                "latex": "CA=CD"
               },
               {
                 "type": "text",
@@ -2015,11 +2573,67 @@
             "position": 1,
             "content": [
               {
-                "type": "display_math",
-                "latex": "72"
+                "type": "text",
+                "text": "With "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\angle BAD=\\angle B=b"
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "CA=CD"
+              },
+              {
+                "type": "text",
+                "text": ": "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\angle CAD=\\angle CDA=2b"
+              },
+              {
+                "type": "text",
+                "text": ", so "
+              },
+              {
+                "type": "inline_math",
+                "latex": "a=3b"
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "5b=180"
+              },
+              {
+                "type": "text",
+                "text": ": "
+              },
+              {
+                "type": "inline_math",
+                "latex": "b=36"
+              },
+              {
+                "type": "text",
+                "text": ", "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\angle BAC=108^\\circ"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ],
-            "mark_type": "B",
+            "mark_type": "A",
             "mark_value": 1
           }
         ]
@@ -2037,7 +2651,7 @@
       "authored_by": "Claude",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": null
+      "review_notes": "Rewritten on 20 Dec 2026 (stage 3, round 3) to be a genuine hard question; needs re-approval before publishing."
     }
   },
   {
@@ -2049,7 +2663,7 @@
     "school_level": "secondary_1",
     "topic_code": "G1",
     "primary_outcome": "1.5",
-    "title": "Angles of a kite",
+    "title": "A trapezium with three equal sides",
     "difficulty": 4,
     "calculator_allowed": false,
     "question_type": "structured",
@@ -2061,19 +2675,19 @@
       },
       {
         "type": "text",
-        "text": " is a kite with "
+        "text": " is a trapezium with "
       },
       {
         "type": "inline_math",
-        "latex": "AB=AD"
+        "latex": "AB"
       },
       {
         "type": "text",
-        "text": " and "
+        "text": " parallel to "
       },
       {
         "type": "inline_math",
-        "latex": "CB=CD"
+        "latex": "DC"
       },
       {
         "type": "text",
@@ -2081,35 +2695,19 @@
       },
       {
         "type": "inline_math",
-        "latex": "\\angle BAD=70^\\circ"
+        "latex": "AB=AD=BC=6"
       },
       {
         "type": "text",
-        "text": ", and "
+        "text": " cm and "
       },
       {
         "type": "inline_math",
-        "latex": "\\angle BCD"
+        "latex": "DC=12"
       },
       {
         "type": "text",
-        "text": " is "
-      },
-      {
-        "type": "inline_math",
-        "latex": "50^\\circ"
-      },
-      {
-        "type": "text",
-        "text": " less than twice "
-      },
-      {
-        "type": "inline_math",
-        "latex": "\\angle ABC"
-      },
-      {
-        "type": "text",
-        "text": "."
+        "text": " cm. Give each answer in degrees."
       }
     ],
     "parts": [
@@ -2123,216 +2721,14 @@
           },
           {
             "type": "inline_math",
-            "latex": "\\angle ABC"
+            "latex": "\\angle ADC"
           },
           {
             "type": "text",
-            "text": ", in degrees."
+            "text": "."
           }
         ],
         "marks": 3,
-        "primary_outcome": "1.5",
-        "secondary_outcomes": [],
-        "response": {
-          "type": "numeric",
-          "comparison_mode": "exact_numeric",
-          "canonical_answer": "85",
-          "canonical_latex": "85",
-          "accepted_answers": [],
-          "absolute_tolerance": null,
-          "rounding_precision": null,
-          "unit": {
-            "canonical": "°",
-            "accepted": [
-              "°"
-            ],
-            "required": false
-          }
-        },
-        "hints": [
-          {
-            "stage": 1,
-            "content": [
-              {
-                "type": "text",
-                "text": "In a kite, the angles between the unequal sides are equal: "
-              },
-              {
-                "type": "inline_math",
-                "latex": "\\angle ABC=\\angle ADC"
-              },
-              {
-                "type": "text",
-                "text": "."
-              }
-            ]
-          },
-          {
-            "stage": 2,
-            "content": [
-              {
-                "type": "text",
-                "text": "Let "
-              },
-              {
-                "type": "inline_math",
-                "latex": "\\angle ABC=b"
-              },
-              {
-                "type": "text",
-                "text": ": "
-              },
-              {
-                "type": "inline_math",
-                "latex": "70+2b+(2b-50)=360"
-              },
-              {
-                "type": "text",
-                "text": "."
-              }
-            ]
-          }
-        ],
-        "solution": [
-          {
-            "position": 1,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "70+b+b+(2b-50)=360"
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 1
-          },
-          {
-            "position": 2,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "4b=340"
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 1
-          },
-          {
-            "position": 3,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "b=85"
-              }
-            ],
-            "mark_type": "A",
-            "mark_value": 1
-          }
-        ]
-      },
-      {
-        "position": 2,
-        "label": "b",
-        "prompt": [
-          {
-            "type": "text",
-            "text": "Find "
-          },
-          {
-            "type": "inline_math",
-            "latex": "\\angle BCD"
-          },
-          {
-            "type": "text",
-            "text": ", in degrees."
-          }
-        ],
-        "marks": 1,
-        "primary_outcome": "1.5",
-        "secondary_outcomes": [],
-        "response": {
-          "type": "numeric",
-          "comparison_mode": "exact_numeric",
-          "canonical_answer": "120",
-          "canonical_latex": "120",
-          "accepted_answers": [],
-          "absolute_tolerance": null,
-          "rounding_precision": null,
-          "unit": {
-            "canonical": "°",
-            "accepted": [
-              "°"
-            ],
-            "required": false
-          }
-        },
-        "hints": [
-          {
-            "stage": 1,
-            "content": [
-              {
-                "type": "inline_math",
-                "latex": "2b-50"
-              },
-              {
-                "type": "text",
-                "text": "."
-              }
-            ]
-          },
-          {
-            "stage": 2,
-            "content": [
-              {
-                "type": "inline_math",
-                "latex": "170-50"
-              },
-              {
-                "type": "text",
-                "text": "."
-              }
-            ]
-          }
-        ],
-        "solution": [
-          {
-            "position": 1,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "120"
-              }
-            ],
-            "mark_type": "B",
-            "mark_value": 1
-          }
-        ]
-      },
-      {
-        "position": 3,
-        "label": "c",
-        "prompt": [
-          {
-            "type": "text",
-            "text": "The diagonal "
-          },
-          {
-            "type": "inline_math",
-            "latex": "AC"
-          },
-          {
-            "type": "text",
-            "text": " is drawn. Find "
-          },
-          {
-            "type": "inline_math",
-            "latex": "\\angle ACB"
-          },
-          {
-            "type": "text",
-            "text": ", in degrees."
-          }
-        ],
-        "marks": 1,
         "primary_outcome": "1.5",
         "secondary_outcomes": [],
         "response": {
@@ -2357,15 +2753,31 @@
             "content": [
               {
                 "type": "text",
-                "text": "The diagonal "
+                "text": "Mark the midpoint "
               },
               {
                 "type": "inline_math",
-                "latex": "AC"
+                "latex": "M"
               },
               {
                 "type": "text",
-                "text": " is a line of symmetry of the kite."
+                "text": " of "
+              },
+              {
+                "type": "inline_math",
+                "latex": "DC"
+              },
+              {
+                "type": "text",
+                "text": ". What kind of quadrilateral is "
+              },
+              {
+                "type": "inline_math",
+                "latex": "ABCM"
+              },
+              {
+                "type": "text",
+                "text": "?"
               }
             ]
           },
@@ -2373,12 +2785,24 @@
             "stage": 2,
             "content": [
               {
+                "type": "inline_math",
+                "latex": "ABCM"
+              },
+              {
                 "type": "text",
-                "text": "It bisects "
+                "text": " has a pair of equal parallel sides. What does that tell you about "
               },
               {
                 "type": "inline_math",
-                "latex": "\\angle BCD"
+                "latex": "AM"
+              },
+              {
+                "type": "text",
+                "text": "? Then look at triangle "
+              },
+              {
+                "type": "inline_math",
+                "latex": "ADM"
               },
               {
                 "type": "text",
@@ -2392,163 +2816,56 @@
             "position": 1,
             "content": [
               {
-                "type": "display_math",
-                "latex": "120\\div2=60"
-              }
-            ],
-            "mark_type": "B",
-            "mark_value": 1
-          }
-        ]
-      }
-    ],
-    "total_marks": 5,
-    "assets": [],
-    "provenance": {
-      "authoring_method": "original_generated",
-      "style_references": [
-        "Approved December maths pilot",
-        "Singapore Sec 2 Express end-of-year paper style (structure only; no items copied)"
-      ],
-      "created_at": "2026-12-15T00:00:00Z",
-      "authored_by": "Claude",
-      "reviewed_at": null,
-      "reviewed_by": null,
-      "review_notes": null
-    }
-  },
-  {
-    "schema_version": "1.0.0",
-    "revision": 1,
-    "stable_key": "g1-l4-721",
-    "bank_key": "g3-sec1-g1-v1",
-    "curriculum_version": "g3_math_v1_draft",
-    "school_level": "secondary_1",
-    "topic_code": "G1",
-    "primary_outcome": "1.6",
-    "title": "A pentagon's angles",
-    "difficulty": 4,
-    "calculator_allowed": false,
-    "question_type": "structured",
-    "status": "draft",
-    "stem": [
-      {
-        "type": "text",
-        "text": "The interior angles of a pentagon are "
-      },
-      {
-        "type": "inline_math",
-        "latex": "x^\\circ"
-      },
-      {
-        "type": "text",
-        "text": ", "
-      },
-      {
-        "type": "inline_math",
-        "latex": "(x+10)^\\circ"
-      },
-      {
-        "type": "text",
-        "text": ", "
-      },
-      {
-        "type": "inline_math",
-        "latex": "(x+20)^\\circ"
-      },
-      {
-        "type": "text",
-        "text": ", "
-      },
-      {
-        "type": "inline_math",
-        "latex": "(x+30)^\\circ"
-      },
-      {
-        "type": "text",
-        "text": " and "
-      },
-      {
-        "type": "inline_math",
-        "latex": "(x+40)^\\circ"
-      },
-      {
-        "type": "text",
-        "text": "."
-      }
-    ],
-    "parts": [
-      {
-        "position": 1,
-        "label": "a",
-        "prompt": [
-          {
-            "type": "text",
-            "text": "Find the largest interior angle, in degrees."
-          }
-        ],
-        "marks": 3,
-        "primary_outcome": "1.6",
-        "secondary_outcomes": [],
-        "response": {
-          "type": "numeric",
-          "comparison_mode": "exact_numeric",
-          "canonical_answer": "128",
-          "canonical_latex": "128",
-          "accepted_answers": [],
-          "absolute_tolerance": null,
-          "rounding_precision": null,
-          "unit": {
-            "canonical": "°",
-            "accepted": [
-              "°"
-            ],
-            "required": false
-          }
-        },
-        "hints": [
-          {
-            "stage": 1,
-            "content": [
-              {
                 "type": "text",
-                "text": "The interior angles of a pentagon add up to "
+                "text": "Let "
               },
               {
                 "type": "inline_math",
-                "latex": "3\\times180=540^\\circ"
+                "latex": "M"
               },
               {
                 "type": "text",
-                "text": "."
-              }
-            ]
-          },
-          {
-            "stage": 2,
-            "content": [
-              {
-                "type": "text",
-                "text": "Solve "
+                "text": " be the midpoint of "
               },
               {
                 "type": "inline_math",
-                "latex": "5x+100=540"
+                "latex": "DC"
               },
               {
                 "type": "text",
-                "text": "."
-              }
-            ]
-          }
-        ],
-        "solution": [
-          {
-            "position": 1,
-            "content": [
+                "text": ". "
+              },
               {
-                "type": "display_math",
-                "latex": "5x+100=540"
+                "type": "inline_math",
+                "latex": "MC=6=AB"
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "MC\\parallel AB"
+              },
+              {
+                "type": "text",
+                "text": ", so "
+              },
+              {
+                "type": "inline_math",
+                "latex": "ABCM"
+              },
+              {
+                "type": "text",
+                "text": " is a parallelogram and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "AM=BC=6"
+              },
+              {
+                "type": "text",
+                "text": " cm."
               }
             ],
             "mark_type": "M",
@@ -2558,8 +2875,24 @@
             "position": 2,
             "content": [
               {
-                "type": "display_math",
-                "latex": "x=88"
+                "type": "text",
+                "text": "Triangle "
+              },
+              {
+                "type": "inline_math",
+                "latex": "ADM"
+              },
+              {
+                "type": "text",
+                "text": " has "
+              },
+              {
+                "type": "inline_math",
+                "latex": "AD=DM=AM=6"
+              },
+              {
+                "type": "text",
+                "text": " cm, so it is equilateral."
               }
             ],
             "mark_type": "M",
@@ -2569,8 +2902,8 @@
             "position": 3,
             "content": [
               {
-                "type": "display_math",
-                "latex": "88+40=128"
+                "type": "inline_math",
+                "latex": "\\angle ADC=60^\\circ"
               }
             ],
             "mark_type": "A",
@@ -2584,17 +2917,25 @@
         "prompt": [
           {
             "type": "text",
-            "text": "Find the exterior angle at the vertex with the smallest interior angle, in degrees."
+            "text": "Find "
+          },
+          {
+            "type": "inline_math",
+            "latex": "\\angle DAC"
+          },
+          {
+            "type": "text",
+            "text": "."
           }
         ],
-        "marks": 2,
-        "primary_outcome": "1.6",
+        "marks": 1,
+        "primary_outcome": "1.5",
         "secondary_outcomes": [],
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "92",
-          "canonical_latex": "92",
+          "canonical_answer": "90",
+          "canonical_latex": "90",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
@@ -2612,15 +2953,15 @@
             "content": [
               {
                 "type": "text",
-                "text": "The smallest interior angle is "
+                "text": "Triangle "
               },
               {
                 "type": "inline_math",
-                "latex": "88^\\circ"
+                "latex": "AMC"
               },
               {
                 "type": "text",
-                "text": "."
+                "text": " is isosceles too."
               }
             ]
           },
@@ -2628,12 +2969,8 @@
             "stage": 2,
             "content": [
               {
-                "type": "text",
-                "text": "Interior + exterior "
-              },
-              {
                 "type": "inline_math",
-                "latex": "=180^\\circ"
+                "latex": "\\angle AMC=120^\\circ"
               },
               {
                 "type": "text",
@@ -2647,27 +2984,146 @@
             "position": 1,
             "content": [
               {
+                "type": "inline_math",
+                "latex": "MA=MC"
+              },
+              {
                 "type": "text",
-                "text": "Smallest angle "
+                "text": " and "
               },
               {
                 "type": "inline_math",
-                "latex": "=88^\\circ"
+                "latex": "\\angle AMC=120^\\circ"
+              },
+              {
+                "type": "text",
+                "text": ", so "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\angle MAC=30^\\circ"
+              },
+              {
+                "type": "text",
+                "text": "; "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\angle DAC=60^\\circ+30^\\circ=90^\\circ"
               },
               {
                 "type": "text",
                 "text": "."
               }
             ],
-            "mark_type": "M",
+            "mark_type": "A",
             "mark_value": 1
+          }
+        ]
+      },
+      {
+        "position": 3,
+        "label": "c",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "Find "
           },
           {
-            "position": 2,
+            "type": "inline_math",
+            "latex": "\\angle ACB"
+          },
+          {
+            "type": "text",
+            "text": "."
+          }
+        ],
+        "marks": 1,
+        "primary_outcome": "1.5",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "30",
+          "canonical_latex": "30",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": {
+            "canonical": "°",
+            "accepted": [
+              "°"
+            ],
+            "required": false
+          }
+        },
+        "hints": [
+          {
+            "stage": 1,
             "content": [
               {
-                "type": "display_math",
-                "latex": "180-88=92"
+                "type": "inline_math",
+                "latex": "\\angle ABC=180^\\circ-\\angle BCD"
+              },
+              {
+                "type": "text",
+                "text": ", and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "BA=BC"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "By symmetry "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\angle BCD=60^\\circ"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "inline_math",
+                "latex": "\\angle ABC=120^\\circ"
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "BA=BC"
+              },
+              {
+                "type": "text",
+                "text": ", so "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\angle ACB=\\frac{180^\\circ-120^\\circ}{2}=30^\\circ"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ],
             "mark_type": "A",
@@ -2688,7 +3144,267 @@
       "authored_by": "Claude",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": null
+      "review_notes": "Rewritten on 20 Dec 2026 (stage 3, round 3) to be a genuine hard question; needs re-approval before publishing."
+    }
+  },
+  {
+    "schema_version": "1.0.0",
+    "revision": 1,
+    "stable_key": "g1-l4-721",
+    "bank_key": "g3-sec1-g1-v1",
+    "curriculum_version": "g3_math_v1_draft",
+    "school_level": "secondary_1",
+    "topic_code": "G1",
+    "primary_outcome": "1.6",
+    "title": "Angles going up by five",
+    "difficulty": 4,
+    "calculator_allowed": false,
+    "question_type": "structured",
+    "status": "draft",
+    "stem": [
+      {
+        "type": "text",
+        "text": "The interior angles of a convex polygon, arranged in order of size, start at "
+      },
+      {
+        "type": "inline_math",
+        "latex": "120^\\circ"
+      },
+      {
+        "type": "text",
+        "text": " and each is "
+      },
+      {
+        "type": "inline_math",
+        "latex": "5^\\circ"
+      },
+      {
+        "type": "text",
+        "text": " larger than the one before."
+      }
+    ],
+    "parts": [
+      {
+        "position": 1,
+        "label": "a",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "How many sides does the polygon have?"
+          }
+        ],
+        "marks": 3,
+        "primary_outcome": "1.6",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "9",
+          "canonical_latex": "9",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": null
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Work with the exterior angles instead of the interior ones."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "The exterior angles start at "
+              },
+              {
+                "type": "inline_math",
+                "latex": "60^\\circ"
+              },
+              {
+                "type": "text",
+                "text": " and go down by "
+              },
+              {
+                "type": "inline_math",
+                "latex": "5^\\circ"
+              },
+              {
+                "type": "text",
+                "text": ". What must they add up to?"
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "The exterior angles are "
+              },
+              {
+                "type": "inline_math",
+                "latex": "60^\\circ,55^\\circ,50^\\circ,\\dots"
+              },
+              {
+                "type": "text",
+                "text": ", and they add up to "
+              },
+              {
+                "type": "inline_math",
+                "latex": "360^\\circ"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "inline_math",
+                "latex": "60+55+50+45+40+35+30+25+20=360"
+              },
+              {
+                "type": "text",
+                "text": " (the polygon is convex, so every exterior angle is positive)."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 3,
+            "content": [
+              {
+                "type": "text",
+                "text": "9 sides"
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
+      },
+      {
+        "position": 2,
+        "label": "b",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "Find its largest interior angle, in degrees."
+          }
+        ],
+        "marks": 2,
+        "primary_outcome": "1.6",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "160",
+          "canonical_latex": "160",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": {
+            "canonical": "°",
+            "accepted": [
+              "°"
+            ],
+            "required": false
+          }
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Which exterior angle is the smallest?"
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Interior angle "
+              },
+              {
+                "type": "inline_math",
+                "latex": "=180^\\circ-"
+              },
+              {
+                "type": "text",
+                "text": " exterior angle."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "The smallest exterior angle is "
+              },
+              {
+                "type": "inline_math",
+                "latex": "20^\\circ"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Largest interior angle "
+              },
+              {
+                "type": "inline_math",
+                "latex": "=160^\\circ"
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
+      }
+    ],
+    "total_marks": 5,
+    "assets": [],
+    "provenance": {
+      "authoring_method": "original_generated",
+      "style_references": [
+        "Approved December maths pilot",
+        "Singapore Sec 2 Express end-of-year paper style (structure only; no items copied)"
+      ],
+      "created_at": "2026-12-15T00:00:00Z",
+      "authored_by": "Claude",
+      "reviewed_at": null,
+      "reviewed_by": null,
+      "review_notes": "Rewritten on 20 Dec 2026 (stage 3, round 3) to be a genuine hard question; needs re-approval before publishing."
     }
   },
   {

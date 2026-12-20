@@ -7,7 +7,7 @@
   "school_level": "secondary_1",
   "topic_code": "G1",
   "primary_outcome": "1.4",
-  "title": "A chain of isosceles triangles",
+  "title": "Equal steps between two rays",
   "difficulty": 5,
   "calculator_allowed": false,
   "question_type": "structured",
@@ -15,47 +15,87 @@
   "stem": [
     {
       "type": "text",
-      "text": "In triangle "
+      "text": "Two straight rays "
     },
     {
       "type": "inline_math",
-      "latex": "ABC"
+      "latex": "OX"
     },
     {
       "type": "text",
-      "text": ", "
+      "text": " and "
     },
     {
       "type": "inline_math",
-      "latex": "AB=AC"
+      "latex": "OY"
     },
     {
       "type": "text",
-      "text": ". The point "
+      "text": " start from "
     },
     {
       "type": "inline_math",
-      "latex": "D"
+      "latex": "O"
     },
     {
       "type": "text",
-      "text": " is on "
+      "text": ", with "
     },
     {
       "type": "inline_math",
-      "latex": "AC"
+      "latex": "\\angle XOY=x^\\circ"
     },
     {
       "type": "text",
-      "text": " such that "
+      "text": ". Points "
     },
     {
       "type": "inline_math",
-      "latex": "AD=DB=BC"
+      "latex": "P_1,P_3,P_5,\\dots"
     },
     {
       "type": "text",
-      "text": ". Give each answer in degrees."
+      "text": " are marked on "
+    },
+    {
+      "type": "inline_math",
+      "latex": "OX"
+    },
+    {
+      "type": "text",
+      "text": " and "
+    },
+    {
+      "type": "inline_math",
+      "latex": "P_2,P_4,\\dots"
+    },
+    {
+      "type": "text",
+      "text": " on "
+    },
+    {
+      "type": "inline_math",
+      "latex": "OY"
+    },
+    {
+      "type": "text",
+      "text": ", so that "
+    },
+    {
+      "type": "inline_math",
+      "latex": "OP_1=P_1P_2=P_2P_3=P_3P_4=\\dots"
+    },
+    {
+      "type": "text",
+      "text": ", each new point being further from "
+    },
+    {
+      "type": "inline_math",
+      "latex": "O"
+    },
+    {
+      "type": "text",
+      "text": " than the last point on its ray. Points are added for as long as this is possible."
     }
   ],
   "parts": [
@@ -65,15 +105,23 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Find "
+          "text": "Given "
         },
         {
           "type": "inline_math",
-          "latex": "\\angle BAC"
+          "latex": "x=20"
         },
         {
           "type": "text",
-          "text": "."
+          "text": ", find "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\angle P_1P_2P_3"
+        },
+        {
+          "type": "text",
+          "text": ", in degrees."
         }
       ],
       "marks": 3,
@@ -82,12 +130,18 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "36",
-        "canonical_latex": "36",
+        "canonical_answer": "100",
+        "canonical_latex": "100",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
-        "unit": null
+        "unit": {
+          "canonical": "°",
+          "accepted": [
+            "°"
+          ],
+          "required": false
+        }
       },
       "hints": [
         {
@@ -95,39 +149,15 @@
           "content": [
             {
               "type": "text",
-              "text": "Let "
+              "text": "Triangle "
             },
             {
               "type": "inline_math",
-              "latex": "\\angle BAC=a^\\circ"
+              "latex": "OP_1P_2"
             },
             {
               "type": "text",
-              "text": ". Triangles "
-            },
-            {
-              "type": "inline_math",
-              "latex": "ADB"
-            },
-            {
-              "type": "text",
-              "text": ", "
-            },
-            {
-              "type": "inline_math",
-              "latex": "BDC"
-            },
-            {
-              "type": "text",
-              "text": " and "
-            },
-            {
-              "type": "inline_math",
-              "latex": "ABC"
-            },
-            {
-              "type": "text",
-              "text": " are all isosceles."
+              "text": " is isosceles. Which angles are equal?"
             }
           ]
         },
@@ -135,44 +165,32 @@
           "stage": 2,
           "content": [
             {
-              "type": "inline_math",
-              "latex": "\\angle BDC"
-            },
-            {
               "type": "text",
-              "text": " is an exterior angle of triangle "
+              "text": "Use the exterior angle of triangle "
             },
             {
               "type": "inline_math",
-              "latex": "ADB"
+              "latex": "OP_1P_2"
             },
             {
               "type": "text",
-              "text": ", so it equals "
+              "text": " at "
             },
             {
               "type": "inline_math",
-              "latex": "2a^\\circ"
+              "latex": "P_1"
             },
             {
               "type": "text",
-              "text": ". Then write every angle of triangle "
+              "text": ", then triangle "
             },
             {
               "type": "inline_math",
-              "latex": "ABC"
+              "latex": "P_1P_2P_3"
             },
             {
               "type": "text",
-              "text": " in terms of "
-            },
-            {
-              "type": "inline_math",
-              "latex": "a"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": ", which is also isosceles."
             }
           ]
         }
@@ -185,7 +203,7 @@
           "content": [
             {
               "type": "inline_math",
-              "latex": "AD=DB"
+              "latex": "P_1O=P_1P_2"
             },
             {
               "type": "text",
@@ -193,15 +211,15 @@
             },
             {
               "type": "inline_math",
-              "latex": "\\angle ABD=a"
+              "latex": "\\angle P_1P_2O=20^\\circ"
             },
             {
               "type": "text",
-              "text": " and the exterior angle "
+              "text": ", and the exterior angle "
             },
             {
               "type": "inline_math",
-              "latex": "\\angle BDC=2a"
+              "latex": "\\angle P_2P_1P_3=20^\\circ+20^\\circ=40^\\circ"
             },
             {
               "type": "text",
@@ -216,7 +234,7 @@
           "content": [
             {
               "type": "inline_math",
-              "latex": "DB=BC"
+              "latex": "P_2P_1=P_2P_3"
             },
             {
               "type": "text",
@@ -224,31 +242,7 @@
             },
             {
               "type": "inline_math",
-              "latex": "\\angle BCD=2a"
-            },
-            {
-              "type": "text",
-              "text": ". "
-            },
-            {
-              "type": "inline_math",
-              "latex": "AB=AC"
-            },
-            {
-              "type": "text",
-              "text": ", so "
-            },
-            {
-              "type": "inline_math",
-              "latex": "\\angle ABC=2a"
-            },
-            {
-              "type": "text",
-              "text": ". Hence "
-            },
-            {
-              "type": "inline_math",
-              "latex": "a+2a+2a=180"
+              "latex": "\\angle P_2P_3P_1=40^\\circ"
             },
             {
               "type": "text",
@@ -262,8 +256,8 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "a=36"
+              "type": "inline_math",
+              "latex": "\\angle P_1P_2P_3=180^\\circ-80^\\circ=100^\\circ"
             }
           ]
         }
@@ -275,15 +269,23 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Find "
+          "text": "Given "
         },
         {
           "type": "inline_math",
-          "latex": "\\angle DBC"
+          "latex": "x=20"
         },
         {
           "type": "text",
-          "text": "."
+          "text": ", find "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\angle P_2P_3P_4"
+        },
+        {
+          "type": "text",
+          "text": ", in degrees."
         }
       ],
       "marks": 1,
@@ -292,108 +294,18 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "36",
-        "canonical_latex": "36",
+        "canonical_answer": "60",
+        "canonical_latex": "60",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
-        "unit": null
-      },
-      "hints": [
-        {
-          "stage": 1,
-          "content": [
-            {
-              "type": "inline_math",
-              "latex": "\\angle DBC=\\angle ABC-\\angle ABD"
-            },
-            {
-              "type": "text",
-              "text": "."
-            }
-          ]
-        },
-        {
-          "stage": 2,
-          "content": [
-            {
-              "type": "text",
-              "text": "Use your value from (a)."
-            }
-          ]
+        "unit": {
+          "canonical": "°",
+          "accepted": [
+            "°"
+          ],
+          "required": false
         }
-      ],
-      "solution": [
-        {
-          "position": 1,
-          "mark_type": "B",
-          "mark_value": 1,
-          "content": [
-            {
-              "type": "display_math",
-              "latex": "\\angle DBC=72^\\circ-36^\\circ=36^\\circ"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "position": 3,
-      "label": "c",
-      "prompt": [
-        {
-          "type": "inline_math",
-          "latex": "BC"
-        },
-        {
-          "type": "text",
-          "text": " is extended beyond "
-        },
-        {
-          "type": "inline_math",
-          "latex": "C"
-        },
-        {
-          "type": "text",
-          "text": " to the point "
-        },
-        {
-          "type": "inline_math",
-          "latex": "E"
-        },
-        {
-          "type": "text",
-          "text": " such that "
-        },
-        {
-          "type": "inline_math",
-          "latex": "CE=CD"
-        },
-        {
-          "type": "text",
-          "text": ". Find "
-        },
-        {
-          "type": "inline_math",
-          "latex": "\\angle CED"
-        },
-        {
-          "type": "text",
-          "text": "."
-        }
-      ],
-      "marks": 2,
-      "primary_outcome": "1.4",
-      "secondary_outcomes": [],
-      "response": {
-        "type": "numeric",
-        "comparison_mode": "exact_numeric",
-        "canonical_answer": "36",
-        "canonical_latex": "36",
-        "accepted_answers": [],
-        "absolute_tolerance": null,
-        "rounding_precision": null,
-        "unit": null
       },
       "hints": [
         {
@@ -405,15 +317,15 @@
             },
             {
               "type": "inline_math",
-              "latex": "\\angle DCE"
+              "latex": "\\angle P_3P_2P_4"
             },
             {
               "type": "text",
-              "text": " from angles on a straight line at "
+              "text": " from the straight line "
             },
             {
               "type": "inline_math",
-              "latex": "C"
+              "latex": "OY"
             },
             {
               "type": "text",
@@ -430,15 +342,131 @@
             },
             {
               "type": "inline_math",
-              "latex": "CDE"
+              "latex": "P_2P_3P_4"
             },
             {
               "type": "text",
-              "text": " is isosceles with "
+              "text": " is isosceles."
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "mark_type": "A",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "inline_math",
+              "latex": "\\angle P_3P_2P_4=180^\\circ-20^\\circ-100^\\circ=60^\\circ"
+            },
+            {
+              "type": "text",
+              "text": "; the base angles are "
             },
             {
               "type": "inline_math",
-              "latex": "CE=CD"
+              "latex": "60^\\circ"
+            },
+            {
+              "type": "text",
+              "text": ", so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\angle P_2P_3P_4=60^\\circ"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "position": 3,
+      "label": "c",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Given "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x=20"
+        },
+        {
+          "type": "text",
+          "text": ", how many equal segments (counting "
+        },
+        {
+          "type": "inline_math",
+          "latex": "OP_1"
+        },
+        {
+          "type": "text",
+          "text": ") are drawn altogether?"
+        }
+      ],
+      "marks": 2,
+      "primary_outcome": "1.4",
+      "secondary_outcomes": [],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "5",
+        "canonical_latex": "5",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "hints": [
+        {
+          "stage": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "In parts (a) and (b), the base angles of the isosceles triangles were "
+            },
+            {
+              "type": "inline_math",
+              "latex": "20^\\circ"
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "inline_math",
+              "latex": "40^\\circ"
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "inline_math",
+              "latex": "60^\\circ"
+            },
+            {
+              "type": "text",
+              "text": ". Continue the pattern."
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "A new isosceles triangle needs base angles less than "
+            },
+            {
+              "type": "inline_math",
+              "latex": "90^\\circ"
             },
             {
               "type": "text",
@@ -454,12 +482,48 @@
           "mark_value": 1,
           "content": [
             {
+              "type": "text",
+              "text": "The isosceles triangles "
+            },
+            {
               "type": "inline_math",
-              "latex": "\\angle DCE=180^\\circ-72^\\circ=108^\\circ"
+              "latex": "OP_1P_2"
             },
             {
               "type": "text",
-              "text": "."
+              "text": ", "
+            },
+            {
+              "type": "inline_math",
+              "latex": "P_1P_2P_3"
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "inline_math",
+              "latex": "P_2P_3P_4"
+            },
+            {
+              "type": "text",
+              "text": ", … have base angles "
+            },
+            {
+              "type": "inline_math",
+              "latex": "20^\\circ,40^\\circ,60^\\circ,80^\\circ"
+            },
+            {
+              "type": "text",
+              "text": "; the next would need "
+            },
+            {
+              "type": "inline_math",
+              "latex": "100^\\circ"
+            },
+            {
+              "type": "text",
+              "text": ", which is impossible."
             }
           ]
         },
@@ -469,8 +533,16 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "\\angle CED=\\frac{180^\\circ-108^\\circ}{2}=36^\\circ"
+              "type": "text",
+              "text": "Segments "
+            },
+            {
+              "type": "inline_math",
+              "latex": "OP_1,P_1P_2,P_2P_3,P_3P_4,P_4P_5"
+            },
+            {
+              "type": "text",
+              "text": ": 5"
             }
           ]
         }
@@ -482,11 +554,27 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Find "
+          "text": "For a different whole number "
         },
         {
           "type": "inline_math",
-          "latex": "\\angle BDE"
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": ", exactly 8 equal segments (counting "
+        },
+        {
+          "type": "inline_math",
+          "latex": "OP_1"
+        },
+        {
+          "type": "text",
+          "text": ") are drawn. Find the largest possible value of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
         },
         {
           "type": "text",
@@ -499,8 +587,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "108",
-        "canonical_latex": "108",
+        "canonical_answer": "12",
+        "canonical_latex": "12",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -511,28 +599,8 @@
           "stage": 1,
           "content": [
             {
-              "type": "inline_math",
-              "latex": "\\angle BDE"
-            },
-            {
               "type": "text",
-              "text": " is made of "
-            },
-            {
-              "type": "inline_math",
-              "latex": "\\angle BDC"
-            },
-            {
-              "type": "text",
-              "text": " and "
-            },
-            {
-              "type": "inline_math",
-              "latex": "\\angle CDE"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": "With 8 segments there are 7 isosceles triangles. What are their base angles?"
             }
           ]
         },
@@ -540,12 +608,24 @@
           "stage": 2,
           "content": [
             {
+              "type": "text",
+              "text": "The last triangle needs "
+            },
+            {
               "type": "inline_math",
-              "latex": "\\angle CDE=\\angle CED"
+              "latex": "7x<90"
             },
             {
               "type": "text",
-              "text": ", from the isosceles triangle in (c)."
+              "text": ", and there must be no room for another: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "8x\\ge90"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         }
@@ -557,8 +637,20 @@
           "mark_value": 1,
           "content": [
             {
+              "type": "text",
+              "text": "The base angles are "
+            },
+            {
               "type": "inline_math",
-              "latex": "\\angle BDC=2(36)=72^\\circ"
+              "latex": "x,2x,\\dots,7x"
+            },
+            {
+              "type": "text",
+              "text": ", so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "7x<90"
             },
             {
               "type": "text",
@@ -566,7 +658,15 @@
             },
             {
               "type": "inline_math",
-              "latex": "\\angle CDE=36^\\circ"
+              "latex": "8x\\ge90"
+            },
+            {
+              "type": "text",
+              "text": ": "
+            },
+            {
+              "type": "inline_math",
+              "latex": "11.25\\le x<12.86"
             },
             {
               "type": "text",
@@ -580,8 +680,12 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "\\angle BDE=72^\\circ+36^\\circ=108^\\circ"
+              "type": "text",
+              "text": "Largest whole number "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x=12"
             }
           ]
         }
@@ -600,6 +704,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten on 20 Dec 2026 (stage 3, round 3) to be a genuine hard question; needs re-approval before publishing."
   }
 }

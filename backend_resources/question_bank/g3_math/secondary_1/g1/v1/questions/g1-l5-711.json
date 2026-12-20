@@ -7,8 +7,8 @@
   "school_level": "secondary_1",
   "topic_code": "G1",
   "primary_outcome": "1.4",
-  "title": "Where two angle bisectors meet",
-  "difficulty": 5,
+  "title": "An inside and an outside bisector",
+  "difficulty": 4,
   "calculator_allowed": false,
   "question_type": "structured",
   "status": "draft",
@@ -23,11 +23,59 @@
     },
     {
       "type": "text",
-      "text": ", the bisectors of "
+      "text": ", the side "
     },
     {
       "type": "inline_math",
-      "latex": "\\angle B"
+      "latex": "BC"
+    },
+    {
+      "type": "text",
+      "text": " is extended beyond "
+    },
+    {
+      "type": "inline_math",
+      "latex": "C"
+    },
+    {
+      "type": "text",
+      "text": " to "
+    },
+    {
+      "type": "inline_math",
+      "latex": "D"
+    },
+    {
+      "type": "text",
+      "text": ". The bisector of "
+    },
+    {
+      "type": "inline_math",
+      "latex": "\\angle ABC"
+    },
+    {
+      "type": "text",
+      "text": " and the bisector of the exterior angle "
+    },
+    {
+      "type": "inline_math",
+      "latex": "\\angle ACD"
+    },
+    {
+      "type": "text",
+      "text": " meet at "
+    },
+    {
+      "type": "inline_math",
+      "latex": "E"
+    },
+    {
+      "type": "text",
+      "text": ". The bisectors of "
+    },
+    {
+      "type": "inline_math",
+      "latex": "\\angle ABC"
     },
     {
       "type": "text",
@@ -35,7 +83,7 @@
     },
     {
       "type": "inline_math",
-      "latex": "\\angle C"
+      "latex": "\\angle ACB"
     },
     {
       "type": "text",
@@ -61,7 +109,7 @@
         },
         {
           "type": "inline_math",
-          "latex": "\\angle A=60^\\circ"
+          "latex": "\\angle BAC=64^\\circ"
         },
         {
           "type": "text",
@@ -69,7 +117,7 @@
         },
         {
           "type": "inline_math",
-          "latex": "\\angle BIC"
+          "latex": "\\angle BEC"
         },
         {
           "type": "text",
@@ -82,8 +130,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "120",
-        "canonical_latex": "120",
+        "canonical_answer": "32",
+        "canonical_latex": "32",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -101,15 +149,23 @@
           "content": [
             {
               "type": "text",
-              "text": "First find "
+              "text": "Let "
             },
             {
               "type": "inline_math",
-              "latex": "\\angle B+\\angle C"
+              "latex": "\\angle ABC=2p"
             },
             {
               "type": "text",
-              "text": " from the angle sum of triangle "
+              "text": ". The exterior angle "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\angle ACD"
+            },
+            {
+              "type": "text",
+              "text": " is the sum of two interior angles of triangle "
             },
             {
               "type": "inline_math",
@@ -126,47 +182,23 @@
           "content": [
             {
               "type": "text",
-              "text": "In triangle "
+              "text": "Use the same idea in triangle "
             },
             {
               "type": "inline_math",
-              "latex": "BIC"
+              "latex": "BCE"
             },
             {
               "type": "text",
-              "text": ", the angles at "
+              "text": ": "
             },
             {
               "type": "inline_math",
-              "latex": "B"
+              "latex": "\\angle ECD"
             },
             {
               "type": "text",
-              "text": " and "
-            },
-            {
-              "type": "inline_math",
-              "latex": "C"
-            },
-            {
-              "type": "text",
-              "text": " are half of "
-            },
-            {
-              "type": "inline_math",
-              "latex": "\\angle B"
-            },
-            {
-              "type": "text",
-              "text": " and "
-            },
-            {
-              "type": "inline_math",
-              "latex": "\\angle C"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": " is an exterior angle of it."
             }
           ]
         }
@@ -178,8 +210,32 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "\\angle B+\\angle C=120^\\circ"
+              "type": "text",
+              "text": "Let "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\angle ABC=2p"
+            },
+            {
+              "type": "text",
+              "text": ". Then "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\angle ACD=64^\\circ+2p"
+            },
+            {
+              "type": "text",
+              "text": " (exterior angle of triangle "
+            },
+            {
+              "type": "inline_math",
+              "latex": "ABC"
+            },
+            {
+              "type": "text",
+              "text": ")."
             }
           ]
         },
@@ -189,8 +245,16 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "\\angle IBC+\\angle ICB=\\frac{1}{2}\\times120=60^\\circ"
+              "type": "text",
+              "text": "So "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\angle ECD=32^\\circ+p"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -200,8 +264,24 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "\\angle BIC=180-60"
+              "type": "text",
+              "text": "In triangle "
+            },
+            {
+              "type": "inline_math",
+              "latex": "BCE"
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\angle ECD=\\angle EBC+\\angle BEC=p+\\angle BEC"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -211,8 +291,20 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "120"
+              "type": "inline_math",
+              "latex": "\\angle BEC=32^\\circ"
+            },
+            {
+              "type": "text",
+              "text": ", half of "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\angle BAC"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         }
@@ -228,7 +320,15 @@
         },
         {
           "type": "inline_math",
-          "latex": "\\angle BIC=130^\\circ"
+          "latex": "\\angle BIC"
+        },
+        {
+          "type": "text",
+          "text": " is 3 times "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\angle BEC"
         },
         {
           "type": "text",
@@ -236,7 +336,7 @@
         },
         {
           "type": "inline_math",
-          "latex": "\\angle A"
+          "latex": "\\angle BAC"
         },
         {
           "type": "text",
@@ -249,8 +349,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "80",
-        "canonical_latex": "80",
+        "canonical_answer": "90",
+        "canonical_latex": "90",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -268,15 +368,31 @@
           "content": [
             {
               "type": "text",
-              "text": "Work backwards: "
+              "text": "From part (a), "
             },
             {
               "type": "inline_math",
-              "latex": "\\angle IBC+\\angle ICB=180-130"
+              "latex": "\\angle BEC=\\frac12\\angle BAC"
             },
             {
               "type": "text",
-              "text": "."
+              "text": ". Find "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\angle BIC"
+            },
+            {
+              "type": "text",
+              "text": " in terms of "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\angle BAC"
+            },
+            {
+              "type": "text",
+              "text": " in the same way."
             }
           ]
         },
@@ -285,11 +401,19 @@
           "content": [
             {
               "type": "text",
-              "text": "So "
+              "text": "In triangle "
             },
             {
               "type": "inline_math",
-              "latex": "\\angle B+\\angle C=100^\\circ"
+              "latex": "BIC"
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\angle IBC+\\angle ICB=\\frac12(180^\\circ-\\angle BAC)"
             },
             {
               "type": "text",
@@ -305,8 +429,20 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "\\angle B+\\angle C=2\\times50=100"
+              "type": "inline_math",
+              "latex": "\\angle BIC=180^\\circ-\\frac12(180^\\circ-A)=90^\\circ+\\frac12A"
+            },
+            {
+              "type": "text",
+              "text": ", and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\angle BEC=\\frac12A"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -316,8 +452,20 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "\\angle A=180-100=80"
+              "type": "inline_math",
+              "latex": "90+\\frac12A=\\frac32A"
+            },
+            {
+              "type": "text",
+              "text": ", so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\angle BAC=90^\\circ"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         }
@@ -329,35 +477,11 @@
       "prompt": [
         {
           "type": "text",
-          "text": "In the triangle of part (b), "
+          "text": "Find "
         },
         {
           "type": "inline_math",
-          "latex": "\\angle B"
-        },
-        {
-          "type": "text",
-          "text": " is "
-        },
-        {
-          "type": "inline_math",
-          "latex": "10^\\circ"
-        },
-        {
-          "type": "text",
-          "text": " less than "
-        },
-        {
-          "type": "inline_math",
-          "latex": "\\angle A"
-        },
-        {
-          "type": "text",
-          "text": ". Find "
-        },
-        {
-          "type": "inline_math",
-          "latex": "\\angle C"
+          "latex": "\\angle ICE"
         },
         {
           "type": "text",
@@ -370,8 +494,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "30",
-        "canonical_latex": "30",
+        "canonical_answer": "90",
+        "canonical_latex": "90",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -389,11 +513,19 @@
           "content": [
             {
               "type": "inline_math",
-              "latex": "\\angle B=70^\\circ"
+              "latex": "CI"
             },
             {
               "type": "text",
-              "text": "."
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "CE"
+            },
+            {
+              "type": "text",
+              "text": " bisect two angles that together make a straight line."
             }
           ]
         },
@@ -401,12 +533,8 @@
           "stage": 2,
           "content": [
             {
-              "type": "inline_math",
-              "latex": "\\angle B+\\angle C=100^\\circ"
-            },
-            {
               "type": "text",
-              "text": "."
+              "text": "Halve the straight angle."
             }
           ]
         }
@@ -414,12 +542,24 @@
       "solution": [
         {
           "position": 1,
-          "mark_type": "B",
+          "mark_type": "A",
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "100-70=30"
+              "type": "inline_math",
+              "latex": "\\angle ACB+\\angle ACD=180^\\circ"
+            },
+            {
+              "type": "text",
+              "text": ", so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\angle ICE=\\frac12\\angle ACB+\\frac12\\angle ACD=90^\\circ"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         }
@@ -438,6 +578,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten on 20 Dec 2026 (stage 3, round 3) to be a genuine hard question; needs re-approval before publishing."
   }
 }
