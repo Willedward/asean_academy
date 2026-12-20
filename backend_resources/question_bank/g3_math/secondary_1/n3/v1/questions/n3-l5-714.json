@@ -7,7 +7,7 @@
   "school_level": "secondary_1",
   "topic_code": "N3",
   "primary_outcome": "3.6",
-  "title": "A salary over three years",
+  "title": "One free or 20% off",
   "difficulty": 5,
   "calculator_allowed": false,
   "question_type": "structured",
@@ -15,7 +15,23 @@
   "stem": [
     {
       "type": "text",
-      "text": "Ben's monthly salary went up by 10% from 2024 to 2025. From 2025 to 2026 it went up by a further $330. His 2026 salary is 15.5% more than his 2024 salary."
+      "text": "Two shops sell the same pen at the same full price. Shop "
+    },
+    {
+      "type": "inline_math",
+      "latex": "P"
+    },
+    {
+      "type": "text",
+      "text": " gives one pen free in every complete group of 4 pens a customer takes, so 9 pens cost the same as 7 at full price. Shop "
+    },
+    {
+      "type": "inline_math",
+      "latex": "Q"
+    },
+    {
+      "type": "text",
+      "text": " gives 20% off every pen."
     }
   ],
   "parts": [
@@ -25,7 +41,39 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Find Ben's monthly salary in 2024, in dollars."
+          "text": "For how many whole numbers "
+        },
+        {
+          "type": "inline_math",
+          "latex": "n"
+        },
+        {
+          "type": "text",
+          "text": " from 1 to 20 is it strictly cheaper to buy "
+        },
+        {
+          "type": "inline_math",
+          "latex": "n"
+        },
+        {
+          "type": "text",
+          "text": " pens at Shop "
+        },
+        {
+          "type": "inline_math",
+          "latex": "P"
+        },
+        {
+          "type": "text",
+          "text": " than at Shop "
+        },
+        {
+          "type": "inline_math",
+          "latex": "Q"
+        },
+        {
+          "type": "text",
+          "text": "?"
         }
       ],
       "marks": 4,
@@ -34,18 +82,12 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "6000",
-        "canonical_latex": "6000",
+        "canonical_answer": "11",
+        "canonical_latex": "11",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
-        "unit": {
-          "canonical": "$",
-          "accepted": [
-            "$"
-          ],
-          "required": false
-        }
+        "unit": null
       },
       "hints": [
         {
@@ -53,23 +95,31 @@
           "content": [
             {
               "type": "text",
-              "text": "Let the 2024 salary be "
+              "text": "At Shop "
             },
             {
               "type": "inline_math",
-              "latex": "s"
+              "latex": "Q"
             },
             {
               "type": "text",
-              "text": ". The 2025 salary is "
+              "text": " you save 20% of the full price of "
             },
             {
               "type": "inline_math",
-              "latex": "1.1s"
+              "latex": "n"
             },
             {
               "type": "text",
-              "text": "."
+              "text": " pens. At Shop "
+            },
+            {
+              "type": "inline_math",
+              "latex": "P"
+            },
+            {
+              "type": "text",
+              "text": " you save the price of one pen per complete group of 4."
             }
           ]
         },
@@ -78,15 +128,31 @@
           "content": [
             {
               "type": "text",
-              "text": "Solve "
+              "text": "Shop "
             },
             {
               "type": "inline_math",
-              "latex": "1.1s+330=1.155s"
+              "latex": "P"
             },
             {
               "type": "text",
-              "text": "."
+              "text": " is cheaper when the number of free pens is more than "
+            },
+            {
+              "type": "inline_math",
+              "latex": "0.2n"
+            },
+            {
+              "type": "text",
+              "text": ". Go through the groups "
+            },
+            {
+              "type": "inline_math",
+              "latex": "n=4"
+            },
+            {
+              "type": "text",
+              "text": " to 7, 8 to 11, and so on."
             }
           ]
         }
@@ -99,11 +165,43 @@
           "content": [
             {
               "type": "text",
-              "text": "2026 salary "
+              "text": "Saving at "
             },
             {
               "type": "inline_math",
-              "latex": "=1.1s+330"
+              "latex": "P"
+            },
+            {
+              "type": "text",
+              "text": ": one pen per complete group of 4. Saving at "
+            },
+            {
+              "type": "inline_math",
+              "latex": "Q"
+            },
+            {
+              "type": "text",
+              "text": ": "
+            },
+            {
+              "type": "inline_math",
+              "latex": "0.2n"
+            },
+            {
+              "type": "text",
+              "text": " pens. "
+            },
+            {
+              "type": "inline_math",
+              "latex": "P"
+            },
+            {
+              "type": "text",
+              "text": " is cheaper when free pens "
+            },
+            {
+              "type": "inline_math",
+              "latex": ">0.2n"
             },
             {
               "type": "text",
@@ -117,8 +215,44 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "1.1s+330=1.155s"
+              "type": "inline_math",
+              "latex": "n=1"
+            },
+            {
+              "type": "text",
+              "text": " to 3: no free pen, "
+            },
+            {
+              "type": "inline_math",
+              "latex": "Q"
+            },
+            {
+              "type": "text",
+              "text": " cheaper. One free pen beats "
+            },
+            {
+              "type": "inline_math",
+              "latex": "0.2n"
+            },
+            {
+              "type": "text",
+              "text": " only for "
+            },
+            {
+              "type": "inline_math",
+              "latex": "n<5"
+            },
+            {
+              "type": "text",
+              "text": ": "
+            },
+            {
+              "type": "inline_math",
+              "latex": "n=4"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -128,8 +262,48 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "0.055s=330"
+              "type": "text",
+              "text": "Two free ("
+            },
+            {
+              "type": "inline_math",
+              "latex": "n=8"
+            },
+            {
+              "type": "text",
+              "text": " to 11) beats "
+            },
+            {
+              "type": "inline_math",
+              "latex": "0.2n"
+            },
+            {
+              "type": "text",
+              "text": " for "
+            },
+            {
+              "type": "inline_math",
+              "latex": "n<10"
+            },
+            {
+              "type": "text",
+              "text": ": 8, 9. Three free (12 to 15) for "
+            },
+            {
+              "type": "inline_math",
+              "latex": "n<15"
+            },
+            {
+              "type": "text",
+              "text": ": 12, 13, 14. Four free (16 to 19): all four. Five free at 20: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "5>4"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -139,8 +313,12 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "s=6000"
+              "type": "inline_math",
+              "latex": "1+2+3+4+1=11"
+            },
+            {
+              "type": "text",
+              "text": " values."
             }
           ]
         }
@@ -152,7 +330,23 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Find his monthly salary in 2026, in dollars."
+          "text": "For how many whole numbers "
+        },
+        {
+          "type": "inline_math",
+          "latex": "n"
+        },
+        {
+          "type": "text",
+          "text": " from 1 to 20 do the two shops charge the same for "
+        },
+        {
+          "type": "inline_math",
+          "latex": "n"
+        },
+        {
+          "type": "text",
+          "text": " pens?"
         }
       ],
       "marks": 1,
@@ -161,18 +355,12 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "6930",
-        "canonical_latex": "6930",
+        "canonical_answer": "3",
+        "canonical_latex": "3",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
-        "unit": {
-          "canonical": "$",
-          "accepted": [
-            "$"
-          ],
-          "required": false
-        }
+        "unit": null
       },
       "hints": [
         {
@@ -180,23 +368,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Use "
-            },
-            {
-              "type": "inline_math",
-              "latex": "1.155s"
-            },
-            {
-              "type": "text",
-              "text": " or "
-            },
-            {
-              "type": "inline_math",
-              "latex": "1.1s+330"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": "Look for the boundary cases in part (a)."
             }
           ]
         },
@@ -204,12 +376,16 @@
           "stage": 2,
           "content": [
             {
+              "type": "text",
+              "text": "The number of free pens must equal "
+            },
+            {
               "type": "inline_math",
-              "latex": "1.1\\times6000=6600"
+              "latex": "0.2n"
             },
             {
               "type": "text",
-              "text": "."
+              "text": " exactly."
             }
           ]
         }
@@ -217,12 +393,16 @@
       "solution": [
         {
           "position": 1,
-          "mark_type": "B",
+          "mark_type": "A",
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "6600+330=6930"
+              "type": "inline_math",
+              "latex": "n=5,10,15"
+            },
+            {
+              "type": "text",
+              "text": ": 3 values."
             }
           ]
         }
@@ -234,7 +414,31 @@
       "prompt": [
         {
           "type": "text",
-          "text": "In 2027 his monthly salary is $7260. Find the percentage increase from 2024 to 2027."
+          "text": "Shop "
+        },
+        {
+          "type": "inline_math",
+          "latex": "Q"
+        },
+        {
+          "type": "text",
+          "text": " changes its offer to 22% off every pen. Now for how many whole numbers "
+        },
+        {
+          "type": "inline_math",
+          "latex": "n"
+        },
+        {
+          "type": "text",
+          "text": " from 1 to 20 is Shop "
+        },
+        {
+          "type": "inline_math",
+          "latex": "P"
+        },
+        {
+          "type": "text",
+          "text": " strictly cheaper?"
         }
       ],
       "marks": 2,
@@ -243,18 +447,12 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "21",
-        "canonical_latex": "21",
+        "canonical_answer": "9",
+        "canonical_latex": "9",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
-        "unit": {
-          "canonical": "%",
-          "accepted": [
-            "%"
-          ],
-          "required": false
-        }
+        "unit": null
       },
       "hints": [
         {
@@ -262,7 +460,23 @@
           "content": [
             {
               "type": "text",
-              "text": "Compare 2027 with 2024, not with 2026."
+              "text": "Shop "
+            },
+            {
+              "type": "inline_math",
+              "latex": "P"
+            },
+            {
+              "type": "text",
+              "text": " is now cheaper when the free pens are more than "
+            },
+            {
+              "type": "inline_math",
+              "latex": "0.22n"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -271,15 +485,7 @@
           "content": [
             {
               "type": "text",
-              "text": "The increase is "
-            },
-            {
-              "type": "inline_math",
-              "latex": "7260-6000"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": "Check the values from part (a) again; which of them no longer work?"
             }
           ]
         }
@@ -291,8 +497,56 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "\\frac{1260}{6000}\\times100\\%"
+              "type": "text",
+              "text": "Of the 11 values from (a), 14 ("
+            },
+            {
+              "type": "inline_math",
+              "latex": "3<3.08"
+            },
+            {
+              "type": "text",
+              "text": ") and 19 ("
+            },
+            {
+              "type": "inline_math",
+              "latex": "4<4.18"
+            },
+            {
+              "type": "text",
+              "text": ") fail; the rest still work (for example "
+            },
+            {
+              "type": "inline_math",
+              "latex": "n=9"
+            },
+            {
+              "type": "text",
+              "text": ": "
+            },
+            {
+              "type": "inline_math",
+              "latex": "2>1.98"
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "inline_math",
+              "latex": "n=18"
+            },
+            {
+              "type": "text",
+              "text": ": "
+            },
+            {
+              "type": "inline_math",
+              "latex": "4>3.96"
+            },
+            {
+              "type": "text",
+              "text": ")."
             }
           ]
         },
@@ -302,8 +556,8 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "21\\%"
+              "type": "text",
+              "text": "9 values."
             }
           ]
         }
@@ -322,6 +576,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten on 20 Dec 2026 (stage 3, round 2) to be a genuine hard question; needs re-approval before publishing."
   }
 }

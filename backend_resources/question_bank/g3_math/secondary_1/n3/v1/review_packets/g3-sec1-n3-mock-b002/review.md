@@ -7,7 +7,7 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 - Editorial reviewer:
 - Review date:
 
-## n3-l4-707 — Two exam papers
+## n3-l4-707 — Two papers, two kinds of average
 
 [Open this question in the HTML preview](index.html#n3-l4-707)
 
@@ -18,7 +18,7 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
 
-## n3-l5-708 — Girls in a class
+## n3-l5-708 — A rounded like rate
 
 [Open this question in the HTML preview](index.html#n3-l5-708)
 
@@ -40,7 +40,7 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
 
-## n3-l5-710 — Up and down by the same percentage
+## n3-l5-710 — Paying by card
 
 [Open this question in the HTML preview](index.html#n3-l5-710)
 
@@ -51,7 +51,7 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
 
-## n3-l4-711 — Service charge and GST
+## n3-l4-711 — A cheaper supplier
 
 [Open this question in the HTML preview](index.html#n3-l4-711)
 
@@ -62,7 +62,7 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
 
-## n3-l5-712 — Spending in stages
+## n3-l5-712 — Income tax in bands
 
 [Open this question in the HTML preview](index.html#n3-l5-712)
 
@@ -73,7 +73,7 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
 
-## n3-l4-713 — Salary and commission
+## n3-l4-713 — Passing three subjects
 
 [Open this question in the HTML preview](index.html#n3-l4-713)
 
@@ -84,7 +84,7 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
 
-## n3-l5-714 — A salary over three years
+## n3-l5-714 — One free or 20% off
 
 [Open this question in the HTML preview](index.html#n3-l5-714)
 

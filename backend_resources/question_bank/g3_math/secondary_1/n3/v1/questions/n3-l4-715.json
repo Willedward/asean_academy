@@ -7,7 +7,7 @@
   "school_level": "secondary_1",
   "topic_code": "N3",
   "primary_outcome": "3.1",
-  "title": "Replacing blue tiles",
+  "title": "A buddy scheme",
   "difficulty": 4,
   "calculator_allowed": false,
   "question_type": "structured",
@@ -15,7 +15,7 @@
   "stem": [
     {
       "type": "text",
-      "text": "On a floor, 35% of the tiles are blue. Then 26 blue tiles are replaced by white tiles, and now 22% of the tiles are blue."
+      "text": "In a school buddy scheme, every Secondary 1 student in the scheme is paired with exactly one Secondary 4 student, and every Secondary 4 student in the scheme is paired with exactly one Secondary 1 student. 30% of the Secondary 1 students and 20% of the Secondary 4 students are in the scheme."
     }
   ],
   "parts": [
@@ -25,7 +25,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "How many tiles are on the floor?"
+          "text": "What percentage of the Secondary 1 and Secondary 4 students together are in the scheme?"
         }
       ],
       "marks": 3,
@@ -34,12 +34,18 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "200",
-        "canonical_latex": "200",
+        "canonical_answer": "24",
+        "canonical_latex": "24",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
-        "unit": null
+        "unit": {
+          "canonical": "%",
+          "accepted": [
+            "%"
+          ],
+          "required": false
+        }
       },
       "hints": [
         {
@@ -47,7 +53,7 @@
           "content": [
             {
               "type": "text",
-              "text": "The number of tiles does not change, only their colours."
+              "text": "The answer is not the mean of 30% and 20%. What do you know about the number of each level in the scheme?"
             }
           ]
         },
@@ -56,15 +62,7 @@
           "content": [
             {
               "type": "text",
-              "text": "26 tiles are "
-            },
-            {
-              "type": "inline_math",
-              "latex": "35\\%-22\\%=13\\%"
-            },
-            {
-              "type": "text",
-              "text": " of the floor."
+              "text": "Pairs are one-to-one, so 30% of the Secondary 1 students is the same number as 20% of the Secondary 4 students."
             }
           ]
         }
@@ -76,8 +74,32 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "0.35N-26=0.22N"
+              "type": "text",
+              "text": "Both percentages count the same pairs: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "0.3\\times"
+            },
+            {
+              "type": "text",
+              "text": " Sec 1 "
+            },
+            {
+              "type": "inline_math",
+              "latex": "=0.2\\times"
+            },
+            {
+              "type": "text",
+              "text": " Sec 4, so Sec 1 : Sec 4 "
+            },
+            {
+              "type": "inline_math",
+              "latex": "=2:3"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -87,8 +109,16 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "0.13N=26"
+              "type": "text",
+              "text": "Take 200 and 300 students: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "60+60=120"
+            },
+            {
+              "type": "text",
+              "text": " are in the scheme."
             }
           ]
         },
@@ -98,8 +128,8 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "N=200"
+              "type": "inline_math",
+              "latex": "\\frac{120}{500}\\times100\\%=24\\%"
             }
           ]
         }
@@ -111,7 +141,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "How many white tiles must now be replaced by blue tiles so that exactly half of the tiles are blue?"
+          "text": "There are 80 more Secondary 4 students than Secondary 1 students. How many pairs are there?"
         }
       ],
       "marks": 2,
@@ -120,8 +150,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "56",
-        "canonical_latex": "56",
+        "canonical_answer": "48",
+        "canonical_latex": "48",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -133,7 +163,7 @@
           "content": [
             {
               "type": "text",
-              "text": "There are 44 blue tiles now."
+              "text": "Use the ratio of the numbers of students at the two levels."
             }
           ]
         },
@@ -142,7 +172,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Half of 200 is 100."
+              "text": "The difference of 80 is one part of the ratio."
             }
           ]
         }
@@ -155,15 +185,23 @@
           "content": [
             {
               "type": "text",
-              "text": "Blue now: "
+              "text": "Sec 1 : Sec 4 "
             },
             {
               "type": "inline_math",
-              "latex": "0.22\\times200=44"
+              "latex": "=2:3"
             },
             {
               "type": "text",
-              "text": "."
+              "text": ", so one part "
+            },
+            {
+              "type": "inline_math",
+              "latex": "=80"
+            },
+            {
+              "type": "text",
+              "text": " and there are 160 Secondary 1 students."
             }
           ]
         },
@@ -173,8 +211,24 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "100-44=56"
+              "type": "text",
+              "text": "Pairs "
+            },
+            {
+              "type": "inline_math",
+              "latex": "=30\\%"
+            },
+            {
+              "type": "text",
+              "text": " of 160 "
+            },
+            {
+              "type": "inline_math",
+              "latex": "=48"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         }
@@ -193,6 +247,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten on 20 Dec 2026 (stage 3, round 2) to be a genuine hard question; needs re-approval before publishing."
   }
 }

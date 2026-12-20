@@ -7,7 +7,7 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 - Editorial reviewer:
 - Review date:
 
-## n3-l4-715 — Replacing blue tiles
+## n3-l4-715 — A buddy scheme
 
 [Open this question in the HTML preview](index.html#n3-l4-715)
 
@@ -18,7 +18,7 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
 
-## n3-l5-716 — A football survey
+## n3-l5-716 — Exact percentages in a survey
 
 [Open this question in the HTML preview](index.html#n3-l5-716)
 
@@ -40,7 +40,7 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
 
-## n3-l5-718 — Water in two tanks
+## n3-l5-718 — Better in each group, worse overall
 
 [Open this question in the HTML preview](index.html#n3-l5-718)
 
@@ -51,7 +51,7 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
 
-## n3-l4-719 — Ticket prices and attendance
+## n3-l4-719 — A growing colony
 
 [Open this question in the HTML preview](index.html#n3-l4-719)
 
@@ -62,7 +62,7 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
 
-## n3-l5-720 — A fast-growing plant
+## n3-l5-720 — A quiz where scores multiply
 
 [Open this question in the HTML preview](index.html#n3-l5-720)
 
@@ -73,7 +73,7 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
 
-## n3-l4-721 — A rise in the interest rate
+## n3-l4-721 — Changing the size of a cube
 
 [Open this question in the HTML preview](index.html#n3-l4-721)
 

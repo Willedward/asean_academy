@@ -7,7 +7,7 @@
   "school_level": "secondary_1",
   "topic_code": "N3",
   "primary_outcome": "3.1",
-  "title": "A football survey",
+  "title": "Exact percentages in a survey",
   "difficulty": 5,
   "calculator_allowed": false,
   "question_type": "structured",
@@ -15,7 +15,7 @@
   "stem": [
     {
       "type": "text",
-      "text": "In a survey of 200 students, 45% like football. 60% of the boys and 30% of the girls like football."
+      "text": "Fewer than 150 students took part in a survey. Exactly 35% of the boys, exactly 60% of the girls and exactly 45% of all the students said that they like football."
     }
   ],
   "parts": [
@@ -25,7 +25,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "How many boys took part in the survey?"
+          "text": "How many students took part in the survey?"
         }
       ],
       "marks": 4,
@@ -47,23 +47,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Let there be "
-            },
-            {
-              "type": "inline_math",
-              "latex": "b"
-            },
-            {
-              "type": "text",
-              "text": " boys and "
-            },
-            {
-              "type": "inline_math",
-              "latex": "200-b"
-            },
-            {
-              "type": "text",
-              "text": " girls. 45% of 200 is 90 students."
+              "text": "The numbers of boys and girls are linked by the 45% overall. Find their ratio."
             }
           ]
         },
@@ -72,15 +56,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Solve "
-            },
-            {
-              "type": "inline_math",
-              "latex": "0.6b+0.3(200-b)=90"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": "35% of the boys must be a whole number, and so must 60% of the girls. What must the number of boys be a multiple of?"
             }
           ]
         }
@@ -92,8 +68,28 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "0.6b+0.3(200-b)=90"
+              "type": "inline_math",
+              "latex": "0.35b+0.6g=0.45(b+g)"
+            },
+            {
+              "type": "text",
+              "text": " gives "
+            },
+            {
+              "type": "inline_math",
+              "latex": "0.15g=0.1b"
+            },
+            {
+              "type": "text",
+              "text": ", so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "b:g=3:2"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -103,8 +99,40 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "0.3b+60=90"
+              "type": "text",
+              "text": "35% of "
+            },
+            {
+              "type": "inline_math",
+              "latex": "b"
+            },
+            {
+              "type": "text",
+              "text": " is whole only if "
+            },
+            {
+              "type": "inline_math",
+              "latex": "b"
+            },
+            {
+              "type": "text",
+              "text": " is a multiple of 20; and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "b"
+            },
+            {
+              "type": "text",
+              "text": " is a multiple of 3, so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "b"
+            },
+            {
+              "type": "text",
+              "text": " is a multiple of 60."
             }
           ]
         },
@@ -114,8 +142,28 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "0.3b=30"
+              "type": "inline_math",
+              "latex": "b=60"
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "inline_math",
+              "latex": "g=40"
+            },
+            {
+              "type": "text",
+              "text": " gives 100 students; the next case, "
+            },
+            {
+              "type": "inline_math",
+              "latex": "b=120"
+            },
+            {
+              "type": "text",
+              "text": ", gives 200, too many."
             }
           ]
         },
@@ -125,8 +173,8 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "b=100"
+              "type": "text",
+              "text": "100 students"
             }
           ]
         }
@@ -147,8 +195,8 @@
       "response": {
         "type": "algebraic_expression",
         "comparison_mode": "symbolic_equivalence",
-        "canonical_expression": "1/3",
-        "canonical_latex": "\\frac{1}{3}",
+        "canonical_expression": "8/15",
+        "canonical_latex": "\\frac{8}{15}",
         "variables": [],
         "domain_constraints": [],
         "accepted_equivalents": [],
@@ -162,7 +210,7 @@
           "content": [
             {
               "type": "text",
-              "text": "There are 100 girls and 30% of them like football."
+              "text": "Find the number of boys and the number of girls who like football."
             }
           ]
         },
@@ -171,7 +219,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Compare with the 90 students who like football."
+              "text": "Divide by the total number who like football."
             }
           ]
         }
@@ -184,7 +232,23 @@
           "content": [
             {
               "type": "text",
-              "text": "30 girls like football."
+              "text": "Boys: 35% of 60 "
+            },
+            {
+              "type": "inline_math",
+              "latex": "=21"
+            },
+            {
+              "type": "text",
+              "text": ". Girls: 60% of 40 "
+            },
+            {
+              "type": "inline_math",
+              "latex": "=24"
+            },
+            {
+              "type": "text",
+              "text": ". Total 45."
             }
           ]
         },
@@ -194,8 +258,8 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "\\frac{30}{90}=\\frac{1}{3}"
+              "type": "inline_math",
+              "latex": "\\frac{24}{45}=\\frac{8}{15}"
             }
           ]
         }
@@ -207,7 +271,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "40 more girls then join the survey, and exactly half of all the students now like football. What percentage of the new girls like football?"
+          "text": "Some boys who do not like football then leave the survey. Now exactly half of the students still in the survey like football. What percentage of the boys still in the survey like football?"
         }
       ],
       "marks": 3,
@@ -216,8 +280,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "75",
-        "canonical_latex": "75",
+        "canonical_answer": "42",
+        "canonical_latex": "42",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -235,7 +299,7 @@
           "content": [
             {
               "type": "text",
-              "text": "There are now 240 students, so 120 must like football."
+              "text": "The number who like football does not change."
             }
           ]
         },
@@ -244,15 +308,7 @@
           "content": [
             {
               "type": "text",
-              "text": "The new girls must add "
-            },
-            {
-              "type": "inline_math",
-              "latex": "120-90=30"
-            },
-            {
-              "type": "text",
-              "text": " football fans out of 40."
+              "text": "45 students must now be half of those left."
             }
           ]
         }
@@ -265,7 +321,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Half of 240 is 120."
+              "text": "45 is half of those left, so 90 students are left: 10 boys left."
             }
           ]
         },
@@ -276,7 +332,7 @@
           "content": [
             {
               "type": "text",
-              "text": "30 of the 40 new girls like football."
+              "text": "50 boys are left, and all 21 boys who like football are still there."
             }
           ]
         },
@@ -286,8 +342,8 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "\\frac{30}{40}\\times100\\%=75\\%"
+              "type": "inline_math",
+              "latex": "\\frac{21}{50}\\times100\\%=42\\%"
             }
           ]
         }
@@ -306,6 +362,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten on 20 Dec 2026 (stage 3, round 2) to be a genuine hard question; needs re-approval before publishing."
   }
 }

@@ -7,7 +7,7 @@
   "school_level": "secondary_1",
   "topic_code": "N3",
   "primary_outcome": "3.2",
-  "title": "Water in two tanks",
+  "title": "Better in each group, worse overall",
   "difficulty": 5,
   "calculator_allowed": false,
   "question_type": "structured",
@@ -15,55 +15,47 @@
   "stem": [
     {
       "type": "text",
-      "text": "Tank "
+      "text": "Two tuition centres, "
     },
     {
       "type": "inline_math",
-      "latex": "A"
+      "latex": "P"
     },
     {
       "type": "text",
-      "text": " holds 20% more water than tank "
+      "text": " and "
     },
     {
       "type": "inline_math",
-      "latex": "B"
+      "latex": "Q"
     },
     {
       "type": "text",
-      "text": ". After 30 litres are poured from tank "
+      "text": ", each have 50 students, all in Secondary 1 or Secondary 2. At "
     },
     {
       "type": "inline_math",
-      "latex": "A"
+      "latex": "P"
     },
     {
       "type": "text",
-      "text": " into tank "
+      "text": ", 18 of its 20 Secondary 1 students and 15 of its 30 Secondary 2 students passed a test. At "
     },
     {
       "type": "inline_math",
-      "latex": "B"
+      "latex": "Q"
     },
     {
       "type": "text",
-      "text": ", tank "
+      "text": ", exactly 80% of the Secondary 1 students and exactly 40% of the Secondary 2 students passed. So "
     },
     {
       "type": "inline_math",
-      "latex": "B"
+      "latex": "P"
     },
     {
       "type": "text",
-      "text": " holds 20% more water than tank "
-    },
-    {
-      "type": "inline_math",
-      "latex": "A"
-    },
-    {
-      "type": "text",
-      "text": "."
+      "text": " has the higher pass rate for each level."
     }
   ],
   "parts": [
@@ -72,16 +64,44 @@
       "label": "a",
       "prompt": [
         {
+          "type": "inline_math",
+          "latex": "Q"
+        },
+        {
           "type": "text",
-          "text": "How much water did tank "
+          "text": " has "
         },
         {
           "type": "inline_math",
-          "latex": "B"
+          "latex": "x"
         },
         {
           "type": "text",
-          "text": " hold at first, in litres?"
+          "text": " Secondary 1 students. Find the smallest value of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": " for which "
+        },
+        {
+          "type": "inline_math",
+          "latex": "Q"
+        },
+        {
+          "type": "text",
+          "text": "'s overall pass rate is higher than "
+        },
+        {
+          "type": "inline_math",
+          "latex": "P"
+        },
+        {
+          "type": "text",
+          "text": "'s."
         }
       ],
       "marks": 4,
@@ -90,18 +110,12 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "150",
-        "canonical_latex": "150",
+        "canonical_answer": "35",
+        "canonical_latex": "35",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
-        "unit": {
-          "canonical": "litres",
-          "accepted": [
-            "litres"
-          ],
-          "required": false
-        }
+        "unit": null
       },
       "hints": [
         {
@@ -109,71 +123,23 @@
           "content": [
             {
               "type": "text",
-              "text": "Let "
+              "text": "Find "
             },
             {
               "type": "inline_math",
-              "latex": "B"
+              "latex": "P"
             },
             {
               "type": "text",
-              "text": " hold "
+              "text": "'s overall pass rate. Why can "
             },
             {
               "type": "inline_math",
-              "latex": "b"
+              "latex": "Q"
             },
             {
               "type": "text",
-              "text": " litres, so "
-            },
-            {
-              "type": "inline_math",
-              "latex": "A"
-            },
-            {
-              "type": "text",
-              "text": " holds "
-            },
-            {
-              "type": "inline_math",
-              "latex": "1.2b"
-            },
-            {
-              "type": "text",
-              "text": ". After pouring, "
-            },
-            {
-              "type": "inline_math",
-              "latex": "A"
-            },
-            {
-              "type": "text",
-              "text": " has "
-            },
-            {
-              "type": "inline_math",
-              "latex": "1.2b-30"
-            },
-            {
-              "type": "text",
-              "text": " and "
-            },
-            {
-              "type": "inline_math",
-              "latex": "B"
-            },
-            {
-              "type": "text",
-              "text": " has "
-            },
-            {
-              "type": "inline_math",
-              "latex": "b+30"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": " still beat it?"
             }
           ]
         },
@@ -182,15 +148,31 @@
           "content": [
             {
               "type": "text",
-              "text": "Solve "
+              "text": "Write "
             },
             {
               "type": "inline_math",
-              "latex": "b+30=1.2(1.2b-30)"
+              "latex": "Q"
             },
             {
               "type": "text",
-              "text": "."
+              "text": "'s number of passes in terms of "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x"
+            },
+            {
+              "type": "text",
+              "text": ". Also, 80% of "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x"
+            },
+            {
+              "type": "text",
+              "text": " must be a whole number."
             }
           ]
         }
@@ -202,8 +184,20 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "b+30=1.2(1.2b-30)"
+              "type": "inline_math",
+              "latex": "P"
+            },
+            {
+              "type": "text",
+              "text": ": 33 passes out of 50, which is 66%. "
+            },
+            {
+              "type": "inline_math",
+              "latex": "Q"
+            },
+            {
+              "type": "text",
+              "text": " can beat this by having more of its students in the level with high pass rates."
             }
           ]
         },
@@ -213,8 +207,36 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "b+30=1.44b-36"
+              "type": "inline_math",
+              "latex": "Q"
+            },
+            {
+              "type": "text",
+              "text": "'s passes: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "0.8x+0.4(50-x)=20+0.4x"
+            },
+            {
+              "type": "text",
+              "text": ". Need "
+            },
+            {
+              "type": "inline_math",
+              "latex": "20+0.4x>33"
+            },
+            {
+              "type": "text",
+              "text": ", so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x>32.5"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -224,8 +246,32 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "0.44b=66"
+              "type": "text",
+              "text": "80% of "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x"
+            },
+            {
+              "type": "text",
+              "text": " is whole only if "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x"
+            },
+            {
+              "type": "text",
+              "text": " is a multiple of 5 (then 40% of "
+            },
+            {
+              "type": "inline_math",
+              "latex": "50-x"
+            },
+            {
+              "type": "text",
+              "text": " is whole too)."
             }
           ]
         },
@@ -235,8 +281,8 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "b=150"
+              "type": "inline_math",
+              "latex": "x=35"
             }
           ]
         }
@@ -248,15 +294,23 @@
       "prompt": [
         {
           "type": "text",
-          "text": "How much water did tank "
+          "text": "For this value of "
         },
         {
           "type": "inline_math",
-          "latex": "A"
+          "latex": "x"
         },
         {
           "type": "text",
-          "text": " hold at first, in litres?"
+          "text": ", find "
+        },
+        {
+          "type": "inline_math",
+          "latex": "Q"
+        },
+        {
+          "type": "text",
+          "text": "'s overall pass rate."
         }
       ],
       "marks": 1,
@@ -265,15 +319,15 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "180",
-        "canonical_latex": "180",
+        "canonical_answer": "68",
+        "canonical_latex": "68",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
         "unit": {
-          "canonical": "litres",
+          "canonical": "%",
           "accepted": [
-            "litres"
+            "%"
           ],
           "required": false
         }
@@ -284,23 +338,15 @@
           "content": [
             {
               "type": "text",
-              "text": "Tank "
+              "text": "Count "
             },
             {
               "type": "inline_math",
-              "latex": "A"
+              "latex": "Q"
             },
             {
               "type": "text",
-              "text": " held 20% more than tank "
-            },
-            {
-              "type": "inline_math",
-              "latex": "B"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": "'s passes."
             }
           ]
         },
@@ -308,12 +354,8 @@
           "stage": 2,
           "content": [
             {
-              "type": "inline_math",
-              "latex": "1.2\\times150"
-            },
-            {
               "type": "text",
-              "text": "."
+              "text": "Write the passes out of 50 as a percentage."
             }
           ]
         }
@@ -321,12 +363,20 @@
       "solution": [
         {
           "position": 1,
-          "mark_type": "B",
+          "mark_type": "A",
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "1.2\\times150=180"
+              "type": "inline_math",
+              "latex": "28+6=34"
+            },
+            {
+              "type": "text",
+              "text": " passes: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{34}{50}=68\\%"
             }
           ]
         }
@@ -338,39 +388,39 @@
       "prompt": [
         {
           "type": "text",
-          "text": "How many more litres must then be poured from tank "
+          "text": "Next year, "
         },
         {
           "type": "inline_math",
-          "latex": "A"
+          "latex": "Q"
         },
         {
           "type": "text",
-          "text": " into tank "
+          "text": " has 40 Secondary 1 and 10 Secondary 2 students, with the same pass rates of 80% and 40%. "
         },
         {
           "type": "inline_math",
-          "latex": "B"
+          "latex": "P"
         },
         {
           "type": "text",
-          "text": " so that tank "
+          "text": " again has 50 students, with pass rates of exactly 90% for Secondary 1 and exactly 50% for Secondary 2. Find the least number of Secondary 1 students "
         },
         {
           "type": "inline_math",
-          "latex": "B"
+          "latex": "P"
         },
         {
           "type": "text",
-          "text": " holds 50% more water than tank "
+          "text": " must have for its overall pass rate to be at least as high as "
         },
         {
           "type": "inline_math",
-          "latex": "A"
+          "latex": "Q"
         },
         {
           "type": "text",
-          "text": "?"
+          "text": "'s."
         }
       ],
       "marks": 3,
@@ -379,18 +429,12 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "18",
-        "canonical_latex": "18",
+        "canonical_answer": "30",
+        "canonical_latex": "30",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
-        "unit": {
-          "canonical": "litres",
-          "accepted": [
-            "litres"
-          ],
-          "required": false
-        }
+        "unit": null
       },
       "hints": [
         {
@@ -398,23 +442,15 @@
           "content": [
             {
               "type": "text",
-              "text": "After the first pouring, "
+              "text": "Find "
             },
             {
               "type": "inline_math",
-              "latex": "A"
+              "latex": "Q"
             },
             {
               "type": "text",
-              "text": " has 150 litres and "
-            },
-            {
-              "type": "inline_math",
-              "latex": "B"
-            },
-            {
-              "type": "text",
-              "text": " has 180 litres, 330 litres in total."
+              "text": "'s number of passes next year."
             }
           ]
         },
@@ -423,39 +459,31 @@
           "content": [
             {
               "type": "text",
-              "text": "If "
+              "text": "Write "
             },
             {
               "type": "inline_math",
-              "latex": "B"
+              "latex": "P"
             },
             {
               "type": "text",
-              "text": " is 150% of "
+              "text": "'s passes in terms of its number of Secondary 1 students "
             },
             {
               "type": "inline_math",
-              "latex": "A"
+              "latex": "y"
             },
             {
               "type": "text",
-              "text": ", then "
+              "text": ", and remember that 90% of "
             },
             {
               "type": "inline_math",
-              "latex": "A"
+              "latex": "y"
             },
             {
               "type": "text",
-              "text": " holds "
-            },
-            {
-              "type": "inline_math",
-              "latex": "\\frac{2}{5}"
-            },
-            {
-              "type": "text",
-              "text": " of the total."
+              "text": " must be whole."
             }
           ]
         }
@@ -467,16 +495,20 @@
           "mark_value": 1,
           "content": [
             {
+              "type": "inline_math",
+              "latex": "Q"
+            },
+            {
               "type": "text",
-              "text": "Total "
+              "text": ": "
             },
             {
               "type": "inline_math",
-              "latex": "=330"
+              "latex": "32+4=36"
             },
             {
               "type": "text",
-              "text": " litres, which stays the same."
+              "text": " passes."
             }
           ]
         },
@@ -487,19 +519,27 @@
           "content": [
             {
               "type": "inline_math",
-              "latex": "A"
+              "latex": "P"
             },
             {
               "type": "text",
-              "text": " must hold "
+              "text": ": "
             },
             {
               "type": "inline_math",
-              "latex": "\\frac{2}{5}\\times330=132"
+              "latex": "0.9y+0.5(50-y)=25+0.4y\\ge36"
             },
             {
               "type": "text",
-              "text": " litres."
+              "text": ", so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "y\\ge27.5"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -509,8 +549,32 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "150-132=18"
+              "type": "text",
+              "text": "90% of "
+            },
+            {
+              "type": "inline_math",
+              "latex": "y"
+            },
+            {
+              "type": "text",
+              "text": " is whole only if "
+            },
+            {
+              "type": "inline_math",
+              "latex": "y"
+            },
+            {
+              "type": "text",
+              "text": " is a multiple of 10: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "y=30"
+            },
+            {
+              "type": "text",
+              "text": " (27 + 10 = 37 passes)."
             }
           ]
         }
@@ -529,6 +593,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten on 20 Dec 2026 (stage 3, round 2) to be a genuine hard question; needs re-approval before publishing."
   }
 }

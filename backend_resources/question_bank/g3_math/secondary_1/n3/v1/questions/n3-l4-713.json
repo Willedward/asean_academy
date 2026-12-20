@@ -7,7 +7,7 @@
   "school_level": "secondary_1",
   "topic_code": "N3",
   "primary_outcome": "3.6",
-  "title": "Salary and commission",
+  "title": "Passing three subjects",
   "difficulty": 4,
   "calculator_allowed": false,
   "question_type": "structured",
@@ -15,7 +15,7 @@
   "stem": [
     {
       "type": "text",
-      "text": "A salesman is paid $1000 a month, plus 4% commission on the value of his sales above $10 000 in that month."
+      "text": "All 200 students in a year group sat exams in Maths, Science and English. 80% passed Maths, 70% passed Science and 90% passed English."
     }
   ],
   "parts": [
@@ -25,7 +25,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "In March he earns $1800 altogether. Find the value of his sales in March, in dollars."
+          "text": "Find the least possible percentage of the students who passed all three subjects."
         }
       ],
       "marks": 3,
@@ -34,15 +34,15 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "30000",
-        "canonical_latex": "30000",
+        "canonical_answer": "40",
+        "canonical_latex": "40",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
         "unit": {
-          "canonical": "$",
+          "canonical": "%",
           "accepted": [
-            "$"
+            "%"
           ],
           "required": false
         }
@@ -53,15 +53,7 @@
           "content": [
             {
               "type": "text",
-              "text": "His commission in March was "
-            },
-            {
-              "type": "inline_math",
-              "latex": "1800-1000"
-            },
-            {
-              "type": "text",
-              "text": " dollars."
+              "text": "Think about the students who failed instead of those who passed."
             }
           ]
         },
@@ -70,7 +62,7 @@
           "content": [
             {
               "type": "text",
-              "text": "That is 4% of the sales above $10 000."
+              "text": "Count the failures in each subject. When are the fewest students left who failed nothing?"
             }
           ]
         }
@@ -83,23 +75,15 @@
           "content": [
             {
               "type": "text",
-              "text": "Commission "
+              "text": "Failures: "
             },
             {
               "type": "inline_math",
-              "latex": "=800"
+              "latex": "20\\%+30\\%+10\\%=60\\%"
             },
             {
               "type": "text",
-              "text": ", so the sales above $10 000 were "
-            },
-            {
-              "type": "inline_math",
-              "latex": "800\\div0.04=20\\,000"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": " of the students, counted subject by subject."
             }
           ]
         },
@@ -109,8 +93,8 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "10\\,000+20\\,000"
+              "type": "text",
+              "text": "Students who failed at least one subject make up at most 60%, and exactly 60% when nobody failed two subjects."
             }
           ]
         },
@@ -120,8 +104,16 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "30\\,000"
+              "type": "text",
+              "text": "So at least "
+            },
+            {
+              "type": "inline_math",
+              "latex": "100\\%-60\\%=40\\%"
+            },
+            {
+              "type": "text",
+              "text": " passed all three."
             }
           ]
         }
@@ -133,7 +125,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "In April his sales are 25% higher than in March. Find his total pay in April, in dollars."
+          "text": "In fact, nobody failed all three subjects, and 55% of the students passed all three. How many students failed exactly two subjects?"
         }
       ],
       "marks": 2,
@@ -142,18 +134,12 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "2100",
-        "canonical_latex": "2100",
+        "canonical_answer": "30",
+        "canonical_latex": "30",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
-        "unit": {
-          "canonical": "$",
-          "accepted": [
-            "$"
-          ],
-          "required": false
-        }
+        "unit": null
       },
       "hints": [
         {
@@ -161,15 +147,7 @@
           "content": [
             {
               "type": "text",
-              "text": "April sales "
-            },
-            {
-              "type": "inline_math",
-              "latex": "=1.25\\times30\\,000"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": "Count the failures in two ways: subject by subject, and student by student."
             }
           ]
         },
@@ -178,7 +156,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Commission is paid only on the part above $10 000."
+              "text": "A student who failed two subjects is counted twice in the subject-by-subject total."
             }
           ]
         }
@@ -191,19 +169,27 @@
           "content": [
             {
               "type": "text",
-              "text": "Sales "
+              "text": "Subject failures: "
             },
             {
               "type": "inline_math",
-              "latex": "=37\\,500"
+              "latex": "40+60+20=120"
             },
             {
               "type": "text",
-              "text": "; commission "
+              "text": ". Students who failed something: "
             },
             {
               "type": "inline_math",
-              "latex": "=0.04\\times27\\,500=1100"
+              "latex": "45\\%"
+            },
+            {
+              "type": "text",
+              "text": " of 200 "
+            },
+            {
+              "type": "inline_math",
+              "latex": "=90"
             },
             {
               "type": "text",
@@ -217,8 +203,16 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "1000+1100=2100"
+              "type": "text",
+              "text": "Each student who failed two subjects adds one extra failure, so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "120-90=30"
+            },
+            {
+              "type": "text",
+              "text": " students."
             }
           ]
         }
@@ -237,6 +231,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten on 20 Dec 2026 (stage 3, round 2) to be a genuine hard question; needs re-approval before publishing."
   }
 }

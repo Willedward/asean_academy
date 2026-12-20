@@ -8,7 +8,7 @@
     "school_level": "secondary_1",
     "topic_code": "N3",
     "primary_outcome": "3.1",
-    "title": "Replacing blue tiles",
+    "title": "A buddy scheme",
     "difficulty": 4,
     "calculator_allowed": false,
     "question_type": "structured",
@@ -16,7 +16,7 @@
     "stem": [
       {
         "type": "text",
-        "text": "On a floor, 35% of the tiles are blue. Then 26 blue tiles are replaced by white tiles, and now 22% of the tiles are blue."
+        "text": "In a school buddy scheme, every Secondary 1 student in the scheme is paired with exactly one Secondary 4 student, and every Secondary 4 student in the scheme is paired with exactly one Secondary 1 student. 30% of the Secondary 1 students and 20% of the Secondary 4 students are in the scheme."
       }
     ],
     "parts": [
@@ -26,7 +26,7 @@
         "prompt": [
           {
             "type": "text",
-            "text": "How many tiles are on the floor?"
+            "text": "What percentage of the Secondary 1 and Secondary 4 students together are in the scheme?"
           }
         ],
         "marks": 3,
@@ -35,12 +35,18 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "200",
-          "canonical_latex": "200",
+          "canonical_answer": "24",
+          "canonical_latex": "24",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
-          "unit": null
+          "unit": {
+            "canonical": "%",
+            "accepted": [
+              "%"
+            ],
+            "required": false
+          }
         },
         "hints": [
           {
@@ -48,7 +54,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "The number of tiles does not change, only their colours."
+                "text": "The answer is not the mean of 30% and 20%. What do you know about the number of each level in the scheme?"
               }
             ]
           },
@@ -57,93 +63,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "26 tiles are "
-              },
-              {
-                "type": "inline_math",
-                "latex": "35\\%-22\\%=13\\%"
-              },
-              {
-                "type": "text",
-                "text": " of the floor."
-              }
-            ]
-          }
-        ],
-        "solution": [
-          {
-            "position": 1,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "0.35N-26=0.22N"
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 1
-          },
-          {
-            "position": 2,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "0.13N=26"
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 1
-          },
-          {
-            "position": 3,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "N=200"
-              }
-            ],
-            "mark_type": "A",
-            "mark_value": 1
-          }
-        ]
-      },
-      {
-        "position": 2,
-        "label": "b",
-        "prompt": [
-          {
-            "type": "text",
-            "text": "How many white tiles must now be replaced by blue tiles so that exactly half of the tiles are blue?"
-          }
-        ],
-        "marks": 2,
-        "primary_outcome": "3.1",
-        "secondary_outcomes": [],
-        "response": {
-          "type": "numeric",
-          "comparison_mode": "exact_numeric",
-          "canonical_answer": "56",
-          "canonical_latex": "56",
-          "accepted_answers": [],
-          "absolute_tolerance": null,
-          "rounding_precision": null,
-          "unit": null
-        },
-        "hints": [
-          {
-            "stage": 1,
-            "content": [
-              {
-                "type": "text",
-                "text": "There are 44 blue tiles now."
-              }
-            ]
-          },
-          {
-            "stage": 2,
-            "content": [
-              {
-                "type": "text",
-                "text": "Half of 200 is 100."
+                "text": "Pairs are one-to-one, so 30% of the Secondary 1 students is the same number as 20% of the Secondary 4 students."
               }
             ]
           }
@@ -154,11 +74,27 @@
             "content": [
               {
                 "type": "text",
-                "text": "Blue now: "
+                "text": "Both percentages count the same pairs: "
               },
               {
                 "type": "inline_math",
-                "latex": "0.22\\times200=44"
+                "latex": "0.3\\times"
+              },
+              {
+                "type": "text",
+                "text": " Sec 1 "
+              },
+              {
+                "type": "inline_math",
+                "latex": "=0.2\\times"
+              },
+              {
+                "type": "text",
+                "text": " Sec 4, so Sec 1 : Sec 4 "
+              },
+              {
+                "type": "inline_math",
+                "latex": "=2:3"
               },
               {
                 "type": "text",
@@ -172,8 +108,126 @@
             "position": 2,
             "content": [
               {
-                "type": "display_math",
-                "latex": "100-44=56"
+                "type": "text",
+                "text": "Take 200 and 300 students: "
+              },
+              {
+                "type": "inline_math",
+                "latex": "60+60=120"
+              },
+              {
+                "type": "text",
+                "text": " are in the scheme."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 3,
+            "content": [
+              {
+                "type": "inline_math",
+                "latex": "\\frac{120}{500}\\times100\\%=24\\%"
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
+      },
+      {
+        "position": 2,
+        "label": "b",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "There are 80 more Secondary 4 students than Secondary 1 students. How many pairs are there?"
+          }
+        ],
+        "marks": 2,
+        "primary_outcome": "3.1",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "48",
+          "canonical_latex": "48",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": null
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Use the ratio of the numbers of students at the two levels."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "The difference of 80 is one part of the ratio."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Sec 1 : Sec 4 "
+              },
+              {
+                "type": "inline_math",
+                "latex": "=2:3"
+              },
+              {
+                "type": "text",
+                "text": ", so one part "
+              },
+              {
+                "type": "inline_math",
+                "latex": "=80"
+              },
+              {
+                "type": "text",
+                "text": " and there are 160 Secondary 1 students."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Pairs "
+              },
+              {
+                "type": "inline_math",
+                "latex": "=30\\%"
+              },
+              {
+                "type": "text",
+                "text": " of 160 "
+              },
+              {
+                "type": "inline_math",
+                "latex": "=48"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ],
             "mark_type": "A",
@@ -194,7 +248,7 @@
       "authored_by": "Claude",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": null
+      "review_notes": "Rewritten on 20 Dec 2026 (stage 3, round 2) to be a genuine hard question; needs re-approval before publishing."
     }
   },
   {
@@ -206,7 +260,7 @@
     "school_level": "secondary_1",
     "topic_code": "N3",
     "primary_outcome": "3.1",
-    "title": "A football survey",
+    "title": "Exact percentages in a survey",
     "difficulty": 5,
     "calculator_allowed": false,
     "question_type": "structured",
@@ -214,7 +268,7 @@
     "stem": [
       {
         "type": "text",
-        "text": "In a survey of 200 students, 45% like football. 60% of the boys and 30% of the girls like football."
+        "text": "Fewer than 150 students took part in a survey. Exactly 35% of the boys, exactly 60% of the girls and exactly 45% of all the students said that they like football."
       }
     ],
     "parts": [
@@ -224,7 +278,7 @@
         "prompt": [
           {
             "type": "text",
-            "text": "How many boys took part in the survey?"
+            "text": "How many students took part in the survey?"
           }
         ],
         "marks": 4,
@@ -246,23 +300,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Let there be "
-              },
-              {
-                "type": "inline_math",
-                "latex": "b"
-              },
-              {
-                "type": "text",
-                "text": " boys and "
-              },
-              {
-                "type": "inline_math",
-                "latex": "200-b"
-              },
-              {
-                "type": "text",
-                "text": " girls. 45% of 200 is 90 students."
+                "text": "The numbers of boys and girls are linked by the 45% overall. Find their ratio."
               }
             ]
           },
@@ -271,15 +309,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Solve "
-              },
-              {
-                "type": "inline_math",
-                "latex": "0.6b+0.3(200-b)=90"
-              },
-              {
-                "type": "text",
-                "text": "."
+                "text": "35% of the boys must be a whole number, and so must 60% of the girls. What must the number of boys be a multiple of?"
               }
             ]
           }
@@ -289,8 +319,28 @@
             "position": 1,
             "content": [
               {
-                "type": "display_math",
-                "latex": "0.6b+0.3(200-b)=90"
+                "type": "inline_math",
+                "latex": "0.35b+0.6g=0.45(b+g)"
+              },
+              {
+                "type": "text",
+                "text": " gives "
+              },
+              {
+                "type": "inline_math",
+                "latex": "0.15g=0.1b"
+              },
+              {
+                "type": "text",
+                "text": ", so "
+              },
+              {
+                "type": "inline_math",
+                "latex": "b:g=3:2"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ],
             "mark_type": "M",
@@ -300,8 +350,40 @@
             "position": 2,
             "content": [
               {
-                "type": "display_math",
-                "latex": "0.3b+60=90"
+                "type": "text",
+                "text": "35% of "
+              },
+              {
+                "type": "inline_math",
+                "latex": "b"
+              },
+              {
+                "type": "text",
+                "text": " is whole only if "
+              },
+              {
+                "type": "inline_math",
+                "latex": "b"
+              },
+              {
+                "type": "text",
+                "text": " is a multiple of 20; and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "b"
+              },
+              {
+                "type": "text",
+                "text": " is a multiple of 3, so "
+              },
+              {
+                "type": "inline_math",
+                "latex": "b"
+              },
+              {
+                "type": "text",
+                "text": " is a multiple of 60."
               }
             ],
             "mark_type": "M",
@@ -311,8 +393,28 @@
             "position": 3,
             "content": [
               {
-                "type": "display_math",
-                "latex": "0.3b=30"
+                "type": "inline_math",
+                "latex": "b=60"
+              },
+              {
+                "type": "text",
+                "text": ", "
+              },
+              {
+                "type": "inline_math",
+                "latex": "g=40"
+              },
+              {
+                "type": "text",
+                "text": " gives 100 students; the next case, "
+              },
+              {
+                "type": "inline_math",
+                "latex": "b=120"
+              },
+              {
+                "type": "text",
+                "text": ", gives 200, too many."
               }
             ],
             "mark_type": "M",
@@ -322,8 +424,8 @@
             "position": 4,
             "content": [
               {
-                "type": "display_math",
-                "latex": "b=100"
+                "type": "text",
+                "text": "100 students"
               }
             ],
             "mark_type": "A",
@@ -346,8 +448,8 @@
         "response": {
           "type": "algebraic_expression",
           "comparison_mode": "symbolic_equivalence",
-          "canonical_expression": "1/3",
-          "canonical_latex": "\\frac{1}{3}",
+          "canonical_expression": "8/15",
+          "canonical_latex": "\\frac{8}{15}",
           "variables": [],
           "domain_constraints": [],
           "accepted_equivalents": [],
@@ -361,7 +463,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "There are 100 girls and 30% of them like football."
+                "text": "Find the number of boys and the number of girls who like football."
               }
             ]
           },
@@ -370,7 +472,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Compare with the 90 students who like football."
+                "text": "Divide by the total number who like football."
               }
             ]
           }
@@ -381,7 +483,23 @@
             "content": [
               {
                 "type": "text",
-                "text": "30 girls like football."
+                "text": "Boys: 35% of 60 "
+              },
+              {
+                "type": "inline_math",
+                "latex": "=21"
+              },
+              {
+                "type": "text",
+                "text": ". Girls: 60% of 40 "
+              },
+              {
+                "type": "inline_math",
+                "latex": "=24"
+              },
+              {
+                "type": "text",
+                "text": ". Total 45."
               }
             ],
             "mark_type": "M",
@@ -391,8 +509,8 @@
             "position": 2,
             "content": [
               {
-                "type": "display_math",
-                "latex": "\\frac{30}{90}=\\frac{1}{3}"
+                "type": "inline_math",
+                "latex": "\\frac{24}{45}=\\frac{8}{15}"
               }
             ],
             "mark_type": "A",
@@ -406,7 +524,7 @@
         "prompt": [
           {
             "type": "text",
-            "text": "40 more girls then join the survey, and exactly half of all the students now like football. What percentage of the new girls like football?"
+            "text": "Some boys who do not like football then leave the survey. Now exactly half of the students still in the survey like football. What percentage of the boys still in the survey like football?"
           }
         ],
         "marks": 3,
@@ -415,8 +533,8 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "75",
-          "canonical_latex": "75",
+          "canonical_answer": "42",
+          "canonical_latex": "42",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
@@ -434,7 +552,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "There are now 240 students, so 120 must like football."
+                "text": "The number who like football does not change."
               }
             ]
           },
@@ -443,15 +561,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "The new girls must add "
-              },
-              {
-                "type": "inline_math",
-                "latex": "120-90=30"
-              },
-              {
-                "type": "text",
-                "text": " football fans out of 40."
+                "text": "45 students must now be half of those left."
               }
             ]
           }
@@ -462,7 +572,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Half of 240 is 120."
+                "text": "45 is half of those left, so 90 students are left: 10 boys left."
               }
             ],
             "mark_type": "M",
@@ -473,7 +583,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "30 of the 40 new girls like football."
+                "text": "50 boys are left, and all 21 boys who like football are still there."
               }
             ],
             "mark_type": "M",
@@ -483,8 +593,8 @@
             "position": 3,
             "content": [
               {
-                "type": "display_math",
-                "latex": "\\frac{30}{40}\\times100\\%=75\\%"
+                "type": "inline_math",
+                "latex": "\\frac{21}{50}\\times100\\%=42\\%"
               }
             ],
             "mark_type": "A",
@@ -505,7 +615,7 @@
       "authored_by": "Claude",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": null
+      "review_notes": "Rewritten on 20 Dec 2026 (stage 3, round 2) to be a genuine hard question; needs re-approval before publishing."
     }
   },
   {
@@ -759,7 +869,7 @@
     "school_level": "secondary_1",
     "topic_code": "N3",
     "primary_outcome": "3.2",
-    "title": "Water in two tanks",
+    "title": "Better in each group, worse overall",
     "difficulty": 5,
     "calculator_allowed": false,
     "question_type": "structured",
@@ -767,55 +877,47 @@
     "stem": [
       {
         "type": "text",
-        "text": "Tank "
+        "text": "Two tuition centres, "
       },
       {
         "type": "inline_math",
-        "latex": "A"
+        "latex": "P"
       },
       {
         "type": "text",
-        "text": " holds 20% more water than tank "
+        "text": " and "
       },
       {
         "type": "inline_math",
-        "latex": "B"
+        "latex": "Q"
       },
       {
         "type": "text",
-        "text": ". After 30 litres are poured from tank "
+        "text": ", each have 50 students, all in Secondary 1 or Secondary 2. At "
       },
       {
         "type": "inline_math",
-        "latex": "A"
+        "latex": "P"
       },
       {
         "type": "text",
-        "text": " into tank "
+        "text": ", 18 of its 20 Secondary 1 students and 15 of its 30 Secondary 2 students passed a test. At "
       },
       {
         "type": "inline_math",
-        "latex": "B"
+        "latex": "Q"
       },
       {
         "type": "text",
-        "text": ", tank "
+        "text": ", exactly 80% of the Secondary 1 students and exactly 40% of the Secondary 2 students passed. So "
       },
       {
         "type": "inline_math",
-        "latex": "B"
+        "latex": "P"
       },
       {
         "type": "text",
-        "text": " holds 20% more water than tank "
-      },
-      {
-        "type": "inline_math",
-        "latex": "A"
-      },
-      {
-        "type": "text",
-        "text": "."
+        "text": " has the higher pass rate for each level."
       }
     ],
     "parts": [
@@ -824,16 +926,44 @@
         "label": "a",
         "prompt": [
           {
+            "type": "inline_math",
+            "latex": "Q"
+          },
+          {
             "type": "text",
-            "text": "How much water did tank "
+            "text": " has "
           },
           {
             "type": "inline_math",
-            "latex": "B"
+            "latex": "x"
           },
           {
             "type": "text",
-            "text": " hold at first, in litres?"
+            "text": " Secondary 1 students. Find the smallest value of "
+          },
+          {
+            "type": "inline_math",
+            "latex": "x"
+          },
+          {
+            "type": "text",
+            "text": " for which "
+          },
+          {
+            "type": "inline_math",
+            "latex": "Q"
+          },
+          {
+            "type": "text",
+            "text": "'s overall pass rate is higher than "
+          },
+          {
+            "type": "inline_math",
+            "latex": "P"
+          },
+          {
+            "type": "text",
+            "text": "'s."
           }
         ],
         "marks": 4,
@@ -842,18 +972,12 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "150",
-          "canonical_latex": "150",
+          "canonical_answer": "35",
+          "canonical_latex": "35",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
-          "unit": {
-            "canonical": "litres",
-            "accepted": [
-              "litres"
-            ],
-            "required": false
-          }
+          "unit": null
         },
         "hints": [
           {
@@ -861,71 +985,23 @@
             "content": [
               {
                 "type": "text",
-                "text": "Let "
+                "text": "Find "
               },
               {
                 "type": "inline_math",
-                "latex": "B"
+                "latex": "P"
               },
               {
                 "type": "text",
-                "text": " hold "
+                "text": "'s overall pass rate. Why can "
               },
               {
                 "type": "inline_math",
-                "latex": "b"
+                "latex": "Q"
               },
               {
                 "type": "text",
-                "text": " litres, so "
-              },
-              {
-                "type": "inline_math",
-                "latex": "A"
-              },
-              {
-                "type": "text",
-                "text": " holds "
-              },
-              {
-                "type": "inline_math",
-                "latex": "1.2b"
-              },
-              {
-                "type": "text",
-                "text": ". After pouring, "
-              },
-              {
-                "type": "inline_math",
-                "latex": "A"
-              },
-              {
-                "type": "text",
-                "text": " has "
-              },
-              {
-                "type": "inline_math",
-                "latex": "1.2b-30"
-              },
-              {
-                "type": "text",
-                "text": " and "
-              },
-              {
-                "type": "inline_math",
-                "latex": "B"
-              },
-              {
-                "type": "text",
-                "text": " has "
-              },
-              {
-                "type": "inline_math",
-                "latex": "b+30"
-              },
-              {
-                "type": "text",
-                "text": "."
+                "text": " still beat it?"
               }
             ]
           },
@@ -934,15 +1010,31 @@
             "content": [
               {
                 "type": "text",
-                "text": "Solve "
+                "text": "Write "
               },
               {
                 "type": "inline_math",
-                "latex": "b+30=1.2(1.2b-30)"
+                "latex": "Q"
               },
               {
                 "type": "text",
-                "text": "."
+                "text": "'s number of passes in terms of "
+              },
+              {
+                "type": "inline_math",
+                "latex": "x"
+              },
+              {
+                "type": "text",
+                "text": ". Also, 80% of "
+              },
+              {
+                "type": "inline_math",
+                "latex": "x"
+              },
+              {
+                "type": "text",
+                "text": " must be a whole number."
               }
             ]
           }
@@ -952,8 +1044,20 @@
             "position": 1,
             "content": [
               {
-                "type": "display_math",
-                "latex": "b+30=1.2(1.2b-30)"
+                "type": "inline_math",
+                "latex": "P"
+              },
+              {
+                "type": "text",
+                "text": ": 33 passes out of 50, which is 66%. "
+              },
+              {
+                "type": "inline_math",
+                "latex": "Q"
+              },
+              {
+                "type": "text",
+                "text": " can beat this by having more of its students in the level with high pass rates."
               }
             ],
             "mark_type": "M",
@@ -963,8 +1067,36 @@
             "position": 2,
             "content": [
               {
-                "type": "display_math",
-                "latex": "b+30=1.44b-36"
+                "type": "inline_math",
+                "latex": "Q"
+              },
+              {
+                "type": "text",
+                "text": "'s passes: "
+              },
+              {
+                "type": "inline_math",
+                "latex": "0.8x+0.4(50-x)=20+0.4x"
+              },
+              {
+                "type": "text",
+                "text": ". Need "
+              },
+              {
+                "type": "inline_math",
+                "latex": "20+0.4x>33"
+              },
+              {
+                "type": "text",
+                "text": ", so "
+              },
+              {
+                "type": "inline_math",
+                "latex": "x>32.5"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ],
             "mark_type": "M",
@@ -974,8 +1106,32 @@
             "position": 3,
             "content": [
               {
-                "type": "display_math",
-                "latex": "0.44b=66"
+                "type": "text",
+                "text": "80% of "
+              },
+              {
+                "type": "inline_math",
+                "latex": "x"
+              },
+              {
+                "type": "text",
+                "text": " is whole only if "
+              },
+              {
+                "type": "inline_math",
+                "latex": "x"
+              },
+              {
+                "type": "text",
+                "text": " is a multiple of 5 (then 40% of "
+              },
+              {
+                "type": "inline_math",
+                "latex": "50-x"
+              },
+              {
+                "type": "text",
+                "text": " is whole too)."
               }
             ],
             "mark_type": "M",
@@ -985,8 +1141,8 @@
             "position": 4,
             "content": [
               {
-                "type": "display_math",
-                "latex": "b=150"
+                "type": "inline_math",
+                "latex": "x=35"
               }
             ],
             "mark_type": "A",
@@ -1000,15 +1156,23 @@
         "prompt": [
           {
             "type": "text",
-            "text": "How much water did tank "
+            "text": "For this value of "
           },
           {
             "type": "inline_math",
-            "latex": "A"
+            "latex": "x"
           },
           {
             "type": "text",
-            "text": " hold at first, in litres?"
+            "text": ", find "
+          },
+          {
+            "type": "inline_math",
+            "latex": "Q"
+          },
+          {
+            "type": "text",
+            "text": "'s overall pass rate."
           }
         ],
         "marks": 1,
@@ -1017,15 +1181,15 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "180",
-          "canonical_latex": "180",
+          "canonical_answer": "68",
+          "canonical_latex": "68",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
           "unit": {
-            "canonical": "litres",
+            "canonical": "%",
             "accepted": [
-              "litres"
+              "%"
             ],
             "required": false
           }
@@ -1036,23 +1200,15 @@
             "content": [
               {
                 "type": "text",
-                "text": "Tank "
+                "text": "Count "
               },
               {
                 "type": "inline_math",
-                "latex": "A"
+                "latex": "Q"
               },
               {
                 "type": "text",
-                "text": " held 20% more than tank "
-              },
-              {
-                "type": "inline_math",
-                "latex": "B"
-              },
-              {
-                "type": "text",
-                "text": "."
+                "text": "'s passes."
               }
             ]
           },
@@ -1060,12 +1216,8 @@
             "stage": 2,
             "content": [
               {
-                "type": "inline_math",
-                "latex": "1.2\\times150"
-              },
-              {
                 "type": "text",
-                "text": "."
+                "text": "Write the passes out of 50 as a percentage."
               }
             ]
           }
@@ -1075,11 +1227,19 @@
             "position": 1,
             "content": [
               {
-                "type": "display_math",
-                "latex": "1.2\\times150=180"
+                "type": "inline_math",
+                "latex": "28+6=34"
+              },
+              {
+                "type": "text",
+                "text": " passes: "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\frac{34}{50}=68\\%"
               }
             ],
-            "mark_type": "B",
+            "mark_type": "A",
             "mark_value": 1
           }
         ]
@@ -1090,39 +1250,39 @@
         "prompt": [
           {
             "type": "text",
-            "text": "How many more litres must then be poured from tank "
+            "text": "Next year, "
           },
           {
             "type": "inline_math",
-            "latex": "A"
+            "latex": "Q"
           },
           {
             "type": "text",
-            "text": " into tank "
+            "text": " has 40 Secondary 1 and 10 Secondary 2 students, with the same pass rates of 80% and 40%. "
           },
           {
             "type": "inline_math",
-            "latex": "B"
+            "latex": "P"
           },
           {
             "type": "text",
-            "text": " so that tank "
+            "text": " again has 50 students, with pass rates of exactly 90% for Secondary 1 and exactly 50% for Secondary 2. Find the least number of Secondary 1 students "
           },
           {
             "type": "inline_math",
-            "latex": "B"
+            "latex": "P"
           },
           {
             "type": "text",
-            "text": " holds 50% more water than tank "
+            "text": " must have for its overall pass rate to be at least as high as "
           },
           {
             "type": "inline_math",
-            "latex": "A"
+            "latex": "Q"
           },
           {
             "type": "text",
-            "text": "?"
+            "text": "'s."
           }
         ],
         "marks": 3,
@@ -1131,18 +1291,12 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "18",
-          "canonical_latex": "18",
+          "canonical_answer": "30",
+          "canonical_latex": "30",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
-          "unit": {
-            "canonical": "litres",
-            "accepted": [
-              "litres"
-            ],
-            "required": false
-          }
+          "unit": null
         },
         "hints": [
           {
@@ -1150,23 +1304,15 @@
             "content": [
               {
                 "type": "text",
-                "text": "After the first pouring, "
+                "text": "Find "
               },
               {
                 "type": "inline_math",
-                "latex": "A"
+                "latex": "Q"
               },
               {
                 "type": "text",
-                "text": " has 150 litres and "
-              },
-              {
-                "type": "inline_math",
-                "latex": "B"
-              },
-              {
-                "type": "text",
-                "text": " has 180 litres, 330 litres in total."
+                "text": "'s number of passes next year."
               }
             ]
           },
@@ -1175,39 +1321,31 @@
             "content": [
               {
                 "type": "text",
-                "text": "If "
+                "text": "Write "
               },
               {
                 "type": "inline_math",
-                "latex": "B"
+                "latex": "P"
               },
               {
                 "type": "text",
-                "text": " is 150% of "
+                "text": "'s passes in terms of its number of Secondary 1 students "
               },
               {
                 "type": "inline_math",
-                "latex": "A"
+                "latex": "y"
               },
               {
                 "type": "text",
-                "text": ", then "
+                "text": ", and remember that 90% of "
               },
               {
                 "type": "inline_math",
-                "latex": "A"
+                "latex": "y"
               },
               {
                 "type": "text",
-                "text": " holds "
-              },
-              {
-                "type": "inline_math",
-                "latex": "\\frac{2}{5}"
-              },
-              {
-                "type": "text",
-                "text": " of the total."
+                "text": " must be whole."
               }
             ]
           }
@@ -1217,16 +1355,20 @@
             "position": 1,
             "content": [
               {
+                "type": "inline_math",
+                "latex": "Q"
+              },
+              {
                 "type": "text",
-                "text": "Total "
+                "text": ": "
               },
               {
                 "type": "inline_math",
-                "latex": "=330"
+                "latex": "32+4=36"
               },
               {
                 "type": "text",
-                "text": " litres, which stays the same."
+                "text": " passes."
               }
             ],
             "mark_type": "M",
@@ -1237,19 +1379,27 @@
             "content": [
               {
                 "type": "inline_math",
-                "latex": "A"
+                "latex": "P"
               },
               {
                 "type": "text",
-                "text": " must hold "
+                "text": ": "
               },
               {
                 "type": "inline_math",
-                "latex": "\\frac{2}{5}\\times330=132"
+                "latex": "0.9y+0.5(50-y)=25+0.4y\\ge36"
               },
               {
                 "type": "text",
-                "text": " litres."
+                "text": ", so "
+              },
+              {
+                "type": "inline_math",
+                "latex": "y\\ge27.5"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ],
             "mark_type": "M",
@@ -1259,8 +1409,32 @@
             "position": 3,
             "content": [
               {
-                "type": "display_math",
-                "latex": "150-132=18"
+                "type": "text",
+                "text": "90% of "
+              },
+              {
+                "type": "inline_math",
+                "latex": "y"
+              },
+              {
+                "type": "text",
+                "text": " is whole only if "
+              },
+              {
+                "type": "inline_math",
+                "latex": "y"
+              },
+              {
+                "type": "text",
+                "text": " is a multiple of 10: "
+              },
+              {
+                "type": "inline_math",
+                "latex": "y=30"
+              },
+              {
+                "type": "text",
+                "text": " (27 + 10 = 37 passes)."
               }
             ],
             "mark_type": "A",
@@ -1281,7 +1455,7 @@
       "authored_by": "Claude",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": null
+      "review_notes": "Rewritten on 20 Dec 2026 (stage 3, round 2) to be a genuine hard question; needs re-approval before publishing."
     }
   },
   {
@@ -1293,7 +1467,7 @@
     "school_level": "secondary_1",
     "topic_code": "N3",
     "primary_outcome": "3.3",
-    "title": "Ticket prices and attendance",
+    "title": "A growing colony",
     "difficulty": 4,
     "calculator_allowed": false,
     "question_type": "structured",
@@ -1301,7 +1475,7 @@
     "stem": [
       {
         "type": "text",
-        "text": "This year a theatre's ticket price is 125% of last year's price, but the number of tickets sold is 12% lower. Last year, ticket sales brought in $40 000."
+        "text": "A scientist counts the cells in a colony once an hour. At each count, the number of cells is exactly 125% of the number at the count before. Every count is a whole number."
       }
     ],
     "parts": [
@@ -1311,7 +1485,7 @@
         "prompt": [
           {
             "type": "text",
-            "text": "Find this year's ticket sales, in dollars."
+            "text": "The third count is what percentage of the first count?"
           }
         ],
         "marks": 2,
@@ -1320,89 +1494,8 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "44000",
-          "canonical_latex": "44000",
-          "accepted_answers": [],
-          "absolute_tolerance": null,
-          "rounding_precision": null,
-          "unit": {
-            "canonical": "$",
-            "accepted": [
-              "$"
-            ],
-            "required": false
-          }
-        },
-        "hints": [
-          {
-            "stage": 1,
-            "content": [
-              {
-                "type": "text",
-                "text": "Sales = price "
-              },
-              {
-                "type": "inline_math",
-                "latex": "\\times"
-              },
-              {
-                "type": "text",
-                "text": " number of tickets."
-              }
-            ]
-          },
-          {
-            "stage": 2,
-            "content": [
-              {
-                "type": "text",
-                "text": "Multiply 40 000 by 1.25 and by 0.88."
-              }
-            ]
-          }
-        ],
-        "solution": [
-          {
-            "position": 1,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "40\\,000\\times1.25\\times0.88"
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 1
-          },
-          {
-            "position": 2,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "44\\,000"
-              }
-            ],
-            "mark_type": "A",
-            "mark_value": 1
-          }
-        ]
-      },
-      {
-        "position": 2,
-        "label": "b",
-        "prompt": [
-          {
-            "type": "text",
-            "text": "Next year the price stays the same as this year. By what percentage must the number of tickets sold rise, compared with this year, for sales to be 132% of last year's?"
-          }
-        ],
-        "marks": 4,
-        "primary_outcome": "3.3",
-        "secondary_outcomes": [],
-        "response": {
-          "type": "numeric",
-          "comparison_mode": "exact_numeric",
-          "canonical_answer": "20",
-          "canonical_latex": "20",
+          "canonical_answer": "156.25",
+          "canonical_latex": "156.25",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
@@ -1420,15 +1513,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Next year's sales must be "
-              },
-              {
-                "type": "inline_math",
-                "latex": "1.32\\times40\\,000=52\\,800"
-              },
-              {
-                "type": "text",
-                "text": "."
+                "text": "Write 125% as a fraction."
               }
             ]
           },
@@ -1437,7 +1522,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Compare 52 800 with this year's $44 000: the price is the same, so the number of tickets must grow in the same ratio."
+                "text": "From the first count to the third there are two steps."
               }
             ]
           }
@@ -1448,11 +1533,19 @@
             "content": [
               {
                 "type": "text",
-                "text": "Target sales "
+                "text": "Each step multiplies by "
               },
               {
                 "type": "inline_math",
-                "latex": "=52\\,800"
+                "latex": "\\frac{5}{4}"
+              },
+              {
+                "type": "text",
+                "text": "; two steps multiply by "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\frac{25}{16}"
               },
               {
                 "type": "text",
@@ -1466,8 +1559,155 @@
             "position": 2,
             "content": [
               {
-                "type": "display_math",
-                "latex": "\\frac{52\\,800}{44\\,000}=1.2"
+                "type": "inline_math",
+                "latex": "\\frac{25}{16}\\times100\\%=156.25\\%"
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
+      },
+      {
+        "position": 2,
+        "label": "b",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "The scientist makes five counts. Find the smallest possible number of cells at the fifth count."
+          }
+        ],
+        "marks": 4,
+        "primary_outcome": "3.3",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "625",
+          "canonical_latex": "625",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": null
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Write the fifth count in terms of the first count "
+              },
+              {
+                "type": "inline_math",
+                "latex": "n"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "For "
+              },
+              {
+                "type": "inline_math",
+                "latex": "n\\times\\frac{5^4}{4^4}"
+              },
+              {
+                "type": "text",
+                "text": " and every earlier count to be whole numbers, what must "
+              },
+              {
+                "type": "inline_math",
+                "latex": "n"
+              },
+              {
+                "type": "text",
+                "text": " be a multiple of?"
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "The counts are "
+              },
+              {
+                "type": "inline_math",
+                "latex": "n"
+              },
+              {
+                "type": "text",
+                "text": ", "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\frac{5}{4}n"
+              },
+              {
+                "type": "text",
+                "text": ", "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\frac{25}{16}n"
+              },
+              {
+                "type": "text",
+                "text": ", "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\frac{125}{64}n"
+              },
+              {
+                "type": "text",
+                "text": ", "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\frac{625}{256}n"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "5 and 4 share no factor, so "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\frac{625}{256}n"
+              },
+              {
+                "type": "text",
+                "text": " is whole only if "
+              },
+              {
+                "type": "inline_math",
+                "latex": "n"
+              },
+              {
+                "type": "text",
+                "text": " is a multiple of 256."
               }
             ],
             "mark_type": "M",
@@ -1478,7 +1718,15 @@
             "content": [
               {
                 "type": "text",
-                "text": "The number of tickets must be multiplied by 1.2."
+                "text": "With "
+              },
+              {
+                "type": "inline_math",
+                "latex": "n=256"
+              },
+              {
+                "type": "text",
+                "text": " the counts are 256, 320, 400, 500, 625, all whole."
               }
             ],
             "mark_type": "M",
@@ -1489,7 +1737,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "A rise of 20%."
+                "text": "Smallest fifth count: 625."
               }
             ],
             "mark_type": "A",
@@ -1510,7 +1758,7 @@
       "authored_by": "Claude",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": null
+      "review_notes": "Rewritten on 20 Dec 2026 (stage 3, round 2) to be a genuine hard question; needs re-approval before publishing."
     }
   },
   {
@@ -1522,7 +1770,7 @@
     "school_level": "secondary_1",
     "topic_code": "N3",
     "primary_outcome": "3.3",
-    "title": "A fast-growing plant",
+    "title": "A quiz where scores multiply",
     "difficulty": 5,
     "calculator_allowed": false,
     "question_type": "structured",
@@ -1530,7 +1778,7 @@
     "stem": [
       {
         "type": "text",
-        "text": "In its first month, a plant's height increases by 150%. In its second month, its height increases by 40%. It is then 70 cm tall."
+        "text": "In a quiz game, each right answer makes a player's score 150% of what it was just before, and each wrong answer makes it 50% of what it was just before."
       }
     ],
     "parts": [
@@ -1540,7 +1788,7 @@
         "prompt": [
           {
             "type": "text",
-            "text": "Find the plant's height at the start, in cm."
+            "text": "Ali starts with 64 points and answers 6 questions. He ends with 27 points. How many of the 6 questions did he answer correctly?"
           }
         ],
         "marks": 3,
@@ -1549,15 +1797,153 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "20",
-          "canonical_latex": "20",
+          "canonical_answer": "3",
+          "canonical_latex": "3",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": null
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Write 150% and 50% as fractions. Does the order of the answers matter?"
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "With "
+              },
+              {
+                "type": "inline_math",
+                "latex": "r"
+              },
+              {
+                "type": "text",
+                "text": " right answers, the score is "
+              },
+              {
+                "type": "inline_math",
+                "latex": "64\\times\\left(\\frac{3}{2}\\right)^r\\times\\left(\\frac{1}{2}\\right)^{6-r}"
+              },
+              {
+                "type": "text",
+                "text": ". Simplify."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Each right answer multiplies by "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\frac{3}{2}"
+              },
+              {
+                "type": "text",
+                "text": " and each wrong one by "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\frac{1}{2}"
+              },
+              {
+                "type": "text",
+                "text": ", in any order."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "With "
+              },
+              {
+                "type": "inline_math",
+                "latex": "r"
+              },
+              {
+                "type": "text",
+                "text": " right answers: "
+              },
+              {
+                "type": "inline_math",
+                "latex": "64\\times\\frac{3^r}{2^6}=3^r"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 3,
+            "content": [
+              {
+                "type": "inline_math",
+                "latex": "3^r=27"
+              },
+              {
+                "type": "text",
+                "text": ", so "
+              },
+              {
+                "type": "inline_math",
+                "latex": "r=3"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
+      },
+      {
+        "position": 2,
+        "label": "b",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "Mei answers 4 questions and gets exactly 2 right. Her final score is what percentage of her starting score?"
+          }
+        ],
+        "marks": 2,
+        "primary_outcome": "3.3",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "56.25",
+          "canonical_latex": "56.25",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
           "unit": {
-            "canonical": "cm",
+            "canonical": "%",
             "accepted": [
-              "cm"
+              "%"
             ],
             "required": false
           }
@@ -1568,7 +1954,86 @@
             "content": [
               {
                 "type": "text",
-                "text": "An increase of 150% means the height becomes 250% of what it was."
+                "text": "Multiply the four multipliers together."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "inline_math",
+                "latex": "\\frac{3}{2}\\times\\frac{3}{2}\\times\\frac{1}{2}\\times\\frac{1}{2}"
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "inline_math",
+                "latex": "\\left(\\frac{3}{2}\\right)^2\\left(\\frac{1}{2}\\right)^2=\\frac{9}{16}"
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "inline_math",
+                "latex": "56.25\\%"
+              },
+              {
+                "type": "text",
+                "text": ": getting half right still loses points."
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
+      },
+      {
+        "position": 3,
+        "label": "c",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "A player answers 10 questions. What is the least number of right answers needed for the final score to be at least as large as the starting score?"
+          }
+        ],
+        "marks": 3,
+        "primary_outcome": "3.3",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "7",
+          "canonical_latex": "7",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": null
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "With "
+              },
+              {
+                "type": "inline_math",
+                "latex": "r"
+              },
+              {
+                "type": "text",
+                "text": " right answers out of 10, write the overall multiplier as one fraction."
               }
             ]
           },
@@ -1577,11 +2042,19 @@
             "content": [
               {
                 "type": "text",
-                "text": "Work backwards: "
+                "text": "You need "
               },
               {
                 "type": "inline_math",
-                "latex": "70\\div1.4\\div2.5"
+                "latex": "3^r"
+              },
+              {
+                "type": "text",
+                "text": " to be at least "
+              },
+              {
+                "type": "inline_math",
+                "latex": "2^{10}"
               },
               {
                 "type": "text",
@@ -1596,15 +2069,15 @@
             "content": [
               {
                 "type": "text",
-                "text": "After month 1: "
+                "text": "The overall multiplier is "
               },
               {
                 "type": "inline_math",
-                "latex": "70\\div1.4=50"
+                "latex": "\\frac{3^r}{2^{10}}=\\frac{3^r}{1024}"
               },
               {
                 "type": "text",
-                "text": " cm."
+                "text": "."
               }
             ],
             "mark_type": "M",
@@ -1614,8 +2087,8 @@
             "position": 2,
             "content": [
               {
-                "type": "display_math",
-                "latex": "50\\div2.5"
+                "type": "inline_math",
+                "latex": "3^6=729<1024"
               }
             ],
             "mark_type": "M",
@@ -1625,173 +2098,12 @@
             "position": 3,
             "content": [
               {
-                "type": "display_math",
-                "latex": "20"
-              }
-            ],
-            "mark_type": "A",
-            "mark_value": 1
-          }
-        ]
-      },
-      {
-        "position": 2,
-        "label": "b",
-        "prompt": [
-          {
-            "type": "text",
-            "text": "Find the percentage increase in height over the two months."
-          }
-        ],
-        "marks": 2,
-        "primary_outcome": "3.3",
-        "secondary_outcomes": [],
-        "response": {
-          "type": "numeric",
-          "comparison_mode": "exact_numeric",
-          "canonical_answer": "250",
-          "canonical_latex": "250",
-          "accepted_answers": [],
-          "absolute_tolerance": null,
-          "rounding_precision": null,
-          "unit": {
-            "canonical": "%",
-            "accepted": [
-              "%"
-            ],
-            "required": false
-          }
-        },
-        "hints": [
-          {
-            "stage": 1,
-            "content": [
-              {
-                "type": "text",
-                "text": "Compare 70 cm with the height at the start."
-              }
-            ]
-          },
-          {
-            "stage": 2,
-            "content": [
-              {
-                "type": "text",
-                "text": "The increase is 50 cm."
-              }
-            ]
-          }
-        ],
-        "solution": [
-          {
-            "position": 1,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "\\frac{70-20}{20}\\times100\\%"
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 1
-          },
-          {
-            "position": 2,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "250\\%"
-              }
-            ],
-            "mark_type": "A",
-            "mark_value": 1
-          }
-        ]
-      },
-      {
-        "position": 3,
-        "label": "c",
-        "prompt": [
-          {
-            "type": "text",
-            "text": "At the end of the third month, the plant's height is 525% of its height at the start. Find the percentage increase in height during the third month."
-          }
-        ],
-        "marks": 3,
-        "primary_outcome": "3.3",
-        "secondary_outcomes": [],
-        "response": {
-          "type": "numeric",
-          "comparison_mode": "exact_numeric",
-          "canonical_answer": "50",
-          "canonical_latex": "50",
-          "accepted_answers": [],
-          "absolute_tolerance": null,
-          "rounding_precision": null,
-          "unit": {
-            "canonical": "%",
-            "accepted": [
-              "%"
-            ],
-            "required": false
-          }
-        },
-        "hints": [
-          {
-            "stage": 1,
-            "content": [
-              {
-                "type": "text",
-                "text": "525% of 20 cm is the height after three months."
-              }
-            ]
-          },
-          {
-            "stage": 2,
-            "content": [
-              {
-                "type": "text",
-                "text": "Compare it with the 70 cm at the end of month 2."
-              }
-            ]
-          }
-        ],
-        "solution": [
-          {
-            "position": 1,
-            "content": [
-              {
-                "type": "text",
-                "text": "Height "
-              },
-              {
                 "type": "inline_math",
-                "latex": "=5.25\\times20=105"
+                "latex": "3^7=2187\\ge1024"
               },
               {
                 "type": "text",
-                "text": " cm."
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 1
-          },
-          {
-            "position": 2,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "\\frac{105-70}{70}\\times100\\%"
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 1
-          },
-          {
-            "position": 3,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "50\\%"
+                "text": ": at least 7 right answers."
               }
             ],
             "mark_type": "A",
@@ -1812,7 +2124,7 @@
       "authored_by": "Claude",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": null
+      "review_notes": "Rewritten on 20 Dec 2026 (stage 3, round 2) to be a genuine hard question; needs re-approval before publishing."
     }
   },
   {
@@ -1824,17 +2136,12 @@
     "school_level": "secondary_1",
     "topic_code": "N3",
     "primary_outcome": "3.4",
-    "title": "A rise in the interest rate",
+    "title": "Changing the size of a cube",
     "difficulty": 4,
     "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
-    "stem": [
-      {
-        "type": "text",
-        "text": "A bank raises its yearly interest rate on savings from 2.5% to 3%."
-      }
-    ],
+    "stem": [],
     "parts": [
       {
         "position": 1,
@@ -1842,7 +2149,7 @@
         "prompt": [
           {
             "type": "text",
-            "text": "Find the percentage increase in the interest rate."
+            "text": "Each edge of a cube is increased by the same percentage, and its volume increases by 72.8%. Find the percentage increase in its total surface area."
           }
         ],
         "marks": 2,
@@ -1851,8 +2158,8 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "20",
-          "canonical_latex": "20",
+          "canonical_answer": "44",
+          "canonical_latex": "44",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
@@ -1870,7 +2177,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "The rate rises by 0.5 percentage points."
+                "text": "The volume is multiplied by 1.728. What is each edge multiplied by?"
               }
             ]
           },
@@ -1879,7 +2186,15 @@
             "content": [
               {
                 "type": "text",
-                "text": "Write 0.5 as a percentage of 2.5."
+                "text": "Surface area depends on edge "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\times"
+              },
+              {
+                "type": "text",
+                "text": " edge."
               }
             ]
           }
@@ -1889,8 +2204,12 @@
             "position": 1,
             "content": [
               {
-                "type": "display_math",
-                "latex": "\\frac{0.5}{2.5}\\times100\\%"
+                "type": "inline_math",
+                "latex": "1.728=1.2^3"
+              },
+              {
+                "type": "text",
+                "text": ", so each edge is multiplied by 1.2."
               }
             ],
             "mark_type": "M",
@@ -1900,8 +2219,16 @@
             "position": 2,
             "content": [
               {
-                "type": "display_math",
-                "latex": "20\\%"
+                "type": "text",
+                "text": "Surface area is multiplied by "
+              },
+              {
+                "type": "inline_math",
+                "latex": "1.2^2=1.44"
+              },
+              {
+                "type": "text",
+                "text": ": an increase of 44%."
               }
             ],
             "mark_type": "A",
@@ -1915,7 +2242,7 @@
         "prompt": [
           {
             "type": "text",
-            "text": "Because of the rise, the interest on Mei's savings for one year goes up by $36. How much has she saved, in dollars?"
+            "text": "Another cube's total surface area is increased by 21%. Then the volume of this larger cube is decreased by 27.1%, and it is still a cube. Find the overall percentage decrease in the length of an edge."
           }
         ],
         "marks": 3,
@@ -1924,15 +2251,15 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "7200",
-          "canonical_latex": "7200",
+          "canonical_answer": "1",
+          "canonical_latex": "1",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
           "unit": {
-            "canonical": "$",
+            "canonical": "%",
             "accepted": [
-              "$"
+              "%"
             ],
             "required": false
           }
@@ -1943,7 +2270,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "The extra interest is 0.5% of her savings."
+                "text": "Turn each change into a multiplier for the edge length."
               }
             ]
           },
@@ -1951,12 +2278,16 @@
             "stage": 2,
             "content": [
               {
+                "type": "inline_math",
+                "latex": "1.21=1.1^2"
+              },
+              {
                 "type": "text",
-                "text": "Solve "
+                "text": " and "
               },
               {
                 "type": "inline_math",
-                "latex": "0.005S=36"
+                "latex": "0.729=0.9^3"
               },
               {
                 "type": "text",
@@ -1970,8 +2301,16 @@
             "position": 1,
             "content": [
               {
-                "type": "display_math",
-                "latex": "0.03S-0.025S=36"
+                "type": "text",
+                "text": "Surface area "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\times1.21=1.1^2"
+              },
+              {
+                "type": "text",
+                "text": ", so the edge is multiplied by 1.1."
               }
             ],
             "mark_type": "M",
@@ -1981,8 +2320,16 @@
             "position": 2,
             "content": [
               {
-                "type": "display_math",
-                "latex": "0.005S=36"
+                "type": "text",
+                "text": "Volume "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\times0.729=0.9^3"
+              },
+              {
+                "type": "text",
+                "text": ", so the edge is then multiplied by 0.9."
               }
             ],
             "mark_type": "M",
@@ -1992,8 +2339,16 @@
             "position": 3,
             "content": [
               {
-                "type": "display_math",
-                "latex": "S=7200"
+                "type": "text",
+                "text": "Overall the edge is multiplied by "
+              },
+              {
+                "type": "inline_math",
+                "latex": "1.1\\times0.9=0.99"
+              },
+              {
+                "type": "text",
+                "text": ": a decrease of 1%."
               }
             ],
             "mark_type": "A",
@@ -2014,7 +2369,7 @@
       "authored_by": "Claude",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": null
+      "review_notes": "Rewritten on 20 Dec 2026 (stage 3, round 2) to be a genuine hard question; needs re-approval before publishing."
     }
   },
   {
