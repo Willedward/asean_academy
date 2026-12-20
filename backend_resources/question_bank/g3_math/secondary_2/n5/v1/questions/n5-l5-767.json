@@ -15,7 +15,39 @@
   "stem": [
     {
       "type": "text",
-      "text": "In this question all the letters stand for numbers (not necessarily whole numbers). The square of a number is never negative."
+      "text": "In this question all the letters stand for numbers (not necessarily whole numbers). The square of a number is never negative. You may use the identities "
+    },
+    {
+      "type": "inline_math",
+      "latex": "x^2-6x+13=(x-3)^2+4"
+    },
+    {
+      "type": "text",
+      "text": " and "
+    },
+    {
+      "type": "inline_math",
+      "latex": "y^2+4y+7=(y+2)^2+3"
+    },
+    {
+      "type": "text",
+      "text": ", which are true for all values of "
+    },
+    {
+      "type": "inline_math",
+      "latex": "x"
+    },
+    {
+      "type": "text",
+      "text": " and "
+    },
+    {
+      "type": "inline_math",
+      "latex": "y"
+    },
+    {
+      "type": "text",
+      "text": "."
     }
   ],
   "parts": [
@@ -41,7 +73,7 @@
         },
         {
           "type": "inline_math",
-          "latex": "x^2+y^2+13=6x-4y"
+          "latex": "(x^2-6x+13)(y^2+4y+7)=12"
         },
         {
           "type": "text",
@@ -75,23 +107,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Move everything to one side. Split 13 so that you can make two perfect squares, one in "
-            },
-            {
-              "type": "inline_math",
-              "latex": "x"
-            },
-            {
-              "type": "text",
-              "text": " and one in "
-            },
-            {
-              "type": "inline_math",
-              "latex": "y"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": "Use the identities to find the smallest value each bracket can take."
             }
           ]
         },
@@ -99,20 +115,8 @@
           "stage": 2,
           "content": [
             {
-              "type": "inline_math",
-              "latex": "x^2-6x+9=(x-3)^2"
-            },
-            {
               "type": "text",
-              "text": " and "
-            },
-            {
-              "type": "inline_math",
-              "latex": "y^2+4y+4=(y+2)^2"
-            },
-            {
-              "type": "text",
-              "text": ". When is a sum of two squares equal to 0?"
+              "text": "The first bracket is at least 4 and the second is at least 3. When is their product exactly 12?"
             }
           ]
         }
@@ -124,8 +128,28 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "x^2-6x+9+y^2+4y+4=0"
+              "type": "inline_math",
+              "latex": "(x-3)^2\\ge0"
+            },
+            {
+              "type": "text",
+              "text": ", so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x^2-6x+13\\ge4"
+            },
+            {
+              "type": "text",
+              "text": ", with equality only when "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x=3"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -135,12 +159,32 @@
           "mark_value": 1,
           "content": [
             {
+              "type": "text",
+              "text": "Similarly "
+            },
+            {
               "type": "inline_math",
-              "latex": "(x-3)^2+(y+2)^2=0"
+              "latex": "y^2+4y+7\\ge3"
             },
             {
               "type": "text",
-              "text": ". Neither square is negative, so both are 0."
+              "text": ", with equality only when "
+            },
+            {
+              "type": "inline_math",
+              "latex": "y=-2"
+            },
+            {
+              "type": "text",
+              "text": ". Both brackets are positive, so the product is at least "
+            },
+            {
+              "type": "inline_math",
+              "latex": "4\\times3=12"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -150,12 +194,16 @@
           "mark_value": 1,
           "content": [
             {
+              "type": "text",
+              "text": "The product is exactly 12 only when "
+            },
+            {
               "type": "inline_math",
               "latex": "x=3"
             },
             {
               "type": "text",
-              "text": ", "
+              "text": " and "
             },
             {
               "type": "inline_math",
@@ -183,11 +231,11 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Find the smallest possible value of "
+          "text": "Find the largest possible value of "
         },
         {
           "type": "inline_math",
-          "latex": "(x^2-6x+13)(y^2+4y+7)"
+          "latex": "\\dfrac{60}{x^2-6x+13}"
         },
         {
           "type": "text",
@@ -200,8 +248,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "12",
-        "canonical_latex": "12",
+        "canonical_answer": "15",
+        "canonical_latex": "15",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -213,7 +261,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Write each bracket as a perfect square plus a number."
+              "text": "A fraction with a fixed positive numerator is largest when its denominator is smallest."
             }
           ]
         },
@@ -221,20 +269,16 @@
           "stage": 2,
           "content": [
             {
-              "type": "inline_math",
-              "latex": "x^2-6x+13=(x-3)^2+4"
-            },
-            {
               "type": "text",
-              "text": " and "
+              "text": "Use the identity: what is the smallest value of "
             },
             {
               "type": "inline_math",
-              "latex": "y^2+4y+7=(y+2)^2+3"
+              "latex": "x^2-6x+13"
             },
             {
               "type": "text",
-              "text": ". Both brackets are positive."
+              "text": "?"
             }
           ]
         }
@@ -247,15 +291,7 @@
           "content": [
             {
               "type": "inline_math",
-              "latex": "(x-3)^2+4\\ge4"
-            },
-            {
-              "type": "text",
-              "text": " and "
-            },
-            {
-              "type": "inline_math",
-              "latex": "(y+2)^2+3\\ge3"
+              "latex": "x^2-6x+13=(x-3)^2+4\\ge4"
             },
             {
               "type": "text",
@@ -264,14 +300,6 @@
             {
               "type": "inline_math",
               "latex": "x=3"
-            },
-            {
-              "type": "text",
-              "text": " and "
-            },
-            {
-              "type": "inline_math",
-              "latex": "y=-2"
             },
             {
               "type": "text",
@@ -285,16 +313,8 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "text",
-              "text": "Both brackets are positive, so the smallest product is "
-            },
-            {
-              "type": "inline_math",
-              "latex": "4\\times3=12"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "type": "display_math",
+              "latex": "\\frac{60}{4}=15"
             }
           ]
         }
@@ -436,6 +456,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": "Rewritten on 20 Dec 2026 (stage 3); difficulty 4 after independent audit; needs re-approval before publishing again."
+    "review_notes": "Rewritten on 20 Dec 2026 (stage 3); difficulty 4 follows the 20 Dec 2026 independent audit; needs re-approval before publishing again."
   }
 }

@@ -16,7 +16,10 @@ from math import isqrt
 
 from h import lst
 from lib import frac, num, part
+import stage3_sec2_common
 from stage3_sec2_common import one, run
+
+stage3_sec2_common.NOTE = stage3_sec2_common.AUDITED_NOTE  # labels follow the 20 Dec 2026 audit
 
 REWRITES = []  # (key, difficulty, title, stem, parts, check)
 TOPICS_OVERRIDE = {}
@@ -94,11 +97,11 @@ REWRITES.append(("n6-l4-520", 4, "The price of a coffee",
            ("A", 1, r"$$0.5\times30\times31=465$$")], "465.125")],
     [best520]))
 
-# ------------------------------------------------------------------ n6-l4-521 (d4): over the wall
+# ------------------------------------------------------------------ n6-l4-521 (d3): over the wall
 k521 = one(k for k in grid(0, 5, 100) if k * 2 * (10 - 2) == F(48, 10))
 top521 = max(k521 * x * (10 - x) for x in grid(0, 10, 100))
 assert (k521, top521) == (F(3, 10), F(15, 2))
-REWRITES.append(("n6-l4-521", 4, "Over the wall",
+REWRITES.append(("n6-l4-521", 3, "Over the wall",
     None,
     [part(None, r"A ball is thrown from a point \(O\) on level ground and lands on the ground 10 m from \(O\). Its path is part of the graph of \(y=ax^2+bx\), where \(y\) m is its height when it is \(x\) m from \(O\), measured horizontally. On the way, the ball just passes over the top of a vertical wall that is 4.8 m high and stands 2 m from \(O\). Find the greatest height of the ball, in m.", 4, "6.7",
           num(str(float(top521)), u="m"),
@@ -135,12 +138,12 @@ REWRITES.append(("n6-l4-752", 4, "A pen against a short wall",
            ("A", 1, r"For \(x\ge11\) the area decreases as \(x\) increases, so the greatest area is at \(x=11\): \(11\times18=198\).")], "200")],
     [a752, x752, best752]))
 
-# ------------------------------------------------------------------ n6-l4-758 (d4): a lorry in a tunnel
+# ------------------------------------------------------------------ n6-l4-758 (d3): a lorry in a tunnel
 k758 = one(k for k in grid(0, 2, 100) if k * 6 * 6 == 9)
 h758 = k758 * 3 * (12 - 3)
 w758 = max(12 - 2 * x for x in grid(0, 6, 100) if k758 * x * (12 - x) >= 5)
 assert (h758, w758) == (F(27, 4), 8)
-REWRITES.append(("n6-l4-758", 4, "A lorry in a tunnel",
+REWRITES.append(("n6-l4-758", 3, "A lorry in a tunnel",
     r"The entrance to a tunnel is in the shape of a parabola standing on level ground. It is 12 m wide at ground level, and its highest point is 9 m above the ground.",
     [part("a", r"Find the height of the entrance at a point 3 m from one end, measured along the ground, in m.", 3, "6.6",
           num(str(float(h758)), u="m"),
@@ -157,11 +160,11 @@ REWRITES.append(("n6-l4-758", 4, "A lorry in a tunnel",
            ("A", 1, r"The corners can be at \(x=2\) and \(x=10\): the width is \(8\) m.")], "10")],
     [h758, w758]))
 
-# ------------------------------------------------------------------ n6-l4-759 (d4): whole-number points in a region
+# ------------------------------------------------------------------ n6-l4-759 (d3): whole-number points in a region
 meet759 = [x for x in grid(-5, 10, 4) if 6 * x - x * x == x]
 inside759 = [(x, y) for x in range(-10, 11) for y in range(-10, 20) if x < y < 6 * x - x * x]
 assert meet759 == [0, 5] and len(inside759) == 16
-REWRITES.append(("n6-l4-759", 4, "Whole-number points in a region",
+REWRITES.append(("n6-l4-759", 3, "Whole-number points in a region",
     r"The graph of \(y=6x-x^2\) and the line \(y=x\) enclose a region.",
     [part("a", r"Find the \(x\)-coordinates of the points where the line meets the graph. Give them in increasing order.", 2, "6.6",
           lst(meet759),
@@ -206,7 +209,7 @@ REWRITES.append(("n6-l4-764", 4, "A triangle under a parabola",
           [("A", 1, r"\(a=-1\): \(y=-4(-1)+6=10\)")], "2")],
     ["[1,11]", top764]))
 
-# ------------------------------------------------------------------ n6-l4-765 (d4): profit from tickets
+# ------------------------------------------------------------------ n6-l4-765 (d3): profit from tickets
 def profit765(x):
     return (x - 5) * (600 - 20 * x)
 
@@ -214,7 +217,7 @@ def profit765(x):
 xs765 = [x for x in grid(5, 30, 4) if profit765(x) == 2000]
 best765 = max(profit765(x) for x in grid(5, 30, 100))
 assert xs765 == [10, 25] and best765 == 3125
-REWRITES.append(("n6-l4-765", 4, "Profit from tickets",
+REWRITES.append(("n6-l4-765", 3, "Profit from tickets",
     r"A theatre charges \(\$x\) for a ticket, where \(5\le x\le30\). At this price it sells \((600-20x)\) tickets. Each ticket sold costs the theatre \$5 to provide, so its profit is \(\$P\), where \(P=(x-5)(600-20x)\).",
     [part("a", r"Find the two ticket prices for which the profit is \$2000. Give them in increasing order.", 3, "6.6",
           lst(xs765),
@@ -253,7 +256,7 @@ REWRITES.append(("n6-l4-766", 4, "The lowest turning point",
            ("A", 1, r"$$-\left(\frac{11}{2}\right)^2=-\frac{121}{4}$$")], "-121/2")],
     [fs(a766), fs(b766)]))
 
-# ------------------------------------------------------------------ n6-l4-767 (d4): values on an interval
+# ------------------------------------------------------------------ n6-l4-767 (d3): values on an interval
 def f767(x):
     return x * x - 6 * x + 8
 
@@ -261,7 +264,7 @@ def f767(x):
 least767 = min(f767(x) for x in grid(0, 2, 100))
 k767 = max(k for k in grid(0, 20, 4) if max(f767(x) for x in grid(0, int(k) + 1, 4) if x <= k) == 8)
 assert (least767, k767) == (0, 6)
-REWRITES.append(("n6-l4-767", 4, "Values on an interval",
+REWRITES.append(("n6-l4-767", 3, "Values on an interval",
     r"This question is about \(y=x^2-6x+8\).",
     [part("a", r"Find the least value of \(y\) for \(0\le x\le2\).", 3, "6.7", num(str(least767)),
           [r"Find the line of symmetry of the graph first. Is it inside the interval \(0\le x\le2\)?",
@@ -276,7 +279,7 @@ REWRITES.append(("n6-l4-767", 4, "Values on an interval",
            ("A", 1, r"$$k=6$$")], "3")],
     [least767, k767]))
 
-# ------------------------------------------------------------------ n6-l4-768 (d4): a reflected parabola
+# ------------------------------------------------------------------ n6-l4-768 (d3): a reflected parabola
 def f768(x):
     return x * x - 4 * x + 7
 
@@ -286,7 +289,7 @@ min768 = min(f768(x) for x in grid(-10, 10, 4))
 pq768 = [(p, q) for p in range(-40, 41) for q in range(-200, 201)
          if all(f768(10 - x) == x * x + p * x + q for x in range(-3, 4))]
 assert min768 == 3 and pq768 == [(-16, 67)]
-REWRITES.append(("n6-l4-768", 4, "A reflected parabola",
+REWRITES.append(("n6-l4-768", 3, "A reflected parabola",
     r"This question is about the graph of \(y=x^2-4x+7\).",
     [part("a", r"Find the minimum value of \(y\).", 2, "6.7", num(str(min768)),
           [r"Find two values of \(x\) that give the same value of \(y\).", r"\(y=7\) when \(x=0\) and when \(x=4\)."],
@@ -301,10 +304,10 @@ REWRITES.append(("n6-l4-768", 4, "A reflected parabola",
            ("A", 1, r"$$q=10^2-4\times10+7=67$$")], "7")],
     [min768, 67]))
 
-# ------------------------------------------------------------------ n6-l5-502 (d4): a rectangle in a triangle
+# ------------------------------------------------------------------ n6-l5-502 (d3): a rectangle in a triangle
 best502 = max(x * (6 - F(3, 4) * x) for x in grid(0, 8, 100))
 assert best502 == 12
-REWRITES.append(("n6-l5-502", 4, "A rectangle in a triangle",
+REWRITES.append(("n6-l5-502", 3, "A rectangle in a triangle",
     None,
     [part(None, r"Triangle \(OAB\) has a right angle at \(O\), with \(OA=8\) cm and \(OB=6\) cm. A rectangle is drawn inside the triangle. One corner of the rectangle is at \(O\), two of its sides lie along \(OA\) and \(OB\), and the corner opposite \(O\) lies on \(AB\). Find the greatest possible area of the rectangle, in cm².", 5, "6.6",
           num(str(best502), u="cm²"),
@@ -337,11 +340,11 @@ REWRITES.append(("n6-l5-504", 4, "The longest perimeter",
            ("A", 1, r"$$32+4-2=34$$")], "32")],
     [best504]))
 
-# ------------------------------------------------------------------ n6-l5-508 (d4): exactly nine integers
+# ------------------------------------------------------------------ n6-l5-508 (d3): exactly nine integers
 a508 = one(a for a in range(1, 200) if sum(1 for x in range(-10, 700) if (x - a) * (x - 3 * a) < 0) == 9)
 min508 = min((x - a508) * (x - 3 * a508) for x in grid(a508, 3 * a508, 4))
 assert (a508, min508) == (5, -25)
-REWRITES.append(("n6-l5-508", 4, "Exactly nine integers",
+REWRITES.append(("n6-l5-508", 3, "Exactly nine integers",
     None,
     [part(None, r"\(a\) is a positive whole number. For exactly 9 integer values of \(x\), the value of \(y=(x-a)(x-3a)\) is negative. Find the minimum value of \(y\).", 5, "6.7",
           num(str(min508)),
@@ -354,7 +357,7 @@ REWRITES.append(("n6-l5-508", 4, "Exactly nine integers",
            ("A", 1, r"$$y=5\times(-5)=-25$$")], "-16")],
     [min508]))
 
-# ------------------------------------------------------------------ n6-l5-760 (d4): two squares from one wire
+# ------------------------------------------------------------------ n6-l5-760 (d3): two squares from one wire
 def area760(x):
     return (F(x) / 4) ** 2 + (F(40 - x) / 4) ** 2
 
@@ -363,7 +366,7 @@ a760 = area760(8)
 xs760 = [x for x in grid(0, 40, 4) if area760(x) == 58]
 least760 = min(area760(x) for x in grid(0, 40, 100))
 assert (a760, xs760, least760) == (68, [12, 28], 50)
-REWRITES.append(("n6-l5-760", 4, "Two squares from one wire",
+REWRITES.append(("n6-l5-760", 3, "Two squares from one wire",
     r"A piece of wire 40 cm long is cut into two pieces. One piece, \(x\) cm long, is bent to make a square, and the other piece is bent to make another square. The total area of the two squares is \(A\) cm².",
     [part("a", r"Find \(A\) when \(x=8\).", 3, "6.6", num(str(a760)),
           [r"A square made from \(x\) cm of wire has sides of \(\frac{x}{4}\) cm.", r"The other piece is \(40-x\) cm long."],
@@ -382,7 +385,7 @@ REWRITES.append(("n6-l5-760", 4, "Two squares from one wire",
           [("A", 1, r"\(A\) has the same value at \(x\) and \(40-x\), so the least value is at \(x=20\): \(25+25=50\).")], "100")],
     [a760, "[12,28]", least760]))
 
-# ------------------------------------------------------------------ n6-l5-761 (d4): two balls passing
+# ------------------------------------------------------------------ n6-l5-761 (d3): two balls passing
 def h1(t):
     return 20 * t - 5 * t * t
 
@@ -394,7 +397,7 @@ assert above761[0] - F(1, 100) == ends761[0] and above761[-1] + F(1, 100) == end
 time761 = ends761[1] - ends761[0]
 meet761 = one(t for t in grid(1, 4, 100) if 0 < h1(t) and h1(t) == h1(t - 1))
 assert (top761, time761, meet761, h1(meet761)) == (20, 2, F(5, 2), F(75, 4))
-REWRITES.append(("n6-l5-761", 4, "Two balls passing",
+REWRITES.append(("n6-l5-761", 3, "Two balls passing",
     r"A ball is thrown straight up from the ground. Its height, \(h\) m, \(t\) seconds after it is thrown is \(h=20t-5t^2\). Exactly one second later, a second ball is thrown straight up from the same place in exactly the same way, so for \(t\ge1\) its height is \(20(t-1)-5(t-1)^2\) m until it lands.",
     [part("a", r"Find the greatest height of the first ball, in m.", 2, "6.7", num(str(top761), u="m"),
           [r"The first ball is at ground level when \(t=0\) and \(t=4\).", r"The greatest height is halfway between."],
@@ -414,7 +417,7 @@ REWRITES.append(("n6-l5-761", 4, "Two balls passing",
            ("A", 1, r"$$h=20\times2.5-5\times2.5^2=50-31.25=18.75$$")], "20")],
     [top761, time761, h1(meet761)]))
 
-# ------------------------------------------------------------------ n6-l5-762 (d4): catching up
+# ------------------------------------------------------------------ n6-l5-762 (d3): catching up
 def lead762(t):
     return 15 + 12 * t - 3 * t * t
 
@@ -423,7 +426,7 @@ catch762 = one(t for t in grid(0, 20, 100) if t > 0 and lead762(t) == 0)
 most762 = max(lead762(t) for t in grid(0, 5, 100))
 again762 = one(t for t in grid(0, 5, 100) if t > 0 and lead762(t) == 15)
 assert (catch762, most762, again762) == (5, 27, 4)
-REWRITES.append(("n6-l5-762", 4, "Catching up",
+REWRITES.append(("n6-l5-762", 3, "Catching up",
     r"Ali and Ben run in the same direction along a straight track. At the start, Ben is 15 m ahead of Ali. Ben runs at a steady 12 m/s. Ali starts from rest at the same moment and speeds up, so that \(t\) seconds after the start he has run \(3t^2\) m.",
     [part("a", r"Find the time, in seconds, at which Ali catches up with Ben.", 3, "6.6", num(str(catch762), u="s"),
           [r"After \(t\) seconds, Ben is \(15+12t\) m from Ali's starting point.", r"Solve \(3t^2=15+12t\)."],
@@ -441,7 +444,7 @@ REWRITES.append(("n6-l5-762", 4, "Catching up",
           [("A", 1, r"By symmetry about \(t=2\), the lead is 15 m again at \(t=4\).")], "2")],
     [catch762, most762, again762]))
 
-# ------------------------------------------------------------------ n6-l5-769 (d4): horizontal lines across a parabola
+# ------------------------------------------------------------------ n6-l5-769 (d3): horizontal lines across a parabola
 def f769(x):
     return x * x - 6 * x + 5
 
@@ -458,7 +461,7 @@ count769 = sum(1 for k in range(-50, 51) if safe_both_positive(k))
 meet769 = roots(1, -6, 5 - 12)
 k769 = one(k for k in range(-50, 51) if (36 - 4 * (5 - k)) > 0 and (36 - 4 * (5 - k)) ** 0.5 == 6)
 assert count769 == 8 and meet769 == [-1, 7] and k769 == 5
-REWRITES.append(("n6-l5-769", 4, "Horizontal lines across a parabola",
+REWRITES.append(("n6-l5-769", 3, "Horizontal lines across a parabola",
     r"This question is about the graph of \(y=x^2-6x+5\) and horizontal lines \(y=k\).",
     [part("a", r"The line \(x=m\) is the line of symmetry of the graph. Find \(m\).", 1, "6.7", num("3"),
           [r"Factorise \(x^2-6x+5\).", r"The graph crosses the \(x\)-axis at \(x=1\) and \(x=5\)."],
@@ -481,7 +484,7 @@ REWRITES.append(("n6-l5-769", 4, "Horizontal lines across a parabola",
           [("A", 1, r"The points are at \(x=0\) and \(x=6\), so \(k=5\).")], "-4")],
     [3, count769, "[-1,7]", k769]))
 
-# ------------------------------------------------------------------ n6-l5-770 (d5): the highest turning point
+# ------------------------------------------------------------------ n6-l5-770 (d4): the highest turning point
 def f770(k, x):
     return x * x - 2 * k * x + 4 * k - 3
 
@@ -498,7 +501,7 @@ y770, k770 = best770
 yint770 = f770(k770, 0)
 other770 = one(x for x in grid(-20, 20, 4) if x != 0 and f770(k770, x) == yint770)
 assert (y770, k770, yint770, other770) == (1, 2, 5, 4)
-REWRITES.append(("n6-l5-770", 5, "The highest turning point",
+REWRITES.append(("n6-l5-770", 4, "The highest turning point",
     r"For each value of \(k\), the graph of \(y=x^2-2kx+4k-3\) has a minimum point.",
     [part("a", r"As \(k\) changes, the minimum point moves. Find the greatest possible value of the \(y\)-coordinate of the minimum point.", 4, "6.7",
           num(str(y770)),

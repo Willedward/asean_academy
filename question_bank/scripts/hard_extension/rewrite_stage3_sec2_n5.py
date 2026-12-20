@@ -14,7 +14,10 @@ from itertools import product
 
 from h import lst
 from lib import alg, frac, num, part, ratio
+import stage3_sec2_common
 from stage3_sec2_common import one, run
+
+stage3_sec2_common.NOTE = stage3_sec2_common.AUDITED_NOTE  # labels follow the 20 Dec 2026 audit
 
 REWRITES = []  # (key, difficulty, title, stem, parts, check)
 TOPICS_OVERRIDE = {}
@@ -29,14 +32,14 @@ def ex(e, latex, variables, form):
     return alg("symbolic_equivalence", e, latex, variables=list(variables), config={"form": form})
 
 
-# ------------------------------------------------------------------ n5-l4-519 (d4): speed halfway
+# ------------------------------------------------------------------ n5-l4-519 (d3): speed halfway
 mids = set()
 for a in range(1, 13):
     s = F(48, 2 * a)                                     # 7^2 = 1^2 + 2as
     mids.add(1 + 2 * a * (s / 2))                        # v^2 halfway
 v519 = one(v for v in range(1, 50) if v * v == one(mids))
 assert v519 == 5
-REWRITES.append(("n5-l4-519", 4, "Speed at the halfway point",
+REWRITES.append(("n5-l4-519", 3, "Speed at the halfway point",
     None,
     [part(None, r"A cart rolls down a straight track with constant acceleration \(a\) m/s². If its speed is \(u\) m/s at one point and \(v\) m/s after it has travelled a further \(s\) m, then \(v^2=u^2+2as\). On one section of the track, the cart's speed is 1 m/s at the start of the section and 7 m/s at the end. Find its speed, in m/s, when it has travelled exactly half of the length of the section.", 4, "5.11",
           num(str(v519), u="m/s"),
@@ -173,7 +176,8 @@ def pair(s, p):
 
 d759a = one(b - a for a, b in pair(50, 589))
 d759b = one(F(d) for d in range(0, 51) if F(50 + d, 2) ** 2 + F(50 - d, 2) ** 2 == 1378)
-count759 = sum(1 for d in range(1, 51) if F(50 + d, 2) * F(50 - d, 2) > 600)
+count759 = sum(1 for d in range(0, 51) if F(50 + d, 2) != F(50 - d, 2) and F(50 + d, 2) * F(50 - d, 2) > 600)
+assert sum(1 for d in range(0, 51) if F(50 + d, 2) * F(50 - d, 2) > 600) == 10    # d = 0 is excluded by 'different'
 assert (d759a, d759b, count759) == (12, 16, 9)
 REWRITES.append(("n5-l4-759", 4, "Two numbers with sum 50",
     r"In each part of this question, two numbers add up to 50.",
@@ -188,10 +192,10 @@ REWRITES.append(("n5-l4-759", 4, "Two numbers with sum 50",
           [r"Expand \((25+k)^2+(25-k)^2\).", r"The terms in \(50k\) cancel."],
           [("M", 1, r"$$(25+k)^2+(25-k)^2=1250+2k^2=1378\;\Rightarrow\;k^2=64$$"),
            ("A", 1, r"\(k=8\), so the difference is 16.")], "8"),
-     part("c", r"The product of the two numbers is greater than 600, and their positive difference is a whole number. How many different values can the difference take?", 1, "5.12",
+     part("c", r"Two different numbers add up to 50. Their product is greater than 600, and their positive difference is a whole number. How many different values can the difference take?", 1, "5.12",
           num(str(count759)),
           [r"If the difference is \(d\), the numbers are \(25\pm\frac{d}{2}\).", r"The product is \(625-\frac{d^2}{4}\)."],
-          [("A", 1, r"\(625-\frac{d^2}{4}>600\) gives \(d^2<100\), so \(d=1,2,\ldots,9\): 9 values.")], "10")],
+          [("A", 1, r"\(625-\frac{d^2}{4}>600\) gives \(d^2<100\); the numbers are different, so \(d\neq0\). So \(d=1,2,\ldots,9\): 9 values.")], "10")],
     [d759a, d759b, count759]))
 
 # ------------------------------------------------------------------ n5-l4-761 (d4): an area that is a multiple of 100
@@ -240,7 +244,7 @@ REWRITES.append(("n5-l4-762", 4, "A product that collapses",
           [("A", 1, r"\(\frac{n+1}{2n}=\frac{26}{51}\) gives \(51n+51=52n\), so \(n=51\).")], "50")],
     [fs(p762), n762]))
 
-# ------------------------------------------------------------------ n5-l4-763 (d5): when there is no solution
+# ------------------------------------------------------------------ n5-l4-763 (d4): when there is no solution
 def solutions763(k):
     """Every x (other than 2 and -2) solving 3/(x-2) + k/(x+2) = 8/(x^2-4); 'all' if every x works."""
     a, b = 3 + k, 8 - (6 - 2 * k)                        # (3+k)x + 6 - 2k = 8 after clearing
@@ -255,7 +259,7 @@ def solutions763(k):
 
 none763 = [k for k in (F(n, 6) for n in range(-300, 301)) if solutions763(k) == []]
 assert none763 == [-3, -2]
-REWRITES.append(("n5-l4-763", 5, "When there is no solution",
+REWRITES.append(("n5-l4-763", 4, "When there is no solution",
     r"In this question \(k\) is a constant and \(x\neq2\), \(x\neq-2\).",
     [part("a", r"Write \(\dfrac{3}{x-2}+\dfrac{k}{x+2}\) as a single fraction.", 2, "5.16",
           ex("((3+k)*x+6-2*k)/((x-2)*(x+2))", r"\frac{(3+k)x+6-2k}{(x-2)(x+2)}", "xk", "any"),
@@ -272,13 +276,13 @@ REWRITES.append(("n5-l4-763", 5, "When there is no solution",
            ("A", 1, r"\(k=-3\) or \(k=-2\)")], "[-3]")],
     ["((3+k)*x+6-2*k)/((x-2)*(x+2))", "[-3,-2]"]))
 
-# ------------------------------------------------------------------ n5-l4-764 (d4): a multiplication shortcut
+# ------------------------------------------------------------------ n5-l4-764 (d3): a multiplication shortcut
 for a, b in product(range(1, 10), range(0, 11)):
     assert (10 * a + b) * (10 * a + 10 - b) == 100 * a * a + 100 * a + 10 * b - b * b
 pairs764 = [(p, q) for p in range(10, 100) for q in range(p, 100)
             if p // 10 == q // 10 and p % 10 + q % 10 == 10 and p * q == 3021]
 assert pairs764 == [(53, 57)]
-REWRITES.append(("n5-l4-764", 4, "A multiplication shortcut",
+REWRITES.append(("n5-l4-764", 3, "A multiplication shortcut",
     r"Two whole numbers between 10 and 99 have the same tens digit, \(a\). Their units digits add up to 10, so the units digits are \(b\) and \(10-b\).",
     [part("a", r"Expand and simplify \((10a+b)(10a+10-b)\).", 3, "5.9",
           ex("100*a^2+100*a+10*b-b^2", r"100a^2+100a+10b-b^2", "ab", "expanded"),
@@ -321,12 +325,12 @@ REWRITES.append(("n5-l4-772", 4, "Corners of a block of numbers",
            ("A", 1, r"\(9j^2=576\), so \(j=8\) and \(k=9\).")], "8")],
     [36, k772]))
 
-# ------------------------------------------------------------------ n5-l5-502 (d5): x^4 + 4
+# ------------------------------------------------------------------ n5-l5-502 (d4): x^4 + 4
 for x in range(-30, 31):
     assert x ** 4 + 4 == (x * x + 2 * x + 2) * (x * x - 2 * x + 2)
 big502 = max(p for p in range(2, 10005) if 10004 % p == 0 and is_prime(p))
 assert big502 == 61 and 10004 == 2 * 41 * 2 * 61
-REWRITES.append(("n5-l5-502", 5, "Factorising x to the power 4, plus 4",
+REWRITES.append(("n5-l5-502", 4, "Factorising x to the power 4, plus 4",
     None,
     [part("a", r"By first adding and subtracting \(4x^2\), factorise \(x^4+4\) into two quadratic factors.", 5, "5.14",
           ex("(x^2+2*x+2)*(x^2-2*x+2)", r"(x^2+2x+2)(x^2-2x+2)", "x", "factorised"),
@@ -345,7 +349,7 @@ REWRITES.append(("n5-l5-502", 5, "Factorising x to the power 4, plus 4",
            ("A", 1, r"\(122\times82=2\times61\times2\times41\), so the largest prime factor is 61.")], "41")],
     ["(x^2+2*x+2)*(x^2-2*x+2)", big502]))
 
-# ------------------------------------------------------------------ n5-l5-508 (d5): three equal fractions
+# ------------------------------------------------------------------ n5-l5-508 (d4): three equal fractions
 values508 = set()
 for x, y, z in product(range(-6, 7), repeat=3):
     if 0 in (y + z, z + x, x + y):
@@ -354,7 +358,7 @@ for x, y, z in product(range(-6, 7), repeat=3):
     if f1 == f2 == f3:
         values508.add(f1)
 assert sorted(values508) == [-1, F(1, 2)]
-REWRITES.append(("n5-l5-508", 5, "Three equal fractions",
+REWRITES.append(("n5-l5-508", 4, "Three equal fractions",
     None,
     [part(None, [r"The numbers \(x\), \(y\) and \(z\) are such that \(y+z\), \(z+x\) and \(x+y\) are all non-zero, and", r"$$\frac{x}{y+z}=\frac{y}{z+x}=\frac{z}{x+y}.$$", r"Find all the possible values of this common value. Give them in increasing order."], 5, "5.16",
           lst(["-1", "0.5"], r"-1,\;\frac{1}{2}"),
@@ -399,7 +403,7 @@ REWRITES.append(("n5-l5-754", 4, "When is it a whole number?",
            ("A", 1, r"\(x=-3,\,-5,\,1,\,-9\); their sum is \(-16\).")], "-4")],
     ["(2*x+3)*(x-4)", "(x+4)*(x-4)", "(2*x+3)/(x+4)", x754, sum(ints754)]))
 
-# ------------------------------------------------------------------ n5-l5-755 (d4): a boat on a river
+# ------------------------------------------------------------------ n5-l5-755 (d3): a boat on a river
 def times755(v, c):
     return F(12, v - c), F(12, v + c)
 
@@ -408,7 +412,7 @@ up, down = times755(10, 2)
 ratios755 = {(F(v, c)) for v in range(2, 60) for c in range(1, v)
              if sum(times755(v, c)) == F(4, 3) * F(24, v)}
 assert ratios755 == {2} and up + down == F(5, 2)
-REWRITES.append(("n5-l5-755", 4, "A boat on a river",
+REWRITES.append(("n5-l5-755", 3, "A boat on a river",
     r"A boat travels 12 km up a river, against the current, and then 12 km back down the river, with the current. In still water the boat's speed is \(v\) km/h. The current flows at \(c\) km/h, where \(0<c<v\).",
     [part("a", r"Find (time to go up the river) \(\div\) (time to come back down), as a single fraction in its simplest form, in terms of \(v\) and \(c\).", 3, "5.15",
           ex("(v+c)/(v-c)", r"\frac{v+c}{v-c}", "vc", "simplified_fraction"),
@@ -434,7 +438,7 @@ REWRITES.append(("n5-l5-755", 4, "A boat on a river",
            ("A", 1, r"\(3v^2=4v^2-4c^2\), so \(v^2=4c^2\) and \(v=2c\): \(v:c=2:1\).")], "4:1")],
     ["(v+c)/(v-c)", "24*v/((v-c)*(v+c))", fs(up + down), "2:1"]))
 
-# ------------------------------------------------------------------ n5-l5-765 (d4): average speed for a round trip
+# ------------------------------------------------------------------ n5-l5-765 (d3): average speed for a round trip
 def avg(u, v):
     return F(2 * u * v, u + v)
 
@@ -444,7 +448,7 @@ assert all(avg(12, v) < 24 for v in range(1, 10 ** 4)) and 24 - avg(12, 10 ** 6)
 cap765 = 24
 ratio765 = {F(v, u) for u in range(1, 40) for v in range(1, 200) if avg(u, v) == F(3, 2) * u}
 assert v765 == 20 and ratio765 == {3}
-REWRITES.append(("n5-l5-765", 4, "Average speed there and back",
+REWRITES.append(("n5-l5-765", 3, "Average speed there and back",
     r"Ali cycles from home to the library at \(u\) km/h and back home along the same road at \(v\) km/h. His average speed for the whole journey is \(A\) km/h, where \(A=\dfrac{2uv}{u+v}\).",
     [part("a", r"Make \(v\) the subject of the formula.", 3, "5.10",
           ex("A*u/(2*u-A)", r"\frac{Au}{2u-A}", "Au", "any"),
@@ -502,34 +506,36 @@ REWRITES.append(("n5-l5-766", 4, "Joining two tournaments",
     [G(12), n766b, n766c, small766]))
 
 # ------------------------------------------------------------------ n5-l5-767 (d4): squares that cannot be negative
-grid = [F(n, 2) for n in range(-40, 41)]
-sols767 = {(x, y) for x in grid for y in grid if x * x + y * y + 13 == 6 * x - 4 * y}
+grid = [F(n, 4) for n in range(-80, 81)]
+for x in grid:
+    assert x * x - 6 * x + 13 == (x - 3) ** 2 + 4 and x * x + 4 * x + 7 == (x + 2) ** 2 + 3
+sols767 = {(x, y) for x in grid for y in grid if (x * x - 6 * x + 13) * (y * y + 4 * y + 7) == 12}
 sum767 = one(x + y for x, y in sols767)
-min767 = min((x * x - 6 * x + 13) * (y * y + 4 * y + 7) for x in grid for y in grid)
+max767 = max(F(60) / (x * x - 6 * x + 13) for x in grid)
 ratio767 = {F(a, b) for a in range(-30, 31) for b in range(-30, 31) if b and a * a + 9 * b * b == 6 * a * b}
-assert sum767 == 1 and min767 == 12 and ratio767 == {3}
-assert all(x * x - 6 * x + 13 >= 4 and y * y + 4 * y + 7 >= 3 for x in grid for y in grid)
+assert sum767 == 1 and max767 == 15 and ratio767 == {3}
+assert min((x * x - 6 * x + 13) * (y * y + 4 * y + 7) for x in grid for y in grid) == 12
 REWRITES.append(("n5-l5-767", 4, "Squares that cannot be negative",
-    r"In this question all the letters stand for numbers (not necessarily whole numbers). The square of a number is never negative.",
-    [part("a", r"\(x\) and \(y\) satisfy \(x^2+y^2+13=6x-4y\). Find the value of \(x+y\).", 3, "5.12",
+    r"In this question all the letters stand for numbers (not necessarily whole numbers). The square of a number is never negative. You may use the identities \(x^2-6x+13=(x-3)^2+4\) and \(y^2+4y+7=(y+2)^2+3\), which are true for all values of \(x\) and \(y\).",
+    [part("a", r"\(x\) and \(y\) satisfy \((x^2-6x+13)(y^2+4y+7)=12\). Find the value of \(x+y\).", 3, "5.12",
           num(fs(sum767)),
-          [r"Move everything to one side. Split 13 so that you can make two perfect squares, one in \(x\) and one in \(y\).",
-           r"\(x^2-6x+9=(x-3)^2\) and \(y^2+4y+4=(y+2)^2\). When is a sum of two squares equal to 0?"],
-          [("M", 1, r"$$x^2-6x+9+y^2+4y+4=0$$"),
-           ("M", 1, r"\((x-3)^2+(y+2)^2=0\). Neither square is negative, so both are 0."),
-           ("A", 1, r"\(x=3\), \(y=-2\), so \(x+y=1\).")], "5"),
-     part("b", r"Find the smallest possible value of \((x^2-6x+13)(y^2+4y+7)\).", 2, "5.12",
-          num(fs(min767)),
-          [r"Write each bracket as a perfect square plus a number.",
-           r"\(x^2-6x+13=(x-3)^2+4\) and \(y^2+4y+7=(y+2)^2+3\). Both brackets are positive."],
-          [("M", 1, r"\((x-3)^2+4\ge4\) and \((y+2)^2+3\ge3\), with equality when \(x=3\) and \(y=-2\)."),
-           ("A", 1, r"Both brackets are positive, so the smallest product is \(4\times3=12\).")], "7"),
+          [r"Use the identities to find the smallest value each bracket can take.",
+           r"The first bracket is at least 4 and the second is at least 3. When is their product exactly 12?"],
+          [("M", 1, r"\((x-3)^2\ge0\), so \(x^2-6x+13\ge4\), with equality only when \(x=3\)."),
+           ("M", 1, r"Similarly \(y^2+4y+7\ge3\), with equality only when \(y=-2\). Both brackets are positive, so the product is at least \(4\times3=12\)."),
+           ("A", 1, r"The product is exactly 12 only when \(x=3\) and \(y=-2\), so \(x+y=1\).")], "5"),
+     part("b", r"Find the largest possible value of \(\dfrac{60}{x^2-6x+13}\).", 2, "5.12",
+          num(fs(max767)),
+          [r"A fraction with a fixed positive numerator is largest when its denominator is smallest.",
+           r"Use the identity: what is the smallest value of \(x^2-6x+13\)?"],
+          [("M", 1, r"\(x^2-6x+13=(x-3)^2+4\ge4\), with equality when \(x=3\)."),
+           ("A", 1, r"$$\frac{60}{4}=15$$")], "60/13"),
      part("c", r"\(a\) and \(b\) are numbers, with \(b\neq0\), such that \(a^2+9b^2=6ab\). Find \(a\div b\).", 2, "5.12",
           num(fs(one(ratio767))),
           [r"Move \(6ab\) to the left-hand side.", r"\(a^2-6ab+9b^2\) is a perfect square."],
           [("M", 1, r"$$a^2-6ab+9b^2=(a-3b)^2=0$$"),
            ("A", 1, r"\(a=3b\), so \(a\div b=3\)")], "6")],
-    [sum767, min767, one(ratio767)]))
+    [sum767, max767, one(ratio767)]))
 
 # ------------------------------------------------------------------ n5-l5-768 (d4): reversing the digits
 for a, b in product(range(10), repeat=2):
@@ -591,12 +597,12 @@ REWRITES.append(("n5-l5-769", 4, "Grouping to factorise",
            ("A", 1, r"\(x+y=5,\;7,\;35\)")], "[5,7]")],
     ["(x+y)*(x-y+4)", val769, "[5,7,35]"]))
 
-# ------------------------------------------------------------------ n5-l5-771 (d4): three pipes
+# ------------------------------------------------------------------ n5-l5-771 (d3): three pipes
 rates = one((a, b, c) for a, b, c in product([F(n, 120) for n in range(1, 121)], repeat=3)
             if a + b == F(1, 2) and b + c == F(1, 3) and a + c == F(1, 4))
 all771, a771 = 1 / sum(rates), 1 / rates[0]
 assert (all771, a771) == (F(24, 13), F(24, 5))
-REWRITES.append(("n5-l5-771", 4, "Three pipes",
+REWRITES.append(("n5-l5-771", 3, "Three pipes",
     r"Pipes fill a tank at steady rates. A pipe that fills the tank in \(t\) hours fills \(\frac{1}{t}\) of the tank in one hour.",
     [part("a", r"Pipe \(P\) alone fills the tank in \(p\) hours and pipe \(Q\) alone fills it in \(q\) hours. Write, as a single fraction, the fraction of the tank that \(P\) and \(Q\) together fill in one hour.", 2, "5.16",
           ex("(p+q)/(p*q)", r"\frac{p+q}{pq}", "pq", "any"),
