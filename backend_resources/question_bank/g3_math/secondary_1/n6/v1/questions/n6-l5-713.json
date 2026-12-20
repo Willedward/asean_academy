@@ -7,7 +7,7 @@
   "school_level": "secondary_1",
   "topic_code": "N6",
   "primary_outcome": "6.4",
-  "title": "Two lines and the x-axis",
+  "title": "Lines with whole-number intercepts",
   "difficulty": 5,
   "calculator_allowed": false,
   "question_type": "structured",
@@ -15,47 +15,15 @@
   "stem": [
     {
       "type": "text",
-      "text": "Line "
+      "text": "A straight line passes through "
     },
     {
       "type": "inline_math",
-      "latex": "L"
+      "latex": "P(2,\\,5)"
     },
     {
       "type": "text",
-      "text": " passes through "
-    },
-    {
-      "type": "inline_math",
-      "latex": "A(-3,\\,0)"
-    },
-    {
-      "type": "text",
-      "text": " and "
-    },
-    {
-      "type": "inline_math",
-      "latex": "B(0,\\,6)"
-    },
-    {
-      "type": "text",
-      "text": ". The point "
-    },
-    {
-      "type": "inline_math",
-      "latex": "C"
-    },
-    {
-      "type": "text",
-      "text": " on line "
-    },
-    {
-      "type": "inline_math",
-      "latex": "L"
-    },
-    {
-      "type": "text",
-      "text": " has "
+      "text": ". It meets the positive "
     },
     {
       "type": "inline_math",
@@ -63,7 +31,39 @@
     },
     {
       "type": "text",
-      "text": "-coordinate 4."
+      "text": "-axis at "
+    },
+    {
+      "type": "inline_math",
+      "latex": "A(p,\\,0)"
+    },
+    {
+      "type": "text",
+      "text": " and the positive "
+    },
+    {
+      "type": "inline_math",
+      "latex": "y"
+    },
+    {
+      "type": "text",
+      "text": "-axis at "
+    },
+    {
+      "type": "inline_math",
+      "latex": "B(0,\\,q)"
+    },
+    {
+      "type": "text",
+      "text": ". "
+    },
+    {
+      "type": "inline_math",
+      "latex": "O"
+    },
+    {
+      "type": "text",
+      "text": " is the origin."
     }
   ],
   "parts": [
@@ -73,7 +73,15 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Write "
+          "text": "When "
+        },
+        {
+          "type": "inline_math",
+          "latex": "q=15"
+        },
+        {
+          "type": "text",
+          "text": ", write "
         },
         {
           "type": "inline_math",
@@ -89,15 +97,7 @@
         },
         {
           "type": "text",
-          "text": " for line "
-        },
-        {
-          "type": "inline_math",
-          "latex": "L"
-        },
-        {
-          "type": "text",
-          "text": "."
+          "text": " for the line."
         }
       ],
       "marks": 2,
@@ -106,8 +106,8 @@
       "response": {
         "type": "algebraic_expression",
         "comparison_mode": "symbolic_equivalence",
-        "canonical_expression": "2*x+6",
-        "canonical_latex": "2x+6",
+        "canonical_expression": "-5*x+15",
+        "canonical_latex": "-5x+15",
         "variables": [
           "x"
         ],
@@ -123,19 +123,19 @@
           "content": [
             {
               "type": "text",
-              "text": "The gradient of "
+              "text": "You know two points on the line: "
             },
             {
               "type": "inline_math",
-              "latex": "L"
+              "latex": "(0,\\,15)"
             },
             {
               "type": "text",
-              "text": " is "
+              "text": " and "
             },
             {
               "type": "inline_math",
-              "latex": "\\frac{6-0}{0-(-3)}"
+              "latex": "(2,\\,5)"
             },
             {
               "type": "text",
@@ -147,20 +147,16 @@
           "stage": 2,
           "content": [
             {
-              "type": "inline_math",
-              "latex": "B"
-            },
-            {
               "type": "text",
-              "text": " gives the "
+              "text": "Gradient "
             },
             {
               "type": "inline_math",
-              "latex": "y"
+              "latex": "=\\frac{5-15}{2-0}"
             },
             {
               "type": "text",
-              "text": "-intercept."
+              "text": "."
             }
           ]
         }
@@ -177,23 +173,7 @@
             },
             {
               "type": "inline_math",
-              "latex": "=2"
-            },
-            {
-              "type": "text",
-              "text": ", "
-            },
-            {
-              "type": "inline_math",
-              "latex": "y"
-            },
-            {
-              "type": "text",
-              "text": "-intercept "
-            },
-            {
-              "type": "inline_math",
-              "latex": "=6"
+              "latex": "=\\frac{-10}{2}=-5"
             },
             {
               "type": "text",
@@ -207,8 +187,8 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "y=2x+6"
+              "type": "inline_math",
+              "latex": "y=-5x+15"
             }
           ]
         }
@@ -220,19 +200,19 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Find the "
+          "text": "When "
         },
         {
           "type": "inline_math",
-          "latex": "y"
+          "latex": "q=15"
         },
         {
           "type": "text",
-          "text": "-coordinate of "
+          "text": ", find "
         },
         {
           "type": "inline_math",
-          "latex": "C"
+          "latex": "p"
         },
         {
           "type": "text",
@@ -245,8 +225,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "14",
-        "canonical_latex": "14",
+        "canonical_answer": "3",
+        "canonical_latex": "3",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -262,11 +242,11 @@
             },
             {
               "type": "inline_math",
-              "latex": "x=4"
+              "latex": "y=0"
             },
             {
               "type": "text",
-              "text": " into your rule."
+              "text": "."
             }
           ]
         },
@@ -275,11 +255,7 @@
           "content": [
             {
               "type": "inline_math",
-              "latex": "2(4)+6"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "latex": "0=-5x+15"
             }
           ]
         }
@@ -287,12 +263,12 @@
       "solution": [
         {
           "position": 1,
-          "mark_type": "B",
+          "mark_type": "A",
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "2(4)+6=14"
+              "type": "inline_math",
+              "latex": "p=3"
             }
           ]
         }
@@ -304,55 +280,23 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Line "
+          "text": "Both "
         },
         {
           "type": "inline_math",
-          "latex": "M"
+          "latex": "p"
         },
         {
           "type": "text",
-          "text": " passes through "
+          "text": " and "
         },
         {
           "type": "inline_math",
-          "latex": "C"
+          "latex": "q"
         },
         {
           "type": "text",
-          "text": " and has gradient "
-        },
-        {
-          "type": "inline_math",
-          "latex": "-\\frac{1}{2}"
-        },
-        {
-          "type": "text",
-          "text": ". Find the "
-        },
-        {
-          "type": "inline_math",
-          "latex": "x"
-        },
-        {
-          "type": "text",
-          "text": "-coordinate of the point where "
-        },
-        {
-          "type": "inline_math",
-          "latex": "M"
-        },
-        {
-          "type": "text",
-          "text": " meets the "
-        },
-        {
-          "type": "inline_math",
-          "latex": "x"
-        },
-        {
-          "type": "text",
-          "text": "-axis."
+          "text": " are whole numbers. How many such lines are there?"
         }
       ],
       "marks": 3,
@@ -361,8 +305,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "32",
-        "canonical_latex": "32",
+        "canonical_answer": "4",
+        "canonical_latex": "4",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -374,31 +318,39 @@
           "content": [
             {
               "type": "text",
-              "text": "From "
+              "text": "Write the gradient in two ways: from "
             },
             {
               "type": "inline_math",
-              "latex": "C"
+              "latex": "B"
             },
             {
               "type": "text",
-              "text": ", "
+              "text": " to "
             },
             {
               "type": "inline_math",
-              "latex": "y"
+              "latex": "P"
             },
             {
               "type": "text",
-              "text": " must fall by 14 to reach the "
+              "text": ", and from "
             },
             {
               "type": "inline_math",
-              "latex": "x"
+              "latex": "B"
             },
             {
               "type": "text",
-              "text": "-axis."
+              "text": " to "
+            },
+            {
+              "type": "inline_math",
+              "latex": "A"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -406,24 +358,20 @@
           "stage": 2,
           "content": [
             {
+              "type": "inline_math",
+              "latex": "\\frac{q-5}{2}=\\frac{q}{p}"
+            },
+            {
               "type": "text",
-              "text": "With gradient "
+              "text": " gives "
             },
             {
               "type": "inline_math",
-              "latex": "-\\frac{1}{2}"
+              "latex": "q=\\frac{5p}{p-2}=5+\\frac{10}{p-2}"
             },
             {
               "type": "text",
-              "text": ", "
-            },
-            {
-              "type": "inline_math",
-              "latex": "y"
-            },
-            {
-              "type": "text",
-              "text": " falls by 1 for every 2 units across."
+              "text": ". When is this a whole number?"
             }
           ]
         }
@@ -435,16 +383,28 @@
           "mark_value": 1,
           "content": [
             {
+              "type": "text",
+              "text": "Equal gradients: "
+            },
+            {
               "type": "inline_math",
-              "latex": "y"
+              "latex": "\\frac{q-5}{2}=\\frac{q}{p}"
             },
             {
               "type": "text",
-              "text": " falls by 14 from "
+              "text": ", so "
             },
             {
               "type": "inline_math",
-              "latex": "C(4,\\,14)"
+              "latex": "pq-5p=2q"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "q=\\frac{5p}{p-2}"
             },
             {
               "type": "text",
@@ -459,19 +419,35 @@
           "content": [
             {
               "type": "inline_math",
-              "latex": "x"
+              "latex": "\\frac{5p}{p-2}=5+\\frac{10}{p-2}"
             },
             {
               "type": "text",
-              "text": " increases by "
+              "text": ", so "
             },
             {
               "type": "inline_math",
-              "latex": "14\\times2=28"
+              "latex": "p-2"
             },
             {
               "type": "text",
-              "text": "."
+              "text": " must divide 10 (and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "p>2"
+            },
+            {
+              "type": "text",
+              "text": " for "
+            },
+            {
+              "type": "inline_math",
+              "latex": "q"
+            },
+            {
+              "type": "text",
+              "text": " to be positive)."
             }
           ]
         },
@@ -481,8 +457,20 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "4+28=32"
+              "type": "inline_math",
+              "latex": "p-2=1,2,5,10"
+            },
+            {
+              "type": "text",
+              "text": ": "
+            },
+            {
+              "type": "inline_math",
+              "latex": "(p,q)=(3,15),(4,10),(7,7),(12,6)"
+            },
+            {
+              "type": "text",
+              "text": ". 4 lines."
             }
           ]
         }
@@ -494,31 +482,15 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Find the area of the triangle formed by lines "
+          "text": "For these lines, find the smallest possible area of triangle "
         },
         {
           "type": "inline_math",
-          "latex": "L"
+          "latex": "OAB"
         },
         {
           "type": "text",
-          "text": " and "
-        },
-        {
-          "type": "inline_math",
-          "latex": "M"
-        },
-        {
-          "type": "text",
-          "text": " and the "
-        },
-        {
-          "type": "inline_math",
-          "latex": "x"
-        },
-        {
-          "type": "text",
-          "text": "-axis."
+          "text": ", in square units."
         }
       ],
       "marks": 2,
@@ -527,8 +499,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "245",
-        "canonical_latex": "245",
+        "canonical_answer": "20",
+        "canonical_latex": "20",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -540,27 +512,11 @@
           "content": [
             {
               "type": "text",
-              "text": "The base runs along the "
+              "text": "The area is "
             },
             {
               "type": "inline_math",
-              "latex": "x"
-            },
-            {
-              "type": "text",
-              "text": "-axis from "
-            },
-            {
-              "type": "inline_math",
-              "latex": "A(-3,\\,0)"
-            },
-            {
-              "type": "text",
-              "text": " to "
-            },
-            {
-              "type": "inline_math",
-              "latex": "(32,\\,0)"
+              "latex": "\\frac{1}{2}pq"
             },
             {
               "type": "text",
@@ -573,23 +529,7 @@
           "content": [
             {
               "type": "text",
-              "text": "The height is the "
-            },
-            {
-              "type": "inline_math",
-              "latex": "y"
-            },
-            {
-              "type": "text",
-              "text": "-coordinate of "
-            },
-            {
-              "type": "inline_math",
-              "latex": "C"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": "Work it out for each line from part (c)."
             }
           ]
         }
@@ -602,19 +542,11 @@
           "content": [
             {
               "type": "text",
-              "text": "Base "
+              "text": "Areas: "
             },
             {
               "type": "inline_math",
-              "latex": "=32-(-3)=35"
-            },
-            {
-              "type": "text",
-              "text": ", height "
-            },
-            {
-              "type": "inline_math",
-              "latex": "=14"
+              "latex": "\\frac{45}{2},\\ 20,\\ \\frac{49}{2},\\ 36"
             },
             {
               "type": "text",
@@ -628,8 +560,24 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "\\frac{1}{2}\\times35\\times14=245"
+              "type": "text",
+              "text": "Smallest area 20 (when "
+            },
+            {
+              "type": "inline_math",
+              "latex": "p=4"
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "inline_math",
+              "latex": "q=10"
+            },
+            {
+              "type": "text",
+              "text": ")."
             }
           ]
         }
@@ -648,6 +596,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten on 21 Dec 2026 (stage 3, round 4) to be a genuine hard question; needs re-approval before publishing."
   }
 }

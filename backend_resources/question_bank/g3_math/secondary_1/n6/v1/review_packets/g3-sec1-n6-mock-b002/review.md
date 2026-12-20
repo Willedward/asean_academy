@@ -7,7 +7,7 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 - Editorial reviewer:
 - Review date:
 
-## n6-l4-707 — A rectangle and its diagonal
+## n6-l4-707 — A tilted square
 
 [Open this question in the HTML preview](index.html#n6-l4-707)
 
@@ -18,7 +18,7 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
 
-## n6-l5-708 — A trapezium on a grid
+## n6-l5-708 — A triangle from its midpoints
 
 [Open this question in the HTML preview](index.html#n6-l5-708)
 
@@ -40,7 +40,7 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
 
-## n6-l4-710 — Two functions that meet
+## n6-l4-710 — A family of lines
 
 [Open this question in the HTML preview](index.html#n6-l4-710)
 
@@ -51,18 +51,18 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
 
-## n6-l5-711 — Three car hire firms
+## n6-l5-711 — When is the middle firm cheapest?
 
 [Open this question in the HTML preview](index.html#n6-l5-711)
 
 - Outcome: `6.3`
-- Difficulty: `5`
+- Difficulty: `4`
 - Marks: `8`
 - Mathematics decision: `pending`
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
 
-## n6-l4-712 — Comparing two phone plans
+## n6-l4-712 — Lines that miss a quadrant
 
 [Open this question in the HTML preview](index.html#n6-l4-712)
 
@@ -73,7 +73,7 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
 
-## n6-l5-713 — Two lines and the x-axis
+## n6-l5-713 — Lines with whole-number intercepts
 
 [Open this question in the HTML preview](index.html#n6-l5-713)
 
@@ -84,12 +84,12 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
 
-## n6-l5-714 — A point fixed by two gradients
+## n6-l5-714 — How many different gradients?
 
 [Open this question in the HTML preview](index.html#n6-l5-714)
 
 - Outcome: `6.5`
-- Difficulty: `5`
+- Difficulty: `4`
 - Marks: `7`
 - Mathematics decision: `pending`
 - Editorial decision: `pending`

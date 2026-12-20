@@ -8,7 +8,7 @@
     "school_level": "secondary_1",
     "topic_code": "N6",
     "primary_outcome": "6.1",
-    "title": "A triangle with a missing vertex",
+    "title": "A robot on a grid",
     "difficulty": 4,
     "calculator_allowed": false,
     "question_type": "structured",
@@ -16,47 +16,15 @@
     "stem": [
       {
         "type": "text",
-        "text": "Triangle "
+        "text": "A robot starts at the origin "
       },
       {
         "type": "inline_math",
-        "latex": "ABC"
+        "latex": "O(0,\\,0)"
       },
       {
         "type": "text",
-        "text": " has "
-      },
-      {
-        "type": "inline_math",
-        "latex": "A(-3,\\,-2)"
-      },
-      {
-        "type": "text",
-        "text": ", "
-      },
-      {
-        "type": "inline_math",
-        "latex": "B(5,\\,-2)"
-      },
-      {
-        "type": "text",
-        "text": " and "
-      },
-      {
-        "type": "inline_math",
-        "latex": "C(1,\\,h)"
-      },
-      {
-        "type": "text",
-        "text": ", where "
-      },
-      {
-        "type": "inline_math",
-        "latex": "h>0"
-      },
-      {
-        "type": "text",
-        "text": ". Its area is 36 square units."
+        "text": ". Each move takes it either 2 units right and 1 unit up, or 1 unit right and 2 units up. It can make as many moves as it likes, of either kind, in any order."
       }
     ],
     "parts": [
@@ -66,15 +34,15 @@
         "prompt": [
           {
             "type": "text",
-            "text": "Find "
+            "text": "The robot ends at the point "
           },
           {
             "type": "inline_math",
-            "latex": "h"
+            "latex": "(10,\\,11)"
           },
           {
             "type": "text",
-            "text": "."
+            "text": ". How many of its moves were of the first kind (2 right and 1 up)?"
           }
         ],
         "marks": 3,
@@ -83,8 +51,8 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "7",
-          "canonical_latex": "7",
+          "canonical_answer": "3",
+          "canonical_latex": "3",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
@@ -95,28 +63,16 @@
             "stage": 1,
             "content": [
               {
-                "type": "inline_math",
-                "latex": "AB"
-              },
-              {
                 "type": "text",
-                "text": " is horizontal, so use it as the base. The height is the vertical distance from "
+                "text": "What does every move do to "
               },
               {
                 "type": "inline_math",
-                "latex": "C"
+                "latex": "x+y"
               },
               {
                 "type": "text",
-                "text": " to "
-              },
-              {
-                "type": "inline_math",
-                "latex": "AB"
-              },
-              {
-                "type": "text",
-                "text": "."
+                "text": "? Use this to find the total number of moves."
               }
             ]
           },
@@ -125,15 +81,15 @@
             "content": [
               {
                 "type": "text",
-                "text": "The height is "
+                "text": "Every move adds 3 to "
               },
               {
                 "type": "inline_math",
-                "latex": "h-(-2)=h+2"
+                "latex": "x+y"
               },
               {
                 "type": "text",
-                "text": "."
+                "text": ", so there were 7 moves. Now compare how far right the robot went."
               }
             ]
           }
@@ -144,11 +100,54 @@
             "content": [
               {
                 "type": "text",
-                "text": "Base "
+                "text": "Each move adds 3 to "
               },
               {
                 "type": "inline_math",
-                "latex": "AB=8"
+                "latex": "x+y"
+              },
+              {
+                "type": "text",
+                "text": ". "
+              },
+              {
+                "type": "inline_math",
+                "latex": "10+11=21"
+              },
+              {
+                "type": "text",
+                "text": ", so there were 7 moves."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "If "
+              },
+              {
+                "type": "inline_math",
+                "latex": "a"
+              },
+              {
+                "type": "text",
+                "text": " moves are of the first kind, the "
+              },
+              {
+                "type": "inline_math",
+                "latex": "x"
+              },
+              {
+                "type": "text",
+                "text": "-coordinate is "
+              },
+              {
+                "type": "inline_math",
+                "latex": "2a+(7-a)=a+7"
               },
               {
                 "type": "text",
@@ -159,22 +158,23 @@
             "mark_value": 1
           },
           {
-            "position": 2,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "\\frac{1}{2}\\times8\\times(h+2)=36"
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 1
-          },
-          {
             "position": 3,
             "content": [
               {
-                "type": "display_math",
-                "latex": "h+2=9\\;\\Rightarrow\\;h=7"
+                "type": "inline_math",
+                "latex": "a+7=10"
+              },
+              {
+                "type": "text",
+                "text": ", so "
+              },
+              {
+                "type": "inline_math",
+                "latex": "a=3"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ],
             "mark_type": "A",
@@ -188,23 +188,15 @@
         "prompt": [
           {
             "type": "text",
-            "text": "The point "
+            "text": "How many points "
           },
           {
             "type": "inline_math",
-            "latex": "E"
+            "latex": "(x,\\,y)"
           },
           {
             "type": "text",
-            "text": " on "
-          },
-          {
-            "type": "inline_math",
-            "latex": "BC"
-          },
-          {
-            "type": "text",
-            "text": " has "
+            "text": " with "
           },
           {
             "type": "inline_math",
@@ -212,7 +204,7 @@
           },
           {
             "type": "text",
-            "text": "-coordinate 3. Find its "
+            "text": " and "
           },
           {
             "type": "inline_math",
@@ -220,7 +212,7 @@
           },
           {
             "type": "text",
-            "text": "-coordinate."
+            "text": " both whole numbers from 1 to 10 can the robot reach?"
           }
         ],
         "marks": 2,
@@ -229,8 +221,8 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "2.5",
-          "canonical_latex": "2.5",
+          "canonical_answer": "23",
+          "canonical_latex": "23",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
@@ -242,31 +234,15 @@
             "content": [
               {
                 "type": "text",
-                "text": "Find the gradient of "
+                "text": "From part (a): which values of "
               },
               {
                 "type": "inline_math",
-                "latex": "BC"
+                "latex": "x+y"
               },
               {
                 "type": "text",
-                "text": ", from "
-              },
-              {
-                "type": "inline_math",
-                "latex": "B(5,\\,-2)"
-              },
-              {
-                "type": "text",
-                "text": " to "
-              },
-              {
-                "type": "inline_math",
-                "latex": "C(1,\\,7)"
-              },
-              {
-                "type": "text",
-                "text": "."
+                "text": " are possible? Also, can the robot ever be more than twice as far up as across?"
               }
             ]
           },
@@ -275,31 +251,39 @@
             "content": [
               {
                 "type": "text",
-                "text": "From "
+                "text": "A point can be reached exactly when "
               },
               {
                 "type": "inline_math",
-                "latex": "B"
+                "latex": "x+y"
               },
               {
                 "type": "text",
-                "text": " to "
+                "text": " is a multiple of 3, "
               },
               {
                 "type": "inline_math",
-                "latex": "E"
+                "latex": "y\\le2x"
               },
               {
                 "type": "text",
-                "text": ", "
+                "text": " and "
               },
               {
                 "type": "inline_math",
-                "latex": "x"
+                "latex": "x\\le2y"
               },
               {
                 "type": "text",
-                "text": " decreases by 2."
+                "text": ". Go through "
+              },
+              {
+                "type": "inline_math",
+                "latex": "x+y=3,6,\\ldots,18"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ]
           }
@@ -310,11 +294,67 @@
             "content": [
               {
                 "type": "text",
-                "text": "Gradient of "
+                "text": "With "
               },
               {
                 "type": "inline_math",
-                "latex": "BC=\\frac{9}{-4}=-\\frac{9}{4}"
+                "latex": "n"
+              },
+              {
+                "type": "text",
+                "text": " moves, "
+              },
+              {
+                "type": "inline_math",
+                "latex": "x+y=3n"
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "x"
+              },
+              {
+                "type": "text",
+                "text": " can be anything from "
+              },
+              {
+                "type": "inline_math",
+                "latex": "n"
+              },
+              {
+                "type": "text",
+                "text": " to "
+              },
+              {
+                "type": "inline_math",
+                "latex": "2n"
+              },
+              {
+                "type": "text",
+                "text": ". For "
+              },
+              {
+                "type": "inline_math",
+                "latex": "x+y=3,6,9,12,15,18"
+              },
+              {
+                "type": "text",
+                "text": " the points with "
+              },
+              {
+                "type": "inline_math",
+                "latex": "1\\le x,y\\le10"
+              },
+              {
+                "type": "text",
+                "text": " number "
+              },
+              {
+                "type": "inline_math",
+                "latex": "2,3,4,5,6,3"
               },
               {
                 "type": "text",
@@ -328,8 +368,8 @@
             "position": 2,
             "content": [
               {
-                "type": "display_math",
-                "latex": "y=-2+\\frac{9}{4}\\times2=2.5"
+                "type": "inline_math",
+                "latex": "2+3+4+5+6+3=23"
               }
             ],
             "mark_type": "A",
@@ -350,7 +390,7 @@
       "authored_by": "Claude",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": null
+      "review_notes": "Rewritten on 21 Dec 2026 (stage 3, round 4) to be a genuine hard question; needs re-approval before publishing."
     }
   },
   {
@@ -362,7 +402,7 @@
     "school_level": "secondary_1",
     "topic_code": "N6",
     "primary_outcome": "6.3",
-    "title": "Temperature on a mountain",
+    "title": "A machine used twice",
     "difficulty": 4,
     "calculator_allowed": false,
     "question_type": "structured",
@@ -370,297 +410,23 @@
     "stem": [
       {
         "type": "text",
-        "text": "On a mountain, the temperature "
+        "text": "A number machine takes a number "
       },
       {
         "type": "inline_math",
-        "latex": "T"
+        "latex": "x"
       },
       {
         "type": "text",
-        "text": " °C at a height of "
+        "text": " and gives out "
       },
       {
         "type": "inline_math",
-        "latex": "h"
+        "latex": "ax+b"
       },
       {
         "type": "text",
-        "text": " metres is given by the linear function "
-      },
-      {
-        "type": "inline_math",
-        "latex": "T=28-0.006h"
-      },
-      {
-        "type": "text",
-        "text": "."
-      }
-    ],
-    "parts": [
-      {
-        "position": 1,
-        "label": "a",
-        "prompt": [
-          {
-            "type": "text",
-            "text": "At what height is the temperature 10 °C, in metres?"
-          }
-        ],
-        "marks": 2,
-        "primary_outcome": "6.3",
-        "secondary_outcomes": [],
-        "response": {
-          "type": "numeric",
-          "comparison_mode": "exact_numeric",
-          "canonical_answer": "3000",
-          "canonical_latex": "3000",
-          "accepted_answers": [],
-          "absolute_tolerance": null,
-          "rounding_precision": null,
-          "unit": {
-            "canonical": "m",
-            "accepted": [
-              "m"
-            ],
-            "required": false
-          }
-        },
-        "hints": [
-          {
-            "stage": 1,
-            "content": [
-              {
-                "type": "text",
-                "text": "Put "
-              },
-              {
-                "type": "inline_math",
-                "latex": "T=10"
-              },
-              {
-                "type": "text",
-                "text": "."
-              }
-            ]
-          },
-          {
-            "stage": 2,
-            "content": [
-              {
-                "type": "text",
-                "text": "Solve "
-              },
-              {
-                "type": "inline_math",
-                "latex": "0.006h=18"
-              },
-              {
-                "type": "text",
-                "text": "."
-              }
-            ]
-          }
-        ],
-        "solution": [
-          {
-            "position": 1,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "0.006h=18"
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 1
-          },
-          {
-            "position": 2,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "h=3000"
-              }
-            ],
-            "mark_type": "A",
-            "mark_value": 1
-          }
-        ]
-      },
-      {
-        "position": 2,
-        "label": "b",
-        "prompt": [
-          {
-            "type": "text",
-            "text": "A climber starts at a height of 400 m and climbs 300 m higher every hour. After how many hours does she reach a temperature of 13 °C?"
-          }
-        ],
-        "marks": 3,
-        "primary_outcome": "6.3",
-        "secondary_outcomes": [],
-        "response": {
-          "type": "numeric",
-          "comparison_mode": "exact_numeric",
-          "canonical_answer": "7",
-          "canonical_latex": "7",
-          "accepted_answers": [],
-          "absolute_tolerance": null,
-          "rounding_precision": null,
-          "unit": {
-            "canonical": "hours",
-            "accepted": [
-              "hours"
-            ],
-            "required": false
-          }
-        },
-        "hints": [
-          {
-            "stage": 1,
-            "content": [
-              {
-                "type": "text",
-                "text": "After "
-              },
-              {
-                "type": "inline_math",
-                "latex": "t"
-              },
-              {
-                "type": "text",
-                "text": " hours her height is "
-              },
-              {
-                "type": "inline_math",
-                "latex": "400+300t"
-              },
-              {
-                "type": "text",
-                "text": "."
-              }
-            ]
-          },
-          {
-            "stage": 2,
-            "content": [
-              {
-                "type": "text",
-                "text": "Solve "
-              },
-              {
-                "type": "inline_math",
-                "latex": "28-0.006(400+300t)=13"
-              },
-              {
-                "type": "text",
-                "text": "."
-              }
-            ]
-          }
-        ],
-        "solution": [
-          {
-            "position": 1,
-            "content": [
-              {
-                "type": "text",
-                "text": "Height at 13 °C: "
-              },
-              {
-                "type": "inline_math",
-                "latex": "0.006h=15"
-              },
-              {
-                "type": "text",
-                "text": ", so "
-              },
-              {
-                "type": "inline_math",
-                "latex": "h=2500"
-              },
-              {
-                "type": "text",
-                "text": "."
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 1
-          },
-          {
-            "position": 2,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "400+300t=2500"
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 1
-          },
-          {
-            "position": 3,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "t=7"
-              }
-            ],
-            "mark_type": "A",
-            "mark_value": 1
-          }
-        ]
-      }
-    ],
-    "total_marks": 5,
-    "assets": [],
-    "provenance": {
-      "authoring_method": "original_generated",
-      "style_references": [
-        "Approved December maths pilot",
-        "Singapore Sec 2 Express end-of-year paper style (structure only; no items copied)"
-      ],
-      "created_at": "2026-12-15T00:00:00Z",
-      "authored_by": "Claude",
-      "reviewed_at": null,
-      "reviewed_by": null,
-      "review_notes": null
-    }
-  },
-  {
-    "schema_version": "1.0.0",
-    "revision": 1,
-    "stable_key": "n6-l5-717",
-    "bank_key": "g3-sec1-n6-v1",
-    "curriculum_version": "g3_math_v1_draft",
-    "school_level": "secondary_1",
-    "topic_code": "N6",
-    "primary_outcome": "6.3",
-    "title": "Swapping the numbers in a linear function",
-    "difficulty": 5,
-    "calculator_allowed": false,
-    "question_type": "structured",
-    "status": "draft",
-    "stem": [
-      {
-        "type": "text",
-        "text": "The graphs of "
-      },
-      {
-        "type": "inline_math",
-        "latex": "y=ax+b"
-      },
-      {
-        "type": "text",
-        "text": " and "
-      },
-      {
-        "type": "inline_math",
-        "latex": "y=bx+a"
-      },
-      {
-        "type": "text",
-        "text": " are drawn, where "
+        "text": ", where "
       },
       {
         "type": "inline_math",
@@ -676,7 +442,7 @@
       },
       {
         "type": "text",
-        "text": " are different numbers."
+        "text": " are fixed numbers. The output can be fed straight back into the same machine."
       }
     ],
     "parts": [
@@ -686,7 +452,23 @@
         "prompt": [
           {
             "type": "text",
-            "text": "Find the "
+            "text": "For the machine with "
+          },
+          {
+            "type": "inline_math",
+            "latex": "a=2"
+          },
+          {
+            "type": "text",
+            "text": " and "
+          },
+          {
+            "type": "inline_math",
+            "latex": "b=5"
+          },
+          {
+            "type": "text",
+            "text": ", feeding a number "
           },
           {
             "type": "inline_math",
@@ -694,7 +476,23 @@
           },
           {
             "type": "text",
-            "text": "-coordinate of the point where the two graphs meet."
+            "text": " through the machine twice gives out "
+          },
+          {
+            "type": "inline_math",
+            "latex": "4x+q"
+          },
+          {
+            "type": "text",
+            "text": ". Find "
+          },
+          {
+            "type": "inline_math",
+            "latex": "q"
+          },
+          {
+            "type": "text",
+            "text": "."
           }
         ],
         "marks": 2,
@@ -703,8 +501,8 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "1",
-          "canonical_latex": "1",
+          "canonical_answer": "15",
+          "canonical_latex": "15",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
@@ -716,19 +514,11 @@
             "content": [
               {
                 "type": "text",
-                "text": "Set "
+                "text": "After one pass the number is "
               },
               {
                 "type": "inline_math",
-                "latex": "ax+b=bx+a"
-              },
-              {
-                "type": "text",
-                "text": " and collect the terms in "
-              },
-              {
-                "type": "inline_math",
-                "latex": "x"
+                "latex": "2x+5"
               },
               {
                 "type": "text",
@@ -740,24 +530,28 @@
             "stage": 2,
             "content": [
               {
+                "type": "text",
+                "text": "Put "
+              },
+              {
                 "type": "inline_math",
-                "latex": "ax-bx=a-b"
+                "latex": "2x+5"
               },
               {
                 "type": "text",
-                "text": ". Since "
+                "text": " in place of "
               },
               {
                 "type": "inline_math",
-                "latex": "a\\neq b"
+                "latex": "x"
               },
               {
                 "type": "text",
-                "text": ", divide by "
+                "text": " in "
               },
               {
                 "type": "inline_math",
-                "latex": "a-b"
+                "latex": "2x+5"
               },
               {
                 "type": "text",
@@ -771,8 +565,8 @@
             "position": 1,
             "content": [
               {
-                "type": "display_math",
-                "latex": "(a-b)x=a-b"
+                "type": "inline_math",
+                "latex": "2(2x+5)+5"
               }
             ],
             "mark_type": "M",
@@ -782,8 +576,20 @@
             "position": 2,
             "content": [
               {
-                "type": "display_math",
-                "latex": "x=1"
+                "type": "inline_math",
+                "latex": "=4x+15"
+              },
+              {
+                "type": "text",
+                "text": ", so "
+              },
+              {
+                "type": "inline_math",
+                "latex": "q=15"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ],
             "mark_type": "A",
@@ -797,23 +603,7 @@
         "prompt": [
           {
             "type": "text",
-            "text": "The graphs meet at a point with "
-          },
-          {
-            "type": "inline_math",
-            "latex": "y"
-          },
-          {
-            "type": "text",
-            "text": "-coordinate 7, and "
-          },
-          {
-            "type": "inline_math",
-            "latex": "y=ax+b"
-          },
-          {
-            "type": "text",
-            "text": " has gradient 5. Find the "
+            "text": "For a different machine, feeding any number "
           },
           {
             "type": "inline_math",
@@ -821,39 +611,29 @@
           },
           {
             "type": "text",
-            "text": "-coordinate of the point where "
+            "text": " through it twice always gives out "
           },
           {
             "type": "inline_math",
-            "latex": "y=bx+a"
+            "latex": "9x+8"
           },
           {
             "type": "text",
-            "text": " meets the "
-          },
-          {
-            "type": "inline_math",
-            "latex": "x"
-          },
-          {
-            "type": "text",
-            "text": "-axis. Give your answer as a fraction."
+            "text": ". Find the sum of all the possible outputs when the number 1 is fed through this machine once."
           }
         ],
         "marks": 3,
         "primary_outcome": "6.3",
         "secondary_outcomes": [],
         "response": {
-          "type": "algebraic_expression",
-          "comparison_mode": "symbolic_equivalence",
-          "canonical_expression": "-5/2",
-          "canonical_latex": "-\\frac{5}{2}",
-          "variables": [],
-          "domain_constraints": [],
-          "accepted_equivalents": [],
-          "checker_config": {
-            "form": "simplest_fraction"
-          }
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "-2",
+          "canonical_latex": "-2",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": null
         },
         "hints": [
           {
@@ -861,27 +641,19 @@
             "content": [
               {
                 "type": "text",
-                "text": "At "
+                "text": "Twice through gives "
               },
               {
                 "type": "inline_math",
-                "latex": "x=1"
+                "latex": "a(ax+b)+b=a^2x+ab+b"
               },
               {
                 "type": "text",
-                "text": ", "
+                "text": ". Compare this with "
               },
               {
                 "type": "inline_math",
-                "latex": "y=a+b=7"
-              },
-              {
-                "type": "text",
-                "text": ", and "
-              },
-              {
-                "type": "inline_math",
-                "latex": "a=5"
+                "latex": "9x+8"
               },
               {
                 "type": "text",
@@ -893,24 +665,20 @@
             "stage": 2,
             "content": [
               {
+                "type": "inline_math",
+                "latex": "a^2=9"
+              },
+              {
                 "type": "text",
-                "text": "So the second graph is "
+                "text": " has two answers. Find "
               },
               {
                 "type": "inline_math",
-                "latex": "y=2x+5"
+                "latex": "b"
               },
               {
                 "type": "text",
-                "text": ". Put "
-              },
-              {
-                "type": "inline_math",
-                "latex": "y=0"
-              },
-              {
-                "type": "text",
-                "text": "."
+                "text": " for each one."
               }
             ]
           }
@@ -920,8 +688,36 @@
             "position": 1,
             "content": [
               {
-                "type": "display_math",
-                "latex": "a+b=7,\\;a=5\\;\\Rightarrow\\;b=2"
+                "type": "inline_math",
+                "latex": "a^2x+(a+1)b=9x+8"
+              },
+              {
+                "type": "text",
+                "text": " for every "
+              },
+              {
+                "type": "inline_math",
+                "latex": "x"
+              },
+              {
+                "type": "text",
+                "text": ", so "
+              },
+              {
+                "type": "inline_math",
+                "latex": "a^2=9"
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "(a+1)b=8"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ],
             "mark_type": "M",
@@ -931,8 +727,60 @@
             "position": 2,
             "content": [
               {
-                "type": "display_math",
-                "latex": "2x+5=0"
+                "type": "inline_math",
+                "latex": "a=3"
+              },
+              {
+                "type": "text",
+                "text": ": "
+              },
+              {
+                "type": "inline_math",
+                "latex": "b=2"
+              },
+              {
+                "type": "text",
+                "text": ", so "
+              },
+              {
+                "type": "inline_math",
+                "latex": "y=3x+2"
+              },
+              {
+                "type": "text",
+                "text": ". "
+              },
+              {
+                "type": "inline_math",
+                "latex": "a=-3"
+              },
+              {
+                "type": "text",
+                "text": ": "
+              },
+              {
+                "type": "inline_math",
+                "latex": "-2b=8"
+              },
+              {
+                "type": "text",
+                "text": ", "
+              },
+              {
+                "type": "inline_math",
+                "latex": "b=-4"
+              },
+              {
+                "type": "text",
+                "text": ", so "
+              },
+              {
+                "type": "inline_math",
+                "latex": "y=-3x-4"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ],
             "mark_type": "M",
@@ -942,8 +790,422 @@
             "position": 3,
             "content": [
               {
-                "type": "display_math",
-                "latex": "x=-\\frac{5}{2}"
+                "type": "text",
+                "text": "Outputs for 1: "
+              },
+              {
+                "type": "inline_math",
+                "latex": "5"
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "-7"
+              },
+              {
+                "type": "text",
+                "text": ". Sum "
+              },
+              {
+                "type": "inline_math",
+                "latex": "=-2"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
+      }
+    ],
+    "total_marks": 5,
+    "assets": [],
+    "provenance": {
+      "authoring_method": "original_generated",
+      "style_references": [
+        "Approved December maths pilot",
+        "Singapore Sec 2 Express end-of-year paper style (structure only; no items copied)"
+      ],
+      "created_at": "2026-12-15T00:00:00Z",
+      "authored_by": "Claude",
+      "reviewed_at": null,
+      "reviewed_by": null,
+      "review_notes": "Rewritten on 21 Dec 2026 (stage 3, round 4) to be a genuine hard question; needs re-approval before publishing."
+    }
+  },
+  {
+    "schema_version": "1.0.0",
+    "revision": 1,
+    "stable_key": "n6-l5-717",
+    "bank_key": "g3-sec1-n6-v1",
+    "curriculum_version": "g3_math_v1_draft",
+    "school_level": "secondary_1",
+    "topic_code": "N6",
+    "primary_outcome": "6.3",
+    "title": "Swapping the coordinates",
+    "difficulty": 4,
+    "calculator_allowed": false,
+    "question_type": "structured",
+    "status": "draft",
+    "stem": [
+      {
+        "type": "inline_math",
+        "latex": "p"
+      },
+      {
+        "type": "text",
+        "text": " and "
+      },
+      {
+        "type": "inline_math",
+        "latex": "q"
+      },
+      {
+        "type": "text",
+        "text": " are different numbers. A straight line "
+      },
+      {
+        "type": "inline_math",
+        "latex": "y=ax+b"
+      },
+      {
+        "type": "text",
+        "text": " passes through the points "
+      },
+      {
+        "type": "inline_math",
+        "latex": "(p,\\,q)"
+      },
+      {
+        "type": "text",
+        "text": " and "
+      },
+      {
+        "type": "inline_math",
+        "latex": "(q,\\,p)"
+      },
+      {
+        "type": "text",
+        "text": "."
+      }
+    ],
+    "parts": [
+      {
+        "position": 1,
+        "label": "a",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "Find "
+          },
+          {
+            "type": "inline_math",
+            "latex": "a"
+          },
+          {
+            "type": "text",
+            "text": "."
+          }
+        ],
+        "marks": 2,
+        "primary_outcome": "6.3",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "-1",
+          "canonical_latex": "-1",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": null
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Work out the gradient from the two points."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "inline_math",
+                "latex": "\\frac{p-q}{q-p}"
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Gradient "
+              },
+              {
+                "type": "inline_math",
+                "latex": "=\\frac{p-q}{q-p}"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "inline_math",
+                "latex": "q-p=-(p-q)"
+              },
+              {
+                "type": "text",
+                "text": ", so "
+              },
+              {
+                "type": "inline_math",
+                "latex": "a=-1"
+              },
+              {
+                "type": "text",
+                "text": " whatever "
+              },
+              {
+                "type": "inline_math",
+                "latex": "p"
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "q"
+              },
+              {
+                "type": "text",
+                "text": " are."
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
+      },
+      {
+        "position": 2,
+        "label": "b",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "The line also passes through "
+          },
+          {
+            "type": "inline_math",
+            "latex": "(2,\\,9)"
+          },
+          {
+            "type": "text",
+            "text": ". Given that "
+          },
+          {
+            "type": "inline_math",
+            "latex": "p"
+          },
+          {
+            "type": "text",
+            "text": " and "
+          },
+          {
+            "type": "inline_math",
+            "latex": "q"
+          },
+          {
+            "type": "text",
+            "text": " are positive whole numbers with "
+          },
+          {
+            "type": "inline_math",
+            "latex": "p<q"
+          },
+          {
+            "type": "text",
+            "text": ", how many pairs "
+          },
+          {
+            "type": "inline_math",
+            "latex": "(p,\\,q)"
+          },
+          {
+            "type": "text",
+            "text": " are possible?"
+          }
+        ],
+        "marks": 3,
+        "primary_outcome": "6.3",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "5",
+          "canonical_latex": "5",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": null
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Find "
+              },
+              {
+                "type": "inline_math",
+                "latex": "b"
+              },
+              {
+                "type": "text",
+                "text": " using "
+              },
+              {
+                "type": "inline_math",
+                "latex": "(2,\\,9)"
+              },
+              {
+                "type": "text",
+                "text": " and part (a)."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "inline_math",
+                "latex": "(p,\\,q)"
+              },
+              {
+                "type": "text",
+                "text": " is on "
+              },
+              {
+                "type": "inline_math",
+                "latex": "y=-x+b"
+              },
+              {
+                "type": "text",
+                "text": ", so "
+              },
+              {
+                "type": "inline_math",
+                "latex": "q=-p+b"
+              },
+              {
+                "type": "text",
+                "text": ". What does this say about "
+              },
+              {
+                "type": "inline_math",
+                "latex": "p+q"
+              },
+              {
+                "type": "text",
+                "text": "?"
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "inline_math",
+                "latex": "9=-2+b"
+              },
+              {
+                "type": "text",
+                "text": ", so the line is "
+              },
+              {
+                "type": "inline_math",
+                "latex": "y=-x+11"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "inline_math",
+                "latex": "(p,\\,q)"
+              },
+              {
+                "type": "text",
+                "text": " on the line gives "
+              },
+              {
+                "type": "inline_math",
+                "latex": "p+q=11"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 3,
+            "content": [
+              {
+                "type": "inline_math",
+                "latex": "p<q"
+              },
+              {
+                "type": "text",
+                "text": " with "
+              },
+              {
+                "type": "inline_math",
+                "latex": "p\\ge1"
+              },
+              {
+                "type": "text",
+                "text": ": "
+              },
+              {
+                "type": "inline_math",
+                "latex": "p=1,2,3,4,5"
+              },
+              {
+                "type": "text",
+                "text": ". 5 pairs."
               }
             ],
             "mark_type": "A",
@@ -957,15 +1219,7 @@
         "prompt": [
           {
             "type": "text",
-            "text": "Find the area of the triangle formed by the two graphs and the "
-          },
-          {
-            "type": "inline_math",
-            "latex": "y"
-          },
-          {
-            "type": "text",
-            "text": "-axis."
+            "text": "Find the area of the triangle formed by this line and the two axes, in square units."
           }
         ],
         "marks": 2,
@@ -974,8 +1228,8 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "1.5",
-          "canonical_latex": "1.5",
+          "canonical_answer": "60.5",
+          "canonical_latex": "60.5",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
@@ -987,23 +1241,15 @@
             "content": [
               {
                 "type": "text",
-                "text": "The "
+                "text": "Where does "
               },
               {
                 "type": "inline_math",
-                "latex": "y"
+                "latex": "y=-x+11"
               },
               {
                 "type": "text",
-                "text": "-intercepts are 2 and 5, and the graphs meet at "
-              },
-              {
-                "type": "inline_math",
-                "latex": "x=1"
-              },
-              {
-                "type": "text",
-                "text": "."
+                "text": " meet each axis?"
               }
             ]
           },
@@ -1012,31 +1258,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Base along the "
-              },
-              {
-                "type": "inline_math",
-                "latex": "y"
-              },
-              {
-                "type": "text",
-                "text": "-axis "
-              },
-              {
-                "type": "inline_math",
-                "latex": "=5-2"
-              },
-              {
-                "type": "text",
-                "text": "; height "
-              },
-              {
-                "type": "inline_math",
-                "latex": "=1"
-              },
-              {
-                "type": "text",
-                "text": "."
+                "text": "Both intercepts are 11."
               }
             ]
           }
@@ -1047,19 +1269,19 @@
             "content": [
               {
                 "type": "text",
-                "text": "Base "
+                "text": "The line meets the axes at "
               },
               {
                 "type": "inline_math",
-                "latex": "=3"
+                "latex": "(11,\\,0)"
               },
               {
                 "type": "text",
-                "text": ", height "
+                "text": " and "
               },
               {
                 "type": "inline_math",
-                "latex": "=1"
+                "latex": "(0,\\,11)"
               },
               {
                 "type": "text",
@@ -1073,8 +1295,12 @@
             "position": 2,
             "content": [
               {
-                "type": "display_math",
-                "latex": "\\frac{1}{2}\\times3\\times1=1.5"
+                "type": "text",
+                "text": "Area "
+              },
+              {
+                "type": "inline_math",
+                "latex": "=\\frac{1}{2}\\times11\\times11=60.5"
               }
             ],
             "mark_type": "A",
@@ -1095,7 +1321,7 @@
       "authored_by": "Claude",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": null
+      "review_notes": "Rewritten on 21 Dec 2026 (stage 3, round 4) to be a genuine hard question; needs re-approval before publishing."
     }
   },
   {
@@ -1588,7 +1814,7 @@
     "school_level": "secondary_1",
     "topic_code": "N6",
     "primary_outcome": "6.4",
-    "title": "Three walkers on one road",
+    "title": "Buses on the road",
     "difficulty": 5,
     "calculator_allowed": false,
     "question_type": "structured",
@@ -1612,7 +1838,7 @@
       },
       {
         "type": "text",
-        "text": " are 18 km apart on a straight road. Ali leaves "
+        "text": " are 12 km apart on a straight road. Buses leave "
       },
       {
         "type": "inline_math",
@@ -1620,7 +1846,7 @@
       },
       {
         "type": "text",
-        "text": " at noon and walks towards "
+        "text": " for "
       },
       {
         "type": "inline_math",
@@ -1628,7 +1854,7 @@
       },
       {
         "type": "text",
-        "text": " at 4 km/h. At the same time Ben leaves "
+        "text": " every 10 minutes, at 8:00, 8:10, 8:20, and so on. Each bus travels at 36 km/h (0.6 km per minute), so the trip takes 20 minutes. Ali leaves "
       },
       {
         "type": "inline_math",
@@ -1636,7 +1862,7 @@
       },
       {
         "type": "text",
-        "text": " and walks towards "
+        "text": " at 8:05 and cycles along the road towards "
       },
       {
         "type": "inline_math",
@@ -1644,23 +1870,7 @@
       },
       {
         "type": "text",
-        "text": " at 6 km/h. One hour later, Chen leaves "
-      },
-      {
-        "type": "inline_math",
-        "latex": "P"
-      },
-      {
-        "type": "text",
-        "text": " and cycles towards "
-      },
-      {
-        "type": "inline_math",
-        "latex": "Q"
-      },
-      {
-        "type": "text",
-        "text": " at 6 km/h. Let "
+        "text": " at 18 km/h (0.3 km per minute). Let "
       },
       {
         "type": "inline_math",
@@ -1668,7 +1878,7 @@
       },
       {
         "type": "text",
-        "text": " be the number of hours after noon and "
+        "text": " be the number of minutes after 8:00 and "
       },
       {
         "type": "inline_math",
@@ -1676,7 +1886,7 @@
       },
       {
         "type": "text",
-        "text": " be the distance from "
+        "text": " the distance from "
       },
       {
         "type": "inline_math",
@@ -1684,19 +1894,19 @@
       },
       {
         "type": "text",
-        "text": " in km, so Ali's graph is "
+        "text": " in km. The graph of the 8:00 bus is "
       },
       {
         "type": "inline_math",
-        "latex": "d=4t"
+        "latex": "d=0.6t"
       },
       {
         "type": "text",
-        "text": " and Ben's is "
+        "text": " and Ali's graph is "
       },
       {
         "type": "inline_math",
-        "latex": "d=18-6t"
+        "latex": "d=12-0.3(t-5)"
       },
       {
         "type": "text",
@@ -1710,7 +1920,15 @@
         "prompt": [
           {
             "type": "text",
-            "text": "Find "
+            "text": "Write "
+          },
+          {
+            "type": "inline_math",
+            "latex": "d"
+          },
+          {
+            "type": "text",
+            "text": " in terms of "
           },
           {
             "type": "inline_math",
@@ -1718,26 +1936,32 @@
           },
           {
             "type": "text",
-            "text": " when Ali and Ben meet."
+            "text": " for the bus that leaves "
+          },
+          {
+            "type": "inline_math",
+            "latex": "P"
+          },
+          {
+            "type": "text",
+            "text": " at 8:30."
           }
         ],
         "marks": 2,
         "primary_outcome": "6.4",
         "secondary_outcomes": [],
         "response": {
-          "type": "numeric",
-          "comparison_mode": "exact_numeric",
-          "canonical_answer": "1.8",
-          "canonical_latex": "1.8",
-          "accepted_answers": [],
-          "absolute_tolerance": null,
-          "rounding_precision": null,
-          "unit": {
-            "canonical": "hours",
-            "accepted": [
-              "hours"
-            ],
-            "required": false
+          "type": "algebraic_expression",
+          "comparison_mode": "symbolic_equivalence",
+          "canonical_expression": "3*t/5-18",
+          "canonical_latex": "0.6t-18",
+          "variables": [
+            "t"
+          ],
+          "domain_constraints": [],
+          "accepted_equivalents": [],
+          "checker_config": {
+            "form": "any"
           }
         },
         "hints": [
@@ -1746,15 +1970,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "They meet when they are the same distance from "
-              },
-              {
-                "type": "inline_math",
-                "latex": "P"
-              },
-              {
-                "type": "text",
-                "text": "."
+                "text": "This bus starts 30 minutes later than the 8:00 bus."
               }
             ]
           },
@@ -1763,11 +1979,19 @@
             "content": [
               {
                 "type": "text",
-                "text": "Solve "
+                "text": "Its graph is the 8:00 bus graph moved 30 to the right: replace "
               },
               {
                 "type": "inline_math",
-                "latex": "4t=18-6t"
+                "latex": "t"
+              },
+              {
+                "type": "text",
+                "text": " by "
+              },
+              {
+                "type": "inline_math",
+                "latex": "t-30"
               },
               {
                 "type": "text",
@@ -1781,8 +2005,8 @@
             "position": 1,
             "content": [
               {
-                "type": "display_math",
-                "latex": "10t=18"
+                "type": "inline_math",
+                "latex": "d=0.6(t-30)"
               }
             ],
             "mark_type": "M",
@@ -1792,8 +2016,8 @@
             "position": 2,
             "content": [
               {
-                "type": "display_math",
-                "latex": "t=1.8"
+                "type": "inline_math",
+                "latex": "d=0.6t-18"
               }
             ],
             "mark_type": "A",
@@ -1807,7 +2031,15 @@
         "prompt": [
           {
             "type": "text",
-            "text": "How far from "
+            "text": "Find "
+          },
+          {
+            "type": "inline_math",
+            "latex": "t"
+          },
+          {
+            "type": "text",
+            "text": " when Ali reaches "
           },
           {
             "type": "inline_math",
@@ -1815,7 +2047,7 @@
           },
           {
             "type": "text",
-            "text": " do Ali and Ben meet, in km?"
+            "text": "."
           }
         ],
         "marks": 1,
@@ -1824,18 +2056,12 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "7.2",
-          "canonical_latex": "7.2",
+          "canonical_answer": "45",
+          "canonical_latex": "45",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
-          "unit": {
-            "canonical": "km",
-            "accepted": [
-              "km"
-            ],
-            "required": false
-          }
+          "unit": null
         },
         "hints": [
           {
@@ -1843,97 +2069,23 @@
             "content": [
               {
                 "type": "text",
-                "text": "Use Ali's graph."
-              }
-            ]
-          },
-          {
-            "stage": 2,
-            "content": [
+                "text": "At "
+              },
               {
                 "type": "inline_math",
-                "latex": "d=4\\times1.8"
+                "latex": "P"
+              },
+              {
+                "type": "text",
+                "text": ", "
+              },
+              {
+                "type": "inline_math",
+                "latex": "d=0"
               },
               {
                 "type": "text",
                 "text": "."
-              }
-            ]
-          }
-        ],
-        "solution": [
-          {
-            "position": 1,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "d=7.2"
-              }
-            ],
-            "mark_type": "B",
-            "mark_value": 1
-          }
-        ]
-      },
-      {
-        "position": 3,
-        "label": "c",
-        "prompt": [
-          {
-            "type": "text",
-            "text": "Chen's graph is "
-          },
-          {
-            "type": "inline_math",
-            "latex": "d=6(t-1)"
-          },
-          {
-            "type": "text",
-            "text": ". Find "
-          },
-          {
-            "type": "inline_math",
-            "latex": "t"
-          },
-          {
-            "type": "text",
-            "text": " when Chen meets Ben."
-          }
-        ],
-        "marks": 2,
-        "primary_outcome": "6.4",
-        "secondary_outcomes": [],
-        "response": {
-          "type": "numeric",
-          "comparison_mode": "exact_numeric",
-          "canonical_answer": "2",
-          "canonical_latex": "2",
-          "accepted_answers": [],
-          "absolute_tolerance": null,
-          "rounding_precision": null,
-          "unit": {
-            "canonical": "hours",
-            "accepted": [
-              "hours"
-            ],
-            "required": false
-          }
-        },
-        "hints": [
-          {
-            "stage": 1,
-            "content": [
-              {
-                "type": "text",
-                "text": "Chen has been cycling for "
-              },
-              {
-                "type": "inline_math",
-                "latex": "t-1"
-              },
-              {
-                "type": "text",
-                "text": " hours."
               }
             ]
           },
@@ -1946,7 +2098,7 @@
               },
               {
                 "type": "inline_math",
-                "latex": "6(t-1)=18-6t"
+                "latex": "12-0.3(t-5)=0"
               },
               {
                 "type": "text",
@@ -1960,8 +2112,108 @@
             "position": 1,
             "content": [
               {
-                "type": "display_math",
-                "latex": "12t=24"
+                "type": "inline_math",
+                "latex": "0.3(t-5)=12"
+              },
+              {
+                "type": "text",
+                "text": ", so "
+              },
+              {
+                "type": "inline_math",
+                "latex": "t-5=40"
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "t=45"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
+      },
+      {
+        "position": 3,
+        "label": "c",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "Find "
+          },
+          {
+            "type": "inline_math",
+            "latex": "t"
+          },
+          {
+            "type": "text",
+            "text": " when Ali meets the bus that left "
+          },
+          {
+            "type": "inline_math",
+            "latex": "P"
+          },
+          {
+            "type": "text",
+            "text": " at 8:30."
+          }
+        ],
+        "marks": 2,
+        "primary_outcome": "6.4",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "35",
+          "canonical_latex": "35",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": null
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Set the two expressions for "
+              },
+              {
+                "type": "inline_math",
+                "latex": "d"
+              },
+              {
+                "type": "text",
+                "text": " equal."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "inline_math",
+                "latex": "0.6t-18=13.5-0.3t"
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "inline_math",
+                "latex": "0.9t=31.5"
               }
             ],
             "mark_type": "M",
@@ -1971,8 +2223,20 @@
             "position": 2,
             "content": [
               {
-                "type": "display_math",
-                "latex": "t=2"
+                "type": "inline_math",
+                "latex": "t=35"
+              },
+              {
+                "type": "text",
+                "text": " (8:35, 3 km from "
+              },
+              {
+                "type": "inline_math",
+                "latex": "P"
+              },
+              {
+                "type": "text",
+                "text": ")."
               }
             ],
             "mark_type": "A",
@@ -1986,7 +2250,7 @@
         "prompt": [
           {
             "type": "text",
-            "text": "Chen catches up with Ali. How far from "
+            "text": "How many buses going from "
           },
           {
             "type": "inline_math",
@@ -1994,7 +2258,31 @@
           },
           {
             "type": "text",
-            "text": " does this happen, in km?"
+            "text": " to "
+          },
+          {
+            "type": "inline_math",
+            "latex": "Q"
+          },
+          {
+            "type": "text",
+            "text": " does Ali meet on the road, not counting any bus at "
+          },
+          {
+            "type": "inline_math",
+            "latex": "P"
+          },
+          {
+            "type": "text",
+            "text": " or at "
+          },
+          {
+            "type": "inline_math",
+            "latex": "Q"
+          },
+          {
+            "type": "text",
+            "text": "?"
           }
         ],
         "marks": 3,
@@ -2003,18 +2291,12 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "12",
-          "canonical_latex": "12",
+          "canonical_answer": "5",
+          "canonical_latex": "5",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
-          "unit": {
-            "canonical": "km",
-            "accepted": [
-              "km"
-            ],
-            "required": false
-          }
+          "unit": null
         },
         "hints": [
           {
@@ -2022,15 +2304,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Solve "
-              },
-              {
-                "type": "inline_math",
-                "latex": "6(t-1)=4t"
-              },
-              {
-                "type": "text",
-                "text": " to find when."
+                "text": "Ali's line crosses the line of every bus that is on the road while he is. Which is the first bus and which is the last?"
               }
             ]
           },
@@ -2039,15 +2313,47 @@
             "content": [
               {
                 "type": "text",
-                "text": "Then use either graph to find "
+                "text": "The bus leaving at "
               },
               {
                 "type": "inline_math",
-                "latex": "d"
+                "latex": "s"
               },
               {
                 "type": "text",
-                "text": "."
+                "text": " minutes is on the road from "
+              },
+              {
+                "type": "inline_math",
+                "latex": "t=s"
+              },
+              {
+                "type": "text",
+                "text": " to "
+              },
+              {
+                "type": "inline_math",
+                "latex": "t=s+20"
+              },
+              {
+                "type": "text",
+                "text": ". Ali is on the road until "
+              },
+              {
+                "type": "inline_math",
+                "latex": "t=45"
+              },
+              {
+                "type": "text",
+                "text": ". Does he meet the 8:00 bus? A bus that leaves "
+              },
+              {
+                "type": "inline_math",
+                "latex": "P"
+              },
+              {
+                "type": "text",
+                "text": " at or after 8:45?"
               }
             ]
           }
@@ -2057,8 +2363,40 @@
             "position": 1,
             "content": [
               {
-                "type": "display_math",
-                "latex": "6t-6=4t"
+                "type": "text",
+                "text": "The 8:00 bus reaches "
+              },
+              {
+                "type": "inline_math",
+                "latex": "Q"
+              },
+              {
+                "type": "text",
+                "text": " at 8:20, after Ali has left "
+              },
+              {
+                "type": "inline_math",
+                "latex": "Q"
+              },
+              {
+                "type": "text",
+                "text": ", so they pass on the road (at "
+              },
+              {
+                "type": "inline_math",
+                "latex": "t=15"
+              },
+              {
+                "type": "text",
+                "text": "). Each later bus is on the road while Ali is, as long as it leaves "
+              },
+              {
+                "type": "inline_math",
+                "latex": "P"
+              },
+              {
+                "type": "text",
+                "text": " before Ali arrives there."
               }
             ],
             "mark_type": "M",
@@ -2068,8 +2406,24 @@
             "position": 2,
             "content": [
               {
-                "type": "display_math",
-                "latex": "t=3"
+                "type": "text",
+                "text": "Ali reaches "
+              },
+              {
+                "type": "inline_math",
+                "latex": "P"
+              },
+              {
+                "type": "text",
+                "text": " at 8:45, so a bus leaving at 8:50 is too late, while the 8:40 bus meets him at "
+              },
+              {
+                "type": "inline_math",
+                "latex": "t=41\\frac{2}{3}"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ],
             "mark_type": "M",
@@ -2079,8 +2433,8 @@
             "position": 3,
             "content": [
               {
-                "type": "display_math",
-                "latex": "d=4\\times3=12"
+                "type": "text",
+                "text": "Buses leaving at 8:00, 8:10, 8:20, 8:30, 8:40: 5 buses."
               }
             ],
             "mark_type": "A",
@@ -2101,7 +2455,7 @@
       "authored_by": "Claude",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": null
+      "review_notes": "Rewritten on 21 Dec 2026 (stage 3, round 4) to be a genuine hard question; needs re-approval before publishing."
     }
   },
   {
@@ -2113,7 +2467,7 @@
     "school_level": "secondary_1",
     "topic_code": "N6",
     "primary_outcome": "6.5",
-    "title": "Gradients to find points",
+    "title": "Opposite gradients through a point",
     "difficulty": 4,
     "calculator_allowed": false,
     "question_type": "structured",
@@ -2121,7 +2475,7 @@
     "stem": [
       {
         "type": "inline_math",
-        "latex": "A"
+        "latex": "P"
       },
       {
         "type": "text",
@@ -2129,11 +2483,19 @@
       },
       {
         "type": "inline_math",
-        "latex": "(2,\\,5)"
+        "latex": "(2,\\,3)"
       },
       {
         "type": "text",
-        "text": "."
+        "text": " and "
+      },
+      {
+        "type": "inline_math",
+        "latex": "O"
+      },
+      {
+        "type": "text",
+        "text": " is the origin."
       }
     ],
     "parts": [
@@ -2143,39 +2505,63 @@
         "prompt": [
           {
             "type": "text",
-            "text": "The point "
+            "text": "The line through "
           },
           {
             "type": "inline_math",
-            "latex": "B(6,\\,k)"
+            "latex": "P"
           },
           {
             "type": "text",
-            "text": " is such that the gradient of "
+            "text": " with gradient "
           },
           {
             "type": "inline_math",
-            "latex": "AB"
+            "latex": "-\\frac{1}{2}"
           },
           {
             "type": "text",
-            "text": " is "
+            "text": " meets the "
           },
           {
             "type": "inline_math",
-            "latex": "-\\frac{3}{2}"
+            "latex": "x"
           },
           {
             "type": "text",
-            "text": ". Find "
+            "text": "-axis at "
           },
           {
             "type": "inline_math",
-            "latex": "k"
+            "latex": "A"
           },
           {
             "type": "text",
-            "text": "."
+            "text": " and the "
+          },
+          {
+            "type": "inline_math",
+            "latex": "y"
+          },
+          {
+            "type": "text",
+            "text": "-axis at "
+          },
+          {
+            "type": "inline_math",
+            "latex": "B"
+          },
+          {
+            "type": "text",
+            "text": ". Find the area of triangle "
+          },
+          {
+            "type": "inline_math",
+            "latex": "OAB"
+          },
+          {
+            "type": "text",
+            "text": ", in square units."
           }
         ],
         "marks": 2,
@@ -2184,8 +2570,8 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "-1",
-          "canonical_latex": "-1",
+          "canonical_answer": "16",
+          "canonical_latex": "16",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
@@ -2197,15 +2583,23 @@
             "content": [
               {
                 "type": "text",
-                "text": "Write the gradient as "
+                "text": "From "
               },
               {
                 "type": "inline_math",
-                "latex": "\\frac{k-5}{6-2}"
+                "latex": "P"
               },
               {
                 "type": "text",
-                "text": "."
+                "text": ", how far right must you go for the line to drop 3 units to the "
+              },
+              {
+                "type": "inline_math",
+                "latex": "x"
+              },
+              {
+                "type": "text",
+                "text": "-axis?"
               }
             ]
           },
@@ -2214,15 +2608,15 @@
             "content": [
               {
                 "type": "text",
-                "text": "Solve "
+                "text": "From "
               },
               {
                 "type": "inline_math",
-                "latex": "\\frac{k-5}{4}=-\\frac{3}{2}"
+                "latex": "P"
               },
               {
                 "type": "text",
-                "text": "."
+                "text": ", going 2 left raises the line by 1."
               }
             ]
           }
@@ -2232,8 +2626,32 @@
             "position": 1,
             "content": [
               {
-                "type": "display_math",
-                "latex": "k-5=-6"
+                "type": "text",
+                "text": "Dropping 3 needs 6 across, so "
+              },
+              {
+                "type": "inline_math",
+                "latex": "A=(8,\\,0)"
+              },
+              {
+                "type": "text",
+                "text": "; going 2 left from "
+              },
+              {
+                "type": "inline_math",
+                "latex": "P"
+              },
+              {
+                "type": "text",
+                "text": " rises 1, so "
+              },
+              {
+                "type": "inline_math",
+                "latex": "B=(0,\\,4)"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ],
             "mark_type": "M",
@@ -2243,8 +2661,12 @@
             "position": 2,
             "content": [
               {
-                "type": "display_math",
-                "latex": "k=-1"
+                "type": "text",
+                "text": "Area "
+              },
+              {
+                "type": "inline_math",
+                "latex": "=\\frac{1}{2}\\times8\\times4=16"
               }
             ],
             "mark_type": "A",
@@ -2258,15 +2680,39 @@
         "prompt": [
           {
             "type": "text",
-            "text": "The point "
+            "text": "Two lines pass through "
           },
           {
             "type": "inline_math",
-            "latex": "C"
+            "latex": "P"
           },
           {
             "type": "text",
-            "text": " lies on the "
+            "text": ": one has gradient "
+          },
+          {
+            "type": "inline_math",
+            "latex": "m"
+          },
+          {
+            "type": "text",
+            "text": " and the other has gradient "
+          },
+          {
+            "type": "inline_math",
+            "latex": "-m"
+          },
+          {
+            "type": "text",
+            "text": ", where "
+          },
+          {
+            "type": "inline_math",
+            "latex": "m>0"
+          },
+          {
+            "type": "text",
+            "text": ". Together with the "
           },
           {
             "type": "inline_math",
@@ -2274,53 +2720,31 @@
           },
           {
             "type": "text",
-            "text": "-axis, and the gradient of "
+            "text": "-axis they form a triangle of area 12 square units. Find "
           },
           {
             "type": "inline_math",
-            "latex": "AC"
+            "latex": "m"
           },
           {
             "type": "text",
-            "text": " is "
-          },
-          {
-            "type": "inline_math",
-            "latex": "\\frac{5}{4}"
-          },
-          {
-            "type": "text",
-            "text": ". Find the "
-          },
-          {
-            "type": "inline_math",
-            "latex": "x"
-          },
-          {
-            "type": "text",
-            "text": "-coordinate of "
-          },
-          {
-            "type": "inline_math",
-            "latex": "C"
-          },
-          {
-            "type": "text",
-            "text": "."
+            "text": ". Give your answer as a fraction."
           }
         ],
         "marks": 3,
         "primary_outcome": "6.5",
         "secondary_outcomes": [],
         "response": {
-          "type": "numeric",
-          "comparison_mode": "exact_numeric",
-          "canonical_answer": "-2",
-          "canonical_latex": "-2",
-          "accepted_answers": [],
-          "absolute_tolerance": null,
-          "rounding_precision": null,
-          "unit": null
+          "type": "algebraic_expression",
+          "comparison_mode": "symbolic_equivalence",
+          "canonical_expression": "3/4",
+          "canonical_latex": "\\frac{3}{4}",
+          "variables": [],
+          "domain_constraints": [],
+          "accepted_equivalents": [],
+          "checker_config": {
+            "form": "simplest_fraction"
+          }
         },
         "hints": [
           {
@@ -2328,31 +2752,23 @@
             "content": [
               {
                 "type": "text",
-                "text": "Let "
+                "text": "Both lines drop 3 units from "
               },
               {
                 "type": "inline_math",
-                "latex": "C"
+                "latex": "P"
               },
               {
                 "type": "text",
-                "text": " be "
+                "text": " to the "
               },
               {
                 "type": "inline_math",
-                "latex": "(c,\\,0)"
+                "latex": "x"
               },
               {
                 "type": "text",
-                "text": ". The gradient is "
-              },
-              {
-                "type": "inline_math",
-                "latex": "\\frac{0-5}{c-2}"
-              },
-              {
-                "type": "text",
-                "text": "."
+                "text": "-axis. How far across does each one go?"
               }
             ]
           },
@@ -2361,15 +2777,31 @@
             "content": [
               {
                 "type": "text",
-                "text": "Solve "
+                "text": "A line of gradient "
               },
               {
                 "type": "inline_math",
-                "latex": "\\frac{-5}{c-2}=\\frac{5}{4}"
+                "latex": "m"
               },
               {
                 "type": "text",
-                "text": "."
+                "text": " goes "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\frac{3}{m}"
+              },
+              {
+                "type": "text",
+                "text": " across while it drops 3. The base of the triangle is therefore "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\frac{6}{m}"
+              },
+              {
+                "type": "text",
+                "text": " and its height is 3."
               }
             ]
           }
@@ -2379,8 +2811,40 @@
             "position": 1,
             "content": [
               {
-                "type": "display_math",
-                "latex": "\\frac{-5}{c-2}=\\frac{5}{4}"
+                "type": "text",
+                "text": "Each line meets the "
+              },
+              {
+                "type": "inline_math",
+                "latex": "x"
+              },
+              {
+                "type": "text",
+                "text": "-axis "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\frac{3}{m}"
+              },
+              {
+                "type": "text",
+                "text": " away from "
+              },
+              {
+                "type": "inline_math",
+                "latex": "x=2"
+              },
+              {
+                "type": "text",
+                "text": ", one on each side, so the base is "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\frac{6}{m}"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ],
             "mark_type": "M",
@@ -2390,8 +2854,32 @@
             "position": 2,
             "content": [
               {
-                "type": "display_math",
-                "latex": "c-2=-4"
+                "type": "text",
+                "text": "The height is the "
+              },
+              {
+                "type": "inline_math",
+                "latex": "y"
+              },
+              {
+                "type": "text",
+                "text": "-coordinate of "
+              },
+              {
+                "type": "inline_math",
+                "latex": "P"
+              },
+              {
+                "type": "text",
+                "text": ", 3, so the area is "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\frac{1}{2}\\times\\frac{6}{m}\\times3=\\frac{9}{m}"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ],
             "mark_type": "M",
@@ -2401,8 +2889,20 @@
             "position": 3,
             "content": [
               {
-                "type": "display_math",
-                "latex": "c=-2"
+                "type": "inline_math",
+                "latex": "\\frac{9}{m}=12"
+              },
+              {
+                "type": "text",
+                "text": ", so "
+              },
+              {
+                "type": "inline_math",
+                "latex": "m=\\frac{3}{4}"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ],
             "mark_type": "A",
@@ -2423,7 +2923,7 @@
       "authored_by": "Claude",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": null
+      "review_notes": "Rewritten on 21 Dec 2026 (stage 3, round 4) to be a genuine hard question; needs re-approval before publishing."
     }
   },
   {
@@ -2721,8 +3221,8 @@
     "school_level": "secondary_1",
     "topic_code": "N6",
     "primary_outcome": "6.5",
-    "title": "Building a trapezium from gradients",
-    "difficulty": 5,
+    "title": "A trapezium from gradients",
+    "difficulty": 4,
     "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
@@ -2753,7 +3253,7 @@
       },
       {
         "type": "inline_math",
-        "latex": "(5,\\,3)"
+        "latex": "(7,\\,4)"
       },
       {
         "type": "text",
@@ -2799,15 +3299,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Gradient "
-              },
-              {
-                "type": "inline_math",
-                "latex": "=\\frac{\\text{change in }y}{\\text{change in }x}"
-              },
-              {
-                "type": "text",
-                "text": "."
+                "text": "Rise over run."
               }
             ]
           },
@@ -2815,12 +3307,8 @@
             "stage": 2,
             "content": [
               {
-                "type": "inline_math",
-                "latex": "\\frac{3-1}{5-1}"
-              },
-              {
                 "type": "text",
-                "text": "."
+                "text": "3 up for 6 across."
               }
             ]
           }
@@ -2830,11 +3318,11 @@
             "position": 1,
             "content": [
               {
-                "type": "display_math",
-                "latex": "\\frac{2}{4}=\\frac{1}{2}"
+                "type": "inline_math",
+                "latex": "\\frac{3}{6}=\\frac{1}{2}"
               }
             ],
-            "mark_type": "B",
+            "mark_type": "A",
             "mark_value": 1
           }
         ]
@@ -2849,11 +3337,19 @@
           },
           {
             "type": "inline_math",
-            "latex": "C(k,\\,7)"
+            "latex": "C"
           },
           {
             "type": "text",
-            "text": " is such that the gradient of "
+            "text": " has "
+          },
+          {
+            "type": "inline_math",
+            "latex": "x"
+          },
+          {
+            "type": "text",
+            "text": "-coordinate 9, and the gradient of "
           },
           {
             "type": "inline_math",
@@ -2861,19 +3357,19 @@
           },
           {
             "type": "text",
-            "text": " is twice the gradient of "
+            "text": " is 3. Find the "
           },
           {
             "type": "inline_math",
-            "latex": "AB"
+            "latex": "y"
           },
           {
             "type": "text",
-            "text": ". Find "
+            "text": "-coordinate of "
           },
           {
             "type": "inline_math",
-            "latex": "k"
+            "latex": "C"
           },
           {
             "type": "text",
@@ -2886,8 +3382,8 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "9",
-          "canonical_latex": "9",
+          "canonical_answer": "10",
+          "canonical_latex": "10",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
@@ -2899,15 +3395,23 @@
             "content": [
               {
                 "type": "text",
-                "text": "The gradient of "
+                "text": "From "
               },
               {
                 "type": "inline_math",
-                "latex": "BC"
+                "latex": "B"
               },
               {
                 "type": "text",
-                "text": " is 1."
+                "text": " to "
+              },
+              {
+                "type": "inline_math",
+                "latex": "C"
+              },
+              {
+                "type": "text",
+                "text": " is 2 across."
               }
             ]
           },
@@ -2916,15 +3420,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Solve "
-              },
-              {
-                "type": "inline_math",
-                "latex": "\\frac{7-3}{k-5}=1"
-              },
-              {
-                "type": "text",
-                "text": "."
+                "text": "A gradient of 3 means 3 up for every 1 across."
               }
             ]
           }
@@ -2934,8 +3430,16 @@
             "position": 1,
             "content": [
               {
-                "type": "display_math",
-                "latex": "\\frac{4}{k-5}=1"
+                "type": "text",
+                "text": "Rise "
+              },
+              {
+                "type": "inline_math",
+                "latex": "=3\\times2=6"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ],
             "mark_type": "M",
@@ -2945,8 +3449,8 @@
             "position": 2,
             "content": [
               {
-                "type": "display_math",
-                "latex": "k=9"
+                "type": "inline_math",
+                "latex": "y=4+6=10"
               }
             ],
             "mark_type": "A",
@@ -3017,8 +3521,8 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "2.5",
-          "canonical_latex": "2.5",
+          "canonical_answer": "5.5",
+          "canonical_latex": "5.5",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
@@ -3030,23 +3534,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Let "
-              },
-              {
-                "type": "inline_math",
-                "latex": "D"
-              },
-              {
-                "type": "text",
-                "text": " be "
-              },
-              {
-                "type": "inline_math",
-                "latex": "(0,\\,d)"
-              },
-              {
-                "type": "text",
-                "text": ". From "
+                "text": "From "
               },
               {
                 "type": "inline_math",
@@ -3058,19 +3546,11 @@
               },
               {
                 "type": "inline_math",
-                "latex": "C(9,\\,7)"
+                "latex": "C"
               },
               {
                 "type": "text",
-                "text": ", "
-              },
-              {
-                "type": "inline_math",
-                "latex": "x"
-              },
-              {
-                "type": "text",
-                "text": " increases by 9."
+                "text": " is 9 across."
               }
             ]
           },
@@ -3078,20 +3558,16 @@
             "stage": 2,
             "content": [
               {
-                "type": "inline_math",
-                "latex": "y"
-              },
-              {
                 "type": "text",
-                "text": " must increase by "
+                "text": "With gradient "
               },
               {
                 "type": "inline_math",
-                "latex": "9\\times\\frac{1}{2}"
+                "latex": "\\frac{1}{2}"
               },
               {
                 "type": "text",
-                "text": "."
+                "text": ", going 9 across rises 4.5."
               }
             ]
           }
@@ -3101,8 +3577,24 @@
             "position": 1,
             "content": [
               {
-                "type": "display_math",
-                "latex": "7-d=\\frac{9}{2}"
+                "type": "text",
+                "text": "From "
+              },
+              {
+                "type": "inline_math",
+                "latex": "D"
+              },
+              {
+                "type": "text",
+                "text": " to "
+              },
+              {
+                "type": "inline_math",
+                "latex": "C"
+              },
+              {
+                "type": "text",
+                "text": ": 9 across, so 4.5 up."
               }
             ],
             "mark_type": "M",
@@ -3112,8 +3604,8 @@
             "position": 2,
             "content": [
               {
-                "type": "display_math",
-                "latex": "d=2.5"
+                "type": "inline_math",
+                "latex": "y=10-4.5=5.5"
               }
             ],
             "mark_type": "A",
@@ -3135,7 +3627,7 @@
           },
           {
             "type": "text",
-            "text": "."
+            "text": ", in square units."
           }
         ],
         "marks": 3,
@@ -3144,8 +3636,8 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "13",
-          "canonical_latex": "13",
+          "canonical_answer": "37.5",
+          "canonical_latex": "37.5",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
@@ -3156,67 +3648,6 @@
             "stage": 1,
             "content": [
               {
-                "type": "text",
-                "text": "Draw the rectangle from "
-              },
-              {
-                "type": "inline_math",
-                "latex": "x=0"
-              },
-              {
-                "type": "text",
-                "text": " to "
-              },
-              {
-                "type": "inline_math",
-                "latex": "x=9"
-              },
-              {
-                "type": "text",
-                "text": " and from "
-              },
-              {
-                "type": "inline_math",
-                "latex": "y=1"
-              },
-              {
-                "type": "text",
-                "text": " to "
-              },
-              {
-                "type": "inline_math",
-                "latex": "y=7"
-              },
-              {
-                "type": "text",
-                "text": " around "
-              },
-              {
-                "type": "inline_math",
-                "latex": "ABCD"
-              },
-              {
-                "type": "text",
-                "text": ". Its area is 54."
-              }
-            ]
-          },
-          {
-            "stage": 2,
-            "content": [
-              {
-                "type": "text",
-                "text": "Subtract the pieces of the rectangle outside "
-              },
-              {
-                "type": "inline_math",
-                "latex": "ABCD"
-              },
-              {
-                "type": "text",
-                "text": ": a small triangle at the bottom left, the region below "
-              },
-              {
                 "type": "inline_math",
                 "latex": "AB"
               },
@@ -3226,11 +3657,11 @@
               },
               {
                 "type": "inline_math",
-                "latex": "BC"
+                "latex": "DC"
               },
               {
                 "type": "text",
-                "text": ", and the triangle above "
+                "text": " are parallel. How far is line "
               },
               {
                 "type": "inline_math",
@@ -3238,7 +3669,56 @@
               },
               {
                 "type": "text",
-                "text": "."
+                "text": " above line "
+              },
+              {
+                "type": "inline_math",
+                "latex": "AB"
+              },
+              {
+                "type": "text",
+                "text": ", measured straight up?"
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Split "
+              },
+              {
+                "type": "inline_math",
+                "latex": "ABCD"
+              },
+              {
+                "type": "text",
+                "text": " along "
+              },
+              {
+                "type": "inline_math",
+                "latex": "BD"
+              },
+              {
+                "type": "text",
+                "text": ". A triangle with one side on a line and its third corner on a parallel line has area "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\frac{1}{2}\\times"
+              },
+              {
+                "type": "text",
+                "text": "(width of that side across)"
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\times"
+              },
+              {
+                "type": "text",
+                "text": "(vertical gap between the lines)."
               }
             ]
           }
@@ -3249,11 +3729,51 @@
             "content": [
               {
                 "type": "text",
-                "text": "Rectangle: "
+                "text": "Line "
               },
               {
                 "type": "inline_math",
-                "latex": "9\\times6=54"
+                "latex": "AB"
+              },
+              {
+                "type": "text",
+                "text": ": "
+              },
+              {
+                "type": "inline_math",
+                "latex": "y=\\frac{1}{2}x+\\frac{1}{2}"
+              },
+              {
+                "type": "text",
+                "text": ". Line "
+              },
+              {
+                "type": "inline_math",
+                "latex": "DC"
+              },
+              {
+                "type": "text",
+                "text": ": "
+              },
+              {
+                "type": "inline_math",
+                "latex": "y=\\frac{1}{2}x+5.5"
+              },
+              {
+                "type": "text",
+                "text": ". So "
+              },
+              {
+                "type": "inline_math",
+                "latex": "DC"
+              },
+              {
+                "type": "text",
+                "text": " is always 5 units straight above "
+              },
+              {
+                "type": "inline_math",
+                "latex": "AB"
               },
               {
                 "type": "text",
@@ -3268,15 +3788,15 @@
             "content": [
               {
                 "type": "text",
-                "text": "Bottom left: "
+                "text": "Triangle "
               },
               {
                 "type": "inline_math",
-                "latex": "\\frac{1}{2}\\times1\\times1.5=0.75"
+                "latex": "ABD"
               },
               {
                 "type": "text",
-                "text": ". Below "
+                "text": ": side "
               },
               {
                 "type": "inline_math",
@@ -3284,23 +3804,23 @@
               },
               {
                 "type": "text",
-                "text": " and "
+                "text": " is 6 across, so area "
               },
               {
                 "type": "inline_math",
-                "latex": "BC"
+                "latex": "\\frac{1}{2}\\times6\\times5=15"
               },
               {
                 "type": "text",
-                "text": ": "
+                "text": ". Triangle "
               },
               {
                 "type": "inline_math",
-                "latex": "\\frac{1}{2}\\times4\\times2+\\frac{1}{2}(2+6)\\times4=4+16=20"
+                "latex": "BCD"
               },
               {
                 "type": "text",
-                "text": ". Above "
+                "text": ": side "
               },
               {
                 "type": "inline_math",
@@ -3308,11 +3828,11 @@
               },
               {
                 "type": "text",
-                "text": ": "
+                "text": " is 9 across, so area "
               },
               {
                 "type": "inline_math",
-                "latex": "\\frac{1}{2}\\times9\\times4.5=20.25"
+                "latex": "\\frac{1}{2}\\times9\\times5=22.5"
               },
               {
                 "type": "text",
@@ -3326,8 +3846,12 @@
             "position": 3,
             "content": [
               {
-                "type": "display_math",
-                "latex": "54-(0.75+20+20.25)=13"
+                "type": "text",
+                "text": "Area "
+              },
+              {
+                "type": "inline_math",
+                "latex": "=15+22.5=37.5"
               }
             ],
             "mark_type": "A",
@@ -3348,7 +3872,7 @@
       "authored_by": "Claude",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": null
+      "review_notes": "Rewritten on 21 Dec 2026 (stage 3, round 4) to be a genuine hard question; needs re-approval before publishing."
     }
   }
 ]

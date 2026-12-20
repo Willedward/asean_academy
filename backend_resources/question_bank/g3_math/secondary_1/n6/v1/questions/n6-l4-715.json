@@ -7,7 +7,7 @@
   "school_level": "secondary_1",
   "topic_code": "N6",
   "primary_outcome": "6.1",
-  "title": "A triangle with a missing vertex",
+  "title": "A robot on a grid",
   "difficulty": 4,
   "calculator_allowed": false,
   "question_type": "structured",
@@ -15,47 +15,15 @@
   "stem": [
     {
       "type": "text",
-      "text": "Triangle "
+      "text": "A robot starts at the origin "
     },
     {
       "type": "inline_math",
-      "latex": "ABC"
+      "latex": "O(0,\\,0)"
     },
     {
       "type": "text",
-      "text": " has "
-    },
-    {
-      "type": "inline_math",
-      "latex": "A(-3,\\,-2)"
-    },
-    {
-      "type": "text",
-      "text": ", "
-    },
-    {
-      "type": "inline_math",
-      "latex": "B(5,\\,-2)"
-    },
-    {
-      "type": "text",
-      "text": " and "
-    },
-    {
-      "type": "inline_math",
-      "latex": "C(1,\\,h)"
-    },
-    {
-      "type": "text",
-      "text": ", where "
-    },
-    {
-      "type": "inline_math",
-      "latex": "h>0"
-    },
-    {
-      "type": "text",
-      "text": ". Its area is 36 square units."
+      "text": ". Each move takes it either 2 units right and 1 unit up, or 1 unit right and 2 units up. It can make as many moves as it likes, of either kind, in any order."
     }
   ],
   "parts": [
@@ -65,15 +33,15 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Find "
+          "text": "The robot ends at the point "
         },
         {
           "type": "inline_math",
-          "latex": "h"
+          "latex": "(10,\\,11)"
         },
         {
           "type": "text",
-          "text": "."
+          "text": ". How many of its moves were of the first kind (2 right and 1 up)?"
         }
       ],
       "marks": 3,
@@ -82,8 +50,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "7",
-        "canonical_latex": "7",
+        "canonical_answer": "3",
+        "canonical_latex": "3",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -94,28 +62,16 @@
           "stage": 1,
           "content": [
             {
-              "type": "inline_math",
-              "latex": "AB"
-            },
-            {
               "type": "text",
-              "text": " is horizontal, so use it as the base. The height is the vertical distance from "
+              "text": "What does every move do to "
             },
             {
               "type": "inline_math",
-              "latex": "C"
+              "latex": "x+y"
             },
             {
               "type": "text",
-              "text": " to "
-            },
-            {
-              "type": "inline_math",
-              "latex": "AB"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": "? Use this to find the total number of moves."
             }
           ]
         },
@@ -124,15 +80,15 @@
           "content": [
             {
               "type": "text",
-              "text": "The height is "
+              "text": "Every move adds 3 to "
             },
             {
               "type": "inline_math",
-              "latex": "h-(-2)=h+2"
+              "latex": "x+y"
             },
             {
               "type": "text",
-              "text": "."
+              "text": ", so there were 7 moves. Now compare how far right the robot went."
             }
           ]
         }
@@ -145,15 +101,23 @@
           "content": [
             {
               "type": "text",
-              "text": "Base "
+              "text": "Each move adds 3 to "
             },
             {
               "type": "inline_math",
-              "latex": "AB=8"
+              "latex": "x+y"
             },
             {
               "type": "text",
-              "text": "."
+              "text": ". "
+            },
+            {
+              "type": "inline_math",
+              "latex": "10+11=21"
+            },
+            {
+              "type": "text",
+              "text": ", so there were 7 moves."
             }
           ]
         },
@@ -163,8 +127,32 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "\\frac{1}{2}\\times8\\times(h+2)=36"
+              "type": "text",
+              "text": "If "
+            },
+            {
+              "type": "inline_math",
+              "latex": "a"
+            },
+            {
+              "type": "text",
+              "text": " moves are of the first kind, the "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x"
+            },
+            {
+              "type": "text",
+              "text": "-coordinate is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "2a+(7-a)=a+7"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -174,8 +162,20 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "h+2=9\\;\\Rightarrow\\;h=7"
+              "type": "inline_math",
+              "latex": "a+7=10"
+            },
+            {
+              "type": "text",
+              "text": ", so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "a=3"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         }
@@ -187,23 +187,15 @@
       "prompt": [
         {
           "type": "text",
-          "text": "The point "
+          "text": "How many points "
         },
         {
           "type": "inline_math",
-          "latex": "E"
+          "latex": "(x,\\,y)"
         },
         {
           "type": "text",
-          "text": " on "
-        },
-        {
-          "type": "inline_math",
-          "latex": "BC"
-        },
-        {
-          "type": "text",
-          "text": " has "
+          "text": " with "
         },
         {
           "type": "inline_math",
@@ -211,7 +203,7 @@
         },
         {
           "type": "text",
-          "text": "-coordinate 3. Find its "
+          "text": " and "
         },
         {
           "type": "inline_math",
@@ -219,7 +211,7 @@
         },
         {
           "type": "text",
-          "text": "-coordinate."
+          "text": " both whole numbers from 1 to 10 can the robot reach?"
         }
       ],
       "marks": 2,
@@ -228,8 +220,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "2.5",
-        "canonical_latex": "2.5",
+        "canonical_answer": "23",
+        "canonical_latex": "23",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -241,31 +233,15 @@
           "content": [
             {
               "type": "text",
-              "text": "Find the gradient of "
+              "text": "From part (a): which values of "
             },
             {
               "type": "inline_math",
-              "latex": "BC"
+              "latex": "x+y"
             },
             {
               "type": "text",
-              "text": ", from "
-            },
-            {
-              "type": "inline_math",
-              "latex": "B(5,\\,-2)"
-            },
-            {
-              "type": "text",
-              "text": " to "
-            },
-            {
-              "type": "inline_math",
-              "latex": "C(1,\\,7)"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": " are possible? Also, can the robot ever be more than twice as far up as across?"
             }
           ]
         },
@@ -274,31 +250,39 @@
           "content": [
             {
               "type": "text",
-              "text": "From "
+              "text": "A point can be reached exactly when "
             },
             {
               "type": "inline_math",
-              "latex": "B"
+              "latex": "x+y"
             },
             {
               "type": "text",
-              "text": " to "
+              "text": " is a multiple of 3, "
             },
             {
               "type": "inline_math",
-              "latex": "E"
+              "latex": "y\\le2x"
             },
             {
               "type": "text",
-              "text": ", "
+              "text": " and "
             },
             {
               "type": "inline_math",
-              "latex": "x"
+              "latex": "x\\le2y"
             },
             {
               "type": "text",
-              "text": " decreases by 2."
+              "text": ". Go through "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x+y=3,6,\\ldots,18"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         }
@@ -311,11 +295,67 @@
           "content": [
             {
               "type": "text",
-              "text": "Gradient of "
+              "text": "With "
             },
             {
               "type": "inline_math",
-              "latex": "BC=\\frac{9}{-4}=-\\frac{9}{4}"
+              "latex": "n"
+            },
+            {
+              "type": "text",
+              "text": " moves, "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x+y=3n"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x"
+            },
+            {
+              "type": "text",
+              "text": " can be anything from "
+            },
+            {
+              "type": "inline_math",
+              "latex": "n"
+            },
+            {
+              "type": "text",
+              "text": " to "
+            },
+            {
+              "type": "inline_math",
+              "latex": "2n"
+            },
+            {
+              "type": "text",
+              "text": ". For "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x+y=3,6,9,12,15,18"
+            },
+            {
+              "type": "text",
+              "text": " the points with "
+            },
+            {
+              "type": "inline_math",
+              "latex": "1\\le x,y\\le10"
+            },
+            {
+              "type": "text",
+              "text": " number "
+            },
+            {
+              "type": "inline_math",
+              "latex": "2,3,4,5,6,3"
             },
             {
               "type": "text",
@@ -329,8 +369,8 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "y=-2+\\frac{9}{4}\\times2=2.5"
+              "type": "inline_math",
+              "latex": "2+3+4+5+6+3=23"
             }
           ]
         }
@@ -349,6 +389,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten on 21 Dec 2026 (stage 3, round 4) to be a genuine hard question; needs re-approval before publishing."
   }
 }

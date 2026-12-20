@@ -7,7 +7,7 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 - Editorial reviewer:
 - Review date:
 
-## n6-l4-715 — A triangle with a missing vertex
+## n6-l4-715 — A robot on a grid
 
 [Open this question in the HTML preview](index.html#n6-l4-715)
 
@@ -18,7 +18,7 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
 
-## n6-l4-716 — Temperature on a mountain
+## n6-l4-716 — A machine used twice
 
 [Open this question in the HTML preview](index.html#n6-l4-716)
 
@@ -29,12 +29,12 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
 
-## n6-l5-717 — Swapping the numbers in a linear function
+## n6-l5-717 — Swapping the coordinates
 
 [Open this question in the HTML preview](index.html#n6-l5-717)
 
 - Outcome: `6.3`
-- Difficulty: `5`
+- Difficulty: `4`
 - Marks: `7`
 - Mathematics decision: `pending`
 - Editorial decision: `pending`
@@ -51,7 +51,7 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
 
-## n6-l5-719 — Three walkers on one road
+## n6-l5-719 — Buses on the road
 
 [Open this question in the HTML preview](index.html#n6-l5-719)
 
@@ -62,7 +62,7 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
 
-## n6-l4-720 — Gradients to find points
+## n6-l4-720 — Opposite gradients through a point
 
 [Open this question in the HTML preview](index.html#n6-l4-720)
 
@@ -84,12 +84,12 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
 
-## n6-l5-722 — Building a trapezium from gradients
+## n6-l5-722 — A trapezium from gradients
 
 [Open this question in the HTML preview](index.html#n6-l5-722)
 
 - Outcome: `6.5`
-- Difficulty: `5`
+- Difficulty: `4`
 - Marks: `8`
 - Mathematics decision: `pending`
 - Editorial decision: `pending`

@@ -7,7 +7,7 @@
   "school_level": "secondary_1",
   "topic_code": "N6",
   "primary_outcome": "6.4",
-  "title": "Comparing two phone plans",
+  "title": "Lines that miss a quadrant",
   "difficulty": 4,
   "calculator_allowed": false,
   "question_type": "structured",
@@ -15,47 +15,63 @@
   "stem": [
     {
       "type": "text",
-      "text": "For "
+      "text": "A straight line "
     },
     {
       "type": "inline_math",
-      "latex": "m"
+      "latex": "y=ax+b"
     },
     {
       "type": "text",
-      "text": " minutes of calls in a month, plan "
+      "text": " is drawn, where "
     },
     {
       "type": "inline_math",
-      "latex": "A"
+      "latex": "a"
     },
     {
       "type": "text",
-      "text": " costs "
+      "text": " and "
     },
     {
       "type": "inline_math",
-      "latex": "C=0.2m+15"
+      "latex": "b"
     },
     {
       "type": "text",
-      "text": " dollars and plan "
+      "text": " are integers from "
     },
     {
       "type": "inline_math",
-      "latex": "B"
+      "latex": "-3"
     },
     {
       "type": "text",
-      "text": " costs "
+      "text": " to 3 and "
     },
     {
       "type": "inline_math",
-      "latex": "C=0.35m"
+      "latex": "a\\ne0"
     },
     {
       "type": "text",
-      "text": " dollars. The graphs of both are straight lines."
+      "text": ". The third quadrant is the part of the plane where "
+    },
+    {
+      "type": "inline_math",
+      "latex": "x<0"
+    },
+    {
+      "type": "text",
+      "text": " and "
+    },
+    {
+      "type": "inline_math",
+      "latex": "y<0"
+    },
+    {
+      "type": "text",
+      "text": " (not including the axes)."
     }
   ],
   "parts": [
@@ -65,7 +81,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Find the number of minutes at which the two graphs meet."
+          "text": "How many of these lines do not pass through the third quadrant?"
         }
       ],
       "marks": 3,
@@ -74,18 +90,12 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "100",
-        "canonical_latex": "100",
+        "canonical_answer": "12",
+        "canonical_latex": "12",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
-        "unit": {
-          "canonical": "minutes",
-          "accepted": [
-            "minutes"
-          ],
-          "required": false
-        }
+        "unit": null
       },
       "hints": [
         {
@@ -93,7 +103,23 @@
           "content": [
             {
               "type": "text",
-              "text": "The graphs meet where the two costs are equal."
+              "text": "Think about the graph far to the left, where "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x"
+            },
+            {
+              "type": "text",
+              "text": " is a large negative number. Then think about it just to the left of the "
+            },
+            {
+              "type": "inline_math",
+              "latex": "y"
+            },
+            {
+              "type": "text",
+              "text": "-axis."
             }
           ]
         },
@@ -102,15 +128,47 @@
           "content": [
             {
               "type": "text",
-              "text": "Solve "
+              "text": "If "
             },
             {
               "type": "inline_math",
-              "latex": "0.2m+15=0.35m"
+              "latex": "a>0"
             },
             {
               "type": "text",
-              "text": "."
+              "text": ", what happens to "
+            },
+            {
+              "type": "inline_math",
+              "latex": "y"
+            },
+            {
+              "type": "text",
+              "text": " as "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x"
+            },
+            {
+              "type": "text",
+              "text": " becomes very negative? If "
+            },
+            {
+              "type": "inline_math",
+              "latex": "a<0"
+            },
+            {
+              "type": "text",
+              "text": ", what is the lowest the line gets for "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x<0"
+            },
+            {
+              "type": "text",
+              "text": "?"
             }
           ]
         }
@@ -122,8 +180,24 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "0.2m+15=0.35m"
+              "type": "text",
+              "text": "If "
+            },
+            {
+              "type": "inline_math",
+              "latex": "a>0"
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "inline_math",
+              "latex": "y"
+            },
+            {
+              "type": "text",
+              "text": " is negative far to the left, so the line enters the third quadrant."
             }
           ]
         },
@@ -133,8 +207,64 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "0.15m=15"
+              "type": "text",
+              "text": "If "
+            },
+            {
+              "type": "inline_math",
+              "latex": "a<0"
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "inline_math",
+              "latex": "y"
+            },
+            {
+              "type": "text",
+              "text": " goes down as "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x"
+            },
+            {
+              "type": "text",
+              "text": " goes up, so for "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x<0"
+            },
+            {
+              "type": "text",
+              "text": " every "
+            },
+            {
+              "type": "inline_math",
+              "latex": "y"
+            },
+            {
+              "type": "text",
+              "text": " is bigger than "
+            },
+            {
+              "type": "inline_math",
+              "latex": "b"
+            },
+            {
+              "type": "text",
+              "text": ". The line misses the third quadrant exactly when "
+            },
+            {
+              "type": "inline_math",
+              "latex": "b\\ge0"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -144,8 +274,28 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "m=100"
+              "type": "inline_math",
+              "latex": "a=-1,-2,-3"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "b=0,1,2,3"
+            },
+            {
+              "type": "text",
+              "text": ": "
+            },
+            {
+              "type": "inline_math",
+              "latex": "3\\times4=12"
+            },
+            {
+              "type": "text",
+              "text": " lines."
             }
           ]
         }
@@ -157,7 +307,23 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Siti makes 160 minutes of calls in a month. How much does she save by choosing the cheaper plan, in dollars?"
+          "text": "How many of the lines in part (a) cross the "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": "-axis at a point whose "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": "-coordinate is an integer?"
         }
       ],
       "marks": 2,
@@ -166,18 +332,12 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "9",
-        "canonical_latex": "9",
+        "canonical_answer": "8",
+        "canonical_latex": "8",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
-        "unit": {
-          "canonical": "$",
-          "accepted": [
-            "$"
-          ],
-          "required": false
-        }
+        "unit": null
       },
       "hints": [
         {
@@ -185,11 +345,19 @@
           "content": [
             {
               "type": "text",
-              "text": "Find each cost when "
+              "text": "The line crosses the "
             },
             {
               "type": "inline_math",
-              "latex": "m=160"
+              "latex": "x"
+            },
+            {
+              "type": "text",
+              "text": "-axis where "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x=-\\frac{b}{a}"
             },
             {
               "type": "text",
@@ -202,39 +370,15 @@
           "content": [
             {
               "type": "text",
-              "text": "Plan "
+              "text": "Go through "
             },
             {
               "type": "inline_math",
-              "latex": "A"
+              "latex": "b=0,1,2,3"
             },
             {
               "type": "text",
-              "text": " costs "
-            },
-            {
-              "type": "inline_math",
-              "latex": "32+15"
-            },
-            {
-              "type": "text",
-              "text": "; plan "
-            },
-            {
-              "type": "inline_math",
-              "latex": "B"
-            },
-            {
-              "type": "text",
-              "text": " costs "
-            },
-            {
-              "type": "inline_math",
-              "latex": "0.35\\times160"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": " in turn."
             }
           ]
         }
@@ -246,24 +390,76 @@
           "mark_value": 1,
           "content": [
             {
+              "type": "inline_math",
+              "latex": "b=0"
+            },
+            {
               "type": "text",
-              "text": "Plan "
+              "text": ": all 3 lines (crossing at 0). Otherwise "
             },
             {
               "type": "inline_math",
-              "latex": "A"
+              "latex": "a"
             },
             {
               "type": "text",
-              "text": ": $47. Plan "
+              "text": " must divide "
             },
             {
               "type": "inline_math",
-              "latex": "B"
+              "latex": "b"
             },
             {
               "type": "text",
-              "text": ": $56."
+              "text": ": "
+            },
+            {
+              "type": "inline_math",
+              "latex": "a=-1"
+            },
+            {
+              "type": "text",
+              "text": " with "
+            },
+            {
+              "type": "inline_math",
+              "latex": "b=1,2,3"
+            },
+            {
+              "type": "text",
+              "text": "; "
+            },
+            {
+              "type": "inline_math",
+              "latex": "a=-2"
+            },
+            {
+              "type": "text",
+              "text": " with "
+            },
+            {
+              "type": "inline_math",
+              "latex": "b=2"
+            },
+            {
+              "type": "text",
+              "text": "; "
+            },
+            {
+              "type": "inline_math",
+              "latex": "a=-3"
+            },
+            {
+              "type": "text",
+              "text": " with "
+            },
+            {
+              "type": "inline_math",
+              "latex": "b=3"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -273,8 +469,8 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "56-47=9"
+              "type": "inline_math",
+              "latex": "3+3+1+1=8"
             }
           ]
         }
@@ -293,6 +489,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten on 21 Dec 2026 (stage 3, round 4) to be a genuine hard question; needs re-approval before publishing."
   }
 }

@@ -7,7 +7,7 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 - Editorial reviewer:
 - Review date:
 
-## n6-l5-008 — Completing a square on a grid
+## n6-l5-008 — The shortest way via the river
 
 [Open this question in the HTML preview](index.html#n6-l5-008)
 
@@ -18,7 +18,7 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
 
-## n6-l4-019 — Reading a linear function
+## n6-l4-019 — Ten values of a linear function
 
 [Open this question in the HTML preview](index.html#n6-l4-019)
 
@@ -40,7 +40,7 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
 
-## n6-l4-021 — A point on a line
+## n6-l4-021 — Equal and opposite gradients
 
 [Open this question in the HTML preview](index.html#n6-l4-021)
 

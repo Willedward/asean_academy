@@ -7,7 +7,7 @@
   "school_level": "secondary_1",
   "topic_code": "N6",
   "primary_outcome": "6.5",
-  "title": "Gradients to find points",
+  "title": "Opposite gradients through a point",
   "difficulty": 4,
   "calculator_allowed": false,
   "question_type": "structured",
@@ -15,7 +15,7 @@
   "stem": [
     {
       "type": "inline_math",
-      "latex": "A"
+      "latex": "P"
     },
     {
       "type": "text",
@@ -23,11 +23,19 @@
     },
     {
       "type": "inline_math",
-      "latex": "(2,\\,5)"
+      "latex": "(2,\\,3)"
     },
     {
       "type": "text",
-      "text": "."
+      "text": " and "
+    },
+    {
+      "type": "inline_math",
+      "latex": "O"
+    },
+    {
+      "type": "text",
+      "text": " is the origin."
     }
   ],
   "parts": [
@@ -37,39 +45,63 @@
       "prompt": [
         {
           "type": "text",
-          "text": "The point "
+          "text": "The line through "
         },
         {
           "type": "inline_math",
-          "latex": "B(6,\\,k)"
+          "latex": "P"
         },
         {
           "type": "text",
-          "text": " is such that the gradient of "
+          "text": " with gradient "
         },
         {
           "type": "inline_math",
-          "latex": "AB"
+          "latex": "-\\frac{1}{2}"
         },
         {
           "type": "text",
-          "text": " is "
+          "text": " meets the "
         },
         {
           "type": "inline_math",
-          "latex": "-\\frac{3}{2}"
+          "latex": "x"
         },
         {
           "type": "text",
-          "text": ". Find "
+          "text": "-axis at "
         },
         {
           "type": "inline_math",
-          "latex": "k"
+          "latex": "A"
         },
         {
           "type": "text",
-          "text": "."
+          "text": " and the "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": "-axis at "
+        },
+        {
+          "type": "inline_math",
+          "latex": "B"
+        },
+        {
+          "type": "text",
+          "text": ". Find the area of triangle "
+        },
+        {
+          "type": "inline_math",
+          "latex": "OAB"
+        },
+        {
+          "type": "text",
+          "text": ", in square units."
         }
       ],
       "marks": 2,
@@ -78,8 +110,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "-1",
-        "canonical_latex": "-1",
+        "canonical_answer": "16",
+        "canonical_latex": "16",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -91,15 +123,23 @@
           "content": [
             {
               "type": "text",
-              "text": "Write the gradient as "
+              "text": "From "
             },
             {
               "type": "inline_math",
-              "latex": "\\frac{k-5}{6-2}"
+              "latex": "P"
             },
             {
               "type": "text",
-              "text": "."
+              "text": ", how far right must you go for the line to drop 3 units to the "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x"
+            },
+            {
+              "type": "text",
+              "text": "-axis?"
             }
           ]
         },
@@ -108,15 +148,15 @@
           "content": [
             {
               "type": "text",
-              "text": "Solve "
+              "text": "From "
             },
             {
               "type": "inline_math",
-              "latex": "\\frac{k-5}{4}=-\\frac{3}{2}"
+              "latex": "P"
             },
             {
               "type": "text",
-              "text": "."
+              "text": ", going 2 left raises the line by 1."
             }
           ]
         }
@@ -128,8 +168,32 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "k-5=-6"
+              "type": "text",
+              "text": "Dropping 3 needs 6 across, so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "A=(8,\\,0)"
+            },
+            {
+              "type": "text",
+              "text": "; going 2 left from "
+            },
+            {
+              "type": "inline_math",
+              "latex": "P"
+            },
+            {
+              "type": "text",
+              "text": " rises 1, so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "B=(0,\\,4)"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -139,8 +203,12 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "k=-1"
+              "type": "text",
+              "text": "Area "
+            },
+            {
+              "type": "inline_math",
+              "latex": "=\\frac{1}{2}\\times8\\times4=16"
             }
           ]
         }
@@ -152,15 +220,39 @@
       "prompt": [
         {
           "type": "text",
-          "text": "The point "
+          "text": "Two lines pass through "
         },
         {
           "type": "inline_math",
-          "latex": "C"
+          "latex": "P"
         },
         {
           "type": "text",
-          "text": " lies on the "
+          "text": ": one has gradient "
+        },
+        {
+          "type": "inline_math",
+          "latex": "m"
+        },
+        {
+          "type": "text",
+          "text": " and the other has gradient "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-m"
+        },
+        {
+          "type": "text",
+          "text": ", where "
+        },
+        {
+          "type": "inline_math",
+          "latex": "m>0"
+        },
+        {
+          "type": "text",
+          "text": ". Together with the "
         },
         {
           "type": "inline_math",
@@ -168,53 +260,31 @@
         },
         {
           "type": "text",
-          "text": "-axis, and the gradient of "
+          "text": "-axis they form a triangle of area 12 square units. Find "
         },
         {
           "type": "inline_math",
-          "latex": "AC"
+          "latex": "m"
         },
         {
           "type": "text",
-          "text": " is "
-        },
-        {
-          "type": "inline_math",
-          "latex": "\\frac{5}{4}"
-        },
-        {
-          "type": "text",
-          "text": ". Find the "
-        },
-        {
-          "type": "inline_math",
-          "latex": "x"
-        },
-        {
-          "type": "text",
-          "text": "-coordinate of "
-        },
-        {
-          "type": "inline_math",
-          "latex": "C"
-        },
-        {
-          "type": "text",
-          "text": "."
+          "text": ". Give your answer as a fraction."
         }
       ],
       "marks": 3,
       "primary_outcome": "6.5",
       "secondary_outcomes": [],
       "response": {
-        "type": "numeric",
-        "comparison_mode": "exact_numeric",
-        "canonical_answer": "-2",
-        "canonical_latex": "-2",
-        "accepted_answers": [],
-        "absolute_tolerance": null,
-        "rounding_precision": null,
-        "unit": null
+        "type": "algebraic_expression",
+        "comparison_mode": "symbolic_equivalence",
+        "canonical_expression": "3/4",
+        "canonical_latex": "\\frac{3}{4}",
+        "variables": [],
+        "domain_constraints": [],
+        "accepted_equivalents": [],
+        "checker_config": {
+          "form": "simplest_fraction"
+        }
       },
       "hints": [
         {
@@ -222,31 +292,23 @@
           "content": [
             {
               "type": "text",
-              "text": "Let "
+              "text": "Both lines drop 3 units from "
             },
             {
               "type": "inline_math",
-              "latex": "C"
+              "latex": "P"
             },
             {
               "type": "text",
-              "text": " be "
+              "text": " to the "
             },
             {
               "type": "inline_math",
-              "latex": "(c,\\,0)"
+              "latex": "x"
             },
             {
               "type": "text",
-              "text": ". The gradient is "
-            },
-            {
-              "type": "inline_math",
-              "latex": "\\frac{0-5}{c-2}"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": "-axis. How far across does each one go?"
             }
           ]
         },
@@ -255,15 +317,31 @@
           "content": [
             {
               "type": "text",
-              "text": "Solve "
+              "text": "A line of gradient "
             },
             {
               "type": "inline_math",
-              "latex": "\\frac{-5}{c-2}=\\frac{5}{4}"
+              "latex": "m"
             },
             {
               "type": "text",
-              "text": "."
+              "text": " goes "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{3}{m}"
+            },
+            {
+              "type": "text",
+              "text": " across while it drops 3. The base of the triangle is therefore "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{6}{m}"
+            },
+            {
+              "type": "text",
+              "text": " and its height is 3."
             }
           ]
         }
@@ -275,8 +353,40 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "\\frac{-5}{c-2}=\\frac{5}{4}"
+              "type": "text",
+              "text": "Each line meets the "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x"
+            },
+            {
+              "type": "text",
+              "text": "-axis "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{3}{m}"
+            },
+            {
+              "type": "text",
+              "text": " away from "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x=2"
+            },
+            {
+              "type": "text",
+              "text": ", one on each side, so the base is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{6}{m}"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -286,8 +396,32 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "c-2=-4"
+              "type": "text",
+              "text": "The height is the "
+            },
+            {
+              "type": "inline_math",
+              "latex": "y"
+            },
+            {
+              "type": "text",
+              "text": "-coordinate of "
+            },
+            {
+              "type": "inline_math",
+              "latex": "P"
+            },
+            {
+              "type": "text",
+              "text": ", 3, so the area is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{1}{2}\\times\\frac{6}{m}\\times3=\\frac{9}{m}"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -297,8 +431,20 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "c=-2"
+              "type": "inline_math",
+              "latex": "\\frac{9}{m}=12"
+            },
+            {
+              "type": "text",
+              "text": ", so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "m=\\frac{3}{4}"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         }
@@ -317,6 +463,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten on 21 Dec 2026 (stage 3, round 4) to be a genuine hard question; needs re-approval before publishing."
   }
 }

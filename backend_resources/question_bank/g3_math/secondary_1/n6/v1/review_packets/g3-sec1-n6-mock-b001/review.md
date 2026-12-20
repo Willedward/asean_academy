@@ -62,7 +62,7 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
 
-## n6-l5-706 — A triangle from three points
+## n6-l5-706 — A triangle and a parallel line
 
 [Open this question in the HTML preview](index.html#n6-l5-706)
 

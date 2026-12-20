@@ -8,7 +8,7 @@
     "school_level": "secondary_1",
     "topic_code": "N6",
     "primary_outcome": "6.1",
-    "title": "A rectangle and its diagonal",
+    "title": "A tilted square",
     "difficulty": 4,
     "calculator_allowed": false,
     "question_type": "structured",
@@ -20,19 +20,19 @@
       },
       {
         "type": "text",
-        "text": " is a rectangle with "
+        "text": " is a square, with its vertices labelled in order. "
       },
       {
         "type": "inline_math",
-        "latex": "A(-2,\\,1)"
+        "latex": "A"
       },
       {
         "type": "text",
-        "text": ", "
+        "text": " is the point "
       },
       {
         "type": "inline_math",
-        "latex": "B(6,\\,1)"
+        "latex": "(1,\\,2)"
       },
       {
         "type": "text",
@@ -40,19 +40,19 @@
       },
       {
         "type": "inline_math",
-        "latex": "C(6,\\,k)"
+        "latex": "B"
       },
       {
         "type": "text",
-        "text": ", where "
+        "text": " is the point "
       },
       {
         "type": "inline_math",
-        "latex": "k>1"
+        "latex": "(4,\\,6)"
       },
       {
         "type": "text",
-        "text": ". The area of the rectangle is 40 square units."
+        "text": "."
       }
     ],
     "parts": [
@@ -62,15 +62,7 @@
         "prompt": [
           {
             "type": "text",
-            "text": "Find "
-          },
-          {
-            "type": "inline_math",
-            "latex": "k"
-          },
-          {
-            "type": "text",
-            "text": "."
+            "text": "Find the area of the square, in square units."
           }
         ],
         "marks": 2,
@@ -79,8 +71,8 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "6",
-          "canonical_latex": "6",
+          "canonical_answer": "25",
+          "canonical_latex": "25",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
@@ -91,20 +83,8 @@
             "stage": 1,
             "content": [
               {
-                "type": "inline_math",
-                "latex": "AB"
-              },
-              {
                 "type": "text",
-                "text": " is horizontal, so its length is the difference of the "
-              },
-              {
-                "type": "inline_math",
-                "latex": "x"
-              },
-              {
-                "type": "text",
-                "text": "-coordinates."
+                "text": "The square is tilted. Draw the smallest rectangle with sides along the grid lines that contains it."
               }
             ]
           },
@@ -112,20 +92,24 @@
             "stage": 2,
             "content": [
               {
-                "type": "inline_math",
-                "latex": "AB=8"
-              },
-              {
                 "type": "text",
-                "text": ", so "
+                "text": "The side "
               },
               {
                 "type": "inline_math",
-                "latex": "BC=40\\div8"
+                "latex": "AB"
               },
               {
                 "type": "text",
-                "text": "."
+                "text": " goes 3 across and 4 up. The surrounding square is "
+              },
+              {
+                "type": "inline_math",
+                "latex": "7\\times7"
+              },
+              {
+                "type": "text",
+                "text": "; take away four right-angled triangles."
               }
             ]
           }
@@ -135,20 +119,16 @@
             "position": 1,
             "content": [
               {
-                "type": "inline_math",
-                "latex": "AB=8"
-              },
-              {
                 "type": "text",
-                "text": ", so "
+                "text": "The square fits in a "
               },
               {
                 "type": "inline_math",
-                "latex": "BC=5"
+                "latex": "7\\times7"
               },
               {
                 "type": "text",
-                "text": "."
+                "text": " grid square with four triangles of legs 3 and 4 cut off."
               }
             ],
             "mark_type": "M",
@@ -158,8 +138,8 @@
             "position": 2,
             "content": [
               {
-                "type": "display_math",
-                "latex": "k=1+5=6"
+                "type": "inline_math",
+                "latex": "49-4\\times\\frac{1}{2}\\times3\\times4=25"
               }
             ],
             "mark_type": "A",
@@ -173,15 +153,23 @@
         "prompt": [
           {
             "type": "text",
-            "text": "The diagonal "
+            "text": "There are two such squares. In one of them, "
           },
           {
             "type": "inline_math",
-            "latex": "AC"
+            "latex": "D"
           },
           {
             "type": "text",
-            "text": " crosses the "
+            "text": " has a negative "
+          },
+          {
+            "type": "inline_math",
+            "latex": "x"
+          },
+          {
+            "type": "text",
+            "text": "-coordinate. For that square, find the "
           },
           {
             "type": "inline_math",
@@ -189,68 +177,33 @@
           },
           {
             "type": "text",
-            "text": "-axis. Find the "
+            "text": "-coordinate of "
           },
           {
             "type": "inline_math",
-            "latex": "y"
+            "latex": "C"
           },
           {
             "type": "text",
-            "text": "-coordinate of the crossing point. Give your answer as a fraction."
+            "text": "."
           }
         ],
         "marks": 3,
         "primary_outcome": "6.1",
         "secondary_outcomes": [],
         "response": {
-          "type": "algebraic_expression",
-          "comparison_mode": "symbolic_equivalence",
-          "canonical_expression": "9/4",
-          "canonical_latex": "\\frac{9}{4}",
-          "variables": [],
-          "domain_constraints": [],
-          "accepted_equivalents": [],
-          "checker_config": {
-            "form": "simplest_fraction"
-          }
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "9",
+          "canonical_latex": "9",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": null
         },
         "hints": [
           {
             "stage": 1,
-            "content": [
-              {
-                "type": "text",
-                "text": "Find the gradient of "
-              },
-              {
-                "type": "inline_math",
-                "latex": "AC"
-              },
-              {
-                "type": "text",
-                "text": " from "
-              },
-              {
-                "type": "inline_math",
-                "latex": "A(-2,\\,1)"
-              },
-              {
-                "type": "text",
-                "text": " to "
-              },
-              {
-                "type": "inline_math",
-                "latex": "C(6,\\,6)"
-              },
-              {
-                "type": "text",
-                "text": "."
-              }
-            ]
-          },
-          {
-            "stage": 2,
             "content": [
               {
                 "type": "text",
@@ -262,15 +215,32 @@
               },
               {
                 "type": "text",
-                "text": " to the "
+                "text": " to "
               },
               {
                 "type": "inline_math",
-                "latex": "y"
+                "latex": "B"
               },
               {
                 "type": "text",
-                "text": "-axis, "
+                "text": " is 3 across and 4 up. Turn this step through a right angle."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "A quarter turn of '3 across, 4 up' is '4 back, 3 up' (or '4 across, 3 down'). Which one gives "
+              },
+              {
+                "type": "inline_math",
+                "latex": "D"
+              },
+              {
+                "type": "text",
+                "text": " a negative "
               },
               {
                 "type": "inline_math",
@@ -278,23 +248,7 @@
               },
               {
                 "type": "text",
-                "text": " increases by 2, so "
-              },
-              {
-                "type": "inline_math",
-                "latex": "y"
-              },
-              {
-                "type": "text",
-                "text": " increases by "
-              },
-              {
-                "type": "inline_math",
-                "latex": "2\\times"
-              },
-              {
-                "type": "text",
-                "text": " the gradient."
+                "text": "-coordinate?"
               }
             ]
           }
@@ -304,16 +258,28 @@
             "position": 1,
             "content": [
               {
+                "type": "inline_math",
+                "latex": "BC"
+              },
+              {
                 "type": "text",
-                "text": "Gradient of "
+                "text": " and "
               },
               {
                 "type": "inline_math",
-                "latex": "AC=\\frac{5}{8}"
+                "latex": "AD"
               },
               {
                 "type": "text",
-                "text": "."
+                "text": " are "
+              },
+              {
+                "type": "inline_math",
+                "latex": "AB"
+              },
+              {
+                "type": "text",
+                "text": " turned through a right angle: either 4 left and 3 up, or 4 right and 3 down."
               }
             ],
             "mark_type": "M",
@@ -323,8 +289,32 @@
             "position": 2,
             "content": [
               {
-                "type": "display_math",
-                "latex": "y=1+2\\times\\frac{5}{8}"
+                "type": "text",
+                "text": "4 left and 3 up from "
+              },
+              {
+                "type": "inline_math",
+                "latex": "A"
+              },
+              {
+                "type": "text",
+                "text": " gives "
+              },
+              {
+                "type": "inline_math",
+                "latex": "D=(-3,\\,5)"
+              },
+              {
+                "type": "text",
+                "text": ", with a negative "
+              },
+              {
+                "type": "inline_math",
+                "latex": "x"
+              },
+              {
+                "type": "text",
+                "text": "-coordinate."
               }
             ],
             "mark_type": "M",
@@ -334,8 +324,20 @@
             "position": 3,
             "content": [
               {
-                "type": "display_math",
-                "latex": "y=\\frac{9}{4}"
+                "type": "inline_math",
+                "latex": "C=(4-4,\\,6+3)=(0,\\,9)"
+              },
+              {
+                "type": "text",
+                "text": ": the "
+              },
+              {
+                "type": "inline_math",
+                "latex": "y"
+              },
+              {
+                "type": "text",
+                "text": "-coordinate is 9."
               }
             ],
             "mark_type": "A",
@@ -356,7 +358,7 @@
       "authored_by": "Claude",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": null
+      "review_notes": "Rewritten on 21 Dec 2026 (stage 3, round 4) to be a genuine hard question; needs re-approval before publishing."
     }
   },
   {
@@ -368,7 +370,7 @@
     "school_level": "secondary_1",
     "topic_code": "N6",
     "primary_outcome": "6.1",
-    "title": "A trapezium on a grid",
+    "title": "A triangle from its midpoints",
     "difficulty": 5,
     "calculator_allowed": false,
     "question_type": "structured",
@@ -376,51 +378,59 @@
     "stem": [
       {
         "type": "inline_math",
-        "latex": "ABCD"
+        "latex": "ABC"
       },
       {
         "type": "text",
-        "text": " is a trapezium with "
+        "text": " is a triangle. The midpoint of "
       },
       {
         "type": "inline_math",
-        "latex": "A(0,\\,0)"
+        "latex": "BC"
       },
       {
         "type": "text",
-        "text": ", "
+        "text": " is "
       },
       {
         "type": "inline_math",
-        "latex": "B(10,\\,0)"
+        "latex": "P(2,\\,3)"
       },
       {
         "type": "text",
-        "text": ", "
+        "text": ", the midpoint of "
       },
       {
         "type": "inline_math",
-        "latex": "C(7,\\,6)"
+        "latex": "CA"
       },
       {
         "type": "text",
-        "text": " and "
+        "text": " is "
       },
       {
         "type": "inline_math",
-        "latex": "D(k,\\,6)"
+        "latex": "Q(6,\\,1)"
       },
       {
         "type": "text",
-        "text": ", where "
+        "text": " and the midpoint of "
       },
       {
         "type": "inline_math",
-        "latex": "k<7"
+        "latex": "AB"
       },
       {
         "type": "text",
-        "text": ". Its area is 48 square units."
+        "text": " is "
+      },
+      {
+        "type": "inline_math",
+        "latex": "R(5,\\,6)"
+      },
+      {
+        "type": "text",
+        "text": "."
       }
     ],
     "parts": [
@@ -430,11 +440,19 @@
         "prompt": [
           {
             "type": "text",
-            "text": "Find "
+            "text": "Find the "
           },
           {
             "type": "inline_math",
-            "latex": "k"
+            "latex": "y"
+          },
+          {
+            "type": "text",
+            "text": "-coordinate of "
+          },
+          {
+            "type": "inline_math",
+            "latex": "C"
           },
           {
             "type": "text",
@@ -447,8 +465,8 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "1",
-          "canonical_latex": "1",
+          "canonical_answer": "-2",
+          "canonical_latex": "-2",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
@@ -460,23 +478,15 @@
             "content": [
               {
                 "type": "text",
-                "text": "The parallel sides are "
+                "text": "Joining the midpoints of two sides gives a line parallel to the third side and half as long. What shape is "
               },
               {
                 "type": "inline_math",
-                "latex": "AB"
+                "latex": "CPRQ"
               },
               {
                 "type": "text",
-                "text": " and "
-              },
-              {
-                "type": "inline_math",
-                "latex": "DC"
-              },
-              {
-                "type": "text",
-                "text": ". The height is 6."
+                "text": "?"
               }
             ]
           },
@@ -485,15 +495,39 @@
             "content": [
               {
                 "type": "inline_math",
-                "latex": "DC=7-k"
+                "latex": "CPRQ"
               },
               {
                 "type": "text",
-                "text": ". Use area "
+                "text": " is a parallelogram, so the step from "
               },
               {
                 "type": "inline_math",
-                "latex": "=\\frac{1}{2}(\\text{sum of parallel sides})\\times\\text{height}"
+                "latex": "R"
+              },
+              {
+                "type": "text",
+                "text": " to "
+              },
+              {
+                "type": "inline_math",
+                "latex": "P"
+              },
+              {
+                "type": "text",
+                "text": " equals the step from "
+              },
+              {
+                "type": "inline_math",
+                "latex": "Q"
+              },
+              {
+                "type": "text",
+                "text": " to "
+              },
+              {
+                "type": "inline_math",
+                "latex": "C"
               },
               {
                 "type": "text",
@@ -507,8 +541,36 @@
             "position": 1,
             "content": [
               {
-                "type": "display_math",
-                "latex": "\\frac{1}{2}(10+7-k)\\times6=48"
+                "type": "inline_math",
+                "latex": "PR"
+              },
+              {
+                "type": "text",
+                "text": " is parallel to "
+              },
+              {
+                "type": "inline_math",
+                "latex": "CA"
+              },
+              {
+                "type": "text",
+                "text": " and half its length, so "
+              },
+              {
+                "type": "inline_math",
+                "latex": "PR=CQ"
+              },
+              {
+                "type": "text",
+                "text": " as steps: "
+              },
+              {
+                "type": "inline_math",
+                "latex": "CPRQ"
+              },
+              {
+                "type": "text",
+                "text": " is a parallelogram."
               }
             ],
             "mark_type": "M",
@@ -518,8 +580,40 @@
             "position": 2,
             "content": [
               {
-                "type": "display_math",
-                "latex": "17-k=16"
+                "type": "text",
+                "text": "From "
+              },
+              {
+                "type": "inline_math",
+                "latex": "R"
+              },
+              {
+                "type": "text",
+                "text": " to "
+              },
+              {
+                "type": "inline_math",
+                "latex": "P"
+              },
+              {
+                "type": "text",
+                "text": " is 3 left and 3 down, so from "
+              },
+              {
+                "type": "inline_math",
+                "latex": "Q"
+              },
+              {
+                "type": "text",
+                "text": " to "
+              },
+              {
+                "type": "inline_math",
+                "latex": "C"
+              },
+              {
+                "type": "text",
+                "text": " is also 3 left and 3 down."
               }
             ],
             "mark_type": "M",
@@ -529,8 +623,28 @@
             "position": 3,
             "content": [
               {
-                "type": "display_math",
-                "latex": "k=1"
+                "type": "inline_math",
+                "latex": "C=(3,\\,-2)"
+              },
+              {
+                "type": "text",
+                "text": ": the "
+              },
+              {
+                "type": "inline_math",
+                "latex": "y"
+              },
+              {
+                "type": "text",
+                "text": "-coordinate is "
+              },
+              {
+                "type": "inline_math",
+                "latex": "-2"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ],
             "mark_type": "A",
@@ -548,163 +662,21 @@
           },
           {
             "type": "inline_math",
-            "latex": "BD"
-          },
-          {
-            "type": "text",
-            "text": ". Give your answer as a fraction."
-          }
-        ],
-        "marks": 1,
-        "primary_outcome": "6.1",
-        "secondary_outcomes": [],
-        "response": {
-          "type": "algebraic_expression",
-          "comparison_mode": "symbolic_equivalence",
-          "canonical_expression": "-2/3",
-          "canonical_latex": "-\\frac{2}{3}",
-          "variables": [],
-          "domain_constraints": [],
-          "accepted_equivalents": [],
-          "checker_config": {
-            "form": "simplest_fraction"
-          }
-        },
-        "hints": [
-          {
-            "stage": 1,
-            "content": [
-              {
-                "type": "inline_math",
-                "latex": "B"
-              },
-              {
-                "type": "text",
-                "text": " is "
-              },
-              {
-                "type": "inline_math",
-                "latex": "(10,\\,0)"
-              },
-              {
-                "type": "text",
-                "text": " and "
-              },
-              {
-                "type": "inline_math",
-                "latex": "D"
-              },
-              {
-                "type": "text",
-                "text": " is "
-              },
-              {
-                "type": "inline_math",
-                "latex": "(1,\\,6)"
-              },
-              {
-                "type": "text",
-                "text": "."
-              }
-            ]
-          },
-          {
-            "stage": 2,
-            "content": [
-              {
-                "type": "text",
-                "text": "Gradient "
-              },
-              {
-                "type": "inline_math",
-                "latex": "=\\frac{\\text{change in }y}{\\text{change in }x}"
-              },
-              {
-                "type": "text",
-                "text": "."
-              }
-            ]
-          }
-        ],
-        "solution": [
-          {
-            "position": 1,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "\\frac{6-0}{1-10}=-\\frac{2}{3}"
-              }
-            ],
-            "mark_type": "B",
-            "mark_value": 1
-          }
-        ]
-      },
-      {
-        "position": 3,
-        "label": "c",
-        "prompt": [
-          {
-            "type": "text",
-            "text": "The point "
-          },
-          {
-            "type": "inline_math",
-            "latex": "E"
-          },
-          {
-            "type": "text",
-            "text": " lies on the "
-          },
-          {
-            "type": "inline_math",
-            "latex": "x"
-          },
-          {
-            "type": "text",
-            "text": "-axis, and "
-          },
-          {
-            "type": "inline_math",
-            "latex": "DE"
-          },
-          {
-            "type": "text",
-            "text": " is parallel to "
-          },
-          {
-            "type": "inline_math",
-            "latex": "CB"
-          },
-          {
-            "type": "text",
-            "text": ". Find the "
-          },
-          {
-            "type": "inline_math",
-            "latex": "x"
-          },
-          {
-            "type": "text",
-            "text": "-coordinate of "
-          },
-          {
-            "type": "inline_math",
-            "latex": "E"
+            "latex": "BC"
           },
           {
             "type": "text",
             "text": "."
           }
         ],
-        "marks": 3,
+        "marks": 1,
         "primary_outcome": "6.1",
         "secondary_outcomes": [],
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "4",
-          "canonical_latex": "4",
+          "canonical_answer": "-5",
+          "canonical_latex": "-5",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
@@ -716,15 +688,15 @@
             "content": [
               {
                 "type": "text",
-                "text": "Parallel lines have the same gradient. Find the gradient of "
+                "text": "Which line through two of the midpoints is parallel to "
               },
               {
                 "type": "inline_math",
-                "latex": "CB"
+                "latex": "BC"
               },
               {
                 "type": "text",
-                "text": "."
+                "text": "?"
               }
             ]
           },
@@ -732,40 +704,20 @@
             "stage": 2,
             "content": [
               {
+                "type": "inline_math",
+                "latex": "QR"
+              },
+              {
                 "type": "text",
-                "text": "From "
+                "text": " is parallel to "
               },
               {
                 "type": "inline_math",
-                "latex": "C"
+                "latex": "BC"
               },
               {
                 "type": "text",
-                "text": " to "
-              },
-              {
-                "type": "inline_math",
-                "latex": "B"
-              },
-              {
-                "type": "text",
-                "text": " you go 3 right and 6 down. Do the same kind of step from "
-              },
-              {
-                "type": "inline_math",
-                "latex": "D"
-              },
-              {
-                "type": "text",
-                "text": " down to the "
-              },
-              {
-                "type": "inline_math",
-                "latex": "x"
-              },
-              {
-                "type": "text",
-                "text": "-axis."
+                "text": "."
               }
             ]
           }
@@ -780,7 +732,135 @@
               },
               {
                 "type": "inline_math",
-                "latex": "CB=\\frac{0-6}{10-7}=-2"
+                "latex": "QR=\\frac{6-1}{5-6}=-5"
+              },
+              {
+                "type": "text",
+                "text": ", so the gradient of "
+              },
+              {
+                "type": "inline_math",
+                "latex": "BC"
+              },
+              {
+                "type": "text",
+                "text": " is "
+              },
+              {
+                "type": "inline_math",
+                "latex": "-5"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
+      },
+      {
+        "position": 3,
+        "label": "c",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "Find the area of triangle "
+          },
+          {
+            "type": "inline_math",
+            "latex": "ABC"
+          },
+          {
+            "type": "text",
+            "text": ", in square units."
+          }
+        ],
+        "marks": 3,
+        "primary_outcome": "6.1",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "36",
+          "canonical_latex": "36",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": null
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Find the area of triangle "
+              },
+              {
+                "type": "inline_math",
+                "latex": "PQR"
+              },
+              {
+                "type": "text",
+                "text": " first, using a rectangle around it."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "The three midpoint lines cut "
+              },
+              {
+                "type": "inline_math",
+                "latex": "ABC"
+              },
+              {
+                "type": "text",
+                "text": " into four identical triangles."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Rectangle around "
+              },
+              {
+                "type": "inline_math",
+                "latex": "PQR"
+              },
+              {
+                "type": "text",
+                "text": ": "
+              },
+              {
+                "type": "inline_math",
+                "latex": "x"
+              },
+              {
+                "type": "text",
+                "text": " from 2 to 6, "
+              },
+              {
+                "type": "inline_math",
+                "latex": "y"
+              },
+              {
+                "type": "text",
+                "text": " from 1 to 6, area 20. Take away triangles "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\frac{1}{2}\\times4\\times2+\\frac{1}{2}\\times1\\times5+\\frac{1}{2}\\times3\\times3=11"
               },
               {
                 "type": "text",
@@ -795,15 +875,31 @@
             "content": [
               {
                 "type": "text",
-                "text": "From "
+                "text": "Area of "
               },
               {
                 "type": "inline_math",
-                "latex": "D(1,\\,6)"
+                "latex": "PQR=9"
               },
               {
                 "type": "text",
-                "text": ", falling 6 needs 3 to the right."
+                "text": ". The midpoint lines split "
+              },
+              {
+                "type": "inline_math",
+                "latex": "ABC"
+              },
+              {
+                "type": "text",
+                "text": " into 4 copies of "
+              },
+              {
+                "type": "inline_math",
+                "latex": "PQR"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ],
             "mark_type": "M",
@@ -813,20 +909,12 @@
             "position": 3,
             "content": [
               {
-                "type": "inline_math",
-                "latex": "E"
-              },
-              {
                 "type": "text",
-                "text": " is "
+                "text": "Area of "
               },
               {
                 "type": "inline_math",
-                "latex": "(4,\\,0)"
-              },
-              {
-                "type": "text",
-                "text": "."
+                "latex": "ABC=36"
               }
             ],
             "mark_type": "A",
@@ -847,7 +935,7 @@
       "authored_by": "Claude",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": null
+      "review_notes": "Rewritten on 21 Dec 2026 (stage 3, round 4) to be a genuine hard question; needs re-approval before publishing."
     }
   },
   {
@@ -1216,7 +1304,7 @@
     "school_level": "secondary_1",
     "topic_code": "N6",
     "primary_outcome": "6.3",
-    "title": "Two functions that meet",
+    "title": "A family of lines",
     "difficulty": 4,
     "calculator_allowed": false,
     "question_type": "structured",
@@ -1224,31 +1312,23 @@
     "stem": [
       {
         "type": "text",
-        "text": "The graphs of "
+        "text": "For each number "
       },
       {
         "type": "inline_math",
-        "latex": "y=4x-3"
+        "latex": "k"
       },
       {
         "type": "text",
-        "text": " and "
+        "text": ", the equation "
       },
       {
         "type": "inline_math",
-        "latex": "y=ax+9"
+        "latex": "y=kx+2k+3"
       },
       {
         "type": "text",
-        "text": " meet at the point where "
-      },
-      {
-        "type": "inline_math",
-        "latex": "x=2"
-      },
-      {
-        "type": "text",
-        "text": "."
+        "text": " gives a straight line."
       }
     ],
     "parts": [
@@ -1258,15 +1338,23 @@
         "prompt": [
           {
             "type": "text",
-            "text": "Find "
+            "text": "There is one point that lies on the line for every value of "
           },
           {
             "type": "inline_math",
-            "latex": "a"
+            "latex": "k"
           },
           {
             "type": "text",
-            "text": "."
+            "text": ". Find the "
+          },
+          {
+            "type": "inline_math",
+            "latex": "x"
+          },
+          {
+            "type": "text",
+            "text": "-coordinate of this point."
           }
         ],
         "marks": 2,
@@ -1288,19 +1376,11 @@
             "content": [
               {
                 "type": "text",
-                "text": "At "
+                "text": "Collect the terms that contain "
               },
               {
                 "type": "inline_math",
-                "latex": "x=2"
-              },
-              {
-                "type": "text",
-                "text": ", both rules give the same "
-              },
-              {
-                "type": "inline_math",
-                "latex": "y"
+                "latex": "k"
               },
               {
                 "type": "text",
@@ -1313,19 +1393,27 @@
             "content": [
               {
                 "type": "inline_math",
-                "latex": "4(2)-3=5"
+                "latex": "y=k(x+2)+3"
               },
               {
                 "type": "text",
-                "text": ", so solve "
+                "text": ". For which "
               },
               {
                 "type": "inline_math",
-                "latex": "2a+9=5"
+                "latex": "x"
               },
               {
                 "type": "text",
-                "text": "."
+                "text": " does "
+              },
+              {
+                "type": "inline_math",
+                "latex": "k"
+              },
+              {
+                "type": "text",
+                "text": " stop mattering?"
               }
             ]
           }
@@ -1335,8 +1423,12 @@
             "position": 1,
             "content": [
               {
-                "type": "display_math",
-                "latex": "2a+9=5"
+                "type": "inline_math",
+                "latex": "y=k(x+2)+3"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ],
             "mark_type": "M",
@@ -1346,8 +1438,48 @@
             "position": 2,
             "content": [
               {
-                "type": "display_math",
-                "latex": "a=-2"
+                "type": "text",
+                "text": "When "
+              },
+              {
+                "type": "inline_math",
+                "latex": "x=-2"
+              },
+              {
+                "type": "text",
+                "text": ", "
+              },
+              {
+                "type": "inline_math",
+                "latex": "y=3"
+              },
+              {
+                "type": "text",
+                "text": " whatever "
+              },
+              {
+                "type": "inline_math",
+                "latex": "k"
+              },
+              {
+                "type": "text",
+                "text": " is. The "
+              },
+              {
+                "type": "inline_math",
+                "latex": "x"
+              },
+              {
+                "type": "text",
+                "text": "-coordinate is "
+              },
+              {
+                "type": "inline_math",
+                "latex": "-2"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ],
             "mark_type": "A",
@@ -1361,15 +1493,39 @@
         "prompt": [
           {
             "type": "text",
-            "text": "Find the area of the triangle formed by the two graphs and the "
+            "text": "For how many integers "
           },
           {
             "type": "inline_math",
-            "latex": "y"
+            "latex": "k"
           },
           {
             "type": "text",
-            "text": "-axis."
+            "text": ", with "
+          },
+          {
+            "type": "inline_math",
+            "latex": "k\\ne0"
+          },
+          {
+            "type": "text",
+            "text": ", does the line cross the "
+          },
+          {
+            "type": "inline_math",
+            "latex": "x"
+          },
+          {
+            "type": "text",
+            "text": "-axis at a point whose "
+          },
+          {
+            "type": "inline_math",
+            "latex": "x"
+          },
+          {
+            "type": "text",
+            "text": "-coordinate is an integer?"
           }
         ],
         "marks": 3,
@@ -1378,8 +1534,8 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "12",
-          "canonical_latex": "12",
+          "canonical_answer": "4",
+          "canonical_latex": "4",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
@@ -1391,31 +1547,31 @@
             "content": [
               {
                 "type": "text",
-                "text": "The "
+                "text": "Put "
               },
               {
                 "type": "inline_math",
-                "latex": "y"
+                "latex": "y=0"
               },
               {
                 "type": "text",
-                "text": "-intercepts are "
+                "text": " and find "
               },
               {
                 "type": "inline_math",
-                "latex": "-3"
+                "latex": "x"
               },
               {
                 "type": "text",
-                "text": " and 9. They give the base of the triangle on the "
+                "text": " in terms of "
               },
               {
                 "type": "inline_math",
-                "latex": "y"
+                "latex": "k"
               },
               {
                 "type": "text",
-                "text": "-axis."
+                "text": "."
               }
             ]
           },
@@ -1423,16 +1579,20 @@
             "stage": 2,
             "content": [
               {
+                "type": "inline_math",
+                "latex": "x=-2-\\frac{3}{k}"
+              },
+              {
                 "type": "text",
-                "text": "The height is the distance of the meeting point from the "
+                "text": ". When is "
               },
               {
                 "type": "inline_math",
-                "latex": "y"
+                "latex": "\\frac{3}{k}"
               },
               {
                 "type": "text",
-                "text": "-axis."
+                "text": " an integer?"
               }
             ]
           }
@@ -1442,12 +1602,16 @@
             "position": 1,
             "content": [
               {
+                "type": "inline_math",
+                "latex": "0=k(x+2)+3"
+              },
+              {
                 "type": "text",
-                "text": "Base "
+                "text": " gives "
               },
               {
                 "type": "inline_math",
-                "latex": "=9-(-3)=12"
+                "latex": "x=-2-\\frac{3}{k}"
               },
               {
                 "type": "text",
@@ -1462,15 +1626,15 @@
             "content": [
               {
                 "type": "text",
-                "text": "Height "
+                "text": "This is an integer exactly when "
               },
               {
                 "type": "inline_math",
-                "latex": "=2"
+                "latex": "k"
               },
               {
                 "type": "text",
-                "text": "."
+                "text": " divides 3."
               }
             ],
             "mark_type": "M",
@@ -1480,8 +1644,12 @@
             "position": 3,
             "content": [
               {
-                "type": "display_math",
-                "latex": "\\frac{1}{2}\\times12\\times2=12"
+                "type": "inline_math",
+                "latex": "k=1,-1,3,-3"
+              },
+              {
+                "type": "text",
+                "text": ": 4 integers."
               }
             ],
             "mark_type": "A",
@@ -1502,7 +1670,7 @@
       "authored_by": "Claude",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": null
+      "review_notes": "Rewritten on 21 Dec 2026 (stage 3, round 4) to be a genuine hard question; needs re-approval before publishing."
     }
   },
   {
@@ -1514,8 +1682,8 @@
     "school_level": "secondary_1",
     "topic_code": "N6",
     "primary_outcome": "6.3",
-    "title": "Three car hire firms",
-    "difficulty": 5,
+    "title": "When is the middle firm cheapest?",
+    "difficulty": 4,
     "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
@@ -1554,7 +1722,7 @@
       },
       {
         "type": "text",
-        "text": ", "
+        "text": " and "
       },
       {
         "type": "inline_math",
@@ -1570,19 +1738,27 @@
       },
       {
         "type": "text",
-        "text": " and "
-      },
-      {
-        "type": "inline_math",
-        "latex": "C=45+0.3d"
-      },
-      {
-        "type": "text",
-        "text": " for firm "
+        "text": ". Firm "
       },
       {
         "type": "inline_math",
         "latex": "C"
+      },
+      {
+        "type": "text",
+        "text": " charges a fixed fee of "
+      },
+      {
+        "type": "inline_math",
+        "latex": "F"
+      },
+      {
+        "type": "text",
+        "text": " dollars plus $0.30 per km, so "
+      },
+      {
+        "type": "inline_math",
+        "latex": "C=F+0.3d"
       },
       {
         "type": "text",
@@ -1626,13 +1802,7 @@
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
-          "unit": {
-            "canonical": "km",
-            "accepted": [
-              "km"
-            ],
-            "required": false
-          }
+          "unit": null
         },
         "hints": [
           {
@@ -1648,16 +1818,8 @@
             "stage": 2,
             "content": [
               {
-                "type": "text",
-                "text": "Solve "
-              },
-              {
                 "type": "inline_math",
                 "latex": "30+0.5d=0.8d"
-              },
-              {
-                "type": "text",
-                "text": "."
               }
             ]
           }
@@ -1667,8 +1829,8 @@
             "position": 1,
             "content": [
               {
-                "type": "display_math",
-                "latex": "0.3d=30"
+                "type": "inline_math",
+                "latex": "30=0.3d"
               }
             ],
             "mark_type": "M",
@@ -1678,8 +1840,12 @@
             "position": 2,
             "content": [
               {
-                "type": "display_math",
+                "type": "inline_math",
                 "latex": "d=100"
+              },
+              {
+                "type": "text",
+                "text": " km"
               }
             ],
             "mark_type": "A",
@@ -1693,11 +1859,19 @@
         "prompt": [
           {
             "type": "text",
-            "text": "Find the distance at which firms "
+            "text": "When "
           },
           {
             "type": "inline_math",
-            "latex": "A"
+            "latex": "F=45"
+          },
+          {
+            "type": "text",
+            "text": ", find the distance at which firms "
+          },
+          {
+            "type": "inline_math",
+            "latex": "B"
           },
           {
             "type": "text",
@@ -1718,18 +1892,12 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "75",
-          "canonical_latex": "75",
+          "canonical_answer": "90",
+          "canonical_latex": "90",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
-          "unit": {
-            "canonical": "km",
-            "accepted": [
-              "km"
-            ],
-            "required": false
-          }
+          "unit": null
         },
         "hints": [
           {
@@ -1737,7 +1905,15 @@
             "content": [
               {
                 "type": "text",
-                "text": "Set the two costs equal."
+                "text": "Set "
+              },
+              {
+                "type": "inline_math",
+                "latex": "0.8d=45+0.3d"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ]
           },
@@ -1746,11 +1922,11 @@
             "content": [
               {
                 "type": "text",
-                "text": "Solve "
+                "text": "Solve for "
               },
               {
                 "type": "inline_math",
-                "latex": "30+0.5d=45+0.3d"
+                "latex": "d"
               },
               {
                 "type": "text",
@@ -1764,8 +1940,8 @@
             "position": 1,
             "content": [
               {
-                "type": "display_math",
-                "latex": "0.2d=15"
+                "type": "inline_math",
+                "latex": "0.5d=45"
               }
             ],
             "mark_type": "M",
@@ -1775,8 +1951,12 @@
             "position": 2,
             "content": [
               {
-                "type": "display_math",
-                "latex": "d=75"
+                "type": "inline_math",
+                "latex": "d=90"
+              },
+              {
+                "type": "text",
+                "text": " km"
               }
             ],
             "mark_type": "A",
@@ -1790,7 +1970,23 @@
         "prompt": [
           {
             "type": "text",
-            "text": "Firm "
+            "text": "Find the smallest whole number "
+          },
+          {
+            "type": "inline_math",
+            "latex": "F"
+          },
+          {
+            "type": "text",
+            "text": " for which there is some distance at which firm "
+          },
+          {
+            "type": "inline_math",
+            "latex": "A"
+          },
+          {
+            "type": "text",
+            "text": " is cheaper than both firm "
           },
           {
             "type": "inline_math",
@@ -1798,15 +1994,15 @@
           },
           {
             "type": "text",
-            "text": " is the cheapest of the three for short distances. Find the longest whole number of km for which firm "
+            "text": " and firm "
           },
           {
             "type": "inline_math",
-            "latex": "B"
+            "latex": "C"
           },
           {
             "type": "text",
-            "text": " is cheaper than both other firms."
+            "text": "."
           }
         ],
         "marks": 3,
@@ -1815,30 +2011,20 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "89",
-          "canonical_latex": "89",
+          "canonical_answer": "51",
+          "canonical_latex": "51",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
-          "unit": {
-            "canonical": "km",
-            "accepted": [
-              "km"
-            ],
-            "required": false
-          }
+          "unit": null
         },
         "hints": [
           {
             "stage": 1,
             "content": [
               {
-                "type": "inline_math",
-                "latex": "B"
-              },
-              {
                 "type": "text",
-                "text": " is cheaper than "
+                "text": "Firm "
               },
               {
                 "type": "inline_math",
@@ -1846,15 +2032,7 @@
               },
               {
                 "type": "text",
-                "text": " when "
-              },
-              {
-                "type": "inline_math",
-                "latex": "d<100"
-              },
-              {
-                "type": "text",
-                "text": ". Find when "
+                "text": " is cheaper than "
               },
               {
                 "type": "inline_math",
@@ -1862,7 +2040,7 @@
               },
               {
                 "type": "text",
-                "text": " is cheaper than "
+                "text": " only beyond some distance. What must be true of firm "
               },
               {
                 "type": "inline_math",
@@ -1870,7 +2048,7 @@
               },
               {
                 "type": "text",
-                "text": " too."
+                "text": " there?"
               }
             ]
           },
@@ -1879,15 +2057,39 @@
             "content": [
               {
                 "type": "text",
-                "text": "Solve "
+                "text": "Just beyond 100 km, "
               },
               {
                 "type": "inline_math",
-                "latex": "0.8d<45+0.3d"
+                "latex": "A"
               },
               {
                 "type": "text",
-                "text": ". Both conditions must hold."
+                "text": " beats "
+              },
+              {
+                "type": "inline_math",
+                "latex": "B"
+              },
+              {
+                "type": "text",
+                "text": ". At 100 km both cost $80. "
+              },
+              {
+                "type": "inline_math",
+                "latex": "A"
+              },
+              {
+                "type": "text",
+                "text": " can only win if firm "
+              },
+              {
+                "type": "inline_math",
+                "latex": "C"
+              },
+              {
+                "type": "text",
+                "text": " costs more than $80 at 100 km."
               }
             ]
           }
@@ -1898,7 +2100,55 @@
             "content": [
               {
                 "type": "inline_math",
+                "latex": "A"
+              },
+              {
+                "type": "text",
+                "text": " is cheaper than "
+              },
+              {
+                "type": "inline_math",
                 "latex": "B"
+              },
+              {
+                "type": "text",
+                "text": " only when "
+              },
+              {
+                "type": "inline_math",
+                "latex": "d>100"
+              },
+              {
+                "type": "text",
+                "text": ". "
+              },
+              {
+                "type": "inline_math",
+                "latex": "A"
+              },
+              {
+                "type": "text",
+                "text": " has the steeper graph of "
+              },
+              {
+                "type": "inline_math",
+                "latex": "A"
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "C"
+              },
+              {
+                "type": "text",
+                "text": ", so "
+              },
+              {
+                "type": "inline_math",
+                "latex": "A"
               },
               {
                 "type": "text",
@@ -1910,23 +2160,7 @@
               },
               {
                 "type": "text",
-                "text": " when "
-              },
-              {
-                "type": "inline_math",
-                "latex": "0.5d<45"
-              },
-              {
-                "type": "text",
-                "text": ", that is "
-              },
-              {
-                "type": "inline_math",
-                "latex": "d<90"
-              },
-              {
-                "type": "text",
-                "text": "."
+                "text": " only for distances below where they meet."
               }
             ],
             "mark_type": "M",
@@ -1937,11 +2171,51 @@
             "content": [
               {
                 "type": "text",
-                "text": "Both hold when "
+                "text": "So "
               },
               {
                 "type": "inline_math",
-                "latex": "d<90"
+                "latex": "A"
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "C"
+              },
+              {
+                "type": "text",
+                "text": " must meet beyond 100 km: at "
+              },
+              {
+                "type": "inline_math",
+                "latex": "d=100"
+              },
+              {
+                "type": "text",
+                "text": ", "
+              },
+              {
+                "type": "inline_math",
+                "latex": "C"
+              },
+              {
+                "type": "text",
+                "text": " must cost more than "
+              },
+              {
+                "type": "inline_math",
+                "latex": "A"
+              },
+              {
+                "type": "text",
+                "text": "'s $80: "
+              },
+              {
+                "type": "inline_math",
+                "latex": "F+30>80"
               },
               {
                 "type": "text",
@@ -1955,8 +2229,20 @@
             "position": 3,
             "content": [
               {
+                "type": "inline_math",
+                "latex": "F>50"
+              },
+              {
                 "type": "text",
-                "text": "The longest whole number is 89 km."
+                "text": ", so the smallest whole number is "
+              },
+              {
+                "type": "inline_math",
+                "latex": "F=51"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ],
             "mark_type": "A",
@@ -1970,7 +2256,23 @@
         "prompt": [
           {
             "type": "text",
-            "text": "Find the lowest cost of hiring a car to drive 80 km, in dollars."
+            "text": "With this value of "
+          },
+          {
+            "type": "inline_math",
+            "latex": "F"
+          },
+          {
+            "type": "text",
+            "text": ", find the greatest whole number of km for which firm "
+          },
+          {
+            "type": "inline_math",
+            "latex": "A"
+          },
+          {
+            "type": "text",
+            "text": " is the cheapest of the three."
           }
         ],
         "marks": 1,
@@ -1979,18 +2281,12 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "64",
-          "canonical_latex": "64",
+          "canonical_answer": "104",
+          "canonical_latex": "104",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
-          "unit": {
-            "canonical": "$",
-            "accepted": [
-              "$"
-            ],
-            "required": false
-          }
+          "unit": null
         },
         "hints": [
           {
@@ -1998,15 +2294,23 @@
             "content": [
               {
                 "type": "text",
-                "text": "Work out all three costs for "
+                "text": "Find where "
               },
               {
                 "type": "inline_math",
-                "latex": "d=80"
+                "latex": "A"
               },
               {
                 "type": "text",
-                "text": "."
+                "text": " and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "C"
+              },
+              {
+                "type": "text",
+                "text": " meet."
               }
             ]
           },
@@ -2014,8 +2318,8 @@
             "stage": 2,
             "content": [
               {
-                "type": "text",
-                "text": "80 is less than 90, so part (c) tells you which firm is cheapest."
+                "type": "inline_math",
+                "latex": "30+0.5d=51+0.3d"
               }
             ]
           }
@@ -2026,30 +2330,22 @@
             "content": [
               {
                 "type": "inline_math",
-                "latex": "A"
+                "latex": "0.2d<21"
               },
               {
                 "type": "text",
-                "text": ": $70, "
+                "text": ", so "
               },
               {
                 "type": "inline_math",
-                "latex": "B"
+                "latex": "d<105"
               },
               {
                 "type": "text",
-                "text": ": $64, "
-              },
-              {
-                "type": "inline_math",
-                "latex": "C"
-              },
-              {
-                "type": "text",
-                "text": ": $69. The lowest is $64."
+                "text": ": the greatest whole number is 104 km."
               }
             ],
-            "mark_type": "B",
+            "mark_type": "A",
             "mark_value": 1
           }
         ]
@@ -2067,7 +2363,7 @@
       "authored_by": "Claude",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": null
+      "review_notes": "Rewritten on 21 Dec 2026 (stage 3, round 4) to be a genuine hard question; needs re-approval before publishing."
     }
   },
   {
@@ -2079,7 +2375,7 @@
     "school_level": "secondary_1",
     "topic_code": "N6",
     "primary_outcome": "6.4",
-    "title": "Comparing two phone plans",
+    "title": "Lines that miss a quadrant",
     "difficulty": 4,
     "calculator_allowed": false,
     "question_type": "structured",
@@ -2087,47 +2383,63 @@
     "stem": [
       {
         "type": "text",
-        "text": "For "
+        "text": "A straight line "
       },
       {
         "type": "inline_math",
-        "latex": "m"
+        "latex": "y=ax+b"
       },
       {
         "type": "text",
-        "text": " minutes of calls in a month, plan "
+        "text": " is drawn, where "
       },
       {
         "type": "inline_math",
-        "latex": "A"
+        "latex": "a"
       },
       {
         "type": "text",
-        "text": " costs "
+        "text": " and "
       },
       {
         "type": "inline_math",
-        "latex": "C=0.2m+15"
+        "latex": "b"
       },
       {
         "type": "text",
-        "text": " dollars and plan "
+        "text": " are integers from "
       },
       {
         "type": "inline_math",
-        "latex": "B"
+        "latex": "-3"
       },
       {
         "type": "text",
-        "text": " costs "
+        "text": " to 3 and "
       },
       {
         "type": "inline_math",
-        "latex": "C=0.35m"
+        "latex": "a\\ne0"
       },
       {
         "type": "text",
-        "text": " dollars. The graphs of both are straight lines."
+        "text": ". The third quadrant is the part of the plane where "
+      },
+      {
+        "type": "inline_math",
+        "latex": "x<0"
+      },
+      {
+        "type": "text",
+        "text": " and "
+      },
+      {
+        "type": "inline_math",
+        "latex": "y<0"
+      },
+      {
+        "type": "text",
+        "text": " (not including the axes)."
       }
     ],
     "parts": [
@@ -2137,7 +2449,7 @@
         "prompt": [
           {
             "type": "text",
-            "text": "Find the number of minutes at which the two graphs meet."
+            "text": "How many of these lines do not pass through the third quadrant?"
           }
         ],
         "marks": 3,
@@ -2146,18 +2458,12 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "100",
-          "canonical_latex": "100",
+          "canonical_answer": "12",
+          "canonical_latex": "12",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
-          "unit": {
-            "canonical": "minutes",
-            "accepted": [
-              "minutes"
-            ],
-            "required": false
-          }
+          "unit": null
         },
         "hints": [
           {
@@ -2165,7 +2471,23 @@
             "content": [
               {
                 "type": "text",
-                "text": "The graphs meet where the two costs are equal."
+                "text": "Think about the graph far to the left, where "
+              },
+              {
+                "type": "inline_math",
+                "latex": "x"
+              },
+              {
+                "type": "text",
+                "text": " is a large negative number. Then think about it just to the left of the "
+              },
+              {
+                "type": "inline_math",
+                "latex": "y"
+              },
+              {
+                "type": "text",
+                "text": "-axis."
               }
             ]
           },
@@ -2174,15 +2496,47 @@
             "content": [
               {
                 "type": "text",
-                "text": "Solve "
+                "text": "If "
               },
               {
                 "type": "inline_math",
-                "latex": "0.2m+15=0.35m"
+                "latex": "a>0"
               },
               {
                 "type": "text",
-                "text": "."
+                "text": ", what happens to "
+              },
+              {
+                "type": "inline_math",
+                "latex": "y"
+              },
+              {
+                "type": "text",
+                "text": " as "
+              },
+              {
+                "type": "inline_math",
+                "latex": "x"
+              },
+              {
+                "type": "text",
+                "text": " becomes very negative? If "
+              },
+              {
+                "type": "inline_math",
+                "latex": "a<0"
+              },
+              {
+                "type": "text",
+                "text": ", what is the lowest the line gets for "
+              },
+              {
+                "type": "inline_math",
+                "latex": "x<0"
+              },
+              {
+                "type": "text",
+                "text": "?"
               }
             ]
           }
@@ -2192,8 +2546,24 @@
             "position": 1,
             "content": [
               {
-                "type": "display_math",
-                "latex": "0.2m+15=0.35m"
+                "type": "text",
+                "text": "If "
+              },
+              {
+                "type": "inline_math",
+                "latex": "a>0"
+              },
+              {
+                "type": "text",
+                "text": ", "
+              },
+              {
+                "type": "inline_math",
+                "latex": "y"
+              },
+              {
+                "type": "text",
+                "text": " is negative far to the left, so the line enters the third quadrant."
               }
             ],
             "mark_type": "M",
@@ -2203,8 +2573,64 @@
             "position": 2,
             "content": [
               {
-                "type": "display_math",
-                "latex": "0.15m=15"
+                "type": "text",
+                "text": "If "
+              },
+              {
+                "type": "inline_math",
+                "latex": "a<0"
+              },
+              {
+                "type": "text",
+                "text": ", "
+              },
+              {
+                "type": "inline_math",
+                "latex": "y"
+              },
+              {
+                "type": "text",
+                "text": " goes down as "
+              },
+              {
+                "type": "inline_math",
+                "latex": "x"
+              },
+              {
+                "type": "text",
+                "text": " goes up, so for "
+              },
+              {
+                "type": "inline_math",
+                "latex": "x<0"
+              },
+              {
+                "type": "text",
+                "text": " every "
+              },
+              {
+                "type": "inline_math",
+                "latex": "y"
+              },
+              {
+                "type": "text",
+                "text": " is bigger than "
+              },
+              {
+                "type": "inline_math",
+                "latex": "b"
+              },
+              {
+                "type": "text",
+                "text": ". The line misses the third quadrant exactly when "
+              },
+              {
+                "type": "inline_math",
+                "latex": "b\\ge0"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ],
             "mark_type": "M",
@@ -2214,8 +2640,28 @@
             "position": 3,
             "content": [
               {
-                "type": "display_math",
-                "latex": "m=100"
+                "type": "inline_math",
+                "latex": "a=-1,-2,-3"
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "b=0,1,2,3"
+              },
+              {
+                "type": "text",
+                "text": ": "
+              },
+              {
+                "type": "inline_math",
+                "latex": "3\\times4=12"
+              },
+              {
+                "type": "text",
+                "text": " lines."
               }
             ],
             "mark_type": "A",
@@ -2229,7 +2675,23 @@
         "prompt": [
           {
             "type": "text",
-            "text": "Siti makes 160 minutes of calls in a month. How much does she save by choosing the cheaper plan, in dollars?"
+            "text": "How many of the lines in part (a) cross the "
+          },
+          {
+            "type": "inline_math",
+            "latex": "x"
+          },
+          {
+            "type": "text",
+            "text": "-axis at a point whose "
+          },
+          {
+            "type": "inline_math",
+            "latex": "x"
+          },
+          {
+            "type": "text",
+            "text": "-coordinate is an integer?"
           }
         ],
         "marks": 2,
@@ -2238,18 +2700,12 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "9",
-          "canonical_latex": "9",
+          "canonical_answer": "8",
+          "canonical_latex": "8",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
-          "unit": {
-            "canonical": "$",
-            "accepted": [
-              "$"
-            ],
-            "required": false
-          }
+          "unit": null
         },
         "hints": [
           {
@@ -2257,11 +2713,19 @@
             "content": [
               {
                 "type": "text",
-                "text": "Find each cost when "
+                "text": "The line crosses the "
               },
               {
                 "type": "inline_math",
-                "latex": "m=160"
+                "latex": "x"
+              },
+              {
+                "type": "text",
+                "text": "-axis where "
+              },
+              {
+                "type": "inline_math",
+                "latex": "x=-\\frac{b}{a}"
               },
               {
                 "type": "text",
@@ -2274,39 +2738,15 @@
             "content": [
               {
                 "type": "text",
-                "text": "Plan "
+                "text": "Go through "
               },
               {
                 "type": "inline_math",
-                "latex": "A"
+                "latex": "b=0,1,2,3"
               },
               {
                 "type": "text",
-                "text": " costs "
-              },
-              {
-                "type": "inline_math",
-                "latex": "32+15"
-              },
-              {
-                "type": "text",
-                "text": "; plan "
-              },
-              {
-                "type": "inline_math",
-                "latex": "B"
-              },
-              {
-                "type": "text",
-                "text": " costs "
-              },
-              {
-                "type": "inline_math",
-                "latex": "0.35\\times160"
-              },
-              {
-                "type": "text",
-                "text": "."
+                "text": " in turn."
               }
             ]
           }
@@ -2316,24 +2756,76 @@
             "position": 1,
             "content": [
               {
+                "type": "inline_math",
+                "latex": "b=0"
+              },
+              {
                 "type": "text",
-                "text": "Plan "
+                "text": ": all 3 lines (crossing at 0). Otherwise "
               },
               {
                 "type": "inline_math",
-                "latex": "A"
+                "latex": "a"
               },
               {
                 "type": "text",
-                "text": ": $47. Plan "
+                "text": " must divide "
               },
               {
                 "type": "inline_math",
-                "latex": "B"
+                "latex": "b"
               },
               {
                 "type": "text",
-                "text": ": $56."
+                "text": ": "
+              },
+              {
+                "type": "inline_math",
+                "latex": "a=-1"
+              },
+              {
+                "type": "text",
+                "text": " with "
+              },
+              {
+                "type": "inline_math",
+                "latex": "b=1,2,3"
+              },
+              {
+                "type": "text",
+                "text": "; "
+              },
+              {
+                "type": "inline_math",
+                "latex": "a=-2"
+              },
+              {
+                "type": "text",
+                "text": " with "
+              },
+              {
+                "type": "inline_math",
+                "latex": "b=2"
+              },
+              {
+                "type": "text",
+                "text": "; "
+              },
+              {
+                "type": "inline_math",
+                "latex": "a=-3"
+              },
+              {
+                "type": "text",
+                "text": " with "
+              },
+              {
+                "type": "inline_math",
+                "latex": "b=3"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ],
             "mark_type": "M",
@@ -2343,8 +2835,8 @@
             "position": 2,
             "content": [
               {
-                "type": "display_math",
-                "latex": "56-47=9"
+                "type": "inline_math",
+                "latex": "3+3+1+1=8"
               }
             ],
             "mark_type": "A",
@@ -2365,7 +2857,7 @@
       "authored_by": "Claude",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": null
+      "review_notes": "Rewritten on 21 Dec 2026 (stage 3, round 4) to be a genuine hard question; needs re-approval before publishing."
     }
   },
   {
@@ -2377,7 +2869,7 @@
     "school_level": "secondary_1",
     "topic_code": "N6",
     "primary_outcome": "6.4",
-    "title": "Two lines and the x-axis",
+    "title": "Lines with whole-number intercepts",
     "difficulty": 5,
     "calculator_allowed": false,
     "question_type": "structured",
@@ -2385,47 +2877,15 @@
     "stem": [
       {
         "type": "text",
-        "text": "Line "
+        "text": "A straight line passes through "
       },
       {
         "type": "inline_math",
-        "latex": "L"
+        "latex": "P(2,\\,5)"
       },
       {
         "type": "text",
-        "text": " passes through "
-      },
-      {
-        "type": "inline_math",
-        "latex": "A(-3,\\,0)"
-      },
-      {
-        "type": "text",
-        "text": " and "
-      },
-      {
-        "type": "inline_math",
-        "latex": "B(0,\\,6)"
-      },
-      {
-        "type": "text",
-        "text": ". The point "
-      },
-      {
-        "type": "inline_math",
-        "latex": "C"
-      },
-      {
-        "type": "text",
-        "text": " on line "
-      },
-      {
-        "type": "inline_math",
-        "latex": "L"
-      },
-      {
-        "type": "text",
-        "text": " has "
+        "text": ". It meets the positive "
       },
       {
         "type": "inline_math",
@@ -2433,7 +2893,39 @@
       },
       {
         "type": "text",
-        "text": "-coordinate 4."
+        "text": "-axis at "
+      },
+      {
+        "type": "inline_math",
+        "latex": "A(p,\\,0)"
+      },
+      {
+        "type": "text",
+        "text": " and the positive "
+      },
+      {
+        "type": "inline_math",
+        "latex": "y"
+      },
+      {
+        "type": "text",
+        "text": "-axis at "
+      },
+      {
+        "type": "inline_math",
+        "latex": "B(0,\\,q)"
+      },
+      {
+        "type": "text",
+        "text": ". "
+      },
+      {
+        "type": "inline_math",
+        "latex": "O"
+      },
+      {
+        "type": "text",
+        "text": " is the origin."
       }
     ],
     "parts": [
@@ -2443,7 +2935,15 @@
         "prompt": [
           {
             "type": "text",
-            "text": "Write "
+            "text": "When "
+          },
+          {
+            "type": "inline_math",
+            "latex": "q=15"
+          },
+          {
+            "type": "text",
+            "text": ", write "
           },
           {
             "type": "inline_math",
@@ -2459,15 +2959,7 @@
           },
           {
             "type": "text",
-            "text": " for line "
-          },
-          {
-            "type": "inline_math",
-            "latex": "L"
-          },
-          {
-            "type": "text",
-            "text": "."
+            "text": " for the line."
           }
         ],
         "marks": 2,
@@ -2476,8 +2968,8 @@
         "response": {
           "type": "algebraic_expression",
           "comparison_mode": "symbolic_equivalence",
-          "canonical_expression": "2*x+6",
-          "canonical_latex": "2x+6",
+          "canonical_expression": "-5*x+15",
+          "canonical_latex": "-5x+15",
           "variables": [
             "x"
           ],
@@ -2493,19 +2985,19 @@
             "content": [
               {
                 "type": "text",
-                "text": "The gradient of "
+                "text": "You know two points on the line: "
               },
               {
                 "type": "inline_math",
-                "latex": "L"
+                "latex": "(0,\\,15)"
               },
               {
                 "type": "text",
-                "text": " is "
+                "text": " and "
               },
               {
                 "type": "inline_math",
-                "latex": "\\frac{6-0}{0-(-3)}"
+                "latex": "(2,\\,5)"
               },
               {
                 "type": "text",
@@ -2517,20 +3009,16 @@
             "stage": 2,
             "content": [
               {
-                "type": "inline_math",
-                "latex": "B"
-              },
-              {
                 "type": "text",
-                "text": " gives the "
+                "text": "Gradient "
               },
               {
                 "type": "inline_math",
-                "latex": "y"
+                "latex": "=\\frac{5-15}{2-0}"
               },
               {
                 "type": "text",
-                "text": "-intercept."
+                "text": "."
               }
             ]
           }
@@ -2545,23 +3033,7 @@
               },
               {
                 "type": "inline_math",
-                "latex": "=2"
-              },
-              {
-                "type": "text",
-                "text": ", "
-              },
-              {
-                "type": "inline_math",
-                "latex": "y"
-              },
-              {
-                "type": "text",
-                "text": "-intercept "
-              },
-              {
-                "type": "inline_math",
-                "latex": "=6"
+                "latex": "=\\frac{-10}{2}=-5"
               },
               {
                 "type": "text",
@@ -2575,8 +3047,8 @@
             "position": 2,
             "content": [
               {
-                "type": "display_math",
-                "latex": "y=2x+6"
+                "type": "inline_math",
+                "latex": "y=-5x+15"
               }
             ],
             "mark_type": "A",
@@ -2590,19 +3062,19 @@
         "prompt": [
           {
             "type": "text",
-            "text": "Find the "
+            "text": "When "
           },
           {
             "type": "inline_math",
-            "latex": "y"
+            "latex": "q=15"
           },
           {
             "type": "text",
-            "text": "-coordinate of "
+            "text": ", find "
           },
           {
             "type": "inline_math",
-            "latex": "C"
+            "latex": "p"
           },
           {
             "type": "text",
@@ -2615,8 +3087,8 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "14",
-          "canonical_latex": "14",
+          "canonical_answer": "3",
+          "canonical_latex": "3",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
@@ -2632,11 +3104,11 @@
               },
               {
                 "type": "inline_math",
-                "latex": "x=4"
+                "latex": "y=0"
               },
               {
                 "type": "text",
-                "text": " into your rule."
+                "text": "."
               }
             ]
           },
@@ -2645,11 +3117,7 @@
             "content": [
               {
                 "type": "inline_math",
-                "latex": "2(4)+6"
-              },
-              {
-                "type": "text",
-                "text": "."
+                "latex": "0=-5x+15"
               }
             ]
           }
@@ -2659,11 +3127,11 @@
             "position": 1,
             "content": [
               {
-                "type": "display_math",
-                "latex": "2(4)+6=14"
+                "type": "inline_math",
+                "latex": "p=3"
               }
             ],
-            "mark_type": "B",
+            "mark_type": "A",
             "mark_value": 1
           }
         ]
@@ -2674,55 +3142,23 @@
         "prompt": [
           {
             "type": "text",
-            "text": "Line "
+            "text": "Both "
           },
           {
             "type": "inline_math",
-            "latex": "M"
+            "latex": "p"
           },
           {
             "type": "text",
-            "text": " passes through "
+            "text": " and "
           },
           {
             "type": "inline_math",
-            "latex": "C"
+            "latex": "q"
           },
           {
             "type": "text",
-            "text": " and has gradient "
-          },
-          {
-            "type": "inline_math",
-            "latex": "-\\frac{1}{2}"
-          },
-          {
-            "type": "text",
-            "text": ". Find the "
-          },
-          {
-            "type": "inline_math",
-            "latex": "x"
-          },
-          {
-            "type": "text",
-            "text": "-coordinate of the point where "
-          },
-          {
-            "type": "inline_math",
-            "latex": "M"
-          },
-          {
-            "type": "text",
-            "text": " meets the "
-          },
-          {
-            "type": "inline_math",
-            "latex": "x"
-          },
-          {
-            "type": "text",
-            "text": "-axis."
+            "text": " are whole numbers. How many such lines are there?"
           }
         ],
         "marks": 3,
@@ -2731,8 +3167,8 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "32",
-          "canonical_latex": "32",
+          "canonical_answer": "4",
+          "canonical_latex": "4",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
@@ -2744,31 +3180,39 @@
             "content": [
               {
                 "type": "text",
-                "text": "From "
+                "text": "Write the gradient in two ways: from "
               },
               {
                 "type": "inline_math",
-                "latex": "C"
+                "latex": "B"
               },
               {
                 "type": "text",
-                "text": ", "
+                "text": " to "
               },
               {
                 "type": "inline_math",
-                "latex": "y"
+                "latex": "P"
               },
               {
                 "type": "text",
-                "text": " must fall by 14 to reach the "
+                "text": ", and from "
               },
               {
                 "type": "inline_math",
-                "latex": "x"
+                "latex": "B"
               },
               {
                 "type": "text",
-                "text": "-axis."
+                "text": " to "
+              },
+              {
+                "type": "inline_math",
+                "latex": "A"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ]
           },
@@ -2776,24 +3220,20 @@
             "stage": 2,
             "content": [
               {
+                "type": "inline_math",
+                "latex": "\\frac{q-5}{2}=\\frac{q}{p}"
+              },
+              {
                 "type": "text",
-                "text": "With gradient "
+                "text": " gives "
               },
               {
                 "type": "inline_math",
-                "latex": "-\\frac{1}{2}"
+                "latex": "q=\\frac{5p}{p-2}=5+\\frac{10}{p-2}"
               },
               {
                 "type": "text",
-                "text": ", "
-              },
-              {
-                "type": "inline_math",
-                "latex": "y"
-              },
-              {
-                "type": "text",
-                "text": " falls by 1 for every 2 units across."
+                "text": ". When is this a whole number?"
               }
             ]
           }
@@ -2803,16 +3243,28 @@
             "position": 1,
             "content": [
               {
+                "type": "text",
+                "text": "Equal gradients: "
+              },
+              {
                 "type": "inline_math",
-                "latex": "y"
+                "latex": "\\frac{q-5}{2}=\\frac{q}{p}"
               },
               {
                 "type": "text",
-                "text": " falls by 14 from "
+                "text": ", so "
               },
               {
                 "type": "inline_math",
-                "latex": "C(4,\\,14)"
+                "latex": "pq-5p=2q"
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "q=\\frac{5p}{p-2}"
               },
               {
                 "type": "text",
@@ -2827,19 +3279,35 @@
             "content": [
               {
                 "type": "inline_math",
-                "latex": "x"
+                "latex": "\\frac{5p}{p-2}=5+\\frac{10}{p-2}"
               },
               {
                 "type": "text",
-                "text": " increases by "
+                "text": ", so "
               },
               {
                 "type": "inline_math",
-                "latex": "14\\times2=28"
+                "latex": "p-2"
               },
               {
                 "type": "text",
-                "text": "."
+                "text": " must divide 10 (and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "p>2"
+              },
+              {
+                "type": "text",
+                "text": " for "
+              },
+              {
+                "type": "inline_math",
+                "latex": "q"
+              },
+              {
+                "type": "text",
+                "text": " to be positive)."
               }
             ],
             "mark_type": "M",
@@ -2849,8 +3317,20 @@
             "position": 3,
             "content": [
               {
-                "type": "display_math",
-                "latex": "4+28=32"
+                "type": "inline_math",
+                "latex": "p-2=1,2,5,10"
+              },
+              {
+                "type": "text",
+                "text": ": "
+              },
+              {
+                "type": "inline_math",
+                "latex": "(p,q)=(3,15),(4,10),(7,7),(12,6)"
+              },
+              {
+                "type": "text",
+                "text": ". 4 lines."
               }
             ],
             "mark_type": "A",
@@ -2864,31 +3344,15 @@
         "prompt": [
           {
             "type": "text",
-            "text": "Find the area of the triangle formed by lines "
+            "text": "For these lines, find the smallest possible area of triangle "
           },
           {
             "type": "inline_math",
-            "latex": "L"
+            "latex": "OAB"
           },
           {
             "type": "text",
-            "text": " and "
-          },
-          {
-            "type": "inline_math",
-            "latex": "M"
-          },
-          {
-            "type": "text",
-            "text": " and the "
-          },
-          {
-            "type": "inline_math",
-            "latex": "x"
-          },
-          {
-            "type": "text",
-            "text": "-axis."
+            "text": ", in square units."
           }
         ],
         "marks": 2,
@@ -2897,8 +3361,8 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "245",
-          "canonical_latex": "245",
+          "canonical_answer": "20",
+          "canonical_latex": "20",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
@@ -2910,27 +3374,11 @@
             "content": [
               {
                 "type": "text",
-                "text": "The base runs along the "
+                "text": "The area is "
               },
               {
                 "type": "inline_math",
-                "latex": "x"
-              },
-              {
-                "type": "text",
-                "text": "-axis from "
-              },
-              {
-                "type": "inline_math",
-                "latex": "A(-3,\\,0)"
-              },
-              {
-                "type": "text",
-                "text": " to "
-              },
-              {
-                "type": "inline_math",
-                "latex": "(32,\\,0)"
+                "latex": "\\frac{1}{2}pq"
               },
               {
                 "type": "text",
@@ -2943,23 +3391,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "The height is the "
-              },
-              {
-                "type": "inline_math",
-                "latex": "y"
-              },
-              {
-                "type": "text",
-                "text": "-coordinate of "
-              },
-              {
-                "type": "inline_math",
-                "latex": "C"
-              },
-              {
-                "type": "text",
-                "text": "."
+                "text": "Work it out for each line from part (c)."
               }
             ]
           }
@@ -2970,19 +3402,11 @@
             "content": [
               {
                 "type": "text",
-                "text": "Base "
+                "text": "Areas: "
               },
               {
                 "type": "inline_math",
-                "latex": "=32-(-3)=35"
-              },
-              {
-                "type": "text",
-                "text": ", height "
-              },
-              {
-                "type": "inline_math",
-                "latex": "=14"
+                "latex": "\\frac{45}{2},\\ 20,\\ \\frac{49}{2},\\ 36"
               },
               {
                 "type": "text",
@@ -2996,8 +3420,24 @@
             "position": 2,
             "content": [
               {
-                "type": "display_math",
-                "latex": "\\frac{1}{2}\\times35\\times14=245"
+                "type": "text",
+                "text": "Smallest area 20 (when "
+              },
+              {
+                "type": "inline_math",
+                "latex": "p=4"
+              },
+              {
+                "type": "text",
+                "text": ", "
+              },
+              {
+                "type": "inline_math",
+                "latex": "q=10"
+              },
+              {
+                "type": "text",
+                "text": ")."
               }
             ],
             "mark_type": "A",
@@ -3018,7 +3458,7 @@
       "authored_by": "Claude",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": null
+      "review_notes": "Rewritten on 21 Dec 2026 (stage 3, round 4) to be a genuine hard question; needs re-approval before publishing."
     }
   },
   {
@@ -3030,8 +3470,8 @@
     "school_level": "secondary_1",
     "topic_code": "N6",
     "primary_outcome": "6.5",
-    "title": "A point fixed by two gradients",
-    "difficulty": 5,
+    "title": "How many different gradients?",
+    "difficulty": 4,
     "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
@@ -3042,11 +3482,19 @@
       },
       {
         "type": "text",
-        "text": " is the origin "
+        "text": " is the origin. The point "
       },
       {
         "type": "inline_math",
-        "latex": "(0,\\,0)"
+        "latex": "P(p,\\,q)"
+      },
+      {
+        "type": "text",
+        "text": " has "
+      },
+      {
+        "type": "inline_math",
+        "latex": "p"
       },
       {
         "type": "text",
@@ -3054,47 +3502,15 @@
       },
       {
         "type": "inline_math",
-        "latex": "Q"
+        "latex": "q"
       },
       {
         "type": "text",
-        "text": " is the point "
+        "text": " both whole numbers from 1 to 6, so there are 36 possible points "
       },
       {
         "type": "inline_math",
-        "latex": "(9,\\,3)"
-      },
-      {
-        "type": "text",
-        "text": ". The point "
-      },
-      {
-        "type": "inline_math",
-        "latex": "P(a,\\,b)"
-      },
-      {
-        "type": "text",
-        "text": " is such that the gradient of "
-      },
-      {
-        "type": "inline_math",
-        "latex": "OP"
-      },
-      {
-        "type": "text",
-        "text": " is 2 and the gradient of "
-      },
-      {
-        "type": "inline_math",
-        "latex": "PQ"
-      },
-      {
-        "type": "text",
-        "text": " is "
-      },
-      {
-        "type": "inline_math",
-        "latex": "-\\frac{1}{2}"
+        "latex": "P"
       },
       {
         "type": "text",
@@ -3108,18 +3524,275 @@
         "prompt": [
           {
             "type": "text",
-            "text": "Find "
+            "text": "How many different values can the gradient of "
           },
           {
             "type": "inline_math",
-            "latex": "a"
+            "latex": "OP"
           },
           {
             "type": "text",
-            "text": "."
+            "text": " take?"
           }
         ],
         "marks": 4,
+        "primary_outcome": "6.5",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "23",
+          "canonical_latex": "23",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": null
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "The gradient is "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\frac{q}{p}"
+              },
+              {
+                "type": "text",
+                "text": ". Different points can give the same gradient, such as "
+              },
+              {
+                "type": "inline_math",
+                "latex": "(1,\\,1)"
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "(2,\\,2)"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Count the fractions "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\frac{q}{p}"
+              },
+              {
+                "type": "text",
+                "text": " already in simplest form: for each "
+              },
+              {
+                "type": "inline_math",
+                "latex": "p"
+              },
+              {
+                "type": "text",
+                "text": ", which "
+              },
+              {
+                "type": "inline_math",
+                "latex": "q"
+              },
+              {
+                "type": "text",
+                "text": " from 1 to 6 have no common factor with "
+              },
+              {
+                "type": "inline_math",
+                "latex": "p"
+              },
+              {
+                "type": "text",
+                "text": "?"
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Each gradient is counted once by the point where "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\frac{q}{p}"
+              },
+              {
+                "type": "text",
+                "text": " is in its simplest form, so count pairs with no common factor."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "inline_math",
+                "latex": "p=1"
+              },
+              {
+                "type": "text",
+                "text": ": 6 values of "
+              },
+              {
+                "type": "inline_math",
+                "latex": "q"
+              },
+              {
+                "type": "text",
+                "text": "; "
+              },
+              {
+                "type": "inline_math",
+                "latex": "p=2"
+              },
+              {
+                "type": "text",
+                "text": ": "
+              },
+              {
+                "type": "inline_math",
+                "latex": "q=1,3,5"
+              },
+              {
+                "type": "text",
+                "text": " (3)."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 3,
+            "content": [
+              {
+                "type": "inline_math",
+                "latex": "p=3"
+              },
+              {
+                "type": "text",
+                "text": ": "
+              },
+              {
+                "type": "inline_math",
+                "latex": "q=1,2,4,5"
+              },
+              {
+                "type": "text",
+                "text": " (4); "
+              },
+              {
+                "type": "inline_math",
+                "latex": "p=4"
+              },
+              {
+                "type": "text",
+                "text": ": "
+              },
+              {
+                "type": "inline_math",
+                "latex": "q=1,3,5"
+              },
+              {
+                "type": "text",
+                "text": " (3); "
+              },
+              {
+                "type": "inline_math",
+                "latex": "p=5"
+              },
+              {
+                "type": "text",
+                "text": ": "
+              },
+              {
+                "type": "inline_math",
+                "latex": "q=1,2,3,4,6"
+              },
+              {
+                "type": "text",
+                "text": " (5); "
+              },
+              {
+                "type": "inline_math",
+                "latex": "p=6"
+              },
+              {
+                "type": "text",
+                "text": ": "
+              },
+              {
+                "type": "inline_math",
+                "latex": "q=1,5"
+              },
+              {
+                "type": "text",
+                "text": " (2)."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 4,
+            "content": [
+              {
+                "type": "inline_math",
+                "latex": "6+3+4+3+5+2=23"
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
+      },
+      {
+        "position": 2,
+        "label": "b",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "How many of the 36 points "
+          },
+          {
+            "type": "inline_math",
+            "latex": "P"
+          },
+          {
+            "type": "text",
+            "text": " give a gradient of "
+          },
+          {
+            "type": "inline_math",
+            "latex": "\\frac{1}{2}"
+          },
+          {
+            "type": "text",
+            "text": "?"
+          }
+        ],
+        "marks": 1,
         "primary_outcome": "6.5",
         "secondary_outcomes": [],
         "response": {
@@ -3137,28 +3810,16 @@
             "stage": 1,
             "content": [
               {
-                "type": "text",
-                "text": "The gradient of "
-              },
-              {
                 "type": "inline_math",
-                "latex": "OP"
+                "latex": "q"
               },
               {
                 "type": "text",
-                "text": " is "
+                "text": " must be half of "
               },
               {
                 "type": "inline_math",
-                "latex": "\\frac{b}{a}=2"
-              },
-              {
-                "type": "text",
-                "text": ", so "
-              },
-              {
-                "type": "inline_math",
-                "latex": "b=2a"
+                "latex": "p"
               },
               {
                 "type": "text",
@@ -3170,24 +3831,12 @@
             "stage": 2,
             "content": [
               {
-                "type": "text",
-                "text": "Then the gradient of "
-              },
-              {
                 "type": "inline_math",
-                "latex": "PQ"
+                "latex": "p"
               },
               {
                 "type": "text",
-                "text": " is "
-              },
-              {
-                "type": "inline_math",
-                "latex": "\\frac{3-2a}{9-a}=-\\frac{1}{2}"
-              },
-              {
-                "type": "text",
-                "text": ". Cross-multiply."
+                "text": " must be even."
               }
             ]
           }
@@ -3197,120 +3846,15 @@
             "position": 1,
             "content": [
               {
-                "type": "display_math",
-                "latex": "b=2a"
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 1
-          },
-          {
-            "position": 2,
-            "content": [
+                "type": "inline_math",
+                "latex": "(2,1),(4,2),(6,3)"
+              },
               {
-                "type": "display_math",
-                "latex": "\\frac{3-2a}{9-a}=-\\frac{1}{2}"
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 1
-          },
-          {
-            "position": 3,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "6-4a=-9+a"
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 1
-          },
-          {
-            "position": 4,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "a=3"
+                "type": "text",
+                "text": ": 3 points."
               }
             ],
             "mark_type": "A",
-            "mark_value": 1
-          }
-        ]
-      },
-      {
-        "position": 2,
-        "label": "b",
-        "prompt": [
-          {
-            "type": "text",
-            "text": "Find "
-          },
-          {
-            "type": "inline_math",
-            "latex": "b"
-          },
-          {
-            "type": "text",
-            "text": "."
-          }
-        ],
-        "marks": 1,
-        "primary_outcome": "6.5",
-        "secondary_outcomes": [],
-        "response": {
-          "type": "numeric",
-          "comparison_mode": "exact_numeric",
-          "canonical_answer": "6",
-          "canonical_latex": "6",
-          "accepted_answers": [],
-          "absolute_tolerance": null,
-          "rounding_precision": null,
-          "unit": null
-        },
-        "hints": [
-          {
-            "stage": 1,
-            "content": [
-              {
-                "type": "text",
-                "text": "Use "
-              },
-              {
-                "type": "inline_math",
-                "latex": "b=2a"
-              },
-              {
-                "type": "text",
-                "text": "."
-              }
-            ]
-          },
-          {
-            "stage": 2,
-            "content": [
-              {
-                "type": "inline_math",
-                "latex": "a=3"
-              },
-              {
-                "type": "text",
-                "text": "."
-              }
-            ]
-          }
-        ],
-        "solution": [
-          {
-            "position": 1,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "b=6"
-              }
-            ],
-            "mark_type": "B",
             "mark_value": 1
           }
         ]
@@ -3320,28 +3864,8 @@
         "label": "c",
         "prompt": [
           {
-            "type": "inline_math",
-            "latex": "OPQR"
-          },
-          {
             "type": "text",
-            "text": " is a parallelogram, with its vertices in that order. Find the "
-          },
-          {
-            "type": "inline_math",
-            "latex": "y"
-          },
-          {
-            "type": "text",
-            "text": "-coordinate of "
-          },
-          {
-            "type": "inline_math",
-            "latex": "R"
-          },
-          {
-            "type": "text",
-            "text": "."
+            "text": "How many of the different gradients in part (a) are greater than 1?"
           }
         ],
         "marks": 2,
@@ -3350,8 +3874,8 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "-3",
-          "canonical_latex": "-3",
+          "canonical_answer": "11",
+          "canonical_latex": "11",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
@@ -3363,47 +3887,23 @@
             "content": [
               {
                 "type": "text",
-                "text": "In a parallelogram "
+                "text": "If "
               },
               {
                 "type": "inline_math",
-                "latex": "OPQR"
+                "latex": "\\frac{q}{p}"
               },
               {
                 "type": "text",
-                "text": ", the step from "
+                "text": " is one of the gradients, is "
               },
               {
                 "type": "inline_math",
-                "latex": "P"
+                "latex": "\\frac{p}{q}"
               },
               {
                 "type": "text",
-                "text": " to "
-              },
-              {
-                "type": "inline_math",
-                "latex": "Q"
-              },
-              {
-                "type": "text",
-                "text": " is the same as the step from "
-              },
-              {
-                "type": "inline_math",
-                "latex": "O"
-              },
-              {
-                "type": "text",
-                "text": " to "
-              },
-              {
-                "type": "inline_math",
-                "latex": "R"
-              },
-              {
-                "type": "text",
-                "text": "."
+                "text": " also one?"
               }
             ]
           },
@@ -3412,23 +3912,23 @@
             "content": [
               {
                 "type": "text",
-                "text": "From "
+                "text": "Swapping "
               },
               {
                 "type": "inline_math",
-                "latex": "P(3,\\,6)"
+                "latex": "p"
               },
               {
                 "type": "text",
-                "text": " to "
+                "text": " and "
               },
               {
                 "type": "inline_math",
-                "latex": "Q(9,\\,3)"
+                "latex": "q"
               },
               {
                 "type": "text",
-                "text": ": 6 right, 3 down."
+                "text": " pairs each gradient below 1 with one above 1. Which gradient has no partner?"
               }
             ]
           }
@@ -3439,15 +3939,23 @@
             "content": [
               {
                 "type": "text",
-                "text": "From "
+                "text": "Swapping "
               },
               {
                 "type": "inline_math",
-                "latex": "O"
+                "latex": "p"
               },
               {
                 "type": "text",
-                "text": ", move 6 right and 3 down."
+                "text": " and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "q"
+              },
+              {
+                "type": "text",
+                "text": " turns each gradient below 1 into one above 1, so there are as many above 1 as below; only the gradient 1 is its own partner."
               }
             ],
             "mark_type": "M",
@@ -3458,35 +3966,7 @@
             "content": [
               {
                 "type": "inline_math",
-                "latex": "R"
-              },
-              {
-                "type": "text",
-                "text": " is "
-              },
-              {
-                "type": "inline_math",
-                "latex": "(6,\\,-3)"
-              },
-              {
-                "type": "text",
-                "text": ", so its "
-              },
-              {
-                "type": "inline_math",
-                "latex": "y"
-              },
-              {
-                "type": "text",
-                "text": "-coordinate is "
-              },
-              {
-                "type": "inline_math",
-                "latex": "-3"
-              },
-              {
-                "type": "text",
-                "text": "."
+                "latex": "\\frac{23-1}{2}=11"
               }
             ],
             "mark_type": "A",
@@ -3507,7 +3987,7 @@
       "authored_by": "Claude",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": null
+      "review_notes": "Rewritten on 21 Dec 2026 (stage 3, round 4) to be a genuine hard question; needs re-approval before publishing."
     }
   }
 ]
