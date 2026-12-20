@@ -8,7 +8,7 @@
     "school_level": "secondary_1",
     "topic_code": "N4",
     "primary_outcome": "4.1",
-    "title": "A journey with a rest",
+    "title": "The middle hour",
     "difficulty": 4,
     "calculator_allowed": false,
     "question_type": "structured",
@@ -16,7 +16,7 @@
     "stem": [
       {
         "type": "text",
-        "text": "A driver travels for 2 hours at 54 km/h, then drives a further 30 km at 45 km/h, and then rests for 20 minutes at the end of the journey."
+        "text": "A car travels for exactly 3 hours. Its average speed over the first 2 hours is 60 km/h. Its average speed over the last 2 hours is 70 km/h. Its average speed over the whole 3 hours is 64 km/h."
       }
     ],
     "parts": [
@@ -26,7 +26,7 @@
         "prompt": [
           {
             "type": "text",
-            "text": "Find the average speed for the whole journey, including the rest, in km/h."
+            "text": "Find its average speed during the middle hour, in km/h."
           }
         ],
         "marks": 3,
@@ -35,8 +35,8 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "46",
-          "canonical_latex": "46",
+          "canonical_answer": "68",
+          "canonical_latex": "68",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
@@ -54,7 +54,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Find the total distance and the total time, including the 20-minute rest."
+                "text": "Turn each average speed into a distance."
               }
             ]
           },
@@ -63,23 +63,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "30 km at 45 km/h takes "
-              },
-              {
-                "type": "inline_math",
-                "latex": "\\frac{2}{3}"
-              },
-              {
-                "type": "text",
-                "text": " h; the rest is "
-              },
-              {
-                "type": "inline_math",
-                "latex": "\\frac{1}{3}"
-              },
-              {
-                "type": "text",
-                "text": " h."
+                "text": "The first 2 hours and the last 2 hours together cover the whole journey, but one hour is counted twice."
               }
             ]
           }
@@ -90,11 +74,115 @@
             "content": [
               {
                 "type": "text",
-                "text": "Distance "
+                "text": "First 2 hours: 120 km. Last 2 hours: 140 km. Whole 3 hours: 192 km."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "inline_math",
+                "latex": "120+140=260"
+              },
+              {
+                "type": "text",
+                "text": " km counts the middle hour twice, so the middle hour covers "
               },
               {
                 "type": "inline_math",
-                "latex": "=108+30=138"
+                "latex": "260-192=68"
+              },
+              {
+                "type": "text",
+                "text": " km."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 3,
+            "content": [
+              {
+                "type": "text",
+                "text": "Average speed in the middle hour "
+              },
+              {
+                "type": "inline_math",
+                "latex": "=68"
+              },
+              {
+                "type": "text",
+                "text": " km/h"
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
+      },
+      {
+        "position": 2,
+        "label": "b",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "Find its average speed during the first hour, in km/h."
+          }
+        ],
+        "marks": 2,
+        "primary_outcome": "4.1",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "52",
+          "canonical_latex": "52",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": {
+            "canonical": "km/h",
+            "accepted": [
+              "km/h"
+            ],
+            "required": false
+          }
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Use the first 2 hours."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Take away the middle hour's distance."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "First hour "
+              },
+              {
+                "type": "inline_math",
+                "latex": "=120-68=52"
               },
               {
                 "type": "text",
@@ -109,111 +197,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Time "
-              },
-              {
-                "type": "inline_math",
-                "latex": "=2+\\frac{2}{3}+\\frac{1}{3}=3"
-              },
-              {
-                "type": "text",
-                "text": " h."
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 1
-          },
-          {
-            "position": 3,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "138\\div3=46"
-              }
-            ],
-            "mark_type": "A",
-            "mark_value": 1
-          }
-        ]
-      },
-      {
-        "position": 2,
-        "label": "b",
-        "prompt": [
-          {
-            "type": "text",
-            "text": "Find the average speed while the car was moving, in km/h."
-          }
-        ],
-        "marks": 2,
-        "primary_outcome": "4.1",
-        "secondary_outcomes": [],
-        "response": {
-          "type": "numeric",
-          "comparison_mode": "exact_numeric",
-          "canonical_answer": "51.75",
-          "canonical_latex": "51.75",
-          "accepted_answers": [],
-          "absolute_tolerance": null,
-          "rounding_precision": null,
-          "unit": {
-            "canonical": "km/h",
-            "accepted": [
-              "km/h"
-            ],
-            "required": false
-          }
-        },
-        "hints": [
-          {
-            "stage": 1,
-            "content": [
-              {
-                "type": "text",
-                "text": "Leave out the rest: the driving time is "
-              },
-              {
-                "type": "inline_math",
-                "latex": "2\\frac{2}{3}"
-              },
-              {
-                "type": "text",
-                "text": " h."
-              }
-            ]
-          },
-          {
-            "stage": 2,
-            "content": [
-              {
-                "type": "inline_math",
-                "latex": "138\\div\\frac{8}{3}"
-              },
-              {
-                "type": "text",
-                "text": "."
-              }
-            ]
-          }
-        ],
-        "solution": [
-          {
-            "position": 1,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "138\\times\\frac{3}{8}"
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 1
-          },
-          {
-            "position": 2,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "51.75"
+                "text": "52 km/h"
               }
             ],
             "mark_type": "A",
@@ -234,7 +218,7 @@
       "authored_by": "Claude",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": null
+      "review_notes": "Rewritten on 20 Dec 2026 (stage 3, round 2) to be a genuine hard question; needs re-approval before publishing."
     }
   },
   {
@@ -246,7 +230,7 @@
     "school_level": "secondary_1",
     "topic_code": "N4",
     "primary_outcome": "4.1",
-    "title": "Uphill and downhill",
+    "title": "Making up for a stop",
     "difficulty": 5,
     "calculator_allowed": false,
     "question_type": "structured",
@@ -254,15 +238,31 @@
     "stem": [
       {
         "type": "text",
-        "text": "A cyclist rides up a hill road at 30 km/h and comes back down the same road at "
+        "text": "A train normally travels from "
       },
       {
         "type": "inline_math",
-        "latex": "v"
+        "latex": "P"
       },
       {
         "type": "text",
-        "text": " km/h. Her average speed for the round trip is 40 km/h."
+        "text": " to "
+      },
+      {
+        "type": "inline_math",
+        "latex": "Q"
+      },
+      {
+        "type": "text",
+        "text": " at a constant 72 km/h. One day, after covering one third of the distance, it is stopped for 10 minutes. It then travels the rest of the way at a constant speed 25% higher than normal, and arrives at "
+      },
+      {
+        "type": "inline_math",
+        "latex": "Q"
+      },
+      {
+        "type": "text",
+        "text": " on time."
       }
     ],
     "parts": [
@@ -272,15 +272,7 @@
         "prompt": [
           {
             "type": "text",
-            "text": "Find "
-          },
-          {
-            "type": "inline_math",
-            "latex": "v"
-          },
-          {
-            "type": "text",
-            "text": "."
+            "text": "How many minutes does the journey normally take?"
           }
         ],
         "marks": 4,
@@ -289,143 +281,8 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "60",
-          "canonical_latex": "60",
-          "accepted_answers": [],
-          "absolute_tolerance": null,
-          "rounding_precision": null,
-          "unit": {
-            "canonical": "km/h",
-            "accepted": [
-              "km/h"
-            ],
-            "required": false
-          }
-        },
-        "hints": [
-          {
-            "stage": 1,
-            "content": [
-              {
-                "type": "text",
-                "text": "Let the road be "
-              },
-              {
-                "type": "inline_math",
-                "latex": "d"
-              },
-              {
-                "type": "text",
-                "text": " km. Total time "
-              },
-              {
-                "type": "inline_math",
-                "latex": "=\\frac{d}{30}+\\frac{d}{v}"
-              },
-              {
-                "type": "text",
-                "text": ", and this equals "
-              },
-              {
-                "type": "inline_math",
-                "latex": "\\frac{2d}{40}"
-              },
-              {
-                "type": "text",
-                "text": "."
-              }
-            ]
-          },
-          {
-            "stage": 2,
-            "content": [
-              {
-                "type": "text",
-                "text": "Divide by "
-              },
-              {
-                "type": "inline_math",
-                "latex": "d"
-              },
-              {
-                "type": "text",
-                "text": ": "
-              },
-              {
-                "type": "inline_math",
-                "latex": "\\frac{1}{30}+\\frac{1}{v}=\\frac{1}{20}"
-              },
-              {
-                "type": "text",
-                "text": "."
-              }
-            ]
-          }
-        ],
-        "solution": [
-          {
-            "position": 1,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "\\frac{d}{30}+\\frac{d}{v}=\\frac{2d}{40}"
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 1
-          },
-          {
-            "position": 2,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "\\frac{1}{v}=\\frac{1}{20}-\\frac{1}{30}"
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 1
-          },
-          {
-            "position": 3,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "\\frac{1}{v}=\\frac{1}{60}"
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 1
-          },
-          {
-            "position": 4,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "v=60"
-              }
-            ],
-            "mark_type": "A",
-            "mark_value": 1
-          }
-        ]
-      },
-      {
-        "position": 2,
-        "label": "b",
-        "prompt": [
-          {
-            "type": "text",
-            "text": "The road is 15 km long. Find the time for the round trip, in minutes."
-          }
-        ],
-        "marks": 2,
-        "primary_outcome": "4.1",
-        "secondary_outcomes": [],
-        "response": {
-          "type": "numeric",
-          "comparison_mode": "exact_numeric",
-          "canonical_answer": "45",
-          "canonical_latex": "45",
+          "canonical_answer": "75",
+          "canonical_latex": "75",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
@@ -443,23 +300,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Up: "
-              },
-              {
-                "type": "inline_math",
-                "latex": "15\\div30"
-              },
-              {
-                "type": "text",
-                "text": " h; down: "
-              },
-              {
-                "type": "inline_math",
-                "latex": "15\\div60"
-              },
-              {
-                "type": "text",
-                "text": " h."
+                "text": "If the speed is 25% higher, what fraction of the usual time does the same distance take?"
               }
             ]
           },
@@ -468,7 +309,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Or use 30 km at an average of 40 km/h."
+                "text": "The time saved on the last two thirds of the journey must be 10 minutes."
               }
             ]
           }
@@ -479,7 +320,23 @@
             "content": [
               {
                 "type": "text",
-                "text": "Up: 30 min; down: 15 min."
+                "text": "Speed "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\times\\frac{5}{4}"
+              },
+              {
+                "type": "text",
+                "text": " means time "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\times\\frac{4}{5}"
+              },
+              {
+                "type": "text",
+                "text": ": the last part takes 20% less time than usual."
               }
             ],
             "mark_type": "M",
@@ -489,8 +346,167 @@
             "position": 2,
             "content": [
               {
-                "type": "display_math",
-                "latex": "30+15=45"
+                "type": "text",
+                "text": "The last two thirds normally take "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\frac{2}{3}T"
+              },
+              {
+                "type": "text",
+                "text": " minutes, so the time saved is "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\frac{1}{5}\\times\\frac{2}{3}T=\\frac{2}{15}T"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 3,
+            "content": [
+              {
+                "type": "inline_math",
+                "latex": "\\frac{2}{15}T=10"
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 4,
+            "content": [
+              {
+                "type": "inline_math",
+                "latex": "T=75"
+              },
+              {
+                "type": "text",
+                "text": " minutes"
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
+      },
+      {
+        "position": 2,
+        "label": "b",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "Find the distance from "
+          },
+          {
+            "type": "inline_math",
+            "latex": "P"
+          },
+          {
+            "type": "text",
+            "text": " to "
+          },
+          {
+            "type": "inline_math",
+            "latex": "Q"
+          },
+          {
+            "type": "text",
+            "text": ", in km."
+          }
+        ],
+        "marks": 2,
+        "primary_outcome": "4.1",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "90",
+          "canonical_latex": "90",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": {
+            "canonical": "km",
+            "accepted": [
+              "km"
+            ],
+            "required": false
+          }
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Change 75 minutes into hours."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Distance "
+              },
+              {
+                "type": "inline_math",
+                "latex": "="
+              },
+              {
+                "type": "text",
+                "text": " speed "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\times"
+              },
+              {
+                "type": "text",
+                "text": " time."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "75 minutes "
+              },
+              {
+                "type": "inline_math",
+                "latex": "=1.25"
+              },
+              {
+                "type": "text",
+                "text": " hours."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "inline_math",
+                "latex": "72\\times1.25=90"
+              },
+              {
+                "type": "text",
+                "text": " km"
               }
             ],
             "mark_type": "A",
@@ -504,7 +520,7 @@
         "prompt": [
           {
             "type": "text",
-            "text": "At what downhill speed would her average speed for the round trip be 45 km/h?"
+            "text": "On another day the train is stopped for 12 minutes 30 seconds at the halfway point. At what constant speed must it travel the second half, in km/h, to arrive on time?"
           }
         ],
         "marks": 2,
@@ -513,8 +529,8 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "90",
-          "canonical_latex": "90",
+          "canonical_answer": "108",
+          "canonical_latex": "108",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
@@ -532,15 +548,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Solve "
-              },
-              {
-                "type": "inline_math",
-                "latex": "\\frac{1}{30}+\\frac{1}{w}=\\frac{2}{45}"
-              },
-              {
-                "type": "text",
-                "text": "."
+                "text": "How long does the second half normally take?"
               }
             ]
           },
@@ -548,12 +556,8 @@
             "stage": 2,
             "content": [
               {
-                "type": "inline_math",
-                "latex": "\\frac{2}{45}-\\frac{1}{30}=\\frac{4-3}{90}"
-              },
-              {
                 "type": "text",
-                "text": "."
+                "text": "Take off the time lost at the stop."
               }
             ]
           }
@@ -563,8 +567,16 @@
             "position": 1,
             "content": [
               {
-                "type": "display_math",
-                "latex": "\\frac{1}{w}=\\frac{1}{90}"
+                "type": "text",
+                "text": "The second half (45 km) normally takes 37.5 minutes; it now has "
+              },
+              {
+                "type": "inline_math",
+                "latex": "37.5-12.5=25"
+              },
+              {
+                "type": "text",
+                "text": " minutes."
               }
             ],
             "mark_type": "M",
@@ -574,8 +586,12 @@
             "position": 2,
             "content": [
               {
-                "type": "display_math",
-                "latex": "w=90"
+                "type": "inline_math",
+                "latex": "45\\div\\frac{25}{60}=108"
+              },
+              {
+                "type": "text",
+                "text": " km/h"
               }
             ],
             "mark_type": "A",
@@ -596,7 +612,7 @@
       "authored_by": "Claude",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": null
+      "review_notes": "Rewritten on 20 Dec 2026 (stage 3, round 2) to be a genuine hard question; needs re-approval before publishing."
     }
   },
   {
@@ -608,7 +624,7 @@
     "school_level": "secondary_1",
     "topic_code": "N4",
     "primary_outcome": "4.2",
-    "title": "A train in a tunnel",
+    "title": "A dog in a tunnel",
     "difficulty": 4,
     "calculator_allowed": false,
     "question_type": "structured",
@@ -616,7 +632,7 @@
     "stem": [
       {
         "type": "text",
-        "text": "A train 180 m long travels at a constant 72 km/h."
+        "text": "A dog is three-eighths of the way through a straight road tunnel when it hears a car coming towards the entrance behind it. If the dog runs back at 18 km/h, it reaches the entrance at the same moment as the car. If instead it runs forward at 18 km/h, the car reaches it exactly at the far end of the tunnel. The car travels at a constant speed."
       }
     ],
     "parts": [
@@ -626,11 +642,77 @@
         "prompt": [
           {
             "type": "text",
-            "text": "Change 72 km/h to m/s."
+            "text": "Change 18 km/h to m/s."
           }
         ],
         "marks": 1,
         "primary_outcome": "4.2",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "5",
+          "canonical_latex": "5",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": {
+            "canonical": "m/s",
+            "accepted": [
+              "m/s"
+            ],
+            "required": false
+          }
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "1 km = 1000 m and 1 hour = 3600 seconds."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Divide by 3.6."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "inline_math",
+                "latex": "18\\times1000\\div3600=5"
+              },
+              {
+                "type": "text",
+                "text": " m/s"
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
+      },
+      {
+        "position": 2,
+        "label": "b",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "Find the speed of the car, in m/s."
+          }
+        ],
+        "marks": 3,
+        "primary_outcome": "4.3",
         "secondary_outcomes": [],
         "response": {
           "type": "numeric",
@@ -654,23 +736,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "1 km "
-              },
-              {
-                "type": "inline_math",
-                "latex": "=1000"
-              },
-              {
-                "type": "text",
-                "text": " m and 1 h "
-              },
-              {
-                "type": "inline_math",
-                "latex": "=3600"
-              },
-              {
-                "type": "text",
-                "text": " s."
+                "text": "In the time the dog takes to run back three-eighths of the tunnel, the car reaches the entrance. Where would the dog be at that moment if it had run forward instead?"
               }
             ]
           },
@@ -678,78 +744,8 @@
             "stage": 2,
             "content": [
               {
-                "type": "inline_math",
-                "latex": "72\\times1000\\div3600"
-              },
-              {
                 "type": "text",
-                "text": "."
-              }
-            ]
-          }
-        ],
-        "solution": [
-          {
-            "position": 1,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "\\frac{72\\,000}{3600}=20"
-              }
-            ],
-            "mark_type": "B",
-            "mark_value": 1
-          }
-        ]
-      },
-      {
-        "position": 2,
-        "label": "b",
-        "prompt": [
-          {
-            "type": "text",
-            "text": "The train passes through a tunnel 420 m long. How many seconds pass from the moment the front enters the tunnel until the rear leaves it?"
-          }
-        ],
-        "marks": 3,
-        "primary_outcome": "4.3",
-        "secondary_outcomes": [],
-        "response": {
-          "type": "numeric",
-          "comparison_mode": "exact_numeric",
-          "canonical_answer": "30",
-          "canonical_latex": "30",
-          "accepted_answers": [],
-          "absolute_tolerance": null,
-          "rounding_precision": null,
-          "unit": {
-            "canonical": "s",
-            "accepted": [
-              "s"
-            ],
-            "required": false
-          }
-        },
-        "hints": [
-          {
-            "stage": 1,
-            "content": [
-              {
-                "type": "text",
-                "text": "The front must travel the length of the tunnel plus the length of the train."
-              }
-            ]
-          },
-          {
-            "stage": 2,
-            "content": [
-              {
-                "type": "inline_math",
-                "latex": "(420+180)\\div20"
-              },
-              {
-                "type": "text",
-                "text": "."
+                "text": "Running forward, the dog would then be three-quarters of the way through, with the car at the entrance. Compare what each still has to cover."
               }
             ]
           }
@@ -760,15 +756,23 @@
             "content": [
               {
                 "type": "text",
-                "text": "Distance "
+                "text": "In the time the car takes to reach the entrance, the dog can run "
               },
               {
                 "type": "inline_math",
-                "latex": "=420+180=600"
+                "latex": "\\frac{3}{8}"
               },
               {
                 "type": "text",
-                "text": " m."
+                "text": " of the tunnel. Running forward, it would then be "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\frac{3}{8}+\\frac{3}{8}=\\frac{3}{4}"
+              },
+              {
+                "type": "text",
+                "text": " of the way through."
               }
             ],
             "mark_type": "M",
@@ -778,8 +782,16 @@
             "position": 2,
             "content": [
               {
-                "type": "display_math",
-                "latex": "600\\div20"
+                "type": "text",
+                "text": "From then on, the dog runs the last "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\frac{1}{4}"
+              },
+              {
+                "type": "text",
+                "text": " of the tunnel while the car runs the whole tunnel, so the car is 4 times as fast."
               }
             ],
             "mark_type": "M",
@@ -789,8 +801,16 @@
             "position": 3,
             "content": [
               {
-                "type": "display_math",
-                "latex": "30"
+                "type": "text",
+                "text": "Car speed "
+              },
+              {
+                "type": "inline_math",
+                "latex": "=4\\times5=20"
+              },
+              {
+                "type": "text",
+                "text": " m/s"
               }
             ],
             "mark_type": "A",
@@ -804,7 +824,7 @@
         "prompt": [
           {
             "type": "text",
-            "text": "How many seconds does the train take to pass a signal post?"
+            "text": "The tunnel is 160 m long. How far was the car from the entrance when the dog heard it, in m?"
           }
         ],
         "marks": 1,
@@ -813,15 +833,15 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "9",
-          "canonical_latex": "9",
+          "canonical_answer": "240",
+          "canonical_latex": "240",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
           "unit": {
-            "canonical": "s",
+            "canonical": "m",
             "accepted": [
-              "s"
+              "m"
             ],
             "required": false
           }
@@ -832,7 +852,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "The train must move its own length."
+                "text": "How long does the dog take to run back to the entrance?"
               }
             ]
           },
@@ -840,12 +860,8 @@
             "stage": 2,
             "content": [
               {
-                "type": "inline_math",
-                "latex": "180\\div20"
-              },
-              {
                 "type": "text",
-                "text": "."
+                "text": "The car covers its distance in the same time."
               }
             ]
           }
@@ -855,11 +871,27 @@
             "position": 1,
             "content": [
               {
-                "type": "display_math",
-                "latex": "180\\div20=9"
+                "type": "text",
+                "text": "The dog runs back "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\frac{3}{8}\\times160=60"
+              },
+              {
+                "type": "text",
+                "text": " m in 12 s; in 12 s the car covers "
+              },
+              {
+                "type": "inline_math",
+                "latex": "20\\times12=240"
+              },
+              {
+                "type": "text",
+                "text": " m."
               }
             ],
-            "mark_type": "B",
+            "mark_type": "A",
             "mark_value": 1
           }
         ]
@@ -877,7 +909,7 @@
       "authored_by": "Claude",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": null
+      "review_notes": "Rewritten on 20 Dec 2026 (stage 3, round 2) to be a genuine hard question; needs re-approval before publishing."
     }
   },
   {
@@ -889,7 +921,7 @@
     "school_level": "secondary_1",
     "topic_code": "N4",
     "primary_outcome": "4.2",
-    "title": "Filling a tank with a tap",
+    "title": "Traffic through roadworks",
     "difficulty": 4,
     "calculator_allowed": false,
     "question_type": "structured",
@@ -897,7 +929,7 @@
     "stem": [
       {
         "type": "text",
-        "text": "A tap delivers water at 18 litres per minute."
+        "text": "On a long straight road, cars travel one behind another at a steady 90 km/h, with the fronts of neighbouring cars 50 m apart."
       }
     ],
     "parts": [
@@ -907,7 +939,7 @@
         "prompt": [
           {
             "type": "text",
-            "text": "Find the rate in cm³ per second."
+            "text": "How many cars pass a bridge over the road each minute?"
           }
         ],
         "marks": 2,
@@ -916,18 +948,12 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "300",
-          "canonical_latex": "300",
+          "canonical_answer": "30",
+          "canonical_latex": "30",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
-          "unit": {
-            "canonical": "cm³/s",
-            "accepted": [
-              "cm³/s"
-            ],
-            "required": false
-          }
+          "unit": null
         },
         "hints": [
           {
@@ -935,15 +961,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "1 litre "
-              },
-              {
-                "type": "inline_math",
-                "latex": "=1000"
-              },
-              {
-                "type": "text",
-                "text": " cm³."
+                "text": "Change the speed into metres per minute."
               }
             ]
           },
@@ -951,12 +969,8 @@
             "stage": 2,
             "content": [
               {
-                "type": "inline_math",
-                "latex": "18\\,000"
-              },
-              {
                 "type": "text",
-                "text": " cm³ per 60 seconds."
+                "text": "In one minute, the cars that pass the bridge fill the stretch of road that moves past it."
               }
             ]
           }
@@ -966,16 +980,20 @@
             "position": 1,
             "content": [
               {
+                "type": "inline_math",
+                "latex": "90"
+              },
+              {
                 "type": "text",
-                "text": "18 litres "
+                "text": " km/h "
               },
               {
                 "type": "inline_math",
-                "latex": "=18\\,000"
+                "latex": "=90\\,000\\div60=1500"
               },
               {
                 "type": "text",
-                "text": " cm³."
+                "text": " m per minute."
               }
             ],
             "mark_type": "M",
@@ -985,8 +1003,16 @@
             "position": 2,
             "content": [
               {
-                "type": "display_math",
-                "latex": "18\\,000\\div60=300"
+                "type": "text",
+                "text": "One car per 50 m: "
+              },
+              {
+                "type": "inline_math",
+                "latex": "1500\\div50=30"
+              },
+              {
+                "type": "text",
+                "text": " cars each minute."
               }
             ],
             "mark_type": "A",
@@ -1000,7 +1026,7 @@
         "prompt": [
           {
             "type": "text",
-            "text": "The tap fills an empty cuboid tank 1.2 m long, 50 cm wide and 60 cm deep. How many minutes does it take?"
+            "text": "Further on, at some roadworks, every car must slow to 36 km/h, and the fronts of neighbouring cars must then be at least 25 m apart. Cars keep arriving as in part (a). How many cars join the queue before the roadworks in 10 minutes?"
           }
         ],
         "marks": 3,
@@ -1009,18 +1035,12 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "20",
-          "canonical_latex": "20",
+          "canonical_answer": "60",
+          "canonical_latex": "60",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
-          "unit": {
-            "canonical": "minutes",
-            "accepted": [
-              "minutes"
-            ],
-            "required": false
-          }
+          "unit": null
         },
         "hints": [
           {
@@ -1028,15 +1048,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Find the volume in cm³: "
-              },
-              {
-                "type": "inline_math",
-                "latex": "120\\times50\\times60"
-              },
-              {
-                "type": "text",
-                "text": "."
+                "text": "Find the greatest number of cars that can get through the roadworks each minute."
               }
             ]
           },
@@ -1045,7 +1057,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Divide by 300 to get seconds, then change to minutes."
+                "text": "Compare it with the number arriving each minute."
               }
             ]
           }
@@ -1056,15 +1068,15 @@
             "content": [
               {
                 "type": "text",
-                "text": "Volume "
+                "text": "36 km/h "
               },
               {
                 "type": "inline_math",
-                "latex": "=360\\,000"
+                "latex": "=600"
               },
               {
                 "type": "text",
-                "text": " cm³."
+                "text": " m per minute."
               }
             ],
             "mark_type": "M",
@@ -1074,8 +1086,16 @@
             "position": 2,
             "content": [
               {
-                "type": "display_math",
-                "latex": "360\\,000\\div300=1200\\text{ s}"
+                "type": "text",
+                "text": "At most "
+              },
+              {
+                "type": "inline_math",
+                "latex": "600\\div25=24"
+              },
+              {
+                "type": "text",
+                "text": " cars get through each minute, but 30 arrive: the queue grows by 6 cars a minute."
               }
             ],
             "mark_type": "M",
@@ -1085,8 +1105,8 @@
             "position": 3,
             "content": [
               {
-                "type": "display_math",
-                "latex": "1200\\div60=20"
+                "type": "text",
+                "text": "In 10 minutes, 60 cars join the queue."
               }
             ],
             "mark_type": "A",
@@ -1107,7 +1127,7 @@
       "authored_by": "Claude",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": null
+      "review_notes": "Rewritten on 20 Dec 2026 (stage 3, round 2) to be a genuine hard question; needs re-approval before publishing."
     }
   },
   {
@@ -1119,7 +1139,7 @@
     "school_level": "secondary_1",
     "topic_code": "N4",
     "primary_outcome": "4.3",
-    "title": "Runners on a circular track",
+    "title": "Meeting points on a track",
     "difficulty": 4,
     "calculator_allowed": false,
     "question_type": "structured",
@@ -1127,7 +1147,7 @@
     "stem": [
       {
         "type": "text",
-        "text": "Ali and Ben run around a 400 m circular track. Ali runs at 6 m/s and Ben runs at 4 m/s. They start together from the same point."
+        "text": "Ali and Ben run round a 400 m circular track at constant speeds, Ali at 5 m/s and Ben at 3 m/s. They start together from the same point and keep running for a long time."
       }
     ],
     "parts": [
@@ -1137,7 +1157,7 @@
         "prompt": [
           {
             "type": "text",
-            "text": "They run in the same direction. After how many seconds does Ali first draw level with Ben again?"
+            "text": "They run in opposite directions. After how many seconds do they first meet?"
           }
         ],
         "marks": 2,
@@ -1146,8 +1166,8 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "200",
-          "canonical_latex": "200",
+          "canonical_answer": "50",
+          "canonical_latex": "50",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
@@ -1165,15 +1185,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Ali gains "
-              },
-              {
-                "type": "inline_math",
-                "latex": "6-4=2"
-              },
-              {
-                "type": "text",
-                "text": " m every second."
+                "text": "Running towards each other, how fast does the distance between them close?"
               }
             ]
           },
@@ -1182,7 +1194,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "He must gain a whole lap, 400 m."
+                "text": "Together they must cover one full lap."
               }
             ]
           }
@@ -1193,7 +1205,15 @@
             "content": [
               {
                 "type": "text",
-                "text": "Gain per second: 2 m."
+                "text": "Together they cover "
+              },
+              {
+                "type": "inline_math",
+                "latex": "5+3=8"
+              },
+              {
+                "type": "text",
+                "text": " m each second."
               }
             ],
             "mark_type": "M",
@@ -1203,8 +1223,16 @@
             "position": 2,
             "content": [
               {
-                "type": "display_math",
-                "latex": "400\\div2=200"
+                "type": "text",
+                "text": "One lap: "
+              },
+              {
+                "type": "inline_math",
+                "latex": "400\\div8=50"
+              },
+              {
+                "type": "text",
+                "text": " s"
               }
             ],
             "mark_type": "A",
@@ -1218,7 +1246,7 @@
         "prompt": [
           {
             "type": "text",
-            "text": "Instead, they run in opposite directions. After how many seconds do they first meet?"
+            "text": "Still running in opposite directions, at how many different points of the track do they meet?"
           }
         ],
         "marks": 2,
@@ -1227,18 +1255,12 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "40",
-          "canonical_latex": "40",
+          "canonical_answer": "8",
+          "canonical_latex": "8",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
-          "unit": {
-            "canonical": "s",
-            "accepted": [
-              "s"
-            ],
-            "required": false
-          }
+          "unit": null
         },
         "hints": [
           {
@@ -1246,15 +1268,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Together they cover "
-              },
-              {
-                "type": "inline_math",
-                "latex": "6+4=10"
-              },
-              {
-                "type": "text",
-                "text": " m every second."
+                "text": "They meet every 50 s. How far round the track has Ali gone at each meeting?"
               }
             ]
           },
@@ -1263,7 +1277,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "They meet when they have covered 400 m between them."
+                "text": "Ali moves 250 m on from one meeting point to the next. When does he first get back to the starting point at a meeting?"
               }
             ]
           }
@@ -1274,7 +1288,15 @@
             "content": [
               {
                 "type": "text",
-                "text": "Together: 10 m/s."
+                "text": "Ali runs 250 m between meetings, so the meeting points are "
+              },
+              {
+                "type": "inline_math",
+                "latex": "250, 500, 750,\\ldots"
+              },
+              {
+                "type": "text",
+                "text": " m from the start, measured round the track."
               }
             ],
             "mark_type": "M",
@@ -1284,8 +1306,16 @@
             "position": 2,
             "content": [
               {
-                "type": "display_math",
-                "latex": "400\\div10=40"
+                "type": "text",
+                "text": "They repeat once the distance is a multiple of 400: the first common multiple of 250 and 400 is 2000 "
+              },
+              {
+                "type": "inline_math",
+                "latex": "=8\\times250"
+              },
+              {
+                "type": "text",
+                "text": ". 8 points."
               }
             ],
             "mark_type": "A",
@@ -1299,7 +1329,7 @@
         "prompt": [
           {
             "type": "text",
-            "text": "Running in opposite directions, how many times do they meet in the first 10 minutes, not counting the start?"
+            "text": "If instead they run in the same direction, at how many different points does Ali draw level with Ben?"
           }
         ],
         "marks": 1,
@@ -1308,8 +1338,8 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "15",
-          "canonical_latex": "15",
+          "canonical_answer": "2",
+          "canonical_latex": "2",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
@@ -1321,7 +1351,15 @@
             "content": [
               {
                 "type": "text",
-                "text": "They meet every 40 s."
+                "text": "Ali gains a full lap every "
+              },
+              {
+                "type": "inline_math",
+                "latex": "400\\div2"
+              },
+              {
+                "type": "text",
+                "text": " seconds."
               }
             ]
           },
@@ -1330,15 +1368,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "10 minutes "
-              },
-              {
-                "type": "inline_math",
-                "latex": "=600"
-              },
-              {
-                "type": "text",
-                "text": " s."
+                "text": "How far does Ali run in that time?"
               }
             ]
           }
@@ -1348,11 +1378,11 @@
             "position": 1,
             "content": [
               {
-                "type": "display_math",
-                "latex": "600\\div40=15"
+                "type": "text",
+                "text": "Every 200 s Ali runs 1000 m, which is 2.5 laps, so the points are halfway round and the start: 2 points."
               }
             ],
-            "mark_type": "B",
+            "mark_type": "A",
             "mark_value": 1
           }
         ]
@@ -1370,7 +1400,7 @@
       "authored_by": "Claude",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": null
+      "review_notes": "Rewritten on 20 Dec 2026 (stage 3, round 2) to be a genuine hard question; needs re-approval before publishing."
     }
   },
   {
@@ -1627,7 +1657,7 @@
     "school_level": "secondary_1",
     "topic_code": "N4",
     "primary_outcome": "4.3",
-    "title": "Two cars cross",
+    "title": "How many trains go by",
     "difficulty": 5,
     "calculator_allowed": false,
     "question_type": "structured",
@@ -1635,11 +1665,11 @@
     "stem": [
       {
         "type": "text",
-        "text": "Towns "
+        "text": "Trains run both ways on a line between "
       },
       {
         "type": "inline_math",
-        "latex": "A"
+        "latex": "P"
       },
       {
         "type": "text",
@@ -1647,27 +1677,43 @@
       },
       {
         "type": "inline_math",
-        "latex": "B"
+        "latex": "Q"
       },
       {
         "type": "text",
-        "text": " are 400 km apart. Two cars start at the same time, one from each town, and drive towards each other. They meet after 4 hours. The car from "
+        "text": ". A train leaves "
       },
       {
         "type": "inline_math",
-        "latex": "A"
+        "latex": "P"
       },
       {
         "type": "text",
-        "text": " is 20 km/h faster than the car from "
+        "text": " for "
       },
       {
         "type": "inline_math",
-        "latex": "B"
+        "latex": "Q"
       },
       {
         "type": "text",
-        "text": "."
+        "text": " every hour, on the hour, and a train leaves "
+      },
+      {
+        "type": "inline_math",
+        "latex": "Q"
+      },
+      {
+        "type": "text",
+        "text": " for "
+      },
+      {
+        "type": "inline_math",
+        "latex": "P"
+      },
+      {
+        "type": "text",
+        "text": " every hour, on the hour. Every journey takes exactly 5 hours at a constant speed."
       }
     ],
     "parts": [
@@ -1677,15 +1723,23 @@
         "prompt": [
           {
             "type": "text",
-            "text": "Find the speed of the car from "
+            "text": "A train leaves "
           },
           {
             "type": "inline_math",
-            "latex": "A"
+            "latex": "P"
           },
           {
             "type": "text",
-            "text": ", in km/h."
+            "text": " at 12 noon. How many trains travelling from "
+          },
+          {
+            "type": "inline_math",
+            "latex": "Q"
+          },
+          {
+            "type": "text",
+            "text": " does it pass on the way, not counting any it sees at the stations?"
           }
         ],
         "marks": 3,
@@ -1694,18 +1748,12 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "60",
-          "canonical_latex": "60",
+          "canonical_answer": "9",
+          "canonical_latex": "9",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
-          "unit": {
-            "canonical": "km/h",
-            "accepted": [
-              "km/h"
-            ],
-            "required": false
-          }
+          "unit": null
         },
         "hints": [
           {
@@ -1713,7 +1761,15 @@
             "content": [
               {
                 "type": "text",
-                "text": "In 4 hours they cover 400 km together, so their speeds add up to 100 km/h."
+                "text": "Which trains from "
+              },
+              {
+                "type": "inline_math",
+                "latex": "Q"
+              },
+              {
+                "type": "text",
+                "text": " are on the line at some time between 12 noon and 5 pm?"
               }
             ]
           },
@@ -1722,23 +1778,31 @@
             "content": [
               {
                 "type": "text",
-                "text": "Let the slower speed be "
+                "text": "A train from "
               },
               {
                 "type": "inline_math",
-                "latex": "v"
+                "latex": "Q"
               },
               {
                 "type": "text",
-                "text": ": "
+                "text": " that left at 7 am arrives at "
               },
               {
                 "type": "inline_math",
-                "latex": "v+(v+20)=100"
+                "latex": "P"
               },
               {
                 "type": "text",
-                "text": "."
+                "text": " just as the noon train leaves. Which departure times from "
+              },
+              {
+                "type": "inline_math",
+                "latex": "Q"
+              },
+              {
+                "type": "text",
+                "text": " give a meeting strictly between the stations?"
               }
             ]
           }
@@ -1749,15 +1813,15 @@
             "content": [
               {
                 "type": "text",
-                "text": "Sum of speeds "
+                "text": "A train from "
               },
               {
                 "type": "inline_math",
-                "latex": "=400\\div4=100"
+                "latex": "Q"
               },
               {
                 "type": "text",
-                "text": "."
+                "text": " is on the line for the 5 hours after it leaves. It meets the noon train on the way if it leaves after 7 am and before 5 pm."
               }
             ],
             "mark_type": "M",
@@ -1767,8 +1831,24 @@
             "position": 2,
             "content": [
               {
-                "type": "display_math",
-                "latex": "2v+20=100\\;\\Rightarrow\\;v=40"
+                "type": "text",
+                "text": "The 7 am train arrives at "
+              },
+              {
+                "type": "inline_math",
+                "latex": "P"
+              },
+              {
+                "type": "text",
+                "text": " as the noon train leaves, and the 5 pm train leaves "
+              },
+              {
+                "type": "inline_math",
+                "latex": "Q"
+              },
+              {
+                "type": "text",
+                "text": " as it arrives: both are at stations."
               }
             ],
             "mark_type": "M",
@@ -1778,8 +1858,8 @@
             "position": 3,
             "content": [
               {
-                "type": "display_math",
-                "latex": "v+20=60"
+                "type": "text",
+                "text": "Departures 8 am to 4 pm: 9 trains."
               }
             ],
             "mark_type": "A",
@@ -1793,23 +1873,7 @@
         "prompt": [
           {
             "type": "text",
-            "text": "After they meet, how many minutes does the car from "
-          },
-          {
-            "type": "inline_math",
-            "latex": "A"
-          },
-          {
-            "type": "text",
-            "text": " take to reach "
-          },
-          {
-            "type": "inline_math",
-            "latex": "B"
-          },
-          {
-            "type": "text",
-            "text": "?"
+            "text": "How many minutes are there between one of these passings and the next?"
           }
         ],
         "marks": 2,
@@ -1818,8 +1882,8 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "160",
-          "canonical_latex": "160",
+          "canonical_answer": "30",
+          "canonical_latex": "30",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
@@ -1837,15 +1901,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "The car from "
-              },
-              {
-                "type": "inline_math",
-                "latex": "A"
-              },
-              {
-                "type": "text",
-                "text": " still has to cover the distance the other car has already driven."
+                "text": "The noon train passes 9 trains during its 5-hour journey. Are the passings evenly spaced?"
               }
             ]
           },
@@ -1854,15 +1910,15 @@
             "content": [
               {
                 "type": "text",
-                "text": "Find how far the car from "
+                "text": "Two trains from "
               },
               {
                 "type": "inline_math",
-                "latex": "B"
+                "latex": "Q"
               },
               {
                 "type": "text",
-                "text": " drove in 4 hours at 40 km/h."
+                "text": " are an hour apart, and the gap between them is closed at twice the speed of one train."
               }
             ]
           }
@@ -1873,15 +1929,15 @@
             "content": [
               {
                 "type": "text",
-                "text": "Remaining: 160 km at 60 km/h "
+                "text": "Trains from "
               },
               {
                 "type": "inline_math",
-                "latex": "=\\frac{8}{3}"
+                "latex": "Q"
               },
               {
                 "type": "text",
-                "text": " h."
+                "text": " are one hour of travel apart, and the gap closes at twice one train's speed."
               }
             ],
             "mark_type": "M",
@@ -1891,8 +1947,16 @@
             "position": 2,
             "content": [
               {
-                "type": "display_math",
-                "latex": "\\frac{8}{3}\\times60=160"
+                "type": "text",
+                "text": "So the passings are "
+              },
+              {
+                "type": "inline_math",
+                "latex": "60\\div2=30"
+              },
+              {
+                "type": "text",
+                "text": " minutes apart."
               }
             ],
             "mark_type": "A",
@@ -1906,39 +1970,31 @@
         "prompt": [
           {
             "type": "text",
-            "text": "How many minutes after the car from "
+            "text": "Suppose instead that trains leave "
           },
           {
             "type": "inline_math",
-            "latex": "A"
+            "latex": "Q"
           },
           {
             "type": "text",
-            "text": " reaches "
+            "text": " every 40 minutes, all day (at 12:00, 12:40, 1:20 pm and so on), still taking 5 hours. How many trains from "
           },
           {
             "type": "inline_math",
-            "latex": "B"
+            "latex": "Q"
           },
           {
             "type": "text",
-            "text": " does the car from "
+            "text": " does the noon train from "
           },
           {
             "type": "inline_math",
-            "latex": "B"
+            "latex": "P"
           },
           {
             "type": "text",
-            "text": " reach "
-          },
-          {
-            "type": "inline_math",
-            "latex": "A"
-          },
-          {
-            "type": "text",
-            "text": "?"
+            "text": " pass on the way, not counting at stations?"
           }
         ],
         "marks": 3,
@@ -1947,18 +2003,12 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "200",
-          "canonical_latex": "200",
+          "canonical_answer": "15",
+          "canonical_latex": "15",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
-          "unit": {
-            "canonical": "minutes",
-            "accepted": [
-              "minutes"
-            ],
-            "required": false
-          }
+          "unit": null
         },
         "hints": [
           {
@@ -1966,15 +2016,15 @@
             "content": [
               {
                 "type": "text",
-                "text": "After meeting, the car from "
+                "text": "The same rule applies: count the trains leaving "
               },
               {
                 "type": "inline_math",
-                "latex": "B"
+                "latex": "Q"
               },
               {
                 "type": "text",
-                "text": " has 240 km left at 40 km/h."
+                "text": " after 7 am and before 5 pm."
               }
             ]
           },
@@ -1983,7 +2033,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Compare its remaining time with 160 minutes."
+                "text": "List the departure times in that window, going back from noon and forward from noon in steps of 40 minutes."
               }
             ]
           }
@@ -1994,23 +2044,15 @@
             "content": [
               {
                 "type": "text",
-                "text": "Remaining: 240 km at 40 km/h "
+                "text": "It passes the trains leaving "
               },
               {
                 "type": "inline_math",
-                "latex": "=6"
+                "latex": "Q"
               },
               {
                 "type": "text",
-                "text": " h "
-              },
-              {
-                "type": "inline_math",
-                "latex": "=360"
-              },
-              {
-                "type": "text",
-                "text": " min."
+                "text": " strictly between 7 am and 5 pm."
               }
             ],
             "mark_type": "M",
@@ -2020,8 +2062,8 @@
             "position": 2,
             "content": [
               {
-                "type": "display_math",
-                "latex": "360-160"
+                "type": "text",
+                "text": "Going back from noon: 11:20, 10:40, 10:00, 9:20, 8:40, 8:00, 7:20 (7 trains); 6:40 is too early."
               }
             ],
             "mark_type": "M",
@@ -2031,8 +2073,24 @@
             "position": 3,
             "content": [
               {
-                "type": "display_math",
-                "latex": "200"
+                "type": "text",
+                "text": "Noon itself, then 12:40 to 4:40 pm: "
+              },
+              {
+                "type": "inline_math",
+                "latex": "1+7"
+              },
+              {
+                "type": "text",
+                "text": " more. Total "
+              },
+              {
+                "type": "inline_math",
+                "latex": "7+1+7=15"
+              },
+              {
+                "type": "text",
+                "text": " trains."
               }
             ],
             "mark_type": "A",
@@ -2053,7 +2111,7 @@
       "authored_by": "Claude",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": null
+      "review_notes": "Rewritten on 20 Dec 2026 (stage 3, round 2) to be a genuine hard question; needs re-approval before publishing."
     }
   },
   {
@@ -2065,7 +2123,7 @@
     "school_level": "secondary_1",
     "topic_code": "N4",
     "primary_outcome": "4.3",
-    "title": "On the escalator",
+    "title": "Counting steps on an escalator",
     "difficulty": 5,
     "calculator_allowed": false,
     "question_type": "structured",
@@ -2073,7 +2131,7 @@
     "stem": [
       {
         "type": "text",
-        "text": "Standing still on a moving escalator, Ali goes from the bottom to the top in 60 seconds. Walking up the escalator when it is switched off, he takes 90 seconds."
+        "text": "An escalator moves upwards at a constant speed. Ali walks up it while it is moving, one stair per step, and takes 30 steps to get from the bottom to the top. Ben also walks up it one stair per step, but steps twice as fast as Ali, and takes 40 steps."
       }
     ],
     "parts": [
@@ -2083,107 +2141,7 @@
         "prompt": [
           {
             "type": "text",
-            "text": "How many seconds does he take if he walks up the escalator while it is moving?"
-          }
-        ],
-        "marks": 3,
-        "primary_outcome": "4.3",
-        "secondary_outcomes": [],
-        "response": {
-          "type": "numeric",
-          "comparison_mode": "exact_numeric",
-          "canonical_answer": "36",
-          "canonical_latex": "36",
-          "accepted_answers": [],
-          "absolute_tolerance": null,
-          "rounding_precision": null,
-          "unit": {
-            "canonical": "s",
-            "accepted": [
-              "s"
-            ],
-            "required": false
-          }
-        },
-        "hints": [
-          {
-            "stage": 1,
-            "content": [
-              {
-                "type": "text",
-                "text": "Each second the escalator covers "
-              },
-              {
-                "type": "inline_math",
-                "latex": "\\frac{1}{60}"
-              },
-              {
-                "type": "text",
-                "text": " of the length and Ali covers "
-              },
-              {
-                "type": "inline_math",
-                "latex": "\\frac{1}{90}"
-              },
-              {
-                "type": "text",
-                "text": "."
-              }
-            ]
-          },
-          {
-            "stage": 2,
-            "content": [
-              {
-                "type": "text",
-                "text": "Add the two fractions and find how many seconds the whole length takes."
-              }
-            ]
-          }
-        ],
-        "solution": [
-          {
-            "position": 1,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "\\frac{1}{60}+\\frac{1}{90}=\\frac{3+2}{180}"
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 1
-          },
-          {
-            "position": 2,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "=\\frac{1}{36}"
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 1
-          },
-          {
-            "position": 3,
-            "content": [
-              {
-                "type": "text",
-                "text": "36 seconds."
-              }
-            ],
-            "mark_type": "A",
-            "mark_value": 1
-          }
-        ]
-      },
-      {
-        "position": 2,
-        "label": "b",
-        "prompt": [
-          {
-            "type": "text",
-            "text": "Later he runs down the moving up-escalator, at 3 times his walking speed. How many seconds does he take to reach the bottom?"
+            "text": "How many stairs can be seen on the escalator from the bottom to the top?"
           }
         ],
         "marks": 3,
@@ -2197,13 +2155,7 @@
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
-          "unit": {
-            "canonical": "s",
-            "accepted": [
-              "s"
-            ],
-            "required": false
-          }
+          "unit": null
         },
         "hints": [
           {
@@ -2211,23 +2163,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Running, he covers "
-              },
-              {
-                "type": "inline_math",
-                "latex": "\\frac{3}{90}"
-              },
-              {
-                "type": "text",
-                "text": " of the length each second, but the escalator carries him back "
-              },
-              {
-                "type": "inline_math",
-                "latex": "\\frac{1}{60}"
-              },
-              {
-                "type": "text",
-                "text": "."
+                "text": "While Ali takes his 30 steps, the escalator also carries him up some stairs. Measure time in Ali-steps."
               }
             ]
           },
@@ -2235,12 +2171,8 @@
             "stage": 2,
             "content": [
               {
-                "type": "inline_math",
-                "latex": "\\frac{3}{90}-\\frac{1}{60}=\\frac{2-1}{60}"
-              },
-              {
                 "type": "text",
-                "text": "."
+                "text": "Ben's 40 steps take the time of only 20 of Ali's steps. Write the number of stairs in two ways."
               }
             ]
           }
@@ -2250,8 +2182,24 @@
             "position": 1,
             "content": [
               {
-                "type": "display_math",
-                "latex": "\\frac{3}{90}-\\frac{1}{60}"
+                "type": "text",
+                "text": "Let the escalator move "
+              },
+              {
+                "type": "inline_math",
+                "latex": "e"
+              },
+              {
+                "type": "text",
+                "text": " stairs in the time Ali takes one step. Ali: stairs "
+              },
+              {
+                "type": "inline_math",
+                "latex": "=30+30e"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ],
             "mark_type": "M",
@@ -2261,8 +2209,16 @@
             "position": 2,
             "content": [
               {
-                "type": "display_math",
-                "latex": "=\\frac{1}{60}"
+                "type": "text",
+                "text": "Ben's 40 steps take the time of 20 Ali-steps: stairs "
+              },
+              {
+                "type": "inline_math",
+                "latex": "=40+20e"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ],
             "mark_type": "M",
@@ -2272,8 +2228,118 @@
             "position": 3,
             "content": [
               {
+                "type": "inline_math",
+                "latex": "30+30e=40+20e"
+              },
+              {
                 "type": "text",
-                "text": "60 seconds."
+                "text": " gives "
+              },
+              {
+                "type": "inline_math",
+                "latex": "e=1"
+              },
+              {
+                "type": "text",
+                "text": ": 60 stairs."
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
+      },
+      {
+        "position": 2,
+        "label": "b",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "Ali takes one step each second. He now walks down this upward-moving escalator, taking 3 steps each second. How many steps does he take to get from the top to the bottom?"
+          }
+        ],
+        "marks": 3,
+        "primary_outcome": "4.3",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "90",
+          "canonical_latex": "90",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": null
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "From part (a), how many stairs does the escalator move each second?"
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Walking down, how many stairs nearer the bottom does Ali get each second?"
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "The escalator moves 1 stair per Ali-step, which is 1 stair each second."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Walking down at 3 stairs a second, he gets "
+              },
+              {
+                "type": "inline_math",
+                "latex": "3-1=2"
+              },
+              {
+                "type": "text",
+                "text": " stairs nearer the bottom each second, so he takes "
+              },
+              {
+                "type": "inline_math",
+                "latex": "60\\div2=30"
+              },
+              {
+                "type": "text",
+                "text": " s."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 3,
+            "content": [
+              {
+                "type": "inline_math",
+                "latex": "3\\times30=90"
+              },
+              {
+                "type": "text",
+                "text": " steps"
               }
             ],
             "mark_type": "A",
@@ -2287,7 +2353,7 @@
         "prompt": [
           {
             "type": "text",
-            "text": "The escalator is 30 m long. Find its speed in m/s."
+            "text": "Each stair is 40 cm long, measured along the escalator. Find the speed of the escalator, in km/h."
           }
         ],
         "marks": 1,
@@ -2296,15 +2362,15 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "0.5",
-          "canonical_latex": "0.5",
+          "canonical_answer": "1.44",
+          "canonical_latex": "1.44",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
           "unit": {
-            "canonical": "m/s",
+            "canonical": "km/h",
             "accepted": [
-              "m/s"
+              "km/h"
             ],
             "required": false
           }
@@ -2315,7 +2381,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Standing still, Ali is carried the full 30 m in 60 s."
+                "text": "The escalator moves one stair, 0.4 m, each second."
               }
             ]
           },
@@ -2324,15 +2390,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Speed = distance "
-              },
-              {
-                "type": "inline_math",
-                "latex": "\\div"
-              },
-              {
-                "type": "text",
-                "text": " time."
+                "text": "Multiply metres per second by 3.6."
               }
             ]
           }
@@ -2342,11 +2400,23 @@
             "position": 1,
             "content": [
               {
-                "type": "display_math",
-                "latex": "30\\div60=0.5"
+                "type": "inline_math",
+                "latex": "0.4"
+              },
+              {
+                "type": "text",
+                "text": " m/s "
+              },
+              {
+                "type": "inline_math",
+                "latex": "=0.4\\times3.6=1.44"
+              },
+              {
+                "type": "text",
+                "text": " km/h"
               }
             ],
-            "mark_type": "B",
+            "mark_type": "A",
             "mark_value": 1
           }
         ]
@@ -2364,7 +2434,7 @@
       "authored_by": "Claude",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": null
+      "review_notes": "Rewritten on 20 Dec 2026 (stage 3, round 2) to be a genuine hard question; needs re-approval before publishing."
     }
   }
 ]

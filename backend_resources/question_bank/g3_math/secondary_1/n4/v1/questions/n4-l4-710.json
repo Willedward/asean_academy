@@ -7,7 +7,7 @@
   "school_level": "secondary_1",
   "topic_code": "N4",
   "primary_outcome": "4.2",
-  "title": "Filling a tank with a tap",
+  "title": "Traffic through roadworks",
   "difficulty": 4,
   "calculator_allowed": false,
   "question_type": "structured",
@@ -15,7 +15,7 @@
   "stem": [
     {
       "type": "text",
-      "text": "A tap delivers water at 18 litres per minute."
+      "text": "On a long straight road, cars travel one behind another at a steady 90 km/h, with the fronts of neighbouring cars 50 m apart."
     }
   ],
   "parts": [
@@ -25,7 +25,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Find the rate in cm³ per second."
+          "text": "How many cars pass a bridge over the road each minute?"
         }
       ],
       "marks": 2,
@@ -34,18 +34,12 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "300",
-        "canonical_latex": "300",
+        "canonical_answer": "30",
+        "canonical_latex": "30",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
-        "unit": {
-          "canonical": "cm³/s",
-          "accepted": [
-            "cm³/s"
-          ],
-          "required": false
-        }
+        "unit": null
       },
       "hints": [
         {
@@ -53,15 +47,7 @@
           "content": [
             {
               "type": "text",
-              "text": "1 litre "
-            },
-            {
-              "type": "inline_math",
-              "latex": "=1000"
-            },
-            {
-              "type": "text",
-              "text": " cm³."
+              "text": "Change the speed into metres per minute."
             }
           ]
         },
@@ -69,12 +55,8 @@
           "stage": 2,
           "content": [
             {
-              "type": "inline_math",
-              "latex": "18\\,000"
-            },
-            {
               "type": "text",
-              "text": " cm³ per 60 seconds."
+              "text": "In one minute, the cars that pass the bridge fill the stretch of road that moves past it."
             }
           ]
         }
@@ -86,16 +68,20 @@
           "mark_value": 1,
           "content": [
             {
+              "type": "inline_math",
+              "latex": "90"
+            },
+            {
               "type": "text",
-              "text": "18 litres "
+              "text": " km/h "
             },
             {
               "type": "inline_math",
-              "latex": "=18\\,000"
+              "latex": "=90\\,000\\div60=1500"
             },
             {
               "type": "text",
-              "text": " cm³."
+              "text": " m per minute."
             }
           ]
         },
@@ -105,8 +91,16 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "18\\,000\\div60=300"
+              "type": "text",
+              "text": "One car per 50 m: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "1500\\div50=30"
+            },
+            {
+              "type": "text",
+              "text": " cars each minute."
             }
           ]
         }
@@ -118,7 +112,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "The tap fills an empty cuboid tank 1.2 m long, 50 cm wide and 60 cm deep. How many minutes does it take?"
+          "text": "Further on, at some roadworks, every car must slow to 36 km/h, and the fronts of neighbouring cars must then be at least 25 m apart. Cars keep arriving as in part (a). How many cars join the queue before the roadworks in 10 minutes?"
         }
       ],
       "marks": 3,
@@ -127,18 +121,12 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "20",
-        "canonical_latex": "20",
+        "canonical_answer": "60",
+        "canonical_latex": "60",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
-        "unit": {
-          "canonical": "minutes",
-          "accepted": [
-            "minutes"
-          ],
-          "required": false
-        }
+        "unit": null
       },
       "hints": [
         {
@@ -146,15 +134,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Find the volume in cm³: "
-            },
-            {
-              "type": "inline_math",
-              "latex": "120\\times50\\times60"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": "Find the greatest number of cars that can get through the roadworks each minute."
             }
           ]
         },
@@ -163,7 +143,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Divide by 300 to get seconds, then change to minutes."
+              "text": "Compare it with the number arriving each minute."
             }
           ]
         }
@@ -176,15 +156,15 @@
           "content": [
             {
               "type": "text",
-              "text": "Volume "
+              "text": "36 km/h "
             },
             {
               "type": "inline_math",
-              "latex": "=360\\,000"
+              "latex": "=600"
             },
             {
               "type": "text",
-              "text": " cm³."
+              "text": " m per minute."
             }
           ]
         },
@@ -194,8 +174,16 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "360\\,000\\div300=1200\\text{ s}"
+              "type": "text",
+              "text": "At most "
+            },
+            {
+              "type": "inline_math",
+              "latex": "600\\div25=24"
+            },
+            {
+              "type": "text",
+              "text": " cars get through each minute, but 30 arrive: the queue grows by 6 cars a minute."
             }
           ]
         },
@@ -205,8 +193,8 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "1200\\div60=20"
+              "type": "text",
+              "text": "In 10 minutes, 60 cars join the queue."
             }
           ]
         }
@@ -225,6 +213,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten on 20 Dec 2026 (stage 3, round 2) to be a genuine hard question; needs re-approval before publishing."
   }
 }

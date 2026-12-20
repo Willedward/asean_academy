@@ -7,7 +7,7 @@
   "school_level": "secondary_1",
   "topic_code": "N4",
   "primary_outcome": "4.2",
-  "title": "A train and two walkers",
+  "title": "Two trains passing",
   "difficulty": 5,
   "calculator_allowed": false,
   "question_type": "structured",
@@ -15,7 +15,23 @@
   "stem": [
     {
       "type": "text",
-      "text": "A train 240 m long travels along a straight track at a constant speed. Two people walk beside the track at the same speed, one in the same direction as the train and one towards it. The train takes 12 seconds to pass the first walker and 10 seconds to pass the second."
+      "text": "Two trains run on parallel tracks at constant speeds. Train "
+    },
+    {
+      "type": "inline_math",
+      "latex": "P"
+    },
+    {
+      "type": "text",
+      "text": " is 150 m long and train "
+    },
+    {
+      "type": "inline_math",
+      "latex": "Q"
+    },
+    {
+      "type": "text",
+      "text": " is 120 m long. When they travel in opposite directions, they take 9 seconds to pass each other completely, from the moment their fronts meet until their rears separate. When they travel in the same direction, the faster train takes 45 seconds to overtake the slower one completely, from the moment its front reaches the slower train's rear until its rear passes the slower train's front."
     }
   ],
   "parts": [
@@ -25,7 +41,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Find the speed of the train, in m/s."
+          "text": "Find the speed of the faster train, in km/h."
         }
       ],
       "marks": 4,
@@ -34,15 +50,15 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "22",
-        "canonical_latex": "22",
+        "canonical_answer": "64.8",
+        "canonical_latex": "64.8",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
         "unit": {
-          "canonical": "m/s",
+          "canonical": "km/h",
           "accepted": [
-            "m/s"
+            "km/h"
           ],
           "required": false
         }
@@ -53,23 +69,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Passing a walker, the train must gain 240 m on them. Against the first walker it gains "
-            },
-            {
-              "type": "inline_math",
-              "latex": "(v-w)"
-            },
-            {
-              "type": "text",
-              "text": " m/s; against the second it gains "
-            },
-            {
-              "type": "inline_math",
-              "latex": "(v+w)"
-            },
-            {
-              "type": "text",
-              "text": " m/s."
+              "text": "In each case, how far does one train move relative to the other?"
             }
           ]
         },
@@ -78,23 +78,15 @@
           "content": [
             {
               "type": "text",
-              "text": "So "
+              "text": "Relative to each other the trains move "
             },
             {
               "type": "inline_math",
-              "latex": "v-w=240\\div12"
+              "latex": "150+120"
             },
             {
               "type": "text",
-              "text": " and "
-            },
-            {
-              "type": "inline_math",
-              "latex": "v+w=240\\div10"
-            },
-            {
-              "type": "text",
-              "text": ". Add the two equations."
+              "text": " m in both cases. This gives the sum and the difference of the speeds."
             }
           ]
         }
@@ -106,8 +98,16 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "v-w=20"
+              "type": "text",
+              "text": "In both cases the trains move "
+            },
+            {
+              "type": "inline_math",
+              "latex": "150+120=270"
+            },
+            {
+              "type": "text",
+              "text": " m relative to each other."
             }
           ]
         },
@@ -117,8 +117,24 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "v+w=24"
+              "type": "text",
+              "text": "Opposite directions: sum of speeds "
+            },
+            {
+              "type": "inline_math",
+              "latex": "=270\\div9=30"
+            },
+            {
+              "type": "text",
+              "text": " m/s. Same direction: difference "
+            },
+            {
+              "type": "inline_math",
+              "latex": "=270\\div45=6"
+            },
+            {
+              "type": "text",
+              "text": " m/s."
             }
           ]
         },
@@ -129,15 +145,15 @@
           "content": [
             {
               "type": "text",
-              "text": "Adding: "
+              "text": "Faster train "
             },
             {
               "type": "inline_math",
-              "latex": "2v=44"
+              "latex": "=(30+6)\\div2=18"
             },
             {
               "type": "text",
-              "text": "."
+              "text": " m/s."
             }
           ]
         },
@@ -147,8 +163,12 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "v=22"
+              "type": "inline_math",
+              "latex": "18\\times3.6=64.8"
+            },
+            {
+              "type": "text",
+              "text": " km/h"
             }
           ]
         }
@@ -160,7 +180,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Change the train's speed to km/h."
+          "text": "Find the speed of the slower train, in km/h."
         }
       ],
       "marks": 2,
@@ -169,8 +189,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "79.2",
-        "canonical_latex": "79.2",
+        "canonical_answer": "43.2",
+        "canonical_latex": "43.2",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -188,7 +208,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Multiply m/s by 3.6."
+              "text": "Use the sum or the difference of the speeds."
             }
           ]
         },
@@ -196,12 +216,8 @@
           "stage": 2,
           "content": [
             {
-              "type": "inline_math",
-              "latex": "22\\times3.6"
-            },
-            {
               "type": "text",
-              "text": "."
+              "text": "Change m/s to km/h by multiplying by 3.6."
             }
           ]
         }
@@ -213,8 +229,16 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "22\\times3.6"
+              "type": "text",
+              "text": "Slower train "
+            },
+            {
+              "type": "inline_math",
+              "latex": "=30-18=12"
+            },
+            {
+              "type": "text",
+              "text": " m/s"
             }
           ]
         },
@@ -224,8 +248,12 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "79.2"
+              "type": "inline_math",
+              "latex": "12\\times3.6=43.2"
+            },
+            {
+              "type": "text",
+              "text": " km/h"
             }
           ]
         }
@@ -237,7 +265,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Find the walkers' speed, in km/h."
+          "text": "How far does the faster train travel while it overtakes the slower one, in km?"
         }
       ],
       "marks": 1,
@@ -246,15 +274,15 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "7.2",
-        "canonical_latex": "7.2",
+        "canonical_answer": "0.81",
+        "canonical_latex": "0.81",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
         "unit": {
-          "canonical": "km/h",
+          "canonical": "km",
           "accepted": [
-            "km/h"
+            "km"
           ],
           "required": false
         }
@@ -265,15 +293,7 @@
           "content": [
             {
               "type": "text",
-              "text": "The walkers move at "
-            },
-            {
-              "type": "inline_math",
-              "latex": "24-22=2"
-            },
-            {
-              "type": "text",
-              "text": " m/s."
+              "text": "The overtaking takes 45 seconds."
             }
           ]
         },
@@ -282,7 +302,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Multiply by 3.6."
+              "text": "Change metres to kilometres."
             }
           ]
         }
@@ -290,12 +310,24 @@
       "solution": [
         {
           "position": 1,
-          "mark_type": "B",
+          "mark_type": "A",
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "2\\times3.6=7.2"
+              "type": "inline_math",
+              "latex": "18\\times45=810"
+            },
+            {
+              "type": "text",
+              "text": " m "
+            },
+            {
+              "type": "inline_math",
+              "latex": "=0.81"
+            },
+            {
+              "type": "text",
+              "text": " km"
             }
           ]
         }
@@ -314,6 +346,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten on 20 Dec 2026 (stage 3, round 2) to be a genuine hard question; needs re-approval before publishing."
   }
 }

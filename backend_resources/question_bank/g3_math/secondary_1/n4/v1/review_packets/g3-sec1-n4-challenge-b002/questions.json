@@ -223,7 +223,7 @@
     "school_level": "secondary_1",
     "topic_code": "N4",
     "primary_outcome": "4.1",
-    "title": "Making up for a slow start",
+    "title": "To the hilltop and back",
     "difficulty": 5,
     "calculator_allowed": false,
     "question_type": "structured",
@@ -236,7 +236,7 @@
         "prompt": [
           {
             "type": "text",
-            "text": "Ali cycles the first half of the distance of a journey at 12 km/h. At what speed must he cycle the second half, in km/h, so that his average speed for the whole journey is 16 km/h?"
+            "text": "Mei walks from her home to a hilltop and straight back along the same path. The path is level at first and then goes uphill all the way to the top. She walks at 4 km/h on level ground, 3 km/h uphill and 6 km/h downhill. She walks for 6 hours altogether. How far is it from her home to the hilltop, in km?"
           }
         ],
         "marks": 5,
@@ -245,15 +245,15 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "24",
-          "canonical_latex": "24",
+          "canonical_answer": "12",
+          "canonical_latex": "12",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
           "unit": {
-            "canonical": "km/h",
+            "canonical": "km",
             "accepted": [
-              "km/h"
+              "km"
             ],
             "required": false
           }
@@ -264,15 +264,23 @@
             "content": [
               {
                 "type": "text",
-                "text": "Let the whole journey be "
+                "text": "You do not know how long the level part is. Call the level part "
               },
               {
                 "type": "inline_math",
-                "latex": "2d"
+                "latex": "x"
               },
               {
                 "type": "text",
-                "text": " km. Write the time for each half and the total time allowed."
+                "text": " km and the hill part "
+              },
+              {
+                "type": "inline_math",
+                "latex": "y"
+              },
+              {
+                "type": "text",
+                "text": " km, and write the total time."
               }
             ]
           },
@@ -281,23 +289,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Solve "
-              },
-              {
-                "type": "inline_math",
-                "latex": "\\frac{d}{12}+\\frac{d}{v}=\\frac{2d}{16}"
-              },
-              {
-                "type": "text",
-                "text": "; the "
-              },
-              {
-                "type": "inline_math",
-                "latex": "d"
-              },
-              {
-                "type": "text",
-                "text": " cancels."
+                "text": "Look at 1 km of hill, walked up and then down. How long does it take, and how long would 2 km of level ground take?"
               }
             ]
           }
@@ -307,8 +299,32 @@
             "position": 1,
             "content": [
               {
-                "type": "display_math",
-                "latex": "\\frac{d}{12}+\\frac{d}{v}=\\frac{2d}{16}"
+                "type": "text",
+                "text": "Level part "
+              },
+              {
+                "type": "inline_math",
+                "latex": "x"
+              },
+              {
+                "type": "text",
+                "text": " km, hill part "
+              },
+              {
+                "type": "inline_math",
+                "latex": "y"
+              },
+              {
+                "type": "text",
+                "text": " km. Time on the level: "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\frac{2x}{4}"
+              },
+              {
+                "type": "text",
+                "text": " hours."
               }
             ],
             "mark_type": "M",
@@ -318,8 +334,24 @@
             "position": 2,
             "content": [
               {
-                "type": "display_math",
-                "latex": "\\frac{1}{12}+\\frac{1}{v}=\\frac{1}{8}"
+                "type": "text",
+                "text": "Time on the hill: "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\frac{y}{3}+\\frac{y}{6}=\\frac{y}{2}"
+              },
+              {
+                "type": "text",
+                "text": " hours, the same as walking "
+              },
+              {
+                "type": "inline_math",
+                "latex": "2y"
+              },
+              {
+                "type": "text",
+                "text": " km at 4 km/h."
               }
             ],
             "mark_type": "M",
@@ -329,31 +361,20 @@
             "position": 3,
             "content": [
               {
-                "type": "display_math",
-                "latex": "\\frac{1}{v}=\\frac{3-2}{24}=\\frac{1}{24}"
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 1
-          },
-          {
-            "position": 4,
-            "content": [
-              {
                 "type": "text",
-                "text": "Check: a 48 km journey takes "
+                "text": "So the whole walk takes as long as "
               },
               {
                 "type": "inline_math",
-                "latex": "2+1=3"
+                "latex": "2(x+y)"
               },
               {
                 "type": "text",
-                "text": " h, and "
+                "text": " km at 4 km/h: "
               },
               {
                 "type": "inline_math",
-                "latex": "48\\div3=16"
+                "latex": "\\frac{2(x+y)}{4}=6"
               },
               {
                 "type": "text",
@@ -364,11 +385,26 @@
             "mark_value": 1
           },
           {
+            "position": 4,
+            "content": [
+              {
+                "type": "inline_math",
+                "latex": "x+y=12"
+              },
+              {
+                "type": "text",
+                "text": "; the split between level and hill does not matter."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
             "position": 5,
             "content": [
               {
-                "type": "display_math",
-                "latex": "v=24"
+                "type": "text",
+                "text": "12 km"
               }
             ],
             "mark_type": "A",
@@ -389,7 +425,7 @@
       "authored_by": "Claude",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": null
+      "review_notes": "Rewritten on 20 Dec 2026 (stage 3, round 2) to be a genuine hard question; needs re-approval before publishing."
     }
   },
   {
@@ -563,7 +599,7 @@
     "school_level": "secondary_1",
     "topic_code": "N4",
     "primary_outcome": "4.3",
-    "title": "A car catches a bus",
+    "title": "Buses and a cyclist",
     "difficulty": 4,
     "calculator_allowed": false,
     "question_type": "structured",
@@ -576,7 +612,7 @@
         "prompt": [
           {
             "type": "text",
-            "text": "A bus leaves a depot at 8:00 am and travels at 50 km/h. A car leaves the same depot at 8:30 am and follows the same road at 75 km/h. How far from the depot does the car catch up with the bus, in km?"
+            "text": "Buses travel both ways along a long straight road. In each direction they all move at the same constant speed and leave the depots 12 minutes apart, so they are evenly spaced. Siti cycles along the road at a constant speed. A bus travelling in her direction overtakes her every 18 minutes. How often, in minutes, does she meet a bus coming towards her?"
           }
         ],
         "marks": 4,
@@ -585,15 +621,15 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "75",
-          "canonical_latex": "75",
+          "canonical_answer": "9",
+          "canonical_latex": "9",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
           "unit": {
-            "canonical": "km",
+            "canonical": "minutes",
             "accepted": [
-              "km"
+              "minutes"
             ],
             "required": false
           }
@@ -604,23 +640,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Let the bus travel for "
-              },
-              {
-                "type": "inline_math",
-                "latex": "t"
-              },
-              {
-                "type": "text",
-                "text": " hours. The car travels for "
-              },
-              {
-                "type": "inline_math",
-                "latex": "(t-0.5)"
-              },
-              {
-                "type": "text",
-                "text": " hours."
+                "text": "The gap between two buses going the same way is the distance a bus travels in 12 minutes."
               }
             ]
           },
@@ -629,15 +649,15 @@
             "content": [
               {
                 "type": "text",
-                "text": "They have gone the same distance: "
+                "text": "An overtaking bus closes that gap at (bus speed "
               },
               {
                 "type": "inline_math",
-                "latex": "50t=75(t-0.5)"
+                "latex": "-"
               },
               {
                 "type": "text",
-                "text": "."
+                "text": " Siti's speed). Use this to compare the two speeds."
               }
             ]
           }
@@ -647,8 +667,32 @@
             "position": 1,
             "content": [
               {
-                "type": "display_math",
-                "latex": "50t=75(t-0.5)"
+                "type": "text",
+                "text": "Let the bus speed be "
+              },
+              {
+                "type": "inline_math",
+                "latex": "b"
+              },
+              {
+                "type": "text",
+                "text": " and Siti's "
+              },
+              {
+                "type": "inline_math",
+                "latex": "c"
+              },
+              {
+                "type": "text",
+                "text": ". The gap between buses is "
+              },
+              {
+                "type": "inline_math",
+                "latex": "12b"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ],
             "mark_type": "M",
@@ -658,8 +702,32 @@
             "position": 2,
             "content": [
               {
-                "type": "display_math",
-                "latex": "25t=37.5"
+                "type": "text",
+                "text": "Overtaking: "
+              },
+              {
+                "type": "inline_math",
+                "latex": "12b=18(b-c)"
+              },
+              {
+                "type": "text",
+                "text": ", so "
+              },
+              {
+                "type": "inline_math",
+                "latex": "18c=6b"
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "b=3c"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ],
             "mark_type": "M",
@@ -669,8 +737,24 @@
             "position": 3,
             "content": [
               {
-                "type": "display_math",
-                "latex": "t=1.5"
+                "type": "text",
+                "text": "Oncoming buses close the gap "
+              },
+              {
+                "type": "inline_math",
+                "latex": "12b=36c"
+              },
+              {
+                "type": "text",
+                "text": " at "
+              },
+              {
+                "type": "inline_math",
+                "latex": "b+c=4c"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ],
             "mark_type": "M",
@@ -680,8 +764,16 @@
             "position": 4,
             "content": [
               {
-                "type": "display_math",
-                "latex": "50\\times1.5=75"
+                "type": "text",
+                "text": "She meets one every "
+              },
+              {
+                "type": "inline_math",
+                "latex": "36c\\div4c=9"
+              },
+              {
+                "type": "text",
+                "text": " minutes."
               }
             ],
             "mark_type": "A",
@@ -702,7 +794,7 @@
       "authored_by": "Claude",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": null
+      "review_notes": "Rewritten on 20 Dec 2026 (stage 3, round 2) to be a genuine hard question; needs re-approval before publishing."
     }
   }
 ]

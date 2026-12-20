@@ -7,7 +7,7 @@
   "school_level": "secondary_1",
   "topic_code": "N4",
   "primary_outcome": "4.2",
-  "title": "A train in a tunnel",
+  "title": "A dog in a tunnel",
   "difficulty": 4,
   "calculator_allowed": false,
   "question_type": "structured",
@@ -15,7 +15,7 @@
   "stem": [
     {
       "type": "text",
-      "text": "A train 180 m long travels at a constant 72 km/h."
+      "text": "A dog is three-eighths of the way through a straight road tunnel when it hears a car coming towards the entrance behind it. If the dog runs back at 18 km/h, it reaches the entrance at the same moment as the car. If instead it runs forward at 18 km/h, the car reaches it exactly at the far end of the tunnel. The car travels at a constant speed."
     }
   ],
   "parts": [
@@ -25,11 +25,77 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Change 72 km/h to m/s."
+          "text": "Change 18 km/h to m/s."
         }
       ],
       "marks": 1,
       "primary_outcome": "4.2",
+      "secondary_outcomes": [],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "5",
+        "canonical_latex": "5",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": {
+          "canonical": "m/s",
+          "accepted": [
+            "m/s"
+          ],
+          "required": false
+        }
+      },
+      "hints": [
+        {
+          "stage": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "1 km = 1000 m and 1 hour = 3600 seconds."
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Divide by 3.6."
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "mark_type": "A",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "inline_math",
+              "latex": "18\\times1000\\div3600=5"
+            },
+            {
+              "type": "text",
+              "text": " m/s"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "position": 2,
+      "label": "b",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Find the speed of the car, in m/s."
+        }
+      ],
+      "marks": 3,
+      "primary_outcome": "4.3",
       "secondary_outcomes": [],
       "response": {
         "type": "numeric",
@@ -53,23 +119,7 @@
           "content": [
             {
               "type": "text",
-              "text": "1 km "
-            },
-            {
-              "type": "inline_math",
-              "latex": "=1000"
-            },
-            {
-              "type": "text",
-              "text": " m and 1 h "
-            },
-            {
-              "type": "inline_math",
-              "latex": "=3600"
-            },
-            {
-              "type": "text",
-              "text": " s."
+              "text": "In the time the dog takes to run back three-eighths of the tunnel, the car reaches the entrance. Where would the dog be at that moment if it had run forward instead?"
             }
           ]
         },
@@ -77,78 +127,8 @@
           "stage": 2,
           "content": [
             {
-              "type": "inline_math",
-              "latex": "72\\times1000\\div3600"
-            },
-            {
               "type": "text",
-              "text": "."
-            }
-          ]
-        }
-      ],
-      "solution": [
-        {
-          "position": 1,
-          "mark_type": "B",
-          "mark_value": 1,
-          "content": [
-            {
-              "type": "display_math",
-              "latex": "\\frac{72\\,000}{3600}=20"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "position": 2,
-      "label": "b",
-      "prompt": [
-        {
-          "type": "text",
-          "text": "The train passes through a tunnel 420 m long. How many seconds pass from the moment the front enters the tunnel until the rear leaves it?"
-        }
-      ],
-      "marks": 3,
-      "primary_outcome": "4.3",
-      "secondary_outcomes": [],
-      "response": {
-        "type": "numeric",
-        "comparison_mode": "exact_numeric",
-        "canonical_answer": "30",
-        "canonical_latex": "30",
-        "accepted_answers": [],
-        "absolute_tolerance": null,
-        "rounding_precision": null,
-        "unit": {
-          "canonical": "s",
-          "accepted": [
-            "s"
-          ],
-          "required": false
-        }
-      },
-      "hints": [
-        {
-          "stage": 1,
-          "content": [
-            {
-              "type": "text",
-              "text": "The front must travel the length of the tunnel plus the length of the train."
-            }
-          ]
-        },
-        {
-          "stage": 2,
-          "content": [
-            {
-              "type": "inline_math",
-              "latex": "(420+180)\\div20"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": "Running forward, the dog would then be three-quarters of the way through, with the car at the entrance. Compare what each still has to cover."
             }
           ]
         }
@@ -161,15 +141,23 @@
           "content": [
             {
               "type": "text",
-              "text": "Distance "
+              "text": "In the time the car takes to reach the entrance, the dog can run "
             },
             {
               "type": "inline_math",
-              "latex": "=420+180=600"
+              "latex": "\\frac{3}{8}"
             },
             {
               "type": "text",
-              "text": " m."
+              "text": " of the tunnel. Running forward, it would then be "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{3}{8}+\\frac{3}{8}=\\frac{3}{4}"
+            },
+            {
+              "type": "text",
+              "text": " of the way through."
             }
           ]
         },
@@ -179,8 +167,16 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "600\\div20"
+              "type": "text",
+              "text": "From then on, the dog runs the last "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{1}{4}"
+            },
+            {
+              "type": "text",
+              "text": " of the tunnel while the car runs the whole tunnel, so the car is 4 times as fast."
             }
           ]
         },
@@ -190,8 +186,16 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "30"
+              "type": "text",
+              "text": "Car speed "
+            },
+            {
+              "type": "inline_math",
+              "latex": "=4\\times5=20"
+            },
+            {
+              "type": "text",
+              "text": " m/s"
             }
           ]
         }
@@ -203,7 +207,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "How many seconds does the train take to pass a signal post?"
+          "text": "The tunnel is 160 m long. How far was the car from the entrance when the dog heard it, in m?"
         }
       ],
       "marks": 1,
@@ -212,15 +216,15 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "9",
-        "canonical_latex": "9",
+        "canonical_answer": "240",
+        "canonical_latex": "240",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
         "unit": {
-          "canonical": "s",
+          "canonical": "m",
           "accepted": [
-            "s"
+            "m"
           ],
           "required": false
         }
@@ -231,7 +235,7 @@
           "content": [
             {
               "type": "text",
-              "text": "The train must move its own length."
+              "text": "How long does the dog take to run back to the entrance?"
             }
           ]
         },
@@ -239,12 +243,8 @@
           "stage": 2,
           "content": [
             {
-              "type": "inline_math",
-              "latex": "180\\div20"
-            },
-            {
               "type": "text",
-              "text": "."
+              "text": "The car covers its distance in the same time."
             }
           ]
         }
@@ -252,12 +252,28 @@
       "solution": [
         {
           "position": 1,
-          "mark_type": "B",
+          "mark_type": "A",
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "180\\div20=9"
+              "type": "text",
+              "text": "The dog runs back "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{3}{8}\\times160=60"
+            },
+            {
+              "type": "text",
+              "text": " m in 12 s; in 12 s the car covers "
+            },
+            {
+              "type": "inline_math",
+              "latex": "20\\times12=240"
+            },
+            {
+              "type": "text",
+              "text": " m."
             }
           ]
         }
@@ -276,6 +292,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten on 20 Dec 2026 (stage 3, round 2) to be a genuine hard question; needs re-approval before publishing."
   }
 }

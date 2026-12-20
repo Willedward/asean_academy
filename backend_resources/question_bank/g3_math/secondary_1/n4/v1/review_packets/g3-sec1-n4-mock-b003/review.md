@@ -29,7 +29,7 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
 
-## n4-l5-717 — Two ways to mix speeds
+## n4-l5-717 — Two friends, one bicycle
 
 [Open this question in the HTML preview](index.html#n4-l5-717)
 
@@ -40,7 +40,7 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
 
-## n4-l5-718 — Fuel at two speeds
+## n4-l5-718 — A pump that rests
 
 [Open this question in the HTML preview](index.html#n4-l5-718)
 
@@ -51,7 +51,7 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
 
-## n4-l4-719 — A sprinter and a cheetah
+## n4-l4-719 — An echo from a cliff
 
 [Open this question in the HTML preview](index.html#n4-l4-719)
 
@@ -62,7 +62,7 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
 
-## n4-l5-720 — A train and two walkers
+## n4-l5-720 — Two trains passing
 
 [Open this question in the HTML preview](index.html#n4-l5-720)
 
@@ -73,7 +73,7 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
 
-## n4-l4-721 — A boat on a river
+## n4-l4-721 — A hat in the river
 
 [Open this question in the HTML preview](index.html#n4-l4-721)
 
@@ -84,7 +84,7 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
 
-## n4-l5-722 — A forgotten book
+## n4-l5-722 — Winning margins
 
 [Open this question in the HTML preview](index.html#n4-l5-722)
 

@@ -7,7 +7,7 @@
   "school_level": "secondary_1",
   "topic_code": "N4",
   "primary_outcome": "4.3",
-  "title": "Runners on a circular track",
+  "title": "Meeting points on a track",
   "difficulty": 4,
   "calculator_allowed": false,
   "question_type": "structured",
@@ -15,7 +15,7 @@
   "stem": [
     {
       "type": "text",
-      "text": "Ali and Ben run around a 400 m circular track. Ali runs at 6 m/s and Ben runs at 4 m/s. They start together from the same point."
+      "text": "Ali and Ben run round a 400 m circular track at constant speeds, Ali at 5 m/s and Ben at 3 m/s. They start together from the same point and keep running for a long time."
     }
   ],
   "parts": [
@@ -25,7 +25,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "They run in the same direction. After how many seconds does Ali first draw level with Ben again?"
+          "text": "They run in opposite directions. After how many seconds do they first meet?"
         }
       ],
       "marks": 2,
@@ -34,8 +34,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "200",
-        "canonical_latex": "200",
+        "canonical_answer": "50",
+        "canonical_latex": "50",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -53,15 +53,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Ali gains "
-            },
-            {
-              "type": "inline_math",
-              "latex": "6-4=2"
-            },
-            {
-              "type": "text",
-              "text": " m every second."
+              "text": "Running towards each other, how fast does the distance between them close?"
             }
           ]
         },
@@ -70,7 +62,7 @@
           "content": [
             {
               "type": "text",
-              "text": "He must gain a whole lap, 400 m."
+              "text": "Together they must cover one full lap."
             }
           ]
         }
@@ -83,7 +75,15 @@
           "content": [
             {
               "type": "text",
-              "text": "Gain per second: 2 m."
+              "text": "Together they cover "
+            },
+            {
+              "type": "inline_math",
+              "latex": "5+3=8"
+            },
+            {
+              "type": "text",
+              "text": " m each second."
             }
           ]
         },
@@ -93,8 +93,16 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "400\\div2=200"
+              "type": "text",
+              "text": "One lap: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "400\\div8=50"
+            },
+            {
+              "type": "text",
+              "text": " s"
             }
           ]
         }
@@ -106,7 +114,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Instead, they run in opposite directions. After how many seconds do they first meet?"
+          "text": "Still running in opposite directions, at how many different points of the track do they meet?"
         }
       ],
       "marks": 2,
@@ -115,18 +123,12 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "40",
-        "canonical_latex": "40",
+        "canonical_answer": "8",
+        "canonical_latex": "8",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
-        "unit": {
-          "canonical": "s",
-          "accepted": [
-            "s"
-          ],
-          "required": false
-        }
+        "unit": null
       },
       "hints": [
         {
@@ -134,15 +136,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Together they cover "
-            },
-            {
-              "type": "inline_math",
-              "latex": "6+4=10"
-            },
-            {
-              "type": "text",
-              "text": " m every second."
+              "text": "They meet every 50 s. How far round the track has Ali gone at each meeting?"
             }
           ]
         },
@@ -151,7 +145,7 @@
           "content": [
             {
               "type": "text",
-              "text": "They meet when they have covered 400 m between them."
+              "text": "Ali moves 250 m on from one meeting point to the next. When does he first get back to the starting point at a meeting?"
             }
           ]
         }
@@ -164,7 +158,15 @@
           "content": [
             {
               "type": "text",
-              "text": "Together: 10 m/s."
+              "text": "Ali runs 250 m between meetings, so the meeting points are "
+            },
+            {
+              "type": "inline_math",
+              "latex": "250, 500, 750,\\ldots"
+            },
+            {
+              "type": "text",
+              "text": " m from the start, measured round the track."
             }
           ]
         },
@@ -174,8 +176,16 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "400\\div10=40"
+              "type": "text",
+              "text": "They repeat once the distance is a multiple of 400: the first common multiple of 250 and 400 is 2000 "
+            },
+            {
+              "type": "inline_math",
+              "latex": "=8\\times250"
+            },
+            {
+              "type": "text",
+              "text": ". 8 points."
             }
           ]
         }
@@ -187,7 +197,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Running in opposite directions, how many times do they meet in the first 10 minutes, not counting the start?"
+          "text": "If instead they run in the same direction, at how many different points does Ali draw level with Ben?"
         }
       ],
       "marks": 1,
@@ -196,8 +206,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "15",
-        "canonical_latex": "15",
+        "canonical_answer": "2",
+        "canonical_latex": "2",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -209,7 +219,15 @@
           "content": [
             {
               "type": "text",
-              "text": "They meet every 40 s."
+              "text": "Ali gains a full lap every "
+            },
+            {
+              "type": "inline_math",
+              "latex": "400\\div2"
+            },
+            {
+              "type": "text",
+              "text": " seconds."
             }
           ]
         },
@@ -218,15 +236,7 @@
           "content": [
             {
               "type": "text",
-              "text": "10 minutes "
-            },
-            {
-              "type": "inline_math",
-              "latex": "=600"
-            },
-            {
-              "type": "text",
-              "text": " s."
+              "text": "How far does Ali run in that time?"
             }
           ]
         }
@@ -234,12 +244,12 @@
       "solution": [
         {
           "position": 1,
-          "mark_type": "B",
+          "mark_type": "A",
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "600\\div40=15"
+              "type": "text",
+              "text": "Every 200 s Ali runs 1000 m, which is 2.5 laps, so the points are halfway round and the start: 2 points."
             }
           ]
         }
@@ -258,6 +268,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten on 20 Dec 2026 (stage 3, round 2) to be a genuine hard question; needs re-approval before publishing."
   }
 }

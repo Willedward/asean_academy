@@ -7,7 +7,7 @@
   "school_level": "secondary_1",
   "topic_code": "N4",
   "primary_outcome": "4.3",
-  "title": "A boat on a river",
+  "title": "A hat in the river",
   "difficulty": 4,
   "calculator_allowed": false,
   "question_type": "structured",
@@ -15,15 +15,7 @@
   "stem": [
     {
       "type": "text",
-      "text": "A river flows at 3 km/h. A boat that moves at "
-    },
-    {
-      "type": "inline_math",
-      "latex": "b"
-    },
-    {
-      "type": "text",
-      "text": " km/h in still water travels 30 km downstream in 2 hours."
+      "text": "A rower is rowing upstream on a river that flows at a constant speed. As he passes under a bridge, his hat falls into the water and floats away with the current. 20 minutes later he notices, turns round at once and rows downstream, keeping his speed relative to the water the same as before. He catches up with the hat 2 km downstream of the bridge."
     }
   ],
   "parts": [
@@ -33,15 +25,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Find "
-        },
-        {
-          "type": "inline_math",
-          "latex": "b"
-        },
-        {
-          "type": "text",
-          "text": "."
+          "text": "How many minutes after turning round does he reach the hat?"
         }
       ],
       "marks": 2,
@@ -50,85 +34,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "12",
-        "canonical_latex": "12",
-        "accepted_answers": [],
-        "absolute_tolerance": null,
-        "rounding_precision": null,
-        "unit": {
-          "canonical": "km/h",
-          "accepted": [
-            "km/h"
-          ],
-          "required": false
-        }
-      },
-      "hints": [
-        {
-          "stage": 1,
-          "content": [
-            {
-              "type": "text",
-              "text": "Downstream, the current adds to the boat's speed."
-            }
-          ]
-        },
-        {
-          "stage": 2,
-          "content": [
-            {
-              "type": "inline_math",
-              "latex": "b+3=30\\div2"
-            },
-            {
-              "type": "text",
-              "text": "."
-            }
-          ]
-        }
-      ],
-      "solution": [
-        {
-          "position": 1,
-          "mark_type": "M",
-          "mark_value": 1,
-          "content": [
-            {
-              "type": "display_math",
-              "latex": "b+3=15"
-            }
-          ]
-        },
-        {
-          "position": 2,
-          "mark_type": "A",
-          "mark_value": 1,
-          "content": [
-            {
-              "type": "display_math",
-              "latex": "b=12"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "position": 2,
-      "label": "b",
-      "prompt": [
-        {
-          "type": "text",
-          "text": "How many minutes does the boat take to travel the 30 km back upstream?"
-        }
-      ],
-      "marks": 3,
-      "primary_outcome": "4.3",
-      "secondary_outcomes": [],
-      "response": {
-        "type": "numeric",
-        "comparison_mode": "exact_numeric",
-        "canonical_answer": "200",
-        "canonical_latex": "200",
+        "canonical_answer": "20",
+        "canonical_latex": "20",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -146,15 +53,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Upstream, the current slows the boat: "
-            },
-            {
-              "type": "inline_math",
-              "latex": "12-3=9"
-            },
-            {
-              "type": "text",
-              "text": " km/h."
+              "text": "Imagine watching from a raft floating with the water. How do the hat and the rower move, seen from the raft?"
             }
           ]
         },
@@ -162,12 +61,8 @@
           "stage": 2,
           "content": [
             {
-              "type": "inline_math",
-              "latex": "30\\div9"
-            },
-            {
               "type": "text",
-              "text": " hours, then change to minutes."
+              "text": "Relative to the water, the hat stays still and the rower moves away from it and back at the same speed."
             }
           ]
         }
@@ -180,15 +75,88 @@
           "content": [
             {
               "type": "text",
-              "text": "Upstream speed "
+              "text": "Relative to the water the hat does not move, and the rower moves at the same speed away from it and back towards it."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "mark_type": "A",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "So coming back takes as long as going away: 20 minutes."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "position": 2,
+      "label": "b",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Find the speed of the current, in km/h."
+        }
+      ],
+      "marks": 3,
+      "primary_outcome": "4.3",
+      "secondary_outcomes": [],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "3",
+        "canonical_latex": "3",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": {
+          "canonical": "km/h",
+          "accepted": [
+            "km/h"
+          ],
+          "required": false
+        }
+      },
+      "hints": [
+        {
+          "stage": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "How long has the hat been floating when he picks it up?"
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "The hat moves only with the current."
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "The hat floats from the moment it falls until he reaches it: "
             },
             {
               "type": "inline_math",
-              "latex": "=9"
+              "latex": "20+20=40"
             },
             {
               "type": "text",
-              "text": " km/h."
+              "text": " minutes."
             }
           ]
         },
@@ -198,8 +166,8 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "30\\div9=\\frac{10}{3}\\text{ h}"
+              "type": "text",
+              "text": "In that time it drifts 2 km with the current."
             }
           ]
         },
@@ -209,8 +177,16 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "\\frac{10}{3}\\times60=200"
+              "type": "text",
+              "text": "Current "
+            },
+            {
+              "type": "inline_math",
+              "latex": "=2\\div\\frac{40}{60}=3"
+            },
+            {
+              "type": "text",
+              "text": " km/h"
             }
           ]
         }
@@ -229,6 +205,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten on 20 Dec 2026 (stage 3, round 2) to be a genuine hard question; needs re-approval before publishing."
   }
 }

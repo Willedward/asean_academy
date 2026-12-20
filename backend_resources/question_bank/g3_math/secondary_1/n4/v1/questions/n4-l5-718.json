@@ -7,7 +7,7 @@
   "school_level": "secondary_1",
   "topic_code": "N4",
   "primary_outcome": "4.1",
-  "title": "Fuel at two speeds",
+  "title": "A pump that rests",
   "difficulty": 5,
   "calculator_allowed": false,
   "question_type": "structured",
@@ -15,7 +15,7 @@
   "stem": [
     {
       "type": "text",
-      "text": "At 90 km/h, a car uses 8 litres of fuel for every 100 km."
+      "text": "An empty tank is 1 m deep. A pump runs for 3 minutes, then rests for 1 minute, then runs for 3 minutes, rests for 1 minute, and so on. While the pump runs, the water level rises at 5 cm per minute. While it rests, a leak makes the level fall at 2 cm per minute."
     }
   ],
   "parts": [
@@ -25,7 +25,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "How many litres of fuel does it use per hour at 90 km/h?"
+          "text": "Find the average rate at which the water level rises over one 4-minute cycle, in cm per minute."
         }
       ],
       "marks": 2,
@@ -34,15 +34,15 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "7.2",
-        "canonical_latex": "7.2",
+        "canonical_answer": "3.25",
+        "canonical_latex": "3.25",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
         "unit": {
-          "canonical": "litres",
+          "canonical": "cm per minute",
           "accepted": [
-            "litres"
+            "cm per minute"
           ],
           "required": false
         }
@@ -53,7 +53,7 @@
           "content": [
             {
               "type": "text",
-              "text": "In one hour it travels 90 km."
+              "text": "Find the change in level over one whole cycle."
             }
           ]
         },
@@ -62,15 +62,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Fuel for 90 km "
-            },
-            {
-              "type": "inline_math",
-              "latex": "=\\frac{90}{100}\\times8"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": "Divide by the length of the cycle."
             }
           ]
         }
@@ -82,8 +74,16 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "0.9\\times8"
+              "type": "text",
+              "text": "One cycle: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "+15-2=13"
+            },
+            {
+              "type": "text",
+              "text": " cm."
             }
           ]
         },
@@ -93,8 +93,12 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "7.2"
+              "type": "inline_math",
+              "latex": "13\\div4=3.25"
+            },
+            {
+              "type": "text",
+              "text": " cm per minute"
             }
           ]
         }
@@ -106,7 +110,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "At 120 km/h it uses 25% more fuel for each km than at 90 km/h. How many litres does it use per hour at 120 km/h?"
+          "text": "How many minutes after the start is the tank first full?"
         }
       ],
       "marks": 3,
@@ -115,15 +119,15 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "12",
-        "canonical_latex": "12",
+        "canonical_answer": "29.8",
+        "canonical_latex": "29.8",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
         "unit": {
-          "canonical": "litres",
+          "canonical": "minutes",
           "accepted": [
-            "litres"
+            "minutes"
           ],
           "required": false
         }
@@ -133,8 +137,12 @@
           "stage": 1,
           "content": [
             {
+              "type": "inline_math",
+              "latex": "100\\div3.25"
+            },
+            {
               "type": "text",
-              "text": "First find the fuel per 100 km at 120 km/h: 25% more than 8 litres."
+              "text": " is not the answer. Where in a cycle is the level highest?"
             }
           ]
         },
@@ -143,7 +151,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Then find the fuel for the 120 km it covers in one hour."
+              "text": "The tank fills during a running spell. Find the last complete cycle before the level can reach 100 cm."
             }
           ]
         }
@@ -156,15 +164,31 @@
           "content": [
             {
               "type": "text",
-              "text": "Per 100 km: "
+              "text": "After "
             },
             {
               "type": "inline_math",
-              "latex": "8\\times1.25=10"
+              "latex": "k"
             },
             {
               "type": "text",
-              "text": " litres."
+              "text": " complete cycles the level is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "13k"
+            },
+            {
+              "type": "text",
+              "text": " cm, and the next running spell lifts it to at most "
+            },
+            {
+              "type": "inline_math",
+              "latex": "13k+15"
+            },
+            {
+              "type": "text",
+              "text": " cm."
             }
           ]
         },
@@ -174,8 +198,20 @@
           "mark_value": 1,
           "content": [
             {
+              "type": "inline_math",
+              "latex": "13k+15\\ge100"
+            },
+            {
               "type": "text",
-              "text": "In one hour: 120 km."
+              "text": " first when "
+            },
+            {
+              "type": "inline_math",
+              "latex": "k=7"
+            },
+            {
+              "type": "text",
+              "text": ": after 28 minutes the level is 91 cm (after 6 cycles it is 78 cm and only reaches 93 cm)."
             }
           ]
         },
@@ -185,8 +221,16 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "1.2\\times10=12"
+              "type": "text",
+              "text": "9 cm more takes "
+            },
+            {
+              "type": "inline_math",
+              "latex": "9\\div5=1.8"
+            },
+            {
+              "type": "text",
+              "text": " minutes: full after 29.8 minutes."
             }
           ]
         }
@@ -198,7 +242,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "For a 450 km trip, how many more litres of fuel are used at 120 km/h than at 90 km/h?"
+          "text": "Suppose instead that the pump runs for 2 minutes and rests for 2 minutes in each cycle, with the same rates. How many minutes after the start is the tank first full?"
         }
       ],
       "marks": 2,
@@ -207,15 +251,15 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "9",
-        "canonical_latex": "9",
+        "canonical_answer": "62",
+        "canonical_latex": "62",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
         "unit": {
-          "canonical": "litres",
+          "canonical": "minutes",
           "accepted": [
-            "litres"
+            "minutes"
           ],
           "required": false
         }
@@ -226,7 +270,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Fuel depends on the distance and the rate per km, not on the time."
+              "text": "Find the change in level over one 4-minute cycle, and the highest level reached during a cycle."
             }
           ]
         },
@@ -235,7 +279,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Compare 10 and 8 litres per 100 km over 450 km."
+              "text": "Use the same method as in part (b)."
             }
           ]
         }
@@ -248,7 +292,31 @@
           "content": [
             {
               "type": "text",
-              "text": "At 120: 45 litres; at 90: 36 litres."
+              "text": "Each cycle gains "
+            },
+            {
+              "type": "inline_math",
+              "latex": "10-4=6"
+            },
+            {
+              "type": "text",
+              "text": " cm, and a running spell adds up to 10 cm: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "6k+10\\ge100"
+            },
+            {
+              "type": "text",
+              "text": " first when "
+            },
+            {
+              "type": "inline_math",
+              "latex": "k=15"
+            },
+            {
+              "type": "text",
+              "text": ", after 60 minutes, at 90 cm."
             }
           ]
         },
@@ -258,8 +326,8 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "45-36=9"
+              "type": "text",
+              "text": "10 cm more takes 2 minutes: full after 62 minutes."
             }
           ]
         }
@@ -278,6 +346,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten on 20 Dec 2026 (stage 3, round 2) to be a genuine hard question; needs re-approval before publishing."
   }
 }

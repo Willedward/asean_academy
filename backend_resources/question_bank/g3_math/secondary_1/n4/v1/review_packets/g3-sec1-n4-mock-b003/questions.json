@@ -496,7 +496,7 @@
     "school_level": "secondary_1",
     "topic_code": "N4",
     "primary_outcome": "4.1",
-    "title": "Two ways to mix speeds",
+    "title": "Two friends, one bicycle",
     "difficulty": 5,
     "calculator_allowed": false,
     "question_type": "structured",
@@ -504,23 +504,7 @@
     "stem": [
       {
         "type": "text",
-        "text": "On Monday a car drives for 2 hours at "
-      },
-      {
-        "type": "inline_math",
-        "latex": "v"
-      },
-      {
-        "type": "text",
-        "text": " km/h and then for 3 hours at "
-      },
-      {
-        "type": "inline_math",
-        "latex": "(v+15)"
-      },
-      {
-        "type": "text",
-        "text": " km/h. Its average speed for the 5 hours is 69 km/h."
+        "text": "Ali and Ben must travel 24 km and have one bicycle between them. They set off together: Ali cycles and Ben walks. At some point Ali leaves the bicycle by the road and walks on. Ben picks it up when he reaches it and cycles the rest of the way. Both of them walk at 6 km/h and cycle at 18 km/h, and nobody waits."
       }
     ],
     "parts": [
@@ -530,463 +514,10 @@
         "prompt": [
           {
             "type": "text",
-            "text": "Find "
-          },
-          {
-            "type": "inline_math",
-            "latex": "v"
-          },
-          {
-            "type": "text",
-            "text": "."
+            "text": "They arrive at the same moment. Find the average speed of each of them for the whole journey, in km/h."
           }
         ],
         "marks": 3,
-        "primary_outcome": "4.1",
-        "secondary_outcomes": [],
-        "response": {
-          "type": "numeric",
-          "comparison_mode": "exact_numeric",
-          "canonical_answer": "60",
-          "canonical_latex": "60",
-          "accepted_answers": [],
-          "absolute_tolerance": null,
-          "rounding_precision": null,
-          "unit": {
-            "canonical": "km/h",
-            "accepted": [
-              "km/h"
-            ],
-            "required": false
-          }
-        },
-        "hints": [
-          {
-            "stage": 1,
-            "content": [
-              {
-                "type": "text",
-                "text": "Total distance "
-              },
-              {
-                "type": "inline_math",
-                "latex": "=2v+3(v+15)"
-              },
-              {
-                "type": "text",
-                "text": ", and it also equals "
-              },
-              {
-                "type": "inline_math",
-                "latex": "69\\times5"
-              },
-              {
-                "type": "text",
-                "text": "."
-              }
-            ]
-          },
-          {
-            "stage": 2,
-            "content": [
-              {
-                "type": "text",
-                "text": "Solve "
-              },
-              {
-                "type": "inline_math",
-                "latex": "5v+45=345"
-              },
-              {
-                "type": "text",
-                "text": "."
-              }
-            ]
-          }
-        ],
-        "solution": [
-          {
-            "position": 1,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "2v+3(v+15)=345"
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 1
-          },
-          {
-            "position": 2,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "5v=300"
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 1
-          },
-          {
-            "position": 3,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "v=60"
-              }
-            ],
-            "mark_type": "A",
-            "mark_value": 1
-          }
-        ]
-      },
-      {
-        "position": 2,
-        "label": "b",
-        "prompt": [
-          {
-            "type": "text",
-            "text": "On Tuesday the car drives the first half of the distance at 60 km/h and the second half at 90 km/h. Find its average speed for Tuesday's journey, in km/h."
-          }
-        ],
-        "marks": 4,
-        "primary_outcome": "4.1",
-        "secondary_outcomes": [],
-        "response": {
-          "type": "numeric",
-          "comparison_mode": "exact_numeric",
-          "canonical_answer": "72",
-          "canonical_latex": "72",
-          "accepted_answers": [],
-          "absolute_tolerance": null,
-          "rounding_precision": null,
-          "unit": {
-            "canonical": "km/h",
-            "accepted": [
-              "km/h"
-            ],
-            "required": false
-          }
-        },
-        "hints": [
-          {
-            "stage": 1,
-            "content": [
-              {
-                "type": "text",
-                "text": "Equal distances, not equal times: the car spends longer at 60 km/h, so the average is less than 75."
-              }
-            ]
-          },
-          {
-            "stage": 2,
-            "content": [
-              {
-                "type": "text",
-                "text": "For each "
-              },
-              {
-                "type": "inline_math",
-                "latex": "d"
-              },
-              {
-                "type": "text",
-                "text": " km half: total time "
-              },
-              {
-                "type": "inline_math",
-                "latex": "=\\frac{d}{60}+\\frac{d}{90}"
-              },
-              {
-                "type": "text",
-                "text": ", total distance "
-              },
-              {
-                "type": "inline_math",
-                "latex": "=2d"
-              },
-              {
-                "type": "text",
-                "text": "."
-              }
-            ]
-          }
-        ],
-        "solution": [
-          {
-            "position": 1,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "\\frac{d}{60}+\\frac{d}{90}=\\frac{3d+2d}{180}=\\frac{d}{36}"
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 1
-          },
-          {
-            "position": 2,
-            "content": [
-              {
-                "type": "text",
-                "text": "Average "
-              },
-              {
-                "type": "inline_math",
-                "latex": "=2d\\div\\frac{d}{36}"
-              },
-              {
-                "type": "text",
-                "text": "."
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 1
-          },
-          {
-            "position": 3,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "=72"
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 1
-          },
-          {
-            "position": 4,
-            "content": [
-              {
-                "type": "text",
-                "text": "72 km/h."
-              }
-            ],
-            "mark_type": "A",
-            "mark_value": 1
-          }
-        ]
-      }
-    ],
-    "total_marks": 7,
-    "assets": [],
-    "provenance": {
-      "authoring_method": "original_generated",
-      "style_references": [
-        "Approved December maths pilot",
-        "Singapore Sec 2 Express end-of-year paper style (structure only; no items copied)"
-      ],
-      "created_at": "2026-12-15T00:00:00Z",
-      "authored_by": "Claude",
-      "reviewed_at": null,
-      "reviewed_by": null,
-      "review_notes": null
-    }
-  },
-  {
-    "schema_version": "1.0.0",
-    "revision": 1,
-    "stable_key": "n4-l5-718",
-    "bank_key": "g3-sec1-n4-v1",
-    "curriculum_version": "g3_math_v1_draft",
-    "school_level": "secondary_1",
-    "topic_code": "N4",
-    "primary_outcome": "4.1",
-    "title": "Fuel at two speeds",
-    "difficulty": 5,
-    "calculator_allowed": false,
-    "question_type": "structured",
-    "status": "draft",
-    "stem": [
-      {
-        "type": "text",
-        "text": "At 90 km/h, a car uses 8 litres of fuel for every 100 km."
-      }
-    ],
-    "parts": [
-      {
-        "position": 1,
-        "label": "a",
-        "prompt": [
-          {
-            "type": "text",
-            "text": "How many litres of fuel does it use per hour at 90 km/h?"
-          }
-        ],
-        "marks": 2,
-        "primary_outcome": "4.1",
-        "secondary_outcomes": [],
-        "response": {
-          "type": "numeric",
-          "comparison_mode": "exact_numeric",
-          "canonical_answer": "7.2",
-          "canonical_latex": "7.2",
-          "accepted_answers": [],
-          "absolute_tolerance": null,
-          "rounding_precision": null,
-          "unit": {
-            "canonical": "litres",
-            "accepted": [
-              "litres"
-            ],
-            "required": false
-          }
-        },
-        "hints": [
-          {
-            "stage": 1,
-            "content": [
-              {
-                "type": "text",
-                "text": "In one hour it travels 90 km."
-              }
-            ]
-          },
-          {
-            "stage": 2,
-            "content": [
-              {
-                "type": "text",
-                "text": "Fuel for 90 km "
-              },
-              {
-                "type": "inline_math",
-                "latex": "=\\frac{90}{100}\\times8"
-              },
-              {
-                "type": "text",
-                "text": "."
-              }
-            ]
-          }
-        ],
-        "solution": [
-          {
-            "position": 1,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "0.9\\times8"
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 1
-          },
-          {
-            "position": 2,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "7.2"
-              }
-            ],
-            "mark_type": "A",
-            "mark_value": 1
-          }
-        ]
-      },
-      {
-        "position": 2,
-        "label": "b",
-        "prompt": [
-          {
-            "type": "text",
-            "text": "At 120 km/h it uses 25% more fuel for each km than at 90 km/h. How many litres does it use per hour at 120 km/h?"
-          }
-        ],
-        "marks": 3,
-        "primary_outcome": "4.1",
-        "secondary_outcomes": [],
-        "response": {
-          "type": "numeric",
-          "comparison_mode": "exact_numeric",
-          "canonical_answer": "12",
-          "canonical_latex": "12",
-          "accepted_answers": [],
-          "absolute_tolerance": null,
-          "rounding_precision": null,
-          "unit": {
-            "canonical": "litres",
-            "accepted": [
-              "litres"
-            ],
-            "required": false
-          }
-        },
-        "hints": [
-          {
-            "stage": 1,
-            "content": [
-              {
-                "type": "text",
-                "text": "First find the fuel per 100 km at 120 km/h: 25% more than 8 litres."
-              }
-            ]
-          },
-          {
-            "stage": 2,
-            "content": [
-              {
-                "type": "text",
-                "text": "Then find the fuel for the 120 km it covers in one hour."
-              }
-            ]
-          }
-        ],
-        "solution": [
-          {
-            "position": 1,
-            "content": [
-              {
-                "type": "text",
-                "text": "Per 100 km: "
-              },
-              {
-                "type": "inline_math",
-                "latex": "8\\times1.25=10"
-              },
-              {
-                "type": "text",
-                "text": " litres."
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 1
-          },
-          {
-            "position": 2,
-            "content": [
-              {
-                "type": "text",
-                "text": "In one hour: 120 km."
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 1
-          },
-          {
-            "position": 3,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "1.2\\times10=12"
-              }
-            ],
-            "mark_type": "A",
-            "mark_value": 1
-          }
-        ]
-      },
-      {
-        "position": 3,
-        "label": "c",
-        "prompt": [
-          {
-            "type": "text",
-            "text": "For a 450 km trip, how many more litres of fuel are used at 120 km/h than at 90 km/h?"
-          }
-        ],
-        "marks": 2,
         "primary_outcome": "4.1",
         "secondary_outcomes": [],
         "response": {
@@ -998,116 +529,6 @@
           "absolute_tolerance": null,
           "rounding_precision": null,
           "unit": {
-            "canonical": "litres",
-            "accepted": [
-              "litres"
-            ],
-            "required": false
-          }
-        },
-        "hints": [
-          {
-            "stage": 1,
-            "content": [
-              {
-                "type": "text",
-                "text": "Fuel depends on the distance and the rate per km, not on the time."
-              }
-            ]
-          },
-          {
-            "stage": 2,
-            "content": [
-              {
-                "type": "text",
-                "text": "Compare 10 and 8 litres per 100 km over 450 km."
-              }
-            ]
-          }
-        ],
-        "solution": [
-          {
-            "position": 1,
-            "content": [
-              {
-                "type": "text",
-                "text": "At 120: 45 litres; at 90: 36 litres."
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 1
-          },
-          {
-            "position": 2,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "45-36=9"
-              }
-            ],
-            "mark_type": "A",
-            "mark_value": 1
-          }
-        ]
-      }
-    ],
-    "total_marks": 7,
-    "assets": [],
-    "provenance": {
-      "authoring_method": "original_generated",
-      "style_references": [
-        "Approved December maths pilot",
-        "Singapore Sec 2 Express end-of-year paper style (structure only; no items copied)"
-      ],
-      "created_at": "2026-12-15T00:00:00Z",
-      "authored_by": "Claude",
-      "reviewed_at": null,
-      "reviewed_by": null,
-      "review_notes": null
-    }
-  },
-  {
-    "schema_version": "1.0.0",
-    "revision": 1,
-    "stable_key": "n4-l4-719",
-    "bank_key": "g3-sec1-n4-v1",
-    "curriculum_version": "g3_math_v1_draft",
-    "school_level": "secondary_1",
-    "topic_code": "N4",
-    "primary_outcome": "4.2",
-    "title": "A sprinter and a cheetah",
-    "difficulty": 4,
-    "calculator_allowed": false,
-    "question_type": "structured",
-    "status": "draft",
-    "stem": [
-      {
-        "type": "text",
-        "text": "A sprinter runs 100 m in 10 seconds. A cheetah runs at 108 km/h."
-      }
-    ],
-    "parts": [
-      {
-        "position": 1,
-        "label": "a",
-        "prompt": [
-          {
-            "type": "text",
-            "text": "Find the sprinter's average speed in km/h."
-          }
-        ],
-        "marks": 2,
-        "primary_outcome": "4.2",
-        "secondary_outcomes": [],
-        "response": {
-          "type": "numeric",
-          "comparison_mode": "exact_numeric",
-          "canonical_answer": "36",
-          "canonical_latex": "36",
-          "accepted_answers": [],
-          "absolute_tolerance": null,
-          "rounding_precision": null,
-          "unit": {
             "canonical": "km/h",
             "accepted": [
               "km/h"
@@ -1121,7 +542,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "The sprinter's speed is 10 m/s."
+                "text": "If they arrive together, how must the distance Ali cycles compare with the distance Ben cycles?"
               }
             ]
           },
@@ -1130,7 +551,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Multiply m/s by 3.6 to get km/h."
+                "text": "Each must cycle the same distance as the other. Which point of the road is that?"
               }
             ]
           }
@@ -1140,8 +561,8 @@
             "position": 1,
             "content": [
               {
-                "type": "display_math",
-                "latex": "10\\text{ m/s}=10\\times3600\\div1000"
+                "type": "text",
+                "text": "They walk and cycle at the same speeds and take the same time, so each cycles the same distance: 12 km each."
               }
             ],
             "mark_type": "M",
@@ -1151,297 +572,16 @@
             "position": 2,
             "content": [
               {
-                "type": "display_math",
-                "latex": "36"
-              }
-            ],
-            "mark_type": "A",
-            "mark_value": 1
-          }
-        ]
-      },
-      {
-        "position": 2,
-        "label": "b",
-        "prompt": [
-          {
-            "type": "text",
-            "text": "In 10 seconds, how many metres further than the sprinter does the cheetah run?"
-          }
-        ],
-        "marks": 2,
-        "primary_outcome": "4.2",
-        "secondary_outcomes": [],
-        "response": {
-          "type": "numeric",
-          "comparison_mode": "exact_numeric",
-          "canonical_answer": "200",
-          "canonical_latex": "200",
-          "accepted_answers": [],
-          "absolute_tolerance": null,
-          "rounding_precision": null,
-          "unit": {
-            "canonical": "m",
-            "accepted": [
-              "m"
-            ],
-            "required": false
-          }
-        },
-        "hints": [
-          {
-            "stage": 1,
-            "content": [
-              {
                 "type": "text",
-                "text": "Change 108 km/h to m/s."
-              }
-            ]
-          },
-          {
-            "stage": 2,
-            "content": [
-              {
-                "type": "inline_math",
-                "latex": "108\\div3.6=30"
-              },
-              {
-                "type": "text",
-                "text": " m/s."
-              }
-            ]
-          }
-        ],
-        "solution": [
-          {
-            "position": 1,
-            "content": [
-              {
-                "type": "text",
-                "text": "Cheetah: 30 m/s, so 300 m in 10 s."
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 1
-          },
-          {
-            "position": 2,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "300-100=200"
-              }
-            ],
-            "mark_type": "A",
-            "mark_value": 1
-          }
-        ]
-      },
-      {
-        "position": 3,
-        "label": "c",
-        "prompt": [
-          {
-            "type": "text",
-            "text": "How many seconds does the cheetah take to run 100 m? Give your answer as a fraction."
-          }
-        ],
-        "marks": 1,
-        "primary_outcome": "4.2",
-        "secondary_outcomes": [],
-        "response": {
-          "type": "algebraic_expression",
-          "comparison_mode": "symbolic_equivalence",
-          "canonical_expression": "10/3",
-          "canonical_latex": "\\frac{10}{3}",
-          "variables": [],
-          "domain_constraints": [],
-          "accepted_equivalents": [],
-          "checker_config": {
-            "form": "simplest_fraction"
-          }
-        },
-        "hints": [
-          {
-            "stage": 1,
-            "content": [
-              {
-                "type": "text",
-                "text": "Time = distance "
+                "text": "Time "
               },
               {
                 "type": "inline_math",
-                "latex": "\\div"
+                "latex": "=\\frac{12}{18}+\\frac{12}{6}=\\frac{2}{3}+2=\\frac{8}{3}"
               },
               {
                 "type": "text",
-                "text": " speed."
-              }
-            ]
-          },
-          {
-            "stage": 2,
-            "content": [
-              {
-                "type": "inline_math",
-                "latex": "100\\div30"
-              },
-              {
-                "type": "text",
-                "text": "."
-              }
-            ]
-          }
-        ],
-        "solution": [
-          {
-            "position": 1,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "\\frac{100}{30}=\\frac{10}{3}"
-              }
-            ],
-            "mark_type": "B",
-            "mark_value": 1
-          }
-        ]
-      }
-    ],
-    "total_marks": 5,
-    "assets": [],
-    "provenance": {
-      "authoring_method": "original_generated",
-      "style_references": [
-        "Approved December maths pilot",
-        "Singapore Sec 2 Express end-of-year paper style (structure only; no items copied)"
-      ],
-      "created_at": "2026-12-15T00:00:00Z",
-      "authored_by": "Claude",
-      "reviewed_at": null,
-      "reviewed_by": null,
-      "review_notes": null
-    }
-  },
-  {
-    "schema_version": "1.0.0",
-    "revision": 1,
-    "stable_key": "n4-l5-720",
-    "bank_key": "g3-sec1-n4-v1",
-    "curriculum_version": "g3_math_v1_draft",
-    "school_level": "secondary_1",
-    "topic_code": "N4",
-    "primary_outcome": "4.2",
-    "title": "A train and two walkers",
-    "difficulty": 5,
-    "calculator_allowed": false,
-    "question_type": "structured",
-    "status": "draft",
-    "stem": [
-      {
-        "type": "text",
-        "text": "A train 240 m long travels along a straight track at a constant speed. Two people walk beside the track at the same speed, one in the same direction as the train and one towards it. The train takes 12 seconds to pass the first walker and 10 seconds to pass the second."
-      }
-    ],
-    "parts": [
-      {
-        "position": 1,
-        "label": "a",
-        "prompt": [
-          {
-            "type": "text",
-            "text": "Find the speed of the train, in m/s."
-          }
-        ],
-        "marks": 4,
-        "primary_outcome": "4.2",
-        "secondary_outcomes": [],
-        "response": {
-          "type": "numeric",
-          "comparison_mode": "exact_numeric",
-          "canonical_answer": "22",
-          "canonical_latex": "22",
-          "accepted_answers": [],
-          "absolute_tolerance": null,
-          "rounding_precision": null,
-          "unit": {
-            "canonical": "m/s",
-            "accepted": [
-              "m/s"
-            ],
-            "required": false
-          }
-        },
-        "hints": [
-          {
-            "stage": 1,
-            "content": [
-              {
-                "type": "text",
-                "text": "Passing a walker, the train must gain 240 m on them. Against the first walker it gains "
-              },
-              {
-                "type": "inline_math",
-                "latex": "(v-w)"
-              },
-              {
-                "type": "text",
-                "text": " m/s; against the second it gains "
-              },
-              {
-                "type": "inline_math",
-                "latex": "(v+w)"
-              },
-              {
-                "type": "text",
-                "text": " m/s."
-              }
-            ]
-          },
-          {
-            "stage": 2,
-            "content": [
-              {
-                "type": "text",
-                "text": "So "
-              },
-              {
-                "type": "inline_math",
-                "latex": "v-w=240\\div12"
-              },
-              {
-                "type": "text",
-                "text": " and "
-              },
-              {
-                "type": "inline_math",
-                "latex": "v+w=240\\div10"
-              },
-              {
-                "type": "text",
-                "text": ". Add the two equations."
-              }
-            ]
-          }
-        ],
-        "solution": [
-          {
-            "position": 1,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "v-w=20"
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 1
-          },
-          {
-            "position": 2,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "v+w=24"
+                "text": " hours."
               }
             ],
             "mark_type": "M",
@@ -1452,26 +592,15 @@
             "content": [
               {
                 "type": "text",
-                "text": "Adding: "
+                "text": "Average speed "
               },
               {
                 "type": "inline_math",
-                "latex": "2v=44"
+                "latex": "=24\\div\\frac{8}{3}=9"
               },
               {
                 "type": "text",
-                "text": "."
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 1
-          },
-          {
-            "position": 4,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "v=22"
+                "text": " km/h"
               }
             ],
             "mark_type": "A",
@@ -1485,435 +614,33 @@
         "prompt": [
           {
             "type": "text",
-            "text": "Change the train's speed to km/h."
-          }
-        ],
-        "marks": 2,
-        "primary_outcome": "4.2",
-        "secondary_outcomes": [],
-        "response": {
-          "type": "numeric",
-          "comparison_mode": "exact_numeric",
-          "canonical_answer": "79.2",
-          "canonical_latex": "79.2",
-          "accepted_answers": [],
-          "absolute_tolerance": null,
-          "rounding_precision": null,
-          "unit": {
-            "canonical": "km/h",
-            "accepted": [
-              "km/h"
-            ],
-            "required": false
-          }
-        },
-        "hints": [
-          {
-            "stage": 1,
-            "content": [
-              {
-                "type": "text",
-                "text": "Multiply m/s by 3.6."
-              }
-            ]
-          },
-          {
-            "stage": 2,
-            "content": [
-              {
-                "type": "inline_math",
-                "latex": "22\\times3.6"
-              },
-              {
-                "type": "text",
-                "text": "."
-              }
-            ]
-          }
-        ],
-        "solution": [
-          {
-            "position": 1,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "22\\times3.6"
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 1
-          },
-          {
-            "position": 2,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "79.2"
-              }
-            ],
-            "mark_type": "A",
-            "mark_value": 1
-          }
-        ]
-      },
-      {
-        "position": 3,
-        "label": "c",
-        "prompt": [
-          {
-            "type": "text",
-            "text": "Find the walkers' speed, in km/h."
-          }
-        ],
-        "marks": 1,
-        "primary_outcome": "4.2",
-        "secondary_outcomes": [],
-        "response": {
-          "type": "numeric",
-          "comparison_mode": "exact_numeric",
-          "canonical_answer": "7.2",
-          "canonical_latex": "7.2",
-          "accepted_answers": [],
-          "absolute_tolerance": null,
-          "rounding_precision": null,
-          "unit": {
-            "canonical": "km/h",
-            "accepted": [
-              "km/h"
-            ],
-            "required": false
-          }
-        },
-        "hints": [
-          {
-            "stage": 1,
-            "content": [
-              {
-                "type": "text",
-                "text": "The walkers move at "
-              },
-              {
-                "type": "inline_math",
-                "latex": "24-22=2"
-              },
-              {
-                "type": "text",
-                "text": " m/s."
-              }
-            ]
-          },
-          {
-            "stage": 2,
-            "content": [
-              {
-                "type": "text",
-                "text": "Multiply by 3.6."
-              }
-            ]
-          }
-        ],
-        "solution": [
-          {
-            "position": 1,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "2\\times3.6=7.2"
-              }
-            ],
-            "mark_type": "B",
-            "mark_value": 1
-          }
-        ]
-      }
-    ],
-    "total_marks": 7,
-    "assets": [],
-    "provenance": {
-      "authoring_method": "original_generated",
-      "style_references": [
-        "Approved December maths pilot",
-        "Singapore Sec 2 Express end-of-year paper style (structure only; no items copied)"
-      ],
-      "created_at": "2026-12-15T00:00:00Z",
-      "authored_by": "Claude",
-      "reviewed_at": null,
-      "reviewed_by": null,
-      "review_notes": null
-    }
-  },
-  {
-    "schema_version": "1.0.0",
-    "revision": 1,
-    "stable_key": "n4-l4-721",
-    "bank_key": "g3-sec1-n4-v1",
-    "curriculum_version": "g3_math_v1_draft",
-    "school_level": "secondary_1",
-    "topic_code": "N4",
-    "primary_outcome": "4.3",
-    "title": "A boat on a river",
-    "difficulty": 4,
-    "calculator_allowed": false,
-    "question_type": "structured",
-    "status": "draft",
-    "stem": [
-      {
-        "type": "text",
-        "text": "A river flows at 3 km/h. A boat that moves at "
-      },
-      {
-        "type": "inline_math",
-        "latex": "b"
-      },
-      {
-        "type": "text",
-        "text": " km/h in still water travels 30 km downstream in 2 hours."
-      }
-    ],
-    "parts": [
-      {
-        "position": 1,
-        "label": "a",
-        "prompt": [
-          {
-            "type": "text",
-            "text": "Find "
+            "text": "On another day, Ali cycles "
           },
           {
             "type": "inline_math",
-            "latex": "b"
+            "latex": "x"
+          },
+          {
+            "type": "text",
+            "text": " km before leaving the bicycle, and Ben arrives 40 minutes after Ali. Find "
+          },
+          {
+            "type": "inline_math",
+            "latex": "x"
           },
           {
             "type": "text",
             "text": "."
           }
         ],
-        "marks": 2,
-        "primary_outcome": "4.3",
+        "marks": 4,
+        "primary_outcome": "4.1",
         "secondary_outcomes": [],
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "12",
-          "canonical_latex": "12",
-          "accepted_answers": [],
-          "absolute_tolerance": null,
-          "rounding_precision": null,
-          "unit": {
-            "canonical": "km/h",
-            "accepted": [
-              "km/h"
-            ],
-            "required": false
-          }
-        },
-        "hints": [
-          {
-            "stage": 1,
-            "content": [
-              {
-                "type": "text",
-                "text": "Downstream, the current adds to the boat's speed."
-              }
-            ]
-          },
-          {
-            "stage": 2,
-            "content": [
-              {
-                "type": "inline_math",
-                "latex": "b+3=30\\div2"
-              },
-              {
-                "type": "text",
-                "text": "."
-              }
-            ]
-          }
-        ],
-        "solution": [
-          {
-            "position": 1,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "b+3=15"
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 1
-          },
-          {
-            "position": 2,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "b=12"
-              }
-            ],
-            "mark_type": "A",
-            "mark_value": 1
-          }
-        ]
-      },
-      {
-        "position": 2,
-        "label": "b",
-        "prompt": [
-          {
-            "type": "text",
-            "text": "How many minutes does the boat take to travel the 30 km back upstream?"
-          }
-        ],
-        "marks": 3,
-        "primary_outcome": "4.3",
-        "secondary_outcomes": [],
-        "response": {
-          "type": "numeric",
-          "comparison_mode": "exact_numeric",
-          "canonical_answer": "200",
-          "canonical_latex": "200",
-          "accepted_answers": [],
-          "absolute_tolerance": null,
-          "rounding_precision": null,
-          "unit": {
-            "canonical": "minutes",
-            "accepted": [
-              "minutes"
-            ],
-            "required": false
-          }
-        },
-        "hints": [
-          {
-            "stage": 1,
-            "content": [
-              {
-                "type": "text",
-                "text": "Upstream, the current slows the boat: "
-              },
-              {
-                "type": "inline_math",
-                "latex": "12-3=9"
-              },
-              {
-                "type": "text",
-                "text": " km/h."
-              }
-            ]
-          },
-          {
-            "stage": 2,
-            "content": [
-              {
-                "type": "inline_math",
-                "latex": "30\\div9"
-              },
-              {
-                "type": "text",
-                "text": " hours, then change to minutes."
-              }
-            ]
-          }
-        ],
-        "solution": [
-          {
-            "position": 1,
-            "content": [
-              {
-                "type": "text",
-                "text": "Upstream speed "
-              },
-              {
-                "type": "inline_math",
-                "latex": "=9"
-              },
-              {
-                "type": "text",
-                "text": " km/h."
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 1
-          },
-          {
-            "position": 2,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "30\\div9=\\frac{10}{3}\\text{ h}"
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 1
-          },
-          {
-            "position": 3,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "\\frac{10}{3}\\times60=200"
-              }
-            ],
-            "mark_type": "A",
-            "mark_value": 1
-          }
-        ]
-      }
-    ],
-    "total_marks": 5,
-    "assets": [],
-    "provenance": {
-      "authoring_method": "original_generated",
-      "style_references": [
-        "Approved December maths pilot",
-        "Singapore Sec 2 Express end-of-year paper style (structure only; no items copied)"
-      ],
-      "created_at": "2026-12-15T00:00:00Z",
-      "authored_by": "Claude",
-      "reviewed_at": null,
-      "reviewed_by": null,
-      "review_notes": null
-    }
-  },
-  {
-    "schema_version": "1.0.0",
-    "revision": 1,
-    "stable_key": "n4-l5-722",
-    "bank_key": "g3-sec1-n4-v1",
-    "curriculum_version": "g3_math_v1_draft",
-    "school_level": "secondary_1",
-    "topic_code": "N4",
-    "primary_outcome": "4.3",
-    "title": "A forgotten book",
-    "difficulty": 5,
-    "calculator_allowed": false,
-    "question_type": "structured",
-    "status": "draft",
-    "stem": [
-      {
-        "type": "text",
-        "text": "Siti leaves home at 7:00 am and walks to school at 4 km/h. Her brother leaves home at 7:30 am on his bicycle at 12 km/h to bring her a book she forgot. When he reaches her, he gives her the book and at once cycles home at the same speed."
-      }
-    ],
-    "parts": [
-      {
-        "position": 1,
-        "label": "a",
-        "prompt": [
-          {
-            "type": "text",
-            "text": "How far from home does he catch up with Siti, in km?"
-          }
-        ],
-        "marks": 3,
-        "primary_outcome": "4.3",
-        "secondary_outcomes": [],
-        "response": {
-          "type": "numeric",
-          "comparison_mode": "exact_numeric",
-          "canonical_answer": "3",
-          "canonical_latex": "3",
+          "canonical_answer": "15",
+          "canonical_latex": "15",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
@@ -1931,23 +658,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Let Siti walk for "
-              },
-              {
-                "type": "inline_math",
-                "latex": "t"
-              },
-              {
-                "type": "text",
-                "text": " hours. Her brother cycles for "
-              },
-              {
-                "type": "inline_math",
-                "latex": "(t-0.5)"
-              },
-              {
-                "type": "text",
-                "text": " hours."
+                "text": "Every kilometre that Ali cycles, Ben has to walk. How much more time does a kilometre take on foot than by bicycle?"
               }
             ]
           },
@@ -1956,15 +667,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Solve "
-              },
-              {
-                "type": "inline_math",
-                "latex": "4t=12(t-0.5)"
-              },
-              {
-                "type": "text",
-                "text": "."
+                "text": "Compare with the equal-arrival case: moving the drop-off point 1 km further on gains Ali time and costs Ben time."
               }
             ]
           }
@@ -1974,8 +677,24 @@
             "position": 1,
             "content": [
               {
-                "type": "display_math",
-                "latex": "4t=12t-6"
+                "type": "text",
+                "text": "Ali's time: "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\frac{x}{18}+\\frac{24-x}{6}"
+              },
+              {
+                "type": "text",
+                "text": ". Ben's time: "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\frac{x}{6}+\\frac{24-x}{18}"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ],
             "mark_type": "M",
@@ -1985,8 +704,24 @@
             "position": 2,
             "content": [
               {
-                "type": "display_math",
-                "latex": "t=0.75"
+                "type": "text",
+                "text": "Ben's time "
+              },
+              {
+                "type": "inline_math",
+                "latex": "-"
+              },
+              {
+                "type": "text",
+                "text": " Ali's time "
+              },
+              {
+                "type": "inline_math",
+                "latex": "=\\frac{2x}{9}-\\frac{8}{3}"
+              },
+              {
+                "type": "text",
+                "text": " hours."
               }
             ],
             "mark_type": "M",
@@ -1996,8 +731,153 @@
             "position": 3,
             "content": [
               {
-                "type": "display_math",
-                "latex": "4\\times0.75=3"
+                "type": "inline_math",
+                "latex": "\\frac{2x}{9}-\\frac{8}{3}=\\frac{2}{3}"
+              },
+              {
+                "type": "text",
+                "text": ", so "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\frac{2x}{9}=\\frac{10}{3}"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 4,
+            "content": [
+              {
+                "type": "inline_math",
+                "latex": "x=15"
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
+      }
+    ],
+    "total_marks": 7,
+    "assets": [],
+    "provenance": {
+      "authoring_method": "original_generated",
+      "style_references": [
+        "Approved December maths pilot",
+        "Singapore Sec 2 Express end-of-year paper style (structure only; no items copied)"
+      ],
+      "created_at": "2026-12-15T00:00:00Z",
+      "authored_by": "Claude",
+      "reviewed_at": null,
+      "reviewed_by": null,
+      "review_notes": "Rewritten on 20 Dec 2026 (stage 3, round 2) to be a genuine hard question; needs re-approval before publishing."
+    }
+  },
+  {
+    "schema_version": "1.0.0",
+    "revision": 1,
+    "stable_key": "n4-l5-718",
+    "bank_key": "g3-sec1-n4-v1",
+    "curriculum_version": "g3_math_v1_draft",
+    "school_level": "secondary_1",
+    "topic_code": "N4",
+    "primary_outcome": "4.1",
+    "title": "A pump that rests",
+    "difficulty": 5,
+    "calculator_allowed": false,
+    "question_type": "structured",
+    "status": "draft",
+    "stem": [
+      {
+        "type": "text",
+        "text": "An empty tank is 1 m deep. A pump runs for 3 minutes, then rests for 1 minute, then runs for 3 minutes, rests for 1 minute, and so on. While the pump runs, the water level rises at 5 cm per minute. While it rests, a leak makes the level fall at 2 cm per minute."
+      }
+    ],
+    "parts": [
+      {
+        "position": 1,
+        "label": "a",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "Find the average rate at which the water level rises over one 4-minute cycle, in cm per minute."
+          }
+        ],
+        "marks": 2,
+        "primary_outcome": "4.1",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "3.25",
+          "canonical_latex": "3.25",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": {
+            "canonical": "cm per minute",
+            "accepted": [
+              "cm per minute"
+            ],
+            "required": false
+          }
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Find the change in level over one whole cycle."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Divide by the length of the cycle."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "One cycle: "
+              },
+              {
+                "type": "inline_math",
+                "latex": "+15-2=13"
+              },
+              {
+                "type": "text",
+                "text": " cm."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "inline_math",
+                "latex": "13\\div4=3.25"
+              },
+              {
+                "type": "text",
+                "text": " cm per minute"
               }
             ],
             "mark_type": "A",
@@ -2011,17 +891,149 @@
         "prompt": [
           {
             "type": "text",
-            "text": "How many minutes after 7:00 am does her brother get back home?"
+            "text": "How many minutes after the start is the tank first full?"
           }
         ],
-        "marks": 2,
-        "primary_outcome": "4.3",
+        "marks": 3,
+        "primary_outcome": "4.1",
         "secondary_outcomes": [],
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "60",
-          "canonical_latex": "60",
+          "canonical_answer": "29.8",
+          "canonical_latex": "29.8",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": {
+            "canonical": "minutes",
+            "accepted": [
+              "minutes"
+            ],
+            "required": false
+          }
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "inline_math",
+                "latex": "100\\div3.25"
+              },
+              {
+                "type": "text",
+                "text": " is not the answer. Where in a cycle is the level highest?"
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "The tank fills during a running spell. Find the last complete cycle before the level can reach 100 cm."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "After "
+              },
+              {
+                "type": "inline_math",
+                "latex": "k"
+              },
+              {
+                "type": "text",
+                "text": " complete cycles the level is "
+              },
+              {
+                "type": "inline_math",
+                "latex": "13k"
+              },
+              {
+                "type": "text",
+                "text": " cm, and the next running spell lifts it to at most "
+              },
+              {
+                "type": "inline_math",
+                "latex": "13k+15"
+              },
+              {
+                "type": "text",
+                "text": " cm."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "inline_math",
+                "latex": "13k+15\\ge100"
+              },
+              {
+                "type": "text",
+                "text": " first when "
+              },
+              {
+                "type": "inline_math",
+                "latex": "k=7"
+              },
+              {
+                "type": "text",
+                "text": ": after 28 minutes the level is 91 cm (after 6 cycles it is 78 cm and only reaches 93 cm)."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 3,
+            "content": [
+              {
+                "type": "text",
+                "text": "9 cm more takes "
+              },
+              {
+                "type": "inline_math",
+                "latex": "9\\div5=1.8"
+              },
+              {
+                "type": "text",
+                "text": " minutes: full after 29.8 minutes."
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
+      },
+      {
+        "position": 3,
+        "label": "c",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "Suppose instead that the pump runs for 2 minutes and rests for 2 minutes in each cycle, with the same rates. How many minutes after the start is the tank first full?"
+          }
+        ],
+        "marks": 2,
+        "primary_outcome": "4.1",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "62",
+          "canonical_latex": "62",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
@@ -2039,7 +1051,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "He catches her at 7:45 am. The ride back is the same as the ride out."
+                "text": "Find the change in level over one 4-minute cycle, and the highest level reached during a cycle."
               }
             ]
           },
@@ -2048,7 +1060,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "He rode out for 15 minutes."
+                "text": "Use the same method as in part (b)."
               }
             ]
           }
@@ -2059,7 +1071,31 @@
             "content": [
               {
                 "type": "text",
-                "text": "Out: 7:30 to 7:45; back: another 15 minutes."
+                "text": "Each cycle gains "
+              },
+              {
+                "type": "inline_math",
+                "latex": "10-4=6"
+              },
+              {
+                "type": "text",
+                "text": " cm, and a running spell adds up to 10 cm: "
+              },
+              {
+                "type": "inline_math",
+                "latex": "6k+10\\ge100"
+              },
+              {
+                "type": "text",
+                "text": " first when "
+              },
+              {
+                "type": "inline_math",
+                "latex": "k=15"
+              },
+              {
+                "type": "text",
+                "text": ", after 60 minutes, at 90 cm."
               }
             ],
             "mark_type": "M",
@@ -2070,7 +1106,242 @@
             "content": [
               {
                 "type": "text",
-                "text": "He is home at 8:00 am, 60 minutes after 7:00."
+                "text": "10 cm more takes 2 minutes: full after 62 minutes."
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
+      }
+    ],
+    "total_marks": 7,
+    "assets": [],
+    "provenance": {
+      "authoring_method": "original_generated",
+      "style_references": [
+        "Approved December maths pilot",
+        "Singapore Sec 2 Express end-of-year paper style (structure only; no items copied)"
+      ],
+      "created_at": "2026-12-15T00:00:00Z",
+      "authored_by": "Claude",
+      "reviewed_at": null,
+      "reviewed_by": null,
+      "review_notes": "Rewritten on 20 Dec 2026 (stage 3, round 2) to be a genuine hard question; needs re-approval before publishing."
+    }
+  },
+  {
+    "schema_version": "1.0.0",
+    "revision": 1,
+    "stable_key": "n4-l4-719",
+    "bank_key": "g3-sec1-n4-v1",
+    "curriculum_version": "g3_math_v1_draft",
+    "school_level": "secondary_1",
+    "topic_code": "N4",
+    "primary_outcome": "4.2",
+    "title": "An echo from a cliff",
+    "difficulty": 4,
+    "calculator_allowed": false,
+    "question_type": "structured",
+    "status": "draft",
+    "stem": [
+      {
+        "type": "text",
+        "text": "A car drives straight towards a tall cliff at a constant 72 km/h. The driver sounds the horn once and hears its echo from the cliff exactly 4 seconds later. Sound travels at 340 m/s."
+      }
+    ],
+    "parts": [
+      {
+        "position": 1,
+        "label": "a",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "How many metres does the car travel in the 4 seconds?"
+          }
+        ],
+        "marks": 2,
+        "primary_outcome": "4.2",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "80",
+          "canonical_latex": "80",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": {
+            "canonical": "m",
+            "accepted": [
+              "m"
+            ],
+            "required": false
+          }
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Change 72 km/h into m/s."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Divide by 3.6."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "inline_math",
+                "latex": "72"
+              },
+              {
+                "type": "text",
+                "text": " km/h "
+              },
+              {
+                "type": "inline_math",
+                "latex": "=72\\,000\\div3600=20"
+              },
+              {
+                "type": "text",
+                "text": " m/s"
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "inline_math",
+                "latex": "20\\times4=80"
+              },
+              {
+                "type": "text",
+                "text": " m"
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
+      },
+      {
+        "position": 2,
+        "label": "b",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "How far from the cliff was the car when the horn was sounded, in m?"
+          }
+        ],
+        "marks": 2,
+        "primary_outcome": "4.2",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "720",
+          "canonical_latex": "720",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": {
+            "canonical": "m",
+            "accepted": [
+              "m"
+            ],
+            "required": false
+          }
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "The sound travels to the cliff and back, but the car does not stay still."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "The sound goes to the cliff, then back to where the car is 4 seconds later."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "In 4 s the sound travels "
+              },
+              {
+                "type": "inline_math",
+                "latex": "340\\times4=1360"
+              },
+              {
+                "type": "text",
+                "text": " m: out "
+              },
+              {
+                "type": "inline_math",
+                "latex": "d"
+              },
+              {
+                "type": "text",
+                "text": " m and back "
+              },
+              {
+                "type": "inline_math",
+                "latex": "(d-80)"
+              },
+              {
+                "type": "text",
+                "text": " m."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "inline_math",
+                "latex": "2d-80=1360"
+              },
+              {
+                "type": "text",
+                "text": ", so "
+              },
+              {
+                "type": "inline_math",
+                "latex": "d=720"
+              },
+              {
+                "type": "text",
+                "text": " m"
               }
             ],
             "mark_type": "A",
@@ -2084,10 +1355,464 @@
         "prompt": [
           {
             "type": "text",
-            "text": "School is 5 km from home. Suppose instead that he had given Siti a ride to school from the meeting point, at 12 km/h. How many minutes earlier would she reach school than if she walked all the way?"
+            "text": "How far from the cliff is the car when the driver hears the echo, in m?"
           }
         ],
-        "marks": 3,
+        "marks": 1,
+        "primary_outcome": "4.2",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "640",
+          "canonical_latex": "640",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": {
+            "canonical": "m",
+            "accepted": [
+              "m"
+            ],
+            "required": false
+          }
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Use your answers to (a) and (b)."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "The car has moved closer."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "inline_math",
+                "latex": "720-80=640"
+              },
+              {
+                "type": "text",
+                "text": " m"
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
+      }
+    ],
+    "total_marks": 5,
+    "assets": [],
+    "provenance": {
+      "authoring_method": "original_generated",
+      "style_references": [
+        "Approved December maths pilot",
+        "Singapore Sec 2 Express end-of-year paper style (structure only; no items copied)"
+      ],
+      "created_at": "2026-12-15T00:00:00Z",
+      "authored_by": "Claude",
+      "reviewed_at": null,
+      "reviewed_by": null,
+      "review_notes": "Rewritten on 20 Dec 2026 (stage 3, round 2) to be a genuine hard question; needs re-approval before publishing."
+    }
+  },
+  {
+    "schema_version": "1.0.0",
+    "revision": 1,
+    "stable_key": "n4-l5-720",
+    "bank_key": "g3-sec1-n4-v1",
+    "curriculum_version": "g3_math_v1_draft",
+    "school_level": "secondary_1",
+    "topic_code": "N4",
+    "primary_outcome": "4.2",
+    "title": "Two trains passing",
+    "difficulty": 5,
+    "calculator_allowed": false,
+    "question_type": "structured",
+    "status": "draft",
+    "stem": [
+      {
+        "type": "text",
+        "text": "Two trains run on parallel tracks at constant speeds. Train "
+      },
+      {
+        "type": "inline_math",
+        "latex": "P"
+      },
+      {
+        "type": "text",
+        "text": " is 150 m long and train "
+      },
+      {
+        "type": "inline_math",
+        "latex": "Q"
+      },
+      {
+        "type": "text",
+        "text": " is 120 m long. When they travel in opposite directions, they take 9 seconds to pass each other completely, from the moment their fronts meet until their rears separate. When they travel in the same direction, the faster train takes 45 seconds to overtake the slower one completely, from the moment its front reaches the slower train's rear until its rear passes the slower train's front."
+      }
+    ],
+    "parts": [
+      {
+        "position": 1,
+        "label": "a",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "Find the speed of the faster train, in km/h."
+          }
+        ],
+        "marks": 4,
+        "primary_outcome": "4.2",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "64.8",
+          "canonical_latex": "64.8",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": {
+            "canonical": "km/h",
+            "accepted": [
+              "km/h"
+            ],
+            "required": false
+          }
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "In each case, how far does one train move relative to the other?"
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Relative to each other the trains move "
+              },
+              {
+                "type": "inline_math",
+                "latex": "150+120"
+              },
+              {
+                "type": "text",
+                "text": " m in both cases. This gives the sum and the difference of the speeds."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "In both cases the trains move "
+              },
+              {
+                "type": "inline_math",
+                "latex": "150+120=270"
+              },
+              {
+                "type": "text",
+                "text": " m relative to each other."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Opposite directions: sum of speeds "
+              },
+              {
+                "type": "inline_math",
+                "latex": "=270\\div9=30"
+              },
+              {
+                "type": "text",
+                "text": " m/s. Same direction: difference "
+              },
+              {
+                "type": "inline_math",
+                "latex": "=270\\div45=6"
+              },
+              {
+                "type": "text",
+                "text": " m/s."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 3,
+            "content": [
+              {
+                "type": "text",
+                "text": "Faster train "
+              },
+              {
+                "type": "inline_math",
+                "latex": "=(30+6)\\div2=18"
+              },
+              {
+                "type": "text",
+                "text": " m/s."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 4,
+            "content": [
+              {
+                "type": "inline_math",
+                "latex": "18\\times3.6=64.8"
+              },
+              {
+                "type": "text",
+                "text": " km/h"
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
+      },
+      {
+        "position": 2,
+        "label": "b",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "Find the speed of the slower train, in km/h."
+          }
+        ],
+        "marks": 2,
+        "primary_outcome": "4.2",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "43.2",
+          "canonical_latex": "43.2",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": {
+            "canonical": "km/h",
+            "accepted": [
+              "km/h"
+            ],
+            "required": false
+          }
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Use the sum or the difference of the speeds."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Change m/s to km/h by multiplying by 3.6."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Slower train "
+              },
+              {
+                "type": "inline_math",
+                "latex": "=30-18=12"
+              },
+              {
+                "type": "text",
+                "text": " m/s"
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "inline_math",
+                "latex": "12\\times3.6=43.2"
+              },
+              {
+                "type": "text",
+                "text": " km/h"
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
+      },
+      {
+        "position": 3,
+        "label": "c",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "How far does the faster train travel while it overtakes the slower one, in km?"
+          }
+        ],
+        "marks": 1,
+        "primary_outcome": "4.2",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "0.81",
+          "canonical_latex": "0.81",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": {
+            "canonical": "km",
+            "accepted": [
+              "km"
+            ],
+            "required": false
+          }
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "The overtaking takes 45 seconds."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Change metres to kilometres."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "inline_math",
+                "latex": "18\\times45=810"
+              },
+              {
+                "type": "text",
+                "text": " m "
+              },
+              {
+                "type": "inline_math",
+                "latex": "=0.81"
+              },
+              {
+                "type": "text",
+                "text": " km"
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
+      }
+    ],
+    "total_marks": 7,
+    "assets": [],
+    "provenance": {
+      "authoring_method": "original_generated",
+      "style_references": [
+        "Approved December maths pilot",
+        "Singapore Sec 2 Express end-of-year paper style (structure only; no items copied)"
+      ],
+      "created_at": "2026-12-15T00:00:00Z",
+      "authored_by": "Claude",
+      "reviewed_at": null,
+      "reviewed_by": null,
+      "review_notes": "Rewritten on 20 Dec 2026 (stage 3, round 2) to be a genuine hard question; needs re-approval before publishing."
+    }
+  },
+  {
+    "schema_version": "1.0.0",
+    "revision": 1,
+    "stable_key": "n4-l4-721",
+    "bank_key": "g3-sec1-n4-v1",
+    "curriculum_version": "g3_math_v1_draft",
+    "school_level": "secondary_1",
+    "topic_code": "N4",
+    "primary_outcome": "4.3",
+    "title": "A hat in the river",
+    "difficulty": 4,
+    "calculator_allowed": false,
+    "question_type": "structured",
+    "status": "draft",
+    "stem": [
+      {
+        "type": "text",
+        "text": "A rower is rowing upstream on a river that flows at a constant speed. As he passes under a bridge, his hat falls into the water and floats away with the current. 20 minutes later he notices, turns round at once and rows downstream, keeping his speed relative to the water the same as before. He catches up with the hat 2 km downstream of the bridge."
+      }
+    ],
+    "parts": [
+      {
+        "position": 1,
+        "label": "a",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "How many minutes after turning round does he reach the hat?"
+          }
+        ],
+        "marks": 2,
         "primary_outcome": "4.3",
         "secondary_outcomes": [],
         "response": {
@@ -2112,7 +1837,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "From the meeting point, 2 km are left."
+                "text": "Imagine watching from a raft floating with the water. How do the hat and the rower move, seen from the raft?"
               }
             ]
           },
@@ -2121,7 +1846,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Compare 2 km at 4 km/h with 2 km at 12 km/h."
+                "text": "Relative to the water, the hat stays still and the rower moves away from it and back at the same speed."
               }
             ]
           }
@@ -2132,23 +1857,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Walking: "
-              },
-              {
-                "type": "inline_math",
-                "latex": "2\\div4=0.5"
-              },
-              {
-                "type": "text",
-                "text": " h "
-              },
-              {
-                "type": "inline_math",
-                "latex": "=30"
-              },
-              {
-                "type": "text",
-                "text": " min."
+                "text": "Relative to the water the hat does not move, and the rower moves at the same speed away from it and back towards it."
               }
             ],
             "mark_type": "M",
@@ -2159,23 +1868,88 @@
             "content": [
               {
                 "type": "text",
-                "text": "Riding: "
+                "text": "So coming back takes as long as going away: 20 minutes."
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
+      },
+      {
+        "position": 2,
+        "label": "b",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "Find the speed of the current, in km/h."
+          }
+        ],
+        "marks": 3,
+        "primary_outcome": "4.3",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "3",
+          "canonical_latex": "3",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": {
+            "canonical": "km/h",
+            "accepted": [
+              "km/h"
+            ],
+            "required": false
+          }
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "How long has the hat been floating when he picks it up?"
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "The hat moves only with the current."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "The hat floats from the moment it falls until he reaches it: "
               },
               {
                 "type": "inline_math",
-                "latex": "2\\div12=\\frac{1}{6}"
+                "latex": "20+20=40"
               },
               {
                 "type": "text",
-                "text": " h "
-              },
-              {
-                "type": "inline_math",
-                "latex": "=10"
-              },
+                "text": " minutes."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
               {
                 "type": "text",
-                "text": " min."
+                "text": "In that time it drifts 2 km with the current."
               }
             ],
             "mark_type": "M",
@@ -2185,8 +1959,626 @@
             "position": 3,
             "content": [
               {
-                "type": "display_math",
-                "latex": "30-10=20"
+                "type": "text",
+                "text": "Current "
+              },
+              {
+                "type": "inline_math",
+                "latex": "=2\\div\\frac{40}{60}=3"
+              },
+              {
+                "type": "text",
+                "text": " km/h"
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
+      }
+    ],
+    "total_marks": 5,
+    "assets": [],
+    "provenance": {
+      "authoring_method": "original_generated",
+      "style_references": [
+        "Approved December maths pilot",
+        "Singapore Sec 2 Express end-of-year paper style (structure only; no items copied)"
+      ],
+      "created_at": "2026-12-15T00:00:00Z",
+      "authored_by": "Claude",
+      "reviewed_at": null,
+      "reviewed_by": null,
+      "review_notes": "Rewritten on 20 Dec 2026 (stage 3, round 2) to be a genuine hard question; needs re-approval before publishing."
+    }
+  },
+  {
+    "schema_version": "1.0.0",
+    "revision": 1,
+    "stable_key": "n4-l5-722",
+    "bank_key": "g3-sec1-n4-v1",
+    "curriculum_version": "g3_math_v1_draft",
+    "school_level": "secondary_1",
+    "topic_code": "N4",
+    "primary_outcome": "4.3",
+    "title": "Winning margins",
+    "difficulty": 5,
+    "calculator_allowed": false,
+    "question_type": "structured",
+    "status": "draft",
+    "stem": [
+      {
+        "type": "text",
+        "text": "In a 100 m race, "
+      },
+      {
+        "type": "inline_math",
+        "latex": "A"
+      },
+      {
+        "type": "text",
+        "text": " beats "
+      },
+      {
+        "type": "inline_math",
+        "latex": "B"
+      },
+      {
+        "type": "text",
+        "text": " by 20 m: when "
+      },
+      {
+        "type": "inline_math",
+        "latex": "A"
+      },
+      {
+        "type": "text",
+        "text": " finishes, "
+      },
+      {
+        "type": "inline_math",
+        "latex": "B"
+      },
+      {
+        "type": "text",
+        "text": " has run 80 m. In another 100 m race, "
+      },
+      {
+        "type": "inline_math",
+        "latex": "B"
+      },
+      {
+        "type": "text",
+        "text": " beats "
+      },
+      {
+        "type": "inline_math",
+        "latex": "C"
+      },
+      {
+        "type": "text",
+        "text": " by 25 m. Each runner always runs at his own constant speed."
+      }
+    ],
+    "parts": [
+      {
+        "position": 1,
+        "label": "a",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "In a 100 m race between "
+          },
+          {
+            "type": "inline_math",
+            "latex": "A"
+          },
+          {
+            "type": "text",
+            "text": " and "
+          },
+          {
+            "type": "inline_math",
+            "latex": "C"
+          },
+          {
+            "type": "text",
+            "text": ", by how many metres does "
+          },
+          {
+            "type": "inline_math",
+            "latex": "A"
+          },
+          {
+            "type": "text",
+            "text": " beat "
+          },
+          {
+            "type": "inline_math",
+            "latex": "C"
+          },
+          {
+            "type": "text",
+            "text": "?"
+          }
+        ],
+        "marks": 3,
+        "primary_outcome": "4.3",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "40",
+          "canonical_latex": "40",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": {
+            "canonical": "m",
+            "accepted": [
+              "m"
+            ],
+            "required": false
+          }
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "The margins do not simply add. Compare speeds instead."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "While "
+              },
+              {
+                "type": "inline_math",
+                "latex": "A"
+              },
+              {
+                "type": "text",
+                "text": " runs 100 m, "
+              },
+              {
+                "type": "inline_math",
+                "latex": "B"
+              },
+              {
+                "type": "text",
+                "text": " runs 80 m. While "
+              },
+              {
+                "type": "inline_math",
+                "latex": "B"
+              },
+              {
+                "type": "text",
+                "text": " runs 80 m, how far does "
+              },
+              {
+                "type": "inline_math",
+                "latex": "C"
+              },
+              {
+                "type": "text",
+                "text": " run?"
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "inline_math",
+                "latex": "B"
+              },
+              {
+                "type": "text",
+                "text": " runs "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\frac{80}{100}"
+              },
+              {
+                "type": "text",
+                "text": " as far as "
+              },
+              {
+                "type": "inline_math",
+                "latex": "A"
+              },
+              {
+                "type": "text",
+                "text": ", and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "C"
+              },
+              {
+                "type": "text",
+                "text": " runs "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\frac{75}{100}"
+              },
+              {
+                "type": "text",
+                "text": " as far as "
+              },
+              {
+                "type": "inline_math",
+                "latex": "B"
+              },
+              {
+                "type": "text",
+                "text": ", in the same time."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "While "
+              },
+              {
+                "type": "inline_math",
+                "latex": "A"
+              },
+              {
+                "type": "text",
+                "text": " runs 100 m, "
+              },
+              {
+                "type": "inline_math",
+                "latex": "C"
+              },
+              {
+                "type": "text",
+                "text": " runs "
+              },
+              {
+                "type": "inline_math",
+                "latex": "100\\times0.8\\times0.75=60"
+              },
+              {
+                "type": "text",
+                "text": " m."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 3,
+            "content": [
+              {
+                "type": "inline_math",
+                "latex": "A"
+              },
+              {
+                "type": "text",
+                "text": " wins by 40 m."
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
+      },
+      {
+        "position": 2,
+        "label": "b",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "In a 200 m race between "
+          },
+          {
+            "type": "inline_math",
+            "latex": "A"
+          },
+          {
+            "type": "text",
+            "text": " and "
+          },
+          {
+            "type": "inline_math",
+            "latex": "B"
+          },
+          {
+            "type": "text",
+            "text": ", by how many metres does "
+          },
+          {
+            "type": "inline_math",
+            "latex": "A"
+          },
+          {
+            "type": "text",
+            "text": " win?"
+          }
+        ],
+        "marks": 2,
+        "primary_outcome": "4.3",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "40",
+          "canonical_latex": "40",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": {
+            "canonical": "m",
+            "accepted": [
+              "m"
+            ],
+            "required": false
+          }
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "The ratio of their speeds stays the same."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "While "
+              },
+              {
+                "type": "inline_math",
+                "latex": "A"
+              },
+              {
+                "type": "text",
+                "text": " runs 200 m, how far does "
+              },
+              {
+                "type": "inline_math",
+                "latex": "B"
+              },
+              {
+                "type": "text",
+                "text": " run?"
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "While "
+              },
+              {
+                "type": "inline_math",
+                "latex": "A"
+              },
+              {
+                "type": "text",
+                "text": " runs 200 m, "
+              },
+              {
+                "type": "inline_math",
+                "latex": "B"
+              },
+              {
+                "type": "text",
+                "text": " runs "
+              },
+              {
+                "type": "inline_math",
+                "latex": "0.8\\times200=160"
+              },
+              {
+                "type": "text",
+                "text": " m."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "inline_math",
+                "latex": "A"
+              },
+              {
+                "type": "text",
+                "text": " wins by 40 m."
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
+      },
+      {
+        "position": 3,
+        "label": "c",
+        "prompt": [
+          {
+            "type": "inline_math",
+            "latex": "A"
+          },
+          {
+            "type": "text",
+            "text": " runs 100 m in 15 seconds. In a 100 m race between "
+          },
+          {
+            "type": "inline_math",
+            "latex": "A"
+          },
+          {
+            "type": "text",
+            "text": " and "
+          },
+          {
+            "type": "inline_math",
+            "latex": "C"
+          },
+          {
+            "type": "text",
+            "text": ", how many seconds after "
+          },
+          {
+            "type": "inline_math",
+            "latex": "A"
+          },
+          {
+            "type": "text",
+            "text": " does "
+          },
+          {
+            "type": "inline_math",
+            "latex": "C"
+          },
+          {
+            "type": "text",
+            "text": " finish?"
+          }
+        ],
+        "marks": 3,
+        "primary_outcome": "4.3",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "10",
+          "canonical_latex": "10",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": {
+            "canonical": "s",
+            "accepted": [
+              "s"
+            ],
+            "required": false
+          }
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Use part (a) to find "
+              },
+              {
+                "type": "inline_math",
+                "latex": "C"
+              },
+              {
+                "type": "text",
+                "text": "'s speed."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "inline_math",
+                "latex": "C"
+              },
+              {
+                "type": "text",
+                "text": " runs 60 m in 15 seconds."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "inline_math",
+                "latex": "C"
+              },
+              {
+                "type": "text",
+                "text": " runs 60 m in 15 s, so "
+              },
+              {
+                "type": "inline_math",
+                "latex": "C"
+              },
+              {
+                "type": "text",
+                "text": "'s speed is 4 m/s."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "inline_math",
+                "latex": "C"
+              },
+              {
+                "type": "text",
+                "text": " takes "
+              },
+              {
+                "type": "inline_math",
+                "latex": "100\\div4=25"
+              },
+              {
+                "type": "text",
+                "text": " s for 100 m."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 3,
+            "content": [
+              {
+                "type": "inline_math",
+                "latex": "25-15=10"
+              },
+              {
+                "type": "text",
+                "text": " s after "
+              },
+              {
+                "type": "inline_math",
+                "latex": "A"
               }
             ],
             "mark_type": "A",
@@ -2207,7 +2599,7 @@
       "authored_by": "Claude",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": null
+      "review_notes": "Rewritten on 20 Dec 2026 (stage 3, round 2) to be a genuine hard question; needs re-approval before publishing."
     }
   }
 ]
