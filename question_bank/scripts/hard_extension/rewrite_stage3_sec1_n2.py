@@ -333,7 +333,7 @@ REWRITES["n2-l5-008"] = (
            ("M", 1, r"$$\frac{t}{2}-\frac{t}{6}=1,\quad\frac{t}{3}=1$$"),
            ("A", 1, r"\(t=3\) hours")], "2")],
     [dec(t008)])
-DIFFICULTY["n2-l5-008"] = 4
+DIFFICULTY["n2-l5-008"] = 3
 
 
 # ------------------------------------------------- 2.3/2.2, d5: juice into water and back, twice
@@ -501,7 +501,7 @@ REWRITES["n2-l5-720"] = (
            r"Use your value of \(y\) from part (b)."],
           [("A", 1, r"\(3\times100=\$300\)")], "600")],
     [5 * x720, 4 * xb, 3 * yb])
-DIFFICULTY["n2-l5-720"] = 4
+DIFFICULTY["n2-l5-720"] = 3
 
 # ------------------------------------------------- 2.3, d4: races, where the ratios multiply
 bea = F(90, 100)          # Bea's distance for each metre Ann runs
@@ -557,6 +557,12 @@ REWRITES["n2-l5-722"] = (
           [("M", 1, r"30 ten-cent, 30 twenty-cent and 10 fifty-cent coins."),
            ("A", 1, r"\(30:30:10=3:3:1\)")], "3:2:1")],
     [sum(best), swap, simplest(*after722)])
+
+# Honest labels after the independent audit (20 Dec 2026), applied with relabel_difficulty.py.
+DIFFICULTY.update({k: 4 for k in ("n2-l5-711", "n2-l5-713", "n2-l5-722")})
+DIFFICULTY.update({k: 3 for k in ("n2-l4-004", "n2-l4-019", "n2-l4-021", "n2-l4-701", "n2-l4-717", "n2-l4-719",
+                                  "n2-l5-001", "n2-l5-003", "n2-l5-005", "n2-l5-008", "n2-l5-720")})
+DIFFICULTY["n2-l4-703"] = 2
 
 
 if __name__ == "__main__":

@@ -135,13 +135,14 @@ def test_blueprint_totals_remain_consistent(bank_root):
 
     # The standard 104-question target plus the mixed-topic pilot question n1-l3-801 and ten
     # hard extension questions, after the December 2026 re-rating of every d3-d5 question and
-    # the stage 3 rewrite (20 Dec 2026) that moved n1-l5-718 and n1-l5-721 to an honest d4.
+    # the stage 3 rewrite and its independent audit (20 Dec 2026), which relabelled nine N1
+    # questions to honest levels.
     assert totals == blueprint["difficulty_distribution"] == {
         "1": 21,
         "2": 58,
-        "3": 34,
-        "4": 16,
-        "5": 6,
+        "3": 39,
+        "4": 15,
+        "5": 2,
     }
     assert sum(row["total"] for row in blueprint["outcome_distribution"]) == 135
 

@@ -26,8 +26,8 @@ from question_bank.content_lint import lint_question
 from question_bank.models import Question
 from question_bank.repository import content_hash
 
-NOTE = ("Rewritten on 20 Dec 2026 (stage 3) to be a genuine d4/d5; needs re-approval "
-        "before publishing.")
+NOTE = ("Rewritten on 20 Dec 2026 (stage 3) and relabelled after an independent audit; "
+        "needs re-approval before publishing.")
 
 
 def solve(pred, values):
@@ -301,13 +301,15 @@ REWRITES["n1-l5-704"] = (
           [("A", 1, r"Any such list repeats every 6 terms, so the 50th term equals the 2nd: 3. Then \(7=3-(\text{first term})\), so the first term is \(-4\).")], "4")],
     [s704[5], s704[99], sum(s704), len([t for t in s704 if t < 0]), first704])
 
-# ------------------------------------------------- 1.1/1.2, d5: the smallest number with as many factors as 1440
-nf = lambda n: len(factors(n))
-sq707 = len([d for d in factors(1440) if is_square(d)])
-small707 = min(n for n in range(1, 1441) if nf(n) == nf(1440))
+# ------------------------------------------------- 1.1/1.2, d5: squares, cubes and sixth powers from 1440
+# (Part (d) used to need the number-of-factors formula, which is outside the Sec 1 syllabus.)
+sq707 = max(d for d in factors(1440) if is_square(d))
+k707 = min(k for k in range(1, 10000) if is_square(1440 * k))
+n707 = min(n for n in range(1, 1000000) if is_square(1440 * n) and is_cube(1440 * n))
+root707 = isqrt(1440 * n707)
 REWRITES["n1-l5-707"] = (
-    "As many factors as 1440",
-    r"This question is about the number 1440 and its factors.",
+    "Squares and cubes from 1440",
+    r"This question is about the number 1440.",
     [part("a", r"Write 1440 as a product of its prime factors, in index notation.", 2, "1.1",
           {"type": "algebraic_expression", "comparison_mode": "prime_factorisation", "canonical_expression": "1440",
            "canonical_latex": r"2^5 \times 3^2 \times 5", "variables": [], "domain_constraints": [], "accepted_equivalents": [],
@@ -316,23 +318,23 @@ REWRITES["n1-l5-707"] = (
            r"\(1440=144\times10\)."],
           [("M", 1, r"\(1440=144\times10=2^4\times3^2\times2\times5\)."),
            ("A", 1, r"$$1440=2^5\times3^2\times5$$")], "2^4*3^2*10"),
-     part("b", r"How many factors does 1440 have? Count 1 and 1440.", 2, "1.2", num(str(nf(1440))),
-          [r"Every factor of 1440 is \(2^a\times3^b\times5^c\). Which values can \(a\), \(b\) and \(c\) take?",
-           r"Multiply the numbers of choices for \(a\), \(b\) and \(c\)."],
-          [("M", 1, r"A factor is \(2^a\times3^b\times5^c\) with \(a=0\) to 5, \(b=0\) to 2, \(c=0\) or 1."),
-           ("A", 1, r"\(6\times3\times2=36\)")], "8"),
-     part("c", r"How many of the factors of 1440 are perfect squares?", 1, "1.2", num(str(sq707)),
+     part("b", r"Find the largest perfect square that is a factor of 1440.", 2, "1.2", num(str(sq707)),
           [r"In a perfect square, every power in the prime factorisation is even.",
-           r"Count the even choices for each prime."],
-          [("A", 1, r"\(a=0,2,4\); \(b=0,2\); \(c=0\): \(3\times2\times1=6\).")], "3"),
-     part("d", r"Find the smallest whole number that has exactly as many factors as 1440.", 3, "1.2", num(str(small707)),
-          [r"From part (b), the number of factors depends only on the powers in the prime factorisation, not on which primes they are.",
-           r"Write 36 as products such as \(6\times3\times2\) or \(3\times3\times2\times2\). For each, put the largest powers on the smallest primes."],
-          [("M", 1, r"\(2^a\times3^b\times5^c\times\cdots\) has \((a+1)(b+1)(c+1)\cdots\) factors, and this must be 36."),
-           ("M", 1, r"Compare: \(2^5\times3^2\times5=1440\), \(2^3\times3^2\times5^2=1800\), \(2^2\times3^2\times5\times7=1260\), \(2^8\times3\times5=3840\); other splits of 36 are larger still."),
-           ("A", 1, r"1260")], "1440")],
-    ["2^5*3^2*5", nf(1440), sq707, small707])
-assert small707 == 1260
+           r"Use the largest even power of each prime that 1440 allows."],
+          [("M", 1, r"Even powers no bigger than those in \(2^5\times3^2\times5\): \(2^4\), \(3^2\) and \(5^0\)."),
+           ("A", 1, r"\(2^4\times3^2=144\)")], "36"),
+     part("c", r"Find the smallest whole number \(k\) for which \(1440k\) is a perfect square.", 1, "1.2", num(str(k707)),
+          [r"Which powers in \(2^5\times3^2\times5\) are odd?",
+           r"Multiply by one more of each prime with an odd power."],
+          [("A", 1, r"The powers of 2 and 5 are odd, so \(k=2\times5=10\).")], "2"),
+     part("d", r"\(n\) is the smallest whole number for which \(1440n\) is both a perfect square and a perfect cube. Find the square root of \(1440n\).", 3, "1.2", num(str(root707)),
+          [r"For a number to be both a square and a cube, what must be true of every power in its prime factorisation?",
+           r"Each power must be a multiple of both 2 and 3."],
+          [("M", 1, r"Every power must be a multiple of 2 and of 3, so a multiple of 6."),
+           ("M", 1, r"Raise each power of \(2^5\times3^2\times5\) to 6: \(1440n=2^6\times3^6\times5^6\) (so \(n=2\times3^4\times5^5\))."),
+           ("A", 1, r"Square root \(=2^3\times3^3\times5^3=30^3=27000\).")], "30")],
+    ["2^5*3^2*5", sq707, k707, root707])
+assert (sq707, k707, root707) == (144, 10, 27000)
 
 # ------------------------------------------------- 1.2, d5: three numbers with equal remainders
 ds = [d for d in range(2, 600) if 398 % d == 437 % d == 554 % d]
@@ -445,7 +447,7 @@ REWRITES["n1-l5-718"] = (
           [("M", 1, r"\(49-1=48=(-2)^5\times(x-1)=-32(x-1)\)."),
            ("A", 1, r"\(x-1=-1.5\), so \(x=-0.5\).")], "2.5")],
     [1, out718, in718])
-DIFFICULTY["n1-l5-718"] = 4
+DIFFICULTY["n1-l5-718"] = 3
 
 # ------------------------------------------------- 1.6, d4: a negative product and a sum above 1
 pairs721 = [(x, y) for x in range(-4, 5) for y in range(-4, 5) if x * y < 0 and x + y > 1]
@@ -469,7 +471,11 @@ REWRITES["n1-l5-721"] = (
            ("M", 1, r"That is 3 pairs with \(x\) positive."),
            ("A", 1, r"Swapping \(x\) and \(y\) gives 3 more: 6 pairs.")], "3")],
     [max(x - y for x, y in pairs721), min(x * y for x, y in pairs721), len(pairs721)])
-DIFFICULTY["n1-l5-721"] = 4
+DIFFICULTY["n1-l5-721"] = 3
+
+# Honest labels after the independent audit (20 Dec 2026), applied with relabel_difficulty.py.
+DIFFICULTY.update({k: 4 for k in ("n1-l5-008", "n1-l5-710", "n1-l5-714", "n1-l5-716")})
+DIFFICULTY.update({k: 3 for k in ("n1-l4-708", "n1-l4-719", "n1-l4-720", "n1-l5-718", "n1-l5-721")})
 
 
 # ================================================= mechanics (pattern of rewrite_sec1.py)

@@ -8,7 +8,7 @@
     "school_level": "secondary_1",
     "topic_code": "N1",
     "primary_outcome": "1.1",
-    "title": "As many factors as 1440",
+    "title": "Squares and cubes from 1440",
     "difficulty": 5,
     "calculator_allowed": false,
     "question_type": "structured",
@@ -16,7 +16,7 @@
     "stem": [
       {
         "type": "text",
-        "text": "This question is about the number 1440 and its factors."
+        "text": "This question is about the number 1440."
       }
     ],
     "parts": [
@@ -104,7 +104,7 @@
         "prompt": [
           {
             "type": "text",
-            "text": "How many factors does 1440 have? Count 1 and 1440."
+            "text": "Find the largest perfect square that is a factor of 1440."
           }
         ],
         "marks": 2,
@@ -113,163 +113,8 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "36",
-          "canonical_latex": "36",
-          "accepted_answers": [],
-          "absolute_tolerance": null,
-          "rounding_precision": null,
-          "unit": null
-        },
-        "hints": [
-          {
-            "stage": 1,
-            "content": [
-              {
-                "type": "text",
-                "text": "Every factor of 1440 is "
-              },
-              {
-                "type": "inline_math",
-                "latex": "2^a\\times3^b\\times5^c"
-              },
-              {
-                "type": "text",
-                "text": ". Which values can "
-              },
-              {
-                "type": "inline_math",
-                "latex": "a"
-              },
-              {
-                "type": "text",
-                "text": ", "
-              },
-              {
-                "type": "inline_math",
-                "latex": "b"
-              },
-              {
-                "type": "text",
-                "text": " and "
-              },
-              {
-                "type": "inline_math",
-                "latex": "c"
-              },
-              {
-                "type": "text",
-                "text": " take?"
-              }
-            ]
-          },
-          {
-            "stage": 2,
-            "content": [
-              {
-                "type": "text",
-                "text": "Multiply the numbers of choices for "
-              },
-              {
-                "type": "inline_math",
-                "latex": "a"
-              },
-              {
-                "type": "text",
-                "text": ", "
-              },
-              {
-                "type": "inline_math",
-                "latex": "b"
-              },
-              {
-                "type": "text",
-                "text": " and "
-              },
-              {
-                "type": "inline_math",
-                "latex": "c"
-              },
-              {
-                "type": "text",
-                "text": "."
-              }
-            ]
-          }
-        ],
-        "solution": [
-          {
-            "position": 1,
-            "content": [
-              {
-                "type": "text",
-                "text": "A factor is "
-              },
-              {
-                "type": "inline_math",
-                "latex": "2^a\\times3^b\\times5^c"
-              },
-              {
-                "type": "text",
-                "text": " with "
-              },
-              {
-                "type": "inline_math",
-                "latex": "a=0"
-              },
-              {
-                "type": "text",
-                "text": " to 5, "
-              },
-              {
-                "type": "inline_math",
-                "latex": "b=0"
-              },
-              {
-                "type": "text",
-                "text": " to 2, "
-              },
-              {
-                "type": "inline_math",
-                "latex": "c=0"
-              },
-              {
-                "type": "text",
-                "text": " or 1."
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 1
-          },
-          {
-            "position": 2,
-            "content": [
-              {
-                "type": "inline_math",
-                "latex": "6\\times3\\times2=36"
-              }
-            ],
-            "mark_type": "A",
-            "mark_value": 1
-          }
-        ]
-      },
-      {
-        "position": 3,
-        "label": "c",
-        "prompt": [
-          {
-            "type": "text",
-            "text": "How many of the factors of 1440 are perfect squares?"
-          }
-        ],
-        "marks": 1,
-        "primary_outcome": "1.2",
-        "secondary_outcomes": [],
-        "response": {
-          "type": "numeric",
-          "comparison_mode": "exact_numeric",
-          "canonical_answer": "6",
-          "canonical_latex": "6",
+          "canonical_answer": "144",
+          "canonical_latex": "144",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
@@ -290,7 +135,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Count the even choices for each prime."
+                "text": "Use the largest even power of each prime that 1440 allows."
               }
             ]
           }
@@ -300,24 +145,12 @@
             "position": 1,
             "content": [
               {
-                "type": "inline_math",
-                "latex": "a=0,2,4"
-              },
-              {
                 "type": "text",
-                "text": "; "
+                "text": "Even powers no bigger than those in "
               },
               {
                 "type": "inline_math",
-                "latex": "b=0,2"
-              },
-              {
-                "type": "text",
-                "text": "; "
-              },
-              {
-                "type": "inline_math",
-                "latex": "c=0"
+                "latex": "2^5\\times3^2\\times5"
               },
               {
                 "type": "text",
@@ -325,7 +158,122 @@
               },
               {
                 "type": "inline_math",
-                "latex": "3\\times2\\times1=6"
+                "latex": "2^4"
+              },
+              {
+                "type": "text",
+                "text": ", "
+              },
+              {
+                "type": "inline_math",
+                "latex": "3^2"
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "5^0"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "inline_math",
+                "latex": "2^4\\times3^2=144"
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
+      },
+      {
+        "position": 3,
+        "label": "c",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "Find the smallest whole number "
+          },
+          {
+            "type": "inline_math",
+            "latex": "k"
+          },
+          {
+            "type": "text",
+            "text": " for which "
+          },
+          {
+            "type": "inline_math",
+            "latex": "1440k"
+          },
+          {
+            "type": "text",
+            "text": " is a perfect square."
+          }
+        ],
+        "marks": 1,
+        "primary_outcome": "1.2",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "10",
+          "canonical_latex": "10",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": null
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Which powers in "
+              },
+              {
+                "type": "inline_math",
+                "latex": "2^5\\times3^2\\times5"
+              },
+              {
+                "type": "text",
+                "text": " are odd?"
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Multiply by one more of each prime with an odd power."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "The powers of 2 and 5 are odd, so "
+              },
+              {
+                "type": "inline_math",
+                "latex": "k=2\\times5=10"
               },
               {
                 "type": "text",
@@ -342,8 +290,28 @@
         "label": "d",
         "prompt": [
           {
+            "type": "inline_math",
+            "latex": "n"
+          },
+          {
             "type": "text",
-            "text": "Find the smallest whole number that has exactly as many factors as 1440."
+            "text": " is the smallest whole number for which "
+          },
+          {
+            "type": "inline_math",
+            "latex": "1440n"
+          },
+          {
+            "type": "text",
+            "text": " is both a perfect square and a perfect cube. Find the square root of "
+          },
+          {
+            "type": "inline_math",
+            "latex": "1440n"
+          },
+          {
+            "type": "text",
+            "text": "."
           }
         ],
         "marks": 3,
@@ -352,8 +320,8 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "1260",
-          "canonical_latex": "1260",
+          "canonical_answer": "27000",
+          "canonical_latex": "27000",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
@@ -365,7 +333,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "From part (b), the number of factors depends only on the powers in the prime factorisation, not on which primes they are."
+                "text": "For a number to be both a square and a cube, what must be true of every power in its prime factorisation?"
               }
             ]
           },
@@ -374,23 +342,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Write 36 as products such as "
-              },
-              {
-                "type": "inline_math",
-                "latex": "6\\times3\\times2"
-              },
-              {
-                "type": "text",
-                "text": " or "
-              },
-              {
-                "type": "inline_math",
-                "latex": "3\\times3\\times2\\times2"
-              },
-              {
-                "type": "text",
-                "text": ". For each, put the largest powers on the smallest primes."
+                "text": "Each power must be a multiple of both 2 and 3."
               }
             ]
           }
@@ -400,20 +352,8 @@
             "position": 1,
             "content": [
               {
-                "type": "inline_math",
-                "latex": "2^a\\times3^b\\times5^c\\times\\cdots"
-              },
-              {
                 "type": "text",
-                "text": " has "
-              },
-              {
-                "type": "inline_math",
-                "latex": "(a+1)(b+1)(c+1)\\cdots"
-              },
-              {
-                "type": "text",
-                "text": " factors, and this must be 36."
+                "text": "Every power must be a multiple of 2 and of 3, so a multiple of 6."
               }
             ],
             "mark_type": "M",
@@ -424,39 +364,31 @@
             "content": [
               {
                 "type": "text",
-                "text": "Compare: "
+                "text": "Raise each power of "
               },
               {
                 "type": "inline_math",
-                "latex": "2^5\\times3^2\\times5=1440"
+                "latex": "2^5\\times3^2\\times5"
               },
               {
                 "type": "text",
-                "text": ", "
+                "text": " to 6: "
               },
               {
                 "type": "inline_math",
-                "latex": "2^3\\times3^2\\times5^2=1800"
+                "latex": "1440n=2^6\\times3^6\\times5^6"
               },
               {
                 "type": "text",
-                "text": ", "
+                "text": " (so "
               },
               {
                 "type": "inline_math",
-                "latex": "2^2\\times3^2\\times5\\times7=1260"
+                "latex": "n=2\\times3^4\\times5^5"
               },
               {
                 "type": "text",
-                "text": ", "
-              },
-              {
-                "type": "inline_math",
-                "latex": "2^8\\times3\\times5=3840"
-              },
-              {
-                "type": "text",
-                "text": "; other splits of 36 are larger still."
+                "text": ")."
               }
             ],
             "mark_type": "M",
@@ -467,7 +399,15 @@
             "content": [
               {
                 "type": "text",
-                "text": "1260"
+                "text": "Square root "
+              },
+              {
+                "type": "inline_math",
+                "latex": "=2^3\\times3^3\\times5^3=30^3=27000"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ],
             "mark_type": "A",
@@ -488,7 +428,7 @@
       "authored_by": "Claude",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": "Rewritten on 20 Dec 2026 (stage 3) to be a genuine d4/d5; needs re-approval before publishing."
+      "review_notes": "Rewritten on 20 Dec 2026 (stage 3) and relabelled after an independent audit; needs re-approval before publishing."
     }
   },
   {
@@ -501,7 +441,7 @@
     "topic_code": "N1",
     "primary_outcome": "1.2",
     "title": "Counting eggs",
-    "difficulty": 4,
+    "difficulty": 3,
     "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
@@ -694,7 +634,7 @@
       "authored_by": "Claude",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": "Rewritten on 20 Dec 2026 (stage 3) to be a genuine d4/d5; needs re-approval before publishing."
+      "review_notes": "Rewritten on 20 Dec 2026 (stage 3) and relabelled after an independent audit; needs re-approval before publishing."
     }
   },
   {
@@ -1053,7 +993,7 @@
     "topic_code": "N1",
     "primary_outcome": "1.2",
     "title": "Equal remainders",
-    "difficulty": 5,
+    "difficulty": 4,
     "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
@@ -1468,7 +1408,7 @@
       "authored_by": "Claude",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": "Rewritten on 20 Dec 2026 (stage 3) to be a genuine d4/d5; needs re-approval before publishing."
+      "review_notes": "Rewritten on 20 Dec 2026 (stage 3) and relabelled after an independent audit; needs re-approval before publishing."
     }
   },
   {
@@ -1762,7 +1702,7 @@
       "authored_by": "Claude",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": "Rewritten on 20 Dec 2026 (stage 3) to be a genuine d4/d5; needs re-approval before publishing."
+      "review_notes": "Rewritten on 20 Dec 2026 (stage 3) and relabelled after an independent audit; needs re-approval before publishing."
     }
   },
   {
@@ -2654,7 +2594,7 @@
       "authored_by": "Claude",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": "Rewritten on 20 Dec 2026 (stage 3) to be a genuine d4/d5; needs re-approval before publishing."
+      "review_notes": "Rewritten on 20 Dec 2026 (stage 3) and relabelled after an independent audit; needs re-approval before publishing."
     }
   },
   {
@@ -2667,7 +2607,7 @@
     "topic_code": "N1",
     "primary_outcome": "1.7",
     "title": "A rectangle from its roundings",
-    "difficulty": 5,
+    "difficulty": 4,
     "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
@@ -3005,7 +2945,7 @@
       "authored_by": "Claude",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": "Rewritten on 20 Dec 2026 (stage 3) to be a genuine d4/d5; needs re-approval before publishing."
+      "review_notes": "Rewritten on 20 Dec 2026 (stage 3) and relabelled after an independent audit; needs re-approval before publishing."
     }
   }
 ]
