@@ -69,16 +69,16 @@ def test_each_paper_is_80_marks_in_120_minutes_split_by_level(papers):
         assert form.duration_seconds == sum(marks.values()) * 90
 
 
-def test_difficulty_marks_are_10_30_60_with_mixed_multipart_and_topics(papers):
+def test_difficulty_marks_are_50_50_with_mixed_multipart_and_topics(papers):
     links = builder.mixed_topics()
     verified = set(json.loads(builder.VERIFIED_HARD.read_text())["keys"])
     for _, questions in papers:
-        assert all(q.difficulty >= 2 and not q.calculator_allowed for q in questions)
+        assert all(q.difficulty >= 3 and not q.calculator_allowed for q in questions)
         by_difficulty = Counter()
         for q in questions:
             by_difficulty[min(q.difficulty, 4)] += q.total_marks
-        # William, 20 December 2026: d2/d3/hard (d4-5) = 10% / 30% / 60% of the 80 marks.
-        assert by_difficulty == {2: 8, 3: 24, 4: 48}
+        # William, 20 December 2026: d3/hard (d4-5) = 50% / 50% of the 80 marks.
+        assert by_difficulty == {3: 40, 4: 40}
         # Hard marks come only from questions an independent audit confirmed.
         assert all(q.stable_key in verified for q in questions if q.difficulty >= 4)
         assert sum(len(q.parts) > 1 for q in questions) >= len(questions) * 3 / 4
@@ -208,10 +208,8 @@ def test_papers_use_mock_only_questions_first(papers, catalogue):
         others = [
             i for i in form.items if i.key not in reserve and not builder.is_mixed_key(i.key)
         ]
-        # Mock-only questions first. 20 December 2026: the 8 difficulty 2 marks may need one short
-        # lesson-practice question, because few mock-only questions are difficulty 2.
-        assert len(others) <= 1
-        assert all(by_key[i.key].difficulty == 2 and i.key in practice for i in others)
+        # Every question is mock-only.
+        assert others == []
         for i in form.items:
             if i.key in reserve:
                 assert i.borrowed_from is None and i.key not in practice

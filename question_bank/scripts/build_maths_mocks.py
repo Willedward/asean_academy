@@ -7,8 +7,8 @@ Deterministic: the same bank always gives the same files. Run from the repositor
 
 Rules (William, 9 and 15 December 2026):
 - Each paper: 120 minutes at 1 min 30 s per mark, so exactly 80 marks; 40 from Secondary 1, 40 from
-  Secondary 2. Marks by difficulty field (a question's hardest part) are d2/d3/hard = 10/30/60, so
-  8/24/48, where hard means difficulty 4 or 5 (William, 20 December 2026). Hard marks come only from
+  Secondary 2. Marks by difficulty field (a question's hardest part) are d3/hard = 50/50, so
+  40/40, where hard means difficulty 4 or 5 (William, 20 December 2026). Hard marks come only from
   questions an independent audit confirmed (question_bank_audits/g3_math_verified_hard.json). Prefer multi-part questions. Spread across topics: within
   a paper and level a topic appears at most once, and across papers the least-used topics go first.
 - No question appears in two papers. No calculator questions.
@@ -57,8 +57,8 @@ LEVELS = ("secondary_1", "secondary_2")
 LEVEL_MARKS = 40
 DURATION_SECONDS = 120 * 60
 PRACTICE, CHECKPOINT = 8, 6
-# Marks per paper: 10% difficulty 2 and 30% difficulty 3 of 80; the other 60% (48) is hard (4-5).
-DIFFICULTY_MARKS = {2: 8, 3: 24}
+# Marks per paper: 50% difficulty 3 of 80; the other 50% (40) is hard (4-5).
+DIFFICULTY_MARKS = {2: 0, 3: 40}
 HARD = (4, 5)
 VERIFIED_HARD = ROOT / "backend_resources/question_bank_audits/g3_math_verified_hard.json"
 # Where a question comes from, in order of preference. Only RESERVE and MIXED are mock-only.
@@ -299,7 +299,7 @@ def subsets(cands, target, taken, others_left, budget, start=0):
 
 
 def build_paper(n, candidates, mixed_mock, used, topic_use, pool_use, borrowed_from, topics_of):
-    """Exactly 40 marks per level and 8/24/48 marks at difficulty 2/3/hard, with the fewest
+    """Exactly 40 marks per level and 40/40 marks at difficulty 3/hard, with the fewest
     questions that are not mock-only."""
     verified = set(json.loads(VERIFIED_HARD.read_text())["keys"])
 

@@ -73,11 +73,9 @@ def test_forms_are_closed_and_reference_both_years_without_protected_items():
         review_only = {k for r in CATALOGUE.reports.values() for k in r.review_only_keys}
         mixed = [q for q in selected if 801 <= int(q.stable_key.rsplit("-", 1)[1]) <= 899]
         # One medium mixed question per level where the marks allow it; every other question is
-        # a mock-reserve one, except (20 December 2026) at most one short difficulty 2 practice
-        # question, because few mock-only questions are difficulty 2.
+        # a mock-reserve one, so nothing in a paper is ever met in practice.
         assert 1 <= len(mixed) <= 2
-        seen = [q for q in selected if q.stable_key not in review_only]
-        assert len(seen) <= 1 and all(q.difficulty == 2 for q in seen)
+        assert all(q.stable_key in review_only for q in selected)
     assert len(keys) == len(set(keys))
     form = papers[0][0]
     with pytest.raises(ValueError, match="Mock pin changed"):
