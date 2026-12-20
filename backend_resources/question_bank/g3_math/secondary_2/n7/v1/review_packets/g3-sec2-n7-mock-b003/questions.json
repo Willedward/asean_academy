@@ -8,15 +8,15 @@
     "school_level": "secondary_2",
     "topic_code": "N7",
     "primary_outcome": "7.10",
-    "title": "A boat on a river",
-    "difficulty": 5,
+    "title": "Trains, a platform and a bridge",
+    "difficulty": 4,
     "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
     "stem": [
       {
         "type": "text",
-        "text": "A boat travels 36 km downstream in 2 hours and returns the same 36 km upstream in 3 hours. The boat's speed in still water and the speed of the current stay the same."
+        "text": "A train travels at a steady speed. It takes 20 seconds to pass completely through a station platform 240 m long, from the moment its front reaches the platform to the moment its back leaves it. At the same speed it takes 32 seconds to pass completely over a bridge 600 m long."
       }
     ],
     "parts": [
@@ -26,7 +26,7 @@
         "prompt": [
           {
             "type": "text",
-            "text": "Find the speed of the boat in still water, in km/h."
+            "text": "Find the speed of the train, in m/s."
           }
         ],
         "marks": 3,
@@ -35,15 +35,15 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "15",
-          "canonical_latex": "15",
+          "canonical_answer": "30",
+          "canonical_latex": "30",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
           "unit": {
-            "canonical": "km/h",
+            "canonical": "m/s",
             "accepted": [
-              "km/h"
+              "m/s"
             ],
             "required": false
           }
@@ -54,23 +54,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Downstream speed "
-              },
-              {
-                "type": "inline_math",
-                "latex": "=b+c"
-              },
-              {
-                "type": "text",
-                "text": " and upstream speed "
-              },
-              {
-                "type": "inline_math",
-                "latex": "=b-c"
-              },
-              {
-                "type": "text",
-                "text": "."
+                "text": "While passing the platform, how far does the front of the train travel? Remember the train's own length."
               }
             ]
           },
@@ -78,8 +62,28 @@
             "stage": 2,
             "content": [
               {
+                "type": "text",
+                "text": "Let the train be "
+              },
+              {
                 "type": "inline_math",
-                "latex": "b+c=18"
+                "latex": "L"
+              },
+              {
+                "type": "text",
+                "text": " m long with speed "
+              },
+              {
+                "type": "inline_math",
+                "latex": "v"
+              },
+              {
+                "type": "text",
+                "text": " m/s: "
+              },
+              {
+                "type": "inline_math",
+                "latex": "L+240=20v"
               },
               {
                 "type": "text",
@@ -87,7 +91,7 @@
               },
               {
                 "type": "inline_math",
-                "latex": "b-c=12"
+                "latex": "L+600=32v"
               },
               {
                 "type": "text",
@@ -101,8 +105,24 @@
             "position": 1,
             "content": [
               {
-                "type": "display_math",
-                "latex": "b+c=\\frac{36}{2}=18"
+                "type": "text",
+                "text": "The front travels the platform's length plus the train's length: "
+              },
+              {
+                "type": "inline_math",
+                "latex": "L+240=20v"
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "L+600=32v"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ],
             "mark_type": "M",
@@ -113,7 +133,7 @@
             "content": [
               {
                 "type": "display_math",
-                "latex": "b-c=\\frac{36}{3}=12"
+                "latex": "360=12v"
               }
             ],
             "mark_type": "M",
@@ -124,7 +144,7 @@
             "content": [
               {
                 "type": "display_math",
-                "latex": "b=15"
+                "latex": "v=30\\text{ m/s}"
               }
             ],
             "mark_type": "A",
@@ -138,7 +158,7 @@
         "prompt": [
           {
             "type": "text",
-            "text": "Find the speed of the current, in km/h."
+            "text": "Find the length of the train, in m."
           }
         ],
         "marks": 1,
@@ -147,15 +167,15 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "3",
-          "canonical_latex": "3",
+          "canonical_answer": "360",
+          "canonical_latex": "360",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
           "unit": {
-            "canonical": "km/h",
+            "canonical": "m",
             "accepted": [
-              "km/h"
+              "m"
             ],
             "required": false
           }
@@ -170,7 +190,7 @@
               },
               {
                 "type": "inline_math",
-                "latex": "b+c=18"
+                "latex": "L+240=20v"
               },
               {
                 "type": "text",
@@ -182,8 +202,8 @@
             "stage": 2,
             "content": [
               {
-                "type": "text",
-                "text": "Or halve the difference of the two speeds."
+                "type": "inline_math",
+                "latex": "20\\times30-240"
               }
             ]
           }
@@ -194,10 +214,10 @@
             "content": [
               {
                 "type": "display_math",
-                "latex": "c=3"
+                "latex": "L=600-240=360\\text{ m}"
               }
             ],
-            "mark_type": "B",
+            "mark_type": "A",
             "mark_value": 1
           }
         ]
@@ -208,7 +228,7 @@
         "prompt": [
           {
             "type": "text",
-            "text": "A faster boat makes the upstream trip of 36 km in 2 hours on the same river. How long does it take to travel the 36 km downstream, in hours?"
+            "text": "A second train, 200 m long, passes completely through the same platform in 11 seconds at its own steady speed. How long, in seconds, does it take to pass completely over the bridge?"
           }
         ],
         "marks": 3,
@@ -217,15 +237,15 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "3/2",
-          "canonical_latex": "3/2",
+          "canonical_answer": "20",
+          "canonical_latex": "20",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
           "unit": {
-            "canonical": "h",
+            "canonical": "seconds",
             "accepted": [
-              "h"
+              "seconds"
             ],
             "required": false
           }
@@ -236,7 +256,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Its upstream speed is 18 km/h. Find its speed in still water using the current from part (b)."
+                "text": "Use the same idea as in part (a) to find the speed of the second train."
               }
             ]
           },
@@ -245,7 +265,23 @@
             "content": [
               {
                 "type": "text",
-                "text": "Its downstream speed is its still-water speed plus the current."
+                "text": "The second train travels "
+              },
+              {
+                "type": "inline_math",
+                "latex": "200+240"
+              },
+              {
+                "type": "text",
+                "text": " m in 11 s. Over the bridge, it must travel "
+              },
+              {
+                "type": "inline_math",
+                "latex": "200+600"
+              },
+              {
+                "type": "text",
+                "text": " m."
               }
             ]
           }
@@ -256,15 +292,15 @@
             "content": [
               {
                 "type": "text",
-                "text": "Still-water speed "
+                "text": "Speed "
               },
               {
                 "type": "inline_math",
-                "latex": "=18+3=21"
+                "latex": "=\\frac{200+240}{11}=40"
               },
               {
                 "type": "text",
-                "text": " km/h."
+                "text": " m/s."
               }
             ],
             "mark_type": "M",
@@ -275,15 +311,15 @@
             "content": [
               {
                 "type": "text",
-                "text": "Downstream speed "
+                "text": "Over the bridge, the front travels "
               },
               {
                 "type": "inline_math",
-                "latex": "=21+3=24"
+                "latex": "200+600=800"
               },
               {
                 "type": "text",
-                "text": " km/h."
+                "text": " m."
               }
             ],
             "mark_type": "M",
@@ -294,7 +330,7 @@
             "content": [
               {
                 "type": "display_math",
-                "latex": "36\\div24=1.5"
+                "latex": "\\frac{800}{40}=20\\text{ s}"
               }
             ],
             "mark_type": "A",
@@ -315,7 +351,7 @@
       "authored_by": "Claude",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": null
+      "review_notes": "Rewritten on 20 Dec 2026 (stage 3); labelled difficulty 4; needs re-approval before publishing again."
     }
   },
   {
@@ -327,7 +363,7 @@
     "school_level": "secondary_2",
     "topic_code": "N7",
     "primary_outcome": "7.10",
-    "title": "A mystery fraction",
+    "title": "A hundred birds for a hundred dollars",
     "difficulty": 5,
     "calculator_allowed": false,
     "question_type": "structured",
@@ -335,23 +371,7 @@
     "stem": [
       {
         "type": "text",
-        "text": "When 1 is added to both the numerator and the denominator of a fraction, it becomes "
-      },
-      {
-        "type": "inline_math",
-        "latex": "\\frac{2}{3}"
-      },
-      {
-        "type": "text",
-        "text": ". When 1 is subtracted from both the numerator and the denominator, it becomes "
-      },
-      {
-        "type": "inline_math",
-        "latex": "\\frac{1}{2}"
-      },
-      {
-        "type": "text",
-        "text": "."
+        "text": "A farmer spends exactly \\$100 on exactly 100 birds. Hens cost \\$5 each and ducks cost \\$3 each. Chicks are sold only in groups of 3, and each group of 3 chicks costs \\$1. He buys at least one hen, at least one duck and at least one group of chicks."
       }
     ],
     "parts": [
@@ -361,23 +381,21 @@
         "prompt": [
           {
             "type": "text",
-            "text": "Find the fraction."
+            "text": "In how many different ways can he do this?"
           }
         ],
         "marks": 4,
         "primary_outcome": "7.10",
         "secondary_outcomes": [],
         "response": {
-          "type": "algebraic_expression",
-          "comparison_mode": "symbolic_equivalence",
-          "canonical_expression": "3/5",
-          "canonical_latex": "\\frac{3}{5}",
-          "variables": [],
-          "domain_constraints": [],
-          "accepted_equivalents": [],
-          "checker_config": {
-            "form": "simplest_fraction"
-          }
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "3",
+          "canonical_latex": "3",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": null
         },
         "hints": [
           {
@@ -385,27 +403,35 @@
             "content": [
               {
                 "type": "text",
-                "text": "Let the fraction be "
+                "text": "Let him buy "
               },
               {
                 "type": "inline_math",
-                "latex": "\\frac{n}{d}"
+                "latex": "h"
               },
               {
                 "type": "text",
-                "text": ". Write "
+                "text": " hens, "
               },
               {
                 "type": "inline_math",
-                "latex": "\\frac{n+1}{d+1}=\\frac{2}{3}"
+                "latex": "d"
               },
               {
                 "type": "text",
-                "text": " and "
+                "text": " ducks and "
               },
               {
                 "type": "inline_math",
-                "latex": "\\frac{n-1}{d-1}=\\frac{1}{2}"
+                "latex": "c"
+              },
+              {
+                "type": "text",
+                "text": " chicks. Write one equation for the number of birds and one for the cost, then eliminate "
+              },
+              {
+                "type": "inline_math",
+                "latex": "c"
               },
               {
                 "type": "text",
@@ -418,23 +444,39 @@
             "content": [
               {
                 "type": "text",
-                "text": "Cross-multiply: "
+                "text": "Eliminating "
               },
               {
                 "type": "inline_math",
-                "latex": "3n+1=2d"
+                "latex": "c"
               },
               {
                 "type": "text",
-                "text": " and "
+                "text": " gives "
               },
               {
                 "type": "inline_math",
-                "latex": "d=2n-1"
+                "latex": "7h+4d=100"
               },
               {
                 "type": "text",
-                "text": "."
+                "text": ". Which values of "
+              },
+              {
+                "type": "inline_math",
+                "latex": "h"
+              },
+              {
+                "type": "text",
+                "text": " make "
+              },
+              {
+                "type": "inline_math",
+                "latex": "d"
+              },
+              {
+                "type": "text",
+                "text": " a positive whole number?"
               }
             ]
           }
@@ -445,7 +487,7 @@
             "content": [
               {
                 "type": "display_math",
-                "latex": "3(n+1)=2(d+1),\\quad 3n+1=2d"
+                "latex": "h+d+c=100,\\qquad5h+3d+\\frac{c}{3}=100\\;\\Rightarrow\\;15h+9d+c=300"
               }
             ],
             "mark_type": "M",
@@ -455,8 +497,24 @@
             "position": 2,
             "content": [
               {
-                "type": "display_math",
-                "latex": "2(n-1)=d-1,\\quad d=2n-1"
+                "type": "text",
+                "text": "Subtracting: "
+              },
+              {
+                "type": "inline_math",
+                "latex": "14h+8d=200"
+              },
+              {
+                "type": "text",
+                "text": ", so "
+              },
+              {
+                "type": "inline_math",
+                "latex": "7h+4d=100"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ],
             "mark_type": "M",
@@ -466,8 +524,44 @@
             "position": 3,
             "content": [
               {
-                "type": "display_math",
-                "latex": "3n+1=4n-2,\\quad n=3,\\ d=5"
+                "type": "inline_math",
+                "latex": "4d=100-7h"
+              },
+              {
+                "type": "text",
+                "text": " means "
+              },
+              {
+                "type": "inline_math",
+                "latex": "h"
+              },
+              {
+                "type": "text",
+                "text": " is a multiple of 4, and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "d>0"
+              },
+              {
+                "type": "text",
+                "text": " needs "
+              },
+              {
+                "type": "inline_math",
+                "latex": "h<\\frac{100}{7}"
+              },
+              {
+                "type": "text",
+                "text": ": "
+              },
+              {
+                "type": "inline_math",
+                "latex": "h=4,8,12"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ],
             "mark_type": "M",
@@ -477,8 +571,20 @@
             "position": 4,
             "content": [
               {
-                "type": "display_math",
-                "latex": "\\frac{3}{5}"
+                "type": "inline_math",
+                "latex": "(h,d,c)=(4,18,78),\\,(8,11,81),\\,(12,4,84)"
+              },
+              {
+                "type": "text",
+                "text": "; "
+              },
+              {
+                "type": "inline_math",
+                "latex": "c"
+              },
+              {
+                "type": "text",
+                "text": " is a multiple of 3 each time. So there are 3 ways."
               }
             ],
             "mark_type": "A",
@@ -492,15 +598,7 @@
         "prompt": [
           {
             "type": "text",
-            "text": "What number must be added to both the numerator and the denominator to make the fraction "
-          },
-          {
-            "type": "inline_math",
-            "latex": "\\frac{5}{6}"
-          },
-          {
-            "type": "text",
-            "text": "?"
+            "text": "What is the greatest number of ducks he can buy?"
           }
         ],
         "marks": 2,
@@ -509,8 +607,8 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "7",
-          "canonical_latex": "7",
+          "canonical_answer": "18",
+          "canonical_latex": "18",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
@@ -522,15 +620,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Solve "
-              },
-              {
-                "type": "inline_math",
-                "latex": "\\frac{3+k}{5+k}=\\frac{5}{6}"
-              },
-              {
-                "type": "text",
-                "text": "."
+                "text": "Use your list from part (a)."
               }
             ]
           },
@@ -538,12 +628,8 @@
             "stage": 2,
             "content": [
               {
-                "type": "inline_math",
-                "latex": "18+6k=25+5k"
-              },
-              {
                 "type": "text",
-                "text": "."
+                "text": "Fewer hens means more ducks."
               }
             ]
           }
@@ -553,8 +639,28 @@
             "position": 1,
             "content": [
               {
-                "type": "display_math",
-                "latex": "18+6k=25+5k"
+                "type": "inline_math",
+                "latex": "d=\\frac{100-7h}{4}"
+              },
+              {
+                "type": "text",
+                "text": " is greatest when "
+              },
+              {
+                "type": "inline_math",
+                "latex": "h"
+              },
+              {
+                "type": "text",
+                "text": " is smallest, "
+              },
+              {
+                "type": "inline_math",
+                "latex": "h=4"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ],
             "mark_type": "M",
@@ -565,7 +671,7 @@
             "content": [
               {
                 "type": "display_math",
-                "latex": "k=7"
+                "latex": "d=\\frac{100-28}{4}=18"
               }
             ],
             "mark_type": "A",
@@ -579,15 +685,7 @@
         "prompt": [
           {
             "type": "text",
-            "text": "What number must be subtracted from the numerator only to make the fraction "
-          },
-          {
-            "type": "inline_math",
-            "latex": "\\frac{1}{5}"
-          },
-          {
-            "type": "text",
-            "text": "?"
+            "text": "When he buys as many hens as possible, how many chicks does he buy?"
           }
         ],
         "marks": 1,
@@ -596,8 +694,8 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "2",
-          "canonical_latex": "2",
+          "canonical_answer": "84",
+          "canonical_latex": "84",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
@@ -609,7 +707,15 @@
             "content": [
               {
                 "type": "text",
-                "text": "The denominator stays 5."
+                "text": "The most hens is "
+              },
+              {
+                "type": "inline_math",
+                "latex": "h=12"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ]
           },
@@ -617,8 +723,8 @@
             "stage": 2,
             "content": [
               {
-                "type": "text",
-                "text": "The numerator must become 1."
+                "type": "inline_math",
+                "latex": "c=100-h-d"
               }
             ]
           }
@@ -628,11 +734,31 @@
             "position": 1,
             "content": [
               {
-                "type": "display_math",
-                "latex": "3-2=1,\\text{ so subtract }2"
+                "type": "inline_math",
+                "latex": "h=12"
+              },
+              {
+                "type": "text",
+                "text": ", "
+              },
+              {
+                "type": "inline_math",
+                "latex": "d=4"
+              },
+              {
+                "type": "text",
+                "text": ", so "
+              },
+              {
+                "type": "inline_math",
+                "latex": "c=100-12-4=84"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ],
-            "mark_type": "B",
+            "mark_type": "A",
             "mark_value": 1
           }
         ]
@@ -650,7 +776,7 @@
       "authored_by": "Claude",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": null
+      "review_notes": "Rewritten on 20 Dec 2026 (stage 3); labelled difficulty 5; needs re-approval before publishing again."
     }
   },
   {
@@ -662,27 +788,19 @@
     "school_level": "secondary_2",
     "topic_code": "N7",
     "primary_outcome": "7.6",
-    "title": "Possible triangles",
-    "difficulty": 5,
+    "title": "Which side is longest?",
+    "difficulty": 4,
     "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
     "stem": [
       {
         "type": "text",
-        "text": "A triangle has sides "
+        "text": "A triangle has sides of length 7 cm, "
       },
       {
         "type": "inline_math",
-        "latex": "x"
-      },
-      {
-        "type": "text",
-        "text": " cm, "
-      },
-      {
-        "type": "inline_math",
-        "latex": "(x+3)"
+        "latex": "(x+1)"
       },
       {
         "type": "text",
@@ -690,7 +808,7 @@
       },
       {
         "type": "inline_math",
-        "latex": "(2x-1)"
+        "latex": "(2x-4)"
       },
       {
         "type": "text",
@@ -702,7 +820,7 @@
       },
       {
         "type": "text",
-        "text": " is a whole number. Its perimeter is less than 40 cm. In any triangle, the two shorter sides together are longer than the third side."
+        "text": " is a whole number. In any triangle, the sum of the lengths of any two sides is greater than the length of the third side."
       }
     ],
     "parts": [
@@ -729,8 +847,8 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "9",
-          "canonical_latex": "9",
+          "canonical_answer": "11",
+          "canonical_latex": "11",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
@@ -742,15 +860,15 @@
             "content": [
               {
                 "type": "text",
-                "text": "The perimeter is "
+                "text": "Write down all three triangle inequalities. For large "
               },
               {
                 "type": "inline_math",
-                "latex": "4x+2"
+                "latex": "x"
               },
               {
                 "type": "text",
-                "text": "."
+                "text": ", which side is the longest?"
               }
             ]
           },
@@ -758,16 +876,8 @@
             "stage": 2,
             "content": [
               {
-                "type": "text",
-                "text": "Solve "
-              },
-              {
                 "type": "inline_math",
-                "latex": "4x+2<40"
-              },
-              {
-                "type": "text",
-                "text": "."
+                "latex": "7+(x+1)>2x-4"
               }
             ]
           }
@@ -778,7 +888,7 @@
             "content": [
               {
                 "type": "display_math",
-                "latex": "4x+2<40,\\quad x<9.5"
+                "latex": "7+(x+1)>2x-4\\;\\Rightarrow\\;x<12"
               }
             ],
             "mark_type": "M",
@@ -788,8 +898,16 @@
             "position": 2,
             "content": [
               {
-                "type": "display_math",
-                "latex": "x=9"
+                "type": "text",
+                "text": "The largest whole number is "
+              },
+              {
+                "type": "inline_math",
+                "latex": "x=11"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ],
             "mark_type": "A",
@@ -820,8 +938,8 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "3",
-          "canonical_latex": "3",
+          "canonical_answer": "4",
+          "canonical_latex": "4",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
@@ -833,7 +951,15 @@
             "content": [
               {
                 "type": "text",
-                "text": "Check each side against the sum of the other two."
+                "text": "For small "
+              },
+              {
+                "type": "inline_math",
+                "latex": "x"
+              },
+              {
+                "type": "text",
+                "text": ", the side of 7 cm is the longest. Which inequality matters then?"
               }
             ]
           },
@@ -842,27 +968,7 @@
             "content": [
               {
                 "type": "inline_math",
-                "latex": "x+(2x-1)>x+3"
-              },
-              {
-                "type": "text",
-                "text": " gives "
-              },
-              {
-                "type": "inline_math",
-                "latex": "x>2"
-              },
-              {
-                "type": "text",
-                "text": ". The other two conditions always hold for "
-              },
-              {
-                "type": "inline_math",
-                "latex": "x\\ge1"
-              },
-              {
-                "type": "text",
-                "text": "."
+                "latex": "(x+1)+(2x-4)>7"
               }
             ]
           }
@@ -872,8 +978,20 @@
             "position": 1,
             "content": [
               {
-                "type": "display_math",
-                "latex": "x+(x+3)>2x-1\\text{ is always true.}"
+                "type": "inline_math",
+                "latex": "7+(2x-4)>x+1"
+              },
+              {
+                "type": "text",
+                "text": " gives "
+              },
+              {
+                "type": "inline_math",
+                "latex": "x>-2"
+              },
+              {
+                "type": "text",
+                "text": ", which always holds here."
               }
             ],
             "mark_type": "M",
@@ -884,7 +1002,7 @@
             "content": [
               {
                 "type": "display_math",
-                "latex": "x+2x-1>x+3,\\quad x>2"
+                "latex": "(x+1)+(2x-4)>7\\;\\Rightarrow\\;3x>10"
               }
             ],
             "mark_type": "M",
@@ -894,8 +1012,20 @@
             "position": 3,
             "content": [
               {
-                "type": "display_math",
-                "latex": "x=3"
+                "type": "inline_math",
+                "latex": "x>3\\tfrac{1}{3}"
+              },
+              {
+                "type": "text",
+                "text": ", so the smallest whole number is "
+              },
+              {
+                "type": "inline_math",
+                "latex": "x=4"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ],
             "mark_type": "A",
@@ -918,8 +1048,8 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "7",
-          "canonical_latex": "7",
+          "canonical_answer": "8",
+          "canonical_latex": "8",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
@@ -931,7 +1061,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Count the whole numbers from your answer to part (b) to your answer to part (a)."
+                "text": "Count the whole numbers from part (b) to part (a)."
               }
             ]
           },
@@ -939,8 +1069,8 @@
             "stage": 2,
             "content": [
               {
-                "type": "text",
-                "text": "From 3 to 9."
+                "type": "inline_math",
+                "latex": "x=4,5,\\ldots,11"
               }
             ]
           }
@@ -950,11 +1080,15 @@
             "position": 1,
             "content": [
               {
-                "type": "display_math",
-                "latex": "7"
+                "type": "inline_math",
+                "latex": "x=4,5,\\ldots,11"
+              },
+              {
+                "type": "text",
+                "text": ": 8 triangles."
               }
             ],
-            "mark_type": "B",
+            "mark_type": "A",
             "mark_value": 1
           }
         ]
@@ -965,7 +1099,7 @@
         "prompt": [
           {
             "type": "text",
-            "text": "One of these triangles is isosceles. Find its perimeter, in cm."
+            "text": "Find the sum of the perimeters of all the possible triangles that are isosceles."
           }
         ],
         "marks": 2,
@@ -974,8 +1108,8 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "18",
-          "canonical_latex": "18",
+          "canonical_answer": "41",
+          "canonical_latex": "41",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
@@ -993,15 +1127,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Two of the sides must be equal. Try "
-              },
-              {
-                "type": "inline_math",
-                "latex": "x+3=2x-1"
-              },
-              {
-                "type": "text",
-                "text": "."
+                "text": "There are three ways for two sides to be equal. Check each one."
               }
             ]
           },
@@ -1009,8 +1135,28 @@
             "stage": 2,
             "content": [
               {
+                "type": "inline_math",
+                "latex": "x+1=7"
+              },
+              {
                 "type": "text",
-                "text": "The other pairs give no allowed value of "
+                "text": ", "
+              },
+              {
+                "type": "inline_math",
+                "latex": "2x-4=7"
+              },
+              {
+                "type": "text",
+                "text": " or "
+              },
+              {
+                "type": "inline_math",
+                "latex": "x+1=2x-4"
+              },
+              {
+                "type": "text",
+                "text": ". Is each "
               },
               {
                 "type": "inline_math",
@@ -1018,7 +1164,7 @@
               },
               {
                 "type": "text",
-                "text": "."
+                "text": " a whole number from 4 to 11?"
               }
             ]
           }
@@ -1028,8 +1174,40 @@
             "position": 1,
             "content": [
               {
-                "type": "display_math",
-                "latex": "x+3=2x-1,\\quad x=4"
+                "type": "text",
+                "text": "Sides 7 and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "x+1"
+              },
+              {
+                "type": "text",
+                "text": " equal: "
+              },
+              {
+                "type": "inline_math",
+                "latex": "x=6"
+              },
+              {
+                "type": "text",
+                "text": ", giving sides 7, 7, 8. Sides 7 and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "2x-4"
+              },
+              {
+                "type": "text",
+                "text": " equal: "
+              },
+              {
+                "type": "inline_math",
+                "latex": "x=5.5"
+              },
+              {
+                "type": "text",
+                "text": ", not a whole number."
               }
             ],
             "mark_type": "M",
@@ -1040,15 +1218,39 @@
             "content": [
               {
                 "type": "text",
-                "text": "Sides 4, 7 and 7: perimeter "
+                "text": "Sides "
               },
               {
                 "type": "inline_math",
-                "latex": "18"
+                "latex": "x+1"
               },
               {
                 "type": "text",
-                "text": "."
+                "text": " and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "2x-4"
+              },
+              {
+                "type": "text",
+                "text": " equal: "
+              },
+              {
+                "type": "inline_math",
+                "latex": "x=5"
+              },
+              {
+                "type": "text",
+                "text": ", giving sides 7, 6, 6. Total "
+              },
+              {
+                "type": "inline_math",
+                "latex": "22+19=41"
+              },
+              {
+                "type": "text",
+                "text": " cm."
               }
             ],
             "mark_type": "A",
@@ -1069,7 +1271,7 @@
       "authored_by": "Claude",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": null
+      "review_notes": "Rewritten on 20 Dec 2026 (stage 3); labelled difficulty 4; needs re-approval before publishing again."
     }
   },
   {
@@ -1081,35 +1283,27 @@
     "school_level": "secondary_2",
     "topic_code": "N7",
     "primary_outcome": "7.7",
-    "title": "Two lines and the y-axis",
-    "difficulty": 5,
+    "title": "Whole-number points on a line",
+    "difficulty": 4,
     "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
     "stem": [
       {
         "type": "text",
-        "text": "Line "
+        "text": "The line "
       },
       {
         "type": "inline_math",
-        "latex": "L_1"
+        "latex": "L"
       },
       {
         "type": "text",
-        "text": " passes through "
+        "text": " has equation "
       },
       {
         "type": "inline_math",
-        "latex": "A(-2,1)"
-      },
-      {
-        "type": "text",
-        "text": " and "
-      },
-      {
-        "type": "inline_math",
-        "latex": "B(4,4)"
+        "latex": "3x+5y=90"
       },
       {
         "type": "text",
@@ -1127,7 +1321,7 @@
           },
           {
             "type": "inline_math",
-            "latex": "L_1"
+            "latex": "L"
           },
           {
             "type": "text",
@@ -1140,8 +1334,8 @@
         "response": {
           "type": "algebraic_expression",
           "comparison_mode": "symbolic_equivalence",
-          "canonical_expression": "1/2",
-          "canonical_latex": "\\frac{1}{2}",
+          "canonical_expression": "-3/5",
+          "canonical_latex": "-\\frac{3}{5}",
           "variables": [],
           "domain_constraints": [],
           "accepted_equivalents": [],
@@ -1155,15 +1349,15 @@
             "content": [
               {
                 "type": "text",
-                "text": "Gradient "
+                "text": "Make "
               },
               {
                 "type": "inline_math",
-                "latex": "=\\frac{\\text{change in }y}{\\text{change in }x}"
+                "latex": "y"
               },
               {
                 "type": "text",
-                "text": "."
+                "text": " the subject."
               }
             ]
           },
@@ -1172,11 +1366,7 @@
             "content": [
               {
                 "type": "inline_math",
-                "latex": "\\frac{4-1}{4-(-2)}"
-              },
-              {
-                "type": "text",
-                "text": "."
+                "latex": "y=-\\frac{3}{5}x+18"
               }
             ]
           }
@@ -1186,11 +1376,23 @@
             "position": 1,
             "content": [
               {
-                "type": "display_math",
-                "latex": "\\frac{3}{6}=\\frac{1}{2}"
+                "type": "inline_math",
+                "latex": "y=-\\frac{3}{5}x+18"
+              },
+              {
+                "type": "text",
+                "text": ", so the gradient is "
+              },
+              {
+                "type": "inline_math",
+                "latex": "-\\frac{3}{5}"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ],
-            "mark_type": "B",
+            "mark_type": "A",
             "mark_value": 1
           }
         ]
@@ -1201,31 +1403,15 @@
         "prompt": [
           {
             "type": "text",
-            "text": "The equation of "
+            "text": "Find the area of the triangle enclosed by "
           },
           {
             "type": "inline_math",
-            "latex": "L_1"
+            "latex": "L"
           },
           {
             "type": "text",
-            "text": " is "
-          },
-          {
-            "type": "inline_math",
-            "latex": "y=\\frac{1}{2}x+c"
-          },
-          {
-            "type": "text",
-            "text": ". Find "
-          },
-          {
-            "type": "inline_math",
-            "latex": "c"
-          },
-          {
-            "type": "text",
-            "text": "."
+            "text": " and the two axes, in square units."
           }
         ],
         "marks": 2,
@@ -1234,127 +1420,8 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "2",
-          "canonical_latex": "2",
-          "accepted_answers": [],
-          "absolute_tolerance": null,
-          "rounding_precision": null,
-          "unit": null
-        },
-        "hints": [
-          {
-            "stage": 1,
-            "content": [
-              {
-                "type": "text",
-                "text": "Substitute the point "
-              },
-              {
-                "type": "inline_math",
-                "latex": "B(4,4)"
-              },
-              {
-                "type": "text",
-                "text": "."
-              }
-            ]
-          },
-          {
-            "stage": 2,
-            "content": [
-              {
-                "type": "inline_math",
-                "latex": "4=2+c"
-              },
-              {
-                "type": "text",
-                "text": "."
-              }
-            ]
-          }
-        ],
-        "solution": [
-          {
-            "position": 1,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "4=\\frac{1}{2}(4)+c"
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 1
-          },
-          {
-            "position": 2,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "c=2"
-              }
-            ],
-            "mark_type": "A",
-            "mark_value": 1
-          }
-        ]
-      },
-      {
-        "position": 3,
-        "label": "c",
-        "prompt": [
-          {
-            "type": "text",
-            "text": "Line "
-          },
-          {
-            "type": "inline_math",
-            "latex": "L_2"
-          },
-          {
-            "type": "text",
-            "text": ", "
-          },
-          {
-            "type": "inline_math",
-            "latex": "y=3x+q"
-          },
-          {
-            "type": "text",
-            "text": ", meets "
-          },
-          {
-            "type": "inline_math",
-            "latex": "L_1"
-          },
-          {
-            "type": "text",
-            "text": " on the "
-          },
-          {
-            "type": "inline_math",
-            "latex": "x"
-          },
-          {
-            "type": "text",
-            "text": "-axis. Find "
-          },
-          {
-            "type": "inline_math",
-            "latex": "q"
-          },
-          {
-            "type": "text",
-            "text": "."
-          }
-        ],
-        "marks": 3,
-        "primary_outcome": "7.7",
-        "secondary_outcomes": [],
-        "response": {
-          "type": "numeric",
-          "comparison_mode": "exact_numeric",
-          "canonical_answer": "12",
-          "canonical_latex": "12",
+          "canonical_answer": "270",
+          "canonical_latex": "270",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
@@ -1370,27 +1437,11 @@
               },
               {
                 "type": "inline_math",
-                "latex": "L_1"
+                "latex": "L"
               },
               {
                 "type": "text",
-                "text": " crosses the "
-              },
-              {
-                "type": "inline_math",
-                "latex": "x"
-              },
-              {
-                "type": "text",
-                "text": "-axis: put "
-              },
-              {
-                "type": "inline_math",
-                "latex": "y=0"
-              },
-              {
-                "type": "text",
-                "text": "."
+                "text": " crosses each axis."
               }
             ]
           },
@@ -1399,11 +1450,27 @@
             "content": [
               {
                 "type": "inline_math",
-                "latex": "L_2"
+                "latex": "L"
               },
               {
                 "type": "text",
-                "text": " passes through the same point."
+                "text": " crosses the axes at "
+              },
+              {
+                "type": "inline_math",
+                "latex": "(30,0)"
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "(0,18)"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ]
           }
@@ -1413,8 +1480,28 @@
             "position": 1,
             "content": [
               {
-                "type": "display_math",
-                "latex": "0=\\frac{1}{2}x+2,\\quad x=-4"
+                "type": "inline_math",
+                "latex": "L"
+              },
+              {
+                "type": "text",
+                "text": " crosses the axes at "
+              },
+              {
+                "type": "inline_math",
+                "latex": "(30,0)"
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "(0,18)"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ],
             "mark_type": "M",
@@ -1425,7 +1512,170 @@
             "content": [
               {
                 "type": "display_math",
-                "latex": "0=3(-4)+q"
+                "latex": "\\frac{1}{2}\\times30\\times18=270"
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
+      },
+      {
+        "position": 3,
+        "label": "c",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "How many points on "
+          },
+          {
+            "type": "inline_math",
+            "latex": "L"
+          },
+          {
+            "type": "text",
+            "text": " have coordinates that are both positive whole numbers?"
+          }
+        ],
+        "marks": 3,
+        "primary_outcome": "7.7",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "5",
+          "canonical_latex": "5",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": null
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "inline_math",
+                "latex": "5y=90-3x"
+              },
+              {
+                "type": "text",
+                "text": ". For "
+              },
+              {
+                "type": "inline_math",
+                "latex": "y"
+              },
+              {
+                "type": "text",
+                "text": " to be a whole number, what must be true about "
+              },
+              {
+                "type": "inline_math",
+                "latex": "x"
+              },
+              {
+                "type": "text",
+                "text": "?"
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "inline_math",
+                "latex": "90"
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "5y"
+              },
+              {
+                "type": "text",
+                "text": " are multiples of 5, so "
+              },
+              {
+                "type": "inline_math",
+                "latex": "3x"
+              },
+              {
+                "type": "text",
+                "text": " is a multiple of 5. Then "
+              },
+              {
+                "type": "inline_math",
+                "latex": "x"
+              },
+              {
+                "type": "text",
+                "text": " is a multiple of 5."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "inline_math",
+                "latex": "3x=90-5y"
+              },
+              {
+                "type": "text",
+                "text": " is a multiple of 5, so "
+              },
+              {
+                "type": "inline_math",
+                "latex": "x"
+              },
+              {
+                "type": "text",
+                "text": " is a multiple of 5."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "inline_math",
+                "latex": "x>0"
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "y>0"
+              },
+              {
+                "type": "text",
+                "text": " need "
+              },
+              {
+                "type": "inline_math",
+                "latex": "0<x<30"
+              },
+              {
+                "type": "text",
+                "text": ": "
+              },
+              {
+                "type": "inline_math",
+                "latex": "x=5,10,15,20,25"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ],
             "mark_type": "M",
@@ -1435,8 +1685,16 @@
             "position": 3,
             "content": [
               {
-                "type": "display_math",
-                "latex": "q=12"
+                "type": "text",
+                "text": "The points are "
+              },
+              {
+                "type": "inline_math",
+                "latex": "(5,15),(10,12),(15,9),(20,6),(25,3)"
+              },
+              {
+                "type": "text",
+                "text": ": 5 points."
               }
             ],
             "mark_type": "A",
@@ -1450,31 +1708,15 @@
         "prompt": [
           {
             "type": "text",
-            "text": "Find the area of the triangle enclosed by "
+            "text": "Of the points in part (c), which one is closest to the origin? Give its "
           },
           {
             "type": "inline_math",
-            "latex": "L_1"
+            "latex": "x"
           },
           {
             "type": "text",
-            "text": ", "
-          },
-          {
-            "type": "inline_math",
-            "latex": "L_2"
-          },
-          {
-            "type": "text",
-            "text": " and the "
-          },
-          {
-            "type": "inline_math",
-            "latex": "y"
-          },
-          {
-            "type": "text",
-            "text": "-axis."
+            "text": "-coordinate."
           }
         ],
         "marks": 2,
@@ -1483,8 +1725,8 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "20",
-          "canonical_latex": "20",
+          "canonical_answer": "10",
+          "canonical_latex": "10",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
@@ -1496,35 +1738,11 @@
             "content": [
               {
                 "type": "text",
-                "text": "The lines cross the "
+                "text": "Compare the squares of the distances, "
               },
               {
                 "type": "inline_math",
-                "latex": "y"
-              },
-              {
-                "type": "text",
-                "text": "-axis at "
-              },
-              {
-                "type": "inline_math",
-                "latex": "(0,2)"
-              },
-              {
-                "type": "text",
-                "text": " and "
-              },
-              {
-                "type": "inline_math",
-                "latex": "(0,12)"
-              },
-              {
-                "type": "text",
-                "text": ", and meet each other at "
-              },
-              {
-                "type": "inline_math",
-                "latex": "(-4,0)"
+                "latex": "x^2+y^2"
               },
               {
                 "type": "text",
@@ -1536,32 +1754,28 @@
             "stage": 2,
             "content": [
               {
+                "type": "inline_math",
+                "latex": "5^2+15^2"
+              },
+              {
                 "type": "text",
-                "text": "Take the side on the "
+                "text": ", "
               },
               {
                 "type": "inline_math",
-                "latex": "y"
+                "latex": "10^2+12^2"
               },
               {
                 "type": "text",
-                "text": "-axis as the base; the height is the distance from the "
+                "text": ", "
               },
               {
                 "type": "inline_math",
-                "latex": "y"
+                "latex": "15^2+9^2"
               },
               {
                 "type": "text",
-                "text": "-axis to "
-              },
-              {
-                "type": "inline_math",
-                "latex": "(-4,0)"
-              },
-              {
-                "type": "text",
-                "text": "."
+                "text": ", ..."
               }
             ]
           }
@@ -1571,20 +1785,16 @@
             "position": 1,
             "content": [
               {
-                "type": "text",
-                "text": "Base "
-              },
-              {
                 "type": "inline_math",
-                "latex": "=10"
+                "latex": "x^2+y^2"
               },
               {
                 "type": "text",
-                "text": ", height "
+                "text": ": "
               },
               {
                 "type": "inline_math",
-                "latex": "=4"
+                "latex": "250,\\;244,\\;306,\\;436,\\;634"
               },
               {
                 "type": "text",
@@ -1598,8 +1808,24 @@
             "position": 2,
             "content": [
               {
-                "type": "display_math",
-                "latex": "\\frac{1}{2}\\times10\\times4=20"
+                "type": "text",
+                "text": "The closest point is "
+              },
+              {
+                "type": "inline_math",
+                "latex": "(10,12)"
+              },
+              {
+                "type": "text",
+                "text": "; its "
+              },
+              {
+                "type": "inline_math",
+                "latex": "x"
+              },
+              {
+                "type": "text",
+                "text": "-coordinate is 10."
               }
             ],
             "mark_type": "A",
@@ -1620,7 +1846,7 @@
       "authored_by": "Claude",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": null
+      "review_notes": "Rewritten on 20 Dec 2026 (stage 3); labelled difficulty 4; needs re-approval before publishing again."
     }
   },
   {
@@ -2044,7 +2270,7 @@
     "school_level": "secondary_2",
     "topic_code": "N7",
     "primary_outcome": "7.9",
-    "title": "Using one equation to solve another",
+    "title": "A quadratic in disguise",
     "difficulty": 4,
     "calculator_allowed": false,
     "question_type": "structured",
@@ -2056,7 +2282,7 @@
       },
       {
         "type": "inline_math",
-        "latex": "(x-3)(x+2)=14"
+        "latex": "(x^2-2x)^2-11(x^2-2x)+24=0"
       },
       {
         "type": "text",
@@ -2070,32 +2296,21 @@
         "prompt": [
           {
             "type": "text",
-            "text": "Solve "
-          },
-          {
-            "type": "inline_math",
-            "latex": "(x-3)(x+2)=14"
-          },
-          {
-            "type": "text",
-            "text": "."
+            "text": "Find the largest solution of the equation."
           }
         ],
         "marks": 3,
         "primary_outcome": "7.9",
         "secondary_outcomes": [],
         "response": {
-          "type": "algebraic_expression",
-          "comparison_mode": "ordered_numeric_list",
-          "canonical_expression": "[-4,5]",
-          "canonical_latex": "-4,\\;5",
-          "variables": [],
-          "domain_constraints": [],
-          "accepted_equivalents": [],
-          "checker_config": {
-            "order": "ascending",
-            "allow_equivalent_fractions": true
-          }
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "4",
+          "canonical_latex": "4",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": null
         },
         "hints": [
           {
@@ -2103,7 +2318,15 @@
             "content": [
               {
                 "type": "text",
-                "text": "Expand and bring everything to one side. Do not set each bracket equal to 14."
+                "text": "Do not expand. The expression "
+              },
+              {
+                "type": "inline_math",
+                "latex": "x^2-2x"
+              },
+              {
+                "type": "text",
+                "text": " appears twice."
               }
             ]
           },
@@ -2111,12 +2334,32 @@
             "stage": 2,
             "content": [
               {
+                "type": "text",
+                "text": "Let "
+              },
+              {
                 "type": "inline_math",
-                "latex": "x^2-x-20=0"
+                "latex": "u=x^2-2x"
               },
               {
                 "type": "text",
-                "text": ". Factorise."
+                "text": ". Solve the quadratic in "
+              },
+              {
+                "type": "inline_math",
+                "latex": "u"
+              },
+              {
+                "type": "text",
+                "text": ", then solve two quadratics in "
+              },
+              {
+                "type": "inline_math",
+                "latex": "x"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ]
           }
@@ -2126,8 +2369,32 @@
             "position": 1,
             "content": [
               {
-                "type": "display_math",
-                "latex": "x^2-x-6=14,\\quad x^2-x-20=0"
+                "type": "text",
+                "text": "With "
+              },
+              {
+                "type": "inline_math",
+                "latex": "u=x^2-2x"
+              },
+              {
+                "type": "text",
+                "text": ": "
+              },
+              {
+                "type": "inline_math",
+                "latex": "u^2-11u+24=0"
+              },
+              {
+                "type": "text",
+                "text": ", so "
+              },
+              {
+                "type": "inline_math",
+                "latex": "(u-3)(u-8)=0"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ],
             "mark_type": "M",
@@ -2137,8 +2404,36 @@
             "position": 2,
             "content": [
               {
-                "type": "display_math",
-                "latex": "(x-5)(x+4)=0"
+                "type": "inline_math",
+                "latex": "x^2-2x-3=0"
+              },
+              {
+                "type": "text",
+                "text": ": "
+              },
+              {
+                "type": "inline_math",
+                "latex": "(x-3)(x+1)=0"
+              },
+              {
+                "type": "text",
+                "text": ". "
+              },
+              {
+                "type": "inline_math",
+                "latex": "x^2-2x-8=0"
+              },
+              {
+                "type": "text",
+                "text": ": "
+              },
+              {
+                "type": "inline_math",
+                "latex": "(x-4)(x+2)=0"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ],
             "mark_type": "M",
@@ -2148,8 +2443,16 @@
             "position": 3,
             "content": [
               {
-                "type": "display_math",
-                "latex": "x=-4\\text{ or }x=5"
+                "type": "text",
+                "text": "The solutions are "
+              },
+              {
+                "type": "inline_math",
+                "latex": "-2,-1,3,4"
+              },
+              {
+                "type": "text",
+                "text": "; the largest is 4."
               }
             ],
             "mark_type": "A",
@@ -2163,37 +2466,21 @@
         "prompt": [
           {
             "type": "text",
-            "text": "Hence find the positive value of "
-          },
-          {
-            "type": "inline_math",
-            "latex": "y"
-          },
-          {
-            "type": "text",
-            "text": " for which "
-          },
-          {
-            "type": "inline_math",
-            "latex": "(y^2-3)(y^2+2)=14"
-          },
-          {
-            "type": "text",
-            "text": ". Give your answer as a surd."
+            "text": "Find the sum of the squares of all the solutions of the equation."
           }
         ],
         "marks": 2,
         "primary_outcome": "7.9",
         "secondary_outcomes": [],
         "response": {
-          "type": "algebraic_expression",
-          "comparison_mode": "exact_surd",
-          "canonical_expression": "\\sqrt{5}",
-          "canonical_latex": "\\sqrt{5}",
-          "variables": [],
-          "domain_constraints": [],
-          "accepted_equivalents": [],
-          "checker_config": {}
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "30",
+          "canonical_latex": "30",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": null
         },
         "hints": [
           {
@@ -2201,23 +2488,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Compare with part (a): "
-              },
-              {
-                "type": "inline_math",
-                "latex": "y^2"
-              },
-              {
-                "type": "text",
-                "text": " plays the part of "
-              },
-              {
-                "type": "inline_math",
-                "latex": "x"
-              },
-              {
-                "type": "text",
-                "text": "."
+                "text": "Use all four solutions from part (a)."
               }
             ]
           },
@@ -2226,19 +2497,7 @@
             "content": [
               {
                 "type": "inline_math",
-                "latex": "y^2=5"
-              },
-              {
-                "type": "text",
-                "text": " or "
-              },
-              {
-                "type": "inline_math",
-                "latex": "y^2=-4"
-              },
-              {
-                "type": "text",
-                "text": ". A square cannot be negative."
+                "latex": "(-2)^2+(-1)^2+3^2+4^2"
               }
             ]
           }
@@ -2248,8 +2507,16 @@
             "position": 1,
             "content": [
               {
-                "type": "display_math",
-                "latex": "y^2=5\\text{ or }y^2=-4"
+                "type": "text",
+                "text": "The four solutions are "
+              },
+              {
+                "type": "inline_math",
+                "latex": "-2,-1,3,4"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ],
             "mark_type": "M",
@@ -2260,7 +2527,7 @@
             "content": [
               {
                 "type": "display_math",
-                "latex": "y=\\sqrt{5}"
+                "latex": "4+1+9+16=30"
               }
             ],
             "mark_type": "A",
@@ -2281,7 +2548,7 @@
       "authored_by": "Claude",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": null
+      "review_notes": "Rewritten on 20 Dec 2026 (stage 3); labelled difficulty 4; needs re-approval before publishing again."
     }
   },
   {
@@ -2293,23 +2560,15 @@
     "school_level": "secondary_2",
     "topic_code": "N7",
     "primary_outcome": "7.9",
-    "title": "Folding a box",
-    "difficulty": 5,
+    "title": "Players who withdrew",
+    "difficulty": 4,
     "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
     "stem": [
       {
         "type": "text",
-        "text": "A rectangular sheet of card measures 20 cm by 15 cm. A square of side "
-      },
-      {
-        "type": "inline_math",
-        "latex": "x"
-      },
-      {
-        "type": "text",
-        "text": " cm is cut from each corner, and the sides are folded up to make an open box."
+        "text": "In a chess tournament, each player was meant to play every other player exactly once."
       }
     ],
     "parts": [
@@ -2319,15 +2578,7 @@
         "prompt": [
           {
             "type": "text",
-            "text": "The base of the box has area 126 cm². Find "
-          },
-          {
-            "type": "inline_math",
-            "latex": "x"
-          },
-          {
-            "type": "text",
-            "text": "."
+            "text": "Two of the players withdrew after each of them had played exactly 3 games. They had not played each other. All the other planned games were played. Altogether, 84 games were played. How many players were there at the start?"
           }
         ],
         "marks": 4,
@@ -2336,8 +2587,8 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "3",
-          "canonical_latex": "3",
+          "canonical_answer": "15",
+          "canonical_latex": "15",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
@@ -2349,23 +2600,23 @@
             "content": [
               {
                 "type": "text",
-                "text": "The base measures "
+                "text": "Let there be "
               },
               {
                 "type": "inline_math",
-                "latex": "(20-2x)"
+                "latex": "n"
               },
               {
                 "type": "text",
-                "text": " cm by "
+                "text": " players at the start. How many games did the other "
               },
               {
                 "type": "inline_math",
-                "latex": "(15-2x)"
+                "latex": "n-2"
               },
               {
                 "type": "text",
-                "text": " cm."
+                "text": " players play among themselves?"
               }
             ]
           },
@@ -2374,31 +2625,23 @@
             "content": [
               {
                 "type": "text",
-                "text": "Expand "
+                "text": "The "
               },
               {
                 "type": "inline_math",
-                "latex": "(20-2x)(15-2x)=126"
+                "latex": "n-2"
               },
               {
                 "type": "text",
-                "text": " to get "
+                "text": " players played "
               },
               {
                 "type": "inline_math",
-                "latex": "2x^2-35x+87=0"
+                "latex": "\\frac{(n-2)(n-3)}{2}"
               },
               {
                 "type": "text",
-                "text": ". Factorise, and remember "
-              },
-              {
-                "type": "inline_math",
-                "latex": "15-2x"
-              },
-              {
-                "type": "text",
-                "text": " must be positive."
+                "text": " games among themselves, plus the 6 games of the two who withdrew."
               }
             ]
           }
@@ -2408,8 +2651,24 @@
             "position": 1,
             "content": [
               {
-                "type": "display_math",
-                "latex": "(20-2x)(15-2x)=126"
+                "type": "text",
+                "text": "The other "
+              },
+              {
+                "type": "inline_math",
+                "latex": "n-2"
+              },
+              {
+                "type": "text",
+                "text": " players played each other: "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\frac{(n-2)(n-3)}{2}"
+              },
+              {
+                "type": "text",
+                "text": " games."
               }
             ],
             "mark_type": "M",
@@ -2419,8 +2678,24 @@
             "position": 2,
             "content": [
               {
-                "type": "display_math",
-                "latex": "4x^2-70x+174=0,\\quad 2x^2-35x+87=0"
+                "type": "text",
+                "text": "The two who withdrew played "
+              },
+              {
+                "type": "inline_math",
+                "latex": "3+3=6"
+              },
+              {
+                "type": "text",
+                "text": " games, none against each other: "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\frac{(n-2)(n-3)}{2}+6=84"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ],
             "mark_type": "M",
@@ -2431,7 +2706,7 @@
             "content": [
               {
                 "type": "display_math",
-                "latex": "(2x-29)(x-3)=0"
+                "latex": "(n-2)(n-3)=156=13\\times12"
               }
             ],
             "mark_type": "M",
@@ -2442,27 +2717,35 @@
             "content": [
               {
                 "type": "inline_math",
-                "latex": "x=14.5"
+                "latex": "n-2=13"
               },
               {
                 "type": "text",
-                "text": " makes "
+                "text": ", so "
               },
               {
                 "type": "inline_math",
-                "latex": "15-2x"
+                "latex": "n=15"
               },
               {
                 "type": "text",
-                "text": " negative, so "
+                "text": ". (Or: "
               },
               {
                 "type": "inline_math",
-                "latex": "x=3"
+                "latex": "n^2-5n-150=0"
               },
               {
                 "type": "text",
-                "text": "."
+                "text": ", "
+              },
+              {
+                "type": "inline_math",
+                "latex": "(n-15)(n+10)=0"
+              },
+              {
+                "type": "text",
+                "text": ".)"
               }
             ],
             "mark_type": "A",
@@ -2476,7 +2759,7 @@
         "prompt": [
           {
             "type": "text",
-            "text": "Find the volume of this box, in cm³."
+            "text": "How many games were planned at the start?"
           }
         ],
         "marks": 1,
@@ -2485,102 +2768,8 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "378",
-          "canonical_latex": "378",
-          "accepted_answers": [],
-          "absolute_tolerance": null,
-          "rounding_precision": null,
-          "unit": {
-            "canonical": "cm³",
-            "accepted": [
-              "cm³"
-            ],
-            "required": false
-          }
-        },
-        "hints": [
-          {
-            "stage": 1,
-            "content": [
-              {
-                "type": "text",
-                "text": "Volume = base area "
-              },
-              {
-                "type": "inline_math",
-                "latex": "\\times"
-              },
-              {
-                "type": "text",
-                "text": " height."
-              }
-            ]
-          },
-          {
-            "stage": 2,
-            "content": [
-              {
-                "type": "text",
-                "text": "The height is "
-              },
-              {
-                "type": "inline_math",
-                "latex": "x"
-              },
-              {
-                "type": "text",
-                "text": " cm."
-              }
-            ]
-          }
-        ],
-        "solution": [
-          {
-            "position": 1,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "126\\times3=378"
-              }
-            ],
-            "mark_type": "B",
-            "mark_value": 1
-          }
-        ]
-      },
-      {
-        "position": 3,
-        "label": "c",
-        "prompt": [
-          {
-            "type": "text",
-            "text": "For a different value of "
-          },
-          {
-            "type": "inline_math",
-            "latex": "x"
-          },
-          {
-            "type": "text",
-            "text": ", the base of the box is twice as long as it is wide. Find this value of "
-          },
-          {
-            "type": "inline_math",
-            "latex": "x"
-          },
-          {
-            "type": "text",
-            "text": "."
-          }
-        ],
-        "marks": 2,
-        "primary_outcome": "7.5",
-        "secondary_outcomes": [],
-        "response": {
-          "type": "numeric",
-          "comparison_mode": "exact_numeric",
-          "canonical_answer": "5",
-          "canonical_latex": "5",
+          "canonical_answer": "105",
+          "canonical_latex": "105",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
@@ -2592,23 +2781,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "The length of the base is "
-              },
-              {
-                "type": "inline_math",
-                "latex": "20-2x"
-              },
-              {
-                "type": "text",
-                "text": " and its width is "
-              },
-              {
-                "type": "inline_math",
-                "latex": "15-2x"
-              },
-              {
-                "type": "text",
-                "text": "."
+                "text": "Each of the 15 players was to play 14 games."
               }
             ]
           },
@@ -2617,15 +2790,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Solve "
-              },
-              {
-                "type": "inline_math",
-                "latex": "20-2x=2(15-2x)"
-              },
-              {
-                "type": "text",
-                "text": "."
+                "text": "Each game involves two players."
               }
             ]
           }
@@ -2636,7 +2801,83 @@
             "content": [
               {
                 "type": "display_math",
-                "latex": "20-2x=30-4x"
+                "latex": "\\frac{15\\times14}{2}=105"
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
+      },
+      {
+        "position": 3,
+        "label": "c",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "Another tournament, where each player plays every other player exactly once, can have at most 120 games. What is the greatest possible number of players?"
+          }
+        ],
+        "marks": 2,
+        "primary_outcome": "7.5",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "16",
+          "canonical_latex": "16",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": null
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "With "
+              },
+              {
+                "type": "inline_math",
+                "latex": "m"
+              },
+              {
+                "type": "text",
+                "text": " players there are "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\frac{m(m-1)}{2}"
+              },
+              {
+                "type": "text",
+                "text": " games. Write an inequality."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "inline_math",
+                "latex": "m(m-1)\\le240"
+              },
+              {
+                "type": "text",
+                "text": ". Look for two consecutive whole numbers with product 240."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "display_math",
+                "latex": "\\frac{m(m-1)}{2}\\le120\\;\\Rightarrow\\;m(m-1)\\le240=16\\times15"
               }
             ],
             "mark_type": "M",
@@ -2646,8 +2887,20 @@
             "position": 2,
             "content": [
               {
-                "type": "display_math",
-                "latex": "x=5"
+                "type": "inline_math",
+                "latex": "m=16"
+              },
+              {
+                "type": "text",
+                "text": " gives exactly 120 games; "
+              },
+              {
+                "type": "inline_math",
+                "latex": "m=17"
+              },
+              {
+                "type": "text",
+                "text": " gives 136. So 16 players."
               }
             ],
             "mark_type": "A",
@@ -2668,7 +2921,7 @@
       "authored_by": "Claude",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": null
+      "review_notes": "Rewritten on 20 Dec 2026 (stage 3); labelled difficulty 4; needs re-approval before publishing again."
     }
   },
   {
@@ -2680,7 +2933,7 @@
     "school_level": "secondary_2",
     "topic_code": "N7",
     "primary_outcome": "7.9",
-    "title": "Two ages",
+    "title": "Perimeter and area of a right-angled triangle",
     "difficulty": 5,
     "calculator_allowed": false,
     "question_type": "structured",
@@ -2688,7 +2941,31 @@
     "stem": [
       {
         "type": "text",
-        "text": "Ali is 4 years older than Ben. In 3 years' time, the product of their ages will be 221."
+        "text": "This question is about right-angled triangles. In each part, the shorter sides are "
+      },
+      {
+        "type": "inline_math",
+        "latex": "a"
+      },
+      {
+        "type": "text",
+        "text": " cm and "
+      },
+      {
+        "type": "inline_math",
+        "latex": "b"
+      },
+      {
+        "type": "text",
+        "text": " cm and the longest side is "
+      },
+      {
+        "type": "inline_math",
+        "latex": "c"
+      },
+      {
+        "type": "text",
+        "text": " cm."
       }
     ],
     "parts": [
@@ -2698,7 +2975,7 @@
         "prompt": [
           {
             "type": "text",
-            "text": "Find Ben's age now."
+            "text": "A right-angled triangle has perimeter 30 cm and area 30 cm². Find the length of its shortest side, in cm."
           }
         ],
         "marks": 4,
@@ -2707,15 +2984,15 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "10",
-          "canonical_latex": "10",
+          "canonical_answer": "5",
+          "canonical_latex": "5",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
           "unit": {
-            "canonical": "years",
+            "canonical": "cm",
             "accepted": [
-              "years"
+              "cm"
             ],
             "required": false
           }
@@ -2726,19 +3003,11 @@
             "content": [
               {
                 "type": "text",
-                "text": "Let Ben be "
+                "text": "You know "
               },
               {
                 "type": "inline_math",
-                "latex": "b"
-              },
-              {
-                "type": "text",
-                "text": " years old now. In 3 years their ages are "
-              },
-              {
-                "type": "inline_math",
-                "latex": "b+3"
+                "latex": "a+b=30-c"
               },
               {
                 "type": "text",
@@ -2746,11 +3015,35 @@
               },
               {
                 "type": "inline_math",
-                "latex": "b+7"
+                "latex": "ab=60"
               },
               {
                 "type": "text",
-                "text": "."
+                "text": ". Which identity connects "
+              },
+              {
+                "type": "inline_math",
+                "latex": "(a+b)^2"
+              },
+              {
+                "type": "text",
+                "text": ", "
+              },
+              {
+                "type": "inline_math",
+                "latex": "a^2+b^2"
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "ab"
+              },
+              {
+                "type": "text",
+                "text": "?"
               }
             ]
           },
@@ -2758,20 +3051,32 @@
             "stage": 2,
             "content": [
               {
-                "type": "text",
-                "text": "Solve "
-              },
-              {
                 "type": "inline_math",
-                "latex": "(b+3)(b+7)=221"
+                "latex": "(a+b)^2=a^2+b^2+2ab=c^2+120"
               },
               {
                 "type": "text",
-                "text": ", which is "
+                "text": ". Use it to find "
               },
               {
                 "type": "inline_math",
-                "latex": "b^2+10b-200=0"
+                "latex": "c"
+              },
+              {
+                "type": "text",
+                "text": " first, then find "
+              },
+              {
+                "type": "inline_math",
+                "latex": "a"
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "b"
               },
               {
                 "type": "text",
@@ -2785,8 +3090,28 @@
             "position": 1,
             "content": [
               {
-                "type": "display_math",
-                "latex": "(b+3)(b+7)=221"
+                "type": "inline_math",
+                "latex": "a+b=30-c"
+              },
+              {
+                "type": "text",
+                "text": ", "
+              },
+              {
+                "type": "inline_math",
+                "latex": "ab=60"
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "a^2+b^2=c^2"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ],
             "mark_type": "M",
@@ -2797,7 +3122,7 @@
             "content": [
               {
                 "type": "display_math",
-                "latex": "b^2+10b-200=0"
+                "latex": "(30-c)^2=c^2+2\\times60\\;\\Rightarrow\\;900-60c=120\\;\\Rightarrow\\;c=13"
               }
             ],
             "mark_type": "M",
@@ -2807,8 +3132,48 @@
             "position": 3,
             "content": [
               {
-                "type": "display_math",
-                "latex": "(b+20)(b-10)=0"
+                "type": "text",
+                "text": "So "
+              },
+              {
+                "type": "inline_math",
+                "latex": "a+b=17"
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "ab=60"
+              },
+              {
+                "type": "text",
+                "text": ": "
+              },
+              {
+                "type": "inline_math",
+                "latex": "a(17-a)=60"
+              },
+              {
+                "type": "text",
+                "text": ", "
+              },
+              {
+                "type": "inline_math",
+                "latex": "a^2-17a+60=0"
+              },
+              {
+                "type": "text",
+                "text": ", "
+              },
+              {
+                "type": "inline_math",
+                "latex": "(a-5)(a-12)=0"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ],
             "mark_type": "M",
@@ -2818,8 +3183,8 @@
             "position": 4,
             "content": [
               {
-                "type": "display_math",
-                "latex": "b=10"
+                "type": "text",
+                "text": "The sides are 5, 12 and 13; the shortest side is 5 cm."
               }
             ],
             "mark_type": "A",
@@ -2833,7 +3198,7 @@
         "prompt": [
           {
             "type": "text",
-            "text": "How many years ago was Ali's age twice Ben's age?"
+            "text": "Another right-angled triangle has perimeter 40 cm and area 60 cm². Find the length of its longest side, in cm."
           }
         ],
         "marks": 2,
@@ -2842,15 +3207,15 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "6",
-          "canonical_latex": "6",
+          "canonical_answer": "17",
+          "canonical_latex": "17",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
           "unit": {
-            "canonical": "years",
+            "canonical": "cm",
             "accepted": [
-              "years"
+              "cm"
             ],
             "required": false
           }
@@ -2861,15 +3226,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Ali is now 14. Let it be "
-              },
-              {
-                "type": "inline_math",
-                "latex": "t"
-              },
-              {
-                "type": "text",
-                "text": " years ago."
+                "text": "Use the same identity as in part (a)."
               }
             ]
           },
@@ -2877,16 +3234,8 @@
             "stage": 2,
             "content": [
               {
-                "type": "text",
-                "text": "Solve "
-              },
-              {
                 "type": "inline_math",
-                "latex": "14-t=2(10-t)"
-              },
-              {
-                "type": "text",
-                "text": "."
+                "latex": "(40-c)^2=c^2+240"
               }
             ]
           }
@@ -2897,7 +3246,7 @@
             "content": [
               {
                 "type": "display_math",
-                "latex": "14-t=20-2t"
+                "latex": "(40-c)^2=c^2+4\\times60\\;\\Rightarrow\\;1600-80c=240"
               }
             ],
             "mark_type": "M",
@@ -2908,7 +3257,7 @@
             "content": [
               {
                 "type": "display_math",
-                "latex": "t=6"
+                "latex": "c=17"
               }
             ],
             "mark_type": "A",
@@ -2922,7 +3271,7 @@
         "prompt": [
           {
             "type": "text",
-            "text": "In how many years will their ages add up to 50?"
+            "text": "For the triangle in part (b), find the difference between the lengths of the two shorter sides, in cm."
           }
         ],
         "marks": 1,
@@ -2931,15 +3280,15 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "13",
-          "canonical_latex": "13",
+          "canonical_answer": "7",
+          "canonical_latex": "7",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
           "unit": {
-            "canonical": "years",
+            "canonical": "cm",
             "accepted": [
-              "years"
+              "cm"
             ],
             "required": false
           }
@@ -2949,8 +3298,8 @@
             "stage": 1,
             "content": [
               {
-                "type": "text",
-                "text": "Their ages add up to 24 now, and the total grows by 2 each year."
+                "type": "inline_math",
+                "latex": "(b-a)^2=(a+b)^2-4ab"
               }
             ]
           },
@@ -2958,12 +3307,16 @@
             "stage": 2,
             "content": [
               {
+                "type": "inline_math",
+                "latex": "a+b=23"
+              },
+              {
                 "type": "text",
-                "text": "Solve "
+                "text": " and "
               },
               {
                 "type": "inline_math",
-                "latex": "24+2t=50"
+                "latex": "ab=120"
               },
               {
                 "type": "text",
@@ -2977,11 +3330,23 @@
             "position": 1,
             "content": [
               {
-                "type": "display_math",
-                "latex": "t=13"
+                "type": "inline_math",
+                "latex": "(b-a)^2=23^2-4\\times120=49"
+              },
+              {
+                "type": "text",
+                "text": ", so "
+              },
+              {
+                "type": "inline_math",
+                "latex": "b-a=7"
+              },
+              {
+                "type": "text",
+                "text": " cm (the sides are 8 and 15)."
               }
             ],
-            "mark_type": "B",
+            "mark_type": "A",
             "mark_value": 1
           }
         ]
@@ -2999,7 +3364,7 @@
       "authored_by": "Claude",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": null
+      "review_notes": "Rewritten on 20 Dec 2026 (stage 3); labelled difficulty 5; needs re-approval before publishing again."
     }
   }
 ]

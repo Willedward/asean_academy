@@ -7,7 +7,7 @@
   "school_level": "secondary_2",
   "topic_code": "N7",
   "primary_outcome": "7.7",
-  "title": "A line through two points",
+  "title": "One point on every line",
   "difficulty": 4,
   "calculator_allowed": false,
   "question_type": "structured",
@@ -15,23 +15,23 @@
   "stem": [
     {
       "type": "text",
-      "text": "A straight line passes through the points "
+      "text": "For each value of the constant "
     },
     {
       "type": "inline_math",
-      "latex": "(1,5)"
+      "latex": "k"
     },
     {
       "type": "text",
-      "text": " and "
+      "text": ", the equation "
     },
     {
       "type": "inline_math",
-      "latex": "(4,11)"
+      "latex": "(k+2)x+(1-k)y=3k+9"
     },
     {
       "type": "text",
-      "text": "."
+      "text": " is the equation of a straight line."
     }
   ],
   "parts": [
@@ -41,23 +41,23 @@
       "prompt": [
         {
           "type": "text",
-          "text": "The equation of the line is "
+          "text": "Find the value of "
         },
         {
           "type": "inline_math",
-          "latex": "y=mx+c"
+          "latex": "k"
         },
         {
           "type": "text",
-          "text": ". Find "
+          "text": " for which the line is parallel to the "
         },
         {
           "type": "inline_math",
-          "latex": "c"
+          "latex": "x"
         },
         {
           "type": "text",
-          "text": "."
+          "text": "-axis."
         }
       ],
       "marks": 2,
@@ -66,8 +66,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "3",
-        "canonical_latex": "3",
+        "canonical_answer": "-2",
+        "canonical_latex": "-2",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -79,11 +79,19 @@
           "content": [
             {
               "type": "text",
-              "text": "The gradient is "
+              "text": "A line parallel to the "
             },
             {
               "type": "inline_math",
-              "latex": "\\frac{11-5}{4-1}"
+              "latex": "x"
+            },
+            {
+              "type": "text",
+              "text": "-axis has an equation of the form "
+            },
+            {
+              "type": "inline_math",
+              "latex": "y=\\text{constant}"
             },
             {
               "type": "text",
@@ -96,23 +104,15 @@
           "content": [
             {
               "type": "text",
-              "text": "Substitute "
+              "text": "The "
             },
             {
               "type": "inline_math",
-              "latex": "(1,5)"
+              "latex": "x"
             },
             {
               "type": "text",
-              "text": " into "
-            },
-            {
-              "type": "inline_math",
-              "latex": "y=mx+c"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": "-term must disappear."
             }
           ]
         }
@@ -124,8 +124,32 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "m=\\frac{6}{3}=2"
+              "type": "text",
+              "text": "The line is parallel to the "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x"
+            },
+            {
+              "type": "text",
+              "text": "-axis when the coefficient of "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x"
+            },
+            {
+              "type": "text",
+              "text": " is 0: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "k+2=0"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -135,8 +159,28 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "5=2+c,\\quad c=3"
+              "type": "inline_math",
+              "latex": "k=-2"
+            },
+            {
+              "type": "text",
+              "text": " (the line is then "
+            },
+            {
+              "type": "inline_math",
+              "latex": "3y=3"
+            },
+            {
+              "type": "text",
+              "text": ", that is, "
+            },
+            {
+              "type": "inline_math",
+              "latex": "y=1"
+            },
+            {
+              "type": "text",
+              "text": ")."
             }
           ]
         }
@@ -148,15 +192,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "The line meets the line "
-        },
-        {
-          "type": "inline_math",
-          "latex": "x+y=9"
-        },
-        {
-          "type": "text",
-          "text": " at "
+          "text": "All of these lines pass through the same point "
         },
         {
           "type": "inline_math",
@@ -189,8 +225,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "2",
-        "canonical_latex": "2",
+        "canonical_answer": "4",
+        "canonical_latex": "4",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -202,23 +238,23 @@
           "content": [
             {
               "type": "text",
-              "text": "Solve "
+              "text": "Any two of the lines meet at "
             },
             {
               "type": "inline_math",
-              "latex": "y=2x+3"
+              "latex": "P"
             },
             {
               "type": "text",
-              "text": " and "
+              "text": ". Choose two values of "
             },
             {
               "type": "inline_math",
-              "latex": "x+y=9"
+              "latex": "k"
             },
             {
               "type": "text",
-              "text": " together."
+              "text": " that make the equations simple."
             }
           ]
         },
@@ -227,15 +263,23 @@
           "content": [
             {
               "type": "text",
-              "text": "Substitute: "
+              "text": "Try "
             },
             {
               "type": "inline_math",
-              "latex": "x+2x+3=9"
+              "latex": "k=1"
             },
             {
               "type": "text",
-              "text": "."
+              "text": " (the "
+            },
+            {
+              "type": "inline_math",
+              "latex": "y"
+            },
+            {
+              "type": "text",
+              "text": "-term disappears) together with the line from part (a)."
             }
           ]
         }
@@ -247,8 +291,28 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "x+(2x+3)=9"
+              "type": "inline_math",
+              "latex": "k=1"
+            },
+            {
+              "type": "text",
+              "text": " gives "
+            },
+            {
+              "type": "inline_math",
+              "latex": "3x=12"
+            },
+            {
+              "type": "text",
+              "text": ", so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x=4"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -258,8 +322,36 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "3x=6"
+              "type": "inline_math",
+              "latex": "k=-2"
+            },
+            {
+              "type": "text",
+              "text": " gives "
+            },
+            {
+              "type": "inline_math",
+              "latex": "y=1"
+            },
+            {
+              "type": "text",
+              "text": ". Both lines pass through "
+            },
+            {
+              "type": "inline_math",
+              "latex": "P"
+            },
+            {
+              "type": "text",
+              "text": ", so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "P=(4,1)"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -269,8 +361,32 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "x=2"
+              "type": "text",
+              "text": "Check: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "(k+2)\\times4+(1-k)\\times1=3k+9"
+            },
+            {
+              "type": "text",
+              "text": " for every "
+            },
+            {
+              "type": "inline_math",
+              "latex": "k"
+            },
+            {
+              "type": "text",
+              "text": ". The "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x"
+            },
+            {
+              "type": "text",
+              "text": "-coordinate is 4."
             }
           ]
         }
@@ -289,6 +405,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten on 20 Dec 2026 (stage 3); labelled difficulty 4; needs re-approval before publishing again."
   }
 }

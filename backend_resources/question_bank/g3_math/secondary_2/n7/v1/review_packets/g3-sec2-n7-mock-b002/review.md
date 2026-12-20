@@ -7,7 +7,7 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 - Editorial reviewer:
 - Review date:
 
-## n7-l4-757 — Reversing the digits
+## n7-l4-757 — When Ali was as old as Ben is now
 
 [Open this question in the HTML preview](index.html#n7-l4-757)
 
@@ -18,7 +18,7 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
 
-## n7-l4-758 — A bag of coins
+## n7-l4-758 — Scores in a quiz with penalties
 
 [Open this question in the HTML preview](index.html#n7-l4-758)
 
@@ -29,7 +29,7 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
 
-## n7-l4-759 — Choosing a phone plan
+## n7-l4-759 — Sharing out pencils
 
 [Open this question in the HTML preview](index.html#n7-l4-759)
 
@@ -40,7 +40,7 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
 
-## n7-l4-760 — Integers in a range
+## n7-l4-760 — A taxi fare
 
 [Open this question in the HTML preview](index.html#n7-l4-760)
 
@@ -51,7 +51,7 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
 
-## n7-l4-761 — A line through two points
+## n7-l4-761 — One point on every line
 
 [Open this question in the HTML preview](index.html#n7-l4-761)
 
@@ -62,7 +62,7 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
 
-## n7-l4-762 — A triangle between two lines
+## n7-l4-762 — Cutting a triangle in half
 
 [Open this question in the HTML preview](index.html#n7-l4-762)
 
@@ -73,7 +73,7 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
 
-## n7-l4-763 — A third line through the point
+## n7-l4-763 — Two copying mistakes
 
 [Open this question in the HTML preview](index.html#n7-l4-763)
 
@@ -84,7 +84,7 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
 
-## n7-l4-764 — Consecutive numbers
+## n7-l4-764 — A sliding ladder
 
 [Open this question in the HTML preview](index.html#n7-l4-764)
 

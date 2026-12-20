@@ -7,8 +7,8 @@
   "school_level": "secondary_2",
   "topic_code": "N7",
   "primary_outcome": "7.10",
-  "title": "Two-digit code and its reverse",
-  "difficulty": 4,
+  "title": "Buses passing a walker",
+  "difficulty": 5,
   "calculator_allowed": false,
   "question_type": "structured",
   "status": "draft",
@@ -20,23 +20,23 @@
       "prompt": [
         {
           "type": "text",
-          "text": "A two-digit code has tens digit "
+          "text": "A man walks along a straight road at a steady speed. Buses run along the road in both directions. All the buses travel at the same steady speed, and in each direction a bus sets off from the terminus at regular intervals of "
         },
         {
           "type": "inline_math",
-          "latex": "x"
+          "latex": "T"
         },
         {
           "type": "text",
-          "text": " and units digit "
+          "text": " minutes, so the buses are equally spaced. Every 12 minutes a bus overtakes the man from behind, and every 4 minutes he meets a bus coming towards him. Find "
         },
         {
           "type": "inline_math",
-          "latex": "y"
+          "latex": "T"
         },
         {
           "type": "text",
-          "text": ". Their sum is 7, and the code exceeds its reversed code by 27. Form a pair of linear equations and find the original code."
+          "text": "."
         }
       ],
       "marks": 5,
@@ -45,12 +45,18 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "52",
-        "canonical_latex": "52",
+        "canonical_answer": "6",
+        "canonical_latex": "6",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
-        "unit": null
+        "unit": {
+          "canonical": "minutes",
+          "accepted": [
+            "minutes"
+          ],
+          "required": false
+        }
       },
       "hints": [
         {
@@ -58,19 +64,27 @@
           "content": [
             {
               "type": "text",
-              "text": "Represent the number as "
+              "text": "Let the man's speed be "
             },
             {
               "type": "inline_math",
-              "latex": "10x+y"
+              "latex": "w"
             },
             {
               "type": "text",
-              "text": " and the reversed number as "
+              "text": " and a bus's speed be "
             },
             {
               "type": "inline_math",
-              "latex": "10y+x"
+              "latex": "b"
+            },
+            {
+              "type": "text",
+              "text": " (in metres per minute). The gap between two buses going the same way is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "bT"
             },
             {
               "type": "text",
@@ -83,15 +97,31 @@
           "content": [
             {
               "type": "text",
-              "text": "The digit sum gives "
+              "text": "A bus closes the gap "
             },
             {
               "type": "inline_math",
-              "latex": "x+y=7"
+              "latex": "bT"
             },
             {
               "type": "text",
-              "text": ". Write a second equation by subtracting the reversed number from the original and setting the result equal to 27, then solve the pair."
+              "text": " on the man at a speed of "
+            },
+            {
+              "type": "inline_math",
+              "latex": "b-w"
+            },
+            {
+              "type": "text",
+              "text": " from behind, and at "
+            },
+            {
+              "type": "inline_math",
+              "latex": "b+w"
+            },
+            {
+              "type": "text",
+              "text": " head-on."
             }
           ]
         }
@@ -99,77 +129,98 @@
       "solution": [
         {
           "position": 1,
+          "mark_type": "M",
+          "mark_value": 1,
           "content": [
             {
               "type": "text",
-              "text": "Let the digits be "
+              "text": "The gap between buses is "
             },
             {
               "type": "inline_math",
-              "latex": "x"
+              "latex": "bT"
             },
             {
               "type": "text",
-              "text": " and "
+              "text": ". From behind, a bus gains on the man at "
             },
             {
               "type": "inline_math",
-              "latex": "y"
+              "latex": "b-w"
             },
             {
               "type": "text",
-              "text": ". "
-            },
-            {
-              "type": "display_math",
-              "latex": "x+y=7,\\quad(10x+y)-(10y+x)=27\\Rightarrow9(x-y)=27\\Rightarrow x-y=3"
-            },
-            {
-              "type": "text",
-              "text": " Add the equations: "
+              "text": ": "
             },
             {
               "type": "inline_math",
-              "latex": "2x=10"
-            },
-            {
-              "type": "text",
-              "text": ", so "
-            },
-            {
-              "type": "inline_math",
-              "latex": "x=5"
-            },
-            {
-              "type": "text",
-              "text": " and "
-            },
-            {
-              "type": "inline_math",
-              "latex": "y=2"
+              "latex": "12(b-w)=bT"
             },
             {
               "type": "text",
               "text": "."
             }
-          ],
-          "mark_type": "M",
-          "mark_value": 4
+          ]
         },
         {
           "position": 2,
+          "mark_type": "M",
+          "mark_value": 1,
           "content": [
             {
               "type": "text",
-              "text": "So the code is "
+              "text": "Head-on, the closing speed is "
             },
             {
-              "type": "display_math",
-              "latex": "52"
+              "type": "inline_math",
+              "latex": "b+w"
+            },
+            {
+              "type": "text",
+              "text": ": "
+            },
+            {
+              "type": "inline_math",
+              "latex": "4(b+w)=bT"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
-          ],
+          ]
+        },
+        {
+          "position": 3,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "display_math",
+              "latex": "12b-12w=4b+4w\\;\\Rightarrow\\;b=2w"
+            }
+          ]
+        },
+        {
+          "position": 4,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "display_math",
+              "latex": "bT=4(b+w)=4\\times3w=12w=6b"
+            }
+          ]
+        },
+        {
+          "position": 5,
           "mark_type": "A",
-          "mark_value": 1
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "display_math",
+              "latex": "T=6"
+            }
+          ]
         }
       ]
     }
@@ -189,6 +240,6 @@
     "authored_by": "OpenAI Codex",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": "Awaiting Mathematics and editorial review."
+    "review_notes": "Rewritten on 20 Dec 2026 (stage 3); labelled difficulty 5; needs re-approval before publishing again."
   }
 }

@@ -7,23 +7,15 @@
   "school_level": "secondary_2",
   "topic_code": "N7",
   "primary_outcome": "7.9",
-  "title": "Folding a box",
-  "difficulty": 5,
+  "title": "Players who withdrew",
+  "difficulty": 4,
   "calculator_allowed": false,
   "question_type": "structured",
   "status": "draft",
   "stem": [
     {
       "type": "text",
-      "text": "A rectangular sheet of card measures 20 cm by 15 cm. A square of side "
-    },
-    {
-      "type": "inline_math",
-      "latex": "x"
-    },
-    {
-      "type": "text",
-      "text": " cm is cut from each corner, and the sides are folded up to make an open box."
+      "text": "In a chess tournament, each player was meant to play every other player exactly once."
     }
   ],
   "parts": [
@@ -33,15 +25,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "The base of the box has area 126 cm². Find "
-        },
-        {
-          "type": "inline_math",
-          "latex": "x"
-        },
-        {
-          "type": "text",
-          "text": "."
+          "text": "Two of the players withdrew after each of them had played exactly 3 games. They had not played each other. All the other planned games were played. Altogether, 84 games were played. How many players were there at the start?"
         }
       ],
       "marks": 4,
@@ -50,8 +34,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "3",
-        "canonical_latex": "3",
+        "canonical_answer": "15",
+        "canonical_latex": "15",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -63,23 +47,23 @@
           "content": [
             {
               "type": "text",
-              "text": "The base measures "
+              "text": "Let there be "
             },
             {
               "type": "inline_math",
-              "latex": "(20-2x)"
+              "latex": "n"
             },
             {
               "type": "text",
-              "text": " cm by "
+              "text": " players at the start. How many games did the other "
             },
             {
               "type": "inline_math",
-              "latex": "(15-2x)"
+              "latex": "n-2"
             },
             {
               "type": "text",
-              "text": " cm."
+              "text": " players play among themselves?"
             }
           ]
         },
@@ -88,31 +72,23 @@
           "content": [
             {
               "type": "text",
-              "text": "Expand "
+              "text": "The "
             },
             {
               "type": "inline_math",
-              "latex": "(20-2x)(15-2x)=126"
+              "latex": "n-2"
             },
             {
               "type": "text",
-              "text": " to get "
+              "text": " players played "
             },
             {
               "type": "inline_math",
-              "latex": "2x^2-35x+87=0"
+              "latex": "\\frac{(n-2)(n-3)}{2}"
             },
             {
               "type": "text",
-              "text": ". Factorise, and remember "
-            },
-            {
-              "type": "inline_math",
-              "latex": "15-2x"
-            },
-            {
-              "type": "text",
-              "text": " must be positive."
+              "text": " games among themselves, plus the 6 games of the two who withdrew."
             }
           ]
         }
@@ -124,8 +100,24 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "(20-2x)(15-2x)=126"
+              "type": "text",
+              "text": "The other "
+            },
+            {
+              "type": "inline_math",
+              "latex": "n-2"
+            },
+            {
+              "type": "text",
+              "text": " players played each other: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{(n-2)(n-3)}{2}"
+            },
+            {
+              "type": "text",
+              "text": " games."
             }
           ]
         },
@@ -135,8 +127,24 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "4x^2-70x+174=0,\\quad 2x^2-35x+87=0"
+              "type": "text",
+              "text": "The two who withdrew played "
+            },
+            {
+              "type": "inline_math",
+              "latex": "3+3=6"
+            },
+            {
+              "type": "text",
+              "text": " games, none against each other: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{(n-2)(n-3)}{2}+6=84"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -147,7 +155,7 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "(2x-29)(x-3)=0"
+              "latex": "(n-2)(n-3)=156=13\\times12"
             }
           ]
         },
@@ -158,27 +166,35 @@
           "content": [
             {
               "type": "inline_math",
-              "latex": "x=14.5"
+              "latex": "n-2=13"
             },
             {
               "type": "text",
-              "text": " makes "
+              "text": ", so "
             },
             {
               "type": "inline_math",
-              "latex": "15-2x"
+              "latex": "n=15"
             },
             {
               "type": "text",
-              "text": " negative, so "
+              "text": ". (Or: "
             },
             {
               "type": "inline_math",
-              "latex": "x=3"
+              "latex": "n^2-5n-150=0"
             },
             {
               "type": "text",
-              "text": "."
+              "text": ", "
+            },
+            {
+              "type": "inline_math",
+              "latex": "(n-15)(n+10)=0"
+            },
+            {
+              "type": "text",
+              "text": ".)"
             }
           ]
         }
@@ -190,7 +206,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Find the volume of this box, in cm³."
+          "text": "How many games were planned at the start?"
         }
       ],
       "marks": 1,
@@ -199,102 +215,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "378",
-        "canonical_latex": "378",
-        "accepted_answers": [],
-        "absolute_tolerance": null,
-        "rounding_precision": null,
-        "unit": {
-          "canonical": "cm³",
-          "accepted": [
-            "cm³"
-          ],
-          "required": false
-        }
-      },
-      "hints": [
-        {
-          "stage": 1,
-          "content": [
-            {
-              "type": "text",
-              "text": "Volume = base area "
-            },
-            {
-              "type": "inline_math",
-              "latex": "\\times"
-            },
-            {
-              "type": "text",
-              "text": " height."
-            }
-          ]
-        },
-        {
-          "stage": 2,
-          "content": [
-            {
-              "type": "text",
-              "text": "The height is "
-            },
-            {
-              "type": "inline_math",
-              "latex": "x"
-            },
-            {
-              "type": "text",
-              "text": " cm."
-            }
-          ]
-        }
-      ],
-      "solution": [
-        {
-          "position": 1,
-          "mark_type": "B",
-          "mark_value": 1,
-          "content": [
-            {
-              "type": "display_math",
-              "latex": "126\\times3=378"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "position": 3,
-      "label": "c",
-      "prompt": [
-        {
-          "type": "text",
-          "text": "For a different value of "
-        },
-        {
-          "type": "inline_math",
-          "latex": "x"
-        },
-        {
-          "type": "text",
-          "text": ", the base of the box is twice as long as it is wide. Find this value of "
-        },
-        {
-          "type": "inline_math",
-          "latex": "x"
-        },
-        {
-          "type": "text",
-          "text": "."
-        }
-      ],
-      "marks": 2,
-      "primary_outcome": "7.5",
-      "secondary_outcomes": [],
-      "response": {
-        "type": "numeric",
-        "comparison_mode": "exact_numeric",
-        "canonical_answer": "5",
-        "canonical_latex": "5",
+        "canonical_answer": "105",
+        "canonical_latex": "105",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -306,23 +228,7 @@
           "content": [
             {
               "type": "text",
-              "text": "The length of the base is "
-            },
-            {
-              "type": "inline_math",
-              "latex": "20-2x"
-            },
-            {
-              "type": "text",
-              "text": " and its width is "
-            },
-            {
-              "type": "inline_math",
-              "latex": "15-2x"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": "Each of the 15 players was to play 14 games."
             }
           ]
         },
@@ -331,15 +237,83 @@
           "content": [
             {
               "type": "text",
-              "text": "Solve "
+              "text": "Each game involves two players."
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "mark_type": "A",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "display_math",
+              "latex": "\\frac{15\\times14}{2}=105"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "position": 3,
+      "label": "c",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Another tournament, where each player plays every other player exactly once, can have at most 120 games. What is the greatest possible number of players?"
+        }
+      ],
+      "marks": 2,
+      "primary_outcome": "7.5",
+      "secondary_outcomes": [],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "16",
+        "canonical_latex": "16",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "hints": [
+        {
+          "stage": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "With "
             },
             {
               "type": "inline_math",
-              "latex": "20-2x=2(15-2x)"
+              "latex": "m"
             },
             {
               "type": "text",
-              "text": "."
+              "text": " players there are "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{m(m-1)}{2}"
+            },
+            {
+              "type": "text",
+              "text": " games. Write an inequality."
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "inline_math",
+              "latex": "m(m-1)\\le240"
+            },
+            {
+              "type": "text",
+              "text": ". Look for two consecutive whole numbers with product 240."
             }
           ]
         }
@@ -352,7 +326,7 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "20-2x=30-4x"
+              "latex": "\\frac{m(m-1)}{2}\\le120\\;\\Rightarrow\\;m(m-1)\\le240=16\\times15"
             }
           ]
         },
@@ -362,8 +336,20 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "x=5"
+              "type": "inline_math",
+              "latex": "m=16"
+            },
+            {
+              "type": "text",
+              "text": " gives exactly 120 games; "
+            },
+            {
+              "type": "inline_math",
+              "latex": "m=17"
+            },
+            {
+              "type": "text",
+              "text": " gives 136. So 16 players."
             }
           ]
         }
@@ -382,6 +368,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten on 20 Dec 2026 (stage 3); labelled difficulty 4; needs re-approval before publishing again."
   }
 }
