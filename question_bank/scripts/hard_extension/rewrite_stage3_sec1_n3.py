@@ -39,6 +39,18 @@ def pct_round(x):
 
 REWRITES = {}
 DIFFICULTY = {}
+DIFFICULTY["n3-l5-710"] = 3  # independent audit, 20 Dec 2026
+DIFFICULTY["n3-l5-712"] = 3  # independent audit, 20 Dec 2026
+DIFFICULTY["n3-l5-008"] = 4  # independent audit, 20 Dec 2026
+DIFFICULTY["n3-l5-708"] = 4  # independent audit, 20 Dec 2026
+DIFFICULTY["n3-l5-714"] = 4  # independent audit, 20 Dec 2026
+DIFFICULTY["n3-l5-716"] = 4  # independent audit, 20 Dec 2026
+DIFFICULTY["n3-l5-718"] = 4  # independent audit, 20 Dec 2026
+DIFFICULTY["n3-l5-720"] = 4  # independent audit, 20 Dec 2026
+DIFFICULTY["n3-l4-021"] = 3  # independent audit, 20 Dec 2026
+DIFFICULTY["n3-l4-711"] = 3  # independent audit, 20 Dec 2026
+DIFFICULTY["n3-l4-719"] = 3  # independent audit, 20 Dec 2026
+DIFFICULTY["n3-l4-721"] = 3  # independent audit, 20 Dec 2026
 PC = "%"
 
 # ------------------------------------------------- 3.4, d4: up p%, down q%, overall +8% -> factor pairs

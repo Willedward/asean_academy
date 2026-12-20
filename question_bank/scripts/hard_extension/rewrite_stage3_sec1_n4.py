@@ -31,6 +31,17 @@ base.NOTE = ("Rewritten on 20 Dec 2026 (stage 3, round 2) to be a genuine hard q
 
 REWRITES = {}
 DIFFICULTY = {}
+DIFFICULTY["n4-l5-708"] = 3  # independent audit, 20 Dec 2026
+DIFFICULTY["n4-l5-720"] = 3  # independent audit, 20 Dec 2026
+DIFFICULTY["n4-l5-722"] = 3  # independent audit, 20 Dec 2026
+DIFFICULTY["n4-l5-008"] = 4  # independent audit, 20 Dec 2026
+DIFFICULTY["n4-l5-713"] = 4  # independent audit, 20 Dec 2026
+DIFFICULTY["n4-l5-714"] = 4  # independent audit, 20 Dec 2026
+DIFFICULTY["n4-l5-717"] = 4  # independent audit, 20 Dec 2026
+DIFFICULTY["n4-l5-718"] = 4  # independent audit, 20 Dec 2026
+DIFFICULTY["n4-l4-707"] = 3  # independent audit, 20 Dec 2026
+DIFFICULTY["n4-l4-710"] = 3  # independent audit, 20 Dec 2026
+DIFFICULTY["n4-l4-719"] = 3  # independent audit, 20 Dec 2026
 GRID = [F(k, 4) for k in range(1, 801)]  # 0.25 to 200 in steps of 0.25
 
 
@@ -172,12 +183,12 @@ REWRITES["n4-l4-710"] = (
            r"In one minute, the cars that pass the bridge fill the stretch of road that moves past it."],
           [("M", 1, r"\(90\) km/h \(=90\,000\div60=1500\) m per minute."),
            ("A", 1, r"One car per 50 m: \(1500\div50=30\) cars each minute.")], "18"),
-     part("b", r"Further on, at some roadworks, every car must slow to 36 km/h, and the fronts of neighbouring cars must then be at least 25 m apart. Cars keep arriving as in part (a). How many cars join the queue before the roadworks in 10 minutes?", 3, "4.2", num(fstr(queue710)),
+     part("b", r"Further on, at some roadworks, every car must slow to 36 km/h, and the fronts of neighbouring cars must then be at least 25 m apart. Cars keep arriving as in part (a). By how many cars does the queue before the roadworks grow in 10 minutes?", 3, "4.2", num(fstr(queue710)),
           [r"Find the greatest number of cars that can get through the roadworks each minute.",
            r"Compare it with the number arriving each minute."],
           [("M", 1, r"36 km/h \(=600\) m per minute."),
            ("M", 1, r"At most \(600\div25=24\) cars get through each minute, but 30 arrive: the queue grows by 6 cars a minute."),
-           ("A", 1, r"In 10 minutes, 60 cars join the queue.")], "30")],
+           ("A", 1, r"In 10 minutes, the queue grows by 60 cars.")], "30")],
     [fstr(flow1), fstr(queue710)])
 assert (flow1, flow2, queue710) == (30, 24, 60)
 
