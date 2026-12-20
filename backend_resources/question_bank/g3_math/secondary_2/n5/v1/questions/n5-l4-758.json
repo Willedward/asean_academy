@@ -7,8 +7,8 @@
   "school_level": "secondary_2",
   "topic_code": "N5",
   "primary_outcome": "5.11",
-  "title": "A sum formula",
-  "difficulty": 4,
+  "title": "A run of terms adding to 1000",
+  "difficulty": 5,
   "calculator_allowed": false,
   "question_type": "structured",
   "status": "draft",
@@ -31,7 +31,15 @@
     },
     {
       "type": "text",
-      "text": " numbers in the list 3, 7, 11, 15, … is given by "
+      "text": " numbers in the list "
+    },
+    {
+      "type": "inline_math",
+      "latex": "3,\\;7,\\;11,\\;15,\\;\\ldots"
+    },
+    {
+      "type": "text",
+      "text": " is given by "
     },
     {
       "type": "inline_math",
@@ -61,7 +69,7 @@
         },
         {
           "type": "inline_math",
-          "latex": "n=6"
+          "latex": "n=10"
         },
         {
           "type": "text",
@@ -74,8 +82,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "78",
-        "canonical_latex": "78",
+        "canonical_answer": "210",
+        "canonical_latex": "210",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -91,7 +99,7 @@
             },
             {
               "type": "inline_math",
-              "latex": "n=6"
+              "latex": "n=10"
             },
             {
               "type": "text",
@@ -104,11 +112,7 @@
           "content": [
             {
               "type": "inline_math",
-              "latex": "\\frac{6}{2}(6+20)"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "latex": "5\\times(6+36)"
             }
           ]
         }
@@ -116,12 +120,12 @@
       "solution": [
         {
           "position": 1,
-          "mark_type": "B",
+          "mark_type": "A",
           "mark_value": 1,
           "content": [
             {
               "type": "display_math",
-              "latex": "3\\times26=78"
+              "latex": "S=5\\times42=210"
             }
           ]
         }
@@ -133,23 +137,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Find "
-        },
-        {
-          "type": "inline_math",
-          "latex": "n"
-        },
-        {
-          "type": "text",
-          "text": " when "
-        },
-        {
-          "type": "inline_math",
-          "latex": "S=210"
-        },
-        {
-          "type": "text",
-          "text": "."
+          "text": "A run of consecutive numbers in the list, which does not start at 3, adds up to exactly 1000. How many numbers are in the run?"
         }
       ],
       "marks": 4,
@@ -158,8 +146,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "10",
-        "canonical_latex": "10",
+        "canonical_answer": "8",
+        "canonical_latex": "8",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -171,11 +159,35 @@
           "content": [
             {
               "type": "text",
-              "text": "Simplify the formula first: "
+              "text": "Simplify the formula for "
             },
             {
               "type": "inline_math",
-              "latex": "S=\\frac{n}{2}(4n+2)=n(2n+1)"
+              "latex": "S"
+            },
+            {
+              "type": "text",
+              "text": " first. A run from the "
+            },
+            {
+              "type": "inline_math",
+              "latex": "(m+1)"
+            },
+            {
+              "type": "text",
+              "text": "th number to the "
+            },
+            {
+              "type": "inline_math",
+              "latex": "n"
+            },
+            {
+              "type": "text",
+              "text": "th number adds up to "
+            },
+            {
+              "type": "inline_math",
+              "latex": "S_n-S_m"
             },
             {
               "type": "text",
@@ -187,24 +199,20 @@
           "stage": 2,
           "content": [
             {
+              "type": "inline_math",
+              "latex": "S=n(2n+1)"
+            },
+            {
               "type": "text",
-              "text": "Solve "
+              "text": ". Write "
             },
             {
               "type": "inline_math",
-              "latex": "2n^2+n-210=0"
+              "latex": "n(2n+1)-m(2m+1)"
             },
             {
               "type": "text",
-              "text": " by factorising. "
-            },
-            {
-              "type": "inline_math",
-              "latex": "n"
-            },
-            {
-              "type": "text",
-              "text": " is a positive whole number."
+              "text": " as a product of two brackets. One bracket is always odd."
             }
           ]
         }
@@ -216,8 +224,12 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "S=n(2n+1)"
+              "type": "inline_math",
+              "latex": "S=\\frac{n}{2}(4n+2)=n(2n+1)"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -228,7 +240,7 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "2n^2+n-210=0"
+              "latex": "n(2n+1)-m(2m+1)=2(n^2-m^2)+(n-m)=(n-m)(2n+2m+1)=1000"
             }
           ]
         },
@@ -238,8 +250,52 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "(2n+21)(n-10)=0"
+              "type": "inline_math",
+              "latex": "2n+2m+1"
+            },
+            {
+              "type": "text",
+              "text": " is odd and larger than "
+            },
+            {
+              "type": "inline_math",
+              "latex": "n-m"
+            },
+            {
+              "type": "text",
+              "text": ". The odd factors of 1000 are 1, 5, 25 and 125, and only "
+            },
+            {
+              "type": "inline_math",
+              "latex": "2n+2m+1=125"
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "inline_math",
+              "latex": "n-m=8"
+            },
+            {
+              "type": "text",
+              "text": " works ("
+            },
+            {
+              "type": "inline_math",
+              "latex": "n=35"
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "inline_math",
+              "latex": "m=27"
+            },
+            {
+              "type": "text",
+              "text": ")."
             }
           ]
         },
@@ -249,8 +305,8 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "n=10"
+              "type": "text",
+              "text": "The run is the 28th to the 35th numbers: 8 numbers."
             }
           ]
         }
@@ -269,6 +325,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten on 20 Dec 2026 (stage 3); difficulty 5 follows the 20 Dec 2026 independent audit; needs re-approval before publishing again."
   }
 }

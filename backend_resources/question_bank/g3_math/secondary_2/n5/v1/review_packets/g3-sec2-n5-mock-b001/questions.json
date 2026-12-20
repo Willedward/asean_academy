@@ -1211,7 +1211,7 @@
     "school_level": "secondary_2",
     "topic_code": "N5",
     "primary_outcome": "5.14",
-    "title": "Factorise, then simplify",
+    "title": "When is it a whole number?",
     "difficulty": 4,
     "calculator_allowed": false,
     "question_type": "structured",
@@ -1219,11 +1219,19 @@
     "stem": [
       {
         "type": "text",
-        "text": "Work with the expressions "
+        "text": "This question is about the expression "
       },
       {
         "type": "inline_math",
-        "latex": "2x^2-5x-12"
+        "latex": "\\dfrac{2x^2-5x-12}{x^2-16}"
+      },
+      {
+        "type": "text",
+        "text": ", where "
+      },
+      {
+        "type": "inline_math",
+        "latex": "x\\neq4"
       },
       {
         "type": "text",
@@ -1231,7 +1239,7 @@
       },
       {
         "type": "inline_math",
-        "latex": "x^2-16"
+        "latex": "x\\neq-4"
       },
       {
         "type": "text",
@@ -1270,7 +1278,7 @@
           "domain_constraints": [],
           "accepted_equivalents": [],
           "checker_config": {
-            "form": "factorised"
+            "form": "factorised_completely"
           }
         },
         "hints": [
@@ -1279,19 +1287,19 @@
             "content": [
               {
                 "type": "text",
-                "text": "Look for "
+                "text": "Look for two numbers that multiply to "
               },
               {
                 "type": "inline_math",
-                "latex": "(2x+p)(x+q)"
+                "latex": "2\\times(-12)=-24"
               },
               {
                 "type": "text",
-                "text": " with "
+                "text": " and add to "
               },
               {
                 "type": "inline_math",
-                "latex": "pq=-12"
+                "latex": "-5"
               },
               {
                 "type": "text",
@@ -1303,12 +1311,16 @@
             "stage": 2,
             "content": [
               {
+                "type": "inline_math",
+                "latex": "-8"
+              },
+              {
                 "type": "text",
-                "text": "The middle term is "
+                "text": " and "
               },
               {
                 "type": "inline_math",
-                "latex": "2q+p=-5"
+                "latex": "3"
               },
               {
                 "type": "text",
@@ -1322,28 +1334,8 @@
             "position": 1,
             "content": [
               {
-                "type": "inline_math",
-                "latex": "p=3"
-              },
-              {
-                "type": "text",
-                "text": " and "
-              },
-              {
-                "type": "inline_math",
-                "latex": "q=-4"
-              },
-              {
-                "type": "text",
-                "text": " give "
-              },
-              {
-                "type": "inline_math",
-                "latex": "2(-4)+3=-5"
-              },
-              {
-                "type": "text",
-                "text": "."
+                "type": "display_math",
+                "latex": "2x^2-8x+3x-12=2x(x-4)+3(x-4)"
               }
             ],
             "mark_type": "M",
@@ -1393,7 +1385,7 @@
           "domain_constraints": [],
           "accepted_equivalents": [],
           "checker_config": {
-            "form": "factorised"
+            "form": "factorised_completely"
           }
         },
         "hints": [
@@ -1429,7 +1421,7 @@
                 "latex": "(x+4)(x-4)"
               }
             ],
-            "mark_type": "B",
+            "mark_type": "A",
             "mark_value": 1
           }
         ]
@@ -1448,14 +1440,6 @@
           },
           {
             "type": "text",
-            "text": ", where "
-          },
-          {
-            "type": "inline_math",
-            "latex": "x\\ne\\pm4"
-          },
-          {
-            "type": "text",
             "text": "."
           }
         ],
@@ -1470,9 +1454,7 @@
           "variables": [
             "x"
           ],
-          "domain_constraints": [
-            "x+4 != 0"
-          ],
+          "domain_constraints": [],
           "accepted_equivalents": [],
           "checker_config": {
             "form": "simplified_fraction"
@@ -1484,7 +1466,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Use your factors from (a) and (b)."
+                "text": "Use parts (a) and (b)."
               }
             ]
           },
@@ -1493,7 +1475,15 @@
             "content": [
               {
                 "type": "text",
-                "text": "Cancel the common factor."
+                "text": "Cancel the common factor "
+              },
+              {
+                "type": "inline_math",
+                "latex": "x-4"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ]
           }
@@ -1529,31 +1519,29 @@
         "prompt": [
           {
             "type": "text",
-            "text": "Find the value of the expression when "
+            "text": "Find the value of "
           },
           {
             "type": "inline_math",
-            "latex": "x=6"
+            "latex": "x"
           },
           {
             "type": "text",
-            "text": ". Give your answer as a fraction in its simplest form."
+            "text": " for which the expression is equal to 1."
           }
         ],
         "marks": 1,
         "primary_outcome": "5.11",
         "secondary_outcomes": [],
         "response": {
-          "type": "algebraic_expression",
-          "comparison_mode": "symbolic_equivalence",
-          "canonical_expression": "3/2",
-          "canonical_latex": "\\frac{3}{2}",
-          "variables": [],
-          "domain_constraints": [],
-          "accepted_equivalents": [],
-          "checker_config": {
-            "form": "simplest_fraction"
-          }
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "1",
+          "canonical_latex": "1",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": null
         },
         "hints": [
           {
@@ -1561,7 +1549,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Substitute into your simplified fraction."
+                "text": "Use part (c)."
               }
             ]
           },
@@ -1570,7 +1558,7 @@
             "content": [
               {
                 "type": "inline_math",
-                "latex": "\\frac{15}{10}"
+                "latex": "2x+3=x+4"
               },
               {
                 "type": "text",
@@ -1584,11 +1572,23 @@
             "position": 1,
             "content": [
               {
-                "type": "display_math",
-                "latex": "\\frac{2(6)+3}{6+4}=\\frac{15}{10}=\\frac{3}{2}"
+                "type": "inline_math",
+                "latex": "2x+3=x+4"
+              },
+              {
+                "type": "text",
+                "text": ", so "
+              },
+              {
+                "type": "inline_math",
+                "latex": "x=1"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ],
-            "mark_type": "B",
+            "mark_type": "A",
             "mark_value": 1
           }
         ]
@@ -1599,7 +1599,7 @@
         "prompt": [
           {
             "type": "text",
-            "text": "Find the value of "
+            "text": "Find the sum of all the integers "
           },
           {
             "type": "inline_math",
@@ -1607,31 +1607,21 @@
           },
           {
             "type": "text",
-            "text": " for which the expression equals "
-          },
-          {
-            "type": "inline_math",
-            "latex": "\\frac{7}{5}"
-          },
-          {
-            "type": "text",
-            "text": ". Give your answer as a fraction."
+            "text": " for which the value of the expression is an integer."
           }
         ],
         "marks": 2,
         "primary_outcome": "5.11",
         "secondary_outcomes": [],
         "response": {
-          "type": "algebraic_expression",
-          "comparison_mode": "symbolic_equivalence",
-          "canonical_expression": "13/3",
-          "canonical_latex": "\\frac{13}{3}",
-          "variables": [],
-          "domain_constraints": [],
-          "accepted_equivalents": [],
-          "checker_config": {
-            "form": "simplest_fraction"
-          }
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "-16",
+          "canonical_latex": "-16",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": null
         },
         "hints": [
           {
@@ -1639,15 +1629,15 @@
             "content": [
               {
                 "type": "text",
-                "text": "Solve "
+                "text": "Write "
               },
               {
                 "type": "inline_math",
-                "latex": "\\frac{2x+3}{x+4}=\\frac{7}{5}"
+                "latex": "\\frac{2x+3}{x+4}"
               },
               {
                 "type": "text",
-                "text": "."
+                "text": " as a whole number plus a fraction with a constant numerator."
               }
             ]
           },
@@ -1655,16 +1645,28 @@
             "stage": 2,
             "content": [
               {
+                "type": "inline_math",
+                "latex": "2x+3=2(x+4)-5"
+              },
+              {
                 "type": "text",
-                "text": "Cross-multiply: "
+                "text": ", so the expression is "
               },
               {
                 "type": "inline_math",
-                "latex": "5(2x+3)=7(x+4)"
+                "latex": "2-\\frac{5}{x+4}"
               },
               {
                 "type": "text",
-                "text": "."
+                "text": ". When is "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\frac{5}{x+4}"
+              },
+              {
+                "type": "text",
+                "text": " an integer?"
               }
             ]
           }
@@ -1674,8 +1676,60 @@
             "position": 1,
             "content": [
               {
-                "type": "display_math",
-                "latex": "10x+15=7x+28"
+                "type": "inline_math",
+                "latex": "\\frac{2x+3}{x+4}=2-\\frac{5}{x+4}"
+              },
+              {
+                "type": "text",
+                "text": ", so "
+              },
+              {
+                "type": "inline_math",
+                "latex": "x+4"
+              },
+              {
+                "type": "text",
+                "text": " must be "
+              },
+              {
+                "type": "inline_math",
+                "latex": "1"
+              },
+              {
+                "type": "text",
+                "text": ", "
+              },
+              {
+                "type": "inline_math",
+                "latex": "-1"
+              },
+              {
+                "type": "text",
+                "text": ", "
+              },
+              {
+                "type": "inline_math",
+                "latex": "5"
+              },
+              {
+                "type": "text",
+                "text": " or "
+              },
+              {
+                "type": "inline_math",
+                "latex": "-5"
+              },
+              {
+                "type": "text",
+                "text": " (none of these gives "
+              },
+              {
+                "type": "inline_math",
+                "latex": "x=\\pm4"
+              },
+              {
+                "type": "text",
+                "text": ")."
               }
             ],
             "mark_type": "M",
@@ -1685,8 +1739,20 @@
             "position": 2,
             "content": [
               {
-                "type": "display_math",
-                "latex": "x=\\frac{13}{3}"
+                "type": "inline_math",
+                "latex": "x=-3,\\,-5,\\,1,\\,-9"
+              },
+              {
+                "type": "text",
+                "text": "; their sum is "
+              },
+              {
+                "type": "inline_math",
+                "latex": "-16"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ],
             "mark_type": "A",
@@ -1707,7 +1773,7 @@
       "authored_by": "Claude",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": null
+      "review_notes": "Rewritten on 20 Dec 2026 (stage 3); difficulty 4 follows the 20 Dec 2026 independent audit; needs re-approval before publishing again."
     }
   },
   {
@@ -1719,51 +1785,35 @@
     "school_level": "secondary_2",
     "topic_code": "N5",
     "primary_outcome": "5.15",
-    "title": "Multiplying and adding algebraic fractions",
-    "difficulty": 4,
+    "title": "A boat on a river",
+    "difficulty": 3,
     "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
     "stem": [
       {
         "type": "text",
-        "text": "In this question "
+        "text": "A boat travels 12 km up a river, against the current, and then 12 km back down the river, with the current. In still water the boat's speed is "
       },
       {
         "type": "inline_math",
-        "latex": "x"
+        "latex": "v"
       },
       {
         "type": "text",
-        "text": " is not "
+        "text": " km/h. The current flows at "
       },
       {
         "type": "inline_math",
-        "latex": "0"
+        "latex": "c"
       },
       {
         "type": "text",
-        "text": ", "
+        "text": " km/h, where "
       },
       {
         "type": "inline_math",
-        "latex": "2"
-      },
-      {
-        "type": "text",
-        "text": ", "
-      },
-      {
-        "type": "inline_math",
-        "latex": "-2"
-      },
-      {
-        "type": "text",
-        "text": " or "
-      },
-      {
-        "type": "inline_math",
-        "latex": "-3"
+        "latex": "0<c<v"
       },
       {
         "type": "text",
@@ -1777,11 +1827,27 @@
         "prompt": [
           {
             "type": "text",
-            "text": "Simplify "
+            "text": "Find (time to go up the river) "
           },
           {
             "type": "inline_math",
-            "latex": "\\dfrac{x^2-9}{2x+4}\\times\\dfrac{x+2}{x^2+3x}"
+            "latex": "\\div"
+          },
+          {
+            "type": "text",
+            "text": " (time to come back down), as a single fraction in its simplest form, in terms of "
+          },
+          {
+            "type": "inline_math",
+            "latex": "v"
+          },
+          {
+            "type": "text",
+            "text": " and "
+          },
+          {
+            "type": "inline_math",
+            "latex": "c"
           },
           {
             "type": "text",
@@ -1794,14 +1860,13 @@
         "response": {
           "type": "algebraic_expression",
           "comparison_mode": "symbolic_equivalence",
-          "canonical_expression": "(x-3)/(2*x)",
-          "canonical_latex": "\\frac{x-3}{2x}",
+          "canonical_expression": "(v+c)/(v-c)",
+          "canonical_latex": "\\frac{v+c}{v-c}",
           "variables": [
-            "x"
+            "v",
+            "c"
           ],
-          "domain_constraints": [
-            "x != 0"
-          ],
+          "domain_constraints": [],
           "accepted_equivalents": [],
           "checker_config": {
             "form": "simplified_fraction"
@@ -1813,7 +1878,23 @@
             "content": [
               {
                 "type": "text",
-                "text": "Factorise every numerator and denominator first."
+                "text": "Going up, the boat's speed is "
+              },
+              {
+                "type": "inline_math",
+                "latex": "v-c"
+              },
+              {
+                "type": "text",
+                "text": "; coming down, it is "
+              },
+              {
+                "type": "inline_math",
+                "latex": "v+c"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ]
           },
@@ -1821,28 +1902,24 @@
             "stage": 2,
             "content": [
               {
-                "type": "inline_math",
-                "latex": "x^2-9=(x-3)(x+3)"
-              },
-              {
                 "type": "text",
-                "text": ", "
+                "text": "Divide "
               },
               {
                 "type": "inline_math",
-                "latex": "2x+4=2(x+2)"
+                "latex": "\\frac{12}{v-c}"
               },
               {
                 "type": "text",
-                "text": " and "
+                "text": " by "
               },
               {
                 "type": "inline_math",
-                "latex": "x^2+3x=x(x+3)"
+                "latex": "\\frac{12}{v+c}"
               },
               {
                 "type": "text",
-                "text": "."
+                "text": ": multiply by the reciprocal."
               }
             ]
           }
@@ -1852,8 +1929,24 @@
             "position": 1,
             "content": [
               {
-                "type": "display_math",
-                "latex": "\\frac{(x-3)(x+3)}{2(x+2)}\\times\\frac{x+2}{x(x+3)}"
+                "type": "text",
+                "text": "Time up "
+              },
+              {
+                "type": "inline_math",
+                "latex": "=\\frac{12}{v-c}"
+              },
+              {
+                "type": "text",
+                "text": " h; time down "
+              },
+              {
+                "type": "inline_math",
+                "latex": "=\\frac{12}{v+c}"
+              },
+              {
+                "type": "text",
+                "text": " h."
               }
             ],
             "mark_type": "M",
@@ -1863,24 +1956,8 @@
             "position": 2,
             "content": [
               {
-                "type": "text",
-                "text": "Cancel "
-              },
-              {
-                "type": "inline_math",
-                "latex": "(x+3)"
-              },
-              {
-                "type": "text",
-                "text": " and "
-              },
-              {
-                "type": "inline_math",
-                "latex": "(x+2)"
-              },
-              {
-                "type": "text",
-                "text": "."
+                "type": "display_math",
+                "latex": "\\frac{12}{v-c}\\div\\frac{12}{v+c}=\\frac{12}{v-c}\\times\\frac{v+c}{12}"
               }
             ],
             "mark_type": "M",
@@ -1891,7 +1968,7 @@
             "content": [
               {
                 "type": "display_math",
-                "latex": "\\frac{x-3}{2x}"
+                "latex": "\\frac{v+c}{v-c}"
               }
             ],
             "mark_type": "A",
@@ -1905,15 +1982,23 @@
         "prompt": [
           {
             "type": "text",
-            "text": "Write "
+            "text": "Write the total time for the two trips, in hours, as a single fraction in terms of "
           },
           {
             "type": "inline_math",
-            "latex": "\\dfrac{3}{x+2}+\\dfrac{2}{x-2}"
+            "latex": "v"
           },
           {
             "type": "text",
-            "text": " as a single fraction in its simplest form."
+            "text": " and "
+          },
+          {
+            "type": "inline_math",
+            "latex": "c"
+          },
+          {
+            "type": "text",
+            "text": "."
           }
         ],
         "marks": 2,
@@ -1922,18 +2007,16 @@
         "response": {
           "type": "algebraic_expression",
           "comparison_mode": "symbolic_equivalence",
-          "canonical_expression": "(5*x-2)/((x+2)*(x-2))",
-          "canonical_latex": "\\frac{5x-2}{(x+2)(x-2)}",
+          "canonical_expression": "24*v/((v-c)*(v+c))",
+          "canonical_latex": "\\frac{24v}{(v-c)(v+c)}",
           "variables": [
-            "x"
+            "v",
+            "c"
           ],
-          "domain_constraints": [
-            "x+2 != 0",
-            "x-2 != 0"
-          ],
+          "domain_constraints": [],
           "accepted_equivalents": [],
           "checker_config": {
-            "form": "simplified_fraction"
+            "form": "any"
           }
         },
         "hints": [
@@ -1942,11 +2025,19 @@
             "content": [
               {
                 "type": "text",
-                "text": "Use the common denominator "
+                "text": "Add "
               },
               {
                 "type": "inline_math",
-                "latex": "(x+2)(x-2)"
+                "latex": "\\frac{12}{v-c}"
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\frac{12}{v+c}"
               },
               {
                 "type": "text",
@@ -1959,11 +2050,11 @@
             "content": [
               {
                 "type": "text",
-                "text": "The numerator is "
+                "text": "The common denominator is "
               },
               {
                 "type": "inline_math",
-                "latex": "3(x-2)+2(x+2)"
+                "latex": "(v-c)(v+c)"
               },
               {
                 "type": "text",
@@ -1978,7 +2069,7 @@
             "content": [
               {
                 "type": "display_math",
-                "latex": "\\frac{3(x-2)+2(x+2)}{(x+2)(x-2)}"
+                "latex": "\\frac{12(v+c)+12(v-c)}{(v-c)(v+c)}"
               }
             ],
             "mark_type": "M",
@@ -1989,7 +2080,7 @@
             "content": [
               {
                 "type": "display_math",
-                "latex": "\\frac{5x-2}{(x+2)(x-2)}"
+                "latex": "\\frac{24v}{(v-c)(v+c)}=\\frac{24v}{v^2-c^2}"
               }
             ],
             "mark_type": "A",
@@ -2003,15 +2094,23 @@
         "prompt": [
           {
             "type": "text",
-            "text": "Find the value of your answer to (b) when "
+            "text": "Find the total time when "
           },
           {
             "type": "inline_math",
-            "latex": "x=4"
+            "latex": "v=10"
           },
           {
             "type": "text",
-            "text": ". Give it as a fraction in its simplest form."
+            "text": " and "
+          },
+          {
+            "type": "inline_math",
+            "latex": "c=2"
+          },
+          {
+            "type": "text",
+            "text": ". Give your answer as a fraction."
           }
         ],
         "marks": 1,
@@ -2020,8 +2119,8 @@
         "response": {
           "type": "algebraic_expression",
           "comparison_mode": "symbolic_equivalence",
-          "canonical_expression": "3/2",
-          "canonical_latex": "\\frac{3}{2}",
+          "canonical_expression": "5/2",
+          "canonical_latex": "\\frac{5}{2}",
           "variables": [],
           "domain_constraints": [],
           "accepted_equivalents": [],
@@ -2035,15 +2134,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Substitute "
-              },
-              {
-                "type": "inline_math",
-                "latex": "x=4"
-              },
-              {
-                "type": "text",
-                "text": "."
+                "text": "Substitute into part (b)."
               }
             ]
           },
@@ -2052,11 +2143,7 @@
             "content": [
               {
                 "type": "inline_math",
-                "latex": "(4+2)(4-2)=12"
-              },
-              {
-                "type": "text",
-                "text": "."
+                "latex": "\\frac{240}{96}"
               }
             ]
           }
@@ -2067,10 +2154,10 @@
             "content": [
               {
                 "type": "display_math",
-                "latex": "\\frac{18}{12}=\\frac{3}{2}"
+                "latex": "\\frac{240}{100-4}=\\frac{5}{2}"
               }
             ],
-            "mark_type": "B",
+            "mark_type": "A",
             "mark_value": 1
           }
         ]
@@ -2081,37 +2168,34 @@
         "prompt": [
           {
             "type": "text",
-            "text": "Find the value of "
+            "text": "On another day the current is different. The two trips together take one third longer than they would take in still water. Find the ratio "
           },
           {
             "type": "inline_math",
-            "latex": "x"
+            "latex": "v:c"
           },
           {
             "type": "text",
-            "text": " for which your answer to (a) equals "
-          },
-          {
-            "type": "inline_math",
-            "latex": "\\frac{1}{4}"
-          },
-          {
-            "type": "text",
-            "text": "."
+            "text": " in its simplest form."
           }
         ],
         "marks": 2,
         "primary_outcome": "5.11",
         "secondary_outcomes": [],
         "response": {
-          "type": "numeric",
-          "comparison_mode": "exact_numeric",
-          "canonical_answer": "6",
-          "canonical_latex": "6",
-          "accepted_answers": [],
-          "absolute_tolerance": null,
-          "rounding_precision": null,
-          "unit": null
+          "type": "algebraic_expression",
+          "comparison_mode": "exact_ratio",
+          "canonical_expression": "2:1",
+          "canonical_latex": "2:1",
+          "variables": [],
+          "domain_constraints": [
+            "positive ratio terms"
+          ],
+          "accepted_equivalents": [],
+          "checker_config": {
+            "terms": 2,
+            "require_simplest_integer_terms": true
+          }
         },
         "hints": [
           {
@@ -2119,15 +2203,15 @@
             "content": [
               {
                 "type": "text",
-                "text": "Solve "
+                "text": "In still water the two trips take "
               },
               {
                 "type": "inline_math",
-                "latex": "\\frac{x-3}{2x}=\\frac{1}{4}"
+                "latex": "\\frac{24}{v}"
               },
               {
                 "type": "text",
-                "text": "."
+                "text": " h. Divide part (b) by this."
               }
             ]
           },
@@ -2136,15 +2220,15 @@
             "content": [
               {
                 "type": "text",
-                "text": "Cross-multiply: "
+                "text": "The ratio of the times is "
               },
               {
                 "type": "inline_math",
-                "latex": "4(x-3)=2x"
+                "latex": "\\frac{v^2}{v^2-c^2}"
               },
               {
                 "type": "text",
-                "text": "."
+                "text": "; the distance has cancelled."
               }
             ]
           }
@@ -2155,7 +2239,7 @@
             "content": [
               {
                 "type": "display_math",
-                "latex": "4x-12=2x"
+                "latex": "\\frac{24v}{v^2-c^2}\\div\\frac{24}{v}=\\frac{v^2}{v^2-c^2}=\\frac{4}{3}"
               }
             ],
             "mark_type": "M",
@@ -2165,8 +2249,36 @@
             "position": 2,
             "content": [
               {
-                "type": "display_math",
-                "latex": "x=6"
+                "type": "inline_math",
+                "latex": "3v^2=4v^2-4c^2"
+              },
+              {
+                "type": "text",
+                "text": ", so "
+              },
+              {
+                "type": "inline_math",
+                "latex": "v^2=4c^2"
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "v=2c"
+              },
+              {
+                "type": "text",
+                "text": ": "
+              },
+              {
+                "type": "inline_math",
+                "latex": "v:c=2:1"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ],
             "mark_type": "A",
@@ -2187,7 +2299,7 @@
       "authored_by": "Claude",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": null
+      "review_notes": "Rewritten on 20 Dec 2026 (stage 3); difficulty 3 follows the 20 Dec 2026 independent audit; needs re-approval before publishing again."
     }
   },
   {
@@ -2199,7 +2311,7 @@
     "school_level": "secondary_2",
     "topic_code": "N5",
     "primary_outcome": "5.9",
-    "title": "Expanding to calculate",
+    "title": "Four in a row, plus one",
     "difficulty": 4,
     "calculator_allowed": false,
     "question_type": "structured",
@@ -2207,7 +2319,15 @@
     "stem": [
       {
         "type": "text",
-        "text": "Expand and simplify where asked."
+        "text": "This question is about "
+      },
+      {
+        "type": "inline_math",
+        "latex": "(x+1)(x+2)(x+3)(x+4)"
+      },
+      {
+        "type": "text",
+        "text": ", the product of four consecutive numbers."
       }
     ],
     "parts": [
@@ -2217,11 +2337,11 @@
         "prompt": [
           {
             "type": "text",
-            "text": "Expand "
+            "text": "Expand and simplify "
           },
           {
             "type": "inline_math",
-            "latex": "(2x-3)(x+5)"
+            "latex": "(x+1)(x+2)(x+3)(x+4)"
           },
           {
             "type": "text",
@@ -2234,8 +2354,8 @@
         "response": {
           "type": "algebraic_expression",
           "comparison_mode": "symbolic_equivalence",
-          "canonical_expression": "2*x^2+7*x-15",
-          "canonical_latex": "2x^2+7x-15",
+          "canonical_expression": "x^4+10*x^3+35*x^2+50*x+24",
+          "canonical_latex": "x^4+10x^3+35x^2+50x+24",
           "variables": [
             "x"
           ],
@@ -2251,7 +2371,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Multiply each term in the first bracket by each term in the second."
+                "text": "Multiply two pairs of brackets first, then multiply the two results."
               }
             ]
           },
@@ -2260,15 +2380,31 @@
             "content": [
               {
                 "type": "text",
-                "text": "Collect the two "
+                "text": "Pairing "
               },
               {
                 "type": "inline_math",
-                "latex": "x"
+                "latex": "(x+1)(x+4)"
               },
               {
                 "type": "text",
-                "text": " terms."
+                "text": " and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "(x+2)(x+3)"
+              },
+              {
+                "type": "text",
+                "text": " gives two results that both begin "
+              },
+              {
+                "type": "inline_math",
+                "latex": "x^2+5x"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ]
           }
@@ -2278,8 +2414,20 @@
             "position": 1,
             "content": [
               {
-                "type": "display_math",
-                "latex": "2x^2+10x-3x-15"
+                "type": "inline_math",
+                "latex": "(x+1)(x+4)=x^2+5x+4"
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "(x+2)(x+3)=x^2+5x+6"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ],
             "mark_type": "M",
@@ -2290,7 +2438,7 @@
             "content": [
               {
                 "type": "display_math",
-                "latex": "2x^2+7x-15"
+                "latex": "(x^2+5x+4)(x^2+5x+6)=x^4+10x^3+35x^2+50x+24"
               }
             ],
             "mark_type": "A",
@@ -2303,12 +2451,40 @@
         "label": "b",
         "prompt": [
           {
+            "type": "inline_math",
+            "latex": "(x+1)(x+2)(x+3)(x+4)+1=(x^2+bx+c)^2"
+          },
+          {
             "type": "text",
-            "text": "Expand and simplify "
+            "text": " for every value of "
           },
           {
             "type": "inline_math",
-            "latex": "(x+4)^2-(x-2)(x+2)"
+            "latex": "x"
+          },
+          {
+            "type": "text",
+            "text": ", where "
+          },
+          {
+            "type": "inline_math",
+            "latex": "b"
+          },
+          {
+            "type": "text",
+            "text": " and "
+          },
+          {
+            "type": "inline_math",
+            "latex": "c"
+          },
+          {
+            "type": "text",
+            "text": " are positive whole numbers. Find the expression "
+          },
+          {
+            "type": "inline_math",
+            "latex": "x^2+bx+c"
           },
           {
             "type": "text",
@@ -2321,8 +2497,8 @@
         "response": {
           "type": "algebraic_expression",
           "comparison_mode": "symbolic_equivalence",
-          "canonical_expression": "8*x+20",
-          "canonical_latex": "8x+20",
+          "canonical_expression": "x^2+5*x+5",
+          "canonical_latex": "x^2+5x+5",
           "variables": [
             "x"
           ],
@@ -2337,16 +2513,12 @@
             "stage": 1,
             "content": [
               {
-                "type": "inline_math",
-                "latex": "(x+4)^2=x^2+8x+16"
-              },
-              {
                 "type": "text",
-                "text": " and "
+                "text": "Use the pairing from part (a) and let "
               },
               {
                 "type": "inline_math",
-                "latex": "(x-2)(x+2)=x^2-4"
+                "latex": "t=x^2+5x"
               },
               {
                 "type": "text",
@@ -2359,110 +2531,19 @@
             "content": [
               {
                 "type": "text",
-                "text": "Subtract the second from the first."
-              }
-            ]
-          }
-        ],
-        "solution": [
-          {
-            "position": 1,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "x^2+8x+16-(x^2-4)"
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 1
-          },
-          {
-            "position": 2,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "8x+20"
-              }
-            ],
-            "mark_type": "A",
-            "mark_value": 1
-          }
-        ]
-      },
-      {
-        "position": 3,
-        "label": "c",
-        "prompt": [
-          {
-            "type": "text",
-            "text": "Hence, without a calculator, find the value of "
-          },
-          {
-            "type": "inline_math",
-            "latex": "104^2-98\\times102"
-          },
-          {
-            "type": "text",
-            "text": "."
-          }
-        ],
-        "marks": 2,
-        "primary_outcome": "5.12",
-        "secondary_outcomes": [],
-        "response": {
-          "type": "numeric",
-          "comparison_mode": "exact_numeric",
-          "canonical_answer": "820",
-          "canonical_latex": "820",
-          "accepted_answers": [],
-          "absolute_tolerance": null,
-          "rounding_precision": null,
-          "unit": null
-        },
-        "hints": [
-          {
-            "stage": 1,
-            "content": [
-              {
-                "type": "text",
-                "text": "Choose "
+                "text": "The product plus 1 is "
               },
               {
                 "type": "inline_math",
-                "latex": "x"
+                "latex": "(t+4)(t+6)+1"
               },
               {
                 "type": "text",
-                "text": " so that "
+                "text": ". Expand it and compare with "
               },
               {
                 "type": "inline_math",
-                "latex": "x+4=104"
-              },
-              {
-                "type": "text",
-                "text": "."
-              }
-            ]
-          },
-          {
-            "stage": 2,
-            "content": [
-              {
-                "type": "text",
-                "text": "Then "
-              },
-              {
-                "type": "inline_math",
-                "latex": "x-2=98"
-              },
-              {
-                "type": "text",
-                "text": " and "
-              },
-              {
-                "type": "inline_math",
-                "latex": "x+2=102"
+                "latex": "(t+5)^2"
               },
               {
                 "type": "text",
@@ -2481,15 +2562,15 @@
               },
               {
                 "type": "inline_math",
-                "latex": "x=100"
+                "latex": "t=x^2+5x"
               },
               {
                 "type": "text",
-                "text": ", the expression is "
+                "text": ": "
               },
               {
                 "type": "inline_math",
-                "latex": "8(100)+20"
+                "latex": "(t+4)(t+6)+1=t^2+10t+25=(t+5)^2"
               },
               {
                 "type": "text",
@@ -2504,7 +2585,138 @@
             "content": [
               {
                 "type": "display_math",
-                "latex": "820"
+                "latex": "x^2+5x+5"
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
+      },
+      {
+        "position": 3,
+        "label": "c",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "Hence, without a calculator, find the positive whole number "
+          },
+          {
+            "type": "inline_math",
+            "latex": "m"
+          },
+          {
+            "type": "text",
+            "text": " such that "
+          },
+          {
+            "type": "inline_math",
+            "latex": "2024\\times2025\\times2026\\times2027+1=m^2"
+          },
+          {
+            "type": "text",
+            "text": "."
+          }
+        ],
+        "marks": 2,
+        "primary_outcome": "5.12",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "4102649",
+          "canonical_latex": "4102649",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": null
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Choose the value of "
+              },
+              {
+                "type": "inline_math",
+                "latex": "x"
+              },
+              {
+                "type": "text",
+                "text": " that makes "
+              },
+              {
+                "type": "inline_math",
+                "latex": "x+1=2024"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "With "
+              },
+              {
+                "type": "inline_math",
+                "latex": "x=2023"
+              },
+              {
+                "type": "text",
+                "text": ", "
+              },
+              {
+                "type": "inline_math",
+                "latex": "m=2023^2+5\\times2023+5=2023\\times2028+5"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Put "
+              },
+              {
+                "type": "inline_math",
+                "latex": "x=2023"
+              },
+              {
+                "type": "text",
+                "text": ": "
+              },
+              {
+                "type": "inline_math",
+                "latex": "m=2023^2+5\\times2023+5=2023\\times2028+5"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "display_math",
+                "latex": "2023\\times2028=4\\,102\\,644,\\qquad m=4\\,102\\,649"
               }
             ],
             "mark_type": "A",
@@ -2525,7 +2737,7 @@
       "authored_by": "Claude",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": null
+      "review_notes": "Rewritten on 20 Dec 2026 (stage 3); difficulty 4 follows the 20 Dec 2026 independent audit; needs re-approval before publishing again."
     }
   }
 ]

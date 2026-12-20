@@ -7,8 +7,8 @@
   "school_level": "secondary_2",
   "topic_code": "N6",
   "primary_outcome": "6.7",
-  "title": "From the line of symmetry to the minimum",
-  "difficulty": 4,
+  "title": "Over the wall",
+  "difficulty": 3,
   "calculator_allowed": false,
   "question_type": "structured",
   "status": "draft",
@@ -20,23 +20,31 @@
       "prompt": [
         {
           "type": "text",
-          "text": "The graph of "
+          "text": "A ball is thrown from a point "
         },
         {
           "type": "inline_math",
-          "latex": "y=2x^2+bx+7"
+          "latex": "O"
         },
         {
           "type": "text",
-          "text": " has the line "
+          "text": " on level ground and lands on the ground 10 m from "
         },
         {
           "type": "inline_math",
-          "latex": "x=3"
+          "latex": "O"
         },
         {
           "type": "text",
-          "text": " as its line of symmetry. Find the minimum value of "
+          "text": ". Its path is part of the graph of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y=ax^2+bx"
+        },
+        {
+          "type": "text",
+          "text": ", where "
         },
         {
           "type": "inline_math",
@@ -44,7 +52,31 @@
         },
         {
           "type": "text",
-          "text": "."
+          "text": " m is its height when it is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": " m from "
+        },
+        {
+          "type": "inline_math",
+          "latex": "O"
+        },
+        {
+          "type": "text",
+          "text": ", measured horizontally. On the way, the ball just passes over the top of a vertical wall that is 4.8 m high and stands 2 m from "
+        },
+        {
+          "type": "inline_math",
+          "latex": "O"
+        },
+        {
+          "type": "text",
+          "text": ". Find the greatest height of the ball, in m."
         }
       ],
       "marks": 4,
@@ -53,12 +85,18 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "-11",
-        "canonical_latex": "-11",
+        "canonical_answer": "7.5",
+        "canonical_latex": "7.5",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
-        "unit": null
+        "unit": {
+          "canonical": "m",
+          "accepted": [
+            "m"
+          ],
+          "required": false
+        }
       },
       "hints": [
         {
@@ -66,19 +104,43 @@
           "content": [
             {
               "type": "text",
-              "text": "The line of symmetry of "
+              "text": "The graph meets the "
             },
             {
               "type": "inline_math",
-              "latex": "y=ax^2+bx+c"
+              "latex": "x"
             },
             {
               "type": "text",
-              "text": " is "
+              "text": "-axis at "
             },
             {
               "type": "inline_math",
-              "latex": "x=-\\frac{b}{2a}"
+              "latex": "x=0"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x=10"
+            },
+            {
+              "type": "text",
+              "text": ", so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "y=kx(10-x)"
+            },
+            {
+              "type": "text",
+              "text": " for some number "
+            },
+            {
+              "type": "inline_math",
+              "latex": "k"
             },
             {
               "type": "text",
@@ -91,23 +153,15 @@
           "content": [
             {
               "type": "text",
-              "text": "Find "
+              "text": "Use the top of the wall to find "
             },
             {
               "type": "inline_math",
-              "latex": "b"
+              "latex": "k"
             },
             {
               "type": "text",
-              "text": ", then substitute "
-            },
-            {
-              "type": "inline_math",
-              "latex": "x=3"
-            },
-            {
-              "type": "text",
-              "text": " to find the minimum value."
+              "text": ". Where is the line of symmetry?"
             }
           ]
         }
@@ -119,8 +173,32 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "-\\frac{b}{4}=3"
+              "type": "text",
+              "text": "The ball is at height 0 when "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x=0"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x=10"
+            },
+            {
+              "type": "text",
+              "text": ", so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "y=kx(10-x)"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -130,8 +208,24 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "b=-12"
+              "type": "text",
+              "text": "At the wall, "
+            },
+            {
+              "type": "inline_math",
+              "latex": "k\\times2\\times8=4.8"
+            },
+            {
+              "type": "text",
+              "text": ", so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "k=0.3"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -141,8 +235,16 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "y=2(3)^2-12(3)+7"
+              "type": "text",
+              "text": "By symmetry, the greatest height is halfway between 0 and 10, at "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x=5"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -153,7 +255,7 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "-11"
+              "latex": "0.3\\times5\\times5=7.5"
             }
           ]
         }
@@ -172,6 +274,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten on 20 Dec 2026 (stage 3); difficulty 3 follows the 20 Dec 2026 independent audit; needs re-approval before publishing again."
   }
 }

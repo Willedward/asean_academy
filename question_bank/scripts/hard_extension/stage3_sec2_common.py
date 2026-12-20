@@ -17,7 +17,7 @@ from question_bank.authoring import export_reviewer_batch
 from question_bank.models import Question
 from question_bank.repository import content_hash
 
-NOTE = ("Rewritten on 20 Dec 2026 (stage 3); difficulty {d} after independent audit; "
+NOTE = ("Rewritten on 20 Dec 2026 (stage 3); labelled difficulty {d}; "
         "needs re-approval before publishing again.")
 MOCKS = ROOT / "backend_resources/courses/g3_math/mocks"
 
@@ -32,6 +32,8 @@ def path_of(topic, key):
     return BANK / "secondary_2" / topic / "v1/questions" / f"{key}.json"
 
 
+AUDITED_NOTE = ("Rewritten on 20 Dec 2026 (stage 3); difficulty {d} follows the 20 Dec 2026 "
+                "independent audit; needs re-approval before publishing again.")
 KEPT_NOTE = ("Reviewed on 20 Dec 2026 (stage 3): kept as a genuine difficulty {d}; "
              "needs re-approval before publishing again.")
 

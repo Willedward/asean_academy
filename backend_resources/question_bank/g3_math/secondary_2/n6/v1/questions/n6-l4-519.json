@@ -7,7 +7,7 @@
   "school_level": "secondary_2",
   "topic_code": "N6",
   "primary_outcome": "6.6",
-  "title": "Through two points",
+  "title": "Two points with swapped coordinates",
   "difficulty": 4,
   "calculator_allowed": false,
   "question_type": "structured",
@@ -20,19 +20,11 @@
       "prompt": [
         {
           "type": "text",
-          "text": "The graph of "
+          "text": "Two different points, "
         },
         {
           "type": "inline_math",
-          "latex": "y=x^2+bx+c"
-        },
-        {
-          "type": "text",
-          "text": " passes through the points "
-        },
-        {
-          "type": "inline_math",
-          "latex": "(1,2)"
+          "latex": "P(p,\\,q)"
         },
         {
           "type": "text",
@@ -40,15 +32,23 @@
         },
         {
           "type": "inline_math",
-          "latex": "(3,6)"
+          "latex": "Q(q,\\,p)"
         },
         {
           "type": "text",
-          "text": ". Find "
+          "text": ", both lie on the graph of "
         },
         {
           "type": "inline_math",
-          "latex": "c"
+          "latex": "y=x^2-4x"
+        },
+        {
+          "type": "text",
+          "text": ". Find the value of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "p+q"
         },
         {
           "type": "text",
@@ -74,11 +74,11 @@
           "content": [
             {
               "type": "text",
-              "text": "Substitute each point into the equation to get two equations in "
+              "text": "Write down the two equations that say "
             },
             {
               "type": "inline_math",
-              "latex": "b"
+              "latex": "P"
             },
             {
               "type": "text",
@@ -86,11 +86,11 @@
             },
             {
               "type": "inline_math",
-              "latex": "c"
+              "latex": "Q"
             },
             {
               "type": "text",
-              "text": "."
+              "text": " are on the graph."
             }
           ]
         },
@@ -99,31 +99,15 @@
           "content": [
             {
               "type": "text",
-              "text": "You should get "
+              "text": "Subtract one equation from the other and factorise. You know that "
             },
             {
               "type": "inline_math",
-              "latex": "b+c=1"
+              "latex": "p\\neq q"
             },
             {
               "type": "text",
-              "text": " and "
-            },
-            {
-              "type": "inline_math",
-              "latex": "3b+c=-3"
-            },
-            {
-              "type": "text",
-              "text": ". Subtract to find "
-            },
-            {
-              "type": "inline_math",
-              "latex": "b"
-            },
-            {
-              "type": "text",
-              "text": " first."
+              "text": "."
             }
           ]
         }
@@ -135,8 +119,20 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "1+b+c=2,\\quad b+c=1"
+              "type": "inline_math",
+              "latex": "q=p^2-4p"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "p=q^2-4q"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -146,8 +142,16 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "9+3b+c=6,\\quad 3b+c=-3"
+              "type": "text",
+              "text": "Subtracting: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "q-p=(p^2-q^2)-4(p-q)=(p-q)(p+q-4)"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -157,8 +161,28 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "2b=-4,\\quad b=-2"
+              "type": "inline_math",
+              "latex": "p\\neq q"
+            },
+            {
+              "type": "text",
+              "text": ", so divide by "
+            },
+            {
+              "type": "inline_math",
+              "latex": "p-q"
+            },
+            {
+              "type": "text",
+              "text": ": "
+            },
+            {
+              "type": "inline_math",
+              "latex": "-1=p+q-4"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -169,7 +193,7 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "c=3"
+              "latex": "p+q=3"
             }
           ]
         }
@@ -188,6 +212,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten on 20 Dec 2026 (stage 3); difficulty 4 follows the 20 Dec 2026 independent audit; needs re-approval before publishing again."
   }
 }

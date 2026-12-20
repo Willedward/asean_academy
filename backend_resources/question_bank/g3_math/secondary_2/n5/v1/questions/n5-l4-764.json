@@ -7,31 +7,27 @@
   "school_level": "secondary_2",
   "topic_code": "N5",
   "primary_outcome": "5.9",
-  "title": "Matching an expansion",
-  "difficulty": 4,
+  "title": "A multiplication shortcut",
+  "difficulty": 3,
   "calculator_allowed": false,
   "question_type": "structured",
   "status": "draft",
   "stem": [
     {
+      "type": "text",
+      "text": "Two whole numbers between 10 and 99 have the same tens digit, "
+    },
+    {
       "type": "inline_math",
-      "latex": "(2x+p)(x-q)=2x^2-x-15"
+      "latex": "a"
     },
     {
       "type": "text",
-      "text": " for all values of "
+      "text": ". Their units digits add up to 10, so the units digits are "
     },
     {
       "type": "inline_math",
-      "latex": "x"
-    },
-    {
-      "type": "text",
-      "text": ", where "
-    },
-    {
-      "type": "inline_math",
-      "latex": "p"
+      "latex": "b"
     },
     {
       "type": "text",
@@ -39,11 +35,11 @@
     },
     {
       "type": "inline_math",
-      "latex": "q"
+      "latex": "10-b"
     },
     {
       "type": "text",
-      "text": " are positive whole numbers."
+      "text": "."
     }
   ],
   "parts": [
@@ -53,11 +49,11 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Find "
+          "text": "Expand and simplify "
         },
         {
           "type": "inline_math",
-          "latex": "q"
+          "latex": "(10a+b)(10a+10-b)"
         },
         {
           "type": "text",
@@ -68,14 +64,19 @@
       "primary_outcome": "5.9",
       "secondary_outcomes": [],
       "response": {
-        "type": "numeric",
-        "comparison_mode": "exact_numeric",
-        "canonical_answer": "3",
-        "canonical_latex": "3",
-        "accepted_answers": [],
-        "absolute_tolerance": null,
-        "rounding_precision": null,
-        "unit": null
+        "type": "algebraic_expression",
+        "comparison_mode": "symbolic_equivalence",
+        "canonical_expression": "100*a^2+100*a+10*b-b^2",
+        "canonical_latex": "100a^2+100a+10b-b^2",
+        "variables": [
+          "a",
+          "b"
+        ],
+        "domain_constraints": [],
+        "accepted_equivalents": [],
+        "checker_config": {
+          "form": "expanded"
+        }
       },
       "hints": [
         {
@@ -83,15 +84,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Expand the left side: "
-            },
-            {
-              "type": "inline_math",
-              "latex": "2x^2+(p-2q)x-pq"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": "Multiply every term in the first bracket by every term in the second."
             }
           ]
         },
@@ -100,31 +93,15 @@
           "content": [
             {
               "type": "text",
-              "text": "So "
+              "text": "The terms in "
             },
             {
               "type": "inline_math",
-              "latex": "p-2q=-1"
+              "latex": "ab"
             },
             {
               "type": "text",
-              "text": " and "
-            },
-            {
-              "type": "inline_math",
-              "latex": "pq=15"
-            },
-            {
-              "type": "text",
-              "text": ". Substitute "
-            },
-            {
-              "type": "inline_math",
-              "latex": "p=2q-1"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": " cancel."
             }
           ]
         }
@@ -137,7 +114,7 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "p-2q=-1,\\quad pq=15"
+              "latex": "100a^2+100a-10ab+10ab+10b-b^2"
             }
           ]
         },
@@ -147,8 +124,16 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "q(2q-1)=15,\\quad 2q^2-q-15=0"
+              "type": "text",
+              "text": "The "
+            },
+            {
+              "type": "inline_math",
+              "latex": "ab"
+            },
+            {
+              "type": "text",
+              "text": " terms cancel."
             }
           ]
         },
@@ -158,20 +143,8 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "inline_math",
-              "latex": "(2q+5)(q-3)=0"
-            },
-            {
-              "type": "text",
-              "text": ", so "
-            },
-            {
-              "type": "inline_math",
-              "latex": "q=3"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "type": "display_math",
+              "latex": "100a^2+100a+10b-b^2"
             }
           ]
         }
@@ -183,40 +156,49 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Hence solve "
-        },
-        {
-          "type": "inline_math",
-          "latex": "2x^2-x-15=0"
-        },
-        {
-          "type": "text",
-          "text": "."
+          "text": "Two such numbers have product 3021. Find the larger of the two numbers."
         }
       ],
       "marks": 2,
       "primary_outcome": "5.14",
       "secondary_outcomes": [],
       "response": {
-        "type": "algebraic_expression",
-        "comparison_mode": "ordered_numeric_list",
-        "canonical_expression": "[-2.5,3]",
-        "canonical_latex": "-2.5,\\;3",
-        "variables": [],
-        "domain_constraints": [],
-        "accepted_equivalents": [],
-        "checker_config": {
-          "order": "ascending",
-          "allow_equivalent_fractions": true
-        }
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "57",
+        "canonical_latex": "57",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
       },
       "hints": [
         {
           "stage": 1,
           "content": [
             {
+              "type": "text",
+              "text": "Write part (a) as "
+            },
+            {
               "type": "inline_math",
-              "latex": "2x^2-x-15=(2x+5)(x-3)"
+              "latex": "100a(a+1)+b(10-b)"
+            },
+            {
+              "type": "text",
+              "text": ". Since "
+            },
+            {
+              "type": "inline_math",
+              "latex": "b(10-b)\\le25"
+            },
+            {
+              "type": "text",
+              "text": ", the last two digits of 3021 come from "
+            },
+            {
+              "type": "inline_math",
+              "latex": "b(10-b)"
             },
             {
               "type": "text",
@@ -229,7 +211,23 @@
           "content": [
             {
               "type": "text",
-              "text": "Set each factor equal to zero."
+              "text": "Solve "
+            },
+            {
+              "type": "inline_math",
+              "latex": "a(a+1)=30"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "b(10-b)=21"
+            },
+            {
+              "type": "text",
+              "text": " by factorising."
             }
           ]
         }
@@ -241,8 +239,52 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "(2x+5)(x-3)=0"
+              "type": "inline_math",
+              "latex": "100a(a+1)+b(10-b)=3021"
+            },
+            {
+              "type": "text",
+              "text": " with "
+            },
+            {
+              "type": "inline_math",
+              "latex": "b(10-b)\\le25"
+            },
+            {
+              "type": "text",
+              "text": ", so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "a(a+1)=30"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "b(10-b)=21"
+            },
+            {
+              "type": "text",
+              "text": ": "
+            },
+            {
+              "type": "inline_math",
+              "latex": "a^2+a-30=(a+6)(a-5)=0"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "b^2-10b+21=(b-3)(b-7)=0"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -252,8 +294,20 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "x=-2.5\\text{ or }x=3"
+              "type": "inline_math",
+              "latex": "a=5"
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "inline_math",
+              "latex": "b=3"
+            },
+            {
+              "type": "text",
+              "text": " or 7: the numbers are 53 and 57, so the larger is 57."
             }
           ]
         }
@@ -272,6 +326,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten on 20 Dec 2026 (stage 3); difficulty 3 follows the 20 Dec 2026 independent audit; needs re-approval before publishing again."
   }
 }

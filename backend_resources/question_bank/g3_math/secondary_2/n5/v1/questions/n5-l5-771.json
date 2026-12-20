@@ -7,39 +7,31 @@
   "school_level": "secondary_2",
   "topic_code": "N5",
   "primary_outcome": "5.16",
-  "title": "A sum that collapses",
-  "difficulty": 5,
+  "title": "Three pipes",
+  "difficulty": 3,
   "calculator_allowed": false,
   "question_type": "structured",
   "status": "draft",
   "stem": [
     {
       "type": "text",
-      "text": "Consider "
+      "text": "Pipes fill a tank at steady rates. A pipe that fills the tank in "
     },
     {
       "type": "inline_math",
-      "latex": "\\frac{1}{x-1}-\\frac{1}{x+1}"
+      "latex": "t"
     },
     {
       "type": "text",
-      "text": ", where "
+      "text": " hours fills "
     },
     {
       "type": "inline_math",
-      "latex": "x\\neq1"
+      "latex": "\\frac{1}{t}"
     },
     {
       "type": "text",
-      "text": " and "
-    },
-    {
-      "type": "inline_math",
-      "latex": "x\\neq-1"
-    },
-    {
-      "type": "text",
-      "text": "."
+      "text": " of the tank in one hour."
     }
   ],
   "parts": [
@@ -49,7 +41,55 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Write the expression as a single fraction in its simplest form."
+          "text": "Pipe "
+        },
+        {
+          "type": "inline_math",
+          "latex": "P"
+        },
+        {
+          "type": "text",
+          "text": " alone fills the tank in "
+        },
+        {
+          "type": "inline_math",
+          "latex": "p"
+        },
+        {
+          "type": "text",
+          "text": " hours and pipe "
+        },
+        {
+          "type": "inline_math",
+          "latex": "Q"
+        },
+        {
+          "type": "text",
+          "text": " alone fills it in "
+        },
+        {
+          "type": "inline_math",
+          "latex": "q"
+        },
+        {
+          "type": "text",
+          "text": " hours. Write, as a single fraction, the fraction of the tank that "
+        },
+        {
+          "type": "inline_math",
+          "latex": "P"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "Q"
+        },
+        {
+          "type": "text",
+          "text": " together fill in one hour."
         }
       ],
       "marks": 2,
@@ -58,10 +98,11 @@
       "response": {
         "type": "algebraic_expression",
         "comparison_mode": "symbolic_equivalence",
-        "canonical_expression": "2/(x^2-1)",
-        "canonical_latex": "\\frac{2}{x^2-1}",
+        "canonical_expression": "(p+q)/(p*q)",
+        "canonical_latex": "\\frac{p+q}{pq}",
         "variables": [
-          "x"
+          "p",
+          "q"
         ],
         "domain_constraints": [],
         "accepted_equivalents": [],
@@ -75,11 +116,19 @@
           "content": [
             {
               "type": "text",
-              "text": "The common denominator is "
+              "text": "Add "
             },
             {
               "type": "inline_math",
-              "latex": "(x-1)(x+1)=x^2-1"
+              "latex": "\\frac{1}{p}"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{1}{q}"
             },
             {
               "type": "text",
@@ -91,8 +140,12 @@
           "stage": 2,
           "content": [
             {
+              "type": "text",
+              "text": "The common denominator is "
+            },
+            {
               "type": "inline_math",
-              "latex": "\\frac{(x+1)-(x-1)}{x^2-1}"
+              "latex": "pq"
             },
             {
               "type": "text",
@@ -109,7 +162,7 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "\\frac{(x+1)-(x-1)}{(x-1)(x+1)}"
+              "latex": "\\frac{1}{p}+\\frac{1}{q}=\\frac{q}{pq}+\\frac{p}{pq}"
             }
           ]
         },
@@ -120,7 +173,7 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "\\frac{2}{x^2-1}"
+              "latex": "\\frac{p+q}{pq}"
             }
           ]
         }
@@ -132,11 +185,11 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Use part (a) with "
+          "text": "Three other pipes, "
         },
         {
           "type": "inline_math",
-          "latex": "x=2"
+          "latex": "A"
         },
         {
           "type": "text",
@@ -144,7 +197,7 @@
         },
         {
           "type": "inline_math",
-          "latex": "x=4"
+          "latex": "B"
         },
         {
           "type": "text",
@@ -152,19 +205,59 @@
         },
         {
           "type": "inline_math",
-          "latex": "x=6"
+          "latex": "C"
         },
         {
           "type": "text",
-          "text": " to find "
+          "text": ", each fill the tank at their own steady rate. "
         },
         {
           "type": "inline_math",
-          "latex": "\\frac{2}{3}+\\frac{2}{15}+\\frac{2}{35}"
+          "latex": "A"
         },
         {
           "type": "text",
-          "text": " as a fraction in its simplest form."
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "B"
+        },
+        {
+          "type": "text",
+          "text": " together fill the tank in 2 hours, "
+        },
+        {
+          "type": "inline_math",
+          "latex": "B"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "C"
+        },
+        {
+          "type": "text",
+          "text": " together fill it in 3 hours, and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "A"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "C"
+        },
+        {
+          "type": "text",
+          "text": " together fill it in 4 hours. How long, in hours, do all three pipes together take to fill the tank? Give your answer as a fraction."
         }
       ],
       "marks": 3,
@@ -173,8 +266,8 @@
       "response": {
         "type": "algebraic_expression",
         "comparison_mode": "symbolic_equivalence",
-        "canonical_expression": "6/7",
-        "canonical_latex": "\\frac{6}{7}",
+        "canonical_expression": "24/13",
+        "canonical_latex": "\\frac{24}{13}",
         "variables": [],
         "domain_constraints": [],
         "accepted_equivalents": [],
@@ -187,8 +280,12 @@
           "stage": 1,
           "content": [
             {
+              "type": "text",
+              "text": "Let the pipes fill "
+            },
+            {
               "type": "inline_math",
-              "latex": "\\frac{2}{3}=\\frac{1}{1}-\\frac{1}{3}"
+              "latex": "\\frac{1}{a}"
             },
             {
               "type": "text",
@@ -196,19 +293,19 @@
             },
             {
               "type": "inline_math",
-              "latex": "\\frac{2}{15}=\\frac{1}{3}-\\frac{1}{5}"
+              "latex": "\\frac{1}{b}"
             },
             {
               "type": "text",
-              "text": ", "
+              "text": " and "
             },
             {
               "type": "inline_math",
-              "latex": "\\frac{2}{35}=\\frac{1}{5}-\\frac{1}{7}"
+              "latex": "\\frac{1}{c}"
             },
             {
               "type": "text",
-              "text": "."
+              "text": " of the tank in one hour, and write three equations."
             }
           ]
         },
@@ -217,7 +314,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Add them: most terms cancel."
+              "text": "Add all three equations. Each pipe appears twice."
             }
           ]
         }
@@ -230,7 +327,7 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "\\left(1-\\frac{1}{3}\\right)+\\left(\\frac{1}{3}-\\frac{1}{5}\\right)+\\left(\\frac{1}{5}-\\frac{1}{7}\\right)"
+              "latex": "\\frac{1}{a}+\\frac{1}{b}=\\frac{1}{2},\\quad\\frac{1}{b}+\\frac{1}{c}=\\frac{1}{3},\\quad\\frac{1}{a}+\\frac{1}{c}=\\frac{1}{4}"
             }
           ]
         },
@@ -241,7 +338,23 @@
           "content": [
             {
               "type": "text",
-              "text": "The middle terms cancel."
+              "text": "Adding: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "2\\left(\\frac{1}{a}+\\frac{1}{b}+\\frac{1}{c}\\right)=\\frac{6+4+3}{12}=\\frac{13}{12}"
+            },
+            {
+              "type": "text",
+              "text": ", so together they fill "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{13}{24}"
+            },
+            {
+              "type": "text",
+              "text": " of the tank in an hour."
             }
           ]
         },
@@ -252,7 +365,7 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "1-\\frac{1}{7}=\\frac{6}{7}"
+              "latex": "\\frac{24}{13}\\text{ hours}"
             }
           ]
         }
@@ -264,15 +377,15 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Solve "
+          "text": "How long, in hours, does pipe "
         },
         {
           "type": "inline_math",
-          "latex": "\\frac{1}{x-1}-\\frac{1}{x+1}=\\frac{1}{12}"
+          "latex": "A"
         },
         {
           "type": "text",
-          "text": "."
+          "text": " alone take to fill the tank? Give your answer as a fraction."
         }
       ],
       "marks": 2,
@@ -280,15 +393,14 @@
       "secondary_outcomes": [],
       "response": {
         "type": "algebraic_expression",
-        "comparison_mode": "ordered_numeric_list",
-        "canonical_expression": "[-5,5]",
-        "canonical_latex": "-5,\\;5",
+        "comparison_mode": "symbolic_equivalence",
+        "canonical_expression": "24/5",
+        "canonical_latex": "\\frac{24}{5}",
         "variables": [],
         "domain_constraints": [],
         "accepted_equivalents": [],
         "checker_config": {
-          "order": "ascending",
-          "allow_equivalent_fractions": true
+          "form": "simplest_fraction"
         }
       },
       "hints": [
@@ -297,15 +409,23 @@
           "content": [
             {
               "type": "text",
-              "text": "Use part (a): "
+              "text": "Take away the rate of "
             },
             {
               "type": "inline_math",
-              "latex": "\\frac{2}{x^2-1}=\\frac{1}{12}"
+              "latex": "B"
             },
             {
               "type": "text",
-              "text": "."
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "C"
+            },
+            {
+              "type": "text",
+              "text": " together from the rate of all three."
             }
           ]
         },
@@ -313,16 +433,8 @@
           "stage": 2,
           "content": [
             {
-              "type": "text",
-              "text": "So "
-            },
-            {
               "type": "inline_math",
-              "latex": "x^2-1=24"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "latex": "\\frac{13}{24}-\\frac{1}{3}"
             }
           ]
         }
@@ -335,7 +447,7 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "x^2=25"
+              "latex": "\\frac{1}{a}=\\frac{13}{24}-\\frac{8}{24}=\\frac{5}{24}"
             }
           ]
         },
@@ -346,7 +458,7 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "x=-5\\text{ or }x=5"
+              "latex": "\\frac{24}{5}\\text{ hours}"
             }
           ]
         }
@@ -365,6 +477,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten on 20 Dec 2026 (stage 3); difficulty 3 follows the 20 Dec 2026 independent audit; needs re-approval before publishing again."
   }
 }

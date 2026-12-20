@@ -7,7 +7,7 @@
   "school_level": "secondary_2",
   "topic_code": "N5",
   "primary_outcome": "5.12",
-  "title": "Sum and product",
+  "title": "Squares with alternating signs",
   "difficulty": 4,
   "calculator_allowed": false,
   "question_type": "structured",
@@ -19,40 +19,28 @@
       "label": null,
       "prompt": [
         {
+          "type": "text",
+          "text": "The positive whole number "
+        },
+        {
           "type": "inline_math",
-          "latex": "a+b=7"
+          "latex": "n"
         },
         {
           "type": "text",
-          "text": " and "
+          "text": " is such that"
         },
         {
-          "type": "inline_math",
-          "latex": "ab=10"
-        },
-        {
-          "type": "text",
-          "text": ". Without finding "
-        },
-        {
-          "type": "inline_math",
-          "latex": "a"
+          "type": "display_math",
+          "latex": "1^2-2^2+3^2-4^2+5^2-6^2+\\cdots+(2n-1)^2-(2n)^2=-820."
         },
         {
           "type": "text",
-          "text": " and "
+          "text": "Without a calculator, find "
         },
         {
           "type": "inline_math",
-          "latex": "b"
-        },
-        {
-          "type": "text",
-          "text": ", find the value of "
-        },
-        {
-          "type": "inline_math",
-          "latex": "a^2+b^2"
+          "latex": "n"
         },
         {
           "type": "text",
@@ -65,8 +53,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "29",
-        "canonical_latex": "29",
+        "canonical_answer": "20",
+        "canonical_latex": "20",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -78,15 +66,23 @@
           "content": [
             {
               "type": "text",
-              "text": "Use the identity "
+              "text": "Group the terms in pairs: "
             },
             {
               "type": "inline_math",
-              "latex": "(a+b)^2=a^2+2ab+b^2"
+              "latex": "1^2-2^2"
             },
             {
               "type": "text",
-              "text": "."
+              "text": ", "
+            },
+            {
+              "type": "inline_math",
+              "latex": "3^2-4^2"
+            },
+            {
+              "type": "text",
+              "text": ", and so on. Use the difference of two squares on each pair."
             }
           ]
         },
@@ -94,16 +90,12 @@
           "stage": 2,
           "content": [
             {
-              "type": "text",
-              "text": "So "
-            },
-            {
               "type": "inline_math",
-              "latex": "a^2+b^2=(a+b)^2-2ab"
+              "latex": "(2k-1)^2-(2k)^2=\\big((2k-1)-2k\\big)\\big((2k-1)+2k\\big)"
             },
             {
               "type": "text",
-              "text": "."
+              "text": ". What do all the pairs add up to?"
             }
           ]
         }
@@ -115,8 +107,16 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "(a+b)^2=a^2+2ab+b^2"
+              "type": "text",
+              "text": "Each pair is a difference of two squares: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "(2k-1)^2-(2k)^2=-1\\times\\big((2k-1)+2k\\big)"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -126,8 +126,16 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "a^2+b^2=(a+b)^2-2ab"
+              "type": "text",
+              "text": "So the whole sum is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "-(1+2+3+\\cdots+2n)=-\\frac{2n(2n+1)}{2}=-n(2n+1)"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -138,7 +146,7 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "=49-20"
+              "latex": "n(2n+1)=820=20\\times41"
             }
           ]
         },
@@ -149,7 +157,7 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "29"
+              "latex": "n=20"
             }
           ]
         }
@@ -168,6 +176,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten on 20 Dec 2026 (stage 3); difficulty 4 follows the 20 Dec 2026 independent audit; needs re-approval before publishing again."
   }
 }

@@ -7,15 +7,15 @@
   "school_level": "secondary_2",
   "topic_code": "N6",
   "primary_outcome": "6.6",
-  "title": "Above five metres",
-  "difficulty": 5,
+  "title": "Two balls passing",
+  "difficulty": 3,
   "calculator_allowed": false,
   "question_type": "structured",
   "status": "draft",
   "stem": [
     {
       "type": "text",
-      "text": "A ball is kicked upwards. Its height, "
+      "text": "A ball is thrown straight up from the ground. Its height, "
     },
     {
       "type": "inline_math",
@@ -23,7 +23,7 @@
     },
     {
       "type": "text",
-      "text": " m, after "
+      "text": " m, "
     },
     {
       "type": "inline_math",
@@ -31,31 +31,31 @@
     },
     {
       "type": "text",
-      "text": " seconds is "
+      "text": " seconds after it is thrown is "
     },
     {
       "type": "inline_math",
-      "latex": "h=-5t^2+ut+2"
+      "latex": "h=20t-5t^2"
     },
     {
       "type": "text",
-      "text": ", where "
+      "text": ". Exactly one second later, a second ball is thrown straight up from the same place in exactly the same way, so for "
     },
     {
       "type": "inline_math",
-      "latex": "u"
+      "latex": "t\\ge1"
     },
     {
       "type": "text",
-      "text": " is a constant. The ball reaches its greatest height when "
+      "text": " its height is "
     },
     {
       "type": "inline_math",
-      "latex": "t=1.6"
+      "latex": "20(t-1)-5(t-1)^2"
     },
     {
       "type": "text",
-      "text": "."
+      "text": " m until it lands."
     }
   ],
   "parts": [
@@ -65,15 +65,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Find "
-        },
-        {
-          "type": "inline_math",
-          "latex": "u"
-        },
-        {
-          "type": "text",
-          "text": "."
+          "text": "Find the greatest height of the first ball, in m."
         }
       ],
       "marks": 2,
@@ -82,107 +74,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "16",
-        "canonical_latex": "16",
-        "accepted_answers": [],
-        "absolute_tolerance": null,
-        "rounding_precision": null,
-        "unit": null
-      },
-      "hints": [
-        {
-          "stage": 1,
-          "content": [
-            {
-              "type": "text",
-              "text": "The greatest height is on the line of symmetry "
-            },
-            {
-              "type": "inline_math",
-              "latex": "t=-\\frac{b}{2a}"
-            },
-            {
-              "type": "text",
-              "text": "."
-            }
-          ]
-        },
-        {
-          "stage": 2,
-          "content": [
-            {
-              "type": "text",
-              "text": "Here "
-            },
-            {
-              "type": "inline_math",
-              "latex": "a=-5"
-            },
-            {
-              "type": "text",
-              "text": " and "
-            },
-            {
-              "type": "inline_math",
-              "latex": "b=u"
-            },
-            {
-              "type": "text",
-              "text": ", so "
-            },
-            {
-              "type": "inline_math",
-              "latex": "\\frac{u}{10}=1.6"
-            },
-            {
-              "type": "text",
-              "text": "."
-            }
-          ]
-        }
-      ],
-      "solution": [
-        {
-          "position": 1,
-          "mark_type": "M",
-          "mark_value": 1,
-          "content": [
-            {
-              "type": "display_math",
-              "latex": "\\frac{u}{10}=1.6"
-            }
-          ]
-        },
-        {
-          "position": 2,
-          "mark_type": "A",
-          "mark_value": 1,
-          "content": [
-            {
-              "type": "display_math",
-              "latex": "u=16"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "position": 2,
-      "label": "b",
-      "prompt": [
-        {
-          "type": "text",
-          "text": "Find the greatest height of the ball, in m."
-        }
-      ],
-      "marks": 2,
-      "primary_outcome": "6.6",
-      "secondary_outcomes": [],
-      "response": {
-        "type": "numeric",
-        "comparison_mode": "exact_numeric",
-        "canonical_answer": "74/5",
-        "canonical_latex": "74/5",
+        "canonical_answer": "20",
+        "canonical_latex": "20",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -200,19 +93,19 @@
           "content": [
             {
               "type": "text",
-              "text": "Substitute "
+              "text": "The first ball is at ground level when "
             },
             {
               "type": "inline_math",
-              "latex": "t=1.6"
+              "latex": "t=0"
             },
             {
               "type": "text",
-              "text": " into "
+              "text": " and "
             },
             {
               "type": "inline_math",
-              "latex": "h=-5t^2+16t+2"
+              "latex": "t=4"
             },
             {
               "type": "text",
@@ -224,12 +117,8 @@
           "stage": 2,
           "content": [
             {
-              "type": "inline_math",
-              "latex": "1.6^2=2.56"
-            },
-            {
               "type": "text",
-              "text": "."
+              "text": "The greatest height is halfway between."
             }
           ]
         }
@@ -241,8 +130,36 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "-5(2.56)+16(1.6)+2"
+              "type": "inline_math",
+              "latex": "h=5t(4-t)"
+            },
+            {
+              "type": "text",
+              "text": " is zero at "
+            },
+            {
+              "type": "inline_math",
+              "latex": "t=0"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "t=4"
+            },
+            {
+              "type": "text",
+              "text": ", so the greatest height is at "
+            },
+            {
+              "type": "inline_math",
+              "latex": "t=2"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -253,29 +170,29 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "-12.8+25.6+2=14.8"
+              "latex": "h=40-20=20"
             }
           ]
         }
       ]
     },
     {
-      "position": 3,
-      "label": "c",
+      "position": 2,
+      "label": "b",
       "prompt": [
         {
           "type": "text",
-          "text": "For how many seconds is the ball more than 5 m above the ground?"
+          "text": "For how many seconds is the first ball more than 15 m above the ground?"
         }
       ],
-      "marks": 3,
+      "marks": 2,
       "primary_outcome": "6.6",
       "secondary_outcomes": [],
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "14/5",
-        "canonical_latex": "14/5",
+        "canonical_answer": "2",
+        "canonical_latex": "2",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -297,15 +214,7 @@
             },
             {
               "type": "inline_math",
-              "latex": "-5t^2+16t+2=5"
-            },
-            {
-              "type": "text",
-              "text": ", which is "
-            },
-            {
-              "type": "inline_math",
-              "latex": "5t^2-16t+3=0"
+              "latex": "20t-5t^2=15"
             },
             {
               "type": "text",
@@ -317,16 +226,12 @@
           "stage": 2,
           "content": [
             {
-              "type": "text",
-              "text": "Factorise: "
-            },
-            {
               "type": "inline_math",
-              "latex": "(5t-1)(t-3)=0"
+              "latex": "t^2-4t+3=0"
             },
             {
               "type": "text",
-              "text": ". The ball is above 5 m between the two times."
+              "text": "."
             }
           ]
         }
@@ -338,8 +243,149 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "5t^2-16t+3=0"
+              "type": "inline_math",
+              "latex": "20t-5t^2=15"
+            },
+            {
+              "type": "text",
+              "text": " gives "
+            },
+            {
+              "type": "inline_math",
+              "latex": "(t-1)(t-3)=0"
+            },
+            {
+              "type": "text",
+              "text": ", so the ball is at 15 m when "
+            },
+            {
+              "type": "inline_math",
+              "latex": "t=1"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "t=3"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "mark_type": "A",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "It is above 15 m between these times: 2 seconds."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "position": 3,
+      "label": "c",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "The two balls pass each other in the air. Find their height when they pass, in m."
+        }
+      ],
+      "marks": 3,
+      "primary_outcome": "6.6",
+      "secondary_outcomes": [],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "18.75",
+        "canonical_latex": "18.75",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": {
+          "canonical": "m",
+          "accepted": [
+            "m"
+          ],
+          "required": false
+        }
+      },
+      "hints": [
+        {
+          "stage": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "The second ball's height at time "
+            },
+            {
+              "type": "inline_math",
+              "latex": "t"
+            },
+            {
+              "type": "text",
+              "text": " equals the first ball's height at time "
+            },
+            {
+              "type": "inline_math",
+              "latex": "t-1"
+            },
+            {
+              "type": "text",
+              "text": ". When does the first ball have the same height at two times that are 1 second apart?"
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Equal heights happen at times placed symmetrically about "
+            },
+            {
+              "type": "inline_math",
+              "latex": "t=2"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "They pass when the first ball's height at time "
+            },
+            {
+              "type": "inline_math",
+              "latex": "t"
+            },
+            {
+              "type": "text",
+              "text": " equals its own height at time "
+            },
+            {
+              "type": "inline_math",
+              "latex": "t-1"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -349,8 +395,32 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "(5t-1)(t-3)=0,\\quad t=0.2\\text{ or }3"
+              "type": "text",
+              "text": "Equal heights occur at times symmetrical about "
+            },
+            {
+              "type": "inline_math",
+              "latex": "t=2"
+            },
+            {
+              "type": "text",
+              "text": ", so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{t+(t-1)}{2}=2"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "t=2.5"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -361,7 +431,7 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "3-0.2=2.8"
+              "latex": "h=20\\times2.5-5\\times2.5^2=50-31.25=18.75"
             }
           ]
         }
@@ -380,6 +450,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten on 20 Dec 2026 (stage 3); difficulty 3 follows the 20 Dec 2026 independent audit; needs re-approval before publishing again."
   }
 }

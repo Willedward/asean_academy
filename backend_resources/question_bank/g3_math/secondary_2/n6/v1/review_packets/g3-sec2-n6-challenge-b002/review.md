@@ -7,7 +7,7 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 - Editorial reviewer:
 - Review date:
 
-## n6-l4-519 — Through two points
+## n6-l4-519 — Two points with swapped coordinates
 
 [Open this question in the HTML preview](index.html#n6-l4-519)
 
@@ -18,7 +18,7 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
 
-## n6-l4-520 — A rectangle of given area
+## n6-l4-520 — The price of a coffee
 
 [Open this question in the HTML preview](index.html#n6-l4-520)
 
@@ -29,23 +29,23 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
 
-## n6-l4-521 — From the line of symmetry to the minimum
+## n6-l4-521 — Over the wall
 
 [Open this question in the HTML preview](index.html#n6-l4-521)
 
 - Outcome: `6.7`
-- Difficulty: `4`
+- Difficulty: `3`
 - Marks: `4`
 - Mathematics decision: `pending`
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
 
-## n6-l5-508 — Touching the x-axis
+## n6-l5-508 — Exactly nine integers
 
 [Open this question in the HTML preview](index.html#n6-l5-508)
 
 - Outcome: `6.7`
-- Difficulty: `5`
+- Difficulty: `3`
 - Marks: `5`
 - Mathematics decision: `pending`
 - Editorial decision: `pending`

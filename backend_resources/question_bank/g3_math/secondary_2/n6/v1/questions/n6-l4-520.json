@@ -7,7 +7,7 @@
   "school_level": "secondary_2",
   "topic_code": "N6",
   "primary_outcome": "6.6",
-  "title": "A rectangle of given area",
+  "title": "The price of a coffee",
   "difficulty": 4,
   "calculator_allowed": false,
   "question_type": "structured",
@@ -20,48 +20,21 @@
       "prompt": [
         {
           "type": "text",
-          "text": "A rectangle has a perimeter of 36 cm. One side is "
-        },
-        {
-          "type": "inline_math",
-          "latex": "x"
-        },
-        {
-          "type": "text",
-          "text": " cm long, so its area is "
-        },
-        {
-          "type": "inline_math",
-          "latex": "y=x(18-x)"
-        },
-        {
-          "type": "text",
-          "text": " cm². Find the two possible values of "
-        },
-        {
-          "type": "inline_math",
-          "latex": "x"
-        },
-        {
-          "type": "text",
-          "text": " when the area is 77 cm²."
+          "text": "A café sells 205 cups of coffee a day at \\$2.00 a cup. For every 10 cents it adds to the price, it sells 5 fewer cups a day, and for every 10 cents it takes off the price, it sells 5 more cups a day. The price is always a whole number of 10 cents. Find the greatest possible daily takings from coffee, in dollars."
         }
       ],
       "marks": 4,
       "primary_outcome": "6.6",
       "secondary_outcomes": [],
       "response": {
-        "type": "algebraic_expression",
-        "comparison_mode": "ordered_numeric_list",
-        "canonical_expression": "[7,11]",
-        "canonical_latex": "7,\\;11",
-        "variables": [],
-        "domain_constraints": [],
-        "accepted_equivalents": [],
-        "checker_config": {
-          "order": "ascending",
-          "allow_equivalent_fractions": true
-        }
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "465",
+        "canonical_latex": "465",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
       },
       "hints": [
         {
@@ -69,23 +42,15 @@
           "content": [
             {
               "type": "text",
-              "text": "Set "
+              "text": "Let the price be raised by "
             },
             {
               "type": "inline_math",
-              "latex": "x(18-x)=77"
+              "latex": "n"
             },
             {
               "type": "text",
-              "text": " and rearrange into the form "
-            },
-            {
-              "type": "inline_math",
-              "latex": "x^2+bx+c=0"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": " lots of 10 cents. Write the takings as a product of two brackets, and find when each bracket is zero."
             }
           ]
         },
@@ -94,15 +59,23 @@
           "content": [
             {
               "type": "text",
-              "text": "Factorise "
+              "text": "The takings are "
             },
             {
               "type": "inline_math",
-              "latex": "x^2-18x+77"
+              "latex": "0.5(20+n)(41-n)"
             },
             {
               "type": "text",
-              "text": ": find two numbers that multiply to 77 and add to 18."
+              "text": ". The graph is symmetrical about the line halfway between its zeros, but "
+            },
+            {
+              "type": "inline_math",
+              "latex": "n"
+            },
+            {
+              "type": "text",
+              "text": " must be a whole number."
             }
           ]
         }
@@ -114,8 +87,16 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "18x-x^2=77"
+              "type": "text",
+              "text": "Takings "
+            },
+            {
+              "type": "inline_math",
+              "latex": "=(2+0.1n)(205-5n)=0.5(20+n)(41-n)"
+            },
+            {
+              "type": "text",
+              "text": " dollars."
             }
           ]
         },
@@ -125,8 +106,32 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "x^2-18x+77=0"
+              "type": "text",
+              "text": "The takings are zero when "
+            },
+            {
+              "type": "inline_math",
+              "latex": "n=-20"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "n=41"
+            },
+            {
+              "type": "text",
+              "text": ", so the graph is symmetrical about "
+            },
+            {
+              "type": "inline_math",
+              "latex": "n=10.5"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -136,8 +141,28 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "(x-7)(x-11)=0"
+              "type": "inline_math",
+              "latex": "n"
+            },
+            {
+              "type": "text",
+              "text": " must be a whole number, so the best values are "
+            },
+            {
+              "type": "inline_math",
+              "latex": "n=10"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "n=11"
+            },
+            {
+              "type": "text",
+              "text": ", which give equal takings."
             }
           ]
         },
@@ -148,7 +173,7 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "x=7\\text{ or }x=11"
+              "latex": "0.5\\times30\\times31=465"
             }
           ]
         }
@@ -167,6 +192,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten on 20 Dec 2026 (stage 3); difficulty 4 follows the 20 Dec 2026 independent audit; needs re-approval before publishing again."
   }
 }

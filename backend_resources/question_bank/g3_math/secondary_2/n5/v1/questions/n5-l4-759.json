@@ -7,27 +7,15 @@
   "school_level": "secondary_2",
   "topic_code": "N5",
   "primary_outcome": "5.12",
-  "title": "Difference and product",
+  "title": "Two numbers with sum 50",
   "difficulty": 4,
   "calculator_allowed": false,
   "question_type": "structured",
   "status": "draft",
   "stem": [
     {
-      "type": "inline_math",
-      "latex": "x-y=4"
-    },
-    {
       "type": "text",
-      "text": " and "
-    },
-    {
-      "type": "inline_math",
-      "latex": "xy=21"
-    },
-    {
-      "type": "text",
-      "text": "."
+      "text": "In each part of this question, two numbers add up to 50."
     }
   ],
   "parts": [
@@ -37,15 +25,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Find the value of "
-        },
-        {
-          "type": "inline_math",
-          "latex": "x^2+y^2"
-        },
-        {
-          "type": "text",
-          "text": "."
+          "text": "The product of the two numbers is 589. Without solving a quadratic equation, find the positive difference between them."
         }
       ],
       "marks": 2,
@@ -54,8 +34,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "58",
-        "canonical_latex": "58",
+        "canonical_answer": "12",
+        "canonical_latex": "12",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -67,11 +47,19 @@
           "content": [
             {
               "type": "text",
-              "text": "Use "
+              "text": "The numbers are the same distance either side of 25. Write them as "
             },
             {
               "type": "inline_math",
-              "latex": "(x-y)^2=x^2-2xy+y^2"
+              "latex": "25+k"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "25-k"
             },
             {
               "type": "text",
@@ -84,7 +72,7 @@
           "content": [
             {
               "type": "inline_math",
-              "latex": "x^2+y^2=(x-y)^2+2xy"
+              "latex": "(25+k)(25-k)=625-k^2"
             },
             {
               "type": "text",
@@ -100,8 +88,48 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "16+2(21)"
+              "type": "text",
+              "text": "Let the numbers be "
+            },
+            {
+              "type": "inline_math",
+              "latex": "25+k"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "25-k"
+            },
+            {
+              "type": "text",
+              "text": ": "
+            },
+            {
+              "type": "inline_math",
+              "latex": "625-k^2=589"
+            },
+            {
+              "type": "text",
+              "text": ", so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "k^2=36"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "k=6"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -111,8 +139,16 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "58"
+              "type": "text",
+              "text": "The difference is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "2k=12"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         }
@@ -124,15 +160,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Find the value of "
-        },
-        {
-          "type": "inline_math",
-          "latex": "(x+y)^2"
-        },
-        {
-          "type": "text",
-          "text": "."
+          "text": "The squares of the two numbers add up to 1378. Find the positive difference between them."
         }
       ],
       "marks": 2,
@@ -141,8 +169,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "100",
-        "canonical_latex": "100",
+        "canonical_answer": "16",
+        "canonical_latex": "16",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -153,8 +181,12 @@
           "stage": 1,
           "content": [
             {
+              "type": "text",
+              "text": "Expand "
+            },
+            {
               "type": "inline_math",
-              "latex": "(x+y)^2=x^2+2xy+y^2"
+              "latex": "(25+k)^2+(25-k)^2"
             },
             {
               "type": "text",
@@ -167,7 +199,15 @@
           "content": [
             {
               "type": "text",
-              "text": "Use your answer to part (a)."
+              "text": "The terms in "
+            },
+            {
+              "type": "inline_math",
+              "latex": "50k"
+            },
+            {
+              "type": "text",
+              "text": " cancel."
             }
           ]
         }
@@ -180,7 +220,7 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "58+2(21)"
+              "latex": "(25+k)^2+(25-k)^2=1250+2k^2=1378\\;\\Rightarrow\\;k^2=64"
             }
           ]
         },
@@ -190,8 +230,12 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "100"
+              "type": "inline_math",
+              "latex": "k=8"
+            },
+            {
+              "type": "text",
+              "text": ", so the difference is 16."
             }
           ]
         }
@@ -203,23 +247,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Given also that "
-        },
-        {
-          "type": "inline_math",
-          "latex": "x+y"
-        },
-        {
-          "type": "text",
-          "text": " is positive, find "
-        },
-        {
-          "type": "inline_math",
-          "latex": "x"
-        },
-        {
-          "type": "text",
-          "text": "."
+          "text": "Two different numbers add up to 50. Their product is greater than 600, and their positive difference is a whole number. How many different values can the difference take?"
         }
       ],
       "marks": 1,
@@ -228,8 +256,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "7",
-        "canonical_latex": "7",
+        "canonical_answer": "9",
+        "canonical_latex": "9",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -240,16 +268,20 @@
           "stage": 1,
           "content": [
             {
+              "type": "text",
+              "text": "If the difference is "
+            },
+            {
               "type": "inline_math",
-              "latex": "x+y=10"
+              "latex": "d"
             },
             {
               "type": "text",
-              "text": " and "
+              "text": ", the numbers are "
             },
             {
               "type": "inline_math",
-              "latex": "x-y=4"
+              "latex": "25\\pm\\frac{d}{2}"
             },
             {
               "type": "text",
@@ -262,7 +294,15 @@
           "content": [
             {
               "type": "text",
-              "text": "Add the two equations."
+              "text": "The product is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "625-\\frac{d^2}{4}"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         }
@@ -270,12 +310,40 @@
       "solution": [
         {
           "position": 1,
-          "mark_type": "B",
+          "mark_type": "A",
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "2x=14,\\quad x=7"
+              "type": "inline_math",
+              "latex": "625-\\frac{d^2}{4}>600"
+            },
+            {
+              "type": "text",
+              "text": " gives "
+            },
+            {
+              "type": "inline_math",
+              "latex": "d^2<100"
+            },
+            {
+              "type": "text",
+              "text": "; the numbers are different, so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "d\\neq0"
+            },
+            {
+              "type": "text",
+              "text": ". So "
+            },
+            {
+              "type": "inline_math",
+              "latex": "d=1,2,\\ldots,9"
+            },
+            {
+              "type": "text",
+              "text": ": 9 values."
             }
           ]
         }
@@ -294,6 +362,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten on 20 Dec 2026 (stage 3); difficulty 4 follows the 20 Dec 2026 independent audit; needs re-approval before publishing again."
   }
 }

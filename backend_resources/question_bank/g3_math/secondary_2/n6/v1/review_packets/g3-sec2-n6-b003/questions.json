@@ -1774,8 +1774,8 @@
     "school_level": "secondary_2",
     "topic_code": "N6",
     "primary_outcome": "6.6",
-    "title": "Rebuild a quadratic from a table",
-    "difficulty": 4,
+    "title": "A rectangle in a triangle",
+    "difficulty": 3,
     "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
@@ -1787,27 +1787,51 @@
         "prompt": [
           {
             "type": "text",
-            "text": "For a quadratic "
+            "text": "Triangle "
           },
           {
             "type": "inline_math",
-            "latex": "f(x)=ax^{2}+bx+c"
+            "latex": "OAB"
           },
           {
             "type": "text",
-            "text": ", the table gives "
+            "text": " has a right angle at "
           },
           {
             "type": "inline_math",
-            "latex": "f(-1)=0"
+            "latex": "O"
           },
           {
             "type": "text",
-            "text": ", "
+            "text": ", with "
           },
           {
             "type": "inline_math",
-            "latex": "f(0)=1"
+            "latex": "OA=8"
+          },
+          {
+            "type": "text",
+            "text": " cm and "
+          },
+          {
+            "type": "inline_math",
+            "latex": "OB=6"
+          },
+          {
+            "type": "text",
+            "text": " cm. A rectangle is drawn inside the triangle. One corner of the rectangle is at "
+          },
+          {
+            "type": "inline_math",
+            "latex": "O"
+          },
+          {
+            "type": "text",
+            "text": ", two of its sides lie along "
+          },
+          {
+            "type": "inline_math",
+            "latex": "OA"
           },
           {
             "type": "text",
@@ -1815,19 +1839,27 @@
           },
           {
             "type": "inline_math",
-            "latex": "f(1)=4"
+            "latex": "OB"
           },
           {
             "type": "text",
-            "text": ". Reconstruct the rule and evaluate it when "
+            "text": ", and the corner opposite "
           },
           {
             "type": "inline_math",
-            "latex": "x=3"
+            "latex": "O"
           },
           {
             "type": "text",
-            "text": "."
+            "text": " lies on "
+          },
+          {
+            "type": "inline_math",
+            "latex": "AB"
+          },
+          {
+            "type": "text",
+            "text": ". Find the greatest possible area of the rectangle, in cm²."
           }
         ],
         "marks": 5,
@@ -1836,12 +1868,18 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "16",
-          "canonical_latex": "16",
+          "canonical_answer": "12",
+          "canonical_latex": "12",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
-          "unit": null
+          "unit": {
+            "canonical": "cm²",
+            "accepted": [
+              "cm²"
+            ],
+            "required": false
+          }
         },
         "hints": [
           {
@@ -1849,27 +1887,27 @@
             "content": [
               {
                 "type": "text",
-                "text": "Use "
+                "text": "Put "
               },
               {
                 "type": "inline_math",
-                "latex": "f(0)"
+                "latex": "O"
               },
               {
                 "type": "text",
-                "text": " to find "
+                "text": " at the origin, "
               },
               {
                 "type": "inline_math",
-                "latex": "c"
+                "latex": "A"
               },
               {
                 "type": "text",
-                "text": ", then add and subtract the equations from "
+                "text": " at "
               },
               {
                 "type": "inline_math",
-                "latex": "f(1)"
+                "latex": "(8,0)"
               },
               {
                 "type": "text",
@@ -1877,7 +1915,39 @@
               },
               {
                 "type": "inline_math",
-                "latex": "f(-1)"
+                "latex": "B"
+              },
+              {
+                "type": "text",
+                "text": " at "
+              },
+              {
+                "type": "inline_math",
+                "latex": "(0,6)"
+              },
+              {
+                "type": "text",
+                "text": ". The corner opposite "
+              },
+              {
+                "type": "inline_math",
+                "latex": "O"
+              },
+              {
+                "type": "text",
+                "text": " is a point "
+              },
+              {
+                "type": "inline_math",
+                "latex": "(x,\\,y)"
+              },
+              {
+                "type": "text",
+                "text": " on the line "
+              },
+              {
+                "type": "inline_math",
+                "latex": "AB"
               },
               {
                 "type": "text",
@@ -1890,15 +1960,31 @@
             "content": [
               {
                 "type": "text",
-                "text": "The sum isolates a while the difference isolates "
+                "text": "The line "
               },
               {
                 "type": "inline_math",
-                "latex": "b"
+                "latex": "AB"
               },
               {
                 "type": "text",
-                "text": "; reconstruct the rule before evaluating the final input."
+                "text": " is "
+              },
+              {
+                "type": "inline_math",
+                "latex": "y=6-\\frac{3}{4}x"
+              },
+              {
+                "type": "text",
+                "text": ". Write the area in terms of "
+              },
+              {
+                "type": "inline_math",
+                "latex": "x"
+              },
+              {
+                "type": "text",
+                "text": " and find where it is zero."
               }
             ]
           }
@@ -1908,16 +1994,20 @@
             "position": 1,
             "content": [
               {
+                "type": "text",
+                "text": "With "
+              },
+              {
                 "type": "inline_math",
-                "latex": "c=f(0)=1"
+                "latex": "O"
               },
               {
                 "type": "text",
-                "text": ". Adding "
+                "text": " at the origin, "
               },
               {
                 "type": "inline_math",
-                "latex": "f(1)"
+                "latex": "A(8,0)"
               },
               {
                 "type": "text",
@@ -1925,70 +2015,111 @@
               },
               {
                 "type": "inline_math",
-                "latex": "f(-1)"
+                "latex": "B(0,6)"
               },
               {
                 "type": "text",
-                "text": " gives "
+                "text": ", the line "
               },
               {
                 "type": "inline_math",
-                "latex": "2a+2c=4"
+                "latex": "AB"
               },
               {
                 "type": "text",
-                "text": ", so "
+                "text": " has gradient "
               },
               {
                 "type": "inline_math",
-                "latex": "a=1"
+                "latex": "-\\frac{6}{8}"
               },
               {
                 "type": "text",
-                "text": ". Subtracting gives "
+                "text": ": "
               },
               {
                 "type": "inline_math",
-                "latex": "2b=4"
+                "latex": "y=6-\\frac{3}{4}x"
               },
               {
                 "type": "text",
-                "text": ", so "
-              },
-              {
-                "type": "inline_math",
-                "latex": "b=2"
-              },
-              {
-                "type": "text",
-                "text": ". Hence "
-              },
-              {
-                "type": "inline_math",
-                "latex": "f(x)=x^2+2x+1"
-              },
-              {
-                "type": "text",
-                "text": ". "
-              },
-              {
-                "type": "display_math",
-                "latex": "f(3)=9+6+1"
+                "text": "."
               }
             ],
             "mark_type": "M",
-            "mark_value": 4
+            "mark_value": 1
           },
           {
             "position": 2,
             "content": [
               {
                 "type": "text",
-                "text": "So "
+                "text": "Area "
               },
               {
+                "type": "inline_math",
+                "latex": "=x\\left(6-\\frac{3}{4}x\\right)=\\frac{3}{4}x(8-x)"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 3,
+            "content": [
+              {
+                "type": "text",
+                "text": "The area is zero at "
+              },
+              {
+                "type": "inline_math",
+                "latex": "x=0"
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "x=8"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 4,
+            "content": [
+              {
+                "type": "text",
+                "text": "By symmetry, the greatest area is at "
+              },
+              {
+                "type": "inline_math",
+                "latex": "x=4"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 5,
+            "content": [
+              {
                 "type": "display_math",
-                "latex": "f(3)=16"
+                "latex": "\\frac{3}{4}\\times4\\times4=12"
               }
             ],
             "mark_type": "A",
@@ -2012,7 +2143,7 @@
       "authored_by": "OpenAI Codex",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": "Awaiting Mathematics and editorial review."
+      "review_notes": "Rewritten on 20 Dec 2026 (stage 3); difficulty 3 follows the 20 Dec 2026 independent audit; needs re-approval before publishing again."
     }
   },
   {
