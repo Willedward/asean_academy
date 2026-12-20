@@ -7,7 +7,7 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 - Editorial reviewer:
 - Review date:
 
-## n5-l4-519 — Using a formula twice
+## n5-l4-519 — Speed at the halfway point
 
 [Open this question in the HTML preview](index.html#n5-l4-519)
 
@@ -18,7 +18,7 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
 
-## n5-l4-520 — Sum and product
+## n5-l4-520 — Squares with alternating signs
 
 [Open this question in the HTML preview](index.html#n5-l4-520)
 
@@ -29,7 +29,7 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
 
-## n5-l4-521 — Factors two apart
+## n5-l4-521 — When is it prime?
 
 [Open this question in the HTML preview](index.html#n5-l4-521)
 
@@ -40,7 +40,7 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
 
-## n5-l5-508 — Splitting a fraction
+## n5-l5-508 — Three equal fractions
 
 [Open this question in the HTML preview](index.html#n5-l5-508)
 

@@ -7,7 +7,7 @@
   "school_level": "secondary_2",
   "topic_code": "N5",
   "primary_outcome": "5.11",
-  "title": "Using a formula twice",
+  "title": "Speed at the halfway point",
   "difficulty": 4,
   "calculator_allowed": false,
   "question_type": "structured",
@@ -20,39 +20,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "The formula "
-        },
-        {
-          "type": "inline_math",
-          "latex": "v^2=u^2+2as"
-        },
-        {
-          "type": "text",
-          "text": " is used for a cart rolling down a slope. When "
-        },
-        {
-          "type": "inline_math",
-          "latex": "u=3"
-        },
-        {
-          "type": "text",
-          "text": ", "
-        },
-        {
-          "type": "inline_math",
-          "latex": "v=7"
-        },
-        {
-          "type": "text",
-          "text": " and "
-        },
-        {
-          "type": "inline_math",
-          "latex": "s=10"
-        },
-        {
-          "type": "text",
-          "text": ". For the same value of "
+          "text": "A cart rolls down a straight track with constant acceleration "
         },
         {
           "type": "inline_math",
@@ -60,7 +28,7 @@
         },
         {
           "type": "text",
-          "text": ", find the positive value of "
+          "text": " m/s². If its speed is "
         },
         {
           "type": "inline_math",
@@ -68,23 +36,31 @@
         },
         {
           "type": "text",
-          "text": " when "
+          "text": " m/s at one point and "
         },
         {
           "type": "inline_math",
-          "latex": "v=13"
+          "latex": "v"
         },
         {
           "type": "text",
-          "text": " and "
+          "text": " m/s after it has travelled a further "
         },
         {
           "type": "inline_math",
-          "latex": "s=30"
+          "latex": "s"
         },
         {
           "type": "text",
-          "text": "."
+          "text": " m, then "
+        },
+        {
+          "type": "inline_math",
+          "latex": "v^2=u^2+2as"
+        },
+        {
+          "type": "text",
+          "text": ". On one section of the track, the cart's speed is 1 m/s at the start of the section and 7 m/s at the end. Find its speed, in m/s, when it has travelled exactly half of the length of the section."
         }
       ],
       "marks": 4,
@@ -93,12 +69,18 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "7",
-        "canonical_latex": "7",
+        "canonical_answer": "5",
+        "canonical_latex": "5",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
-        "unit": null
+        "unit": {
+          "canonical": "m/s",
+          "accepted": [
+            "m/s"
+          ],
+          "required": false
+        }
       },
       "hints": [
         {
@@ -106,15 +88,15 @@
           "content": [
             {
               "type": "text",
-              "text": "Substitute the first set of values to find "
+              "text": "Let the section be "
             },
             {
               "type": "inline_math",
-              "latex": "a"
+              "latex": "s"
             },
             {
               "type": "text",
-              "text": "."
+              "text": " m long. Use the formula once for the whole section and once for the first half."
             }
           ]
         },
@@ -123,7 +105,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Then substitute "
+              "text": "You cannot find "
             },
             {
               "type": "inline_math",
@@ -131,31 +113,23 @@
             },
             {
               "type": "text",
-              "text": ", "
+              "text": " or "
             },
             {
               "type": "inline_math",
-              "latex": "v=13"
+              "latex": "s"
             },
             {
               "type": "text",
-              "text": " and "
+              "text": " on their own, and you do not need to: look for the product "
             },
             {
               "type": "inline_math",
-              "latex": "s=30"
+              "latex": "as"
             },
             {
               "type": "text",
-              "text": ", and solve for "
-            },
-            {
-              "type": "inline_math",
-              "latex": "u^2"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": " in both equations."
             }
           ]
         }
@@ -167,8 +141,24 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "49=9+20a,\\quad a=2"
+              "type": "text",
+              "text": "Whole section: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "7^2=1^2+2as"
+            },
+            {
+              "type": "text",
+              "text": ", so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "as=24"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -178,8 +168,16 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "169=u^2+2(2)(30)"
+              "type": "text",
+              "text": "First half: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "v^2=1^2+2a\\times\\frac{s}{2}=1+as"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -190,7 +188,7 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "u^2=49"
+              "latex": "v^2=1+24=25"
             }
           ]
         },
@@ -201,7 +199,7 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "u=7"
+              "latex": "v=5"
             }
           ]
         }
@@ -220,6 +218,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten on 20 Dec 2026 (stage 3); difficulty 4 after independent audit; needs re-approval before publishing again."
   }
 }

@@ -40,7 +40,7 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
 
-## n5-l5-754 — Factorise, then simplify
+## n5-l5-754 — When is it a whole number?
 
 [Open this question in the HTML preview](index.html#n5-l5-754)
 
@@ -51,7 +51,7 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
 
-## n5-l5-755 — Multiplying and adding algebraic fractions
+## n5-l5-755 — A boat on a river
 
 [Open this question in the HTML preview](index.html#n5-l5-755)
 
@@ -62,7 +62,7 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
 
-## n5-l4-756 — Expanding to calculate
+## n5-l4-756 — Four in a row, plus one
 
 [Open this question in the HTML preview](index.html#n5-l4-756)
 

@@ -7,7 +7,7 @@
   "school_level": "secondary_2",
   "topic_code": "N5",
   "primary_outcome": "5.15",
-  "title": "Multiplying and adding algebraic fractions",
+  "title": "A boat on a river",
   "difficulty": 4,
   "calculator_allowed": false,
   "question_type": "structured",
@@ -15,43 +15,27 @@
   "stem": [
     {
       "type": "text",
-      "text": "In this question "
+      "text": "A boat travels 12 km up a river, against the current, and then 12 km back down the river, with the current. In still water the boat's speed is "
     },
     {
       "type": "inline_math",
-      "latex": "x"
+      "latex": "v"
     },
     {
       "type": "text",
-      "text": " is not "
+      "text": " km/h. The current flows at "
     },
     {
       "type": "inline_math",
-      "latex": "0"
+      "latex": "c"
     },
     {
       "type": "text",
-      "text": ", "
+      "text": " km/h, where "
     },
     {
       "type": "inline_math",
-      "latex": "2"
-    },
-    {
-      "type": "text",
-      "text": ", "
-    },
-    {
-      "type": "inline_math",
-      "latex": "-2"
-    },
-    {
-      "type": "text",
-      "text": " or "
-    },
-    {
-      "type": "inline_math",
-      "latex": "-3"
+      "latex": "0<c<v"
     },
     {
       "type": "text",
@@ -65,11 +49,27 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Simplify "
+          "text": "Find (time to go up the river) "
         },
         {
           "type": "inline_math",
-          "latex": "\\dfrac{x^2-9}{2x+4}\\times\\dfrac{x+2}{x^2+3x}"
+          "latex": "\\div"
+        },
+        {
+          "type": "text",
+          "text": " (time to come back down), as a single fraction in its simplest form, in terms of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "v"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "c"
         },
         {
           "type": "text",
@@ -82,14 +82,13 @@
       "response": {
         "type": "algebraic_expression",
         "comparison_mode": "symbolic_equivalence",
-        "canonical_expression": "(x-3)/(2*x)",
-        "canonical_latex": "\\frac{x-3}{2x}",
+        "canonical_expression": "(v+c)/(v-c)",
+        "canonical_latex": "\\frac{v+c}{v-c}",
         "variables": [
-          "x"
+          "v",
+          "c"
         ],
-        "domain_constraints": [
-          "x != 0"
-        ],
+        "domain_constraints": [],
         "accepted_equivalents": [],
         "checker_config": {
           "form": "simplified_fraction"
@@ -101,7 +100,23 @@
           "content": [
             {
               "type": "text",
-              "text": "Factorise every numerator and denominator first."
+              "text": "Going up, the boat's speed is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "v-c"
+            },
+            {
+              "type": "text",
+              "text": "; coming down, it is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "v+c"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -109,28 +124,24 @@
           "stage": 2,
           "content": [
             {
-              "type": "inline_math",
-              "latex": "x^2-9=(x-3)(x+3)"
-            },
-            {
               "type": "text",
-              "text": ", "
+              "text": "Divide "
             },
             {
               "type": "inline_math",
-              "latex": "2x+4=2(x+2)"
+              "latex": "\\frac{12}{v-c}"
             },
             {
               "type": "text",
-              "text": " and "
+              "text": " by "
             },
             {
               "type": "inline_math",
-              "latex": "x^2+3x=x(x+3)"
+              "latex": "\\frac{12}{v+c}"
             },
             {
               "type": "text",
-              "text": "."
+              "text": ": multiply by the reciprocal."
             }
           ]
         }
@@ -142,8 +153,24 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "\\frac{(x-3)(x+3)}{2(x+2)}\\times\\frac{x+2}{x(x+3)}"
+              "type": "text",
+              "text": "Time up "
+            },
+            {
+              "type": "inline_math",
+              "latex": "=\\frac{12}{v-c}"
+            },
+            {
+              "type": "text",
+              "text": " h; time down "
+            },
+            {
+              "type": "inline_math",
+              "latex": "=\\frac{12}{v+c}"
+            },
+            {
+              "type": "text",
+              "text": " h."
             }
           ]
         },
@@ -153,24 +180,8 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "text",
-              "text": "Cancel "
-            },
-            {
-              "type": "inline_math",
-              "latex": "(x+3)"
-            },
-            {
-              "type": "text",
-              "text": " and "
-            },
-            {
-              "type": "inline_math",
-              "latex": "(x+2)"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "type": "display_math",
+              "latex": "\\frac{12}{v-c}\\div\\frac{12}{v+c}=\\frac{12}{v-c}\\times\\frac{v+c}{12}"
             }
           ]
         },
@@ -181,7 +192,7 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "\\frac{x-3}{2x}"
+              "latex": "\\frac{v+c}{v-c}"
             }
           ]
         }
@@ -193,15 +204,23 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Write "
+          "text": "Write the total time for the two trips, in hours, as a single fraction in terms of "
         },
         {
           "type": "inline_math",
-          "latex": "\\dfrac{3}{x+2}+\\dfrac{2}{x-2}"
+          "latex": "v"
         },
         {
           "type": "text",
-          "text": " as a single fraction in its simplest form."
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "c"
+        },
+        {
+          "type": "text",
+          "text": "."
         }
       ],
       "marks": 2,
@@ -210,18 +229,16 @@
       "response": {
         "type": "algebraic_expression",
         "comparison_mode": "symbolic_equivalence",
-        "canonical_expression": "(5*x-2)/((x+2)*(x-2))",
-        "canonical_latex": "\\frac{5x-2}{(x+2)(x-2)}",
+        "canonical_expression": "24*v/((v-c)*(v+c))",
+        "canonical_latex": "\\frac{24v}{(v-c)(v+c)}",
         "variables": [
-          "x"
+          "v",
+          "c"
         ],
-        "domain_constraints": [
-          "x+2 != 0",
-          "x-2 != 0"
-        ],
+        "domain_constraints": [],
         "accepted_equivalents": [],
         "checker_config": {
-          "form": "simplified_fraction"
+          "form": "any"
         }
       },
       "hints": [
@@ -230,11 +247,19 @@
           "content": [
             {
               "type": "text",
-              "text": "Use the common denominator "
+              "text": "Add "
             },
             {
               "type": "inline_math",
-              "latex": "(x+2)(x-2)"
+              "latex": "\\frac{12}{v-c}"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{12}{v+c}"
             },
             {
               "type": "text",
@@ -247,11 +272,11 @@
           "content": [
             {
               "type": "text",
-              "text": "The numerator is "
+              "text": "The common denominator is "
             },
             {
               "type": "inline_math",
-              "latex": "3(x-2)+2(x+2)"
+              "latex": "(v-c)(v+c)"
             },
             {
               "type": "text",
@@ -268,7 +293,7 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "\\frac{3(x-2)+2(x+2)}{(x+2)(x-2)}"
+              "latex": "\\frac{12(v+c)+12(v-c)}{(v-c)(v+c)}"
             }
           ]
         },
@@ -279,7 +304,7 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "\\frac{5x-2}{(x+2)(x-2)}"
+              "latex": "\\frac{24v}{(v-c)(v+c)}=\\frac{24v}{v^2-c^2}"
             }
           ]
         }
@@ -291,15 +316,23 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Find the value of your answer to (b) when "
+          "text": "Find the total time when "
         },
         {
           "type": "inline_math",
-          "latex": "x=4"
+          "latex": "v=10"
         },
         {
           "type": "text",
-          "text": ". Give it as a fraction in its simplest form."
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "c=2"
+        },
+        {
+          "type": "text",
+          "text": ". Give your answer as a fraction."
         }
       ],
       "marks": 1,
@@ -308,8 +341,8 @@
       "response": {
         "type": "algebraic_expression",
         "comparison_mode": "symbolic_equivalence",
-        "canonical_expression": "3/2",
-        "canonical_latex": "\\frac{3}{2}",
+        "canonical_expression": "5/2",
+        "canonical_latex": "\\frac{5}{2}",
         "variables": [],
         "domain_constraints": [],
         "accepted_equivalents": [],
@@ -323,15 +356,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Substitute "
-            },
-            {
-              "type": "inline_math",
-              "latex": "x=4"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": "Substitute into part (b)."
             }
           ]
         },
@@ -340,11 +365,7 @@
           "content": [
             {
               "type": "inline_math",
-              "latex": "(4+2)(4-2)=12"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "latex": "\\frac{240}{96}"
             }
           ]
         }
@@ -352,12 +373,12 @@
       "solution": [
         {
           "position": 1,
-          "mark_type": "B",
+          "mark_type": "A",
           "mark_value": 1,
           "content": [
             {
               "type": "display_math",
-              "latex": "\\frac{18}{12}=\\frac{3}{2}"
+              "latex": "\\frac{240}{100-4}=\\frac{5}{2}"
             }
           ]
         }
@@ -369,37 +390,34 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Find the value of "
+          "text": "On another day the current is different. The two trips together take one third longer than they would take in still water. Find the ratio "
         },
         {
           "type": "inline_math",
-          "latex": "x"
+          "latex": "v:c"
         },
         {
           "type": "text",
-          "text": " for which your answer to (a) equals "
-        },
-        {
-          "type": "inline_math",
-          "latex": "\\frac{1}{4}"
-        },
-        {
-          "type": "text",
-          "text": "."
+          "text": " in its simplest form."
         }
       ],
       "marks": 2,
       "primary_outcome": "5.11",
       "secondary_outcomes": [],
       "response": {
-        "type": "numeric",
-        "comparison_mode": "exact_numeric",
-        "canonical_answer": "6",
-        "canonical_latex": "6",
-        "accepted_answers": [],
-        "absolute_tolerance": null,
-        "rounding_precision": null,
-        "unit": null
+        "type": "algebraic_expression",
+        "comparison_mode": "exact_ratio",
+        "canonical_expression": "2:1",
+        "canonical_latex": "2:1",
+        "variables": [],
+        "domain_constraints": [
+          "positive ratio terms"
+        ],
+        "accepted_equivalents": [],
+        "checker_config": {
+          "terms": 2,
+          "require_simplest_integer_terms": true
+        }
       },
       "hints": [
         {
@@ -407,15 +425,15 @@
           "content": [
             {
               "type": "text",
-              "text": "Solve "
+              "text": "In still water the two trips take "
             },
             {
               "type": "inline_math",
-              "latex": "\\frac{x-3}{2x}=\\frac{1}{4}"
+              "latex": "\\frac{24}{v}"
             },
             {
               "type": "text",
-              "text": "."
+              "text": " h. Divide part (b) by this."
             }
           ]
         },
@@ -424,15 +442,15 @@
           "content": [
             {
               "type": "text",
-              "text": "Cross-multiply: "
+              "text": "The ratio of the times is "
             },
             {
               "type": "inline_math",
-              "latex": "4(x-3)=2x"
+              "latex": "\\frac{v^2}{v^2-c^2}"
             },
             {
               "type": "text",
-              "text": "."
+              "text": "; the distance has cancelled."
             }
           ]
         }
@@ -445,7 +463,7 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "4x-12=2x"
+              "latex": "\\frac{24v}{v^2-c^2}\\div\\frac{24}{v}=\\frac{v^2}{v^2-c^2}=\\frac{4}{3}"
             }
           ]
         },
@@ -455,8 +473,36 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "x=6"
+              "type": "inline_math",
+              "latex": "3v^2=4v^2-4c^2"
+            },
+            {
+              "type": "text",
+              "text": ", so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "v^2=4c^2"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "v=2c"
+            },
+            {
+              "type": "text",
+              "text": ": "
+            },
+            {
+              "type": "inline_math",
+              "latex": "v:c=2:1"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         }
@@ -475,6 +521,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten on 20 Dec 2026 (stage 3); difficulty 4 after independent audit; needs re-approval before publishing again."
   }
 }

@@ -216,12 +216,12 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
 
-## n5-l5-502 — Factorise using a repeated bracket
+## n5-l5-502 — Factorising x to the power 4, plus 4
 
 [Open this question in the HTML preview](index.html#n5-l5-502)
 
 - Outcome: `5.14`
-- Difficulty: `4`
+- Difficulty: `5`
 - Marks: `7`
 - Mathematics decision: `pending`
 - Editorial decision: `pending`

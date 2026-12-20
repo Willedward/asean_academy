@@ -7,7 +7,7 @@
   "school_level": "secondary_2",
   "topic_code": "N5",
   "primary_outcome": "5.16",
-  "title": "Splitting a fraction",
+  "title": "Three equal fractions",
   "difficulty": 5,
   "calculator_allowed": false,
   "question_type": "structured",
@@ -20,23 +20,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Find the value of "
-        },
-        {
-          "type": "inline_math",
-          "latex": "B"
-        },
-        {
-          "type": "text",
-          "text": " such that "
-        },
-        {
-          "type": "inline_math",
-          "latex": "\\frac{A}{x+1}+\\frac{B}{x-1}=\\frac{5x+1}{(x+1)(x-1)}"
-        },
-        {
-          "type": "text",
-          "text": " for every value of "
+          "text": "The numbers "
         },
         {
           "type": "inline_math",
@@ -44,11 +28,11 @@
         },
         {
           "type": "text",
-          "text": " other than "
+          "text": ", "
         },
         {
           "type": "inline_math",
-          "latex": "1"
+          "latex": "y"
         },
         {
           "type": "text",
@@ -56,25 +40,60 @@
         },
         {
           "type": "inline_math",
-          "latex": "-1"
+          "latex": "z"
         },
         {
           "type": "text",
-          "text": "."
+          "text": " are such that "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y+z"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "z+x"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x+y"
+        },
+        {
+          "type": "text",
+          "text": " are all non-zero, and"
+        },
+        {
+          "type": "display_math",
+          "latex": "\\frac{x}{y+z}=\\frac{y}{z+x}=\\frac{z}{x+y}."
+        },
+        {
+          "type": "text",
+          "text": "Find all the possible values of this common value. Give them in increasing order."
         }
       ],
       "marks": 5,
       "primary_outcome": "5.16",
       "secondary_outcomes": [],
       "response": {
-        "type": "numeric",
-        "comparison_mode": "exact_numeric",
-        "canonical_answer": "3",
-        "canonical_latex": "3",
-        "accepted_answers": [],
-        "absolute_tolerance": null,
-        "rounding_precision": null,
-        "unit": null
+        "type": "algebraic_expression",
+        "comparison_mode": "ordered_numeric_list",
+        "canonical_expression": "[-1,0.5]",
+        "canonical_latex": "-1,\\;\\frac{1}{2}",
+        "variables": [],
+        "domain_constraints": [],
+        "accepted_equivalents": [],
+        "checker_config": {
+          "order": "ascending",
+          "allow_equivalent_fractions": true
+        }
       },
       "hints": [
         {
@@ -82,15 +101,39 @@
           "content": [
             {
               "type": "text",
-              "text": "Add the two fractions on the left over the common denominator "
+              "text": "Call the common value "
             },
             {
               "type": "inline_math",
-              "latex": "(x+1)(x-1)"
+              "latex": "k"
             },
             {
               "type": "text",
-              "text": "."
+              "text": ", so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x=k(y+z)"
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "inline_math",
+              "latex": "y=k(z+x)"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "z=k(x+y)"
+            },
+            {
+              "type": "text",
+              "text": ". Add the three equations."
             }
           ]
         },
@@ -99,23 +142,31 @@
           "content": [
             {
               "type": "text",
-              "text": "The numerators must match: "
+              "text": "You get "
             },
             {
               "type": "inline_math",
-              "latex": "A(x-1)+B(x+1)=5x+1"
+              "latex": "x+y+z=2k(x+y+z)"
             },
             {
               "type": "text",
-              "text": ". Compare the coefficients of "
+              "text": ". There are two cases: "
             },
             {
               "type": "inline_math",
-              "latex": "x"
+              "latex": "x+y+z\\neq0"
             },
             {
               "type": "text",
-              "text": " and the constant terms."
+              "text": ", and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x+y+z=0"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         }
@@ -127,8 +178,40 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "\\frac{A(x-1)+B(x+1)}{(x+1)(x-1)}"
+              "type": "text",
+              "text": "Let the common value be "
+            },
+            {
+              "type": "inline_math",
+              "latex": "k"
+            },
+            {
+              "type": "text",
+              "text": ": "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x=k(y+z)"
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "inline_math",
+              "latex": "y=k(z+x)"
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "inline_math",
+              "latex": "z=k(x+y)"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -138,8 +221,16 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "(A+B)x+(B-A)=5x+1"
+              "type": "text",
+              "text": "Adding: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x+y+z=2k(x+y+z)"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -149,8 +240,32 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "A+B=5,\\quad B-A=1"
+              "type": "text",
+              "text": "If "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x+y+z\\neq0"
+            },
+            {
+              "type": "text",
+              "text": ", then "
+            },
+            {
+              "type": "inline_math",
+              "latex": "k=\\frac{1}{2}"
+            },
+            {
+              "type": "text",
+              "text": " (for example "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x=y=z=1"
+            },
+            {
+              "type": "text",
+              "text": ")."
             }
           ]
         },
@@ -160,8 +275,72 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "2B=6"
+              "type": "text",
+              "text": "If "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x+y+z=0"
+            },
+            {
+              "type": "text",
+              "text": ", then "
+            },
+            {
+              "type": "inline_math",
+              "latex": "y+z=-x"
+            },
+            {
+              "type": "text",
+              "text": ", so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "k=\\frac{x}{-x}=-1"
+            },
+            {
+              "type": "text",
+              "text": " ("
+            },
+            {
+              "type": "inline_math",
+              "latex": "x\\neq0"
+            },
+            {
+              "type": "text",
+              "text": " because "
+            },
+            {
+              "type": "inline_math",
+              "latex": "y+z\\neq0"
+            },
+            {
+              "type": "text",
+              "text": "); for example "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x=1"
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "inline_math",
+              "latex": "y=1"
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "inline_math",
+              "latex": "z=-2"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -171,8 +350,16 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "B=3"
+              "type": "inline_math",
+              "latex": "k=-1"
+            },
+            {
+              "type": "text",
+              "text": " or "
+            },
+            {
+              "type": "inline_math",
+              "latex": "k=\\frac{1}{2}"
             }
           ]
         }
@@ -191,6 +378,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten on 20 Dec 2026 (stage 3); difficulty 5 after independent audit; needs re-approval before publishing again."
   }
 }

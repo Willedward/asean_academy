@@ -7,7 +7,7 @@
   "school_level": "secondary_2",
   "topic_code": "N5",
   "primary_outcome": "5.14",
-  "title": "A rectangle's sides",
+  "title": "An area that is a multiple of 100",
   "difficulty": 4,
   "calculator_allowed": false,
   "question_type": "structured",
@@ -19,19 +19,27 @@
     },
     {
       "type": "inline_math",
-      "latex": "(x^2+7x+12)"
+      "latex": "(x^2+10x+24)"
     },
     {
       "type": "text",
-      "text": " cm², and one of its sides is "
+      "text": " cm², where "
     },
     {
       "type": "inline_math",
-      "latex": "(x+3)"
+      "latex": "x"
     },
     {
       "type": "text",
-      "text": " cm."
+      "text": " is a positive whole number. Its length and width, in cm, are the two factors when "
+    },
+    {
+      "type": "inline_math",
+      "latex": "x^2+10x+24"
+    },
+    {
+      "type": "text",
+      "text": " is factorised."
     }
   ],
   "parts": [
@@ -41,7 +49,15 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Find an expression for the other side, in cm."
+          "text": "Factorise "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x^2+10x+24"
+        },
+        {
+          "type": "text",
+          "text": "."
         }
       ],
       "marks": 2,
@@ -50,15 +66,15 @@
       "response": {
         "type": "algebraic_expression",
         "comparison_mode": "symbolic_equivalence",
-        "canonical_expression": "x+4",
-        "canonical_latex": "x+4",
+        "canonical_expression": "(x+4)*(x+6)",
+        "canonical_latex": "(x+4)(x+6)",
         "variables": [
           "x"
         ],
         "domain_constraints": [],
         "accepted_equivalents": [],
         "checker_config": {
-          "form": "any"
+          "form": "factorised_completely"
         }
       },
       "hints": [
@@ -67,15 +83,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Factorise "
-            },
-            {
-              "type": "inline_math",
-              "latex": "x^2+7x+12"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": "Find two numbers that multiply to 24 and add to 10."
             }
           ]
         },
@@ -84,7 +92,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Find two numbers that multiply to 12 and add to 7."
+              "text": "4 and 6."
             }
           ]
         }
@@ -96,8 +104,20 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "x^2+7x+12=(x+3)(x+4)"
+              "type": "inline_math",
+              "latex": "4\\times6=24"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "4+6=10"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -108,7 +128,7 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "x+4"
+              "latex": "(x+4)(x+6)"
             }
           ]
         }
@@ -120,7 +140,15 @@
       "prompt": [
         {
           "type": "text",
-          "text": "The area of the rectangle is 30 cm². Find its perimeter, in cm."
+          "text": "Find the smallest value of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": " for which the area of the rectangle, in cm², is a multiple of 100."
         }
       ],
       "marks": 3,
@@ -129,42 +157,24 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "22",
-        "canonical_latex": "22",
+        "canonical_answer": "44",
+        "canonical_latex": "44",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
-        "unit": {
-          "canonical": "cm",
-          "accepted": [
-            "cm"
-          ],
-          "required": false
-        }
+        "unit": null
       },
       "hints": [
         {
           "stage": 1,
           "content": [
             {
-              "type": "text",
-              "text": "Solve "
-            },
-            {
               "type": "inline_math",
-              "latex": "x^2+7x+12=30"
+              "latex": "100=4\\times25"
             },
             {
               "type": "text",
-              "text": ", which is "
-            },
-            {
-              "type": "inline_math",
-              "latex": "x^2+7x-18=0"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": ". The two sides differ by 2, so they cannot both be multiples of 5."
             }
           ]
         },
@@ -173,7 +183,15 @@
           "content": [
             {
               "type": "text",
-              "text": "Lengths must be positive. Then add the four sides."
+              "text": "One side must be a multiple of 25, and the product must also be a multiple of 4. When is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "(x+4)(x+6)"
+            },
+            {
+              "type": "text",
+              "text": " even?"
             }
           ]
         }
@@ -185,8 +203,20 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "(x+9)(x-2)=0"
+              "type": "inline_math",
+              "latex": "x+4"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x+6"
+            },
+            {
+              "type": "text",
+              "text": " differ by 2, so at most one of them is a multiple of 5; that one must be a multiple of 25."
             }
           ]
         },
@@ -196,12 +226,24 @@
           "mark_value": 1,
           "content": [
             {
+              "type": "text",
+              "text": "If "
+            },
+            {
               "type": "inline_math",
-              "latex": "x=2"
+              "latex": "x"
             },
             {
               "type": "text",
-              "text": ", so the sides are 5 cm and 6 cm."
+              "text": " is odd, both sides are odd and the area is odd. So "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x"
+            },
+            {
+              "type": "text",
+              "text": " is even, both sides are even, and the area is a multiple of 4."
             }
           ]
         },
@@ -211,8 +253,56 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "2(5+6)=22"
+              "type": "text",
+              "text": "The smallest even "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x"
+            },
+            {
+              "type": "text",
+              "text": " with "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x+4"
+            },
+            {
+              "type": "text",
+              "text": " or "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x+6"
+            },
+            {
+              "type": "text",
+              "text": " a multiple of 25 is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x=44"
+            },
+            {
+              "type": "text",
+              "text": " ("
+            },
+            {
+              "type": "inline_math",
+              "latex": "x+6=50"
+            },
+            {
+              "type": "text",
+              "text": "); then the area is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "48\\times50=2400"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         }
@@ -231,6 +321,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten on 20 Dec 2026 (stage 3); difficulty 4 after independent audit; needs re-approval before publishing again."
   }
 }

@@ -7,15 +7,15 @@
   "school_level": "secondary_2",
   "topic_code": "N5",
   "primary_outcome": "5.11",
-  "title": "Diagonals of polygons",
-  "difficulty": 5,
+  "title": "Joining two tournaments",
+  "difficulty": 4,
   "calculator_allowed": false,
   "question_type": "structured",
   "status": "draft",
   "stem": [
     {
       "type": "text",
-      "text": "A polygon with "
+      "text": "In a round-robin tournament, each of the "
     },
     {
       "type": "inline_math",
@@ -23,19 +23,11 @@
     },
     {
       "type": "text",
-      "text": " sides has "
+      "text": " players plays every other player exactly once, so the number of games is "
     },
     {
       "type": "inline_math",
-      "latex": "d"
-    },
-    {
-      "type": "text",
-      "text": " diagonals, where "
-    },
-    {
-      "type": "inline_math",
-      "latex": "d=\\frac{n(n-3)}{2}"
+      "latex": "G=\\frac{n(n-1)}{2}"
     },
     {
       "type": "text",
@@ -53,7 +45,7 @@
         },
         {
           "type": "inline_math",
-          "latex": "d"
+          "latex": "G"
         },
         {
           "type": "text",
@@ -61,7 +53,7 @@
         },
         {
           "type": "inline_math",
-          "latex": "n=8"
+          "latex": "n=12"
         },
         {
           "type": "text",
@@ -69,6 +61,70 @@
         }
       ],
       "marks": 1,
+      "primary_outcome": "5.11",
+      "secondary_outcomes": [],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "66",
+        "canonical_latex": "66",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "hints": [
+        {
+          "stage": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Substitute "
+            },
+            {
+              "type": "inline_math",
+              "latex": "n=12"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "inline_math",
+              "latex": "\\frac{12\\times11}{2}"
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "mark_type": "A",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "display_math",
+              "latex": "G=66"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "position": 2,
+      "label": "b",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "A tournament has 190 games. Find the number of players."
+        }
+      ],
+      "marks": 3,
       "primary_outcome": "5.11",
       "secondary_outcomes": [],
       "response": {
@@ -86,88 +142,8 @@
           "stage": 1,
           "content": [
             {
-              "type": "text",
-              "text": "Substitute "
-            },
-            {
               "type": "inline_math",
-              "latex": "n=8"
-            },
-            {
-              "type": "text",
-              "text": "."
-            }
-          ]
-        },
-        {
-          "stage": 2,
-          "content": [
-            {
-              "type": "inline_math",
-              "latex": "\\frac{8\\times5}{2}"
-            },
-            {
-              "type": "text",
-              "text": "."
-            }
-          ]
-        }
-      ],
-      "solution": [
-        {
-          "position": 1,
-          "mark_type": "B",
-          "mark_value": 1,
-          "content": [
-            {
-              "type": "display_math",
-              "latex": "\\frac{8\\times5}{2}=20"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "position": 2,
-      "label": "b",
-      "prompt": [
-        {
-          "type": "text",
-          "text": "A polygon has 35 diagonals. Find the number of its sides."
-        }
-      ],
-      "marks": 3,
-      "primary_outcome": "5.11",
-      "secondary_outcomes": [],
-      "response": {
-        "type": "numeric",
-        "comparison_mode": "exact_numeric",
-        "canonical_answer": "10",
-        "canonical_latex": "10",
-        "accepted_answers": [],
-        "absolute_tolerance": null,
-        "rounding_precision": null,
-        "unit": null
-      },
-      "hints": [
-        {
-          "stage": 1,
-          "content": [
-            {
-              "type": "text",
-              "text": "Solve "
-            },
-            {
-              "type": "inline_math",
-              "latex": "\\frac{n(n-3)}{2}=35"
-            },
-            {
-              "type": "text",
-              "text": ", which is "
-            },
-            {
-              "type": "inline_math",
-              "latex": "n^2-3n-70=0"
+              "latex": "n(n-1)=380"
             },
             {
               "type": "text",
@@ -180,15 +156,15 @@
           "content": [
             {
               "type": "text",
-              "text": "Factorise; "
+              "text": "Factorise "
             },
             {
               "type": "inline_math",
-              "latex": "n"
+              "latex": "n^2-n-380"
             },
             {
               "type": "text",
-              "text": " is a positive whole number."
+              "text": ", or look for two consecutive numbers with product 380."
             }
           ]
         }
@@ -201,7 +177,7 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "n^2-3n-70=0"
+              "latex": "n(n-1)=380\\;\\Rightarrow\\;n^2-n-380=0"
             }
           ]
         },
@@ -212,7 +188,7 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "(n-10)(n+7)=0"
+              "latex": "(n-20)(n+19)=0"
             }
           ]
         },
@@ -222,8 +198,16 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "n=10"
+              "type": "inline_math",
+              "latex": "n>0"
+            },
+            {
+              "type": "text",
+              "text": ", so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "n=20"
             }
           ]
         }
@@ -235,7 +219,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "A polygon has 3 times as many diagonals as sides. Find the number of its sides."
+          "text": "In another tournament, the number of games is 7 times the number of players. Find the number of players."
         }
       ],
       "marks": 2,
@@ -244,8 +228,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "9",
-        "canonical_latex": "9",
+        "canonical_answer": "15",
+        "canonical_latex": "15",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -256,12 +240,24 @@
           "stage": 1,
           "content": [
             {
+              "type": "inline_math",
+              "latex": "\\frac{n(n-1)}{2}=7n"
+            },
+            {
               "type": "text",
-              "text": "Solve "
+              "text": ". You may divide by "
             },
             {
               "type": "inline_math",
-              "latex": "\\frac{n(n-3)}{2}=3n"
+              "latex": "n"
+            },
+            {
+              "type": "text",
+              "text": ", as "
+            },
+            {
+              "type": "inline_math",
+              "latex": "n\\neq0"
             },
             {
               "type": "text",
@@ -273,16 +269,12 @@
           "stage": 2,
           "content": [
             {
-              "type": "text",
-              "text": "Divide both sides by "
-            },
-            {
               "type": "inline_math",
-              "latex": "n"
+              "latex": "\\frac{n-1}{2}=7"
             },
             {
               "type": "text",
-              "text": ", which is not zero."
+              "text": "."
             }
           ]
         }
@@ -294,8 +286,32 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "\\frac{n-3}{2}=3"
+              "type": "text",
+              "text": "Dividing "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{n(n-1)}{2}=7n"
+            },
+            {
+              "type": "text",
+              "text": " by "
+            },
+            {
+              "type": "inline_math",
+              "latex": "n"
+            },
+            {
+              "type": "text",
+              "text": ": "
+            },
+            {
+              "type": "inline_math",
+              "latex": "n-1=14"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -306,7 +322,7 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "n=9"
+              "latex": "n=15"
             }
           ]
         }
@@ -318,7 +334,55 @@
       "prompt": [
         {
           "type": "text",
-          "text": "One polygon has one more side than another. It has 8 more diagonals. Find the number of sides of the smaller polygon."
+          "text": "Two separate tournaments, with "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a"
+        },
+        {
+          "type": "text",
+          "text": " players and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "b"
+        },
+        {
+          "type": "text",
+          "text": " players, where "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a<b"
+        },
+        {
+          "type": "text",
+          "text": ", are replaced by one tournament with all "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a+b"
+        },
+        {
+          "type": "text",
+          "text": " players. The new tournament has 60 more games than the two old ones together, and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a+b=16"
+        },
+        {
+          "type": "text",
+          "text": ". Find "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a"
+        },
+        {
+          "type": "text",
+          "text": "."
         }
       ],
       "marks": 2,
@@ -327,8 +391,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "9",
-        "canonical_latex": "9",
+        "canonical_answer": "6",
+        "canonical_latex": "6",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -340,15 +404,15 @@
           "content": [
             {
               "type": "text",
-              "text": "Find "
+              "text": "Expand and simplify "
             },
             {
               "type": "inline_math",
-              "latex": "\\frac{(n+1)(n-2)}{2}-\\frac{n(n-3)}{2}"
+              "latex": "\\frac{(a+b)(a+b-1)}{2}-\\frac{a(a-1)}{2}-\\frac{b(b-1)}{2}"
             },
             {
               "type": "text",
-              "text": " and simplify."
+              "text": "."
             }
           ]
         },
@@ -357,15 +421,7 @@
           "content": [
             {
               "type": "text",
-              "text": "The difference simplifies to "
-            },
-            {
-              "type": "inline_math",
-              "latex": "n-1"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": "The extra games are exactly the games between a player from one group and a player from the other."
             }
           ]
         }
@@ -378,7 +434,7 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "\\frac{(n^2-n-2)-(n^2-3n)}{2}=n-1"
+              "latex": "\\frac{(a+b)^2-(a+b)-a^2+a-b^2+b}{2}=\\frac{2ab}{2}=ab=60"
             }
           ]
         },
@@ -388,8 +444,28 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "n-1=8,\\quad n=9"
+              "type": "inline_math",
+              "latex": "ab=60"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "a+b=16"
+            },
+            {
+              "type": "text",
+              "text": ": the numbers are 6 and 10, so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "a=6"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         }
@@ -408,6 +484,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten on 20 Dec 2026 (stage 3); difficulty 4 after independent audit; needs re-approval before publishing again."
   }
 }

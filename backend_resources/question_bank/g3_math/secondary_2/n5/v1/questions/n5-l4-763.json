@@ -7,19 +7,35 @@
   "school_level": "secondary_2",
   "topic_code": "N5",
   "primary_outcome": "5.16",
-  "title": "An equation with fractions",
-  "difficulty": 4,
+  "title": "When there is no solution",
+  "difficulty": 5,
   "calculator_allowed": false,
   "question_type": "structured",
   "status": "draft",
   "stem": [
     {
       "type": "text",
-      "text": "Consider "
+      "text": "In this question "
     },
     {
       "type": "inline_math",
-      "latex": "\\frac{1}{x}+\\frac{1}{x+2}"
+      "latex": "k"
+    },
+    {
+      "type": "text",
+      "text": " is a constant and "
+    },
+    {
+      "type": "inline_math",
+      "latex": "x\\neq2"
+    },
+    {
+      "type": "text",
+      "text": ", "
+    },
+    {
+      "type": "inline_math",
+      "latex": "x\\neq-2"
     },
     {
       "type": "text",
@@ -33,7 +49,15 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Write the expression as a single fraction."
+          "text": "Write "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\dfrac{3}{x-2}+\\dfrac{k}{x+2}"
+        },
+        {
+          "type": "text",
+          "text": " as a single fraction."
         }
       ],
       "marks": 2,
@@ -42,10 +66,11 @@
       "response": {
         "type": "algebraic_expression",
         "comparison_mode": "symbolic_equivalence",
-        "canonical_expression": "(2*x+2)/(x*(x+2))",
-        "canonical_latex": "\\frac{2x+2}{x(x+2)}",
+        "canonical_expression": "((3+k)*x+6-2*k)/((x-2)*(x+2))",
+        "canonical_latex": "\\frac{(3+k)x+6-2k}{(x-2)(x+2)}",
         "variables": [
-          "x"
+          "x",
+          "k"
         ],
         "domain_constraints": [],
         "accepted_equivalents": [],
@@ -63,7 +88,7 @@
             },
             {
               "type": "inline_math",
-              "latex": "x(x+2)"
+              "latex": "(x-2)(x+2)"
             },
             {
               "type": "text",
@@ -75,8 +100,12 @@
           "stage": 2,
           "content": [
             {
+              "type": "text",
+              "text": "The numerator is "
+            },
+            {
               "type": "inline_math",
-              "latex": "\\frac{x+2}{x(x+2)}+\\frac{x}{x(x+2)}"
+              "latex": "3(x+2)+k(x-2)"
             },
             {
               "type": "text",
@@ -93,7 +122,7 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "\\frac{(x+2)+x}{x(x+2)}"
+              "latex": "\\frac{3(x+2)+k(x-2)}{(x-2)(x+2)}"
             }
           ]
         },
@@ -104,7 +133,7 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "\\frac{2x+2}{x(x+2)}"
+              "latex": "\\frac{(3+k)x+6-2k}{(x-2)(x+2)}"
             }
           ]
         }
@@ -116,15 +145,23 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Solve "
+          "text": "Find all the values of "
         },
         {
           "type": "inline_math",
-          "latex": "\\frac{1}{x}+\\frac{1}{x+2}=\\frac{4}{3}"
+          "latex": "k"
         },
         {
           "type": "text",
-          "text": "."
+          "text": " for which the equation "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\dfrac{3}{x-2}+\\dfrac{k}{x+2}=\\dfrac{8}{x^2-4}"
+        },
+        {
+          "type": "text",
+          "text": " has no solution. Give them in increasing order."
         }
       ],
       "marks": 4,
@@ -133,8 +170,8 @@
       "response": {
         "type": "algebraic_expression",
         "comparison_mode": "ordered_numeric_list",
-        "canonical_expression": "[-1.5,1]",
-        "canonical_latex": "-1.5,\\;1",
+        "canonical_expression": "[-3,-2]",
+        "canonical_latex": "-3,\\;-2",
         "variables": [],
         "domain_constraints": [],
         "accepted_equivalents": [],
@@ -149,15 +186,23 @@
           "content": [
             {
               "type": "text",
-              "text": "Use part (a) and cross-multiply: "
+              "text": "Use part (a) and "
             },
             {
               "type": "inline_math",
-              "latex": "3(2x+2)=4x(x+2)"
+              "latex": "x^2-4=(x-2)(x+2)"
             },
             {
               "type": "text",
-              "text": "."
+              "text": " to turn the equation into a linear equation in "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x"
+            },
+            {
+              "type": "text",
+              "text": ". There is more than one way for it to have no solution."
             }
           ]
         },
@@ -166,15 +211,23 @@
           "content": [
             {
               "type": "text",
-              "text": "Rearrange to "
+              "text": "The linear equation may have no "
             },
             {
               "type": "inline_math",
-              "latex": "2x^2+x-3=0"
+              "latex": "x"
             },
             {
               "type": "text",
-              "text": " and factorise."
+              "text": " at all, or its only solution may be a value that "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x"
+            },
+            {
+              "type": "text",
+              "text": " is not allowed to take."
             }
           ]
         }
@@ -186,8 +239,32 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "3(2x+2)=4x(x+2)"
+              "type": "text",
+              "text": "Multiplying by "
+            },
+            {
+              "type": "inline_math",
+              "latex": "(x-2)(x+2)"
+            },
+            {
+              "type": "text",
+              "text": ": "
+            },
+            {
+              "type": "inline_math",
+              "latex": "(3+k)x+6-2k=8"
+            },
+            {
+              "type": "text",
+              "text": ", so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "(3+k)x=2+2k"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -197,8 +274,24 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "4x^2+2x-6=0,\\quad 2x^2+x-3=0"
+              "type": "text",
+              "text": "If "
+            },
+            {
+              "type": "inline_math",
+              "latex": "k=-3"
+            },
+            {
+              "type": "text",
+              "text": ": "
+            },
+            {
+              "type": "inline_math",
+              "latex": "0=-4"
+            },
+            {
+              "type": "text",
+              "text": ", which is impossible, so there is no solution."
             }
           ]
         },
@@ -208,8 +301,56 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "(2x+3)(x-1)=0"
+              "type": "text",
+              "text": "Otherwise "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x=\\frac{2+2k}{3+k}"
+            },
+            {
+              "type": "text",
+              "text": ". This is not allowed if "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x=2"
+            },
+            {
+              "type": "text",
+              "text": " (then "
+            },
+            {
+              "type": "inline_math",
+              "latex": "2+2k=6+2k"
+            },
+            {
+              "type": "text",
+              "text": ", impossible) or "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x=-2"
+            },
+            {
+              "type": "text",
+              "text": " (then "
+            },
+            {
+              "type": "inline_math",
+              "latex": "2+2k=-6-2k"
+            },
+            {
+              "type": "text",
+              "text": ", so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "k=-2"
+            },
+            {
+              "type": "text",
+              "text": ")."
             }
           ]
         },
@@ -219,8 +360,16 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "x=-1.5\\text{ or }x=1"
+              "type": "inline_math",
+              "latex": "k=-3"
+            },
+            {
+              "type": "text",
+              "text": " or "
+            },
+            {
+              "type": "inline_math",
+              "latex": "k=-2"
             }
           ]
         }
@@ -239,6 +388,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten on 20 Dec 2026 (stage 3); difficulty 5 after independent audit; needs re-approval before publishing again."
   }
 }

@@ -8,23 +8,15 @@
     "school_level": "secondary_2",
     "topic_code": "N5",
     "primary_outcome": "5.10",
-    "title": "The lens formula",
-    "difficulty": 5,
+    "title": "Average speed there and back",
+    "difficulty": 4,
     "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
     "stem": [
       {
         "type": "text",
-        "text": "For a lens, "
-      },
-      {
-        "type": "inline_math",
-        "latex": "\\frac{1}{f}=\\frac{1}{u}+\\frac{1}{v}"
-      },
-      {
-        "type": "text",
-        "text": ", where "
+        "text": "Ali cycles from home to the library at "
       },
       {
         "type": "inline_math",
@@ -32,7 +24,7 @@
       },
       {
         "type": "text",
-        "text": ", "
+        "text": " km/h and back home along the same road at "
       },
       {
         "type": "inline_math",
@@ -40,15 +32,23 @@
       },
       {
         "type": "text",
-        "text": " and "
+        "text": " km/h. His average speed for the whole journey is "
       },
       {
         "type": "inline_math",
-        "latex": "f"
+        "latex": "A"
       },
       {
         "type": "text",
-        "text": " are positive."
+        "text": " km/h, where "
+      },
+      {
+        "type": "inline_math",
+        "latex": "A=\\dfrac{2uv}{u+v}"
+      },
+      {
+        "type": "text",
+        "text": "."
       }
     ],
     "parts": [
@@ -75,11 +75,11 @@
         "response": {
           "type": "algebraic_expression",
           "comparison_mode": "symbolic_equivalence",
-          "canonical_expression": "u*f/(u-f)",
-          "canonical_latex": "\\frac{uf}{u-f}",
+          "canonical_expression": "A*u/(2*u-A)",
+          "canonical_latex": "\\frac{Au}{2u-A}",
           "variables": [
-            "u",
-            "f"
+            "A",
+            "u"
           ],
           "domain_constraints": [],
           "accepted_equivalents": [],
@@ -93,15 +93,23 @@
             "content": [
               {
                 "type": "text",
-                "text": "Subtract "
+                "text": "Multiply both sides by "
               },
               {
                 "type": "inline_math",
-                "latex": "\\frac{1}{u}"
+                "latex": "u+v"
               },
               {
                 "type": "text",
-                "text": " from both sides, then write the right side as a single fraction."
+                "text": " and collect the terms in "
+              },
+              {
+                "type": "inline_math",
+                "latex": "v"
+              },
+              {
+                "type": "text",
+                "text": " on one side."
               }
             ]
           },
@@ -110,11 +118,27 @@
             "content": [
               {
                 "type": "inline_math",
-                "latex": "\\frac{1}{v}=\\frac{1}{f}-\\frac{1}{u}=\\frac{u-f}{uf}"
+                "latex": "Au+Av=2uv"
               },
               {
                 "type": "text",
-                "text": ". Turn both sides upside down."
+                "text": ", so "
+              },
+              {
+                "type": "inline_math",
+                "latex": "Au=2uv-Av"
+              },
+              {
+                "type": "text",
+                "text": ". Take out the common factor "
+              },
+              {
+                "type": "inline_math",
+                "latex": "v"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ]
           }
@@ -125,7 +149,7 @@
             "content": [
               {
                 "type": "display_math",
-                "latex": "\\frac{1}{v}=\\frac{1}{f}-\\frac{1}{u}"
+                "latex": "Au+Av=2uv"
               }
             ],
             "mark_type": "M",
@@ -136,7 +160,7 @@
             "content": [
               {
                 "type": "display_math",
-                "latex": "\\frac{1}{v}=\\frac{u-f}{uf}"
+                "latex": "Au=v(2u-A)"
               }
             ],
             "mark_type": "M",
@@ -147,7 +171,7 @@
             "content": [
               {
                 "type": "display_math",
-                "latex": "v=\\frac{uf}{u-f}"
+                "latex": "v=\\frac{Au}{2u-A}"
               }
             ],
             "mark_type": "A",
@@ -173,7 +197,7 @@
           },
           {
             "type": "inline_math",
-            "latex": "u=30"
+            "latex": "u=12"
           },
           {
             "type": "text",
@@ -181,366 +205,7 @@
           },
           {
             "type": "inline_math",
-            "latex": "f=20"
-          },
-          {
-            "type": "text",
-            "text": "."
-          }
-        ],
-        "marks": 1,
-        "primary_outcome": "5.11",
-        "secondary_outcomes": [],
-        "response": {
-          "type": "numeric",
-          "comparison_mode": "exact_numeric",
-          "canonical_answer": "60",
-          "canonical_latex": "60",
-          "accepted_answers": [],
-          "absolute_tolerance": null,
-          "rounding_precision": null,
-          "unit": null
-        },
-        "hints": [
-          {
-            "stage": 1,
-            "content": [
-              {
-                "type": "text",
-                "text": "Substitute into your formula from part (a)."
-              }
-            ]
-          },
-          {
-            "stage": 2,
-            "content": [
-              {
-                "type": "inline_math",
-                "latex": "\\frac{30\\times20}{30-20}"
-              },
-              {
-                "type": "text",
-                "text": "."
-              }
-            ]
-          }
-        ],
-        "solution": [
-          {
-            "position": 1,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "\\frac{600}{10}=60"
-              }
-            ],
-            "mark_type": "B",
-            "mark_value": 1
-          }
-        ]
-      },
-      {
-        "position": 3,
-        "label": "c",
-        "prompt": [
-          {
-            "type": "text",
-            "text": "With "
-          },
-          {
-            "type": "inline_math",
-            "latex": "f=20"
-          },
-          {
-            "type": "text",
-            "text": ", find the value of "
-          },
-          {
-            "type": "inline_math",
-            "latex": "u"
-          },
-          {
-            "type": "text",
-            "text": " for which "
-          },
-          {
-            "type": "inline_math",
-            "latex": "v=u"
-          },
-          {
-            "type": "text",
-            "text": "."
-          }
-        ],
-        "marks": 2,
-        "primary_outcome": "5.11",
-        "secondary_outcomes": [],
-        "response": {
-          "type": "numeric",
-          "comparison_mode": "exact_numeric",
-          "canonical_answer": "40",
-          "canonical_latex": "40",
-          "accepted_answers": [],
-          "absolute_tolerance": null,
-          "rounding_precision": null,
-          "unit": null
-        },
-        "hints": [
-          {
-            "stage": 1,
-            "content": [
-              {
-                "type": "text",
-                "text": "Put "
-              },
-              {
-                "type": "inline_math",
-                "latex": "v=u"
-              },
-              {
-                "type": "text",
-                "text": " in the original formula: "
-              },
-              {
-                "type": "inline_math",
-                "latex": "\\frac{1}{20}=\\frac{2}{u}"
-              },
-              {
-                "type": "text",
-                "text": "."
-              }
-            ]
-          },
-          {
-            "stage": 2,
-            "content": [
-              {
-                "type": "text",
-                "text": "Solve for "
-              },
-              {
-                "type": "inline_math",
-                "latex": "u"
-              },
-              {
-                "type": "text",
-                "text": "."
-              }
-            ]
-          }
-        ],
-        "solution": [
-          {
-            "position": 1,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "\\frac{1}{20}=\\frac{1}{u}+\\frac{1}{u}=\\frac{2}{u}"
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 1
-          },
-          {
-            "position": 2,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "u=40"
-              }
-            ],
-            "mark_type": "A",
-            "mark_value": 1
-          }
-        ]
-      },
-      {
-        "position": 4,
-        "label": "d",
-        "prompt": [
-          {
-            "type": "text",
-            "text": "With "
-          },
-          {
-            "type": "inline_math",
-            "latex": "f=20"
-          },
-          {
-            "type": "text",
-            "text": ", "
-          },
-          {
-            "type": "inline_math",
-            "latex": "u"
-          },
-          {
-            "type": "text",
-            "text": " is increased from 30 to 60. By how much does "
-          },
-          {
-            "type": "inline_math",
-            "latex": "v"
-          },
-          {
-            "type": "text",
-            "text": " decrease?"
-          }
-        ],
-        "marks": 2,
-        "primary_outcome": "5.11",
-        "secondary_outcomes": [],
-        "response": {
-          "type": "numeric",
-          "comparison_mode": "exact_numeric",
-          "canonical_answer": "30",
-          "canonical_latex": "30",
-          "accepted_answers": [],
-          "absolute_tolerance": null,
-          "rounding_precision": null,
-          "unit": null
-        },
-        "hints": [
-          {
-            "stage": 1,
-            "content": [
-              {
-                "type": "text",
-                "text": "Find "
-              },
-              {
-                "type": "inline_math",
-                "latex": "v"
-              },
-              {
-                "type": "text",
-                "text": " when "
-              },
-              {
-                "type": "inline_math",
-                "latex": "u=60"
-              },
-              {
-                "type": "text",
-                "text": "."
-              }
-            ]
-          },
-          {
-            "stage": 2,
-            "content": [
-              {
-                "type": "text",
-                "text": "Subtract it from your answer to part (b)."
-              }
-            ]
-          }
-        ],
-        "solution": [
-          {
-            "position": 1,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "v=\\frac{60\\times20}{40}=30"
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 1
-          },
-          {
-            "position": 2,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "60-30=30"
-              }
-            ],
-            "mark_type": "A",
-            "mark_value": 1
-          }
-        ]
-      }
-    ],
-    "total_marks": 8,
-    "assets": [],
-    "provenance": {
-      "authoring_method": "original_generated",
-      "style_references": [
-        "Approved December maths pilot",
-        "Singapore Sec 2 Express end-of-year paper style (structure only; no items copied)"
-      ],
-      "created_at": "2026-12-15T00:00:00Z",
-      "authored_by": "Claude",
-      "reviewed_at": null,
-      "reviewed_by": null,
-      "review_notes": null
-    }
-  },
-  {
-    "schema_version": "1.0.0",
-    "revision": 1,
-    "stable_key": "n5-l5-766",
-    "bank_key": "g3-sec2-n5-v1",
-    "curriculum_version": "g3_math_v1_draft",
-    "school_level": "secondary_2",
-    "topic_code": "N5",
-    "primary_outcome": "5.11",
-    "title": "Diagonals of polygons",
-    "difficulty": 5,
-    "calculator_allowed": false,
-    "question_type": "structured",
-    "status": "draft",
-    "stem": [
-      {
-        "type": "text",
-        "text": "A polygon with "
-      },
-      {
-        "type": "inline_math",
-        "latex": "n"
-      },
-      {
-        "type": "text",
-        "text": " sides has "
-      },
-      {
-        "type": "inline_math",
-        "latex": "d"
-      },
-      {
-        "type": "text",
-        "text": " diagonals, where "
-      },
-      {
-        "type": "inline_math",
-        "latex": "d=\\frac{n(n-3)}{2}"
-      },
-      {
-        "type": "text",
-        "text": "."
-      }
-    ],
-    "parts": [
-      {
-        "position": 1,
-        "label": "a",
-        "prompt": [
-          {
-            "type": "text",
-            "text": "Find "
-          },
-          {
-            "type": "inline_math",
-            "latex": "d"
-          },
-          {
-            "type": "text",
-            "text": " when "
-          },
-          {
-            "type": "inline_math",
-            "latex": "n=8"
+            "latex": "A=15"
           },
           {
             "type": "text",
@@ -566,15 +231,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Substitute "
-              },
-              {
-                "type": "inline_math",
-                "latex": "n=8"
-              },
-              {
-                "type": "text",
-                "text": "."
+                "text": "Substitute into part (a)."
               }
             ]
           },
@@ -583,11 +240,7 @@
             "content": [
               {
                 "type": "inline_math",
-                "latex": "\\frac{8\\times5}{2}"
-              },
-              {
-                "type": "text",
-                "text": "."
+                "latex": "\\frac{15\\times12}{24-15}"
               }
             ]
           }
@@ -598,109 +251,7 @@
             "content": [
               {
                 "type": "display_math",
-                "latex": "\\frac{8\\times5}{2}=20"
-              }
-            ],
-            "mark_type": "B",
-            "mark_value": 1
-          }
-        ]
-      },
-      {
-        "position": 2,
-        "label": "b",
-        "prompt": [
-          {
-            "type": "text",
-            "text": "A polygon has 35 diagonals. Find the number of its sides."
-          }
-        ],
-        "marks": 3,
-        "primary_outcome": "5.11",
-        "secondary_outcomes": [],
-        "response": {
-          "type": "numeric",
-          "comparison_mode": "exact_numeric",
-          "canonical_answer": "10",
-          "canonical_latex": "10",
-          "accepted_answers": [],
-          "absolute_tolerance": null,
-          "rounding_precision": null,
-          "unit": null
-        },
-        "hints": [
-          {
-            "stage": 1,
-            "content": [
-              {
-                "type": "text",
-                "text": "Solve "
-              },
-              {
-                "type": "inline_math",
-                "latex": "\\frac{n(n-3)}{2}=35"
-              },
-              {
-                "type": "text",
-                "text": ", which is "
-              },
-              {
-                "type": "inline_math",
-                "latex": "n^2-3n-70=0"
-              },
-              {
-                "type": "text",
-                "text": "."
-              }
-            ]
-          },
-          {
-            "stage": 2,
-            "content": [
-              {
-                "type": "text",
-                "text": "Factorise; "
-              },
-              {
-                "type": "inline_math",
-                "latex": "n"
-              },
-              {
-                "type": "text",
-                "text": " is a positive whole number."
-              }
-            ]
-          }
-        ],
-        "solution": [
-          {
-            "position": 1,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "n^2-3n-70=0"
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 1
-          },
-          {
-            "position": 2,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "(n-10)(n+7)=0"
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 1
-          },
-          {
-            "position": 3,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "n=10"
+                "latex": "v=\\frac{180}{9}=20"
               }
             ],
             "mark_type": "A",
@@ -714,7 +265,55 @@
         "prompt": [
           {
             "type": "text",
-            "text": "A polygon has 3 times as many diagonals as sides. Find the number of its sides."
+            "text": "On another day "
+          },
+          {
+            "type": "inline_math",
+            "latex": "u=12"
+          },
+          {
+            "type": "text",
+            "text": ". However fast Ali rides back, his average speed "
+          },
+          {
+            "type": "inline_math",
+            "latex": "A"
+          },
+          {
+            "type": "text",
+            "text": " is always less than a certain whole number "
+          },
+          {
+            "type": "inline_math",
+            "latex": "N"
+          },
+          {
+            "type": "text",
+            "text": ", but by riding back fast enough he can make "
+          },
+          {
+            "type": "inline_math",
+            "latex": "A"
+          },
+          {
+            "type": "text",
+            "text": " as close to "
+          },
+          {
+            "type": "inline_math",
+            "latex": "N"
+          },
+          {
+            "type": "text",
+            "text": " as he likes. Find "
+          },
+          {
+            "type": "inline_math",
+            "latex": "N"
+          },
+          {
+            "type": "text",
+            "text": "."
           }
         ],
         "marks": 2,
@@ -723,8 +322,8 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "9",
-          "canonical_latex": "9",
+          "canonical_answer": "24",
+          "canonical_latex": "24",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
@@ -736,15 +335,31 @@
             "content": [
               {
                 "type": "text",
-                "text": "Solve "
+                "text": "Use part (a) with "
               },
               {
                 "type": "inline_math",
-                "latex": "\\frac{n(n-3)}{2}=3n"
+                "latex": "u=12"
               },
               {
                 "type": "text",
-                "text": "."
+                "text": ": "
+              },
+              {
+                "type": "inline_math",
+                "latex": "v=\\frac{12A}{24-A}"
+              },
+              {
+                "type": "text",
+                "text": ". What must be true of the denominator for "
+              },
+              {
+                "type": "inline_math",
+                "latex": "v"
+              },
+              {
+                "type": "text",
+                "text": " to be positive?"
               }
             ]
           },
@@ -753,15 +368,23 @@
             "content": [
               {
                 "type": "text",
-                "text": "Divide both sides by "
+                "text": "As "
               },
               {
                 "type": "inline_math",
-                "latex": "n"
+                "latex": "A"
               },
               {
                 "type": "text",
-                "text": ", which is not zero."
+                "text": " gets close to 24, "
+              },
+              {
+                "type": "inline_math",
+                "latex": "v"
+              },
+              {
+                "type": "text",
+                "text": " becomes very large."
               }
             ]
           }
@@ -771,8 +394,40 @@
             "position": 1,
             "content": [
               {
-                "type": "display_math",
-                "latex": "\\frac{n-3}{2}=3"
+                "type": "text",
+                "text": "With "
+              },
+              {
+                "type": "inline_math",
+                "latex": "u=12"
+              },
+              {
+                "type": "text",
+                "text": ", "
+              },
+              {
+                "type": "inline_math",
+                "latex": "v=\\frac{12A}{24-A}"
+              },
+              {
+                "type": "text",
+                "text": ". For "
+              },
+              {
+                "type": "inline_math",
+                "latex": "v"
+              },
+              {
+                "type": "text",
+                "text": " to be positive, "
+              },
+              {
+                "type": "inline_math",
+                "latex": "A<24"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ],
             "mark_type": "M",
@@ -782,8 +437,40 @@
             "position": 2,
             "content": [
               {
-                "type": "display_math",
-                "latex": "n=9"
+                "type": "text",
+                "text": "As "
+              },
+              {
+                "type": "inline_math",
+                "latex": "A"
+              },
+              {
+                "type": "text",
+                "text": " approaches 24, "
+              },
+              {
+                "type": "inline_math",
+                "latex": "v"
+              },
+              {
+                "type": "text",
+                "text": " grows without limit, so any "
+              },
+              {
+                "type": "inline_math",
+                "latex": "A"
+              },
+              {
+                "type": "text",
+                "text": " below 24 can be reached: "
+              },
+              {
+                "type": "inline_math",
+                "latex": "N=24"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ],
             "mark_type": "A",
@@ -797,17 +484,25 @@
         "prompt": [
           {
             "type": "text",
-            "text": "One polygon has one more side than another. It has 8 more diagonals. Find the number of sides of the smaller polygon."
+            "text": "On a third day, Ali's average speed for the whole journey was 50% more than his speed on the way to the library. Find "
+          },
+          {
+            "type": "inline_math",
+            "latex": "v\\div u"
+          },
+          {
+            "type": "text",
+            "text": "."
           }
         ],
         "marks": 2,
-        "primary_outcome": "5.9",
+        "primary_outcome": "5.11",
         "secondary_outcomes": [],
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "9",
-          "canonical_latex": "9",
+          "canonical_answer": "3",
+          "canonical_latex": "3",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
@@ -819,15 +514,15 @@
             "content": [
               {
                 "type": "text",
-                "text": "Find "
+                "text": "Put "
               },
               {
                 "type": "inline_math",
-                "latex": "\\frac{(n+1)(n-2)}{2}-\\frac{n(n-3)}{2}"
+                "latex": "A=1.5u"
               },
               {
                 "type": "text",
-                "text": " and simplify."
+                "text": " into part (a)."
               }
             ]
           },
@@ -835,16 +530,12 @@
             "stage": 2,
             "content": [
               {
-                "type": "text",
-                "text": "The difference simplifies to "
-              },
-              {
                 "type": "inline_math",
-                "latex": "n-1"
+                "latex": "u"
               },
               {
                 "type": "text",
-                "text": "."
+                "text": " cancels."
               }
             ]
           }
@@ -855,7 +546,7 @@
             "content": [
               {
                 "type": "display_math",
-                "latex": "\\frac{(n^2-n-2)-(n^2-3n)}{2}=n-1"
+                "latex": "v=\\frac{1.5u\\times u}{2u-1.5u}=\\frac{1.5u^2}{0.5u}=3u"
               }
             ],
             "mark_type": "M",
@@ -866,7 +557,7 @@
             "content": [
               {
                 "type": "display_math",
-                "latex": "n-1=8,\\quad n=9"
+                "latex": "v\\div u=3"
               }
             ],
             "mark_type": "A",
@@ -887,39 +578,39 @@
       "authored_by": "Claude",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": null
+      "review_notes": "Rewritten on 20 Dec 2026 (stage 3); difficulty 4 after independent audit; needs re-approval before publishing again."
     }
   },
   {
     "schema_version": "1.0.0",
     "revision": 1,
-    "stable_key": "n5-l5-767",
+    "stable_key": "n5-l5-766",
     "bank_key": "g3-sec2-n5-v1",
     "curriculum_version": "g3_math_v1_draft",
     "school_level": "secondary_2",
     "topic_code": "N5",
-    "primary_outcome": "5.12",
-    "title": "A number and its reciprocal",
-    "difficulty": 5,
+    "primary_outcome": "5.11",
+    "title": "Joining two tournaments",
+    "difficulty": 4,
     "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
     "stem": [
       {
         "type": "text",
-        "text": "A number "
+        "text": "In a round-robin tournament, each of the "
       },
       {
         "type": "inline_math",
-        "latex": "x"
+        "latex": "n"
       },
       {
         "type": "text",
-        "text": " satisfies "
+        "text": " players plays every other player exactly once, so the number of games is "
       },
       {
         "type": "inline_math",
-        "latex": "x+\\frac{1}{x}=5"
+        "latex": "G=\\frac{n(n-1)}{2}"
       },
       {
         "type": "text",
@@ -933,25 +624,33 @@
         "prompt": [
           {
             "type": "text",
-            "text": "Find the value of "
+            "text": "Find "
           },
           {
             "type": "inline_math",
-            "latex": "x^2+\\frac{1}{x^2}"
+            "latex": "G"
+          },
+          {
+            "type": "text",
+            "text": " when "
+          },
+          {
+            "type": "inline_math",
+            "latex": "n=12"
           },
           {
             "type": "text",
             "text": "."
           }
         ],
-        "marks": 3,
-        "primary_outcome": "5.12",
+        "marks": 1,
+        "primary_outcome": "5.11",
         "secondary_outcomes": [],
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "23",
-          "canonical_latex": "23",
+          "canonical_answer": "66",
+          "canonical_latex": "66",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
@@ -963,11 +662,11 @@
             "content": [
               {
                 "type": "text",
-                "text": "Square both sides of "
+                "text": "Substitute "
               },
               {
                 "type": "inline_math",
-                "latex": "x+\\frac{1}{x}=5"
+                "latex": "n=12"
               },
               {
                 "type": "text",
@@ -980,19 +679,7 @@
             "content": [
               {
                 "type": "inline_math",
-                "latex": "\\left(x+\\frac{1}{x}\\right)^2=x^2+2+\\frac{1}{x^2}"
-              },
-              {
-                "type": "text",
-                "text": ", because "
-              },
-              {
-                "type": "inline_math",
-                "latex": "x\\times\\frac{1}{x}=1"
-              },
-              {
-                "type": "text",
-                "text": "."
+                "latex": "\\frac{12\\times11}{2}"
               }
             ]
           }
@@ -1003,29 +690,7 @@
             "content": [
               {
                 "type": "display_math",
-                "latex": "\\left(x+\\frac{1}{x}\\right)^2=25"
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 1
-          },
-          {
-            "position": 2,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "x^2+2+\\frac{1}{x^2}=25"
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 1
-          },
-          {
-            "position": 3,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "x^2+\\frac{1}{x^2}=23"
+                "latex": "G=66"
               }
             ],
             "mark_type": "A",
@@ -1039,25 +704,17 @@
         "prompt": [
           {
             "type": "text",
-            "text": "Find the value of "
-          },
-          {
-            "type": "inline_math",
-            "latex": "\\left(x-\\frac{1}{x}\\right)^2"
-          },
-          {
-            "type": "text",
-            "text": "."
+            "text": "A tournament has 190 games. Find the number of players."
           }
         ],
-        "marks": 2,
-        "primary_outcome": "5.12",
+        "marks": 3,
+        "primary_outcome": "5.11",
         "secondary_outcomes": [],
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "21",
-          "canonical_latex": "21",
+          "canonical_answer": "20",
+          "canonical_latex": "20",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
@@ -1069,7 +726,7 @@
             "content": [
               {
                 "type": "inline_math",
-                "latex": "\\left(x-\\frac{1}{x}\\right)^2=x^2-2+\\frac{1}{x^2}"
+                "latex": "n(n-1)=380"
               },
               {
                 "type": "text",
@@ -1082,7 +739,15 @@
             "content": [
               {
                 "type": "text",
-                "text": "Use part (a)."
+                "text": "Factorise "
+              },
+              {
+                "type": "inline_math",
+                "latex": "n^2-n-380"
+              },
+              {
+                "type": "text",
+                "text": ", or look for two consecutive numbers with product 380."
               }
             ]
           }
@@ -1093,7 +758,7 @@
             "content": [
               {
                 "type": "display_math",
-                "latex": "x^2-2+\\frac{1}{x^2}"
+                "latex": "n(n-1)=380\\;\\Rightarrow\\;n^2-n-380=0"
               }
             ],
             "mark_type": "M",
@@ -1104,7 +769,26 @@
             "content": [
               {
                 "type": "display_math",
-                "latex": "23-2=21"
+                "latex": "(n-20)(n+19)=0"
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 3,
+            "content": [
+              {
+                "type": "inline_math",
+                "latex": "n>0"
+              },
+              {
+                "type": "text",
+                "text": ", so "
+              },
+              {
+                "type": "inline_math",
+                "latex": "n=20"
               }
             ],
             "mark_type": "A",
@@ -1118,25 +802,17 @@
         "prompt": [
           {
             "type": "text",
-            "text": "Find the value of "
-          },
-          {
-            "type": "inline_math",
-            "latex": "x^4+\\frac{1}{x^4}"
-          },
-          {
-            "type": "text",
-            "text": "."
+            "text": "In another tournament, the number of games is 7 times the number of players. Find the number of players."
           }
         ],
         "marks": 2,
-        "primary_outcome": "5.12",
+        "primary_outcome": "5.11",
         "secondary_outcomes": [],
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "527",
-          "canonical_latex": "527",
+          "canonical_answer": "15",
+          "canonical_latex": "15",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
@@ -1147,8 +823,28 @@
             "stage": 1,
             "content": [
               {
+                "type": "inline_math",
+                "latex": "\\frac{n(n-1)}{2}=7n"
+              },
+              {
                 "type": "text",
-                "text": "Square your answer to part (a) in the same way."
+                "text": ". You may divide by "
+              },
+              {
+                "type": "inline_math",
+                "latex": "n"
+              },
+              {
+                "type": "text",
+                "text": ", as "
+              },
+              {
+                "type": "inline_math",
+                "latex": "n\\neq0"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ]
           },
@@ -1157,7 +853,7 @@
             "content": [
               {
                 "type": "inline_math",
-                "latex": "\\left(x^2+\\frac{1}{x^2}\\right)^2=x^4+2+\\frac{1}{x^4}"
+                "latex": "\\frac{n-1}{2}=7"
               },
               {
                 "type": "text",
@@ -1171,8 +867,32 @@
             "position": 1,
             "content": [
               {
-                "type": "display_math",
-                "latex": "23^2=529"
+                "type": "text",
+                "text": "Dividing "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\frac{n(n-1)}{2}=7n"
+              },
+              {
+                "type": "text",
+                "text": " by "
+              },
+              {
+                "type": "inline_math",
+                "latex": "n"
+              },
+              {
+                "type": "text",
+                "text": ": "
+              },
+              {
+                "type": "inline_math",
+                "latex": "n-1=14"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ],
             "mark_type": "M",
@@ -1183,77 +903,72 @@
             "content": [
               {
                 "type": "display_math",
-                "latex": "529-2=527"
+                "latex": "n=15"
               }
             ],
             "mark_type": "A",
             "mark_value": 1
           }
         ]
-      }
-    ],
-    "total_marks": 7,
-    "assets": [],
-    "provenance": {
-      "authoring_method": "original_generated",
-      "style_references": [
-        "Approved December maths pilot",
-        "Singapore Sec 2 Express end-of-year paper style (structure only; no items copied)"
-      ],
-      "created_at": "2026-12-15T00:00:00Z",
-      "authored_by": "Claude",
-      "reviewed_at": null,
-      "reviewed_by": null,
-      "review_notes": null
-    }
-  },
-  {
-    "schema_version": "1.0.0",
-    "revision": 1,
-    "stable_key": "n5-l5-768",
-    "bank_key": "g3-sec2-n5-v1",
-    "curriculum_version": "g3_math_v1_draft",
-    "school_level": "secondary_2",
-    "topic_code": "N5",
-    "primary_outcome": "5.12",
-    "title": "Reshaping a square plot",
-    "difficulty": 5,
-    "calculator_allowed": false,
-    "question_type": "structured",
-    "status": "draft",
-    "stem": [
-      {
-        "type": "text",
-        "text": "A square plot of land has sides of "
       },
       {
-        "type": "inline_math",
-        "latex": "x"
-      },
-      {
-        "type": "text",
-        "text": " m."
-      }
-    ],
-    "parts": [
-      {
-        "position": 1,
-        "label": "a",
+        "position": 4,
+        "label": "d",
         "prompt": [
           {
             "type": "text",
-            "text": "The plot is changed into a rectangle by making one pair of sides 3 m longer and the other pair 2 m shorter. The area does not change. Find "
+            "text": "Two separate tournaments, with "
           },
           {
             "type": "inline_math",
-            "latex": "x"
+            "latex": "a"
+          },
+          {
+            "type": "text",
+            "text": " players and "
+          },
+          {
+            "type": "inline_math",
+            "latex": "b"
+          },
+          {
+            "type": "text",
+            "text": " players, where "
+          },
+          {
+            "type": "inline_math",
+            "latex": "a<b"
+          },
+          {
+            "type": "text",
+            "text": ", are replaced by one tournament with all "
+          },
+          {
+            "type": "inline_math",
+            "latex": "a+b"
+          },
+          {
+            "type": "text",
+            "text": " players. The new tournament has 60 more games than the two old ones together, and "
+          },
+          {
+            "type": "inline_math",
+            "latex": "a+b=16"
+          },
+          {
+            "type": "text",
+            "text": ". Find "
+          },
+          {
+            "type": "inline_math",
+            "latex": "a"
           },
           {
             "type": "text",
             "text": "."
           }
         ],
-        "marks": 3,
+        "marks": 2,
         "primary_outcome": "5.9",
         "secondary_outcomes": [],
         "response": {
@@ -1272,23 +987,15 @@
             "content": [
               {
                 "type": "text",
-                "text": "The rectangle measures "
+                "text": "Expand and simplify "
               },
               {
                 "type": "inline_math",
-                "latex": "(x+3)"
+                "latex": "\\frac{(a+b)(a+b-1)}{2}-\\frac{a(a-1)}{2}-\\frac{b(b-1)}{2}"
               },
               {
                 "type": "text",
-                "text": " m by "
-              },
-              {
-                "type": "inline_math",
-                "latex": "(x-2)"
-              },
-              {
-                "type": "text",
-                "text": " m."
+                "text": "."
               }
             ]
           },
@@ -1297,31 +1004,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Expand "
-              },
-              {
-                "type": "inline_math",
-                "latex": "(x+3)(x-2)"
-              },
-              {
-                "type": "text",
-                "text": " and set it equal to "
-              },
-              {
-                "type": "inline_math",
-                "latex": "x^2"
-              },
-              {
-                "type": "text",
-                "text": ". The "
-              },
-              {
-                "type": "inline_math",
-                "latex": "x^2"
-              },
-              {
-                "type": "text",
-                "text": " terms cancel."
+                "text": "The extra games are exactly the games between a player from one group and a player from the other."
               }
             ]
           }
@@ -1332,7 +1015,7 @@
             "content": [
               {
                 "type": "display_math",
-                "latex": "(x+3)(x-2)=x^2"
+                "latex": "\\frac{(a+b)^2-(a+b)-a^2+a-b^2+b}{2}=\\frac{2ab}{2}=ab=60"
               }
             ],
             "mark_type": "M",
@@ -1342,8 +1025,192 @@
             "position": 2,
             "content": [
               {
+                "type": "inline_math",
+                "latex": "ab=60"
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "a+b=16"
+              },
+              {
+                "type": "text",
+                "text": ": the numbers are 6 and 10, so "
+              },
+              {
+                "type": "inline_math",
+                "latex": "a=6"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
+      }
+    ],
+    "total_marks": 8,
+    "assets": [],
+    "provenance": {
+      "authoring_method": "original_generated",
+      "style_references": [
+        "Approved December maths pilot",
+        "Singapore Sec 2 Express end-of-year paper style (structure only; no items copied)"
+      ],
+      "created_at": "2026-12-15T00:00:00Z",
+      "authored_by": "Claude",
+      "reviewed_at": null,
+      "reviewed_by": null,
+      "review_notes": "Rewritten on 20 Dec 2026 (stage 3); difficulty 4 after independent audit; needs re-approval before publishing again."
+    }
+  },
+  {
+    "schema_version": "1.0.0",
+    "revision": 1,
+    "stable_key": "n5-l5-767",
+    "bank_key": "g3-sec2-n5-v1",
+    "curriculum_version": "g3_math_v1_draft",
+    "school_level": "secondary_2",
+    "topic_code": "N5",
+    "primary_outcome": "5.12",
+    "title": "Squares that cannot be negative",
+    "difficulty": 4,
+    "calculator_allowed": false,
+    "question_type": "structured",
+    "status": "draft",
+    "stem": [
+      {
+        "type": "text",
+        "text": "In this question all the letters stand for numbers (not necessarily whole numbers). The square of a number is never negative."
+      }
+    ],
+    "parts": [
+      {
+        "position": 1,
+        "label": "a",
+        "prompt": [
+          {
+            "type": "inline_math",
+            "latex": "x"
+          },
+          {
+            "type": "text",
+            "text": " and "
+          },
+          {
+            "type": "inline_math",
+            "latex": "y"
+          },
+          {
+            "type": "text",
+            "text": " satisfy "
+          },
+          {
+            "type": "inline_math",
+            "latex": "x^2+y^2+13=6x-4y"
+          },
+          {
+            "type": "text",
+            "text": ". Find the value of "
+          },
+          {
+            "type": "inline_math",
+            "latex": "x+y"
+          },
+          {
+            "type": "text",
+            "text": "."
+          }
+        ],
+        "marks": 3,
+        "primary_outcome": "5.12",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "1",
+          "canonical_latex": "1",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": null
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Move everything to one side. Split 13 so that you can make two perfect squares, one in "
+              },
+              {
+                "type": "inline_math",
+                "latex": "x"
+              },
+              {
+                "type": "text",
+                "text": " and one in "
+              },
+              {
+                "type": "inline_math",
+                "latex": "y"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "inline_math",
+                "latex": "x^2-6x+9=(x-3)^2"
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "y^2+4y+4=(y+2)^2"
+              },
+              {
+                "type": "text",
+                "text": ". When is a sum of two squares equal to 0?"
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
                 "type": "display_math",
-                "latex": "x^2+x-6=x^2"
+                "latex": "x^2-6x+9+y^2+4y+4=0"
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "inline_math",
+                "latex": "(x-3)^2+(y+2)^2=0"
+              },
+              {
+                "type": "text",
+                "text": ". Neither square is negative, so both are 0."
               }
             ],
             "mark_type": "M",
@@ -1353,8 +1220,28 @@
             "position": 3,
             "content": [
               {
-                "type": "display_math",
-                "latex": "x=6"
+                "type": "inline_math",
+                "latex": "x=3"
+              },
+              {
+                "type": "text",
+                "text": ", "
+              },
+              {
+                "type": "inline_math",
+                "latex": "y=-2"
+              },
+              {
+                "type": "text",
+                "text": ", so "
+              },
+              {
+                "type": "inline_math",
+                "latex": "x+y=1"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ],
             "mark_type": "A",
@@ -1368,27 +1255,29 @@
         "prompt": [
           {
             "type": "text",
-            "text": "For a different square, the same change makes the area 10 m² larger. Find the side of this square, in m."
+            "text": "Find the smallest possible value of "
+          },
+          {
+            "type": "inline_math",
+            "latex": "(x^2-6x+13)(y^2+4y+7)"
+          },
+          {
+            "type": "text",
+            "text": "."
           }
         ],
         "marks": 2,
-        "primary_outcome": "5.9",
+        "primary_outcome": "5.12",
         "secondary_outcomes": [],
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "16",
-          "canonical_latex": "16",
+          "canonical_answer": "12",
+          "canonical_latex": "12",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
-          "unit": {
-            "canonical": "m",
-            "accepted": [
-              "m"
-            ],
-            "required": false
-          }
+          "unit": null
         },
         "hints": [
           {
@@ -1396,15 +1285,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Solve "
-              },
-              {
-                "type": "inline_math",
-                "latex": "(x+3)(x-2)=x^2+10"
-              },
-              {
-                "type": "text",
-                "text": "."
+                "text": "Write each bracket as a perfect square plus a number."
               }
             ]
           },
@@ -1413,11 +1294,19 @@
             "content": [
               {
                 "type": "inline_math",
-                "latex": "x-6=10"
+                "latex": "x^2-6x+13=(x-3)^2+4"
               },
               {
                 "type": "text",
-                "text": "."
+                "text": " and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "y^2+4y+7=(y+2)^2+3"
+              },
+              {
+                "type": "text",
+                "text": ". Both brackets are positive."
               }
             ]
           }
@@ -1427,8 +1316,36 @@
             "position": 1,
             "content": [
               {
-                "type": "display_math",
-                "latex": "x^2+x-6=x^2+10"
+                "type": "inline_math",
+                "latex": "(x-3)^2+4\\ge4"
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "(y+2)^2+3\\ge3"
+              },
+              {
+                "type": "text",
+                "text": ", with equality when "
+              },
+              {
+                "type": "inline_math",
+                "latex": "x=3"
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "y=-2"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ],
             "mark_type": "M",
@@ -1438,8 +1355,16 @@
             "position": 2,
             "content": [
               {
-                "type": "display_math",
-                "latex": "x=16"
+                "type": "text",
+                "text": "Both brackets are positive, so the smallest product is "
+              },
+              {
+                "type": "inline_math",
+                "latex": "4\\times3=12"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ],
             "mark_type": "A",
@@ -1452,28 +1377,40 @@
         "label": "c",
         "prompt": [
           {
-            "type": "text",
-            "text": "The square in part (a) is changed instead by making one pair of sides "
-          },
-          {
             "type": "inline_math",
             "latex": "a"
           },
           {
             "type": "text",
-            "text": " m longer and the other pair "
+            "text": " and "
           },
           {
             "type": "inline_math",
-            "latex": "a"
+            "latex": "b"
           },
           {
             "type": "text",
-            "text": " m shorter. The area decreases by 9 m². Find "
+            "text": " are numbers, with "
           },
           {
             "type": "inline_math",
-            "latex": "a"
+            "latex": "b\\neq0"
+          },
+          {
+            "type": "text",
+            "text": ", such that "
+          },
+          {
+            "type": "inline_math",
+            "latex": "a^2+9b^2=6ab"
+          },
+          {
+            "type": "text",
+            "text": ". Find "
+          },
+          {
+            "type": "inline_math",
+            "latex": "a\\div b"
           },
           {
             "type": "text",
@@ -1499,15 +1436,15 @@
             "content": [
               {
                 "type": "text",
-                "text": "The new area is "
+                "text": "Move "
               },
               {
                 "type": "inline_math",
-                "latex": "(6+a)(6-a)"
+                "latex": "6ab"
               },
               {
                 "type": "text",
-                "text": "."
+                "text": " to the left-hand side."
               }
             ]
           },
@@ -1515,16 +1452,12 @@
             "stage": 2,
             "content": [
               {
-                "type": "text",
-                "text": "Use "
-              },
-              {
                 "type": "inline_math",
-                "latex": "(6+a)(6-a)=36-a^2"
+                "latex": "a^2-6ab+9b^2"
               },
               {
                 "type": "text",
-                "text": "."
+                "text": " is a perfect square."
               }
             ]
           }
@@ -1535,7 +1468,7 @@
             "content": [
               {
                 "type": "display_math",
-                "latex": "36-a^2=36-9"
+                "latex": "a^2-6ab+9b^2=(a-3b)^2=0"
               }
             ],
             "mark_type": "M",
@@ -1545,8 +1478,16 @@
             "position": 2,
             "content": [
               {
-                "type": "display_math",
-                "latex": "a=3"
+                "type": "inline_math",
+                "latex": "a=3b"
+              },
+              {
+                "type": "text",
+                "text": ", so "
+              },
+              {
+                "type": "inline_math",
+                "latex": "a\\div b=3"
               }
             ],
             "mark_type": "A",
@@ -1567,7 +1508,404 @@
       "authored_by": "Claude",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": null
+      "review_notes": "Rewritten on 20 Dec 2026 (stage 3); difficulty 4 after independent audit; needs re-approval before publishing again."
+    }
+  },
+  {
+    "schema_version": "1.0.0",
+    "revision": 1,
+    "stable_key": "n5-l5-768",
+    "bank_key": "g3-sec2-n5-v1",
+    "curriculum_version": "g3_math_v1_draft",
+    "school_level": "secondary_2",
+    "topic_code": "N5",
+    "primary_outcome": "5.12",
+    "title": "Reversing the digits",
+    "difficulty": 4,
+    "calculator_allowed": false,
+    "question_type": "structured",
+    "status": "draft",
+    "stem": [
+      {
+        "type": "text",
+        "text": "A two-digit whole number has tens digit "
+      },
+      {
+        "type": "inline_math",
+        "latex": "a"
+      },
+      {
+        "type": "text",
+        "text": " and units digit "
+      },
+      {
+        "type": "inline_math",
+        "latex": "b"
+      },
+      {
+        "type": "text",
+        "text": ", so it is "
+      },
+      {
+        "type": "inline_math",
+        "latex": "10a+b"
+      },
+      {
+        "type": "text",
+        "text": ". Reversing its digits gives the number "
+      },
+      {
+        "type": "inline_math",
+        "latex": "10b+a"
+      },
+      {
+        "type": "text",
+        "text": "."
+      }
+    ],
+    "parts": [
+      {
+        "position": 1,
+        "label": "a",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "Expand and simplify "
+          },
+          {
+            "type": "inline_math",
+            "latex": "(10a+b)^2-(10b+a)^2"
+          },
+          {
+            "type": "text",
+            "text": "."
+          }
+        ],
+        "marks": 3,
+        "primary_outcome": "5.9",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "algebraic_expression",
+          "comparison_mode": "symbolic_equivalence",
+          "canonical_expression": "99*a^2-99*b^2",
+          "canonical_latex": "99a^2-99b^2",
+          "variables": [
+            "a",
+            "b"
+          ],
+          "domain_constraints": [],
+          "accepted_equivalents": [],
+          "checker_config": {
+            "form": "expanded"
+          }
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Expand each square separately."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "The terms in "
+              },
+              {
+                "type": "inline_math",
+                "latex": "ab"
+              },
+              {
+                "type": "text",
+                "text": " cancel."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "display_math",
+                "latex": "(10a+b)^2=100a^2+20ab+b^2"
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "display_math",
+                "latex": "(10b+a)^2=100b^2+20ab+a^2"
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 3,
+            "content": [
+              {
+                "type": "display_math",
+                "latex": "99a^2-99b^2"
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
+      },
+      {
+        "position": 2,
+        "label": "b",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "The square of a two-digit number is 1188 more than the square of the number formed by reversing its digits. Find the number."
+          }
+        ],
+        "marks": 2,
+        "primary_outcome": "5.9",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "42",
+          "canonical_latex": "42",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": null
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Use part (a): "
+              },
+              {
+                "type": "inline_math",
+                "latex": "99(a^2-b^2)=1188"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "inline_math",
+                "latex": "a^2-b^2=12"
+              },
+              {
+                "type": "text",
+                "text": ". Factorise it as "
+              },
+              {
+                "type": "inline_math",
+                "latex": "(a-b)(a+b)"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "inline_math",
+                "latex": "a^2-b^2=12"
+              },
+              {
+                "type": "text",
+                "text": ", so "
+              },
+              {
+                "type": "inline_math",
+                "latex": "(a-b)(a+b)=12"
+              },
+              {
+                "type": "text",
+                "text": "; the two brackets are both odd or both even, so they are 2 and 6."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "inline_math",
+                "latex": "a=4"
+              },
+              {
+                "type": "text",
+                "text": ", "
+              },
+              {
+                "type": "inline_math",
+                "latex": "b=2"
+              },
+              {
+                "type": "text",
+                "text": ": the number is 42."
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
+      },
+      {
+        "position": 3,
+        "label": "c",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "Find all the two-digit numbers whose square is 3168 more than the square of the number formed by reversing their digits. Give them in increasing order."
+          }
+        ],
+        "marks": 2,
+        "primary_outcome": "5.12",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "algebraic_expression",
+          "comparison_mode": "ordered_numeric_list",
+          "canonical_expression": "[62,97]",
+          "canonical_latex": "62,\\;97",
+          "variables": [],
+          "domain_constraints": [],
+          "accepted_equivalents": [],
+          "checker_config": {
+            "order": "ascending",
+            "allow_equivalent_fractions": true
+          }
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "inline_math",
+                "latex": "(a-b)(a+b)=32"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "inline_math",
+                "latex": "a-b"
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "a+b"
+              },
+              {
+                "type": "text",
+                "text": " are both even. Try each such factor pair of 32."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "inline_math",
+                "latex": "(a-b)(a+b)=32"
+              },
+              {
+                "type": "text",
+                "text": " with both brackets even: "
+              },
+              {
+                "type": "inline_math",
+                "latex": "2\\times16"
+              },
+              {
+                "type": "text",
+                "text": " or "
+              },
+              {
+                "type": "inline_math",
+                "latex": "4\\times8"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "inline_math",
+                "latex": "a=9,b=7"
+              },
+              {
+                "type": "text",
+                "text": " or "
+              },
+              {
+                "type": "inline_math",
+                "latex": "a=6,b=2"
+              },
+              {
+                "type": "text",
+                "text": ": the numbers are 62 and 97."
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
+      }
+    ],
+    "total_marks": 7,
+    "assets": [],
+    "provenance": {
+      "authoring_method": "original_generated",
+      "style_references": [
+        "Approved December maths pilot",
+        "Singapore Sec 2 Express end-of-year paper style (structure only; no items copied)"
+      ],
+      "created_at": "2026-12-15T00:00:00Z",
+      "authored_by": "Claude",
+      "reviewed_at": null,
+      "reviewed_by": null,
+      "review_notes": "Rewritten on 20 Dec 2026 (stage 3); difficulty 4 after independent audit; needs re-approval before publishing again."
     }
   },
   {
@@ -1579,19 +1917,19 @@
     "school_level": "secondary_2",
     "topic_code": "N5",
     "primary_outcome": "5.13",
-    "title": "Grouping a cubic",
-    "difficulty": 5,
+    "title": "Grouping to factorise",
+    "difficulty": 4,
     "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
     "stem": [
       {
         "type": "text",
-        "text": "Consider "
+        "text": "Consider the expression "
       },
       {
         "type": "inline_math",
-        "latex": "x^3+2x^2-9x-18"
+        "latex": "x^2-y^2+4x+4y"
       },
       {
         "type": "text",
@@ -1609,7 +1947,7 @@
           },
           {
             "type": "inline_math",
-            "latex": "x^3+2x^2-9x-18"
+            "latex": "x^2-y^2+4x+4y"
           },
           {
             "type": "text",
@@ -1622,10 +1960,11 @@
         "response": {
           "type": "algebraic_expression",
           "comparison_mode": "symbolic_equivalence",
-          "canonical_expression": "(x+2)*(x-3)*(x+3)",
-          "canonical_latex": "(x+2)(x-3)(x+3)",
+          "canonical_expression": "(x+y)*(x-y+4)",
+          "canonical_latex": "(x+y)(x-y+4)",
           "variables": [
-            "x"
+            "x",
+            "y"
           ],
           "domain_constraints": [],
           "accepted_equivalents": [],
@@ -1639,15 +1978,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Group the first two terms and the last two terms: "
-              },
-              {
-                "type": "inline_math",
-                "latex": "x^2(x+2)-9(x+2)"
-              },
-              {
-                "type": "text",
-                "text": "."
+                "text": "Group the first two terms and the last two terms."
               }
             ]
           },
@@ -1655,16 +1986,20 @@
             "stage": 2,
             "content": [
               {
+                "type": "inline_math",
+                "latex": "x^2-y^2=(x+y)(x-y)"
+              },
+              {
                 "type": "text",
-                "text": "Take out "
+                "text": " and "
               },
               {
                 "type": "inline_math",
-                "latex": "(x+2)"
+                "latex": "4x+4y=4(x+y)"
               },
               {
                 "type": "text",
-                "text": ", then factorise the difference of two squares."
+                "text": "."
               }
             ]
           }
@@ -1675,7 +2010,7 @@
             "content": [
               {
                 "type": "display_math",
-                "latex": "x^2(x+2)-9(x+2)"
+                "latex": "x^2-y^2=(x+y)(x-y)"
               }
             ],
             "mark_type": "M",
@@ -1686,7 +2021,7 @@
             "content": [
               {
                 "type": "display_math",
-                "latex": "(x+2)(x^2-9)"
+                "latex": "4x+4y=4(x+y)"
               }
             ],
             "mark_type": "M",
@@ -1697,7 +2032,7 @@
             "content": [
               {
                 "type": "display_math",
-                "latex": "(x+2)(x-3)(x+3)"
+                "latex": "(x+y)(x-y)+4(x+y)=(x+y)(x-y+4)"
               }
             ],
             "mark_type": "A",
@@ -1711,11 +2046,11 @@
         "prompt": [
           {
             "type": "text",
-            "text": "Solve "
+            "text": "Hence, without a calculator, find the value of "
           },
           {
             "type": "inline_math",
-            "latex": "x^3+2x^2-9x-18=0"
+            "latex": "57^2-43^2+4\\times57+4\\times43"
           },
           {
             "type": "text",
@@ -1726,10 +2061,121 @@
         "primary_outcome": "5.13",
         "secondary_outcomes": [],
         "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "1800",
+          "canonical_latex": "1800",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": null
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Use part (a) with "
+              },
+              {
+                "type": "inline_math",
+                "latex": "x=57"
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "y=43"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "inline_math",
+                "latex": "(57+43)(57-43+4)"
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "display_math",
+                "latex": "(57+43)(57-43+4)=100\\times18"
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "display_math",
+                "latex": "1800"
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
+      },
+      {
+        "position": 3,
+        "label": "c",
+        "prompt": [
+          {
+            "type": "inline_math",
+            "latex": "x"
+          },
+          {
+            "type": "text",
+            "text": " and "
+          },
+          {
+            "type": "inline_math",
+            "latex": "y"
+          },
+          {
+            "type": "text",
+            "text": " are positive whole numbers such that "
+          },
+          {
+            "type": "inline_math",
+            "latex": "x^2-y^2+4x+4y=35"
+          },
+          {
+            "type": "text",
+            "text": ". Find all the possible values of "
+          },
+          {
+            "type": "inline_math",
+            "latex": "x+y"
+          },
+          {
+            "type": "text",
+            "text": ". Give them in increasing order."
+          }
+        ],
+        "marks": 2,
+        "primary_outcome": "5.13",
+        "secondary_outcomes": [],
+        "response": {
           "type": "algebraic_expression",
           "comparison_mode": "ordered_numeric_list",
-          "canonical_expression": "[-3,-2,3]",
-          "canonical_latex": "-3,\\;-2,\\;3",
+          "canonical_expression": "[5,7,35]",
+          "canonical_latex": "5,\\;7,\\;35",
           "variables": [],
           "domain_constraints": [],
           "accepted_equivalents": [],
@@ -1744,7 +2190,15 @@
             "content": [
               {
                 "type": "text",
-                "text": "Use your factorisation from part (a)."
+                "text": "By part (a), "
+              },
+              {
+                "type": "inline_math",
+                "latex": "(x+y)(x-y+4)=35"
+              },
+              {
+                "type": "text",
+                "text": ". Both brackets are whole numbers."
               }
             ]
           },
@@ -1753,7 +2207,23 @@
             "content": [
               {
                 "type": "text",
-                "text": "Set each factor equal to zero."
+                "text": "Try each factor pair of 35, and check that "
+              },
+              {
+                "type": "inline_math",
+                "latex": "x"
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "y"
+              },
+              {
+                "type": "text",
+                "text": " come out as positive whole numbers."
               }
             ]
           }
@@ -1763,96 +2233,37 @@
             "position": 1,
             "content": [
               {
-                "type": "display_math",
-                "latex": "(x+2)(x-3)(x+3)=0"
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 1
-          },
-          {
-            "position": 2,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "x=-3,\\ -2\\text{ or }3"
-              }
-            ],
-            "mark_type": "A",
-            "mark_value": 1
-          }
-        ]
-      },
-      {
-        "position": 3,
-        "label": "c",
-        "prompt": [
-          {
-            "type": "text",
-            "text": "Use part (a) to find the value of "
-          },
-          {
-            "type": "inline_math",
-            "latex": "98^3+2\\times98^2-9\\times98-18"
-          },
-          {
-            "type": "text",
-            "text": " without a calculator."
-          }
-        ],
-        "marks": 2,
-        "primary_outcome": "5.13",
-        "secondary_outcomes": [],
-        "response": {
-          "type": "numeric",
-          "comparison_mode": "exact_numeric",
-          "canonical_answer": "959500",
-          "canonical_latex": "959\\,500",
-          "accepted_answers": [],
-          "absolute_tolerance": null,
-          "rounding_precision": null,
-          "unit": null
-        },
-        "hints": [
-          {
-            "stage": 1,
-            "content": [
-              {
-                "type": "text",
-                "text": "Put "
-              },
-              {
                 "type": "inline_math",
-                "latex": "x=98"
+                "latex": "x+y\\ge2"
               },
               {
                 "type": "text",
-                "text": " into the factorised form."
-              }
-            ]
-          },
-          {
-            "stage": 2,
-            "content": [
+                "text": ", so "
+              },
               {
                 "type": "inline_math",
-                "latex": "(98+2)(98-3)(98+3)=100\\times95\\times101"
+                "latex": "(x+y,\\,x-y+4)=(5,7),(7,5)"
+              },
+              {
+                "type": "text",
+                "text": " or "
+              },
+              {
+                "type": "inline_math",
+                "latex": "(35,1)"
+              },
+              {
+                "type": "text",
+                "text": ", giving "
+              },
+              {
+                "type": "inline_math",
+                "latex": "(x,y)=(4,1),(4,3),(16,19)"
               },
               {
                 "type": "text",
                 "text": "."
               }
-            ]
-          }
-        ],
-        "solution": [
-          {
-            "position": 1,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "100\\times95\\times101"
-              }
             ],
             "mark_type": "M",
             "mark_value": 1
@@ -1861,8 +2272,8 @@
             "position": 2,
             "content": [
               {
-                "type": "display_math",
-                "latex": "9\\,500\\times101=959\\,500"
+                "type": "inline_math",
+                "latex": "x+y=5,\\;7,\\;35"
               }
             ],
             "mark_type": "A",
@@ -1883,7 +2294,7 @@
       "authored_by": "Claude",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": null
+      "review_notes": "Rewritten on 20 Dec 2026 (stage 3); difficulty 4 after independent audit; needs re-approval before publishing again."
     }
   },
   {
@@ -2303,39 +2714,31 @@
     "school_level": "secondary_2",
     "topic_code": "N5",
     "primary_outcome": "5.16",
-    "title": "A sum that collapses",
-    "difficulty": 5,
+    "title": "Three pipes",
+    "difficulty": 4,
     "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
     "stem": [
       {
         "type": "text",
-        "text": "Consider "
+        "text": "Pipes fill a tank at steady rates. A pipe that fills the tank in "
       },
       {
         "type": "inline_math",
-        "latex": "\\frac{1}{x-1}-\\frac{1}{x+1}"
+        "latex": "t"
       },
       {
         "type": "text",
-        "text": ", where "
+        "text": " hours fills "
       },
       {
         "type": "inline_math",
-        "latex": "x\\neq1"
+        "latex": "\\frac{1}{t}"
       },
       {
         "type": "text",
-        "text": " and "
-      },
-      {
-        "type": "inline_math",
-        "latex": "x\\neq-1"
-      },
-      {
-        "type": "text",
-        "text": "."
+        "text": " of the tank in one hour."
       }
     ],
     "parts": [
@@ -2345,7 +2748,55 @@
         "prompt": [
           {
             "type": "text",
-            "text": "Write the expression as a single fraction in its simplest form."
+            "text": "Pipe "
+          },
+          {
+            "type": "inline_math",
+            "latex": "P"
+          },
+          {
+            "type": "text",
+            "text": " alone fills the tank in "
+          },
+          {
+            "type": "inline_math",
+            "latex": "p"
+          },
+          {
+            "type": "text",
+            "text": " hours and pipe "
+          },
+          {
+            "type": "inline_math",
+            "latex": "Q"
+          },
+          {
+            "type": "text",
+            "text": " alone fills it in "
+          },
+          {
+            "type": "inline_math",
+            "latex": "q"
+          },
+          {
+            "type": "text",
+            "text": " hours. Write, as a single fraction, the fraction of the tank that "
+          },
+          {
+            "type": "inline_math",
+            "latex": "P"
+          },
+          {
+            "type": "text",
+            "text": " and "
+          },
+          {
+            "type": "inline_math",
+            "latex": "Q"
+          },
+          {
+            "type": "text",
+            "text": " together fill in one hour."
           }
         ],
         "marks": 2,
@@ -2354,10 +2805,11 @@
         "response": {
           "type": "algebraic_expression",
           "comparison_mode": "symbolic_equivalence",
-          "canonical_expression": "2/(x^2-1)",
-          "canonical_latex": "\\frac{2}{x^2-1}",
+          "canonical_expression": "(p+q)/(p*q)",
+          "canonical_latex": "\\frac{p+q}{pq}",
           "variables": [
-            "x"
+            "p",
+            "q"
           ],
           "domain_constraints": [],
           "accepted_equivalents": [],
@@ -2371,11 +2823,19 @@
             "content": [
               {
                 "type": "text",
-                "text": "The common denominator is "
+                "text": "Add "
               },
               {
                 "type": "inline_math",
-                "latex": "(x-1)(x+1)=x^2-1"
+                "latex": "\\frac{1}{p}"
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\frac{1}{q}"
               },
               {
                 "type": "text",
@@ -2387,8 +2847,12 @@
             "stage": 2,
             "content": [
               {
+                "type": "text",
+                "text": "The common denominator is "
+              },
+              {
                 "type": "inline_math",
-                "latex": "\\frac{(x+1)-(x-1)}{x^2-1}"
+                "latex": "pq"
               },
               {
                 "type": "text",
@@ -2403,7 +2867,7 @@
             "content": [
               {
                 "type": "display_math",
-                "latex": "\\frac{(x+1)-(x-1)}{(x-1)(x+1)}"
+                "latex": "\\frac{1}{p}+\\frac{1}{q}=\\frac{q}{pq}+\\frac{p}{pq}"
               }
             ],
             "mark_type": "M",
@@ -2414,7 +2878,7 @@
             "content": [
               {
                 "type": "display_math",
-                "latex": "\\frac{2}{x^2-1}"
+                "latex": "\\frac{p+q}{pq}"
               }
             ],
             "mark_type": "A",
@@ -2428,11 +2892,11 @@
         "prompt": [
           {
             "type": "text",
-            "text": "Use part (a) with "
+            "text": "Three other pipes, "
           },
           {
             "type": "inline_math",
-            "latex": "x=2"
+            "latex": "A"
           },
           {
             "type": "text",
@@ -2440,7 +2904,7 @@
           },
           {
             "type": "inline_math",
-            "latex": "x=4"
+            "latex": "B"
           },
           {
             "type": "text",
@@ -2448,19 +2912,59 @@
           },
           {
             "type": "inline_math",
-            "latex": "x=6"
+            "latex": "C"
           },
           {
             "type": "text",
-            "text": " to find "
+            "text": ", each fill the tank at their own steady rate. "
           },
           {
             "type": "inline_math",
-            "latex": "\\frac{2}{3}+\\frac{2}{15}+\\frac{2}{35}"
+            "latex": "A"
           },
           {
             "type": "text",
-            "text": " as a fraction in its simplest form."
+            "text": " and "
+          },
+          {
+            "type": "inline_math",
+            "latex": "B"
+          },
+          {
+            "type": "text",
+            "text": " together fill the tank in 2 hours, "
+          },
+          {
+            "type": "inline_math",
+            "latex": "B"
+          },
+          {
+            "type": "text",
+            "text": " and "
+          },
+          {
+            "type": "inline_math",
+            "latex": "C"
+          },
+          {
+            "type": "text",
+            "text": " together fill it in 3 hours, and "
+          },
+          {
+            "type": "inline_math",
+            "latex": "A"
+          },
+          {
+            "type": "text",
+            "text": " and "
+          },
+          {
+            "type": "inline_math",
+            "latex": "C"
+          },
+          {
+            "type": "text",
+            "text": " together fill it in 4 hours. How long, in hours, do all three pipes together take to fill the tank? Give your answer as a fraction."
           }
         ],
         "marks": 3,
@@ -2469,8 +2973,8 @@
         "response": {
           "type": "algebraic_expression",
           "comparison_mode": "symbolic_equivalence",
-          "canonical_expression": "6/7",
-          "canonical_latex": "\\frac{6}{7}",
+          "canonical_expression": "24/13",
+          "canonical_latex": "\\frac{24}{13}",
           "variables": [],
           "domain_constraints": [],
           "accepted_equivalents": [],
@@ -2483,8 +2987,12 @@
             "stage": 1,
             "content": [
               {
+                "type": "text",
+                "text": "Let the pipes fill "
+              },
+              {
                 "type": "inline_math",
-                "latex": "\\frac{2}{3}=\\frac{1}{1}-\\frac{1}{3}"
+                "latex": "\\frac{1}{a}"
               },
               {
                 "type": "text",
@@ -2492,19 +3000,19 @@
               },
               {
                 "type": "inline_math",
-                "latex": "\\frac{2}{15}=\\frac{1}{3}-\\frac{1}{5}"
+                "latex": "\\frac{1}{b}"
               },
               {
                 "type": "text",
-                "text": ", "
+                "text": " and "
               },
               {
                 "type": "inline_math",
-                "latex": "\\frac{2}{35}=\\frac{1}{5}-\\frac{1}{7}"
+                "latex": "\\frac{1}{c}"
               },
               {
                 "type": "text",
-                "text": "."
+                "text": " of the tank in one hour, and write three equations."
               }
             ]
           },
@@ -2513,7 +3021,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Add them: most terms cancel."
+                "text": "Add all three equations. Each pipe appears twice."
               }
             ]
           }
@@ -2524,7 +3032,7 @@
             "content": [
               {
                 "type": "display_math",
-                "latex": "\\left(1-\\frac{1}{3}\\right)+\\left(\\frac{1}{3}-\\frac{1}{5}\\right)+\\left(\\frac{1}{5}-\\frac{1}{7}\\right)"
+                "latex": "\\frac{1}{a}+\\frac{1}{b}=\\frac{1}{2},\\quad\\frac{1}{b}+\\frac{1}{c}=\\frac{1}{3},\\quad\\frac{1}{a}+\\frac{1}{c}=\\frac{1}{4}"
               }
             ],
             "mark_type": "M",
@@ -2535,7 +3043,23 @@
             "content": [
               {
                 "type": "text",
-                "text": "The middle terms cancel."
+                "text": "Adding: "
+              },
+              {
+                "type": "inline_math",
+                "latex": "2\\left(\\frac{1}{a}+\\frac{1}{b}+\\frac{1}{c}\\right)=\\frac{6+4+3}{12}=\\frac{13}{12}"
+              },
+              {
+                "type": "text",
+                "text": ", so together they fill "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\frac{13}{24}"
+              },
+              {
+                "type": "text",
+                "text": " of the tank in an hour."
               }
             ],
             "mark_type": "M",
@@ -2546,7 +3070,7 @@
             "content": [
               {
                 "type": "display_math",
-                "latex": "1-\\frac{1}{7}=\\frac{6}{7}"
+                "latex": "\\frac{24}{13}\\text{ hours}"
               }
             ],
             "mark_type": "A",
@@ -2560,15 +3084,15 @@
         "prompt": [
           {
             "type": "text",
-            "text": "Solve "
+            "text": "How long, in hours, does pipe "
           },
           {
             "type": "inline_math",
-            "latex": "\\frac{1}{x-1}-\\frac{1}{x+1}=\\frac{1}{12}"
+            "latex": "A"
           },
           {
             "type": "text",
-            "text": "."
+            "text": " alone take to fill the tank? Give your answer as a fraction."
           }
         ],
         "marks": 2,
@@ -2576,15 +3100,14 @@
         "secondary_outcomes": [],
         "response": {
           "type": "algebraic_expression",
-          "comparison_mode": "ordered_numeric_list",
-          "canonical_expression": "[-5,5]",
-          "canonical_latex": "-5,\\;5",
+          "comparison_mode": "symbolic_equivalence",
+          "canonical_expression": "24/5",
+          "canonical_latex": "\\frac{24}{5}",
           "variables": [],
           "domain_constraints": [],
           "accepted_equivalents": [],
           "checker_config": {
-            "order": "ascending",
-            "allow_equivalent_fractions": true
+            "form": "simplest_fraction"
           }
         },
         "hints": [
@@ -2593,15 +3116,23 @@
             "content": [
               {
                 "type": "text",
-                "text": "Use part (a): "
+                "text": "Take away the rate of "
               },
               {
                 "type": "inline_math",
-                "latex": "\\frac{2}{x^2-1}=\\frac{1}{12}"
+                "latex": "B"
               },
               {
                 "type": "text",
-                "text": "."
+                "text": " and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "C"
+              },
+              {
+                "type": "text",
+                "text": " together from the rate of all three."
               }
             ]
           },
@@ -2609,16 +3140,8 @@
             "stage": 2,
             "content": [
               {
-                "type": "text",
-                "text": "So "
-              },
-              {
                 "type": "inline_math",
-                "latex": "x^2-1=24"
-              },
-              {
-                "type": "text",
-                "text": "."
+                "latex": "\\frac{13}{24}-\\frac{1}{3}"
               }
             ]
           }
@@ -2629,7 +3152,7 @@
             "content": [
               {
                 "type": "display_math",
-                "latex": "x^2=25"
+                "latex": "\\frac{1}{a}=\\frac{13}{24}-\\frac{8}{24}=\\frac{5}{24}"
               }
             ],
             "mark_type": "M",
@@ -2640,7 +3163,7 @@
             "content": [
               {
                 "type": "display_math",
-                "latex": "x=-5\\text{ or }x=5"
+                "latex": "\\frac{24}{5}\\text{ hours}"
               }
             ],
             "mark_type": "A",
@@ -2661,7 +3184,7 @@
       "authored_by": "Claude",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": null
+      "review_notes": "Rewritten on 20 Dec 2026 (stage 3); difficulty 4 after independent audit; needs re-approval before publishing again."
     }
   },
   {
@@ -2673,27 +3196,15 @@
     "school_level": "secondary_2",
     "topic_code": "N5",
     "primary_outcome": "5.9",
-    "title": "Squares of odd numbers",
+    "title": "Corners of a block of numbers",
     "difficulty": 4,
     "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
     "stem": [
       {
-        "type": "inline_math",
-        "latex": "2k+1"
-      },
-      {
         "type": "text",
-        "text": " and "
-      },
-      {
-        "type": "inline_math",
-        "latex": "2k+3"
-      },
-      {
-        "type": "text",
-        "text": " are two consecutive odd numbers."
+        "text": "The whole numbers from 1 to 99 are written in order in a grid with 9 numbers in each row: 1 to 9 in the first row, 10 to 18 in the second row, and so on. A square block of numbers is chosen from the grid. The number in the top-right corner is multiplied by the number in the bottom-left corner, and from this the product of the numbers in the top-left and bottom-right corners is subtracted."
       }
     ],
     "parts": [
@@ -2703,45 +3214,45 @@
         "prompt": [
           {
             "type": "text",
-            "text": "Expand and simplify "
+            "text": "For a 3 by 3 block whose top-left number is "
           },
           {
             "type": "inline_math",
-            "latex": "(2k+3)^2-(2k+1)^2"
+            "latex": "n"
           },
           {
             "type": "text",
-            "text": "."
+            "text": ", expand and simplify the result of the calculation."
           }
         ],
         "marks": 2,
         "primary_outcome": "5.9",
         "secondary_outcomes": [],
         "response": {
-          "type": "algebraic_expression",
-          "comparison_mode": "symbolic_equivalence",
-          "canonical_expression": "8*k+8",
-          "canonical_latex": "8k+8",
-          "variables": [
-            "k"
-          ],
-          "domain_constraints": [],
-          "accepted_equivalents": [],
-          "checker_config": {
-            "form": "expanded"
-          }
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "36",
+          "canonical_latex": "36",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": null
         },
         "hints": [
           {
             "stage": 1,
             "content": [
               {
+                "type": "text",
+                "text": "Write the four corner numbers in terms of "
+              },
+              {
                 "type": "inline_math",
-                "latex": "(2k+3)^2=4k^2+12k+9"
+                "latex": "n"
               },
               {
                 "type": "text",
-                "text": "."
+                "text": ". Moving down one row adds 9."
               }
             ]
           },
@@ -2750,7 +3261,39 @@
             "content": [
               {
                 "type": "text",
-                "text": "Expand the second square and subtract."
+                "text": "The corners are "
+              },
+              {
+                "type": "inline_math",
+                "latex": "n"
+              },
+              {
+                "type": "text",
+                "text": ", "
+              },
+              {
+                "type": "inline_math",
+                "latex": "n+2"
+              },
+              {
+                "type": "text",
+                "text": ", "
+              },
+              {
+                "type": "inline_math",
+                "latex": "n+18"
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "n+20"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ]
           }
@@ -2761,7 +3304,7 @@
             "content": [
               {
                 "type": "display_math",
-                "latex": "(4k^2+12k+9)-(4k^2+4k+1)"
+                "latex": "(n+2)(n+18)-n(n+20)=n^2+20n+36-n^2-20n"
               }
             ],
             "mark_type": "M",
@@ -2772,7 +3315,7 @@
             "content": [
               {
                 "type": "display_math",
-                "latex": "8k+8"
+                "latex": "36"
               }
             ],
             "mark_type": "A",
@@ -2786,7 +3329,31 @@
         "prompt": [
           {
             "type": "text",
-            "text": "The squares of two consecutive odd numbers differ by 64. Find the larger number."
+            "text": "For a "
+          },
+          {
+            "type": "inline_math",
+            "latex": "k"
+          },
+          {
+            "type": "text",
+            "text": " by "
+          },
+          {
+            "type": "inline_math",
+            "latex": "k"
+          },
+          {
+            "type": "text",
+            "text": " block, the result of the calculation is 576. Find "
+          },
+          {
+            "type": "inline_math",
+            "latex": "k"
+          },
+          {
+            "type": "text",
+            "text": "."
           }
         ],
         "marks": 3,
@@ -2795,8 +3362,8 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "17",
-          "canonical_latex": "17",
+          "canonical_answer": "9",
+          "canonical_latex": "9",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
@@ -2808,11 +3375,35 @@
             "content": [
               {
                 "type": "text",
-                "text": "Use part (a): "
+                "text": "Write the corners of a "
               },
               {
                 "type": "inline_math",
-                "latex": "8k+8=64"
+                "latex": "k"
+              },
+              {
+                "type": "text",
+                "text": " by "
+              },
+              {
+                "type": "inline_math",
+                "latex": "k"
+              },
+              {
+                "type": "text",
+                "text": " block. Moving across the block adds "
+              },
+              {
+                "type": "inline_math",
+                "latex": "k-1"
+              },
+              {
+                "type": "text",
+                "text": "; moving down it adds "
+              },
+              {
+                "type": "inline_math",
+                "latex": "9(k-1)"
               },
               {
                 "type": "text",
@@ -2825,11 +3416,43 @@
             "content": [
               {
                 "type": "text",
-                "text": "The larger number is "
+                "text": "Let "
               },
               {
                 "type": "inline_math",
-                "latex": "2k+3"
+                "latex": "j=k-1"
+              },
+              {
+                "type": "text",
+                "text": ". The corners are "
+              },
+              {
+                "type": "inline_math",
+                "latex": "n"
+              },
+              {
+                "type": "text",
+                "text": ", "
+              },
+              {
+                "type": "inline_math",
+                "latex": "n+j"
+              },
+              {
+                "type": "text",
+                "text": ", "
+              },
+              {
+                "type": "inline_math",
+                "latex": "n+9j"
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "n+10j"
               },
               {
                 "type": "text",
@@ -2843,8 +3466,48 @@
             "position": 1,
             "content": [
               {
-                "type": "display_math",
-                "latex": "8k+8=64"
+                "type": "text",
+                "text": "With "
+              },
+              {
+                "type": "inline_math",
+                "latex": "j=k-1"
+              },
+              {
+                "type": "text",
+                "text": ", the corners are "
+              },
+              {
+                "type": "inline_math",
+                "latex": "n"
+              },
+              {
+                "type": "text",
+                "text": ", "
+              },
+              {
+                "type": "inline_math",
+                "latex": "n+j"
+              },
+              {
+                "type": "text",
+                "text": " (top right), "
+              },
+              {
+                "type": "inline_math",
+                "latex": "n+9j"
+              },
+              {
+                "type": "text",
+                "text": " (bottom left) and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "n+10j"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ],
             "mark_type": "M",
@@ -2855,7 +3518,7 @@
             "content": [
               {
                 "type": "display_math",
-                "latex": "k=7"
+                "latex": "(n+j)(n+9j)-n(n+10j)=9j^2"
               }
             ],
             "mark_type": "M",
@@ -2865,8 +3528,28 @@
             "position": 3,
             "content": [
               {
-                "type": "display_math",
-                "latex": "2(7)+3=17"
+                "type": "inline_math",
+                "latex": "9j^2=576"
+              },
+              {
+                "type": "text",
+                "text": ", so "
+              },
+              {
+                "type": "inline_math",
+                "latex": "j=8"
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "k=9"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ],
             "mark_type": "A",
@@ -2887,7 +3570,7 @@
       "authored_by": "Claude",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": null
+      "review_notes": "Rewritten on 20 Dec 2026 (stage 3); difficulty 4 after independent audit; needs re-approval before publishing again."
     }
   }
 ]
