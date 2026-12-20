@@ -7,31 +7,15 @@
   "school_level": "secondary_1",
   "topic_code": "N2",
   "primary_outcome": "2.3",
-  "title": "Pouring between tanks",
-  "difficulty": 5,
+  "title": "Three runners",
+  "difficulty": 4,
   "calculator_allowed": false,
   "question_type": "structured",
   "status": "draft",
   "stem": [
     {
       "type": "text",
-      "text": "Tanks A and B hold water in the ratio "
-    },
-    {
-      "type": "inline_math",
-      "latex": "5:3"
-    },
-    {
-      "type": "text",
-      "text": ". After 15 litres are poured from A into B, the ratio becomes "
-    },
-    {
-      "type": "inline_math",
-      "latex": "7:9"
-    },
-    {
-      "type": "text",
-      "text": "."
+      "text": "Ann, Bea and Cat each always run at their own steady speed. In a 100 m race Ann beats Bea by 10 m: when Ann finishes, Bea has run 90 m. In another 100 m race Bea beats Cat by 10 m."
     }
   ],
   "parts": [
@@ -41,7 +25,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "How many litres were in tank A at first?"
+          "text": "In a 100 m race between Ann and Cat, by how many metres does Ann win?"
         }
       ],
       "marks": 4,
@@ -50,15 +34,15 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "50",
-        "canonical_latex": "50",
+        "canonical_answer": "19",
+        "canonical_latex": "19",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
         "unit": {
-          "canonical": "litres",
+          "canonical": "m",
           "accepted": [
-            "litres"
+            "m"
           ],
           "required": false
         }
@@ -69,39 +53,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Let A hold "
-            },
-            {
-              "type": "inline_math",
-              "latex": "5k"
-            },
-            {
-              "type": "text",
-              "text": " and B hold "
-            },
-            {
-              "type": "inline_math",
-              "latex": "3k"
-            },
-            {
-              "type": "text",
-              "text": ". After pouring: "
-            },
-            {
-              "type": "inline_math",
-              "latex": "5k-15"
-            },
-            {
-              "type": "text",
-              "text": " and "
-            },
-            {
-              "type": "inline_math",
-              "latex": "3k+15"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": "In the time Ann runs 100 m, Bea runs 90 m. How far does Cat run in that time?"
             }
           ]
         },
@@ -110,15 +62,15 @@
           "content": [
             {
               "type": "text",
-              "text": "Solve "
+              "text": "Cat runs "
             },
             {
               "type": "inline_math",
-              "latex": "9(5k-15)=7(3k+15)"
+              "latex": "\\frac{9}{10}"
             },
             {
               "type": "text",
-              "text": "."
+              "text": " of Bea's distance in any length of time."
             }
           ]
         }
@@ -130,8 +82,24 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "9(5k-15)=7(3k+15)"
+              "type": "text",
+              "text": "In the same time, Bea runs "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{9}{10}"
+            },
+            {
+              "type": "text",
+              "text": " of Ann's distance and Cat runs "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{9}{10}"
+            },
+            {
+              "type": "text",
+              "text": " of Bea's distance."
             }
           ]
         },
@@ -141,8 +109,16 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "45k-135=21k+105"
+              "type": "text",
+              "text": "So Cat runs "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{9}{10}\\times\\frac{9}{10}=\\frac{81}{100}"
+            },
+            {
+              "type": "text",
+              "text": " of Ann's distance."
             }
           ]
         },
@@ -152,8 +128,8 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "24k=240\\;\\Rightarrow\\;k=10"
+              "type": "text",
+              "text": "When Ann has run 100 m, Cat has run 81 m."
             }
           ]
         },
@@ -163,8 +139,8 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "5\\times10=50"
+              "type": "text",
+              "text": "Ann wins by 19 m (not 20 m)."
             }
           ]
         }
@@ -176,7 +152,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "How many litres must now be poured from B back into A so that the tanks hold equal amounts?"
+          "text": "In a 300 m race between Ann and Cat, by how many metres does Ann win?"
         }
       ],
       "marks": 1,
@@ -185,15 +161,15 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "5",
-        "canonical_latex": "5",
+        "canonical_answer": "57",
+        "canonical_latex": "57",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
         "unit": {
-          "canonical": "litres",
+          "canonical": "m",
           "accepted": [
-            "litres"
+            "m"
           ],
           "required": false
         }
@@ -204,7 +180,15 @@
           "content": [
             {
               "type": "text",
-              "text": "After the first pour, A holds 35 L and B holds 45 L."
+              "text": "Cat always runs "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{81}{100}"
+            },
+            {
+              "type": "text",
+              "text": " of Ann's distance."
             }
           ]
         },
@@ -213,7 +197,15 @@
           "content": [
             {
               "type": "text",
-              "text": "Half the difference moves."
+              "text": "Find "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{81}{100}"
+            },
+            {
+              "type": "text",
+              "text": " of 300 m."
             }
           ]
         }
@@ -221,12 +213,12 @@
       "solution": [
         {
           "position": 1,
-          "mark_type": "B",
+          "mark_type": "A",
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "(45-35)\\div2=5"
+              "type": "text",
+              "text": "Cat runs 243 m, so Ann wins by 57 m."
             }
           ]
         }
@@ -238,15 +230,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Starting again from the original amounts, how many litres should be poured from A into B to make the ratio "
-        },
-        {
-          "type": "inline_math",
-          "latex": "3:5"
-        },
-        {
-          "type": "text",
-          "text": "?"
+          "text": "In a 400 m race, Bea starts at the start line and Cat starts 30 m ahead of her, so Cat only has to run 370 m. When the winner finishes, how many metres behind is the other runner?"
         }
       ],
       "marks": 2,
@@ -255,15 +239,15 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "20",
-        "canonical_latex": "20",
+        "canonical_answer": "10",
+        "canonical_latex": "10",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
         "unit": {
-          "canonical": "litres",
+          "canonical": "m",
           "accepted": [
-            "litres"
+            "m"
           ],
           "required": false
         }
@@ -274,15 +258,7 @@
           "content": [
             {
               "type": "text",
-              "text": "A holds 50 L and B holds 30 L. Pour "
-            },
-            {
-              "type": "inline_math",
-              "latex": "p"
-            },
-            {
-              "type": "text",
-              "text": " litres."
+              "text": "When Bea has run 400 m, how far has Cat run?"
             }
           ]
         },
@@ -291,15 +267,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Solve "
-            },
-            {
-              "type": "inline_math",
-              "latex": "5(50-p)=3(30+p)"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": "Compare that with the 370 m Cat needs."
             }
           ]
         }
@@ -311,8 +279,16 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "250-5p=90+3p"
+              "type": "text",
+              "text": "When Bea has run 400 m, Cat has run "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{9}{10}\\times400=360"
+            },
+            {
+              "type": "text",
+              "text": " m, short of 370 m, so Bea wins."
             }
           ]
         },
@@ -322,8 +298,16 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "p=20"
+              "type": "text",
+              "text": "Cat is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "370-360=10"
+            },
+            {
+              "type": "text",
+              "text": " m behind."
             }
           ]
         }
@@ -342,6 +326,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten on 20 Dec 2026 (stage 3) to be a genuine d4/d5; needs re-approval before publishing."
   }
 }

@@ -7,7 +7,7 @@
   "school_level": "secondary_1",
   "topic_code": "N2",
   "primary_outcome": "2.3",
-  "title": "Apples and pears",
+  "title": "A rectangle cut into four",
   "difficulty": 5,
   "calculator_allowed": false,
   "question_type": "structured",
@@ -15,15 +15,7 @@
   "stem": [
     {
       "type": "text",
-      "text": "At a market the prices of an apple and a pear are in the ratio "
-    },
-    {
-      "type": "inline_math",
-      "latex": "3:5"
-    },
-    {
-      "type": "text",
-      "text": ". Ali buys 4 apples and 3 pears. Ben buys 7 apples and 1 pear. Ali pays 40 cents more than Ben."
+      "text": "A large rectangle is cut into four smaller rectangles by one straight line parallel to its length and one straight line parallel to its width. The top-left small rectangle has area 12 cm², the top-right one 18 cm² and the bottom-left one 30 cm²."
     }
   ],
   "parts": [
@@ -33,7 +25,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Find the price of a pear, in cents."
+          "text": "Find the area of the bottom-right rectangle."
         }
       ],
       "marks": 3,
@@ -42,12 +34,18 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "200",
-        "canonical_latex": "200",
+        "canonical_answer": "45",
+        "canonical_latex": "45",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
-        "unit": null
+        "unit": {
+          "canonical": "cm²",
+          "accepted": [
+            "cm²"
+          ],
+          "required": false
+        }
       },
       "hints": [
         {
@@ -55,23 +53,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Let an apple cost "
-            },
-            {
-              "type": "inline_math",
-              "latex": "3k"
-            },
-            {
-              "type": "text",
-              "text": " cents and a pear "
-            },
-            {
-              "type": "inline_math",
-              "latex": "5k"
-            },
-            {
-              "type": "text",
-              "text": " cents."
+              "text": "The two top rectangles have the same height. What does the ratio of their areas tell you?"
             }
           ]
         },
@@ -80,23 +62,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Ali pays "
-            },
-            {
-              "type": "inline_math",
-              "latex": "27k"
-            },
-            {
-              "type": "text",
-              "text": " and Ben pays "
-            },
-            {
-              "type": "inline_math",
-              "latex": "26k"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": "The two bottom rectangles have the same widths as the two top ones."
             }
           ]
         }
@@ -109,19 +75,11 @@
           "content": [
             {
               "type": "text",
-              "text": "Ali: "
+              "text": "The top rectangles share a height, so their widths are in the ratio "
             },
             {
               "type": "inline_math",
-              "latex": "12k+15k=27k"
-            },
-            {
-              "type": "text",
-              "text": ". Ben: "
-            },
-            {
-              "type": "inline_math",
-              "latex": "21k+5k=26k"
+              "latex": "12:18=2:3"
             },
             {
               "type": "text",
@@ -135,8 +93,16 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "27k-26k=40\\;\\Rightarrow\\;k=40"
+              "type": "text",
+              "text": "The bottom rectangles share a height and have the same widths, so their areas are also in the ratio "
+            },
+            {
+              "type": "inline_math",
+              "latex": "2:3"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -146,8 +112,12 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "5\\times40=200"
+              "type": "inline_math",
+              "latex": "30\\times\\frac{3}{2}=45"
+            },
+            {
+              "type": "text",
+              "text": " cm²"
             }
           ]
         }
@@ -159,39 +129,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Later the price of an apple rises by "
-        },
-        {
-          "type": "inline_math",
-          "latex": "x"
-        },
-        {
-          "type": "text",
-          "text": " cents and the price of a pear falls by "
-        },
-        {
-          "type": "inline_math",
-          "latex": "x"
-        },
-        {
-          "type": "text",
-          "text": " cents. The ratio of the prices becomes "
-        },
-        {
-          "type": "inline_math",
-          "latex": "9:11"
-        },
-        {
-          "type": "text",
-          "text": ". Find "
-        },
-        {
-          "type": "inline_math",
-          "latex": "x"
-        },
-        {
-          "type": "text",
-          "text": "."
+          "text": "All the sides of the four small rectangles are whole numbers of centimetres. Find the smallest possible perimeter of the large rectangle."
         }
       ],
       "marks": 3,
@@ -200,12 +138,18 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "24",
-        "canonical_latex": "24",
+        "canonical_answer": "44",
+        "canonical_latex": "44",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
-        "unit": null
+        "unit": {
+          "canonical": "cm",
+          "accepted": [
+            "cm"
+          ],
+          "required": false
+        }
       },
       "hints": [
         {
@@ -213,7 +157,15 @@
           "content": [
             {
               "type": "text",
-              "text": "An apple was 120 cents and a pear 200 cents."
+              "text": "The left-hand width must divide both 12 and 30. The right-hand width is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{3}{2}"
+            },
+            {
+              "type": "text",
+              "text": " of the left-hand width."
             }
           ]
         },
@@ -222,15 +174,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Solve "
-            },
-            {
-              "type": "inline_math",
-              "latex": "11(120+x)=9(200-x)"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": "List the possible left-hand widths, then work out the whole rectangle for each."
             }
           ]
         }
@@ -242,8 +186,40 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "11(120+x)=9(200-x)"
+              "type": "text",
+              "text": "The left width "
+            },
+            {
+              "type": "inline_math",
+              "latex": "w"
+            },
+            {
+              "type": "text",
+              "text": " divides 12 and 30, so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "w"
+            },
+            {
+              "type": "text",
+              "text": " is 1, 2, 3 or 6; the right width "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{3}{2}w"
+            },
+            {
+              "type": "text",
+              "text": " must be whole, so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "w=2"
+            },
+            {
+              "type": "text",
+              "text": " or 6."
             }
           ]
         },
@@ -253,8 +229,20 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "1320+11x=1800-9x"
+              "type": "inline_math",
+              "latex": "w=2"
+            },
+            {
+              "type": "text",
+              "text": ": widths 2 and 3, heights 6 and 15, a 5 by 21 rectangle. "
+            },
+            {
+              "type": "inline_math",
+              "latex": "w=6"
+            },
+            {
+              "type": "text",
+              "text": ": widths 6 and 9, heights 2 and 5, a 15 by 7 rectangle."
             }
           ]
         },
@@ -264,8 +252,8 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "20x=480\\;\\Rightarrow\\;x=24"
+              "type": "text",
+              "text": "Perimeters 52 cm and 44 cm: the smallest is 44 cm."
             }
           ]
         }
@@ -277,7 +265,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "At the new prices, how many pears cost the same as 11 apples?"
+          "text": "Find the greatest possible perimeter of the large rectangle."
         }
       ],
       "marks": 1,
@@ -286,12 +274,18 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "9",
-        "canonical_latex": "9",
+        "canonical_answer": "52",
+        "canonical_latex": "52",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
-        "unit": null
+        "unit": {
+          "canonical": "cm",
+          "accepted": [
+            "cm"
+          ],
+          "required": false
+        }
       },
       "hints": [
         {
@@ -299,15 +293,7 @@
           "content": [
             {
               "type": "text",
-              "text": "The new prices are in the ratio "
-            },
-            {
-              "type": "inline_math",
-              "latex": "9:11"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": "Use the possibilities you listed in part (b)."
             }
           ]
         },
@@ -316,15 +302,7 @@
           "content": [
             {
               "type": "text",
-              "text": "11 apples cost "
-            },
-            {
-              "type": "inline_math",
-              "latex": "11\\times9"
-            },
-            {
-              "type": "text",
-              "text": " parts."
+              "text": "There are only two."
             }
           ]
         }
@@ -332,16 +310,12 @@
       "solution": [
         {
           "position": 1,
-          "mark_type": "B",
+          "mark_type": "A",
           "mark_value": 1,
           "content": [
             {
-              "type": "inline_math",
-              "latex": "11\\times144=1584=9\\times176"
-            },
-            {
               "type": "text",
-              "text": ", so 9 pears."
+              "text": "52 cm"
             }
           ]
         }
@@ -360,6 +334,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten on 20 Dec 2026 (stage 3) to be a genuine d4/d5; needs re-approval before publishing."
   }
 }

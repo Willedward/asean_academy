@@ -7,7 +7,7 @@
   "school_level": "secondary_1",
   "topic_code": "N2",
   "primary_outcome": "2.1",
-  "title": "A ratio hidden in another ratio",
+  "title": "Ratios of pairs",
   "difficulty": 4,
   "calculator_allowed": false,
   "question_type": "structured",
@@ -15,11 +15,19 @@
   "stem": [
     {
       "type": "text",
-      "text": "The numbers "
+      "text": "Three positive numbers "
     },
     {
       "type": "inline_math",
-      "latex": "x"
+      "latex": "a"
+    },
+    {
+      "type": "text",
+      "text": ", "
+    },
+    {
+      "type": "inline_math",
+      "latex": "b"
     },
     {
       "type": "text",
@@ -27,15 +35,15 @@
     },
     {
       "type": "inline_math",
-      "latex": "y"
+      "latex": "c"
     },
     {
       "type": "text",
-      "text": " are positive, and "
+      "text": " satisfy "
     },
     {
       "type": "inline_math",
-      "latex": "(2x+3y):(4x-y)=9:4"
+      "latex": "(a+b):(b+c):(c+a)=\\frac{1}{2}:\\frac{2}{3}:\\frac{3}{4}"
     },
     {
       "type": "text",
@@ -53,7 +61,7 @@
         },
         {
           "type": "inline_math",
-          "latex": "x:y"
+          "latex": "a:b:c"
         },
         {
           "type": "text",
@@ -66,15 +74,15 @@
       "response": {
         "type": "algebraic_expression",
         "comparison_mode": "exact_ratio",
-        "canonical_expression": "3:4",
-        "canonical_latex": "3:4",
+        "canonical_expression": "7:5:11",
+        "canonical_latex": "7:5:11",
         "variables": [],
         "domain_constraints": [
           "positive ratio terms"
         ],
         "accepted_equivalents": [],
         "checker_config": {
-          "terms": 2,
+          "terms": 3,
           "require_simplest_integer_terms": true
         }
       },
@@ -84,15 +92,31 @@
           "content": [
             {
               "type": "text",
-              "text": "Cross-multiply: "
+              "text": "Write the ratio with whole numbers first. What do you get if you add "
             },
             {
               "type": "inline_math",
-              "latex": "4(2x+3y)=9(4x-y)"
+              "latex": "a+b"
             },
             {
               "type": "text",
-              "text": "."
+              "text": ", "
+            },
+            {
+              "type": "inline_math",
+              "latex": "b+c"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "c+a"
+            },
+            {
+              "type": "text",
+              "text": "?"
             }
           ]
         },
@@ -101,23 +125,15 @@
           "content": [
             {
               "type": "text",
-              "text": "Collect the "
+              "text": "Adding all three gives "
             },
             {
               "type": "inline_math",
-              "latex": "x"
+              "latex": "2(a+b+c)"
             },
             {
               "type": "text",
-              "text": " terms on one side and the "
-            },
-            {
-              "type": "inline_math",
-              "latex": "y"
-            },
-            {
-              "type": "text",
-              "text": " terms on the other."
+              "text": ". Then take away each pair to find the third number."
             }
           ]
         }
@@ -129,8 +145,16 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "8x+12y=36x-9y"
+              "type": "text",
+              "text": "Multiply by 12: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "(a+b):(b+c):(c+a)=6:8:9"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -140,8 +164,24 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "21y=28x"
+              "type": "text",
+              "text": "Adding, "
+            },
+            {
+              "type": "inline_math",
+              "latex": "2(a+b+c)=23"
+            },
+            {
+              "type": "text",
+              "text": " parts, so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "a+b+c=11.5"
+            },
+            {
+              "type": "text",
+              "text": " parts."
             }
           ]
         },
@@ -151,8 +191,36 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "x:y=21:28=3:4"
+              "type": "inline_math",
+              "latex": "c=11.5-6=5.5"
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "inline_math",
+              "latex": "a=11.5-8=3.5"
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "inline_math",
+              "latex": "b=11.5-9=2.5"
+            },
+            {
+              "type": "text",
+              "text": ", so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "a:b:c=7:5:11"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         }
@@ -168,7 +236,7 @@
         },
         {
           "type": "inline_math",
-          "latex": "(5x-y):(x+3y)"
+          "latex": "(b+c-a):(a+b+c)"
         },
         {
           "type": "text",
@@ -181,8 +249,8 @@
       "response": {
         "type": "algebraic_expression",
         "comparison_mode": "exact_ratio",
-        "canonical_expression": "11:15",
-        "canonical_latex": "11:15",
+        "canonical_expression": "9:23",
+        "canonical_latex": "9:23",
         "variables": [],
         "domain_constraints": [
           "positive ratio terms"
@@ -199,31 +267,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Put "
-            },
-            {
-              "type": "inline_math",
-              "latex": "x=3"
-            },
-            {
-              "type": "text",
-              "text": " and "
-            },
-            {
-              "type": "inline_math",
-              "latex": "y=4"
-            },
-            {
-              "type": "text",
-              "text": " (any numbers in the ratio "
-            },
-            {
-              "type": "inline_math",
-              "latex": "3:4"
-            },
-            {
-              "type": "text",
-              "text": " will do)."
+              "text": "Use your answer to part (a)."
             }
           ]
         },
@@ -232,11 +276,27 @@
           "content": [
             {
               "type": "text",
-              "text": "Simplify "
+              "text": "Take "
             },
             {
               "type": "inline_math",
-              "latex": "(15-4):(3+12)"
+              "latex": "a=7"
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "inline_math",
+              "latex": "b=5"
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "inline_math",
+              "latex": "c=11"
             },
             {
               "type": "text",
@@ -252,8 +312,20 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "(15-4):(3+12)=11:15"
+              "type": "inline_math",
+              "latex": "b+c-a=5+11-7=9"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "a+b+c=23"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -263,8 +335,8 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "11:15"
+              "type": "inline_math",
+              "latex": "9:23"
             }
           ]
         }
@@ -283,6 +355,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten on 20 Dec 2026 (stage 3) to be a genuine d4/d5; needs re-approval before publishing."
   }
 }

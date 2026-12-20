@@ -7,7 +7,7 @@
   "school_level": "secondary_1",
   "topic_code": "N2",
   "primary_outcome": "2.1",
-  "title": "Shares in a fraction ratio",
+  "title": "Shares compared with the rest",
   "difficulty": 4,
   "calculator_allowed": false,
   "question_type": "structured",
@@ -15,15 +15,23 @@
   "stem": [
     {
       "type": "text",
-      "text": "Three friends share some money in the ratio "
+      "text": "Ali, Ben and Cal share some money. Ali gets "
     },
     {
       "type": "inline_math",
-      "latex": "\\frac{1}{2}:\\frac{1}{3}:\\frac{1}{4}"
+      "latex": "\\frac{1}{2}"
     },
     {
       "type": "text",
-      "text": ". The largest share is $45 more than the smallest share."
+      "text": " as much as Ben and Cal together. Ben gets "
+    },
+    {
+      "type": "inline_math",
+      "latex": "\\frac{1}{3}"
+    },
+    {
+      "type": "text",
+      "text": " as much as Ali and Cal together. Cal gets $40 more than Ben."
     }
   ],
   "parts": [
@@ -42,8 +50,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "195",
-        "canonical_latex": "195",
+        "canonical_answer": "240",
+        "canonical_latex": "240",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -61,7 +69,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Multiply each term by 12 to get a whole-number ratio."
+              "text": "If Ali gets 1 part when Ben and Cal get 2 parts, what fraction of the whole does Ali get?"
             }
           ]
         },
@@ -70,15 +78,7 @@
           "content": [
             {
               "type": "text",
-              "text": "The ratio is "
-            },
-            {
-              "type": "inline_math",
-              "latex": "6:4:3"
-            },
-            {
-              "type": "text",
-              "text": ". The difference between the largest and smallest is 3 parts."
+              "text": "Do the same for Ben, then find Cal's fraction of the whole."
             }
           ]
         }
@@ -90,8 +90,16 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "\\frac{1}{2}:\\frac{1}{3}:\\frac{1}{4}=6:4:3"
+              "type": "text",
+              "text": "Ali gets 1 part for every 2 parts of Ben and Cal, so Ali gets "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{1}{3}"
+            },
+            {
+              "type": "text",
+              "text": " of the total."
             }
           ]
         },
@@ -101,20 +109,16 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "inline_math",
-              "latex": "3"
-            },
-            {
               "type": "text",
-              "text": " parts "
+              "text": "Ben gets 1 part for every 3 parts of Ali and Cal, so Ben gets "
             },
             {
               "type": "inline_math",
-              "latex": "=45"
+              "latex": "\\frac{1}{4}"
             },
             {
               "type": "text",
-              "text": "."
+              "text": " of the total."
             }
           ]
         },
@@ -125,15 +129,31 @@
           "content": [
             {
               "type": "text",
-              "text": "1 part "
+              "text": "Cal gets "
             },
             {
               "type": "inline_math",
-              "latex": "=15"
+              "latex": "1-\\frac{1}{3}-\\frac{1}{4}=\\frac{5}{12}"
             },
             {
               "type": "text",
-              "text": "."
+              "text": ", so Cal "
+            },
+            {
+              "type": "inline_math",
+              "latex": "-"
+            },
+            {
+              "type": "text",
+              "text": " Ben "
+            },
+            {
+              "type": "inline_math",
+              "latex": "=\\frac{5}{12}-\\frac{3}{12}=\\frac{1}{6}"
+            },
+            {
+              "type": "text",
+              "text": " of the total."
             }
           ]
         },
@@ -143,8 +163,12 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "13\\times15=195"
+              "type": "inline_math",
+              "latex": "\\frac{1}{6}"
+            },
+            {
+              "type": "text",
+              "text": " of the total is $40, so the total is $240."
             }
           ]
         }
@@ -156,7 +180,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Find the middle share."
+          "text": "How much does Ali get?"
         }
       ],
       "marks": 1,
@@ -165,8 +189,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "60",
-        "canonical_latex": "60",
+        "canonical_answer": "80",
+        "canonical_latex": "80",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -184,7 +208,7 @@
           "content": [
             {
               "type": "text",
-              "text": "The middle share is 4 parts."
+              "text": "Use the fraction of the total that Ali gets."
             }
           ]
         },
@@ -192,12 +216,16 @@
           "stage": 2,
           "content": [
             {
+              "type": "text",
+              "text": "Ali gets "
+            },
+            {
               "type": "inline_math",
-              "latex": "4\\times15"
+              "latex": "\\frac{1}{3}"
             },
             {
               "type": "text",
-              "text": "."
+              "text": " of the total."
             }
           ]
         }
@@ -205,12 +233,12 @@
       "solution": [
         {
           "position": 1,
-          "mark_type": "B",
+          "mark_type": "A",
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "60"
+              "type": "inline_math",
+              "latex": "\\frac{1}{3}\\times240=\\$80"
             }
           ]
         }
@@ -229,6 +257,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten on 20 Dec 2026 (stage 3) to be a genuine d4/d5; needs re-approval before publishing."
   }
 }

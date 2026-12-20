@@ -7,7 +7,7 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 - Editorial reviewer:
 - Review date:
 
-## n2-l4-019 — Linking two ratios with fractions
+## n2-l4-019 — A will that does not add up
 
 [Open this question in the HTML preview](index.html#n2-l4-019)
 
@@ -29,7 +29,7 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
 
-## n2-l4-021 — Swapping a ratio round
+## n2-l4-021 — Adding beads again and again
 
 [Open this question in the HTML preview](index.html#n2-l4-021)
 
@@ -40,12 +40,12 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
 
-## n2-l5-008 — Red and blue counters
+## n2-l5-008 — Two candles
 
 [Open this question in the HTML preview](index.html#n2-l5-008)
 
 - Outcome: `2.3`
-- Difficulty: `5`
+- Difficulty: `4`
 - Marks: `4`
 - Mathematics decision: `pending`
 - Editorial decision: `pending`

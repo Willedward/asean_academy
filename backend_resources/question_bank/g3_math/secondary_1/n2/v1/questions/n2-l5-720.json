@@ -7,15 +7,15 @@
   "school_level": "secondary_1",
   "topic_code": "N2",
   "primary_outcome": "2.3",
-  "title": "Saving and spending",
-  "difficulty": 5,
+  "title": "Income, spending and saving",
+  "difficulty": 4,
   "calculator_allowed": false,
   "question_type": "structured",
   "status": "draft",
   "stem": [
     {
       "type": "text",
-      "text": "The savings of Jia and Kai are in the ratio "
+      "text": "The monthly incomes of Jia and Kai are in the ratio "
     },
     {
       "type": "inline_math",
@@ -23,15 +23,15 @@
     },
     {
       "type": "text",
-      "text": ". Each of them then saves another $20, and the ratio of their savings becomes "
+      "text": ". The amounts they spend each month are in the ratio "
     },
     {
       "type": "inline_math",
-      "latex": "3:2"
+      "latex": "3:1"
     },
     {
       "type": "text",
-      "text": "."
+      "text": ". Each of them saves $400 a month (income minus spending)."
     }
   ],
   "parts": [
@@ -41,7 +41,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "How much did Jia have at first?"
+          "text": "Find Jia's monthly income."
         }
       ],
       "marks": 3,
@@ -50,8 +50,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "100",
-        "canonical_latex": "100",
+        "canonical_answer": "1000",
+        "canonical_latex": "1000",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -69,11 +69,11 @@
           "content": [
             {
               "type": "text",
-              "text": "Let them have "
+              "text": "Write the incomes as "
             },
             {
               "type": "inline_math",
-              "latex": "5k"
+              "latex": "5x"
             },
             {
               "type": "text",
@@ -81,11 +81,27 @@
             },
             {
               "type": "inline_math",
-              "latex": "3k"
+              "latex": "3x"
             },
             {
               "type": "text",
-              "text": " at first."
+              "text": ", and the spending as "
+            },
+            {
+              "type": "inline_math",
+              "latex": "3y"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "y"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -94,15 +110,31 @@
           "content": [
             {
               "type": "text",
-              "text": "Solve "
+              "text": "Their savings are equal. What does "
             },
             {
               "type": "inline_math",
-              "latex": "2(5k+20)=3(3k+20)"
+              "latex": "5x-3y=3x-y"
             },
             {
               "type": "text",
-              "text": "."
+              "text": " tell you about "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "y"
+            },
+            {
+              "type": "text",
+              "text": "?"
             }
           ]
         }
@@ -114,8 +146,32 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "10k+40=9k+60"
+              "type": "text",
+              "text": "Equal savings: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "5x-3y=3x-y"
+            },
+            {
+              "type": "text",
+              "text": ", so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "2x=2y"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x=y"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -125,8 +181,24 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "k=20"
+              "type": "text",
+              "text": "Kai saves "
+            },
+            {
+              "type": "inline_math",
+              "latex": "3x-x=2x=400"
+            },
+            {
+              "type": "text",
+              "text": ", so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x=200"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -136,8 +208,16 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "5\\times20=100"
+              "type": "text",
+              "text": "Jia's income is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "5\\times200=\\$1000"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         }
@@ -149,39 +229,23 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Jia then spends "
+          "text": "In a later year, their monthly incomes are in the ratio "
         },
         {
           "type": "inline_math",
-          "latex": "\\frac{1}{4}"
+          "latex": "4:3"
         },
         {
           "type": "text",
-          "text": " of her savings, and Kai spends "
+          "text": " and their monthly spending in the ratio "
         },
         {
           "type": "inline_math",
-          "latex": "y"
+          "latex": "5:3"
         },
         {
           "type": "text",
-          "text": " dollars. The ratio of Jia's savings to Kai's becomes "
-        },
-        {
-          "type": "inline_math",
-          "latex": "5:2"
-        },
-        {
-          "type": "text",
-          "text": ". Find "
-        },
-        {
-          "type": "inline_math",
-          "latex": "y"
-        },
-        {
-          "type": "text",
-          "text": "."
+          "text": ". Each of them now saves $300 a month. Find Jia's monthly income in that year."
         }
       ],
       "marks": 3,
@@ -190,102 +254,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "44",
-        "canonical_latex": "44",
-        "accepted_answers": [],
-        "absolute_tolerance": null,
-        "rounding_precision": null,
-        "unit": null
-      },
-      "hints": [
-        {
-          "stage": 1,
-          "content": [
-            {
-              "type": "text",
-              "text": "Before spending, Jia has 120 and Kai has 80. Jia keeps "
-            },
-            {
-              "type": "inline_math",
-              "latex": "\\frac{3}{4}\\times120"
-            },
-            {
-              "type": "text",
-              "text": "."
-            }
-          ]
-        },
-        {
-          "stage": 2,
-          "content": [
-            {
-              "type": "text",
-              "text": "Solve "
-            },
-            {
-              "type": "inline_math",
-              "latex": "2\\times90=5(80-y)"
-            },
-            {
-              "type": "text",
-              "text": "."
-            }
-          ]
-        }
-      ],
-      "solution": [
-        {
-          "position": 1,
-          "mark_type": "M",
-          "mark_value": 1,
-          "content": [
-            {
-              "type": "text",
-              "text": "Jia keeps 90."
-            }
-          ]
-        },
-        {
-          "position": 2,
-          "mark_type": "M",
-          "mark_value": 1,
-          "content": [
-            {
-              "type": "display_math",
-              "latex": "180=400-5y"
-            }
-          ]
-        },
-        {
-          "position": 3,
-          "mark_type": "A",
-          "mark_value": 1,
-          "content": [
-            {
-              "type": "display_math",
-              "latex": "y=44"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "position": 3,
-      "label": "c",
-      "prompt": [
-        {
-          "type": "text",
-          "text": "How much do they have left altogether?"
-        }
-      ],
-      "marks": 1,
-      "primary_outcome": "2.3",
-      "secondary_outcomes": [],
-      "response": {
-        "type": "numeric",
-        "comparison_mode": "exact_numeric",
-        "canonical_answer": "126",
-        "canonical_latex": "126",
+        "canonical_answer": "800",
+        "canonical_latex": "800",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -303,11 +273,35 @@
           "content": [
             {
               "type": "text",
-              "text": "Kai has "
+              "text": "Use the same method as in part (a), with incomes "
             },
             {
               "type": "inline_math",
-              "latex": "80-44"
+              "latex": "4x"
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "inline_math",
+              "latex": "3x"
+            },
+            {
+              "type": "text",
+              "text": " and spending "
+            },
+            {
+              "type": "inline_math",
+              "latex": "5y"
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "inline_math",
+              "latex": "3y"
             },
             {
               "type": "text",
@@ -320,7 +314,23 @@
           "content": [
             {
               "type": "text",
-              "text": "Add Jia's 90."
+              "text": "Equal savings give a link between "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "y"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         }
@@ -328,12 +338,156 @@
       "solution": [
         {
           "position": 1,
-          "mark_type": "B",
+          "mark_type": "M",
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "90+36=126"
+              "type": "inline_math",
+              "latex": "4x-5y=3x-3y"
+            },
+            {
+              "type": "text",
+              "text": ", so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x=2y"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Kai saves "
+            },
+            {
+              "type": "inline_math",
+              "latex": "3x-3y=6y-3y=3y=300"
+            },
+            {
+              "type": "text",
+              "text": ", so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "y=100"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x=200"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "mark_type": "A",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Jia's income is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "4\\times200=\\$800"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "position": 3,
+      "label": "c",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "In that later year, how much does Kai spend each month?"
+        }
+      ],
+      "marks": 1,
+      "primary_outcome": "2.3",
+      "secondary_outcomes": [],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "300",
+        "canonical_latex": "300",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": {
+          "canonical": "$",
+          "accepted": [
+            "$"
+          ],
+          "required": false
+        }
+      },
+      "hints": [
+        {
+          "stage": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Kai's spending is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "3y"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Use your value of "
+            },
+            {
+              "type": "inline_math",
+              "latex": "y"
+            },
+            {
+              "type": "text",
+              "text": " from part (b)."
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "mark_type": "A",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "inline_math",
+              "latex": "3\\times100=\\$300"
             }
           ]
         }
@@ -352,6 +506,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten on 20 Dec 2026 (stage 3) to be a genuine d4/d5; needs re-approval before publishing."
   }
 }

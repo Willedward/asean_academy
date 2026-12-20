@@ -7,7 +7,7 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 - Editorial reviewer:
 - Review date:
 
-## n2-l4-701 — Scaling a recipe
+## n2-l4-701 — Which ingredient runs out
 
 [Open this question in the HTML preview](index.html#n2-l4-701)
 
@@ -29,7 +29,7 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
 
-## n2-l4-703 — Changing a rectangle
+## n2-l4-703 — Swapping fruit
 
 [Open this question in the HTML preview](index.html#n2-l4-703)
 

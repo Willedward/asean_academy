@@ -7,7 +7,7 @@
   "school_level": "secondary_1",
   "topic_code": "N2",
   "primary_outcome": "2.3",
-  "title": "Recovering an original total from a changed ratio",
+  "title": "Glasses in a club",
   "difficulty": 4,
   "calculator_allowed": false,
   "question_type": "structured",
@@ -20,7 +20,31 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Ali and Bala have money in the ratio 3:5. Ali receives S$24 and Bala spends S$16. Their new ratio is 3:4. Find the total amount of money they had originally, in dollars."
+          "text": "In a club the ratio of boys to girls is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "5:3"
+        },
+        {
+          "type": "text",
+          "text": ". Exactly "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{2}{7}"
+        },
+        {
+          "type": "text",
+          "text": " of the boys and exactly "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{4}{9}"
+        },
+        {
+          "type": "text",
+          "text": " of the girls wear glasses. The club has fewer than 300 members. How many members wear glasses?"
         }
       ],
       "marks": 4,
@@ -29,8 +53,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "384",
-        "canonical_latex": "384",
+        "canonical_answer": "58",
+        "canonical_latex": "58",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -42,7 +66,23 @@
           "content": [
             {
               "type": "text",
-              "text": "Represent the original amounts as 3k and 5k."
+              "text": "The numbers of boys and girls must be whole, and so must "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{2}{7}"
+            },
+            {
+              "type": "text",
+              "text": " of the boys and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{4}{9}"
+            },
+            {
+              "type": "text",
+              "text": " of the girls."
             }
           ]
         },
@@ -51,7 +91,31 @@
           "content": [
             {
               "type": "text",
-              "text": "Use (3k + 24)/(5k - 16) = 3/4 and solve for k before finding the original total."
+              "text": "Write the boys as "
+            },
+            {
+              "type": "inline_math",
+              "latex": "5k"
+            },
+            {
+              "type": "text",
+              "text": " and the girls as "
+            },
+            {
+              "type": "inline_math",
+              "latex": "3k"
+            },
+            {
+              "type": "text",
+              "text": ". What must "
+            },
+            {
+              "type": "inline_math",
+              "latex": "k"
+            },
+            {
+              "type": "text",
+              "text": " be a multiple of?"
             }
           ]
         }
@@ -59,47 +123,103 @@
       "solution": [
         {
           "position": 1,
+          "mark_type": "M",
+          "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "\\frac{3k+24}{5k-16}=\\frac34"
+              "type": "text",
+              "text": "Boys "
+            },
+            {
+              "type": "inline_math",
+              "latex": "=5k"
+            },
+            {
+              "type": "text",
+              "text": " must be a multiple of 7, so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "k"
+            },
+            {
+              "type": "text",
+              "text": " is a multiple of 7."
             }
-          ],
-          "mark_type": "M",
-          "mark_value": 1
+          ]
         },
         {
           "position": 2,
+          "mark_type": "M",
+          "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "12k+96=15k-48"
+              "type": "text",
+              "text": "Girls "
+            },
+            {
+              "type": "inline_math",
+              "latex": "=3k"
+            },
+            {
+              "type": "text",
+              "text": " must be a multiple of 9, so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "k"
+            },
+            {
+              "type": "text",
+              "text": " is a multiple of 3."
             }
-          ],
-          "mark_type": "M",
-          "mark_value": 1
+          ]
         },
         {
           "position": 3,
+          "mark_type": "M",
+          "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "k=48"
+              "type": "text",
+              "text": "So "
+            },
+            {
+              "type": "inline_math",
+              "latex": "k"
+            },
+            {
+              "type": "text",
+              "text": " is a multiple of 21, and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "8k<300"
+            },
+            {
+              "type": "text",
+              "text": " gives "
+            },
+            {
+              "type": "inline_math",
+              "latex": "k=21"
+            },
+            {
+              "type": "text",
+              "text": ": 105 boys and 63 girls."
             }
-          ],
-          "mark_type": "M",
-          "mark_value": 1
+          ]
         },
         {
           "position": 4,
+          "mark_type": "A",
+          "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "3k+5k=8(48)=384"
+              "type": "inline_math",
+              "latex": "\\frac{2}{7}\\times105+\\frac{4}{9}\\times63=30+28=58"
             }
-          ],
-          "mark_type": "A",
-          "mark_value": 1
+          ]
         }
       ]
     }
@@ -117,6 +237,6 @@
     "authored_by": "OpenAI Codex",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": "Calculator flag corrected to not allowed on 20 Dec 2026; needs re-approval before publishing again."
+    "review_notes": "Rewritten on 20 Dec 2026 (stage 3) to be a genuine d4/d5; needs re-approval before publishing."
   }
 }

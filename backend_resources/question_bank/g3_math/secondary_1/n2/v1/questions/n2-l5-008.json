@@ -7,8 +7,8 @@
   "school_level": "secondary_1",
   "topic_code": "N2",
   "primary_outcome": "2.3",
-  "title": "Red and blue counters",
-  "difficulty": 5,
+  "title": "Two candles",
+  "difficulty": 4,
   "calculator_allowed": false,
   "question_type": "structured",
   "status": "draft",
@@ -20,31 +20,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "A bag holds red and blue counters in the ratio "
-        },
-        {
-          "type": "inline_math",
-          "latex": "4:5"
-        },
-        {
-          "type": "text",
-          "text": ". One quarter of the red counters are taken out and 10 blue counters are put in. The ratio of red to blue counters is now "
-        },
-        {
-          "type": "inline_math",
-          "latex": "1:2"
-        },
-        {
-          "type": "text",
-          "text": ". How many red counters must now be put in to make the ratio of red to blue "
-        },
-        {
-          "type": "inline_math",
-          "latex": "2:3"
-        },
-        {
-          "type": "text",
-          "text": "?"
+          "text": "Two candles are the same length. The first burns away completely in 4 hours and the second in 6 hours, each burning at a steady rate. They are lit at the same time. After how many hours is the length of the second candle twice the length of the first?"
         }
       ],
       "marks": 4,
@@ -53,12 +29,18 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "10",
-        "canonical_latex": "10",
+        "canonical_answer": "3",
+        "canonical_latex": "3",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
-        "unit": null
+        "unit": {
+          "canonical": "hours",
+          "accepted": [
+            "hours"
+          ],
+          "required": false
+        }
       },
       "hints": [
         {
@@ -66,39 +48,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Let there be "
-            },
-            {
-              "type": "inline_math",
-              "latex": "4k"
-            },
-            {
-              "type": "text",
-              "text": " red and "
-            },
-            {
-              "type": "inline_math",
-              "latex": "5k"
-            },
-            {
-              "type": "text",
-              "text": " blue at first. After the changes there are "
-            },
-            {
-              "type": "inline_math",
-              "latex": "3k"
-            },
-            {
-              "type": "text",
-              "text": " red and "
-            },
-            {
-              "type": "inline_math",
-              "latex": "5k+10"
-            },
-            {
-              "type": "text",
-              "text": " blue."
+              "text": "You do not need the actual length. Think of each length as a fraction of the starting length."
             }
           ]
         },
@@ -107,23 +57,23 @@
           "content": [
             {
               "type": "text",
-              "text": "Solve "
+              "text": "After "
             },
             {
               "type": "inline_math",
-              "latex": "2(3k)=5k+10"
+              "latex": "t"
             },
             {
               "type": "text",
-              "text": ", then work out how many red counters are needed for "
+              "text": " hours, the first candle has "
             },
             {
               "type": "inline_math",
-              "latex": "2:3"
+              "latex": "1-\\frac{t}{4}"
             },
             {
               "type": "text",
-              "text": "."
+              "text": " of its length left."
             }
           ]
         }
@@ -135,8 +85,32 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "2\\times3k=5k+10\\;\\Rightarrow\\;k=10"
+              "type": "text",
+              "text": "After "
+            },
+            {
+              "type": "inline_math",
+              "latex": "t"
+            },
+            {
+              "type": "text",
+              "text": " hours the lengths left are "
+            },
+            {
+              "type": "inline_math",
+              "latex": "1-\\frac{t}{4}"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "1-\\frac{t}{6}"
+            },
+            {
+              "type": "text",
+              "text": " of the starting length."
             }
           ]
         },
@@ -146,8 +120,8 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "text",
-              "text": "Now there are 30 red and 60 blue."
+              "type": "display_math",
+              "latex": "1-\\frac{t}{6}=2\\left(1-\\frac{t}{4}\\right)=2-\\frac{t}{2}"
             }
           ]
         },
@@ -158,7 +132,7 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "\\frac{30+x}{60}=\\frac{2}{3}"
+              "latex": "\\frac{t}{2}-\\frac{t}{6}=1,\\quad\\frac{t}{3}=1"
             }
           ]
         },
@@ -168,8 +142,12 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "x=10"
+              "type": "inline_math",
+              "latex": "t=3"
+            },
+            {
+              "type": "text",
+              "text": " hours"
             }
           ]
         }
@@ -188,6 +166,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten on 20 Dec 2026 (stage 3) to be a genuine d4/d5; needs re-approval before publishing."
   }
 }

@@ -7,7 +7,7 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 - Editorial reviewer:
 - Review date:
 
-## n2-l4-715 — A ratio hidden in another ratio
+## n2-l4-715 — Ratios of pairs
 
 [Open this question in the HTML preview](index.html#n2-l4-715)
 
@@ -29,7 +29,7 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
 
-## n2-l4-717 — Sharing a prize three ways
+## n2-l4-717 — Mean marks of boys and girls
 
 [Open this question in the HTML preview](index.html#n2-l4-717)
 
@@ -51,7 +51,7 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
 
-## n2-l4-719 — Passing a test
+## n2-l4-719 — As many boys as girls failed
 
 [Open this question in the HTML preview](index.html#n2-l4-719)
 
@@ -62,23 +62,23 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
 
-## n2-l5-720 — Saving and spending
+## n2-l5-720 — Income, spending and saving
 
 [Open this question in the HTML preview](index.html#n2-l5-720)
 
 - Outcome: `2.3`
-- Difficulty: `5`
+- Difficulty: `4`
 - Marks: `7`
 - Mathematics decision: `pending`
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
 
-## n2-l5-721 — Pouring between tanks
+## n2-l5-721 — Three runners
 
 [Open this question in the HTML preview](index.html#n2-l5-721)
 
 - Outcome: `2.3`
-- Difficulty: `5`
+- Difficulty: `4`
 - Marks: `7`
 - Mathematics decision: `pending`
 - Editorial decision: `pending`

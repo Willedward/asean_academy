@@ -7,7 +7,7 @@
   "school_level": "secondary_1",
   "topic_code": "N2",
   "primary_outcome": "2.3",
-  "title": "Sharing a prize three ways",
+  "title": "Mean marks of boys and girls",
   "difficulty": 4,
   "calculator_allowed": false,
   "question_type": "structured",
@@ -15,23 +15,23 @@
   "stem": [
     {
       "type": "text",
-      "text": "A prize is shared by Gita, Hana and Ira. The ratio of Gita's share to Hana's is "
+      "text": "In a class, the ratio of the number of boys to the number of girls is "
     },
     {
       "type": "inline_math",
-      "latex": "3:4"
+      "latex": "3:2"
     },
     {
       "type": "text",
-      "text": ", and the ratio of Hana's share to Ira's is "
+      "text": ". In a test, the ratio of the boys' mean mark to the girls' mean mark is "
     },
     {
       "type": "inline_math",
-      "latex": "6:5"
+      "latex": "5:6"
     },
     {
       "type": "text",
-      "text": ". Ira gets $60 less than Hana."
+      "text": ". The mean mark of the whole class is 54."
     }
   ],
   "parts": [
@@ -41,7 +41,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Find the total prize."
+          "text": "Find the girls' mean mark."
         }
       ],
       "marks": 3,
@@ -50,18 +50,12 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "930",
-        "canonical_latex": "930",
+        "canonical_answer": "60",
+        "canonical_latex": "60",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
-        "unit": {
-          "canonical": "$",
-          "accepted": [
-            "$"
-          ],
-          "required": false
-        }
+        "unit": null
       },
       "hints": [
         {
@@ -69,23 +63,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Make Hana's terms match: "
-            },
-            {
-              "type": "inline_math",
-              "latex": "3:4=9:12"
-            },
-            {
-              "type": "text",
-              "text": " and "
-            },
-            {
-              "type": "inline_math",
-              "latex": "6:5=12:10"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": "The class mean depends only on the ratios. Imagine a group of 3 boys and 2 girls."
             }
           ]
         },
@@ -94,15 +72,23 @@
           "content": [
             {
               "type": "text",
-              "text": "So the shares are "
+              "text": "Call the means "
             },
             {
               "type": "inline_math",
-              "latex": "9:12:10"
+              "latex": "5t"
             },
             {
               "type": "text",
-              "text": ". Hana and Ira differ by 2 parts."
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "6t"
+            },
+            {
+              "type": "text",
+              "text": ". Find the total marks of the group of 5."
             }
           ]
         }
@@ -114,8 +100,32 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "G:H:I=9:12:10"
+              "type": "text",
+              "text": "A group of 3 boys (mean "
+            },
+            {
+              "type": "inline_math",
+              "latex": "5t"
+            },
+            {
+              "type": "text",
+              "text": ") and 2 girls (mean "
+            },
+            {
+              "type": "inline_math",
+              "latex": "6t"
+            },
+            {
+              "type": "text",
+              "text": ") has total "
+            },
+            {
+              "type": "inline_math",
+              "latex": "15t+12t=27t"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -126,19 +136,19 @@
           "content": [
             {
               "type": "text",
-              "text": "2 parts "
+              "text": "Its mean is "
             },
             {
               "type": "inline_math",
-              "latex": "=60"
+              "latex": "\\frac{27t}{5}=54"
             },
             {
               "type": "text",
-              "text": ", so 1 part "
+              "text": ", so "
             },
             {
               "type": "inline_math",
-              "latex": "=30"
+              "latex": "t=10"
             },
             {
               "type": "text",
@@ -152,8 +162,8 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "31\\times30=930"
+              "type": "text",
+              "text": "The girls' mean mark is 60."
             }
           ]
         }
@@ -165,7 +175,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Find the ratio of Gita's share to Ira's share, in its simplest form."
+          "text": "Find the ratio of the total of the boys' marks to the total of the girls' marks, in its simplest form."
         }
       ],
       "marks": 2,
@@ -174,8 +184,8 @@
       "response": {
         "type": "algebraic_expression",
         "comparison_mode": "exact_ratio",
-        "canonical_expression": "9:10",
-        "canonical_latex": "9:10",
+        "canonical_expression": "5:4",
+        "canonical_latex": "5:4",
         "variables": [],
         "domain_constraints": [
           "positive ratio terms"
@@ -192,15 +202,23 @@
           "content": [
             {
               "type": "text",
-              "text": "Use the combined ratio "
+              "text": "Total marks "
             },
             {
               "type": "inline_math",
-              "latex": "9:12:10"
+              "latex": "="
             },
             {
               "type": "text",
-              "text": "."
+              "text": " number of pupils "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\times"
+            },
+            {
+              "type": "text",
+              "text": " mean mark."
             }
           ]
         },
@@ -209,7 +227,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Pick out the first and last terms."
+              "text": "Use 3 boys and 2 girls again."
             }
           ]
         }
@@ -222,7 +240,23 @@
           "content": [
             {
               "type": "text",
-              "text": "Gita 270, Ira 300."
+              "text": "Boys: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "3\\times50=150"
+            },
+            {
+              "type": "text",
+              "text": "; girls: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "2\\times60=120"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -232,8 +266,8 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "9:10"
+              "type": "inline_math",
+              "latex": "150:120=5:4"
             }
           ]
         }
@@ -252,6 +286,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten on 20 Dec 2026 (stage 3) to be a genuine d4/d5; needs re-approval before publishing."
   }
 }
