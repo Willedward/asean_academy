@@ -8,7 +8,7 @@
     "school_level": "secondary_2",
     "topic_code": "G5",
     "primary_outcome": "5.6",
-    "title": "A sphere cut in half",
+    "title": "A cone inside a sphere",
     "difficulty": 4,
     "calculator_allowed": false,
     "question_type": "structured",
@@ -16,7 +16,7 @@
     "stem": [
       {
         "type": "text",
-        "text": "The volume of a solid sphere, in cm³, is twice its surface area, in cm²."
+        "text": "A solid cone has base radius 8 cm and height 16 cm. Its vertex and the whole circle of its base lie on the surface of a sphere."
       }
     ],
     "parts": [
@@ -35,8 +35,8 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "6",
-          "canonical_latex": "6",
+          "canonical_answer": "10",
+          "canonical_latex": "10",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
@@ -54,15 +54,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Set "
-              },
-              {
-                "type": "inline_math",
-                "latex": "\\frac{4}{3}\\pi r^3=2\\times4\\pi r^2"
-              },
-              {
-                "type": "text",
-                "text": "."
+                "text": "Draw the cross-section through the vertex and the centre of the base. The centre of the sphere lies on the cone's axis."
               }
             ]
           },
@@ -71,15 +63,23 @@
             "content": [
               {
                 "type": "text",
-                "text": "Divide both sides by "
+                "text": "If the sphere's radius is "
               },
               {
                 "type": "inline_math",
-                "latex": "\\pi r^2"
+                "latex": "R"
               },
               {
                 "type": "text",
-                "text": "."
+                "text": ", its centre is "
+              },
+              {
+                "type": "inline_math",
+                "latex": "16-R"
+              },
+              {
+                "type": "text",
+                "text": " cm above the centre of the base. Join the centre to the edge of the base."
               }
             ]
           }
@@ -89,8 +89,32 @@
             "position": 1,
             "content": [
               {
-                "type": "display_math",
-                "latex": "\\frac{4}{3}\\pi r^3=8\\pi r^2"
+                "type": "text",
+                "text": "The centre "
+              },
+              {
+                "type": "inline_math",
+                "latex": "O"
+              },
+              {
+                "type": "text",
+                "text": " of the sphere is on the axis, "
+              },
+              {
+                "type": "inline_math",
+                "latex": "R"
+              },
+              {
+                "type": "text",
+                "text": " cm below the vertex, so "
+              },
+              {
+                "type": "inline_math",
+                "latex": "16-R"
+              },
+              {
+                "type": "text",
+                "text": " cm above the centre of the base."
               }
             ],
             "mark_type": "M",
@@ -100,8 +124,28 @@
             "position": 2,
             "content": [
               {
-                "type": "display_math",
-                "latex": "\\frac{4}{3}r=8"
+                "type": "inline_math",
+                "latex": "O"
+              },
+              {
+                "type": "text",
+                "text": " is "
+              },
+              {
+                "type": "inline_math",
+                "latex": "R"
+              },
+              {
+                "type": "text",
+                "text": " cm from the edge of the base: "
+              },
+              {
+                "type": "inline_math",
+                "latex": "(16-R)^2+8^2=R^2"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ],
             "mark_type": "M",
@@ -111,8 +155,20 @@
             "position": 3,
             "content": [
               {
-                "type": "display_math",
-                "latex": "r=6"
+                "type": "inline_math",
+                "latex": "256-32R+64=0"
+              },
+              {
+                "type": "text",
+                "text": ", so "
+              },
+              {
+                "type": "inline_math",
+                "latex": "R=10"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ],
             "mark_type": "A",
@@ -126,15 +182,7 @@
         "prompt": [
           {
             "type": "text",
-            "text": "The sphere is cut into two equal hemispheres. Find the total surface area of the two hemispheres. Leave your answer in terms of "
-          },
-          {
-            "type": "inline_math",
-            "latex": "\\pi"
-          },
-          {
-            "type": "text",
-            "text": "."
+            "text": "What fraction of the volume of the sphere does the cone take up? Give your answer as a fraction in its simplest form."
           }
         ],
         "marks": 2,
@@ -142,13 +190,15 @@
         "secondary_outcomes": [],
         "response": {
           "type": "algebraic_expression",
-          "comparison_mode": "exact_surd",
-          "canonical_expression": "216\\pi",
-          "canonical_latex": "216\\pi",
+          "comparison_mode": "symbolic_equivalence",
+          "canonical_expression": "32/125",
+          "canonical_latex": "\\frac{32}{125}",
           "variables": [],
           "domain_constraints": [],
           "accepted_equivalents": [],
-          "checker_config": {}
+          "checker_config": {
+            "form": "simplest_fraction"
+          }
         },
         "hints": [
           {
@@ -156,19 +206,11 @@
             "content": [
               {
                 "type": "text",
-                "text": "Each hemisphere has a curved surface "
+                "text": "Find the volume of the cone and the volume of the sphere, both in terms of "
               },
               {
                 "type": "inline_math",
-                "latex": "2\\pi r^2"
-              },
-              {
-                "type": "text",
-                "text": " and a new flat face "
-              },
-              {
-                "type": "inline_math",
-                "latex": "\\pi r^2"
+                "latex": "\\pi"
               },
               {
                 "type": "text",
@@ -181,7 +223,23 @@
             "content": [
               {
                 "type": "text",
-                "text": "Double the total for one hemisphere."
+                "text": "Cone: "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\frac{1}{3}\\pi\\times8^2\\times16"
+              },
+              {
+                "type": "text",
+                "text": ". Sphere: "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\frac{4}{3}\\pi\\times10^3"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ]
           }
@@ -191,16 +249,8 @@
             "position": 1,
             "content": [
               {
-                "type": "text",
-                "text": "One hemisphere: "
-              },
-              {
-                "type": "inline_math",
-                "latex": "3\\pi(6)^2=108\\pi"
-              },
-              {
-                "type": "text",
-                "text": "."
+                "type": "display_math",
+                "latex": "\\frac{\\frac{1}{3}\\pi\\times64\\times16}{\\frac{4}{3}\\pi\\times1\\,000}=\\frac{1\\,024}{4\\,000}"
               }
             ],
             "mark_type": "M",
@@ -211,7 +261,7 @@
             "content": [
               {
                 "type": "display_math",
-                "latex": "2\\times108\\pi=216\\pi"
+                "latex": "\\frac{32}{125}"
               }
             ],
             "mark_type": "A",
@@ -232,7 +282,7 @@
       "authored_by": "Claude",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": null
+      "review_notes": "Rewritten on 20 Dec 2026 (stage 3); difficulty 4 after independent audit; needs re-approval before publishing again."
     }
   },
   {
@@ -244,7 +294,7 @@
     "school_level": "secondary_2",
     "topic_code": "G5",
     "primary_outcome": "5.6",
-    "title": "An ice-cream shape",
+    "title": "A burning candle",
     "difficulty": 4,
     "calculator_allowed": false,
     "question_type": "structured",
@@ -252,31 +302,7 @@
     "stem": [
       {
         "type": "text",
-        "text": "A solid is made from a cone and a hemisphere, each of radius "
-      },
-      {
-        "type": "inline_math",
-        "latex": "r"
-      },
-      {
-        "type": "text",
-        "text": " cm, joined flat face to flat face. The height of the cone is "
-      },
-      {
-        "type": "inline_math",
-        "latex": "\\frac{4}{3}r"
-      },
-      {
-        "type": "text",
-        "text": " cm. The volume of the solid is "
-      },
-      {
-        "type": "inline_math",
-        "latex": "240\\pi"
-      },
-      {
-        "type": "text",
-        "text": " cm³."
+        "text": "A candle is a solid cone 12 cm tall, standing on its base with its vertex at the top. When lit, it burns down from the top, using up the same volume of wax every minute. The top of the part that is left is always flat and parallel to the base. It takes 10 minutes for the height of the candle to fall from 12 cm to 6 cm."
       }
     ],
     "parts": [
@@ -286,15 +312,7 @@
         "prompt": [
           {
             "type": "text",
-            "text": "Find "
-          },
-          {
-            "type": "inline_math",
-            "latex": "r"
-          },
-          {
-            "type": "text",
-            "text": "."
+            "text": "How many more minutes does it take for the rest of the candle to burn away?"
           }
         ],
         "marks": 4,
@@ -303,12 +321,18 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "6",
-          "canonical_latex": "6",
+          "canonical_answer": "70",
+          "canonical_latex": "70",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
-          "unit": null
+          "unit": {
+            "canonical": "min",
+            "accepted": [
+              "min"
+            ],
+            "required": false
+          }
         },
         "hints": [
           {
@@ -316,23 +340,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Write both volumes in terms of "
-              },
-              {
-                "type": "inline_math",
-                "latex": "r"
-              },
-              {
-                "type": "text",
-                "text": ": the cone is "
-              },
-              {
-                "type": "inline_math",
-                "latex": "\\frac{1}{3}\\pi r^2\\left(\\frac{4}{3}r\\right)"
-              },
-              {
-                "type": "text",
-                "text": "."
+                "text": "The wax burnt in the first 10 minutes is a small cone at the top. How does its volume compare with the whole candle?"
               }
             ]
           },
@@ -341,15 +349,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Add them and set the total equal to "
-              },
-              {
-                "type": "inline_math",
-                "latex": "240\\pi"
-              },
-              {
-                "type": "text",
-                "text": "."
+                "text": "The small cone has half the height of the candle and the same shape."
               }
             ]
           }
@@ -360,23 +360,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Cone: "
-              },
-              {
-                "type": "inline_math",
-                "latex": "\\frac{4}{9}\\pi r^3"
-              },
-              {
-                "type": "text",
-                "text": ". Hemisphere: "
-              },
-              {
-                "type": "inline_math",
-                "latex": "\\frac{2}{3}\\pi r^3=\\frac{6}{9}\\pi r^3"
-              },
-              {
-                "type": "text",
-                "text": "."
+                "text": "The wax burnt is a cone of height 6 cm, similar to the whole candle, with half its height."
               }
             ],
             "mark_type": "M",
@@ -386,8 +370,16 @@
             "position": 2,
             "content": [
               {
-                "type": "display_math",
-                "latex": "\\frac{10}{9}\\pi r^3=240\\pi"
+                "type": "text",
+                "text": "So it is "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\left(\\frac{1}{2}\\right)^3=\\frac{1}{8}"
+              },
+              {
+                "type": "text",
+                "text": " of the candle."
               }
             ],
             "mark_type": "M",
@@ -397,8 +389,12 @@
             "position": 3,
             "content": [
               {
-                "type": "display_math",
-                "latex": "r^3=216"
+                "type": "inline_math",
+                "latex": "\\frac{1}{8}"
+              },
+              {
+                "type": "text",
+                "text": " of the candle burns in 10 minutes, so the whole candle burns in 80 minutes."
               }
             ],
             "mark_type": "M",
@@ -408,8 +404,12 @@
             "position": 4,
             "content": [
               {
-                "type": "display_math",
-                "latex": "r=6"
+                "type": "inline_math",
+                "latex": "80-10=70"
+              },
+              {
+                "type": "text",
+                "text": " more minutes."
               }
             ],
             "mark_type": "A",
@@ -423,29 +423,27 @@
         "prompt": [
           {
             "type": "text",
-            "text": "Find the total surface area of the solid. Leave your answer in terms of "
-          },
-          {
-            "type": "inline_math",
-            "latex": "\\pi"
-          },
-          {
-            "type": "text",
-            "text": "."
+            "text": "How many minutes after it is lit is the candle 3 cm tall?"
           }
         ],
         "marks": 2,
         "primary_outcome": "5.6",
         "secondary_outcomes": [],
         "response": {
-          "type": "algebraic_expression",
-          "comparison_mode": "exact_surd",
-          "canonical_expression": "132\\pi",
-          "canonical_latex": "132\\pi",
-          "variables": [],
-          "domain_constraints": [],
-          "accepted_equivalents": [],
-          "checker_config": {}
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "33.75",
+          "canonical_latex": "33.75",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": {
+            "canonical": "min",
+            "accepted": [
+              "min"
+            ],
+            "required": false
+          }
         },
         "hints": [
           {
@@ -453,7 +451,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "The height of the cone is 8 cm. Find its slant height."
+                "text": "When the candle is 3 cm tall, the wax burnt is a cone 9 cm tall."
               }
             ]
           },
@@ -462,23 +460,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Add the curved surface of the cone, "
-              },
-              {
-                "type": "inline_math",
-                "latex": "\\pi rl"
-              },
-              {
-                "type": "text",
-                "text": ", and the curved surface of the hemisphere, "
-              },
-              {
-                "type": "inline_math",
-                "latex": "2\\pi r^2"
-              },
-              {
-                "type": "text",
-                "text": "."
+                "text": "What fraction of the candle is a similar cone 9 cm tall?"
               }
             ]
           }
@@ -489,15 +471,15 @@
             "content": [
               {
                 "type": "text",
-                "text": "Slant height "
+                "text": "The burnt cone is 9 cm tall, so it is "
               },
               {
                 "type": "inline_math",
-                "latex": "=\\sqrt{6^2+8^2}=10"
+                "latex": "\\left(\\frac{9}{12}\\right)^3=\\frac{27}{64}"
               },
               {
                 "type": "text",
-                "text": " cm."
+                "text": " of the candle."
               }
             ],
             "mark_type": "M",
@@ -508,7 +490,7 @@
             "content": [
               {
                 "type": "display_math",
-                "latex": "60\\pi+72\\pi=132\\pi"
+                "latex": "\\frac{27}{64}\\times80=33.75"
               }
             ],
             "mark_type": "A",
@@ -529,7 +511,7 @@
       "authored_by": "Claude",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": null
+      "review_notes": "Rewritten on 20 Dec 2026 (stage 3); difficulty 4 after independent audit; needs re-approval before publishing again."
     }
   },
   {
@@ -541,15 +523,15 @@
     "school_level": "secondary_2",
     "topic_code": "G5",
     "primary_outcome": "5.6",
-    "title": "A lampshade",
-    "difficulty": 4,
+    "title": "A cylinder inside a cone",
+    "difficulty": 3,
     "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
     "stem": [
       {
         "type": "text",
-        "text": "A solid cone has base radius 9 cm and height 24 cm. The top 8 cm of the cone is cut off by a cut parallel to the base, leaving a frustum."
+        "text": "A solid cone has base radius 6 cm and height 12 cm. A cylinder stands on the base of the cone, with the same axis as the cone, and the circle at the top of the cylinder touches the curved surface of the cone all the way round."
       }
     ],
     "parts": [
@@ -559,10 +541,119 @@
         "prompt": [
           {
             "type": "text",
-            "text": "Find the radius of the small cone that is cut off, in cm."
+            "text": "The cylinder has radius 2 cm. Find its height, in cm."
           }
         ],
         "marks": 2,
+        "primary_outcome": "5.6",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "8",
+          "canonical_latex": "8",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": {
+            "canonical": "cm",
+            "accepted": [
+              "cm"
+            ],
+            "required": false
+          }
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Look at the cross-section through the axis. The top corner of the cylinder lies on the slant edge of the cone."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Going up the cone, its radius shrinks by 1 cm for every 2 cm of height."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "By similar triangles, at height "
+              },
+              {
+                "type": "inline_math",
+                "latex": "h"
+              },
+              {
+                "type": "text",
+                "text": " the cone's radius is "
+              },
+              {
+                "type": "inline_math",
+                "latex": "6-\\frac{h}{2}"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "inline_math",
+                "latex": "6-\\frac{h}{2}=2"
+              },
+              {
+                "type": "text",
+                "text": ", so "
+              },
+              {
+                "type": "inline_math",
+                "latex": "h=8"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
+      },
+      {
+        "position": 2,
+        "label": "b",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "A different cylinder, fitted inside the cone in the same way, has a curved surface area of "
+          },
+          {
+            "type": "inline_math",
+            "latex": "36\\pi"
+          },
+          {
+            "type": "text",
+            "text": " cm². Find its radius, in cm."
+          }
+        ],
+        "marks": 3,
         "primary_outcome": "5.6",
         "secondary_outcomes": [],
         "response": {
@@ -587,7 +678,23 @@
             "content": [
               {
                 "type": "text",
-                "text": "The small cone is similar to the whole cone."
+                "text": "As in part (a), write the height of a cylinder of radius "
+              },
+              {
+                "type": "inline_math",
+                "latex": "x"
+              },
+              {
+                "type": "text",
+                "text": " in terms of "
+              },
+              {
+                "type": "inline_math",
+                "latex": "x"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ]
           },
@@ -596,98 +703,31 @@
             "content": [
               {
                 "type": "text",
-                "text": "Its height is "
+                "text": "A cylinder of radius "
               },
               {
                 "type": "inline_math",
-                "latex": "\\frac{8}{24}=\\frac{1}{3}"
+                "latex": "x"
               },
               {
                 "type": "text",
-                "text": " of the whole height."
-              }
-            ]
-          }
-        ],
-        "solution": [
-          {
-            "position": 1,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "\\frac{r}{9}=\\frac{8}{24}"
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 1
-          },
-          {
-            "position": 2,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "r=3"
-              }
-            ],
-            "mark_type": "A",
-            "mark_value": 1
-          }
-        ]
-      },
-      {
-        "position": 2,
-        "label": "b",
-        "prompt": [
-          {
-            "type": "text",
-            "text": "Find the volume of the frustum. Leave your answer in terms of "
-          },
-          {
-            "type": "inline_math",
-            "latex": "\\pi"
-          },
-          {
-            "type": "text",
-            "text": "."
-          }
-        ],
-        "marks": 3,
-        "primary_outcome": "5.6",
-        "secondary_outcomes": [],
-        "response": {
-          "type": "algebraic_expression",
-          "comparison_mode": "exact_surd",
-          "canonical_expression": "624\\pi",
-          "canonical_latex": "624\\pi",
-          "variables": [],
-          "domain_constraints": [],
-          "accepted_equivalents": [],
-          "checker_config": {}
-        },
-        "hints": [
-          {
-            "stage": 1,
-            "content": [
-              {
-                "type": "text",
-                "text": "Volume of frustum = volume of whole cone "
+                "text": " has height "
               },
               {
                 "type": "inline_math",
-                "latex": "-"
+                "latex": "12-2x"
               },
               {
                 "type": "text",
-                "text": " volume of small cone."
-              }
-            ]
-          },
-          {
-            "stage": 2,
-            "content": [
+                "text": ". Its curved surface area is "
+              },
+              {
+                "type": "inline_math",
+                "latex": "2\\pi\\times\\text{radius}\\times\\text{height}"
+              },
               {
                 "type": "text",
-                "text": "Use the vertical heights 24 cm and 8 cm."
+                "text": "."
               }
             ]
           }
@@ -698,11 +738,19 @@
             "content": [
               {
                 "type": "text",
-                "text": "Whole cone: "
+                "text": "Height "
               },
               {
                 "type": "inline_math",
-                "latex": "\\frac{1}{3}\\pi(9)^2(24)=648\\pi"
+                "latex": "=12-2x"
+              },
+              {
+                "type": "text",
+                "text": ", so "
+              },
+              {
+                "type": "inline_math",
+                "latex": "2\\pi x(12-2x)=36\\pi"
               },
               {
                 "type": "text",
@@ -716,16 +764,8 @@
             "position": 2,
             "content": [
               {
-                "type": "text",
-                "text": "Small cone: "
-              },
-              {
-                "type": "inline_math",
-                "latex": "\\frac{1}{3}\\pi(3)^2(8)=24\\pi"
-              },
-              {
-                "type": "text",
-                "text": "."
+                "type": "display_math",
+                "latex": "x^2-6x+9=0\\;\\Rightarrow\\;(x-3)^2=0"
               }
             ],
             "mark_type": "M",
@@ -736,7 +776,7 @@
             "content": [
               {
                 "type": "display_math",
-                "latex": "648\\pi-24\\pi=624\\pi"
+                "latex": "x=3"
               }
             ],
             "mark_type": "A",
@@ -757,7 +797,7 @@
       "authored_by": "Claude",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": null
+      "review_notes": "Rewritten on 20 Dec 2026 (stage 3); difficulty 3 after independent audit; needs re-approval before publishing again."
     }
   },
   {
@@ -1323,7 +1363,7 @@
     "school_level": "secondary_2",
     "topic_code": "G5",
     "primary_outcome": "5.6",
-    "title": "Raising the water level",
+    "title": "A pyramid leaning over a corner",
     "difficulty": 4,
     "calculator_allowed": false,
     "question_type": "structured",
@@ -1331,7 +1371,63 @@
     "stem": [
       {
         "type": "text",
-        "text": "A cylindrical tank of radius 9 cm stands upright and holds water to a depth of 10 cm. Identical solid metal spheres of radius 3 cm are dropped into the tank and sink."
+        "text": "A solid pyramid "
+      },
+      {
+        "type": "inline_math",
+        "latex": "VABCD"
+      },
+      {
+        "type": "text",
+        "text": " has a rectangular base "
+      },
+      {
+        "type": "inline_math",
+        "latex": "ABCD"
+      },
+      {
+        "type": "text",
+        "text": " with "
+      },
+      {
+        "type": "inline_math",
+        "latex": "AB=6"
+      },
+      {
+        "type": "text",
+        "text": " cm and "
+      },
+      {
+        "type": "inline_math",
+        "latex": "BC=15"
+      },
+      {
+        "type": "text",
+        "text": " cm. Its vertex "
+      },
+      {
+        "type": "inline_math",
+        "latex": "V"
+      },
+      {
+        "type": "text",
+        "text": " is directly above the corner "
+      },
+      {
+        "type": "inline_math",
+        "latex": "A"
+      },
+      {
+        "type": "text",
+        "text": ", with "
+      },
+      {
+        "type": "inline_math",
+        "latex": "VA=8"
+      },
+      {
+        "type": "text",
+        "text": " cm."
       }
     ],
     "parts": [
@@ -1341,109 +1437,15 @@
         "prompt": [
           {
             "type": "text",
-            "text": "How many spheres must be dropped in to raise the water level to 14 cm?"
-          }
-        ],
-        "marks": 3,
-        "primary_outcome": "5.6",
-        "secondary_outcomes": [],
-        "response": {
-          "type": "numeric",
-          "comparison_mode": "exact_numeric",
-          "canonical_answer": "9",
-          "canonical_latex": "9",
-          "accepted_answers": [],
-          "absolute_tolerance": null,
-          "rounding_precision": null,
-          "unit": null
-        },
-        "hints": [
-          {
-            "stage": 1,
-            "content": [
-              {
-                "type": "text",
-                "text": "Raising the level by 4 cm needs a volume equal to a cylinder of radius 9 cm and height 4 cm."
-              }
-            ]
+            "text": "Find the area of triangle "
           },
           {
-            "stage": 2,
-            "content": [
-              {
-                "type": "text",
-                "text": "Each sphere has volume "
-              },
-              {
-                "type": "inline_math",
-                "latex": "\\frac{4}{3}\\pi(3)^3=36\\pi"
-              },
-              {
-                "type": "text",
-                "text": " cm³."
-              }
-            ]
-          }
-        ],
-        "solution": [
-          {
-            "position": 1,
-            "content": [
-              {
-                "type": "text",
-                "text": "Extra volume: "
-              },
-              {
-                "type": "inline_math",
-                "latex": "\\pi(9)^2(4)=324\\pi"
-              },
-              {
-                "type": "text",
-                "text": " cm³."
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 1
+            "type": "inline_math",
+            "latex": "VBC"
           },
-          {
-            "position": 2,
-            "content": [
-              {
-                "type": "text",
-                "text": "One sphere: "
-              },
-              {
-                "type": "inline_math",
-                "latex": "36\\pi"
-              },
-              {
-                "type": "text",
-                "text": " cm³."
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 1
-          },
-          {
-            "position": 3,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "\\frac{324\\pi}{36\\pi}=9"
-              }
-            ],
-            "mark_type": "A",
-            "mark_value": 1
-          }
-        ]
-      },
-      {
-        "position": 2,
-        "label": "b",
-        "prompt": [
           {
             "type": "text",
-            "text": "A solid cone of base radius 6 cm is then lowered into the water until it is completely under water. The water level rises from 14 cm to 16 cm. Find the height of the cone, in cm."
+            "text": ", in cm²."
           }
         ],
         "marks": 3,
@@ -1452,15 +1454,15 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "13.5",
-          "canonical_latex": "13.5",
+          "canonical_answer": "75",
+          "canonical_latex": "75",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
           "unit": {
-            "canonical": "cm",
+            "canonical": "cm²",
             "accepted": [
-              "cm"
+              "cm²"
             ],
             "required": false
           }
@@ -1471,7 +1473,31 @@
             "content": [
               {
                 "type": "text",
-                "text": "The volume of the cone equals the volume of water raised by 2 cm."
+                "text": "Find "
+              },
+              {
+                "type": "inline_math",
+                "latex": "VB"
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "VC"
+              },
+              {
+                "type": "text",
+                "text": ". Then check whether triangle "
+              },
+              {
+                "type": "inline_math",
+                "latex": "VBC"
+              },
+              {
+                "type": "text",
+                "text": " has a right angle."
               }
             ]
           },
@@ -1480,11 +1506,19 @@
             "content": [
               {
                 "type": "text",
-                "text": "Solve "
+                "text": "Compare "
               },
               {
                 "type": "inline_math",
-                "latex": "\\frac{1}{3}\\pi(6)^2h=\\pi(9)^2(2)"
+                "latex": "VB^2+BC^2"
+              },
+              {
+                "type": "text",
+                "text": " with "
+              },
+              {
+                "type": "inline_math",
+                "latex": "VC^2"
               },
               {
                 "type": "text",
@@ -1498,16 +1532,20 @@
             "position": 1,
             "content": [
               {
+                "type": "inline_math",
+                "latex": "VB=\\sqrt{8^2+6^2}=10"
+              },
+              {
                 "type": "text",
-                "text": "Raised volume: "
+                "text": ", and "
               },
               {
                 "type": "inline_math",
-                "latex": "162\\pi"
+                "latex": "VC^2=VA^2+AC^2=64+(36+225)=325"
               },
               {
                 "type": "text",
-                "text": " cm³."
+                "text": "."
               }
             ],
             "mark_type": "M",
@@ -1517,8 +1555,192 @@
             "position": 2,
             "content": [
               {
-                "type": "display_math",
-                "latex": "12\\pi h=162\\pi"
+                "type": "inline_math",
+                "latex": "VB^2+BC^2=100+225=325=VC^2"
+              },
+              {
+                "type": "text",
+                "text": ", so angle "
+              },
+              {
+                "type": "inline_math",
+                "latex": "VBC=90^\\circ"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 3,
+            "content": [
+              {
+                "type": "text",
+                "text": "Area "
+              },
+              {
+                "type": "inline_math",
+                "latex": "=\\frac{1}{2}\\times15\\times10=75"
+              },
+              {
+                "type": "text",
+                "text": " cm²."
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
+      },
+      {
+        "position": 2,
+        "label": "b",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "Find the total surface area of the pyramid, in cm²."
+          }
+        ],
+        "marks": 3,
+        "primary_outcome": "5.6",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "300",
+          "canonical_latex": "300",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": {
+            "canonical": "cm²",
+            "accepted": [
+              "cm²"
+            ],
+            "required": false
+          }
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "The pyramid has five faces. Two of the triangles have a right angle at "
+              },
+              {
+                "type": "inline_math",
+                "latex": "A"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Triangle "
+              },
+              {
+                "type": "inline_math",
+                "latex": "VCD"
+              },
+              {
+                "type": "text",
+                "text": " has a right angle at "
+              },
+              {
+                "type": "inline_math",
+                "latex": "D"
+              },
+              {
+                "type": "text",
+                "text": ", just as triangle "
+              },
+              {
+                "type": "inline_math",
+                "latex": "VBC"
+              },
+              {
+                "type": "text",
+                "text": " has one at "
+              },
+              {
+                "type": "inline_math",
+                "latex": "B"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "inline_math",
+                "latex": "VAB=\\frac{1}{2}\\times6\\times8=24"
+              },
+              {
+                "type": "text",
+                "text": ", "
+              },
+              {
+                "type": "inline_math",
+                "latex": "VAD=\\frac{1}{2}\\times15\\times8=60"
+              },
+              {
+                "type": "text",
+                "text": ", base "
+              },
+              {
+                "type": "inline_math",
+                "latex": "=6\\times15=90"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "inline_math",
+                "latex": "VD=\\sqrt{8^2+15^2}=17"
+              },
+              {
+                "type": "text",
+                "text": " and angle "
+              },
+              {
+                "type": "inline_math",
+                "latex": "VDC=90^\\circ"
+              },
+              {
+                "type": "text",
+                "text": ", so "
+              },
+              {
+                "type": "inline_math",
+                "latex": "VCD=\\frac{1}{2}\\times6\\times17=51"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ],
             "mark_type": "M",
@@ -1529,7 +1751,7 @@
             "content": [
               {
                 "type": "display_math",
-                "latex": "h=13.5"
+                "latex": "24+60+75+51+90=300"
               }
             ],
             "mark_type": "A",
@@ -1550,7 +1772,7 @@
       "authored_by": "Claude",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": null
+      "review_notes": "Rewritten on 20 Dec 2026 (stage 3); difficulty 4 after independent audit; needs re-approval before publishing again."
     }
   },
   {

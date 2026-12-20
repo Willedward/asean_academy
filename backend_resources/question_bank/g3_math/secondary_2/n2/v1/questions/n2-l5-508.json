@@ -7,12 +7,33 @@
   "school_level": "secondary_2",
   "topic_code": "N2",
   "primary_outcome": "2.4",
-  "title": "A field on a map",
-  "difficulty": 5,
+  "title": "Whole numbers on a map",
+  "difficulty": 4,
   "calculator_allowed": false,
   "question_type": "structured",
   "status": "draft",
-  "stem": [],
+  "stem": [
+    {
+      "type": "text",
+      "text": "A map has scale "
+    },
+    {
+      "type": "inline_math",
+      "latex": "1:n"
+    },
+    {
+      "type": "text",
+      "text": ", where "
+    },
+    {
+      "type": "inline_math",
+      "latex": "n"
+    },
+    {
+      "type": "text",
+      "text": " is a whole number. A straight road is 3 km long. On the map, the road is shorter than 40 cm and its length is a whole number of centimetres. A park has an actual area of 0.36 km², and its area on the map is also a whole number of cm²."
+    }
+  ],
   "parts": [
     {
       "position": 1,
@@ -20,23 +41,15 @@
       "prompt": [
         {
           "type": "text",
-          "text": "A map has a scale of "
+          "text": "How many different values of "
         },
         {
           "type": "inline_math",
-          "latex": "1:5\\,000"
+          "latex": "n"
         },
         {
           "type": "text",
-          "text": ". A rectangular field has an actual area of "
-        },
-        {
-          "type": "inline_math",
-          "latex": "0.12"
-        },
-        {
-          "type": "text",
-          "text": " km². Its perimeter on the map is 28 cm. Find the actual length of the longer side of the field, in m."
+          "text": " are possible?"
         }
       ],
       "marks": 6,
@@ -45,18 +58,12 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "400",
-        "canonical_latex": "400",
+        "canonical_answer": "6",
+        "canonical_latex": "6",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
-        "unit": {
-          "canonical": "m",
-          "accepted": [
-            "m"
-          ],
-          "required": false
-        }
+        "unit": null
       },
       "hints": [
         {
@@ -64,15 +71,23 @@
           "content": [
             {
               "type": "text",
-              "text": "1 cm on the map stands for 50 m, so 1 cm² stands for "
+              "text": "Let the road be "
             },
             {
               "type": "inline_math",
-              "latex": "2\\,500"
+              "latex": "L"
             },
             {
               "type": "text",
-              "text": " m². Find the area of the field on the map."
+              "text": " cm long on the map. Write what 1 cm and 1 cm² on the map stand for in terms of "
+            },
+            {
+              "type": "inline_math",
+              "latex": "L"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -81,31 +96,23 @@
           "content": [
             {
               "type": "text",
-              "text": "Let the sides on the map be "
+              "text": "The park's area on the map works out as "
             },
             {
               "type": "inline_math",
-              "latex": "x"
+              "latex": "\\frac{L^2}{25}"
             },
             {
               "type": "text",
-              "text": " cm and "
+              "text": " cm². Also "
             },
             {
               "type": "inline_math",
-              "latex": "(14-x)"
+              "latex": "n=\\frac{300\\,000}{L}"
             },
             {
               "type": "text",
-              "text": " cm. Solve "
-            },
-            {
-              "type": "inline_math",
-              "latex": "x(14-x)=48"
-            },
-            {
-              "type": "text",
-              "text": " by factorising."
+              "text": " must be a whole number."
             }
           ]
         }
@@ -118,31 +125,31 @@
           "content": [
             {
               "type": "text",
-              "text": "1 cm² stands for "
+              "text": "Let the road be "
             },
             {
               "type": "inline_math",
-              "latex": "50^2=2\\,500"
+              "latex": "L"
             },
             {
               "type": "text",
-              "text": " m², and "
+              "text": " cm on the map. Then 1 cm stands for "
             },
             {
               "type": "inline_math",
-              "latex": "0.12"
+              "latex": "\\frac{3}{L}"
             },
             {
               "type": "text",
-              "text": " km² "
+              "text": " km, and "
             },
             {
               "type": "inline_math",
-              "latex": "=120\\,000"
+              "latex": "n=\\frac{300\\,000}{L}"
             },
             {
               "type": "text",
-              "text": " m²."
+              "text": "."
             }
           ]
         },
@@ -153,11 +160,19 @@
           "content": [
             {
               "type": "text",
-              "text": "Map area: "
+              "text": "1 cm² stands for "
             },
             {
               "type": "inline_math",
-              "latex": "120\\,000\\div2\\,500=48"
+              "latex": "\\frac{9}{L^2}"
+            },
+            {
+              "type": "text",
+              "text": " km², so the park's area on the map is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "0.36\\times\\frac{L^2}{9}=\\frac{L^2}{25}"
             },
             {
               "type": "text",
@@ -171,8 +186,24 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "x(14-x)=48"
+              "type": "text",
+              "text": "So "
+            },
+            {
+              "type": "inline_math",
+              "latex": "L^2"
+            },
+            {
+              "type": "text",
+              "text": " is a multiple of 25, which means "
+            },
+            {
+              "type": "inline_math",
+              "latex": "L"
+            },
+            {
+              "type": "text",
+              "text": " is a multiple of 5."
             }
           ]
         },
@@ -182,8 +213,28 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "x^2-14x+48=0,\\quad (x-6)(x-8)=0"
+              "type": "inline_math",
+              "latex": "n"
+            },
+            {
+              "type": "text",
+              "text": " is a whole number, so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "L"
+            },
+            {
+              "type": "text",
+              "text": " is a factor of "
+            },
+            {
+              "type": "inline_math",
+              "latex": "300\\,000=2^5\\times3\\times5^5"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -194,7 +245,7 @@
           "content": [
             {
               "type": "text",
-              "text": "The sides are 8 cm and 6 cm on the map."
+              "text": "The multiples of 5 below 40 are 5, 10, 15, 20, 25, 30 and 35. All of them except 35 are factors of 300 000, because 35 has the prime factor 7."
             }
           ]
         },
@@ -205,7 +256,7 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "8\\times50=400"
+              "latex": "6"
             }
           ]
         }
@@ -224,6 +275,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten on 20 Dec 2026 (stage 3); difficulty 4 after independent audit; needs re-approval before publishing again."
   }
 }

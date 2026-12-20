@@ -7,7 +7,7 @@
   "school_level": "secondary_2",
   "topic_code": "G5",
   "primary_outcome": "5.6",
-  "title": "An ice-cream shape",
+  "title": "A burning candle",
   "difficulty": 4,
   "calculator_allowed": false,
   "question_type": "structured",
@@ -15,31 +15,7 @@
   "stem": [
     {
       "type": "text",
-      "text": "A solid is made from a cone and a hemisphere, each of radius "
-    },
-    {
-      "type": "inline_math",
-      "latex": "r"
-    },
-    {
-      "type": "text",
-      "text": " cm, joined flat face to flat face. The height of the cone is "
-    },
-    {
-      "type": "inline_math",
-      "latex": "\\frac{4}{3}r"
-    },
-    {
-      "type": "text",
-      "text": " cm. The volume of the solid is "
-    },
-    {
-      "type": "inline_math",
-      "latex": "240\\pi"
-    },
-    {
-      "type": "text",
-      "text": " cm³."
+      "text": "A candle is a solid cone 12 cm tall, standing on its base with its vertex at the top. When lit, it burns down from the top, using up the same volume of wax every minute. The top of the part that is left is always flat and parallel to the base. It takes 10 minutes for the height of the candle to fall from 12 cm to 6 cm."
     }
   ],
   "parts": [
@@ -49,15 +25,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Find "
-        },
-        {
-          "type": "inline_math",
-          "latex": "r"
-        },
-        {
-          "type": "text",
-          "text": "."
+          "text": "How many more minutes does it take for the rest of the candle to burn away?"
         }
       ],
       "marks": 4,
@@ -66,12 +34,18 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "6",
-        "canonical_latex": "6",
+        "canonical_answer": "70",
+        "canonical_latex": "70",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
-        "unit": null
+        "unit": {
+          "canonical": "min",
+          "accepted": [
+            "min"
+          ],
+          "required": false
+        }
       },
       "hints": [
         {
@@ -79,23 +53,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Write both volumes in terms of "
-            },
-            {
-              "type": "inline_math",
-              "latex": "r"
-            },
-            {
-              "type": "text",
-              "text": ": the cone is "
-            },
-            {
-              "type": "inline_math",
-              "latex": "\\frac{1}{3}\\pi r^2\\left(\\frac{4}{3}r\\right)"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": "The wax burnt in the first 10 minutes is a small cone at the top. How does its volume compare with the whole candle?"
             }
           ]
         },
@@ -104,15 +62,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Add them and set the total equal to "
-            },
-            {
-              "type": "inline_math",
-              "latex": "240\\pi"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": "The small cone has half the height of the candle and the same shape."
             }
           ]
         }
@@ -125,23 +75,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Cone: "
-            },
-            {
-              "type": "inline_math",
-              "latex": "\\frac{4}{9}\\pi r^3"
-            },
-            {
-              "type": "text",
-              "text": ". Hemisphere: "
-            },
-            {
-              "type": "inline_math",
-              "latex": "\\frac{2}{3}\\pi r^3=\\frac{6}{9}\\pi r^3"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": "The wax burnt is a cone of height 6 cm, similar to the whole candle, with half its height."
             }
           ]
         },
@@ -151,8 +85,16 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "\\frac{10}{9}\\pi r^3=240\\pi"
+              "type": "text",
+              "text": "So it is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\left(\\frac{1}{2}\\right)^3=\\frac{1}{8}"
+            },
+            {
+              "type": "text",
+              "text": " of the candle."
             }
           ]
         },
@@ -162,8 +104,12 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "r^3=216"
+              "type": "inline_math",
+              "latex": "\\frac{1}{8}"
+            },
+            {
+              "type": "text",
+              "text": " of the candle burns in 10 minutes, so the whole candle burns in 80 minutes."
             }
           ]
         },
@@ -173,8 +119,12 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "r=6"
+              "type": "inline_math",
+              "latex": "80-10=70"
+            },
+            {
+              "type": "text",
+              "text": " more minutes."
             }
           ]
         }
@@ -186,29 +136,27 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Find the total surface area of the solid. Leave your answer in terms of "
-        },
-        {
-          "type": "inline_math",
-          "latex": "\\pi"
-        },
-        {
-          "type": "text",
-          "text": "."
+          "text": "How many minutes after it is lit is the candle 3 cm tall?"
         }
       ],
       "marks": 2,
       "primary_outcome": "5.6",
       "secondary_outcomes": [],
       "response": {
-        "type": "algebraic_expression",
-        "comparison_mode": "exact_surd",
-        "canonical_expression": "132\\pi",
-        "canonical_latex": "132\\pi",
-        "variables": [],
-        "domain_constraints": [],
-        "accepted_equivalents": [],
-        "checker_config": {}
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "33.75",
+        "canonical_latex": "33.75",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": {
+          "canonical": "min",
+          "accepted": [
+            "min"
+          ],
+          "required": false
+        }
       },
       "hints": [
         {
@@ -216,7 +164,7 @@
           "content": [
             {
               "type": "text",
-              "text": "The height of the cone is 8 cm. Find its slant height."
+              "text": "When the candle is 3 cm tall, the wax burnt is a cone 9 cm tall."
             }
           ]
         },
@@ -225,23 +173,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Add the curved surface of the cone, "
-            },
-            {
-              "type": "inline_math",
-              "latex": "\\pi rl"
-            },
-            {
-              "type": "text",
-              "text": ", and the curved surface of the hemisphere, "
-            },
-            {
-              "type": "inline_math",
-              "latex": "2\\pi r^2"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": "What fraction of the candle is a similar cone 9 cm tall?"
             }
           ]
         }
@@ -254,15 +186,15 @@
           "content": [
             {
               "type": "text",
-              "text": "Slant height "
+              "text": "The burnt cone is 9 cm tall, so it is "
             },
             {
               "type": "inline_math",
-              "latex": "=\\sqrt{6^2+8^2}=10"
+              "latex": "\\left(\\frac{9}{12}\\right)^3=\\frac{27}{64}"
             },
             {
               "type": "text",
-              "text": " cm."
+              "text": " of the candle."
             }
           ]
         },
@@ -273,7 +205,7 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "60\\pi+72\\pi=132\\pi"
+              "latex": "\\frac{27}{64}\\times80=33.75"
             }
           ]
         }
@@ -292,6 +224,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten on 20 Dec 2026 (stage 3); difficulty 4 after independent audit; needs re-approval before publishing again."
   }
 }

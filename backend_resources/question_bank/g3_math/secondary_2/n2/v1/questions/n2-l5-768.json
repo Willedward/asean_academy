@@ -7,15 +7,15 @@
   "school_level": "secondary_2",
   "topic_code": "N2",
   "primary_outcome": "2.5",
-  "title": "Sharing a boat",
-  "difficulty": 5,
+  "title": "Sharing a coach",
+  "difficulty": 4,
   "calculator_allowed": false,
   "question_type": "structured",
   "status": "draft",
   "stem": [
     {
       "type": "text",
-      "text": "A group of friends share the cost of renting a boat for \\$360 equally. If 3 more friends had joined, each person would have paid \\$20 less."
+      "text": "A coach costs $720 to hire for a trip. The cost is shared equally by everyone who goes, so each person's share is inversely proportional to the number of people. The club only runs the trip if each share is a whole number of dollars."
     }
   ],
   "parts": [
@@ -25,7 +25,39 @@
       "prompt": [
         {
           "type": "text",
-          "text": "How many friends are in the group?"
+          "text": "For how many whole numbers "
+        },
+        {
+          "type": "inline_math",
+          "latex": "n"
+        },
+        {
+          "type": "text",
+          "text": ", with "
+        },
+        {
+          "type": "inline_math",
+          "latex": "n\\ge10"
+        },
+        {
+          "type": "text",
+          "text": ", would a group of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "n"
+        },
+        {
+          "type": "text",
+          "text": " people and a group of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "n+4"
+        },
+        {
+          "type": "text",
+          "text": " people both give whole-number shares?"
         }
       ],
       "marks": 4,
@@ -34,8 +66,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "6",
-        "canonical_latex": "6",
+        "canonical_answer": "4",
+        "canonical_latex": "4",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -47,7 +79,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Let there be "
+              "text": "Both "
             },
             {
               "type": "inline_math",
@@ -55,15 +87,15 @@
             },
             {
               "type": "text",
-              "text": " friends. Each pays "
+              "text": " and "
             },
             {
               "type": "inline_math",
-              "latex": "\\frac{360}{n}"
+              "latex": "n+4"
             },
             {
               "type": "text",
-              "text": " dollars."
+              "text": " must be factors of 720."
             }
           ]
         },
@@ -72,23 +104,15 @@
           "content": [
             {
               "type": "text",
-              "text": "Solve "
+              "text": "List the factors of "
             },
             {
               "type": "inline_math",
-              "latex": "\\frac{360}{n}-\\frac{360}{n+3}=20"
+              "latex": "720=2^4\\times3^2\\times5"
             },
             {
               "type": "text",
-              "text": ". Multiply through by "
-            },
-            {
-              "type": "inline_math",
-              "latex": "n(n+3)"
-            },
-            {
-              "type": "text",
-              "text": " and factorise."
+              "text": " from 10 upwards and look for two that differ by 4."
             }
           ]
         }
@@ -100,8 +124,28 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "\\frac{360}{n}-\\frac{360}{n+3}=20"
+              "type": "inline_math",
+              "latex": "n"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "n+4"
+            },
+            {
+              "type": "text",
+              "text": " must both be factors of "
+            },
+            {
+              "type": "inline_math",
+              "latex": "720=2^4\\times3^2\\times5"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -111,8 +155,8 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "1\\,080=20n(n+3),\\quad n^2+3n-54=0"
+              "type": "text",
+              "text": "Factors from 10 upwards: 10, 12, 15, 16, 18, 20, 24, 30, 36, 40, 45, 48, 60, 72, 80, 90, 120, 144, 180, 240, 360, 720."
             }
           ]
         },
@@ -122,8 +166,8 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "(n+9)(n-6)=0"
+              "type": "text",
+              "text": "Pairs that differ by 4: 12 and 16, 16 and 20, 20 and 24, 36 and 40."
             }
           ]
         },
@@ -133,20 +177,16 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "inline_math",
-              "latex": "n>0"
-            },
-            {
               "type": "text",
-              "text": ", so "
+              "text": "So "
             },
             {
               "type": "inline_math",
-              "latex": "n=6"
+              "latex": "n=12,16,20"
             },
             {
               "type": "text",
-              "text": "."
+              "text": " or 36: 4 values."
             }
           ]
         }
@@ -158,7 +198,23 @@
       "prompt": [
         {
           "type": "text",
-          "text": "What is the smallest number of extra friends who must join the group so that each person pays at most \\$25?"
+          "text": "For one of these values of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "n"
+        },
+        {
+          "type": "text",
+          "text": ", the 4 extra people make each share exactly $9 smaller. Find this value of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "n"
+        },
+        {
+          "type": "text",
+          "text": "."
         }
       ],
       "marks": 2,
@@ -167,8 +223,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "9",
-        "canonical_latex": "9",
+        "canonical_answer": "16",
+        "canonical_latex": "16",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -180,31 +236,7 @@
           "content": [
             {
               "type": "text",
-              "text": "With "
-            },
-            {
-              "type": "inline_math",
-              "latex": "m"
-            },
-            {
-              "type": "text",
-              "text": " people in all, each pays "
-            },
-            {
-              "type": "inline_math",
-              "latex": "\\frac{360}{m}"
-            },
-            {
-              "type": "text",
-              "text": ". Solve "
-            },
-            {
-              "type": "inline_math",
-              "latex": "\\frac{360}{m}\\le25"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": "Work out the share before and after for each value from part (a)."
             }
           ]
         },
@@ -212,12 +244,16 @@
           "stage": 2,
           "content": [
             {
+              "type": "text",
+              "text": "For "
+            },
+            {
               "type": "inline_math",
-              "latex": "m"
+              "latex": "n=12"
             },
             {
               "type": "text",
-              "text": " must be a whole number. Subtract the original group."
+              "text": " the share falls from $60 to $45."
             }
           ]
         }
@@ -229,12 +265,40 @@
           "mark_value": 1,
           "content": [
             {
+              "type": "text",
+              "text": "Shares before and after: "
+            },
+            {
               "type": "inline_math",
-              "latex": "m\\ge14.4"
+              "latex": "60\\to45"
             },
             {
               "type": "text",
-              "text": ", so at least 15 people."
+              "text": ", "
+            },
+            {
+              "type": "inline_math",
+              "latex": "45\\to36"
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "inline_math",
+              "latex": "36\\to30"
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "inline_math",
+              "latex": "20\\to18"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -244,8 +308,16 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "15-6=9"
+              "type": "text",
+              "text": "The fall is $9 when "
+            },
+            {
+              "type": "inline_math",
+              "latex": "n=16"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         }
@@ -257,7 +329,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "In the end 9 friends went, and each paid \\$32 after the boat company gave a discount on the \\$360. Find the discount as a percentage of \\$360."
+          "text": "For this group of 16 people, more people join so that each share is at most $25 and is still a whole number of dollars. Find the smallest number of people who must join."
         }
       ],
       "marks": 2,
@@ -266,18 +338,12 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "20",
-        "canonical_latex": "20",
+        "canonical_answer": "14",
+        "canonical_latex": "14",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
-        "unit": {
-          "canonical": "%",
-          "accepted": [
-            "%"
-          ],
-          "required": false
-        }
+        "unit": null
       },
       "hints": [
         {
@@ -285,7 +351,15 @@
           "content": [
             {
               "type": "text",
-              "text": "Find the total that the 9 friends paid."
+              "text": "The number of people must be at least "
+            },
+            {
+              "type": "inline_math",
+              "latex": "720\\div25"
+            },
+            {
+              "type": "text",
+              "text": ", and it must be a factor of 720."
             }
           ]
         },
@@ -293,16 +367,12 @@
           "stage": 2,
           "content": [
             {
-              "type": "text",
-              "text": "Discount = "
-            },
-            {
               "type": "inline_math",
-              "latex": "360-"
+              "latex": "720\\div25=28.8"
             },
             {
               "type": "text",
-              "text": " total paid. Write it as a percentage of 360."
+              "text": ". Which factor of 720 comes next?"
             }
           ]
         }
@@ -314,12 +384,16 @@
           "mark_value": 1,
           "content": [
             {
+              "type": "text",
+              "text": "There must be at least "
+            },
+            {
               "type": "inline_math",
-              "latex": "9\\times32=288"
+              "latex": "720\\div25=28.8"
             },
             {
               "type": "text",
-              "text": ", so the discount is \\$72."
+              "text": " people, so at least 29, and the number must be a factor of 720: 29 is not, but 30 is."
             }
           ]
         },
@@ -329,8 +403,12 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "\\frac{72}{360}\\times100=20"
+              "type": "inline_math",
+              "latex": "30-16=14"
+            },
+            {
+              "type": "text",
+              "text": " people must join."
             }
           ]
         }
@@ -349,6 +427,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten on 20 Dec 2026 (stage 3); difficulty 4 after independent audit; needs re-approval before publishing again."
   }
 }

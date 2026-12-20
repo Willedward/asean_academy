@@ -892,15 +892,15 @@
     "school_level": "secondary_2",
     "topic_code": "N2",
     "primary_outcome": "2.5",
-    "title": "Sharing a boat",
-    "difficulty": 5,
+    "title": "Sharing a coach",
+    "difficulty": 4,
     "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
     "stem": [
       {
         "type": "text",
-        "text": "A group of friends share the cost of renting a boat for \\$360 equally. If 3 more friends had joined, each person would have paid \\$20 less."
+        "text": "A coach costs $720 to hire for a trip. The cost is shared equally by everyone who goes, so each person's share is inversely proportional to the number of people. The club only runs the trip if each share is a whole number of dollars."
       }
     ],
     "parts": [
@@ -910,7 +910,39 @@
         "prompt": [
           {
             "type": "text",
-            "text": "How many friends are in the group?"
+            "text": "For how many whole numbers "
+          },
+          {
+            "type": "inline_math",
+            "latex": "n"
+          },
+          {
+            "type": "text",
+            "text": ", with "
+          },
+          {
+            "type": "inline_math",
+            "latex": "n\\ge10"
+          },
+          {
+            "type": "text",
+            "text": ", would a group of "
+          },
+          {
+            "type": "inline_math",
+            "latex": "n"
+          },
+          {
+            "type": "text",
+            "text": " people and a group of "
+          },
+          {
+            "type": "inline_math",
+            "latex": "n+4"
+          },
+          {
+            "type": "text",
+            "text": " people both give whole-number shares?"
           }
         ],
         "marks": 4,
@@ -919,8 +951,8 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "6",
-          "canonical_latex": "6",
+          "canonical_answer": "4",
+          "canonical_latex": "4",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
@@ -932,7 +964,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Let there be "
+                "text": "Both "
               },
               {
                 "type": "inline_math",
@@ -940,15 +972,15 @@
               },
               {
                 "type": "text",
-                "text": " friends. Each pays "
+                "text": " and "
               },
               {
                 "type": "inline_math",
-                "latex": "\\frac{360}{n}"
+                "latex": "n+4"
               },
               {
                 "type": "text",
-                "text": " dollars."
+                "text": " must be factors of 720."
               }
             ]
           },
@@ -957,23 +989,15 @@
             "content": [
               {
                 "type": "text",
-                "text": "Solve "
+                "text": "List the factors of "
               },
               {
                 "type": "inline_math",
-                "latex": "\\frac{360}{n}-\\frac{360}{n+3}=20"
+                "latex": "720=2^4\\times3^2\\times5"
               },
               {
                 "type": "text",
-                "text": ". Multiply through by "
-              },
-              {
-                "type": "inline_math",
-                "latex": "n(n+3)"
-              },
-              {
-                "type": "text",
-                "text": " and factorise."
+                "text": " from 10 upwards and look for two that differ by 4."
               }
             ]
           }
@@ -983,8 +1007,28 @@
             "position": 1,
             "content": [
               {
-                "type": "display_math",
-                "latex": "\\frac{360}{n}-\\frac{360}{n+3}=20"
+                "type": "inline_math",
+                "latex": "n"
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "n+4"
+              },
+              {
+                "type": "text",
+                "text": " must both be factors of "
+              },
+              {
+                "type": "inline_math",
+                "latex": "720=2^4\\times3^2\\times5"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ],
             "mark_type": "M",
@@ -994,8 +1038,8 @@
             "position": 2,
             "content": [
               {
-                "type": "display_math",
-                "latex": "1\\,080=20n(n+3),\\quad n^2+3n-54=0"
+                "type": "text",
+                "text": "Factors from 10 upwards: 10, 12, 15, 16, 18, 20, 24, 30, 36, 40, 45, 48, 60, 72, 80, 90, 120, 144, 180, 240, 360, 720."
               }
             ],
             "mark_type": "M",
@@ -1005,8 +1049,8 @@
             "position": 3,
             "content": [
               {
-                "type": "display_math",
-                "latex": "(n+9)(n-6)=0"
+                "type": "text",
+                "text": "Pairs that differ by 4: 12 and 16, 16 and 20, 20 and 24, 36 and 40."
               }
             ],
             "mark_type": "M",
@@ -1016,20 +1060,16 @@
             "position": 4,
             "content": [
               {
-                "type": "inline_math",
-                "latex": "n>0"
-              },
-              {
                 "type": "text",
-                "text": ", so "
+                "text": "So "
               },
               {
                 "type": "inline_math",
-                "latex": "n=6"
+                "latex": "n=12,16,20"
               },
               {
                 "type": "text",
-                "text": "."
+                "text": " or 36: 4 values."
               }
             ],
             "mark_type": "A",
@@ -1043,7 +1083,23 @@
         "prompt": [
           {
             "type": "text",
-            "text": "What is the smallest number of extra friends who must join the group so that each person pays at most \\$25?"
+            "text": "For one of these values of "
+          },
+          {
+            "type": "inline_math",
+            "latex": "n"
+          },
+          {
+            "type": "text",
+            "text": ", the 4 extra people make each share exactly $9 smaller. Find this value of "
+          },
+          {
+            "type": "inline_math",
+            "latex": "n"
+          },
+          {
+            "type": "text",
+            "text": "."
           }
         ],
         "marks": 2,
@@ -1052,8 +1108,8 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "9",
-          "canonical_latex": "9",
+          "canonical_answer": "16",
+          "canonical_latex": "16",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
@@ -1065,31 +1121,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "With "
-              },
-              {
-                "type": "inline_math",
-                "latex": "m"
-              },
-              {
-                "type": "text",
-                "text": " people in all, each pays "
-              },
-              {
-                "type": "inline_math",
-                "latex": "\\frac{360}{m}"
-              },
-              {
-                "type": "text",
-                "text": ". Solve "
-              },
-              {
-                "type": "inline_math",
-                "latex": "\\frac{360}{m}\\le25"
-              },
-              {
-                "type": "text",
-                "text": "."
+                "text": "Work out the share before and after for each value from part (a)."
               }
             ]
           },
@@ -1097,12 +1129,16 @@
             "stage": 2,
             "content": [
               {
+                "type": "text",
+                "text": "For "
+              },
+              {
                 "type": "inline_math",
-                "latex": "m"
+                "latex": "n=12"
               },
               {
                 "type": "text",
-                "text": " must be a whole number. Subtract the original group."
+                "text": " the share falls from $60 to $45."
               }
             ]
           }
@@ -1112,12 +1148,40 @@
             "position": 1,
             "content": [
               {
+                "type": "text",
+                "text": "Shares before and after: "
+              },
+              {
                 "type": "inline_math",
-                "latex": "m\\ge14.4"
+                "latex": "60\\to45"
               },
               {
                 "type": "text",
-                "text": ", so at least 15 people."
+                "text": ", "
+              },
+              {
+                "type": "inline_math",
+                "latex": "45\\to36"
+              },
+              {
+                "type": "text",
+                "text": ", "
+              },
+              {
+                "type": "inline_math",
+                "latex": "36\\to30"
+              },
+              {
+                "type": "text",
+                "text": ", "
+              },
+              {
+                "type": "inline_math",
+                "latex": "20\\to18"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ],
             "mark_type": "M",
@@ -1127,8 +1191,16 @@
             "position": 2,
             "content": [
               {
-                "type": "display_math",
-                "latex": "15-6=9"
+                "type": "text",
+                "text": "The fall is $9 when "
+              },
+              {
+                "type": "inline_math",
+                "latex": "n=16"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ],
             "mark_type": "A",
@@ -1142,7 +1214,7 @@
         "prompt": [
           {
             "type": "text",
-            "text": "In the end 9 friends went, and each paid \\$32 after the boat company gave a discount on the \\$360. Find the discount as a percentage of \\$360."
+            "text": "For this group of 16 people, more people join so that each share is at most $25 and is still a whole number of dollars. Find the smallest number of people who must join."
           }
         ],
         "marks": 2,
@@ -1151,18 +1223,12 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "20",
-          "canonical_latex": "20",
+          "canonical_answer": "14",
+          "canonical_latex": "14",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
-          "unit": {
-            "canonical": "%",
-            "accepted": [
-              "%"
-            ],
-            "required": false
-          }
+          "unit": null
         },
         "hints": [
           {
@@ -1170,7 +1236,15 @@
             "content": [
               {
                 "type": "text",
-                "text": "Find the total that the 9 friends paid."
+                "text": "The number of people must be at least "
+              },
+              {
+                "type": "inline_math",
+                "latex": "720\\div25"
+              },
+              {
+                "type": "text",
+                "text": ", and it must be a factor of 720."
               }
             ]
           },
@@ -1178,16 +1252,12 @@
             "stage": 2,
             "content": [
               {
-                "type": "text",
-                "text": "Discount = "
-              },
-              {
                 "type": "inline_math",
-                "latex": "360-"
+                "latex": "720\\div25=28.8"
               },
               {
                 "type": "text",
-                "text": " total paid. Write it as a percentage of 360."
+                "text": ". Which factor of 720 comes next?"
               }
             ]
           }
@@ -1197,12 +1267,16 @@
             "position": 1,
             "content": [
               {
+                "type": "text",
+                "text": "There must be at least "
+              },
+              {
                 "type": "inline_math",
-                "latex": "9\\times32=288"
+                "latex": "720\\div25=28.8"
               },
               {
                 "type": "text",
-                "text": ", so the discount is \\$72."
+                "text": " people, so at least 29, and the number must be a factor of 720: 29 is not, but 30 is."
               }
             ],
             "mark_type": "M",
@@ -1212,8 +1286,12 @@
             "position": 2,
             "content": [
               {
-                "type": "display_math",
-                "latex": "\\frac{72}{360}\\times100=20"
+                "type": "inline_math",
+                "latex": "30-16=14"
+              },
+              {
+                "type": "text",
+                "text": " people must join."
               }
             ],
             "mark_type": "A",
@@ -1234,7 +1312,7 @@
       "authored_by": "Claude",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": null
+      "review_notes": "Rewritten on 20 Dec 2026 (stage 3); difficulty 4 after independent audit; needs re-approval before publishing again."
     }
   },
   {
@@ -1246,15 +1324,15 @@
     "school_level": "secondary_2",
     "topic_code": "N2",
     "primary_outcome": "2.5",
-    "title": "A faster train",
-    "difficulty": 5,
+    "title": "A pendulum clock",
+    "difficulty": 4,
     "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
     "stem": [
       {
         "type": "text",
-        "text": "A train makes a 240 km journey at a steady speed. If its speed were 20 km/h faster, the journey would take 1 hour less."
+        "text": "The time taken for one swing of a pendulum is directly proportional to the square root of its length. A clock is driven by a pendulum: its hands move on by the same amount at every swing. The clock keeps the correct time when its pendulum is 100 cm long."
       }
     ],
     "parts": [
@@ -1264,7 +1342,7 @@
         "prompt": [
           {
             "type": "text",
-            "text": "Find the usual speed of the train, in km/h."
+            "text": "The length of the pendulum is changed, and now the clock loses 4 hours every day: when 24 hours have really passed, the clock shows that only 20 hours have passed. Find the new length of the pendulum, in cm."
           }
         ],
         "marks": 4,
@@ -1273,15 +1351,15 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "60",
-          "canonical_latex": "60",
+          "canonical_answer": "144",
+          "canonical_latex": "144",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
           "unit": {
-            "canonical": "km/h",
+            "canonical": "cm",
             "accepted": [
-              "km/h"
+              "cm"
             ],
             "required": false
           }
@@ -1292,15 +1370,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "For a fixed distance, time is inversely proportional to speed: time "
-              },
-              {
-                "type": "inline_math",
-                "latex": "=\\frac{240}{v}"
-              },
-              {
-                "type": "text",
-                "text": "."
+                "text": "The time the clock shows is proportional to the number of swings. Fewer swings in a day means each swing takes longer."
               }
             ]
           },
@@ -1309,23 +1379,15 @@
             "content": [
               {
                 "type": "text",
-                "text": "Solve "
+                "text": "Each swing now takes "
               },
               {
                 "type": "inline_math",
-                "latex": "\\frac{240}{v}-\\frac{240}{v+20}=1"
+                "latex": "\\frac{24}{20}"
               },
               {
                 "type": "text",
-                "text": ". Multiply through by "
-              },
-              {
-                "type": "inline_math",
-                "latex": "v(v+20)"
-              },
-              {
-                "type": "text",
-                "text": " and factorise."
+                "text": " of its usual time. How does the length change?"
               }
             ]
           }
@@ -1335,8 +1397,16 @@
             "position": 1,
             "content": [
               {
-                "type": "display_math",
-                "latex": "\\frac{240}{v}-\\frac{240}{v+20}=1"
+                "type": "text",
+                "text": "In 24 hours the pendulum makes "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\frac{20}{24}=\\frac{5}{6}"
+              },
+              {
+                "type": "text",
+                "text": " of its usual number of swings."
               }
             ],
             "mark_type": "M",
@@ -1346,8 +1416,16 @@
             "position": 2,
             "content": [
               {
-                "type": "display_math",
-                "latex": "4\\,800=v(v+20),\\quad v^2+20v-4\\,800=0"
+                "type": "text",
+                "text": "So each swing takes "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\frac{6}{5}"
+              },
+              {
+                "type": "text",
+                "text": " of the usual time."
               }
             ],
             "mark_type": "M",
@@ -1357,8 +1435,24 @@
             "position": 3,
             "content": [
               {
-                "type": "display_math",
-                "latex": "(v+80)(v-60)=0"
+                "type": "text",
+                "text": "Swing time is proportional to "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\sqrt{\\text{length}}"
+              },
+              {
+                "type": "text",
+                "text": ", so the length is multiplied by "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\left(\\frac{6}{5}\\right)^2=\\frac{36}{25}"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ],
             "mark_type": "M",
@@ -1368,20 +1462,8 @@
             "position": 4,
             "content": [
               {
-                "type": "inline_math",
-                "latex": "v>0"
-              },
-              {
-                "type": "text",
-                "text": ", so "
-              },
-              {
-                "type": "inline_math",
-                "latex": "v=60"
-              },
-              {
-                "type": "text",
-                "text": "."
+                "type": "display_math",
+                "latex": "100\\times\\frac{36}{25}=144"
               }
             ],
             "mark_type": "A",
@@ -1395,31 +1477,7 @@
         "prompt": [
           {
             "type": "text",
-            "text": "On the return journey, the train travels the first "
-          },
-          {
-            "type": "inline_math",
-            "latex": "x"
-          },
-          {
-            "type": "text",
-            "text": " km at its usual speed and the rest 20 km/h faster. The return journey takes "
-          },
-          {
-            "type": "inline_math",
-            "latex": "3\\frac{1}{2}"
-          },
-          {
-            "type": "text",
-            "text": " hours. Find "
-          },
-          {
-            "type": "inline_math",
-            "latex": "x"
-          },
-          {
-            "type": "text",
-            "text": "."
+            "text": "Instead, the 100 cm pendulum is shortened by 36%. How many minutes does the clock gain every hour?"
           }
         ],
         "marks": 3,
@@ -1428,12 +1486,18 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "120",
-          "canonical_latex": "120",
+          "canonical_answer": "15",
+          "canonical_latex": "15",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
-          "unit": null
+          "unit": {
+            "canonical": "min",
+            "accepted": [
+              "min"
+            ],
+            "required": false
+          }
         },
         "hints": [
           {
@@ -1441,7 +1505,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "The speeds are 60 km/h and 80 km/h. Write the time for each stage."
+                "text": "Find the new length, then the factor by which the time of one swing changes."
               }
             ]
           },
@@ -1449,16 +1513,12 @@
             "stage": 2,
             "content": [
               {
-                "type": "text",
-                "text": "Solve "
-              },
-              {
                 "type": "inline_math",
-                "latex": "\\frac{x}{60}+\\frac{240-x}{80}=3.5"
+                "latex": "\\sqrt{0.64}=0.8"
               },
               {
                 "type": "text",
-                "text": ". Multiply through by 240."
+                "text": ", so each swing takes 0.8 of the usual time."
               }
             ]
           }
@@ -1468,8 +1528,16 @@
             "position": 1,
             "content": [
               {
-                "type": "display_math",
-                "latex": "\\frac{x}{60}+\\frac{240-x}{80}=3.5"
+                "type": "text",
+                "text": "The new length is 64 cm, so each swing takes "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\sqrt{\\frac{64}{100}}=0.8"
+              },
+              {
+                "type": "text",
+                "text": " of the usual time."
               }
             ],
             "mark_type": "M",
@@ -1479,8 +1547,24 @@
             "position": 2,
             "content": [
               {
-                "type": "display_math",
-                "latex": "4x+3(240-x)=840"
+                "type": "text",
+                "text": "In 60 minutes it makes "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\frac{1}{0.8}=1.25"
+              },
+              {
+                "type": "text",
+                "text": " times the usual number of swings, so the clock shows "
+              },
+              {
+                "type": "inline_math",
+                "latex": "60\\times1.25=75"
+              },
+              {
+                "type": "text",
+                "text": " minutes."
               }
             ],
             "mark_type": "M",
@@ -1490,8 +1574,16 @@
             "position": 3,
             "content": [
               {
-                "type": "display_math",
-                "latex": "x=120"
+                "type": "text",
+                "text": "It gains "
+              },
+              {
+                "type": "inline_math",
+                "latex": "75-60=15"
+              },
+              {
+                "type": "text",
+                "text": " minutes."
               }
             ],
             "mark_type": "A",
@@ -1512,7 +1604,7 @@
       "authored_by": "Claude",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": null
+      "review_notes": "Rewritten on 20 Dec 2026 (stage 3); difficulty 4 after independent audit; needs re-approval before publishing again."
     }
   },
   {
@@ -1524,15 +1616,15 @@
     "school_level": "secondary_2",
     "topic_code": "N2",
     "primary_outcome": "2.5",
-    "title": "Two pipes",
-    "difficulty": 5,
+    "title": "Gear wheels",
+    "difficulty": 4,
     "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
     "stem": [
       {
         "type": "text",
-        "text": "Pipe "
+        "text": "Three gear wheels "
       },
       {
         "type": "inline_math",
@@ -1540,15 +1632,7 @@
       },
       {
         "type": "text",
-        "text": " alone fills a tank in "
-      },
-      {
-        "type": "inline_math",
-        "latex": "a"
-      },
-      {
-        "type": "text",
-        "text": " hours. Pipe "
+        "text": ", "
       },
       {
         "type": "inline_math",
@@ -1556,7 +1640,15 @@
       },
       {
         "type": "text",
-        "text": " alone takes 5 hours longer than pipe "
+        "text": " and "
+      },
+      {
+        "type": "inline_math",
+        "latex": "C"
+      },
+      {
+        "type": "text",
+        "text": " are in a row: "
       },
       {
         "type": "inline_math",
@@ -1564,7 +1656,55 @@
       },
       {
         "type": "text",
-        "text": ". With both pipes open, the tank fills in 6 hours."
+        "text": " turns "
+      },
+      {
+        "type": "inline_math",
+        "latex": "B"
+      },
+      {
+        "type": "text",
+        "text": ", and "
+      },
+      {
+        "type": "inline_math",
+        "latex": "B"
+      },
+      {
+        "type": "text",
+        "text": " turns "
+      },
+      {
+        "type": "inline_math",
+        "latex": "C"
+      },
+      {
+        "type": "text",
+        "text": ". "
+      },
+      {
+        "type": "inline_math",
+        "latex": "A"
+      },
+      {
+        "type": "text",
+        "text": " has 40 teeth, "
+      },
+      {
+        "type": "inline_math",
+        "latex": "B"
+      },
+      {
+        "type": "text",
+        "text": " has 25 teeth and "
+      },
+      {
+        "type": "inline_math",
+        "latex": "C"
+      },
+      {
+        "type": "text",
+        "text": " has 16 teeth. Where two gears meet, the same number of teeth of each gear pass the meeting point, so for two gears that meet, the number of turns is inversely proportional to the number of teeth."
       }
     ],
     "parts": [
@@ -1573,19 +1713,232 @@
         "label": "a",
         "prompt": [
           {
+            "type": "inline_math",
+            "latex": "A"
+          },
+          {
             "type": "text",
-            "text": "Find "
+            "text": " makes 30 turns every minute. How many turns does "
           },
           {
             "type": "inline_math",
-            "latex": "a"
+            "latex": "C"
           },
           {
             "type": "text",
-            "text": "."
+            "text": " make every minute?"
           }
         ],
         "marks": 4,
+        "primary_outcome": "2.5",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "75",
+          "canonical_latex": "75",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": null
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Count the teeth that pass the point where "
+              },
+              {
+                "type": "inline_math",
+                "latex": "A"
+              },
+              {
+                "type": "text",
+                "text": " meets "
+              },
+              {
+                "type": "inline_math",
+                "latex": "B"
+              },
+              {
+                "type": "text",
+                "text": " in one minute."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "The same number of teeth of "
+              },
+              {
+                "type": "inline_math",
+                "latex": "B"
+              },
+              {
+                "type": "text",
+                "text": " pass the point where "
+              },
+              {
+                "type": "inline_math",
+                "latex": "B"
+              },
+              {
+                "type": "text",
+                "text": " meets "
+              },
+              {
+                "type": "inline_math",
+                "latex": "C"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "In one minute, "
+              },
+              {
+                "type": "inline_math",
+                "latex": "30\\times40=1\\,200"
+              },
+              {
+                "type": "text",
+                "text": " teeth of "
+              },
+              {
+                "type": "inline_math",
+                "latex": "A"
+              },
+              {
+                "type": "text",
+                "text": " pass the point where it meets "
+              },
+              {
+                "type": "inline_math",
+                "latex": "B"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "So 1 200 teeth of "
+              },
+              {
+                "type": "inline_math",
+                "latex": "B"
+              },
+              {
+                "type": "text",
+                "text": " pass every point on its edge, including where it meets "
+              },
+              {
+                "type": "inline_math",
+                "latex": "C"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 3,
+            "content": [
+              {
+                "type": "text",
+                "text": "So 1 200 teeth of "
+              },
+              {
+                "type": "inline_math",
+                "latex": "C"
+              },
+              {
+                "type": "text",
+                "text": " pass, and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "C"
+              },
+              {
+                "type": "text",
+                "text": " makes "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\frac{1\\,200}{16}"
+              },
+              {
+                "type": "text",
+                "text": " turns. The size of "
+              },
+              {
+                "type": "inline_math",
+                "latex": "B"
+              },
+              {
+                "type": "text",
+                "text": " does not matter."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 4,
+            "content": [
+              {
+                "type": "display_math",
+                "latex": "75"
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
+      },
+      {
+        "position": 2,
+        "label": "b",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "One tooth on each gear is painted. At the start, the three painted teeth all point straight up. What is the smallest number of complete turns that "
+          },
+          {
+            "type": "inline_math",
+            "latex": "A"
+          },
+          {
+            "type": "text",
+            "text": " must make before all three painted teeth point straight up again at the same time?"
+          }
+        ],
+        "marks": 3,
         "primary_outcome": "2.5",
         "secondary_outcomes": [],
         "response": {
@@ -1604,39 +1957,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "In 1 hour, pipe "
-              },
-              {
-                "type": "inline_math",
-                "latex": "A"
-              },
-              {
-                "type": "text",
-                "text": " fills "
-              },
-              {
-                "type": "inline_math",
-                "latex": "\\frac{1}{a}"
-              },
-              {
-                "type": "text",
-                "text": " of the tank and pipe "
-              },
-              {
-                "type": "inline_math",
-                "latex": "B"
-              },
-              {
-                "type": "text",
-                "text": " fills "
-              },
-              {
-                "type": "inline_math",
-                "latex": "\\frac{1}{a+5}"
-              },
-              {
-                "type": "text",
-                "text": " of it."
+                "text": "A painted tooth is back where it started each time a whole number of turns of its gear has passed. Count in teeth."
               }
             ]
           },
@@ -1645,23 +1966,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Solve "
-              },
-              {
-                "type": "inline_math",
-                "latex": "\\frac{1}{a}+\\frac{1}{a+5}=\\frac{1}{6}"
-              },
-              {
-                "type": "text",
-                "text": ". Multiply through by "
-              },
-              {
-                "type": "inline_math",
-                "latex": "6a(a+5)"
-              },
-              {
-                "type": "text",
-                "text": " and factorise."
+                "text": "Find the smallest number of teeth that is a multiple of 40, 25 and 16."
               }
             ]
           }
@@ -1671,8 +1976,24 @@
             "position": 1,
             "content": [
               {
-                "type": "display_math",
-                "latex": "\\frac{1}{a}+\\frac{1}{a+5}=\\frac{1}{6}"
+                "type": "text",
+                "text": "The same number of teeth, "
+              },
+              {
+                "type": "inline_math",
+                "latex": "T"
+              },
+              {
+                "type": "text",
+                "text": ", passes on every gear. Each painted tooth is back at the top when "
+              },
+              {
+                "type": "inline_math",
+                "latex": "T"
+              },
+              {
+                "type": "text",
+                "text": " is a multiple of its gear's number of teeth."
               }
             ],
             "mark_type": "M",
@@ -1682,177 +2003,50 @@
             "position": 2,
             "content": [
               {
-                "type": "display_math",
-                "latex": "6(2a+5)=a(a+5),\\quad a^2-7a-30=0"
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 1
-          },
-          {
-            "position": 3,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "(a-10)(a+3)=0"
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 1
-          },
-          {
-            "position": 4,
-            "content": [
+                "type": "text",
+                "text": "The smallest "
+              },
               {
                 "type": "inline_math",
-                "latex": "a>0"
+                "latex": "T"
               },
               {
                 "type": "text",
-                "text": ", so "
+                "text": " is the LCM of "
               },
               {
                 "type": "inline_math",
-                "latex": "a=10"
+                "latex": "40=2^3\\times5"
+              },
+              {
+                "type": "text",
+                "text": ", "
+              },
+              {
+                "type": "inline_math",
+                "latex": "25=5^2"
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "16=2^4"
+              },
+              {
+                "type": "text",
+                "text": ", which is "
+              },
+              {
+                "type": "inline_math",
+                "latex": "2^4\\times5^2=400"
               },
               {
                 "type": "text",
                 "text": "."
               }
             ],
-            "mark_type": "A",
-            "mark_value": 1
-          }
-        ]
-      },
-      {
-        "position": 2,
-        "label": "b",
-        "prompt": [
-          {
-            "type": "text",
-            "text": "Both pipes are opened for 2 hours, and then pipe "
-          },
-          {
-            "type": "inline_math",
-            "latex": "A"
-          },
-          {
-            "type": "text",
-            "text": " is turned off. How many more hours does pipe "
-          },
-          {
-            "type": "inline_math",
-            "latex": "B"
-          },
-          {
-            "type": "text",
-            "text": " take to fill the tank?"
-          }
-        ],
-        "marks": 3,
-        "primary_outcome": "2.5",
-        "secondary_outcomes": [],
-        "response": {
-          "type": "numeric",
-          "comparison_mode": "exact_numeric",
-          "canonical_answer": "10",
-          "canonical_latex": "10",
-          "accepted_answers": [],
-          "absolute_tolerance": null,
-          "rounding_precision": null,
-          "unit": {
-            "canonical": "h",
-            "accepted": [
-              "h"
-            ],
-            "required": false
-          }
-        },
-        "hints": [
-          {
-            "stage": 1,
-            "content": [
-              {
-                "type": "text",
-                "text": "In 2 hours both pipes fill "
-              },
-              {
-                "type": "inline_math",
-                "latex": "\\frac{2}{6}=\\frac{1}{3}"
-              },
-              {
-                "type": "text",
-                "text": " of the tank."
-              }
-            ]
-          },
-          {
-            "stage": 2,
-            "content": [
-              {
-                "type": "text",
-                "text": "Pipe "
-              },
-              {
-                "type": "inline_math",
-                "latex": "B"
-              },
-              {
-                "type": "text",
-                "text": " fills "
-              },
-              {
-                "type": "inline_math",
-                "latex": "\\frac{1}{15}"
-              },
-              {
-                "type": "text",
-                "text": " of the tank each hour."
-              }
-            ]
-          }
-        ],
-        "solution": [
-          {
-            "position": 1,
-            "content": [
-              {
-                "type": "inline_math",
-                "latex": "\\frac{2}{3}"
-              },
-              {
-                "type": "text",
-                "text": " of the tank is left."
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 1
-          },
-          {
-            "position": 2,
-            "content": [
-              {
-                "type": "text",
-                "text": "Pipe "
-              },
-              {
-                "type": "inline_math",
-                "latex": "B"
-              },
-              {
-                "type": "text",
-                "text": " fills "
-              },
-              {
-                "type": "inline_math",
-                "latex": "\\frac{1}{15}"
-              },
-              {
-                "type": "text",
-                "text": " per hour."
-              }
-            ],
             "mark_type": "M",
             "mark_value": 1
           },
@@ -1860,8 +2054,20 @@
             "position": 3,
             "content": [
               {
-                "type": "display_math",
-                "latex": "\\frac{2}{3}\\div\\frac{1}{15}=10"
+                "type": "inline_math",
+                "latex": "A"
+              },
+              {
+                "type": "text",
+                "text": " makes "
+              },
+              {
+                "type": "inline_math",
+                "latex": "400\\div40=10"
+              },
+              {
+                "type": "text",
+                "text": " turns."
               }
             ],
             "mark_type": "A",
@@ -1882,7 +2088,7 @@
       "authored_by": "Claude",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": null
+      "review_notes": "Rewritten on 20 Dec 2026 (stage 3); difficulty 4 after independent audit; needs re-approval before publishing again."
     }
   },
   {
@@ -1894,23 +2100,71 @@
     "school_level": "secondary_2",
     "topic_code": "N2",
     "primary_outcome": "2.5",
-    "title": "A contractor's plan",
-    "difficulty": 5,
+    "title": "Pouring between two tanks",
+    "difficulty": 3,
     "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
     "stem": [
       {
         "type": "text",
-        "text": "A contractor planned for a team of "
+        "text": "Tanks "
       },
       {
         "type": "inline_math",
-        "latex": "n"
+        "latex": "A"
       },
       {
         "type": "text",
-        "text": " workers to finish a job in 30 days. After 10 days, 6 more workers joined, and the job was finished 4 days earlier than planned. All the workers work at the same rate."
+        "text": " and "
+      },
+      {
+        "type": "inline_math",
+        "latex": "B"
+      },
+      {
+        "type": "text",
+        "text": " are upright and have flat, level bases of different areas. For a fixed volume of water, the depth of the water in a tank is inversely proportional to the area of the tank's base. Tank "
+      },
+      {
+        "type": "inline_math",
+        "latex": "A"
+      },
+      {
+        "type": "text",
+        "text": " holds water 24 cm deep and tank "
+      },
+      {
+        "type": "inline_math",
+        "latex": "B"
+      },
+      {
+        "type": "text",
+        "text": " holds water 17 cm deep. When all the water from "
+      },
+      {
+        "type": "inline_math",
+        "latex": "A"
+      },
+      {
+        "type": "text",
+        "text": " is poured into "
+      },
+      {
+        "type": "inline_math",
+        "latex": "B"
+      },
+      {
+        "type": "text",
+        "text": ", the water in "
+      },
+      {
+        "type": "inline_math",
+        "latex": "B"
+      },
+      {
+        "type": "text",
+        "text": " is 49 cm deep. Neither tank ever overflows."
       }
     ],
     "parts": [
@@ -1920,29 +2174,42 @@
         "prompt": [
           {
             "type": "text",
-            "text": "Find "
+            "text": "Find the ratio of the base area of "
           },
           {
             "type": "inline_math",
-            "latex": "n"
+            "latex": "A"
           },
           {
             "type": "text",
-            "text": "."
+            "text": " to the base area of "
+          },
+          {
+            "type": "inline_math",
+            "latex": "B"
+          },
+          {
+            "type": "text",
+            "text": ". Give your answer in its simplest form."
           }
         ],
         "marks": 3,
         "primary_outcome": "2.5",
         "secondary_outcomes": [],
         "response": {
-          "type": "numeric",
-          "comparison_mode": "exact_numeric",
-          "canonical_answer": "24",
-          "canonical_latex": "24",
-          "accepted_answers": [],
-          "absolute_tolerance": null,
-          "rounding_precision": null,
-          "unit": null
+          "type": "algebraic_expression",
+          "comparison_mode": "exact_ratio",
+          "canonical_expression": "4:3",
+          "canonical_latex": "4:3",
+          "variables": [],
+          "domain_constraints": [
+            "positive ratio terms"
+          ],
+          "accepted_equivalents": [],
+          "checker_config": {
+            "terms": 2,
+            "require_simplest_integer_terms": true
+          }
         },
         "hints": [
           {
@@ -1950,23 +2217,31 @@
             "content": [
               {
                 "type": "text",
-                "text": "The job is "
+                "text": "The water from "
               },
               {
                 "type": "inline_math",
-                "latex": "30n"
+                "latex": "A"
               },
               {
                 "type": "text",
-                "text": " worker-days, and "
+                "text": " raises the water in "
               },
               {
                 "type": "inline_math",
-                "latex": "10n"
+                "latex": "B"
               },
               {
                 "type": "text",
-                "text": " worker-days are done in the first 10 days."
+                "text": " by a certain depth. Compare that depth with its depth in "
+              },
+              {
+                "type": "inline_math",
+                "latex": "A"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ]
           },
@@ -1975,27 +2250,19 @@
             "content": [
               {
                 "type": "text",
-                "text": "The rest takes "
+                "text": "The same volume of water is 24 cm deep in "
               },
               {
                 "type": "inline_math",
-                "latex": "30-4-10=16"
+                "latex": "A"
               },
               {
                 "type": "text",
-                "text": " days with "
+                "text": " and 32 cm deep in "
               },
               {
                 "type": "inline_math",
-                "latex": "n+6"
-              },
-              {
-                "type": "text",
-                "text": " workers. Solve "
-              },
-              {
-                "type": "inline_math",
-                "latex": "20n=16(n+6)"
+                "latex": "B"
               },
               {
                 "type": "text",
@@ -2009,8 +2276,32 @@
             "position": 1,
             "content": [
               {
-                "type": "display_math",
-                "latex": "20n=16(n+6)"
+                "type": "text",
+                "text": "The water from "
+              },
+              {
+                "type": "inline_math",
+                "latex": "A"
+              },
+              {
+                "type": "text",
+                "text": " adds "
+              },
+              {
+                "type": "inline_math",
+                "latex": "49-17=32"
+              },
+              {
+                "type": "text",
+                "text": " cm to the depth in "
+              },
+              {
+                "type": "inline_math",
+                "latex": "B"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ],
             "mark_type": "M",
@@ -2020,8 +2311,24 @@
             "position": 2,
             "content": [
               {
-                "type": "display_math",
-                "latex": "4n=96"
+                "type": "text",
+                "text": "The same volume is 24 cm deep in "
+              },
+              {
+                "type": "inline_math",
+                "latex": "A"
+              },
+              {
+                "type": "text",
+                "text": " and 32 cm deep in "
+              },
+              {
+                "type": "inline_math",
+                "latex": "B"
+              },
+              {
+                "type": "text",
+                "text": ", and depth is inversely proportional to base area."
               }
             ],
             "mark_type": "M",
@@ -2031,8 +2338,28 @@
             "position": 3,
             "content": [
               {
-                "type": "display_math",
-                "latex": "n=24"
+                "type": "text",
+                "text": "Base area of "
+              },
+              {
+                "type": "inline_math",
+                "latex": "A"
+              },
+              {
+                "type": "text",
+                "text": " : base area of "
+              },
+              {
+                "type": "inline_math",
+                "latex": "B"
+              },
+              {
+                "type": "inline_math",
+                "latex": "=32:24=4:3"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ],
             "mark_type": "A",
@@ -2046,7 +2373,23 @@
         "prompt": [
           {
             "type": "text",
-            "text": "Suppose instead that 4 workers had left after the first 10 days. How many days later than planned would the job have finished?"
+            "text": "Start again with the original depths. Water is poured from "
+          },
+          {
+            "type": "inline_math",
+            "latex": "A"
+          },
+          {
+            "type": "text",
+            "text": " into "
+          },
+          {
+            "type": "inline_math",
+            "latex": "B"
+          },
+          {
+            "type": "text",
+            "text": " until the two depths are equal. Find this depth, in cm."
           }
         ],
         "marks": 2,
@@ -2055,15 +2398,15 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "4",
-          "canonical_latex": "4",
+          "canonical_answer": "21",
+          "canonical_latex": "21",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
           "unit": {
-            "canonical": "days",
+            "canonical": "cm",
             "accepted": [
-              "days"
+              "cm"
             ],
             "required": false
           }
@@ -2074,15 +2417,15 @@
             "content": [
               {
                 "type": "text",
-                "text": "After 10 days, "
+                "text": "All the water would fill "
               },
               {
                 "type": "inline_math",
-                "latex": "20\\times24=480"
+                "latex": "B"
               },
               {
                 "type": "text",
-                "text": " worker-days are left."
+                "text": " to 49 cm. Now it is spread over both bases together."
               }
             ]
           },
@@ -2091,15 +2434,23 @@
             "content": [
               {
                 "type": "text",
-                "text": "20 workers would take "
+                "text": "The two bases together are "
               },
               {
                 "type": "inline_math",
-                "latex": "480\\div20"
+                "latex": "\\frac{7}{3}"
               },
               {
                 "type": "text",
-                "text": " more days."
+                "text": " of the base of "
+              },
+              {
+                "type": "inline_math",
+                "latex": "B"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ]
           }
@@ -2109,12 +2460,32 @@
             "position": 1,
             "content": [
               {
+                "type": "text",
+                "text": "All the water fills "
+              },
+              {
                 "type": "inline_math",
-                "latex": "480\\div20=24"
+                "latex": "B"
               },
               {
                 "type": "text",
-                "text": " more days, 34 days in all."
+                "text": " to 49 cm, and the two bases together are "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\frac{4+3}{3}=\\frac{7}{3}"
+              },
+              {
+                "type": "text",
+                "text": " of the base of "
+              },
+              {
+                "type": "inline_math",
+                "latex": "B"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ],
             "mark_type": "M",
@@ -2124,8 +2495,16 @@
             "position": 2,
             "content": [
               {
-                "type": "display_math",
-                "latex": "34-30=4"
+                "type": "text",
+                "text": "Depth "
+              },
+              {
+                "type": "inline_math",
+                "latex": "=49\\times\\frac{3}{7}=21"
+              },
+              {
+                "type": "text",
+                "text": " cm."
               }
             ],
             "mark_type": "A",
@@ -2139,7 +2518,47 @@
         "prompt": [
           {
             "type": "text",
-            "text": "How many workers should have joined after the first 10 days for the job to finish in exactly 25 days?"
+            "text": "Start again with the original depths. Water is poured from "
+          },
+          {
+            "type": "inline_math",
+            "latex": "B"
+          },
+          {
+            "type": "text",
+            "text": " into "
+          },
+          {
+            "type": "inline_math",
+            "latex": "A"
+          },
+          {
+            "type": "text",
+            "text": " until the water in "
+          },
+          {
+            "type": "inline_math",
+            "latex": "A"
+          },
+          {
+            "type": "text",
+            "text": " is 14 cm deeper than the water in "
+          },
+          {
+            "type": "inline_math",
+            "latex": "B"
+          },
+          {
+            "type": "text",
+            "text": ". Find the depth of the water in "
+          },
+          {
+            "type": "inline_math",
+            "latex": "A"
+          },
+          {
+            "type": "text",
+            "text": ", in cm."
           }
         ],
         "marks": 2,
@@ -2148,12 +2567,18 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "8",
-          "canonical_latex": "8",
+          "canonical_answer": "27",
+          "canonical_latex": "27",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
-          "unit": null
+          "unit": {
+            "canonical": "cm",
+            "accepted": [
+              "cm"
+            ],
+            "required": false
+          }
         },
         "hints": [
           {
@@ -2161,7 +2586,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "480 worker-days are left after 10 days, and 15 days remain."
+                "text": "Take the base areas as 4 units and 3 units, and find the total volume of water in these units."
               }
             ]
           },
@@ -2170,7 +2595,31 @@
             "content": [
               {
                 "type": "text",
-                "text": "Find the workers needed, then subtract the 24 already there."
+                "text": "If the water in "
+              },
+              {
+                "type": "inline_math",
+                "latex": "B"
+              },
+              {
+                "type": "text",
+                "text": " ends "
+              },
+              {
+                "type": "inline_math",
+                "latex": "x"
+              },
+              {
+                "type": "text",
+                "text": " cm deep, the total is "
+              },
+              {
+                "type": "inline_math",
+                "latex": "4(x+14)+3x"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ]
           }
@@ -2180,12 +2629,32 @@
             "position": 1,
             "content": [
               {
+                "type": "text",
+                "text": "Volume "
+              },
+              {
                 "type": "inline_math",
-                "latex": "480\\div15=32"
+                "latex": "=4\\times24+3\\times17=147"
               },
               {
                 "type": "text",
-                "text": " workers are needed."
+                "text": " units, so "
+              },
+              {
+                "type": "inline_math",
+                "latex": "4(x+14)+3x=147"
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "x=13"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ],
             "mark_type": "M",
@@ -2195,8 +2664,20 @@
             "position": 2,
             "content": [
               {
-                "type": "display_math",
-                "latex": "32-24=8"
+                "type": "text",
+                "text": "Depth in "
+              },
+              {
+                "type": "inline_math",
+                "latex": "A"
+              },
+              {
+                "type": "inline_math",
+                "latex": "=13+14=27"
+              },
+              {
+                "type": "text",
+                "text": " cm."
               }
             ],
             "mark_type": "A",
@@ -2217,7 +2698,7 @@
       "authored_by": "Claude",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": null
+      "review_notes": "Rewritten on 20 Dec 2026 (stage 3); difficulty 3 after independent audit; needs re-approval before publishing again."
     }
   },
   {
@@ -2229,15 +2710,15 @@
     "school_level": "secondary_2",
     "topic_code": "N2",
     "primary_outcome": "2.5",
-    "title": "Printers in an office",
-    "difficulty": 5,
+    "title": "Pressure under a brick",
+    "difficulty": 4,
     "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
     "stem": [
       {
         "type": "text",
-        "text": "The time needed for a print job is directly proportional to the number of pages and inversely proportional to the number of printers used. 3 printers print 900 pages in 40 minutes. All the printers work at the same rate."
+        "text": "A solid brick is a cuboid. When it rests on one of its faces on level ground, the pressure on the ground, in g/cm², is inversely proportional to the area of that face, in cm². When the brick rests on each of its three different faces in turn, the pressures are 32 g/cm², 24 g/cm² and 16 g/cm². The smallest face of the brick has an area of 150 cm²."
       }
     ],
     "parts": [
@@ -2247,15 +2728,7 @@
         "prompt": [
           {
             "type": "text",
-            "text": "How many minutes do 5 printers take to print "
-          },
-          {
-            "type": "inline_math",
-            "latex": "1\\,500"
-          },
-          {
-            "type": "text",
-            "text": " pages?"
+            "text": "Find the area of the largest face of the brick, in cm²."
           }
         ],
         "marks": 2,
@@ -2264,15 +2737,15 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "40",
-          "canonical_latex": "40",
+          "canonical_answer": "300",
+          "canonical_latex": "300",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
           "unit": {
-            "canonical": "min",
+            "canonical": "cm²",
             "accepted": [
-              "min"
+              "cm²"
             ],
             "required": false
           }
@@ -2283,15 +2756,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Find the printer-minutes needed for one page: "
-              },
-              {
-                "type": "inline_math",
-                "latex": "\\frac{3\\times40}{900}"
-              },
-              {
-                "type": "text",
-                "text": "."
+                "text": "The largest face gives the smallest pressure."
               }
             ]
           },
@@ -2300,15 +2765,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Multiply by "
-              },
-              {
-                "type": "inline_math",
-                "latex": "1\\,500"
-              },
-              {
-                "type": "text",
-                "text": " pages and share among 5 printers."
+                "text": "Pressure × area is the same for every face."
               }
             ]
           }
@@ -2319,15 +2776,15 @@
             "content": [
               {
                 "type": "text",
-                "text": "One page needs "
+                "text": "Pressure × area is constant: "
               },
               {
                 "type": "inline_math",
-                "latex": "\\frac{120}{900}=\\frac{2}{15}"
+                "latex": "32\\times150=4\\,800"
               },
               {
                 "type": "text",
-                "text": " printer-minutes."
+                "text": "."
               }
             ],
             "mark_type": "M",
@@ -2337,8 +2794,16 @@
             "position": 2,
             "content": [
               {
-                "type": "display_math",
-                "latex": "\\frac{2}{15}\\times1\\,500\\div5=40"
+                "type": "text",
+                "text": "Largest face: "
+              },
+              {
+                "type": "inline_math",
+                "latex": "4\\,800\\div16=300"
+              },
+              {
+                "type": "text",
+                "text": " cm²."
               }
             ],
             "mark_type": "A",
@@ -2352,15 +2817,7 @@
         "prompt": [
           {
             "type": "text",
-            "text": "A job of "
-          },
-          {
-            "type": "inline_math",
-            "latex": "1\\,800"
-          },
-          {
-            "type": "text",
-            "text": " pages starts on 4 printers. After some time 2 of the printers break down, and the other 2 finish the job. The whole job takes 100 minutes. After how many minutes did the printers break down?"
+            "text": "Find the volume of the brick, in cm³."
           }
         ],
         "marks": 4,
@@ -2369,15 +2826,15 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "20",
-          "canonical_latex": "20",
+          "canonical_answer": "3000",
+          "canonical_latex": "3000",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
           "unit": {
-            "canonical": "min",
+            "canonical": "cm³",
             "accepted": [
-              "min"
+              "cm³"
             ],
             "required": false
           }
@@ -2388,15 +2845,31 @@
             "content": [
               {
                 "type": "text",
-                "text": "The job needs "
+                "text": "Let the edges be "
               },
               {
                 "type": "inline_math",
-                "latex": "\\frac{2}{15}\\times1\\,800=240"
+                "latex": "a"
               },
               {
                 "type": "text",
-                "text": " printer-minutes."
+                "text": ", "
+              },
+              {
+                "type": "inline_math",
+                "latex": "b"
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "c"
+              },
+              {
+                "type": "text",
+                "text": " cm. What do you get if you multiply the areas of the three different faces together?"
               }
             ]
           },
@@ -2404,20 +2877,8 @@
             "stage": 2,
             "content": [
               {
-                "type": "text",
-                "text": "Let the breakdown be after "
-              },
-              {
                 "type": "inline_math",
-                "latex": "m"
-              },
-              {
-                "type": "text",
-                "text": " minutes. Solve "
-              },
-              {
-                "type": "inline_math",
-                "latex": "4m+2(100-m)=240"
+                "latex": "(ab)(bc)(ca)=(abc)^2"
               },
               {
                 "type": "text",
@@ -2432,7 +2893,15 @@
             "content": [
               {
                 "type": "text",
-                "text": "The job needs 240 printer-minutes."
+                "text": "The middle face is "
+              },
+              {
+                "type": "inline_math",
+                "latex": "4\\,800\\div24=200"
+              },
+              {
+                "type": "text",
+                "text": " cm², so the faces are 150, 200 and 300 cm²."
               }
             ],
             "mark_type": "M",
@@ -2442,8 +2911,40 @@
             "position": 2,
             "content": [
               {
-                "type": "display_math",
-                "latex": "4m+2(100-m)=240"
+                "type": "text",
+                "text": "With edges "
+              },
+              {
+                "type": "inline_math",
+                "latex": "a"
+              },
+              {
+                "type": "text",
+                "text": ", "
+              },
+              {
+                "type": "inline_math",
+                "latex": "b"
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "c"
+              },
+              {
+                "type": "text",
+                "text": ": "
+              },
+              {
+                "type": "inline_math",
+                "latex": "(ab)(bc)(ca)=(abc)^2"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ],
             "mark_type": "M",
@@ -2454,7 +2955,7 @@
             "content": [
               {
                 "type": "display_math",
-                "latex": "2m=40"
+                "latex": "(abc)^2=150\\times200\\times300=9\\,000\\,000"
               }
             ],
             "mark_type": "M",
@@ -2465,7 +2966,7 @@
             "content": [
               {
                 "type": "display_math",
-                "latex": "m=20"
+                "latex": "abc=3\\,000"
               }
             ],
             "mark_type": "A",
@@ -2479,15 +2980,7 @@
         "prompt": [
           {
             "type": "text",
-            "text": "What is the smallest number of printers that can print the "
-          },
-          {
-            "type": "inline_math",
-            "latex": "1\\,800"
-          },
-          {
-            "type": "text",
-            "text": " pages in less than 25 minutes?"
+            "text": "Find the length of the longest edge of the brick, in cm."
           }
         ],
         "marks": 2,
@@ -2496,12 +2989,18 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "10",
-          "canonical_latex": "10",
+          "canonical_answer": "20",
+          "canonical_latex": "20",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
-          "unit": null
+          "unit": {
+            "canonical": "cm",
+            "accepted": [
+              "cm"
+            ],
+            "required": false
+          }
         },
         "hints": [
           {
@@ -2509,23 +3008,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "With "
-              },
-              {
-                "type": "inline_math",
-                "latex": "p"
-              },
-              {
-                "type": "text",
-                "text": " printers the job takes "
-              },
-              {
-                "type": "inline_math",
-                "latex": "\\frac{240}{p}"
-              },
-              {
-                "type": "text",
-                "text": " minutes."
+                "text": "The longest edge is the one that is not an edge of the smallest face."
               }
             ]
           },
@@ -2534,23 +3017,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Solve "
-              },
-              {
-                "type": "inline_math",
-                "latex": "\\frac{240}{p}<25"
-              },
-              {
-                "type": "text",
-                "text": ". "
-              },
-              {
-                "type": "inline_math",
-                "latex": "p"
-              },
-              {
-                "type": "text",
-                "text": " is a whole number."
+                "text": "Divide the volume by the area of the smallest face."
               }
             ]
           }
@@ -2560,8 +3027,8 @@
             "position": 1,
             "content": [
               {
-                "type": "inline_math",
-                "latex": "p>9.6"
+                "type": "text",
+                "text": "The longest edge is at right angles to the smallest face."
               }
             ],
             "mark_type": "M",
@@ -2572,7 +3039,7 @@
             "content": [
               {
                 "type": "display_math",
-                "latex": "p=10"
+                "latex": "3\\,000\\div150=20"
               }
             ],
             "mark_type": "A",
@@ -2593,7 +3060,7 @@
       "authored_by": "Claude",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": null
+      "review_notes": "Rewritten on 20 Dec 2026 (stage 3); difficulty 4 after independent audit; needs re-approval before publishing again."
     }
   }
 ]

@@ -7,7 +7,7 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 - Editorial reviewer:
 - Review date:
 
-## g5-l4-757 — A sphere cut in half
+## g5-l4-757 — A cone inside a sphere
 
 [Open this question in the HTML preview](index.html#g5-l4-757)
 
@@ -18,7 +18,7 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
 
-## g5-l4-758 — An ice-cream shape
+## g5-l4-758 — A burning candle
 
 [Open this question in the HTML preview](index.html#g5-l4-758)
 
@@ -29,12 +29,12 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
 
-## g5-l4-759 — A lampshade
+## g5-l4-759 — A cylinder inside a cone
 
 [Open this question in the HTML preview](index.html#g5-l4-759)
 
 - Outcome: `5.6`
-- Difficulty: `4`
+- Difficulty: `3`
 - Marks: `5`
 - Mathematics decision: `pending`
 - Editorial decision: `pending`
@@ -62,7 +62,7 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
 
-## g5-l4-762 — Raising the water level
+## g5-l4-762 — A pyramid leaning over a corner
 
 [Open this question in the HTML preview](index.html#g5-l4-762)
 

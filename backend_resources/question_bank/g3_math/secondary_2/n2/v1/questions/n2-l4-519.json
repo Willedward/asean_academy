@@ -7,12 +7,33 @@
   "school_level": "secondary_2",
   "topic_code": "N2",
   "primary_outcome": "2.4",
-  "title": "One path on two maps",
-  "difficulty": 4,
+  "title": "Printing a map on sheets",
+  "difficulty": 3,
   "calculator_allowed": false,
   "question_type": "structured",
   "status": "draft",
-  "stem": [],
+  "stem": [
+    {
+      "type": "text",
+      "text": "A map of a district at scale "
+    },
+    {
+      "type": "inline_math",
+      "latex": "1:25\\,000"
+    },
+    {
+      "type": "text",
+      "text": " exactly fills 72 sheets of paper, all the same size, placed edge to edge with no gaps or overlaps. A map of the same district at scale "
+    },
+    {
+      "type": "inline_math",
+      "latex": "1:n"
+    },
+    {
+      "type": "text",
+      "text": ", printed in the same way on sheets of the same size, exactly fills 8 sheets."
+    }
+  ],
   "parts": [
     {
       "position": 1,
@@ -20,55 +41,15 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Map "
+          "text": "Find "
         },
         {
           "type": "inline_math",
-          "latex": "P"
+          "latex": "n"
         },
         {
           "type": "text",
-          "text": " has a scale of "
-        },
-        {
-          "type": "inline_math",
-          "latex": "1:20\\,000"
-        },
-        {
-          "type": "text",
-          "text": " and map "
-        },
-        {
-          "type": "inline_math",
-          "latex": "Q"
-        },
-        {
-          "type": "text",
-          "text": " has a scale of "
-        },
-        {
-          "type": "inline_math",
-          "latex": "1:50\\,000"
-        },
-        {
-          "type": "text",
-          "text": ". A straight path is 9 cm longer on map "
-        },
-        {
-          "type": "inline_math",
-          "latex": "P"
-        },
-        {
-          "type": "text",
-          "text": " than on map "
-        },
-        {
-          "type": "inline_math",
-          "latex": "Q"
-        },
-        {
-          "type": "text",
-          "text": ". Find the actual length of the path, in km."
+          "text": "."
         }
       ],
       "marks": 4,
@@ -77,18 +58,12 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "3",
-        "canonical_latex": "3",
+        "canonical_answer": "75000",
+        "canonical_latex": "75000",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
-        "unit": {
-          "canonical": "km",
-          "accepted": [
-            "km"
-          ],
-          "required": false
-        }
+        "unit": null
       },
       "hints": [
         {
@@ -96,23 +71,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Let the actual length be "
-            },
-            {
-              "type": "inline_math",
-              "latex": "L"
-            },
-            {
-              "type": "text",
-              "text": " cm. Write its length on each map in terms of "
-            },
-            {
-              "type": "inline_math",
-              "latex": "L"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": "The amount of paper needed is proportional to the area of the district on the map."
             }
           ]
         },
@@ -121,15 +80,15 @@
           "content": [
             {
               "type": "text",
-              "text": "Solve "
+              "text": "The second map has "
             },
             {
               "type": "inline_math",
-              "latex": "\\frac{L}{20\\,000}-\\frac{L}{50\\,000}=9"
+              "latex": "\\frac{1}{9}"
             },
             {
               "type": "text",
-              "text": "."
+              "text": " of the area of the first. How do lengths compare when areas compare like this?"
             }
           ]
         }
@@ -141,8 +100,16 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "\\frac{L}{20\\,000}-\\frac{L}{50\\,000}=9"
+              "type": "text",
+              "text": "The second map has "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{8}{72}=\\frac{1}{9}"
+            },
+            {
+              "type": "text",
+              "text": " of the area of the first."
             }
           ]
         },
@@ -152,8 +119,16 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "\\frac{5L-2L}{100\\,000}=9"
+              "type": "text",
+              "text": "Areas scale by the square of lengths, so lengths on the second map are "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{1}{3}"
+            },
+            {
+              "type": "text",
+              "text": " of those on the first."
             }
           ]
         },
@@ -163,8 +138,16 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "L=300\\,000"
+              "type": "text",
+              "text": "So 1 cm on the second map stands for "
+            },
+            {
+              "type": "inline_math",
+              "latex": "3\\times25\\,000"
+            },
+            {
+              "type": "text",
+              "text": " cm."
             }
           ]
         },
@@ -174,12 +157,8 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "inline_math",
-              "latex": "300\\,000"
-            },
-            {
-              "type": "text",
-              "text": " cm is 3 km."
+              "type": "display_math",
+              "latex": "n=75\\,000"
             }
           ]
         }
@@ -198,6 +177,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten on 20 Dec 2026 (stage 3); difficulty 3 after independent audit; needs re-approval before publishing again."
   }
 }
