@@ -7,7 +7,7 @@
   "school_level": "secondary_1",
   "topic_code": "N1",
   "primary_outcome": "1.2",
-  "title": "Making a perfect cube",
+  "title": "Half a square, a third of a cube",
   "difficulty": 5,
   "calculator_allowed": false,
   "question_type": "structured",
@@ -28,15 +28,23 @@
         },
         {
           "type": "inline_math",
-          "latex": "588n"
+          "latex": "\\frac{n}{2}"
         },
         {
           "type": "text",
-          "text": " is a perfect cube. Find the cube root of "
+          "text": " is a perfect square and "
         },
         {
           "type": "inline_math",
-          "latex": "588n"
+          "latex": "\\frac{n}{3}"
+        },
+        {
+          "type": "text",
+          "text": " is a perfect cube. Find "
+        },
+        {
+          "type": "inline_math",
+          "latex": "n"
         },
         {
           "type": "text",
@@ -49,8 +57,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "42",
-        "canonical_latex": "42",
+        "canonical_answer": "648",
+        "canonical_latex": "648",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -62,7 +70,39 @@
           "content": [
             {
               "type": "text",
-              "text": "Write 588 as a product of prime factors."
+              "text": "Write "
+            },
+            {
+              "type": "inline_math",
+              "latex": "n=2^a\\times3^b"
+            },
+            {
+              "type": "text",
+              "text": ". What must be true of "
+            },
+            {
+              "type": "inline_math",
+              "latex": "a"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "b"
+            },
+            {
+              "type": "text",
+              "text": " for "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{n}{2}"
+            },
+            {
+              "type": "text",
+              "text": " to be a perfect square?"
             }
           ]
         },
@@ -71,15 +111,23 @@
           "content": [
             {
               "type": "text",
-              "text": "In a perfect cube every prime appears a multiple of 3 times. "
+              "text": "Write the conditions on "
             },
             {
               "type": "inline_math",
-              "latex": "588=2^2\\times3\\times7^2"
+              "latex": "a"
             },
             {
               "type": "text",
-              "text": "."
+              "text": " separately from those on "
+            },
+            {
+              "type": "inline_math",
+              "latex": "b"
+            },
+            {
+              "type": "text",
+              "text": ", then find the smallest of each."
             }
           ]
         }
@@ -91,8 +139,24 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "588=2^2\\times3\\times7^2"
+              "type": "text",
+              "text": "Any prime other than 2 and 3 would only make "
+            },
+            {
+              "type": "inline_math",
+              "latex": "n"
+            },
+            {
+              "type": "text",
+              "text": " larger, so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "n=2^a\\times3^b"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -102,16 +166,28 @@
           "mark_value": 1,
           "content": [
             {
+              "type": "inline_math",
+              "latex": "\\frac{n}{2}=2^{a-1}\\times3^b"
+            },
+            {
               "type": "text",
-              "text": "Each power must reach 3: multiply by "
+              "text": " is a square: "
             },
             {
               "type": "inline_math",
-              "latex": "2\\times3^2\\times7"
+              "latex": "a-1"
             },
             {
               "type": "text",
-              "text": "."
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "b"
+            },
+            {
+              "type": "text",
+              "text": " are even."
             }
           ]
         },
@@ -121,8 +197,28 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "n=126"
+              "type": "inline_math",
+              "latex": "\\frac{n}{3}=2^a\\times3^{b-1}"
+            },
+            {
+              "type": "text",
+              "text": " is a cube: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "a"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "b-1"
+            },
+            {
+              "type": "text",
+              "text": " are multiples of 3."
             }
           ]
         },
@@ -132,8 +228,36 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "588n=2^3\\times3^3\\times7^3"
+              "type": "inline_math",
+              "latex": "a"
+            },
+            {
+              "type": "text",
+              "text": " is odd and a multiple of 3, so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "a=3"
+            },
+            {
+              "type": "text",
+              "text": "; "
+            },
+            {
+              "type": "inline_math",
+              "latex": "b"
+            },
+            {
+              "type": "text",
+              "text": " is even and one more than a multiple of 3, so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "b=4"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -143,16 +267,28 @@
           "mark_value": 1,
           "content": [
             {
+              "type": "inline_math",
+              "latex": "n=2^3\\times3^4=648"
+            },
+            {
               "type": "text",
-              "text": "Cube root "
+              "text": " (check: "
             },
             {
               "type": "inline_math",
-              "latex": "=2\\times3\\times7=42"
+              "latex": "324=18^2"
             },
             {
               "type": "text",
-              "text": "."
+              "text": ", "
+            },
+            {
+              "type": "inline_math",
+              "latex": "216=6^3"
+            },
+            {
+              "type": "text",
+              "text": ")."
             }
           ]
         }
@@ -171,6 +307,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten on 20 Dec 2026 (stage 3) to be a genuine d4/d5; needs re-approval before publishing."
   }
 }

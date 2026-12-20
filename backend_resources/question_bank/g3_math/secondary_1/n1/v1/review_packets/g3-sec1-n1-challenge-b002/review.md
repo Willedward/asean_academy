@@ -18,7 +18,7 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
 
-## n1-l4-020 — Three flashing lights
+## n1-l4-020 — A third light
 
 [Open this question in the HTML preview](index.html#n1-l4-020)
 
@@ -29,7 +29,7 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
 
-## n1-l5-008 — Making a perfect cube
+## n1-l5-008 — Half a square, a third of a cube
 
 [Open this question in the HTML preview](index.html#n1-l5-008)
 

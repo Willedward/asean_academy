@@ -7,7 +7,7 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 - Editorial reviewer:
 - Review date:
 
-## n1-l5-707 — Squares and cubes from 1440
+## n1-l5-707 — As many factors as 1440
 
 [Open this question in the HTML preview](index.html#n1-l5-707)
 
@@ -18,7 +18,7 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
 
-## n1-l4-708 — Remainder 1 every time
+## n1-l4-708 — Counting eggs
 
 [Open this question in the HTML preview](index.html#n1-l4-708)
 
@@ -40,7 +40,7 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
 
-## n1-l5-710 — Changing one light
+## n1-l5-710 — Equal remainders
 
 [Open this question in the HTML preview](index.html#n1-l5-710)
 
@@ -51,7 +51,7 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
 
-## n1-l4-711 — Negative marking
+## n1-l4-711 — Five different integers
 
 [Open this question in the HTML preview](index.html#n1-l4-711)
 
@@ -73,7 +73,7 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
 
-## n1-l4-713 — Dividing a gap on the number line
+## n1-l4-713 — Twice as far on the number line
 
 [Open this question in the HTML preview](index.html#n1-l4-713)
 
@@ -84,7 +84,7 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
 
-## n1-l5-714 — A number from its roundings
+## n1-l5-714 — A rectangle from its roundings
 
 [Open this question in the HTML preview](index.html#n1-l5-714)
 

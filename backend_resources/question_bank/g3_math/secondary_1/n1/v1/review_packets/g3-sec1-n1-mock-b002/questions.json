@@ -8,12 +8,17 @@
     "school_level": "secondary_1",
     "topic_code": "N1",
     "primary_outcome": "1.1",
-    "title": "Squares and cubes from 1440",
+    "title": "As many factors as 1440",
     "difficulty": 5,
     "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
-    "stem": [],
+    "stem": [
+      {
+        "type": "text",
+        "text": "This question is about the number 1440 and its factors."
+      }
+    ],
     "parts": [
       {
         "position": 1,
@@ -46,15 +51,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Divide by small primes repeatedly: "
-              },
-              {
-                "type": "inline_math",
-                "latex": "1440=144\\times10"
-              },
-              {
-                "type": "text",
-                "text": "."
+                "text": "Divide by 2 as many times as you can, then by 3, and so on."
               }
             ]
           },
@@ -63,15 +60,7 @@
             "content": [
               {
                 "type": "inline_math",
-                "latex": "144=2^4\\times3^2"
-              },
-              {
-                "type": "text",
-                "text": " and "
-              },
-              {
-                "type": "inline_math",
-                "latex": "10=2\\times5"
+                "latex": "1440=144\\times10"
               },
               {
                 "type": "text",
@@ -85,8 +74,12 @@
             "position": 1,
             "content": [
               {
-                "type": "display_math",
-                "latex": "1440=2^4\\times3^2\\times2\\times5"
+                "type": "inline_math",
+                "latex": "1440=144\\times10=2^4\\times3^2\\times2\\times5"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ],
             "mark_type": "M",
@@ -97,7 +90,7 @@
             "content": [
               {
                 "type": "display_math",
-                "latex": "2^5\\times3^2\\times5"
+                "latex": "1440=2^5\\times3^2\\times5"
               }
             ],
             "mark_type": "A",
@@ -111,23 +104,7 @@
         "prompt": [
           {
             "type": "text",
-            "text": "Find the smallest positive whole number "
-          },
-          {
-            "type": "inline_math",
-            "latex": "k"
-          },
-          {
-            "type": "text",
-            "text": " for which "
-          },
-          {
-            "type": "inline_math",
-            "latex": "1440k"
-          },
-          {
-            "type": "text",
-            "text": " is a perfect square."
+            "text": "How many factors does 1440 have? Count 1 and 1440."
           }
         ],
         "marks": 2,
@@ -136,8 +113,8 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "10",
-          "canonical_latex": "10",
+          "canonical_answer": "36",
+          "canonical_latex": "36",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
@@ -149,7 +126,39 @@
             "content": [
               {
                 "type": "text",
-                "text": "In a perfect square every prime has an even power."
+                "text": "Every factor of 1440 is "
+              },
+              {
+                "type": "inline_math",
+                "latex": "2^a\\times3^b\\times5^c"
+              },
+              {
+                "type": "text",
+                "text": ". Which values can "
+              },
+              {
+                "type": "inline_math",
+                "latex": "a"
+              },
+              {
+                "type": "text",
+                "text": ", "
+              },
+              {
+                "type": "inline_math",
+                "latex": "b"
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "c"
+              },
+              {
+                "type": "text",
+                "text": " take?"
               }
             ]
           },
@@ -158,7 +167,31 @@
             "content": [
               {
                 "type": "text",
-                "text": "The powers of 2 and of 5 are odd."
+                "text": "Multiply the numbers of choices for "
+              },
+              {
+                "type": "inline_math",
+                "latex": "a"
+              },
+              {
+                "type": "text",
+                "text": ", "
+              },
+              {
+                "type": "inline_math",
+                "latex": "b"
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "c"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ]
           }
@@ -169,15 +202,39 @@
             "content": [
               {
                 "type": "text",
-                "text": "Multiply by "
+                "text": "A factor is "
               },
               {
                 "type": "inline_math",
-                "latex": "2\\times5"
+                "latex": "2^a\\times3^b\\times5^c"
               },
               {
                 "type": "text",
-                "text": " to make the powers even."
+                "text": " with "
+              },
+              {
+                "type": "inline_math",
+                "latex": "a=0"
+              },
+              {
+                "type": "text",
+                "text": " to 5, "
+              },
+              {
+                "type": "inline_math",
+                "latex": "b=0"
+              },
+              {
+                "type": "text",
+                "text": " to 2, "
+              },
+              {
+                "type": "inline_math",
+                "latex": "c=0"
+              },
+              {
+                "type": "text",
+                "text": " or 1."
               }
             ],
             "mark_type": "M",
@@ -187,8 +244,8 @@
             "position": 2,
             "content": [
               {
-                "type": "display_math",
-                "latex": "k=10"
+                "type": "inline_math",
+                "latex": "6\\times3\\times2=36"
               }
             ],
             "mark_type": "A",
@@ -202,23 +259,7 @@
         "prompt": [
           {
             "type": "text",
-            "text": "Use your value of "
-          },
-          {
-            "type": "inline_math",
-            "latex": "k"
-          },
-          {
-            "type": "text",
-            "text": " to find the value of "
-          },
-          {
-            "type": "inline_math",
-            "latex": "\\sqrt{1440k}"
-          },
-          {
-            "type": "text",
-            "text": "."
+            "text": "How many of the factors of 1440 are perfect squares?"
           }
         ],
         "marks": 1,
@@ -227,8 +268,8 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "120",
-          "canonical_latex": "120",
+          "canonical_answer": "6",
+          "canonical_latex": "6",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
@@ -239,12 +280,8 @@
             "stage": 1,
             "content": [
               {
-                "type": "inline_math",
-                "latex": "1440k=2^6\\times3^2\\times5^2"
-              },
-              {
                 "type": "text",
-                "text": "."
+                "text": "In a perfect square, every power in the prime factorisation is even."
               }
             ]
           },
@@ -253,7 +290,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Halve each power."
+                "text": "Count the even choices for each prime."
               }
             ]
           }
@@ -263,11 +300,39 @@
             "position": 1,
             "content": [
               {
-                "type": "display_math",
-                "latex": "2^3\\times3\\times5=120"
+                "type": "inline_math",
+                "latex": "a=0,2,4"
+              },
+              {
+                "type": "text",
+                "text": "; "
+              },
+              {
+                "type": "inline_math",
+                "latex": "b=0,2"
+              },
+              {
+                "type": "text",
+                "text": "; "
+              },
+              {
+                "type": "inline_math",
+                "latex": "c=0"
+              },
+              {
+                "type": "text",
+                "text": ": "
+              },
+              {
+                "type": "inline_math",
+                "latex": "3\\times2\\times1=6"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ],
-            "mark_type": "B",
+            "mark_type": "A",
             "mark_value": 1
           }
         ]
@@ -278,23 +343,7 @@
         "prompt": [
           {
             "type": "text",
-            "text": "Find the smallest positive whole number "
-          },
-          {
-            "type": "inline_math",
-            "latex": "m"
-          },
-          {
-            "type": "text",
-            "text": " for which "
-          },
-          {
-            "type": "inline_math",
-            "latex": "\\frac{1440}{m}"
-          },
-          {
-            "type": "text",
-            "text": " is a perfect cube."
+            "text": "Find the smallest whole number that has exactly as many factors as 1440."
           }
         ],
         "marks": 3,
@@ -303,8 +352,8 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "180",
-          "canonical_latex": "180",
+          "canonical_answer": "1260",
+          "canonical_latex": "1260",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
@@ -316,15 +365,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "To make "
-              },
-              {
-                "type": "inline_math",
-                "latex": "m"
-              },
-              {
-                "type": "text",
-                "text": " as small as possible, keep the largest perfect cube that divides 1440."
+                "text": "From part (b), the number of factors depends only on the powers in the prime factorisation, not on which primes they are."
               }
             ]
           },
@@ -333,23 +374,23 @@
             "content": [
               {
                 "type": "text",
-                "text": "From "
+                "text": "Write 36 as products such as "
               },
               {
                 "type": "inline_math",
-                "latex": "2^5\\times3^2\\times5"
+                "latex": "6\\times3\\times2"
               },
               {
                 "type": "text",
-                "text": ", the largest cube factor is "
+                "text": " or "
               },
               {
                 "type": "inline_math",
-                "latex": "2^3"
+                "latex": "3\\times3\\times2\\times2"
               },
               {
                 "type": "text",
-                "text": "."
+                "text": ". For each, put the largest powers on the smallest primes."
               }
             ]
           }
@@ -359,16 +400,20 @@
             "position": 1,
             "content": [
               {
+                "type": "inline_math",
+                "latex": "2^a\\times3^b\\times5^c\\times\\cdots"
+              },
+              {
                 "type": "text",
-                "text": "The largest cube factor of 1440 is "
+                "text": " has "
               },
               {
                 "type": "inline_math",
-                "latex": "2^3=8"
+                "latex": "(a+1)(b+1)(c+1)\\cdots"
               },
               {
                 "type": "text",
-                "text": "."
+                "text": " factors, and this must be 36."
               }
             ],
             "mark_type": "M",
@@ -378,8 +423,40 @@
             "position": 2,
             "content": [
               {
-                "type": "display_math",
-                "latex": "m=1440\\div8"
+                "type": "text",
+                "text": "Compare: "
+              },
+              {
+                "type": "inline_math",
+                "latex": "2^5\\times3^2\\times5=1440"
+              },
+              {
+                "type": "text",
+                "text": ", "
+              },
+              {
+                "type": "inline_math",
+                "latex": "2^3\\times3^2\\times5^2=1800"
+              },
+              {
+                "type": "text",
+                "text": ", "
+              },
+              {
+                "type": "inline_math",
+                "latex": "2^2\\times3^2\\times5\\times7=1260"
+              },
+              {
+                "type": "text",
+                "text": ", "
+              },
+              {
+                "type": "inline_math",
+                "latex": "2^8\\times3\\times5=3840"
+              },
+              {
+                "type": "text",
+                "text": "; other splits of 36 are larger still."
               }
             ],
             "mark_type": "M",
@@ -389,8 +466,8 @@
             "position": 3,
             "content": [
               {
-                "type": "display_math",
-                "latex": "m=180"
+                "type": "text",
+                "text": "1260"
               }
             ],
             "mark_type": "A",
@@ -411,7 +488,7 @@
       "authored_by": "Claude",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": null
+      "review_notes": "Rewritten on 20 Dec 2026 (stage 3) to be a genuine d4/d5; needs re-approval before publishing."
     }
   },
   {
@@ -423,7 +500,7 @@
     "school_level": "secondary_1",
     "topic_code": "N1",
     "primary_outcome": "1.2",
-    "title": "Remainder 1 every time",
+    "title": "Counting eggs",
     "difficulty": 4,
     "calculator_allowed": false,
     "question_type": "structured",
@@ -431,7 +508,7 @@
     "stem": [
       {
         "type": "text",
-        "text": "A whole number leaves a remainder of 1 when it is divided by 2, by 3, by 4, by 5 or by 6."
+        "text": "A farmer has fewer than 500 eggs. When she counts them in 4s, 3 are left over. In 5s, 4 are left over. In 6s, 5 are left over."
       }
     ],
     "parts": [
@@ -441,7 +518,7 @@
         "prompt": [
           {
             "type": "text",
-            "text": "Find the LCM of 2, 3, 4, 5 and 6."
+            "text": "Find the LCM of 4, 5 and 6."
           }
         ],
         "marks": 1,
@@ -463,23 +540,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Use prime factors: "
-              },
-              {
-                "type": "inline_math",
-                "latex": "4=2^2"
-              },
-              {
-                "type": "text",
-                "text": " and "
-              },
-              {
-                "type": "inline_math",
-                "latex": "6=2\\times3"
-              },
-              {
-                "type": "text",
-                "text": "."
+                "text": "Write each number as a product of primes."
               }
             ]
           },
@@ -498,11 +559,11 @@
             "position": 1,
             "content": [
               {
-                "type": "display_math",
+                "type": "inline_math",
                 "latex": "2^2\\times3\\times5=60"
               }
             ],
-            "mark_type": "B",
+            "mark_type": "A",
             "mark_value": 1
           }
         ]
@@ -513,7 +574,7 @@
         "prompt": [
           {
             "type": "text",
-            "text": "The number is also divisible by 7. Find the smallest such number."
+            "text": "When she counts the eggs in 7s, none are left over. How many eggs does she have?"
           }
         ],
         "marks": 4,
@@ -522,8 +583,8 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "301",
-          "canonical_latex": "301",
+          "canonical_answer": "119",
+          "canonical_latex": "119",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
@@ -535,7 +596,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "The number is 1 more than a multiple of 60: 61, 121, 181, …"
+                "text": "Each remainder is one less than the number she counts in. What if she had one more egg?"
               }
             ]
           },
@@ -544,7 +605,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Test each of these for division by 7."
+                "text": "One more egg would make every count exact. Use part (a), then test for 7."
               }
             ]
           }
@@ -555,15 +616,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "The number is "
-              },
-              {
-                "type": "inline_math",
-                "latex": "60k+1"
-              },
-              {
-                "type": "text",
-                "text": "."
+                "text": "With one more egg each count would be exact, so the number of eggs plus 1 is a common multiple of 4, 5 and 6."
               }
             ],
             "mark_type": "M",
@@ -574,7 +627,15 @@
             "content": [
               {
                 "type": "text",
-                "text": "61, 121, 181 and 241 are not multiples of 7."
+                "text": "So the number of eggs is "
+              },
+              {
+                "type": "inline_math",
+                "latex": "60k-1"
+              },
+              {
+                "type": "text",
+                "text": ": 59, 119, 179, …"
               }
             ],
             "mark_type": "M",
@@ -584,8 +645,16 @@
             "position": 3,
             "content": [
               {
-                "type": "display_math",
-                "latex": "301=7\\times43"
+                "type": "text",
+                "text": "59 is not a multiple of 7, but "
+              },
+              {
+                "type": "inline_math",
+                "latex": "119=7\\times17"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ],
             "mark_type": "M",
@@ -595,8 +664,16 @@
             "position": 4,
             "content": [
               {
-                "type": "display_math",
-                "latex": "301"
+                "type": "text",
+                "text": "119 eggs (the next one that works, "
+              },
+              {
+                "type": "inline_math",
+                "latex": "119+420=539"
+              },
+              {
+                "type": "text",
+                "text": ", is too many)."
               }
             ],
             "mark_type": "A",
@@ -617,7 +694,7 @@
       "authored_by": "Claude",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": null
+      "review_notes": "Rewritten on 20 Dec 2026 (stage 3) to be a genuine d4/d5; needs re-approval before publishing."
     }
   },
   {
@@ -975,7 +1052,7 @@
     "school_level": "secondary_1",
     "topic_code": "N1",
     "primary_outcome": "1.2",
-    "title": "Changing one light",
+    "title": "Equal remainders",
     "difficulty": 5,
     "calculator_allowed": false,
     "question_type": "structured",
@@ -983,7 +1060,23 @@
     "stem": [
       {
         "type": "text",
-        "text": "Three lights flash every 8 seconds, every 12 seconds and every 20 seconds. They all flash together at time 0."
+        "text": "When each of the numbers 398, 437 and 554 is divided by the same whole number "
+      },
+      {
+        "type": "inline_math",
+        "latex": "d"
+      },
+      {
+        "type": "text",
+        "text": ", where "
+      },
+      {
+        "type": "inline_math",
+        "latex": "d>1"
+      },
+      {
+        "type": "text",
+        "text": ", the three remainders are equal."
       }
     ],
     "parts": [
@@ -993,7 +1086,15 @@
         "prompt": [
           {
             "type": "text",
-            "text": "After how many seconds do all three next flash together?"
+            "text": "Find the largest possible value of "
+          },
+          {
+            "type": "inline_math",
+            "latex": "d"
+          },
+          {
+            "type": "text",
+            "text": "."
           }
         ],
         "marks": 2,
@@ -1002,18 +1103,12 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "120",
-          "canonical_latex": "120",
+          "canonical_answer": "39",
+          "canonical_latex": "39",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
-          "unit": {
-            "canonical": "s",
-            "accepted": [
-              "s"
-            ],
-            "required": false
-          }
+          "unit": null
         },
         "hints": [
           {
@@ -1021,7 +1116,15 @@
             "content": [
               {
                 "type": "text",
-                "text": "Find the LCM of 8, 12 and 20."
+                "text": "If two numbers leave the same remainder when divided by "
+              },
+              {
+                "type": "inline_math",
+                "latex": "d"
+              },
+              {
+                "type": "text",
+                "text": ", what can you say about their difference?"
               }
             ]
           },
@@ -1029,28 +1132,8 @@
             "stage": 2,
             "content": [
               {
-                "type": "inline_math",
-                "latex": "8=2^3"
-              },
-              {
                 "type": "text",
-                "text": ", "
-              },
-              {
-                "type": "inline_math",
-                "latex": "12=2^2\\times3"
-              },
-              {
-                "type": "text",
-                "text": ", "
-              },
-              {
-                "type": "inline_math",
-                "latex": "20=2^2\\times5"
-              },
-              {
-                "type": "text",
-                "text": "."
+                "text": "Find the HCF of the differences using prime factors."
               }
             ]
           }
@@ -1060,12 +1143,24 @@
             "position": 1,
             "content": [
               {
+                "type": "inline_math",
+                "latex": "d"
+              },
+              {
                 "type": "text",
-                "text": "LCM "
+                "text": " divides each difference: "
               },
               {
                 "type": "inline_math",
-                "latex": "=2^3\\times3\\times5"
+                "latex": "437-398=39"
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "554-437=117"
               },
               {
                 "type": "text",
@@ -1079,8 +1174,20 @@
             "position": 2,
             "content": [
               {
-                "type": "display_math",
-                "latex": "120"
+                "type": "inline_math",
+                "latex": "\\text{HCF}(39,117)=39"
+              },
+              {
+                "type": "text",
+                "text": ", and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "d=39"
+              },
+              {
+                "type": "text",
+                "text": " works (each remainder is 8)."
               }
             ],
             "mark_type": "A",
@@ -1094,27 +1201,11 @@
         "prompt": [
           {
             "type": "text",
-            "text": "The third light is changed to flash every "
+            "text": "Find the sum of all the possible values of "
           },
           {
             "type": "inline_math",
-            "latex": "k"
-          },
-          {
-            "type": "text",
-            "text": " seconds, where "
-          },
-          {
-            "type": "inline_math",
-            "latex": "k"
-          },
-          {
-            "type": "text",
-            "text": " is a whole number between 10 and 20. Now all three next flash together after 48 seconds. Find "
-          },
-          {
-            "type": "inline_math",
-            "latex": "k"
+            "latex": "d"
           },
           {
             "type": "text",
@@ -1127,8 +1218,8 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "16",
-          "canonical_latex": "16",
+          "canonical_answer": "55",
+          "canonical_latex": "55",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
@@ -1139,20 +1230,8 @@
             "stage": 1,
             "content": [
               {
-                "type": "inline_math",
-                "latex": "k"
-              },
-              {
                 "type": "text",
-                "text": " must be a factor of 48, and the LCM of 8, 12 and "
-              },
-              {
-                "type": "inline_math",
-                "latex": "k"
-              },
-              {
-                "type": "text",
-                "text": " must be exactly 48."
+                "text": "Any common factor of the differences, other than 1, works."
               }
             ]
           },
@@ -1161,7 +1240,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "The factors of 48 between 10 and 20 are 12 and 16. Test both."
+                "text": "List the factors of 39."
               }
             ]
           }
@@ -1172,27 +1251,11 @@
             "content": [
               {
                 "type": "inline_math",
-                "latex": "k"
+                "latex": "d"
               },
               {
                 "type": "text",
-                "text": " divides 48, so "
-              },
-              {
-                "type": "inline_math",
-                "latex": "k=12"
-              },
-              {
-                "type": "text",
-                "text": " or "
-              },
-              {
-                "type": "inline_math",
-                "latex": "k=16"
-              },
-              {
-                "type": "text",
-                "text": "."
+                "text": " must be a factor of 39 that is greater than 1."
               }
             ],
             "mark_type": "M",
@@ -1203,15 +1266,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "LCM"
-              },
-              {
-                "type": "inline_math",
-                "latex": "(8,12,12)=24"
-              },
-              {
-                "type": "text",
-                "text": ", not 48."
+                "text": "These are 3, 13 and 39; each divides both differences, so each works."
               }
             ],
             "mark_type": "M",
@@ -1221,24 +1276,8 @@
             "position": 3,
             "content": [
               {
-                "type": "text",
-                "text": "LCM"
-              },
-              {
                 "type": "inline_math",
-                "latex": "(8,12,16)=48"
-              },
-              {
-                "type": "text",
-                "text": ", so "
-              },
-              {
-                "type": "inline_math",
-                "latex": "k=16"
-              },
-              {
-                "type": "text",
-                "text": "."
+                "latex": "3+13+39=55"
               }
             ],
             "mark_type": "A",
@@ -1252,7 +1291,47 @@
         "prompt": [
           {
             "type": "text",
-            "text": "After the change, count the times from 0 to 600 seconds, including both, when the 8-second and 12-second lights flash together but the third light does not flash."
+            "text": "A whole number "
+          },
+          {
+            "type": "inline_math",
+            "latex": "N"
+          },
+          {
+            "type": "text",
+            "text": " is between 1000 and 1050. For every possible value of "
+          },
+          {
+            "type": "inline_math",
+            "latex": "d"
+          },
+          {
+            "type": "text",
+            "text": ", "
+          },
+          {
+            "type": "inline_math",
+            "latex": "N"
+          },
+          {
+            "type": "text",
+            "text": " leaves the same remainder as 398 when divided by "
+          },
+          {
+            "type": "inline_math",
+            "latex": "d"
+          },
+          {
+            "type": "text",
+            "text": ". Find "
+          },
+          {
+            "type": "inline_math",
+            "latex": "N"
+          },
+          {
+            "type": "text",
+            "text": "."
           }
         ],
         "marks": 3,
@@ -1261,8 +1340,8 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "13",
-          "canonical_latex": "13",
+          "canonical_answer": "1022",
+          "canonical_latex": "1022",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
@@ -1273,8 +1352,20 @@
             "stage": 1,
             "content": [
               {
+                "type": "inline_math",
+                "latex": "N"
+              },
+              {
                 "type": "text",
-                "text": "The first two lights flash together every 24 seconds. All three flash together every 48 seconds."
+                "text": " and 398 leave the same remainder, so what is true of "
+              },
+              {
+                "type": "inline_math",
+                "latex": "N-398"
+              },
+              {
+                "type": "text",
+                "text": "?"
               }
             ]
           },
@@ -1282,8 +1373,20 @@
             "stage": 2,
             "content": [
               {
+                "type": "inline_math",
+                "latex": "N-398"
+              },
+              {
                 "type": "text",
-                "text": "Count the multiples of 24 from 0 to 600, then take away the multiples of 48."
+                "text": " is a multiple of every possible "
+              },
+              {
+                "type": "inline_math",
+                "latex": "d"
+              },
+              {
+                "type": "text",
+                "text": ". What is their LCM?"
               }
             ]
           }
@@ -1293,16 +1396,12 @@
             "position": 1,
             "content": [
               {
-                "type": "text",
-                "text": "Multiples of 24 from 0 to 600: "
-              },
-              {
                 "type": "inline_math",
-                "latex": "25+1=26"
+                "latex": "N-398"
               },
               {
                 "type": "text",
-                "text": "."
+                "text": " is divisible by 3, by 13 and by 39."
               }
             ],
             "mark_type": "M",
@@ -1313,11 +1412,27 @@
             "content": [
               {
                 "type": "text",
-                "text": "Multiples of 48 from 0 to 600: "
+                "text": "Their LCM is 39, so "
               },
               {
                 "type": "inline_math",
-                "latex": "12+1=13"
+                "latex": "N=398+39k"
+              },
+              {
+                "type": "text",
+                "text": ": "
+              },
+              {
+                "type": "inline_math",
+                "latex": "398+39\\times15=983"
+              },
+              {
+                "type": "text",
+                "text": ", "
+              },
+              {
+                "type": "inline_math",
+                "latex": "398+39\\times16=1022"
               },
               {
                 "type": "text",
@@ -1331,8 +1446,8 @@
             "position": 3,
             "content": [
               {
-                "type": "display_math",
-                "latex": "26-13=13"
+                "type": "inline_math",
+                "latex": "N=1022"
               }
             ],
             "mark_type": "A",
@@ -1353,7 +1468,7 @@
       "authored_by": "Claude",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": null
+      "review_notes": "Rewritten on 20 Dec 2026 (stage 3) to be a genuine d4/d5; needs re-approval before publishing."
     }
   },
   {
@@ -1365,7 +1480,7 @@
     "school_level": "secondary_1",
     "topic_code": "N1",
     "primary_outcome": "1.3",
-    "title": "Negative marking",
+    "title": "Five different integers",
     "difficulty": 4,
     "calculator_allowed": false,
     "question_type": "structured",
@@ -1373,23 +1488,7 @@
     "stem": [
       {
         "type": "text",
-        "text": "A quiz has 25 questions. A correct answer scores 4 marks, a wrong answer scores "
-      },
-      {
-        "type": "inline_math",
-        "latex": "-2"
-      },
-      {
-        "type": "text",
-        "text": " marks and an unanswered question scores "
-      },
-      {
-        "type": "inline_math",
-        "latex": "-1"
-      },
-      {
-        "type": "text",
-        "text": " mark."
+        "text": "In this question the integers in each list are all different. Some of them may be negative."
       }
     ],
     "parts": [
@@ -1399,7 +1498,7 @@
         "prompt": [
           {
             "type": "text",
-            "text": "Ali answers every question and scores 46 marks. How many does he get right?"
+            "text": "Five different integers have a product of 12. Find their sum."
           }
         ],
         "marks": 3,
@@ -1408,8 +1507,8 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "16",
-          "canonical_latex": "16",
+          "canonical_answer": "3",
+          "canonical_latex": "3",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
@@ -1421,23 +1520,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "If he gets "
-              },
-              {
-                "type": "inline_math",
-                "latex": "c"
-              },
-              {
-                "type": "text",
-                "text": " right, he gets "
-              },
-              {
-                "type": "inline_math",
-                "latex": "25-c"
-              },
-              {
-                "type": "text",
-                "text": " wrong."
+                "text": "If every integer had size 2 or more, the product would be far too big. How many of them can have size 1?"
               }
             ]
           },
@@ -1446,15 +1529,23 @@
             "content": [
               {
                 "type": "text",
-                "text": "Solve "
+                "text": "Each size can be used at most twice, as "
               },
               {
                 "type": "inline_math",
-                "latex": "4c-2(25-c)=46"
+                "latex": "k"
               },
               {
                 "type": "text",
-                "text": "."
+                "text": " and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "-k"
+              },
+              {
+                "type": "text",
+                "text": ". Which five sizes multiply to 12?"
               }
             ]
           }
@@ -1464,8 +1555,32 @@
             "position": 1,
             "content": [
               {
-                "type": "display_math",
-                "latex": "4c-2(25-c)=46"
+                "type": "text",
+                "text": "Only 1 and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "-1"
+              },
+              {
+                "type": "text",
+                "text": " have size 1, and any other size can appear at most twice (as "
+              },
+              {
+                "type": "inline_math",
+                "latex": "k"
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "-k"
+              },
+              {
+                "type": "text",
+                "text": ")."
               }
             ],
             "mark_type": "M",
@@ -1475,8 +1590,24 @@
             "position": 2,
             "content": [
               {
-                "type": "display_math",
-                "latex": "6c=96"
+                "type": "text",
+                "text": "The five sizes multiply to 12, so they are 1, 1, 2, 2, 3: the integers are "
+              },
+              {
+                "type": "inline_math",
+                "latex": "1,-1,2,-2"
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\pm3"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ],
             "mark_type": "M",
@@ -1486,8 +1617,28 @@
             "position": 3,
             "content": [
               {
-                "type": "display_math",
-                "latex": "c=16"
+                "type": "inline_math",
+                "latex": "-1"
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "-2"
+              },
+              {
+                "type": "text",
+                "text": " already make the product positive, so the last integer is 3. Sum "
+              },
+              {
+                "type": "inline_math",
+                "latex": "=3"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ],
             "mark_type": "A",
@@ -1501,7 +1652,15 @@
         "prompt": [
           {
             "type": "text",
-            "text": "Mei leaves 3 questions unanswered and scores 37 marks. How many does she get right?"
+            "text": "Five different integers have a product of "
+          },
+          {
+            "type": "inline_math",
+            "latex": "-24"
+          },
+          {
+            "type": "text",
+            "text": ". Find the greatest possible value of their sum."
           }
         ],
         "marks": 2,
@@ -1510,8 +1669,8 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "14",
-          "canonical_latex": "14",
+          "canonical_answer": "9",
+          "canonical_latex": "9",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
@@ -1523,7 +1682,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "She answers 22 questions, and the 3 blanks cost her 3 marks."
+                "text": "List the ways to write 24 as a product of five sizes, using each size at most twice."
               }
             ]
           },
@@ -1532,15 +1691,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Solve "
-              },
-              {
-                "type": "inline_math",
-                "latex": "4c-2(22-c)-3=37"
-              },
-              {
-                "type": "text",
-                "text": "."
+                "text": "For each list, choose the signs so that the product is negative and the sum is as large as possible."
               }
             ]
           }
@@ -1550,8 +1701,8 @@
             "position": 1,
             "content": [
               {
-                "type": "display_math",
-                "latex": "6c-47=37"
+                "type": "text",
+                "text": "The sizes are 1, 1, 2, 2, 6 or 1, 1, 2, 3, 4."
               }
             ],
             "mark_type": "M",
@@ -1561,8 +1712,36 @@
             "position": 2,
             "content": [
               {
-                "type": "display_math",
-                "latex": "c=14"
+                "type": "inline_math",
+                "latex": "1,-1,2,-2,-6"
+              },
+              {
+                "type": "text",
+                "text": " has sum "
+              },
+              {
+                "type": "inline_math",
+                "latex": "-6"
+              },
+              {
+                "type": "text",
+                "text": "; "
+              },
+              {
+                "type": "inline_math",
+                "latex": "1,-1,2,3,4"
+              },
+              {
+                "type": "text",
+                "text": " has product "
+              },
+              {
+                "type": "inline_math",
+                "latex": "-24"
+              },
+              {
+                "type": "text",
+                "text": " and sum 9. Greatest sum 9."
               }
             ],
             "mark_type": "A",
@@ -1583,7 +1762,7 @@
       "authored_by": "Claude",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": null
+      "review_notes": "Rewritten on 20 Dec 2026 (stage 3) to be a genuine d4/d5; needs re-approval before publishing."
     }
   },
   {
@@ -2041,7 +2220,7 @@
     "school_level": "secondary_1",
     "topic_code": "N1",
     "primary_outcome": "1.5",
-    "title": "Dividing a gap on the number line",
+    "title": "Twice as far on the number line",
     "difficulty": 4,
     "calculator_allowed": false,
     "question_type": "structured",
@@ -2053,7 +2232,7 @@
       },
       {
         "type": "inline_math",
-        "latex": "P"
+        "latex": "A"
       },
       {
         "type": "text",
@@ -2061,7 +2240,7 @@
       },
       {
         "type": "inline_math",
-        "latex": "-2.4"
+        "latex": "-4"
       },
       {
         "type": "text",
@@ -2069,15 +2248,31 @@
       },
       {
         "type": "inline_math",
-        "latex": "Q"
+        "latex": "B"
       },
       {
         "type": "text",
-        "text": " is at "
+        "text": " is at 5. A point "
       },
       {
         "type": "inline_math",
-        "latex": "5.6"
+        "latex": "P"
+      },
+      {
+        "type": "text",
+        "text": " is twice as far from "
+      },
+      {
+        "type": "inline_math",
+        "latex": "A"
+      },
+      {
+        "type": "text",
+        "text": " as it is from "
+      },
+      {
+        "type": "inline_math",
+        "latex": "B"
       },
       {
         "type": "text",
@@ -2090,40 +2285,12 @@
         "label": "a",
         "prompt": [
           {
-            "type": "inline_math",
-            "latex": "R"
-          },
-          {
             "type": "text",
-            "text": " lies between "
+            "text": "Find the greatest possible number at "
           },
           {
             "type": "inline_math",
             "latex": "P"
-          },
-          {
-            "type": "text",
-            "text": " and "
-          },
-          {
-            "type": "inline_math",
-            "latex": "Q"
-          },
-          {
-            "type": "text",
-            "text": ", with "
-          },
-          {
-            "type": "inline_math",
-            "latex": "PR:RQ=3:5"
-          },
-          {
-            "type": "text",
-            "text": ". Find the number at "
-          },
-          {
-            "type": "inline_math",
-            "latex": "R"
           },
           {
             "type": "text",
@@ -2136,8 +2303,8 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "0.6",
-          "canonical_latex": "0.6",
+          "canonical_answer": "14",
+          "canonical_latex": "14",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
@@ -2149,7 +2316,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Find the distance from "
+                "text": "There is more than one place where "
               },
               {
                 "type": "inline_math",
@@ -2157,15 +2324,7 @@
               },
               {
                 "type": "text",
-                "text": " to "
-              },
-              {
-                "type": "inline_math",
-                "latex": "Q"
-              },
-              {
-                "type": "text",
-                "text": " first."
+                "text": " could be. Sketch the number line."
               }
             ]
           },
@@ -2173,24 +2332,60 @@
             "stage": 2,
             "content": [
               {
+                "type": "text",
+                "text": "If "
+              },
+              {
                 "type": "inline_math",
-                "latex": "PR"
+                "latex": "P"
               },
               {
                 "type": "text",
-                "text": " is "
+                "text": " is to the right of "
               },
               {
                 "type": "inline_math",
-                "latex": "\\frac{3}{8}"
+                "latex": "B"
               },
               {
                 "type": "text",
-                "text": " of "
+                "text": ", at "
               },
               {
                 "type": "inline_math",
-                "latex": "PQ"
+                "latex": "x"
+              },
+              {
+                "type": "text",
+                "text": ", its distances from "
+              },
+              {
+                "type": "inline_math",
+                "latex": "A"
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "B"
+              },
+              {
+                "type": "text",
+                "text": " are "
+              },
+              {
+                "type": "inline_math",
+                "latex": "x+4"
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "x-5"
               },
               {
                 "type": "text",
@@ -2205,7 +2400,39 @@
             "content": [
               {
                 "type": "inline_math",
-                "latex": "PQ=5.6-(-2.4)=8"
+                "latex": "P"
+              },
+              {
+                "type": "text",
+                "text": " is nearer to "
+              },
+              {
+                "type": "inline_math",
+                "latex": "B"
+              },
+              {
+                "type": "text",
+                "text": ", so it is either between "
+              },
+              {
+                "type": "inline_math",
+                "latex": "A"
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "B"
+              },
+              {
+                "type": "text",
+                "text": " or to the right of "
+              },
+              {
+                "type": "inline_math",
+                "latex": "B"
               },
               {
                 "type": "text",
@@ -2219,8 +2446,20 @@
             "position": 2,
             "content": [
               {
+                "type": "text",
+                "text": "To the right of "
+              },
+              {
                 "type": "inline_math",
-                "latex": "PR=\\frac{3}{8}\\times8=3"
+                "latex": "B"
+              },
+              {
+                "type": "text",
+                "text": ": "
+              },
+              {
+                "type": "inline_math",
+                "latex": "x+4=2(x-5)"
               },
               {
                 "type": "text",
@@ -2234,8 +2473,28 @@
             "position": 3,
             "content": [
               {
-                "type": "display_math",
-                "latex": "-2.4+3=0.6"
+                "type": "inline_math",
+                "latex": "x=14"
+              },
+              {
+                "type": "text",
+                "text": " (the point between "
+              },
+              {
+                "type": "inline_math",
+                "latex": "A"
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "B"
+              },
+              {
+                "type": "text",
+                "text": " is 2)."
               }
             ],
             "mark_type": "A",
@@ -2248,36 +2507,48 @@
         "label": "b",
         "prompt": [
           {
-            "type": "inline_math",
-            "latex": "Q"
-          },
-          {
             "type": "text",
-            "text": " is exactly halfway between "
+            "text": "How many integers "
           },
           {
             "type": "inline_math",
-            "latex": "R"
+            "latex": "n"
           },
           {
             "type": "text",
-            "text": " and another point "
+            "text": " are there for which the distance from "
           },
           {
             "type": "inline_math",
-            "latex": "S"
+            "latex": "n"
           },
           {
             "type": "text",
-            "text": ". Find the number at "
+            "text": " to "
           },
           {
             "type": "inline_math",
-            "latex": "S"
+            "latex": "A"
           },
           {
             "type": "text",
-            "text": "."
+            "text": " is at least twice the distance from "
+          },
+          {
+            "type": "inline_math",
+            "latex": "n"
+          },
+          {
+            "type": "text",
+            "text": " to "
+          },
+          {
+            "type": "inline_math",
+            "latex": "B"
+          },
+          {
+            "type": "text",
+            "text": "?"
           }
         ],
         "marks": 2,
@@ -2286,8 +2557,8 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "10.6",
-          "canonical_latex": "10.6",
+          "canonical_answer": "13",
+          "canonical_latex": "13",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
@@ -2299,23 +2570,15 @@
             "content": [
               {
                 "type": "text",
-                "text": "From "
+                "text": "Use the two points you found where the distances are exactly in the ratio "
               },
               {
                 "type": "inline_math",
-                "latex": "R"
+                "latex": "2:1"
               },
               {
                 "type": "text",
-                "text": " to "
-              },
-              {
-                "type": "inline_math",
-                "latex": "Q"
-              },
-              {
-                "type": "text",
-                "text": " is 5 units."
+                "text": "."
               }
             ]
           },
@@ -2323,20 +2586,8 @@
             "stage": 2,
             "content": [
               {
-                "type": "inline_math",
-                "latex": "S"
-              },
-              {
                 "type": "text",
-                "text": " is the same distance beyond "
-              },
-              {
-                "type": "inline_math",
-                "latex": "Q"
-              },
-              {
-                "type": "text",
-                "text": "."
+                "text": "Test a point between them, such as 5, and a point outside them."
               }
             ]
           }
@@ -2346,12 +2597,32 @@
             "position": 1,
             "content": [
               {
+                "type": "text",
+                "text": "The distances are exactly "
+              },
+              {
                 "type": "inline_math",
-                "latex": "RQ=5.6-0.6=5"
+                "latex": "2:1"
               },
               {
                 "type": "text",
-                "text": "."
+                "text": " at 2 and at 14; between these points "
+              },
+              {
+                "type": "inline_math",
+                "latex": "n"
+              },
+              {
+                "type": "text",
+                "text": " is relatively closer to "
+              },
+              {
+                "type": "inline_math",
+                "latex": "B"
+              },
+              {
+                "type": "text",
+                "text": ", outside them it is not."
               }
             ],
             "mark_type": "M",
@@ -2361,8 +2632,8 @@
             "position": 2,
             "content": [
               {
-                "type": "display_math",
-                "latex": "5.6+5=10.6"
+                "type": "text",
+                "text": "The integers 2 to 14: 13 integers."
               }
             ],
             "mark_type": "A",
@@ -2383,7 +2654,7 @@
       "authored_by": "Claude",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": null
+      "review_notes": "Rewritten on 20 Dec 2026 (stage 3) to be a genuine d4/d5; needs re-approval before publishing."
     }
   },
   {
@@ -2395,7 +2666,7 @@
     "school_level": "secondary_1",
     "topic_code": "N1",
     "primary_outcome": "1.7",
-    "title": "A number from its roundings",
+    "title": "A rectangle from its roundings",
     "difficulty": 5,
     "calculator_allowed": false,
     "question_type": "structured",
@@ -2403,15 +2674,7 @@
     "stem": [
       {
         "type": "text",
-        "text": "A whole number "
-      },
-      {
-        "type": "inline_math",
-        "latex": "n"
-      },
-      {
-        "type": "text",
-        "text": " is 340 when rounded to the nearest ten, and 300 when rounded to the nearest hundred."
+        "text": "A rectangle has sides that are whole numbers of centimetres. Its length, rounded to the nearest 10 cm, is 40 cm. Its width, rounded to the nearest 10 cm, is 30 cm. Its area, rounded to the nearest 100 cm², is 1000 cm². A digit 5 is always rounded up."
       }
     ],
     "parts": [
@@ -2421,15 +2684,7 @@
         "prompt": [
           {
             "type": "text",
-            "text": "Find the smallest possible value of "
-          },
-          {
-            "type": "inline_math",
-            "latex": "n"
-          },
-          {
-            "type": "text",
-            "text": "."
+            "text": "Ignoring the fact about the area, find the smallest area the rectangle could have."
           }
         ],
         "marks": 1,
@@ -2438,12 +2693,18 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "335",
-          "canonical_latex": "335",
+          "canonical_answer": "875",
+          "canonical_latex": "875",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
-          "unit": null
+          "unit": {
+            "canonical": "cm²",
+            "accepted": [
+              "cm²"
+            ],
+            "required": false
+          }
         },
         "hints": [
           {
@@ -2451,7 +2712,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Which whole numbers round to 340 to the nearest ten?"
+                "text": "What is the smallest whole-number length that rounds to 40?"
               }
             ]
           },
@@ -2460,7 +2721,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "335 rounds up to 340."
+                "text": "Do the same for the width."
               }
             ]
           }
@@ -2471,14 +2732,14 @@
             "content": [
               {
                 "type": "inline_math",
-                "latex": "n"
+                "latex": "35\\times25=875"
               },
               {
                 "type": "text",
-                "text": " is from 335 to 344, so the smallest is 335."
+                "text": " cm²"
               }
             ],
-            "mark_type": "B",
+            "mark_type": "A",
             "mark_value": 1
           }
         ]
@@ -2488,20 +2749,8 @@
         "label": "b",
         "prompt": [
           {
-            "type": "inline_math",
-            "latex": "n"
-          },
-          {
             "type": "text",
-            "text": " is also an odd multiple of 7. Find "
-          },
-          {
-            "type": "inline_math",
-            "latex": "n"
-          },
-          {
-            "type": "text",
-            "text": "."
+            "text": "Find the greatest possible length of the rectangle."
           }
         ],
         "marks": 3,
@@ -2510,12 +2759,18 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "343",
-          "canonical_latex": "343",
+          "canonical_answer": "41",
+          "canonical_latex": "41",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
-          "unit": null
+          "unit": {
+            "canonical": "cm",
+            "accepted": [
+              "cm"
+            ],
+            "required": false
+          }
         },
         "hints": [
           {
@@ -2523,7 +2778,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "List the multiples of 7 from 335 to 344."
+                "text": "Write down the possible lengths, widths and areas. Take care with an area of exactly 1050 cm²."
               }
             ]
           },
@@ -2532,7 +2787,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Check that 300 to the nearest hundred still holds, and choose the odd one."
+                "text": "A long rectangle needs the shortest possible width to keep its area small enough."
               }
             ]
           }
@@ -2542,12 +2797,8 @@
             "position": 1,
             "content": [
               {
-                "type": "inline_math",
-                "latex": "n"
-              },
-              {
                 "type": "text",
-                "text": " is from 335 to 344 (all of these round to 300)."
+                "text": "Length 35 to 44 cm, width 25 to 34 cm, area 950 to 1049 cm²."
               }
             ],
             "mark_type": "M",
@@ -2558,7 +2809,15 @@
             "content": [
               {
                 "type": "text",
-                "text": "Multiples of 7: 336 and 343."
+                "text": "Use the smallest width, 25 cm: the length must satisfy "
+              },
+              {
+                "type": "inline_math",
+                "latex": "25L\\le1049"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ],
             "mark_type": "M",
@@ -2568,8 +2827,20 @@
             "position": 3,
             "content": [
               {
+                "type": "inline_math",
+                "latex": "42\\times25=1050"
+              },
+              {
                 "type": "text",
-                "text": "The odd one is 343."
+                "text": " rounds to 1100, but "
+              },
+              {
+                "type": "inline_math",
+                "latex": "41\\times25=1025"
+              },
+              {
+                "type": "text",
+                "text": ": greatest length 41 cm."
               }
             ],
             "mark_type": "A",
@@ -2583,15 +2854,7 @@
         "prompt": [
           {
             "type": "text",
-            "text": "Find "
-          },
-          {
-            "type": "inline_math",
-            "latex": "n^2"
-          },
-          {
-            "type": "text",
-            "text": ", correct to 3 significant figures."
+            "text": "Find the greatest possible perimeter of the rectangle."
           }
         ],
         "marks": 3,
@@ -2600,32 +2863,26 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "118000",
-          "canonical_latex": "118000",
+          "canonical_answer": "132",
+          "canonical_latex": "132",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
-          "unit": null
+          "unit": {
+            "canonical": "cm",
+            "accepted": [
+              "cm"
+            ],
+            "required": false
+          }
         },
         "hints": [
           {
             "stage": 1,
             "content": [
               {
-                "type": "inline_math",
-                "latex": "343^2=343\\times343"
-              },
-              {
                 "type": "text",
-                "text": ". Work it out by splitting: "
-              },
-              {
-                "type": "inline_math",
-                "latex": "343\\times300+343\\times43"
-              },
-              {
-                "type": "text",
-                "text": "."
+                "text": "For each possible length, how wide can the rectangle be?"
               }
             ]
           },
@@ -2634,7 +2891,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Then round to 3 significant figures."
+                "text": "Make a short table of each length, its largest width, and their sum."
               }
             ]
           }
@@ -2644,8 +2901,8 @@
             "position": 1,
             "content": [
               {
-                "type": "display_math",
-                "latex": "343\\times300=102\\,900,\\quad343\\times43=14\\,749"
+                "type": "text",
+                "text": "For each length take the largest width keeping the area at most 1049 cm²."
               }
             ],
             "mark_type": "M",
@@ -2655,8 +2912,60 @@
             "position": 2,
             "content": [
               {
-                "type": "display_math",
-                "latex": "n^2=117\\,649"
+                "type": "inline_math",
+                "latex": "41\\times25"
+              },
+              {
+                "type": "text",
+                "text": " (sum 66), "
+              },
+              {
+                "type": "inline_math",
+                "latex": "40\\times26"
+              },
+              {
+                "type": "text",
+                "text": " (66), "
+              },
+              {
+                "type": "inline_math",
+                "latex": "39\\times26"
+              },
+              {
+                "type": "text",
+                "text": " (65), "
+              },
+              {
+                "type": "inline_math",
+                "latex": "38\\times27"
+              },
+              {
+                "type": "text",
+                "text": " (65), "
+              },
+              {
+                "type": "inline_math",
+                "latex": "37\\times28"
+              },
+              {
+                "type": "text",
+                "text": " (65), "
+              },
+              {
+                "type": "inline_math",
+                "latex": "36\\times29"
+              },
+              {
+                "type": "text",
+                "text": " (65), "
+              },
+              {
+                "type": "inline_math",
+                "latex": "35\\times29"
+              },
+              {
+                "type": "text",
+                "text": " (64)."
               }
             ],
             "mark_type": "M",
@@ -2666,8 +2975,16 @@
             "position": 3,
             "content": [
               {
-                "type": "display_math",
-                "latex": "118\\,000"
+                "type": "text",
+                "text": "Greatest perimeter "
+              },
+              {
+                "type": "inline_math",
+                "latex": "2\\times66=132"
+              },
+              {
+                "type": "text",
+                "text": " cm."
               }
             ],
             "mark_type": "A",
@@ -2688,7 +3005,7 @@
       "authored_by": "Claude",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": null
+      "review_notes": "Rewritten on 20 Dec 2026 (stage 3) to be a genuine d4/d5; needs re-approval before publishing."
     }
   }
 ]

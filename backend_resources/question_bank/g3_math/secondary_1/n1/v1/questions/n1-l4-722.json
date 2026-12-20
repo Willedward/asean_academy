@@ -7,12 +7,17 @@
   "school_level": "secondary_1",
   "topic_code": "N1",
   "primary_outcome": "1.7",
-  "title": "Estimates and roundings",
+  "title": "Rounding twice",
   "difficulty": 4,
   "calculator_allowed": false,
   "question_type": "structured",
   "status": "draft",
-  "stem": [],
+  "stem": [
+    {
+      "type": "text",
+      "text": "Rounding a number in two steps can give a different answer from rounding it once. In this question, a digit 5 is always rounded up."
+    }
+  ],
   "parts": [
     {
       "position": 1,
@@ -20,15 +25,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "By rounding each number to 1 significant figure, estimate "
-        },
-        {
-          "type": "inline_math",
-          "latex": "\\frac{\\sqrt{48.7\\times2.03}}{0.198}"
-        },
-        {
-          "type": "text",
-          "text": "."
+          "text": "A whole number is rounded to the nearest 10, and that answer is then rounded to the nearest 100. The result is 500. When the same number is rounded straight to the nearest 100, the result is 400. How many such whole numbers are there?"
         }
       ],
       "marks": 2,
@@ -37,8 +34,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "50",
-        "canonical_latex": "50",
+        "canonical_answer": "5",
+        "canonical_latex": "5",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -50,7 +47,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Round to 50, 2 and 0.2."
+              "text": "Rounded straight to the nearest 100 it is 400. What range does that give?"
             }
           ]
         },
@@ -58,12 +55,8 @@
           "stage": 2,
           "content": [
             {
-              "type": "inline_math",
-              "latex": "\\sqrt{50\\times2}=\\sqrt{100}"
-            },
-            {
               "type": "text",
-              "text": "."
+              "text": "Which multiple of 10 rounds up to 500 while the number itself is below 450?"
             }
           ]
         }
@@ -75,8 +68,8 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "\\frac{\\sqrt{50\\times2}}{0.2}=\\frac{10}{0.2}"
+              "type": "text",
+              "text": "Straight rounding: the number is from 350 to 449. Two-step rounding: the nearest 10 must be 450, so the number is from 445 to 454."
             }
           ]
         },
@@ -86,8 +79,8 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "50"
+              "type": "text",
+              "text": "Both hold for 445 to 449: 5 numbers."
             }
           ]
         }
@@ -99,7 +92,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Ali rounds 3.4467 to 2 decimal places, and then rounds his answer to 1 decimal place. Ben rounds 3.4467 straight to 1 decimal place. Find Ali's answer minus Ben's answer."
+          "text": "A number with 3 decimal places is rounded to 2 decimal places, and that answer is then rounded to 1 decimal place, giving 2.5. Rounded straight to 1 decimal place, the number gives 2.4. Find the smallest such number."
         }
       ],
       "marks": 2,
@@ -108,8 +101,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "0.1",
-        "canonical_latex": "0.1",
+        "canonical_answer": "2.445",
+        "canonical_latex": "2.445",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -121,7 +114,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Ali gets 3.45 first. What does 3.45 round to?"
+              "text": "What must the number be after rounding to 2 decimal places?"
             }
           ]
         },
@@ -130,7 +123,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Ben looks only at the hundredths digit of 3.4467."
+              "text": "It must round up to 2.5, but the number itself is less than 2.45."
             }
           ]
         }
@@ -143,23 +136,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Ali: "
-            },
-            {
-              "type": "inline_math",
-              "latex": "3.45\\to3.5"
-            },
-            {
-              "type": "text",
-              "text": ". Ben: "
-            },
-            {
-              "type": "inline_math",
-              "latex": "3.4467\\to3.4"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": "After rounding to 2 decimal places it must be 2.45."
             }
           ]
         },
@@ -169,8 +146,8 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "3.5-3.4=0.1"
+              "type": "text",
+              "text": "The smallest number with 3 decimal places that rounds to 2.45 is 2.445."
             }
           ]
         }
@@ -182,7 +159,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Find the smallest whole number that is 3500 when rounded to 2 significant figures."
+          "text": "A whole number is 3500 when rounded to 2 significant figures and 3460 when rounded to 3 significant figures. Find the largest possible value of the number."
         }
       ],
       "marks": 1,
@@ -191,8 +168,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "3450",
-        "canonical_latex": "3450",
+        "canonical_answer": "3464",
+        "canonical_latex": "3464",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -204,7 +181,7 @@
           "content": [
             {
               "type": "text",
-              "text": "2 significant figures here means rounding to the nearest hundred."
+              "text": "Write down the range for each rounding."
             }
           ]
         },
@@ -213,7 +190,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Which numbers round up to 3500?"
+              "text": "The number must be in both ranges."
             }
           ]
         }
@@ -221,12 +198,12 @@
       "solution": [
         {
           "position": 1,
-          "mark_type": "B",
+          "mark_type": "A",
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "3450"
+              "type": "text",
+              "text": "3 s.f.: 3455 to 3464; 2 s.f.: 3450 to 3549. Largest: 3464."
             }
           ]
         }
@@ -245,6 +222,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten on 20 Dec 2026 (stage 3) to be a genuine d4/d5; needs re-approval before publishing."
   }
 }

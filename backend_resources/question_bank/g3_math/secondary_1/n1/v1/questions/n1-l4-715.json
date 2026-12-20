@@ -7,19 +7,23 @@
   "school_level": "secondary_1",
   "topic_code": "N1",
   "primary_outcome": "1.1",
-  "title": "Two primes 15 apart",
+  "title": "Primes with a given sum",
   "difficulty": 4,
   "calculator_allowed": false,
   "question_type": "structured",
   "status": "draft",
   "stem": [
     {
+      "type": "text",
+      "text": "In this question "
+    },
+    {
       "type": "inline_math",
       "latex": "p"
     },
     {
       "type": "text",
-      "text": " and "
+      "text": ", "
     },
     {
       "type": "inline_math",
@@ -27,15 +31,15 @@
     },
     {
       "type": "text",
-      "text": " are prime numbers, and "
+      "text": " and "
     },
     {
       "type": "inline_math",
-      "latex": "p-q=15"
+      "latex": "r"
     },
     {
       "type": "text",
-      "text": "."
+      "text": " are prime numbers."
     }
   ],
   "parts": [
@@ -44,12 +48,24 @@
       "label": "a",
       "prompt": [
         {
+          "type": "inline_math",
+          "latex": "p+q=85"
+        },
+        {
           "type": "text",
-          "text": "Find "
+          "text": " and "
         },
         {
           "type": "inline_math",
-          "latex": "p"
+          "latex": "p<q"
+        },
+        {
+          "type": "text",
+          "text": ". Find "
+        },
+        {
+          "type": "inline_math",
+          "latex": "q"
         },
         {
           "type": "text",
@@ -62,8 +78,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "17",
-        "canonical_latex": "17",
+        "canonical_answer": "83",
+        "canonical_latex": "83",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -75,7 +91,7 @@
           "content": [
             {
               "type": "text",
-              "text": "15 is odd. What happens when you subtract two odd numbers?"
+              "text": "Is the sum of two odd numbers odd or even?"
             }
           ]
         },
@@ -84,7 +100,7 @@
           "content": [
             {
               "type": "text",
-              "text": "One of the primes must be even, so it is 2."
+              "text": "85 is odd, so one of the primes is not odd."
             }
           ]
         }
@@ -97,19 +113,11 @@
           "content": [
             {
               "type": "text",
-              "text": "Odd "
+              "text": "Two odd primes have an even sum, so one prime is 2: "
             },
             {
               "type": "inline_math",
-              "latex": "-"
-            },
-            {
-              "type": "text",
-              "text": " odd is even, so one prime is 2; it must be "
-            },
-            {
-              "type": "inline_math",
-              "latex": "q"
+              "latex": "p=2"
             },
             {
               "type": "text",
@@ -123,8 +131,12 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "p=2+15=17"
+              "type": "inline_math",
+              "latex": "q=83"
+            },
+            {
+              "type": "text",
+              "text": ", which is prime."
             }
           ]
         }
@@ -135,24 +147,28 @@
       "label": "b",
       "prompt": [
         {
+          "type": "inline_math",
+          "latex": "p<q<r"
+        },
+        {
           "type": "text",
-          "text": "Find the smallest positive whole number "
+          "text": " and "
         },
         {
           "type": "inline_math",
-          "latex": "k"
+          "latex": "p+q+r=50"
         },
         {
           "type": "text",
-          "text": " for which "
+          "text": ". Find the greatest possible value of "
         },
         {
           "type": "inline_math",
-          "latex": "2^3\\times p\\times k"
+          "latex": "p\\times q\\times r"
         },
         {
           "type": "text",
-          "text": " is a perfect square."
+          "text": "."
         }
       ],
       "marks": 3,
@@ -161,8 +177,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "34",
-        "canonical_latex": "34",
+        "canonical_answer": "1102",
+        "canonical_latex": "1102",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -174,15 +190,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Write the number as "
-            },
-            {
-              "type": "inline_math",
-              "latex": "2^3\\times17\\times k"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": "Can all three primes be odd if their sum is 50?"
             }
           ]
         },
@@ -191,7 +199,23 @@
           "content": [
             {
               "type": "text",
-              "text": "Every prime needs an even power."
+              "text": "Once you know "
+            },
+            {
+              "type": "inline_math",
+              "latex": "p"
+            },
+            {
+              "type": "text",
+              "text": ", list the pairs of primes "
+            },
+            {
+              "type": "inline_math",
+              "latex": "q<r"
+            },
+            {
+              "type": "text",
+              "text": " with the right sum."
             }
           ]
         }
@@ -204,7 +228,23 @@
           "content": [
             {
               "type": "text",
-              "text": "The power of 2 is odd: one more 2 is needed."
+              "text": "Three odd primes have an odd sum, so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "p=2"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "q+r=48"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -215,7 +255,47 @@
           "content": [
             {
               "type": "text",
-              "text": "The power of 17 is odd: one more 17 is needed."
+              "text": "Pairs: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "5+43"
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "inline_math",
+              "latex": "7+41"
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "inline_math",
+              "latex": "11+37"
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "inline_math",
+              "latex": "17+31"
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "inline_math",
+              "latex": "19+29"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -225,8 +305,32 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "k=2\\times17=34"
+              "type": "text",
+              "text": "With a fixed sum the product is largest when "
+            },
+            {
+              "type": "inline_math",
+              "latex": "q"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "r"
+            },
+            {
+              "type": "text",
+              "text": " are closest: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "2\\times19\\times29=1102"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         }
@@ -245,6 +349,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten on 20 Dec 2026 (stage 3) to be a genuine d4/d5; needs re-approval before publishing."
   }
 }

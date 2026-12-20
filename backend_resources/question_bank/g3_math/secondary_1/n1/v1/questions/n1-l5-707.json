@@ -7,12 +7,17 @@
   "school_level": "secondary_1",
   "topic_code": "N1",
   "primary_outcome": "1.1",
-  "title": "Squares and cubes from 1440",
+  "title": "As many factors as 1440",
   "difficulty": 5,
   "calculator_allowed": false,
   "question_type": "structured",
   "status": "draft",
-  "stem": [],
+  "stem": [
+    {
+      "type": "text",
+      "text": "This question is about the number 1440 and its factors."
+    }
+  ],
   "parts": [
     {
       "position": 1,
@@ -45,15 +50,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Divide by small primes repeatedly: "
-            },
-            {
-              "type": "inline_math",
-              "latex": "1440=144\\times10"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": "Divide by 2 as many times as you can, then by 3, and so on."
             }
           ]
         },
@@ -62,15 +59,7 @@
           "content": [
             {
               "type": "inline_math",
-              "latex": "144=2^4\\times3^2"
-            },
-            {
-              "type": "text",
-              "text": " and "
-            },
-            {
-              "type": "inline_math",
-              "latex": "10=2\\times5"
+              "latex": "1440=144\\times10"
             },
             {
               "type": "text",
@@ -86,8 +75,12 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "1440=2^4\\times3^2\\times2\\times5"
+              "type": "inline_math",
+              "latex": "1440=144\\times10=2^4\\times3^2\\times2\\times5"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -98,7 +91,7 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "2^5\\times3^2\\times5"
+              "latex": "1440=2^5\\times3^2\\times5"
             }
           ]
         }
@@ -110,23 +103,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Find the smallest positive whole number "
-        },
-        {
-          "type": "inline_math",
-          "latex": "k"
-        },
-        {
-          "type": "text",
-          "text": " for which "
-        },
-        {
-          "type": "inline_math",
-          "latex": "1440k"
-        },
-        {
-          "type": "text",
-          "text": " is a perfect square."
+          "text": "How many factors does 1440 have? Count 1 and 1440."
         }
       ],
       "marks": 2,
@@ -135,8 +112,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "10",
-        "canonical_latex": "10",
+        "canonical_answer": "36",
+        "canonical_latex": "36",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -148,7 +125,39 @@
           "content": [
             {
               "type": "text",
-              "text": "In a perfect square every prime has an even power."
+              "text": "Every factor of 1440 is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "2^a\\times3^b\\times5^c"
+            },
+            {
+              "type": "text",
+              "text": ". Which values can "
+            },
+            {
+              "type": "inline_math",
+              "latex": "a"
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "inline_math",
+              "latex": "b"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "c"
+            },
+            {
+              "type": "text",
+              "text": " take?"
             }
           ]
         },
@@ -157,7 +166,31 @@
           "content": [
             {
               "type": "text",
-              "text": "The powers of 2 and of 5 are odd."
+              "text": "Multiply the numbers of choices for "
+            },
+            {
+              "type": "inline_math",
+              "latex": "a"
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "inline_math",
+              "latex": "b"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "c"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         }
@@ -170,15 +203,39 @@
           "content": [
             {
               "type": "text",
-              "text": "Multiply by "
+              "text": "A factor is "
             },
             {
               "type": "inline_math",
-              "latex": "2\\times5"
+              "latex": "2^a\\times3^b\\times5^c"
             },
             {
               "type": "text",
-              "text": " to make the powers even."
+              "text": " with "
+            },
+            {
+              "type": "inline_math",
+              "latex": "a=0"
+            },
+            {
+              "type": "text",
+              "text": " to 5, "
+            },
+            {
+              "type": "inline_math",
+              "latex": "b=0"
+            },
+            {
+              "type": "text",
+              "text": " to 2, "
+            },
+            {
+              "type": "inline_math",
+              "latex": "c=0"
+            },
+            {
+              "type": "text",
+              "text": " or 1."
             }
           ]
         },
@@ -188,8 +245,8 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "k=10"
+              "type": "inline_math",
+              "latex": "6\\times3\\times2=36"
             }
           ]
         }
@@ -201,23 +258,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Use your value of "
-        },
-        {
-          "type": "inline_math",
-          "latex": "k"
-        },
-        {
-          "type": "text",
-          "text": " to find the value of "
-        },
-        {
-          "type": "inline_math",
-          "latex": "\\sqrt{1440k}"
-        },
-        {
-          "type": "text",
-          "text": "."
+          "text": "How many of the factors of 1440 are perfect squares?"
         }
       ],
       "marks": 1,
@@ -226,8 +267,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "120",
-        "canonical_latex": "120",
+        "canonical_answer": "6",
+        "canonical_latex": "6",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -238,12 +279,8 @@
           "stage": 1,
           "content": [
             {
-              "type": "inline_math",
-              "latex": "1440k=2^6\\times3^2\\times5^2"
-            },
-            {
               "type": "text",
-              "text": "."
+              "text": "In a perfect square, every power in the prime factorisation is even."
             }
           ]
         },
@@ -252,7 +289,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Halve each power."
+              "text": "Count the even choices for each prime."
             }
           ]
         }
@@ -260,12 +297,40 @@
       "solution": [
         {
           "position": 1,
-          "mark_type": "B",
+          "mark_type": "A",
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "2^3\\times3\\times5=120"
+              "type": "inline_math",
+              "latex": "a=0,2,4"
+            },
+            {
+              "type": "text",
+              "text": "; "
+            },
+            {
+              "type": "inline_math",
+              "latex": "b=0,2"
+            },
+            {
+              "type": "text",
+              "text": "; "
+            },
+            {
+              "type": "inline_math",
+              "latex": "c=0"
+            },
+            {
+              "type": "text",
+              "text": ": "
+            },
+            {
+              "type": "inline_math",
+              "latex": "3\\times2\\times1=6"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         }
@@ -277,23 +342,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Find the smallest positive whole number "
-        },
-        {
-          "type": "inline_math",
-          "latex": "m"
-        },
-        {
-          "type": "text",
-          "text": " for which "
-        },
-        {
-          "type": "inline_math",
-          "latex": "\\frac{1440}{m}"
-        },
-        {
-          "type": "text",
-          "text": " is a perfect cube."
+          "text": "Find the smallest whole number that has exactly as many factors as 1440."
         }
       ],
       "marks": 3,
@@ -302,8 +351,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "180",
-        "canonical_latex": "180",
+        "canonical_answer": "1260",
+        "canonical_latex": "1260",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -315,15 +364,7 @@
           "content": [
             {
               "type": "text",
-              "text": "To make "
-            },
-            {
-              "type": "inline_math",
-              "latex": "m"
-            },
-            {
-              "type": "text",
-              "text": " as small as possible, keep the largest perfect cube that divides 1440."
+              "text": "From part (b), the number of factors depends only on the powers in the prime factorisation, not on which primes they are."
             }
           ]
         },
@@ -332,23 +373,23 @@
           "content": [
             {
               "type": "text",
-              "text": "From "
+              "text": "Write 36 as products such as "
             },
             {
               "type": "inline_math",
-              "latex": "2^5\\times3^2\\times5"
+              "latex": "6\\times3\\times2"
             },
             {
               "type": "text",
-              "text": ", the largest cube factor is "
+              "text": " or "
             },
             {
               "type": "inline_math",
-              "latex": "2^3"
+              "latex": "3\\times3\\times2\\times2"
             },
             {
               "type": "text",
-              "text": "."
+              "text": ". For each, put the largest powers on the smallest primes."
             }
           ]
         }
@@ -360,16 +401,20 @@
           "mark_value": 1,
           "content": [
             {
+              "type": "inline_math",
+              "latex": "2^a\\times3^b\\times5^c\\times\\cdots"
+            },
+            {
               "type": "text",
-              "text": "The largest cube factor of 1440 is "
+              "text": " has "
             },
             {
               "type": "inline_math",
-              "latex": "2^3=8"
+              "latex": "(a+1)(b+1)(c+1)\\cdots"
             },
             {
               "type": "text",
-              "text": "."
+              "text": " factors, and this must be 36."
             }
           ]
         },
@@ -379,8 +424,40 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "m=1440\\div8"
+              "type": "text",
+              "text": "Compare: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "2^5\\times3^2\\times5=1440"
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "inline_math",
+              "latex": "2^3\\times3^2\\times5^2=1800"
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "inline_math",
+              "latex": "2^2\\times3^2\\times5\\times7=1260"
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "inline_math",
+              "latex": "2^8\\times3\\times5=3840"
+            },
+            {
+              "type": "text",
+              "text": "; other splits of 36 are larger still."
             }
           ]
         },
@@ -390,8 +467,8 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "m=180"
+              "type": "text",
+              "text": "1260"
             }
           ]
         }
@@ -410,6 +487,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten on 20 Dec 2026 (stage 3) to be a genuine d4/d5; needs re-approval before publishing."
   }
 }
