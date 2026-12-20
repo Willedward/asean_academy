@@ -12,7 +12,7 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 [Open this question in the HTML preview](index.html#n1-l5-707)
 
 - Outcome: `1.1`
-- Difficulty: `5`
+- Difficulty: `4`
 - Marks: `8`
 - Mathematics decision: `pending`
 - Editorial decision: `pending`

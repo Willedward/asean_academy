@@ -448,6 +448,7 @@ REWRITES["n1-l5-718"] = (
            ("A", 1, r"\(x-1=-1.5\), so \(x=-0.5\).")], "2.5")],
     [1, out718, in718])
 DIFFICULTY["n1-l5-718"] = 3
+DIFFICULTY["n1-l5-707"] = 4
 
 # ------------------------------------------------- 1.6, d4: a negative product and a sum above 1
 pairs721 = [(x, y) for x in range(-4, 5) for y in range(-4, 5) if x * y < 0 and x + y > 1]

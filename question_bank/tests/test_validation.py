@@ -141,8 +141,8 @@ def test_blueprint_totals_remain_consistent(bank_root):
         "1": 21,
         "2": 58,
         "3": 39,
-        "4": 15,
-        "5": 2,
+        "4": 16,
+        "5": 1,
     }
     assert sum(row["total"] for row in blueprint["outcome_distribution"]) == 135
 
