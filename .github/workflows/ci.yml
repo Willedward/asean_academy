@@ -90,10 +90,10 @@ jobs:
           PY
           fi
           exit "$status"
-      - run: uv run --project services/learning_api pytest scripts/test_smoke_deployment.py scripts/test_deploy_workflows.py scripts/test_backup_restore_drill.py scripts/test_restart_evidence.py
+      - run: uv run --project services/learning_api pytest scripts/test_smoke_deployment.py scripts/test_deploy_workflows.py scripts/test_backup_restore_drill.py scripts/test_restart_evidence.py scripts/test_check_published_unchanged.py
       - name: Check restart links and artifact structure (not current-evidence approval)
         run: |
-          uv run --project services/learning_api --locked ruff check scripts/check_restart_evidence.py scripts/test_restart_evidence.py
+          uv run --project services/learning_api --locked ruff check scripts/check_restart_evidence.py scripts/test_restart_evidence.py scripts/test_check_published_unchanged.py
           uv run --project services/learning_api --locked python scripts/check_restart_evidence.py \
             --fail-on structural --output-dir "$RUNNER_TEMP/restart-evidence"
       - name: Upload restart audit including current-evidence blockers
@@ -124,6 +124,24 @@ jobs:
       - run: uv run --project question_bank question-bank english-authoring-validate
       - run: uv run --project question_bank ruff check question_bank/src question_bank/tests
       - run: uv run --project question_bank pytest question_bank/tests
+
+  published-content-unchanged:
+    name: Published content unchanged
+    # A changed published item has no matching approval, so the deploy would fail.
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: astral-sh/setup-uv@v6
+        with:
+          version: "0.12.5"
+          enable-cache: true
+      - run: uv sync --project services/learning_api --locked
+      - env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: uv run --project services/learning_api --locked python scripts/check_published_unchanged.py "$BASE_SHA"
 
   publication-pull-request:
     name: Publication changes status only
