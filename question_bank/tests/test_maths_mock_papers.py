@@ -138,7 +138,8 @@ def test_islands_prefer_the_approved_pilot_questions(catalogue):
     for edition in editions().values():
         # About half of each set, as the partition allows (William, 9 December 2026).
         assert sum(item.key in pilots for item in edition.practice) == 4
-        assert sum(item.key in pilots for item in edition.checkpoint) == 3
+        # 3 or 4: the December 2026 rewrites moved some non-pilot d3 questions out.
+        assert sum(item.key in pilots for item in edition.checkpoint) in (3, 4)
         hard = [item for item in edition.checkpoint if difficulty[item.key] >= 4]
         # At most one hard question; since the December 2026 re-rating Sec 1 has none.
         assert len(hard) <= 1 and all(item.key in pilots for item in hard)
