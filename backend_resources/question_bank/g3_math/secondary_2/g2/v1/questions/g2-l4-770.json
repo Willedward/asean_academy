@@ -7,7 +7,7 @@
   "school_level": "secondary_2",
   "topic_code": "G2",
   "primary_outcome": "2.4",
-  "title": "Enlarging from an outside centre",
+  "title": "Three reductions of one triangle",
   "difficulty": 4,
   "calculator_allowed": false,
   "question_type": "structured",
@@ -23,43 +23,35 @@
     },
     {
       "type": "text",
-      "text": " has vertices "
+      "text": " has an area of 144 cm². It is reduced three times with the same scale factor: once with centre "
     },
     {
       "type": "inline_math",
-      "latex": "A(1,1)"
+      "latex": "A"
     },
     {
       "type": "text",
-      "text": ", "
+      "text": ", once with centre "
     },
     {
       "type": "inline_math",
-      "latex": "B(5,1)"
+      "latex": "B"
     },
     {
       "type": "text",
-      "text": " and "
+      "text": " and once with centre "
     },
     {
       "type": "inline_math",
-      "latex": "C(1,4)"
+      "latex": "C"
     },
     {
       "type": "text",
-      "text": ". It is enlarged with centre "
+      "text": ". This gives three smaller triangles inside "
     },
     {
       "type": "inline_math",
-      "latex": "(-1,-2)"
-    },
-    {
-      "type": "text",
-      "text": " and scale factor 2 to give triangle "
-    },
-    {
-      "type": "inline_math",
-      "latex": "A'B'C'"
+      "latex": "ABC"
     },
     {
       "type": "text",
@@ -73,23 +65,23 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Find the "
+          "text": "The scale factor is "
         },
         {
           "type": "inline_math",
-          "latex": "y"
+          "latex": "\\frac{1}{2}"
         },
         {
           "type": "text",
-          "text": "-coordinate of "
+          "text": ". Find the area of the part of triangle "
         },
         {
           "type": "inline_math",
-          "latex": "C'"
+          "latex": "ABC"
         },
         {
           "type": "text",
-          "text": "."
+          "text": " that is covered by none of the three smaller triangles, in cm²."
         }
       ],
       "marks": 2,
@@ -98,8 +90,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "10",
-        "canonical_latex": "10",
+        "canonical_answer": "36",
+        "canonical_latex": "36",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -111,15 +103,15 @@
           "content": [
             {
               "type": "text",
-              "text": "From the centre to "
+              "text": "Each smaller triangle has a vertex at a vertex of "
             },
             {
               "type": "inline_math",
-              "latex": "C"
+              "latex": "ABC"
             },
             {
               "type": "text",
-              "text": " is 2 across and 6 up."
+              "text": " and reaches the midpoints of two sides."
             }
           ]
         },
@@ -128,7 +120,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Double this and add it to the centre."
+              "text": "The three triangles do not overlap. What area does each have?"
             }
           ]
         }
@@ -141,15 +133,15 @@
           "content": [
             {
               "type": "text",
-              "text": "Centre to "
+              "text": "Each smaller triangle has area "
             },
             {
               "type": "inline_math",
-              "latex": "C'"
+              "latex": "\\left(\\frac{1}{2}\\right)^2\\times144=36"
             },
             {
               "type": "text",
-              "text": ": 4 across and 12 up."
+              "text": " cm², and they meet only at the midpoints of the sides."
             }
           ]
         },
@@ -159,20 +151,8 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "inline_math",
-              "latex": "C'=(3,10)"
-            },
-            {
-              "type": "text",
-              "text": ", so the "
-            },
-            {
-              "type": "inline_math",
-              "latex": "y"
-            },
-            {
-              "type": "text",
-              "text": "-coordinate is 10."
+              "type": "display_math",
+              "latex": "144-3\\times36=36"
             }
           ]
         }
@@ -184,15 +164,31 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Find the area of triangle "
+          "text": "The scale factor is "
         },
         {
           "type": "inline_math",
-          "latex": "A'B'C'"
+          "latex": "\\frac{2}{3}"
         },
         {
           "type": "text",
-          "text": "."
+          "text": " instead. Find the area of the region covered by both the triangle reduced with centre "
+        },
+        {
+          "type": "inline_math",
+          "latex": "A"
+        },
+        {
+          "type": "text",
+          "text": " and the triangle reduced with centre "
+        },
+        {
+          "type": "inline_math",
+          "latex": "B"
+        },
+        {
+          "type": "text",
+          "text": ", in cm²."
         }
       ],
       "marks": 2,
@@ -201,8 +197,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "24",
-        "canonical_latex": "24",
+        "canonical_answer": "16",
+        "canonical_latex": "16",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -214,15 +210,15 @@
           "content": [
             {
               "type": "text",
-              "text": "Triangle "
+              "text": "Along "
             },
             {
               "type": "inline_math",
-              "latex": "ABC"
+              "latex": "AB"
             },
             {
               "type": "text",
-              "text": " has a right angle at "
+              "text": ", the first triangle covers the part from "
             },
             {
               "type": "inline_math",
@@ -230,23 +226,47 @@
             },
             {
               "type": "text",
-              "text": ", with "
+              "text": " to "
             },
             {
               "type": "inline_math",
-              "latex": "AB=4"
+              "latex": "\\frac{2}{3}"
             },
             {
               "type": "text",
-              "text": " and "
+              "text": " of the way to "
             },
             {
               "type": "inline_math",
-              "latex": "AC=3"
+              "latex": "B"
             },
             {
               "type": "text",
-              "text": "."
+              "text": "; the second covers from "
+            },
+            {
+              "type": "inline_math",
+              "latex": "B"
+            },
+            {
+              "type": "text",
+              "text": " to "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{2}{3}"
+            },
+            {
+              "type": "text",
+              "text": " of the way to "
+            },
+            {
+              "type": "inline_math",
+              "latex": "A"
+            },
+            {
+              "type": "text",
+              "text": ". How long is the shared part?"
             }
           ]
         },
@@ -255,7 +275,39 @@
           "content": [
             {
               "type": "text",
-              "text": "Areas scale by the square of the scale factor."
+              "text": "The overlap is a triangle on "
+            },
+            {
+              "type": "inline_math",
+              "latex": "AB"
+            },
+            {
+              "type": "text",
+              "text": " with its other sides parallel to "
+            },
+            {
+              "type": "inline_math",
+              "latex": "AC"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "BC"
+            },
+            {
+              "type": "text",
+              "text": ", so it is similar to "
+            },
+            {
+              "type": "inline_math",
+              "latex": "ABC"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         }
@@ -268,11 +320,43 @@
           "content": [
             {
               "type": "text",
-              "text": "Area of "
+              "text": "Along "
             },
             {
               "type": "inline_math",
-              "latex": "ABC=\\frac{1}{2}\\times4\\times3=6"
+              "latex": "AB"
+            },
+            {
+              "type": "text",
+              "text": " the two triangles share the middle third. The overlap is bounded by this piece and by sides parallel to "
+            },
+            {
+              "type": "inline_math",
+              "latex": "BC"
+            },
+            {
+              "type": "text",
+              "text": " and to "
+            },
+            {
+              "type": "inline_math",
+              "latex": "AC"
+            },
+            {
+              "type": "text",
+              "text": ", so it is similar to "
+            },
+            {
+              "type": "inline_math",
+              "latex": "ABC"
+            },
+            {
+              "type": "text",
+              "text": " with scale factor "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{1}{3}"
             },
             {
               "type": "text",
@@ -287,7 +371,7 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "6\\times4=24"
+              "latex": "\\left(\\frac{1}{3}\\right)^2\\times144=16"
             }
           ]
         }
@@ -299,15 +383,15 @@
       "prompt": [
         {
           "type": "text",
-          "text": "A different enlargement of triangle "
+          "text": "The scale factor is "
         },
         {
           "type": "inline_math",
-          "latex": "ABC"
+          "latex": "\\frac{3}{4}"
         },
         {
           "type": "text",
-          "text": ", with the same centre, gives a triangle of area 13.5. Find its scale factor."
+          "text": " instead. Find the area of the region covered by all three smaller triangles, in cm²."
         }
       ],
       "marks": 2,
@@ -316,8 +400,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "3/2",
-        "canonical_latex": "3/2",
+        "canonical_answer": "9",
+        "canonical_latex": "9",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -329,15 +413,47 @@
           "content": [
             {
               "type": "text",
-              "text": "Area factor "
+              "text": "The triangle reduced with centre "
             },
             {
               "type": "inline_math",
-              "latex": "=13.5\\div6"
+              "latex": "A"
             },
             {
               "type": "text",
-              "text": "."
+              "text": " covers the part of "
+            },
+            {
+              "type": "inline_math",
+              "latex": "ABC"
+            },
+            {
+              "type": "text",
+              "text": " whose distance from "
+            },
+            {
+              "type": "inline_math",
+              "latex": "BC"
+            },
+            {
+              "type": "text",
+              "text": " is at least "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{1}{4}"
+            },
+            {
+              "type": "text",
+              "text": " of the height from "
+            },
+            {
+              "type": "inline_math",
+              "latex": "A"
+            },
+            {
+              "type": "text",
+              "text": ". Describe the other two in the same way."
             }
           ]
         },
@@ -346,7 +462,23 @@
           "content": [
             {
               "type": "text",
-              "text": "The scale factor is the square root of the area factor."
+              "text": "The region is bounded by three lines, each parallel to a side of "
+            },
+            {
+              "type": "inline_math",
+              "latex": "ABC"
+            },
+            {
+              "type": "text",
+              "text": " at "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{1}{4}"
+            },
+            {
+              "type": "text",
+              "text": " of the height from it. Along any line parallel to a side, how much is left in the middle?"
             }
           ]
         }
@@ -358,8 +490,32 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "\\frac{13.5}{6}=2.25"
+              "type": "text",
+              "text": "The region covered by all three is bounded by lines parallel to the three sides, each cutting off "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{1}{4}"
+            },
+            {
+              "type": "text",
+              "text": " of the matching height. It is a triangle similar to "
+            },
+            {
+              "type": "inline_math",
+              "latex": "ABC"
+            },
+            {
+              "type": "text",
+              "text": " (upside down), with scale factor "
+            },
+            {
+              "type": "inline_math",
+              "latex": "1-3\\times\\frac{1}{4}=\\frac{1}{4}"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -370,7 +526,7 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "k=1.5"
+              "latex": "\\left(\\frac{1}{4}\\right)^2\\times144=9"
             }
           ]
         }
@@ -389,6 +545,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten on 20 Dec 2026 (stage 3); difficulty 4 after independent audit; needs re-approval before publishing again."
   }
 }

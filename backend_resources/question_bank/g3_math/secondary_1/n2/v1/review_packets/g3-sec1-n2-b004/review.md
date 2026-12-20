@@ -282,12 +282,12 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
 
-## n2-l5-005 — Tracking a three-way transfer
+## n2-l5-005 — Two squares
 
 [Open this question in the HTML preview](index.html#n2-l5-005)
 
 - Outcome: `2.3`
-- Difficulty: `4`
+- Difficulty: `3`
 - Marks: `5`
 - Mathematics decision: `pending`
 - Editorial decision: `pending`

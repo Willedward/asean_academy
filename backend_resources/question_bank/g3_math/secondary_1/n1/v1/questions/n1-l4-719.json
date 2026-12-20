@@ -7,15 +7,23 @@
   "school_level": "secondary_1",
   "topic_code": "N1",
   "primary_outcome": "1.6",
-  "title": "Extreme values from inequalities",
-  "difficulty": 4,
+  "title": "Reciprocals of negative numbers",
+  "difficulty": 3,
   "calculator_allowed": false,
   "question_type": "structured",
   "status": "draft",
   "stem": [
     {
       "type": "inline_math",
-      "latex": "a"
+      "latex": "n"
+    },
+    {
+      "type": "text",
+      "text": " is an integer with "
+    },
+    {
+      "type": "inline_math",
+      "latex": "-10\\le n\\le10"
     },
     {
       "type": "text",
@@ -23,23 +31,7 @@
     },
     {
       "type": "inline_math",
-      "latex": "b"
-    },
-    {
-      "type": "text",
-      "text": " are integers with "
-    },
-    {
-      "type": "inline_math",
-      "latex": "-5\\le a\\le3"
-    },
-    {
-      "type": "text",
-      "text": " and "
-    },
-    {
-      "type": "inline_math",
-      "latex": "-4\\le b\\le6"
+      "latex": "n\\ne0"
     },
     {
       "type": "text",
@@ -53,11 +45,19 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Find the greatest possible value of "
+          "text": "Find the greatest negative value of "
         },
         {
           "type": "inline_math",
-          "latex": "a-b"
+          "latex": "n"
+        },
+        {
+          "type": "text",
+          "text": " for which "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{1}{n}>-\\frac{1}{5}"
         },
         {
           "type": "text",
@@ -70,8 +70,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "7",
-        "canonical_latex": "7",
+        "canonical_answer": "-6",
+        "canonical_latex": "-6",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -83,23 +83,47 @@
           "content": [
             {
               "type": "text",
-              "text": "Make "
+              "text": "Try "
             },
             {
               "type": "inline_math",
-              "latex": "a"
+              "latex": "n=-4"
             },
             {
               "type": "text",
-              "text": " as large as possible and "
+              "text": ", "
             },
             {
               "type": "inline_math",
-              "latex": "b"
+              "latex": "-5"
             },
             {
               "type": "text",
-              "text": " as small as possible."
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "-6"
+            },
+            {
+              "type": "text",
+              "text": ", and compare each "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{1}{n}"
+            },
+            {
+              "type": "text",
+              "text": " with "
+            },
+            {
+              "type": "inline_math",
+              "latex": "-0.2"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -107,12 +131,32 @@
           "stage": 2,
           "content": [
             {
+              "type": "text",
+              "text": "For negative "
+            },
+            {
               "type": "inline_math",
-              "latex": "3-(-4)"
+              "latex": "n"
             },
             {
               "type": "text",
-              "text": "."
+              "text": ", "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{1}{n}"
+            },
+            {
+              "type": "text",
+              "text": " gets closer to 0 as "
+            },
+            {
+              "type": "inline_math",
+              "latex": "n"
+            },
+            {
+              "type": "text",
+              "text": " gets further from 0."
             }
           ]
         }
@@ -120,12 +164,40 @@
       "solution": [
         {
           "position": 1,
-          "mark_type": "B",
+          "mark_type": "A",
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "3-(-4)=7"
+              "type": "inline_math",
+              "latex": "-\\frac{1}{4}<-\\frac{1}{5}"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "-\\frac{1}{5}"
+            },
+            {
+              "type": "text",
+              "text": " is not greater than itself, but "
+            },
+            {
+              "type": "inline_math",
+              "latex": "-\\frac{1}{6}>-\\frac{1}{5}"
+            },
+            {
+              "type": "text",
+              "text": ": "
+            },
+            {
+              "type": "inline_math",
+              "latex": "n=-6"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         }
@@ -137,15 +209,23 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Find the least possible value of "
+          "text": "How many values of "
         },
         {
           "type": "inline_math",
-          "latex": "ab"
+          "latex": "n"
         },
         {
           "type": "text",
-          "text": "."
+          "text": " satisfy "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{1}{n}<\\frac{1}{4}"
+        },
+        {
+          "type": "text",
+          "text": "?"
         }
       ],
       "marks": 2,
@@ -154,8 +234,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "-30",
-        "canonical_latex": "-30",
+        "canonical_answer": "16",
+        "canonical_latex": "16",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -167,23 +247,15 @@
           "content": [
             {
               "type": "text",
-              "text": "For a negative product, "
+              "text": "Deal with positive and negative values of "
             },
             {
               "type": "inline_math",
-              "latex": "a"
+              "latex": "n"
             },
             {
               "type": "text",
-              "text": " and "
-            },
-            {
-              "type": "inline_math",
-              "latex": "b"
-            },
-            {
-              "type": "text",
-              "text": " must have opposite signs."
+              "text": " separately."
             }
           ]
         },
@@ -192,23 +264,23 @@
           "content": [
             {
               "type": "text",
-              "text": "Compare "
+              "text": "Is "
             },
             {
               "type": "inline_math",
-              "latex": "-5\\times6"
+              "latex": "\\frac{1}{n}<\\frac{1}{4}"
             },
             {
               "type": "text",
-              "text": " with "
+              "text": " true when "
             },
             {
               "type": "inline_math",
-              "latex": "3\\times(-4)"
+              "latex": "n"
             },
             {
               "type": "text",
-              "text": "."
+              "text": " is negative?"
             }
           ]
         }
@@ -220,20 +292,24 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "inline_math",
-              "latex": "-5\\times6=-30"
-            },
-            {
               "type": "text",
-              "text": " and "
+              "text": "Every negative "
             },
             {
               "type": "inline_math",
-              "latex": "3\\times(-4)=-12"
+              "latex": "n"
             },
             {
               "type": "text",
-              "text": "."
+              "text": " works, because "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{1}{n}"
+            },
+            {
+              "type": "text",
+              "text": " is then negative: 10 values."
             }
           ]
         },
@@ -243,8 +319,16 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "-30"
+              "type": "text",
+              "text": "Positive "
+            },
+            {
+              "type": "inline_math",
+              "latex": "n"
+            },
+            {
+              "type": "text",
+              "text": " must be more than 4: 5 to 10, 6 values. Total 16."
             }
           ]
         }
@@ -256,15 +340,23 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Find the greatest possible value of "
+          "text": "How many values of "
         },
         {
           "type": "inline_math",
-          "latex": "a^2-b"
+          "latex": "n"
         },
         {
           "type": "text",
-          "text": "."
+          "text": " satisfy "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-\\frac{1}{2}<\\frac{1}{n}<\\frac{1}{3}"
+        },
+        {
+          "type": "text",
+          "text": "?"
         }
       ],
       "marks": 2,
@@ -273,8 +365,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "29",
-        "canonical_latex": "29",
+        "canonical_answer": "15",
+        "canonical_latex": "15",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -285,20 +377,16 @@
           "stage": 1,
           "content": [
             {
-              "type": "inline_math",
-              "latex": "a^2"
-            },
-            {
               "type": "text",
-              "text": " is largest when "
+              "text": "For positive "
             },
             {
               "type": "inline_math",
-              "latex": "a"
+              "latex": "n"
             },
             {
               "type": "text",
-              "text": " is furthest from 0."
+              "text": ", one of the two conditions is true automatically. Which one?"
             }
           ]
         },
@@ -307,11 +395,11 @@
           "content": [
             {
               "type": "text",
-              "text": "Then subtract the smallest possible "
+              "text": "Do the same for negative "
             },
             {
               "type": "inline_math",
-              "latex": "b"
+              "latex": "n"
             },
             {
               "type": "text",
@@ -328,23 +416,31 @@
           "content": [
             {
               "type": "text",
-              "text": "Largest "
+              "text": "Positive "
             },
             {
               "type": "inline_math",
-              "latex": "a^2=(-5)^2=25"
+              "latex": "n"
             },
             {
               "type": "text",
-              "text": "; smallest "
+              "text": ": only "
             },
             {
               "type": "inline_math",
-              "latex": "b=-4"
+              "latex": "\\frac{1}{n}<\\frac{1}{3}"
             },
             {
               "type": "text",
-              "text": "."
+              "text": " matters, so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "n=4"
+            },
+            {
+              "type": "text",
+              "text": " to 10: 7 values."
             }
           ]
         },
@@ -354,8 +450,40 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "25-(-4)=29"
+              "type": "text",
+              "text": "Negative "
+            },
+            {
+              "type": "inline_math",
+              "latex": "n"
+            },
+            {
+              "type": "text",
+              "text": ": only "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{1}{n}>-\\frac{1}{2}"
+            },
+            {
+              "type": "text",
+              "text": " matters, so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "n=-3"
+            },
+            {
+              "type": "text",
+              "text": " to "
+            },
+            {
+              "type": "inline_math",
+              "latex": "-10"
+            },
+            {
+              "type": "text",
+              "text": ": 8 values. Total 15."
             }
           ]
         }
@@ -374,6 +502,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten on 20 Dec 2026 (stage 3) and relabelled after an independent audit; needs re-approval before publishing."
   }
 }

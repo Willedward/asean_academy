@@ -7,12 +7,12 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 - Editorial reviewer:
 - Review date:
 
-## s2-l5-786 — Cards and multiples of 6
+## s2-l5-786 — Swapping balls in a bag
 
 [Open this question in the HTML preview](index.html#s2-l5-786)
 
 - Outcome: `2.2`
-- Difficulty: `5`
+- Difficulty: `4`
 - Marks: `6`
 - Mathematics decision: `pending`
 - Editorial decision: `pending`

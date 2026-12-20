@@ -2062,23 +2062,15 @@
     "school_level": "secondary_1",
     "topic_code": "S1",
     "primary_outcome": "1.4",
-    "title": "Pictures on a cut-off scale",
-    "difficulty": 5,
+    "title": "A bar chart that starts above zero",
+    "difficulty": 4,
     "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
     "stem": [
       {
         "type": "text",
-        "text": "A company shows its sales with pictures of a bag. Every picture is an enlargement of the same bag. The height of each picture is read against a vertical scale that starts at "
-      },
-      {
-        "type": "inline_math",
-        "latex": "k"
-      },
-      {
-        "type": "text",
-        "text": " thousand dollars instead of 0. Sales were $40 thousand in 2024 and $60 thousand in 2025, and the 2025 picture has 9 times the area of the 2024 picture."
+        "text": "A shop draws a bar chart of its sales in January, February and March. The vertical axis starts at a value above 0. On this chart the February bar is 3 times as tall as the January bar, and the March bar is 5 times as tall as the January bar. In fact, March sales were 1.5 times January sales."
       }
     ],
     "parts": [
@@ -2088,15 +2080,7 @@
         "prompt": [
           {
             "type": "text",
-            "text": "Find "
-          },
-          {
-            "type": "inline_math",
-            "latex": "k"
-          },
-          {
-            "type": "text",
-            "text": "."
+            "text": "By what percentage did sales really increase from January to February?"
           }
         ],
         "marks": 4,
@@ -2105,129 +2089,8 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "30",
-          "canonical_latex": "30",
-          "accepted_answers": [],
-          "absolute_tolerance": null,
-          "rounding_precision": null,
-          "unit": null
-        },
-        "hints": [
-          {
-            "stage": 1,
-            "content": [
-              {
-                "type": "text",
-                "text": "For enlargements, the ratio of areas is the square of the ratio of heights."
-              }
-            ]
-          },
-          {
-            "stage": 2,
-            "content": [
-              {
-                "type": "text",
-                "text": "So the 2025 picture is 3 times as tall. Heights are measured from "
-              },
-              {
-                "type": "inline_math",
-                "latex": "k"
-              },
-              {
-                "type": "text",
-                "text": ": "
-              },
-              {
-                "type": "inline_math",
-                "latex": "60-k=3(40-k)"
-              },
-              {
-                "type": "text",
-                "text": "."
-              }
-            ]
-          }
-        ],
-        "solution": [
-          {
-            "position": 1,
-            "content": [
-              {
-                "type": "text",
-                "text": "Area ratio 9, so height ratio "
-              },
-              {
-                "type": "inline_math",
-                "latex": "\\sqrt9=3"
-              },
-              {
-                "type": "text",
-                "text": "."
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 1
-          },
-          {
-            "position": 2,
-            "content": [
-              {
-                "type": "text",
-                "text": "Heights on the scale: "
-              },
-              {
-                "type": "inline_math",
-                "latex": "60-k=3(40-k)"
-              },
-              {
-                "type": "text",
-                "text": "."
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 1
-          },
-          {
-            "position": 3,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "60-k=120-3k,\\quad2k=60"
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 1
-          },
-          {
-            "position": 4,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "k=30"
-              }
-            ],
-            "mark_type": "A",
-            "mark_value": 1
-          }
-        ]
-      },
-      {
-        "position": 2,
-        "label": "b",
-        "prompt": [
-          {
-            "type": "text",
-            "text": "The 2026 picture has 4 times the area of the 2025 picture. By what percentage did sales actually increase from 2024 to 2026?"
-          }
-        ],
-        "marks": 3,
-        "primary_outcome": "1.4",
-        "secondary_outcomes": [],
-        "response": {
-          "type": "numeric",
-          "comparison_mode": "exact_numeric",
-          "canonical_answer": "125",
-          "canonical_latex": "125",
+          "canonical_answer": "25",
+          "canonical_latex": "25",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
@@ -2245,7 +2108,31 @@
             "content": [
               {
                 "type": "text",
-                "text": "Area ratio 4 means the 2026 picture is twice as tall as the 2025 one."
+                "text": "Call January's sales "
+              },
+              {
+                "type": "inline_math",
+                "latex": "J"
+              },
+              {
+                "type": "text",
+                "text": " and the value where the axis starts "
+              },
+              {
+                "type": "inline_math",
+                "latex": "s"
+              },
+              {
+                "type": "text",
+                "text": ". Each bar's height is its sales minus "
+              },
+              {
+                "type": "inline_math",
+                "latex": "s"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ]
           },
@@ -2254,7 +2141,23 @@
             "content": [
               {
                 "type": "text",
-                "text": "Measured from 30, the 2025 height is 30, so 2026 is 60 above 30."
+                "text": "Use the March information to find "
+              },
+              {
+                "type": "inline_math",
+                "latex": "s"
+              },
+              {
+                "type": "text",
+                "text": " in terms of "
+              },
+              {
+                "type": "inline_math",
+                "latex": "J"
+              },
+              {
+                "type": "text",
+                "text": " first."
               }
             ]
           }
@@ -2265,38 +2168,11 @@
             "content": [
               {
                 "type": "text",
-                "text": "Height ratio 2, so the 2026 height is "
+                "text": "March: "
               },
               {
                 "type": "inline_math",
-                "latex": "2\\times(60-30)=60"
-              },
-              {
-                "type": "text",
-                "text": " and the 2026 sales are "
-              },
-              {
-                "type": "inline_math",
-                "latex": "30+60=90"
-              },
-              {
-                "type": "text",
-                "text": " thousand dollars."
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 1
-          },
-          {
-            "position": 2,
-            "content": [
-              {
-                "type": "text",
-                "text": "Increase from 2024: "
-              },
-              {
-                "type": "inline_math",
-                "latex": "90-40=50"
+                "latex": "1.5J-s=5(J-s)"
               },
               {
                 "type": "text",
@@ -2307,11 +2183,167 @@
             "mark_value": 1
           },
           {
+            "position": 2,
+            "content": [
+              {
+                "type": "display_math",
+                "latex": "4s=3.5J,\\quad s=0.875J"
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 3,
+            "content": [
+              {
+                "type": "text",
+                "text": "February: "
+              },
+              {
+                "type": "inline_math",
+                "latex": "F-s=3(J-s)"
+              },
+              {
+                "type": "text",
+                "text": ", so "
+              },
+              {
+                "type": "inline_math",
+                "latex": "F=3J-2s=1.25J"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 4,
+            "content": [
+              {
+                "type": "text",
+                "text": "An increase of "
+              },
+              {
+                "type": "inline_math",
+                "latex": "25\\%"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
+      },
+      {
+        "position": 2,
+        "label": "b",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "March sales were $1800. The shop wants a new chart on which the March bar is exactly twice as tall as the January bar. At what value should its vertical axis start?"
+          }
+        ],
+        "marks": 3,
+        "primary_outcome": "1.4",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "600",
+          "canonical_latex": "600",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": null
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "January sales were "
+              },
+              {
+                "type": "inline_math",
+                "latex": "1800\\div1.5"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "With the axis starting at "
+              },
+              {
+                "type": "inline_math",
+                "latex": "t"
+              },
+              {
+                "type": "text",
+                "text": ": "
+              },
+              {
+                "type": "inline_math",
+                "latex": "1800-t=2(\\text{January}-t)"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "January sales "
+              },
+              {
+                "type": "inline_math",
+                "latex": "=1800\\div1.5=1200"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "display_math",
+                "latex": "1800-t=2(1200-t)"
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
             "position": 3,
             "content": [
               {
                 "type": "display_math",
-                "latex": "\\frac{50}{40}\\times100\\%=125\\%"
+                "latex": "t=600"
               }
             ],
             "mark_type": "A",

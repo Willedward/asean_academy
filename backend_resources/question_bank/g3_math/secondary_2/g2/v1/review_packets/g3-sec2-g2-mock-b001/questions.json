@@ -603,7 +603,7 @@
     "school_level": "secondary_2",
     "topic_code": "G2",
     "primary_outcome": "2.3",
-    "title": "Diagonals of a trapezium",
+    "title": "The four triangles of a trapezium",
     "difficulty": 4,
     "calculator_allowed": false,
     "question_type": "structured",
@@ -631,23 +631,7 @@
       },
       {
         "type": "text",
-        "text": ", "
-      },
-      {
-        "type": "inline_math",
-        "latex": "AB=12"
-      },
-      {
-        "type": "text",
-        "text": " cm and "
-      },
-      {
-        "type": "inline_math",
-        "latex": "DC=8"
-      },
-      {
-        "type": "text",
-        "text": " cm. Its diagonals "
+        "text": ". Its diagonals "
       },
       {
         "type": "inline_math",
@@ -671,7 +655,23 @@
       },
       {
         "type": "text",
-        "text": "."
+        "text": ". The area of triangle "
+      },
+      {
+        "type": "inline_math",
+        "latex": "AOB"
+      },
+      {
+        "type": "text",
+        "text": " is 18 cm² and the area of triangle "
+      },
+      {
+        "type": "inline_math",
+        "latex": "COD"
+      },
+      {
+        "type": "text",
+        "text": " is 8 cm²."
       }
     ],
     "parts": [
@@ -732,23 +732,7 @@
               },
               {
                 "type": "text",
-                "text": " are similar: alternate angles are equal because "
-              },
-              {
-                "type": "inline_math",
-                "latex": "AB"
-              },
-              {
-                "type": "text",
-                "text": " is parallel to "
-              },
-              {
-                "type": "inline_math",
-                "latex": "DC"
-              },
-              {
-                "type": "text",
-                "text": "."
+                "text": " are similar."
               }
             ]
           },
@@ -757,15 +741,15 @@
             "content": [
               {
                 "type": "text",
-                "text": "So "
+                "text": "Their areas are in the ratio "
               },
               {
                 "type": "inline_math",
-                "latex": "AO:OC=AB:CD"
+                "latex": "18:8=9:4"
               },
               {
                 "type": "text",
-                "text": "."
+                "text": ". What is the ratio of their lengths?"
               }
             ]
           }
@@ -776,15 +760,7 @@
             "content": [
               {
                 "type": "inline_math",
-                "latex": "\\angle OAB=\\angle OCD"
-              },
-              {
-                "type": "text",
-                "text": " and "
-              },
-              {
-                "type": "inline_math",
-                "latex": "\\angle OBA=\\angle ODC"
+                "latex": "AB\\parallel DC"
               },
               {
                 "type": "text",
@@ -804,7 +780,15 @@
               },
               {
                 "type": "text",
-                "text": " are similar."
+                "text": " are similar, with areas in the ratio "
+              },
+              {
+                "type": "inline_math",
+                "latex": "9:4"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ],
             "mark_type": "M",
@@ -814,8 +798,24 @@
             "position": 2,
             "content": [
               {
-                "type": "display_math",
-                "latex": "AO:OC=12:8=3:2"
+                "type": "text",
+                "text": "Lengths are in the ratio "
+              },
+              {
+                "type": "inline_math",
+                "latex": "3:2"
+              },
+              {
+                "type": "text",
+                "text": ", so "
+              },
+              {
+                "type": "inline_math",
+                "latex": "AO:OC=3:2"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ],
             "mark_type": "A",
@@ -829,23 +829,15 @@
         "prompt": [
           {
             "type": "text",
-            "text": "Given that "
+            "text": "Find the area of triangle "
           },
           {
             "type": "inline_math",
-            "latex": "AC=15"
+            "latex": "AOD"
           },
           {
             "type": "text",
-            "text": " cm, find "
-          },
-          {
-            "type": "inline_math",
-            "latex": "AO"
-          },
-          {
-            "type": "text",
-            "text": "."
+            "text": ", in cm²."
           }
         ],
         "marks": 1,
@@ -854,34 +846,40 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "9",
-          "canonical_latex": "9",
+          "canonical_answer": "12",
+          "canonical_latex": "12",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
-          "unit": {
-            "canonical": "cm",
-            "accepted": [
-              "cm"
-            ],
-            "required": false
-          }
+          "unit": null
         },
         "hints": [
           {
             "stage": 1,
             "content": [
               {
+                "type": "text",
+                "text": "Triangles "
+              },
+              {
                 "type": "inline_math",
-                "latex": "AO"
+                "latex": "AOD"
               },
               {
                 "type": "text",
-                "text": " is 3 of the 5 parts of "
+                "text": " and "
               },
               {
                 "type": "inline_math",
-                "latex": "AC"
+                "latex": "COD"
+              },
+              {
+                "type": "text",
+                "text": " have the same height from "
+              },
+              {
+                "type": "inline_math",
+                "latex": "D"
               },
               {
                 "type": "text",
@@ -894,80 +892,23 @@
             "content": [
               {
                 "type": "text",
-                "text": "Use the ratio in (a)."
-              }
-            ]
-          }
-        ],
-        "solution": [
-          {
-            "position": 1,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "\\frac{3}{5}\\times15=9"
-              }
-            ],
-            "mark_type": "B",
-            "mark_value": 1
-          }
-        ]
-      },
-      {
-        "position": 3,
-        "label": "c",
-        "prompt": [
-          {
-            "type": "text",
-            "text": "Given that "
-          },
-          {
-            "type": "inline_math",
-            "latex": "BD=10"
-          },
-          {
-            "type": "text",
-            "text": " cm, find "
-          },
-          {
-            "type": "inline_math",
-            "latex": "OD"
-          },
-          {
-            "type": "text",
-            "text": "."
-          }
-        ],
-        "marks": 1,
-        "primary_outcome": "2.3",
-        "secondary_outcomes": [],
-        "response": {
-          "type": "numeric",
-          "comparison_mode": "exact_numeric",
-          "canonical_answer": "4",
-          "canonical_latex": "4",
-          "accepted_answers": [],
-          "absolute_tolerance": null,
-          "rounding_precision": null,
-          "unit": {
-            "canonical": "cm",
-            "accepted": [
-              "cm"
-            ],
-            "required": false
-          }
-        },
-        "hints": [
-          {
-            "stage": 1,
-            "content": [
+                "text": "Their bases "
+              },
               {
                 "type": "inline_math",
-                "latex": "BO:OD"
+                "latex": "AO"
               },
               {
                 "type": "text",
-                "text": " is also "
+                "text": " and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "OC"
+              },
+              {
+                "type": "text",
+                "text": " are in the ratio "
               },
               {
                 "type": "inline_math",
@@ -978,25 +919,104 @@
                 "text": "."
               }
             ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Same height from "
+              },
+              {
+                "type": "inline_math",
+                "latex": "D"
+              },
+              {
+                "type": "text",
+                "text": ", so area "
+              },
+              {
+                "type": "inline_math",
+                "latex": "AOD=\\frac{3}{2}\\times8=12"
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
+      },
+      {
+        "position": 3,
+        "label": "c",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "Find the area of the trapezium, in cm²."
+          }
+        ],
+        "marks": 1,
+        "primary_outcome": "2.3",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "50",
+          "canonical_latex": "50",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": null
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Triangle "
+              },
+              {
+                "type": "inline_math",
+                "latex": "BOC"
+              },
+              {
+                "type": "text",
+                "text": " has the same area as triangle "
+              },
+              {
+                "type": "inline_math",
+                "latex": "AOD"
+              },
+              {
+                "type": "text",
+                "text": ". Why?"
+              }
+            ]
           },
           {
             "stage": 2,
             "content": [
               {
-                "type": "inline_math",
-                "latex": "OD"
-              },
-              {
                 "type": "text",
-                "text": " is 2 of the 5 parts of "
+                "text": "Triangles "
               },
               {
                 "type": "inline_math",
-                "latex": "BD"
+                "latex": "ABD"
               },
               {
                 "type": "text",
-                "text": "."
+                "text": " and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "ABC"
+              },
+              {
+                "type": "text",
+                "text": " have the same base and the same height."
               }
             ]
           }
@@ -1006,11 +1026,39 @@
             "position": 1,
             "content": [
               {
-                "type": "display_math",
-                "latex": "\\frac{2}{5}\\times10=4"
+                "type": "text",
+                "text": "Triangle "
+              },
+              {
+                "type": "inline_math",
+                "latex": "BOC"
+              },
+              {
+                "type": "text",
+                "text": " also has area 12 cm² ("
+              },
+              {
+                "type": "inline_math",
+                "latex": "ABD"
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "ABC"
+              },
+              {
+                "type": "text",
+                "text": " have equal areas). "
+              },
+              {
+                "type": "inline_math",
+                "latex": "18+8+12+12=50"
               }
             ],
-            "mark_type": "B",
+            "mark_type": "A",
             "mark_value": 1
           }
         ]
@@ -1020,16 +1068,12 @@
         "label": "d",
         "prompt": [
           {
-            "type": "text",
-            "text": "The line through "
-          },
-          {
             "type": "inline_math",
-            "latex": "O"
+            "latex": "P"
           },
           {
             "type": "text",
-            "text": " parallel to "
+            "text": " is any point on "
           },
           {
             "type": "inline_math",
@@ -1037,31 +1081,15 @@
           },
           {
             "type": "text",
-            "text": " meets "
+            "text": ". Find the area of triangle "
           },
           {
             "type": "inline_math",
-            "latex": "AD"
+            "latex": "ABP"
           },
           {
             "type": "text",
-            "text": " at "
-          },
-          {
-            "type": "inline_math",
-            "latex": "E"
-          },
-          {
-            "type": "text",
-            "text": ". Find the length of "
-          },
-          {
-            "type": "inline_math",
-            "latex": "EO"
-          },
-          {
-            "type": "text",
-            "text": "."
+            "text": ", in cm²."
           }
         ],
         "marks": 3,
@@ -1070,18 +1098,12 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "4.8",
-          "canonical_latex": "4.8",
+          "canonical_answer": "30",
+          "canonical_latex": "30",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
-          "unit": {
-            "canonical": "cm",
-            "accepted": [
-              "cm"
-            ],
-            "required": false
-          }
+          "unit": null
         },
         "hints": [
           {
@@ -1089,23 +1111,23 @@
             "content": [
               {
                 "type": "text",
-                "text": "Look at triangle "
+                "text": "The height of triangle "
               },
               {
                 "type": "inline_math",
-                "latex": "ADC"
+                "latex": "ABP"
               },
               {
                 "type": "text",
-                "text": ". "
+                "text": " is the height of the trapezium, wherever "
               },
               {
                 "type": "inline_math",
-                "latex": "EO"
+                "latex": "P"
               },
               {
                 "type": "text",
-                "text": " is parallel to its side "
+                "text": " is on "
               },
               {
                 "type": "inline_math",
@@ -1122,27 +1144,19 @@
             "content": [
               {
                 "type": "text",
-                "text": "Triangles "
+                "text": "The trapezium has area "
               },
               {
                 "type": "inline_math",
-                "latex": "AEO"
+                "latex": "\\frac{1}{2}(AB+DC)h=50"
               },
               {
                 "type": "text",
-                "text": " and "
+                "text": ", and "
               },
               {
                 "type": "inline_math",
-                "latex": "ADC"
-              },
-              {
-                "type": "text",
-                "text": " are similar, so "
-              },
-              {
-                "type": "inline_math",
-                "latex": "\\frac{EO}{DC}=\\frac{AO}{AC}"
+                "latex": "AB:DC=3:2"
               },
               {
                 "type": "text",
@@ -1156,36 +1170,16 @@
             "position": 1,
             "content": [
               {
-                "type": "text",
-                "text": "Triangles "
-              },
-              {
                 "type": "inline_math",
-                "latex": "AEO"
+                "latex": "AB:DC=AO:OC=3:2"
               },
               {
                 "type": "text",
-                "text": " and "
+                "text": ", so "
               },
               {
                 "type": "inline_math",
-                "latex": "ADC"
-              },
-              {
-                "type": "text",
-                "text": " are similar because "
-              },
-              {
-                "type": "inline_math",
-                "latex": "EO"
-              },
-              {
-                "type": "text",
-                "text": " is parallel to "
-              },
-              {
-                "type": "inline_math",
-                "latex": "DC"
+                "latex": "AB=\\frac{3}{5}(AB+DC)"
               },
               {
                 "type": "text",
@@ -1199,8 +1193,40 @@
             "position": 2,
             "content": [
               {
-                "type": "display_math",
-                "latex": "\\frac{EO}{8}=\\frac{9}{15}"
+                "type": "text",
+                "text": "Triangle "
+              },
+              {
+                "type": "inline_math",
+                "latex": "ABP"
+              },
+              {
+                "type": "text",
+                "text": " has base "
+              },
+              {
+                "type": "inline_math",
+                "latex": "AB"
+              },
+              {
+                "type": "text",
+                "text": " and the trapezium's height "
+              },
+              {
+                "type": "inline_math",
+                "latex": "h"
+              },
+              {
+                "type": "text",
+                "text": ": area "
+              },
+              {
+                "type": "inline_math",
+                "latex": "=\\frac{1}{2}AB\\times h=\\frac{3}{5}\\times\\frac{1}{2}(AB+DC)h"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ],
             "mark_type": "M",
@@ -1211,7 +1237,7 @@
             "content": [
               {
                 "type": "display_math",
-                "latex": "EO=4.8"
+                "latex": "\\frac{3}{5}\\times50=30"
               }
             ],
             "mark_type": "A",
@@ -1232,7 +1258,7 @@
       "authored_by": "Claude",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": null
+      "review_notes": "Rewritten on 20 Dec 2026 (stage 3); difficulty 4 after independent audit; needs re-approval before publishing again."
     }
   },
   {

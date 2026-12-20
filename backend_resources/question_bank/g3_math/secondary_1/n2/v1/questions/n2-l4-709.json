@@ -7,7 +7,7 @@
   "school_level": "secondary_1",
   "topic_code": "N2",
   "primary_outcome": "2.3",
-  "title": "Mixing concrete",
+  "title": "Topping up with water",
   "difficulty": 4,
   "calculator_allowed": false,
   "question_type": "structured",
@@ -15,15 +15,7 @@
   "stem": [
     {
       "type": "text",
-      "text": "Concrete is made from cement, sand and gravel in the ratio "
-    },
-    {
-      "type": "inline_math",
-      "latex": "1:2:4"
-    },
-    {
-      "type": "text",
-      "text": " by mass. A builder has 30 kg of cement, 50 kg of sand and 120 kg of gravel."
+      "text": "A jug holds 12 litres of drink: 9 litres of juice and 3 litres of water, well mixed. Each time, 4 litres of the drink is poured away and replaced with 4 litres of water, and the drink is mixed again."
     }
   ],
   "parts": [
@@ -33,7 +25,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "What is the greatest mass of concrete she can make?"
+          "text": "How many litres of juice are in the jug after this has been done twice?"
         }
       ],
       "marks": 3,
@@ -42,15 +34,15 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "175",
-        "canonical_latex": "175",
+        "canonical_answer": "4",
+        "canonical_latex": "4",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
         "unit": {
-          "canonical": "kg",
+          "canonical": "litres",
           "accepted": [
-            "kg"
+            "litres"
           ],
           "required": false
         }
@@ -61,23 +53,7 @@
           "content": [
             {
               "type": "text",
-              "text": "One part of the ratio can be at most 30 kg (cement), "
-            },
-            {
-              "type": "inline_math",
-              "latex": "50\\div2"
-            },
-            {
-              "type": "text",
-              "text": " kg (sand) or "
-            },
-            {
-              "type": "inline_math",
-              "latex": "120\\div4"
-            },
-            {
-              "type": "text",
-              "text": " kg (gravel)."
+              "text": "What fraction of the drink is poured away each time? What does that do to the juice?"
             }
           ]
         },
@@ -86,7 +62,7 @@
           "content": [
             {
               "type": "text",
-              "text": "The smallest of these limits the mix. There are 7 parts in all."
+              "text": "Pouring away part of a well-mixed drink takes away the same fraction of the juice."
             }
           ]
         }
@@ -99,7 +75,23 @@
           "content": [
             {
               "type": "text",
-              "text": "Limits per part: 30, 25 and 30 kg."
+              "text": "4 litres is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{1}{3}"
+            },
+            {
+              "type": "text",
+              "text": " of the drink, so it takes away "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{1}{3}"
+            },
+            {
+              "type": "text",
+              "text": " of the juice."
             }
           ]
         },
@@ -110,15 +102,23 @@
           "content": [
             {
               "type": "text",
-              "text": "Sand limits the mix: 1 part "
+              "text": "Each time the juice is multiplied by "
             },
             {
               "type": "inline_math",
-              "latex": "=25"
+              "latex": "\\frac{2}{3}"
             },
             {
               "type": "text",
-              "text": " kg."
+              "text": ": "
+            },
+            {
+              "type": "inline_math",
+              "latex": "9\\to6\\to4"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -128,8 +128,8 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "7\\times25=175"
+              "type": "text",
+              "text": "4 litres"
             }
           ]
         }
@@ -141,7 +141,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "How many more kilograms of sand would she need to use all of her cement?"
+          "text": "How many times must this be done altogether before juice makes up less than a quarter of the drink?"
         }
       ],
       "marks": 2,
@@ -150,18 +150,12 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "10",
-        "canonical_latex": "10",
+        "canonical_answer": "3",
+        "canonical_latex": "3",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
-        "unit": {
-          "canonical": "kg",
-          "accepted": [
-            "kg"
-          ],
-          "required": false
-        }
+        "unit": null
       },
       "hints": [
         {
@@ -169,7 +163,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Using 30 kg of cement means 1 part is 30 kg."
+              "text": "A quarter of the drink is 3 litres of juice."
             }
           ]
         },
@@ -178,7 +172,15 @@
           "content": [
             {
               "type": "text",
-              "text": "Compare the sand needed with the 50 kg she has."
+              "text": "Keep multiplying by "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{2}{3}"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         }
@@ -191,15 +193,15 @@
           "content": [
             {
               "type": "text",
-              "text": "Sand needed: "
+              "text": "Less than a quarter means less than 3 litres of juice; after three times there are "
             },
             {
               "type": "inline_math",
-              "latex": "2\\times30=60"
+              "latex": "4\\times\\frac{2}{3}=\\frac{8}{3}"
             },
             {
               "type": "text",
-              "text": " kg."
+              "text": " litres."
             }
           ]
         },
@@ -209,8 +211,20 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "60-50=10"
+              "type": "inline_math",
+              "latex": "\\frac{8}{3}<3"
+            },
+            {
+              "type": "text",
+              "text": " but "
+            },
+            {
+              "type": "inline_math",
+              "latex": "4>3"
+            },
+            {
+              "type": "text",
+              "text": ", so 3 times."
             }
           ]
         }
@@ -229,6 +243,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten on 20 Dec 2026 (stage 3) and relabelled after an independent audit; needs re-approval before publishing."
   }
 }

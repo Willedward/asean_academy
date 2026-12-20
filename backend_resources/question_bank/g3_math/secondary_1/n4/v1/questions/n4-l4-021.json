@@ -7,7 +7,7 @@
   "school_level": "secondary_1",
   "topic_code": "N4",
   "primary_outcome": "4.3",
-  "title": "A car catches a bus",
+  "title": "Buses and a cyclist",
   "difficulty": 4,
   "calculator_allowed": false,
   "question_type": "structured",
@@ -20,7 +20,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "A bus leaves a depot at 8:00 am and travels at 50 km/h. A car leaves the same depot at 8:30 am and follows the same road at 75 km/h. How far from the depot does the car catch up with the bus, in km?"
+          "text": "Buses travel both ways along a long straight road. In each direction they all move at the same constant speed and leave the depots 12 minutes apart, so they are evenly spaced. Siti cycles along the road at a constant speed. A bus travelling in her direction overtakes her every 18 minutes. How often, in minutes, does she meet a bus coming towards her?"
         }
       ],
       "marks": 4,
@@ -29,15 +29,15 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "75",
-        "canonical_latex": "75",
+        "canonical_answer": "9",
+        "canonical_latex": "9",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
         "unit": {
-          "canonical": "km",
+          "canonical": "minutes",
           "accepted": [
-            "km"
+            "minutes"
           ],
           "required": false
         }
@@ -48,23 +48,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Let the bus travel for "
-            },
-            {
-              "type": "inline_math",
-              "latex": "t"
-            },
-            {
-              "type": "text",
-              "text": " hours. The car travels for "
-            },
-            {
-              "type": "inline_math",
-              "latex": "(t-0.5)"
-            },
-            {
-              "type": "text",
-              "text": " hours."
+              "text": "The gap between two buses going the same way is the distance a bus travels in 12 minutes."
             }
           ]
         },
@@ -73,15 +57,15 @@
           "content": [
             {
               "type": "text",
-              "text": "They have gone the same distance: "
+              "text": "An overtaking bus closes that gap at (bus speed "
             },
             {
               "type": "inline_math",
-              "latex": "50t=75(t-0.5)"
+              "latex": "-"
             },
             {
               "type": "text",
-              "text": "."
+              "text": " Siti's speed). Use this to compare the two speeds."
             }
           ]
         }
@@ -93,8 +77,32 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "50t=75(t-0.5)"
+              "type": "text",
+              "text": "Let the bus speed be "
+            },
+            {
+              "type": "inline_math",
+              "latex": "b"
+            },
+            {
+              "type": "text",
+              "text": " and Siti's "
+            },
+            {
+              "type": "inline_math",
+              "latex": "c"
+            },
+            {
+              "type": "text",
+              "text": ". The gap between buses is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "12b"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -104,8 +112,32 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "25t=37.5"
+              "type": "text",
+              "text": "Overtaking: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "12b=18(b-c)"
+            },
+            {
+              "type": "text",
+              "text": ", so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "18c=6b"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "b=3c"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -115,8 +147,24 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "t=1.5"
+              "type": "text",
+              "text": "Oncoming buses close the gap "
+            },
+            {
+              "type": "inline_math",
+              "latex": "12b=36c"
+            },
+            {
+              "type": "text",
+              "text": " at "
+            },
+            {
+              "type": "inline_math",
+              "latex": "b+c=4c"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -126,8 +174,16 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "50\\times1.5=75"
+              "type": "text",
+              "text": "She meets one every "
+            },
+            {
+              "type": "inline_math",
+              "latex": "36c\\div4c=9"
+            },
+            {
+              "type": "text",
+              "text": " minutes."
             }
           ]
         }
@@ -146,6 +202,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten on 20 Dec 2026 (stage 3, round 2) to be a genuine hard question; needs re-approval before publishing."
   }
 }

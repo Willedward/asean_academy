@@ -7,31 +7,15 @@
   "school_level": "secondary_1",
   "topic_code": "N2",
   "primary_outcome": "2.3",
-  "title": "Two ways to share",
-  "difficulty": 5,
+  "title": "Sharing bread fairly",
+  "difficulty": 4,
   "calculator_allowed": false,
   "question_type": "structured",
   "status": "draft",
   "stem": [
     {
       "type": "text",
-      "text": "A sum of money is to be shared by Dina, Eli and Fay. If it is shared in the ratio "
-    },
-    {
-      "type": "inline_math",
-      "latex": "2:3:4"
-    },
-    {
-      "type": "text",
-      "text": ", Fay gets $12 more than if it is shared in the ratio "
-    },
-    {
-      "type": "inline_math",
-      "latex": "3:4:5"
-    },
-    {
-      "type": "text",
-      "text": "."
+      "text": "Three friends share bread equally. Ali brings 5 loaves, Ben brings 3 loaves and Cal brings none. All 8 loaves are shared equally among the three of them. Cal pays $16 for the bread he eats, and the $16 is split between Ali and Ben in the ratio of the amounts of bread each of them gave to Cal."
     }
   ],
   "parts": [
@@ -41,7 +25,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Find the sum of money."
+          "text": "How much does Ali receive?"
         }
       ],
       "marks": 4,
@@ -50,8 +34,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "432",
-        "canonical_latex": "432",
+        "canonical_answer": "14",
+        "canonical_latex": "14",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -69,31 +53,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Let the sum be "
-            },
-            {
-              "type": "inline_math",
-              "latex": "T"
-            },
-            {
-              "type": "text",
-              "text": ". Fay gets "
-            },
-            {
-              "type": "inline_math",
-              "latex": "\\frac{4}{9}T"
-            },
-            {
-              "type": "text",
-              "text": " one way and "
-            },
-            {
-              "type": "inline_math",
-              "latex": "\\frac{5}{12}T"
-            },
-            {
-              "type": "text",
-              "text": " the other way."
+              "text": "Ali and Ben also eat some of their own bread. How much does each person eat?"
             }
           ]
         },
@@ -102,15 +62,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Solve "
-            },
-            {
-              "type": "inline_math",
-              "latex": "\\frac{4}{9}T-\\frac{5}{12}T=12"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": "What Ali gives to Cal is what he brings minus what he eats."
             }
           ]
         }
@@ -123,23 +75,15 @@
           "content": [
             {
               "type": "text",
-              "text": "Fay's shares: "
+              "text": "Each person eats "
             },
             {
               "type": "inline_math",
-              "latex": "\\frac{4}{9}T"
+              "latex": "\\frac{8}{3}"
             },
             {
               "type": "text",
-              "text": " and "
-            },
-            {
-              "type": "inline_math",
-              "latex": "\\frac{5}{12}T"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": " loaves."
             }
           ]
         },
@@ -149,8 +93,24 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "\\frac{16T-15T}{36}=12"
+              "type": "text",
+              "text": "Ali gives Cal "
+            },
+            {
+              "type": "inline_math",
+              "latex": "5-\\frac{8}{3}=\\frac{7}{3}"
+            },
+            {
+              "type": "text",
+              "text": " loaves; Ben gives "
+            },
+            {
+              "type": "inline_math",
+              "latex": "3-\\frac{8}{3}=\\frac{1}{3}"
+            },
+            {
+              "type": "text",
+              "text": " loaf."
             }
           ]
         },
@@ -160,8 +120,24 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "\\frac{T}{36}=12"
+              "type": "text",
+              "text": "The split is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{7}{3}:\\frac{1}{3}=7:1"
+            },
+            {
+              "type": "text",
+              "text": ", not "
+            },
+            {
+              "type": "inline_math",
+              "latex": "5:3"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -171,8 +147,16 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "T=432"
+              "type": "text",
+              "text": "Ali receives "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{7}{8}\\times16=\\$14"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         }
@@ -184,23 +168,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "How much more does Dina get when the money is shared in the ratio "
-        },
-        {
-          "type": "inline_math",
-          "latex": "3:4:5"
-        },
-        {
-          "type": "text",
-          "text": " than in the ratio "
-        },
-        {
-          "type": "inline_math",
-          "latex": "2:3:4"
-        },
-        {
-          "type": "text",
-          "text": "?"
+          "text": "Another day, Ali brings 7 loaves, Ben brings some loaves and Cal brings none. Again all the loaves are shared equally among the three, and Cal's payment is split in the same fair way. Ali receives 3 times as much as Ben. How many loaves did Ben bring?"
         }
       ],
       "marks": 2,
@@ -209,18 +177,12 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "12",
-        "canonical_latex": "12",
+        "canonical_answer": "5",
+        "canonical_latex": "5",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
-        "unit": {
-          "canonical": "$",
-          "accepted": [
-            "$"
-          ],
-          "required": false
-        }
+        "unit": null
       },
       "hints": [
         {
@@ -228,23 +190,23 @@
           "content": [
             {
               "type": "text",
-              "text": "Dina gets "
+              "text": "If Ben brings "
             },
             {
               "type": "inline_math",
-              "latex": "\\frac{2}{9}\\times432"
+              "latex": "n"
             },
             {
               "type": "text",
-              "text": " one way and "
+              "text": " loaves, each person eats "
             },
             {
               "type": "inline_math",
-              "latex": "\\frac{3}{12}\\times432"
+              "latex": "\\frac{7+n}{3}"
             },
             {
               "type": "text",
-              "text": " the other way."
+              "text": " loaves."
             }
           ]
         },
@@ -253,7 +215,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Subtract."
+              "text": "What Ali gives must be 3 times what Ben gives."
             }
           ]
         }
@@ -265,16 +227,28 @@
           "mark_value": 1,
           "content": [
             {
+              "type": "text",
+              "text": "Ali gives "
+            },
+            {
               "type": "inline_math",
-              "latex": "96"
+              "latex": "7-\\frac{7+n}{3}=\\frac{14-n}{3}"
             },
             {
               "type": "text",
-              "text": " and "
+              "text": " and Ben gives "
             },
             {
               "type": "inline_math",
-              "latex": "108"
+              "latex": "n-\\frac{7+n}{3}=\\frac{2n-7}{3}"
+            },
+            {
+              "type": "text",
+              "text": ", so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "14-n=3(2n-7)"
             },
             {
               "type": "text",
@@ -288,8 +262,12 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "108-96=12"
+              "type": "inline_math",
+              "latex": "7n=35"
+            },
+            {
+              "type": "text",
+              "text": ", so Ben brought 5 loaves."
             }
           ]
         }
@@ -301,7 +279,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Eli's share is the same both ways. Find Eli's share."
+          "text": "On that day Cal pays $12. How much does Ali receive?"
         }
       ],
       "marks": 1,
@@ -310,8 +288,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "144",
-        "canonical_latex": "144",
+        "canonical_answer": "9",
+        "canonical_latex": "9",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -328,12 +306,8 @@
           "stage": 1,
           "content": [
             {
-              "type": "inline_math",
-              "latex": "\\frac{3}{9}=\\frac{4}{12}=\\frac{1}{3}"
-            },
-            {
               "type": "text",
-              "text": "."
+              "text": "Ali receives 3 times as much as Ben."
             }
           ]
         },
@@ -342,7 +316,15 @@
           "content": [
             {
               "type": "text",
-              "text": "Take a third of the sum."
+              "text": "Split $12 in the ratio "
+            },
+            {
+              "type": "inline_math",
+              "latex": "3:1"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         }
@@ -350,12 +332,12 @@
       "solution": [
         {
           "position": 1,
-          "mark_type": "B",
+          "mark_type": "A",
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "\\frac{1}{3}\\times432=144"
+              "type": "inline_math",
+              "latex": "\\frac{3}{4}\\times12=\\$9"
             }
           ]
         }
@@ -374,6 +356,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten on 20 Dec 2026 (stage 3) and relabelled after an independent audit; needs re-approval before publishing."
   }
 }

@@ -7,8 +7,8 @@
   "school_level": "secondary_1",
   "topic_code": "N4",
   "primary_outcome": "4.1",
-  "title": "Making up for a slow start",
-  "difficulty": 5,
+  "title": "To the hilltop and back",
+  "difficulty": 4,
   "calculator_allowed": false,
   "question_type": "structured",
   "status": "draft",
@@ -20,7 +20,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Ali cycles the first half of the distance of a journey at 12 km/h. At what speed must he cycle the second half, in km/h, so that his average speed for the whole journey is 16 km/h?"
+          "text": "Mei walks from her home to a hilltop and straight back along the same path. The path is level at first and then goes uphill all the way to the top. She walks at 4 km/h on level ground, 3 km/h uphill and 6 km/h downhill. She walks for 6 hours altogether. How far is it from her home to the hilltop, in km?"
         }
       ],
       "marks": 5,
@@ -29,15 +29,15 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "24",
-        "canonical_latex": "24",
+        "canonical_answer": "12",
+        "canonical_latex": "12",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
         "unit": {
-          "canonical": "km/h",
+          "canonical": "km",
           "accepted": [
-            "km/h"
+            "km"
           ],
           "required": false
         }
@@ -48,15 +48,23 @@
           "content": [
             {
               "type": "text",
-              "text": "Let the whole journey be "
+              "text": "You do not know how long the level part is. Call the level part "
             },
             {
               "type": "inline_math",
-              "latex": "2d"
+              "latex": "x"
             },
             {
               "type": "text",
-              "text": " km. Write the time for each half and the total time allowed."
+              "text": " km and the hill part "
+            },
+            {
+              "type": "inline_math",
+              "latex": "y"
+            },
+            {
+              "type": "text",
+              "text": " km, and write the total time."
             }
           ]
         },
@@ -65,23 +73,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Solve "
-            },
-            {
-              "type": "inline_math",
-              "latex": "\\frac{d}{12}+\\frac{d}{v}=\\frac{2d}{16}"
-            },
-            {
-              "type": "text",
-              "text": "; the "
-            },
-            {
-              "type": "inline_math",
-              "latex": "d"
-            },
-            {
-              "type": "text",
-              "text": " cancels."
+              "text": "Look at 1 km of hill, walked up and then down. How long does it take, and how long would 2 km of level ground take?"
             }
           ]
         }
@@ -93,8 +85,32 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "\\frac{d}{12}+\\frac{d}{v}=\\frac{2d}{16}"
+              "type": "text",
+              "text": "Level part "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x"
+            },
+            {
+              "type": "text",
+              "text": " km, hill part "
+            },
+            {
+              "type": "inline_math",
+              "latex": "y"
+            },
+            {
+              "type": "text",
+              "text": " km. Time on the level: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{2x}{4}"
+            },
+            {
+              "type": "text",
+              "text": " hours."
             }
           ]
         },
@@ -104,8 +120,24 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "\\frac{1}{12}+\\frac{1}{v}=\\frac{1}{8}"
+              "type": "text",
+              "text": "Time on the hill: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{y}{3}+\\frac{y}{6}=\\frac{y}{2}"
+            },
+            {
+              "type": "text",
+              "text": " hours, the same as walking "
+            },
+            {
+              "type": "inline_math",
+              "latex": "2y"
+            },
+            {
+              "type": "text",
+              "text": " km at 4 km/h."
             }
           ]
         },
@@ -115,8 +147,24 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "\\frac{1}{v}=\\frac{3-2}{24}=\\frac{1}{24}"
+              "type": "text",
+              "text": "So the whole walk takes as long as "
+            },
+            {
+              "type": "inline_math",
+              "latex": "2(x+y)"
+            },
+            {
+              "type": "text",
+              "text": " km at 4 km/h: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{2(x+y)}{4}=6"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -126,24 +174,12 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "text",
-              "text": "Check: a 48 km journey takes "
-            },
-            {
               "type": "inline_math",
-              "latex": "2+1=3"
+              "latex": "x+y=12"
             },
             {
               "type": "text",
-              "text": " h, and "
-            },
-            {
-              "type": "inline_math",
-              "latex": "48\\div3=16"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": "; the split between level and hill does not matter."
             }
           ]
         },
@@ -153,8 +189,8 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "v=24"
+              "type": "text",
+              "text": "12 km"
             }
           ]
         }
@@ -173,6 +209,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten on 20 Dec 2026 (stage 3, round 2) to be a genuine hard question; needs re-approval before publishing."
   }
 }

@@ -7,7 +7,7 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 - Editorial reviewer:
 - Review date:
 
-## g5-l4-519 — A cone and a hemisphere
+## g5-l4-519 — A sphere cut into eight
 
 [Open this question in the HTML preview](index.html#g5-l4-519)
 
@@ -29,23 +29,23 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
 
-## g5-l4-521 — Melting two solids
+## g5-l4-521 — Recasting into small balls
 
 [Open this question in the HTML preview](index.html#g5-l4-521)
 
 - Outcome: `5.6`
-- Difficulty: `4`
+- Difficulty: `3`
 - Marks: `4`
 - Mathematics decision: `pending`
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
 
-## g5-l5-508 — A spinning top
+## g5-l5-508 — A cone and a cylinder
 
 [Open this question in the HTML preview](index.html#g5-l5-508)
 
 - Outcome: `5.6`
-- Difficulty: `5`
+- Difficulty: `4`
 - Marks: `6`
 - Mathematics decision: `pending`
 - Editorial decision: `pending`

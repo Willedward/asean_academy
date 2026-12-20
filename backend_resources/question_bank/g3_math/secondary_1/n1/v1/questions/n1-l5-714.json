@@ -7,23 +7,15 @@
   "school_level": "secondary_1",
   "topic_code": "N1",
   "primary_outcome": "1.7",
-  "title": "A number from its roundings",
-  "difficulty": 5,
+  "title": "A rectangle from its roundings",
+  "difficulty": 4,
   "calculator_allowed": false,
   "question_type": "structured",
   "status": "draft",
   "stem": [
     {
       "type": "text",
-      "text": "A whole number "
-    },
-    {
-      "type": "inline_math",
-      "latex": "n"
-    },
-    {
-      "type": "text",
-      "text": " is 340 when rounded to the nearest ten, and 300 when rounded to the nearest hundred."
+      "text": "A rectangle has sides that are whole numbers of centimetres. Its length, rounded to the nearest 10 cm, is 40 cm. Its width, rounded to the nearest 10 cm, is 30 cm. Its area, rounded to the nearest 100 cm², is 1000 cm². A digit 5 is always rounded up."
     }
   ],
   "parts": [
@@ -33,15 +25,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Find the smallest possible value of "
-        },
-        {
-          "type": "inline_math",
-          "latex": "n"
-        },
-        {
-          "type": "text",
-          "text": "."
+          "text": "Ignoring the fact about the area, find the smallest area the rectangle could have."
         }
       ],
       "marks": 1,
@@ -50,12 +34,18 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "335",
-        "canonical_latex": "335",
+        "canonical_answer": "875",
+        "canonical_latex": "875",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
-        "unit": null
+        "unit": {
+          "canonical": "cm²",
+          "accepted": [
+            "cm²"
+          ],
+          "required": false
+        }
       },
       "hints": [
         {
@@ -63,7 +53,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Which whole numbers round to 340 to the nearest ten?"
+              "text": "What is the smallest whole-number length that rounds to 40?"
             }
           ]
         },
@@ -72,7 +62,7 @@
           "content": [
             {
               "type": "text",
-              "text": "335 rounds up to 340."
+              "text": "Do the same for the width."
             }
           ]
         }
@@ -80,16 +70,16 @@
       "solution": [
         {
           "position": 1,
-          "mark_type": "B",
+          "mark_type": "A",
           "mark_value": 1,
           "content": [
             {
               "type": "inline_math",
-              "latex": "n"
+              "latex": "35\\times25=875"
             },
             {
               "type": "text",
-              "text": " is from 335 to 344, so the smallest is 335."
+              "text": " cm²"
             }
           ]
         }
@@ -100,20 +90,8 @@
       "label": "b",
       "prompt": [
         {
-          "type": "inline_math",
-          "latex": "n"
-        },
-        {
           "type": "text",
-          "text": " is also an odd multiple of 7. Find "
-        },
-        {
-          "type": "inline_math",
-          "latex": "n"
-        },
-        {
-          "type": "text",
-          "text": "."
+          "text": "Find the greatest possible length of the rectangle."
         }
       ],
       "marks": 3,
@@ -122,12 +100,18 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "343",
-        "canonical_latex": "343",
+        "canonical_answer": "41",
+        "canonical_latex": "41",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
-        "unit": null
+        "unit": {
+          "canonical": "cm",
+          "accepted": [
+            "cm"
+          ],
+          "required": false
+        }
       },
       "hints": [
         {
@@ -135,7 +119,7 @@
           "content": [
             {
               "type": "text",
-              "text": "List the multiples of 7 from 335 to 344."
+              "text": "Write down the possible lengths, widths and areas. Take care with an area of exactly 1050 cm²."
             }
           ]
         },
@@ -144,7 +128,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Check that 300 to the nearest hundred still holds, and choose the odd one."
+              "text": "A long rectangle needs the shortest possible width to keep its area small enough."
             }
           ]
         }
@@ -156,12 +140,8 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "inline_math",
-              "latex": "n"
-            },
-            {
               "type": "text",
-              "text": " is from 335 to 344 (all of these round to 300)."
+              "text": "Length 35 to 44 cm, width 25 to 34 cm, area 950 to 1049 cm²."
             }
           ]
         },
@@ -172,7 +152,15 @@
           "content": [
             {
               "type": "text",
-              "text": "Multiples of 7: 336 and 343."
+              "text": "Use the smallest width, 25 cm: the length must satisfy "
+            },
+            {
+              "type": "inline_math",
+              "latex": "25L\\le1049"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -182,8 +170,20 @@
           "mark_value": 1,
           "content": [
             {
+              "type": "inline_math",
+              "latex": "42\\times25=1050"
+            },
+            {
               "type": "text",
-              "text": "The odd one is 343."
+              "text": " rounds to 1100, but "
+            },
+            {
+              "type": "inline_math",
+              "latex": "41\\times25=1025"
+            },
+            {
+              "type": "text",
+              "text": ": greatest length 41 cm."
             }
           ]
         }
@@ -195,15 +195,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Find "
-        },
-        {
-          "type": "inline_math",
-          "latex": "n^2"
-        },
-        {
-          "type": "text",
-          "text": ", correct to 3 significant figures."
+          "text": "Find the greatest possible perimeter of the rectangle."
         }
       ],
       "marks": 3,
@@ -212,32 +204,26 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "118000",
-        "canonical_latex": "118000",
+        "canonical_answer": "132",
+        "canonical_latex": "132",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
-        "unit": null
+        "unit": {
+          "canonical": "cm",
+          "accepted": [
+            "cm"
+          ],
+          "required": false
+        }
       },
       "hints": [
         {
           "stage": 1,
           "content": [
             {
-              "type": "inline_math",
-              "latex": "343^2=343\\times343"
-            },
-            {
               "type": "text",
-              "text": ". Work it out by splitting: "
-            },
-            {
-              "type": "inline_math",
-              "latex": "343\\times300+343\\times43"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": "For each possible length, how wide can the rectangle be?"
             }
           ]
         },
@@ -246,7 +232,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Then round to 3 significant figures."
+              "text": "Make a short table of each length, its largest width, and their sum."
             }
           ]
         }
@@ -258,8 +244,8 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "343\\times300=102\\,900,\\quad343\\times43=14\\,749"
+              "type": "text",
+              "text": "For each length take the largest width keeping the area at most 1049 cm²."
             }
           ]
         },
@@ -269,8 +255,60 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "n^2=117\\,649"
+              "type": "inline_math",
+              "latex": "41\\times25"
+            },
+            {
+              "type": "text",
+              "text": " (sum 66), "
+            },
+            {
+              "type": "inline_math",
+              "latex": "40\\times26"
+            },
+            {
+              "type": "text",
+              "text": " (66), "
+            },
+            {
+              "type": "inline_math",
+              "latex": "39\\times26"
+            },
+            {
+              "type": "text",
+              "text": " (65), "
+            },
+            {
+              "type": "inline_math",
+              "latex": "38\\times27"
+            },
+            {
+              "type": "text",
+              "text": " (65), "
+            },
+            {
+              "type": "inline_math",
+              "latex": "37\\times28"
+            },
+            {
+              "type": "text",
+              "text": " (65), "
+            },
+            {
+              "type": "inline_math",
+              "latex": "36\\times29"
+            },
+            {
+              "type": "text",
+              "text": " (65), "
+            },
+            {
+              "type": "inline_math",
+              "latex": "35\\times29"
+            },
+            {
+              "type": "text",
+              "text": " (64)."
             }
           ]
         },
@@ -280,8 +318,16 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "118\\,000"
+              "type": "text",
+              "text": "Greatest perimeter "
+            },
+            {
+              "type": "inline_math",
+              "latex": "2\\times66=132"
+            },
+            {
+              "type": "text",
+              "text": " cm."
             }
           ]
         }
@@ -300,6 +346,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten on 20 Dec 2026 (stage 3) and relabelled after an independent audit; needs re-approval before publishing."
   }
 }

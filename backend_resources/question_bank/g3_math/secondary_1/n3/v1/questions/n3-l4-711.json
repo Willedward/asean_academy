@@ -7,15 +7,15 @@
   "school_level": "secondary_1",
   "topic_code": "N3",
   "primary_outcome": "3.5",
-  "title": "Service charge and GST",
-  "difficulty": 4,
+  "title": "A cheaper supplier",
+  "difficulty": 3,
   "calculator_allowed": false,
   "question_type": "structured",
   "status": "draft",
   "stem": [
     {
       "type": "text",
-      "text": "A restaurant adds a 10% service charge to the price of a meal. Then 9% GST is added to the total. A family's final bill is $239.80."
+      "text": "A shop sells a lamp at a fixed price and makes a profit. If the shop's cost price for the lamp were 20% lower, with the same selling price, its profit as a percentage of the cost price would be 30 percentage points higher."
     }
   ],
   "parts": [
@@ -25,7 +25,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Find the price of the meal before the service charge and GST, in dollars."
+          "text": "Find the shop's actual profit as a percentage of the cost price."
         }
       ],
       "marks": 3,
@@ -34,15 +34,15 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "200",
-        "canonical_latex": "200",
+        "canonical_answer": "20",
+        "canonical_latex": "20",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
         "unit": {
-          "canonical": "$",
+          "canonical": "%",
           "accepted": [
-            "$"
+            "%"
           ],
           "required": false
         }
@@ -53,7 +53,7 @@
           "content": [
             {
               "type": "text",
-              "text": "The final bill is 109% of 110% of the price."
+              "text": "The selling price stays the same. Write it as a multiple of the actual cost price, and also as a multiple of the lower cost price."
             }
           ]
         },
@@ -62,7 +62,31 @@
           "content": [
             {
               "type": "text",
-              "text": "Divide 239.80 by 1.09 and then by 1.1."
+              "text": "If the actual profit is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "r\\%"
+            },
+            {
+              "type": "text",
+              "text": ", the selling price is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "(1+\\frac{r}{100})"
+            },
+            {
+              "type": "text",
+              "text": " times the cost. With the lower cost it is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "(1+\\frac{r+30}{100})"
+            },
+            {
+              "type": "text",
+              "text": " times 0.8 of the cost."
             }
           ]
         }
@@ -75,11 +99,19 @@
           "content": [
             {
               "type": "text",
-              "text": "Before GST: "
+              "text": "Let the actual cost be 100 and the profit "
             },
             {
               "type": "inline_math",
-              "latex": "239.80\\div1.09=220"
+              "latex": "r\\%"
+            },
+            {
+              "type": "text",
+              "text": ": selling price "
+            },
+            {
+              "type": "inline_math",
+              "latex": "=100+r"
             },
             {
               "type": "text",
@@ -93,8 +125,24 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "220\\div1.1"
+              "type": "text",
+              "text": "With cost 80 the profit is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "(r+30)\\%"
+            },
+            {
+              "type": "text",
+              "text": ": selling price "
+            },
+            {
+              "type": "inline_math",
+              "latex": "=80\\times\\frac{130+r}{100}=104+0.8r"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -104,8 +152,28 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "200"
+              "type": "inline_math",
+              "latex": "100+r=104+0.8r"
+            },
+            {
+              "type": "text",
+              "text": ", so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "0.2r=4"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "r=20"
+            },
+            {
+              "type": "text",
+              "text": ": a 20% profit (it would be 50%)."
             }
           ]
         }
@@ -117,7 +185,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Find the amount of GST paid, in dollars."
+          "text": "By what percentage would the cost price have to fall, with the same selling price, for the profit to be 60% of the new cost price?"
         }
       ],
       "marks": 2,
@@ -126,15 +194,15 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "19.8",
-        "canonical_latex": "19.8",
+        "canonical_answer": "25",
+        "canonical_latex": "25",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
         "unit": {
-          "canonical": "$",
+          "canonical": "%",
           "accepted": [
-            "$"
+            "%"
           ],
           "required": false
         }
@@ -145,7 +213,7 @@
           "content": [
             {
               "type": "text",
-              "text": "GST is charged on the price after the service charge."
+              "text": "Use your answer to (a) to write the selling price in terms of the actual cost."
             }
           ]
         },
@@ -154,7 +222,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Find 9% of $220."
+              "text": "The selling price must be 160% of the new cost."
             }
           ]
         }
@@ -166,8 +234,32 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "0.09\\times220"
+              "type": "text",
+              "text": "Selling price "
+            },
+            {
+              "type": "inline_math",
+              "latex": "=1.2\\times"
+            },
+            {
+              "type": "text",
+              "text": " cost "
+            },
+            {
+              "type": "inline_math",
+              "latex": "=1.6\\times"
+            },
+            {
+              "type": "text",
+              "text": " new cost, so new cost "
+            },
+            {
+              "type": "inline_math",
+              "latex": "=\\frac{1.2}{1.6}=0.75"
+            },
+            {
+              "type": "text",
+              "text": " of the cost."
             }
           ]
         },
@@ -177,8 +269,8 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "19.80"
+              "type": "text",
+              "text": "A fall of 25%."
             }
           ]
         }
@@ -197,6 +289,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten on 20 Dec 2026 (stage 3, round 2) to be a genuine hard question; needs re-approval before publishing."
   }
 }

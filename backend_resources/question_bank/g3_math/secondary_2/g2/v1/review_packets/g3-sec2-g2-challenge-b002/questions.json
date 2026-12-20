@@ -8,12 +8,77 @@
     "school_level": "secondary_2",
     "topic_code": "G2",
     "primary_outcome": "2.1",
-    "title": "Congruent triangles with two unknowns",
+    "title": "A triangle inside an equilateral triangle",
     "difficulty": 4,
     "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
-    "stem": [],
+    "stem": [
+      {
+        "type": "inline_math",
+        "latex": "ABC"
+      },
+      {
+        "type": "text",
+        "text": " is an equilateral triangle with sides of 6 cm. "
+      },
+      {
+        "type": "inline_math",
+        "latex": "D"
+      },
+      {
+        "type": "text",
+        "text": " is on "
+      },
+      {
+        "type": "inline_math",
+        "latex": "AB"
+      },
+      {
+        "type": "text",
+        "text": ", "
+      },
+      {
+        "type": "inline_math",
+        "latex": "E"
+      },
+      {
+        "type": "text",
+        "text": " is on "
+      },
+      {
+        "type": "inline_math",
+        "latex": "BC"
+      },
+      {
+        "type": "text",
+        "text": " and "
+      },
+      {
+        "type": "inline_math",
+        "latex": "F"
+      },
+      {
+        "type": "text",
+        "text": " is on "
+      },
+      {
+        "type": "inline_math",
+        "latex": "CA"
+      },
+      {
+        "type": "text",
+        "text": ", with "
+      },
+      {
+        "type": "inline_math",
+        "latex": "AD=BE=CF=2"
+      },
+      {
+        "type": "text",
+        "text": " cm."
+      }
+    ],
     "parts": [
       {
         "position": 1,
@@ -21,15 +86,7 @@
         "prompt": [
           {
             "type": "text",
-            "text": "Triangle "
-          },
-          {
-            "type": "inline_math",
-            "latex": "ABC"
-          },
-          {
-            "type": "text",
-            "text": " is congruent to triangle "
+            "text": "Find the area of triangle "
           },
           {
             "type": "inline_math",
@@ -37,109 +94,31 @@
           },
           {
             "type": "text",
-            "text": ", with "
+            "text": " as a fraction of the area of triangle "
           },
           {
             "type": "inline_math",
-            "latex": "A"
+            "latex": "ABC"
           },
           {
             "type": "text",
-            "text": " matching "
-          },
-          {
-            "type": "inline_math",
-            "latex": "D"
-          },
-          {
-            "type": "text",
-            "text": ", "
-          },
-          {
-            "type": "inline_math",
-            "latex": "B"
-          },
-          {
-            "type": "text",
-            "text": " matching "
-          },
-          {
-            "type": "inline_math",
-            "latex": "E"
-          },
-          {
-            "type": "text",
-            "text": " and "
-          },
-          {
-            "type": "inline_math",
-            "latex": "C"
-          },
-          {
-            "type": "text",
-            "text": " matching "
-          },
-          {
-            "type": "inline_math",
-            "latex": "F"
-          },
-          {
-            "type": "text",
-            "text": ". "
-          },
-          {
-            "type": "inline_math",
-            "latex": "AB=(3x-2)"
-          },
-          {
-            "type": "text",
-            "text": " cm, "
-          },
-          {
-            "type": "inline_math",
-            "latex": "DE=(x+6)"
-          },
-          {
-            "type": "text",
-            "text": " cm, "
-          },
-          {
-            "type": "inline_math",
-            "latex": "BC=(2y+x)"
-          },
-          {
-            "type": "text",
-            "text": " cm and "
-          },
-          {
-            "type": "inline_math",
-            "latex": "EF=(3y-1)"
-          },
-          {
-            "type": "text",
-            "text": " cm. Find "
-          },
-          {
-            "type": "inline_math",
-            "latex": "y"
-          },
-          {
-            "type": "text",
-            "text": "."
+            "text": ". Give your answer in its simplest form."
           }
         ],
         "marks": 4,
         "primary_outcome": "2.1",
         "secondary_outcomes": [],
         "response": {
-          "type": "numeric",
-          "comparison_mode": "exact_numeric",
-          "canonical_answer": "5",
-          "canonical_latex": "5",
-          "accepted_answers": [],
-          "absolute_tolerance": null,
-          "rounding_precision": null,
-          "unit": null
+          "type": "algebraic_expression",
+          "comparison_mode": "symbolic_equivalence",
+          "canonical_expression": "1/3",
+          "canonical_latex": "1/3",
+          "variables": [],
+          "domain_constraints": [],
+          "accepted_equivalents": [],
+          "checker_config": {
+            "form": "simplest_fraction"
+          }
         },
         "hints": [
           {
@@ -147,11 +126,19 @@
             "content": [
               {
                 "type": "text",
-                "text": "Corresponding sides of congruent triangles are equal, so "
+                "text": "Look at the three triangles at the corners, "
               },
               {
                 "type": "inline_math",
-                "latex": "AB=DE"
+                "latex": "ADF"
+              },
+              {
+                "type": "text",
+                "text": ", "
+              },
+              {
+                "type": "inline_math",
+                "latex": "BED"
               },
               {
                 "type": "text",
@@ -159,11 +146,11 @@
               },
               {
                 "type": "inline_math",
-                "latex": "BC=EF"
+                "latex": "CFE"
               },
               {
                 "type": "text",
-                "text": "."
+                "text": ". What do you notice about them?"
               }
             ]
           },
@@ -172,31 +159,15 @@
             "content": [
               {
                 "type": "text",
-                "text": "Solve "
+                "text": "They are congruent. Find the area of one of them as a fraction of triangle "
               },
               {
                 "type": "inline_math",
-                "latex": "3x-2=x+6"
+                "latex": "ABC"
               },
               {
                 "type": "text",
-                "text": " first, then use your value of "
-              },
-              {
-                "type": "inline_math",
-                "latex": "x"
-              },
-              {
-                "type": "text",
-                "text": " in "
-              },
-              {
-                "type": "inline_math",
-                "latex": "2y+x=3y-1"
-              },
-              {
-                "type": "text",
-                "text": "."
+                "text": " by comparing a base and a height."
               }
             ]
           }
@@ -206,8 +177,60 @@
             "position": 1,
             "content": [
               {
-                "type": "display_math",
-                "latex": "3x-2=x+6,\\quad x=4"
+                "type": "inline_math",
+                "latex": "AD=BE=CF=2"
+              },
+              {
+                "type": "text",
+                "text": ", "
+              },
+              {
+                "type": "inline_math",
+                "latex": "AF=BD=CE=4"
+              },
+              {
+                "type": "text",
+                "text": " and every angle of "
+              },
+              {
+                "type": "inline_math",
+                "latex": "ABC"
+              },
+              {
+                "type": "text",
+                "text": " is "
+              },
+              {
+                "type": "inline_math",
+                "latex": "60^\\circ"
+              },
+              {
+                "type": "text",
+                "text": ", so triangles "
+              },
+              {
+                "type": "inline_math",
+                "latex": "ADF"
+              },
+              {
+                "type": "text",
+                "text": ", "
+              },
+              {
+                "type": "inline_math",
+                "latex": "BED"
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "CFE"
+              },
+              {
+                "type": "text",
+                "text": " are congruent (SAS)."
               }
             ],
             "mark_type": "M",
@@ -217,8 +240,64 @@
             "position": 2,
             "content": [
               {
-                "type": "display_math",
-                "latex": "2y+4=3y-1"
+                "type": "text",
+                "text": "In triangle "
+              },
+              {
+                "type": "inline_math",
+                "latex": "ADF"
+              },
+              {
+                "type": "text",
+                "text": ", the base "
+              },
+              {
+                "type": "inline_math",
+                "latex": "AD"
+              },
+              {
+                "type": "text",
+                "text": " is "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\frac{1}{3}"
+              },
+              {
+                "type": "text",
+                "text": " of "
+              },
+              {
+                "type": "inline_math",
+                "latex": "AB"
+              },
+              {
+                "type": "text",
+                "text": ", and the height from "
+              },
+              {
+                "type": "inline_math",
+                "latex": "F"
+              },
+              {
+                "type": "text",
+                "text": " is "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\frac{AF}{AC}=\\frac{2}{3}"
+              },
+              {
+                "type": "text",
+                "text": " of the height from "
+              },
+              {
+                "type": "inline_math",
+                "latex": "C"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ],
             "mark_type": "M",
@@ -228,8 +307,24 @@
             "position": 3,
             "content": [
               {
-                "type": "display_math",
-                "latex": "4+1=3y-2y"
+                "type": "text",
+                "text": "So each corner triangle is "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\frac{1}{3}\\times\\frac{2}{3}=\\frac{2}{9}"
+              },
+              {
+                "type": "text",
+                "text": " of triangle "
+              },
+              {
+                "type": "inline_math",
+                "latex": "ABC"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ],
             "mark_type": "M",
@@ -240,7 +335,7 @@
             "content": [
               {
                 "type": "display_math",
-                "latex": "y=5"
+                "latex": "1-3\\times\\frac{2}{9}=\\frac{1}{3}"
               }
             ],
             "mark_type": "A",
@@ -261,7 +356,7 @@
       "authored_by": "Claude",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": null
+      "review_notes": "Rewritten on 20 Dec 2026 (stage 3); difficulty 4 after independent audit; needs re-approval before publishing again."
     }
   },
   {
@@ -273,12 +368,69 @@
     "school_level": "secondary_2",
     "topic_code": "G2",
     "primary_outcome": "2.3",
-    "title": "A line parallel to the base",
+    "title": "A right angle inside a square",
     "difficulty": 4,
     "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
-    "stem": [],
+    "stem": [
+      {
+        "type": "inline_math",
+        "latex": "ABCD"
+      },
+      {
+        "type": "text",
+        "text": " is a square with sides of 12 cm, with the corners in order. "
+      },
+      {
+        "type": "inline_math",
+        "latex": "E"
+      },
+      {
+        "type": "text",
+        "text": " can be any point on side "
+      },
+      {
+        "type": "inline_math",
+        "latex": "BC"
+      },
+      {
+        "type": "text",
+        "text": ". For each position of "
+      },
+      {
+        "type": "inline_math",
+        "latex": "E"
+      },
+      {
+        "type": "text",
+        "text": ", the point "
+      },
+      {
+        "type": "inline_math",
+        "latex": "F"
+      },
+      {
+        "type": "text",
+        "text": " on side "
+      },
+      {
+        "type": "inline_math",
+        "latex": "CD"
+      },
+      {
+        "type": "text",
+        "text": " is chosen so that "
+      },
+      {
+        "type": "inline_math",
+        "latex": "\\angle AEF=90^\\circ"
+      },
+      {
+        "type": "text",
+        "text": "."
+      }
+    ],
     "parts": [
       {
         "position": 1,
@@ -286,99 +438,11 @@
         "prompt": [
           {
             "type": "text",
-            "text": "In triangle "
+            "text": "Find the greatest possible length of "
           },
           {
             "type": "inline_math",
-            "latex": "ABC"
-          },
-          {
-            "type": "text",
-            "text": ", "
-          },
-          {
-            "type": "inline_math",
-            "latex": "D"
-          },
-          {
-            "type": "text",
-            "text": " is a point on "
-          },
-          {
-            "type": "inline_math",
-            "latex": "AB"
-          },
-          {
-            "type": "text",
-            "text": " and "
-          },
-          {
-            "type": "inline_math",
-            "latex": "E"
-          },
-          {
-            "type": "text",
-            "text": " is a point on "
-          },
-          {
-            "type": "inline_math",
-            "latex": "AC"
-          },
-          {
-            "type": "text",
-            "text": " such that "
-          },
-          {
-            "type": "inline_math",
-            "latex": "DE"
-          },
-          {
-            "type": "text",
-            "text": " is parallel to "
-          },
-          {
-            "type": "inline_math",
-            "latex": "BC"
-          },
-          {
-            "type": "text",
-            "text": ". "
-          },
-          {
-            "type": "inline_math",
-            "latex": "AD=x"
-          },
-          {
-            "type": "text",
-            "text": " cm, "
-          },
-          {
-            "type": "inline_math",
-            "latex": "DB=(x+3)"
-          },
-          {
-            "type": "text",
-            "text": " cm, "
-          },
-          {
-            "type": "inline_math",
-            "latex": "DE=4"
-          },
-          {
-            "type": "text",
-            "text": " cm and "
-          },
-          {
-            "type": "inline_math",
-            "latex": "BC=10"
-          },
-          {
-            "type": "text",
-            "text": " cm. Find the length of "
-          },
-          {
-            "type": "inline_math",
-            "latex": "AB"
+            "latex": "CF"
           },
           {
             "type": "text",
@@ -391,18 +455,12 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "15",
-          "canonical_latex": "15",
+          "canonical_answer": "3",
+          "canonical_latex": "3",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
-          "unit": {
-            "canonical": "cm",
-            "accepted": [
-              "cm"
-            ],
-            "required": false
-          }
+          "unit": null
         },
         "hints": [
           {
@@ -410,27 +468,19 @@
             "content": [
               {
                 "type": "text",
-                "text": "Triangles "
+                "text": "Let "
               },
               {
                 "type": "inline_math",
-                "latex": "ADE"
+                "latex": "BE=x"
               },
               {
                 "type": "text",
-                "text": " and "
+                "text": ". Find two similar triangles that contain "
               },
               {
                 "type": "inline_math",
-                "latex": "ABC"
-              },
-              {
-                "type": "text",
-                "text": " are similar, so "
-              },
-              {
-                "type": "inline_math",
-                "latex": "\\frac{AD}{AB}=\\frac{DE}{BC}"
+                "latex": "CF"
               },
               {
                 "type": "text",
@@ -442,20 +492,40 @@
             "stage": 2,
             "content": [
               {
-                "type": "inline_math",
-                "latex": "AB=x+(x+3)=2x+3"
-              },
-              {
                 "type": "text",
-                "text": ". Solve "
+                "text": "Triangles "
               },
               {
                 "type": "inline_math",
-                "latex": "\\frac{x}{2x+3}=\\frac{4}{10}"
+                "latex": "ABE"
               },
               {
                 "type": "text",
-                "text": "."
+                "text": " and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "ECF"
+              },
+              {
+                "type": "text",
+                "text": " are similar. Write "
+              },
+              {
+                "type": "inline_math",
+                "latex": "CF"
+              },
+              {
+                "type": "text",
+                "text": " in terms of "
+              },
+              {
+                "type": "inline_math",
+                "latex": "x"
+              },
+              {
+                "type": "text",
+                "text": ", then complete the square."
               }
             ]
           }
@@ -465,8 +535,28 @@
             "position": 1,
             "content": [
               {
-                "type": "display_math",
-                "latex": "\\frac{x}{2x+3}=\\frac{4}{10}"
+                "type": "inline_math",
+                "latex": "\\angle BAE=90^\\circ-\\angle AEB=\\angle CEF"
+              },
+              {
+                "type": "text",
+                "text": ", so triangles "
+              },
+              {
+                "type": "inline_math",
+                "latex": "ABE"
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "ECF"
+              },
+              {
+                "type": "text",
+                "text": " are similar."
               }
             ],
             "mark_type": "M",
@@ -476,8 +566,32 @@
             "position": 2,
             "content": [
               {
-                "type": "display_math",
-                "latex": "10x=8x+12"
+                "type": "text",
+                "text": "With "
+              },
+              {
+                "type": "inline_math",
+                "latex": "BE=x"
+              },
+              {
+                "type": "text",
+                "text": ": "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\frac{CF}{EC}=\\frac{BE}{AB}"
+              },
+              {
+                "type": "text",
+                "text": ", so "
+              },
+              {
+                "type": "inline_math",
+                "latex": "CF=\\frac{x(12-x)}{12}"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ],
             "mark_type": "M",
@@ -488,7 +602,7 @@
             "content": [
               {
                 "type": "display_math",
-                "latex": "x=6"
+                "latex": "x(12-x)=36-(x-6)^2\\le36"
               }
             ],
             "mark_type": "M",
@@ -498,8 +612,24 @@
             "position": 4,
             "content": [
               {
-                "type": "display_math",
-                "latex": "AB=2(6)+3=15"
+                "type": "text",
+                "text": "The greatest value is "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\frac{36}{12}=3"
+              },
+              {
+                "type": "text",
+                "text": " cm, when "
+              },
+              {
+                "type": "inline_math",
+                "latex": "x=6"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ],
             "mark_type": "A",
@@ -520,7 +650,7 @@
       "authored_by": "Claude",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": null
+      "review_notes": "Rewritten on 20 Dec 2026 (stage 3); difficulty 4 after independent audit; needs re-approval before publishing again."
     }
   },
   {
@@ -532,12 +662,49 @@
     "school_level": "secondary_2",
     "topic_code": "G2",
     "primary_outcome": "2.4",
-    "title": "Finding the centre of an enlargement",
+    "title": "The same enlargement used twice",
     "difficulty": 4,
     "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
-    "stem": [],
+    "stem": [
+      {
+        "type": "text",
+        "text": "An enlargement maps the point "
+      },
+      {
+        "type": "inline_math",
+        "latex": "P(1,3)"
+      },
+      {
+        "type": "text",
+        "text": " to "
+      },
+      {
+        "type": "inline_math",
+        "latex": "Q(5,5)"
+      },
+      {
+        "type": "text",
+        "text": ". The same enlargement maps "
+      },
+      {
+        "type": "inline_math",
+        "latex": "Q"
+      },
+      {
+        "type": "text",
+        "text": " to "
+      },
+      {
+        "type": "inline_math",
+        "latex": "R(17,11)"
+      },
+      {
+        "type": "text",
+        "text": ". The scale factor and the centre of the enlargement are not given."
+      }
+    ],
     "parts": [
       {
         "position": 1,
@@ -545,39 +712,7 @@
         "prompt": [
           {
             "type": "text",
-            "text": "An enlargement maps "
-          },
-          {
-            "type": "inline_math",
-            "latex": "A(2,3)"
-          },
-          {
-            "type": "text",
-            "text": " to "
-          },
-          {
-            "type": "inline_math",
-            "latex": "A'(6,7)"
-          },
-          {
-            "type": "text",
-            "text": " and "
-          },
-          {
-            "type": "inline_math",
-            "latex": "B(4,3)"
-          },
-          {
-            "type": "text",
-            "text": " to "
-          },
-          {
-            "type": "inline_math",
-            "latex": "B'(12,7)"
-          },
-          {
-            "type": "text",
-            "text": ". Find the "
+            "text": "Find the "
           },
           {
             "type": "inline_math",
@@ -594,8 +729,8 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "1",
-          "canonical_latex": "1",
+          "canonical_answer": "2",
+          "canonical_latex": "2",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
@@ -607,23 +742,23 @@
             "content": [
               {
                 "type": "text",
-                "text": "Compare the lengths "
+                "text": "The enlargement maps the segment "
               },
               {
                 "type": "inline_math",
-                "latex": "AB"
+                "latex": "PQ"
               },
               {
                 "type": "text",
-                "text": " and "
+                "text": " to the segment "
               },
               {
                 "type": "inline_math",
-                "latex": "A'B'"
+                "latex": "QR"
               },
               {
                 "type": "text",
-                "text": " to find the scale factor."
+                "text": ". How are their lengths related?"
               }
             ]
           },
@@ -632,43 +767,43 @@
             "content": [
               {
                 "type": "text",
-                "text": "Let the centre be "
+                "text": "Compare the steps from "
               },
               {
                 "type": "inline_math",
-                "latex": "(p,q)"
+                "latex": "P"
               },
               {
                 "type": "text",
-                "text": ". Then "
+                "text": " to "
               },
               {
                 "type": "inline_math",
-                "latex": "A'="
+                "latex": "Q"
               },
               {
                 "type": "text",
-                "text": " centre "
+                "text": " and from "
               },
               {
                 "type": "inline_math",
-                "latex": "+\\,k\\times(A-"
+                "latex": "Q"
               },
               {
                 "type": "text",
-                "text": "centre"
+                "text": " to "
               },
               {
                 "type": "inline_math",
-                "latex": ")"
+                "latex": "R"
               },
               {
                 "type": "text",
-                "text": ": "
+                "text": " to find the scale factor, then use "
               },
               {
                 "type": "inline_math",
-                "latex": "7=q+k(3-q)"
+                "latex": "Q=C+k(P-C)"
               },
               {
                 "type": "text",
@@ -682,8 +817,20 @@
             "position": 1,
             "content": [
               {
+                "type": "text",
+                "text": "The enlargement maps "
+              },
+              {
                 "type": "inline_math",
-                "latex": "AB=2"
+                "latex": "P"
+              },
+              {
+                "type": "text",
+                "text": " to "
+              },
+              {
+                "type": "inline_math",
+                "latex": "Q"
               },
               {
                 "type": "text",
@@ -691,15 +838,31 @@
               },
               {
                 "type": "inline_math",
-                "latex": "A'B'=6"
+                "latex": "Q"
               },
               {
                 "type": "text",
-                "text": ", so "
+                "text": " to "
               },
               {
                 "type": "inline_math",
-                "latex": "k=3"
+                "latex": "R"
+              },
+              {
+                "type": "text",
+                "text": ", so it maps segment "
+              },
+              {
+                "type": "inline_math",
+                "latex": "PQ"
+              },
+              {
+                "type": "text",
+                "text": " to segment "
+              },
+              {
+                "type": "inline_math",
+                "latex": "QR"
               },
               {
                 "type": "text",
@@ -713,8 +876,40 @@
             "position": 2,
             "content": [
               {
-                "type": "display_math",
-                "latex": "7=q+3(3-q)"
+                "type": "text",
+                "text": "From "
+              },
+              {
+                "type": "inline_math",
+                "latex": "P"
+              },
+              {
+                "type": "text",
+                "text": " to "
+              },
+              {
+                "type": "inline_math",
+                "latex": "Q"
+              },
+              {
+                "type": "text",
+                "text": ": 4 across, 2 up. From "
+              },
+              {
+                "type": "inline_math",
+                "latex": "Q"
+              },
+              {
+                "type": "text",
+                "text": " to "
+              },
+              {
+                "type": "inline_math",
+                "latex": "R"
+              },
+              {
+                "type": "text",
+                "text": ": 12 across, 6 up. So the scale factor is 3."
               }
             ],
             "mark_type": "M",
@@ -724,8 +919,24 @@
             "position": 3,
             "content": [
               {
-                "type": "display_math",
-                "latex": "7=9-2q"
+                "type": "text",
+                "text": "With centre "
+              },
+              {
+                "type": "inline_math",
+                "latex": "(a,b)"
+              },
+              {
+                "type": "text",
+                "text": ": "
+              },
+              {
+                "type": "inline_math",
+                "latex": "5=b+3(3-b)"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ],
             "mark_type": "M",
@@ -735,20 +946,8 @@
             "position": 4,
             "content": [
               {
-                "type": "inline_math",
-                "latex": "q=1"
-              },
-              {
-                "type": "text",
-                "text": " (and similarly "
-              },
-              {
-                "type": "inline_math",
-                "latex": "p=0"
-              },
-              {
-                "type": "text",
-                "text": ")."
+                "type": "display_math",
+                "latex": "5=9-2b"
               }
             ],
             "mark_type": "M",
@@ -758,8 +957,20 @@
             "position": 5,
             "content": [
               {
-                "type": "display_math",
-                "latex": "1"
+                "type": "inline_math",
+                "latex": "b=2"
+              },
+              {
+                "type": "text",
+                "text": " (and similarly "
+              },
+              {
+                "type": "inline_math",
+                "latex": "a=-1"
+              },
+              {
+                "type": "text",
+                "text": ")."
               }
             ],
             "mark_type": "A",
@@ -780,7 +991,7 @@
       "authored_by": "Claude",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": null
+      "review_notes": "Rewritten on 20 Dec 2026 (stage 3); difficulty 4 after independent audit; needs re-approval before publishing again."
     }
   },
   {
@@ -792,12 +1003,17 @@
     "school_level": "secondary_2",
     "topic_code": "G2",
     "primary_outcome": "2.5",
-    "title": "A longer shadow",
+    "title": "A ladder over a crate",
     "difficulty": 5,
     "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
-    "stem": [],
+    "stem": [
+      {
+        "type": "text",
+        "text": "A crate in the shape of a cube, with edges of 1.2 m, stands on level ground and is pushed against a vertical wall. A ladder 3.5 m long has its foot on the ground and its top against the wall. The ladder just touches the top edge of the crate that is furthest from the wall. The top of the ladder is more than 2.5 m above the ground."
+      }
+    ],
     "parts": [
       {
         "position": 1,
@@ -805,7 +1021,7 @@
         "prompt": [
           {
             "type": "text",
-            "text": "A lamp is at the top of a vertical post on level ground. Mei, who is 1.5 m tall, stands 4 m from the foot of the post, and her shadow is 2 m long. She then walks 3 m further away from the post, in a straight line. Find the length of her new shadow, in m."
+            "text": "Find the height of the top of the ladder above the ground, in m."
           }
         ],
         "marks": 6,
@@ -814,18 +1030,12 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "7/2",
-          "canonical_latex": "7/2",
+          "canonical_answer": "14/5",
+          "canonical_latex": "14/5",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
-          "unit": {
-            "canonical": "m",
-            "accepted": [
-              "m"
-            ],
-            "required": false
-          }
+          "unit": null
         },
         "hints": [
           {
@@ -833,7 +1043,23 @@
             "content": [
               {
                 "type": "text",
-                "text": "The post and its shadow tip form a triangle similar to Mei and her shadow. Use the first position to find the height of the lamp."
+                "text": "Let the foot of the ladder be "
+              },
+              {
+                "type": "inline_math",
+                "latex": "a"
+              },
+              {
+                "type": "text",
+                "text": " m from the crate and the top "
+              },
+              {
+                "type": "inline_math",
+                "latex": "b"
+              },
+              {
+                "type": "text",
+                "text": " m above the crate. Two small triangles are similar; what does that give?"
               }
             ]
           },
@@ -842,19 +1068,19 @@
             "content": [
               {
                 "type": "text",
-                "text": "In the new position Mei is 7 m from the post. Let her shadow be "
+                "text": "You should find "
               },
               {
                 "type": "inline_math",
-                "latex": "s"
+                "latex": "ab=1.44"
               },
               {
                 "type": "text",
-                "text": " m and solve "
+                "text": ". Write Pythagoras' theorem for the whole ladder and use "
               },
               {
                 "type": "inline_math",
-                "latex": "\\frac{h}{7+s}=\\frac{1.5}{s}"
+                "latex": "s=a+b"
               },
               {
                 "type": "text",
@@ -868,8 +1094,40 @@
             "position": 1,
             "content": [
               {
-                "type": "display_math",
-                "latex": "\\frac{h}{4+2}=\\frac{1.5}{2}"
+                "type": "text",
+                "text": "The triangle at the foot (sides "
+              },
+              {
+                "type": "inline_math",
+                "latex": "a"
+              },
+              {
+                "type": "text",
+                "text": " and 1.2) and the triangle at the top (sides 1.2 and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "b"
+              },
+              {
+                "type": "text",
+                "text": ") are similar: "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\frac{1.2}{a}=\\frac{b}{1.2}"
+              },
+              {
+                "type": "text",
+                "text": ", so "
+              },
+              {
+                "type": "inline_math",
+                "latex": "ab=1.44"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ],
             "mark_type": "M",
@@ -880,7 +1138,7 @@
             "content": [
               {
                 "type": "display_math",
-                "latex": "h=4.5"
+                "latex": "(a+1.2)^2+(b+1.2)^2=3.5^2"
               }
             ],
             "mark_type": "M",
@@ -890,8 +1148,40 @@
             "position": 3,
             "content": [
               {
-                "type": "display_math",
-                "latex": "\\frac{4.5}{7+s}=\\frac{1.5}{s}"
+                "type": "text",
+                "text": "With "
+              },
+              {
+                "type": "inline_math",
+                "latex": "s=a+b"
+              },
+              {
+                "type": "text",
+                "text": ": "
+              },
+              {
+                "type": "inline_math",
+                "latex": "a^2+b^2=s^2-2.88"
+              },
+              {
+                "type": "text",
+                "text": ", so "
+              },
+              {
+                "type": "inline_math",
+                "latex": "s^2-2.88+2.4s+2.88=12.25"
+              },
+              {
+                "type": "text",
+                "text": ", that is "
+              },
+              {
+                "type": "inline_math",
+                "latex": "s^2+2.4s-12.25=0"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ],
             "mark_type": "M",
@@ -902,7 +1192,7 @@
             "content": [
               {
                 "type": "display_math",
-                "latex": "4.5s=10.5+1.5s"
+                "latex": "(s-2.5)(s+4.9)=0,\\quad s=2.5"
               }
             ],
             "mark_type": "M",
@@ -912,8 +1202,28 @@
             "position": 5,
             "content": [
               {
-                "type": "display_math",
-                "latex": "3s=10.5"
+                "type": "inline_math",
+                "latex": "a"
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "b"
+              },
+              {
+                "type": "text",
+                "text": " add to 2.5 and multiply to 1.44, so they are 0.9 and 1.6. The top is above 2.5 m, so "
+              },
+              {
+                "type": "inline_math",
+                "latex": "b=1.6"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ],
             "mark_type": "M",
@@ -924,7 +1234,7 @@
             "content": [
               {
                 "type": "display_math",
-                "latex": "s=3.5"
+                "latex": "1.2+1.6=2.8"
               }
             ],
             "mark_type": "A",
@@ -945,7 +1255,7 @@
       "authored_by": "Claude",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": null
+      "review_notes": "Rewritten on 20 Dec 2026 (stage 3); difficulty 5 after independent audit; needs re-approval before publishing again."
     }
   }
 ]

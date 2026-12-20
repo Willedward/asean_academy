@@ -7,12 +7,65 @@
   "school_level": "secondary_1",
   "topic_code": "N4",
   "primary_outcome": "4.3",
-  "title": "River journey distance",
+  "title": "Meeting twice on the road",
   "difficulty": 4,
   "calculator_allowed": false,
   "question_type": "structured",
-  "status": "published",
-  "stem": [],
+  "status": "draft",
+  "stem": [
+    {
+      "type": "text",
+      "text": "Ali and Ben set off at the same time, Ali from town "
+    },
+    {
+      "type": "inline_math",
+      "latex": "A"
+    },
+    {
+      "type": "text",
+      "text": " towards town "
+    },
+    {
+      "type": "inline_math",
+      "latex": "B"
+    },
+    {
+      "type": "text",
+      "text": " and Ben from "
+    },
+    {
+      "type": "inline_math",
+      "latex": "B"
+    },
+    {
+      "type": "text",
+      "text": " towards "
+    },
+    {
+      "type": "inline_math",
+      "latex": "A"
+    },
+    {
+      "type": "text",
+      "text": ", on the same road. Each travels at his own constant speed. They first pass each other 30 km from "
+    },
+    {
+      "type": "inline_math",
+      "latex": "A"
+    },
+    {
+      "type": "text",
+      "text": ". Each carries on to the far town, turns round at once and heads back. Both of them reach the far town before they meet again, and they pass each other for the second time 20 km from "
+    },
+    {
+      "type": "inline_math",
+      "latex": "B"
+    },
+    {
+      "type": "text",
+      "text": "."
+    }
+  ],
   "parts": [
     {
       "position": 1,
@@ -20,7 +73,23 @@
       "prompt": [
         {
           "type": "text",
-          "text": "A boat travels from a jetty to a marker downstream at 18 km/h and returns along the same route at 12 km/h. The total travelling time is 10 hours. Find the one-way distance from the jetty to the marker in kilometres."
+          "text": "Find the distance from "
+        },
+        {
+          "type": "inline_math",
+          "latex": "A"
+        },
+        {
+          "type": "text",
+          "text": " to "
+        },
+        {
+          "type": "inline_math",
+          "latex": "B"
+        },
+        {
+          "type": "text",
+          "text": ", in km."
         }
       ],
       "marks": 4,
@@ -29,12 +98,18 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "72",
-        "canonical_latex": "72\\text{ km}",
+        "canonical_answer": "70",
+        "canonical_latex": "70",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
-        "unit": null
+        "unit": {
+          "canonical": "km",
+          "accepted": [
+            "km"
+          ],
+          "required": false
+        }
       },
       "hints": [
         {
@@ -42,7 +117,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Let the one-way distance be the same unknown for both directions, but use the two different speeds."
+              "text": "Up to the first meeting, how far have Ali and Ben travelled together? And up to the second meeting?"
             }
           ]
         },
@@ -51,15 +126,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Set "
-            },
-            {
-              "type": "inline_math",
-              "latex": "\\frac{d}{18}+\\frac{d}{12}"
-            },
-            {
-              "type": "text",
-              "text": " equal to 10."
+              "text": "Up to the second meeting they have travelled three times as far together as up to the first, so each has travelled three times as far."
             }
           ]
         }
@@ -67,71 +134,97 @@
       "solution": [
         {
           "position": 1,
+          "mark_type": "M",
+          "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "\\frac{d}{18}+\\frac{d}{12}=10"
+              "type": "text",
+              "text": "Up to the first meeting they have travelled one length of the road together, and Ali has travelled 30 km."
             }
-          ],
-          "mark_type": "M",
-          "mark_value": 1
+          ]
         },
         {
           "position": 2,
+          "mark_type": "M",
+          "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "\\frac{2d+3d}{36}=10"
+              "type": "text",
+              "text": "Up to the second meeting they have travelled three lengths together, so Ali has travelled "
+            },
+            {
+              "type": "inline_math",
+              "latex": "3\\times30=90"
+            },
+            {
+              "type": "text",
+              "text": " km."
             }
-          ],
-          "mark_type": "M",
-          "mark_value": 1
+          ]
         },
         {
           "position": 3,
+          "mark_type": "M",
+          "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "5d=360"
+              "type": "text",
+              "text": "Ali has then gone the whole road and come back 20 km, so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "AB+20=90"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
-          ],
-          "mark_type": "M",
-          "mark_value": 1
+          ]
         },
         {
           "position": 4,
+          "mark_type": "A",
+          "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "d=72\\text{ km}"
+              "type": "inline_math",
+              "latex": "AB=70"
+            },
+            {
+              "type": "text",
+              "text": " km"
             }
-          ],
-          "mark_type": "A",
-          "mark_value": 1
+          ]
         }
       ]
     },
     {
       "position": 2,
       "label": "b",
-      "marks": 2,
       "prompt": [
         {
           "type": "text",
-          "text": "A map shows the distance in part (a) at 2 cm per kilometre. How many centimetres should represent an outward and return trip over that distance?"
+          "text": "Ali cycles at 15 km/h. Find Ben's speed, in km/h."
         }
       ],
+      "marks": 2,
       "primary_outcome": "4.3",
       "secondary_outcomes": [],
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "288",
-        "canonical_latex": "288",
-        "unit": null,
+        "canonical_answer": "20",
+        "canonical_latex": "20",
+        "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
-        "accepted_answers": []
+        "unit": {
+          "canonical": "km/h",
+          "accepted": [
+            "km/h"
+          ],
+          "required": false
+        }
       },
       "hints": [
         {
@@ -139,7 +232,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Represent both legs of the journey."
+              "text": "At the first meeting they have been travelling for the same time."
             }
           ]
         },
@@ -148,7 +241,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Convert the full return distance at two centimetres per kilometre."
+              "text": "Compare the distances they have each covered by then."
             }
           ]
         }
@@ -161,11 +254,15 @@
           "content": [
             {
               "type": "text",
-              "text": "Represent both legs of the journey."
+              "text": "By the first meeting Ali has covered 30 km and Ben "
             },
             {
               "type": "inline_math",
-              "latex": "2(72)\\times 2"
+              "latex": "70-30=40"
+            },
+            {
+              "type": "text",
+              "text": " km in the same time."
             }
           ]
         },
@@ -175,8 +272,16 @@
           "mark_value": 1,
           "content": [
             {
+              "type": "text",
+              "text": "Ben's speed "
+            },
+            {
               "type": "inline_math",
-              "latex": "288"
+              "latex": "=15\\times\\frac{40}{30}=20"
+            },
+            {
+              "type": "text",
+              "text": " km/h"
             }
           ]
         }
@@ -196,8 +301,8 @@
     ],
     "created_at": "2026-10-12T04:10:52.415875Z",
     "authored_by": "Codex",
-    "reviewed_at": "2026-12-14T14:41:37.488831+00:00",
-    "reviewed_by": "NextScholar content review",
-    "review_notes": "Subject and editorial approvals are recorded in Content review."
+    "reviewed_at": null,
+    "reviewed_by": null,
+    "review_notes": "Rewritten on 20 Dec 2026 (stage 3, round 2) to be a genuine hard question; needs re-approval before publishing."
   }
 }

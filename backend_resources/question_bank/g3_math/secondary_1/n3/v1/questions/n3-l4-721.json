@@ -7,17 +7,12 @@
   "school_level": "secondary_1",
   "topic_code": "N3",
   "primary_outcome": "3.4",
-  "title": "A rise in the interest rate",
-  "difficulty": 4,
+  "title": "Changing the size of a cube",
+  "difficulty": 3,
   "calculator_allowed": false,
   "question_type": "structured",
   "status": "draft",
-  "stem": [
-    {
-      "type": "text",
-      "text": "A bank raises its yearly interest rate on savings from 2.5% to 3%."
-    }
-  ],
+  "stem": [],
   "parts": [
     {
       "position": 1,
@@ -25,7 +20,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Find the percentage increase in the interest rate."
+          "text": "Each edge of a cube is increased by the same percentage, and its volume increases by 72.8%. Find the percentage increase in its total surface area."
         }
       ],
       "marks": 2,
@@ -34,8 +29,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "20",
-        "canonical_latex": "20",
+        "canonical_answer": "44",
+        "canonical_latex": "44",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -53,7 +48,7 @@
           "content": [
             {
               "type": "text",
-              "text": "The rate rises by 0.5 percentage points."
+              "text": "The volume is multiplied by 1.728. What is each edge multiplied by?"
             }
           ]
         },
@@ -62,7 +57,15 @@
           "content": [
             {
               "type": "text",
-              "text": "Write 0.5 as a percentage of 2.5."
+              "text": "Surface area depends on edge "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\times"
+            },
+            {
+              "type": "text",
+              "text": " edge."
             }
           ]
         }
@@ -74,8 +77,12 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "\\frac{0.5}{2.5}\\times100\\%"
+              "type": "inline_math",
+              "latex": "1.728=1.2^3"
+            },
+            {
+              "type": "text",
+              "text": ", so each edge is multiplied by 1.2."
             }
           ]
         },
@@ -85,8 +92,16 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "20\\%"
+              "type": "text",
+              "text": "Surface area is multiplied by "
+            },
+            {
+              "type": "inline_math",
+              "latex": "1.2^2=1.44"
+            },
+            {
+              "type": "text",
+              "text": ": an increase of 44%."
             }
           ]
         }
@@ -98,7 +113,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Because of the rise, the interest on Mei's savings for one year goes up by $36. How much has she saved, in dollars?"
+          "text": "Another cube's total surface area is increased by 21%. Then the volume of this larger cube is decreased by 27.1%, and it is still a cube. Find the overall percentage decrease in the length of an edge."
         }
       ],
       "marks": 3,
@@ -107,15 +122,15 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "7200",
-        "canonical_latex": "7200",
+        "canonical_answer": "1",
+        "canonical_latex": "1",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
         "unit": {
-          "canonical": "$",
+          "canonical": "%",
           "accepted": [
-            "$"
+            "%"
           ],
           "required": false
         }
@@ -126,7 +141,7 @@
           "content": [
             {
               "type": "text",
-              "text": "The extra interest is 0.5% of her savings."
+              "text": "Turn each change into a multiplier for the edge length."
             }
           ]
         },
@@ -134,12 +149,16 @@
           "stage": 2,
           "content": [
             {
+              "type": "inline_math",
+              "latex": "1.21=1.1^2"
+            },
+            {
               "type": "text",
-              "text": "Solve "
+              "text": " and "
             },
             {
               "type": "inline_math",
-              "latex": "0.005S=36"
+              "latex": "0.729=0.9^3"
             },
             {
               "type": "text",
@@ -155,8 +174,16 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "0.03S-0.025S=36"
+              "type": "text",
+              "text": "Surface area "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\times1.21=1.1^2"
+            },
+            {
+              "type": "text",
+              "text": ", so the edge is multiplied by 1.1."
             }
           ]
         },
@@ -166,8 +193,16 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "0.005S=36"
+              "type": "text",
+              "text": "Volume "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\times0.729=0.9^3"
+            },
+            {
+              "type": "text",
+              "text": ", so the edge is then multiplied by 0.9."
             }
           ]
         },
@@ -177,8 +212,16 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "S=7200"
+              "type": "text",
+              "text": "Overall the edge is multiplied by "
+            },
+            {
+              "type": "inline_math",
+              "latex": "1.1\\times0.9=0.99"
+            },
+            {
+              "type": "text",
+              "text": ": a decrease of 1%."
             }
           ]
         }
@@ -197,6 +240,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten on 20 Dec 2026 (stage 3, round 2) to be a genuine hard question; needs re-approval before publishing."
   }
 }

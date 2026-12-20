@@ -7,7 +7,7 @@
   "school_level": "secondary_1",
   "topic_code": "N3",
   "primary_outcome": "3.1",
-  "title": "Two exam papers",
+  "title": "Two papers, two kinds of average",
   "difficulty": 4,
   "calculator_allowed": false,
   "question_type": "structured",
@@ -15,7 +15,7 @@
   "stem": [
     {
       "type": "text",
-      "text": "Ali's exam has two papers. Paper 1 is marked out of 50 and Paper 2 out of 75. Ali scores 60% on Paper 1, and 72% on the exam overall."
+      "text": "An exam has two papers. Paper 1 is marked out of 50 and Paper 2 is marked out of 75. A student's overall percentage is the total of the two marks as a percentage of 125. Every mark is a whole number."
     }
   ],
   "parts": [
@@ -25,7 +25,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Find his percentage score on Paper 2."
+          "text": "Ben's overall percentage is 4 percentage points lower than the mean of his two paper percentages. He scored 39 marks on Paper 2. How many marks did he score on Paper 1?"
         }
       ],
       "marks": 4,
@@ -34,127 +34,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "80",
-        "canonical_latex": "80",
-        "accepted_answers": [],
-        "absolute_tolerance": null,
-        "rounding_precision": null,
-        "unit": {
-          "canonical": "%",
-          "accepted": [
-            "%"
-          ],
-          "required": false
-        }
-      },
-      "hints": [
-        {
-          "stage": 1,
-          "content": [
-            {
-              "type": "text",
-              "text": "Work in marks: the whole exam is out of 125."
-            }
-          ]
-        },
-        {
-          "stage": 2,
-          "content": [
-            {
-              "type": "text",
-              "text": "Find his total marks and his Paper 1 marks; the rest came from Paper 2."
-            }
-          ]
-        }
-      ],
-      "solution": [
-        {
-          "position": 1,
-          "mark_type": "M",
-          "mark_value": 1,
-          "content": [
-            {
-              "type": "text",
-              "text": "Total: "
-            },
-            {
-              "type": "inline_math",
-              "latex": "0.72\\times125=90"
-            },
-            {
-              "type": "text",
-              "text": " marks."
-            }
-          ]
-        },
-        {
-          "position": 2,
-          "mark_type": "M",
-          "mark_value": 1,
-          "content": [
-            {
-              "type": "text",
-              "text": "Paper 1: "
-            },
-            {
-              "type": "inline_math",
-              "latex": "0.6\\times50=30"
-            },
-            {
-              "type": "text",
-              "text": " marks."
-            }
-          ]
-        },
-        {
-          "position": 3,
-          "mark_type": "M",
-          "mark_value": 1,
-          "content": [
-            {
-              "type": "text",
-              "text": "Paper 2: "
-            },
-            {
-              "type": "inline_math",
-              "latex": "90-30=60"
-            },
-            {
-              "type": "text",
-              "text": " marks."
-            }
-          ]
-        },
-        {
-          "position": 4,
-          "mark_type": "A",
-          "mark_value": 1,
-          "content": [
-            {
-              "type": "display_math",
-              "latex": "\\frac{60}{75}\\times100\\%=80\\%"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "position": 2,
-      "label": "b",
-      "prompt": [
-        {
-          "type": "text",
-          "text": "Mei also scored 60% on Paper 1. How many marks did she need on Paper 2 to score 80% overall?"
-        }
-      ],
-      "marks": 2,
-      "primary_outcome": "3.1",
-      "secondary_outcomes": [],
-      "response": {
-        "type": "numeric",
-        "comparison_mode": "exact_numeric",
-        "canonical_answer": "70",
-        "canonical_latex": "70",
+        "canonical_answer": "46",
+        "canonical_latex": "46",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -166,7 +47,47 @@
           "content": [
             {
               "type": "text",
-              "text": "80% of 125 is the total she needed."
+              "text": "Call the two paper percentages "
+            },
+            {
+              "type": "inline_math",
+              "latex": "a\\%"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "b\\%"
+            },
+            {
+              "type": "text",
+              "text": ". Write the overall percentage in terms of "
+            },
+            {
+              "type": "inline_math",
+              "latex": "a"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "b"
+            },
+            {
+              "type": "text",
+              "text": ": Paper 1 is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{50}{125}"
+            },
+            {
+              "type": "text",
+              "text": " of the exam."
             }
           ]
         },
@@ -175,7 +96,15 @@
           "content": [
             {
               "type": "text",
-              "text": "Subtract her 30 marks from Paper 1."
+              "text": "Subtract the overall percentage from the mean "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{a+b}{2}"
+            },
+            {
+              "type": "text",
+              "text": ". What is left?"
             }
           ]
         }
@@ -187,8 +116,173 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "0.8\\times125=100"
+              "type": "text",
+              "text": "Overall "
+            },
+            {
+              "type": "inline_math",
+              "latex": "=\\frac{50}{125}a+\\frac{75}{125}b=0.4a+0.6b"
+            },
+            {
+              "type": "text",
+              "text": "; mean "
+            },
+            {
+              "type": "inline_math",
+              "latex": "=0.5a+0.5b"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Mean "
+            },
+            {
+              "type": "inline_math",
+              "latex": "-"
+            },
+            {
+              "type": "text",
+              "text": " overall "
+            },
+            {
+              "type": "inline_math",
+              "latex": "=0.1(a-b)=4"
+            },
+            {
+              "type": "text",
+              "text": ", so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "a-b=40"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "inline_math",
+              "latex": "b=\\frac{39}{75}\\times100=52"
+            },
+            {
+              "type": "text",
+              "text": ", so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "a=92"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "position": 4,
+          "mark_type": "A",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "inline_math",
+              "latex": "92\\%"
+            },
+            {
+              "type": "text",
+              "text": " of 50 "
+            },
+            {
+              "type": "inline_math",
+              "latex": "=46"
+            },
+            {
+              "type": "text",
+              "text": " marks."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "position": 2,
+      "label": "b",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Mei's overall percentage is 10 percentage points lower than the mean of her two paper percentages. How many marks did she score on Paper 1?"
+        }
+      ],
+      "marks": 2,
+      "primary_outcome": "3.1",
+      "secondary_outcomes": [],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "50",
+        "canonical_latex": "50",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "hints": [
+        {
+          "stage": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Use the same subtraction as in part (a)."
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "How far apart can two percentages be?"
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "inline_math",
+              "latex": "0.1(a-b)=10"
+            },
+            {
+              "type": "text",
+              "text": " gives "
+            },
+            {
+              "type": "inline_math",
+              "latex": "a-b=100"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -198,8 +292,24 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "100-30=70"
+              "type": "text",
+              "text": "This needs "
+            },
+            {
+              "type": "inline_math",
+              "latex": "a=100"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "b=0"
+            },
+            {
+              "type": "text",
+              "text": ": she scored 50 marks on Paper 1 (and 0 on Paper 2)."
             }
           ]
         }
@@ -218,6 +328,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten on 20 Dec 2026 (stage 3, round 2) to be a genuine hard question; needs re-approval before publishing."
   }
 }

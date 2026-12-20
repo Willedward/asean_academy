@@ -7,15 +7,39 @@
   "school_level": "secondary_1",
   "topic_code": "N7",
   "primary_outcome": "7.4",
-  "title": "Spending exactly $52",
-  "difficulty": 4,
+  "title": "A number and the sum of its digits",
+  "difficulty": 3,
   "calculator_allowed": false,
   "question_type": "structured",
   "status": "draft",
   "stem": [
     {
       "type": "text",
-      "text": "Pens cost $3 each and notebooks cost $5 each. Mei buys at least one of each and spends exactly $52."
+      "text": "A two-digit number has tens digit "
+    },
+    {
+      "type": "inline_math",
+      "latex": "a"
+    },
+    {
+      "type": "text",
+      "text": " and ones digit "
+    },
+    {
+      "type": "inline_math",
+      "latex": "b"
+    },
+    {
+      "type": "text",
+      "text": ", so its value is "
+    },
+    {
+      "type": "inline_math",
+      "latex": "10a+b"
+    },
+    {
+      "type": "text",
+      "text": "."
     }
   ],
   "parts": [
@@ -25,7 +49,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Mei buys more pens than notebooks. How many different combinations of pens and notebooks could she have bought?"
+          "text": "A two-digit number is 4 times the sum of its digits. When 27 is added to it, its digits swap places. Find the number."
         }
       ],
       "marks": 3,
@@ -34,8 +58,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "2",
-        "canonical_latex": "2",
+        "canonical_answer": "36",
+        "canonical_latex": "36",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -47,23 +71,39 @@
           "content": [
             {
               "type": "text",
-              "text": "With "
+              "text": "Write both facts as equations in "
             },
             {
               "type": "inline_math",
-              "latex": "n"
+              "latex": "a"
             },
             {
               "type": "text",
-              "text": " notebooks, the pens cost "
+              "text": " and "
             },
             {
               "type": "inline_math",
-              "latex": "52-5n"
+              "latex": "b"
             },
             {
               "type": "text",
-              "text": " dollars, which must be a multiple of 3."
+              "text": ". The first one tells you how "
+            },
+            {
+              "type": "inline_math",
+              "latex": "b"
+            },
+            {
+              "type": "text",
+              "text": " depends on "
+            },
+            {
+              "type": "inline_math",
+              "latex": "a"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -71,20 +111,24 @@
           "stage": 2,
           "content": [
             {
-              "type": "text",
-              "text": "Try "
-            },
-            {
               "type": "inline_math",
-              "latex": "n=1,2,3,\\dots"
+              "latex": "10a+b=4(a+b)"
             },
             {
               "type": "text",
-              "text": "; the multiples of 3 come every third value of "
+              "text": " gives "
             },
             {
               "type": "inline_math",
-              "latex": "n"
+              "latex": "b=2a"
+            },
+            {
+              "type": "text",
+              "text": ". Substitute into the second equation, "
+            },
+            {
+              "type": "inline_math",
+              "latex": "10a+b+27=10b+a"
             },
             {
               "type": "text",
@@ -101,67 +145,11 @@
           "content": [
             {
               "type": "inline_math",
-              "latex": "3p=52-5n"
+              "latex": "10a+b=4(a+b)\\Rightarrow6a=3b\\Rightarrow b=2a"
             },
             {
               "type": "text",
-              "text": ": "
-            },
-            {
-              "type": "inline_math",
-              "latex": "n=2"
-            },
-            {
-              "type": "text",
-              "text": " gives "
-            },
-            {
-              "type": "inline_math",
-              "latex": "p=14"
-            },
-            {
-              "type": "text",
-              "text": "; "
-            },
-            {
-              "type": "inline_math",
-              "latex": "n=5"
-            },
-            {
-              "type": "text",
-              "text": " gives "
-            },
-            {
-              "type": "inline_math",
-              "latex": "p=9"
-            },
-            {
-              "type": "text",
-              "text": "; "
-            },
-            {
-              "type": "inline_math",
-              "latex": "n=8"
-            },
-            {
-              "type": "text",
-              "text": " gives "
-            },
-            {
-              "type": "inline_math",
-              "latex": "p=4"
-            },
-            {
-              "type": "text",
-              "text": "; "
-            },
-            {
-              "type": "inline_math",
-              "latex": "n\\ge11"
-            },
-            {
-              "type": "text",
-              "text": " is too many."
+              "text": "."
             }
           ]
         },
@@ -171,12 +159,16 @@
           "mark_value": 1,
           "content": [
             {
+              "type": "inline_math",
+              "latex": "10a+b+27=10b+a\\Rightarrow b-a=3"
+            },
+            {
               "type": "text",
-              "text": "More pens than notebooks rules out "
+              "text": ", so "
             },
             {
               "type": "inline_math",
-              "latex": "n=8"
+              "latex": "2a-a=3"
             },
             {
               "type": "text",
@@ -190,8 +182,20 @@
           "mark_value": 1,
           "content": [
             {
+              "type": "inline_math",
+              "latex": "a=3"
+            },
+            {
               "type": "text",
-              "text": "2 combinations."
+              "text": ", "
+            },
+            {
+              "type": "inline_math",
+              "latex": "b=6"
+            },
+            {
+              "type": "text",
+              "text": ": the number is 36."
             }
           ]
         }
@@ -203,7 +207,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Without the condition in (a), what is the greatest number of items she could buy?"
+          "text": "How many two-digit numbers are equal to 7 times the sum of their digits?"
         }
       ],
       "marks": 2,
@@ -212,8 +216,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "16",
-        "canonical_latex": "16",
+        "canonical_answer": "4",
+        "canonical_latex": "4",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -225,19 +229,27 @@
           "content": [
             {
               "type": "text",
-              "text": "Use your list of possible "
+              "text": "Solve "
             },
             {
               "type": "inline_math",
-              "latex": "(p,\\,n)"
+              "latex": "10a+b=7(a+b)"
             },
             {
               "type": "text",
-              "text": " from (a), including "
+              "text": " for the link between "
             },
             {
               "type": "inline_math",
-              "latex": "n=8"
+              "latex": "a"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "b"
             },
             {
               "type": "text",
@@ -250,7 +262,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Pens are cheaper, so the most items comes with the fewest notebooks."
+              "text": "Then list the digit pairs that work."
             }
           ]
         }
@@ -262,28 +274,8 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "text",
-              "text": "Totals: "
-            },
-            {
               "type": "inline_math",
-              "latex": "14+2=16"
-            },
-            {
-              "type": "text",
-              "text": ", "
-            },
-            {
-              "type": "inline_math",
-              "latex": "9+5=14"
-            },
-            {
-              "type": "text",
-              "text": ", "
-            },
-            {
-              "type": "inline_math",
-              "latex": "4+8=12"
+              "latex": "10a+b=7a+7b\\Rightarrow3a=6b\\Rightarrow a=2b"
             },
             {
               "type": "text",
@@ -297,8 +289,12 @@
           "mark_value": 1,
           "content": [
             {
+              "type": "inline_math",
+              "latex": "21, 42, 63, 84"
+            },
+            {
               "type": "text",
-              "text": "Greatest is 16."
+              "text": ": 4 numbers."
             }
           ]
         }

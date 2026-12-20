@@ -7,7 +7,7 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 - Editorial reviewer:
 - Review date:
 
-## g2-l4-519 — Congruent triangles with two unknowns
+## g2-l4-519 — A triangle inside an equilateral triangle
 
 [Open this question in the HTML preview](index.html#g2-l4-519)
 
@@ -18,7 +18,7 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
 
-## g2-l4-520 — A line parallel to the base
+## g2-l4-520 — A right angle inside a square
 
 [Open this question in the HTML preview](index.html#g2-l4-520)
 
@@ -29,7 +29,7 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
 
-## g2-l4-521 — Finding the centre of an enlargement
+## g2-l4-521 — The same enlargement used twice
 
 [Open this question in the HTML preview](index.html#g2-l4-521)
 
@@ -40,7 +40,7 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
 
-## g2-l5-508 — A longer shadow
+## g2-l5-508 — A ladder over a crate
 
 [Open this question in the HTML preview](index.html#g2-l5-508)
 

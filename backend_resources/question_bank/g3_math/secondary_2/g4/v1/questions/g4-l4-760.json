@@ -7,7 +7,7 @@
   "school_level": "secondary_2",
   "topic_code": "G4",
   "primary_outcome": "4.2",
-  "title": "A right angle on a grid",
+  "title": "Three squares in a row",
   "difficulty": 4,
   "calculator_allowed": false,
   "question_type": "structured",
@@ -15,11 +15,19 @@
   "stem": [
     {
       "type": "text",
-      "text": "The points "
+      "text": "On a square grid, "
     },
     {
       "type": "inline_math",
-      "latex": "A(1,2)"
+      "latex": "O"
+    },
+    {
+      "type": "text",
+      "text": " is the point "
+    },
+    {
+      "type": "inline_math",
+      "latex": "(0,0)"
     },
     {
       "type": "text",
@@ -27,7 +35,15 @@
     },
     {
       "type": "inline_math",
-      "latex": "B(5,4)"
+      "latex": "A"
+    },
+    {
+      "type": "text",
+      "text": " is "
+    },
+    {
+      "type": "inline_math",
+      "latex": "(2,1)"
     },
     {
       "type": "text",
@@ -35,15 +51,15 @@
     },
     {
       "type": "inline_math",
-      "latex": "C(3,8)"
+      "latex": "C"
     },
     {
       "type": "text",
-      "text": " are joined to make triangle "
+      "text": " is "
     },
     {
       "type": "inline_math",
-      "latex": "ABC"
+      "latex": "(1,3)"
     },
     {
       "type": "text",
@@ -57,15 +73,15 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Find "
+          "text": "Find the size of "
         },
         {
           "type": "inline_math",
-          "latex": "AB^2+BC^2"
+          "latex": "\\angle AOC"
         },
         {
           "type": "text",
-          "text": "."
+          "text": ", in degrees."
         }
       ],
       "marks": 2,
@@ -74,8 +90,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "40",
-        "canonical_latex": "40",
+        "canonical_answer": "45",
+        "canonical_latex": "45",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -86,8 +102,28 @@
           "stage": 1,
           "content": [
             {
+              "type": "text",
+              "text": "Find "
+            },
+            {
               "type": "inline_math",
-              "latex": "AB^2=(5-1)^2+(4-2)^2"
+              "latex": "OA^2"
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "inline_math",
+              "latex": "AC^2"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "OC^2"
             },
             {
               "type": "text",
@@ -100,15 +136,15 @@
           "content": [
             {
               "type": "text",
-              "text": "Find "
+              "text": "Is triangle "
             },
             {
               "type": "inline_math",
-              "latex": "BC^2"
+              "latex": "OAC"
             },
             {
               "type": "text",
-              "text": " the same way and add."
+              "text": " right-angled? Is it isosceles?"
             }
           ]
         }
@@ -121,7 +157,7 @@
           "content": [
             {
               "type": "inline_math",
-              "latex": "AB^2=20"
+              "latex": "OA^2=5"
             },
             {
               "type": "text",
@@ -129,7 +165,31 @@
             },
             {
               "type": "inline_math",
-              "latex": "BC^2=20"
+              "latex": "AC^2=1+4=5"
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "inline_math",
+              "latex": "OC^2=10"
+            },
+            {
+              "type": "text",
+              "text": ". Since "
+            },
+            {
+              "type": "inline_math",
+              "latex": "OA^2+AC^2=OC^2"
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\angle OAC=90^\\circ"
             },
             {
               "type": "text",
@@ -143,8 +203,20 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "40"
+              "type": "inline_math",
+              "latex": "OA=AC"
+            },
+            {
+              "type": "text",
+              "text": ", so the triangle is isosceles and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\angle AOC=45^\\circ"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         }
@@ -155,12 +227,48 @@
       "label": "b",
       "prompt": [
         {
+          "type": "text",
+          "text": "Three identical squares are placed side by side in a row to make a rectangle. The bottom-left corner of the rectangle is "
+        },
+        {
           "type": "inline_math",
-          "latex": "AC^2=40"
+          "latex": "O"
         },
         {
           "type": "text",
-          "text": ", so the triangle has a right angle. Find the area of the triangle."
+          "text": " and its top-left corner is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "T"
+        },
+        {
+          "type": "text",
+          "text": ". Along the bottom edge, "
+        },
+        {
+          "type": "inline_math",
+          "latex": "Q"
+        },
+        {
+          "type": "text",
+          "text": " is the point where the second and third squares meet, and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "R"
+        },
+        {
+          "type": "text",
+          "text": " is the bottom-right corner of the rectangle. Find "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\angle TQO+\\angle TRO"
+        },
+        {
+          "type": "text",
+          "text": ", in degrees."
         }
       ],
       "marks": 3,
@@ -169,8 +277,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "10",
-        "canonical_latex": "10",
+        "canonical_answer": "45",
+        "canonical_latex": "45",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -182,19 +290,11 @@
           "content": [
             {
               "type": "text",
-              "text": "The right angle is at "
+              "text": "Take each square to have side 1. What are "
             },
             {
               "type": "inline_math",
-              "latex": "B"
-            },
-            {
-              "type": "text",
-              "text": ", between "
-            },
-            {
-              "type": "inline_math",
-              "latex": "AB"
+              "latex": "\\tan\\angle TQO"
             },
             {
               "type": "text",
@@ -202,11 +302,11 @@
             },
             {
               "type": "inline_math",
-              "latex": "BC"
+              "latex": "\\tan\\angle TRO"
             },
             {
               "type": "text",
-              "text": "."
+              "text": "?"
             }
           ]
         },
@@ -214,12 +314,24 @@
           "stage": 2,
           "content": [
             {
+              "type": "text",
+              "text": "Place two angles with tangents "
+            },
+            {
               "type": "inline_math",
-              "latex": "AB=BC=\\sqrt{20}"
+              "latex": "\\frac{1}{2}"
             },
             {
               "type": "text",
-              "text": "."
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{1}{3}"
+            },
+            {
+              "type": "text",
+              "text": " next to each other at one grid point, as in part (a)."
             }
           ]
         }
@@ -232,19 +344,19 @@
           "content": [
             {
               "type": "text",
-              "text": "The right angle is at "
+              "text": "With squares of side 1: "
             },
             {
               "type": "inline_math",
-              "latex": "B"
+              "latex": "\\tan\\angle TQO=\\frac{1}{2}"
             },
             {
               "type": "text",
-              "text": " because "
+              "text": " and "
             },
             {
               "type": "inline_math",
-              "latex": "AB^2+BC^2=AC^2"
+              "latex": "\\tan\\angle TRO=\\frac{1}{3}"
             },
             {
               "type": "text",
@@ -258,8 +370,56 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "\\frac{1}{2}\\times\\sqrt{20}\\times\\sqrt{20}"
+              "type": "text",
+              "text": "On the grid of part (a), "
+            },
+            {
+              "type": "inline_math",
+              "latex": "OA"
+            },
+            {
+              "type": "text",
+              "text": " (2 across, 1 up) makes an angle with "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\tan=\\frac{1}{2}"
+            },
+            {
+              "type": "text",
+              "text": " with the "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x"
+            },
+            {
+              "type": "text",
+              "text": "-axis, and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "OC"
+            },
+            {
+              "type": "text",
+              "text": " (1 across, 3 up) makes an angle with "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\tan=\\frac{1}{3}"
+            },
+            {
+              "type": "text",
+              "text": " with the "
+            },
+            {
+              "type": "inline_math",
+              "latex": "y"
+            },
+            {
+              "type": "text",
+              "text": "-axis."
             }
           ]
         },
@@ -269,8 +429,24 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "10"
+              "type": "text",
+              "text": "These two angles and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\angle AOC=45^\\circ"
+            },
+            {
+              "type": "text",
+              "text": " fill the right angle between the axes, so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\angle TQO+\\angle TRO=90^\\circ-45^\\circ=45^\\circ"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         }
@@ -289,6 +465,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten on 20 Dec 2026 (stage 3); difficulty 4 after independent audit; needs re-approval before publishing again."
   }
 }

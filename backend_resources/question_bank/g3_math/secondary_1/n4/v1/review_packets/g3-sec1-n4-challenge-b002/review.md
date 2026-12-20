@@ -18,12 +18,12 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
 
-## n4-l5-008 — Making up for a slow start
+## n4-l5-008 — To the hilltop and back
 
 [Open this question in the HTML preview](index.html#n4-l5-008)
 
 - Outcome: `4.1`
-- Difficulty: `5`
+- Difficulty: `4`
 - Marks: `5`
 - Mathematics decision: `pending`
 - Editorial decision: `pending`
@@ -40,7 +40,7 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
 
-## n4-l4-021 — A car catches a bus
+## n4-l4-021 — Buses and a cyclist
 
 [Open this question in the HTML preview](index.html#n4-l4-021)
 

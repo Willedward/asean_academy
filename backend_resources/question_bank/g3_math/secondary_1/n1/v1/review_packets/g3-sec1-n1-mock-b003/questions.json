@@ -8,19 +8,23 @@
     "school_level": "secondary_1",
     "topic_code": "N1",
     "primary_outcome": "1.1",
-    "title": "Two primes 15 apart",
+    "title": "Primes with a given sum",
     "difficulty": 4,
     "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
     "stem": [
       {
+        "type": "text",
+        "text": "In this question "
+      },
+      {
         "type": "inline_math",
         "latex": "p"
       },
       {
         "type": "text",
-        "text": " and "
+        "text": ", "
       },
       {
         "type": "inline_math",
@@ -28,15 +32,15 @@
       },
       {
         "type": "text",
-        "text": " are prime numbers, and "
+        "text": " and "
       },
       {
         "type": "inline_math",
-        "latex": "p-q=15"
+        "latex": "r"
       },
       {
         "type": "text",
-        "text": "."
+        "text": " are prime numbers."
       }
     ],
     "parts": [
@@ -45,12 +49,24 @@
         "label": "a",
         "prompt": [
           {
+            "type": "inline_math",
+            "latex": "p+q=85"
+          },
+          {
             "type": "text",
-            "text": "Find "
+            "text": " and "
           },
           {
             "type": "inline_math",
-            "latex": "p"
+            "latex": "p<q"
+          },
+          {
+            "type": "text",
+            "text": ". Find "
+          },
+          {
+            "type": "inline_math",
+            "latex": "q"
           },
           {
             "type": "text",
@@ -63,8 +79,8 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "17",
-          "canonical_latex": "17",
+          "canonical_answer": "83",
+          "canonical_latex": "83",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
@@ -76,7 +92,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "15 is odd. What happens when you subtract two odd numbers?"
+                "text": "Is the sum of two odd numbers odd or even?"
               }
             ]
           },
@@ -85,7 +101,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "One of the primes must be even, so it is 2."
+                "text": "85 is odd, so one of the primes is not odd."
               }
             ]
           }
@@ -96,19 +112,11 @@
             "content": [
               {
                 "type": "text",
-                "text": "Odd "
+                "text": "Two odd primes have an even sum, so one prime is 2: "
               },
               {
                 "type": "inline_math",
-                "latex": "-"
-              },
-              {
-                "type": "text",
-                "text": " odd is even, so one prime is 2; it must be "
-              },
-              {
-                "type": "inline_math",
-                "latex": "q"
+                "latex": "p=2"
               },
               {
                 "type": "text",
@@ -122,8 +130,12 @@
             "position": 2,
             "content": [
               {
-                "type": "display_math",
-                "latex": "p=2+15=17"
+                "type": "inline_math",
+                "latex": "q=83"
+              },
+              {
+                "type": "text",
+                "text": ", which is prime."
               }
             ],
             "mark_type": "A",
@@ -136,24 +148,28 @@
         "label": "b",
         "prompt": [
           {
+            "type": "inline_math",
+            "latex": "p<q<r"
+          },
+          {
             "type": "text",
-            "text": "Find the smallest positive whole number "
+            "text": " and "
           },
           {
             "type": "inline_math",
-            "latex": "k"
+            "latex": "p+q+r=50"
           },
           {
             "type": "text",
-            "text": " for which "
+            "text": ". Find the greatest possible value of "
           },
           {
             "type": "inline_math",
-            "latex": "2^3\\times p\\times k"
+            "latex": "p\\times q\\times r"
           },
           {
             "type": "text",
-            "text": " is a perfect square."
+            "text": "."
           }
         ],
         "marks": 3,
@@ -162,8 +178,8 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "34",
-          "canonical_latex": "34",
+          "canonical_answer": "1102",
+          "canonical_latex": "1102",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
@@ -175,15 +191,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Write the number as "
-              },
-              {
-                "type": "inline_math",
-                "latex": "2^3\\times17\\times k"
-              },
-              {
-                "type": "text",
-                "text": "."
+                "text": "Can all three primes be odd if their sum is 50?"
               }
             ]
           },
@@ -192,7 +200,23 @@
             "content": [
               {
                 "type": "text",
-                "text": "Every prime needs an even power."
+                "text": "Once you know "
+              },
+              {
+                "type": "inline_math",
+                "latex": "p"
+              },
+              {
+                "type": "text",
+                "text": ", list the pairs of primes "
+              },
+              {
+                "type": "inline_math",
+                "latex": "q<r"
+              },
+              {
+                "type": "text",
+                "text": " with the right sum."
               }
             ]
           }
@@ -203,7 +227,23 @@
             "content": [
               {
                 "type": "text",
-                "text": "The power of 2 is odd: one more 2 is needed."
+                "text": "Three odd primes have an odd sum, so "
+              },
+              {
+                "type": "inline_math",
+                "latex": "p=2"
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "q+r=48"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ],
             "mark_type": "M",
@@ -214,7 +254,47 @@
             "content": [
               {
                 "type": "text",
-                "text": "The power of 17 is odd: one more 17 is needed."
+                "text": "Pairs: "
+              },
+              {
+                "type": "inline_math",
+                "latex": "5+43"
+              },
+              {
+                "type": "text",
+                "text": ", "
+              },
+              {
+                "type": "inline_math",
+                "latex": "7+41"
+              },
+              {
+                "type": "text",
+                "text": ", "
+              },
+              {
+                "type": "inline_math",
+                "latex": "11+37"
+              },
+              {
+                "type": "text",
+                "text": ", "
+              },
+              {
+                "type": "inline_math",
+                "latex": "17+31"
+              },
+              {
+                "type": "text",
+                "text": ", "
+              },
+              {
+                "type": "inline_math",
+                "latex": "19+29"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ],
             "mark_type": "M",
@@ -224,8 +304,32 @@
             "position": 3,
             "content": [
               {
-                "type": "display_math",
-                "latex": "k=2\\times17=34"
+                "type": "text",
+                "text": "With a fixed sum the product is largest when "
+              },
+              {
+                "type": "inline_math",
+                "latex": "q"
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "r"
+              },
+              {
+                "type": "text",
+                "text": " are closest: "
+              },
+              {
+                "type": "inline_math",
+                "latex": "2\\times19\\times29=1102"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ],
             "mark_type": "A",
@@ -246,7 +350,7 @@
       "authored_by": "Claude",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": null
+      "review_notes": "Rewritten on 20 Dec 2026 (stage 3) and relabelled after an independent audit; needs re-approval before publishing."
     }
   },
   {
@@ -259,14 +363,14 @@
     "topic_code": "N1",
     "primary_outcome": "1.1",
     "title": "Lockers in a corridor",
-    "difficulty": 5,
+    "difficulty": 4,
     "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
     "stem": [
       {
         "type": "text",
-        "text": "A corridor has 100 closed lockers, numbered 1 to 100. Student 1 opens every locker. Student 2 changes every 2nd locker (closing it if open, opening it if closed). Student 3 changes every 3rd locker, and so on, until student 100 changes locker 100."
+        "text": "A corridor has 100 closed lockers, numbered 1 to 100. Student 1 opens every locker. Student 2 changes every 2nd locker (closing it if it is open, opening it if it is closed). Student 3 changes every 3rd locker, and so on, until student 100 changes locker 100."
       }
     ],
     "parts": [
@@ -298,7 +402,16 @@
             "content": [
               {
                 "type": "text",
-                "text": "Locker 36 is changed by student "
+                "text": "Which students change locker 36?"
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Student "
               },
               {
                 "type": "inline_math",
@@ -306,7 +419,7 @@
               },
               {
                 "type": "text",
-                "text": " exactly when "
+                "text": " changes locker 36 exactly when "
               },
               {
                 "type": "inline_math",
@@ -317,19 +430,6 @@
                 "text": " is a factor of 36."
               }
             ]
-          },
-          {
-            "stage": 2,
-            "content": [
-              {
-                "type": "inline_math",
-                "latex": "36=2^2\\times3^2"
-              },
-              {
-                "type": "text",
-                "text": ". List or count its factors."
-              }
-            ]
           }
         ],
         "solution": [
@@ -338,7 +438,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Factors: 1, 2, 3, 4, 6, 9, 12, 18, 36."
+                "text": "Locker 36 is changed by each student whose number is a factor of 36."
               }
             ],
             "mark_type": "M",
@@ -349,7 +449,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "9 times."
+                "text": "1, 2, 3, 4, 6, 9, 12, 18, 36: 9 times."
               }
             ],
             "mark_type": "A",
@@ -385,7 +485,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "A locker ends up open if it is changed an odd number of times."
+                "text": "A locker ends open when it has been changed an odd number of times."
               }
             ]
           },
@@ -394,7 +494,23 @@
             "content": [
               {
                 "type": "text",
-                "text": "Factors come in pairs, except when a number is a perfect square."
+                "text": "Factors come in pairs "
+              },
+              {
+                "type": "inline_math",
+                "latex": "k"
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\frac{n}{k}"
+              },
+              {
+                "type": "text",
+                "text": ". When can the number of factors be odd?"
               }
             ]
           }
@@ -405,7 +521,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Open lockers have an odd number of factors."
+                "text": "A locker ends open when it has an odd number of factors."
               }
             ],
             "mark_type": "M",
@@ -416,7 +532,39 @@
             "content": [
               {
                 "type": "text",
-                "text": "Only perfect squares have an odd number of factors."
+                "text": "Factors pair up as "
+              },
+              {
+                "type": "inline_math",
+                "latex": "k"
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\frac{n}{k}"
+              },
+              {
+                "type": "text",
+                "text": "; the count is odd only if one pair is a repeat, "
+              },
+              {
+                "type": "inline_math",
+                "latex": "k=\\frac{n}{k}"
+              },
+              {
+                "type": "text",
+                "text": ", so "
+              },
+              {
+                "type": "inline_math",
+                "latex": "n"
+              },
+              {
+                "type": "text",
+                "text": " is a perfect square."
               }
             ],
             "mark_type": "M",
@@ -427,7 +575,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "The squares 1, 4, 9, …, 100: 10 lockers."
+                "text": "1, 4, 9, …, 100: 10 lockers."
               }
             ],
             "mark_type": "A",
@@ -441,7 +589,7 @@
         "prompt": [
           {
             "type": "text",
-            "text": "Find the greatest number of times any one locker is changed."
+            "text": "How many lockers are changed exactly 3 times?"
           }
         ],
         "marks": 2,
@@ -450,8 +598,8 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "12",
-          "canonical_latex": "12",
+          "canonical_answer": "4",
+          "canonical_latex": "4",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
@@ -463,7 +611,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Look for numbers up to 100 with many small prime factors, such as 60, 72, 90 or 96."
+                "text": "From part (b), a number with an odd number of factors is a perfect square."
               }
             ]
           },
@@ -471,20 +619,40 @@
             "stage": 2,
             "content": [
               {
-                "type": "inline_math",
-                "latex": "60=2^2\\times3\\times5"
-              },
-              {
                 "type": "text",
-                "text": " has "
+                "text": "If "
               },
               {
                 "type": "inline_math",
-                "latex": "3\\times2\\times2"
+                "latex": "n=m^2"
               },
               {
                 "type": "text",
-                "text": " factors."
+                "text": " has exactly three factors 1, "
+              },
+              {
+                "type": "inline_math",
+                "latex": "m"
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "n"
+              },
+              {
+                "type": "text",
+                "text": ", what must "
+              },
+              {
+                "type": "inline_math",
+                "latex": "m"
+              },
+              {
+                "type": "text",
+                "text": " be?"
               }
             ]
           }
@@ -495,15 +663,31 @@
             "content": [
               {
                 "type": "text",
-                "text": "For example "
+                "text": "Exactly 3 factors means 1, "
               },
               {
                 "type": "inline_math",
-                "latex": "60"
+                "latex": "m"
               },
               {
                 "type": "text",
-                "text": ": 1, 2, 3, 4, 5, 6, 10, 12, 15, 20, 30, 60."
+                "text": " and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "m^2"
+              },
+              {
+                "type": "text",
+                "text": " only, so "
+              },
+              {
+                "type": "inline_math",
+                "latex": "m"
+              },
+              {
+                "type": "text",
+                "text": " is prime."
               }
             ],
             "mark_type": "M",
@@ -513,8 +697,12 @@
             "position": 2,
             "content": [
               {
+                "type": "inline_math",
+                "latex": "2^2,3^2,5^2,7^2"
+              },
+              {
                 "type": "text",
-                "text": "12 times (no number up to 100 has more factors)."
+                "text": ": 4 lockers."
               }
             ],
             "mark_type": "A",
@@ -535,7 +723,7 @@
       "authored_by": "Claude",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": null
+      "review_notes": "Rewritten on 20 Dec 2026 (stage 3) and relabelled after an independent audit; needs re-approval before publishing."
     }
   },
   {
@@ -864,7 +1052,7 @@
     "topic_code": "N1",
     "primary_outcome": "1.3",
     "title": "Multiply by minus two, add three",
-    "difficulty": 5,
+    "difficulty": 3,
     "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
@@ -879,210 +1067,13 @@
       },
       {
         "type": "text",
-        "text": " and then adds 3."
+        "text": " and then adds 3. Its output can be put back in as the next input."
       }
     ],
     "parts": [
       {
         "position": 1,
         "label": "a",
-        "prompt": [
-          {
-            "type": "text",
-            "text": "The input is "
-          },
-          {
-            "type": "inline_math",
-            "latex": "-4"
-          },
-          {
-            "type": "text",
-            "text": ". The output is put back in as a new input. Find the second output."
-          }
-        ],
-        "marks": 2,
-        "primary_outcome": "1.3",
-        "secondary_outcomes": [],
-        "response": {
-          "type": "numeric",
-          "comparison_mode": "exact_numeric",
-          "canonical_answer": "-19",
-          "canonical_latex": "-19",
-          "accepted_answers": [],
-          "absolute_tolerance": null,
-          "rounding_precision": null,
-          "unit": null
-        },
-        "hints": [
-          {
-            "stage": 1,
-            "content": [
-              {
-                "type": "text",
-                "text": "First output: "
-              },
-              {
-                "type": "inline_math",
-                "latex": "-2\\times(-4)+3"
-              },
-              {
-                "type": "text",
-                "text": "."
-              }
-            ]
-          },
-          {
-            "stage": 2,
-            "content": [
-              {
-                "type": "text",
-                "text": "Put 11 back in."
-              }
-            ]
-          }
-        ],
-        "solution": [
-          {
-            "position": 1,
-            "content": [
-              {
-                "type": "text",
-                "text": "First output "
-              },
-              {
-                "type": "inline_math",
-                "latex": "=8+3=11"
-              },
-              {
-                "type": "text",
-                "text": "."
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 1
-          },
-          {
-            "position": 2,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "-2\\times11+3=-19"
-              }
-            ],
-            "mark_type": "A",
-            "mark_value": 1
-          }
-        ]
-      },
-      {
-        "position": 2,
-        "label": "b",
-        "prompt": [
-          {
-            "type": "text",
-            "text": "A number is put through the machine twice and the final output is "
-          },
-          {
-            "type": "inline_math",
-            "latex": "-13"
-          },
-          {
-            "type": "text",
-            "text": ". Find the number."
-          }
-        ],
-        "marks": 3,
-        "primary_outcome": "1.3",
-        "secondary_outcomes": [],
-        "response": {
-          "type": "numeric",
-          "comparison_mode": "exact_numeric",
-          "canonical_answer": "-2.5",
-          "canonical_latex": "-2.5",
-          "accepted_answers": [],
-          "absolute_tolerance": null,
-          "rounding_precision": null,
-          "unit": null
-        },
-        "hints": [
-          {
-            "stage": 1,
-            "content": [
-              {
-                "type": "text",
-                "text": "Work backwards: undo "
-              },
-              {
-                "type": "inline_math",
-                "latex": "+3"
-              },
-              {
-                "type": "text",
-                "text": ", then undo "
-              },
-              {
-                "type": "inline_math",
-                "latex": "\\times(-2)"
-              },
-              {
-                "type": "text",
-                "text": ". Do this twice."
-              }
-            ]
-          },
-          {
-            "stage": 2,
-            "content": [
-              {
-                "type": "inline_math",
-                "latex": "(-13-3)\\div(-2)=8"
-              },
-              {
-                "type": "text",
-                "text": "."
-              }
-            ]
-          }
-        ],
-        "solution": [
-          {
-            "position": 1,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "(-13-3)\\div(-2)=8"
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 1
-          },
-          {
-            "position": 2,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "(8-3)\\div(-2)"
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 1
-          },
-          {
-            "position": 3,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "-2.5"
-              }
-            ],
-            "mark_type": "A",
-            "mark_value": 1
-          }
-        ]
-      },
-      {
-        "position": 3,
-        "label": "c",
         "prompt": [
           {
             "type": "text",
@@ -1108,11 +1099,19 @@
             "content": [
               {
                 "type": "text",
-                "text": "Solve "
+                "text": "Call the input "
               },
               {
                 "type": "inline_math",
-                "latex": "-2x+3=x"
+                "latex": "x"
+              },
+              {
+                "type": "text",
+                "text": ". The output is "
+              },
+              {
+                "type": "inline_math",
+                "latex": "-2x+3"
               },
               {
                 "type": "text",
@@ -1125,15 +1124,15 @@
             "content": [
               {
                 "type": "text",
-                "text": "Collect the "
+                "text": "Solve "
               },
               {
                 "type": "inline_math",
-                "latex": "x"
+                "latex": "-2x+3=x"
               },
               {
                 "type": "text",
-                "text": " terms."
+                "text": "."
               }
             ]
           }
@@ -1144,7 +1143,7 @@
             "content": [
               {
                 "type": "display_math",
-                "latex": "3=3x"
+                "latex": "-2x+3=x"
               }
             ],
             "mark_type": "M",
@@ -1156,6 +1155,207 @@
               {
                 "type": "display_math",
                 "latex": "x=1"
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
+      },
+      {
+        "position": 2,
+        "label": "b",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "The number 4 is put in, and the machine is used 10 times in a row. Find the final output."
+          }
+        ],
+        "marks": 3,
+        "primary_outcome": "1.3",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "3073",
+          "canonical_latex": "3073",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": null
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Work out the first few outputs, and subtract 1 (your answer to part (a)) from each."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Each time, the gap from 1 is multiplied by the same number."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Output "
+              },
+              {
+                "type": "inline_math",
+                "latex": "-1=-2x+2=-2\\times(\\text{input}-1)"
+              },
+              {
+                "type": "text",
+                "text": ": the gap from 1 is multiplied by "
+              },
+              {
+                "type": "inline_math",
+                "latex": "-2"
+              },
+              {
+                "type": "text",
+                "text": " each time."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "4 is 3 above 1; after 10 uses the gap is "
+              },
+              {
+                "type": "inline_math",
+                "latex": "3\\times(-2)^{10}=3\\times1024=3072"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 3,
+            "content": [
+              {
+                "type": "text",
+                "text": "Final output "
+              },
+              {
+                "type": "inline_math",
+                "latex": "=1+3072=3073"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
+      },
+      {
+        "position": 3,
+        "label": "c",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "A different number is put in, and the machine is used 5 times in a row. The final output is 49. Find the number that was put in."
+          }
+        ],
+        "marks": 2,
+        "primary_outcome": "1.3",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "-0.5",
+          "canonical_latex": "-0.5",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": null
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Use the gap from 1 again."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "After 5 uses the gap has been multiplied by "
+              },
+              {
+                "type": "inline_math",
+                "latex": "(-2)^5"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "inline_math",
+                "latex": "49-1=48=(-2)^5\\times(x-1)=-32(x-1)"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "inline_math",
+                "latex": "x-1=-1.5"
+              },
+              {
+                "type": "text",
+                "text": ", so "
+              },
+              {
+                "type": "inline_math",
+                "latex": "x=-0.5"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ],
             "mark_type": "A",
@@ -1176,7 +1376,7 @@
       "authored_by": "Claude",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": null
+      "review_notes": "Rewritten on 20 Dec 2026 (stage 3) and relabelled after an independent audit; needs re-approval before publishing."
     }
   },
   {
@@ -1188,15 +1388,23 @@
     "school_level": "secondary_1",
     "topic_code": "N1",
     "primary_outcome": "1.6",
-    "title": "Extreme values from inequalities",
-    "difficulty": 4,
+    "title": "Reciprocals of negative numbers",
+    "difficulty": 3,
     "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
     "stem": [
       {
         "type": "inline_math",
-        "latex": "a"
+        "latex": "n"
+      },
+      {
+        "type": "text",
+        "text": " is an integer with "
+      },
+      {
+        "type": "inline_math",
+        "latex": "-10\\le n\\le10"
       },
       {
         "type": "text",
@@ -1204,23 +1412,7 @@
       },
       {
         "type": "inline_math",
-        "latex": "b"
-      },
-      {
-        "type": "text",
-        "text": " are integers with "
-      },
-      {
-        "type": "inline_math",
-        "latex": "-5\\le a\\le3"
-      },
-      {
-        "type": "text",
-        "text": " and "
-      },
-      {
-        "type": "inline_math",
-        "latex": "-4\\le b\\le6"
+        "latex": "n\\ne0"
       },
       {
         "type": "text",
@@ -1234,11 +1426,19 @@
         "prompt": [
           {
             "type": "text",
-            "text": "Find the greatest possible value of "
+            "text": "Find the greatest negative value of "
           },
           {
             "type": "inline_math",
-            "latex": "a-b"
+            "latex": "n"
+          },
+          {
+            "type": "text",
+            "text": " for which "
+          },
+          {
+            "type": "inline_math",
+            "latex": "\\frac{1}{n}>-\\frac{1}{5}"
           },
           {
             "type": "text",
@@ -1251,8 +1451,8 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "7",
-          "canonical_latex": "7",
+          "canonical_answer": "-6",
+          "canonical_latex": "-6",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
@@ -1264,23 +1464,47 @@
             "content": [
               {
                 "type": "text",
-                "text": "Make "
+                "text": "Try "
               },
               {
                 "type": "inline_math",
-                "latex": "a"
+                "latex": "n=-4"
               },
               {
                 "type": "text",
-                "text": " as large as possible and "
+                "text": ", "
               },
               {
                 "type": "inline_math",
-                "latex": "b"
+                "latex": "-5"
               },
               {
                 "type": "text",
-                "text": " as small as possible."
+                "text": " and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "-6"
+              },
+              {
+                "type": "text",
+                "text": ", and compare each "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\frac{1}{n}"
+              },
+              {
+                "type": "text",
+                "text": " with "
+              },
+              {
+                "type": "inline_math",
+                "latex": "-0.2"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ]
           },
@@ -1288,12 +1512,32 @@
             "stage": 2,
             "content": [
               {
+                "type": "text",
+                "text": "For negative "
+              },
+              {
                 "type": "inline_math",
-                "latex": "3-(-4)"
+                "latex": "n"
               },
               {
                 "type": "text",
-                "text": "."
+                "text": ", "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\frac{1}{n}"
+              },
+              {
+                "type": "text",
+                "text": " gets closer to 0 as "
+              },
+              {
+                "type": "inline_math",
+                "latex": "n"
+              },
+              {
+                "type": "text",
+                "text": " gets further from 0."
               }
             ]
           }
@@ -1303,11 +1547,39 @@
             "position": 1,
             "content": [
               {
-                "type": "display_math",
-                "latex": "3-(-4)=7"
+                "type": "inline_math",
+                "latex": "-\\frac{1}{4}<-\\frac{1}{5}"
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "-\\frac{1}{5}"
+              },
+              {
+                "type": "text",
+                "text": " is not greater than itself, but "
+              },
+              {
+                "type": "inline_math",
+                "latex": "-\\frac{1}{6}>-\\frac{1}{5}"
+              },
+              {
+                "type": "text",
+                "text": ": "
+              },
+              {
+                "type": "inline_math",
+                "latex": "n=-6"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ],
-            "mark_type": "B",
+            "mark_type": "A",
             "mark_value": 1
           }
         ]
@@ -1318,15 +1590,23 @@
         "prompt": [
           {
             "type": "text",
-            "text": "Find the least possible value of "
+            "text": "How many values of "
           },
           {
             "type": "inline_math",
-            "latex": "ab"
+            "latex": "n"
           },
           {
             "type": "text",
-            "text": "."
+            "text": " satisfy "
+          },
+          {
+            "type": "inline_math",
+            "latex": "\\frac{1}{n}<\\frac{1}{4}"
+          },
+          {
+            "type": "text",
+            "text": "?"
           }
         ],
         "marks": 2,
@@ -1335,8 +1615,8 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "-30",
-          "canonical_latex": "-30",
+          "canonical_answer": "16",
+          "canonical_latex": "16",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
@@ -1348,23 +1628,15 @@
             "content": [
               {
                 "type": "text",
-                "text": "For a negative product, "
+                "text": "Deal with positive and negative values of "
               },
               {
                 "type": "inline_math",
-                "latex": "a"
+                "latex": "n"
               },
               {
                 "type": "text",
-                "text": " and "
-              },
-              {
-                "type": "inline_math",
-                "latex": "b"
-              },
-              {
-                "type": "text",
-                "text": " must have opposite signs."
+                "text": " separately."
               }
             ]
           },
@@ -1373,23 +1645,23 @@
             "content": [
               {
                 "type": "text",
-                "text": "Compare "
+                "text": "Is "
               },
               {
                 "type": "inline_math",
-                "latex": "-5\\times6"
+                "latex": "\\frac{1}{n}<\\frac{1}{4}"
               },
               {
                 "type": "text",
-                "text": " with "
+                "text": " true when "
               },
               {
                 "type": "inline_math",
-                "latex": "3\\times(-4)"
+                "latex": "n"
               },
               {
                 "type": "text",
-                "text": "."
+                "text": " is negative?"
               }
             ]
           }
@@ -1399,20 +1671,24 @@
             "position": 1,
             "content": [
               {
-                "type": "inline_math",
-                "latex": "-5\\times6=-30"
-              },
-              {
                 "type": "text",
-                "text": " and "
+                "text": "Every negative "
               },
               {
                 "type": "inline_math",
-                "latex": "3\\times(-4)=-12"
+                "latex": "n"
               },
               {
                 "type": "text",
-                "text": "."
+                "text": " works, because "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\frac{1}{n}"
+              },
+              {
+                "type": "text",
+                "text": " is then negative: 10 values."
               }
             ],
             "mark_type": "M",
@@ -1422,8 +1698,16 @@
             "position": 2,
             "content": [
               {
-                "type": "display_math",
-                "latex": "-30"
+                "type": "text",
+                "text": "Positive "
+              },
+              {
+                "type": "inline_math",
+                "latex": "n"
+              },
+              {
+                "type": "text",
+                "text": " must be more than 4: 5 to 10, 6 values. Total 16."
               }
             ],
             "mark_type": "A",
@@ -1437,15 +1721,23 @@
         "prompt": [
           {
             "type": "text",
-            "text": "Find the greatest possible value of "
+            "text": "How many values of "
           },
           {
             "type": "inline_math",
-            "latex": "a^2-b"
+            "latex": "n"
           },
           {
             "type": "text",
-            "text": "."
+            "text": " satisfy "
+          },
+          {
+            "type": "inline_math",
+            "latex": "-\\frac{1}{2}<\\frac{1}{n}<\\frac{1}{3}"
+          },
+          {
+            "type": "text",
+            "text": "?"
           }
         ],
         "marks": 2,
@@ -1454,8 +1746,8 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "29",
-          "canonical_latex": "29",
+          "canonical_answer": "15",
+          "canonical_latex": "15",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
@@ -1466,20 +1758,16 @@
             "stage": 1,
             "content": [
               {
-                "type": "inline_math",
-                "latex": "a^2"
-              },
-              {
                 "type": "text",
-                "text": " is largest when "
+                "text": "For positive "
               },
               {
                 "type": "inline_math",
-                "latex": "a"
+                "latex": "n"
               },
               {
                 "type": "text",
-                "text": " is furthest from 0."
+                "text": ", one of the two conditions is true automatically. Which one?"
               }
             ]
           },
@@ -1488,11 +1776,11 @@
             "content": [
               {
                 "type": "text",
-                "text": "Then subtract the smallest possible "
+                "text": "Do the same for negative "
               },
               {
                 "type": "inline_math",
-                "latex": "b"
+                "latex": "n"
               },
               {
                 "type": "text",
@@ -1507,23 +1795,31 @@
             "content": [
               {
                 "type": "text",
-                "text": "Largest "
+                "text": "Positive "
               },
               {
                 "type": "inline_math",
-                "latex": "a^2=(-5)^2=25"
+                "latex": "n"
               },
               {
                 "type": "text",
-                "text": "; smallest "
+                "text": ": only "
               },
               {
                 "type": "inline_math",
-                "latex": "b=-4"
+                "latex": "\\frac{1}{n}<\\frac{1}{3}"
               },
               {
                 "type": "text",
-                "text": "."
+                "text": " matters, so "
+              },
+              {
+                "type": "inline_math",
+                "latex": "n=4"
+              },
+              {
+                "type": "text",
+                "text": " to 10: 7 values."
               }
             ],
             "mark_type": "M",
@@ -1533,8 +1829,40 @@
             "position": 2,
             "content": [
               {
-                "type": "display_math",
-                "latex": "25-(-4)=29"
+                "type": "text",
+                "text": "Negative "
+              },
+              {
+                "type": "inline_math",
+                "latex": "n"
+              },
+              {
+                "type": "text",
+                "text": ": only "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\frac{1}{n}>-\\frac{1}{2}"
+              },
+              {
+                "type": "text",
+                "text": " matters, so "
+              },
+              {
+                "type": "inline_math",
+                "latex": "n=-3"
+              },
+              {
+                "type": "text",
+                "text": " to "
+              },
+              {
+                "type": "inline_math",
+                "latex": "-10"
+              },
+              {
+                "type": "text",
+                "text": ": 8 values. Total 15."
               }
             ],
             "mark_type": "A",
@@ -1555,7 +1883,7 @@
       "authored_by": "Claude",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": null
+      "review_notes": "Rewritten on 20 Dec 2026 (stage 3) and relabelled after an independent audit; needs re-approval before publishing."
     }
   },
   {
@@ -1567,23 +1895,27 @@
     "school_level": "secondary_1",
     "topic_code": "N1",
     "primary_outcome": "1.6",
-    "title": "Fractions between two fractions",
-    "difficulty": 4,
+    "title": "A narrow gap between two fractions",
+    "difficulty": 3,
     "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
     "stem": [
       {
+        "type": "text",
+        "text": "This question is about numbers that lie strictly between "
+      },
+      {
         "type": "inline_math",
-        "latex": "n"
+        "latex": "\\frac{5}{8}"
       },
       {
         "type": "text",
-        "text": " is a whole number with "
+        "text": " and "
       },
       {
         "type": "inline_math",
-        "latex": "\\frac{3}{7}<\\frac{n}{20}<\\frac{5}{9}"
+        "latex": "\\frac{2}{3}"
       },
       {
         "type": "text",
@@ -1597,29 +1929,39 @@
         "prompt": [
           {
             "type": "text",
-            "text": "How many possible values does "
+            "text": "Find the fraction with the smallest possible denominator that lies strictly between "
           },
           {
             "type": "inline_math",
-            "latex": "n"
+            "latex": "\\frac{5}{8}"
           },
           {
             "type": "text",
-            "text": " have?"
+            "text": " and "
+          },
+          {
+            "type": "inline_math",
+            "latex": "\\frac{2}{3}"
+          },
+          {
+            "type": "text",
+            "text": "."
           }
         ],
         "marks": 3,
         "primary_outcome": "1.6",
         "secondary_outcomes": [],
         "response": {
-          "type": "numeric",
-          "comparison_mode": "exact_numeric",
-          "canonical_answer": "3",
-          "canonical_latex": "3",
-          "accepted_answers": [],
-          "absolute_tolerance": null,
-          "rounding_precision": null,
-          "unit": null
+          "type": "algebraic_expression",
+          "comparison_mode": "symbolic_equivalence",
+          "canonical_expression": "7/11",
+          "canonical_latex": "\\frac{7}{11}",
+          "variables": [],
+          "domain_constraints": [],
+          "accepted_equivalents": [],
+          "checker_config": {
+            "form": "simplest_fraction"
+          }
         },
         "hints": [
           {
@@ -1627,15 +1969,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Multiply each part by 20 to find the range for "
-              },
-              {
-                "type": "inline_math",
-                "latex": "n"
-              },
-              {
-                "type": "text",
-                "text": "."
+                "text": "Write both fractions as decimals and try denominators 2, 3, 4, … in turn."
               }
             ]
           },
@@ -1643,8 +1977,20 @@
             "stage": 2,
             "content": [
               {
+                "type": "text",
+                "text": "For a denominator "
+              },
+              {
                 "type": "inline_math",
-                "latex": "\\frac{60}{7}\\approx8.57"
+                "latex": "d"
+              },
+              {
+                "type": "text",
+                "text": " you need a whole number strictly between "
+              },
+              {
+                "type": "inline_math",
+                "latex": "0.625d"
               },
               {
                 "type": "text",
@@ -1652,7 +1998,7 @@
               },
               {
                 "type": "inline_math",
-                "latex": "\\frac{100}{9}\\approx11.1"
+                "latex": "0.666\\ldots d"
               },
               {
                 "type": "text",
@@ -1666,8 +2012,32 @@
             "position": 1,
             "content": [
               {
-                "type": "display_math",
-                "latex": "\\frac{60}{7}<n<\\frac{100}{9}"
+                "type": "text",
+                "text": "For denominator "
+              },
+              {
+                "type": "inline_math",
+                "latex": "d"
+              },
+              {
+                "type": "text",
+                "text": " we need a whole number "
+              },
+              {
+                "type": "inline_math",
+                "latex": "k"
+              },
+              {
+                "type": "text",
+                "text": " with "
+              },
+              {
+                "type": "inline_math",
+                "latex": "0.625d<k<0.666\\ldots d"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ],
             "mark_type": "M",
@@ -1677,8 +2047,28 @@
             "position": 2,
             "content": [
               {
-                "type": "display_math",
-                "latex": "8.57\\ldots<n<11.1\\ldots"
+                "type": "inline_math",
+                "latex": "d=2"
+              },
+              {
+                "type": "text",
+                "text": " to 10 give none (for example "
+              },
+              {
+                "type": "inline_math",
+                "latex": "d=8"
+              },
+              {
+                "type": "text",
+                "text": ": between 5 and 5.33; "
+              },
+              {
+                "type": "inline_math",
+                "latex": "d=9"
+              },
+              {
+                "type": "text",
+                "text": ": between 5.625 and 6)."
               }
             ],
             "mark_type": "M",
@@ -1689,11 +2079,27 @@
             "content": [
               {
                 "type": "inline_math",
-                "latex": "n=9,10,11"
+                "latex": "d=11"
               },
               {
                 "type": "text",
-                "text": ": 3 values."
+                "text": ": between 6.875 and 7.33, so "
+              },
+              {
+                "type": "inline_math",
+                "latex": "k=7"
+              },
+              {
+                "type": "text",
+                "text": ". The fraction is "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\frac{7}{11}"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ],
             "mark_type": "A",
@@ -1706,12 +2112,24 @@
         "label": "b",
         "prompt": [
           {
+            "type": "inline_math",
+            "latex": "x"
+          },
+          {
             "type": "text",
-            "text": "Find the sum of all the possible values of "
+            "text": " is a whole number and "
           },
           {
             "type": "inline_math",
-            "latex": "n"
+            "latex": "\\frac{5}{8}<\\frac{9}{x}<\\frac{2}{3}"
+          },
+          {
+            "type": "text",
+            "text": ". Find "
+          },
+          {
+            "type": "inline_math",
+            "latex": "x"
           },
           {
             "type": "text",
@@ -1724,8 +2142,8 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "30",
-          "canonical_latex": "30",
+          "canonical_answer": "14",
+          "canonical_latex": "14",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
@@ -1737,7 +2155,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Use your values from part (a)."
+                "text": "Write both fractions with numerator 9."
               }
             ]
           },
@@ -1746,7 +2164,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Add them."
+                "text": "With the same numerator, a larger denominator means a smaller fraction."
               }
             ]
           }
@@ -1756,8 +2174,28 @@
             "position": 1,
             "content": [
               {
-                "type": "display_math",
-                "latex": "9+10+11"
+                "type": "inline_math",
+                "latex": "\\frac{5}{8}=\\frac{9}{14.4}"
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\frac{2}{3}=\\frac{9}{13.5}"
+              },
+              {
+                "type": "text",
+                "text": ", so "
+              },
+              {
+                "type": "inline_math",
+                "latex": "13.5<x<14.4"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ],
             "mark_type": "M",
@@ -1767,8 +2205,8 @@
             "position": 2,
             "content": [
               {
-                "type": "display_math",
-                "latex": "30"
+                "type": "inline_math",
+                "latex": "x=14"
               }
             ],
             "mark_type": "A",
@@ -1789,7 +2227,7 @@
       "authored_by": "Claude",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": null
+      "review_notes": "Rewritten on 20 Dec 2026 (stage 3) and relabelled after an independent audit; needs re-approval before publishing."
     }
   },
   {
@@ -1801,8 +2239,8 @@
     "school_level": "secondary_1",
     "topic_code": "N1",
     "primary_outcome": "1.6",
-    "title": "Pairs of integers",
-    "difficulty": 5,
+    "title": "A negative product, a positive sum",
+    "difficulty": 3,
     "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
@@ -1825,7 +2263,7 @@
       },
       {
         "type": "inline_math",
-        "latex": "-3\\le x<2"
+        "latex": "-4\\le x\\le4"
       },
       {
         "type": "text",
@@ -1833,7 +2271,23 @@
       },
       {
         "type": "inline_math",
-        "latex": "-1<y\\le4"
+        "latex": "-4\\le y\\le4"
+      },
+      {
+        "type": "text",
+        "text": ". Their product is negative, "
+      },
+      {
+        "type": "inline_math",
+        "latex": "xy<0"
+      },
+      {
+        "type": "text",
+        "text": ", and their sum is greater than 1, "
+      },
+      {
+        "type": "inline_math",
+        "latex": "x+y>1"
       },
       {
         "type": "text",
@@ -1864,8 +2318,8 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "1",
-          "canonical_latex": "1",
+          "canonical_answer": "6",
+          "canonical_latex": "6",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
@@ -1877,7 +2331,15 @@
             "content": [
               {
                 "type": "text",
-                "text": "List the possible values: "
+                "text": "What does "
+              },
+              {
+                "type": "inline_math",
+                "latex": "xy<0"
+              },
+              {
+                "type": "text",
+                "text": " tell you about the signs of "
               },
               {
                 "type": "inline_math",
@@ -1885,15 +2347,7 @@
               },
               {
                 "type": "text",
-                "text": " is from "
-              },
-              {
-                "type": "inline_math",
-                "latex": "-3"
-              },
-              {
-                "type": "text",
-                "text": " to 1 and "
+                "text": " and "
               },
               {
                 "type": "inline_math",
@@ -1901,7 +2355,7 @@
               },
               {
                 "type": "text",
-                "text": " is from 0 to 4."
+                "text": "?"
               }
             ]
           },
@@ -1910,47 +2364,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Take care: "
-              },
-              {
-                "type": "inline_math",
-                "latex": "x<2"
-              },
-              {
-                "type": "text",
-                "text": " means "
-              },
-              {
-                "type": "inline_math",
-                "latex": "x"
-              },
-              {
-                "type": "text",
-                "text": " cannot be 2, and "
-              },
-              {
-                "type": "inline_math",
-                "latex": "y>-1"
-              },
-              {
-                "type": "text",
-                "text": " means "
-              },
-              {
-                "type": "inline_math",
-                "latex": "y"
-              },
-              {
-                "type": "text",
-                "text": " cannot be "
-              },
-              {
-                "type": "inline_math",
-                "latex": "-1"
-              },
-              {
-                "type": "text",
-                "text": "."
+                "text": "How negative can the negative number be, if the sum must be at least 2?"
               }
             ]
           }
@@ -1961,19 +2375,19 @@
             "content": [
               {
                 "type": "text",
-                "text": "Largest "
+                "text": "One number is positive and the other negative; for "
               },
               {
                 "type": "inline_math",
-                "latex": "x=1"
+                "latex": "x-y"
               },
               {
                 "type": "text",
-                "text": ", smallest "
+                "text": " to be large, "
               },
               {
                 "type": "inline_math",
-                "latex": "y=0"
+                "latex": "x>0>y"
               },
               {
                 "type": "text",
@@ -1987,8 +2401,36 @@
             "position": 2,
             "content": [
               {
-                "type": "display_math",
-                "latex": "1-0=1"
+                "type": "inline_math",
+                "latex": "x+y\\ge2"
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "x\\le4"
+              },
+              {
+                "type": "text",
+                "text": " give "
+              },
+              {
+                "type": "inline_math",
+                "latex": "y\\ge-2"
+              },
+              {
+                "type": "text",
+                "text": ": "
+              },
+              {
+                "type": "inline_math",
+                "latex": "x-y=4-(-2)=6"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ],
             "mark_type": "A",
@@ -2019,8 +2461,8 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "-12",
-          "canonical_latex": "-12",
+          "canonical_answer": "-8",
+          "canonical_latex": "-8",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
@@ -2032,23 +2474,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "For a negative product use a negative "
-              },
-              {
-                "type": "inline_math",
-                "latex": "x"
-              },
-              {
-                "type": "text",
-                "text": " and a positive "
-              },
-              {
-                "type": "inline_math",
-                "latex": "y"
-              },
-              {
-                "type": "text",
-                "text": "."
+                "text": "The sum condition limits the size of the negative number."
               }
             ]
           },
@@ -2057,19 +2483,11 @@
             "content": [
               {
                 "type": "text",
-                "text": "Use the most negative "
+                "text": "The negative number is at least "
               },
               {
                 "type": "inline_math",
-                "latex": "x"
-              },
-              {
-                "type": "text",
-                "text": " and the largest "
-              },
-              {
-                "type": "inline_math",
-                "latex": "y"
+                "latex": "2-4"
               },
               {
                 "type": "text",
@@ -2083,20 +2501,16 @@
             "position": 1,
             "content": [
               {
-                "type": "inline_math",
-                "latex": "x=-3"
-              },
-              {
                 "type": "text",
-                "text": ", "
+                "text": "The negative number is at least "
               },
               {
                 "type": "inline_math",
-                "latex": "y=4"
+                "latex": "2-4=-2"
               },
               {
                 "type": "text",
-                "text": "."
+                "text": ", and the positive one is at most 4."
               }
             ],
             "mark_type": "M",
@@ -2106,8 +2520,16 @@
             "position": 2,
             "content": [
               {
-                "type": "display_math",
-                "latex": "-12"
+                "type": "text",
+                "text": "Least product "
+              },
+              {
+                "type": "inline_math",
+                "latex": "4\\times(-2)=-8"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ],
             "mark_type": "A",
@@ -2129,15 +2551,7 @@
           },
           {
             "type": "text",
-            "text": " have "
-          },
-          {
-            "type": "inline_math",
-            "latex": "x+y=0"
-          },
-          {
-            "type": "text",
-            "text": "?"
+            "text": " satisfy all the conditions?"
           }
         ],
         "marks": 3,
@@ -2146,8 +2560,8 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "4",
-          "canonical_latex": "4",
+          "canonical_answer": "6",
+          "canonical_latex": "6",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
@@ -2158,20 +2572,16 @@
             "stage": 1,
             "content": [
               {
-                "type": "inline_math",
-                "latex": "x+y=0"
-              },
-              {
                 "type": "text",
-                "text": " means "
+                "text": "Take "
               },
               {
                 "type": "inline_math",
-                "latex": "y=-x"
+                "latex": "x"
               },
               {
                 "type": "text",
-                "text": ". "
+                "text": " positive first and list the possible negative "
               },
               {
                 "type": "inline_math",
@@ -2179,11 +2589,11 @@
               },
               {
                 "type": "text",
-                "text": " is never negative, so "
+                "text": " for each "
               },
               {
                 "type": "inline_math",
-                "latex": "x\\le0"
+                "latex": "x"
               },
               {
                 "type": "text",
@@ -2196,7 +2606,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Check each "
+                "text": "The conditions treat "
               },
               {
                 "type": "inline_math",
@@ -2204,15 +2614,15 @@
               },
               {
                 "type": "text",
-                "text": " from "
+                "text": " and "
               },
               {
                 "type": "inline_math",
-                "latex": "-3"
+                "latex": "y"
               },
               {
                 "type": "text",
-                "text": " to 0."
+                "text": " in the same way."
               }
             ]
           }
@@ -2223,27 +2633,51 @@
             "content": [
               {
                 "type": "inline_math",
-                "latex": "y=-x"
+                "latex": "x=3"
               },
               {
                 "type": "text",
-                "text": " with "
+                "text": ": "
               },
               {
                 "type": "inline_math",
-                "latex": "0\\le y\\le4"
+                "latex": "y=-1"
               },
               {
                 "type": "text",
-                "text": ", so "
+                "text": ". "
               },
               {
                 "type": "inline_math",
-                "latex": "x\\le0"
+                "latex": "x=4"
               },
               {
                 "type": "text",
-                "text": "."
+                "text": ": "
+              },
+              {
+                "type": "inline_math",
+                "latex": "y=-1"
+              },
+              {
+                "type": "text",
+                "text": " or "
+              },
+              {
+                "type": "inline_math",
+                "latex": "-2"
+              },
+              {
+                "type": "text",
+                "text": ". ("
+              },
+              {
+                "type": "inline_math",
+                "latex": "x=1"
+              },
+              {
+                "type": "text",
+                "text": " or 2 is too small.)"
               }
             ],
             "mark_type": "M",
@@ -2254,39 +2688,15 @@
             "content": [
               {
                 "type": "text",
-                "text": "Pairs: "
+                "text": "That is 3 pairs with "
               },
               {
                 "type": "inline_math",
-                "latex": "(-3,3)"
+                "latex": "x"
               },
               {
                 "type": "text",
-                "text": ", "
-              },
-              {
-                "type": "inline_math",
-                "latex": "(-2,2)"
-              },
-              {
-                "type": "text",
-                "text": ", "
-              },
-              {
-                "type": "inline_math",
-                "latex": "(-1,1)"
-              },
-              {
-                "type": "text",
-                "text": ", "
-              },
-              {
-                "type": "inline_math",
-                "latex": "(0,0)"
-              },
-              {
-                "type": "text",
-                "text": "."
+                "text": " positive."
               }
             ],
             "mark_type": "M",
@@ -2296,8 +2706,24 @@
             "position": 3,
             "content": [
               {
-                "type": "display_math",
-                "latex": "4"
+                "type": "text",
+                "text": "Swapping "
+              },
+              {
+                "type": "inline_math",
+                "latex": "x"
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "y"
+              },
+              {
+                "type": "text",
+                "text": " gives 3 more: 6 pairs."
               }
             ],
             "mark_type": "A",
@@ -2318,7 +2744,7 @@
       "authored_by": "Claude",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": null
+      "review_notes": "Rewritten on 20 Dec 2026 (stage 3) and relabelled after an independent audit; needs re-approval before publishing."
     }
   },
   {
@@ -2330,12 +2756,17 @@
     "school_level": "secondary_1",
     "topic_code": "N1",
     "primary_outcome": "1.7",
-    "title": "Estimates and roundings",
+    "title": "Rounding twice",
     "difficulty": 4,
     "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
-    "stem": [],
+    "stem": [
+      {
+        "type": "text",
+        "text": "Rounding a number in two steps can give a different answer from rounding it once. In this question, a digit 5 is always rounded up."
+      }
+    ],
     "parts": [
       {
         "position": 1,
@@ -2343,15 +2774,7 @@
         "prompt": [
           {
             "type": "text",
-            "text": "By rounding each number to 1 significant figure, estimate "
-          },
-          {
-            "type": "inline_math",
-            "latex": "\\frac{\\sqrt{48.7\\times2.03}}{0.198}"
-          },
-          {
-            "type": "text",
-            "text": "."
+            "text": "A whole number is rounded to the nearest 10, and that answer is then rounded to the nearest 100. The result is 500. When the same number is rounded straight to the nearest 100, the result is 400. How many such whole numbers are there?"
           }
         ],
         "marks": 2,
@@ -2360,8 +2783,8 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "50",
-          "canonical_latex": "50",
+          "canonical_answer": "5",
+          "canonical_latex": "5",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
@@ -2373,7 +2796,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Round to 50, 2 and 0.2."
+                "text": "Rounded straight to the nearest 100 it is 400. What range does that give?"
               }
             ]
           },
@@ -2381,12 +2804,8 @@
             "stage": 2,
             "content": [
               {
-                "type": "inline_math",
-                "latex": "\\sqrt{50\\times2}=\\sqrt{100}"
-              },
-              {
                 "type": "text",
-                "text": "."
+                "text": "Which multiple of 10 rounds up to 500 while the number itself is below 450?"
               }
             ]
           }
@@ -2396,8 +2815,8 @@
             "position": 1,
             "content": [
               {
-                "type": "display_math",
-                "latex": "\\frac{\\sqrt{50\\times2}}{0.2}=\\frac{10}{0.2}"
+                "type": "text",
+                "text": "Straight rounding: the number is from 350 to 449. Two-step rounding: the nearest 10 must be 450, so the number is from 445 to 454."
               }
             ],
             "mark_type": "M",
@@ -2407,8 +2826,8 @@
             "position": 2,
             "content": [
               {
-                "type": "display_math",
-                "latex": "50"
+                "type": "text",
+                "text": "Both hold for 445 to 449: 5 numbers."
               }
             ],
             "mark_type": "A",
@@ -2422,7 +2841,7 @@
         "prompt": [
           {
             "type": "text",
-            "text": "Ali rounds 3.4467 to 2 decimal places, and then rounds his answer to 1 decimal place. Ben rounds 3.4467 straight to 1 decimal place. Find Ali's answer minus Ben's answer."
+            "text": "A number with 3 decimal places is rounded to 2 decimal places, and that answer is then rounded to 1 decimal place, giving 2.5. Rounded straight to 1 decimal place, the number gives 2.4. Find the smallest such number."
           }
         ],
         "marks": 2,
@@ -2431,8 +2850,8 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "0.1",
-          "canonical_latex": "0.1",
+          "canonical_answer": "2.445",
+          "canonical_latex": "2.445",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
@@ -2444,7 +2863,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Ali gets 3.45 first. What does 3.45 round to?"
+                "text": "What must the number be after rounding to 2 decimal places?"
               }
             ]
           },
@@ -2453,7 +2872,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Ben looks only at the hundredths digit of 3.4467."
+                "text": "It must round up to 2.5, but the number itself is less than 2.45."
               }
             ]
           }
@@ -2464,23 +2883,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Ali: "
-              },
-              {
-                "type": "inline_math",
-                "latex": "3.45\\to3.5"
-              },
-              {
-                "type": "text",
-                "text": ". Ben: "
-              },
-              {
-                "type": "inline_math",
-                "latex": "3.4467\\to3.4"
-              },
-              {
-                "type": "text",
-                "text": "."
+                "text": "After rounding to 2 decimal places it must be 2.45."
               }
             ],
             "mark_type": "M",
@@ -2490,8 +2893,8 @@
             "position": 2,
             "content": [
               {
-                "type": "display_math",
-                "latex": "3.5-3.4=0.1"
+                "type": "text",
+                "text": "The smallest number with 3 decimal places that rounds to 2.45 is 2.445."
               }
             ],
             "mark_type": "A",
@@ -2505,7 +2908,7 @@
         "prompt": [
           {
             "type": "text",
-            "text": "Find the smallest whole number that is 3500 when rounded to 2 significant figures."
+            "text": "A whole number is 3500 when rounded to 2 significant figures and 3460 when rounded to 3 significant figures. Find the largest possible value of the number."
           }
         ],
         "marks": 1,
@@ -2514,8 +2917,8 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "3450",
-          "canonical_latex": "3450",
+          "canonical_answer": "3464",
+          "canonical_latex": "3464",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
@@ -2527,7 +2930,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "2 significant figures here means rounding to the nearest hundred."
+                "text": "Write down the range for each rounding."
               }
             ]
           },
@@ -2536,7 +2939,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Which numbers round up to 3500?"
+                "text": "The number must be in both ranges."
               }
             ]
           }
@@ -2546,11 +2949,11 @@
             "position": 1,
             "content": [
               {
-                "type": "display_math",
-                "latex": "3450"
+                "type": "text",
+                "text": "3 s.f.: 3455 to 3464; 2 s.f.: 3450 to 3549. Largest: 3464."
               }
             ],
-            "mark_type": "B",
+            "mark_type": "A",
             "mark_value": 1
           }
         ]
@@ -2568,7 +2971,7 @@
       "authored_by": "Claude",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": null
+      "review_notes": "Rewritten on 20 Dec 2026 (stage 3) and relabelled after an independent audit; needs re-approval before publishing."
     }
   }
 ]

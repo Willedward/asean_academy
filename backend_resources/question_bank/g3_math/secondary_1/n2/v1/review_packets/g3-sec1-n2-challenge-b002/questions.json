@@ -8,8 +8,8 @@
     "school_level": "secondary_1",
     "topic_code": "N2",
     "primary_outcome": "2.1",
-    "title": "Linking two ratios with fractions",
-    "difficulty": 4,
+    "title": "A will that does not add up",
+    "difficulty": 3,
     "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
@@ -21,55 +21,39 @@
         "prompt": [
           {
             "type": "text",
-            "text": "Three numbers "
+            "text": "A will says that some gold coins are to be shared among three children: the eldest gets "
           },
           {
             "type": "inline_math",
-            "latex": "x"
+            "latex": "\\frac{1}{2}"
           },
           {
             "type": "text",
-            "text": ", "
+            "text": " of the coins, the middle child "
           },
           {
             "type": "inline_math",
-            "latex": "y"
+            "latex": "\\frac{1}{3}"
           },
           {
             "type": "text",
-            "text": " and "
+            "text": " and the youngest "
           },
           {
             "type": "inline_math",
-            "latex": "z"
+            "latex": "\\frac{1}{9}"
           },
           {
             "type": "text",
-            "text": " satisfy "
+            "text": ". These fractions do not add up to 1, so instead all the coins are shared in the ratio "
           },
           {
             "type": "inline_math",
-            "latex": "x:y=\\frac{2}{3}:\\frac{3}{4}"
+            "latex": "\\frac{1}{2}:\\frac{1}{3}:\\frac{1}{9}"
           },
           {
             "type": "text",
-            "text": " and "
-          },
-          {
-            "type": "inline_math",
-            "latex": "y:z=1.5:2"
-          },
-          {
-            "type": "text",
-            "text": ". Their sum is 116. Find "
-          },
-          {
-            "type": "inline_math",
-            "latex": "z"
-          },
-          {
-            "type": "text",
-            "text": "."
+            "text": ". The youngest child then gets 4 more coins than the will said. How many coins are there?"
           }
         ],
         "marks": 5,
@@ -78,8 +62,8 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "48",
-          "canonical_latex": "48",
+          "canonical_answer": "612",
+          "canonical_latex": "612",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
@@ -91,23 +75,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Write each ratio with whole numbers: "
-              },
-              {
-                "type": "inline_math",
-                "latex": "x:y=8:9"
-              },
-              {
-                "type": "text",
-                "text": " and "
-              },
-              {
-                "type": "inline_math",
-                "latex": "y:z=3:4"
-              },
-              {
-                "type": "text",
-                "text": "."
+                "text": "Write the ratio with whole numbers. What fraction of the coins does the youngest get now?"
               }
             ]
           },
@@ -116,31 +84,15 @@
             "content": [
               {
                 "type": "text",
-                "text": "Make the "
+                "text": "Compare that fraction with "
               },
               {
                 "type": "inline_math",
-                "latex": "y"
+                "latex": "\\frac{1}{9}"
               },
               {
                 "type": "text",
-                "text": " terms match: "
-              },
-              {
-                "type": "inline_math",
-                "latex": "y:z=9:12"
-              },
-              {
-                "type": "text",
-                "text": ", so "
-              },
-              {
-                "type": "inline_math",
-                "latex": "x:y:z=8:9:12"
-              },
-              {
-                "type": "text",
-                "text": "."
+                "text": ". The difference is 4 coins."
               }
             ]
           }
@@ -150,12 +102,16 @@
             "position": 1,
             "content": [
               {
+                "type": "text",
+                "text": "Multiply by 18: "
+              },
+              {
                 "type": "inline_math",
-                "latex": "x:y=8:9"
+                "latex": "\\frac{1}{2}:\\frac{1}{3}:\\frac{1}{9}=9:6:2"
               },
               {
                 "type": "text",
-                "text": " (multiply by 12)."
+                "text": ", which is 17 parts."
               }
             ],
             "mark_type": "M",
@@ -165,8 +121,20 @@
             "position": 2,
             "content": [
               {
+                "type": "text",
+                "text": "The youngest gets "
+              },
+              {
                 "type": "inline_math",
-                "latex": "y:z=3:4=9:12"
+                "latex": "\\frac{2}{17}"
+              },
+              {
+                "type": "text",
+                "text": " of the coins instead of "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\frac{1}{9}"
               },
               {
                 "type": "text",
@@ -180,12 +148,8 @@
             "position": 3,
             "content": [
               {
-                "type": "inline_math",
-                "latex": "x:y:z=8:9:12"
-              },
-              {
-                "type": "text",
-                "text": ", 29 parts in all."
+                "type": "display_math",
+                "latex": "\\frac{2}{17}-\\frac{1}{9}=\\frac{18-17}{153}=\\frac{1}{153}"
               }
             ],
             "mark_type": "M",
@@ -196,15 +160,15 @@
             "content": [
               {
                 "type": "text",
-                "text": "One part is "
+                "text": "So "
               },
               {
                 "type": "inline_math",
-                "latex": "116\\div29=4"
+                "latex": "\\frac{1}{153}"
               },
               {
                 "type": "text",
-                "text": "."
+                "text": " of the coins is 4 coins."
               }
             ],
             "mark_type": "M",
@@ -214,8 +178,12 @@
             "position": 5,
             "content": [
               {
-                "type": "display_math",
-                "latex": "z=12\\times4=48"
+                "type": "inline_math",
+                "latex": "153\\times4=612"
+              },
+              {
+                "type": "text",
+                "text": " coins."
               }
             ],
             "mark_type": "A",
@@ -236,7 +204,7 @@
       "authored_by": "Claude",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": null
+      "review_notes": "Rewritten on 20 Dec 2026 (stage 3) and relabelled after an independent audit; needs re-approval before publishing."
     }
   },
   {
@@ -409,8 +377,8 @@
     "school_level": "secondary_1",
     "topic_code": "N2",
     "primary_outcome": "2.3",
-    "title": "Swapping a ratio round",
-    "difficulty": 4,
+    "title": "Adding beads again and again",
+    "difficulty": 3,
     "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
@@ -422,182 +390,15 @@
         "prompt": [
           {
             "type": "text",
-            "text": "Amir and Bala share some money in the ratio "
+            "text": "A box holds red and blue beads in the ratio "
           },
           {
             "type": "inline_math",
-            "latex": "7:5"
+            "latex": "3:7"
           },
           {
             "type": "text",
-            "text": ". Amir then gives Bala $18, and the ratio of Amir's money to Bala's becomes "
-          },
-          {
-            "type": "inline_math",
-            "latex": "5:7"
-          },
-          {
-            "type": "text",
-            "text": ". How much money did Amir have at first?"
-          }
-        ],
-        "marks": 4,
-        "primary_outcome": "2.3",
-        "secondary_outcomes": [],
-        "response": {
-          "type": "numeric",
-          "comparison_mode": "exact_numeric",
-          "canonical_answer": "63",
-          "canonical_latex": "63",
-          "accepted_answers": [],
-          "absolute_tolerance": null,
-          "rounding_precision": null,
-          "unit": {
-            "canonical": "$",
-            "accepted": [
-              "$"
-            ],
-            "required": false
-          }
-        },
-        "hints": [
-          {
-            "stage": 1,
-            "content": [
-              {
-                "type": "text",
-                "text": "Let Amir have "
-              },
-              {
-                "type": "inline_math",
-                "latex": "7k"
-              },
-              {
-                "type": "text",
-                "text": " and Bala "
-              },
-              {
-                "type": "inline_math",
-                "latex": "5k"
-              },
-              {
-                "type": "text",
-                "text": "."
-              }
-            ]
-          },
-          {
-            "stage": 2,
-            "content": [
-              {
-                "type": "text",
-                "text": "Solve "
-              },
-              {
-                "type": "inline_math",
-                "latex": "7(7k-18)=5(5k+18)"
-              },
-              {
-                "type": "text",
-                "text": "."
-              }
-            ]
-          }
-        ],
-        "solution": [
-          {
-            "position": 1,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "\\frac{7k-18}{5k+18}=\\frac{5}{7}"
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 1
-          },
-          {
-            "position": 2,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "49k-126=25k+90"
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 1
-          },
-          {
-            "position": 3,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "k=9"
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 1
-          },
-          {
-            "position": 4,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "7\\times9=63"
-              }
-            ],
-            "mark_type": "A",
-            "mark_value": 1
-          }
-        ]
-      }
-    ],
-    "total_marks": 4,
-    "assets": [],
-    "provenance": {
-      "authoring_method": "original_generated",
-      "style_references": [
-        "Approved December maths pilot",
-        "Singapore Sec 2 Express end-of-year paper style (structure only; no items copied)"
-      ],
-      "created_at": "2026-12-15T00:00:00Z",
-      "authored_by": "Claude",
-      "reviewed_at": null,
-      "reviewed_by": null,
-      "review_notes": null
-    }
-  },
-  {
-    "schema_version": "1.0.0",
-    "revision": 1,
-    "stable_key": "n2-l5-008",
-    "bank_key": "g3-sec1-n2-v1",
-    "curriculum_version": "g3_math_v1_draft",
-    "school_level": "secondary_1",
-    "topic_code": "N2",
-    "primary_outcome": "2.3",
-    "title": "Red and blue counters",
-    "difficulty": 5,
-    "calculator_allowed": false,
-    "question_type": "structured",
-    "status": "draft",
-    "stem": [],
-    "parts": [
-      {
-        "position": 1,
-        "label": null,
-        "prompt": [
-          {
-            "type": "text",
-            "text": "A bag holds red and blue counters in the ratio "
-          },
-          {
-            "type": "inline_math",
-            "latex": "4:5"
-          },
-          {
-            "type": "text",
-            "text": ". One quarter of the red counters are taken out and 10 blue counters are put in. The ratio of red to blue counters is now "
+            "text": ". Some red beads and the same number of blue beads are added, and the ratio of red to blue becomes "
           },
           {
             "type": "inline_math",
@@ -605,7 +406,7 @@
           },
           {
             "type": "text",
-            "text": ". How many red counters must now be put in to make the ratio of red to blue "
+            "text": ". This is then repeated: each time, the same number of red beads and the same number of blue beads as the first time are added. Counting the first time, after how many additions is the ratio of red to blue first greater than "
           },
           {
             "type": "inline_math",
@@ -622,8 +423,8 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "10",
-          "canonical_latex": "10",
+          "canonical_answer": "6",
+          "canonical_latex": "6",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
@@ -635,23 +436,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Let there be "
-              },
-              {
-                "type": "inline_math",
-                "latex": "4k"
-              },
-              {
-                "type": "text",
-                "text": " red and "
-              },
-              {
-                "type": "inline_math",
-                "latex": "5k"
-              },
-              {
-                "type": "text",
-                "text": " blue at first. After the changes there are "
+                "text": "Call the beads "
               },
               {
                 "type": "inline_math",
@@ -663,11 +448,35 @@
               },
               {
                 "type": "inline_math",
-                "latex": "5k+10"
+                "latex": "7k"
               },
               {
                 "type": "text",
-                "text": " blue."
+                "text": " blue, and the number added each time "
+              },
+              {
+                "type": "inline_math",
+                "latex": "x"
+              },
+              {
+                "type": "text",
+                "text": ". How is "
+              },
+              {
+                "type": "inline_math",
+                "latex": "x"
+              },
+              {
+                "type": "text",
+                "text": " related to "
+              },
+              {
+                "type": "inline_math",
+                "latex": "k"
+              },
+              {
+                "type": "text",
+                "text": "?"
               }
             ]
           },
@@ -676,19 +485,27 @@
             "content": [
               {
                 "type": "text",
-                "text": "Solve "
+                "text": "Write the ratio after "
               },
               {
                 "type": "inline_math",
-                "latex": "2(3k)=5k+10"
+                "latex": "n"
               },
               {
                 "type": "text",
-                "text": ", then work out how many red counters are needed for "
+                "text": " additions in terms of "
               },
               {
                 "type": "inline_math",
-                "latex": "2:3"
+                "latex": "k"
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "n"
               },
               {
                 "type": "text",
@@ -702,8 +519,20 @@
             "position": 1,
             "content": [
               {
-                "type": "display_math",
-                "latex": "2\\times3k=5k+10\\;\\Rightarrow\\;k=10"
+                "type": "inline_math",
+                "latex": "2(3k+x)=7k+x"
+              },
+              {
+                "type": "text",
+                "text": ", so "
+              },
+              {
+                "type": "inline_math",
+                "latex": "x=k"
+              },
+              {
+                "type": "text",
+                "text": ": each addition is one unit of each colour."
               }
             ],
             "mark_type": "M",
@@ -714,7 +543,31 @@
             "content": [
               {
                 "type": "text",
-                "text": "Now there are 30 red and 60 blue."
+                "text": "After "
+              },
+              {
+                "type": "inline_math",
+                "latex": "n"
+              },
+              {
+                "type": "text",
+                "text": " additions: red "
+              },
+              {
+                "type": "inline_math",
+                "latex": "(3+n)k"
+              },
+              {
+                "type": "text",
+                "text": ", blue "
+              },
+              {
+                "type": "inline_math",
+                "latex": "(7+n)k"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ],
             "mark_type": "M",
@@ -724,8 +577,28 @@
             "position": 3,
             "content": [
               {
-                "type": "display_math",
-                "latex": "\\frac{30+x}{60}=\\frac{2}{3}"
+                "type": "inline_math",
+                "latex": "\\frac{3+n}{7+n}=\\frac{2}{3}"
+              },
+              {
+                "type": "text",
+                "text": " when "
+              },
+              {
+                "type": "inline_math",
+                "latex": "9+3n=14+2n"
+              },
+              {
+                "type": "text",
+                "text": ", that is "
+              },
+              {
+                "type": "inline_math",
+                "latex": "n=5"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ],
             "mark_type": "M",
@@ -735,8 +608,16 @@
             "position": 4,
             "content": [
               {
-                "type": "display_math",
-                "latex": "x=10"
+                "type": "text",
+                "text": "After 5 additions the ratio is exactly "
+              },
+              {
+                "type": "inline_math",
+                "latex": "2:3"
+              },
+              {
+                "type": "text",
+                "text": ", so it is first greater after 6 additions."
               }
             ],
             "mark_type": "A",
@@ -757,7 +638,178 @@
       "authored_by": "Claude",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": null
+      "review_notes": "Rewritten on 20 Dec 2026 (stage 3) and relabelled after an independent audit; needs re-approval before publishing."
+    }
+  },
+  {
+    "schema_version": "1.0.0",
+    "revision": 1,
+    "stable_key": "n2-l5-008",
+    "bank_key": "g3-sec1-n2-v1",
+    "curriculum_version": "g3_math_v1_draft",
+    "school_level": "secondary_1",
+    "topic_code": "N2",
+    "primary_outcome": "2.3",
+    "title": "Two candles",
+    "difficulty": 3,
+    "calculator_allowed": false,
+    "question_type": "structured",
+    "status": "draft",
+    "stem": [],
+    "parts": [
+      {
+        "position": 1,
+        "label": null,
+        "prompt": [
+          {
+            "type": "text",
+            "text": "Two candles are the same length. The first burns away completely in 4 hours and the second in 6 hours, each burning at a steady rate. They are lit at the same time. After how many hours is the length of the second candle twice the length of the first?"
+          }
+        ],
+        "marks": 4,
+        "primary_outcome": "2.3",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "3",
+          "canonical_latex": "3",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": {
+            "canonical": "hours",
+            "accepted": [
+              "hours"
+            ],
+            "required": false
+          }
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "You do not need the actual length. Think of each length as a fraction of the starting length."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "After "
+              },
+              {
+                "type": "inline_math",
+                "latex": "t"
+              },
+              {
+                "type": "text",
+                "text": " hours, the first candle has "
+              },
+              {
+                "type": "inline_math",
+                "latex": "1-\\frac{t}{4}"
+              },
+              {
+                "type": "text",
+                "text": " of its length left."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "After "
+              },
+              {
+                "type": "inline_math",
+                "latex": "t"
+              },
+              {
+                "type": "text",
+                "text": " hours the lengths left are "
+              },
+              {
+                "type": "inline_math",
+                "latex": "1-\\frac{t}{4}"
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "1-\\frac{t}{6}"
+              },
+              {
+                "type": "text",
+                "text": " of the starting length."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "display_math",
+                "latex": "1-\\frac{t}{6}=2\\left(1-\\frac{t}{4}\\right)=2-\\frac{t}{2}"
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 3,
+            "content": [
+              {
+                "type": "display_math",
+                "latex": "\\frac{t}{2}-\\frac{t}{6}=1,\\quad\\frac{t}{3}=1"
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 4,
+            "content": [
+              {
+                "type": "inline_math",
+                "latex": "t=3"
+              },
+              {
+                "type": "text",
+                "text": " hours"
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
+      }
+    ],
+    "total_marks": 4,
+    "assets": [],
+    "provenance": {
+      "authoring_method": "original_generated",
+      "style_references": [
+        "Approved December maths pilot",
+        "Singapore Sec 2 Express end-of-year paper style (structure only; no items copied)"
+      ],
+      "created_at": "2026-12-15T00:00:00Z",
+      "authored_by": "Claude",
+      "reviewed_at": null,
+      "reviewed_by": null,
+      "review_notes": "Rewritten on 20 Dec 2026 (stage 3) and relabelled after an independent audit; needs re-approval before publishing."
     }
   }
 ]

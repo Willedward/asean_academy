@@ -7,23 +7,39 @@
   "school_level": "secondary_2",
   "topic_code": "N2",
   "primary_outcome": "2.4",
-  "title": "A trail in a park",
-  "difficulty": 4,
+  "title": "Two unusual map scales",
+  "difficulty": 3,
   "calculator_allowed": false,
   "question_type": "structured",
   "status": "draft",
   "stem": [
     {
       "type": "text",
-      "text": "A park has an actual area of 3 km². On a map with scale "
+      "text": "On map "
     },
     {
       "type": "inline_math",
-      "latex": "1:n"
+      "latex": "P"
     },
     {
       "type": "text",
-      "text": ", the park has an area of 12 cm²."
+      "text": ", the number of km² that 1 cm² stands for is equal to the number of km that 4 cm stands for. On map "
+    },
+    {
+      "type": "inline_math",
+      "latex": "Q"
+    },
+    {
+      "type": "text",
+      "text": ", the number of km² that 1 cm² stands for is equal to the number of km that 1 cm on map "
+    },
+    {
+      "type": "inline_math",
+      "latex": "P"
+    },
+    {
+      "type": "text",
+      "text": " stands for."
     }
   ],
   "parts": [
@@ -33,7 +49,23 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Find "
+          "text": "The scale of map "
+        },
+        {
+          "type": "inline_math",
+          "latex": "Q"
+        },
+        {
+          "type": "text",
+          "text": " is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "1:n"
+        },
+        {
+          "type": "text",
+          "text": ". Find "
         },
         {
           "type": "inline_math",
@@ -50,8 +82,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "50000",
-        "canonical_latex": "50\\,000",
+        "canonical_answer": "200000",
+        "canonical_latex": "200000",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -63,7 +95,23 @@
           "content": [
             {
               "type": "text",
-              "text": "Find the actual area that 1 cm² on the map stands for."
+              "text": "Suppose 1 cm on map "
+            },
+            {
+              "type": "inline_math",
+              "latex": "P"
+            },
+            {
+              "type": "text",
+              "text": " stands for "
+            },
+            {
+              "type": "inline_math",
+              "latex": "k"
+            },
+            {
+              "type": "text",
+              "text": " km. What does 1 cm² stand for?"
             }
           ]
         },
@@ -72,23 +120,31 @@
           "content": [
             {
               "type": "text",
-              "text": "1 cm² stands for "
+              "text": "For map "
             },
             {
               "type": "inline_math",
-              "latex": "0.25"
+              "latex": "P"
             },
             {
               "type": "text",
-              "text": " km², so 1 cm stands for "
+              "text": ", "
             },
             {
               "type": "inline_math",
-              "latex": "\\sqrt{0.25}"
+              "latex": "k^2=4k"
             },
             {
               "type": "text",
-              "text": " km."
+              "text": ". Then do the same for map "
+            },
+            {
+              "type": "inline_math",
+              "latex": "Q"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         }
@@ -101,15 +157,47 @@
           "content": [
             {
               "type": "text",
-              "text": "1 cm² stands for "
+              "text": "If 1 cm on "
             },
             {
               "type": "inline_math",
-              "latex": "3\\div12=0.25"
+              "latex": "P"
             },
             {
               "type": "text",
-              "text": " km²."
+              "text": " stands for "
+            },
+            {
+              "type": "inline_math",
+              "latex": "k"
+            },
+            {
+              "type": "text",
+              "text": " km, then 1 cm² stands for "
+            },
+            {
+              "type": "inline_math",
+              "latex": "k^2"
+            },
+            {
+              "type": "text",
+              "text": " km², so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "k^2=4k"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "k=4"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -120,23 +208,39 @@
           "content": [
             {
               "type": "text",
-              "text": "1 cm stands for "
+              "text": "If 1 cm on "
             },
             {
               "type": "inline_math",
-              "latex": "0.5"
+              "latex": "Q"
             },
             {
               "type": "text",
-              "text": " km "
+              "text": " stands for "
             },
             {
               "type": "inline_math",
-              "latex": "=50\\,000"
+              "latex": "m"
             },
             {
               "type": "text",
-              "text": " cm."
+              "text": " km, then "
+            },
+            {
+              "type": "inline_math",
+              "latex": "m^2=4"
+            },
+            {
+              "type": "text",
+              "text": ", so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "m=2"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -146,8 +250,24 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "n=50\\,000"
+              "type": "text",
+              "text": "2 km "
+            },
+            {
+              "type": "inline_math",
+              "latex": "=200\\,000"
+            },
+            {
+              "type": "text",
+              "text": " cm, so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "n=200\\,000"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         }
@@ -159,7 +279,23 @@
       "prompt": [
         {
           "type": "text",
-          "text": "A trail through the park is 8 cm long on the map. Wei Ling jogs along the whole trail at a steady 10 km/h. How many minutes does she take?"
+          "text": "A lake has an area of 2.5 cm² on map "
+        },
+        {
+          "type": "inline_math",
+          "latex": "P"
+        },
+        {
+          "type": "text",
+          "text": ". Find its area on map "
+        },
+        {
+          "type": "inline_math",
+          "latex": "Q"
+        },
+        {
+          "type": "text",
+          "text": ", in cm²."
         }
       ],
       "marks": 2,
@@ -168,15 +304,15 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "24",
-        "canonical_latex": "24",
+        "canonical_answer": "10",
+        "canonical_latex": "10",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
         "unit": {
-          "canonical": "min",
+          "canonical": "cm²",
           "accepted": [
-            "min"
+            "cm²"
           ],
           "required": false
         }
@@ -187,7 +323,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Find the actual length of the trail in km."
+              "text": "Find the actual area of the lake first."
             }
           ]
         },
@@ -196,15 +332,23 @@
           "content": [
             {
               "type": "text",
-              "text": "Time = distance "
+              "text": "On map "
             },
             {
               "type": "inline_math",
-              "latex": "\\div"
+              "latex": "P"
             },
             {
               "type": "text",
-              "text": " speed. Change hours to minutes."
+              "text": ", 1 cm² stands for 16 km². What does 1 cm² stand for on map "
+            },
+            {
+              "type": "inline_math",
+              "latex": "Q"
+            },
+            {
+              "type": "text",
+              "text": "?"
             }
           ]
         }
@@ -217,15 +361,15 @@
           "content": [
             {
               "type": "text",
-              "text": "The trail is "
+              "text": "Actual area "
             },
             {
               "type": "inline_math",
-              "latex": "8\\times0.5=4"
+              "latex": "=2.5\\times16=40"
             },
             {
               "type": "text",
-              "text": " km."
+              "text": " km²."
             }
           ]
         },
@@ -235,12 +379,24 @@
           "mark_value": 1,
           "content": [
             {
+              "type": "text",
+              "text": "On "
+            },
+            {
               "type": "inline_math",
-              "latex": "4\\div10=0.4"
+              "latex": "Q"
             },
             {
               "type": "text",
-              "text": " h, which is 24 minutes."
+              "text": ", 1 cm² stands for 4 km², so the lake is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "40\\div4=10"
+            },
+            {
+              "type": "text",
+              "text": " cm²."
             }
           ]
         }
@@ -259,6 +415,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten on 20 Dec 2026 (stage 3); difficulty 3 after independent audit; needs re-approval before publishing again."
   }
 }

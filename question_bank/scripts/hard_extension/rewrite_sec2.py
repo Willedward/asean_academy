@@ -612,6 +612,116 @@ _third_keys = {entry[1] for entry in THIRD}
 REWRITES[:] = [entry for entry in REWRITES if entry[1] not in _third_keys] + THIRD
 TOPICS_OVERRIDE["s2-l5-786"] = (["S2", "N7"], ["2.2", "7.6"])
 
+# ================================================================== Fourth pass (20 Dec 2026):
+# written by the main session to the strict bar after two helper passes stayed overrated.
+FOURTH = []
+
+def dec(x):
+    x = F(x)
+    s = f"{float(x):.10f}".rstrip("0").rstrip(".")
+    assert F(s) == x, (s, x)
+    return s
+
+
+# ------------------------------------------------------------------ s2-l5-786 (d5): swapping balls
+def swap_ok(n):
+    if n % 4 or n % 6:
+        return None
+    red, blue = n // 4, n // 6
+    x = F(2 * red - blue, 3)  # blue + x = 2(red - x)
+    return x if x.denominator == 1 and 0 < x < red else None
+
+n786 = min(n for n in range(1, 1000) if swap_ok(n))
+x786 = int(swap_ok(n786))
+red786, white786 = n786 // 4 - x786, n786 - n786 // 4 - n786 // 6
+w786 = one(w for w in range(0, white786 + 1) if red786 + w == white786 - w)
+FOURTH.append(("s2", "s2-l5-786", "Swapping balls in a bag",
+    r"A bag contains \(n\) balls, which are red, blue or white. One ball is taken at random. The probability that it is red is \(\frac{1}{4}\) and the probability that it is blue is \(\frac{1}{6}\). Some red balls are then taken out and the same number of blue balls are put in. Now a blue ball is twice as likely as a red ball.",
+    [part("a", r"Find the smallest possible value of \(n\).", 3, "2.2", num(str(n786)),
+          [r"There are \(\frac{n}{4}\) red and \(\frac{n}{6}\) blue balls. Let \(x\) red balls be swapped for blue ones.",
+           r"\(\frac{n}{6}+x=2\left(\frac{n}{4}-x\right)\) gives \(x\) in terms of \(n\). Every count must be a whole number."],
+          [("M", 1, r"$$\frac{n}{6}+x=2\left(\frac{n}{4}-x\right)\;\Rightarrow\;3x=\frac{n}{3},\quad x=\frac{n}{9}$$"),
+           ("M", 1, r"\(\frac{n}{4}\), \(\frac{n}{6}\) and \(\frac{n}{9}\) must all be whole numbers, so \(n\) is a multiple of 4, 6 and 9."),
+           ("A", 1, r"Smallest \(n=36\).")], "12"),
+     part("b", r"For this smallest bag, after the swap, some white balls are painted red. Now a red ball and a white ball are equally likely. How many white balls are painted?", 3, "2.2", num(str(w786)),
+          [r"Work out how many balls of each colour there are after the swap.",
+           r"Painting \(w\) white balls red adds \(w\) to the red count and takes \(w\) from the white count."],
+          [("M", 1, r"\(x=4\): red \(9-4=5\), blue \(6+4=10\), white \(36-9-6=21\)."),
+           ("M", 1, r"$$5+w=21-w$$"),
+           ("A", 1, r"$$w=8$$")], "16")],
+    [n786, w786], False))
+
+# ------------------------------------------------------------------ n2-l5-760 (d5): a park on three maps
+km2_per_cm2_A = F(20000, 100000) ** 2      # 1 cm on map A is 0.2 km
+km2_per_cm2_B = F(1, 4)                     # given
+park = one(F(p, 10) for p in range(1, 1000) if F(p, 10) / km2_per_cm2_A - F(p, 10) / km2_per_cm2_B == 42)
+km_per_cm_B = F(1, 2)
+area_B = park / km2_per_cm2_B
+wB = one(F(w, 10) for w in range(1, 1000) if 2 * F(w, 10) ** 2 == area_B)
+perim_km = 2 * (wB + 2 * wB) * km_per_cm_B
+perim_3 = 2 * (wB + 2 * wB) - 4
+n760 = perim_km / perim_3 * 100000
+FOURTH.append(("n2", "n2-l5-760", "A park on three maps",
+    r"Map A has a scale of \(1:20\,000\). On map B, 1 cm² represents 0.25 km². A rectangular park has an area 42 cm² larger on map A than on map B.",
+    [part("a", r"Find the actual area of the park, in km².", 4, "2.4", num(dec(park), u="km²"),
+          [r"Work out what 1 cm² stands for on map A.",
+           r"If the park's area is \(P\) km², its area on a map is \(P\) divided by what 1 cm² stands for."],
+          [("M", 1, r"On map A, 1 cm stands for 0.2 km, so 1 cm² stands for 0.04 km²."),
+           ("M", 1, r"$$\frac{P}{0.04}-\frac{P}{0.25}=42$$"),
+           ("M", 1, r"$$25P-4P=42$$"),
+           ("A", 1, r"$$P=2\text{ km}^2$$")], "0.5"),
+     part("b", r"The park is twice as long as it is wide. On map C its perimeter is 4 cm shorter than on map B. The scale of map C is \(1:n\). Find \(n\).", 4, "2.4", num(str(n760)),
+          [r"On map B the park has an area of 8 cm². Use length \(=2\times\) width to find its sides on map B.",
+           r"Find the actual perimeter, then what 1 cm on map C stands for."],
+          [("M", 1, r"On map B: area \(\frac{2}{0.25}=8\) cm², so \(2w^2=8\), \(w=2\) cm, length 4 cm, perimeter 12 cm."),
+           ("M", 1, r"1 cm² stands for 0.25 km², so 1 cm stands for 0.5 km: actual perimeter 6 km."),
+           ("M", 1, r"On map C the perimeter is 8 cm, so 1 cm stands for 0.75 km \(=75\,000\) cm."),
+           ("A", 1, r"$$n=75\,000$$")], "50000")],
+    [park, n760], False))
+
+# ------------------------------------------------------------------ g4-l4-762 (d4): angles that add to 90
+h762 = one(h for h in range(1, 200) if F(h, 32) == F(8, h))     # tan(theta) = h/PF = QF/h
+q762 = one(q for q in range(1, 200) if q * (q + 30) == 20 ** 2)
+FOURTH.append(("g4", "g4-l4-762", "Two angles of elevation that add up to 90°",
+    r"\(T\) is the top of a vertical tower \(FT\) standing on level ground. Points \(P\) and \(Q\) lie on the ground in a straight line with \(F\), on the same side of the tower, with \(Q\) nearer the tower. The angle of elevation of \(T\) from \(P\) is \(\theta\), and from \(Q\) it is \(90^\circ-\theta\).",
+    [part("a", r"\(PF=32\) m and \(QF=8\) m. Find the height of the tower.", 3, "4.3", num(str(h762), u="m"),
+          [r"In triangle \(TFQ\), angle \(QTF=90^\circ-(90^\circ-\theta)=\theta\).",
+           r"Write \(\tan\theta\) in two ways: from triangle \(TFP\) and from triangle \(TFQ\)."],
+          [("M", 1, r"Angle \(QTF=\theta\), so \(\tan\theta=\frac{TF}{PF}=\frac{QF}{TF}\)."),
+           ("M", 1, r"$$TF^2=PF\times QF=32\times8=256$$"),
+           ("A", 1, r"$$TF=16\text{ m}$$")], "20"),
+     part("b", r"For a different tower, 20 m tall, with the same angle condition, \(PQ=30\) m. Find \(QF\).", 2, "4.3", num(str(q762), u="m"),
+          [r"As in part (a), \(TF^2=PF\times QF\), and \(PF=QF+30\).",
+           r"Solve \(q(q+30)=400\)."],
+          [("M", 1, r"$$q(q+30)=400\;\Rightarrow\;(q+40)(q-10)=0$$"),
+           ("A", 1, r"\(QF=10\) m.")], "5")],
+    [h762, q762], False))
+
+# ------------------------------------------------------------------ n2-l4-766 (d4): a crew speeds up
+crew766 = one(w for w in range(1, 50) if 15 * w == 10 * (w + 2))   # last 3/4: 15 days with w, 10 with w+2
+road_cm = F(6) / 2     # map B: 1 cm² is 4 km², so 1 cm is 2 km
+FOURTH.append(("n2", "n2-l4-766", "A road crew that speeds up",
+    r"A road crew planned to build a 6 km road in 20 days. After 5 days, exactly \(\frac{1}{4}\) of the road was built, as planned. Then 2 more workers joined, and the road was finished 5 days early. All workers work at the same rate.",
+    [part("a", r"How many workers were in the crew at the start?", 3, "2.5", num(str(crew766)),
+          [r"Without the extra workers, the remaining \(\frac{3}{4}\) would have taken 15 more days.",
+           r"With 2 more workers it took \(20-5-5=10\) days. The number of days is inversely proportional to the number of workers."],
+          [("M", 1, r"The remaining \(\frac{3}{4}\) would take \(w\) workers 15 days, but took \(w+2\) workers 10 days."),
+           ("M", 1, r"$$15w=10(w+2)$$"),
+           ("A", 1, r"$$w=4$$")], "6")],
+    [crew766], False))
+FOURTH[-1][4].append(
+     part("b", r"On a map, a lake has an area of 1.5 cm² and its actual area is 6 km². How long is the 6 km road on this map?", 3, "2.4", num(dec(road_cm), u="cm"),
+          [r"Find what 1 cm² on the map stands for, then what 1 cm stands for.",
+           r"1 cm² stands for \(6\div1.5=4\) km²."],
+          [("M", 1, r"1 cm² stands for \(\frac{6}{1.5}=4\) km²."),
+           ("M", 1, r"So 1 cm stands for \(\sqrt4=2\) km."),
+           ("A", 1, r"Road: \(6\div2=3\) cm.")], "1.5"))
+FOURTH[-1] = FOURTH[-1][:5] + ([crew766, road_cm], False)
+
+_fourth_keys = {entry[1] for entry in FOURTH}
+REWRITES[:] = [entry for entry in REWRITES if entry[1] not in _fourth_keys] + FOURTH
+TOPICS_OVERRIDE["s2-l5-786"] = (["S2", "N1"], ["2.2", "1.2"])
+
 
 
 def path_of(topic, key):

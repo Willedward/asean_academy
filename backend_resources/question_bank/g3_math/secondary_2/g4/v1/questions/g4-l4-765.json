@@ -7,31 +7,75 @@
   "school_level": "secondary_2",
   "topic_code": "G4",
   "primary_outcome": "4.1",
-  "title": "A kite in the wind",
+  "title": "A trapezium with perpendicular diagonals",
   "difficulty": 4,
   "calculator_allowed": false,
   "question_type": "structured",
   "status": "draft",
   "stem": [
     {
+      "type": "inline_math",
+      "latex": "ABCD"
+    },
+    {
       "type": "text",
-      "text": "A kite is flown on a straight string 50 m long, held at ground level. The string makes an angle "
+      "text": " is a trapezium with "
     },
     {
       "type": "inline_math",
-      "latex": "\\theta"
+      "latex": "AB"
     },
     {
       "type": "text",
-      "text": " with the level ground, where "
+      "text": " parallel to "
     },
     {
       "type": "inline_math",
-      "latex": "\\tan\\theta=\\frac{4}{3}"
+      "latex": "DC"
     },
     {
       "type": "text",
-      "text": "."
+      "text": ", "
+    },
+    {
+      "type": "inline_math",
+      "latex": "AB=14"
+    },
+    {
+      "type": "text",
+      "text": " cm, "
+    },
+    {
+      "type": "inline_math",
+      "latex": "DC=6"
+    },
+    {
+      "type": "text",
+      "text": " cm and "
+    },
+    {
+      "type": "inline_math",
+      "latex": "AD=BC"
+    },
+    {
+      "type": "text",
+      "text": ". Its diagonals "
+    },
+    {
+      "type": "inline_math",
+      "latex": "AC"
+    },
+    {
+      "type": "text",
+      "text": " and "
+    },
+    {
+      "type": "inline_math",
+      "latex": "BD"
+    },
+    {
+      "type": "text",
+      "text": " are perpendicular."
     }
   ],
   "parts": [
@@ -41,26 +85,30 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Find the height of the kite, in m."
+          "text": "Find "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\tan\\angle DAB"
+        },
+        {
+          "type": "text",
+          "text": " as a fraction in its simplest form."
         }
       ],
       "marks": 2,
       "primary_outcome": "4.3",
       "secondary_outcomes": [],
       "response": {
-        "type": "numeric",
-        "comparison_mode": "exact_numeric",
-        "canonical_answer": "40",
-        "canonical_latex": "40",
-        "accepted_answers": [],
-        "absolute_tolerance": null,
-        "rounding_precision": null,
-        "unit": {
-          "canonical": "m",
-          "accepted": [
-            "m"
-          ],
-          "required": false
+        "type": "algebraic_expression",
+        "comparison_mode": "symbolic_equivalence",
+        "canonical_expression": "5/2",
+        "canonical_latex": "5/2",
+        "variables": [],
+        "domain_constraints": [],
+        "accepted_equivalents": [],
+        "checker_config": {
+          "form": "simplest_fraction"
         }
       },
       "hints": [
@@ -69,23 +117,31 @@
           "content": [
             {
               "type": "text",
-              "text": "With "
+              "text": "Let the diagonals meet at "
             },
             {
               "type": "inline_math",
-              "latex": "\\tan\\theta=\\frac{4}{3}"
+              "latex": "O"
             },
             {
               "type": "text",
-              "text": ", the sides are in the ratio "
+              "text": ". By symmetry, what kind of triangles are "
             },
             {
               "type": "inline_math",
-              "latex": "3:4:5"
+              "latex": "AOB"
             },
             {
               "type": "text",
-              "text": "."
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "DOC"
+            },
+            {
+              "type": "text",
+              "text": "?"
             }
           ]
         },
@@ -94,15 +150,15 @@
           "content": [
             {
               "type": "text",
-              "text": "The string is the hypotenuse, so height "
+              "text": "They are right-angled and isosceles, so the height of each from "
             },
             {
               "type": "inline_math",
-              "latex": "=\\frac{4}{5}\\times50"
+              "latex": "O"
             },
             {
               "type": "text",
-              "text": "."
+              "text": " is half its base."
             }
           ]
         }
@@ -115,15 +171,39 @@
           "content": [
             {
               "type": "text",
-              "text": "Height : string "
+              "text": "Triangles "
             },
             {
               "type": "inline_math",
-              "latex": "=4:5"
+              "latex": "AOB"
             },
             {
               "type": "text",
-              "text": "."
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "DOC"
+            },
+            {
+              "type": "text",
+              "text": " are isosceles with a right angle at "
+            },
+            {
+              "type": "inline_math",
+              "latex": "O"
+            },
+            {
+              "type": "text",
+              "text": ", so their heights from "
+            },
+            {
+              "type": "inline_math",
+              "latex": "O"
+            },
+            {
+              "type": "text",
+              "text": " are 7 cm and 3 cm: the trapezium is 10 cm high."
             }
           ]
         },
@@ -133,8 +213,32 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "\\frac{4}{5}\\times50=40"
+              "type": "inline_math",
+              "latex": "D"
+            },
+            {
+              "type": "text",
+              "text": " is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{14-6}{2}=4"
+            },
+            {
+              "type": "text",
+              "text": " cm along from "
+            },
+            {
+              "type": "inline_math",
+              "latex": "A"
+            },
+            {
+              "type": "text",
+              "text": ": "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\tan\\angle DAB=\\frac{10}{4}=\\frac{5}{2}"
             }
           ]
         }
@@ -146,7 +250,15 @@
       "prompt": [
         {
           "type": "text",
-          "text": "The string stays 50 m long, but the kite drops 10 m. How much further, horizontally, is the kite from the person now, in m?"
+          "text": "Find "
+        },
+        {
+          "type": "inline_math",
+          "latex": "AC^2"
+        },
+        {
+          "type": "text",
+          "text": "."
         }
       ],
       "marks": 3,
@@ -155,18 +267,12 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "10",
-        "canonical_latex": "10",
+        "canonical_answer": "200",
+        "canonical_latex": "200",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
-        "unit": {
-          "canonical": "m",
-          "accepted": [
-            "m"
-          ],
-          "required": false
-        }
+        "unit": null
       },
       "hints": [
         {
@@ -174,15 +280,23 @@
           "content": [
             {
               "type": "text",
-              "text": "At first the horizontal distance is "
+              "text": "Drop a perpendicular from "
             },
             {
               "type": "inline_math",
-              "latex": "\\frac{3}{5}\\times50=30"
+              "latex": "C"
             },
             {
               "type": "text",
-              "text": " m."
+              "text": " to "
+            },
+            {
+              "type": "inline_math",
+              "latex": "AB"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -190,8 +304,28 @@
           "stage": 2,
           "content": [
             {
+              "type": "inline_math",
+              "latex": "C"
+            },
+            {
               "type": "text",
-              "text": "Now the height is 30 m. Use Pythagoras' theorem for the new horizontal distance."
+              "text": " is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "4+6=10"
+            },
+            {
+              "type": "text",
+              "text": " cm along from "
+            },
+            {
+              "type": "inline_math",
+              "latex": "A"
+            },
+            {
+              "type": "text",
+              "text": " and 10 cm up."
             }
           ]
         }
@@ -204,7 +338,7 @@
           "content": [
             {
               "type": "text",
-              "text": "At first: 30 m."
+              "text": "The height is 10 cm (part (a))."
             }
           ]
         },
@@ -215,15 +349,31 @@
           "content": [
             {
               "type": "text",
-              "text": "Now: "
+              "text": "The foot of the perpendicular from "
             },
             {
               "type": "inline_math",
-              "latex": "\\sqrt{50^2-30^2}=40"
+              "latex": "C"
             },
             {
               "type": "text",
-              "text": " m."
+              "text": " is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "14-4=10"
+            },
+            {
+              "type": "text",
+              "text": " cm from "
+            },
+            {
+              "type": "inline_math",
+              "latex": "A"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -234,7 +384,7 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "40-30=10"
+              "latex": "AC^2=10^2+10^2=200"
             }
           ]
         }
@@ -253,6 +403,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten on 20 Dec 2026 (stage 3); difficulty 4 after independent audit; needs re-approval before publishing again."
   }
 }

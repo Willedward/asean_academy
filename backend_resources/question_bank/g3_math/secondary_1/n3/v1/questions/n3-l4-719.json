@@ -7,15 +7,15 @@
   "school_level": "secondary_1",
   "topic_code": "N3",
   "primary_outcome": "3.3",
-  "title": "Ticket prices and attendance",
-  "difficulty": 4,
+  "title": "A growing colony",
+  "difficulty": 3,
   "calculator_allowed": false,
   "question_type": "structured",
   "status": "draft",
   "stem": [
     {
       "type": "text",
-      "text": "This year a theatre's ticket price is 125% of last year's price, but the number of tickets sold is 12% lower. Last year, ticket sales brought in $40 000."
+      "text": "A scientist counts the cells in a colony once an hour. At each count, the number of cells is exactly 125% of the number at the count before. Every count is a whole number."
     }
   ],
   "parts": [
@@ -25,7 +25,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Find this year's ticket sales, in dollars."
+          "text": "The third count is what percentage of the first count?"
         }
       ],
       "marks": 2,
@@ -34,89 +34,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "44000",
-        "canonical_latex": "44000",
-        "accepted_answers": [],
-        "absolute_tolerance": null,
-        "rounding_precision": null,
-        "unit": {
-          "canonical": "$",
-          "accepted": [
-            "$"
-          ],
-          "required": false
-        }
-      },
-      "hints": [
-        {
-          "stage": 1,
-          "content": [
-            {
-              "type": "text",
-              "text": "Sales = price "
-            },
-            {
-              "type": "inline_math",
-              "latex": "\\times"
-            },
-            {
-              "type": "text",
-              "text": " number of tickets."
-            }
-          ]
-        },
-        {
-          "stage": 2,
-          "content": [
-            {
-              "type": "text",
-              "text": "Multiply 40 000 by 1.25 and by 0.88."
-            }
-          ]
-        }
-      ],
-      "solution": [
-        {
-          "position": 1,
-          "mark_type": "M",
-          "mark_value": 1,
-          "content": [
-            {
-              "type": "display_math",
-              "latex": "40\\,000\\times1.25\\times0.88"
-            }
-          ]
-        },
-        {
-          "position": 2,
-          "mark_type": "A",
-          "mark_value": 1,
-          "content": [
-            {
-              "type": "display_math",
-              "latex": "44\\,000"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "position": 2,
-      "label": "b",
-      "prompt": [
-        {
-          "type": "text",
-          "text": "Next year the price stays the same as this year. By what percentage must the number of tickets sold rise, compared with this year, for sales to be 132% of last year's?"
-        }
-      ],
-      "marks": 4,
-      "primary_outcome": "3.3",
-      "secondary_outcomes": [],
-      "response": {
-        "type": "numeric",
-        "comparison_mode": "exact_numeric",
-        "canonical_answer": "20",
-        "canonical_latex": "20",
+        "canonical_answer": "156.25",
+        "canonical_latex": "156.25",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -134,15 +53,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Next year's sales must be "
-            },
-            {
-              "type": "inline_math",
-              "latex": "1.32\\times40\\,000=52\\,800"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": "Write 125% as a fraction."
             }
           ]
         },
@@ -151,7 +62,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Compare 52 800 with this year's $44 000: the price is the same, so the number of tickets must grow in the same ratio."
+              "text": "From the first count to the third there are two steps."
             }
           ]
         }
@@ -164,11 +75,150 @@
           "content": [
             {
               "type": "text",
-              "text": "Target sales "
+              "text": "Each step multiplies by "
             },
             {
               "type": "inline_math",
-              "latex": "=52\\,800"
+              "latex": "\\frac{5}{4}"
+            },
+            {
+              "type": "text",
+              "text": "; two steps multiply by "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{25}{16}"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "mark_type": "A",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "inline_math",
+              "latex": "\\frac{25}{16}\\times100\\%=156.25\\%"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "position": 2,
+      "label": "b",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "The scientist makes five counts. Find the smallest possible number of cells at the fifth count."
+        }
+      ],
+      "marks": 4,
+      "primary_outcome": "3.3",
+      "secondary_outcomes": [],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "625",
+        "canonical_latex": "625",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "hints": [
+        {
+          "stage": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Write the fifth count in terms of the first count "
+            },
+            {
+              "type": "inline_math",
+              "latex": "n"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "For "
+            },
+            {
+              "type": "inline_math",
+              "latex": "n\\times\\frac{5^4}{4^4}"
+            },
+            {
+              "type": "text",
+              "text": " and every earlier count to be whole numbers, what must "
+            },
+            {
+              "type": "inline_math",
+              "latex": "n"
+            },
+            {
+              "type": "text",
+              "text": " be a multiple of?"
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "The counts are "
+            },
+            {
+              "type": "inline_math",
+              "latex": "n"
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{5}{4}n"
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{25}{16}n"
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{125}{64}n"
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{625}{256}n"
             },
             {
               "type": "text",
@@ -182,8 +232,24 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "\\frac{52\\,800}{44\\,000}=1.2"
+              "type": "text",
+              "text": "5 and 4 share no factor, so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{625}{256}n"
+            },
+            {
+              "type": "text",
+              "text": " is whole only if "
+            },
+            {
+              "type": "inline_math",
+              "latex": "n"
+            },
+            {
+              "type": "text",
+              "text": " is a multiple of 256."
             }
           ]
         },
@@ -194,7 +260,15 @@
           "content": [
             {
               "type": "text",
-              "text": "The number of tickets must be multiplied by 1.2."
+              "text": "With "
+            },
+            {
+              "type": "inline_math",
+              "latex": "n=256"
+            },
+            {
+              "type": "text",
+              "text": " the counts are 256, 320, 400, 500, 625, all whole."
             }
           ]
         },
@@ -205,7 +279,7 @@
           "content": [
             {
               "type": "text",
-              "text": "A rise of 20%."
+              "text": "Smallest fifth count: 625."
             }
           ]
         }
@@ -224,6 +298,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten on 20 Dec 2026 (stage 3, round 2) to be a genuine hard question; needs re-approval before publishing."
   }
 }

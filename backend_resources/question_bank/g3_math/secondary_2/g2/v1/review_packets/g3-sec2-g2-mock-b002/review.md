@@ -7,23 +7,23 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 - Editorial reviewer:
 - Review date:
 
-## g2-l4-757 — Angles of congruent triangles
+## g2-l4-757 — Forty-five degrees inside a square
 
 [Open this question in the HTML preview](index.html#g2-l4-757)
 
 - Outcome: `2.1`
-- Difficulty: `4`
+- Difficulty: `5`
 - Marks: `5`
 - Mathematics decision: `pending`
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
 
-## g2-l4-758 — Cutting a similar rectangle
+## g2-l4-758 — Two triangles that share two side lengths
 
 [Open this question in the HTML preview](index.html#g2-l4-758)
 
 - Outcome: `2.2`
-- Difficulty: `4`
+- Difficulty: `3`
 - Marks: `5`
 - Mathematics decision: `pending`
 - Editorial decision: `pending`
@@ -40,7 +40,7 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
 
-## g2-l4-760 — Diagonals that cut in a ratio
+## g2-l4-760 — A line across a parallelogram
 
 [Open this question in the HTML preview](index.html#g2-l4-760)
 
@@ -62,23 +62,23 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
 
-## g2-l5-762 — Cutting a triangle into three pieces
+## g2-l5-762 — Three lines through a point in a triangle
 
 [Open this question in the HTML preview](index.html#g2-l5-762)
 
 - Outcome: `2.3`
-- Difficulty: `5`
+- Difficulty: `4`
 - Marks: `8`
 - Mathematics decision: `pending`
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
 
-## g2-l5-763 — Two enlargements in a row
+## g2-l5-763 — A square and its image overlap
 
 [Open this question in the HTML preview](index.html#g2-l5-763)
 
 - Outcome: `2.4`
-- Difficulty: `5`
+- Difficulty: `4`
 - Marks: `7`
 - Mathematics decision: `pending`
 - Editorial decision: `pending`

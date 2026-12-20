@@ -7,19 +7,19 @@
   "school_level": "secondary_2",
   "topic_code": "G2",
   "primary_outcome": "2.4",
-  "title": "Two enlargements in a row",
-  "difficulty": 5,
+  "title": "A square and its image overlap",
+  "difficulty": 4,
   "calculator_allowed": false,
   "question_type": "structured",
   "status": "draft",
   "stem": [
     {
       "type": "text",
-      "text": "Triangle "
+      "text": "The square "
     },
     {
       "type": "inline_math",
-      "latex": "ABC"
+      "latex": "S"
     },
     {
       "type": "text",
@@ -27,7 +27,7 @@
     },
     {
       "type": "inline_math",
-      "latex": "A(1,1)"
+      "latex": "(0,0)"
     },
     {
       "type": "text",
@@ -35,7 +35,15 @@
     },
     {
       "type": "inline_math",
-      "latex": "B(3,1)"
+      "latex": "(4,0)"
+    },
+    {
+      "type": "text",
+      "text": ", "
+    },
+    {
+      "type": "inline_math",
+      "latex": "(4,4)"
     },
     {
       "type": "text",
@@ -43,7 +51,7 @@
     },
     {
       "type": "inline_math",
-      "latex": "C(1,2)"
+      "latex": "(0,4)"
     },
     {
       "type": "text",
@@ -51,39 +59,23 @@
     },
     {
       "type": "inline_math",
-      "latex": "(0,0)"
+      "latex": "(8,0)"
     },
     {
       "type": "text",
-      "text": " and scale factor 2 to give triangle "
+      "text": " and scale factor "
     },
     {
       "type": "inline_math",
-      "latex": "A'B'C'"
+      "latex": "k"
     },
     {
       "type": "text",
-      "text": ". Then triangle "
+      "text": ", where "
     },
     {
       "type": "inline_math",
-      "latex": "A'B'C'"
-    },
-    {
-      "type": "text",
-      "text": " is enlarged with centre "
-    },
-    {
-      "type": "inline_math",
-      "latex": "A'"
-    },
-    {
-      "type": "text",
-      "text": " and scale factor 3 to give triangle "
-    },
-    {
-      "type": "inline_math",
-      "latex": "A''B''C''"
+      "latex": "k>0"
     },
     {
       "type": "text",
@@ -97,7 +89,15 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Find the "
+          "text": "For "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k=\\frac{3}{2}"
+        },
+        {
+          "type": "text",
+          "text": ", find the "
         },
         {
           "type": "inline_math",
@@ -105,11 +105,11 @@
         },
         {
           "type": "text",
-          "text": "-coordinate of "
+          "text": "-coordinate of the image of the vertex "
         },
         {
           "type": "inline_math",
-          "latex": "B'"
+          "latex": "(0,4)"
         },
         {
           "type": "text",
@@ -122,8 +122,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "6",
-        "canonical_latex": "6",
+        "canonical_answer": "-4",
+        "canonical_latex": "-4",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -135,119 +135,15 @@
           "content": [
             {
               "type": "text",
-              "text": "With centre "
+              "text": "The image is "
             },
             {
               "type": "inline_math",
-              "latex": "(0,0)"
+              "latex": "\\frac{3}{2}"
             },
             {
               "type": "text",
-              "text": " and scale factor 2, each coordinate is doubled."
-            }
-          ]
-        },
-        {
-          "stage": 2,
-          "content": [
-            {
-              "type": "inline_math",
-              "latex": "B"
-            },
-            {
-              "type": "text",
-              "text": " is "
-            },
-            {
-              "type": "inline_math",
-              "latex": "(3,1)"
-            },
-            {
-              "type": "text",
-              "text": "."
-            }
-          ]
-        }
-      ],
-      "solution": [
-        {
-          "position": 1,
-          "mark_type": "B",
-          "mark_value": 1,
-          "content": [
-            {
-              "type": "inline_math",
-              "latex": "B'=(6,2)"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "position": 2,
-      "label": "b",
-      "prompt": [
-        {
-          "type": "text",
-          "text": "Find the "
-        },
-        {
-          "type": "inline_math",
-          "latex": "x"
-        },
-        {
-          "type": "text",
-          "text": "-coordinate of "
-        },
-        {
-          "type": "inline_math",
-          "latex": "B''"
-        },
-        {
-          "type": "text",
-          "text": "."
-        }
-      ],
-      "marks": 2,
-      "primary_outcome": "2.4",
-      "secondary_outcomes": [],
-      "response": {
-        "type": "numeric",
-        "comparison_mode": "exact_numeric",
-        "canonical_answer": "14",
-        "canonical_latex": "14",
-        "accepted_answers": [],
-        "absolute_tolerance": null,
-        "rounding_precision": null,
-        "unit": null
-      },
-      "hints": [
-        {
-          "stage": 1,
-          "content": [
-            {
-              "type": "inline_math",
-              "latex": "A'=(2,2)"
-            },
-            {
-              "type": "text",
-              "text": ". The vector from "
-            },
-            {
-              "type": "inline_math",
-              "latex": "A'"
-            },
-            {
-              "type": "text",
-              "text": " to "
-            },
-            {
-              "type": "inline_math",
-              "latex": "B'"
-            },
-            {
-              "type": "text",
-              "text": " is multiplied by 3."
+              "text": " times as far from the centre, in the same direction."
             }
           ]
         },
@@ -260,7 +156,7 @@
             },
             {
               "type": "inline_math",
-              "latex": "A'"
+              "latex": "(8,0)"
             },
             {
               "type": "text",
@@ -268,11 +164,143 @@
             },
             {
               "type": "inline_math",
-              "latex": "B'"
+              "latex": "(0,4)"
             },
             {
               "type": "text",
-              "text": " is 4 units to the right."
+              "text": " is 8 left and 4 up."
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "mark_type": "A",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "12 left and 6 up from "
+            },
+            {
+              "type": "inline_math",
+              "latex": "(8,0)"
+            },
+            {
+              "type": "text",
+              "text": ": "
+            },
+            {
+              "type": "inline_math",
+              "latex": "(-4,6)"
+            },
+            {
+              "type": "text",
+              "text": ", so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "-4"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "position": 2,
+      "label": "b",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "For "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k=\\frac{3}{2}"
+        },
+        {
+          "type": "text",
+          "text": ", find the area of the region where "
+        },
+        {
+          "type": "inline_math",
+          "latex": "S"
+        },
+        {
+          "type": "text",
+          "text": " and its image overlap."
+        }
+      ],
+      "marks": 2,
+      "primary_outcome": "2.4",
+      "secondary_outcomes": [],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "8",
+        "canonical_latex": "8",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "hints": [
+        {
+          "stage": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Find where the image's sides are. Its right side is the image of the side "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x=4"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "The image runs from "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x=-4"
+            },
+            {
+              "type": "text",
+              "text": " to "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x=2"
+            },
+            {
+              "type": "text",
+              "text": " and from "
+            },
+            {
+              "type": "inline_math",
+              "latex": "y=0"
+            },
+            {
+              "type": "text",
+              "text": " to "
+            },
+            {
+              "type": "inline_math",
+              "latex": "y=6"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         }
@@ -284,28 +312,24 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "inline_math",
-              "latex": "A'"
-            },
-            {
               "type": "text",
-              "text": " to "
+              "text": "The image has "
             },
             {
               "type": "inline_math",
-              "latex": "B''"
+              "latex": "-4\\le x\\le2"
             },
             {
               "type": "text",
-              "text": " is "
+              "text": " and "
             },
             {
               "type": "inline_math",
-              "latex": "3\\times4=12"
+              "latex": "0\\le y\\le6"
             },
             {
               "type": "text",
-              "text": " units to the right."
+              "text": "."
             }
           ]
         },
@@ -315,8 +339,28 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "2+12=14"
+              "type": "text",
+              "text": "Overlap: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "0\\le x\\le2"
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "inline_math",
+              "latex": "0\\le y\\le4"
+            },
+            {
+              "type": "text",
+              "text": ", area "
+            },
+            {
+              "type": "inline_math",
+              "latex": "2\\times4=8"
             }
           ]
         }
@@ -328,37 +372,39 @@
       "prompt": [
         {
           "type": "text",
-          "text": "A single enlargement maps triangle "
+          "text": "Find the value of "
         },
         {
           "type": "inline_math",
-          "latex": "ABC"
+          "latex": "k"
         },
         {
           "type": "text",
-          "text": " to triangle "
+          "text": " for which the image just touches "
         },
         {
           "type": "inline_math",
-          "latex": "A''B''C''"
+          "latex": "S"
         },
         {
           "type": "text",
-          "text": ". Find its scale factor."
+          "text": " without overlapping it."
         }
       ],
       "marks": 1,
       "primary_outcome": "2.4",
       "secondary_outcomes": [],
       "response": {
-        "type": "numeric",
-        "comparison_mode": "exact_numeric",
-        "canonical_answer": "6",
-        "canonical_latex": "6",
-        "accepted_answers": [],
-        "absolute_tolerance": null,
-        "rounding_precision": null,
-        "unit": null
+        "type": "algebraic_expression",
+        "comparison_mode": "symbolic_equivalence",
+        "canonical_expression": "1/2",
+        "canonical_latex": "1/2",
+        "variables": [],
+        "domain_constraints": [],
+        "accepted_equivalents": [],
+        "checker_config": {
+          "form": "simplest_fraction"
+        }
       },
       "hints": [
         {
@@ -366,23 +412,31 @@
           "content": [
             {
               "type": "text",
-              "text": "Compare "
+              "text": "For a small "
             },
             {
               "type": "inline_math",
-              "latex": "AB=2"
+              "latex": "k"
             },
             {
               "type": "text",
-              "text": " with "
+              "text": " the image is near the centre "
             },
             {
               "type": "inline_math",
-              "latex": "A''B''"
+              "latex": "(8,0)"
             },
             {
               "type": "text",
-              "text": "."
+              "text": ". Which side of the image comes closest to "
+            },
+            {
+              "type": "inline_math",
+              "latex": "S"
+            },
+            {
+              "type": "text",
+              "text": "?"
             }
           ]
         },
@@ -391,7 +445,15 @@
           "content": [
             {
               "type": "text",
-              "text": "Or multiply the two scale factors."
+              "text": "The left side of the image is at "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x=8-8k"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         }
@@ -399,12 +461,20 @@
       "solution": [
         {
           "position": 1,
-          "mark_type": "B",
+          "mark_type": "A",
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "2\\times3=6"
+              "type": "inline_math",
+              "latex": "8-8k=4"
+            },
+            {
+              "type": "text",
+              "text": ", so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "k=\\frac{1}{2}"
             }
           ]
         }
@@ -416,69 +486,67 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Find the "
+          "text": "For a value of "
         },
         {
           "type": "inline_math",
-          "latex": "x"
+          "latex": "k"
         },
         {
           "type": "text",
-          "text": "-coordinate of the centre of this single enlargement."
+          "text": " between "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{1}{2}"
+        },
+        {
+          "type": "text",
+          "text": " and 1, the overlap has area 6. Find this value of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k"
+        },
+        {
+          "type": "text",
+          "text": "."
         }
       ],
       "marks": 3,
       "primary_outcome": "2.4",
       "secondary_outcomes": [],
       "response": {
-        "type": "numeric",
-        "comparison_mode": "exact_numeric",
-        "canonical_answer": "4/5",
-        "canonical_latex": "4/5",
-        "accepted_answers": [],
-        "absolute_tolerance": null,
-        "rounding_precision": null,
-        "unit": null
+        "type": "algebraic_expression",
+        "comparison_mode": "symbolic_equivalence",
+        "canonical_expression": "3/4",
+        "canonical_latex": "3/4",
+        "variables": [],
+        "domain_constraints": [],
+        "accepted_equivalents": [],
+        "checker_config": {
+          "form": "simplest_fraction"
+        }
       },
       "hints": [
         {
           "stage": 1,
           "content": [
             {
+              "type": "text",
+              "text": "For "
+            },
+            {
               "type": "inline_math",
-              "latex": "A''=A'=(2,2)"
+              "latex": "\\frac{1}{2}<k<1"
             },
             {
               "type": "text",
-              "text": ". Let the centre be "
+              "text": ", write the width and the height of the overlap in terms of "
             },
             {
               "type": "inline_math",
-              "latex": "(p,q)"
-            },
-            {
-              "type": "text",
-              "text": ". Then "
-            },
-            {
-              "type": "inline_math",
-              "latex": "A''="
-            },
-            {
-              "type": "text",
-              "text": " centre "
-            },
-            {
-              "type": "inline_math",
-              "latex": "+\\,6\\times(A-"
-            },
-            {
-              "type": "text",
-              "text": "centre"
-            },
-            {
-              "type": "inline_math",
-              "latex": ")"
+              "latex": "k"
             },
             {
               "type": "text",
@@ -491,11 +559,19 @@
           "content": [
             {
               "type": "text",
-              "text": "Solve "
+              "text": "Width "
             },
             {
               "type": "inline_math",
-              "latex": "2=p+6(1-p)"
+              "latex": "4-(8-8k)"
+            },
+            {
+              "type": "text",
+              "text": ", height "
+            },
+            {
+              "type": "inline_math",
+              "latex": "4k"
             },
             {
               "type": "text",
@@ -511,8 +587,48 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "2=p+6(1-p)"
+              "type": "text",
+              "text": "The image has "
+            },
+            {
+              "type": "inline_math",
+              "latex": "8-8k\\le x\\le8-4k"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "0\\le y\\le4k"
+            },
+            {
+              "type": "text",
+              "text": "; for "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{1}{2}<k<1"
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "inline_math",
+              "latex": "8-4k>4"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "4k<4"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -523,7 +639,7 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "2=6-5p"
+              "latex": "4k(8k-4)=6\\;\\Rightarrow\\;16k^2-8k-3=0"
             }
           ]
         },
@@ -533,8 +649,16 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "p=0.8"
+              "type": "inline_math",
+              "latex": "(4k-3)(4k+1)=0"
+            },
+            {
+              "type": "text",
+              "text": ", so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "k=\\frac{3}{4}"
             }
           ]
         }
@@ -553,6 +677,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten on 20 Dec 2026 (stage 3); difficulty 4 after independent audit; needs re-approval before publishing again."
   }
 }

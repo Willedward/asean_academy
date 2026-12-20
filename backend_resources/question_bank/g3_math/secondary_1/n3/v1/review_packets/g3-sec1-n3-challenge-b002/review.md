@@ -18,7 +18,7 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
 
-## n3-l4-020 — Cycling to school
+## n3-l4-020 — Up, then down, but higher overall
 
 [Open this question in the HTML preview](index.html#n3-l4-020)
 
@@ -29,23 +29,23 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
 
-## n3-l4-021 — Mark-up, then a discount
+## n3-l4-021 — Two vases at the same price
 
 [Open this question in the HTML preview](index.html#n3-l4-021)
 
 - Outcome: `3.5`
-- Difficulty: `4`
+- Difficulty: `3`
 - Marks: `4`
 - Mathematics decision: `pending`
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
 
-## n3-l5-008 — Sugar syrup
+## n3-l5-008 — Swapping salt water
 
 [Open this question in the HTML preview](index.html#n3-l5-008)
 
 - Outcome: `3.6`
-- Difficulty: `5`
+- Difficulty: `4`
 - Marks: `5`
 - Mathematics decision: `pending`
 - Editorial decision: `pending`

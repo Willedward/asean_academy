@@ -7,31 +7,15 @@
   "school_level": "secondary_1",
   "topic_code": "N4",
   "primary_outcome": "4.1",
-  "title": "Two ways to mix speeds",
-  "difficulty": 5,
+  "title": "Two friends, one bicycle",
+  "difficulty": 4,
   "calculator_allowed": false,
   "question_type": "structured",
   "status": "draft",
   "stem": [
     {
       "type": "text",
-      "text": "On Monday a car drives for 2 hours at "
-    },
-    {
-      "type": "inline_math",
-      "latex": "v"
-    },
-    {
-      "type": "text",
-      "text": " km/h and then for 3 hours at "
-    },
-    {
-      "type": "inline_math",
-      "latex": "(v+15)"
-    },
-    {
-      "type": "text",
-      "text": " km/h. Its average speed for the 5 hours is 69 km/h."
+      "text": "Ali and Ben must travel 24 km and have one bicycle between them. They set off together: Ali cycles and Ben walks. At some point Ali leaves the bicycle by the road and walks on. Ben picks it up when he reaches it and cycles the rest of the way. Both of them walk at 6 km/h and cycle at 18 km/h, and nobody waits."
     }
   ],
   "parts": [
@@ -41,15 +25,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Find "
-        },
-        {
-          "type": "inline_math",
-          "latex": "v"
-        },
-        {
-          "type": "text",
-          "text": "."
+          "text": "They arrive at the same moment. Find the average speed of each of them for the whole journey, in km/h."
         }
       ],
       "marks": 3,
@@ -58,8 +34,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "60",
-        "canonical_latex": "60",
+        "canonical_answer": "9",
+        "canonical_latex": "9",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -77,23 +53,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Total distance "
-            },
-            {
-              "type": "inline_math",
-              "latex": "=2v+3(v+15)"
-            },
-            {
-              "type": "text",
-              "text": ", and it also equals "
-            },
-            {
-              "type": "inline_math",
-              "latex": "69\\times5"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": "If they arrive together, how must the distance Ali cycles compare with the distance Ben cycles?"
             }
           ]
         },
@@ -102,15 +62,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Solve "
-            },
-            {
-              "type": "inline_math",
-              "latex": "5v+45=345"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": "Each must cycle the same distance as the other. Which point of the road is that?"
             }
           ]
         }
@@ -122,8 +74,8 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "2v+3(v+15)=345"
+              "type": "text",
+              "text": "They walk and cycle at the same speeds and take the same time, so each cycles the same distance: 12 km each."
             }
           ]
         },
@@ -133,8 +85,16 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "5v=300"
+              "type": "text",
+              "text": "Time "
+            },
+            {
+              "type": "inline_math",
+              "latex": "=\\frac{12}{18}+\\frac{12}{6}=\\frac{2}{3}+2=\\frac{8}{3}"
+            },
+            {
+              "type": "text",
+              "text": " hours."
             }
           ]
         },
@@ -144,8 +104,16 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "v=60"
+              "type": "text",
+              "text": "Average speed "
+            },
+            {
+              "type": "inline_math",
+              "latex": "=24\\div\\frac{8}{3}=9"
+            },
+            {
+              "type": "text",
+              "text": " km/h"
             }
           ]
         }
@@ -157,7 +125,23 @@
       "prompt": [
         {
           "type": "text",
-          "text": "On Tuesday the car drives the first half of the distance at 60 km/h and the second half at 90 km/h. Find its average speed for Tuesday's journey, in km/h."
+          "text": "On another day, Ali cycles "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": " km before leaving the bicycle, and Ben arrives 40 minutes after Ali. Find "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": "."
         }
       ],
       "marks": 4,
@@ -166,15 +150,15 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "72",
-        "canonical_latex": "72",
+        "canonical_answer": "15",
+        "canonical_latex": "15",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
         "unit": {
-          "canonical": "km/h",
+          "canonical": "km",
           "accepted": [
-            "km/h"
+            "km"
           ],
           "required": false
         }
@@ -185,7 +169,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Equal distances, not equal times: the car spends longer at 60 km/h, so the average is less than 75."
+              "text": "Every kilometre that Ali cycles, Ben has to walk. How much more time does a kilometre take on foot than by bicycle?"
             }
           ]
         },
@@ -194,31 +178,7 @@
           "content": [
             {
               "type": "text",
-              "text": "For each "
-            },
-            {
-              "type": "inline_math",
-              "latex": "d"
-            },
-            {
-              "type": "text",
-              "text": " km half: total time "
-            },
-            {
-              "type": "inline_math",
-              "latex": "=\\frac{d}{60}+\\frac{d}{90}"
-            },
-            {
-              "type": "text",
-              "text": ", total distance "
-            },
-            {
-              "type": "inline_math",
-              "latex": "=2d"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": "Compare with the equal-arrival case: moving the drop-off point 1 km further on gains Ali time and costs Ben time."
             }
           ]
         }
@@ -230,8 +190,24 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "\\frac{d}{60}+\\frac{d}{90}=\\frac{3d+2d}{180}=\\frac{d}{36}"
+              "type": "text",
+              "text": "Ali's time: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{x}{18}+\\frac{24-x}{6}"
+            },
+            {
+              "type": "text",
+              "text": ". Ben's time: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{x}{6}+\\frac{24-x}{18}"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -242,15 +218,23 @@
           "content": [
             {
               "type": "text",
-              "text": "Average "
+              "text": "Ben's time "
             },
             {
               "type": "inline_math",
-              "latex": "=2d\\div\\frac{d}{36}"
+              "latex": "-"
             },
             {
               "type": "text",
-              "text": "."
+              "text": " Ali's time "
+            },
+            {
+              "type": "inline_math",
+              "latex": "=\\frac{2x}{9}-\\frac{8}{3}"
+            },
+            {
+              "type": "text",
+              "text": " hours."
             }
           ]
         },
@@ -260,8 +244,20 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "=72"
+              "type": "inline_math",
+              "latex": "\\frac{2x}{9}-\\frac{8}{3}=\\frac{2}{3}"
+            },
+            {
+              "type": "text",
+              "text": ", so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{2x}{9}=\\frac{10}{3}"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -271,8 +267,8 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "text",
-              "text": "72 km/h."
+              "type": "inline_math",
+              "latex": "x=15"
             }
           ]
         }
@@ -291,6 +287,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten on 20 Dec 2026 (stage 3, round 2) to be a genuine hard question; needs re-approval before publishing."
   }
 }

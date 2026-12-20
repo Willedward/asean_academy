@@ -7,8 +7,8 @@
   "school_level": "secondary_1",
   "topic_code": "N2",
   "primary_outcome": "2.3",
-  "title": "Tracking a three-way transfer",
-  "difficulty": 4,
+  "title": "Two squares",
+  "difficulty": 3,
   "calculator_allowed": false,
   "question_type": "structured",
   "status": "draft",
@@ -20,7 +20,15 @@
       "prompt": [
         {
           "type": "text",
-          "text": "The amounts of money held by A, B and C are in the ratio 3:4:5. First, A gives one third of A’s original amount to B. Then C gives 20% of C’s original amount, shared equally between A and B. After both transfers, B has S$360 more than A. Find the original total amount of money, in dollars."
+          "text": "The perimeters of two squares are in the ratio "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2:3"
+        },
+        {
+          "type": "text",
+          "text": ". The area of the larger square is 80 cm² more than the area of the smaller square. Find the sum of the two perimeters, in cm."
         }
       ],
       "marks": 5,
@@ -29,12 +37,18 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "1440",
-        "canonical_latex": "1440",
+        "canonical_answer": "80",
+        "canonical_latex": "80",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
-        "unit": null
+        "unit": {
+          "canonical": "cm",
+          "accepted": [
+            "cm"
+          ],
+          "required": false
+        }
       },
       "hints": [
         {
@@ -42,7 +56,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Let the original amounts be 3k, 4k and 5k. Track each transfer using the original amounts."
+              "text": "The sides are in the same ratio as the perimeters. Are the areas in that ratio too?"
             }
           ]
         },
@@ -51,7 +65,39 @@
           "content": [
             {
               "type": "text",
-              "text": "After the first transfer A and B have 2k and 5k. C then gives k in total, so A and B each receive 0.5k."
+              "text": "With sides "
+            },
+            {
+              "type": "inline_math",
+              "latex": "2u"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "3u"
+            },
+            {
+              "type": "text",
+              "text": ", the areas are "
+            },
+            {
+              "type": "inline_math",
+              "latex": "4u^2"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "9u^2"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         }
@@ -59,58 +105,134 @@
       "solution": [
         {
           "position": 1,
+          "mark_type": "M",
+          "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "A=3k,\\quad B=4k,\\quad C=5k"
+              "type": "text",
+              "text": "The sides are in the ratio "
+            },
+            {
+              "type": "inline_math",
+              "latex": "2:3"
+            },
+            {
+              "type": "text",
+              "text": ": call them "
+            },
+            {
+              "type": "inline_math",
+              "latex": "2u"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "3u"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
-          ],
-          "mark_type": "M",
-          "mark_value": 1
+          ]
         },
         {
           "position": 2,
+          "mark_type": "M",
+          "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "A\\text{ gives }k\\text{ to }B:\\quad A=2k,\\ B=5k"
+              "type": "text",
+              "text": "The areas are "
+            },
+            {
+              "type": "inline_math",
+              "latex": "4u^2"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "9u^2"
+            },
+            {
+              "type": "text",
+              "text": ", in the ratio "
+            },
+            {
+              "type": "inline_math",
+              "latex": "4:9"
+            },
+            {
+              "type": "text",
+              "text": ", not "
+            },
+            {
+              "type": "inline_math",
+              "latex": "2:3"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
-          ],
-          "mark_type": "M",
-          "mark_value": 1
+          ]
         },
         {
           "position": 3,
+          "mark_type": "M",
+          "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "20\\%\\text{ of }5k=k,\\text{ so }A=2.5k,\\ B=5.5k"
+              "type": "inline_math",
+              "latex": "9u^2-4u^2=5u^2=80"
+            },
+            {
+              "type": "text",
+              "text": ", so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "u^2=16"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
-          ],
-          "mark_type": "M",
-          "mark_value": 1
+          ]
         },
         {
           "position": 4,
+          "mark_type": "M",
+          "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "B-A=3k=360\\Rightarrow k=120"
+              "type": "inline_math",
+              "latex": "u=4"
+            },
+            {
+              "type": "text",
+              "text": ": the sides are 8 cm and 12 cm."
             }
-          ],
-          "mark_type": "M",
-          "mark_value": 1
+          ]
         },
         {
           "position": 5,
+          "mark_type": "A",
+          "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "A+B+C=12k=1440"
+              "type": "inline_math",
+              "latex": "32+48=80"
+            },
+            {
+              "type": "text",
+              "text": " cm"
             }
-          ],
-          "mark_type": "A",
-          "mark_value": 1
+          ]
         }
       ]
     }
@@ -128,6 +250,6 @@
     "authored_by": "OpenAI Codex",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": "Difficulty re-rated on 19 Dec 2026 under the agreed scale; needs re-approval before publishing again."
+    "review_notes": "Rewritten on 20 Dec 2026 (stage 3) and relabelled after an independent audit; needs re-approval before publishing."
   }
 }

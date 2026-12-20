@@ -108,7 +108,7 @@ def resolve_form(form, catalogue, *, published=True):
         if item.key in reserve:
             if (
                 item.borrowed_from is not None
-                or question.difficulty < 3
+                or question.difficulty < 2
                 or question.calculator_allowed
             ):
                 raise ValueError(f"Mock-reserve question cannot be used like this: {item.key}")

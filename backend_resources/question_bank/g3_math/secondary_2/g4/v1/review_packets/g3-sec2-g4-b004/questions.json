@@ -6917,7 +6917,7 @@
     "school_level": "secondary_2",
     "topic_code": "G4",
     "primary_outcome": "4.3",
-    "title": "Two-position angle-of-elevation problem",
+    "title": "Walking at right angles to a tower",
     "difficulty": 4,
     "calculator_allowed": false,
     "question_type": "structured",
@@ -6925,11 +6925,119 @@
     "stem": [
       {
         "type": "text",
-        "text": "Use the labelled right-triangle schematic. The diagram is not drawn to scale."
+        "text": "A vertical tower "
       },
       {
-        "type": "asset_ref",
-        "asset_key": "g4-l5-505-diagram"
+        "type": "inline_math",
+        "latex": "FT"
+      },
+      {
+        "type": "text",
+        "text": " stands on level ground, with its foot at "
+      },
+      {
+        "type": "inline_math",
+        "latex": "F"
+      },
+      {
+        "type": "text",
+        "text": ". From a point "
+      },
+      {
+        "type": "inline_math",
+        "latex": "A"
+      },
+      {
+        "type": "text",
+        "text": " on the ground, the angle of elevation of the top "
+      },
+      {
+        "type": "inline_math",
+        "latex": "T"
+      },
+      {
+        "type": "text",
+        "text": " is "
+      },
+      {
+        "type": "inline_math",
+        "latex": "\\alpha"
+      },
+      {
+        "type": "text",
+        "text": ", where "
+      },
+      {
+        "type": "inline_math",
+        "latex": "\\tan\\alpha=\\frac{5}{4}"
+      },
+      {
+        "type": "text",
+        "text": ". Ali walks 16 m in a straight line along the ground from "
+      },
+      {
+        "type": "inline_math",
+        "latex": "A"
+      },
+      {
+        "type": "text",
+        "text": " to "
+      },
+      {
+        "type": "inline_math",
+        "latex": "B"
+      },
+      {
+        "type": "text",
+        "text": ", at right angles to "
+      },
+      {
+        "type": "inline_math",
+        "latex": "AF"
+      },
+      {
+        "type": "text",
+        "text": " (so "
+      },
+      {
+        "type": "inline_math",
+        "latex": "\\angle FAB=90^\\circ"
+      },
+      {
+        "type": "text",
+        "text": "). From "
+      },
+      {
+        "type": "inline_math",
+        "latex": "B"
+      },
+      {
+        "type": "text",
+        "text": ", the angle of elevation of "
+      },
+      {
+        "type": "inline_math",
+        "latex": "T"
+      },
+      {
+        "type": "text",
+        "text": " is "
+      },
+      {
+        "type": "inline_math",
+        "latex": "\\beta"
+      },
+      {
+        "type": "text",
+        "text": ", where "
+      },
+      {
+        "type": "inline_math",
+        "latex": "\\tan\\beta=\\frac{3}{4}"
+      },
+      {
+        "type": "text",
+        "text": "."
       }
     ],
     "parts": [
@@ -6939,21 +7047,21 @@
         "prompt": [
           {
             "type": "text",
-            "text": "Two observation points on level ground are 20 m apart and lie on a straight line with the foot of a vertical mast. The angles of elevation to its top are 30° at the farther point and 60° at the nearer point. Find the height h of the mast in metres. Leave your answer in surd form."
+            "text": "Find the height of the tower, in m."
           }
         ],
         "marks": 5,
         "primary_outcome": "4.3",
         "secondary_outcomes": [],
         "response": {
-          "type": "algebraic_expression",
-          "comparison_mode": "exact_surd",
-          "canonical_expression": "10\\sqrt{3}",
-          "canonical_latex": "10\\sqrt{3}",
-          "variables": [],
-          "domain_constraints": [],
-          "accepted_equivalents": [],
-          "checker_config": {}
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "15",
+          "canonical_latex": "15",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": null
         },
         "hints": [
           {
@@ -6961,19 +7069,35 @@
             "content": [
               {
                 "type": "text",
-                "text": "Let the nearer horizontal distance be "
+                "text": "Let the height be "
               },
               {
                 "type": "inline_math",
-                "latex": "x"
+                "latex": "h"
               },
               {
                 "type": "text",
-                "text": "; the farther distance is "
+                "text": ". Write "
               },
               {
                 "type": "inline_math",
-                "latex": "x+20"
+                "latex": "FA"
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "FB"
+              },
+              {
+                "type": "text",
+                "text": " in terms of "
+              },
+              {
+                "type": "inline_math",
+                "latex": "h"
               },
               {
                 "type": "text",
@@ -6986,31 +7110,23 @@
             "content": [
               {
                 "type": "text",
-                "text": "Write "
+                "text": "The triangle "
               },
               {
                 "type": "inline_math",
-                "latex": "h=x\\tan 60^{\\circ}=\\sqrt{3}x"
+                "latex": "FAB"
               },
               {
                 "type": "text",
-                "text": " and "
+                "text": " on the ground has a right angle at "
               },
               {
                 "type": "inline_math",
-                "latex": "h=(x+20)\\tan 30^{\\circ}=\\frac{x+20}{\\sqrt{3}}"
+                "latex": "A"
               },
               {
                 "type": "text",
-                "text": ", then eliminate "
-              },
-              {
-                "type": "inline_math",
-                "latex": "x"
-              },
-              {
-                "type": "text",
-                "text": "."
+                "text": ". Use Pythagoras' theorem in it."
               }
             ]
           }
@@ -7020,12 +7136,8 @@
             "position": 1,
             "content": [
               {
-                "type": "text",
-                "text": "From the nearer point, h is opposite the 60° angle and x is adjacent."
-              },
-              {
                 "type": "display_math",
-                "latex": "h=x\\tan60^\\circ=\\sqrt{3}\\,x"
+                "latex": "FA=\\frac{h}{\\tan\\alpha}=\\frac{4h}{5},\\qquad FB=\\frac{h}{\\tan\\beta}=\\frac{4h}{3}"
               }
             ],
             "mark_type": "M",
@@ -7036,11 +7148,31 @@
             "content": [
               {
                 "type": "text",
-                "text": "From the farther point, the adjacent side is x + 20."
+                "text": "Triangle "
               },
               {
-                "type": "display_math",
-                "latex": "h=(x+20)\\tan30^\\circ=\\frac{x+20}{\\sqrt{3}}"
+                "type": "inline_math",
+                "latex": "FAB"
+              },
+              {
+                "type": "text",
+                "text": " lies on the level ground with "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\angle FAB=90^\\circ"
+              },
+              {
+                "type": "text",
+                "text": ", so "
+              },
+              {
+                "type": "inline_math",
+                "latex": "FB^2=FA^2+AB^2"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ],
             "mark_type": "M",
@@ -7050,20 +7182,8 @@
             "position": 3,
             "content": [
               {
-                "type": "text",
-                "text": "Equate the two expressions and multiply both sides by "
-              },
-              {
-                "type": "inline_math",
-                "latex": "\\sqrt{3}"
-              },
-              {
-                "type": "text",
-                "text": "."
-              },
-              {
                 "type": "display_math",
-                "latex": "3x=x+20\\Rightarrow x=10"
+                "latex": "\\frac{16h^2}{9}-\\frac{16h^2}{25}=256"
               }
             ],
             "mark_type": "M",
@@ -7074,7 +7194,7 @@
             "content": [
               {
                 "type": "display_math",
-                "latex": "h=\\sqrt{3}\\times10"
+                "latex": "16h^2\\times\\frac{16}{225}=256\\;\\Rightarrow\\;h^2=225"
               }
             ],
             "mark_type": "M",
@@ -7085,7 +7205,7 @@
             "content": [
               {
                 "type": "display_math",
-                "latex": "h=10\\sqrt{3}\\text{ m}"
+                "latex": "h=15"
               }
             ],
             "mark_type": "A",
@@ -7095,230 +7215,7 @@
       }
     ],
     "total_marks": 5,
-    "assets": [
-      {
-        "asset_key": "g4-l5-505-diagram",
-        "kind": "geometry",
-        "format": "svg",
-        "path": "assets/g4-l5-505-diagram-r5.svg",
-        "alt_text": "A vertical mast of height h stands on level ground. Two observation points on the same line as the mast are 20 m apart; the nearer point is x from the mast. The angle of elevation of the top is 30° from the farther point and 60° from the nearer point. Not drawn to scale.",
-        "generation_spec": {
-          "renderer": "nextscholar-right-triangle-svg-v2",
-          "diagram_kind": "right_triangle",
-          "question_key": "g4-l5-505",
-          "outcome": "4.3",
-          "template": "two_position",
-          "inputs": {
-            "gap": {
-              "value": 20,
-              "unit": "m"
-            },
-            "far_angle": 30,
-            "near_angle": 60
-          },
-          "not_to_scale": true,
-          "dimensions": {
-            "gap": {
-              "value": 20,
-              "unit": "m"
-            },
-            "far_angle_degrees": 30.0,
-            "near_angle_degrees": 60.0
-          },
-          "forbidden_visible_labels": [
-            "17.3",
-            "17.32",
-            "10"
-          ],
-          "unknowns": [
-            {
-              "target": "segment:TQ",
-              "label": "h"
-            },
-            {
-              "target": "segment:NT",
-              "label": "x"
-            }
-          ],
-          "task": "two_angles_of_elevation",
-          "drawn_to_scale": true,
-          "viewbox": [
-            600.0,
-            434.0
-          ],
-          "points": {
-            "F": [
-              80.0,
-              304.03
-            ],
-            "N": [
-              373.33,
-              304.03
-            ],
-            "T": [
-              520.0,
-              304.03
-            ],
-            "Q": [
-              520.0,
-              50.0
-            ]
-          },
-          "segments": [
-            {
-              "key": "FN",
-              "from": "F",
-              "to": "N",
-              "hidden": false,
-              "role": "ground"
-            },
-            {
-              "key": "NT",
-              "from": "N",
-              "to": "T",
-              "hidden": false,
-              "role": "ground"
-            },
-            {
-              "key": "TQ",
-              "from": "T",
-              "to": "Q",
-              "hidden": false,
-              "role": "mast"
-            },
-            {
-              "key": "FQ",
-              "from": "F",
-              "to": "Q",
-              "hidden": false,
-              "role": "line_of_sight"
-            },
-            {
-              "key": "NQ",
-              "from": "N",
-              "to": "Q",
-              "hidden": false,
-              "role": "line_of_sight"
-            }
-          ],
-          "right_angles": [
-            {
-              "vertex": "T",
-              "arms": [
-                "N",
-                "Q"
-              ],
-              "marker_size": 18
-            }
-          ],
-          "angles": [
-            {
-              "vertex": "F",
-              "arms": [
-                "N",
-                "Q"
-              ],
-              "marker_key": "angle-F",
-              "drawn_degrees": 30.0,
-              "degrees": 30.0
-            },
-            {
-              "vertex": "N",
-              "arms": [
-                "T",
-                "Q"
-              ],
-              "marker_key": "angle-N",
-              "drawn_degrees": 60.0,
-              "degrees": 60.0
-            }
-          ],
-          "angle_markers": [
-            {
-              "marker_key": "angle-F",
-              "center": [
-                80.0,
-                304.03
-              ],
-              "radius": 60.0,
-              "start_ray_point": [
-                373.33,
-                304.03
-              ],
-              "end_ray_point": [
-                520.0,
-                50.0
-              ],
-              "large_arc": 0,
-              "sweep": 0
-            },
-            {
-              "marker_key": "angle-N",
-              "center": [
-                373.33,
-                304.03
-              ],
-              "radius": 46.0,
-              "start_ray_point": [
-                520.0,
-                304.03
-              ],
-              "end_ray_point": [
-                520.0,
-                50.0
-              ],
-              "large_arc": 0,
-              "sweep": 0
-            }
-          ],
-          "labels": [
-            {
-              "text": "30°",
-              "target": "angle:F"
-            },
-            {
-              "text": "60°",
-              "target": "angle:N"
-            },
-            {
-              "text": "20 m",
-              "target": "segment:FN"
-            },
-            {
-              "text": "x",
-              "target": "segment:NT"
-            },
-            {
-              "text": "h",
-              "target": "segment:TQ"
-            }
-          ],
-          "relationships": [
-            {
-              "type": "collinear",
-              "points": [
-                "F",
-                "N",
-                "T"
-              ]
-            },
-            {
-              "type": "length_ratio",
-              "segments": [
-                "FN",
-                "NT"
-              ],
-              "value": 2.0,
-              "tolerance": 0.02
-            }
-          ],
-          "min_phone_font_px": 13.13
-        },
-        "sha256": "177ee674195b18e9ac7f4445099033b58824be5f733844a1611d49da5913645f",
-        "width": 600,
-        "height": 434
-      }
-    ],
+    "assets": [],
     "provenance": {
       "authoring_method": "original_generated",
       "style_references": [
@@ -7332,7 +7229,7 @@
       "authored_by": "OpenAI Codex",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": "Diagram regenerated from the content data with nextscholar-right-triangle-svg-v2; awaiting Mathematics and editorial review."
+      "review_notes": "Rewritten on 20 Dec 2026 (stage 3); difficulty 4 after independent audit; needs re-approval before publishing again."
     }
   }
 ]

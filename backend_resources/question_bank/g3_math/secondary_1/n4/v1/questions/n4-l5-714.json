@@ -7,15 +7,15 @@
   "school_level": "secondary_1",
   "topic_code": "N4",
   "primary_outcome": "4.3",
-  "title": "On the escalator",
-  "difficulty": 5,
+  "title": "Counting steps on an escalator",
+  "difficulty": 4,
   "calculator_allowed": false,
   "question_type": "structured",
   "status": "draft",
   "stem": [
     {
       "type": "text",
-      "text": "Standing still on a moving escalator, Ali goes from the bottom to the top in 60 seconds. Walking up the escalator when it is switched off, he takes 90 seconds."
+      "text": "An escalator moves upwards at a constant speed. Ali walks up it while it is moving, one stair per step, and takes 30 steps to get from the bottom to the top. Ben also walks up it one stair per step, but steps twice as fast as Ali, and takes 40 steps."
     }
   ],
   "parts": [
@@ -25,107 +25,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "How many seconds does he take if he walks up the escalator while it is moving?"
-        }
-      ],
-      "marks": 3,
-      "primary_outcome": "4.3",
-      "secondary_outcomes": [],
-      "response": {
-        "type": "numeric",
-        "comparison_mode": "exact_numeric",
-        "canonical_answer": "36",
-        "canonical_latex": "36",
-        "accepted_answers": [],
-        "absolute_tolerance": null,
-        "rounding_precision": null,
-        "unit": {
-          "canonical": "s",
-          "accepted": [
-            "s"
-          ],
-          "required": false
-        }
-      },
-      "hints": [
-        {
-          "stage": 1,
-          "content": [
-            {
-              "type": "text",
-              "text": "Each second the escalator covers "
-            },
-            {
-              "type": "inline_math",
-              "latex": "\\frac{1}{60}"
-            },
-            {
-              "type": "text",
-              "text": " of the length and Ali covers "
-            },
-            {
-              "type": "inline_math",
-              "latex": "\\frac{1}{90}"
-            },
-            {
-              "type": "text",
-              "text": "."
-            }
-          ]
-        },
-        {
-          "stage": 2,
-          "content": [
-            {
-              "type": "text",
-              "text": "Add the two fractions and find how many seconds the whole length takes."
-            }
-          ]
-        }
-      ],
-      "solution": [
-        {
-          "position": 1,
-          "mark_type": "M",
-          "mark_value": 1,
-          "content": [
-            {
-              "type": "display_math",
-              "latex": "\\frac{1}{60}+\\frac{1}{90}=\\frac{3+2}{180}"
-            }
-          ]
-        },
-        {
-          "position": 2,
-          "mark_type": "M",
-          "mark_value": 1,
-          "content": [
-            {
-              "type": "display_math",
-              "latex": "=\\frac{1}{36}"
-            }
-          ]
-        },
-        {
-          "position": 3,
-          "mark_type": "A",
-          "mark_value": 1,
-          "content": [
-            {
-              "type": "text",
-              "text": "36 seconds."
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "position": 2,
-      "label": "b",
-      "prompt": [
-        {
-          "type": "text",
-          "text": "Later he runs down the moving up-escalator, at 3 times his walking speed. How many seconds does he take to reach the bottom?"
+          "text": "How many stairs can be seen on the escalator from the bottom to the top?"
         }
       ],
       "marks": 3,
@@ -139,13 +39,7 @@
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
-        "unit": {
-          "canonical": "s",
-          "accepted": [
-            "s"
-          ],
-          "required": false
-        }
+        "unit": null
       },
       "hints": [
         {
@@ -153,23 +47,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Running, he covers "
-            },
-            {
-              "type": "inline_math",
-              "latex": "\\frac{3}{90}"
-            },
-            {
-              "type": "text",
-              "text": " of the length each second, but the escalator carries him back "
-            },
-            {
-              "type": "inline_math",
-              "latex": "\\frac{1}{60}"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": "While Ali takes his 30 steps, the escalator also carries him up some stairs. Measure time in Ali-steps."
             }
           ]
         },
@@ -177,12 +55,8 @@
           "stage": 2,
           "content": [
             {
-              "type": "inline_math",
-              "latex": "\\frac{3}{90}-\\frac{1}{60}=\\frac{2-1}{60}"
-            },
-            {
               "type": "text",
-              "text": "."
+              "text": "Ben's 40 steps take the time of only 20 of Ali's steps. Write the number of stairs in two ways."
             }
           ]
         }
@@ -194,8 +68,24 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "\\frac{3}{90}-\\frac{1}{60}"
+              "type": "text",
+              "text": "Let the escalator move "
+            },
+            {
+              "type": "inline_math",
+              "latex": "e"
+            },
+            {
+              "type": "text",
+              "text": " stairs in the time Ali takes one step. Ali: stairs "
+            },
+            {
+              "type": "inline_math",
+              "latex": "=30+30e"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -205,8 +95,16 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "=\\frac{1}{60}"
+              "type": "text",
+              "text": "Ben's 40 steps take the time of 20 Ali-steps: stairs "
+            },
+            {
+              "type": "inline_math",
+              "latex": "=40+20e"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -216,8 +114,118 @@
           "mark_value": 1,
           "content": [
             {
+              "type": "inline_math",
+              "latex": "30+30e=40+20e"
+            },
+            {
               "type": "text",
-              "text": "60 seconds."
+              "text": " gives "
+            },
+            {
+              "type": "inline_math",
+              "latex": "e=1"
+            },
+            {
+              "type": "text",
+              "text": ": 60 stairs."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "position": 2,
+      "label": "b",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Ali takes one step each second. He now walks down this upward-moving escalator, taking 3 steps each second. How many steps does he take to get from the top to the bottom?"
+        }
+      ],
+      "marks": 3,
+      "primary_outcome": "4.3",
+      "secondary_outcomes": [],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "90",
+        "canonical_latex": "90",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "hints": [
+        {
+          "stage": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "From part (a), how many stairs does the escalator move each second?"
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Walking down, how many stairs nearer the bottom does Ali get each second?"
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "The escalator moves 1 stair per Ali-step, which is 1 stair each second."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Walking down at 3 stairs a second, he gets "
+            },
+            {
+              "type": "inline_math",
+              "latex": "3-1=2"
+            },
+            {
+              "type": "text",
+              "text": " stairs nearer the bottom each second, so he takes "
+            },
+            {
+              "type": "inline_math",
+              "latex": "60\\div2=30"
+            },
+            {
+              "type": "text",
+              "text": " s."
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "mark_type": "A",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "inline_math",
+              "latex": "3\\times30=90"
+            },
+            {
+              "type": "text",
+              "text": " steps"
             }
           ]
         }
@@ -229,7 +237,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "The escalator is 30 m long. Find its speed in m/s."
+          "text": "Each stair is 40 cm long, measured along the escalator. Find the speed of the escalator, in km/h."
         }
       ],
       "marks": 1,
@@ -238,15 +246,15 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "0.5",
-        "canonical_latex": "0.5",
+        "canonical_answer": "1.44",
+        "canonical_latex": "1.44",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
         "unit": {
-          "canonical": "m/s",
+          "canonical": "km/h",
           "accepted": [
-            "m/s"
+            "km/h"
           ],
           "required": false
         }
@@ -257,7 +265,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Standing still, Ali is carried the full 30 m in 60 s."
+              "text": "The escalator moves one stair, 0.4 m, each second."
             }
           ]
         },
@@ -266,15 +274,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Speed = distance "
-            },
-            {
-              "type": "inline_math",
-              "latex": "\\div"
-            },
-            {
-              "type": "text",
-              "text": " time."
+              "text": "Multiply metres per second by 3.6."
             }
           ]
         }
@@ -282,12 +282,24 @@
       "solution": [
         {
           "position": 1,
-          "mark_type": "B",
+          "mark_type": "A",
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "30\\div60=0.5"
+              "type": "inline_math",
+              "latex": "0.4"
+            },
+            {
+              "type": "text",
+              "text": " m/s "
+            },
+            {
+              "type": "inline_math",
+              "latex": "=0.4\\times3.6=1.44"
+            },
+            {
+              "type": "text",
+              "text": " km/h"
             }
           ]
         }
@@ -306,6 +318,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten on 20 Dec 2026 (stage 3, round 2) to be a genuine hard question; needs re-approval before publishing."
   }
 }

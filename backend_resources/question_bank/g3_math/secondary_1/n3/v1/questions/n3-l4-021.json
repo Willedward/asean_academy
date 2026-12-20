@@ -7,8 +7,8 @@
   "school_level": "secondary_1",
   "topic_code": "N3",
   "primary_outcome": "3.5",
-  "title": "Mark-up, then a discount",
-  "difficulty": 4,
+  "title": "Two vases at the same price",
+  "difficulty": 3,
   "calculator_allowed": false,
   "question_type": "structured",
   "status": "draft",
@@ -20,7 +20,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "A shop sets its price for a jacket 40% above the cost price. In a sale it gives 15% off this price, and the jacket sells for $238. Find the profit as a percentage of the cost price."
+          "text": "A shopkeeper sells two vases for the same price. On the first vase she makes a profit of 50% of its cost price. On the two vases together she makes neither a profit nor a loss. Find her loss on the second vase as a percentage of its cost price."
         }
       ],
       "marks": 4,
@@ -29,8 +29,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "19",
-        "canonical_latex": "19",
+        "canonical_answer": "25",
+        "canonical_latex": "25",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -48,7 +48,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Work backwards: $238 is 85% of the marked price, and the marked price is 140% of the cost price."
+              "text": "The two vases have the same selling price, not the same cost price. Call the selling price 3 units."
             }
           ]
         },
@@ -57,15 +57,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Find the cost price, then the profit "
-            },
-            {
-              "type": "inline_math",
-              "latex": "238-\\text{cost}"
-            },
-            {
-              "type": "text",
-              "text": " as a percentage of the cost."
+              "text": "Find the cost of the first vase from its selling price. The two costs together must equal the two selling prices together."
             }
           ]
         }
@@ -78,15 +70,15 @@
           "content": [
             {
               "type": "text",
-              "text": "Marked price "
+              "text": "Let each vase sell for 3 units. The first cost "
             },
             {
               "type": "inline_math",
-              "latex": "=238\\div0.85=280"
+              "latex": "3\\div1.5=2"
             },
             {
               "type": "text",
-              "text": "."
+              "text": " units."
             }
           ]
         },
@@ -97,15 +89,23 @@
           "content": [
             {
               "type": "text",
-              "text": "Cost price "
+              "text": "Break-even: total cost "
             },
             {
               "type": "inline_math",
-              "latex": "=280\\div1.4=200"
+              "latex": "="
             },
             {
               "type": "text",
-              "text": "."
+              "text": " total selling price "
+            },
+            {
+              "type": "inline_math",
+              "latex": "=6"
+            },
+            {
+              "type": "text",
+              "text": " units, so the second vase cost 4 units."
             }
           ]
         },
@@ -116,15 +116,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Profit "
-            },
-            {
-              "type": "inline_math",
-              "latex": "=238-200=38"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": "It sold for 3 units, a loss of 1 unit."
             }
           ]
         },
@@ -134,8 +126,16 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "\\frac{38}{200}\\times100\\%=19\\%"
+              "type": "text",
+              "text": "Loss "
+            },
+            {
+              "type": "inline_math",
+              "latex": "=\\frac{1}{4}\\times100\\%=25\\%"
+            },
+            {
+              "type": "text",
+              "text": " of its cost price."
             }
           ]
         }
@@ -154,6 +154,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten on 20 Dec 2026 (stage 3, round 2) to be a genuine hard question; needs re-approval before publishing."
   }
 }

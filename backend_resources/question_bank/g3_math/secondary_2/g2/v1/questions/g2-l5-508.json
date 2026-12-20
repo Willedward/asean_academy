@@ -7,12 +7,17 @@
   "school_level": "secondary_2",
   "topic_code": "G2",
   "primary_outcome": "2.5",
-  "title": "A longer shadow",
+  "title": "A ladder over a crate",
   "difficulty": 5,
   "calculator_allowed": false,
   "question_type": "structured",
   "status": "draft",
-  "stem": [],
+  "stem": [
+    {
+      "type": "text",
+      "text": "A crate in the shape of a cube, with edges of 1.2 m, stands on level ground and is pushed against a vertical wall. A ladder 3.5 m long has its foot on the ground and its top against the wall. The ladder just touches the top edge of the crate that is furthest from the wall. The top of the ladder is more than 2.5 m above the ground."
+    }
+  ],
   "parts": [
     {
       "position": 1,
@@ -20,7 +25,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "A lamp is at the top of a vertical post on level ground. Mei, who is 1.5 m tall, stands 4 m from the foot of the post, and her shadow is 2 m long. She then walks 3 m further away from the post, in a straight line. Find the length of her new shadow, in m."
+          "text": "Find the height of the top of the ladder above the ground, in m."
         }
       ],
       "marks": 6,
@@ -29,18 +34,12 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "7/2",
-        "canonical_latex": "7/2",
+        "canonical_answer": "14/5",
+        "canonical_latex": "14/5",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
-        "unit": {
-          "canonical": "m",
-          "accepted": [
-            "m"
-          ],
-          "required": false
-        }
+        "unit": null
       },
       "hints": [
         {
@@ -48,7 +47,23 @@
           "content": [
             {
               "type": "text",
-              "text": "The post and its shadow tip form a triangle similar to Mei and her shadow. Use the first position to find the height of the lamp."
+              "text": "Let the foot of the ladder be "
+            },
+            {
+              "type": "inline_math",
+              "latex": "a"
+            },
+            {
+              "type": "text",
+              "text": " m from the crate and the top "
+            },
+            {
+              "type": "inline_math",
+              "latex": "b"
+            },
+            {
+              "type": "text",
+              "text": " m above the crate. Two small triangles are similar; what does that give?"
             }
           ]
         },
@@ -57,19 +72,19 @@
           "content": [
             {
               "type": "text",
-              "text": "In the new position Mei is 7 m from the post. Let her shadow be "
+              "text": "You should find "
             },
             {
               "type": "inline_math",
-              "latex": "s"
+              "latex": "ab=1.44"
             },
             {
               "type": "text",
-              "text": " m and solve "
+              "text": ". Write Pythagoras' theorem for the whole ladder and use "
             },
             {
               "type": "inline_math",
-              "latex": "\\frac{h}{7+s}=\\frac{1.5}{s}"
+              "latex": "s=a+b"
             },
             {
               "type": "text",
@@ -85,8 +100,40 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "\\frac{h}{4+2}=\\frac{1.5}{2}"
+              "type": "text",
+              "text": "The triangle at the foot (sides "
+            },
+            {
+              "type": "inline_math",
+              "latex": "a"
+            },
+            {
+              "type": "text",
+              "text": " and 1.2) and the triangle at the top (sides 1.2 and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "b"
+            },
+            {
+              "type": "text",
+              "text": ") are similar: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{1.2}{a}=\\frac{b}{1.2}"
+            },
+            {
+              "type": "text",
+              "text": ", so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "ab=1.44"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -97,7 +144,7 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "h=4.5"
+              "latex": "(a+1.2)^2+(b+1.2)^2=3.5^2"
             }
           ]
         },
@@ -107,8 +154,40 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "\\frac{4.5}{7+s}=\\frac{1.5}{s}"
+              "type": "text",
+              "text": "With "
+            },
+            {
+              "type": "inline_math",
+              "latex": "s=a+b"
+            },
+            {
+              "type": "text",
+              "text": ": "
+            },
+            {
+              "type": "inline_math",
+              "latex": "a^2+b^2=s^2-2.88"
+            },
+            {
+              "type": "text",
+              "text": ", so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "s^2-2.88+2.4s+2.88=12.25"
+            },
+            {
+              "type": "text",
+              "text": ", that is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "s^2+2.4s-12.25=0"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -119,7 +198,7 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "4.5s=10.5+1.5s"
+              "latex": "(s-2.5)(s+4.9)=0,\\quad s=2.5"
             }
           ]
         },
@@ -129,8 +208,28 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "3s=10.5"
+              "type": "inline_math",
+              "latex": "a"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "b"
+            },
+            {
+              "type": "text",
+              "text": " add to 2.5 and multiply to 1.44, so they are 0.9 and 1.6. The top is above 2.5 m, so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "b=1.6"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -141,7 +240,7 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "s=3.5"
+              "latex": "1.2+1.6=2.8"
             }
           ]
         }
@@ -160,6 +259,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten on 20 Dec 2026 (stage 3); difficulty 5 after independent audit; needs re-approval before publishing again."
   }
 }

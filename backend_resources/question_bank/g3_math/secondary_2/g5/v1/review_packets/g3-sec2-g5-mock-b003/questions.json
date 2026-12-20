@@ -285,7 +285,7 @@
     "school_level": "secondary_2",
     "topic_code": "G5",
     "primary_outcome": "5.6",
-    "title": "A cone-shaped glass",
+    "title": "A rolling cone",
     "difficulty": 4,
     "calculator_allowed": false,
     "question_type": "structured",
@@ -293,7 +293,7 @@
     "stem": [
       {
         "type": "text",
-        "text": "A glass is in the shape of a cone, held with its vertex down. It is 15 cm deep and holds 250 ml when full."
+        "text": "A solid cone has base radius 6 cm and height 8 cm. It lies on its side on a flat table and rolls without slipping, with its vertex staying at the same point on the table."
       }
     ],
     "parts": [
@@ -303,370 +303,7 @@
         "prompt": [
           {
             "type": "text",
-            "text": "Water is poured in to a depth of 12 cm. Find the volume of the water, in ml."
-          }
-        ],
-        "marks": 2,
-        "primary_outcome": "5.6",
-        "secondary_outcomes": [],
-        "response": {
-          "type": "numeric",
-          "comparison_mode": "exact_numeric",
-          "canonical_answer": "128",
-          "canonical_latex": "128",
-          "accepted_answers": [],
-          "absolute_tolerance": null,
-          "rounding_precision": null,
-          "unit": {
-            "canonical": "ml",
-            "accepted": [
-              "ml"
-            ],
-            "required": false
-          }
-        },
-        "hints": [
-          {
-            "stage": 1,
-            "content": [
-              {
-                "type": "text",
-                "text": "The water forms a cone similar to the glass, with depth ratio "
-              },
-              {
-                "type": "inline_math",
-                "latex": "\\frac{12}{15}=\\frac{4}{5}"
-              },
-              {
-                "type": "text",
-                "text": "."
-              }
-            ]
-          },
-          {
-            "stage": 2,
-            "content": [
-              {
-                "type": "text",
-                "text": "Volumes scale by the cube of the length ratio."
-              }
-            ]
-          }
-        ],
-        "solution": [
-          {
-            "position": 1,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "\\left(\\frac{4}{5}\\right)^3=\\frac{64}{125}"
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 1
-          },
-          {
-            "position": 2,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "250\\times\\frac{64}{125}=128"
-              }
-            ],
-            "mark_type": "A",
-            "mark_value": 1
-          }
-        ]
-      },
-      {
-        "position": 2,
-        "label": "b",
-        "prompt": [
-          {
-            "type": "text",
-            "text": "Siti then drinks 74 ml of the water. Find the new depth of the water, in cm."
-          }
-        ],
-        "marks": 3,
-        "primary_outcome": "5.6",
-        "secondary_outcomes": [],
-        "response": {
-          "type": "numeric",
-          "comparison_mode": "exact_numeric",
-          "canonical_answer": "9",
-          "canonical_latex": "9",
-          "accepted_answers": [],
-          "absolute_tolerance": null,
-          "rounding_precision": null,
-          "unit": {
-            "canonical": "cm",
-            "accepted": [
-              "cm"
-            ],
-            "required": false
-          }
-        },
-        "hints": [
-          {
-            "stage": 1,
-            "content": [
-              {
-                "type": "inline_math",
-                "latex": "128-74=54"
-              },
-              {
-                "type": "text",
-                "text": " ml is left. Find what fraction of the full glass this is."
-              }
-            ]
-          },
-          {
-            "stage": 2,
-            "content": [
-              {
-                "type": "text",
-                "text": "Take the cube root of the volume ratio to find the depth ratio."
-              }
-            ]
-          }
-        ],
-        "solution": [
-          {
-            "position": 1,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "\\frac{54}{250}=\\frac{27}{125}"
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 1
-          },
-          {
-            "position": 2,
-            "content": [
-              {
-                "type": "text",
-                "text": "Depth ratio: "
-              },
-              {
-                "type": "inline_math",
-                "latex": "\\sqrt[3]{\\frac{27}{125}}=\\frac{3}{5}"
-              },
-              {
-                "type": "text",
-                "text": "."
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 1
-          },
-          {
-            "position": 3,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "\\frac{3}{5}\\times15=9"
-              }
-            ],
-            "mark_type": "A",
-            "mark_value": 1
-          }
-        ]
-      }
-    ],
-    "total_marks": 5,
-    "assets": [],
-    "provenance": {
-      "authoring_method": "original_generated",
-      "style_references": [
-        "Approved December maths pilot",
-        "Singapore Sec 2 Express end-of-year paper style (structure only; no items copied)"
-      ],
-      "created_at": "2026-12-15T00:00:00Z",
-      "authored_by": "Claude",
-      "reviewed_at": null,
-      "reviewed_by": null,
-      "review_notes": null
-    }
-  },
-  {
-    "schema_version": "1.0.0",
-    "revision": 1,
-    "stable_key": "g5-l5-766",
-    "bank_key": "g3-sec2-g5-v1",
-    "curriculum_version": "g3_math_v1_draft",
-    "school_level": "secondary_2",
-    "topic_code": "G5",
-    "primary_outcome": "5.6",
-    "title": "A closed cone and a smaller copy",
-    "difficulty": 5,
-    "calculator_allowed": false,
-    "question_type": "structured",
-    "status": "draft",
-    "stem": [
-      {
-        "type": "text",
-        "text": "A solid cone has slant height 13 cm and base radius "
-      },
-      {
-        "type": "inline_math",
-        "latex": "r"
-      },
-      {
-        "type": "text",
-        "text": " cm. Its total surface area, including the base, is "
-      },
-      {
-        "type": "inline_math",
-        "latex": "90\\pi"
-      },
-      {
-        "type": "text",
-        "text": " cm²."
-      }
-    ],
-    "parts": [
-      {
-        "position": 1,
-        "label": "a",
-        "prompt": [
-          {
-            "type": "text",
-            "text": "Find "
-          },
-          {
-            "type": "inline_math",
-            "latex": "r"
-          },
-          {
-            "type": "text",
-            "text": "."
-          }
-        ],
-        "marks": 4,
-        "primary_outcome": "5.6",
-        "secondary_outcomes": [],
-        "response": {
-          "type": "numeric",
-          "comparison_mode": "exact_numeric",
-          "canonical_answer": "5",
-          "canonical_latex": "5",
-          "accepted_answers": [],
-          "absolute_tolerance": null,
-          "rounding_precision": null,
-          "unit": null
-        },
-        "hints": [
-          {
-            "stage": 1,
-            "content": [
-              {
-                "type": "text",
-                "text": "Total surface area "
-              },
-              {
-                "type": "inline_math",
-                "latex": "=\\pi rl+\\pi r^2"
-              },
-              {
-                "type": "text",
-                "text": ", with "
-              },
-              {
-                "type": "inline_math",
-                "latex": "l=13"
-              },
-              {
-                "type": "text",
-                "text": "."
-              }
-            ]
-          },
-          {
-            "stage": 2,
-            "content": [
-              {
-                "type": "text",
-                "text": "Form a quadratic equation in "
-              },
-              {
-                "type": "inline_math",
-                "latex": "r"
-              },
-              {
-                "type": "text",
-                "text": " and factorise it."
-              }
-            ]
-          }
-        ],
-        "solution": [
-          {
-            "position": 1,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "13\\pi r+\\pi r^2=90\\pi"
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 1
-          },
-          {
-            "position": 2,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "r^2+13r-90=0"
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 1
-          },
-          {
-            "position": 3,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "(r+18)(r-5)=0"
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 1
-          },
-          {
-            "position": 4,
-            "content": [
-              {
-                "type": "inline_math",
-                "latex": "r>0"
-              },
-              {
-                "type": "text",
-                "text": ", so "
-              },
-              {
-                "type": "inline_math",
-                "latex": "r=5"
-              },
-              {
-                "type": "text",
-                "text": "."
-              }
-            ],
-            "mark_type": "A",
-            "mark_value": 1
-          }
-        ]
-      },
-      {
-        "position": 2,
-        "label": "b",
-        "prompt": [
-          {
-            "type": "text",
-            "text": "Find the volume of the cone. Leave your answer in terms of "
+            "text": "As the cone rolls once all the way round, its curved surface touches a region of the table. Find the area of this region. Leave your answer in terms of "
           },
           {
             "type": "inline_math",
@@ -696,7 +333,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Find the height from the slant height and radius."
+                "text": "The cone touches the table along a straight line from its vertex to the edge of its base. How long is that line?"
               }
             ]
           },
@@ -704,12 +341,8 @@
             "stage": 2,
             "content": [
               {
-                "type": "inline_math",
-                "latex": "h=\\sqrt{13^2-5^2}"
-              },
-              {
                 "type": "text",
-                "text": "."
+                "text": "The region is a circle, and its radius is the slant height of the cone."
               }
             ]
           }
@@ -719,8 +352,111 @@
             "position": 1,
             "content": [
               {
+                "type": "text",
+                "text": "The cone touches the table along a slant height, "
+              },
+              {
                 "type": "inline_math",
-                "latex": "h=12"
+                "latex": "\\sqrt{6^2+8^2}=10"
+              },
+              {
+                "type": "text",
+                "text": " cm, which sweeps round the vertex."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Area "
+              },
+              {
+                "type": "inline_math",
+                "latex": "=\\pi\\times10^2=100\\pi"
+              },
+              {
+                "type": "text",
+                "text": " cm²."
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
+      },
+      {
+        "position": 2,
+        "label": "b",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "At the start, a point "
+          },
+          {
+            "type": "inline_math",
+            "latex": "P"
+          },
+          {
+            "type": "text",
+            "text": " on the edge of the base touches the table. What is the smallest number of complete trips round that the cone must make for "
+          },
+          {
+            "type": "inline_math",
+            "latex": "P"
+          },
+          {
+            "type": "text",
+            "text": " to touch the table again at the same point where it started?"
+          }
+        ],
+        "marks": 3,
+        "primary_outcome": "5.6",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "3",
+          "canonical_latex": "3",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": null
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "In one trip round, the edge of the base rolls along a circle of radius 10 cm. Compare that distance with the circumference of the base."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Find how many times the base turns in one trip."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "In one trip, the edge of the base rolls "
+              },
+              {
+                "type": "inline_math",
+                "latex": "2\\pi\\times10=20\\pi"
               },
               {
                 "type": "text",
@@ -734,8 +470,368 @@
             "position": 2,
             "content": [
               {
+                "type": "text",
+                "text": "The base has circumference "
+              },
+              {
+                "type": "inline_math",
+                "latex": "12\\pi"
+              },
+              {
+                "type": "text",
+                "text": " cm, so it turns "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\frac{20\\pi}{12\\pi}=\\frac{5}{3}"
+              },
+              {
+                "type": "text",
+                "text": " times in each trip."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 3,
+            "content": [
+              {
+                "type": "inline_math",
+                "latex": "P"
+              },
+              {
+                "type": "text",
+                "text": " is back at its starting point when the number of turns is a whole number: after 3 trips (5 turns)."
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
+      }
+    ],
+    "total_marks": 5,
+    "assets": [],
+    "provenance": {
+      "authoring_method": "original_generated",
+      "style_references": [
+        "Approved December maths pilot",
+        "Singapore Sec 2 Express end-of-year paper style (structure only; no items copied)"
+      ],
+      "created_at": "2026-12-15T00:00:00Z",
+      "authored_by": "Claude",
+      "reviewed_at": null,
+      "reviewed_by": null,
+      "review_notes": "Rewritten on 20 Dec 2026 (stage 3); difficulty 4 after independent audit; needs re-approval before publishing again."
+    }
+  },
+  {
+    "schema_version": "1.0.0",
+    "revision": 1,
+    "stable_key": "g5-l5-766",
+    "bank_key": "g3-sec2-g5-v1",
+    "curriculum_version": "g3_math_v1_draft",
+    "school_level": "secondary_2",
+    "topic_code": "G5",
+    "primary_outcome": "5.6",
+    "title": "A triangle spun about its longest side",
+    "difficulty": 4,
+    "calculator_allowed": false,
+    "question_type": "structured",
+    "status": "draft",
+    "stem": [
+      {
+        "type": "text",
+        "text": "Triangle "
+      },
+      {
+        "type": "inline_math",
+        "latex": "ABC"
+      },
+      {
+        "type": "text",
+        "text": " has a right angle at "
+      },
+      {
+        "type": "inline_math",
+        "latex": "C"
+      },
+      {
+        "type": "text",
+        "text": ", with "
+      },
+      {
+        "type": "inline_math",
+        "latex": "AC=15"
+      },
+      {
+        "type": "text",
+        "text": " cm, "
+      },
+      {
+        "type": "inline_math",
+        "latex": "BC=20"
+      },
+      {
+        "type": "text",
+        "text": " cm and "
+      },
+      {
+        "type": "inline_math",
+        "latex": "AB=25"
+      },
+      {
+        "type": "text",
+        "text": " cm. The triangle is turned through a full circle about the line "
+      },
+      {
+        "type": "inline_math",
+        "latex": "AB"
+      },
+      {
+        "type": "text",
+        "text": ", so that it sweeps out a solid. Leave your answers in terms of "
+      },
+      {
+        "type": "inline_math",
+        "latex": "\\pi"
+      },
+      {
+        "type": "text",
+        "text": "."
+      }
+    ],
+    "parts": [
+      {
+        "position": 1,
+        "label": "a",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "Find the volume of the solid."
+          }
+        ],
+        "marks": 4,
+        "primary_outcome": "5.6",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "algebraic_expression",
+          "comparison_mode": "exact_surd",
+          "canonical_expression": "1200\\pi",
+          "canonical_latex": "1200\\pi",
+          "variables": [],
+          "domain_constraints": [],
+          "accepted_equivalents": [],
+          "checker_config": {}
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "The solid is two cones joined base to base. Their common radius is the distance from "
+              },
+              {
+                "type": "inline_math",
+                "latex": "C"
+              },
+              {
+                "type": "text",
+                "text": " to "
+              },
+              {
+                "type": "inline_math",
+                "latex": "AB"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Find that distance using two ways of writing the area of triangle "
+              },
+              {
+                "type": "inline_math",
+                "latex": "ABC"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "The solid is two cones with a common circular base, whose radius is the perpendicular distance "
+              },
+              {
+                "type": "inline_math",
+                "latex": "d"
+              },
+              {
+                "type": "text",
+                "text": " from "
+              },
+              {
+                "type": "inline_math",
+                "latex": "C"
+              },
+              {
+                "type": "text",
+                "text": " to "
+              },
+              {
+                "type": "inline_math",
+                "latex": "AB"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Area of the triangle: "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\frac{1}{2}\\times25\\times d=\\frac{1}{2}\\times15\\times20"
+              },
+              {
+                "type": "text",
+                "text": ", so "
+              },
+              {
+                "type": "inline_math",
+                "latex": "d=12"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 3,
+            "content": [
+              {
+                "type": "text",
+                "text": "The two heights add up to "
+              },
+              {
+                "type": "inline_math",
+                "latex": "AB=25"
+              },
+              {
+                "type": "text",
+                "text": ", so the volume is "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\frac{1}{3}\\pi\\times12^2\\times25"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 4,
+            "content": [
+              {
                 "type": "display_math",
-                "latex": "\\frac{1}{3}\\pi(5)^2(12)=100\\pi"
+                "latex": "1\\,200\\pi"
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
+      },
+      {
+        "position": 2,
+        "label": "b",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "Find the surface area of the solid."
+          }
+        ],
+        "marks": 2,
+        "primary_outcome": "5.6",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "algebraic_expression",
+          "comparison_mode": "exact_surd",
+          "canonical_expression": "420\\pi",
+          "canonical_latex": "420\\pi",
+          "variables": [],
+          "domain_constraints": [],
+          "accepted_equivalents": [],
+          "checker_config": {}
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "The surface is made of the curved surfaces of the two cones."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Their slant heights are 15 cm and 20 cm."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "display_math",
+                "latex": "\\pi\\times12\\times15+\\pi\\times12\\times20"
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "display_math",
+                "latex": "420\\pi"
               }
             ],
             "mark_type": "A",
@@ -749,23 +845,15 @@
         "prompt": [
           {
             "type": "text",
-            "text": "A smaller cone is similar to this cone and has total surface area "
+            "text": "Instead, the triangle is turned through a full circle about "
           },
           {
             "type": "inline_math",
-            "latex": "22.5\\pi"
+            "latex": "AC"
           },
           {
             "type": "text",
-            "text": " cm². Find the volume of the smaller cone. Leave your answer in terms of "
-          },
-          {
-            "type": "inline_math",
-            "latex": "\\pi"
-          },
-          {
-            "type": "text",
-            "text": "."
+            "text": ". How much greater is the volume of this solid than the volume of the solid in part (a)?"
           }
         ],
         "marks": 2,
@@ -774,8 +862,8 @@
         "response": {
           "type": "algebraic_expression",
           "comparison_mode": "exact_surd",
-          "canonical_expression": "12.5\\pi",
-          "canonical_latex": "12.5\\pi",
+          "canonical_expression": "800\\pi",
+          "canonical_latex": "800\\pi",
           "variables": [],
           "domain_constraints": [],
           "accepted_equivalents": [],
@@ -787,15 +875,15 @@
             "content": [
               {
                 "type": "text",
-                "text": "The area ratio is "
+                "text": "Turning about "
               },
               {
                 "type": "inline_math",
-                "latex": "\\frac{22.5}{90}=\\frac{1}{4}"
+                "latex": "AC"
               },
               {
                 "type": "text",
-                "text": ". Find the length ratio."
+                "text": " gives a single cone. What are its radius and height?"
               }
             ]
           },
@@ -804,7 +892,23 @@
             "content": [
               {
                 "type": "text",
-                "text": "The volume ratio is the cube of the length ratio."
+                "text": "Its radius is "
+              },
+              {
+                "type": "inline_math",
+                "latex": "BC"
+              },
+              {
+                "type": "text",
+                "text": " and its height is "
+              },
+              {
+                "type": "inline_math",
+                "latex": "AC"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ]
           }
@@ -815,19 +919,11 @@
             "content": [
               {
                 "type": "text",
-                "text": "Length ratio "
+                "text": "A cone of radius 20 cm and height 15 cm: "
               },
               {
                 "type": "inline_math",
-                "latex": "\\frac{1}{2}"
-              },
-              {
-                "type": "text",
-                "text": ", so volume ratio "
-              },
-              {
-                "type": "inline_math",
-                "latex": "\\frac{1}{8}"
+                "latex": "\\frac{1}{3}\\pi\\times20^2\\times15=2\\,000\\pi"
               },
               {
                 "type": "text",
@@ -842,7 +938,7 @@
             "content": [
               {
                 "type": "display_math",
-                "latex": "100\\pi\\times\\frac{1}{8}=12.5\\pi"
+                "latex": "2\\,000\\pi-1\\,200\\pi=800\\pi"
               }
             ],
             "mark_type": "A",
@@ -863,7 +959,7 @@
       "authored_by": "Claude",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": null
+      "review_notes": "Rewritten on 20 Dec 2026 (stage 3); difficulty 4 after independent audit; needs re-approval before publishing again."
     }
   },
   {
@@ -876,7 +972,7 @@
     "topic_code": "G5",
     "primary_outcome": "5.6",
     "title": "A capsule",
-    "difficulty": 5,
+    "difficulty": 4,
     "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
@@ -1167,7 +1263,7 @@
       "authored_by": "Claude",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": null
+      "review_notes": "Reviewed on 20 Dec 2026 (stage 3): kept as a genuine difficulty 4; needs re-approval before publishing again."
     }
   },
   {
@@ -1179,23 +1275,15 @@
     "school_level": "secondary_2",
     "topic_code": "G5",
     "primary_outcome": "5.6",
-    "title": "Cutting a pyramid",
-    "difficulty": 5,
+    "title": "A pyramid cut into three",
+    "difficulty": 4,
     "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
     "stem": [
       {
         "type": "text",
-        "text": "A solid pyramid has a square base of side "
-      },
-      {
-        "type": "inline_math",
-        "latex": "x"
-      },
-      {
-        "type": "text",
-        "text": " cm. The slant height of each triangular face is 17 cm. The total surface area of the pyramid is 800 cm²."
+        "text": "A solid pyramid has a square base of side 18 cm, and its vertex is 12 cm directly above the centre of the base. It is cut by two cuts parallel to its base into three pieces of equal height: a small pyramid at the top, a middle piece and a bottom piece."
       }
     ],
     "parts": [
@@ -1205,15 +1293,7 @@
         "prompt": [
           {
             "type": "text",
-            "text": "Find "
-          },
-          {
-            "type": "inline_math",
-            "latex": "x"
-          },
-          {
-            "type": "text",
-            "text": "."
+            "text": "Find the volume of the middle piece, in cm³."
           }
         ],
         "marks": 4,
@@ -1222,125 +1302,8 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "16",
-          "canonical_latex": "16",
-          "accepted_answers": [],
-          "absolute_tolerance": null,
-          "rounding_precision": null,
-          "unit": null
-        },
-        "hints": [
-          {
-            "stage": 1,
-            "content": [
-              {
-                "type": "text",
-                "text": "Total surface area = base "
-              },
-              {
-                "type": "inline_math",
-                "latex": "+"
-              },
-              {
-                "type": "text",
-                "text": " four triangles "
-              },
-              {
-                "type": "inline_math",
-                "latex": "=x^2+4\\times\\frac{1}{2}\\times x\\times17"
-              },
-              {
-                "type": "text",
-                "text": "."
-              }
-            ]
-          },
-          {
-            "stage": 2,
-            "content": [
-              {
-                "type": "text",
-                "text": "Form a quadratic equation and factorise it."
-              }
-            ]
-          }
-        ],
-        "solution": [
-          {
-            "position": 1,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "x^2+34x=800"
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 1
-          },
-          {
-            "position": 2,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "x^2+34x-800=0"
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 1
-          },
-          {
-            "position": 3,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "(x+50)(x-16)=0"
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 1
-          },
-          {
-            "position": 4,
-            "content": [
-              {
-                "type": "inline_math",
-                "latex": "x>0"
-              },
-              {
-                "type": "text",
-                "text": ", so "
-              },
-              {
-                "type": "inline_math",
-                "latex": "x=16"
-              },
-              {
-                "type": "text",
-                "text": "."
-              }
-            ],
-            "mark_type": "A",
-            "mark_value": 1
-          }
-        ]
-      },
-      {
-        "position": 2,
-        "label": "b",
-        "prompt": [
-          {
-            "type": "text",
-            "text": "Find the volume of the pyramid, in cm³."
-          }
-        ],
-        "marks": 2,
-        "primary_outcome": "5.6",
-        "secondary_outcomes": [],
-        "response": {
-          "type": "numeric",
-          "comparison_mode": "exact_numeric",
-          "canonical_answer": "1280",
-          "canonical_latex": "1\\,280",
+          "canonical_answer": "336",
+          "canonical_latex": "336",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
@@ -1358,7 +1321,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "The height, half the base side and the slant height form a right-angled triangle."
+                "text": "Each cut leaves a pyramid above it that is similar to the whole pyramid."
               }
             ]
           },
@@ -1366,12 +1329,16 @@
             "stage": 2,
             "content": [
               {
+                "type": "text",
+                "text": "The top two pieces together form a pyramid with "
+              },
+              {
                 "type": "inline_math",
-                "latex": "h=\\sqrt{17^2-8^2}"
+                "latex": "\\frac{2}{3}"
               },
               {
                 "type": "text",
-                "text": "."
+                "text": " of the height of the whole pyramid."
               }
             ]
           }
@@ -1381,12 +1348,151 @@
             "position": 1,
             "content": [
               {
+                "type": "text",
+                "text": "Whole pyramid: "
+              },
+              {
                 "type": "inline_math",
-                "latex": "h=15"
+                "latex": "\\frac{1}{3}\\times18^2\\times12=1\\,296"
+              },
+              {
+                "type": "text",
+                "text": " cm³."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "The pyramids above the cuts are similar to it, with heights 4 cm and 8 cm, so they are "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\frac{1}{27}"
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\frac{8}{27}"
+              },
+              {
+                "type": "text",
+                "text": " of its volume."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 3,
+            "content": [
+              {
+                "type": "text",
+                "text": "That is 48 cm³ and 384 cm³."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 4,
+            "content": [
+              {
+                "type": "display_math",
+                "latex": "384-48=336"
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
+      },
+      {
+        "position": 2,
+        "label": "b",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "Find the total surface area of the small pyramid at the top, in cm²."
+          }
+        ],
+        "marks": 2,
+        "primary_outcome": "5.6",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "96",
+          "canonical_latex": "96",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": {
+            "canonical": "cm²",
+            "accepted": [
+              "cm²"
+            ],
+            "required": false
+          }
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "The small pyramid is "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\frac{1}{3}"
+              },
+              {
+                "type": "text",
+                "text": " the size of the whole pyramid. Find the slant height of the whole pyramid first."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "The slant height of a face of the whole pyramid is "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\sqrt{12^2+9^2}"
               },
               {
                 "type": "text",
                 "text": " cm."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "The whole pyramid's slant height is "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\sqrt{12^2+9^2}=15"
+              },
+              {
+                "type": "text",
+                "text": " cm, so the small pyramid has base side 6 cm and slant height 5 cm."
               }
             ],
             "mark_type": "M",
@@ -1397,7 +1503,7 @@
             "content": [
               {
                 "type": "display_math",
-                "latex": "\\frac{1}{3}(256)(15)=1\\,280"
+                "latex": "6^2+4\\times\\frac{1}{2}\\times6\\times5=96"
               }
             ],
             "mark_type": "A",
@@ -1411,15 +1517,7 @@
         "prompt": [
           {
             "type": "text",
-            "text": "The top of the pyramid is cut off by a cut parallel to the base. The part left at the bottom has volume "
-          },
-          {
-            "type": "inline_math",
-            "latex": "1\\,120"
-          },
-          {
-            "type": "text",
-            "text": " cm³. Find the height of the small pyramid that is cut off, in cm."
+            "text": "How much greater is the total surface area of the three pieces together than the total surface area of the whole pyramid, in cm²?"
           }
         ],
         "marks": 3,
@@ -1428,15 +1526,15 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "7.5",
-          "canonical_latex": "7.5",
+          "canonical_answer": "360",
+          "canonical_latex": "360",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
           "unit": {
-            "canonical": "cm",
+            "canonical": "cm²",
             "accepted": [
-              "cm"
+              "cm²"
             ],
             "required": false
           }
@@ -1447,15 +1545,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "The small pyramid has volume "
-              },
-              {
-                "type": "inline_math",
-                "latex": "1\\,280-1\\,120=160"
-              },
-              {
-                "type": "text",
-                "text": " cm³ and is similar to the whole pyramid."
+                "text": "Cutting does not change the outside surface. What new faces does each cut make?"
               }
             ]
           },
@@ -1464,7 +1554,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Find the volume ratio, then take its cube root."
+                "text": "Each cut makes two square faces, one on each piece it separates."
               }
             ]
           }
@@ -1474,8 +1564,8 @@
             "position": 1,
             "content": [
               {
-                "type": "display_math",
-                "latex": "\\frac{160}{1\\,280}=\\frac{1}{8}"
+                "type": "text",
+                "text": "Each cut makes two new square faces, one on each side of the cut."
               }
             ],
             "mark_type": "M",
@@ -1486,15 +1576,23 @@
             "content": [
               {
                 "type": "text",
-                "text": "Length ratio "
+                "text": "The cuts are squares of side 6 cm and 12 cm, "
               },
               {
                 "type": "inline_math",
-                "latex": "\\frac{1}{2}"
+                "latex": "\\frac{1}{3}"
               },
               {
                 "type": "text",
-                "text": "."
+                "text": " and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\frac{2}{3}"
+              },
+              {
+                "type": "text",
+                "text": " of 18 cm."
               }
             ],
             "mark_type": "M",
@@ -1504,8 +1602,12 @@
             "position": 3,
             "content": [
               {
-                "type": "display_math",
-                "latex": "\\frac{1}{2}\\times15=7.5"
+                "type": "inline_math",
+                "latex": "2\\times(36+144)=360"
+              },
+              {
+                "type": "text",
+                "text": " cm²"
               }
             ],
             "mark_type": "A",
@@ -1526,7 +1628,7 @@
       "authored_by": "Claude",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": null
+      "review_notes": "Rewritten on 20 Dec 2026 (stage 3); difficulty 4 after independent audit; needs re-approval before publishing again."
     }
   },
   {
@@ -1539,7 +1641,7 @@
     "topic_code": "G5",
     "primary_outcome": "5.6",
     "title": "A ball inside a cone",
-    "difficulty": 5,
+    "difficulty": 4,
     "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
@@ -1887,7 +1989,7 @@
       "authored_by": "Claude",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": null
+      "review_notes": "Reviewed on 20 Dec 2026 (stage 3): kept as a genuine difficulty 4; needs re-approval before publishing again."
     }
   },
   {
@@ -1900,14 +2002,14 @@
     "topic_code": "G5",
     "primary_outcome": "5.6",
     "title": "A hollow metal ball",
-    "difficulty": 5,
+    "difficulty": 3,
     "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
     "stem": [
       {
         "type": "text",
-        "text": "A hollow metal ball has walls 3 cm thick. The outer radius is "
+        "text": "A hollow metal ball has outer radius "
       },
       {
         "type": "inline_math",
@@ -1915,15 +2017,23 @@
       },
       {
         "type": "text",
-        "text": " cm. The volume of metal in the ball is "
+        "text": " cm. The hollow space inside it is a sphere of radius "
       },
       {
         "type": "inline_math",
-        "latex": "252\\pi"
+        "latex": "r"
       },
       {
         "type": "text",
-        "text": " cm³."
+        "text": " cm with the same centre. The volume of the metal is 7 times the volume of the hollow space. The outer surface area of the ball is "
+      },
+      {
+        "type": "inline_math",
+        "latex": "108\\pi"
+      },
+      {
+        "type": "text",
+        "text": " cm² more than the inner surface area."
       }
     ],
     "parts": [
@@ -1933,15 +2043,15 @@
         "prompt": [
           {
             "type": "text",
-            "text": "Find "
+            "text": "Find the thickness of the metal, "
           },
           {
             "type": "inline_math",
-            "latex": "R"
+            "latex": "R-r"
           },
           {
             "type": "text",
-            "text": "."
+            "text": ", in cm."
           }
         ],
         "marks": 5,
@@ -1950,12 +2060,18 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "6",
-          "canonical_latex": "6",
+          "canonical_answer": "3",
+          "canonical_latex": "3",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
-          "unit": null
+          "unit": {
+            "canonical": "cm",
+            "accepted": [
+              "cm"
+            ],
+            "required": false
+          }
         },
         "hints": [
           {
@@ -1963,23 +2079,23 @@
             "content": [
               {
                 "type": "text",
-                "text": "Volume of metal = volume of the outer sphere "
+                "text": "The whole ball, hollow included, has a volume 8 times that of the hollow space. What does that tell you about "
               },
               {
                 "type": "inline_math",
-                "latex": "-"
+                "latex": "R"
               },
               {
                 "type": "text",
-                "text": " volume of the inner sphere, of radius "
+                "text": " and "
               },
               {
                 "type": "inline_math",
-                "latex": "R-3"
+                "latex": "r"
               },
               {
                 "type": "text",
-                "text": "."
+                "text": "?"
               }
             ]
           },
@@ -1988,19 +2104,11 @@
             "content": [
               {
                 "type": "inline_math",
-                "latex": "R^3-(R-3)^3=9R^2-27R+27"
+                "latex": "R^3=8r^3"
               },
               {
                 "type": "text",
-                "text": ". The "
-              },
-              {
-                "type": "inline_math",
-                "latex": "R^3"
-              },
-              {
-                "type": "text",
-                "text": " terms cancel and leave a quadratic."
+                "text": ". Now use the surface areas."
               }
             ]
           }
@@ -2010,8 +2118,16 @@
             "position": 1,
             "content": [
               {
-                "type": "display_math",
-                "latex": "\\frac{4}{3}\\pi R^3-\\frac{4}{3}\\pi(R-3)^3=252\\pi"
+                "type": "text",
+                "text": "Metal and hollow together make the whole ball, so "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\frac{4}{3}\\pi R^3=8\\times\\frac{4}{3}\\pi r^3"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ],
             "mark_type": "M",
@@ -2021,8 +2137,20 @@
             "position": 2,
             "content": [
               {
-                "type": "display_math",
-                "latex": "R^3-(R-3)^3=189"
+                "type": "inline_math",
+                "latex": "R^3=8r^3"
+              },
+              {
+                "type": "text",
+                "text": ", so "
+              },
+              {
+                "type": "inline_math",
+                "latex": "R=2r"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ],
             "mark_type": "M",
@@ -2032,8 +2160,20 @@
             "position": 3,
             "content": [
               {
-                "type": "display_math",
-                "latex": "9R^2-27R+27=189,\\quad R^2-3R-18=0"
+                "type": "inline_math",
+                "latex": "4\\pi R^2-4\\pi r^2=108\\pi"
+              },
+              {
+                "type": "text",
+                "text": ", so "
+              },
+              {
+                "type": "inline_math",
+                "latex": "R^2-r^2=27"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ],
             "mark_type": "M",
@@ -2043,8 +2183,28 @@
             "position": 4,
             "content": [
               {
-                "type": "display_math",
-                "latex": "(R-6)(R+3)=0"
+                "type": "inline_math",
+                "latex": "4r^2-r^2=27"
+              },
+              {
+                "type": "text",
+                "text": ", so "
+              },
+              {
+                "type": "inline_math",
+                "latex": "r=3"
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "R=6"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ],
             "mark_type": "M",
@@ -2054,20 +2214,16 @@
             "position": 5,
             "content": [
               {
-                "type": "inline_math",
-                "latex": "R>0"
-              },
-              {
                 "type": "text",
-                "text": ", so "
+                "text": "Thickness "
               },
               {
                 "type": "inline_math",
-                "latex": "R=6"
+                "latex": "=6-3=3"
               },
               {
                 "type": "text",
-                "text": "."
+                "text": " cm."
               }
             ],
             "mark_type": "A",
@@ -2081,7 +2237,7 @@
         "prompt": [
           {
             "type": "text",
-            "text": "Find the volume of the space inside the ball. Leave your answer in terms of "
+            "text": "Find the volume of the metal. Leave your answer in terms of "
           },
           {
             "type": "inline_math",
@@ -2098,8 +2254,8 @@
         "response": {
           "type": "algebraic_expression",
           "comparison_mode": "exact_surd",
-          "canonical_expression": "36\\pi",
-          "canonical_latex": "36\\pi",
+          "canonical_expression": "252\\pi",
+          "canonical_latex": "252\\pi",
           "variables": [],
           "domain_constraints": [],
           "accepted_equivalents": [],
@@ -2111,15 +2267,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "The inner radius is "
-              },
-              {
-                "type": "inline_math",
-                "latex": "R-3"
-              },
-              {
-                "type": "text",
-                "text": "."
+                "text": "The hollow is a sphere of radius 3 cm."
               }
             ]
           },
@@ -2127,12 +2275,8 @@
             "stage": 2,
             "content": [
               {
-                "type": "inline_math",
-                "latex": "\\frac{4}{3}\\pi(3)^3"
-              },
-              {
                 "type": "text",
-                "text": "."
+                "text": "The metal is 7 times the hollow space."
               }
             ]
           }
@@ -2142,8 +2286,12 @@
             "position": 1,
             "content": [
               {
-                "type": "display_math",
-                "latex": "\\frac{4}{3}\\pi(3)^3=36\\pi"
+                "type": "inline_math",
+                "latex": "7\\times\\frac{4}{3}\\pi\\times3^3=252\\pi"
+              },
+              {
+                "type": "text",
+                "text": " cm³"
               }
             ],
             "mark_type": "B",
@@ -2157,7 +2305,7 @@
         "prompt": [
           {
             "type": "text",
-            "text": "The ball is melted down and the metal is recast into a solid cone of base radius 6 cm. Find the height of the cone, in cm."
+            "text": "The ball is melted down and all the metal is recast into a solid cone with base radius 6 cm. Find the height of the cone, in cm."
           }
         ],
         "marks": 2,
@@ -2185,15 +2333,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "The cone has the same volume as the metal, "
-              },
-              {
-                "type": "inline_math",
-                "latex": "252\\pi"
-              },
-              {
-                "type": "text",
-                "text": " cm³."
+                "text": "The cone's volume equals the volume of the metal."
               }
             ]
           },
@@ -2202,15 +2342,23 @@
             "content": [
               {
                 "type": "text",
-                "text": "Solve "
+                "text": "The volume of a cone is "
               },
               {
                 "type": "inline_math",
-                "latex": "\\frac{1}{3}\\pi(6)^2h=252\\pi"
+                "latex": "\\frac{1}{3}\\pi r^2h"
               },
               {
                 "type": "text",
-                "text": "."
+                "text": ", with "
+              },
+              {
+                "type": "inline_math",
+                "latex": "r=6"
+              },
+              {
+                "type": "text",
+                "text": " here."
               }
             ]
           }
@@ -2220,8 +2368,20 @@
             "position": 1,
             "content": [
               {
-                "type": "display_math",
-                "latex": "12\\pi h=252\\pi"
+                "type": "inline_math",
+                "latex": "\\frac{1}{3}\\pi\\times6^2\\times h=252\\pi"
+              },
+              {
+                "type": "text",
+                "text": ", so "
+              },
+              {
+                "type": "inline_math",
+                "latex": "12h=252"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ],
             "mark_type": "M",
@@ -2253,7 +2413,7 @@
       "authored_by": "Claude",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": null
+      "review_notes": "Rewritten on 20 Dec 2026 (stage 3); difficulty 3 after independent audit; needs re-approval before publishing again."
     }
   },
   {
@@ -2265,7 +2425,7 @@
     "school_level": "secondary_2",
     "topic_code": "G5",
     "primary_outcome": "5.6",
-    "title": "Cutting the corners off a cube",
+    "title": "A tetrahedron cut from a cube",
     "difficulty": 5,
     "calculator_allowed": false,
     "question_type": "structured",
@@ -2273,7 +2433,7 @@
     "stem": [
       {
         "type": "text",
-        "text": "A solid cube has edges of 6 cm. Each of its 8 corners is cut off by a flat cut through the three points on the edges that are 3 cm from that corner."
+        "text": "A solid cube has edges of 6 cm. Four of its corners are chosen so that no two of them are at the two ends of the same edge. Each of the other four corners is sliced off by a flat cut through the three chosen corners nearest to it. The solid that is left has four faces, and each face is an equilateral triangle."
       }
     ],
     "parts": [
@@ -2283,7 +2443,7 @@
         "prompt": [
           {
             "type": "text",
-            "text": "Find the volume of one corner piece, in cm³."
+            "text": "Find the volume of one of the pieces that is sliced off, in cm³."
           }
         ],
         "marks": 2,
@@ -2292,8 +2452,8 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "4.5",
-          "canonical_latex": "4.5",
+          "canonical_answer": "36",
+          "canonical_latex": "36",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
@@ -2311,7 +2471,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "A corner piece is a pyramid. Its base is a right-angled triangle with shorter sides 3 cm, and its height is 3 cm."
+                "text": "Each piece is a pyramid. Its base can be taken as a right-angled triangle on one face of the cube."
               }
             ]
           },
@@ -2319,12 +2479,8 @@
             "stage": 2,
             "content": [
               {
-                "type": "inline_math",
-                "latex": "V=\\frac{1}{3}\\times\\text{base area}\\times\\text{height}"
-              },
-              {
                 "type": "text",
-                "text": "."
+                "text": "The base is half of a face of the cube, and the height is an edge of the cube."
               }
             ]
           }
@@ -2335,15 +2491,23 @@
             "content": [
               {
                 "type": "text",
-                "text": "Base area: "
+                "text": "Base "
               },
               {
                 "type": "inline_math",
-                "latex": "\\frac{1}{2}\\times3\\times3=4.5"
+                "latex": "=\\frac{1}{2}\\times6\\times6=18"
               },
               {
                 "type": "text",
-                "text": " cm²."
+                "text": " cm², height "
+              },
+              {
+                "type": "inline_math",
+                "latex": "=6"
+              },
+              {
+                "type": "text",
+                "text": " cm."
               }
             ],
             "mark_type": "M",
@@ -2354,7 +2518,7 @@
             "content": [
               {
                 "type": "display_math",
-                "latex": "\\frac{1}{3}\\times4.5\\times3=4.5"
+                "latex": "\\frac{1}{3}\\times18\\times6=36"
               }
             ],
             "mark_type": "A",
@@ -2377,8 +2541,8 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "180",
-          "canonical_latex": "180",
+          "canonical_answer": "72",
+          "canonical_latex": "72",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
@@ -2396,7 +2560,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Eight corner pieces are removed from the cube."
+                "text": "Four pieces are sliced off the cube."
               }
             ]
           },
@@ -2405,15 +2569,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "The cube has volume "
-              },
-              {
-                "type": "inline_math",
-                "latex": "6^3"
-              },
-              {
-                "type": "text",
-                "text": "."
+                "text": "Subtract the four pieces from the volume of the cube."
               }
             ]
           }
@@ -2424,7 +2580,7 @@
             "content": [
               {
                 "type": "display_math",
-                "latex": "216-8\\times4.5"
+                "latex": "6^3-4\\times36"
               }
             ],
             "mark_type": "M",
@@ -2435,7 +2591,7 @@
             "content": [
               {
                 "type": "display_math",
-                "latex": "180"
+                "latex": "=72"
               }
             ],
             "mark_type": "A",
@@ -2449,11 +2605,19 @@
         "prompt": [
           {
             "type": "text",
-            "text": "Find the total surface area of the solid that is left. Give your answer in the form "
+            "text": "The perpendicular distance from one corner of the solid that is left to the face opposite it is "
           },
           {
             "type": "inline_math",
-            "latex": "a+b\\sqrt{3}"
+            "latex": "d"
+          },
+          {
+            "type": "text",
+            "text": " cm. Find "
+          },
+          {
+            "type": "inline_math",
+            "latex": "d^2"
           },
           {
             "type": "text",
@@ -2464,14 +2628,14 @@
         "primary_outcome": "5.6",
         "secondary_outcomes": [],
         "response": {
-          "type": "algebraic_expression",
-          "comparison_mode": "exact_surd",
-          "canonical_expression": "108+36\\sqrt{3}",
-          "canonical_latex": "108+36\\sqrt{3}",
-          "variables": [],
-          "domain_constraints": [],
-          "accepted_equivalents": [],
-          "checker_config": {}
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "48",
+          "canonical_latex": "48",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": null
         },
         "hints": [
           {
@@ -2479,7 +2643,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Each face of the cube loses four corner triangles and becomes a square of area 18 cm². Each cut makes a new equilateral triangle face."
+                "text": "Find the square of the area of one face, then use the volume from part (b)."
               }
             ]
           },
@@ -2488,31 +2652,23 @@
             "content": [
               {
                 "type": "text",
-                "text": "The side of each new triangle is "
+                "text": "Volume "
               },
               {
                 "type": "inline_math",
-                "latex": "\\sqrt{3^2+3^2}=3\\sqrt{2}"
+                "latex": "=\\frac{1}{3}\\times\\text{area of a face}\\times d"
               },
               {
                 "type": "text",
-                "text": " cm. An equilateral triangle of side "
+                "text": ", so "
               },
               {
                 "type": "inline_math",
-                "latex": "a"
+                "latex": "d=\\frac{3\\times72}{\\text{area}}"
               },
               {
                 "type": "text",
-                "text": " has height "
-              },
-              {
-                "type": "inline_math",
-                "latex": "\\frac{\\sqrt{3}}{2}a"
-              },
-              {
-                "type": "text",
-                "text": "."
+                "text": ". Square both sides."
               }
             ]
           }
@@ -2523,15 +2679,15 @@
             "content": [
               {
                 "type": "text",
-                "text": "Square faces: "
+                "text": "Each edge of the solid is a diagonal of a face of the cube, so its square is "
               },
               {
                 "type": "inline_math",
-                "latex": "6\\times(36-4\\times4.5)=108"
+                "latex": "6^2+6^2=72"
               },
               {
                 "type": "text",
-                "text": " cm²."
+                "text": "."
               }
             ],
             "mark_type": "M",
@@ -2542,23 +2698,23 @@
             "content": [
               {
                 "type": "text",
-                "text": "Side of a triangle: "
+                "text": "Each face is equilateral: (height)"
               },
               {
                 "type": "inline_math",
-                "latex": "3\\sqrt{2}"
+                "latex": "^2=72-18=54"
               },
               {
                 "type": "text",
-                "text": " cm, height "
+                "text": ", so (area)"
               },
               {
                 "type": "inline_math",
-                "latex": "\\frac{\\sqrt{3}}{2}\\times3\\sqrt{2}=\\frac{3\\sqrt{6}}{2}"
+                "latex": "^2=\\frac{1}{4}\\times72\\times54=972"
               },
               {
                 "type": "text",
-                "text": " cm."
+                "text": "."
               }
             ],
             "mark_type": "M",
@@ -2568,16 +2724,28 @@
             "position": 3,
             "content": [
               {
+                "type": "inline_math",
+                "latex": "\\frac{1}{3}\\times\\text{area}\\times d=72"
+              },
+              {
                 "type": "text",
-                "text": "Area of one triangle: "
+                "text": ", so "
               },
               {
                 "type": "inline_math",
-                "latex": "\\frac{1}{2}\\times3\\sqrt{2}\\times\\frac{3\\sqrt{6}}{2}=\\frac{9\\sqrt{3}}{2}"
+                "latex": "d=\\frac{216}{\\text{area}}"
               },
               {
                 "type": "text",
-                "text": " cm²."
+                "text": " and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "d^2=\\frac{216^2}{972}=\\frac{46\\,656}{972}"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ],
             "mark_type": "M",
@@ -2588,7 +2756,7 @@
             "content": [
               {
                 "type": "display_math",
-                "latex": "108+8\\times\\frac{9\\sqrt{3}}{2}=108+36\\sqrt{3}"
+                "latex": "d^2=48"
               }
             ],
             "mark_type": "A",
@@ -2609,7 +2777,7 @@
       "authored_by": "Claude",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": null
+      "review_notes": "Rewritten on 20 Dec 2026 (stage 3); difficulty 5 after independent audit; needs re-approval before publishing again."
     }
   },
   {
@@ -2621,15 +2789,15 @@
     "school_level": "secondary_2",
     "topic_code": "G5",
     "primary_outcome": "5.6",
-    "title": "A pyramid with equal edges",
-    "difficulty": 5,
+    "title": "A cone inside a pyramid",
+    "difficulty": 4,
     "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
     "stem": [
       {
         "type": "text",
-        "text": "A solid pyramid has a square base. All 8 of its edges are 6 cm long."
+        "text": "A solid pyramid has a square base, and its vertex is directly above the centre of the base. A cone has the same vertex as the pyramid. The base of the cone is the largest circle that fits inside the square base of the pyramid, so it touches all four sides of the square."
       }
     ],
     "parts": [
@@ -2639,11 +2807,11 @@
         "prompt": [
           {
             "type": "text",
-            "text": "Find the perpendicular height of the pyramid. Give your answer in the form "
+            "text": "The volume of the pyramid is 384 cm³. Find the volume of the cone. Leave your answer in terms of "
           },
           {
             "type": "inline_math",
-            "latex": "a\\sqrt{2}"
+            "latex": "\\pi"
           },
           {
             "type": "text",
@@ -2656,8 +2824,8 @@
         "response": {
           "type": "algebraic_expression",
           "comparison_mode": "exact_surd",
-          "canonical_expression": "3\\sqrt{2}",
-          "canonical_latex": "3\\sqrt{2}",
+          "canonical_expression": "96\\pi",
+          "canonical_latex": "96\\pi",
           "variables": [],
           "domain_constraints": [],
           "accepted_equivalents": [],
@@ -2669,7 +2837,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "The vertex is directly above the centre of the base. Find the distance from the centre of the base to a corner: half the diagonal."
+                "text": "The cone and the pyramid have the same height. Compare the areas of their bases."
               }
             ]
           },
@@ -2678,7 +2846,23 @@
             "content": [
               {
                 "type": "text",
-                "text": "The height, half the diagonal and a sloping edge (6 cm) form a right-angled triangle."
+                "text": "If the square has side "
+              },
+              {
+                "type": "inline_math",
+                "latex": "2r"
+              },
+              {
+                "type": "text",
+                "text": ", the circle has radius "
+              },
+              {
+                "type": "inline_math",
+                "latex": "r"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ]
           }
@@ -2689,19 +2873,46 @@
             "content": [
               {
                 "type": "text",
-                "text": "Diagonal: "
+                "text": "The heights are equal, so the volumes are in the same ratio as the base areas."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "A square of side "
               },
               {
                 "type": "inline_math",
-                "latex": "\\sqrt{6^2+6^2}=6\\sqrt{2}"
+                "latex": "2r"
               },
               {
                 "type": "text",
-                "text": ", so half is "
+                "text": " has area "
               },
               {
                 "type": "inline_math",
-                "latex": "3\\sqrt{2}"
+                "latex": "4r^2"
+              },
+              {
+                "type": "text",
+                "text": " and the circle has area "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\pi r^2"
+              },
+              {
+                "type": "text",
+                "text": ": the ratio is "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\pi:4"
               },
               {
                 "type": "text",
@@ -2712,22 +2923,11 @@
             "mark_value": 1
           },
           {
-            "position": 2,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "h^2=6^2-(3\\sqrt{2})^2=18"
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 1
-          },
-          {
             "position": 3,
             "content": [
               {
                 "type": "display_math",
-                "latex": "h=\\sqrt{18}=3\\sqrt{2}"
+                "latex": "384\\times\\frac{\\pi}{4}=96\\pi"
               }
             ],
             "mark_type": "A",
@@ -2741,11 +2941,11 @@
         "prompt": [
           {
             "type": "text",
-            "text": "Find the volume of the pyramid. Give your answer in the form "
+            "text": "The four triangular faces of the pyramid have a total area of 240 cm². Find the curved surface area of the cone. Leave your answer in terms of "
           },
           {
             "type": "inline_math",
-            "latex": "a\\sqrt{2}"
+            "latex": "\\pi"
           },
           {
             "type": "text",
@@ -2758,8 +2958,8 @@
         "response": {
           "type": "algebraic_expression",
           "comparison_mode": "exact_surd",
-          "canonical_expression": "36\\sqrt{2}",
-          "canonical_latex": "36\\sqrt{2}",
+          "canonical_expression": "60\\pi",
+          "canonical_latex": "60\\pi",
           "variables": [],
           "domain_constraints": [],
           "accepted_equivalents": [],
@@ -2770,12 +2970,8 @@
             "stage": 1,
             "content": [
               {
-                "type": "inline_math",
-                "latex": "V=\\frac{1}{3}\\times\\text{base area}\\times h"
-              },
-              {
                 "type": "text",
-                "text": "."
+                "text": "Where the cone's base touches a side of the square, the cone's slant height lies in a face of the pyramid. Compare it with the slant height of that face."
               }
             ]
           },
@@ -2784,7 +2980,23 @@
             "content": [
               {
                 "type": "text",
-                "text": "The base area is 36 cm²."
+                "text": "They are equal, so compare "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\pi rl"
+              },
+              {
+                "type": "text",
+                "text": " with "
+              },
+              {
+                "type": "inline_math",
+                "latex": "4\\times\\frac{1}{2}\\times2r\\times l"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ]
           }
@@ -2794,8 +3006,32 @@
             "position": 1,
             "content": [
               {
-                "type": "display_math",
-                "latex": "\\frac{1}{3}\\times36\\times3\\sqrt{2}"
+                "type": "text",
+                "text": "The cone's slant height equals the slant height "
+              },
+              {
+                "type": "inline_math",
+                "latex": "l"
+              },
+              {
+                "type": "text",
+                "text": " of each face: both run from the vertex to the midpoint of a side. Faces: "
+              },
+              {
+                "type": "inline_math",
+                "latex": "4\\times\\frac{1}{2}\\times2r\\times l=4rl"
+              },
+              {
+                "type": "text",
+                "text": "; cone: "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\pi rl"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ],
             "mark_type": "M",
@@ -2806,7 +3042,7 @@
             "content": [
               {
                 "type": "display_math",
-                "latex": "36\\sqrt{2}"
+                "latex": "240\\times\\frac{\\pi}{4}=60\\pi"
               }
             ],
             "mark_type": "A",
@@ -2820,11 +3056,11 @@
         "prompt": [
           {
             "type": "text",
-            "text": "Find the total surface area of the pyramid. Give your answer in the form "
+            "text": "The base of the pyramid has sides of 12 cm. The cone is drilled out of the solid pyramid, leaving a hollow. Find the total surface area of the solid that is left, inside and out. Give your answer in the form "
           },
           {
             "type": "inline_math",
-            "latex": "a+b\\sqrt{3}"
+            "latex": "a+b\\pi"
           },
           {
             "type": "text",
@@ -2837,8 +3073,8 @@
         "response": {
           "type": "algebraic_expression",
           "comparison_mode": "exact_surd",
-          "canonical_expression": "36+36\\sqrt{3}",
-          "canonical_latex": "36+36\\sqrt{3}",
+          "canonical_expression": "384+24\\pi",
+          "canonical_latex": "384+24\\pi",
           "variables": [],
           "domain_constraints": [],
           "accepted_equivalents": [],
@@ -2850,7 +3086,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Each triangular face is equilateral with side 6 cm."
+                "text": "The solid has the four triangular faces, a base with a circular hole in it, and the curved surface of the hollow."
               }
             ]
           },
@@ -2859,15 +3095,15 @@
             "content": [
               {
                 "type": "text",
-                "text": "The height of each triangle is "
+                "text": "The base with the hole has area "
               },
               {
                 "type": "inline_math",
-                "latex": "\\sqrt{6^2-3^2}=3\\sqrt{3}"
+                "latex": "12^2-\\pi\\times6^2"
               },
               {
                 "type": "text",
-                "text": " cm."
+                "text": "."
               }
             ]
           }
@@ -2878,30 +3114,11 @@
             "content": [
               {
                 "type": "text",
-                "text": "Triangle height: "
+                "text": "Base with the hole: "
               },
               {
                 "type": "inline_math",
-                "latex": "3\\sqrt{3}"
-              },
-              {
-                "type": "text",
-                "text": " cm."
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 1
-          },
-          {
-            "position": 2,
-            "content": [
-              {
-                "type": "text",
-                "text": "Four triangles: "
-              },
-              {
-                "type": "inline_math",
-                "latex": "4\\times\\frac{1}{2}\\times6\\times3\\sqrt{3}=36\\sqrt{3}"
+                "latex": "144-36\\pi"
               },
               {
                 "type": "text",
@@ -2912,11 +3129,30 @@
             "mark_value": 1
           },
           {
+            "position": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "The surface of the hollow is the cone's curved surface, "
+              },
+              {
+                "type": "inline_math",
+                "latex": "60\\pi"
+              },
+              {
+                "type": "text",
+                "text": " cm², and the outer faces are 240 cm²."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
             "position": 3,
             "content": [
               {
                 "type": "display_math",
-                "latex": "36+36\\sqrt{3}"
+                "latex": "240+144-36\\pi+60\\pi=384+24\\pi"
               }
             ],
             "mark_type": "A",
@@ -2937,7 +3173,7 @@
       "authored_by": "Claude",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": null
+      "review_notes": "Rewritten on 20 Dec 2026 (stage 3); difficulty 4 after independent audit; needs re-approval before publishing again."
     }
   }
 ]

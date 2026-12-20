@@ -4441,7 +4441,7 @@
     "school_level": "secondary_2",
     "topic_code": "G2",
     "primary_outcome": "2.4",
-    "title": "Centre of enlargement on a line",
+    "title": "Whole-number centres of enlargement",
     "difficulty": 4,
     "calculator_allowed": false,
     "question_type": "structured",
@@ -4449,11 +4449,71 @@
     "stem": [
       {
         "type": "text",
-        "text": "Use the schematic together with the measurements stated in the question. The diagram is not drawn to scale."
+        "text": "An enlargement has scale factor "
       },
       {
-        "type": "asset_ref",
-        "asset_key": "g2-l4-503-diagram"
+        "type": "inline_math",
+        "latex": "\\frac{4}{3}"
+      },
+      {
+        "type": "text",
+        "text": ". Its centre is "
+      },
+      {
+        "type": "inline_math",
+        "latex": "C(h,k)"
+      },
+      {
+        "type": "text",
+        "text": ", where "
+      },
+      {
+        "type": "inline_math",
+        "latex": "h"
+      },
+      {
+        "type": "text",
+        "text": " and "
+      },
+      {
+        "type": "inline_math",
+        "latex": "k"
+      },
+      {
+        "type": "text",
+        "text": " are whole numbers with "
+      },
+      {
+        "type": "inline_math",
+        "latex": "0\\le h\\le9"
+      },
+      {
+        "type": "text",
+        "text": " and "
+      },
+      {
+        "type": "inline_math",
+        "latex": "0\\le k\\le9"
+      },
+      {
+        "type": "text",
+        "text": ". The enlargement maps the point "
+      },
+      {
+        "type": "inline_math",
+        "latex": "P(4,2)"
+      },
+      {
+        "type": "text",
+        "text": " to a point "
+      },
+      {
+        "type": "inline_math",
+        "latex": "P'"
+      },
+      {
+        "type": "text",
+        "text": " whose coordinates are also whole numbers."
       }
     ],
     "parts": [
@@ -4463,7 +4523,15 @@
         "prompt": [
           {
             "type": "text",
-            "text": "An enlargement maps A = (2, 3) to A′ = (8, 9) with scale factor 3. The centre is C = (h, k). Find h + k. Enter the numerical value only."
+            "text": "How many possible positions are there for "
+          },
+          {
+            "type": "inline_math",
+            "latex": "C"
+          },
+          {
+            "type": "text",
+            "text": "?"
           }
         ],
         "marks": 3,
@@ -4472,8 +4540,8 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "-1",
-          "canonical_latex": "-1",
+          "canonical_answer": "9",
+          "canonical_latex": "9",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
@@ -4485,11 +4553,27 @@
             "content": [
               {
                 "type": "text",
-                "text": "Use "
+                "text": "Write the coordinates of "
               },
               {
                 "type": "inline_math",
-                "latex": "A'=C+3(A-C)"
+                "latex": "P'"
+              },
+              {
+                "type": "text",
+                "text": " in terms of "
+              },
+              {
+                "type": "inline_math",
+                "latex": "h"
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "k"
               },
               {
                 "type": "text",
@@ -4501,24 +4585,20 @@
             "stage": 2,
             "content": [
               {
+                "type": "inline_math",
+                "latex": "P'=C+\\frac{4}{3}(P-C)"
+              },
+              {
                 "type": "text",
-                "text": "Solve each coordinate: "
+                "text": ". When is "
               },
               {
                 "type": "inline_math",
-                "latex": "8=h+3(2-h)"
+                "latex": "\\frac{16-h}{3}"
               },
               {
                 "type": "text",
-                "text": ", "
-              },
-              {
-                "type": "inline_math",
-                "latex": "9=k+3(3-k)"
-              },
-              {
-                "type": "text",
-                "text": "."
+                "text": " a whole number?"
               }
             ]
           }
@@ -4529,7 +4609,7 @@
             "content": [
               {
                 "type": "display_math",
-                "latex": "8=h+3(2-h)\\Rightarrow h=-1"
+                "latex": "P'=\\left(h+\\tfrac{4}{3}(4-h),\\;k+\\tfrac{4}{3}(2-k)\\right)=\\left(\\frac{16-h}{3},\\;\\frac{8-k}{3}\\right)"
               }
             ],
             "mark_type": "M",
@@ -4539,8 +4619,36 @@
             "position": 2,
             "content": [
               {
-                "type": "display_math",
-                "latex": "9=k+3(3-k)\\Rightarrow k=0"
+                "type": "inline_math",
+                "latex": "16-h"
+              },
+              {
+                "type": "text",
+                "text": " must be a multiple of 3, so "
+              },
+              {
+                "type": "inline_math",
+                "latex": "h=1,4,7"
+              },
+              {
+                "type": "text",
+                "text": "; "
+              },
+              {
+                "type": "inline_math",
+                "latex": "8-k"
+              },
+              {
+                "type": "text",
+                "text": " must be a multiple of 3, so "
+              },
+              {
+                "type": "inline_math",
+                "latex": "k=2,5,8"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ],
             "mark_type": "M",
@@ -4551,7 +4659,7 @@
             "content": [
               {
                 "type": "display_math",
-                "latex": "h+k=-1"
+                "latex": "3\\times3=9"
               }
             ],
             "mark_type": "A",
@@ -4561,220 +4669,7 @@
       }
     ],
     "total_marks": 3,
-    "assets": [
-      {
-        "asset_key": "g2-l4-503-diagram",
-        "kind": "geometry",
-        "format": "svg",
-        "path": "assets/g2-l4-503-diagram-r4.svg",
-        "alt_text": "Coordinate axes x and y with a unit grid and origin O. Points A(2, 3) and A′(8, 9) are plotted on one straight line, which continues past A. The centre of enlargement is not plotted. A caption reads scale factor 3. Not drawn to scale.",
-        "generation_spec": {
-          "renderer": "nextscholar-similarity-svg-v1",
-          "diagram_kind": "coordinate_grid",
-          "question_key": "g2-l4-503",
-          "outcome": "2.4",
-          "template": "centre_unknown_line",
-          "inputs": {
-            "point": [
-              2,
-              3
-            ],
-            "image": [
-              8,
-              9
-            ],
-            "factor": 3
-          },
-          "not_to_scale": true,
-          "dimensions": {
-            "A": [
-              2,
-              3
-            ],
-            "A′": [
-              8,
-              9
-            ],
-            "factor": 3
-          },
-          "forbidden_visible_labels": [
-            "-1",
-            "−1",
-            "0",
-            "(−1, 0)",
-            "1"
-          ],
-          "unknowns": [],
-          "forbid_right_angle_marker": true,
-          "grid": {
-            "origin": "O",
-            "unit": 36.23,
-            "x": [
-              -4,
-              9
-            ],
-            "y": [
-              -3,
-              10
-            ],
-            "points": {
-              "A": [
-                2.0,
-                3.0
-              ],
-              "A′": [
-                8.0,
-                9.0
-              ]
-            },
-            "ticks": {
-              "x": [
-                2,
-                8
-              ],
-              "y": [
-                3,
-                9
-              ]
-            }
-          },
-          "viewbox": [
-            600.0,
-            628.0
-          ],
-          "points": {
-            "GridA": [
-              60.87,
-              561.13
-            ],
-            "GridB": [
-              531.88,
-              90.12
-            ],
-            "O": [
-              205.8,
-              452.43
-            ],
-            "UnitX": [
-              242.03,
-              452.43
-            ],
-            "XEnd": [
-              550.0,
-              452.43
-            ],
-            "XStart": [
-              50.0,
-              452.43
-            ],
-            "YEnd": [
-              205.8,
-              72.0
-            ],
-            "YStart": [
-              205.8,
-              572.0
-            ],
-            "A": [
-              278.26,
-              343.74
-            ],
-            "A′": [
-              495.65,
-              126.35
-            ],
-            "LineStart": [
-              115.22,
-              506.78
-            ],
-            "LineEnd": [
-              495.65,
-              126.35
-            ]
-          },
-          "segments": [
-            {
-              "key": "XStartXEnd",
-              "from": "XStart",
-              "to": "XEnd",
-              "hidden": false,
-              "role": "edge"
-            },
-            {
-              "key": "YStartYEnd",
-              "from": "YStart",
-              "to": "YEnd",
-              "hidden": false,
-              "role": "edge"
-            },
-            {
-              "key": "LineStartLineEnd",
-              "from": "LineStart",
-              "to": "LineEnd",
-              "hidden": false,
-              "role": "edge"
-            }
-          ],
-          "right_angles": [],
-          "labels": [
-            {
-              "text": "2",
-              "target": "tick:x:2"
-            },
-            {
-              "text": "8",
-              "target": "tick:x:8"
-            },
-            {
-              "text": "3",
-              "target": "tick:y:3"
-            },
-            {
-              "text": "9",
-              "target": "tick:y:9"
-            },
-            {
-              "text": "x",
-              "target": "axis:x"
-            },
-            {
-              "text": "y",
-              "target": "axis:y"
-            },
-            {
-              "text": "O",
-              "target": "point:O"
-            },
-            {
-              "text": "A(2, 3)",
-              "target": "point:A"
-            },
-            {
-              "text": "A′(8, 9)",
-              "target": "point:A′"
-            },
-            {
-              "text": "scale factor 3",
-              "target": "caption:factor"
-            }
-          ],
-          "relationships": [
-            {
-              "type": "collinear",
-              "points": [
-                "LineStart",
-                "A",
-                "A′"
-              ]
-            }
-          ],
-          "min_phone_font_px": 13.13
-        },
-        "sha256": "78b66f10e11cf2d9cdae11affd27fce98b157656c8bafbcfde30f46ccd6180b5",
-        "width": 600,
-        "height": 628
-      }
-    ],
+    "assets": [],
     "provenance": {
       "authoring_method": "original_generated",
       "style_references": [
@@ -4788,7 +4683,7 @@
       "authored_by": "OpenAI Codex",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": "Diagram regenerated from the content data with nextscholar-similarity-svg-v1; awaiting Mathematics and editorial review."
+      "review_notes": "Rewritten on 20 Dec 2026 (stage 3); difficulty 4 after independent audit; needs re-approval before publishing again."
     }
   },
   {

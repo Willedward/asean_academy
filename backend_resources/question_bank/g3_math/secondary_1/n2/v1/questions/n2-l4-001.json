@@ -7,7 +7,7 @@
   "school_level": "secondary_1",
   "topic_code": "N2",
   "primary_outcome": "2.1",
-  "title": "Recovering an original quantity after a ratio change",
+  "title": "Two classes, equal boys and girls",
   "difficulty": 4,
   "calculator_allowed": false,
   "question_type": "structured",
@@ -20,7 +20,23 @@
       "prompt": [
         {
           "type": "text",
-          "text": "A:B = 0.75:1.2. After 7 kg is added to A, the ratio A:B becomes 4:5. No amount is added to B. Find the original value of B in kilograms."
+          "text": "In class A the ratio of boys to girls is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3:2"
+        },
+        {
+          "type": "text",
+          "text": ". In class B it is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "1:3"
+        },
+        {
+          "type": "text",
+          "text": ". The two classes have more than 50 but fewer than 60 pupils altogether, and altogether there are equal numbers of boys and girls. How many pupils are in class A?"
         }
       ],
       "marks": 4,
@@ -42,7 +58,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Simplify the original ratio and represent the original quantities using one multiplier."
+              "text": "Compare each class with a class that is half boys and half girls. How far from a half is each one?"
             }
           ]
         },
@@ -51,7 +67,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Write A = 5k and B = 8k, then use (5k + 7)/(8k) = 4/5."
+              "text": "The extra boys in one class must balance the extra girls in the other."
             }
           ]
         }
@@ -59,47 +75,135 @@
       "solution": [
         {
           "position": 1,
+          "mark_type": "M",
+          "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "A:B=0.75:1.2=5:8"
+              "type": "text",
+              "text": "Boys are "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{3}{5}"
+            },
+            {
+              "type": "text",
+              "text": " of class A, which is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{1}{10}"
+            },
+            {
+              "type": "text",
+              "text": " of the class above a half. Boys are "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{1}{4}"
+            },
+            {
+              "type": "text",
+              "text": " of class B, which is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{1}{4}"
+            },
+            {
+              "type": "text",
+              "text": " of the class below a half."
             }
-          ],
-          "mark_type": "M",
-          "mark_value": 1
+          ]
         },
         {
           "position": 2,
+          "mark_type": "M",
+          "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "\\frac{5k+7}{8k}=\\frac45"
+              "type": "text",
+              "text": "These must balance: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{1}{10}"
+            },
+            {
+              "type": "text",
+              "text": " of class A "
+            },
+            {
+              "type": "inline_math",
+              "latex": "=\\frac{1}{4}"
+            },
+            {
+              "type": "text",
+              "text": " of class B, so class A : class B "
+            },
+            {
+              "type": "inline_math",
+              "latex": "=5:2"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
-          ],
-          "mark_type": "M",
-          "mark_value": 1
+          ]
         },
         {
           "position": 3,
+          "mark_type": "M",
+          "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "25k+35=32k\\Rightarrow k=5"
+              "type": "text",
+              "text": "Class A "
+            },
+            {
+              "type": "inline_math",
+              "latex": "=5t"
+            },
+            {
+              "type": "text",
+              "text": ", class B "
+            },
+            {
+              "type": "inline_math",
+              "latex": "=2t"
+            },
+            {
+              "type": "text",
+              "text": ", and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "7t"
+            },
+            {
+              "type": "text",
+              "text": " is between 50 and 60, so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "t=8"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
-          ],
-          "mark_type": "M",
-          "mark_value": 1
+          ]
         },
         {
           "position": 4,
+          "mark_type": "A",
+          "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "B=8k=40"
+              "type": "text",
+              "text": "Class A has 40 pupils."
             }
-          ],
-          "mark_type": "A",
-          "mark_value": 1
+          ]
         }
       ]
     }
@@ -117,6 +221,6 @@
     "authored_by": "OpenAI Codex",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": "Calculator flag corrected to not allowed on 20 Dec 2026; needs re-approval before publishing again."
+    "review_notes": "Rewritten on 20 Dec 2026 (stage 3) and relabelled after an independent audit; needs re-approval before publishing."
   }
 }

@@ -7,23 +7,27 @@
   "school_level": "secondary_1",
   "topic_code": "N1",
   "primary_outcome": "1.6",
-  "title": "Fractions between two fractions",
-  "difficulty": 4,
+  "title": "A narrow gap between two fractions",
+  "difficulty": 3,
   "calculator_allowed": false,
   "question_type": "structured",
   "status": "draft",
   "stem": [
     {
+      "type": "text",
+      "text": "This question is about numbers that lie strictly between "
+    },
+    {
       "type": "inline_math",
-      "latex": "n"
+      "latex": "\\frac{5}{8}"
     },
     {
       "type": "text",
-      "text": " is a whole number with "
+      "text": " and "
     },
     {
       "type": "inline_math",
-      "latex": "\\frac{3}{7}<\\frac{n}{20}<\\frac{5}{9}"
+      "latex": "\\frac{2}{3}"
     },
     {
       "type": "text",
@@ -37,29 +41,39 @@
       "prompt": [
         {
           "type": "text",
-          "text": "How many possible values does "
+          "text": "Find the fraction with the smallest possible denominator that lies strictly between "
         },
         {
           "type": "inline_math",
-          "latex": "n"
+          "latex": "\\frac{5}{8}"
         },
         {
           "type": "text",
-          "text": " have?"
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{2}{3}"
+        },
+        {
+          "type": "text",
+          "text": "."
         }
       ],
       "marks": 3,
       "primary_outcome": "1.6",
       "secondary_outcomes": [],
       "response": {
-        "type": "numeric",
-        "comparison_mode": "exact_numeric",
-        "canonical_answer": "3",
-        "canonical_latex": "3",
-        "accepted_answers": [],
-        "absolute_tolerance": null,
-        "rounding_precision": null,
-        "unit": null
+        "type": "algebraic_expression",
+        "comparison_mode": "symbolic_equivalence",
+        "canonical_expression": "7/11",
+        "canonical_latex": "\\frac{7}{11}",
+        "variables": [],
+        "domain_constraints": [],
+        "accepted_equivalents": [],
+        "checker_config": {
+          "form": "simplest_fraction"
+        }
       },
       "hints": [
         {
@@ -67,15 +81,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Multiply each part by 20 to find the range for "
-            },
-            {
-              "type": "inline_math",
-              "latex": "n"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": "Write both fractions as decimals and try denominators 2, 3, 4, … in turn."
             }
           ]
         },
@@ -83,8 +89,20 @@
           "stage": 2,
           "content": [
             {
+              "type": "text",
+              "text": "For a denominator "
+            },
+            {
               "type": "inline_math",
-              "latex": "\\frac{60}{7}\\approx8.57"
+              "latex": "d"
+            },
+            {
+              "type": "text",
+              "text": " you need a whole number strictly between "
+            },
+            {
+              "type": "inline_math",
+              "latex": "0.625d"
             },
             {
               "type": "text",
@@ -92,7 +110,7 @@
             },
             {
               "type": "inline_math",
-              "latex": "\\frac{100}{9}\\approx11.1"
+              "latex": "0.666\\ldots d"
             },
             {
               "type": "text",
@@ -108,8 +126,32 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "\\frac{60}{7}<n<\\frac{100}{9}"
+              "type": "text",
+              "text": "For denominator "
+            },
+            {
+              "type": "inline_math",
+              "latex": "d"
+            },
+            {
+              "type": "text",
+              "text": " we need a whole number "
+            },
+            {
+              "type": "inline_math",
+              "latex": "k"
+            },
+            {
+              "type": "text",
+              "text": " with "
+            },
+            {
+              "type": "inline_math",
+              "latex": "0.625d<k<0.666\\ldots d"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -119,8 +161,28 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "8.57\\ldots<n<11.1\\ldots"
+              "type": "inline_math",
+              "latex": "d=2"
+            },
+            {
+              "type": "text",
+              "text": " to 10 give none (for example "
+            },
+            {
+              "type": "inline_math",
+              "latex": "d=8"
+            },
+            {
+              "type": "text",
+              "text": ": between 5 and 5.33; "
+            },
+            {
+              "type": "inline_math",
+              "latex": "d=9"
+            },
+            {
+              "type": "text",
+              "text": ": between 5.625 and 6)."
             }
           ]
         },
@@ -131,11 +193,27 @@
           "content": [
             {
               "type": "inline_math",
-              "latex": "n=9,10,11"
+              "latex": "d=11"
             },
             {
               "type": "text",
-              "text": ": 3 values."
+              "text": ": between 6.875 and 7.33, so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "k=7"
+            },
+            {
+              "type": "text",
+              "text": ". The fraction is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{7}{11}"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         }
@@ -146,12 +224,24 @@
       "label": "b",
       "prompt": [
         {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
           "type": "text",
-          "text": "Find the sum of all the possible values of "
+          "text": " is a whole number and "
         },
         {
           "type": "inline_math",
-          "latex": "n"
+          "latex": "\\frac{5}{8}<\\frac{9}{x}<\\frac{2}{3}"
+        },
+        {
+          "type": "text",
+          "text": ". Find "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
         },
         {
           "type": "text",
@@ -164,8 +254,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "30",
-        "canonical_latex": "30",
+        "canonical_answer": "14",
+        "canonical_latex": "14",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -177,7 +267,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Use your values from part (a)."
+              "text": "Write both fractions with numerator 9."
             }
           ]
         },
@@ -186,7 +276,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Add them."
+              "text": "With the same numerator, a larger denominator means a smaller fraction."
             }
           ]
         }
@@ -198,8 +288,28 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "9+10+11"
+              "type": "inline_math",
+              "latex": "\\frac{5}{8}=\\frac{9}{14.4}"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{2}{3}=\\frac{9}{13.5}"
+            },
+            {
+              "type": "text",
+              "text": ", so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "13.5<x<14.4"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -209,8 +319,8 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "30"
+              "type": "inline_math",
+              "latex": "x=14"
             }
           ]
         }
@@ -229,6 +339,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten on 20 Dec 2026 (stage 3) and relabelled after an independent audit; needs re-approval before publishing."
   }
 }

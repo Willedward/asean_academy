@@ -8,7 +8,7 @@
   "topic_code": "N1",
   "primary_outcome": "1.3",
   "title": "Multiply by minus two, add three",
-  "difficulty": 5,
+  "difficulty": 3,
   "calculator_allowed": false,
   "question_type": "structured",
   "status": "draft",
@@ -23,210 +23,13 @@
     },
     {
       "type": "text",
-      "text": " and then adds 3."
+      "text": " and then adds 3. Its output can be put back in as the next input."
     }
   ],
   "parts": [
     {
       "position": 1,
       "label": "a",
-      "prompt": [
-        {
-          "type": "text",
-          "text": "The input is "
-        },
-        {
-          "type": "inline_math",
-          "latex": "-4"
-        },
-        {
-          "type": "text",
-          "text": ". The output is put back in as a new input. Find the second output."
-        }
-      ],
-      "marks": 2,
-      "primary_outcome": "1.3",
-      "secondary_outcomes": [],
-      "response": {
-        "type": "numeric",
-        "comparison_mode": "exact_numeric",
-        "canonical_answer": "-19",
-        "canonical_latex": "-19",
-        "accepted_answers": [],
-        "absolute_tolerance": null,
-        "rounding_precision": null,
-        "unit": null
-      },
-      "hints": [
-        {
-          "stage": 1,
-          "content": [
-            {
-              "type": "text",
-              "text": "First output: "
-            },
-            {
-              "type": "inline_math",
-              "latex": "-2\\times(-4)+3"
-            },
-            {
-              "type": "text",
-              "text": "."
-            }
-          ]
-        },
-        {
-          "stage": 2,
-          "content": [
-            {
-              "type": "text",
-              "text": "Put 11 back in."
-            }
-          ]
-        }
-      ],
-      "solution": [
-        {
-          "position": 1,
-          "mark_type": "M",
-          "mark_value": 1,
-          "content": [
-            {
-              "type": "text",
-              "text": "First output "
-            },
-            {
-              "type": "inline_math",
-              "latex": "=8+3=11"
-            },
-            {
-              "type": "text",
-              "text": "."
-            }
-          ]
-        },
-        {
-          "position": 2,
-          "mark_type": "A",
-          "mark_value": 1,
-          "content": [
-            {
-              "type": "display_math",
-              "latex": "-2\\times11+3=-19"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "position": 2,
-      "label": "b",
-      "prompt": [
-        {
-          "type": "text",
-          "text": "A number is put through the machine twice and the final output is "
-        },
-        {
-          "type": "inline_math",
-          "latex": "-13"
-        },
-        {
-          "type": "text",
-          "text": ". Find the number."
-        }
-      ],
-      "marks": 3,
-      "primary_outcome": "1.3",
-      "secondary_outcomes": [],
-      "response": {
-        "type": "numeric",
-        "comparison_mode": "exact_numeric",
-        "canonical_answer": "-2.5",
-        "canonical_latex": "-2.5",
-        "accepted_answers": [],
-        "absolute_tolerance": null,
-        "rounding_precision": null,
-        "unit": null
-      },
-      "hints": [
-        {
-          "stage": 1,
-          "content": [
-            {
-              "type": "text",
-              "text": "Work backwards: undo "
-            },
-            {
-              "type": "inline_math",
-              "latex": "+3"
-            },
-            {
-              "type": "text",
-              "text": ", then undo "
-            },
-            {
-              "type": "inline_math",
-              "latex": "\\times(-2)"
-            },
-            {
-              "type": "text",
-              "text": ". Do this twice."
-            }
-          ]
-        },
-        {
-          "stage": 2,
-          "content": [
-            {
-              "type": "inline_math",
-              "latex": "(-13-3)\\div(-2)=8"
-            },
-            {
-              "type": "text",
-              "text": "."
-            }
-          ]
-        }
-      ],
-      "solution": [
-        {
-          "position": 1,
-          "mark_type": "M",
-          "mark_value": 1,
-          "content": [
-            {
-              "type": "display_math",
-              "latex": "(-13-3)\\div(-2)=8"
-            }
-          ]
-        },
-        {
-          "position": 2,
-          "mark_type": "M",
-          "mark_value": 1,
-          "content": [
-            {
-              "type": "display_math",
-              "latex": "(8-3)\\div(-2)"
-            }
-          ]
-        },
-        {
-          "position": 3,
-          "mark_type": "A",
-          "mark_value": 1,
-          "content": [
-            {
-              "type": "display_math",
-              "latex": "-2.5"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "position": 3,
-      "label": "c",
       "prompt": [
         {
           "type": "text",
@@ -252,11 +55,19 @@
           "content": [
             {
               "type": "text",
-              "text": "Solve "
+              "text": "Call the input "
             },
             {
               "type": "inline_math",
-              "latex": "-2x+3=x"
+              "latex": "x"
+            },
+            {
+              "type": "text",
+              "text": ". The output is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "-2x+3"
             },
             {
               "type": "text",
@@ -269,15 +80,15 @@
           "content": [
             {
               "type": "text",
-              "text": "Collect the "
+              "text": "Solve "
             },
             {
               "type": "inline_math",
-              "latex": "x"
+              "latex": "-2x+3=x"
             },
             {
               "type": "text",
-              "text": " terms."
+              "text": "."
             }
           ]
         }
@@ -290,7 +101,7 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "3=3x"
+              "latex": "-2x+3=x"
             }
           ]
         },
@@ -302,6 +113,207 @@
             {
               "type": "display_math",
               "latex": "x=1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "position": 2,
+      "label": "b",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "The number 4 is put in, and the machine is used 10 times in a row. Find the final output."
+        }
+      ],
+      "marks": 3,
+      "primary_outcome": "1.3",
+      "secondary_outcomes": [],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "3073",
+        "canonical_latex": "3073",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "hints": [
+        {
+          "stage": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Work out the first few outputs, and subtract 1 (your answer to part (a)) from each."
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Each time, the gap from 1 is multiplied by the same number."
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Output "
+            },
+            {
+              "type": "inline_math",
+              "latex": "-1=-2x+2=-2\\times(\\text{input}-1)"
+            },
+            {
+              "type": "text",
+              "text": ": the gap from 1 is multiplied by "
+            },
+            {
+              "type": "inline_math",
+              "latex": "-2"
+            },
+            {
+              "type": "text",
+              "text": " each time."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "4 is 3 above 1; after 10 uses the gap is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "3\\times(-2)^{10}=3\\times1024=3072"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "mark_type": "A",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Final output "
+            },
+            {
+              "type": "inline_math",
+              "latex": "=1+3072=3073"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "position": 3,
+      "label": "c",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "A different number is put in, and the machine is used 5 times in a row. The final output is 49. Find the number that was put in."
+        }
+      ],
+      "marks": 2,
+      "primary_outcome": "1.3",
+      "secondary_outcomes": [],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "-0.5",
+        "canonical_latex": "-0.5",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "hints": [
+        {
+          "stage": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Use the gap from 1 again."
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "After 5 uses the gap has been multiplied by "
+            },
+            {
+              "type": "inline_math",
+              "latex": "(-2)^5"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "inline_math",
+              "latex": "49-1=48=(-2)^5\\times(x-1)=-32(x-1)"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "mark_type": "A",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "inline_math",
+              "latex": "x-1=-1.5"
+            },
+            {
+              "type": "text",
+              "text": ", so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x=-0.5"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         }
@@ -320,6 +332,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten on 20 Dec 2026 (stage 3) and relabelled after an independent audit; needs re-approval before publishing."
   }
 }

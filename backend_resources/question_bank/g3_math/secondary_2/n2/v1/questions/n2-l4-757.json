@@ -7,7 +7,7 @@
   "school_level": "secondary_2",
   "topic_code": "N2",
   "primary_outcome": "2.4",
-  "title": "Two roads on a map",
+  "title": "A field in whole centimetres",
   "difficulty": 4,
   "calculator_allowed": false,
   "question_type": "structured",
@@ -15,7 +15,7 @@
   "stem": [
     {
       "type": "text",
-      "text": "A map has a scale of "
+      "text": "A rectangular field is 360 m long and 240 m wide. It is drawn on a map with scale "
     },
     {
       "type": "inline_math",
@@ -23,39 +23,15 @@
     },
     {
       "type": "text",
-      "text": ". Road "
+      "text": ", where "
     },
     {
       "type": "inline_math",
-      "latex": "A"
+      "latex": "n"
     },
     {
       "type": "text",
-      "text": " is 4.5 km long and road "
-    },
-    {
-      "type": "inline_math",
-      "latex": "B"
-    },
-    {
-      "type": "text",
-      "text": " is 2.7 km long. On the map, road "
-    },
-    {
-      "type": "inline_math",
-      "latex": "A"
-    },
-    {
-      "type": "text",
-      "text": " is 3 cm longer than road "
-    },
-    {
-      "type": "inline_math",
-      "latex": "B"
-    },
-    {
-      "type": "text",
-      "text": "."
+      "text": " is a whole number. On the map, the length and the width of the field must both be whole numbers of centimetres."
     }
   ],
   "parts": [
@@ -65,7 +41,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Find "
+          "text": "The drawing of the field must fit on a sheet of paper 20 cm long and 15 cm wide, with the length of the field along the length of the sheet. Find the smallest possible value of "
         },
         {
           "type": "inline_math",
@@ -82,8 +58,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "60000",
-        "canonical_latex": "60\\,000",
+        "canonical_answer": "2000",
+        "canonical_latex": "2000",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -95,7 +71,15 @@
           "content": [
             {
               "type": "text",
-              "text": "The 3 cm difference on the map stands for the difference in the actual lengths."
+              "text": "Write the length and the width of the field on the map in terms of "
+            },
+            {
+              "type": "inline_math",
+              "latex": "n"
+            },
+            {
+              "type": "text",
+              "text": ". Both must be whole numbers."
             }
           ]
         },
@@ -104,11 +88,11 @@
           "content": [
             {
               "type": "inline_math",
-              "latex": "4.5-2.7=1.8"
+              "latex": "n"
             },
             {
               "type": "text",
-              "text": " km. Change it to centimetres."
+              "text": " must divide exactly into both 36 000 and 24 000, and the length on the map can be at most 20 cm."
             }
           ]
         }
@@ -120,20 +104,32 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "inline_math",
-              "latex": "1.8"
-            },
-            {
               "type": "text",
-              "text": " km "
+              "text": "On the map the field is "
             },
             {
               "type": "inline_math",
-              "latex": "=180\\,000"
+              "latex": "\\frac{36\\,000}{n}"
             },
             {
               "type": "text",
-              "text": " cm."
+              "text": " cm by "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{24\\,000}{n}"
+            },
+            {
+              "type": "text",
+              "text": " cm, so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "n"
+            },
+            {
+              "type": "text",
+              "text": " is a factor of both numbers, that is, a factor of their HCF, 12 000."
             }
           ]
         },
@@ -144,15 +140,31 @@
           "content": [
             {
               "type": "text",
-              "text": "3 cm stands for "
+              "text": "To fit: "
             },
             {
               "type": "inline_math",
-              "latex": "180\\,000"
+              "latex": "\\frac{36\\,000}{n}\\le20"
             },
             {
               "type": "text",
-              "text": " cm."
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{24\\,000}{n}\\le15"
+            },
+            {
+              "type": "text",
+              "text": ", so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "n\\ge1\\,800"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -162,8 +174,16 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "n=180\\,000\\div3=60\\,000"
+              "type": "text",
+              "text": "The smallest factor of 12 000 that is at least 1 800 is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "12\\,000\\div6=2\\,000"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         }
@@ -175,15 +195,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "A lake has an actual area of "
-        },
-        {
-          "type": "inline_math",
-          "latex": "0.9"
-        },
-        {
-          "type": "text",
-          "text": " km². Find its area on the map, in cm²."
+          "text": "On this map, a pond has an area of 4.5 cm². Find the actual area of the pond, in m²."
         }
       ],
       "marks": 2,
@@ -192,15 +204,15 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "2.5",
-        "canonical_latex": "2.5",
+        "canonical_answer": "1800",
+        "canonical_latex": "1800",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
         "unit": {
-          "canonical": "cm²",
+          "canonical": "m²",
           "accepted": [
-            "cm²"
+            "m²"
           ],
           "required": false
         }
@@ -211,15 +223,7 @@
           "content": [
             {
               "type": "text",
-              "text": "1 cm on the map stands for "
-            },
-            {
-              "type": "inline_math",
-              "latex": "0.6"
-            },
-            {
-              "type": "text",
-              "text": " km."
+              "text": "Find how many metres 1 cm on the map stands for."
             }
           ]
         },
@@ -228,15 +232,7 @@
           "content": [
             {
               "type": "text",
-              "text": "So 1 cm² stands for "
-            },
-            {
-              "type": "inline_math",
-              "latex": "0.6^2=0.36"
-            },
-            {
-              "type": "text",
-              "text": " km²."
+              "text": "1 cm stands for 20 m. What does 1 cm² stand for?"
             }
           ]
         }
@@ -249,15 +245,15 @@
           "content": [
             {
               "type": "text",
-              "text": "1 cm² stands for "
+              "text": "1 cm stands for 20 m, so 1 cm² stands for "
             },
             {
               "type": "inline_math",
-              "latex": "0.36"
+              "latex": "20^2=400"
             },
             {
               "type": "text",
-              "text": " km²."
+              "text": " m²."
             }
           ]
         },
@@ -268,7 +264,7 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "0.9\\div0.36=2.5"
+              "latex": "4.5\\times400=1\\,800"
             }
           ]
         }
@@ -287,6 +283,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten on 20 Dec 2026 (stage 3); difficulty 4 after independent audit; needs re-approval before publishing again."
   }
 }

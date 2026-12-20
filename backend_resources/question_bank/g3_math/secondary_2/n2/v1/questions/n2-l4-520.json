@@ -7,12 +7,17 @@
   "school_level": "secondary_2",
   "topic_code": "N2",
   "primary_outcome": "2.5",
-  "title": "Taps filling a tank",
+  "title": "A shadow on a wall",
   "difficulty": 4,
   "calculator_allowed": false,
   "question_type": "structured",
   "status": "draft",
-  "stem": [],
+  "stem": [
+    {
+      "type": "text",
+      "text": "At a certain moment, a vertical stick 1.2 m tall, standing on level ground, casts a shadow 1.8 m long. At the same moment, a vertical tree stands on the same level ground, 6 m from a vertical wall. The tree's shadow runs straight to the wall, at right angles to it, and the shadow of the top of the tree falls on the wall, 1.5 m above the ground."
+    }
+  ],
   "parts": [
     {
       "position": 1,
@@ -20,7 +25,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "The time taken to fill a tank is inversely proportional to the number of identical taps used. With some taps the tank fills in 36 minutes. With 2 more taps it fills 9 minutes faster. How many minutes would 4 taps take to fill the tank?"
+          "text": "Find the height of the tree, in m."
         }
       ],
       "marks": 5,
@@ -29,15 +34,15 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "54",
-        "canonical_latex": "54",
+        "canonical_answer": "5.5",
+        "canonical_latex": "5.5",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
         "unit": {
-          "canonical": "min",
+          "canonical": "m",
           "accepted": [
-            "min"
+            "m"
           ],
           "required": false
         }
@@ -48,23 +53,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Let there be "
-            },
-            {
-              "type": "inline_math",
-              "latex": "n"
-            },
-            {
-              "type": "text",
-              "text": " taps at first. The product (number of taps) "
-            },
-            {
-              "type": "inline_math",
-              "latex": "\\times"
-            },
-            {
-              "type": "text",
-              "text": " (time) stays the same."
+              "text": "The sun's rays are parallel. For every 1.8 m that a ray moves across, it drops the same amount. Find that amount from the stick."
             }
           ]
         },
@@ -73,23 +62,7 @@
           "content": [
             {
               "type": "text",
-              "text": "With "
-            },
-            {
-              "type": "inline_math",
-              "latex": "n+2"
-            },
-            {
-              "type": "text",
-              "text": " taps the time is 27 minutes. Solve "
-            },
-            {
-              "type": "inline_math",
-              "latex": "36n=27(n+2)"
-            },
-            {
-              "type": "text",
-              "text": ", then find the constant."
+              "text": "From the top of the tree to the point on the wall, the ray moves 6 m across. How far does it drop?"
             }
           ]
         }
@@ -101,8 +74,8 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "36n=27(n+2)"
+              "type": "text",
+              "text": "Shadow length is proportional to height: a ray drops 1.2 m for every 1.8 m across, that is, 2 m for every 3 m."
             }
           ]
         },
@@ -112,8 +85,8 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "9n=54,\\quad n=6"
+              "type": "text",
+              "text": "From the top of the tree to the wall, the ray moves 6 m across."
             }
           ]
         },
@@ -124,15 +97,15 @@
           "content": [
             {
               "type": "text",
-              "text": "The constant is "
+              "text": "So it drops "
             },
             {
               "type": "inline_math",
-              "latex": "6\\times36=216"
+              "latex": "6\\times\\frac{2}{3}=4"
             },
             {
               "type": "text",
-              "text": " tap-minutes."
+              "text": " m."
             }
           ]
         },
@@ -142,8 +115,8 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "216\\div4"
+              "type": "text",
+              "text": "It meets the wall 1.5 m above the ground."
             }
           ]
         },
@@ -153,8 +126,16 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "54"
+              "type": "text",
+              "text": "Height of the tree "
+            },
+            {
+              "type": "inline_math",
+              "latex": "=4+1.5=5.5"
+            },
+            {
+              "type": "text",
+              "text": " m."
             }
           ]
         }
@@ -173,6 +154,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten on 20 Dec 2026 (stage 3); difficulty 4 after independent audit; needs re-approval before publishing again."
   }
 }

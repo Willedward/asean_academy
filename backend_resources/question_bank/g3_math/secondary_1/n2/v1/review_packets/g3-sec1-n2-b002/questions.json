@@ -2059,8 +2059,8 @@
     "school_level": "secondary_1",
     "topic_code": "N2",
     "primary_outcome": "2.2",
-    "title": "Deducing a common increment from linked ratios",
-    "difficulty": 4,
+    "title": "Two possible gifts",
+    "difficulty": 3,
     "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
@@ -2072,7 +2072,7 @@
         "prompt": [
           {
             "type": "text",
-            "text": "Positive quantities p, q and r satisfy p:q = 2:3 and q:r = 4:5. The same positive quantity t is added to p and r, after which (p + t):(r + t) = 3:4. Write p:q:t in its simplest form."
+            "text": "If Ali gives Ben $10, they will have equal amounts of money. If instead Ben gives Ali $10, Ali will have 3 times as much money as Ben. Find the ratio of Ali's money to Ben's money, in its simplest form."
           }
         ],
         "marks": 5,
@@ -2081,15 +2081,15 @@
         "response": {
           "type": "algebraic_expression",
           "comparison_mode": "exact_ratio",
-          "canonical_expression": "8:12:13",
-          "canonical_latex": "8:12:13",
+          "canonical_expression": "5:3",
+          "canonical_latex": "5:3",
           "variables": [],
           "domain_constraints": [
             "positive ratio terms"
           ],
           "accepted_equivalents": [],
           "checker_config": {
-            "terms": 3,
+            "terms": 2,
             "require_simplest_integer_terms": true
           }
         },
@@ -2099,7 +2099,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "First combine the two overlapping ratios to express p, q and r using one multiplier."
+                "text": "If Ali gives $10 and they become equal, how much more than Ben did Ali have? (It is not $10.)"
               }
             ]
           },
@@ -2108,7 +2108,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Use p:q:r = 8:12:15, then substitute p = 8k and r = 15k into the changed ratio."
+                "text": "When Ben gives Ali $10 instead, by how much does the gap between them change?"
               }
             ]
           }
@@ -2118,8 +2118,8 @@
             "position": 1,
             "content": [
               {
-                "type": "display_math",
-                "latex": "p:q=8:12,\\quad q:r=12:15"
+                "type": "text",
+                "text": "Giving $10 makes them equal, so Ali has $20 more than Ben."
               }
             ],
             "mark_type": "M",
@@ -2129,8 +2129,16 @@
             "position": 2,
             "content": [
               {
-                "type": "display_math",
-                "latex": "p:q:r=8:12:15"
+                "type": "text",
+                "text": "If Ben gives Ali $10 instead, the gap grows to "
+              },
+              {
+                "type": "inline_math",
+                "latex": "20+10+10=\\$40"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ],
             "mark_type": "M",
@@ -2140,8 +2148,16 @@
             "position": 3,
             "content": [
               {
-                "type": "display_math",
-                "latex": "\\frac{8k+t}{15k+t}=\\frac34"
+                "type": "text",
+                "text": "Then Ali has 3 parts and Ben 1 part: 2 parts "
+              },
+              {
+                "type": "inline_math",
+                "latex": "=\\$40"
+              },
+              {
+                "type": "text",
+                "text": ", so Ben has $20 after giving."
               }
             ],
             "mark_type": "M",
@@ -2151,8 +2167,8 @@
             "position": 4,
             "content": [
               {
-                "type": "display_math",
-                "latex": "32k+4t=45k+3t\\Rightarrow t=13k"
+                "type": "text",
+                "text": "Ben had $30 and Ali had $50."
               }
             ],
             "mark_type": "M",
@@ -2162,8 +2178,8 @@
             "position": 5,
             "content": [
               {
-                "type": "display_math",
-                "latex": "p:q:t=8:12:13"
+                "type": "inline_math",
+                "latex": "50:30=5:3"
               }
             ],
             "mark_type": "A",
@@ -2185,7 +2201,7 @@
       "authored_by": "OpenAI Codex",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": "Difficulty re-rated on 19 Dec 2026 under the agreed scale; needs re-approval before publishing again."
+      "review_notes": "Rewritten on 20 Dec 2026 (stage 3) and relabelled after an independent audit; needs re-approval before publishing."
     }
   },
   {
