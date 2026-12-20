@@ -103,28 +103,33 @@ REWRITES["g1-l4-019"] = (
 
 
 # ------------------------------------------------- 1.3, d4: two mirrors, the ray ends parallel to the first
-def mirrors(theta, hit=24):
-    """Final directions (degrees) after a ray reflects off M1 (the positive x-axis) and then M2."""
+def mirrors(theta, hit=24, towards_o=True):
+    """Final directions (degrees) after a ray reflects off M1 (the positive x-axis) and then M2.
+
+    With ``towards_o`` the ray, after its first reflection, heads back towards the side of O
+    (as the question states); without it, both directions are allowed and no other check is made."""
     out = []
     p = (1.0, 0.0)
-    for first in (hit, 180 - hit):  # direction after leaving M1: away from O, or back towards O's side
+    for first in ((180 - hit,) if towards_o else (hit, 180 - hit)):
         _, s, t = meet(p, unit(first), (0.0, 0.0), unit(theta))
         if s <= 1e-9 or t <= 1e-9:  # it must go on to strike M2
-            continue
-        incoming = -first  # mirror image in M1 of the direction after it
-        _, s0, t0 = meet(p, unit(incoming + 180), (0.0, 0.0), unit(theta))
-        if s0 > 1e-9 and t0 > 1e-9:  # traced back, it would have struck M2 first
             continue
         out.append((2 * theta - first) % 360)
     return out
 
 
-theta020 = [th / 2 for th in range(2, 360) if any(close(d % 180, 0) or close(d % 180, 180) for d in mirrors(th / 2))]
+def parallel_to_m1(towards_o):
+    return [th / 2 for th in range(2, 360)
+            if any(close(d % 180, 0) or close(d % 180, 180) for d in mirrors(th / 2, towards_o=towards_o))]
+
+
+assert parallel_to_m1(False) == [12.0, 78.0]  # the audit's point: without the direction stated, 12 also works
+theta020 = parallel_to_m1(True)
 assert theta020 == [78.0], theta020
 REWRITES["g1-l4-020"] = (
     "Two mirrors",
     "",
-    [part(None, r"Two flat mirrors meet along a line at \(O\), with an angle of \(\theta^\circ\) between them. A ray of light, travelling in the space between the mirrors, strikes the first mirror at an angle of \(24^\circ\) to the mirror. It reflects, strikes the second mirror and reflects again. At each reflection the ray makes equal angles with the mirror before and after it. After the second reflection the ray travels parallel to the first mirror. Find \(\theta\).", 4, "1.3", num("78", u=DEG),
+    [part(None, r"Two flat mirrors meet along a line at \(O\), with an angle of \(\theta^\circ\) between them. A ray of light, travelling in the space between the mirrors, strikes the first mirror at an angle of \(24^\circ\) to the mirror. After reflecting, it travels back towards \(O\) (getting closer to \(O\)), strikes the second mirror and reflects again. At each reflection the ray makes equal angles with the mirror before and after it. After the second reflection the ray travels parallel to the first mirror. Find \(\theta\).", 4, "1.3", num("78", u=DEG),
           [r"Draw the triangle formed by \(O\) and the two points where the ray strikes the mirrors. What is its angle at the first mirror?",
            r"The final ray is parallel to the first mirror, so it makes the same angle with the second mirror as the first mirror does."],
           [("M", 1, r"Let the ray strike the first mirror at \(P\) and the second at \(Q\). After reflecting, it leaves \(P\) at \(24^\circ\) to the mirror, so in triangle \(OPQ\), \(\angle OPQ=24^\circ\) and \(\angle OQP=180^\circ-\theta-24^\circ\)."),
@@ -770,6 +775,32 @@ REWRITES["g1-l5-719"] = (
            r"If \(\angle BAD=\angle B\), then the other triangle must have \(CA=CD\)."],
           [("A", 1, r"With \(\angle BAD=\angle B=b\) and \(CA=CD\): \(\angle CAD=\angle CDA=2b\), so \(a=3b\) and \(5b=180\): \(b=36\), \(\angle BAC=108^\circ\).")], "120")],
     [36, F(180, 7), 108])
+
+# Honest labels after the independent audit (20 Dec 2026), applied with relabel_difficulty.py.
+DIFFICULTY["g1-l4-017"] = 4  # independent audit, 20 Dec 2026
+DIFFICULTY["g1-l4-019"] = 3  # independent audit, 20 Dec 2026
+DIFFICULTY["g1-l4-020"] = 4  # independent audit, 20 Dec 2026
+DIFFICULTY["g1-l4-021"] = 3  # independent audit, 20 Dec 2026
+DIFFICULTY["g1-l4-703"] = 4  # independent audit, 20 Dec 2026
+DIFFICULTY["g1-l4-707"] = 4  # independent audit, 20 Dec 2026
+DIFFICULTY["g1-l4-708"] = 3  # independent audit, 20 Dec 2026
+DIFFICULTY["g1-l4-710"] = 3  # independent audit, 20 Dec 2026
+DIFFICULTY["g1-l4-715"] = 3  # independent audit, 20 Dec 2026
+DIFFICULTY["g1-l4-718"] = 3  # independent audit, 20 Dec 2026
+DIFFICULTY["g1-l4-720"] = 3  # independent audit, 20 Dec 2026
+DIFFICULTY["g1-l4-721"] = 4  # independent audit, 20 Dec 2026
+DIFFICULTY["g1-l5-007"] = 4  # independent audit, 20 Dec 2026
+DIFFICULTY["g1-l5-008"] = 4  # independent audit, 20 Dec 2026
+DIFFICULTY["g1-l5-702"] = 4  # independent audit, 20 Dec 2026
+DIFFICULTY["g1-l5-704"] = 4  # independent audit, 20 Dec 2026
+DIFFICULTY["g1-l5-706"] = 3  # independent audit, 20 Dec 2026
+DIFFICULTY["g1-l5-711"] = 4  # independent audit, 20 Dec 2026
+DIFFICULTY["g1-l5-712"] = 4  # independent audit, 20 Dec 2026
+DIFFICULTY["g1-l5-713"] = 4  # independent audit, 20 Dec 2026
+DIFFICULTY["g1-l5-714"] = 5  # independent audit, 20 Dec 2026
+DIFFICULTY["g1-l5-716"] = 4  # independent audit, 20 Dec 2026
+DIFFICULTY["g1-l5-717"] = 3  # independent audit, 20 Dec 2026
+DIFFICULTY["g1-l5-719"] = 5  # independent audit, 20 Dec 2026
 
 assert len(REWRITES) == 24, len(REWRITES)
 

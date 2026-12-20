@@ -578,6 +578,29 @@ REWRITES["g5-l5-722"] = (
            ("A", 1, r"Wood \(=3600-2574=1026\) cm³")], "1260")],
     [len(hollow), voxel_area(wood), len(wood)])
 
+# Honest labels after the independent audit (20 Dec 2026), applied with relabel_difficulty.py.
+DIFFICULTY["g5-l4-014"] = 3  # independent audit, 20 Dec 2026
+DIFFICULTY["g5-l4-019"] = 3  # independent audit, 20 Dec 2026
+DIFFICULTY["g5-l4-020"] = 3  # independent audit, 20 Dec 2026
+DIFFICULTY["g5-l4-021"] = 4  # independent audit, 20 Dec 2026
+DIFFICULTY["g5-l4-707"] = 3  # independent audit, 20 Dec 2026
+DIFFICULTY["g5-l4-709"] = 3  # independent audit, 20 Dec 2026
+DIFFICULTY["g5-l4-713"] = 2  # independent audit, 20 Dec 2026
+DIFFICULTY["g5-l4-714"] = 3  # independent audit, 20 Dec 2026
+DIFFICULTY["g5-l4-715"] = 2  # independent audit, 20 Dec 2026
+DIFFICULTY["g5-l4-716"] = 3  # independent audit, 20 Dec 2026
+DIFFICULTY["g5-l4-718"] = 3  # independent audit, 20 Dec 2026
+DIFFICULTY["g5-l4-720"] = 3  # independent audit, 20 Dec 2026
+DIFFICULTY["g5-l5-008"] = 4  # independent audit, 20 Dec 2026
+DIFFICULTY["g5-l5-704"] = 3  # independent audit, 20 Dec 2026
+DIFFICULTY["g5-l5-708"] = 3  # independent audit, 20 Dec 2026
+DIFFICULTY["g5-l5-710"] = 3  # independent audit, 20 Dec 2026
+DIFFICULTY["g5-l5-712"] = 4  # independent audit, 20 Dec 2026
+DIFFICULTY["g5-l5-717"] = 3  # independent audit, 20 Dec 2026
+DIFFICULTY["g5-l5-719"] = 3  # independent audit, 20 Dec 2026
+DIFFICULTY["g5-l5-721"] = 3  # independent audit, 20 Dec 2026
+DIFFICULTY["g5-l5-722"] = 3  # independent audit, 20 Dec 2026
+
 assert len(REWRITES) == 21, len(REWRITES)
 
 
