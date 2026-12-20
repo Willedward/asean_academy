@@ -247,7 +247,7 @@ ht = sqrt_exact(169 - foot ** 2)
 area758 = F(14, 2) * ht
 median758 = ht ** 2 + (7 - foot) ** 2
 assert (foot, ht, area758, median758) == (5, 12, 84, 148)
-REWRITES.append(("g4-l4-758", 4, "A triangle with sides 13, 14 and 15",
+REWRITES.append(("g4-l4-758", 3, "A triangle with sides 13, 14 and 15",
     r"Triangle \(ABC\) has \(AB=13\) cm, \(BC=14\) cm and \(CA=15\) cm.",
     [part("a", r"Find the area of the triangle, in cm².", 3, "4.1", num(fs(area758)),
           [r"Drop the perpendicular \(AD\) to \(BC\). Let \(BD=x\), so \(DC=14-x\).",
@@ -330,7 +330,7 @@ sol763 = one((d, h) for d in range(1, 200) for h in range(13, 200)
 d763, h763 = sol763
 tan763 = F(h763 + 18, d763)
 assert (d763, h763, tan763) == (48, 24, F(7, 8))
-REWRITES.append(("g4-l4-763", 4, "A tower reflected in a lake",
+REWRITES.append(("g4-l4-763", 3, "A tower reflected in a lake",
     r"A tower stands at the edge of a calm lake, across the water from a building. Mei looks out of a window 12 m above the water. The angle of elevation of the top of the tower is \(\alpha\), where \(\tan\alpha=\frac{1}{4}\). She also sees the reflection of the top of the tower in the water; its angle of depression is \(\beta\), where \(\tan\beta=\frac{3}{4}\). The reflection of a point appears as far below the water surface as the point is above it.",
     [part("a", r"Find the horizontal distance from the window to the tower, in m.", 2, "4.3", num(str(d763)),
           [r"Let the distance be \(d\) and the height of the tower \(h\). How far above the window is the top, and how far below the window is the reflection?",
@@ -452,7 +452,7 @@ legs = one((a, b) for a in range(1, 50) for b in range(1, 50)
 a768, b768 = legs
 c768 = sqrt_exact(a768 ** 2 + b768 ** 2)
 assert (a768, b768, c768) == (6, 8, 10)
-REWRITES.append(("g4-l5-768", 4, "Two medians of a right-angled triangle",
+REWRITES.append(("g4-l5-768", 3, "Two medians of a right-angled triangle",
     r"Triangle \(ABC\) has a right angle at \(C\). \(M\) is the midpoint of \(BC\) and \(N\) is the midpoint of \(AC\). \(AM=\sqrt{73}\) cm and \(BN=2\sqrt{13}\) cm.",
     [part("a", r"Find the length of \(AB\), in cm.", 4, "4.1", num(str(c768)),
           [r"Let \(BC=a\) and \(AC=b\). Write \(AM^2\) and \(BN^2\) using Pythagoras' theorem.",
@@ -497,34 +497,42 @@ REWRITES.append(("g4-l5-770", 4, "Two possible triangles",
     [obtuse770, 66, F(21 * 12, 2)]))
 
 # ------------------------------------------------------------------ g4-l5-771 (d4): an angle at a midpoint
-A, B, C, D = (0, 0), (6, 0), (6, 16), (0, 16)               # AB = 6, BC = 16, M the midpoint of BC
-M = (6, 8)
+A, B, C, D = (0, 0), (8, 0), (8, 12), (0, 12)               # AB = 8, BC = 12, M the midpoint of BC
+M = (8, 6)
 am771 = sqrt_exact(d2(A, M))
-area_amd = F(16 * 6, 2)
+sinB771 = F(8) / am771                                      # sin AMB = AB / AM
+MA, MD = (A[0] - M[0], A[1] - M[1]), (D[0] - M[0], D[1] - M[1])
+dot, cross = MA[0] * MD[0] + MA[1] * MD[1], abs(MA[0] * MD[1] - MA[1] * MD[0])
+assert dot > 0                                              # angle AMD is acute
+cos771 = F(dot) / (am771 * sqrt_exact(d2(D, M)))            # exact, independent of the method below
+area_amd = F(12 * 8, 2)
+assert area_amd == F(cross, 2)
 dh = 2 * area_amd / am771                                   # perpendicular from D to AM
 sin771 = dh / sqrt_exact(d2(D, M))
 mh = sqrt_exact(d2(D, M) - dh * dh)
+assert 0 < mh < am771 and F(dot) / am771 == mh              # foot H lies on the segment MA
 tan771 = dh / mh
-assert (am771, F(6, 10), sin771, tan771) == (10, F(3, 5), F(24, 25), F(24, 7))
+assert sin771 ** 2 + cos771 ** 2 == 1 and tan771 == sin771 / cos771
+assert (am771, sinB771, cos771, sin771, tan771) == (10, F(4, 5), F(7, 25), F(24, 25), F(24, 7))
 REWRITES.append(("g4-l5-771", 4, "An angle at a midpoint",
-    r"\(ABCD\) is a rectangle, with the corners in order, \(AB=6\) cm and \(BC=16\) cm. \(M\) is the midpoint of \(BC\).",
+    r"\(ABCD\) is a rectangle, with the corners in order, \(AB=8\) cm and \(BC=12\) cm. \(M\) is the midpoint of \(BC\).",
     [part("a", r"Find the length of \(AM\), in cm.", 2, "4.1", num(str(am771)),
-          [r"Triangle \(ABM\) has a right angle at \(B\).", r"\(BM=8\)."],
-          [("M", 1, r"$$AM^2=6^2+8^2=100$$"),
+          [r"Triangle \(ABM\) has a right angle at \(B\).", r"\(BM=6\)."],
+          [("M", 1, r"$$AM^2=8^2+6^2=100$$"),
            ("A", 1, r"$$AM=10$$")], "8"),
-     part("b", r"Find \(\sin\angle AMB\) as a fraction in its simplest form.", 1, "4.3", frac("3/5", "3/5"),
+     part("b", r"Find \(\sin\angle AMB\) as a fraction in its simplest form.", 1, "4.3", frac("4/5", "4/5"),
           [r"Opposite over hypotenuse in triangle \(ABM\).", r"\(\frac{AB}{AM}\)."],
-          [("A", 1, r"$$\frac{6}{10}=\frac{3}{5}$$")], "4/5"),
+          [("A", 1, r"$$\frac{8}{10}=\frac{4}{5}$$")], "3/5"),
      part("c", r"Find \(\sin\angle AMD\) as a fraction in its simplest form.", 2, "4.3", frac(fs(sin771), fs(sin771)),
           [r"Triangle \(AMD\) has no right angle. Make one: drop the perpendicular \(DH\) from \(D\) to the line \(AM\).",
            r"Find \(DH\) from the area of triangle \(AMD\), which is half the rectangle."],
-          [("M", 1, r"Area of \(AMD=\frac{1}{2}\times16\times6=48\), so \(\frac{1}{2}\times AM\times DH=48\) and \(DH=9.6\)."),
+          [("M", 1, r"Area of \(AMD=\frac{1}{2}\times12\times8=48\), so \(\frac{1}{2}\times AM\times DH=48\) and \(DH=9.6\)."),
            ("A", 1, r"\(DM=10\), so \(\sin\angle AMD=\frac{9.6}{10}=\frac{24}{25}\)")], "4/5"),
      part("d", r"Find \(\tan\angle AMD\) as a fraction in its simplest form.", 2, "4.3", frac(fs(tan771), fs(tan771)),
           [r"Use the right-angled triangle \(DHM\) from part (c).", r"\(MH^2=DM^2-DH^2\)."],
-          [("M", 1, r"$$MH=\sqrt{10^2-9.6^2}=\sqrt{7.84}=2.8$$"),
+          [("M", 1, r"\(MH=\sqrt{10^2-9.6^2}=\sqrt{7.84}=2.8\), less than \(AM=10\), so \(H\) lies between \(M\) and \(A\)."),
            ("A", 1, r"$$\tan\angle AMD=\frac{9.6}{2.8}=\frac{24}{7}$$")], "7/24")],
-    [am771, "3/5", fs(sin771), fs(tan771)]))
+    [am771, fs(sinB771), fs(sin771), fs(tan771)]))
 
 # ------------------------------------------------------------------ g4-l5-772 (d4): a ladder that swaps
 def slide(L):
@@ -537,7 +545,7 @@ s772 = slide(5)
 assert s772 == 1
 L2 = one(F(n, 10) for n in range(1, 500) if slide(F(n, 10)) == F(3, 2))
 assert L2 == F(15, 2)
-REWRITES.append(("g4-l5-772", 4, "A ladder that slides",
+REWRITES.append(("g4-l5-772", 3, "A ladder that slides",
     r"A ladder 5 m long leans against a vertical wall, with its foot on level ground. The angle \(\theta\) between the ladder and the ground has \(\cos\theta=\frac{3}{5}\). The foot of the ladder then slides away from the wall, and the top slides down the wall by exactly the same distance as the foot moves.",
     [part("a", r"Find how high up the wall the top of the ladder is at first, in m.", 2, "4.3", num("4"),
           [r"Find the distance of the foot from the wall first.", r"\(5\cos\theta=3\)."],

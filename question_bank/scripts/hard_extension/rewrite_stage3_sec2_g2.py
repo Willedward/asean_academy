@@ -178,7 +178,7 @@ for a in T:
 third758 = one(next(s for s in u if s not in (12, 18)) for u in U)
 k758 = F(third758, 18)
 assert third758 == 27 and k758 ** 2 == F(9, 4)
-REWRITES.append(("g2-l4-758", 4, "Two triangles that share two side lengths",
+REWRITES.append(("g2-l4-758", 3, "Two triangles that share two side lengths",
     r"Triangle \(T\) has sides of 8 cm, 12 cm and 18 cm. Triangle \(U\) is similar to triangle \(T\) but not congruent to it, and two of the sides of \(U\) are 12 cm and 18 cm.",
     [part("a", r"Find the length of the third side of triangle \(U\), in cm.", 3, "2.2", num(fs(third758)),
           [r"The 12 cm and 18 cm sides of \(U\) cannot match the 12 cm and 18 cm sides of \(T\). Why not?",
@@ -291,7 +291,7 @@ assert (on_bc, on_ca, on_ab) == (whole * a * a, whole * b * b, whole * c * c)
 assert (on_bc * scale762, on_ca * scale762, on_ab * scale762) == (4, 9, 49)
 side_bc_small = 24 * a                                     # = 4 cm when BC = 24 cm
 assert side_bc_small == 4 and whole * scale762 == 144 and para_A * scale762 == 42
-REWRITES.append(("g2-l5-762", 5, "Three lines through a point in a triangle",
+REWRITES.append(("g2-l5-762", 4, "Three lines through a point in a triangle",
     r"\(P\) is a point inside triangle \(ABC\). Through \(P\), three straight lines are drawn: one parallel to \(BC\), one parallel to \(CA\) and one parallel to \(AB\). They cut triangle \(ABC\) into three small triangles, each with a vertex at \(P\), and three parallelograms, one at each vertex of \(ABC\). The small triangle with a side on \(BC\) has area 4 cm², the one with a side on \(CA\) has area 9 cm², and the one with a side on \(AB\) has area 49 cm². The side of the 4 cm² triangle that lies on \(BC\) is 4 cm long.",
     [part("a", r"Each small triangle is similar to triangle \(ABC\). Find the length of the side of the 49 cm² triangle that is parallel to \(BC\), in cm.", 2, "2.3",
           num("14"),
@@ -460,7 +460,7 @@ low768 = mirror_point(0, 150, 2)
 high768 = mirror_point(160, 150, 2)
 assert (low768, high768) == (75, 155)
 assert mirror_point(160, 150, 3) - mirror_point(0, 150, 3) == 80
-REWRITES.append(("g2-l5-768", 4, "Seeing yourself in a mirror",
+REWRITES.append(("g2-l5-768", 3, "Seeing yourself in a mirror",
     r"Mei is 160 cm tall and her eyes are 150 cm above the floor. She stands upright 2 m in front of a flat mirror fixed to a vertical wall. Light from a point of her body hits the mirror and reflects to her eyes, and the light makes the same angle with the mirror on the way in as on the way out.",
     [part("a", r"Find the height above the floor of the lowest point of the mirror that she needs in order to see her feet, in cm.", 3, "2.3", num(fs(low768)),
           [r"Draw the light from her feet to the mirror and on to her eyes. Two right-angled triangles meet at the point on the mirror.",
@@ -496,7 +496,7 @@ ab770 = area(intersect(twothirds[0], twothirds[1]))
 threeq = [scale(tri, v, F(3, 4)) for v in tri]
 all770 = area(intersect(intersect(threeq[0], threeq[1]), threeq[2]))
 assert (none770, ab770, all770) == (36, 16, 9)
-REWRITES.append(("g2-l4-770", 5, "Three reductions of one triangle",
+REWRITES.append(("g2-l4-770", 4, "Three reductions of one triangle",
     r"Triangle \(ABC\) has an area of 144 cm². It is reduced three times with the same scale factor: once with centre \(A\), once with centre \(B\) and once with centre \(C\). This gives three smaller triangles inside \(ABC\).",
     [part("a", r"The scale factor is \(\frac{1}{2}\). Find the area of the part of triangle \(ABC\) that is covered by none of the three smaller triangles, in cm².", 2, "2.4", num(fs(none770)),
           [r"Each smaller triangle has a vertex at a vertex of \(ABC\) and reaches the midpoints of two sides.",
@@ -550,7 +550,7 @@ REWRITES.append(("g2-l5-772", 4, "Folding a corner onto a corner",
 # ------------------------------------------------------------------ g2-l4-851 (d4): photos with whole-number sides
 count851 = sum(1 for L in range(1, 1000) for W in [F(10 * L, 15)] if W.denominator == 1 and L * W < 1000)
 assert count851 == 12
-REWRITES.append(("g2-l4-851", 4, "Mixed: prints of a photo",
+REWRITES.append(("g2-l4-851", 3, "Mixed: prints of a photo",
     r"A rectangular photo measures 15 cm by 10 cm.",
     [part("a", r"The photo is enlarged so that its longer side becomes 24 cm. Find the scale factor of the enlargement.", 1, "2.4",
           frac("8/5", "8/5"),
