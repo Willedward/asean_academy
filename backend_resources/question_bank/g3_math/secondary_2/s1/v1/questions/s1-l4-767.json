@@ -23,7 +23,7 @@
     },
     {
       "type": "text",
-      "text": " cm, of the members of a club, in the classes "
+      "text": " cm, of the 30 members of a club, in the classes "
     },
     {
       "type": "inline_math",
@@ -55,7 +55,7 @@
     },
     {
       "type": "text",
-      "text": "."
+      "text": ". Every height is a whole number of centimetres."
     },
     {
       "type": "asset_ref",
@@ -69,23 +69,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "The median height lies in the class "
-        },
-        {
-          "type": "inline_math",
-          "latex": "c\\le h<c+10"
-        },
-        {
-          "type": "text",
-          "text": ". Find "
-        },
-        {
-          "type": "inline_math",
-          "latex": "c"
-        },
-        {
-          "type": "text",
-          "text": "."
+          "text": "Find the greatest possible value of the median height, in cm."
         }
       ],
       "marks": 2,
@@ -94,12 +78,18 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "150",
-        "canonical_latex": "150",
+        "canonical_answer": "159",
+        "canonical_latex": "159",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
-        "unit": null
+        "unit": {
+          "canonical": "cm",
+          "accepted": [
+            "cm"
+          ],
+          "required": false
+        }
       },
       "hints": [
         {
@@ -107,7 +97,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Read the frequencies and add them to find the number of members."
+              "text": "With 30 members, the median is the mean of the 15th and 16th heights. Which class are they in?"
             }
           ]
         },
@@ -116,7 +106,15 @@
           "content": [
             {
               "type": "text",
-              "text": "With 30 members, the median is between the 15th and 16th heights."
+              "text": "Both are in the class "
+            },
+            {
+              "type": "inline_math",
+              "latex": "150\\le h<160"
+            },
+            {
+              "type": "text",
+              "text": ". What is the greatest whole-number height in that class?"
             }
           ]
         }
@@ -129,15 +127,15 @@
           "content": [
             {
               "type": "text",
-              "text": "There are "
+              "text": "4 members are below 150 cm and 16 are below 160 cm, so the 15th and 16th heights are both in "
             },
             {
               "type": "inline_math",
-              "latex": "4+12+10+4=30"
+              "latex": "150\\le h<160"
             },
             {
               "type": "text",
-              "text": " members; the second class holds the 5th to 16th heights."
+              "text": "."
             }
           ]
         },
@@ -147,8 +145,8 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "c=150"
+              "type": "text",
+              "text": "Each is at most 159 cm, so the greatest possible median is 159 cm."
             }
           ]
         }
@@ -160,15 +158,23 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Some new members join, all in the class "
+          "text": "Some members leave the club. All of them are in the class "
         },
         {
           "type": "inline_math",
-          "latex": "170\\le h<180"
+          "latex": "150\\le h<160"
         },
         {
           "type": "text",
-          "text": ". Then exactly half of all the members are at least 160 cm tall. How many new members join?"
+          "text": ". Afterwards, the median height of the members who remain is certain to lie in the class "
+        },
+        {
+          "type": "inline_math",
+          "latex": "160\\le h<170"
+        },
+        {
+          "type": "text",
+          "text": ". Find the least number of members who leave."
         }
       ],
       "marks": 3,
@@ -177,8 +183,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "2",
-        "canonical_latex": "2",
+        "canonical_answer": "3",
+        "canonical_latex": "3",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -190,23 +196,31 @@
           "content": [
             {
               "type": "text",
-              "text": "At first, "
+              "text": "If "
             },
             {
               "type": "inline_math",
-              "latex": "10+4=14"
+              "latex": "k"
             },
             {
               "type": "text",
-              "text": " members are at least 160 cm tall. Let "
+              "text": " members leave, there are "
             },
             {
               "type": "inline_math",
-              "latex": "n"
+              "latex": "30-k"
             },
             {
               "type": "text",
-              "text": " members join."
+              "text": " members and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "16-k"
+            },
+            {
+              "type": "text",
+              "text": " of them are below 160 cm. Where is the median?"
             }
           ]
         },
@@ -215,15 +229,15 @@
           "content": [
             {
               "type": "text",
-              "text": "Solve "
+              "text": "Try "
             },
             {
               "type": "inline_math",
-              "latex": "\\frac{14+n}{30+n}=\\frac{1}{2}"
+              "latex": "k=1,2,3"
             },
             {
               "type": "text",
-              "text": "."
+              "text": ". Remember that the median is one middle value when the number of members is odd, and the mean of two middle values when it is even."
             }
           ]
         }
@@ -235,8 +249,32 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "\\frac{14+n}{30+n}=\\frac{1}{2}"
+              "type": "text",
+              "text": "After "
+            },
+            {
+              "type": "inline_math",
+              "latex": "k"
+            },
+            {
+              "type": "text",
+              "text": " leave: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "30-k"
+            },
+            {
+              "type": "text",
+              "text": " members, of whom "
+            },
+            {
+              "type": "inline_math",
+              "latex": "16-k"
+            },
+            {
+              "type": "text",
+              "text": " are below 160 cm."
             }
           ]
         },
@@ -246,8 +284,20 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "28+2n=30+n"
+              "type": "inline_math",
+              "latex": "k=1"
+            },
+            {
+              "type": "text",
+              "text": ": 29 members, 15th height, and 15 are below 160. "
+            },
+            {
+              "type": "inline_math",
+              "latex": "k=2"
+            },
+            {
+              "type": "text",
+              "text": ": 28 members, 14th and 15th heights, and 14 are below 160. Neither works."
             }
           ]
         },
@@ -257,8 +307,12 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "n=2"
+              "type": "inline_math",
+              "latex": "k=3"
+            },
+            {
+              "type": "text",
+              "text": ": 27 members, the 14th height, and only 13 are below 160 cm. So 3 members."
             }
           ]
         }
@@ -480,6 +534,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten on 20 Dec 2026 (stage 3); labelled difficulty 4; needs re-approval before publishing again."
   }
 }

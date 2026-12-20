@@ -15,7 +15,39 @@
   "stem": [
     {
       "type": "text",
-      "text": "The numbers 4, 7, "
+      "text": "The five numbers "
+    },
+    {
+      "type": "inline_math",
+      "latex": "4"
+    },
+    {
+      "type": "text",
+      "text": ", "
+    },
+    {
+      "type": "inline_math",
+      "latex": "7"
+    },
+    {
+      "type": "text",
+      "text": ", "
+    },
+    {
+      "type": "inline_math",
+      "latex": "12"
+    },
+    {
+      "type": "text",
+      "text": ", "
+    },
+    {
+      "type": "inline_math",
+      "latex": "15"
+    },
+    {
+      "type": "text",
+      "text": " and "
     },
     {
       "type": "inline_math",
@@ -23,7 +55,15 @@
     },
     {
       "type": "text",
-      "text": ", 12 and 15 are in order from smallest to largest. Their mean is equal to their median."
+      "text": " have a mean equal to their median. The number "
+    },
+    {
+      "type": "inline_math",
+      "latex": "x"
+    },
+    {
+      "type": "text",
+      "text": " is not necessarily between the others: it could be anywhere in the list once the numbers are put in order."
     }
   ],
   "parts": [
@@ -33,7 +73,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Find "
+          "text": "Find the greatest possible value of "
         },
         {
           "type": "inline_math",
@@ -50,8 +90,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "9.5",
-        "canonical_latex": "9.5",
+        "canonical_answer": "22",
+        "canonical_latex": "22",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -63,7 +103,7 @@
           "content": [
             {
               "type": "text",
-              "text": "The median of the five numbers is the middle one, "
+              "text": "The median depends on where "
             },
             {
               "type": "inline_math",
@@ -71,7 +111,7 @@
             },
             {
               "type": "text",
-              "text": "."
+              "text": " is. Which three numbers could be the median?"
             }
           ]
         },
@@ -80,15 +120,15 @@
           "content": [
             {
               "type": "text",
-              "text": "Solve "
+              "text": "If "
             },
             {
               "type": "inline_math",
-              "latex": "\\frac{4+7+x+12+15}{5}=x"
+              "latex": "x\\ge12"
             },
             {
               "type": "text",
-              "text": "."
+              "text": ", the median is 12. Then the mean must be 12 too."
             }
           ]
         }
@@ -100,8 +140,40 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "\\frac{38+x}{5}=x"
+              "type": "text",
+              "text": "The median is 7 if "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x\\le7"
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x"
+            },
+            {
+              "type": "text",
+              "text": " if "
+            },
+            {
+              "type": "inline_math",
+              "latex": "7\\le x\\le12"
+            },
+            {
+              "type": "text",
+              "text": ", and 12 if "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x\\ge12"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -111,8 +183,24 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "38+x=5x"
+              "type": "text",
+              "text": "If the median is 12: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "38+x=5\\times12"
+            },
+            {
+              "type": "text",
+              "text": ", so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x=22"
+            },
+            {
+              "type": "text",
+              "text": ", which is at least 12."
             }
           ]
         },
@@ -122,8 +210,16 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "x=9.5"
+              "type": "text",
+              "text": "The greatest possible value is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x=22"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         }
@@ -135,7 +231,15 @@
       "prompt": [
         {
           "type": "text",
-          "text": "A sixth number is added, and the mean increases by 1. Find the median of the six numbers."
+          "text": "Find the sum of all the possible values of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": "."
         }
       ],
       "marks": 3,
@@ -144,8 +248,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "10.75",
-        "canonical_latex": "10.75",
+        "canonical_answer": "28.5",
+        "canonical_latex": "28.5",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -157,7 +261,7 @@
           "content": [
             {
               "type": "text",
-              "text": "The six numbers have mean 10.5, so their total is 63. Find the sixth number."
+              "text": "Check each of the three cases from part (a), and keep a value only if it lies in its own range."
             }
           ]
         },
@@ -166,7 +270,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Put the six numbers in order. The median is the mean of the 3rd and 4th."
+              "text": "In each case the total of the five numbers is 5 times the median."
             }
           ]
         }
@@ -179,15 +283,31 @@
           "content": [
             {
               "type": "text",
-              "text": "The sixth number is "
+              "text": "Median 7: the total must be "
             },
             {
               "type": "inline_math",
-              "latex": "63-47.5=15.5"
+              "latex": "5\\times7=35"
             },
             {
               "type": "text",
-              "text": "."
+              "text": ", so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x=35-38=-3"
+            },
+            {
+              "type": "text",
+              "text": ", and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "-3\\le7"
+            },
+            {
+              "type": "text",
+              "text": ", so it is allowed."
             }
           ]
         },
@@ -198,7 +318,39 @@
           "content": [
             {
               "type": "text",
-              "text": "In order: 4, 7, 9.5, 12, 15, 15.5."
+              "text": "Median "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x"
+            },
+            {
+              "type": "text",
+              "text": ": the total must be five times "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x"
+            },
+            {
+              "type": "text",
+              "text": ", so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "4x=38"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x=9.5"
+            },
+            {
+              "type": "text",
+              "text": ", which is between 7 and 12."
             }
           ]
         },
@@ -209,7 +361,7 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "\\frac{9.5+12}{2}=10.75"
+              "latex": "-3+9.5+22=28.5"
             }
           ]
         }
@@ -228,6 +380,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten on 20 Dec 2026 (stage 3); labelled difficulty 4; needs re-approval before publishing again."
   }
 }

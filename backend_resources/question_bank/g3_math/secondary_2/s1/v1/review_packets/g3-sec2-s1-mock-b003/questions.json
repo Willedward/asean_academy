@@ -370,7 +370,7 @@
     "school_level": "secondary_2",
     "topic_code": "S1",
     "primary_outcome": "1.10",
-    "title": "Adding late entries",
+    "title": "Grouping the data twice",
     "difficulty": 4,
     "calculator_allowed": false,
     "question_type": "structured",
@@ -378,15 +378,55 @@
     "stem": [
       {
         "type": "text",
-        "text": "A set of grouped data has an estimated mean of 31. Five more values, all in the class "
+        "text": "There are 40 values, all greater than 0 and at most 40. Lina groups them into the four classes "
       },
       {
         "type": "inline_math",
-        "latex": "50<v\\le60"
+        "latex": "0<v\\le10"
       },
       {
         "type": "text",
-        "text": ", are added, and the estimated mean rises to 34."
+        "text": ", "
+      },
+      {
+        "type": "inline_math",
+        "latex": "10<v\\le20"
+      },
+      {
+        "type": "text",
+        "text": ", "
+      },
+      {
+        "type": "inline_math",
+        "latex": "20<v\\le30"
+      },
+      {
+        "type": "text",
+        "text": " and "
+      },
+      {
+        "type": "inline_math",
+        "latex": "30<v\\le40"
+      },
+      {
+        "type": "text",
+        "text": ", and her estimated mean (using mid-values) is 22.5. Tom groups the same 40 values into the two classes "
+      },
+      {
+        "type": "inline_math",
+        "latex": "0<v\\le20"
+      },
+      {
+        "type": "text",
+        "text": " and "
+      },
+      {
+        "type": "inline_math",
+        "latex": "20<v\\le40"
+      },
+      {
+        "type": "text",
+        "text": ", and his estimated mean (using mid-values) is 24."
       }
     ],
     "parts": [
@@ -396,7 +436,7 @@
         "prompt": [
           {
             "type": "text",
-            "text": "How many values were there before the five were added?"
+            "text": "How many of the values are greater than 20?"
           }
         ],
         "marks": 3,
@@ -405,8 +445,8 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "35",
-          "canonical_latex": "35",
+          "canonical_answer": "28",
+          "canonical_latex": "28",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
@@ -418,23 +458,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Let there be "
-              },
-              {
-                "type": "inline_math",
-                "latex": "n"
-              },
-              {
-                "type": "text",
-                "text": " values. Their estimated total is "
-              },
-              {
-                "type": "inline_math",
-                "latex": "31n"
-              },
-              {
-                "type": "text",
-                "text": "; each new value counts as the mid-value 55."
+                "text": "Tom's estimate uses only two mid-values, 10 and 30."
               }
             ]
           },
@@ -443,11 +467,19 @@
             "content": [
               {
                 "type": "text",
-                "text": "Solve "
+                "text": "If "
               },
               {
                 "type": "inline_math",
-                "latex": "31n+5(55)=34(n+5)"
+                "latex": "n"
+              },
+              {
+                "type": "text",
+                "text": " values are greater than 20, Tom's estimate is "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\frac{10(40-n)+30n}{40}"
               },
               {
                 "type": "text",
@@ -461,8 +493,24 @@
             "position": 1,
             "content": [
               {
-                "type": "display_math",
-                "latex": "31n+275=34n+170"
+                "type": "text",
+                "text": "Let "
+              },
+              {
+                "type": "inline_math",
+                "latex": "n"
+              },
+              {
+                "type": "text",
+                "text": " values be greater than 20: "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\frac{10(40-n)+30n}{40}=24"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ],
             "mark_type": "M",
@@ -473,7 +521,7 @@
             "content": [
               {
                 "type": "display_math",
-                "latex": "3n=105"
+                "latex": "400+20n=960"
               }
             ],
             "mark_type": "M",
@@ -484,7 +532,7 @@
             "content": [
               {
                 "type": "display_math",
-                "latex": "n=35"
+                "latex": "n=28"
               }
             ],
             "mark_type": "A",
@@ -498,15 +546,23 @@
         "prompt": [
           {
             "type": "text",
-            "text": "Instead of only five, how many values in the class "
+            "text": "How many of the values are in the class "
           },
           {
             "type": "inline_math",
-            "latex": "50<v\\le60"
+            "latex": "0<v\\le10"
           },
           {
             "type": "text",
-            "text": " would need to be added to the original data to raise the estimated mean to 40?"
+            "text": " or in the class "
+          },
+          {
+            "type": "inline_math",
+            "latex": "20<v\\le30"
+          },
+          {
+            "type": "text",
+            "text": "?"
           }
         ],
         "marks": 3,
@@ -515,8 +571,8 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "21",
-          "canonical_latex": "21",
+          "canonical_answer": "26",
+          "canonical_latex": "26",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
@@ -528,15 +584,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "The original estimated total is "
-              },
-              {
-                "type": "inline_math",
-                "latex": "31\\times35=1\\,085"
-              },
-              {
-                "type": "text",
-                "text": "."
+                "text": "Compare the mid-value each estimate gives to a value in each of the four classes."
               }
             ]
           },
@@ -545,15 +593,23 @@
             "content": [
               {
                 "type": "text",
-                "text": "Solve "
+                "text": "For values in "
               },
               {
                 "type": "inline_math",
-                "latex": "1\\,085+55m=40(35+m)"
+                "latex": "0<v\\le10"
               },
               {
                 "type": "text",
-                "text": "."
+                "text": " or "
+              },
+              {
+                "type": "inline_math",
+                "latex": "20<v\\le30"
+              },
+              {
+                "type": "text",
+                "text": ", Lina's mid-value is 5 less than Tom's; for the other two classes it is 5 more."
               }
             ]
           }
@@ -563,8 +619,24 @@
             "position": 1,
             "content": [
               {
-                "type": "display_math",
-                "latex": "1\\,085+55m=1\\,400+40m"
+                "type": "text",
+                "text": "Lina's mid-value is 5 less than Tom's for the classes "
+              },
+              {
+                "type": "inline_math",
+                "latex": "0<v\\le10"
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "20<v\\le30"
+              },
+              {
+                "type": "text",
+                "text": ", and 5 more for the other two classes."
               }
             ],
             "mark_type": "M",
@@ -574,8 +646,32 @@
             "position": 2,
             "content": [
               {
-                "type": "display_math",
-                "latex": "15m=315"
+                "type": "text",
+                "text": "Lina's total is "
+              },
+              {
+                "type": "inline_math",
+                "latex": "40\\times(24-22.5)=60"
+              },
+              {
+                "type": "text",
+                "text": " less than Tom's. If "
+              },
+              {
+                "type": "inline_math",
+                "latex": "m"
+              },
+              {
+                "type": "text",
+                "text": " values are in those two classes: "
+              },
+              {
+                "type": "inline_math",
+                "latex": "5(40-m)-5m=-60"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ],
             "mark_type": "M",
@@ -586,7 +682,7 @@
             "content": [
               {
                 "type": "display_math",
-                "latex": "m=21"
+                "latex": "200-10m=-60\\;\\Rightarrow\\;m=26"
               }
             ],
             "mark_type": "A",
@@ -607,7 +703,7 @@
       "authored_by": "Claude",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": null
+      "review_notes": "Rewritten on 20 Dec 2026 (stage 3); labelled difficulty 4; needs re-approval before publishing again."
     }
   },
   {
@@ -635,7 +731,7 @@
       },
       {
         "type": "text",
-        "text": " cm, of the members of a club, in the classes "
+        "text": " cm, of the 30 members of a club, in the classes "
       },
       {
         "type": "inline_math",
@@ -667,7 +763,7 @@
       },
       {
         "type": "text",
-        "text": "."
+        "text": ". Every height is a whole number of centimetres."
       },
       {
         "type": "asset_ref",
@@ -681,23 +777,7 @@
         "prompt": [
           {
             "type": "text",
-            "text": "The median height lies in the class "
-          },
-          {
-            "type": "inline_math",
-            "latex": "c\\le h<c+10"
-          },
-          {
-            "type": "text",
-            "text": ". Find "
-          },
-          {
-            "type": "inline_math",
-            "latex": "c"
-          },
-          {
-            "type": "text",
-            "text": "."
+            "text": "Find the greatest possible value of the median height, in cm."
           }
         ],
         "marks": 2,
@@ -706,12 +786,18 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "150",
-          "canonical_latex": "150",
+          "canonical_answer": "159",
+          "canonical_latex": "159",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
-          "unit": null
+          "unit": {
+            "canonical": "cm",
+            "accepted": [
+              "cm"
+            ],
+            "required": false
+          }
         },
         "hints": [
           {
@@ -719,7 +805,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Read the frequencies and add them to find the number of members."
+                "text": "With 30 members, the median is the mean of the 15th and 16th heights. Which class are they in?"
               }
             ]
           },
@@ -728,7 +814,15 @@
             "content": [
               {
                 "type": "text",
-                "text": "With 30 members, the median is between the 15th and 16th heights."
+                "text": "Both are in the class "
+              },
+              {
+                "type": "inline_math",
+                "latex": "150\\le h<160"
+              },
+              {
+                "type": "text",
+                "text": ". What is the greatest whole-number height in that class?"
               }
             ]
           }
@@ -739,15 +833,15 @@
             "content": [
               {
                 "type": "text",
-                "text": "There are "
+                "text": "4 members are below 150 cm and 16 are below 160 cm, so the 15th and 16th heights are both in "
               },
               {
                 "type": "inline_math",
-                "latex": "4+12+10+4=30"
+                "latex": "150\\le h<160"
               },
               {
                 "type": "text",
-                "text": " members; the second class holds the 5th to 16th heights."
+                "text": "."
               }
             ],
             "mark_type": "M",
@@ -757,8 +851,8 @@
             "position": 2,
             "content": [
               {
-                "type": "display_math",
-                "latex": "c=150"
+                "type": "text",
+                "text": "Each is at most 159 cm, so the greatest possible median is 159 cm."
               }
             ],
             "mark_type": "A",
@@ -772,15 +866,23 @@
         "prompt": [
           {
             "type": "text",
-            "text": "Some new members join, all in the class "
+            "text": "Some members leave the club. All of them are in the class "
           },
           {
             "type": "inline_math",
-            "latex": "170\\le h<180"
+            "latex": "150\\le h<160"
           },
           {
             "type": "text",
-            "text": ". Then exactly half of all the members are at least 160 cm tall. How many new members join?"
+            "text": ". Afterwards, the median height of the members who remain is certain to lie in the class "
+          },
+          {
+            "type": "inline_math",
+            "latex": "160\\le h<170"
+          },
+          {
+            "type": "text",
+            "text": ". Find the least number of members who leave."
           }
         ],
         "marks": 3,
@@ -789,8 +891,8 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "2",
-          "canonical_latex": "2",
+          "canonical_answer": "3",
+          "canonical_latex": "3",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
@@ -802,23 +904,31 @@
             "content": [
               {
                 "type": "text",
-                "text": "At first, "
+                "text": "If "
               },
               {
                 "type": "inline_math",
-                "latex": "10+4=14"
+                "latex": "k"
               },
               {
                 "type": "text",
-                "text": " members are at least 160 cm tall. Let "
+                "text": " members leave, there are "
               },
               {
                 "type": "inline_math",
-                "latex": "n"
+                "latex": "30-k"
               },
               {
                 "type": "text",
-                "text": " members join."
+                "text": " members and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "16-k"
+              },
+              {
+                "type": "text",
+                "text": " of them are below 160 cm. Where is the median?"
               }
             ]
           },
@@ -827,15 +937,15 @@
             "content": [
               {
                 "type": "text",
-                "text": "Solve "
+                "text": "Try "
               },
               {
                 "type": "inline_math",
-                "latex": "\\frac{14+n}{30+n}=\\frac{1}{2}"
+                "latex": "k=1,2,3"
               },
               {
                 "type": "text",
-                "text": "."
+                "text": ". Remember that the median is one middle value when the number of members is odd, and the mean of two middle values when it is even."
               }
             ]
           }
@@ -845,8 +955,32 @@
             "position": 1,
             "content": [
               {
-                "type": "display_math",
-                "latex": "\\frac{14+n}{30+n}=\\frac{1}{2}"
+                "type": "text",
+                "text": "After "
+              },
+              {
+                "type": "inline_math",
+                "latex": "k"
+              },
+              {
+                "type": "text",
+                "text": " leave: "
+              },
+              {
+                "type": "inline_math",
+                "latex": "30-k"
+              },
+              {
+                "type": "text",
+                "text": " members, of whom "
+              },
+              {
+                "type": "inline_math",
+                "latex": "16-k"
+              },
+              {
+                "type": "text",
+                "text": " are below 160 cm."
               }
             ],
             "mark_type": "M",
@@ -856,8 +990,20 @@
             "position": 2,
             "content": [
               {
-                "type": "display_math",
-                "latex": "28+2n=30+n"
+                "type": "inline_math",
+                "latex": "k=1"
+              },
+              {
+                "type": "text",
+                "text": ": 29 members, 15th height, and 15 are below 160. "
+              },
+              {
+                "type": "inline_math",
+                "latex": "k=2"
+              },
+              {
+                "type": "text",
+                "text": ": 28 members, 14th and 15th heights, and 14 are below 160. Neither works."
               }
             ],
             "mark_type": "M",
@@ -867,8 +1013,12 @@
             "position": 3,
             "content": [
               {
-                "type": "display_math",
-                "latex": "n=2"
+                "type": "inline_math",
+                "latex": "k=3"
+              },
+              {
+                "type": "text",
+                "text": ": 27 members, the 14th height, and only 13 are below 160 cm. So 3 members."
               }
             ],
             "mark_type": "A",
@@ -1092,7 +1242,7 @@
       "authored_by": "Claude",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": null
+      "review_notes": "Rewritten on 20 Dec 2026 (stage 3); labelled difficulty 4; needs re-approval before publishing again."
     }
   },
   {
@@ -1105,7 +1255,7 @@
     "topic_code": "S1",
     "primary_outcome": "1.5",
     "title": "A smudged dot diagram",
-    "difficulty": 5,
+    "difficulty": 4,
     "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
@@ -1120,7 +1270,7 @@
       },
       {
         "type": "text",
-        "text": " students who have 4 brothers and sisters have been rubbed out. The mean for all the students is 2."
+        "text": " students who have 4 brothers and sisters have been rubbed out. For all the students, the mean is a whole number and the median is 2."
       },
       {
         "type": "asset_ref",
@@ -1164,15 +1314,15 @@
             "content": [
               {
                 "type": "text",
-                "text": "The 18 students shown have "
+                "text": "Write the mean in terms of "
               },
               {
                 "type": "inline_math",
-                "latex": "0(3)+1(6)+2(5)+3(4)=28"
+                "latex": "k"
               },
               {
                 "type": "text",
-                "text": " brothers and sisters in all."
+                "text": ". Which whole numbers can it be?"
               }
             ]
           },
@@ -1181,15 +1331,15 @@
             "content": [
               {
                 "type": "text",
-                "text": "Solve "
+                "text": "The mean "
               },
               {
                 "type": "inline_math",
-                "latex": "\\frac{28+4k}{18+k}=2"
+                "latex": "\\frac{28+4k}{18+k}"
               },
               {
                 "type": "text",
-                "text": "."
+                "text": " is between 1 and 4. Try a mean of 2 and of 3, then check the median."
               }
             ]
           }
@@ -1200,7 +1350,15 @@
             "content": [
               {
                 "type": "text",
-                "text": "Shown total: 28."
+                "text": "The 18 dots show a total of 28, so the mean is "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\frac{28+4k}{18+k}"
+              },
+              {
+                "type": "text",
+                "text": ", which is more than 1 and less than 4."
               }
             ],
             "mark_type": "M",
@@ -1210,8 +1368,32 @@
             "position": 2,
             "content": [
               {
-                "type": "display_math",
+                "type": "text",
+                "text": "Mean 2: "
+              },
+              {
+                "type": "inline_math",
                 "latex": "28+4k=36+2k"
+              },
+              {
+                "type": "text",
+                "text": ", so "
+              },
+              {
+                "type": "inline_math",
+                "latex": "k=4"
+              },
+              {
+                "type": "text",
+                "text": ". A mean of 3 would need 26 rubbed-out dots, since "
+              },
+              {
+                "type": "inline_math",
+                "latex": "28+4\\times26=132=3\\times44"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ],
             "mark_type": "M",
@@ -1221,8 +1403,24 @@
             "position": 3,
             "content": [
               {
-                "type": "display_math",
+                "type": "text",
+                "text": "With "
+              },
+              {
+                "type": "inline_math",
+                "latex": "k=26"
+              },
+              {
+                "type": "text",
+                "text": " there are 44 students and only 18 answers of 3 or less, so the median is 4. So "
+              },
+              {
+                "type": "inline_math",
                 "latex": "k=4"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ],
             "mark_type": "A",
@@ -1236,7 +1434,7 @@
         "prompt": [
           {
             "type": "text",
-            "text": "Find the median for all the students."
+            "text": "Find the mean for all the students."
           }
         ],
         "marks": 1,
@@ -1258,7 +1456,15 @@
             "content": [
               {
                 "type": "text",
-                "text": "There are 22 students, so the median is between the 11th and 12th answers."
+                "text": "Use "
+              },
+              {
+                "type": "inline_math",
+                "latex": "k"
+              },
+              {
+                "type": "text",
+                "text": " from part (a)."
               }
             ]
           },
@@ -1266,8 +1472,8 @@
             "stage": 2,
             "content": [
               {
-                "type": "text",
-                "text": "Count the dots from the left."
+                "type": "inline_math",
+                "latex": "\\frac{28+16}{22}"
               }
             ]
           }
@@ -1277,11 +1483,11 @@
             "position": 1,
             "content": [
               {
-                "type": "text",
-                "text": "The 10th to 14th answers are 2, so the median is 2."
+                "type": "display_math",
+                "latex": "\\frac{44}{22}=2"
               }
             ],
-            "mark_type": "B",
+            "mark_type": "A",
             "mark_value": 1
           }
         ]
@@ -1292,7 +1498,7 @@
         "prompt": [
           {
             "type": "text",
-            "text": "Some more students, each with no brothers or sisters, are asked. What is the smallest number of them that makes the median for everyone equal to 1?"
+            "text": "More students are then asked, and each of them has 4 brothers and sisters. Just enough of them are asked to make 4 the only mode. Find the mean for all the students then. Give your answer as a decimal."
           }
         ],
         "marks": 3,
@@ -1301,8 +1507,8 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "5",
-          "canonical_latex": "5",
+          "canonical_answer": "2.24",
+          "canonical_latex": "2.24",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
@@ -1314,31 +1520,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Adding "
-              },
-              {
-                "type": "inline_math",
-                "latex": "z"
-              },
-              {
-                "type": "text",
-                "text": " zeros puts the answer 1 in places "
-              },
-              {
-                "type": "inline_math",
-                "latex": "4+z"
-              },
-              {
-                "type": "text",
-                "text": " to "
-              },
-              {
-                "type": "inline_math",
-                "latex": "9+z"
-              },
-              {
-                "type": "text",
-                "text": " when the answers are put in order."
+                "text": "Which value is the mode at the moment, and how many dots does it have?"
               }
             ]
           },
@@ -1347,23 +1529,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "The middle place of "
-              },
-              {
-                "type": "inline_math",
-                "latex": "22+z"
-              },
-              {
-                "type": "text",
-                "text": " answers must lie in that range. Try the smallest "
-              },
-              {
-                "type": "inline_math",
-                "latex": "z"
-              },
-              {
-                "type": "text",
-                "text": " that works, both odd and even totals."
+                "text": "1 has 6 dots. 4 needs at least 7 dots."
               }
             ]
           }
@@ -1374,23 +1540,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "The 1s fill places "
-              },
-              {
-                "type": "inline_math",
-                "latex": "4+z"
-              },
-              {
-                "type": "text",
-                "text": " to "
-              },
-              {
-                "type": "inline_math",
-                "latex": "9+z"
-              },
-              {
-                "type": "text",
-                "text": "."
+                "text": "The mode is now 1, with 6 dots, and 4 has 4 dots. 4 needs 7 dots, so 3 more students are asked."
               }
             ],
             "mark_type": "M",
@@ -1401,19 +1551,11 @@
             "content": [
               {
                 "type": "text",
-                "text": "For an odd total, the middle place "
+                "text": "There are now 25 students with a total of "
               },
               {
                 "type": "inline_math",
-                "latex": "\\frac{23+z}{2}\\le9+z"
-              },
-              {
-                "type": "text",
-                "text": " gives "
-              },
-              {
-                "type": "inline_math",
-                "latex": "z\\ge5"
+                "latex": "44+12=56"
               },
               {
                 "type": "text",
@@ -1427,20 +1569,8 @@
             "position": 3,
             "content": [
               {
-                "type": "inline_math",
-                "latex": "z=5"
-              },
-              {
-                "type": "text",
-                "text": ": 27 answers, the 14th is 1. ("
-              },
-              {
-                "type": "inline_math",
-                "latex": "z=4"
-              },
-              {
-                "type": "text",
-                "text": " gives the 13th and 14th as 1 and 2, median 1.5.)"
+                "type": "display_math",
+                "latex": "\\frac{56}{25}=2.24"
               }
             ],
             "mark_type": "A",
@@ -1746,7 +1876,7 @@
       "authored_by": "Claude",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": null
+      "review_notes": "Rewritten on 20 Dec 2026 (stage 3); labelled difficulty 4; needs re-approval before publishing again."
     }
   },
   {
@@ -1758,31 +1888,71 @@
     "school_level": "secondary_2",
     "topic_code": "S1",
     "primary_outcome": "1.7",
-    "title": "Redrawing a misleading chart",
-    "difficulty": 5,
+    "title": "Two pie charts",
+    "difficulty": 4,
     "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
     "stem": [
       {
         "type": "text",
-        "text": "A bar chart shows a club's members in three years. The vertical axis starts at "
+        "text": "Two pie charts show how the students of school "
       },
       {
         "type": "inline_math",
-        "latex": "s"
+        "latex": "A"
       },
       {
         "type": "text",
-        "text": " members, and each 1 cm of height stands for "
+        "text": " and school "
       },
       {
         "type": "inline_math",
-        "latex": "u"
+        "latex": "B"
       },
       {
         "type": "text",
-        "text": " members. The bars for 2022, 2023 and 2024 are 2 cm, 4 cm and 8 cm tall. There were 400 members in 2023, and the number of members in 2024 was 25% more than in 2023."
+        "text": " travel to school. The sector for walking is "
+      },
+      {
+        "type": "inline_math",
+        "latex": "120^\\circ"
+      },
+      {
+        "type": "text",
+        "text": " in school "
+      },
+      {
+        "type": "inline_math",
+        "latex": "A"
+      },
+      {
+        "type": "text",
+        "text": "'s chart and "
+      },
+      {
+        "type": "inline_math",
+        "latex": "80^\\circ"
+      },
+      {
+        "type": "text",
+        "text": " in school "
+      },
+      {
+        "type": "inline_math",
+        "latex": "B"
+      },
+      {
+        "type": "text",
+        "text": "'s chart. When the students of both schools are shown together in one pie chart, the sector for walking is "
+      },
+      {
+        "type": "inline_math",
+        "latex": "96^\\circ"
+      },
+      {
+        "type": "text",
+        "text": "."
       }
     ],
     "parts": [
@@ -1792,29 +1962,42 @@
         "prompt": [
           {
             "type": "text",
-            "text": "Find "
+            "text": "Find the ratio of the number of students in school "
           },
           {
             "type": "inline_math",
-            "latex": "s"
+            "latex": "A"
           },
           {
             "type": "text",
-            "text": "."
+            "text": " to the number of students in school "
+          },
+          {
+            "type": "inline_math",
+            "latex": "B"
+          },
+          {
+            "type": "text",
+            "text": ". Give your answer in its simplest form."
           }
         ],
         "marks": 4,
         "primary_outcome": "1.7",
         "secondary_outcomes": [],
         "response": {
-          "type": "numeric",
-          "comparison_mode": "exact_numeric",
-          "canonical_answer": "300",
-          "canonical_latex": "300",
-          "accepted_answers": [],
-          "absolute_tolerance": null,
-          "rounding_precision": null,
-          "unit": null
+          "type": "algebraic_expression",
+          "comparison_mode": "exact_ratio",
+          "canonical_expression": "2:3",
+          "canonical_latex": "2:3",
+          "variables": [],
+          "domain_constraints": [
+            "positive ratio terms"
+          ],
+          "accepted_equivalents": [],
+          "checker_config": {
+            "terms": 2,
+            "require_simplest_integer_terms": true
+          }
         },
         "hints": [
           {
@@ -1822,19 +2005,11 @@
             "content": [
               {
                 "type": "text",
-                "text": "There were "
+                "text": "Let the schools have "
               },
               {
                 "type": "inline_math",
-                "latex": "1.25\\times400=500"
-              },
-              {
-                "type": "text",
-                "text": " members in 2024. Write "
-              },
-              {
-                "type": "inline_math",
-                "latex": "s+4u=400"
+                "latex": "a"
               },
               {
                 "type": "text",
@@ -1842,11 +2017,11 @@
               },
               {
                 "type": "inline_math",
-                "latex": "s+8u=500"
+                "latex": "b"
               },
               {
                 "type": "text",
-                "text": "."
+                "text": " students. How many students walk in each school?"
               }
             ]
           },
@@ -1854,16 +2029,8 @@
             "stage": 2,
             "content": [
               {
-                "type": "text",
-                "text": "Subtract the equations to find "
-              },
-              {
                 "type": "inline_math",
-                "latex": "u"
-              },
-              {
-                "type": "text",
-                "text": "."
+                "latex": "\\frac{120}{360}a+\\frac{80}{360}b=\\frac{96}{360}(a+b)"
               }
             ]
           }
@@ -1874,15 +2041,39 @@
             "content": [
               {
                 "type": "text",
-                "text": "2024: "
+                "text": "Walkers: "
               },
               {
                 "type": "inline_math",
-                "latex": "1.25\\times400=500"
+                "latex": "\\frac{1}{3}a"
               },
               {
                 "type": "text",
-                "text": " members."
+                "text": " in "
+              },
+              {
+                "type": "inline_math",
+                "latex": "A"
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\frac{2}{9}b"
+              },
+              {
+                "type": "text",
+                "text": " in "
+              },
+              {
+                "type": "inline_math",
+                "latex": "B"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ],
             "mark_type": "M",
@@ -1893,7 +2084,7 @@
             "content": [
               {
                 "type": "display_math",
-                "latex": "s+4u=400,\\quad s+8u=500"
+                "latex": "\\frac{120a+80b}{360}=\\frac{96(a+b)}{360}"
               }
             ],
             "mark_type": "M",
@@ -1904,7 +2095,7 @@
             "content": [
               {
                 "type": "display_math",
-                "latex": "4u=100,\\quad u=25"
+                "latex": "24a=16b"
               }
             ],
             "mark_type": "M",
@@ -1915,7 +2106,7 @@
             "content": [
               {
                 "type": "display_math",
-                "latex": "s=300"
+                "latex": "a:b=2:3"
               }
             ],
             "mark_type": "A",
@@ -1929,7 +2120,39 @@
         "prompt": [
           {
             "type": "text",
-            "text": "The chart is redrawn with the axis starting at 0, and each 1 cm standing for 50 members. Find the height of the 2024 bar, in cm."
+            "text": "School "
+          },
+          {
+            "type": "inline_math",
+            "latex": "B"
+          },
+          {
+            "type": "text",
+            "text": " has 300 more students than school "
+          },
+          {
+            "type": "inline_math",
+            "latex": "A"
+          },
+          {
+            "type": "text",
+            "text": ". How many more students walk to school in school "
+          },
+          {
+            "type": "inline_math",
+            "latex": "B"
+          },
+          {
+            "type": "text",
+            "text": " than in school "
+          },
+          {
+            "type": "inline_math",
+            "latex": "A"
+          },
+          {
+            "type": "text",
+            "text": "?"
           }
         ],
         "marks": 2,
@@ -1938,18 +2161,12 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "10",
-          "canonical_latex": "10",
+          "canonical_answer": "0",
+          "canonical_latex": "0",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
-          "unit": {
-            "canonical": "cm",
-            "accepted": [
-              "cm"
-            ],
-            "required": false
-          }
+          "unit": null
         },
         "hints": [
           {
@@ -1957,7 +2174,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "The 2024 bar stands for 500 members."
+                "text": "Use the ratio from part (a) to find the number of students in each school."
               }
             ]
           },
@@ -1965,8 +2182,20 @@
             "stage": 2,
             "content": [
               {
+                "type": "inline_math",
+                "latex": "a=600"
+              },
+              {
                 "type": "text",
-                "text": "Divide by 50."
+                "text": " and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "b=900"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ]
           }
@@ -1976,8 +2205,20 @@
             "position": 1,
             "content": [
               {
-                "type": "display_math",
-                "latex": "500\\div50"
+                "type": "inline_math",
+                "latex": "a=600"
+              },
+              {
+                "type": "text",
+                "text": ", "
+              },
+              {
+                "type": "inline_math",
+                "latex": "b=900"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ],
             "mark_type": "M",
@@ -1987,8 +2228,24 @@
             "position": 2,
             "content": [
               {
-                "type": "display_math",
-                "latex": "10"
+                "type": "text",
+                "text": "Walkers: "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\frac{1}{3}\\times600=200"
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\frac{2}{9}\\times900=200"
+              },
+              {
+                "type": "text",
+                "text": ". The difference is 0, even though the sectors look very different."
               }
             ],
             "mark_type": "A",
@@ -2002,23 +2259,53 @@
         "prompt": [
           {
             "type": "text",
-            "text": "In the redrawn chart, how many times as tall as the 2022 bar is the 2024 bar? Give your answer as a fraction in its simplest form."
+            "text": "In school "
+          },
+          {
+            "type": "inline_math",
+            "latex": "A"
+          },
+          {
+            "type": "text",
+            "text": "'s chart, the sector for travelling by bus is "
+          },
+          {
+            "type": "inline_math",
+            "latex": "150^\\circ"
+          },
+          {
+            "type": "text",
+            "text": ". The same number of students travel by bus in school "
+          },
+          {
+            "type": "inline_math",
+            "latex": "B"
+          },
+          {
+            "type": "text",
+            "text": ". Find the angle of the bus sector in school "
+          },
+          {
+            "type": "inline_math",
+            "latex": "B"
+          },
+          {
+            "type": "text",
+            "text": "'s chart, in degrees."
           }
         ],
         "marks": 2,
         "primary_outcome": "1.7",
         "secondary_outcomes": [],
         "response": {
-          "type": "algebraic_expression",
-          "comparison_mode": "symbolic_equivalence",
-          "canonical_expression": "10/7",
-          "canonical_latex": "\\frac{10}{7}",
-          "variables": [],
-          "domain_constraints": [],
-          "accepted_equivalents": [],
-          "checker_config": {
-            "form": "simplest_fraction"
-          }
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "100",
+          "canonical_latex": "100",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": null
         },
         "hints": [
           {
@@ -2026,15 +2313,15 @@
             "content": [
               {
                 "type": "text",
-                "text": "Find the number of members in 2022 from the original chart: "
+                "text": "How many students travel by bus in school "
               },
               {
                 "type": "inline_math",
-                "latex": "s+2u"
+                "latex": "A"
               },
               {
                 "type": "text",
-                "text": "."
+                "text": "?"
               }
             ]
           },
@@ -2042,8 +2329,8 @@
             "stage": 2,
             "content": [
               {
-                "type": "text",
-                "text": "In the redrawn chart, heights are in the same ratio as the numbers of members."
+                "type": "inline_math",
+                "latex": "\\frac{150}{360}\\times600=250"
               }
             ]
           }
@@ -2054,15 +2341,23 @@
             "content": [
               {
                 "type": "text",
-                "text": "2022: "
+                "text": "Bus in "
               },
               {
                 "type": "inline_math",
-                "latex": "300+2(25)=350"
+                "latex": "A"
               },
               {
                 "type": "text",
-                "text": " members."
+                "text": ": "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\frac{150}{360}\\times600=250"
+              },
+              {
+                "type": "text",
+                "text": " students."
               }
             ],
             "mark_type": "M",
@@ -2073,7 +2368,7 @@
             "content": [
               {
                 "type": "display_math",
-                "latex": "\\frac{500}{350}=\\frac{10}{7}"
+                "latex": "\\frac{250}{900}\\times360^\\circ=100^\\circ"
               }
             ],
             "mark_type": "A",
@@ -2094,7 +2389,7 @@
       "authored_by": "Claude",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": null
+      "review_notes": "Rewritten on 20 Dec 2026 (stage 3); labelled difficulty 4; needs re-approval before publishing again."
     }
   },
   {
@@ -2106,7 +2401,7 @@
     "school_level": "secondary_2",
     "topic_code": "S1",
     "primary_outcome": "1.8",
-    "title": "Digits the wrong way round",
+    "title": "A mean with a fraction",
     "difficulty": 5,
     "calculator_allowed": false,
     "question_type": "structured",
@@ -2114,7 +2409,15 @@
     "stem": [
       {
         "type": "text",
-        "text": "The mean of 20 test marks was worked out as 56.1. Then the teacher found that one two-digit mark had been copied with its two digits the wrong way round. With this mark corrected, the mean is 54.75."
+        "text": "Mei's test marks are whole numbers out of 20. She has taken fewer than 20 tests so far, and her mean mark is "
+      },
+      {
+        "type": "inline_math",
+        "latex": "13.375"
+      },
+      {
+        "type": "text",
+        "text": "."
       }
     ],
     "parts": [
@@ -2124,21 +2427,24 @@
         "prompt": [
           {
             "type": "text",
-            "text": "By how much was the total of the marks too large?"
+            "text": "Find the two possible numbers of tests she has taken so far. Give them in increasing order."
           }
         ],
         "marks": 2,
         "primary_outcome": "1.8",
         "secondary_outcomes": [],
         "response": {
-          "type": "numeric",
-          "comparison_mode": "exact_numeric",
-          "canonical_answer": "27",
-          "canonical_latex": "27",
-          "accepted_answers": [],
-          "absolute_tolerance": null,
-          "rounding_precision": null,
-          "unit": null
+          "type": "algebraic_expression",
+          "comparison_mode": "ordered_numeric_list",
+          "canonical_expression": "[8,16]",
+          "canonical_latex": "8,\\;16",
+          "variables": [],
+          "domain_constraints": [],
+          "accepted_equivalents": [],
+          "checker_config": {
+            "order": "ascending",
+            "allow_equivalent_fractions": true
+          }
         },
         "hints": [
           {
@@ -2146,7 +2452,15 @@
             "content": [
               {
                 "type": "text",
-                "text": "Find the total of the 20 marks for each mean."
+                "text": "Write "
+              },
+              {
+                "type": "inline_math",
+                "latex": "13.375"
+              },
+              {
+                "type": "text",
+                "text": " as a fraction in its simplest form. Her total mark must be a whole number."
               }
             ]
           },
@@ -2154,8 +2468,28 @@
             "stage": 2,
             "content": [
               {
+                "type": "inline_math",
+                "latex": "13.375=\\frac{107}{8}"
+              },
+              {
                 "type": "text",
-                "text": "Subtract."
+                "text": ". If she has taken "
+              },
+              {
+                "type": "inline_math",
+                "latex": "n"
+              },
+              {
+                "type": "text",
+                "text": " tests, her total is "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\frac{107n}{8}"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ]
           }
@@ -2165,24 +2499,28 @@
             "position": 1,
             "content": [
               {
+                "type": "inline_math",
+                "latex": "13.375=\\frac{107}{8}"
+              },
+              {
                 "type": "text",
-                "text": "Totals: "
+                "text": ", so her total "
               },
               {
                 "type": "inline_math",
-                "latex": "20\\times56.1=1\\,122"
+                "latex": "\\frac{107n}{8}"
               },
               {
                 "type": "text",
-                "text": " and "
+                "text": " is a whole number only if "
               },
               {
                 "type": "inline_math",
-                "latex": "20\\times54.75=1\\,095"
+                "latex": "n"
               },
               {
                 "type": "text",
-                "text": "."
+                "text": " is a multiple of 8."
               }
             ],
             "mark_type": "M",
@@ -2192,8 +2530,28 @@
             "position": 2,
             "content": [
               {
-                "type": "display_math",
-                "latex": "1\\,122-1\\,095=27"
+                "type": "inline_math",
+                "latex": "n<20"
+              },
+              {
+                "type": "text",
+                "text": ", so "
+              },
+              {
+                "type": "inline_math",
+                "latex": "n=8"
+              },
+              {
+                "type": "text",
+                "text": " or "
+              },
+              {
+                "type": "inline_math",
+                "latex": "16"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ],
             "mark_type": "A",
@@ -2207,7 +2565,7 @@
         "prompt": [
           {
             "type": "text",
-            "text": "The digits of the correct mark add up to 11. Find the correct mark."
+            "text": "After one more test, her mean mark is a whole number, and it is higher than before. Find her mark in this test."
           }
         ],
         "marks": 4,
@@ -2216,8 +2574,8 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "47",
-          "canonical_latex": "47",
+          "canonical_answer": "19",
+          "canonical_latex": "19",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
@@ -2229,27 +2587,11 @@
             "content": [
               {
                 "type": "text",
-                "text": "Let the copied mark be "
+                "text": "Try each number of tests from part (a). The new mean is the new total divided by "
               },
               {
                 "type": "inline_math",
-                "latex": "10a+b"
-              },
-              {
-                "type": "text",
-                "text": " and the correct mark "
-              },
-              {
-                "type": "inline_math",
-                "latex": "10b+a"
-              },
-              {
-                "type": "text",
-                "text": ". Their difference is "
-              },
-              {
-                "type": "inline_math",
-                "latex": "9(a-b)"
+                "latex": "n+1"
               },
               {
                 "type": "text",
@@ -2262,23 +2604,23 @@
             "content": [
               {
                 "type": "text",
-                "text": "Solve "
+                "text": "For "
               },
               {
                 "type": "inline_math",
-                "latex": "9(a-b)=27"
+                "latex": "n=8"
               },
               {
                 "type": "text",
-                "text": " together with "
+                "text": " the total is 107; for "
               },
               {
                 "type": "inline_math",
-                "latex": "a+b=11"
+                "latex": "n=16"
               },
               {
                 "type": "text",
-                "text": "."
+                "text": " it is 214. Her new mark is from 0 to 20."
               }
             ]
           }
@@ -2288,8 +2630,20 @@
             "position": 1,
             "content": [
               {
-                "type": "display_math",
-                "latex": "(10a+b)-(10b+a)=9(a-b)=27"
+                "type": "inline_math",
+                "latex": "n=8"
+              },
+              {
+                "type": "text",
+                "text": ": new mean "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\frac{107+m}{9}"
+              },
+              {
+                "type": "text",
+                "text": ". To be a whole number above 13.375 it must be 14 or more."
               }
             ],
             "mark_type": "M",
@@ -2299,8 +2653,28 @@
             "position": 2,
             "content": [
               {
-                "type": "display_math",
-                "latex": "a-b=3,\\quad a+b=11"
+                "type": "inline_math",
+                "latex": "\\frac{107+m}{9}=14"
+              },
+              {
+                "type": "text",
+                "text": " gives "
+              },
+              {
+                "type": "inline_math",
+                "latex": "m=19"
+              },
+              {
+                "type": "text",
+                "text": "; a mean of 15 would need "
+              },
+              {
+                "type": "inline_math",
+                "latex": "m=28>20"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ],
             "mark_type": "M",
@@ -2310,8 +2684,28 @@
             "position": 3,
             "content": [
               {
-                "type": "display_math",
-                "latex": "a=7,\\quad b=4"
+                "type": "inline_math",
+                "latex": "n=16"
+              },
+              {
+                "type": "text",
+                "text": ": new mean "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\frac{214+m}{17}"
+              },
+              {
+                "type": "text",
+                "text": "; 14 would need "
+              },
+              {
+                "type": "inline_math",
+                "latex": "m=24>20"
+              },
+              {
+                "type": "text",
+                "text": ", so this case is impossible."
               }
             ],
             "mark_type": "M",
@@ -2322,7 +2716,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "The copied mark was 74, so the correct mark is 47."
+                "text": "Her mark was 19."
               }
             ],
             "mark_type": "A",
@@ -2336,7 +2730,7 @@
         "prompt": [
           {
             "type": "text",
-            "text": "A 21st student's mark, 60, is then added. Find the mean of the 21 correct marks."
+            "text": "After that, she scores 20 in every test. How many more tests does she need for her mean mark to be at least 16?"
           }
         ],
         "marks": 2,
@@ -2345,8 +2739,8 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "55",
-          "canonical_latex": "55",
+          "canonical_answer": "5",
+          "canonical_latex": "5",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
@@ -2358,7 +2752,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Use the correct total, 1095."
+                "text": "She has taken 9 tests with a total of 126."
               }
             ]
           },
@@ -2366,8 +2760,8 @@
             "stage": 2,
             "content": [
               {
-                "type": "text",
-                "text": "Add 60 and divide by 21."
+                "type": "inline_math",
+                "latex": "\\frac{126+20j}{9+j}\\ge16"
               }
             ]
           }
@@ -2378,7 +2772,7 @@
             "content": [
               {
                 "type": "display_math",
-                "latex": "1\\,095+60=1\\,155"
+                "latex": "126+20j\\ge144+16j\\;\\Rightarrow\\;j\\ge4.5"
               }
             ],
             "mark_type": "M",
@@ -2388,8 +2782,8 @@
             "position": 2,
             "content": [
               {
-                "type": "display_math",
-                "latex": "1\\,155\\div21=55"
+                "type": "text",
+                "text": "She needs 5 more tests."
               }
             ],
             "mark_type": "A",
@@ -2410,7 +2804,7 @@
       "authored_by": "Claude",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": null
+      "review_notes": "Rewritten on 20 Dec 2026 (stage 3); labelled difficulty 5; needs re-approval before publishing again."
     }
   },
   {
@@ -2423,14 +2817,14 @@
     "topic_code": "S1",
     "primary_outcome": "1.8",
     "title": "A square among the data",
-    "difficulty": 5,
+    "difficulty": 4,
     "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
     "stem": [
       {
         "type": "text",
-        "text": "The four numbers "
+        "text": "The five numbers "
       },
       {
         "type": "inline_math",
@@ -2454,7 +2848,23 @@
       },
       {
         "type": "text",
-        "text": " and 7 have a mean of 9.5."
+        "text": ", "
+      },
+      {
+        "type": "inline_math",
+        "latex": "5"
+      },
+      {
+        "type": "text",
+        "text": " and "
+      },
+      {
+        "type": "inline_math",
+        "latex": "9"
+      },
+      {
+        "type": "text",
+        "text": " have a mean of 9 and a median of 9."
       }
     ],
     "parts": [
@@ -2464,7 +2874,7 @@
         "prompt": [
           {
             "type": "text",
-            "text": "Find the two possible values of "
+            "text": "Find "
           },
           {
             "type": "inline_math",
@@ -2479,17 +2889,14 @@
         "primary_outcome": "1.8",
         "secondary_outcomes": [],
         "response": {
-          "type": "algebraic_expression",
-          "comparison_mode": "ordered_numeric_list",
-          "canonical_expression": "[-7,4]",
-          "canonical_latex": "-7,\\;4",
-          "variables": [],
-          "domain_constraints": [],
-          "accepted_equivalents": [],
-          "checker_config": {
-            "order": "ascending",
-            "allow_equivalent_fractions": true
-          }
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "4",
+          "canonical_latex": "4",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": null
         },
         "hints": [
           {
@@ -2497,15 +2904,15 @@
             "content": [
               {
                 "type": "text",
-                "text": "The four numbers add up to "
+                "text": "Use the mean to form an equation in "
               },
               {
                 "type": "inline_math",
-                "latex": "4\\times9.5=38"
+                "latex": "x"
               },
               {
                 "type": "text",
-                "text": "."
+                "text": ". It has two solutions."
               }
             ]
           },
@@ -2513,8 +2920,12 @@
             "stage": 2,
             "content": [
               {
+                "type": "inline_math",
+                "latex": "x^2+3x+17=45"
+              },
+              {
                 "type": "text",
-                "text": "This gives a quadratic equation: collect the terms on one side and factorise."
+                "text": ". Check each solution against the median."
               }
             ]
           }
@@ -2525,7 +2936,7 @@
             "content": [
               {
                 "type": "display_math",
-                "latex": "x+x^2+2x+3+7=38"
+                "latex": "x+x^2+2x+3+5+9=45\\;\\Rightarrow\\;x^2+3x-28=0"
               }
             ],
             "mark_type": "M",
@@ -2536,7 +2947,7 @@
             "content": [
               {
                 "type": "display_math",
-                "latex": "x^2+3x-28=0"
+                "latex": "(x+7)(x-4)=0\\;\\Rightarrow\\;x=-7\\text{ or }4"
               }
             ],
             "mark_type": "M",
@@ -2546,8 +2957,20 @@
             "position": 3,
             "content": [
               {
-                "type": "display_math",
-                "latex": "(x+7)(x-4)=0"
+                "type": "inline_math",
+                "latex": "x=-7"
+              },
+              {
+                "type": "text",
+                "text": ": the numbers are "
+              },
+              {
+                "type": "inline_math",
+                "latex": "-11,-7,5,9,49"
+              },
+              {
+                "type": "text",
+                "text": ", with median 5, not 9."
               }
             ],
             "mark_type": "M",
@@ -2557,8 +2980,28 @@
             "position": 4,
             "content": [
               {
-                "type": "display_math",
-                "latex": "x=-7\\text{ or }x=4"
+                "type": "inline_math",
+                "latex": "x=4"
+              },
+              {
+                "type": "text",
+                "text": ": the numbers are "
+              },
+              {
+                "type": "inline_math",
+                "latex": "4,5,9,11,16"
+              },
+              {
+                "type": "text",
+                "text": ", with median 9. So "
+              },
+              {
+                "type": "inline_math",
+                "latex": "x=4"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ],
             "mark_type": "A",
@@ -2572,15 +3015,7 @@
         "prompt": [
           {
             "type": "text",
-            "text": "For the positive value of "
-          },
-          {
-            "type": "inline_math",
-            "latex": "x"
-          },
-          {
-            "type": "text",
-            "text": ", find the median of the four numbers."
+            "text": "One of the five numbers is removed, and the mean of the remaining four numbers is 10. Which number was removed?"
           }
         ],
         "marks": 2,
@@ -2589,8 +3024,8 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "9",
-          "canonical_latex": "9",
+          "canonical_answer": "5",
+          "canonical_latex": "5",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
@@ -2602,15 +3037,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Work out the four numbers when "
-              },
-              {
-                "type": "inline_math",
-                "latex": "x=4"
-              },
-              {
-                "type": "text",
-                "text": "."
+                "text": "Compare the totals before and after."
               }
             ]
           },
@@ -2618,8 +3045,8 @@
             "stage": 2,
             "content": [
               {
-                "type": "text",
-                "text": "Put them in order. The median is the mean of the middle two."
+                "type": "inline_math",
+                "latex": "45-4\\times10"
               }
             ]
           }
@@ -2630,7 +3057,15 @@
             "content": [
               {
                 "type": "text",
-                "text": "The numbers are 4, 16, 11 and 7; in order 4, 7, 11, 16."
+                "text": "The total falls from 45 to "
+              },
+              {
+                "type": "inline_math",
+                "latex": "4\\times10=40"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ],
             "mark_type": "M",
@@ -2640,8 +3075,8 @@
             "position": 2,
             "content": [
               {
-                "type": "display_math",
-                "latex": "\\frac{7+11}{2}=9"
+                "type": "text",
+                "text": "The number 5 was removed."
               }
             ],
             "mark_type": "A",
@@ -2655,15 +3090,7 @@
         "prompt": [
           {
             "type": "text",
-            "text": "For the negative value of "
-          },
-          {
-            "type": "inline_math",
-            "latex": "x"
-          },
-          {
-            "type": "text",
-            "text": ", find the median of the four numbers."
+            "text": "Instead, a sixth number is added to the five numbers. The mean and the median of the six numbers are both 10. Find the number that was added."
           }
         ],
         "marks": 2,
@@ -2672,8 +3099,8 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "0",
-          "canonical_latex": "0",
+          "canonical_answer": "15",
+          "canonical_latex": "15",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
@@ -2685,15 +3112,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Work out the four numbers when "
-              },
-              {
-                "type": "inline_math",
-                "latex": "x=-7"
-              },
-              {
-                "type": "text",
-                "text": "."
+                "text": "Use the mean to find the new number, then check the median."
               }
             ]
           },
@@ -2701,8 +3120,8 @@
             "stage": 2,
             "content": [
               {
-                "type": "text",
-                "text": "Put them in order, taking care with the negative numbers."
+                "type": "inline_math",
+                "latex": "6\\times10-45"
               }
             ]
           }
@@ -2713,39 +3132,15 @@
             "content": [
               {
                 "type": "text",
-                "text": "The numbers are "
+                "text": "The new number is "
               },
               {
                 "type": "inline_math",
-                "latex": "-7"
+                "latex": "60-45=15"
               },
               {
                 "type": "text",
-                "text": ", 49, "
-              },
-              {
-                "type": "inline_math",
-                "latex": "-11"
-              },
-              {
-                "type": "text",
-                "text": " and 7; in order "
-              },
-              {
-                "type": "inline_math",
-                "latex": "-11"
-              },
-              {
-                "type": "text",
-                "text": ", "
-              },
-              {
-                "type": "inline_math",
-                "latex": "-7"
-              },
-              {
-                "type": "text",
-                "text": ", 7, 49."
+                "text": "."
               }
             ],
             "mark_type": "M",
@@ -2755,8 +3150,24 @@
             "position": 2,
             "content": [
               {
-                "type": "display_math",
-                "latex": "\\frac{-7+7}{2}=0"
+                "type": "text",
+                "text": "Check: "
+              },
+              {
+                "type": "inline_math",
+                "latex": "4,5,9,11,15,16"
+              },
+              {
+                "type": "text",
+                "text": " has median "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\frac{9+11}{2}=10"
+              },
+              {
+                "type": "text",
+                "text": ". The number added is 15."
               }
             ],
             "mark_type": "A",
@@ -2777,7 +3188,7 @@
       "authored_by": "Claude",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": null
+      "review_notes": "Rewritten on 20 Dec 2026 (stage 3); labelled difficulty 4; needs re-approval before publishing again."
     }
   },
   {
@@ -2789,7 +3200,7 @@
     "school_level": "secondary_2",
     "topic_code": "S1",
     "primary_outcome": "1.9",
-    "title": "The owner's pay",
+    "title": "Judges' scores",
     "difficulty": 4,
     "calculator_allowed": false,
     "question_type": "structured",
@@ -2797,7 +3208,7 @@
     "stem": [
       {
         "type": "text",
-        "text": "A small company has nine people. The monthly pay, in dollars, of the eight workers is 2000, 2000, 2200, 2400, 2500, 2600, 3000 and 3200. The owner's pay is more than any worker's pay. The mean pay of all nine people is 3 times the median pay."
+        "text": "Seven judges each give a performer a whole-number score from 0 to 10. The mean of the seven scores is 7. To reduce the effect of one unusual judge, the highest score and the lowest score are removed (one of each), and the mean of the remaining five scores is 7.4."
       }
     ],
     "parts": [
@@ -2807,7 +3218,7 @@
         "prompt": [
           {
             "type": "text",
-            "text": "Find the owner's monthly pay, in dollars."
+            "text": "Find the smallest possible value of the lowest score."
           }
         ],
         "marks": 3,
@@ -2816,18 +3227,12 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "47600",
-          "canonical_latex": "47\\,600",
+          "canonical_answer": "2",
+          "canonical_latex": "2",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
-          "unit": {
-            "canonical": "$",
-            "accepted": [
-              "$"
-            ],
-            "required": false
-          }
+          "unit": null
         },
         "hints": [
           {
@@ -2835,7 +3240,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "The owner's pay is the largest, so the median of the nine is the 5th value in order."
+                "text": "Find the total of all seven scores and the total of the middle five. What do the highest and lowest add up to?"
               }
             ]
           },
@@ -2844,15 +3249,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "The median is 2500, so the mean is 7500. Total pay "
-              },
-              {
-                "type": "inline_math",
-                "latex": "=9\\times7\\,500"
-              },
-              {
-                "type": "text",
-                "text": "."
+                "text": "The highest and the lowest add up to 12, and no score is more than 10."
               }
             ]
           }
@@ -2863,19 +3260,35 @@
             "content": [
               {
                 "type": "text",
-                "text": "Median "
+                "text": "Total of seven: "
               },
               {
                 "type": "inline_math",
-                "latex": "=2\\,500"
+                "latex": "49"
               },
               {
                 "type": "text",
-                "text": ", so the mean is "
+                "text": ". Total of the middle five: "
               },
               {
                 "type": "inline_math",
-                "latex": "7\\,500"
+                "latex": "37"
+              },
+              {
+                "type": "text",
+                "text": ". So highest "
+              },
+              {
+                "type": "inline_math",
+                "latex": "+"
+              },
+              {
+                "type": "text",
+                "text": " lowest "
+              },
+              {
+                "type": "inline_math",
+                "latex": "=12"
               },
               {
                 "type": "text",
@@ -2890,23 +3303,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Total "
-              },
-              {
-                "type": "inline_math",
-                "latex": "=67\\,500"
-              },
-              {
-                "type": "text",
-                "text": "; the workers' total is "
-              },
-              {
-                "type": "inline_math",
-                "latex": "19\\,900"
-              },
-              {
-                "type": "text",
-                "text": "."
+                "text": "The highest is at most 10, so the lowest is at least 2."
               }
             ],
             "mark_type": "M",
@@ -2916,8 +3313,16 @@
             "position": 3,
             "content": [
               {
-                "type": "display_math",
-                "latex": "67\\,500-19\\,900=47\\,600"
+                "type": "text",
+                "text": "It is possible: "
+              },
+              {
+                "type": "inline_math",
+                "latex": "2,7,7,7,8,8,10"
+              },
+              {
+                "type": "text",
+                "text": ". The smallest lowest score is 2."
               }
             ],
             "mark_type": "A",
@@ -2931,7 +3336,7 @@
         "prompt": [
           {
             "type": "text",
-            "text": "By how many dollars is the mean pay of the nine people greater than the mean pay of the eight workers?"
+            "text": "Find the greatest possible value of the lowest score."
           }
         ],
         "marks": 2,
@@ -2940,18 +3345,12 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "5012.5",
-          "canonical_latex": "5\\,012.5",
+          "canonical_answer": "4",
+          "canonical_latex": "4",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
-          "unit": {
-            "canonical": "$",
-            "accepted": [
-              "$"
-            ],
-            "required": false
-          }
+          "unit": null
         },
         "hints": [
           {
@@ -2959,7 +3358,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Find the mean of the eight workers' pay."
+                "text": "The middle five scores must all lie between the lowest and the highest, and add up to 37."
               }
             ]
           },
@@ -2968,7 +3367,31 @@
             "content": [
               {
                 "type": "text",
-                "text": "Subtract it from 7500."
+                "text": "If the lowest is "
+              },
+              {
+                "type": "inline_math",
+                "latex": "L"
+              },
+              {
+                "type": "text",
+                "text": ", the highest is "
+              },
+              {
+                "type": "inline_math",
+                "latex": "12-L"
+              },
+              {
+                "type": "text",
+                "text": ", so the middle five add up to at most "
+              },
+              {
+                "type": "inline_math",
+                "latex": "5(12-L)"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ]
           }
@@ -2979,11 +3402,43 @@
             "content": [
               {
                 "type": "text",
-                "text": "Workers' mean: "
+                "text": "With lowest "
               },
               {
                 "type": "inline_math",
-                "latex": "19\\,900\\div8=2\\,487.5"
+                "latex": "L"
+              },
+              {
+                "type": "text",
+                "text": " and highest "
+              },
+              {
+                "type": "inline_math",
+                "latex": "12-L"
+              },
+              {
+                "type": "text",
+                "text": ", the middle five total at most "
+              },
+              {
+                "type": "inline_math",
+                "latex": "5(12-L)"
+              },
+              {
+                "type": "text",
+                "text": ", so "
+              },
+              {
+                "type": "inline_math",
+                "latex": "5(12-L)\\ge37"
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "L\\le4.6"
               },
               {
                 "type": "text",
@@ -2997,8 +3452,20 @@
             "position": 2,
             "content": [
               {
-                "type": "display_math",
-                "latex": "7\\,500-2\\,487.5=5\\,012.5"
+                "type": "inline_math",
+                "latex": "L=4"
+              },
+              {
+                "type": "text",
+                "text": " works: "
+              },
+              {
+                "type": "inline_math",
+                "latex": "4,7,7,7,8,8,8"
+              },
+              {
+                "type": "text",
+                "text": ". The greatest lowest score is 4."
               }
             ],
             "mark_type": "A",
@@ -3019,7 +3486,7 @@
       "authored_by": "Claude",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": null
+      "review_notes": "Rewritten on 20 Dec 2026 (stage 3); labelled difficulty 4; needs re-approval before publishing again."
     }
   }
 ]

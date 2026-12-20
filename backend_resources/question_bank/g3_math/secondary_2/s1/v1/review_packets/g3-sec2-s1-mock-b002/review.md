@@ -12,7 +12,7 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 [Open this question in the HTML preview](index.html#s1-l5-757)
 
 - Outcome: `1.10`
-- Difficulty: `5`
+- Difficulty: `4`
 - Marks: `8`
 - Mathematics decision: `pending`
 - Editorial decision: `pending`
@@ -40,7 +40,7 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
 
-## s1-l4-760 — A stretched bar chart
+## s1-l4-760 — Pictures of the wrong size
 
 [Open this question in the HTML preview](index.html#s1-l4-760)
 
@@ -51,7 +51,7 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
 
-## s1-l4-761 — A family's ages
+## s1-l4-761 — What if the next test ...
 
 [Open this question in the HTML preview](index.html#s1-l4-761)
 
@@ -78,18 +78,18 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 [Open this question in the HTML preview](index.html#s1-l5-763)
 
 - Outcome: `1.8`
-- Difficulty: `5`
+- Difficulty: `4`
 - Marks: `8`
 - Mathematics decision: `pending`
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
 
-## s1-l5-764 — Five numbers from their averages
+## s1-l5-764 — Forced by the mode
 
 [Open this question in the HTML preview](index.html#s1-l5-764)
 
 - Outcome: `1.8`
-- Difficulty: `5`
+- Difficulty: `4`
 - Marks: `7`
 - Mathematics decision: `pending`
 - Editorial decision: `pending`

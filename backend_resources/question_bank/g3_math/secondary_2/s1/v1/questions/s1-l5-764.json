@@ -7,15 +7,15 @@
   "school_level": "secondary_2",
   "topic_code": "S1",
   "primary_outcome": "1.8",
-  "title": "Five numbers from their averages",
-  "difficulty": 5,
+  "title": "Forced by the mode",
+  "difficulty": 4,
   "calculator_allowed": false,
   "question_type": "structured",
   "status": "draft",
   "stem": [
     {
       "type": "text",
-      "text": "Five positive whole numbers have a mean of 6, a median of 5 and a range of 9. Their only mode is 3."
+      "text": "Five positive whole numbers have a mean of 8 and a median of 9. Their only mode is 10."
     }
   ],
   "parts": [
@@ -34,8 +34,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "12",
-        "canonical_latex": "12",
+        "canonical_answer": "10",
+        "canonical_latex": "10",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -47,15 +47,7 @@
           "content": [
             {
               "type": "text",
-              "text": "In order the numbers are "
-            },
-            {
-              "type": "inline_math",
-              "latex": "a\\le b\\le5\\le d\\le e"
-            },
-            {
-              "type": "text",
-              "text": ". The mode 3 is below the median, so where must the two 3s be?"
+              "text": "Put the numbers in order. The middle one is 9. Where can the 10s go?"
             }
           ]
         },
@@ -64,7 +56,7 @@
           "content": [
             {
               "type": "text",
-              "text": "The smallest number is 3, and the range is 9."
+              "text": "10 must appear at least twice, and only the two numbers above the median can be 10."
             }
           ]
         }
@@ -77,15 +69,15 @@
           "content": [
             {
               "type": "text",
-              "text": "3 must appear at least twice, so "
+              "text": "In order "
             },
             {
               "type": "inline_math",
-              "latex": "a=b=3"
+              "latex": "a\\le b\\le9\\le d\\le e"
             },
             {
               "type": "text",
-              "text": "."
+              "text": ". The mode 10 appears at least twice."
             }
           ]
         },
@@ -95,12 +87,32 @@
           "mark_value": 1,
           "content": [
             {
+              "type": "inline_math",
+              "latex": "a"
+            },
+            {
               "type": "text",
-              "text": "The range is 9, so "
+              "text": " and "
             },
             {
               "type": "inline_math",
-              "latex": "e-3=9"
+              "latex": "b"
+            },
+            {
+              "type": "text",
+              "text": " are at most 9, so the two 10s must be "
+            },
+            {
+              "type": "inline_math",
+              "latex": "d"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "e"
             },
             {
               "type": "text",
@@ -114,8 +126,8 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "e=12"
+              "type": "text",
+              "text": "The largest number is 10."
             }
           ]
         }
@@ -127,7 +139,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Find the second largest of the five numbers."
+          "text": "Find the greatest possible range of the five numbers."
         }
       ],
       "marks": 2,
@@ -148,16 +160,20 @@
           "stage": 1,
           "content": [
             {
+              "type": "inline_math",
+              "latex": "a+b=40-9-20=11"
+            },
+            {
               "type": "text",
-              "text": "The five numbers add up to "
+              "text": ". How small can "
             },
             {
               "type": "inline_math",
-              "latex": "5\\times6=30"
+              "latex": "a"
             },
             {
               "type": "text",
-              "text": "."
+              "text": " be?"
             }
           ]
         },
@@ -166,7 +182,23 @@
           "content": [
             {
               "type": "text",
-              "text": "Subtract the other four numbers."
+              "text": "If "
+            },
+            {
+              "type": "inline_math",
+              "latex": "b=9"
+            },
+            {
+              "type": "text",
+              "text": ", then 9 appears twice, as often as 10. So "
+            },
+            {
+              "type": "inline_math",
+              "latex": "b\\le8"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         }
@@ -178,8 +210,36 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "30-(3+3+5+12)"
+              "type": "inline_math",
+              "latex": "a+b=11"
+            },
+            {
+              "type": "text",
+              "text": ". The mode is only 10, so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "b\\neq9"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "b\\le8"
+            },
+            {
+              "type": "text",
+              "text": ", giving "
+            },
+            {
+              "type": "inline_math",
+              "latex": "a\\ge3"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -189,8 +249,16 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "7"
+              "type": "text",
+              "text": "Range "
+            },
+            {
+              "type": "inline_math",
+              "latex": "=10-3=7"
+            },
+            {
+              "type": "text",
+              "text": " (the numbers 3, 8, 9, 10, 10)."
             }
           ]
         }
@@ -202,23 +270,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "The largest number is decreased by "
-        },
-        {
-          "type": "inline_math",
-          "latex": "k"
-        },
-        {
-          "type": "text",
-          "text": " so that the mean becomes equal to the median. Find "
-        },
-        {
-          "type": "inline_math",
-          "latex": "k"
-        },
-        {
-          "type": "text",
-          "text": "."
+          "text": "How many different sets of five numbers are possible?"
         }
       ],
       "marks": 2,
@@ -227,8 +279,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "5",
-        "canonical_latex": "5",
+        "canonical_answer": "3",
+        "canonical_latex": "3",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -240,11 +292,27 @@
           "content": [
             {
               "type": "text",
-              "text": "The median stays 5, so the total must become "
+              "text": "List the pairs "
             },
             {
               "type": "inline_math",
-              "latex": "5\\times5=25"
+              "latex": "a<b"
+            },
+            {
+              "type": "text",
+              "text": " with "
+            },
+            {
+              "type": "inline_math",
+              "latex": "a+b=11"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "b\\le8"
             },
             {
               "type": "text",
@@ -256,16 +324,12 @@
           "stage": 2,
           "content": [
             {
-              "type": "text",
-              "text": "Check that 12 minus "
-            },
-            {
               "type": "inline_math",
-              "latex": "k"
+              "latex": "a=b"
             },
             {
               "type": "text",
-              "text": " is still at least 7, so the median does not change."
+              "text": " is impossible, since 11 is odd."
             }
           ]
         }
@@ -277,8 +341,28 @@
           "mark_value": 1,
           "content": [
             {
+              "type": "inline_math",
+              "latex": "a+b=11"
+            },
+            {
               "type": "text",
-              "text": "The total must fall from 30 to 25."
+              "text": " with "
+            },
+            {
+              "type": "inline_math",
+              "latex": "a<b\\le8"
+            },
+            {
+              "type": "text",
+              "text": ": "
+            },
+            {
+              "type": "inline_math",
+              "latex": "(3,8),(4,7),(5,6)"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -288,12 +372,8 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "inline_math",
-              "latex": "k=5"
-            },
-            {
               "type": "text",
-              "text": "; the numbers 3, 3, 5, 7, 7 have mean 5 and median 5."
+              "text": "3 sets"
             }
           ]
         }
@@ -312,6 +392,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten on 20 Dec 2026 (stage 3); labelled difficulty 4; needs re-approval before publishing again."
   }
 }
