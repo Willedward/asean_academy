@@ -7,43 +7,27 @@
   "school_level": "secondary_2",
   "topic_code": "N6",
   "primary_outcome": "6.7",
-  "title": "Three points on a parabola",
-  "difficulty": 5,
+  "title": "Horizontal lines across a parabola",
+  "difficulty": 4,
   "calculator_allowed": false,
   "question_type": "structured",
   "status": "draft",
   "stem": [
     {
       "type": "text",
-      "text": "The graph of "
+      "text": "This question is about the graph of "
     },
     {
       "type": "inline_math",
-      "latex": "y=a(x-h)^2+k"
+      "latex": "y=x^2-6x+5"
     },
     {
       "type": "text",
-      "text": " passes through the points "
+      "text": " and horizontal lines "
     },
     {
       "type": "inline_math",
-      "latex": "(0,5)"
-    },
-    {
-      "type": "text",
-      "text": ", "
-    },
-    {
-      "type": "inline_math",
-      "latex": "(2,-3)"
-    },
-    {
-      "type": "text",
-      "text": " and "
-    },
-    {
-      "type": "inline_math",
-      "latex": "(6,5)"
+      "latex": "y=k"
     },
     {
       "type": "text",
@@ -57,11 +41,19 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Find "
+          "text": "The line "
         },
         {
           "type": "inline_math",
-          "latex": "h"
+          "latex": "x=m"
+        },
+        {
+          "type": "text",
+          "text": " is the line of symmetry of the graph. Find "
+        },
+        {
+          "type": "inline_math",
+          "latex": "m"
         },
         {
           "type": "text",
@@ -86,120 +78,12 @@
           "stage": 1,
           "content": [
             {
-              "type": "inline_math",
-              "latex": "(0,5)"
-            },
-            {
               "type": "text",
-              "text": " and "
+              "text": "Factorise "
             },
             {
               "type": "inline_math",
-              "latex": "(6,5)"
-            },
-            {
-              "type": "text",
-              "text": " have the same "
-            },
-            {
-              "type": "inline_math",
-              "latex": "y"
-            },
-            {
-              "type": "text",
-              "text": "-value."
-            }
-          ]
-        },
-        {
-          "stage": 2,
-          "content": [
-            {
-              "type": "text",
-              "text": "The line of symmetry "
-            },
-            {
-              "type": "inline_math",
-              "latex": "x=h"
-            },
-            {
-              "type": "text",
-              "text": " is halfway between them."
-            }
-          ]
-        }
-      ],
-      "solution": [
-        {
-          "position": 1,
-          "mark_type": "B",
-          "mark_value": 1,
-          "content": [
-            {
-              "type": "display_math",
-              "latex": "h=\\frac{0+6}{2}=3"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "position": 2,
-      "label": "b",
-      "prompt": [
-        {
-          "type": "text",
-          "text": "Find "
-        },
-        {
-          "type": "inline_math",
-          "latex": "k"
-        },
-        {
-          "type": "text",
-          "text": "."
-        }
-      ],
-      "marks": 3,
-      "primary_outcome": "6.7",
-      "secondary_outcomes": [],
-      "response": {
-        "type": "numeric",
-        "comparison_mode": "exact_numeric",
-        "canonical_answer": "-4",
-        "canonical_latex": "-4",
-        "accepted_answers": [],
-        "absolute_tolerance": null,
-        "rounding_precision": null,
-        "unit": null
-      },
-      "hints": [
-        {
-          "stage": 1,
-          "content": [
-            {
-              "type": "text",
-              "text": "Substitute "
-            },
-            {
-              "type": "inline_math",
-              "latex": "(0,5)"
-            },
-            {
-              "type": "text",
-              "text": " and "
-            },
-            {
-              "type": "inline_math",
-              "latex": "(2,-3)"
-            },
-            {
-              "type": "text",
-              "text": " into "
-            },
-            {
-              "type": "inline_math",
-              "latex": "y=a(x-3)^2+k"
+              "latex": "x^2-6x+5"
             },
             {
               "type": "text",
@@ -212,11 +96,19 @@
           "content": [
             {
               "type": "text",
-              "text": "You get "
+              "text": "The graph crosses the "
             },
             {
               "type": "inline_math",
-              "latex": "9a+k=5"
+              "latex": "x"
+            },
+            {
+              "type": "text",
+              "text": "-axis at "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x=1"
             },
             {
               "type": "text",
@@ -224,11 +116,115 @@
             },
             {
               "type": "inline_math",
-              "latex": "a+k=-3"
+              "latex": "x=5"
             },
             {
               "type": "text",
-              "text": ". Subtract."
+              "text": "."
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "mark_type": "A",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "inline_math",
+              "latex": "y=(x-1)(x-5)"
+            },
+            {
+              "type": "text",
+              "text": ", so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "m=\\frac{1+5}{2}=3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "position": 2,
+      "label": "b",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "For how many integer values of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k"
+        },
+        {
+          "type": "text",
+          "text": " does the line "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y=k"
+        },
+        {
+          "type": "text",
+          "text": " meet the graph at two points that both have positive "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": "-coordinates?"
+        }
+      ],
+      "marks": 3,
+      "primary_outcome": "6.7",
+      "secondary_outcomes": [],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "8",
+        "canonical_latex": "8",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "hints": [
+        {
+          "stage": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Find the lowest point of the graph and the point where it crosses the "
+            },
+            {
+              "type": "inline_math",
+              "latex": "y"
+            },
+            {
+              "type": "text",
+              "text": "-axis."
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Picture a horizontal line moving up from the lowest point. When does the left-hand meeting point stop having a positive "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x"
+            },
+            {
+              "type": "text",
+              "text": "-coordinate?"
             }
           ]
         }
@@ -240,8 +236,32 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "9a+k=5,\\quad a+k=-3"
+              "type": "text",
+              "text": "The minimum point is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "(3,\\,-4)"
+            },
+            {
+              "type": "text",
+              "text": ", and the graph crosses the "
+            },
+            {
+              "type": "inline_math",
+              "latex": "y"
+            },
+            {
+              "type": "text",
+              "text": "-axis at "
+            },
+            {
+              "type": "inline_math",
+              "latex": "(0,\\,5)"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -251,8 +271,48 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "8a=8,\\quad a=1"
+              "type": "text",
+              "text": "The line meets the graph twice only if "
+            },
+            {
+              "type": "inline_math",
+              "latex": "k>-4"
+            },
+            {
+              "type": "text",
+              "text": ". The left-hand point has "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x>0"
+            },
+            {
+              "type": "text",
+              "text": " only while "
+            },
+            {
+              "type": "inline_math",
+              "latex": "k<5"
+            },
+            {
+              "type": "text",
+              "text": "; at "
+            },
+            {
+              "type": "inline_math",
+              "latex": "k=5"
+            },
+            {
+              "type": "text",
+              "text": " it is at "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x=0"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -262,8 +322,20 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "k=-4"
+              "type": "inline_math",
+              "latex": "-4<k<5"
+            },
+            {
+              "type": "text",
+              "text": ": "
+            },
+            {
+              "type": "inline_math",
+              "latex": "k=-3,-2,\\ldots,4"
+            },
+            {
+              "type": "text",
+              "text": ", which is 8 values."
             }
           ]
         }
@@ -283,15 +355,15 @@
         },
         {
           "type": "text",
-          "text": "-coordinates of the points where the graph crosses the "
+          "text": "-coordinates of the points where the line "
         },
         {
           "type": "inline_math",
-          "latex": "x"
+          "latex": "y=12"
         },
         {
           "type": "text",
-          "text": "-axis."
+          "text": " meets the graph. Give them in increasing order."
         }
       ],
       "marks": 2,
@@ -300,8 +372,8 @@
       "response": {
         "type": "algebraic_expression",
         "comparison_mode": "ordered_numeric_list",
-        "canonical_expression": "[1,5]",
-        "canonical_latex": "1,\\;5",
+        "canonical_expression": "[-1,7]",
+        "canonical_latex": "-1,\\;7",
         "variables": [],
         "domain_constraints": [],
         "accepted_equivalents": [],
@@ -320,7 +392,7 @@
             },
             {
               "type": "inline_math",
-              "latex": "(x-3)^2-4=0"
+              "latex": "x^2-6x+5=12"
             },
             {
               "type": "text",
@@ -333,11 +405,7 @@
           "content": [
             {
               "type": "inline_math",
-              "latex": "x-3=\\pm2"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "latex": "x^2-6x-7=0"
             }
           ]
         }
@@ -350,7 +418,7 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "(x-3)^2=4"
+              "latex": "x^2-6x-7=0\\;\\Rightarrow\\;(x+1)(x-7)=0"
             }
           ]
         },
@@ -361,7 +429,7 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "x=1\\text{ or }x=5"
+              "latex": "x=-1\\text{ or }x=7"
             }
           ]
         }
@@ -373,19 +441,19 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Find the greatest value of "
+          "text": "The line "
         },
         {
           "type": "inline_math",
-          "latex": "y"
+          "latex": "y=k"
         },
         {
           "type": "text",
-          "text": " for "
+          "text": " meets the graph at two points that are 6 units apart. Find "
         },
         {
           "type": "inline_math",
-          "latex": "0\\le x\\le4"
+          "latex": "k"
         },
         {
           "type": "text",
@@ -411,23 +479,7 @@
           "content": [
             {
               "type": "text",
-              "text": "The graph has a minimum at "
-            },
-            {
-              "type": "inline_math",
-              "latex": "x=3"
-            },
-            {
-              "type": "text",
-              "text": ", so on "
-            },
-            {
-              "type": "inline_math",
-              "latex": "0\\le x\\le4"
-            },
-            {
-              "type": "text",
-              "text": " the greatest value is at an end."
+              "text": "The two points are the same distance from the line of symmetry."
             }
           ]
         },
@@ -436,7 +488,36 @@
           "content": [
             {
               "type": "text",
-              "text": "Compare "
+              "text": "They are at "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x=3-3"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x=3+3"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "mark_type": "A",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "The points are at "
             },
             {
               "type": "inline_math",
@@ -448,40 +529,15 @@
             },
             {
               "type": "inline_math",
-              "latex": "x=4"
+              "latex": "x=6"
             },
             {
               "type": "text",
-              "text": ": which is further from "
+              "text": ", so "
             },
             {
               "type": "inline_math",
-              "latex": "x=3"
-            },
-            {
-              "type": "text",
-              "text": "?"
-            }
-          ]
-        }
-      ],
-      "solution": [
-        {
-          "position": 1,
-          "mark_type": "B",
-          "mark_value": 1,
-          "content": [
-            {
-              "type": "inline_math",
-              "latex": "x=0"
-            },
-            {
-              "type": "text",
-              "text": " is further from the line of symmetry, so the greatest value is "
-            },
-            {
-              "type": "inline_math",
-              "latex": "y=5"
+              "latex": "k=5"
             },
             {
               "type": "text",
@@ -504,6 +560,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten on 20 Dec 2026 (stage 3); difficulty 4 after independent audit; needs re-approval before publishing again."
   }
 }

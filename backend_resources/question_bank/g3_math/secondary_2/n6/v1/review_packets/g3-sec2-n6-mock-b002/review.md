@@ -18,7 +18,7 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
 
-## n6-l4-758 — A ball in the air
+## n6-l4-758 — A lorry in a tunnel
 
 [Open this question in the HTML preview](index.html#n6-l4-758)
 
@@ -29,7 +29,7 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
 
-## n6-l4-759 — A path round a garden
+## n6-l4-759 — Whole-number points in a region
 
 [Open this question in the HTML preview](index.html#n6-l4-759)
 
@@ -40,34 +40,34 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
 
-## n6-l5-760 — A rectangle with a fixed perimeter
+## n6-l5-760 — Two squares from one wire
 
 [Open this question in the HTML preview](index.html#n6-l5-760)
 
 - Outcome: `6.6`
-- Difficulty: `5`
+- Difficulty: `4`
 - Marks: `7`
 - Mathematics decision: `pending`
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
 
-## n6-l5-761 — Above five metres
+## n6-l5-761 — Two balls passing
 
 [Open this question in the HTML preview](index.html#n6-l5-761)
 
 - Outcome: `6.6`
-- Difficulty: `5`
+- Difficulty: `4`
 - Marks: `7`
 - Mathematics decision: `pending`
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
 
-## n6-l5-762 — A pen with a divider
+## n6-l5-762 — Catching up
 
 [Open this question in the HTML preview](index.html#n6-l5-762)
 
 - Outcome: `6.6`
-- Difficulty: `5`
+- Difficulty: `4`
 - Marks: `7`
 - Mathematics decision: `pending`
 - Editorial decision: `pending`
@@ -84,7 +84,7 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
 
-## n6-l4-764 — A turning point on a line
+## n6-l4-764 — A triangle under a parabola
 
 [Open this question in the HTML preview](index.html#n6-l4-764)
 

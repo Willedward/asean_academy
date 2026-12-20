@@ -7,39 +7,31 @@
   "school_level": "secondary_2",
   "topic_code": "N6",
   "primary_outcome": "6.6",
-  "title": "A pen with a divider",
-  "difficulty": 5,
+  "title": "Catching up",
+  "difficulty": 4,
   "calculator_allowed": false,
   "question_type": "structured",
   "status": "draft",
   "stem": [
     {
       "type": "text",
-      "text": "A farmer has 60 m of fencing to make a rectangular pen. The pen is "
+      "text": "Ali and Ben run in the same direction along a straight track. At the start, Ben is 15 m ahead of Ali. Ben runs at a steady 12 m/s. Ali starts from rest at the same moment and speeds up, so that "
     },
     {
       "type": "inline_math",
-      "latex": "x"
+      "latex": "t"
     },
     {
       "type": "text",
-      "text": " m wide. It is split into two parts by one more fence of length "
+      "text": " seconds after the start he has run "
     },
     {
       "type": "inline_math",
-      "latex": "x"
+      "latex": "3t^2"
     },
     {
       "type": "text",
-      "text": " m, parallel to the two sides of length "
-    },
-    {
-      "type": "inline_math",
-      "latex": "x"
-    },
-    {
-      "type": "text",
-      "text": " m. All 60 m of fencing are used."
+      "text": " m."
     }
   ],
   "parts": [
@@ -49,7 +41,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Find the greatest possible area of the pen, in m²."
+          "text": "Find the time, in seconds, at which Ali catches up with Ben."
         }
       ],
       "marks": 3,
@@ -58,15 +50,15 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "150",
-        "canonical_latex": "150",
+        "canonical_answer": "5",
+        "canonical_latex": "5",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
         "unit": {
-          "canonical": "m²",
+          "canonical": "s",
           "accepted": [
-            "m²"
+            "s"
           ],
           "required": false
         }
@@ -77,23 +69,23 @@
           "content": [
             {
               "type": "text",
-              "text": "There are three fences of length "
+              "text": "After "
             },
             {
               "type": "inline_math",
-              "latex": "x"
+              "latex": "t"
             },
             {
               "type": "text",
-              "text": " m, so the length of the pen is "
+              "text": " seconds, Ben is "
             },
             {
               "type": "inline_math",
-              "latex": "\\frac{60-3x}{2}=30-1.5x"
+              "latex": "15+12t"
             },
             {
               "type": "text",
-              "text": " m."
+              "text": " m from Ali's starting point."
             }
           ]
         },
@@ -102,15 +94,15 @@
           "content": [
             {
               "type": "text",
-              "text": "Area "
+              "text": "Solve "
             },
             {
               "type": "inline_math",
-              "latex": "=x(30-1.5x)"
+              "latex": "3t^2=15+12t"
             },
             {
               "type": "text",
-              "text": ". Its greatest value is halfway between its roots, 0 and 20."
+              "text": "."
             }
           ]
         }
@@ -122,16 +114,8 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "text",
-              "text": "Area "
-            },
-            {
-              "type": "inline_math",
-              "latex": "=x(30-1.5x)"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "type": "display_math",
+              "latex": "3t^2=15+12t"
             }
           ]
         },
@@ -141,16 +125,8 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "text",
-              "text": "Greatest at "
-            },
-            {
-              "type": "inline_math",
-              "latex": "x=10"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "type": "display_math",
+              "latex": "t^2-4t-5=0\\;\\Rightarrow\\;(t-5)(t+1)=0"
             }
           ]
         },
@@ -160,8 +136,16 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "10\\times15=150"
+              "type": "inline_math",
+              "latex": "t>0"
+            },
+            {
+              "type": "text",
+              "text": ", so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "t=5"
             }
           ]
         }
@@ -173,138 +157,27 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Find the two values of "
-        },
-        {
-          "type": "inline_math",
-          "latex": "x"
-        },
-        {
-          "type": "text",
-          "text": " for which the area of the pen is 144 m²."
+          "text": "Find the greatest distance by which Ben is ahead of Ali, in m."
         }
       ],
       "marks": 3,
       "primary_outcome": "6.6",
       "secondary_outcomes": [],
       "response": {
-        "type": "algebraic_expression",
-        "comparison_mode": "ordered_numeric_list",
-        "canonical_expression": "[8,12]",
-        "canonical_latex": "8,\\;12",
-        "variables": [],
-        "domain_constraints": [],
-        "accepted_equivalents": [],
-        "checker_config": {
-          "order": "ascending",
-          "allow_equivalent_fractions": true
-        }
-      },
-      "hints": [
-        {
-          "stage": 1,
-          "content": [
-            {
-              "type": "text",
-              "text": "Solve "
-            },
-            {
-              "type": "inline_math",
-              "latex": "x(30-1.5x)=144"
-            },
-            {
-              "type": "text",
-              "text": ". Multiply through by "
-            },
-            {
-              "type": "inline_math",
-              "latex": "\\frac{2}{3}"
-            },
-            {
-              "type": "text",
-              "text": " to tidy the equation."
-            }
-          ]
-        },
-        {
-          "stage": 2,
-          "content": [
-            {
-              "type": "inline_math",
-              "latex": "x^2-20x+96=0"
-            },
-            {
-              "type": "text",
-              "text": ". Find two numbers that multiply to 96 and add to 20."
-            }
-          ]
-        }
-      ],
-      "solution": [
-        {
-          "position": 1,
-          "mark_type": "M",
-          "mark_value": 1,
-          "content": [
-            {
-              "type": "display_math",
-              "latex": "1.5x^2-30x+144=0"
-            }
-          ]
-        },
-        {
-          "position": 2,
-          "mark_type": "M",
-          "mark_value": 1,
-          "content": [
-            {
-              "type": "display_math",
-              "latex": "x^2-20x+96=(x-8)(x-12)=0"
-            }
-          ]
-        },
-        {
-          "position": 3,
-          "mark_type": "A",
-          "mark_value": 1,
-          "content": [
-            {
-              "type": "display_math",
-              "latex": "x=8\\text{ or }x=12"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "position": 3,
-      "label": "c",
-      "prompt": [
-        {
-          "type": "text",
-          "text": "For one of the values in part (b), the pen is a square. Which value of "
-        },
-        {
-          "type": "inline_math",
-          "latex": "x"
-        },
-        {
-          "type": "text",
-          "text": " is it?"
-        }
-      ],
-      "marks": 1,
-      "primary_outcome": "6.6",
-      "secondary_outcomes": [],
-      "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "12",
-        "canonical_latex": "12",
+        "canonical_answer": "27",
+        "canonical_latex": "27",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
-        "unit": null
+        "unit": {
+          "canonical": "m",
+          "accepted": [
+            "m"
+          ],
+          "required": false
+        }
       },
       "hints": [
         {
@@ -312,15 +185,15 @@
           "content": [
             {
               "type": "text",
-              "text": "Work out the length "
+              "text": "Ben's lead is "
             },
             {
               "type": "inline_math",
-              "latex": "30-1.5x"
+              "latex": "15+12t-3t^2"
             },
             {
               "type": "text",
-              "text": " for each value."
+              "text": " m. Use part (a) to factorise it."
             }
           ]
         },
@@ -329,11 +202,27 @@
           "content": [
             {
               "type": "text",
-              "text": "The pen is a square when the length equals "
+              "text": "The lead is "
             },
             {
               "type": "inline_math",
-              "latex": "x"
+              "latex": "-3(t-5)(t+1)"
+            },
+            {
+              "type": "text",
+              "text": ". Its graph is symmetrical about the line halfway between "
+            },
+            {
+              "type": "inline_math",
+              "latex": "t=-1"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "t=5"
             },
             {
               "type": "text",
@@ -345,24 +234,156 @@
       "solution": [
         {
           "position": 1,
-          "mark_type": "B",
+          "mark_type": "M",
           "mark_value": 1,
           "content": [
             {
-              "type": "inline_math",
-              "latex": "x=12"
-            },
-            {
               "type": "text",
-              "text": " gives length "
+              "text": "Lead "
             },
             {
               "type": "inline_math",
-              "latex": "30-18=12"
+              "latex": "=15+12t-3t^2=-3(t-5)(t+1)"
             },
             {
               "type": "text",
-              "text": ", so the pen is a 12 m square."
+              "text": "."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "It is zero at "
+            },
+            {
+              "type": "inline_math",
+              "latex": "t=-1"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "t=5"
+            },
+            {
+              "type": "text",
+              "text": ", so it is greatest at "
+            },
+            {
+              "type": "inline_math",
+              "latex": "t=2"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "mark_type": "A",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "display_math",
+              "latex": "15+24-12=27"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "position": 3,
+      "label": "c",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Ben is 15 m ahead at the start. At what other time, in seconds, is he exactly 15 m ahead?"
+        }
+      ],
+      "marks": 1,
+      "primary_outcome": "6.6",
+      "secondary_outcomes": [],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "4",
+        "canonical_latex": "4",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": {
+          "canonical": "s",
+          "accepted": [
+            "s"
+          ],
+          "required": false
+        }
+      },
+      "hints": [
+        {
+          "stage": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Use the symmetry of the graph of the lead."
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "inline_math",
+              "latex": "t=0"
+            },
+            {
+              "type": "text",
+              "text": " and the answer are the same distance from "
+            },
+            {
+              "type": "inline_math",
+              "latex": "t=2"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "mark_type": "A",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "By symmetry about "
+            },
+            {
+              "type": "inline_math",
+              "latex": "t=2"
+            },
+            {
+              "type": "text",
+              "text": ", the lead is 15 m again at "
+            },
+            {
+              "type": "inline_math",
+              "latex": "t=4"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         }
@@ -381,6 +402,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten on 20 Dec 2026 (stage 3); difficulty 4 after independent audit; needs re-approval before publishing again."
   }
 }

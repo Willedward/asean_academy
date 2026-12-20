@@ -7,8 +7,8 @@
   "school_level": "secondary_2",
   "topic_code": "N6",
   "primary_outcome": "6.7",
-  "title": "Touching the x-axis",
-  "difficulty": 5,
+  "title": "Exactly nine integers",
+  "difficulty": 4,
   "calculator_allowed": false,
   "question_type": "structured",
   "status": "draft",
@@ -19,24 +19,12 @@
       "label": null,
       "prompt": [
         {
-          "type": "text",
-          "text": "The graph of "
-        },
-        {
           "type": "inline_math",
-          "latex": "y=x^2+px+q"
+          "latex": "a"
         },
         {
           "type": "text",
-          "text": " passes through "
-        },
-        {
-          "type": "inline_math",
-          "latex": "(0,9)"
-        },
-        {
-          "type": "text",
-          "text": " and touches the "
+          "text": " is a positive whole number. For exactly 9 integer values of "
         },
         {
           "type": "inline_math",
@@ -44,19 +32,19 @@
         },
         {
           "type": "text",
-          "text": "-axis at exactly one point. Its line of symmetry is to the right of the "
+          "text": ", the value of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y=(x-a)(x-3a)"
+        },
+        {
+          "type": "text",
+          "text": " is negative. Find the minimum value of "
         },
         {
           "type": "inline_math",
           "latex": "y"
-        },
-        {
-          "type": "text",
-          "text": "-axis. Find "
-        },
-        {
-          "type": "inline_math",
-          "latex": "p"
         },
         {
           "type": "text",
@@ -69,8 +57,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "-6",
-        "canonical_latex": "-6",
+        "canonical_answer": "-25",
+        "canonical_latex": "-25",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -82,23 +70,7 @@
           "content": [
             {
               "type": "text",
-              "text": "The point "
-            },
-            {
-              "type": "inline_math",
-              "latex": "(0,9)"
-            },
-            {
-              "type": "text",
-              "text": " gives "
-            },
-            {
-              "type": "inline_math",
-              "latex": "q"
-            },
-            {
-              "type": "text",
-              "text": ". A graph that touches the "
+              "text": "Sketch the graph. It crosses the "
             },
             {
               "type": "inline_math",
@@ -106,15 +78,31 @@
             },
             {
               "type": "text",
-              "text": "-axis at one point has its minimum point on the "
+              "text": "-axis at "
             },
             {
               "type": "inline_math",
-              "latex": "x"
+              "latex": "x=a"
             },
             {
               "type": "text",
-              "text": "-axis."
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x=3a"
+            },
+            {
+              "type": "text",
+              "text": ". Where is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "y"
+            },
+            {
+              "type": "text",
+              "text": " negative?"
             }
           ]
         },
@@ -122,16 +110,28 @@
           "stage": 2,
           "content": [
             {
+              "type": "inline_math",
+              "latex": "y<0"
+            },
+            {
               "type": "text",
-              "text": "Complete the square: "
+              "text": " for the integers strictly between "
             },
             {
               "type": "inline_math",
-              "latex": "y=\\left(x+\\frac{p}{2}\\right)^2+9-\\frac{p^2}{4}"
+              "latex": "a"
             },
             {
               "type": "text",
-              "text": ". The minimum value must be 0."
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "3a"
+            },
+            {
+              "type": "text",
+              "text": ". How many are there? Then use the line of symmetry."
             }
           ]
         }
@@ -143,8 +143,32 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "q=9"
+              "type": "text",
+              "text": "The graph crosses the "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x"
+            },
+            {
+              "type": "text",
+              "text": "-axis at "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x=a"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x=3a"
+            },
+            {
+              "type": "text",
+              "text": " and is below the axis between them."
             }
           ]
         },
@@ -155,15 +179,39 @@
           "content": [
             {
               "type": "text",
-              "text": "Minimum value: "
+              "text": "The integers strictly between "
             },
             {
               "type": "inline_math",
-              "latex": "9-\\frac{p^2}{4}=0"
+              "latex": "a"
             },
             {
               "type": "text",
-              "text": "."
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "3a"
+            },
+            {
+              "type": "text",
+              "text": " are "
+            },
+            {
+              "type": "inline_math",
+              "latex": "a+1,\\ldots,3a-1"
+            },
+            {
+              "type": "text",
+              "text": ": there are "
+            },
+            {
+              "type": "inline_math",
+              "latex": "2a-1"
+            },
+            {
+              "type": "text",
+              "text": " of them."
             }
           ]
         },
@@ -173,8 +221,28 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "p^2=36,\\quad p=\\pm6"
+              "type": "inline_math",
+              "latex": "2a-1=9"
+            },
+            {
+              "type": "text",
+              "text": ", so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "a=5"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "y=(x-5)(x-15)"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -185,15 +253,15 @@
           "content": [
             {
               "type": "text",
-              "text": "The line of symmetry is "
+              "text": "The minimum is on the line of symmetry, "
             },
             {
               "type": "inline_math",
-              "latex": "x=-\\frac{p}{2}"
+              "latex": "x=10"
             },
             {
               "type": "text",
-              "text": ", which must be positive."
+              "text": "."
             }
           ]
         },
@@ -204,7 +272,7 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "p=-6"
+              "latex": "y=5\\times(-5)=-25"
             }
           ]
         }
@@ -223,6 +291,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten on 20 Dec 2026 (stage 3); difficulty 4 after independent audit; needs re-approval before publishing again."
   }
 }
