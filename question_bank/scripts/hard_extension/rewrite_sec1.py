@@ -643,7 +643,7 @@ dry_mass = solve(lambda m: F(1) == F(2, 100) * m, range(1, 101))   # 1 kg of sol
 mass95 = solve(lambda m: F(1) == F(5, 100) * m, range(1, 101))
 REWRITES["n3-l4-717"] = (
     "Drying cucumbers",
-    r"A farmer has 100 kg of cucumbers. By mass, 99% of the cucumbers is water. The cucumbers are left in the sun, and only water evaporates.",
+    r"A farmer has 100 kg of cucumbers. By mass, 99% of the cucumbers is water and the other 1% is solid matter. The cucumbers are left in the sun. Only water evaporates; the solid matter does not change.",
     [part("a", r"After a while, 98% of the mass is water. Find the new mass of the cucumbers.", 3, "3.2", num(str(dry_mass), u="kg"),
           [r"The mass that is not water does not change. How much of it is there?",
            r"That fixed mass is now 2% of the whole."],
