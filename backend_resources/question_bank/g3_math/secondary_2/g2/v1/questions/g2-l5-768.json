@@ -7,71 +7,15 @@
   "school_level": "secondary_2",
   "topic_code": "G2",
   "primary_outcome": "2.3",
-  "title": "Equal angles in a triangle",
-  "difficulty": 5,
+  "title": "Seeing yourself in a mirror",
+  "difficulty": 4,
   "calculator_allowed": false,
   "question_type": "structured",
   "status": "draft",
   "stem": [
     {
       "type": "text",
-      "text": "In triangle "
-    },
-    {
-      "type": "inline_math",
-      "latex": "ABC"
-    },
-    {
-      "type": "text",
-      "text": ", "
-    },
-    {
-      "type": "inline_math",
-      "latex": "AB=9"
-    },
-    {
-      "type": "text",
-      "text": " cm, "
-    },
-    {
-      "type": "inline_math",
-      "latex": "AC=12"
-    },
-    {
-      "type": "text",
-      "text": " cm and "
-    },
-    {
-      "type": "inline_math",
-      "latex": "BC=10"
-    },
-    {
-      "type": "text",
-      "text": " cm. "
-    },
-    {
-      "type": "inline_math",
-      "latex": "D"
-    },
-    {
-      "type": "text",
-      "text": " is the point on "
-    },
-    {
-      "type": "inline_math",
-      "latex": "AC"
-    },
-    {
-      "type": "text",
-      "text": " such that "
-    },
-    {
-      "type": "inline_math",
-      "latex": "\\angle ABD=\\angle ACB"
-    },
-    {
-      "type": "text",
-      "text": "."
+      "text": "Mei is 160 cm tall and her eyes are 150 cm above the floor. She stands upright 2 m in front of a flat mirror fixed to a vertical wall. Light from a point of her body hits the mirror and reflects to her eyes, and the light makes the same angle with the mirror on the way in as on the way out."
     }
   ],
   "parts": [
@@ -81,15 +25,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Find the length of "
-        },
-        {
-          "type": "inline_math",
-          "latex": "AD"
-        },
-        {
-          "type": "text",
-          "text": ", in cm."
+          "text": "Find the height above the floor of the lowest point of the mirror that she needs in order to see her feet, in cm."
         }
       ],
       "marks": 3,
@@ -98,18 +34,12 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "27/4",
-        "canonical_latex": "27/4",
+        "canonical_answer": "75",
+        "canonical_latex": "75",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
-        "unit": {
-          "canonical": "cm",
-          "accepted": [
-            "cm"
-          ],
-          "required": false
-        }
+        "unit": null
       },
       "hints": [
         {
@@ -117,39 +47,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Triangles "
-            },
-            {
-              "type": "inline_math",
-              "latex": "ABD"
-            },
-            {
-              "type": "text",
-              "text": " and "
-            },
-            {
-              "type": "inline_math",
-              "latex": "ACB"
-            },
-            {
-              "type": "text",
-              "text": " share the angle at "
-            },
-            {
-              "type": "inline_math",
-              "latex": "A"
-            },
-            {
-              "type": "text",
-              "text": ", and "
-            },
-            {
-              "type": "inline_math",
-              "latex": "\\angle ABD=\\angle ACB"
-            },
-            {
-              "type": "text",
-              "text": ", so they are similar."
+              "text": "Draw the light from her feet to the mirror and on to her eyes. Two right-angled triangles meet at the point on the mirror."
             }
           ]
         },
@@ -158,15 +56,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Match the sides: "
-            },
-            {
-              "type": "inline_math",
-              "latex": "\\frac{AD}{AB}=\\frac{AB}{AC}"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": "The triangles are similar, and both have a horizontal side of 2 m."
             }
           ]
         }
@@ -179,23 +69,15 @@
           "content": [
             {
               "type": "text",
-              "text": "Triangles "
+              "text": "Let the light hit the mirror "
             },
             {
               "type": "inline_math",
-              "latex": "ABD"
+              "latex": "m"
             },
             {
               "type": "text",
-              "text": " and "
-            },
-            {
-              "type": "inline_math",
-              "latex": "ACB"
-            },
-            {
-              "type": "text",
-              "text": " are similar."
+              "text": " cm above the floor. The triangle below (feet, foot of the wall, mirror point) and the triangle above (mirror point, eye level on the wall, eyes) have equal angles at the mirror, so they are similar."
             }
           ]
         },
@@ -205,8 +87,16 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "\\frac{AD}{9}=\\frac{9}{12}"
+              "type": "text",
+              "text": "Both have a horizontal side of 2 m, so they are congruent: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "m=150-m"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -217,7 +107,7 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "AD=6.75"
+              "latex": "m=75"
             }
           ]
         }
@@ -229,15 +119,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Find the length of "
-        },
-        {
-          "type": "inline_math",
-          "latex": "DC"
-        },
-        {
-          "type": "text",
-          "text": ", in cm."
+          "text": "Find the height above the floor of the highest point of the mirror that she needs in order to see the top of her head, in cm."
         }
       ],
       "marks": 1,
@@ -246,38 +128,20 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "21/4",
-        "canonical_latex": "21/4",
+        "canonical_answer": "155",
+        "canonical_latex": "155",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
-        "unit": {
-          "canonical": "cm",
-          "accepted": [
-            "cm"
-          ],
-          "required": false
-        }
+        "unit": null
       },
       "hints": [
         {
           "stage": 1,
           "content": [
             {
-              "type": "inline_math",
-              "latex": "D"
-            },
-            {
               "type": "text",
-              "text": " is on "
-            },
-            {
-              "type": "inline_math",
-              "latex": "AC"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": "Use the same idea as in part (a)."
             }
           ]
         },
@@ -285,12 +149,8 @@
           "stage": 2,
           "content": [
             {
-              "type": "inline_math",
-              "latex": "DC=AC-AD"
-            },
-            {
               "type": "text",
-              "text": "."
+              "text": "The light meets the mirror halfway between her eyes and the top of her head."
             }
           ]
         }
@@ -298,12 +158,12 @@
       "solution": [
         {
           "position": 1,
-          "mark_type": "B",
+          "mark_type": "A",
           "mark_value": 1,
           "content": [
             {
               "type": "display_math",
-              "latex": "12-6.75=5.25"
+              "latex": "\\frac{150+160}{2}=155"
             }
           ]
         }
@@ -315,15 +175,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Find the length of "
-        },
-        {
-          "type": "inline_math",
-          "latex": "BD"
-        },
-        {
-          "type": "text",
-          "text": ", in cm."
+          "text": "Find the shortest length of mirror in which she can see the whole of her body, in cm."
         }
       ],
       "marks": 2,
@@ -332,54 +184,20 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "15/2",
-        "canonical_latex": "15/2",
+        "canonical_answer": "80",
+        "canonical_latex": "80",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
-        "unit": {
-          "canonical": "cm",
-          "accepted": [
-            "cm"
-          ],
-          "required": false
-        }
+        "unit": null
       },
       "hints": [
         {
           "stage": 1,
           "content": [
             {
-              "type": "inline_math",
-              "latex": "BD"
-            },
-            {
               "type": "text",
-              "text": " in triangle "
-            },
-            {
-              "type": "inline_math",
-              "latex": "ABD"
-            },
-            {
-              "type": "text",
-              "text": " matches "
-            },
-            {
-              "type": "inline_math",
-              "latex": "CB"
-            },
-            {
-              "type": "text",
-              "text": " in triangle "
-            },
-            {
-              "type": "inline_math",
-              "latex": "ACB"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": "Use parts (a) and (b)."
             }
           ]
         },
@@ -387,12 +205,8 @@
           "stage": 2,
           "content": [
             {
-              "type": "inline_math",
-              "latex": "\\frac{BD}{CB}=\\frac{AB}{AC}"
-            },
-            {
               "type": "text",
-              "text": "."
+              "text": "The mirror must run from 75 cm to 155 cm."
             }
           ]
         }
@@ -404,8 +218,8 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "\\frac{BD}{10}=\\frac{9}{12}"
+              "type": "text",
+              "text": "The mirror must reach from 75 cm up to 155 cm."
             }
           ]
         },
@@ -416,7 +230,7 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "BD=7.5"
+              "latex": "155-75=80"
             }
           ]
         }
@@ -428,39 +242,21 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Find the area of triangle "
-        },
-        {
-          "type": "inline_math",
-          "latex": "BDC"
-        },
-        {
-          "type": "text",
-          "text": " as a fraction of the area of triangle "
-        },
-        {
-          "type": "inline_math",
-          "latex": "ABC"
-        },
-        {
-          "type": "text",
-          "text": ". Give your answer in its simplest form."
+          "text": "She steps back so that she is 3 m from the mirror. Find the shortest length of mirror in which she can now see the whole of her body, in cm."
         }
       ],
       "marks": 2,
       "primary_outcome": "2.5",
       "secondary_outcomes": [],
       "response": {
-        "type": "algebraic_expression",
-        "comparison_mode": "symbolic_equivalence",
-        "canonical_expression": "7/16",
-        "canonical_latex": "\\frac{7}{16}",
-        "variables": [],
-        "domain_constraints": [],
-        "accepted_equivalents": [],
-        "checker_config": {
-          "form": "simplest_fraction"
-        }
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "80",
+        "canonical_latex": "80",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
       },
       "hints": [
         {
@@ -468,31 +264,7 @@
           "content": [
             {
               "type": "text",
-              "text": "The area of triangle "
-            },
-            {
-              "type": "inline_math",
-              "latex": "ABD"
-            },
-            {
-              "type": "text",
-              "text": " is "
-            },
-            {
-              "type": "inline_math",
-              "latex": "\\left(\\frac{9}{12}\\right)^2"
-            },
-            {
-              "type": "text",
-              "text": " of the area of triangle "
-            },
-            {
-              "type": "inline_math",
-              "latex": "ACB"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": "In part (a), did the distance of 2 m affect the answer?"
             }
           ]
         },
@@ -501,23 +273,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Triangle "
-            },
-            {
-              "type": "inline_math",
-              "latex": "BDC"
-            },
-            {
-              "type": "text",
-              "text": " is the rest of triangle "
-            },
-            {
-              "type": "inline_math",
-              "latex": "ABC"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": "The two triangles always have equal horizontal sides."
             }
           ]
         }
@@ -529,8 +285,8 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "\\left(\\frac{3}{4}\\right)^2=\\frac{9}{16}"
+              "type": "text",
+              "text": "The two similar triangles still have equal horizontal sides (3 m each), so the light still meets the mirror halfway in height."
             }
           ]
         },
@@ -540,8 +296,8 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "1-\\frac{9}{16}=\\frac{7}{16}"
+              "type": "text",
+              "text": "The mirror is still 75 cm to 155 cm: 80 cm."
             }
           ]
         }
@@ -560,6 +316,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten on 20 Dec 2026 (stage 3); difficulty 4 after independent audit; needs re-approval before publishing again."
   }
 }

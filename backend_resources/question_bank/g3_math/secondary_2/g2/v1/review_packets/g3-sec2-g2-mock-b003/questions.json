@@ -348,8 +348,8 @@
     "school_level": "secondary_2",
     "topic_code": "G2",
     "primary_outcome": "2.1",
-    "title": "Extending a side of a parallelogram",
-    "difficulty": 5,
+    "title": "Two overlapping squares",
+    "difficulty": 4,
     "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
@@ -360,23 +360,47 @@
       },
       {
         "type": "text",
-        "text": " is a parallelogram with "
+        "text": " is a square with sides of 12 cm, with the corners in order, and its centre is "
       },
       {
         "type": "inline_math",
-        "latex": "AB=7"
+        "latex": "O"
       },
       {
         "type": "text",
-        "text": " cm, and its area is 56 cm². "
+        "text": ". A second square, also with sides of 12 cm, has one vertex at "
       },
       {
         "type": "inline_math",
-        "latex": "M"
+        "latex": "O"
       },
       {
         "type": "text",
-        "text": " is the midpoint of "
+        "text": ". Its two sides from "
+      },
+      {
+        "type": "inline_math",
+        "latex": "O"
+      },
+      {
+        "type": "text",
+        "text": " cross the first square: one crosses "
+      },
+      {
+        "type": "inline_math",
+        "latex": "AB"
+      },
+      {
+        "type": "text",
+        "text": " at "
+      },
+      {
+        "type": "inline_math",
+        "latex": "X"
+      },
+      {
+        "type": "text",
+        "text": " and the other crosses "
       },
       {
         "type": "inline_math",
@@ -384,31 +408,23 @@
       },
       {
         "type": "text",
-        "text": ". The line "
+        "text": " at "
       },
       {
         "type": "inline_math",
-        "latex": "AM"
+        "latex": "Y"
       },
       {
         "type": "text",
-        "text": " is extended to meet "
+        "text": ". "
       },
       {
         "type": "inline_math",
-        "latex": "DC"
+        "latex": "BX=4"
       },
       {
         "type": "text",
-        "text": " extended at "
-      },
-      {
-        "type": "inline_math",
-        "latex": "E"
-      },
-      {
-        "type": "text",
-        "text": "."
+        "text": " cm."
       }
     ],
     "parts": [
@@ -422,7 +438,7 @@
           },
           {
             "type": "inline_math",
-            "latex": "CE"
+            "latex": "CY"
           },
           {
             "type": "text",
@@ -435,30 +451,20 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "7",
-          "canonical_latex": "7",
+          "canonical_answer": "4",
+          "canonical_latex": "4",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
-          "unit": {
-            "canonical": "cm",
-            "accepted": [
-              "cm"
-            ],
-            "required": false
-          }
+          "unit": null
         },
         "hints": [
           {
             "stage": 1,
             "content": [
               {
-                "type": "text",
-                "text": "Triangles "
-              },
-              {
                 "type": "inline_math",
-                "latex": "ABM"
+                "latex": "\\angle XOY=90^\\circ"
               },
               {
                 "type": "text",
@@ -466,35 +472,27 @@
               },
               {
                 "type": "inline_math",
-                "latex": "ECM"
+                "latex": "\\angle BOC=90^\\circ"
               },
               {
                 "type": "text",
-                "text": " are congruent: "
+                "text": ". Compare triangles "
               },
               {
                 "type": "inline_math",
-                "latex": "BM=CM"
+                "latex": "OBX"
               },
               {
                 "type": "text",
-                "text": ", the angles at "
+                "text": " and "
               },
               {
                 "type": "inline_math",
-                "latex": "M"
+                "latex": "OCY"
               },
               {
                 "type": "text",
-                "text": " are vertically opposite, and "
-              },
-              {
-                "type": "inline_math",
-                "latex": "\\angle ABM=\\angle ECM"
-              },
-              {
-                "type": "text",
-                "text": " (alternate angles)."
+                "text": "."
               }
             ]
           },
@@ -502,20 +500,24 @@
             "stage": 2,
             "content": [
               {
-                "type": "text",
-                "text": "So "
-              },
-              {
                 "type": "inline_math",
-                "latex": "CE"
+                "latex": "OB=OC"
               },
               {
                 "type": "text",
-                "text": " matches "
+                "text": ", "
               },
               {
                 "type": "inline_math",
-                "latex": "AB"
+                "latex": "\\angle OBX=\\angle OCY=45^\\circ"
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\angle BOX=\\angle COY"
               },
               {
                 "type": "text",
@@ -529,12 +531,16 @@
             "position": 1,
             "content": [
               {
+                "type": "inline_math",
+                "latex": "\\angle BOX=90^\\circ-\\angle BOY=\\angle COY"
+              },
+              {
                 "type": "text",
-                "text": "Triangles "
+                "text": ", "
               },
               {
                 "type": "inline_math",
-                "latex": "ABM"
+                "latex": "OB=OC"
               },
               {
                 "type": "text",
@@ -542,7 +548,23 @@
               },
               {
                 "type": "inline_math",
-                "latex": "ECM"
+                "latex": "\\angle OBX=\\angle OCY=45^\\circ"
+              },
+              {
+                "type": "text",
+                "text": ", so triangles "
+              },
+              {
+                "type": "inline_math",
+                "latex": "OBX"
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "OCY"
               },
               {
                 "type": "text",
@@ -557,7 +579,7 @@
             "content": [
               {
                 "type": "display_math",
-                "latex": "CE=AB=7"
+                "latex": "CY=BX=4"
               }
             ],
             "mark_type": "A",
@@ -575,7 +597,7 @@
           },
           {
             "type": "inline_math",
-            "latex": "DE"
+            "latex": "BY"
           },
           {
             "type": "text",
@@ -588,30 +610,20 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "14",
-          "canonical_latex": "14",
+          "canonical_answer": "8",
+          "canonical_latex": "8",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
-          "unit": {
-            "canonical": "cm",
-            "accepted": [
-              "cm"
-            ],
-            "required": false
-          }
+          "unit": null
         },
         "hints": [
           {
             "stage": 1,
             "content": [
               {
-                "type": "inline_math",
-                "latex": "DC=AB"
-              },
-              {
                 "type": "text",
-                "text": "."
+                "text": "Use part (a)."
               }
             ]
           },
@@ -620,7 +632,7 @@
             "content": [
               {
                 "type": "inline_math",
-                "latex": "DE=DC+CE"
+                "latex": "BY=BC-CY"
               },
               {
                 "type": "text",
@@ -635,10 +647,10 @@
             "content": [
               {
                 "type": "display_math",
-                "latex": "7+7=14"
+                "latex": "12-4=8"
               }
             ],
-            "mark_type": "B",
+            "mark_type": "A",
             "mark_value": 1
           }
         ]
@@ -649,15 +661,7 @@
         "prompt": [
           {
             "type": "text",
-            "text": "Find the area of triangle "
-          },
-          {
-            "type": "inline_math",
-            "latex": "ADE"
-          },
-          {
-            "type": "text",
-            "text": ", in cm²."
+            "text": "Find the area of the region where the two squares overlap, in cm²."
           }
         ],
         "marks": 3,
@@ -666,18 +670,12 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "56",
-          "canonical_latex": "56",
+          "canonical_answer": "36",
+          "canonical_latex": "36",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
-          "unit": {
-            "canonical": "cm²",
-            "accepted": [
-              "cm²"
-            ],
-            "required": false
-          }
+          "unit": null
         },
         "hints": [
           {
@@ -685,31 +683,23 @@
             "content": [
               {
                 "type": "text",
-                "text": "Triangle "
+                "text": "The overlap is the quadrilateral "
               },
               {
                 "type": "inline_math",
-                "latex": "ADE"
+                "latex": "OXBY"
               },
               {
                 "type": "text",
-                "text": " is the parallelogram with triangle "
+                "text": ". Split it with the line "
               },
               {
                 "type": "inline_math",
-                "latex": "ABM"
+                "latex": "OB"
               },
               {
                 "type": "text",
-                "text": " taken away and triangle "
-              },
-              {
-                "type": "inline_math",
-                "latex": "ECM"
-              },
-              {
-                "type": "text",
-                "text": " added."
+                "text": "."
               }
             ]
           },
@@ -718,7 +708,23 @@
             "content": [
               {
                 "type": "text",
-                "text": "The two congruent triangles have equal areas."
+                "text": "Replace triangle "
+              },
+              {
+                "type": "inline_math",
+                "latex": "OBX"
+              },
+              {
+                "type": "text",
+                "text": " by the congruent triangle "
+              },
+              {
+                "type": "inline_math",
+                "latex": "OCY"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ]
           }
@@ -729,19 +735,27 @@
             "content": [
               {
                 "type": "text",
-                "text": "Triangle "
+                "text": "The overlap is "
               },
               {
                 "type": "inline_math",
-                "latex": "ADE"
+                "latex": "OXBY"
               },
               {
                 "type": "text",
-                "text": " = "
+                "text": " = triangle "
               },
               {
                 "type": "inline_math",
-                "latex": "ABCD-\\triangle ABM+\\triangle ECM"
+                "latex": "OBX"
+              },
+              {
+                "type": "text",
+                "text": " + triangle "
+              },
+              {
+                "type": "inline_math",
+                "latex": "OBY"
               },
               {
                 "type": "text",
@@ -755,20 +769,32 @@
             "position": 2,
             "content": [
               {
-                "type": "inline_math",
-                "latex": "\\triangle ABM"
-              },
-              {
                 "type": "text",
-                "text": " and "
+                "text": "Triangle "
               },
               {
                 "type": "inline_math",
-                "latex": "\\triangle ECM"
+                "latex": "OBX"
               },
               {
                 "type": "text",
-                "text": " have equal areas."
+                "text": " has the same area as triangle "
+              },
+              {
+                "type": "inline_math",
+                "latex": "OCY"
+              },
+              {
+                "type": "text",
+                "text": ", so the overlap has the same area as triangle "
+              },
+              {
+                "type": "inline_math",
+                "latex": "OBC"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ],
             "mark_type": "M",
@@ -778,8 +804,20 @@
             "position": 3,
             "content": [
               {
-                "type": "display_math",
-                "latex": "56"
+                "type": "text",
+                "text": "Triangle "
+              },
+              {
+                "type": "inline_math",
+                "latex": "OBC"
+              },
+              {
+                "type": "text",
+                "text": " is a quarter of the square: "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\frac{144}{4}=36"
               }
             ],
             "mark_type": "A",
@@ -797,7 +835,7 @@
           },
           {
             "type": "inline_math",
-            "latex": "ABM"
+            "latex": "OXY"
           },
           {
             "type": "text",
@@ -810,18 +848,12 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "14",
-          "canonical_latex": "14",
+          "canonical_answer": "20",
+          "canonical_latex": "20",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
-          "unit": {
-            "canonical": "cm²",
-            "accepted": [
-              "cm²"
-            ],
-            "required": false
-          }
+          "unit": null
         },
         "hints": [
           {
@@ -829,15 +861,15 @@
             "content": [
               {
                 "type": "text",
-                "text": "Triangle "
+                "text": "Take triangle "
               },
               {
                 "type": "inline_math",
-                "latex": "ABC"
+                "latex": "XBY"
               },
               {
                 "type": "text",
-                "text": " is half of the parallelogram."
+                "text": " away from the overlap."
               }
             ]
           },
@@ -845,32 +877,20 @@
             "stage": 2,
             "content": [
               {
+                "type": "text",
+                "text": "Triangle "
+              },
+              {
                 "type": "inline_math",
-                "latex": "M"
+                "latex": "XBY"
               },
               {
                 "type": "text",
-                "text": " is the midpoint of "
+                "text": " has a right angle at "
               },
               {
                 "type": "inline_math",
-                "latex": "BC"
-              },
-              {
-                "type": "text",
-                "text": ", so triangle "
-              },
-              {
-                "type": "inline_math",
-                "latex": "ABM"
-              },
-              {
-                "type": "text",
-                "text": " is half of triangle "
-              },
-              {
-                "type": "inline_math",
-                "latex": "ABC"
+                "latex": "B"
               },
               {
                 "type": "text",
@@ -885,10 +905,10 @@
             "content": [
               {
                 "type": "display_math",
-                "latex": "\\frac{1}{2}\\times\\frac{1}{2}\\times56=14"
+                "latex": "36-\\frac{1}{2}\\times4\\times8=20"
               }
             ],
-            "mark_type": "B",
+            "mark_type": "A",
             "mark_value": 1
           }
         ]
@@ -906,7 +926,7 @@
       "authored_by": "Claude",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": null
+      "review_notes": "Rewritten on 20 Dec 2026 (stage 3); difficulty 4 after independent audit; needs re-approval before publishing again."
     }
   },
   {
@@ -918,379 +938,35 @@
     "school_level": "secondary_2",
     "topic_code": "G2",
     "primary_outcome": "2.2",
-    "title": "Three similar pentagons",
-    "difficulty": 5,
+    "title": "Two squares in a right-angled triangle",
+    "difficulty": 4,
     "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
     "stem": [
       {
         "type": "text",
-        "text": "Two pentagons are similar. The longest side of the smaller pentagon is 6 cm and the longest side of the larger is 9 cm. The two areas add up to 117 cm²."
-      }
-    ],
-    "parts": [
-      {
-        "position": 1,
-        "label": "a",
-        "prompt": [
-          {
-            "type": "text",
-            "text": "Find the area of the smaller pentagon, in cm²."
-          }
-        ],
-        "marks": 3,
-        "primary_outcome": "2.2",
-        "secondary_outcomes": [],
-        "response": {
-          "type": "numeric",
-          "comparison_mode": "exact_numeric",
-          "canonical_answer": "36",
-          "canonical_latex": "36",
-          "accepted_answers": [],
-          "absolute_tolerance": null,
-          "rounding_precision": null,
-          "unit": {
-            "canonical": "cm²",
-            "accepted": [
-              "cm²"
-            ],
-            "required": false
-          }
-        },
-        "hints": [
-          {
-            "stage": 1,
-            "content": [
-              {
-                "type": "text",
-                "text": "The length ratio is "
-              },
-              {
-                "type": "inline_math",
-                "latex": "6:9=2:3"
-              },
-              {
-                "type": "text",
-                "text": ", so the area ratio is "
-              },
-              {
-                "type": "inline_math",
-                "latex": "4:9"
-              },
-              {
-                "type": "text",
-                "text": "."
-              }
-            ]
-          },
-          {
-            "stage": 2,
-            "content": [
-              {
-                "type": "text",
-                "text": "13 parts make 117 cm²."
-              }
-            ]
-          }
-        ],
-        "solution": [
-          {
-            "position": 1,
-            "content": [
-              {
-                "type": "text",
-                "text": "Area ratio "
-              },
-              {
-                "type": "inline_math",
-                "latex": "4:9"
-              },
-              {
-                "type": "text",
-                "text": "."
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 1
-          },
-          {
-            "position": 2,
-            "content": [
-              {
-                "type": "text",
-                "text": "1 part "
-              },
-              {
-                "type": "inline_math",
-                "latex": "=117\\div13=9"
-              },
-              {
-                "type": "text",
-                "text": "."
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 1
-          },
-          {
-            "position": 3,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "4\\times9=36"
-              }
-            ],
-            "mark_type": "A",
-            "mark_value": 1
-          }
-        ]
-      },
-      {
-        "position": 2,
-        "label": "b",
-        "prompt": [
-          {
-            "type": "text",
-            "text": "The perimeter of the larger pentagon is 45 cm. Find the perimeter of the smaller pentagon, in cm."
-          }
-        ],
-        "marks": 2,
-        "primary_outcome": "2.2",
-        "secondary_outcomes": [],
-        "response": {
-          "type": "numeric",
-          "comparison_mode": "exact_numeric",
-          "canonical_answer": "30",
-          "canonical_latex": "30",
-          "accepted_answers": [],
-          "absolute_tolerance": null,
-          "rounding_precision": null,
-          "unit": {
-            "canonical": "cm",
-            "accepted": [
-              "cm"
-            ],
-            "required": false
-          }
-        },
-        "hints": [
-          {
-            "stage": 1,
-            "content": [
-              {
-                "type": "text",
-                "text": "Perimeters scale like lengths."
-              }
-            ]
-          },
-          {
-            "stage": 2,
-            "content": [
-              {
-                "type": "text",
-                "text": "Multiply by "
-              },
-              {
-                "type": "inline_math",
-                "latex": "\\frac{2}{3}"
-              },
-              {
-                "type": "text",
-                "text": "."
-              }
-            ]
-          }
-        ],
-        "solution": [
-          {
-            "position": 1,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "45\\times\\frac{2}{3}"
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 1
-          },
-          {
-            "position": 2,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "30"
-              }
-            ],
-            "mark_type": "A",
-            "mark_value": 1
-          }
-        ]
-      },
-      {
-        "position": 3,
-        "label": "c",
-        "prompt": [
-          {
-            "type": "text",
-            "text": "A third pentagon is similar to the first two, and its area is equal to the difference between their areas. Find the length of its longest side. Give your answer in the form "
-          },
-          {
-            "type": "inline_math",
-            "latex": "a\\sqrt{b}"
-          },
-          {
-            "type": "text",
-            "text": "."
-          }
-        ],
-        "marks": 3,
-        "primary_outcome": "2.2",
-        "secondary_outcomes": [],
-        "response": {
-          "type": "algebraic_expression",
-          "comparison_mode": "exact_surd",
-          "canonical_expression": "3\\sqrt{5}",
-          "canonical_latex": "3\\sqrt{5}",
-          "variables": [],
-          "domain_constraints": [],
-          "accepted_equivalents": [],
-          "checker_config": {}
-        },
-        "hints": [
-          {
-            "stage": 1,
-            "content": [
-              {
-                "type": "text",
-                "text": "Its area is "
-              },
-              {
-                "type": "inline_math",
-                "latex": "81-36=45"
-              },
-              {
-                "type": "text",
-                "text": " cm². Compare it with the smaller pentagon."
-              }
-            ]
-          },
-          {
-            "stage": 2,
-            "content": [
-              {
-                "type": "text",
-                "text": "The length ratio is "
-              },
-              {
-                "type": "inline_math",
-                "latex": "\\sqrt{\\frac{45}{36}}"
-              },
-              {
-                "type": "text",
-                "text": "."
-              }
-            ]
-          }
-        ],
-        "solution": [
-          {
-            "position": 1,
-            "content": [
-              {
-                "type": "text",
-                "text": "Area "
-              },
-              {
-                "type": "inline_math",
-                "latex": "=45"
-              },
-              {
-                "type": "text",
-                "text": " cm²."
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 1
-          },
-          {
-            "position": 2,
-            "content": [
-              {
-                "type": "text",
-                "text": "Length ratio "
-              },
-              {
-                "type": "inline_math",
-                "latex": "\\sqrt{\\frac{45}{36}}=\\frac{\\sqrt{5}}{2}"
-              },
-              {
-                "type": "text",
-                "text": "."
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 1
-          },
-          {
-            "position": 3,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "6\\times\\frac{\\sqrt{5}}{2}=3\\sqrt{5}"
-              }
-            ],
-            "mark_type": "A",
-            "mark_value": 1
-          }
-        ]
-      }
-    ],
-    "total_marks": 8,
-    "assets": [],
-    "provenance": {
-      "authoring_method": "original_generated",
-      "style_references": [
-        "Approved December maths pilot",
-        "Singapore Sec 2 Express end-of-year paper style (structure only; no items copied)"
-      ],
-      "created_at": "2026-12-15T00:00:00Z",
-      "authored_by": "Claude",
-      "reviewed_at": null,
-      "reviewed_by": null,
-      "review_notes": null
-    }
-  },
-  {
-    "schema_version": "1.0.0",
-    "revision": 1,
-    "stable_key": "g2-l5-768",
-    "bank_key": "g3-sec2-g2-v1",
-    "curriculum_version": "g3_math_v1_draft",
-    "school_level": "secondary_2",
-    "topic_code": "G2",
-    "primary_outcome": "2.3",
-    "title": "Equal angles in a triangle",
-    "difficulty": 5,
-    "calculator_allowed": false,
-    "question_type": "structured",
-    "status": "draft",
-    "stem": [
-      {
-        "type": "text",
-        "text": "In triangle "
+        "text": "Triangle "
       },
       {
         "type": "inline_math",
-        "latex": "ABC"
+        "latex": "OPQ"
       },
       {
         "type": "text",
-        "text": ", "
+        "text": " has a right angle at "
       },
       {
         "type": "inline_math",
-        "latex": "AB=9"
+        "latex": "O"
+      },
+      {
+        "type": "text",
+        "text": ", with "
+      },
+      {
+        "type": "inline_math",
+        "latex": "OP=8"
       },
       {
         "type": "text",
@@ -1298,7 +974,7 @@
       },
       {
         "type": "inline_math",
-        "latex": "AC=12"
+        "latex": "OQ=6"
       },
       {
         "type": "text",
@@ -1306,35 +982,11 @@
       },
       {
         "type": "inline_math",
-        "latex": "BC=10"
+        "latex": "PQ=10"
       },
       {
         "type": "text",
-        "text": " cm. "
-      },
-      {
-        "type": "inline_math",
-        "latex": "D"
-      },
-      {
-        "type": "text",
-        "text": " is the point on "
-      },
-      {
-        "type": "inline_math",
-        "latex": "AC"
-      },
-      {
-        "type": "text",
-        "text": " such that "
-      },
-      {
-        "type": "inline_math",
-        "latex": "\\angle ABD=\\angle ACB"
-      },
-      {
-        "type": "text",
-        "text": "."
+        "text": " cm."
       }
     ],
     "parts": [
@@ -1344,380 +996,49 @@
         "prompt": [
           {
             "type": "text",
-            "text": "Find the length of "
+            "text": "A square has one vertex at "
           },
           {
             "type": "inline_math",
-            "latex": "AD"
+            "latex": "O"
           },
           {
             "type": "text",
-            "text": ", in cm."
+            "text": ", two of its sides along "
+          },
+          {
+            "type": "inline_math",
+            "latex": "OP"
+          },
+          {
+            "type": "text",
+            "text": " and "
+          },
+          {
+            "type": "inline_math",
+            "latex": "OQ"
+          },
+          {
+            "type": "text",
+            "text": ", and the opposite vertex on "
+          },
+          {
+            "type": "inline_math",
+            "latex": "PQ"
+          },
+          {
+            "type": "text",
+            "text": ". Find the length of a side of this square, in cm. Give your answer as a fraction."
           }
         ],
         "marks": 3,
-        "primary_outcome": "2.3",
-        "secondary_outcomes": [],
-        "response": {
-          "type": "numeric",
-          "comparison_mode": "exact_numeric",
-          "canonical_answer": "27/4",
-          "canonical_latex": "27/4",
-          "accepted_answers": [],
-          "absolute_tolerance": null,
-          "rounding_precision": null,
-          "unit": {
-            "canonical": "cm",
-            "accepted": [
-              "cm"
-            ],
-            "required": false
-          }
-        },
-        "hints": [
-          {
-            "stage": 1,
-            "content": [
-              {
-                "type": "text",
-                "text": "Triangles "
-              },
-              {
-                "type": "inline_math",
-                "latex": "ABD"
-              },
-              {
-                "type": "text",
-                "text": " and "
-              },
-              {
-                "type": "inline_math",
-                "latex": "ACB"
-              },
-              {
-                "type": "text",
-                "text": " share the angle at "
-              },
-              {
-                "type": "inline_math",
-                "latex": "A"
-              },
-              {
-                "type": "text",
-                "text": ", and "
-              },
-              {
-                "type": "inline_math",
-                "latex": "\\angle ABD=\\angle ACB"
-              },
-              {
-                "type": "text",
-                "text": ", so they are similar."
-              }
-            ]
-          },
-          {
-            "stage": 2,
-            "content": [
-              {
-                "type": "text",
-                "text": "Match the sides: "
-              },
-              {
-                "type": "inline_math",
-                "latex": "\\frac{AD}{AB}=\\frac{AB}{AC}"
-              },
-              {
-                "type": "text",
-                "text": "."
-              }
-            ]
-          }
-        ],
-        "solution": [
-          {
-            "position": 1,
-            "content": [
-              {
-                "type": "text",
-                "text": "Triangles "
-              },
-              {
-                "type": "inline_math",
-                "latex": "ABD"
-              },
-              {
-                "type": "text",
-                "text": " and "
-              },
-              {
-                "type": "inline_math",
-                "latex": "ACB"
-              },
-              {
-                "type": "text",
-                "text": " are similar."
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 1
-          },
-          {
-            "position": 2,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "\\frac{AD}{9}=\\frac{9}{12}"
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 1
-          },
-          {
-            "position": 3,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "AD=6.75"
-              }
-            ],
-            "mark_type": "A",
-            "mark_value": 1
-          }
-        ]
-      },
-      {
-        "position": 2,
-        "label": "b",
-        "prompt": [
-          {
-            "type": "text",
-            "text": "Find the length of "
-          },
-          {
-            "type": "inline_math",
-            "latex": "DC"
-          },
-          {
-            "type": "text",
-            "text": ", in cm."
-          }
-        ],
-        "marks": 1,
-        "primary_outcome": "2.3",
-        "secondary_outcomes": [],
-        "response": {
-          "type": "numeric",
-          "comparison_mode": "exact_numeric",
-          "canonical_answer": "21/4",
-          "canonical_latex": "21/4",
-          "accepted_answers": [],
-          "absolute_tolerance": null,
-          "rounding_precision": null,
-          "unit": {
-            "canonical": "cm",
-            "accepted": [
-              "cm"
-            ],
-            "required": false
-          }
-        },
-        "hints": [
-          {
-            "stage": 1,
-            "content": [
-              {
-                "type": "inline_math",
-                "latex": "D"
-              },
-              {
-                "type": "text",
-                "text": " is on "
-              },
-              {
-                "type": "inline_math",
-                "latex": "AC"
-              },
-              {
-                "type": "text",
-                "text": "."
-              }
-            ]
-          },
-          {
-            "stage": 2,
-            "content": [
-              {
-                "type": "inline_math",
-                "latex": "DC=AC-AD"
-              },
-              {
-                "type": "text",
-                "text": "."
-              }
-            ]
-          }
-        ],
-        "solution": [
-          {
-            "position": 1,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "12-6.75=5.25"
-              }
-            ],
-            "mark_type": "B",
-            "mark_value": 1
-          }
-        ]
-      },
-      {
-        "position": 3,
-        "label": "c",
-        "prompt": [
-          {
-            "type": "text",
-            "text": "Find the length of "
-          },
-          {
-            "type": "inline_math",
-            "latex": "BD"
-          },
-          {
-            "type": "text",
-            "text": ", in cm."
-          }
-        ],
-        "marks": 2,
-        "primary_outcome": "2.3",
-        "secondary_outcomes": [],
-        "response": {
-          "type": "numeric",
-          "comparison_mode": "exact_numeric",
-          "canonical_answer": "15/2",
-          "canonical_latex": "15/2",
-          "accepted_answers": [],
-          "absolute_tolerance": null,
-          "rounding_precision": null,
-          "unit": {
-            "canonical": "cm",
-            "accepted": [
-              "cm"
-            ],
-            "required": false
-          }
-        },
-        "hints": [
-          {
-            "stage": 1,
-            "content": [
-              {
-                "type": "inline_math",
-                "latex": "BD"
-              },
-              {
-                "type": "text",
-                "text": " in triangle "
-              },
-              {
-                "type": "inline_math",
-                "latex": "ABD"
-              },
-              {
-                "type": "text",
-                "text": " matches "
-              },
-              {
-                "type": "inline_math",
-                "latex": "CB"
-              },
-              {
-                "type": "text",
-                "text": " in triangle "
-              },
-              {
-                "type": "inline_math",
-                "latex": "ACB"
-              },
-              {
-                "type": "text",
-                "text": "."
-              }
-            ]
-          },
-          {
-            "stage": 2,
-            "content": [
-              {
-                "type": "inline_math",
-                "latex": "\\frac{BD}{CB}=\\frac{AB}{AC}"
-              },
-              {
-                "type": "text",
-                "text": "."
-              }
-            ]
-          }
-        ],
-        "solution": [
-          {
-            "position": 1,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "\\frac{BD}{10}=\\frac{9}{12}"
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 1
-          },
-          {
-            "position": 2,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "BD=7.5"
-              }
-            ],
-            "mark_type": "A",
-            "mark_value": 1
-          }
-        ]
-      },
-      {
-        "position": 4,
-        "label": "d",
-        "prompt": [
-          {
-            "type": "text",
-            "text": "Find the area of triangle "
-          },
-          {
-            "type": "inline_math",
-            "latex": "BDC"
-          },
-          {
-            "type": "text",
-            "text": " as a fraction of the area of triangle "
-          },
-          {
-            "type": "inline_math",
-            "latex": "ABC"
-          },
-          {
-            "type": "text",
-            "text": ". Give your answer in its simplest form."
-          }
-        ],
-        "marks": 2,
-        "primary_outcome": "2.5",
+        "primary_outcome": "2.2",
         "secondary_outcomes": [],
         "response": {
           "type": "algebraic_expression",
           "comparison_mode": "symbolic_equivalence",
-          "canonical_expression": "7/16",
-          "canonical_latex": "\\frac{7}{16}",
+          "canonical_expression": "24/7",
+          "canonical_latex": "24/7",
           "variables": [],
           "domain_constraints": [],
           "accepted_equivalents": [],
@@ -1731,27 +1052,11 @@
             "content": [
               {
                 "type": "text",
-                "text": "The area of triangle "
+                "text": "Above the square there is a small triangle similar to "
               },
               {
                 "type": "inline_math",
-                "latex": "ABD"
-              },
-              {
-                "type": "text",
-                "text": " is "
-              },
-              {
-                "type": "inline_math",
-                "latex": "\\left(\\frac{9}{12}\\right)^2"
-              },
-              {
-                "type": "text",
-                "text": " of the area of triangle "
-              },
-              {
-                "type": "inline_math",
-                "latex": "ACB"
+                "latex": "OPQ"
               },
               {
                 "type": "text",
@@ -1764,19 +1069,43 @@
             "content": [
               {
                 "type": "text",
-                "text": "Triangle "
+                "text": "With side "
               },
               {
                 "type": "inline_math",
-                "latex": "BDC"
+                "latex": "s"
               },
               {
                 "type": "text",
-                "text": " is the rest of triangle "
+                "text": ", the triangle at "
               },
               {
                 "type": "inline_math",
-                "latex": "ABC"
+                "latex": "Q"
+              },
+              {
+                "type": "text",
+                "text": " has legs "
+              },
+              {
+                "type": "inline_math",
+                "latex": "s"
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "6-s"
+              },
+              {
+                "type": "text",
+                "text": ", in the same ratio as "
+              },
+              {
+                "type": "inline_math",
+                "latex": "8:6"
               },
               {
                 "type": "text",
@@ -1790,8 +1119,40 @@
             "position": 1,
             "content": [
               {
-                "type": "display_math",
-                "latex": "\\left(\\frac{3}{4}\\right)^2=\\frac{9}{16}"
+                "type": "text",
+                "text": "The triangle at "
+              },
+              {
+                "type": "inline_math",
+                "latex": "Q"
+              },
+              {
+                "type": "text",
+                "text": " has legs "
+              },
+              {
+                "type": "inline_math",
+                "latex": "s"
+              },
+              {
+                "type": "text",
+                "text": " (across) and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "6-s"
+              },
+              {
+                "type": "text",
+                "text": " (up), and is similar to "
+              },
+              {
+                "type": "inline_math",
+                "latex": "OPQ"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ],
             "mark_type": "M",
@@ -1802,7 +1163,383 @@
             "content": [
               {
                 "type": "display_math",
-                "latex": "1-\\frac{9}{16}=\\frac{7}{16}"
+                "latex": "\\frac{6-s}{s}=\\frac{6}{8}\\;\\Rightarrow\\;24-4s=3s"
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 3,
+            "content": [
+              {
+                "type": "display_math",
+                "latex": "s=\\frac{24}{7}"
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
+      },
+      {
+        "position": 2,
+        "label": "b",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "The square in part (a) leaves two small triangles, one at "
+          },
+          {
+            "type": "inline_math",
+            "latex": "P"
+          },
+          {
+            "type": "text",
+            "text": " and one at "
+          },
+          {
+            "type": "inline_math",
+            "latex": "Q"
+          },
+          {
+            "type": "text",
+            "text": ". Find the area of the triangle at "
+          },
+          {
+            "type": "inline_math",
+            "latex": "P"
+          },
+          {
+            "type": "text",
+            "text": " as a fraction of the area of the triangle at "
+          },
+          {
+            "type": "inline_math",
+            "latex": "Q"
+          },
+          {
+            "type": "text",
+            "text": "."
+          }
+        ],
+        "marks": 2,
+        "primary_outcome": "2.2",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "algebraic_expression",
+          "comparison_mode": "symbolic_equivalence",
+          "canonical_expression": "16/9",
+          "canonical_latex": "16/9",
+          "variables": [],
+          "domain_constraints": [],
+          "accepted_equivalents": [],
+          "checker_config": {
+            "form": "simplest_fraction"
+          }
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Both small triangles are similar to "
+              },
+              {
+                "type": "inline_math",
+                "latex": "OPQ"
+              },
+              {
+                "type": "text",
+                "text": ". Which sides of the two triangles correspond?"
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "The side of the square is the shorter leg of the triangle at "
+              },
+              {
+                "type": "inline_math",
+                "latex": "P"
+              },
+              {
+                "type": "text",
+                "text": " and the longer leg of the triangle at "
+              },
+              {
+                "type": "inline_math",
+                "latex": "Q"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "The square's side "
+              },
+              {
+                "type": "inline_math",
+                "latex": "s"
+              },
+              {
+                "type": "text",
+                "text": " is the side of the triangle at "
+              },
+              {
+                "type": "inline_math",
+                "latex": "P"
+              },
+              {
+                "type": "text",
+                "text": " matching "
+              },
+              {
+                "type": "inline_math",
+                "latex": "OQ=6"
+              },
+              {
+                "type": "text",
+                "text": " and the side of the triangle at "
+              },
+              {
+                "type": "inline_math",
+                "latex": "Q"
+              },
+              {
+                "type": "text",
+                "text": " matching "
+              },
+              {
+                "type": "inline_math",
+                "latex": "OP=8"
+              },
+              {
+                "type": "text",
+                "text": ", so the length ratio is "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\frac{8}{6}=\\frac{4}{3}"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "display_math",
+                "latex": "\\left(\\frac{4}{3}\\right)^2=\\frac{16}{9}"
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
+      },
+      {
+        "position": 3,
+        "label": "c",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "A different square has one side lying along "
+          },
+          {
+            "type": "inline_math",
+            "latex": "PQ"
+          },
+          {
+            "type": "text",
+            "text": ", and its other two vertices on "
+          },
+          {
+            "type": "inline_math",
+            "latex": "OP"
+          },
+          {
+            "type": "text",
+            "text": " and "
+          },
+          {
+            "type": "inline_math",
+            "latex": "OQ"
+          },
+          {
+            "type": "text",
+            "text": ". Find the length of a side of this square, in cm. Give your answer as a fraction."
+          }
+        ],
+        "marks": 3,
+        "primary_outcome": "2.2",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "algebraic_expression",
+          "comparison_mode": "symbolic_equivalence",
+          "canonical_expression": "120/37",
+          "canonical_latex": "120/37",
+          "variables": [],
+          "domain_constraints": [],
+          "accepted_equivalents": [],
+          "checker_config": {
+            "form": "simplest_fraction"
+          }
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Find the height of triangle "
+              },
+              {
+                "type": "inline_math",
+                "latex": "OPQ"
+              },
+              {
+                "type": "text",
+                "text": " from "
+              },
+              {
+                "type": "inline_math",
+                "latex": "O"
+              },
+              {
+                "type": "text",
+                "text": " to "
+              },
+              {
+                "type": "inline_math",
+                "latex": "PQ"
+              },
+              {
+                "type": "text",
+                "text": " first."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "The triangle above the square, with the top side of the square as its base, is similar to "
+              },
+              {
+                "type": "inline_math",
+                "latex": "OPQ"
+              },
+              {
+                "type": "text",
+                "text": " with base "
+              },
+              {
+                "type": "inline_math",
+                "latex": "PQ"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Height from "
+              },
+              {
+                "type": "inline_math",
+                "latex": "O"
+              },
+              {
+                "type": "text",
+                "text": " to "
+              },
+              {
+                "type": "inline_math",
+                "latex": "PQ"
+              },
+              {
+                "type": "text",
+                "text": ": "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\frac{6\\times8}{10}=4.8"
+              },
+              {
+                "type": "text",
+                "text": " cm."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "The small triangle above the square has base "
+              },
+              {
+                "type": "inline_math",
+                "latex": "s"
+              },
+              {
+                "type": "text",
+                "text": " and height "
+              },
+              {
+                "type": "inline_math",
+                "latex": "4.8-s"
+              },
+              {
+                "type": "text",
+                "text": ": "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\frac{s}{10}=\\frac{4.8-s}{4.8}"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 3,
+            "content": [
+              {
+                "type": "display_math",
+                "latex": "4.8s=48-10s,\\quad s=\\frac{48}{14.8}=\\frac{120}{37}"
               }
             ],
             "mark_type": "A",
@@ -1823,7 +1560,328 @@
       "authored_by": "Claude",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": null
+      "review_notes": "Rewritten on 20 Dec 2026 (stage 3); difficulty 4 after independent audit; needs re-approval before publishing again."
+    }
+  },
+  {
+    "schema_version": "1.0.0",
+    "revision": 1,
+    "stable_key": "g2-l5-768",
+    "bank_key": "g3-sec2-g2-v1",
+    "curriculum_version": "g3_math_v1_draft",
+    "school_level": "secondary_2",
+    "topic_code": "G2",
+    "primary_outcome": "2.3",
+    "title": "Seeing yourself in a mirror",
+    "difficulty": 4,
+    "calculator_allowed": false,
+    "question_type": "structured",
+    "status": "draft",
+    "stem": [
+      {
+        "type": "text",
+        "text": "Mei is 160 cm tall and her eyes are 150 cm above the floor. She stands upright 2 m in front of a flat mirror fixed to a vertical wall. Light from a point of her body hits the mirror and reflects to her eyes, and the light makes the same angle with the mirror on the way in as on the way out."
+      }
+    ],
+    "parts": [
+      {
+        "position": 1,
+        "label": "a",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "Find the height above the floor of the lowest point of the mirror that she needs in order to see her feet, in cm."
+          }
+        ],
+        "marks": 3,
+        "primary_outcome": "2.3",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "75",
+          "canonical_latex": "75",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": null
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Draw the light from her feet to the mirror and on to her eyes. Two right-angled triangles meet at the point on the mirror."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "The triangles are similar, and both have a horizontal side of 2 m."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Let the light hit the mirror "
+              },
+              {
+                "type": "inline_math",
+                "latex": "m"
+              },
+              {
+                "type": "text",
+                "text": " cm above the floor. The triangle below (feet, foot of the wall, mirror point) and the triangle above (mirror point, eye level on the wall, eyes) have equal angles at the mirror, so they are similar."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Both have a horizontal side of 2 m, so they are congruent: "
+              },
+              {
+                "type": "inline_math",
+                "latex": "m=150-m"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 3,
+            "content": [
+              {
+                "type": "display_math",
+                "latex": "m=75"
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
+      },
+      {
+        "position": 2,
+        "label": "b",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "Find the height above the floor of the highest point of the mirror that she needs in order to see the top of her head, in cm."
+          }
+        ],
+        "marks": 1,
+        "primary_outcome": "2.3",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "155",
+          "canonical_latex": "155",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": null
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Use the same idea as in part (a)."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "The light meets the mirror halfway between her eyes and the top of her head."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "display_math",
+                "latex": "\\frac{150+160}{2}=155"
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
+      },
+      {
+        "position": 3,
+        "label": "c",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "Find the shortest length of mirror in which she can see the whole of her body, in cm."
+          }
+        ],
+        "marks": 2,
+        "primary_outcome": "2.3",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "80",
+          "canonical_latex": "80",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": null
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Use parts (a) and (b)."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "The mirror must run from 75 cm to 155 cm."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "The mirror must reach from 75 cm up to 155 cm."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "display_math",
+                "latex": "155-75=80"
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
+      },
+      {
+        "position": 4,
+        "label": "d",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "She steps back so that she is 3 m from the mirror. Find the shortest length of mirror in which she can now see the whole of her body, in cm."
+          }
+        ],
+        "marks": 2,
+        "primary_outcome": "2.5",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "80",
+          "canonical_latex": "80",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": null
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "In part (a), did the distance of 2 m affect the answer?"
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "The two triangles always have equal horizontal sides."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "The two similar triangles still have equal horizontal sides (3 m each), so the light still meets the mirror halfway in height."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "The mirror is still 75 cm to 155 cm: 80 cm."
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
+      }
+    ],
+    "total_marks": 8,
+    "assets": [],
+    "provenance": {
+      "authoring_method": "original_generated",
+      "style_references": [
+        "Approved December maths pilot",
+        "Singapore Sec 2 Express end-of-year paper style (structure only; no items copied)"
+      ],
+      "created_at": "2026-12-15T00:00:00Z",
+      "authored_by": "Claude",
+      "reviewed_at": null,
+      "reviewed_by": null,
+      "review_notes": "Rewritten on 20 Dec 2026 (stage 3); difficulty 4 after independent audit; needs re-approval before publishing again."
     }
   },
   {
@@ -2101,8 +2159,8 @@
     "school_level": "secondary_2",
     "topic_code": "G2",
     "primary_outcome": "2.4",
-    "title": "Enlarging from an outside centre",
-    "difficulty": 4,
+    "title": "Three reductions of one triangle",
+    "difficulty": 5,
     "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
@@ -2117,43 +2175,35 @@
       },
       {
         "type": "text",
-        "text": " has vertices "
+        "text": " has an area of 144 cm². It is reduced three times with the same scale factor: once with centre "
       },
       {
         "type": "inline_math",
-        "latex": "A(1,1)"
+        "latex": "A"
       },
       {
         "type": "text",
-        "text": ", "
+        "text": ", once with centre "
       },
       {
         "type": "inline_math",
-        "latex": "B(5,1)"
+        "latex": "B"
       },
       {
         "type": "text",
-        "text": " and "
+        "text": " and once with centre "
       },
       {
         "type": "inline_math",
-        "latex": "C(1,4)"
+        "latex": "C"
       },
       {
         "type": "text",
-        "text": ". It is enlarged with centre "
+        "text": ". This gives three smaller triangles inside "
       },
       {
         "type": "inline_math",
-        "latex": "(-1,-2)"
-      },
-      {
-        "type": "text",
-        "text": " and scale factor 2 to give triangle "
-      },
-      {
-        "type": "inline_math",
-        "latex": "A'B'C'"
+        "latex": "ABC"
       },
       {
         "type": "text",
@@ -2167,23 +2217,23 @@
         "prompt": [
           {
             "type": "text",
-            "text": "Find the "
+            "text": "The scale factor is "
           },
           {
             "type": "inline_math",
-            "latex": "y"
+            "latex": "\\frac{1}{2}"
           },
           {
             "type": "text",
-            "text": "-coordinate of "
+            "text": ". Find the area of the part of triangle "
           },
           {
             "type": "inline_math",
-            "latex": "C'"
+            "latex": "ABC"
           },
           {
             "type": "text",
-            "text": "."
+            "text": " that is covered by none of the three smaller triangles, in cm²."
           }
         ],
         "marks": 2,
@@ -2192,8 +2242,8 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "10",
-          "canonical_latex": "10",
+          "canonical_answer": "36",
+          "canonical_latex": "36",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
@@ -2205,15 +2255,15 @@
             "content": [
               {
                 "type": "text",
-                "text": "From the centre to "
+                "text": "Each smaller triangle has a vertex at a vertex of "
               },
               {
                 "type": "inline_math",
-                "latex": "C"
+                "latex": "ABC"
               },
               {
                 "type": "text",
-                "text": " is 2 across and 6 up."
+                "text": " and reaches the midpoints of two sides."
               }
             ]
           },
@@ -2222,7 +2272,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Double this and add it to the centre."
+                "text": "The three triangles do not overlap. What area does each have?"
               }
             ]
           }
@@ -2233,15 +2283,15 @@
             "content": [
               {
                 "type": "text",
-                "text": "Centre to "
+                "text": "Each smaller triangle has area "
               },
               {
                 "type": "inline_math",
-                "latex": "C'"
+                "latex": "\\left(\\frac{1}{2}\\right)^2\\times144=36"
               },
               {
                 "type": "text",
-                "text": ": 4 across and 12 up."
+                "text": " cm², and they meet only at the midpoints of the sides."
               }
             ],
             "mark_type": "M",
@@ -2251,20 +2301,8 @@
             "position": 2,
             "content": [
               {
-                "type": "inline_math",
-                "latex": "C'=(3,10)"
-              },
-              {
-                "type": "text",
-                "text": ", so the "
-              },
-              {
-                "type": "inline_math",
-                "latex": "y"
-              },
-              {
-                "type": "text",
-                "text": "-coordinate is 10."
+                "type": "display_math",
+                "latex": "144-3\\times36=36"
               }
             ],
             "mark_type": "A",
@@ -2278,15 +2316,31 @@
         "prompt": [
           {
             "type": "text",
-            "text": "Find the area of triangle "
+            "text": "The scale factor is "
           },
           {
             "type": "inline_math",
-            "latex": "A'B'C'"
+            "latex": "\\frac{2}{3}"
           },
           {
             "type": "text",
-            "text": "."
+            "text": " instead. Find the area of the region covered by both the triangle reduced with centre "
+          },
+          {
+            "type": "inline_math",
+            "latex": "A"
+          },
+          {
+            "type": "text",
+            "text": " and the triangle reduced with centre "
+          },
+          {
+            "type": "inline_math",
+            "latex": "B"
+          },
+          {
+            "type": "text",
+            "text": ", in cm²."
           }
         ],
         "marks": 2,
@@ -2295,8 +2349,8 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "24",
-          "canonical_latex": "24",
+          "canonical_answer": "16",
+          "canonical_latex": "16",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
@@ -2308,15 +2362,15 @@
             "content": [
               {
                 "type": "text",
-                "text": "Triangle "
+                "text": "Along "
               },
               {
                 "type": "inline_math",
-                "latex": "ABC"
+                "latex": "AB"
               },
               {
                 "type": "text",
-                "text": " has a right angle at "
+                "text": ", the first triangle covers the part from "
               },
               {
                 "type": "inline_math",
@@ -2324,23 +2378,47 @@
               },
               {
                 "type": "text",
-                "text": ", with "
+                "text": " to "
               },
               {
                 "type": "inline_math",
-                "latex": "AB=4"
+                "latex": "\\frac{2}{3}"
               },
               {
                 "type": "text",
-                "text": " and "
+                "text": " of the way to "
               },
               {
                 "type": "inline_math",
-                "latex": "AC=3"
+                "latex": "B"
               },
               {
                 "type": "text",
-                "text": "."
+                "text": "; the second covers from "
+              },
+              {
+                "type": "inline_math",
+                "latex": "B"
+              },
+              {
+                "type": "text",
+                "text": " to "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\frac{2}{3}"
+              },
+              {
+                "type": "text",
+                "text": " of the way to "
+              },
+              {
+                "type": "inline_math",
+                "latex": "A"
+              },
+              {
+                "type": "text",
+                "text": ". How long is the shared part?"
               }
             ]
           },
@@ -2349,7 +2427,39 @@
             "content": [
               {
                 "type": "text",
-                "text": "Areas scale by the square of the scale factor."
+                "text": "The overlap is a triangle on "
+              },
+              {
+                "type": "inline_math",
+                "latex": "AB"
+              },
+              {
+                "type": "text",
+                "text": " with its other sides parallel to "
+              },
+              {
+                "type": "inline_math",
+                "latex": "AC"
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "BC"
+              },
+              {
+                "type": "text",
+                "text": ", so it is similar to "
+              },
+              {
+                "type": "inline_math",
+                "latex": "ABC"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ]
           }
@@ -2360,11 +2470,43 @@
             "content": [
               {
                 "type": "text",
-                "text": "Area of "
+                "text": "Along "
               },
               {
                 "type": "inline_math",
-                "latex": "ABC=\\frac{1}{2}\\times4\\times3=6"
+                "latex": "AB"
+              },
+              {
+                "type": "text",
+                "text": " the two triangles share the middle third. The overlap is bounded by this piece and by sides parallel to "
+              },
+              {
+                "type": "inline_math",
+                "latex": "BC"
+              },
+              {
+                "type": "text",
+                "text": " and to "
+              },
+              {
+                "type": "inline_math",
+                "latex": "AC"
+              },
+              {
+                "type": "text",
+                "text": ", so it is similar to "
+              },
+              {
+                "type": "inline_math",
+                "latex": "ABC"
+              },
+              {
+                "type": "text",
+                "text": " with scale factor "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\frac{1}{3}"
               },
               {
                 "type": "text",
@@ -2379,7 +2521,7 @@
             "content": [
               {
                 "type": "display_math",
-                "latex": "6\\times4=24"
+                "latex": "\\left(\\frac{1}{3}\\right)^2\\times144=16"
               }
             ],
             "mark_type": "A",
@@ -2393,15 +2535,15 @@
         "prompt": [
           {
             "type": "text",
-            "text": "A different enlargement of triangle "
+            "text": "The scale factor is "
           },
           {
             "type": "inline_math",
-            "latex": "ABC"
+            "latex": "\\frac{3}{4}"
           },
           {
             "type": "text",
-            "text": ", with the same centre, gives a triangle of area 13.5. Find its scale factor."
+            "text": " instead. Find the area of the region covered by all three smaller triangles, in cm²."
           }
         ],
         "marks": 2,
@@ -2410,8 +2552,8 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "3/2",
-          "canonical_latex": "3/2",
+          "canonical_answer": "9",
+          "canonical_latex": "9",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
@@ -2423,15 +2565,47 @@
             "content": [
               {
                 "type": "text",
-                "text": "Area factor "
+                "text": "The triangle reduced with centre "
               },
               {
                 "type": "inline_math",
-                "latex": "=13.5\\div6"
+                "latex": "A"
               },
               {
                 "type": "text",
-                "text": "."
+                "text": " covers the part of "
+              },
+              {
+                "type": "inline_math",
+                "latex": "ABC"
+              },
+              {
+                "type": "text",
+                "text": " whose distance from "
+              },
+              {
+                "type": "inline_math",
+                "latex": "BC"
+              },
+              {
+                "type": "text",
+                "text": " is at least "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\frac{1}{4}"
+              },
+              {
+                "type": "text",
+                "text": " of the height from "
+              },
+              {
+                "type": "inline_math",
+                "latex": "A"
+              },
+              {
+                "type": "text",
+                "text": ". Describe the other two in the same way."
               }
             ]
           },
@@ -2440,7 +2614,23 @@
             "content": [
               {
                 "type": "text",
-                "text": "The scale factor is the square root of the area factor."
+                "text": "The region is bounded by three lines, each parallel to a side of "
+              },
+              {
+                "type": "inline_math",
+                "latex": "ABC"
+              },
+              {
+                "type": "text",
+                "text": " at "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\frac{1}{4}"
+              },
+              {
+                "type": "text",
+                "text": " of the height from it. Along any line parallel to a side, how much is left in the middle?"
               }
             ]
           }
@@ -2450,8 +2640,32 @@
             "position": 1,
             "content": [
               {
-                "type": "display_math",
-                "latex": "\\frac{13.5}{6}=2.25"
+                "type": "text",
+                "text": "The region covered by all three is bounded by lines parallel to the three sides, each cutting off "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\frac{1}{4}"
+              },
+              {
+                "type": "text",
+                "text": " of the matching height. It is a triangle similar to "
+              },
+              {
+                "type": "inline_math",
+                "latex": "ABC"
+              },
+              {
+                "type": "text",
+                "text": " (upside down), with scale factor "
+              },
+              {
+                "type": "inline_math",
+                "latex": "1-3\\times\\frac{1}{4}=\\frac{1}{4}"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ],
             "mark_type": "M",
@@ -2462,7 +2676,7 @@
             "content": [
               {
                 "type": "display_math",
-                "latex": "k=1.5"
+                "latex": "\\left(\\frac{1}{4}\\right)^2\\times144=9"
               }
             ],
             "mark_type": "A",
@@ -2483,7 +2697,7 @@
       "authored_by": "Claude",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": null
+      "review_notes": "Rewritten on 20 Dec 2026 (stage 3); difficulty 5 after independent audit; needs re-approval before publishing again."
     }
   },
   {
@@ -2709,19 +2923,19 @@
     "school_level": "secondary_2",
     "topic_code": "G2",
     "primary_outcome": "2.5",
-    "title": "A rectangle in a triangle",
-    "difficulty": 5,
+    "title": "Folding a corner onto a corner",
+    "difficulty": 4,
     "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
     "stem": [
       {
         "type": "text",
-        "text": "Triangle "
+        "text": "A paper triangle "
       },
       {
         "type": "inline_math",
-        "latex": "OPQ"
+        "latex": "ABC"
       },
       {
         "type": "text",
@@ -2729,7 +2943,7 @@
       },
       {
         "type": "inline_math",
-        "latex": "O"
+        "latex": "C"
       },
       {
         "type": "text",
@@ -2737,39 +2951,55 @@
       },
       {
         "type": "inline_math",
-        "latex": "OP=8"
+        "latex": "AC=6"
       },
       {
         "type": "text",
-        "text": " cm along the ground and "
+        "text": " cm, "
       },
       {
         "type": "inline_math",
-        "latex": "OQ=6"
+        "latex": "BC=8"
       },
       {
         "type": "text",
-        "text": " cm upright. A rectangle has one corner at "
+        "text": " cm and "
       },
       {
         "type": "inline_math",
-        "latex": "O"
+        "latex": "AB=10"
       },
       {
         "type": "text",
-        "text": ", sides "
+        "text": " cm. It is folded along a straight line so that "
       },
       {
         "type": "inline_math",
-        "latex": "x"
+        "latex": "A"
       },
       {
         "type": "text",
-        "text": " cm along "
+        "text": " lands exactly on "
       },
       {
         "type": "inline_math",
-        "latex": "OP"
+        "latex": "B"
+      },
+      {
+        "type": "text",
+        "text": ". The fold line meets "
+      },
+      {
+        "type": "inline_math",
+        "latex": "AB"
+      },
+      {
+        "type": "text",
+        "text": " at "
+      },
+      {
+        "type": "inline_math",
+        "latex": "M"
       },
       {
         "type": "text",
@@ -2777,23 +3007,15 @@
       },
       {
         "type": "inline_math",
-        "latex": "y"
+        "latex": "BC"
       },
       {
         "type": "text",
-        "text": " cm along "
+        "text": " at "
       },
       {
         "type": "inline_math",
-        "latex": "OQ"
-      },
-      {
-        "type": "text",
-        "text": ", and its opposite corner on "
-      },
-      {
-        "type": "inline_math",
-        "latex": "PQ"
+        "latex": "N"
       },
       {
         "type": "text",
@@ -2807,265 +3029,25 @@
         "prompt": [
           {
             "type": "text",
-            "text": "Find "
+            "text": "Find the length of the fold line "
           },
           {
             "type": "inline_math",
-            "latex": "y"
+            "latex": "MN"
           },
           {
             "type": "text",
-            "text": " when "
-          },
-          {
-            "type": "inline_math",
-            "latex": "x=4"
-          },
-          {
-            "type": "text",
-            "text": "."
+            "text": ", in cm. Give your answer as a fraction."
           }
         ],
         "marks": 3,
         "primary_outcome": "2.3",
         "secondary_outcomes": [],
         "response": {
-          "type": "numeric",
-          "comparison_mode": "exact_numeric",
-          "canonical_answer": "3",
-          "canonical_latex": "3",
-          "accepted_answers": [],
-          "absolute_tolerance": null,
-          "rounding_precision": null,
-          "unit": {
-            "canonical": "cm",
-            "accepted": [
-              "cm"
-            ],
-            "required": false
-          }
-        },
-        "hints": [
-          {
-            "stage": 1,
-            "content": [
-              {
-                "type": "text",
-                "text": "The small triangle above the rectangle is similar to triangle "
-              },
-              {
-                "type": "inline_math",
-                "latex": "OPQ"
-              },
-              {
-                "type": "text",
-                "text": "."
-              }
-            ]
-          },
-          {
-            "stage": 2,
-            "content": [
-              {
-                "type": "text",
-                "text": "Its sides are "
-              },
-              {
-                "type": "inline_math",
-                "latex": "x"
-              },
-              {
-                "type": "text",
-                "text": " across and "
-              },
-              {
-                "type": "inline_math",
-                "latex": "6-y"
-              },
-              {
-                "type": "text",
-                "text": " up, so "
-              },
-              {
-                "type": "inline_math",
-                "latex": "\\frac{6-y}{x}=\\frac{6}{8}"
-              },
-              {
-                "type": "text",
-                "text": "."
-              }
-            ]
-          }
-        ],
-        "solution": [
-          {
-            "position": 1,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "\\frac{6-y}{x}=\\frac{6}{8}"
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 1
-          },
-          {
-            "position": 2,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "y=6-\\frac{3}{4}x"
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 1
-          },
-          {
-            "position": 3,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "y=6-3=3"
-              }
-            ],
-            "mark_type": "A",
-            "mark_value": 1
-          }
-        ]
-      },
-      {
-        "position": 2,
-        "label": "b",
-        "prompt": [
-          {
-            "type": "text",
-            "text": "Find the greatest possible area of the rectangle, in cm²."
-          }
-        ],
-        "marks": 3,
-        "primary_outcome": "2.5",
-        "secondary_outcomes": [],
-        "response": {
-          "type": "numeric",
-          "comparison_mode": "exact_numeric",
-          "canonical_answer": "12",
-          "canonical_latex": "12",
-          "accepted_answers": [],
-          "absolute_tolerance": null,
-          "rounding_precision": null,
-          "unit": {
-            "canonical": "cm²",
-            "accepted": [
-              "cm²"
-            ],
-            "required": false
-          }
-        },
-        "hints": [
-          {
-            "stage": 1,
-            "content": [
-              {
-                "type": "text",
-                "text": "The area is "
-              },
-              {
-                "type": "inline_math",
-                "latex": "x\\left(6-\\frac{3}{4}x\\right)"
-              },
-              {
-                "type": "text",
-                "text": "."
-              }
-            ]
-          },
-          {
-            "stage": 2,
-            "content": [
-              {
-                "type": "text",
-                "text": "This quadratic is 0 when "
-              },
-              {
-                "type": "inline_math",
-                "latex": "x=0"
-              },
-              {
-                "type": "text",
-                "text": " and when "
-              },
-              {
-                "type": "inline_math",
-                "latex": "x=8"
-              },
-              {
-                "type": "text",
-                "text": "; its greatest value is halfway between."
-              }
-            ]
-          }
-        ],
-        "solution": [
-          {
-            "position": 1,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "A=6x-\\frac{3}{4}x^2"
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 1
-          },
-          {
-            "position": 2,
-            "content": [
-              {
-                "type": "text",
-                "text": "Greatest at "
-              },
-              {
-                "type": "inline_math",
-                "latex": "x=4"
-              },
-              {
-                "type": "text",
-                "text": "."
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 1
-          },
-          {
-            "position": 3,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "4\\times3=12"
-              }
-            ],
-            "mark_type": "A",
-            "mark_value": 1
-          }
-        ]
-      },
-      {
-        "position": 3,
-        "label": "c",
-        "prompt": [
-          {
-            "type": "text",
-            "text": "The rectangle is a square. Find the length of its side, in cm. Give your answer as a fraction."
-          }
-        ],
-        "marks": 2,
-        "primary_outcome": "2.5",
-        "secondary_outcomes": [],
-        "response": {
           "type": "algebraic_expression",
           "comparison_mode": "symbolic_equivalence",
-          "canonical_expression": "24/7",
-          "canonical_latex": "\\frac{24}{7}",
+          "canonical_expression": "15/4",
+          "canonical_latex": "15/4",
           "variables": [],
           "domain_constraints": [],
           "accepted_equivalents": [],
@@ -3079,11 +3061,371 @@
             "content": [
               {
                 "type": "text",
-                "text": "A square has "
+                "text": "Where is "
               },
               {
                 "type": "inline_math",
-                "latex": "x=y"
+                "latex": "M"
+              },
+              {
+                "type": "text",
+                "text": ", and what angle does the fold line make with "
+              },
+              {
+                "type": "inline_math",
+                "latex": "AB"
+              },
+              {
+                "type": "text",
+                "text": "?"
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "inline_math",
+                "latex": "M"
+              },
+              {
+                "type": "text",
+                "text": " is the midpoint of "
+              },
+              {
+                "type": "inline_math",
+                "latex": "AB"
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "MN\\perp AB"
+              },
+              {
+                "type": "text",
+                "text": ". Triangle "
+              },
+              {
+                "type": "inline_math",
+                "latex": "BMN"
+              },
+              {
+                "type": "text",
+                "text": " is similar to triangle "
+              },
+              {
+                "type": "inline_math",
+                "latex": "BCA"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "inline_math",
+                "latex": "A"
+              },
+              {
+                "type": "text",
+                "text": " lands on "
+              },
+              {
+                "type": "inline_math",
+                "latex": "B"
+              },
+              {
+                "type": "text",
+                "text": ", so the fold line is the perpendicular bisector of "
+              },
+              {
+                "type": "inline_math",
+                "latex": "AB"
+              },
+              {
+                "type": "text",
+                "text": ": "
+              },
+              {
+                "type": "inline_math",
+                "latex": "BM=5"
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\angle BMN=90^\\circ"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Triangles "
+              },
+              {
+                "type": "inline_math",
+                "latex": "BMN"
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "BCA"
+              },
+              {
+                "type": "text",
+                "text": " share "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\angle B"
+              },
+              {
+                "type": "text",
+                "text": " and have a right angle, so they are similar: "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\frac{MN}{CA}=\\frac{BM}{BC}"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 3,
+            "content": [
+              {
+                "type": "display_math",
+                "latex": "MN=6\\times\\frac{5}{8}=\\frac{15}{4}"
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
+      },
+      {
+        "position": 2,
+        "label": "b",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "After folding, find the area of the shape that the paper covers, in cm². Give your answer as a fraction."
+          }
+        ],
+        "marks": 3,
+        "primary_outcome": "2.5",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "algebraic_expression",
+          "comparison_mode": "symbolic_equivalence",
+          "canonical_expression": "117/8",
+          "canonical_latex": "117/8",
+          "variables": [],
+          "domain_constraints": [],
+          "accepted_equivalents": [],
+          "checker_config": {
+            "form": "simplest_fraction"
+          }
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "After folding, does triangle "
+              },
+              {
+                "type": "inline_math",
+                "latex": "BMN"
+              },
+              {
+                "type": "text",
+                "text": " stick out from under the folded part?"
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "The folded part "
+              },
+              {
+                "type": "inline_math",
+                "latex": "AMNC"
+              },
+              {
+                "type": "text",
+                "text": " lands exactly on top of triangle "
+              },
+              {
+                "type": "inline_math",
+                "latex": "BMN"
+              },
+              {
+                "type": "text",
+                "text": " and more, so the shape has the area of "
+              },
+              {
+                "type": "inline_math",
+                "latex": "AMNC"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Triangle "
+              },
+              {
+                "type": "inline_math",
+                "latex": "AMN"
+              },
+              {
+                "type": "text",
+                "text": " folds exactly onto triangle "
+              },
+              {
+                "type": "inline_math",
+                "latex": "BMN"
+              },
+              {
+                "type": "text",
+                "text": ", so the paper covers the folded image of "
+              },
+              {
+                "type": "inline_math",
+                "latex": "AMNC"
+              },
+              {
+                "type": "text",
+                "text": ", which has the same area as "
+              },
+              {
+                "type": "inline_math",
+                "latex": "AMNC"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Area of "
+              },
+              {
+                "type": "inline_math",
+                "latex": "BMN=\\frac{1}{2}\\times5\\times\\frac{15}{4}=\\frac{75}{8}"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 3,
+            "content": [
+              {
+                "type": "display_math",
+                "latex": "24-\\frac{75}{8}=\\frac{117}{8}"
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
+      },
+      {
+        "position": 3,
+        "label": "c",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "Find the length of "
+          },
+          {
+            "type": "inline_math",
+            "latex": "CN"
+          },
+          {
+            "type": "text",
+            "text": ", in cm. Give your answer as a fraction."
+          }
+        ],
+        "marks": 2,
+        "primary_outcome": "2.5",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "algebraic_expression",
+          "comparison_mode": "symbolic_equivalence",
+          "canonical_expression": "7/4",
+          "canonical_latex": "7/4",
+          "variables": [],
+          "domain_constraints": [],
+          "accepted_equivalents": [],
+          "checker_config": {
+            "form": "simplest_fraction"
+          }
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Use the similar triangles from part (a) to find "
+              },
+              {
+                "type": "inline_math",
+                "latex": "BN"
               },
               {
                 "type": "text",
@@ -3095,12 +3437,8 @@
             "stage": 2,
             "content": [
               {
-                "type": "text",
-                "text": "Solve "
-              },
-              {
                 "type": "inline_math",
-                "latex": "x=6-\\frac{3}{4}x"
+                "latex": "\\frac{BN}{BA}=\\frac{BM}{BC}"
               },
               {
                 "type": "text",
@@ -3115,7 +3453,7 @@
             "content": [
               {
                 "type": "display_math",
-                "latex": "\\frac{7}{4}x=6"
+                "latex": "BN=10\\times\\frac{5}{8}=\\frac{25}{4}"
               }
             ],
             "mark_type": "M",
@@ -3126,7 +3464,7 @@
             "content": [
               {
                 "type": "display_math",
-                "latex": "x=\\frac{24}{7}"
+                "latex": "CN=8-\\frac{25}{4}=\\frac{7}{4}"
               }
             ],
             "mark_type": "A",
@@ -3147,7 +3485,7 @@
       "authored_by": "Claude",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": null
+      "review_notes": "Rewritten on 20 Dec 2026 (stage 3); difficulty 4 after independent audit; needs re-approval before publishing again."
     }
   }
 ]

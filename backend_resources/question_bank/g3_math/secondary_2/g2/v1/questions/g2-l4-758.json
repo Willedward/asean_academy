@@ -7,7 +7,7 @@
   "school_level": "secondary_2",
   "topic_code": "G2",
   "primary_outcome": "2.2",
-  "title": "Cutting a similar rectangle",
+  "title": "Two triangles that share two side lengths",
   "difficulty": 4,
   "calculator_allowed": false,
   "question_type": "structured",
@@ -15,23 +15,39 @@
   "stem": [
     {
       "type": "text",
-      "text": "A rectangular card measures 18 cm by 12 cm. A strip "
+      "text": "Triangle "
     },
     {
       "type": "inline_math",
-      "latex": "x"
+      "latex": "T"
     },
     {
       "type": "text",
-      "text": " cm wide is cut off one of the 12 cm ends, leaving a rectangle 12 cm by "
+      "text": " has sides of 8 cm, 12 cm and 18 cm. Triangle "
     },
     {
       "type": "inline_math",
-      "latex": "(18-x)"
+      "latex": "U"
     },
     {
       "type": "text",
-      "text": " cm that is similar to the original card."
+      "text": " is similar to triangle "
+    },
+    {
+      "type": "inline_math",
+      "latex": "T"
+    },
+    {
+      "type": "text",
+      "text": " but not congruent to it, and two of the sides of "
+    },
+    {
+      "type": "inline_math",
+      "latex": "U"
+    },
+    {
+      "type": "text",
+      "text": " are 12 cm and 18 cm."
     }
   ],
   "parts": [
@@ -41,15 +57,15 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Find "
+          "text": "Find the length of the third side of triangle "
         },
         {
           "type": "inline_math",
-          "latex": "x"
+          "latex": "U"
         },
         {
           "type": "text",
-          "text": "."
+          "text": ", in cm."
         }
       ],
       "marks": 3,
@@ -58,8 +74,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "10",
-        "canonical_latex": "10",
+        "canonical_answer": "27",
+        "canonical_latex": "27",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -71,15 +87,23 @@
           "content": [
             {
               "type": "text",
-              "text": "In similar rectangles, long side "
+              "text": "The 12 cm and 18 cm sides of "
             },
             {
               "type": "inline_math",
-              "latex": "\\div"
+              "latex": "U"
             },
             {
               "type": "text",
-              "text": " short side is the same."
+              "text": " cannot match the 12 cm and 18 cm sides of "
+            },
+            {
+              "type": "inline_math",
+              "latex": "T"
+            },
+            {
+              "type": "text",
+              "text": ". Why not?"
             }
           ]
         },
@@ -88,23 +112,15 @@
           "content": [
             {
               "type": "text",
-              "text": "The new rectangle has long side 12 and short side "
+              "text": "Try matching them with other sides of "
             },
             {
               "type": "inline_math",
-              "latex": "18-x"
+              "latex": "T"
             },
             {
               "type": "text",
-              "text": ": "
-            },
-            {
-              "type": "inline_math",
-              "latex": "\\frac{12}{18-x}=\\frac{18}{12}"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": ". What scale factor takes 8 to 12?"
             }
           ]
         }
@@ -116,8 +132,8 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "\\frac{12}{18-x}=\\frac{18}{12}"
+              "type": "text",
+              "text": "If 12 matched 12 and 18 matched 18, the triangles would be congruent."
             }
           ]
         },
@@ -127,8 +143,48 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "18-x=8"
+              "type": "text",
+              "text": "The sides of "
+            },
+            {
+              "type": "inline_math",
+              "latex": "T"
+            },
+            {
+              "type": "text",
+              "text": " go "
+            },
+            {
+              "type": "inline_math",
+              "latex": "8\\to12\\to18"
+            },
+            {
+              "type": "text",
+              "text": ", each "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{3}{2}"
+            },
+            {
+              "type": "text",
+              "text": " times the one before. With scale factor "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{3}{2}"
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "inline_math",
+              "latex": "T"
+            },
+            {
+              "type": "text",
+              "text": " becomes 12, 18, 27; no other scale factor gives both 12 and 18."
             }
           ]
         },
@@ -139,7 +195,7 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "x=10"
+              "latex": "18\\times\\frac{3}{2}=27"
             }
           ]
         }
@@ -151,7 +207,23 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Find the area of the rectangle that is left as a fraction of the area of the original card. Give your answer in its simplest form."
+          "text": "Find the area of triangle "
+        },
+        {
+          "type": "inline_math",
+          "latex": "U"
+        },
+        {
+          "type": "text",
+          "text": " as a fraction of the area of triangle "
+        },
+        {
+          "type": "inline_math",
+          "latex": "T"
+        },
+        {
+          "type": "text",
+          "text": ". Give your answer in its simplest form."
         }
       ],
       "marks": 2,
@@ -160,8 +232,8 @@
       "response": {
         "type": "algebraic_expression",
         "comparison_mode": "symbolic_equivalence",
-        "canonical_expression": "4/9",
-        "canonical_latex": "\\frac{4}{9}",
+        "canonical_expression": "9/4",
+        "canonical_latex": "9/4",
         "variables": [],
         "domain_constraints": [],
         "accepted_equivalents": [],
@@ -175,15 +247,7 @@
           "content": [
             {
               "type": "text",
-              "text": "The scale factor from the original to the new rectangle is "
-            },
-            {
-              "type": "inline_math",
-              "latex": "\\frac{12}{18}"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": "Areas of similar figures are in the ratio of the squares of their lengths."
             }
           ]
         },
@@ -192,7 +256,15 @@
           "content": [
             {
               "type": "text",
-              "text": "Areas scale by the square of the scale factor."
+              "text": "The scale factor is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{3}{2}"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         }
@@ -204,8 +276,16 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "\\left(\\frac{2}{3}\\right)^2"
+              "type": "text",
+              "text": "Scale factor "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{3}{2}"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -216,7 +296,7 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "\\frac{4}{9}"
+              "latex": "\\left(\\frac{3}{2}\\right)^2=\\frac{9}{4}"
             }
           ]
         }
@@ -235,6 +315,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten on 20 Dec 2026 (stage 3); difficulty 4 after independent audit; needs re-approval before publishing again."
   }
 }

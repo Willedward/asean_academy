@@ -7,15 +7,15 @@
   "school_level": "secondary_2",
   "topic_code": "G2",
   "primary_outcome": "2.4",
-  "title": "Mixed: enlarging a photo and framing it",
+  "title": "Mixed: prints of a photo",
   "difficulty": 4,
   "calculator_allowed": false,
   "question_type": "structured",
-  "status": "published",
+  "status": "draft",
   "stem": [
     {
       "type": "text",
-      "text": "A rectangular photo measures 15 cm by 10 cm. It is enlarged so that the longer side becomes 24 cm."
+      "text": "A rectangular photo measures 15 cm by 10 cm."
     }
   ],
   "parts": [
@@ -25,21 +25,23 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Find the scale factor of the enlargement."
+          "text": "The photo is enlarged so that its longer side becomes 24 cm. Find the scale factor of the enlargement."
         }
       ],
       "marks": 1,
       "primary_outcome": "2.4",
       "secondary_outcomes": [],
       "response": {
-        "type": "numeric",
-        "comparison_mode": "exact_numeric",
-        "canonical_answer": "8/5",
-        "canonical_latex": "\\frac{8}{5}",
-        "accepted_answers": [],
-        "absolute_tolerance": null,
-        "rounding_precision": null,
-        "unit": null
+        "type": "algebraic_expression",
+        "comparison_mode": "symbolic_equivalence",
+        "canonical_expression": "8/5",
+        "canonical_latex": "8/5",
+        "variables": [],
+        "domain_constraints": [],
+        "accepted_equivalents": [],
+        "checker_config": {
+          "form": "simplest_fraction"
+        }
       },
       "hints": [
         {
@@ -47,7 +49,7 @@
           "content": [
             {
               "type": "text",
-              "text": "The scale factor is a new length divided by the matching old length."
+              "text": "Compare the longer sides."
             }
           ]
         },
@@ -55,8 +57,8 @@
           "stage": 2,
           "content": [
             {
-              "type": "text",
-              "text": "Compare the two longer sides."
+              "type": "inline_math",
+              "latex": "\\frac{24}{15}"
             }
           ]
         }
@@ -64,14 +66,14 @@
       "solution": [
         {
           "position": 1,
+          "mark_type": "A",
+          "mark_value": 1,
           "content": [
             {
               "type": "display_math",
               "latex": "\\frac{24}{15}=\\frac{8}{5}"
             }
-          ],
-          "mark_type": "B",
-          "mark_value": 1
+          ]
         }
       ]
     },
@@ -81,7 +83,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Find the area of the enlarged photo, in square centimetres."
+          "text": "Find the area of the enlarged photo, in cm²."
         }
       ],
       "marks": 2,
@@ -111,8 +113,8 @@
           "stage": 2,
           "content": [
             {
-              "type": "text",
-              "text": "Multiply 10 cm by the scale factor, then find the area of the new rectangle."
+              "type": "inline_math",
+              "latex": "10\\times\\frac{8}{5}"
             }
           ]
         }
@@ -120,6 +122,8 @@
       "solution": [
         {
           "position": 1,
+          "mark_type": "M",
+          "mark_value": 1,
           "content": [
             {
               "type": "text",
@@ -131,22 +135,20 @@
             },
             {
               "type": "text",
-              "text": " cm"
+              "text": " cm."
             }
-          ],
-          "mark_type": "M",
-          "mark_value": 1
+          ]
         },
         {
           "position": 2,
+          "mark_type": "A",
+          "mark_value": 1,
           "content": [
             {
               "type": "display_math",
-              "latex": "\\text{Area}=24\\times 16=384\\text{ cm}^2"
+              "latex": "24\\times16=384"
             }
-          ],
-          "mark_type": "A",
-          "mark_value": 1
+          ]
         }
       ]
     },
@@ -156,23 +158,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "The enlarged photo is put in a frame. The frame forms a border of the same width, "
-        },
-        {
-          "type": "inline_math",
-          "latex": "d"
-        },
-        {
-          "type": "text",
-          "text": " cm, all the way round the photo. The photo and frame together cover 560 square centimetres. Find the value of "
-        },
-        {
-          "type": "inline_math",
-          "latex": "d"
-        },
-        {
-          "type": "text",
-          "text": "."
+          "text": "A shop prints the photo in many sizes. Every print is an enlargement or a reduction of the original photo, or the original size, and both sides of every print are whole numbers of centimetres. How many different print sizes have an area of less than 1000 cm²?"
         }
       ],
       "marks": 3,
@@ -181,8 +167,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "2",
-        "canonical_latex": "2",
+        "canonical_answer": "12",
+        "canonical_latex": "12",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -194,11 +180,129 @@
           "content": [
             {
               "type": "text",
-              "text": "Write the outer length and the outer width in terms of "
+              "text": "If the scale factor is "
             },
             {
               "type": "inline_math",
-              "latex": "d"
+              "latex": "k"
+            },
+            {
+              "type": "text",
+              "text": ", both "
+            },
+            {
+              "type": "inline_math",
+              "latex": "15k"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "10k"
+            },
+            {
+              "type": "text",
+              "text": " must be whole numbers. What does that force "
+            },
+            {
+              "type": "inline_math",
+              "latex": "k"
+            },
+            {
+              "type": "text",
+              "text": " to be?"
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "inline_math",
+              "latex": "15k-10k=5k"
+            },
+            {
+              "type": "text",
+              "text": " is a whole number, so the prints measure "
+            },
+            {
+              "type": "inline_math",
+              "latex": "3m"
+            },
+            {
+              "type": "text",
+              "text": " cm by "
+            },
+            {
+              "type": "inline_math",
+              "latex": "2m"
+            },
+            {
+              "type": "text",
+              "text": " cm for whole numbers "
+            },
+            {
+              "type": "inline_math",
+              "latex": "m"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "inline_math",
+              "latex": "15k"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "10k"
+            },
+            {
+              "type": "text",
+              "text": " whole means "
+            },
+            {
+              "type": "inline_math",
+              "latex": "5k=15k-10k"
+            },
+            {
+              "type": "text",
+              "text": " is whole, so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "k=\\frac{m}{5}"
+            },
+            {
+              "type": "text",
+              "text": " and the print is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "3m"
+            },
+            {
+              "type": "text",
+              "text": " by "
+            },
+            {
+              "type": "inline_math",
+              "latex": "2m"
             },
             {
               "type": "text",
@@ -207,48 +311,54 @@
           ]
         },
         {
-          "stage": 2,
+          "position": 2,
+          "mark_type": "M",
+          "mark_value": 1,
           "content": [
             {
               "type": "text",
-              "text": "Form a quadratic equation, factorise it, and keep the value that makes sense."
+              "text": "Area "
+            },
+            {
+              "type": "inline_math",
+              "latex": "6m^2<1000"
+            },
+            {
+              "type": "text",
+              "text": " gives "
+            },
+            {
+              "type": "inline_math",
+              "latex": "m^2<166.7"
+            },
+            {
+              "type": "text",
+              "text": ", so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "m\\le12"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
-        }
-      ],
-      "solution": [
-        {
-          "position": 1,
-          "content": [
-            {
-              "type": "display_math",
-              "latex": "(24+2d)(16+2d)=560"
-            }
-          ],
-          "mark_type": "M",
-          "mark_value": 1
-        },
-        {
-          "position": 2,
-          "content": [
-            {
-              "type": "display_math",
-              "latex": "4d^2+80d+384=560,\\quad d^2+20d-44=0"
-            }
-          ],
-          "mark_type": "M",
-          "mark_value": 1
         },
         {
           "position": 3,
+          "mark_type": "A",
+          "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "(d+22)(d-2)=0,\\quad d=2"
+              "type": "inline_math",
+              "latex": "m=1,2,\\ldots,12"
+            },
+            {
+              "type": "text",
+              "text": ": 12 sizes"
             }
-          ],
-          "mark_type": "A",
-          "mark_value": 1
+          ]
         }
       ]
     }
@@ -262,8 +372,8 @@
     ],
     "created_at": "2026-12-07T12:00:00+08:00",
     "authored_by": "Claude",
-    "reviewed_at": "2026-12-07T17:44:11.971719+00:00",
-    "reviewed_by": "NextScholar content review",
-    "review_notes": "Subject and editorial approvals are recorded in Content review."
+    "reviewed_at": null,
+    "reviewed_by": null,
+    "review_notes": "Rewritten on 20 Dec 2026 (stage 3); difficulty 4 after independent audit; needs re-approval before publishing again."
   }
 }
