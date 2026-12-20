@@ -24,7 +24,27 @@ base.NOTE = ("Rewritten on 21 Dec 2026 (stage 3, round 4) to be a genuine hard q
 
 REWRITES = {}
 # Honest labels: one key idea each is d4; two linked ideas or a real search is d5.
-DIFFICULTY = {"n5-l5-722": 4}
+DIFFICULTY = {  # honest labels from the independent audit, 21 Dec 2026
+    "n5-l4-019": 3,
+    "n5-l4-020": 3,
+    "n5-l4-021": 3,
+    "n5-l4-707": 4,
+    "n5-l4-708": 4,
+    "n5-l4-709": 4,
+    "n5-l4-711": 4,
+    "n5-l4-716": 4,
+    "n5-l4-718": 3,
+    "n5-l4-719": 4,
+    "n5-l4-720": 3,
+    "n5-l4-721": 4,
+    "n5-l5-008": 4,
+    "n5-l5-712": 4,
+    "n5-l5-713": 4,
+    "n5-l5-714": 4,
+    "n5-l5-715": 4,
+    "n5-l5-717": 3,
+    "n5-l5-722": 4,
+}
 
 
 def ex(e, latex, *variables, form="any"):

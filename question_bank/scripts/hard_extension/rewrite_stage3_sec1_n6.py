@@ -23,7 +23,25 @@ base.NOTE = ("Rewritten on 21 Dec 2026 (stage 3, round 4) to be a genuine hard q
 
 REWRITES = {}
 # Honest labels: one key idea each is d4; two linked ideas or a real search is d5.
-DIFFICULTY = {"n6-l5-711": 4, "n6-l5-714": 4, "n6-l5-717": 4, "n6-l5-722": 4}
+DIFFICULTY = {  # honest labels from the independent audit, 21 Dec 2026
+    "n6-l4-019": 3,
+    "n6-l4-021": 3,
+    "n6-l4-707": 3,
+    "n6-l4-710": 4,
+    "n6-l4-712": 4,
+    "n6-l4-715": 4,
+    "n6-l4-716": 4,
+    "n6-l4-720": 3,
+    "n6-l5-008": 4,
+    "n6-l5-706": 3,
+    "n6-l5-708": 4,
+    "n6-l5-711": 4,
+    "n6-l5-713": 4,
+    "n6-l5-714": 4,
+    "n6-l5-717": 3,
+    "n6-l5-719": 4,
+    "n6-l5-722": 3,
+}
 
 
 def ex(e, latex, *variables, form="any"):
@@ -555,11 +573,11 @@ REWRITES["n6-l5-722"] = (
           [("M", 1, r"From \(D\) to \(C\): 9 across, so 4.5 up."),
            ("A", 1, r"\(y=10-4.5=5.5\)")], "6"),
      part("d", r"Find the area of the quadrilateral \(ABCD\), in square units.", 3, "6.5", num(dec(area722)),
-          [r"\(AB\) and \(DC\) are parallel. How far is line \(DC\) above line \(AB\), measured straight up?",
-           r"Split \(ABCD\) along \(BD\). A triangle with one side on a line and its third corner on a parallel line has area \(\frac{1}{2}\times\)(width of that side across)\(\times\)(vertical gap between the lines)."],
-          [("M", 1, r"Line \(AB\): \(y=\frac{1}{2}x+\frac{1}{2}\). Line \(DC\): \(y=\frac{1}{2}x+5.5\). So \(DC\) is always 5 units straight above \(AB\)."),
-           ("M", 1, r"Triangle \(ABD\): side \(AB\) is 6 across, so area \(\frac{1}{2}\times6\times5=15\). Triangle \(BCD\): side \(DC\) is 9 across, so area \(\frac{1}{2}\times9\times5=22.5\)."),
-           ("A", 1, r"Area \(=15+22.5=37.5\)")], "40")],
+          [r"Draw the smallest rectangle with sides along the grid lines that contains \(ABCD\).",
+           r"The rectangle runs from \(x=0\) to 9 and from \(y=1\) to 10. Take away the right-angled triangles and rectangles outside \(ABCD\)."],
+          [("M", 1, r"Enclosing rectangle: \(9\times9=81\)."),
+           ("M", 1, r"Outside pieces: below-left of \(AD\), \(\frac{1}{2}\times1\times4.5=2.25\); below \(AB\) and right of \(BC\), \(\frac{1}{2}\times6\times3+2\times3+\frac{1}{2}\times2\times6=21\); above \(DC\), \(\frac{1}{2}\times9\times4.5=20.25\). Total 43.5."),
+           ("A", 1, r"Area \(=81-43.5=37.5\)")], "40")],
     [fr(grad(A722, B722))["canonical_expression"], yc722, dec(yd722), dec(area722)])
 
 
