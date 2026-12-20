@@ -7,7 +7,7 @@
   "school_level": "secondary_1",
   "topic_code": "N5",
   "primary_outcome": "5.6",
-  "title": "An algebraic magic square",
+  "title": "Four numbers in a magic square",
   "difficulty": 5,
   "calculator_allowed": false,
   "question_type": "structured",
@@ -15,7 +15,7 @@
   "stem": [
     {
       "type": "text",
-      "text": "In a magic square, every row, every column and both diagonals have the same sum. Some of the entries of a "
+      "text": "In a magic square, every row, every column and both diagonals have the same sum. Four of the numbers in a "
     },
     {
       "type": "inline_math",
@@ -23,11 +23,11 @@
     },
     {
       "type": "text",
-      "text": " magic square are shown below; the three empty squares hold numbers that are not shown."
+      "text": " magic square are shown below; the other five squares are empty."
     },
     {
       "type": "display_math",
-      "latex": "\\begin{array}{|c|c|c|}\\hline x+5 & 2x-5 & 3x-3\\\\ \\hline x & 2x-1 & \\phantom{0} \\\\ \\hline \\phantom{0} & 3x & \\phantom{0} \\\\ \\hline\\end{array}"
+      "latex": "\\begin{array}{|c|c|c|}\\hline x+5 & 2x-5 & \\phantom{00}\\\\ \\hline \\phantom{00} & \\phantom{00} & \\phantom{00} \\\\ \\hline \\phantom{00} & 3x & x-1 \\\\ \\hline\\end{array}"
     }
   ],
   "parts": [
@@ -45,7 +45,7 @@
         },
         {
           "type": "text",
-          "text": ", for the sum of the top row. Simplify your answer."
+          "text": ", for the sum of the top-left and bottom-right numbers. Simplify your answer."
         }
       ],
       "marks": 1,
@@ -54,8 +54,8 @@
       "response": {
         "type": "algebraic_expression",
         "comparison_mode": "symbolic_equivalence",
-        "canonical_expression": "6*x-3",
-        "canonical_latex": "6x-3",
+        "canonical_expression": "2*x+4",
+        "canonical_latex": "2x+4",
         "variables": [
           "x"
         ],
@@ -71,7 +71,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Add the three expressions in the top row."
+              "text": "Add the two expressions."
             }
           ]
         },
@@ -79,16 +79,8 @@
           "stage": 2,
           "content": [
             {
-              "type": "text",
-              "text": "Collect the "
-            },
-            {
               "type": "inline_math",
-              "latex": "x"
-            },
-            {
-              "type": "text",
-              "text": " terms and the number terms separately."
+              "latex": "(x+5)+(x-1)"
             }
           ]
         }
@@ -96,12 +88,12 @@
       "solution": [
         {
           "position": 1,
-          "mark_type": "B",
+          "mark_type": "A",
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "(x+5)+(2x-5)+(3x-3)=6x-3"
+              "type": "inline_math",
+              "latex": "2x+4"
             }
           ]
         }
@@ -113,7 +105,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Use the middle column to find "
+          "text": "Find "
         },
         {
           "type": "inline_math",
@@ -143,31 +135,7 @@
           "content": [
             {
               "type": "text",
-              "text": "The middle column is "
-            },
-            {
-              "type": "inline_math",
-              "latex": "2x-5"
-            },
-            {
-              "type": "text",
-              "text": ", "
-            },
-            {
-              "type": "inline_math",
-              "latex": "2x-1"
-            },
-            {
-              "type": "text",
-              "text": ", "
-            },
-            {
-              "type": "inline_math",
-              "latex": "3x"
-            },
-            {
-              "type": "text",
-              "text": ". Add them."
+              "text": "The diagonal and the middle column both pass through the centre square."
             }
           ]
         },
@@ -176,7 +144,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Set the middle column's sum equal to the top row's sum."
+              "text": "Both lines have the same sum and share the centre, so the other two numbers in each line have the same total."
             }
           ]
         }
@@ -189,15 +157,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Middle column: "
-            },
-            {
-              "type": "inline_math",
-              "latex": "7x-6"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": "Diagonal and middle column have the same sum and share the centre."
             }
           ]
         },
@@ -207,8 +167,24 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "7x-6=6x-3"
+              "type": "text",
+              "text": "So "
+            },
+            {
+              "type": "inline_math",
+              "latex": "(x+5)+(x-1)=(2x-5)+3x"
+            },
+            {
+              "type": "text",
+              "text": ", that is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "2x+4=5x-5"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -218,7 +194,7 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
+              "type": "inline_math",
               "latex": "x=3"
             }
           ]
@@ -231,7 +207,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Find the number in the bottom right corner."
+          "text": "Find the number in the top right corner."
         }
       ],
       "marks": 2,
@@ -240,8 +216,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "2",
-        "canonical_latex": "2",
+        "canonical_answer": "6",
+        "canonical_latex": "6",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -253,15 +229,7 @@
           "content": [
             {
               "type": "text",
-              "text": "With "
-            },
-            {
-              "type": "inline_math",
-              "latex": "x=3"
-            },
-            {
-              "type": "text",
-              "text": ", the top left is 8, the centre is 5 and every line adds up to 15."
+              "text": "Add the middle row, the middle column and both diagonals. Each of these four lines goes through the centre."
             }
           ]
         },
@@ -270,7 +238,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Use the diagonal from the top left to the bottom right."
+              "text": "These four lines together cover every square once and the centre four times. So 4 times the line sum equals 3 times the line sum plus 3 times the centre."
             }
           ]
         }
@@ -283,11 +251,43 @@
           "content": [
             {
               "type": "text",
-              "text": "Each line adds up to "
+              "text": "Four lines through the centre: "
             },
             {
               "type": "inline_math",
-              "latex": "6(3)-3=15"
+              "latex": "4S=3S+3\\times"
+            },
+            {
+              "type": "text",
+              "text": "centre, so the line sum "
+            },
+            {
+              "type": "inline_math",
+              "latex": "S"
+            },
+            {
+              "type": "text",
+              "text": " is 3 times the centre. The diagonal "
+            },
+            {
+              "type": "inline_math",
+              "latex": "8,\\ \\text{centre},\\ 2"
+            },
+            {
+              "type": "text",
+              "text": " gives "
+            },
+            {
+              "type": "inline_math",
+              "latex": "10+\\text{centre}=3\\times\\text{centre}"
+            },
+            {
+              "type": "text",
+              "text": ", so the centre is 5 and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "S=15"
             },
             {
               "type": "text",
@@ -301,8 +301,12 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "15-8-5=2"
+              "type": "text",
+              "text": "Top row: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "15-8-1=6"
             }
           ]
         }
@@ -336,7 +340,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Use the left column, or the other diagonal."
+              "text": "Use the bottom row."
             }
           ]
         },
@@ -345,7 +349,7 @@
           "content": [
             {
               "type": "text",
-              "text": "The left column has 8 and 3 in it."
+              "text": "The line sum is 15."
             }
           ]
         }
@@ -353,12 +357,12 @@
       "solution": [
         {
           "position": 1,
-          "mark_type": "B",
+          "mark_type": "A",
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "15-8-3=4"
+              "type": "inline_math",
+              "latex": "15-9-2=4"
             }
           ]
         }
@@ -377,6 +381,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten on 21 Dec 2026 (stage 3, round 4) to be a genuine hard question; needs re-approval before publishing."
   }
 }

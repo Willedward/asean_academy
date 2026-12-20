@@ -7,7 +7,7 @@
   "school_level": "secondary_1",
   "topic_code": "N5",
   "primary_outcome": "5.4",
-  "title": "Passing money around",
+  "title": "The loser pays double",
   "difficulty": 5,
   "calculator_allowed": false,
   "question_type": "structured",
@@ -15,31 +15,31 @@
   "stem": [
     {
       "type": "text",
-      "text": "Ali has "
+      "text": "Ali, Ben and Chen play a game in three rounds. In each round one player loses, and the loser gives each of the other two players as much money as that player already has (so each of the others doubles their money). Ali loses round 1, Ben loses round 2 and Chen loses round 3. Ali starts with "
     },
     {
       "type": "inline_math",
-      "latex": "3x"
+      "latex": "a"
     },
     {
       "type": "text",
-      "text": " dollars, Ben has "
+      "text": " dollars, Ben with "
     },
     {
       "type": "inline_math",
-      "latex": "(x+20)"
+      "latex": "b"
     },
     {
       "type": "text",
-      "text": " dollars and Chen has "
+      "text": " dollars and Chen with "
     },
     {
       "type": "inline_math",
-      "latex": "(3x-10)"
+      "latex": "c"
     },
     {
       "type": "text",
-      "text": " dollars. First Ali gives one third of his money to Ben. Then Ben gives $15 to Chen."
+      "text": " dollars."
     }
   ],
   "parts": [
@@ -53,11 +53,27 @@
         },
         {
           "type": "inline_math",
-          "latex": "x"
+          "latex": "a"
         },
         {
           "type": "text",
-          "text": ", for the amount Ben has after both gifts, in dollars."
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "b"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "c"
+        },
+        {
+          "type": "text",
+          "text": ", for the amount Ali has after round 1, in dollars."
         }
       ],
       "marks": 2,
@@ -66,10 +82,12 @@
       "response": {
         "type": "algebraic_expression",
         "comparison_mode": "symbolic_equivalence",
-        "canonical_expression": "2*x+5",
-        "canonical_latex": "2x+5",
+        "canonical_expression": "a-b-c",
+        "canonical_latex": "a-b-c",
         "variables": [
-          "x"
+          "a",
+          "b",
+          "c"
         ],
         "domain_constraints": [],
         "accepted_equivalents": [],
@@ -83,15 +101,15 @@
           "content": [
             {
               "type": "text",
-              "text": "One third of Ali's money is "
+              "text": "Ali gives Ben "
             },
             {
               "type": "inline_math",
-              "latex": "x"
+              "latex": "b"
             },
             {
               "type": "text",
-              "text": " dollars."
+              "text": " dollars. What does he give Chen?"
             }
           ]
         },
@@ -100,11 +118,11 @@
           "content": [
             {
               "type": "text",
-              "text": "Ben has "
+              "text": "Subtract both gifts from "
             },
             {
               "type": "inline_math",
-              "latex": "x+20+x-15"
+              "latex": "a"
             },
             {
               "type": "text",
@@ -120,8 +138,24 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "(x+20)+x-15"
+              "type": "text",
+              "text": "Ali gives "
+            },
+            {
+              "type": "inline_math",
+              "latex": "b"
+            },
+            {
+              "type": "text",
+              "text": " dollars to Ben and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "c"
+            },
+            {
+              "type": "text",
+              "text": " dollars to Chen."
             }
           ]
         },
@@ -131,8 +165,8 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "2x+5"
+              "type": "inline_math",
+              "latex": "a-b-c"
             }
           ]
         }
@@ -144,15 +178,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "After both gifts, Chen has $50 less than Ali and Ben have together. Find "
-        },
-        {
-          "type": "inline_math",
-          "latex": "x"
-        },
-        {
-          "type": "text",
-          "text": "."
+          "text": "At the end of the game each player has $32. How much did Ali start with, in dollars?"
         }
       ],
       "marks": 3,
@@ -161,8 +187,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "50",
-        "canonical_latex": "50",
+        "canonical_answer": "52",
+        "canonical_latex": "52",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -174,23 +200,7 @@
           "content": [
             {
               "type": "text",
-              "text": "After the gifts Ali has "
-            },
-            {
-              "type": "inline_math",
-              "latex": "2x"
-            },
-            {
-              "type": "text",
-              "text": " and Chen has "
-            },
-            {
-              "type": "inline_math",
-              "latex": "3x+5"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": "Work backwards from the end, one round at a time."
             }
           ]
         },
@@ -199,15 +209,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Solve "
-            },
-            {
-              "type": "inline_math",
-              "latex": "3x+5=2x+(2x+5)-50"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": "Before round 3, Ali and Ben each had half of what they ended with; Chen had paid them both."
             }
           ]
         }
@@ -220,19 +222,11 @@
           "content": [
             {
               "type": "text",
-              "text": "Ali: "
+              "text": "Before round 3: Ali 16, Ben 16, Chen "
             },
             {
               "type": "inline_math",
-              "latex": "2x"
-            },
-            {
-              "type": "text",
-              "text": "; Chen: "
-            },
-            {
-              "type": "inline_math",
-              "latex": "3x-10+15=3x+5"
+              "latex": "32+16+16=64"
             },
             {
               "type": "text",
@@ -246,8 +240,16 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "3x+5=4x-45"
+              "type": "text",
+              "text": "Before round 2: Ali 8, Chen 32, Ben "
+            },
+            {
+              "type": "inline_math",
+              "latex": "16+8+32=56"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -257,8 +259,16 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "x=50"
+              "type": "text",
+              "text": "Before round 1: Ben 28, Chen 16, Ali "
+            },
+            {
+              "type": "inline_math",
+              "latex": "8+28+16=52"
+            },
+            {
+              "type": "text",
+              "text": ". Ali started with $52."
             }
           ]
         }
@@ -270,7 +280,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Next, Ali and Chen each spend the same amount of money. Chen now has twice as much as Ali. How much did each of them spend, in dollars?"
+          "text": "In another game with the same rules and the same order of losers, all three players again end with equal amounts of money. This time Ben starts with $35. How much does each player end with, in dollars?"
         }
       ],
       "marks": 3,
@@ -279,18 +289,12 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "45",
-        "canonical_latex": "45",
+        "canonical_answer": "40",
+        "canonical_latex": "40",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
-        "unit": {
-          "canonical": "$",
-          "accepted": [
-            "$"
-          ],
-          "required": false
-        }
+        "unit": null
       },
       "hints": [
         {
@@ -298,15 +302,7 @@
           "content": [
             {
               "type": "text",
-              "text": "With "
-            },
-            {
-              "type": "inline_math",
-              "latex": "x=50"
-            },
-            {
-              "type": "text",
-              "text": ", Ali has $100 and Chen has $155 before spending."
+              "text": "In part (b), compare Ben's starting amount with the final amount."
             }
           ]
         },
@@ -315,23 +311,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Let each spend "
-            },
-            {
-              "type": "inline_math",
-              "latex": "s"
-            },
-            {
-              "type": "text",
-              "text": " dollars and solve "
-            },
-            {
-              "type": "inline_math",
-              "latex": "155-s=2(100-s)"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": "Halving and adding are both fair to scaling: if every final amount is multiplied by the same number, so is every starting amount."
             }
           ]
         }
@@ -344,7 +324,23 @@
           "content": [
             {
               "type": "text",
-              "text": "Ali has $100 and Chen has $155."
+              "text": "Working backwards uses only halving and adding, so the starting amounts are always in the ratio "
+            },
+            {
+              "type": "inline_math",
+              "latex": "52:28:16=13:7:4"
+            },
+            {
+              "type": "text",
+              "text": " of the final amounts "
+            },
+            {
+              "type": "inline_math",
+              "latex": "32:32:32"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -354,8 +350,16 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "155-s=200-2s"
+              "type": "text",
+              "text": "Ben's start is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{28}{32}=\\frac{7}{8}"
+            },
+            {
+              "type": "text",
+              "text": " of the final amount."
             }
           ]
         },
@@ -365,8 +369,16 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "s=45"
+              "type": "text",
+              "text": "Final amount "
+            },
+            {
+              "type": "inline_math",
+              "latex": "=35\\times\\frac{8}{7}=40"
+            },
+            {
+              "type": "text",
+              "text": " dollars each."
             }
           ]
         }
@@ -385,6 +397,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten on 21 Dec 2026 (stage 3, round 4) to be a genuine hard question; needs re-approval before publishing."
   }
 }

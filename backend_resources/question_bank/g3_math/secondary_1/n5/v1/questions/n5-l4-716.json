@@ -7,7 +7,7 @@
   "school_level": "secondary_1",
   "topic_code": "N5",
   "primary_outcome": "5.2",
-  "title": "Where the power goes",
+  "title": "Where the brackets go",
   "difficulty": 4,
   "calculator_allowed": false,
   "question_type": "structured",
@@ -15,11 +15,11 @@
   "stem": [
     {
       "type": "text",
-      "text": "Take care with what each power applies to: "
+      "text": "Brackets change what a minus sign applies to: "
     },
     {
       "type": "inline_math",
-      "latex": "3x^2"
+      "latex": "10-(4-1)"
     },
     {
       "type": "text",
@@ -27,7 +27,7 @@
     },
     {
       "type": "inline_math",
-      "latex": "3\\times x\\times x"
+      "latex": "10-3=7"
     },
     {
       "type": "text",
@@ -35,15 +35,7 @@
     },
     {
       "type": "inline_math",
-      "latex": "(3x)^2"
-    },
-    {
-      "type": "text",
-      "text": " means "
-    },
-    {
-      "type": "inline_math",
-      "latex": "3x\\times3x"
+      "latex": "10-4-1=5"
     },
     {
       "type": "text",
@@ -61,7 +53,7 @@
         },
         {
           "type": "inline_math",
-          "latex": "(3x)^2-3x^2"
+          "latex": "w-(x-y-z)"
         },
         {
           "type": "text",
@@ -74,10 +66,13 @@
       "response": {
         "type": "algebraic_expression",
         "comparison_mode": "symbolic_equivalence",
-        "canonical_expression": "6*x**2",
-        "canonical_latex": "6x^2",
+        "canonical_expression": "w-x+y+z",
+        "canonical_latex": "w-x+y+z",
         "variables": [
-          "x"
+          "w",
+          "x",
+          "y",
+          "z"
         ],
         "domain_constraints": [],
         "accepted_equivalents": [],
@@ -90,12 +85,8 @@
           "stage": 1,
           "content": [
             {
-              "type": "inline_math",
-              "latex": "(3x)^2=9x^2"
-            },
-            {
               "type": "text",
-              "text": "."
+              "text": "The minus sign in front of the bracket applies to everything inside it."
             }
           ]
         },
@@ -104,19 +95,19 @@
           "content": [
             {
               "type": "text",
-              "text": "Subtract "
+              "text": "Subtracting "
             },
             {
               "type": "inline_math",
-              "latex": "3x^2"
+              "latex": "-y"
             },
             {
               "type": "text",
-              "text": " from "
+              "text": " is the same as adding "
             },
             {
               "type": "inline_math",
-              "latex": "9x^2"
+              "latex": "y"
             },
             {
               "type": "text",
@@ -132,8 +123,8 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "(3x)^2=9x^2"
+              "type": "inline_math",
+              "latex": "w-(x-y-z)=w-x-(-y)-(-z)"
             }
           ]
         },
@@ -143,8 +134,8 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "9x^2-3x^2=6x^2"
+              "type": "inline_math",
+              "latex": "=w-x+y+z"
             }
           ]
         }
@@ -156,23 +147,15 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Find the positive value of "
+          "text": "Exactly one pair of brackets is put into"
         },
         {
-          "type": "inline_math",
-          "latex": "x"
-        },
-        {
-          "type": "text",
-          "text": " for which "
-        },
-        {
-          "type": "inline_math",
-          "latex": "(3x)^2-3x^2=96"
+          "type": "display_math",
+          "latex": "30-9-7-5-3-1"
         },
         {
           "type": "text",
-          "text": "."
+          "text": "around two or more of the numbers next to each other. Find the greatest value the expression can then have."
         }
       ],
       "marks": 2,
@@ -181,8 +164,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "4",
-        "canonical_latex": "4",
+        "canonical_answer": "37",
+        "canonical_latex": "37",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -194,15 +177,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Use part (a): "
-            },
-            {
-              "type": "inline_math",
-              "latex": "6x^2=96"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": "Use part (a): which numbers change sign when a bracket opens just before one of them?"
             }
           ]
         },
@@ -210,12 +185,8 @@
           "stage": 2,
           "content": [
             {
-              "type": "inline_math",
-              "latex": "x^2=16"
-            },
-            {
               "type": "text",
-              "text": "."
+              "text": "The number straight after the opening bracket keeps its minus sign. Every other number inside the bracket becomes plus."
             }
           ]
         }
@@ -227,8 +198,8 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "x^2=16"
+              "type": "text",
+              "text": "A bracket that starts at 9 turns every later number inside it into a plus. The first number in the bracket is still subtracted, so start the bracket at 9 and close it at the end."
             }
           ]
         },
@@ -238,8 +209,8 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "x=4"
+              "type": "inline_math",
+              "latex": "30-(9-7-5-3-1)=30-9+7+5+3+1=37"
             }
           ]
         }
@@ -251,23 +222,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "For any "
-        },
-        {
-          "type": "inline_math",
-          "latex": "x"
-        },
-        {
-          "type": "text",
-          "text": " that is not zero, find the value of "
-        },
-        {
-          "type": "inline_math",
-          "latex": "\\frac{(2x)^3}{2x^3}"
-        },
-        {
-          "type": "text",
-          "text": "."
+          "text": "How many different values can the expression have when exactly one pair of brackets is put in as in part (b)?"
         }
       ],
       "marks": 1,
@@ -276,8 +231,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "4",
-        "canonical_latex": "4",
+        "canonical_answer": "11",
+        "canonical_latex": "11",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -288,12 +243,8 @@
           "stage": 1,
           "content": [
             {
-              "type": "inline_math",
-              "latex": "(2x)^3=8x^3"
-            },
-            {
               "type": "text",
-              "text": "."
+              "text": "A bracket that starts at the 30 changes nothing. For a bracket that starts at the 9, which numbers become positive?"
             }
           ]
         },
@@ -302,23 +253,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Divide "
-            },
-            {
-              "type": "inline_math",
-              "latex": "8x^3"
-            },
-            {
-              "type": "text",
-              "text": " by "
-            },
-            {
-              "type": "inline_math",
-              "latex": "2x^3"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": "The 30 is always added and the 9 always subtracted. The bracket makes a run of the numbers 7, 5, 3, 1 next to each other positive (or none of them)."
             }
           ]
         }
@@ -326,12 +261,20 @@
       "solution": [
         {
           "position": 1,
-          "mark_type": "B",
+          "mark_type": "A",
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "\\frac{8x^3}{2x^3}=4"
+              "type": "text",
+              "text": "The numbers made positive are none, or a run of 7, 5, 3, 1 next to each other: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "1+4+3+2+1=11"
+            },
+            {
+              "type": "text",
+              "text": " choices, and their totals 0, 7, 5, 3, 1, 12, 8, 4, 15, 9, 16 are all different, so 11 values."
             }
           ]
         }
@@ -350,6 +293,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten on 21 Dec 2026 (stage 3, round 4) to be a genuine hard question; needs re-approval before publishing."
   }
 }

@@ -7,7 +7,7 @@
   "school_level": "secondary_1",
   "topic_code": "N5",
   "primary_outcome": "5.3",
-  "title": "Hiring a van",
+  "title": "Dots inside a triangle",
   "difficulty": 4,
   "calculator_allowed": false,
   "question_type": "structured",
@@ -20,39 +20,71 @@
       "prompt": [
         {
           "type": "text",
-          "text": "A company charges "
+          "text": "On a grid of dots 1 cm apart, a triangle is drawn with its corners at the dots "
         },
         {
           "type": "inline_math",
-          "latex": "C"
+          "latex": "(0,\\,0)"
         },
         {
           "type": "text",
-          "text": " dollars to hire a van for "
+          "text": ", "
         },
         {
           "type": "inline_math",
-          "latex": "d"
+          "latex": "(12,\\,0)"
         },
         {
           "type": "text",
-          "text": " days and drive it "
+          "text": " and "
         },
         {
           "type": "inline_math",
-          "latex": "k"
+          "latex": "(0,\\,8)"
         },
         {
           "type": "text",
-          "text": " km, where "
+          "text": ". For any shape like this, with straight sides and its corners on dots, Pick's formula says"
+        },
+        {
+          "type": "display_math",
+          "latex": "A=I+\\frac{B}{2}-1,"
+        },
+        {
+          "type": "text",
+          "text": "where "
         },
         {
           "type": "inline_math",
-          "latex": "C=40d+0.5k+20"
+          "latex": "A"
         },
         {
           "type": "text",
-          "text": ". Ravi hires the van and drives exactly 60 km each day. His bill is $370. For how many days does he hire the van?"
+          "text": " is the area in cm², "
+        },
+        {
+          "type": "inline_math",
+          "latex": "B"
+        },
+        {
+          "type": "text",
+          "text": " is the number of dots on the edges of the shape (corners included) and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "I"
+        },
+        {
+          "type": "text",
+          "text": " is the number of dots inside it. Use the formula to find "
+        },
+        {
+          "type": "inline_math",
+          "latex": "I"
+        },
+        {
+          "type": "text",
+          "text": " for this triangle."
         }
       ],
       "marks": 4,
@@ -61,50 +93,32 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "5",
-        "canonical_latex": "5",
+        "canonical_answer": "37",
+        "canonical_latex": "37",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
-        "unit": {
-          "canonical": "days",
-          "accepted": [
-            "days"
-          ],
-          "required": false
-        }
+        "unit": null
       },
       "hints": [
         {
           "stage": 1,
           "content": [
             {
+              "type": "inline_math",
+              "latex": "A"
+            },
+            {
               "type": "text",
-              "text": "In "
+              "text": " is easy to find. The hard part is "
             },
             {
               "type": "inline_math",
-              "latex": "d"
+              "latex": "B"
             },
             {
               "type": "text",
-              "text": " days he drives "
-            },
-            {
-              "type": "inline_math",
-              "latex": "60d"
-            },
-            {
-              "type": "text",
-              "text": " km, so "
-            },
-            {
-              "type": "inline_math",
-              "latex": "k=60d"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": ": which dots lie exactly on the sloping side?"
             }
           ]
         },
@@ -113,23 +127,23 @@
           "content": [
             {
               "type": "text",
-              "text": "Substitute "
+              "text": "Along the sloping side, "
             },
             {
               "type": "inline_math",
-              "latex": "k=60d"
+              "latex": "x"
             },
             {
               "type": "text",
-              "text": " and solve "
+              "text": " goes up by 12 while "
             },
             {
               "type": "inline_math",
-              "latex": "40d+30d+20=370"
+              "latex": "y"
             },
             {
               "type": "text",
-              "text": "."
+              "text": " goes down by 8. What are the smallest whole-number steps that keep you on the line?"
             }
           ]
         }
@@ -141,8 +155,12 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "k=60d"
+              "type": "inline_math",
+              "latex": "A=\\frac{1}{2}\\times12\\times8=48"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -152,8 +170,16 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "370=40d+0.5(60d)+20"
+              "type": "text",
+              "text": "The sloping side moves in steps of 3 across and 2 down ("
+            },
+            {
+              "type": "inline_math",
+              "latex": "12:8=3:2"
+            },
+            {
+              "type": "text",
+              "text": "), so it passes through 5 dots including its two ends."
             }
           ]
         },
@@ -163,8 +189,12 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "70d=350"
+              "type": "inline_math",
+              "latex": "B=13+8+3=24"
+            },
+            {
+              "type": "text",
+              "text": ": 13 dots along the bottom, 8 more up the left side and 3 more between the ends of the slope."
             }
           ]
         },
@@ -174,8 +204,20 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "d=5"
+              "type": "inline_math",
+              "latex": "48=I+12-1"
+            },
+            {
+              "type": "text",
+              "text": ", so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "I=37"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         }
@@ -194,6 +236,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten on 21 Dec 2026 (stage 3, round 4) to be a genuine hard question; needs re-approval before publishing."
   }
 }

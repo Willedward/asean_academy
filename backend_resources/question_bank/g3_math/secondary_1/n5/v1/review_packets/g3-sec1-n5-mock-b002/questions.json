@@ -8,7 +8,7 @@
     "school_level": "secondary_1",
     "topic_code": "N5",
     "primary_outcome": "5.1",
-    "title": "Coins in a purse",
+    "title": "Coins in a jar",
     "difficulty": 4,
     "calculator_allowed": false,
     "question_type": "structured",
@@ -16,15 +16,15 @@
     "stem": [
       {
         "type": "text",
-        "text": "A purse holds "
+        "text": "A jar holds only 10-cent, 20-cent and 50-cent coins. There are 20 coins altogether, with a total value of $5.00, and there is at least one coin of each kind. Let the jar hold "
       },
       {
         "type": "inline_math",
-        "latex": "x"
+        "latex": "f"
       },
       {
         "type": "text",
-        "text": " fifty-cent coins. It holds twice as many twenty-cent coins as fifty-cent coins, and 5 fewer ten-cent coins than twenty-cent coins."
+        "text": " fifty-cent coins."
       }
     ],
     "parts": [
@@ -38,11 +38,11 @@
           },
           {
             "type": "inline_math",
-            "latex": "x"
+            "latex": "f"
           },
           {
             "type": "text",
-            "text": ", for the total value of the coins, in cents. Simplify your answer."
+            "text": " only, for the number of 10-cent coins."
           }
         ],
         "marks": 2,
@@ -51,10 +51,10 @@
         "response": {
           "type": "algebraic_expression",
           "comparison_mode": "symbolic_equivalence",
-          "canonical_expression": "110*x-50",
-          "canonical_latex": "110x-50",
+          "canonical_expression": "3*f-10",
+          "canonical_latex": "3f-10",
           "variables": [
-            "x"
+            "f"
           ],
           "domain_constraints": [],
           "accepted_equivalents": [],
@@ -68,23 +68,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "There are "
-              },
-              {
-                "type": "inline_math",
-                "latex": "2x"
-              },
-              {
-                "type": "text",
-                "text": " twenty-cent coins and "
-              },
-              {
-                "type": "inline_math",
-                "latex": "2x-5"
-              },
-              {
-                "type": "text",
-                "text": " ten-cent coins."
+                "text": "Use letters for the numbers of 10-cent and 20-cent coins too, and write the two facts as equations."
               }
             ]
           },
@@ -93,15 +77,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Value "
-              },
-              {
-                "type": "inline_math",
-                "latex": "=50x+20(2x)+10(2x-5)"
-              },
-              {
-                "type": "text",
-                "text": "."
+                "text": "Write the value fact in 10-cent units. Subtracting the count equation gets rid of one letter."
               }
             ]
           }
@@ -111,8 +87,56 @@
             "position": 1,
             "content": [
               {
-                "type": "display_math",
-                "latex": "50x+40x+20x-50"
+                "type": "text",
+                "text": "With "
+              },
+              {
+                "type": "inline_math",
+                "latex": "x"
+              },
+              {
+                "type": "text",
+                "text": " ten-cent and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "t"
+              },
+              {
+                "type": "text",
+                "text": " twenty-cent coins: "
+              },
+              {
+                "type": "inline_math",
+                "latex": "x+t+f=20"
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "x+2t+5f=50"
+              },
+              {
+                "type": "text",
+                "text": ". Subtracting: "
+              },
+              {
+                "type": "inline_math",
+                "latex": "t+4f=30"
+              },
+              {
+                "type": "text",
+                "text": ", so "
+              },
+              {
+                "type": "inline_math",
+                "latex": "t=30-4f"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ],
             "mark_type": "M",
@@ -122,8 +146,8 @@
             "position": 2,
             "content": [
               {
-                "type": "display_math",
-                "latex": "110x-50"
+                "type": "inline_math",
+                "latex": "x=20-t-f=20-(30-4f)-f=3f-10"
               }
             ],
             "mark_type": "A",
@@ -137,15 +161,15 @@
         "prompt": [
           {
             "type": "text",
-            "text": "The coins are worth $10.50 altogether. Find "
+            "text": "How many different values can "
           },
           {
             "type": "inline_math",
-            "latex": "x"
+            "latex": "f"
           },
           {
             "type": "text",
-            "text": "."
+            "text": " have?"
           }
         ],
         "marks": 2,
@@ -154,8 +178,8 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "10",
-          "canonical_latex": "10",
+          "canonical_answer": "4",
+          "canonical_latex": "4",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
@@ -167,7 +191,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Change $10.50 into cents first."
+                "text": "Both other counts must be at least 1."
               }
             ]
           },
@@ -176,11 +200,19 @@
             "content": [
               {
                 "type": "text",
-                "text": "Solve "
+                "text": "Use "
               },
               {
                 "type": "inline_math",
-                "latex": "110x-50=1050"
+                "latex": "3f-10\\ge1"
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "30-4f\\ge1"
               },
               {
                 "type": "text",
@@ -194,8 +226,36 @@
             "position": 1,
             "content": [
               {
-                "type": "display_math",
-                "latex": "110x=1100"
+                "type": "inline_math",
+                "latex": "3f-10\\ge1"
+              },
+              {
+                "type": "text",
+                "text": " gives "
+              },
+              {
+                "type": "inline_math",
+                "latex": "f\\ge4"
+              },
+              {
+                "type": "text",
+                "text": "; "
+              },
+              {
+                "type": "inline_math",
+                "latex": "30-4f\\ge1"
+              },
+              {
+                "type": "text",
+                "text": " gives "
+              },
+              {
+                "type": "inline_math",
+                "latex": "f\\le7"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ],
             "mark_type": "M",
@@ -205,8 +265,12 @@
             "position": 2,
             "content": [
               {
-                "type": "display_math",
-                "latex": "x=10"
+                "type": "inline_math",
+                "latex": "f=4,5,6,7"
+              },
+              {
+                "type": "text",
+                "text": ": 4 values."
               }
             ],
             "mark_type": "A",
@@ -220,7 +284,7 @@
         "prompt": [
           {
             "type": "text",
-            "text": "How many coins are in the purse altogether?"
+            "text": "The jar has more 10-cent coins than 20-cent coins, but the 10-cent coins are worth less than the 20-cent coins. How many 10-cent coins are there?"
           }
         ],
         "marks": 1,
@@ -229,8 +293,8 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "45",
-          "canonical_latex": "45",
+          "canonical_answer": "8",
+          "canonical_latex": "8",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
@@ -242,15 +306,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Use "
-              },
-              {
-                "type": "inline_math",
-                "latex": "x=10"
-              },
-              {
-                "type": "text",
-                "text": " to count each kind of coin."
+                "text": "List the four possible jars."
               }
             ]
           },
@@ -258,12 +314,8 @@
             "stage": 2,
             "content": [
               {
-                "type": "inline_math",
-                "latex": "x+2x+(2x-5)"
-              },
-              {
                 "type": "text",
-                "text": "."
+                "text": "Compare both the numbers and the values of the 10-cent and 20-cent coins."
               }
             ]
           }
@@ -273,11 +325,51 @@
             "position": 1,
             "content": [
               {
-                "type": "display_math",
-                "latex": "10+20+15=45"
+                "type": "text",
+                "text": "The jars "
+              },
+              {
+                "type": "inline_math",
+                "latex": "(x,t)"
+              },
+              {
+                "type": "text",
+                "text": " are "
+              },
+              {
+                "type": "inline_math",
+                "latex": "(2,14),(5,10),(8,6),(11,2)"
+              },
+              {
+                "type": "text",
+                "text": ". Only "
+              },
+              {
+                "type": "inline_math",
+                "latex": "(8,6)"
+              },
+              {
+                "type": "text",
+                "text": " works: "
+              },
+              {
+                "type": "inline_math",
+                "latex": "8>6"
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "80<120"
+              },
+              {
+                "type": "text",
+                "text": ". So 8 coins."
               }
             ],
-            "mark_type": "B",
+            "mark_type": "A",
             "mark_value": 1
           }
         ]
@@ -295,7 +387,7 @@
       "authored_by": "Claude",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": null
+      "review_notes": "Rewritten on 21 Dec 2026 (stage 3, round 4) to be a genuine hard question; needs re-approval before publishing."
     }
   },
   {
@@ -335,7 +427,7 @@
       },
       {
         "type": "inline_math",
-        "latex": "\\star"
+        "latex": "\\circ"
       },
       {
         "type": "text",
@@ -343,7 +435,7 @@
       },
       {
         "type": "inline_math",
-        "latex": "a\\star b=3a-2b"
+        "latex": "a\\circ b=ab+a+b"
       },
       {
         "type": "text",
@@ -351,7 +443,7 @@
       },
       {
         "type": "inline_math",
-        "latex": "5\\star 1=15-2=13"
+        "latex": "2\\circ5=10+2+5=17"
       },
       {
         "type": "text",
@@ -365,7 +457,23 @@
         "prompt": [
           {
             "type": "text",
-            "text": "Find and simplify an expression, in terms of "
+            "text": "There is one number "
+          },
+          {
+            "type": "inline_math",
+            "latex": "k"
+          },
+          {
+            "type": "text",
+            "text": " for which "
+          },
+          {
+            "type": "inline_math",
+            "latex": "x\\circ k"
+          },
+          {
+            "type": "text",
+            "text": " has the same value whatever the number "
           },
           {
             "type": "inline_math",
@@ -373,11 +481,11 @@
           },
           {
             "type": "text",
-            "text": ", for "
+            "text": " is. Find "
           },
           {
             "type": "inline_math",
-            "latex": "(x\\star 4)\\star x"
+            "latex": "k"
           },
           {
             "type": "text",
@@ -388,18 +496,14 @@
         "primary_outcome": "5.2",
         "secondary_outcomes": [],
         "response": {
-          "type": "algebraic_expression",
-          "comparison_mode": "symbolic_equivalence",
-          "canonical_expression": "7*x-24",
-          "canonical_latex": "7x-24",
-          "variables": [
-            "x"
-          ],
-          "domain_constraints": [],
-          "accepted_equivalents": [],
-          "checker_config": {
-            "form": "any"
-          }
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "-1",
+          "canonical_latex": "-1",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": null
         },
         "hints": [
           {
@@ -407,15 +511,23 @@
             "content": [
               {
                 "type": "text",
-                "text": "Work out the bracket first: "
+                "text": "Write "
               },
               {
                 "type": "inline_math",
-                "latex": "x\\star4=3x-8"
+                "latex": "x\\circ k"
               },
               {
                 "type": "text",
-                "text": "."
+                "text": " in full. Which terms contain "
+              },
+              {
+                "type": "inline_math",
+                "latex": "x"
+              },
+              {
+                "type": "text",
+                "text": "?"
               }
             ]
           },
@@ -424,15 +536,15 @@
             "content": [
               {
                 "type": "text",
-                "text": "Then "
+                "text": "Take out "
               },
               {
                 "type": "inline_math",
-                "latex": "(3x-8)\\star x=3(3x-8)-2x"
+                "latex": "x"
               },
               {
                 "type": "text",
-                "text": "."
+                "text": " as a common factor from the terms that contain it."
               }
             ]
           }
@@ -442,8 +554,12 @@
             "position": 1,
             "content": [
               {
-                "type": "display_math",
-                "latex": "(3x-8)\\star x=3(3x-8)-2x"
+                "type": "inline_math",
+                "latex": "x\\circ k=xk+x+k=x(k+1)+k"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ],
             "mark_type": "M",
@@ -453,8 +569,40 @@
             "position": 2,
             "content": [
               {
-                "type": "display_math",
-                "latex": "7x-24"
+                "type": "text",
+                "text": "This does not depend on "
+              },
+              {
+                "type": "inline_math",
+                "latex": "x"
+              },
+              {
+                "type": "text",
+                "text": " only when "
+              },
+              {
+                "type": "inline_math",
+                "latex": "k+1=0"
+              },
+              {
+                "type": "text",
+                "text": ", so "
+              },
+              {
+                "type": "inline_math",
+                "latex": "k=-1"
+              },
+              {
+                "type": "text",
+                "text": " (and then "
+              },
+              {
+                "type": "inline_math",
+                "latex": "x\\circ k=-1"
+              },
+              {
+                "type": "text",
+                "text": ")."
               }
             ],
             "mark_type": "A",
@@ -468,23 +616,39 @@
         "prompt": [
           {
             "type": "text",
-            "text": "Find "
+            "text": "How many pairs of positive whole numbers "
           },
           {
             "type": "inline_math",
-            "latex": "x"
+            "latex": "a"
           },
           {
             "type": "text",
-            "text": " if "
+            "text": " and "
           },
           {
             "type": "inline_math",
-            "latex": "(x\\star 4)\\star x=11"
+            "latex": "b"
           },
           {
             "type": "text",
-            "text": "."
+            "text": ", with "
+          },
+          {
+            "type": "inline_math",
+            "latex": "a<b"
+          },
+          {
+            "type": "text",
+            "text": ", have "
+          },
+          {
+            "type": "inline_math",
+            "latex": "a\\circ b=59"
+          },
+          {
+            "type": "text",
+            "text": "?"
           }
         ],
         "marks": 1,
@@ -506,7 +670,15 @@
             "content": [
               {
                 "type": "text",
-                "text": "Use your expression from part (a)."
+                "text": "Add 1 to both sides of "
+              },
+              {
+                "type": "inline_math",
+                "latex": "ab+a+b=59"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ]
           },
@@ -514,12 +686,8 @@
             "stage": 2,
             "content": [
               {
-                "type": "text",
-                "text": "Solve "
-              },
-              {
                 "type": "inline_math",
-                "latex": "7x-24=11"
+                "latex": "ab+a+b+1=(a+1)(b+1)"
               },
               {
                 "type": "text",
@@ -533,11 +701,31 @@
             "position": 1,
             "content": [
               {
-                "type": "display_math",
-                "latex": "7x=35\\;\\Rightarrow\\;x=5"
+                "type": "inline_math",
+                "latex": "(a+1)(b+1)=60"
+              },
+              {
+                "type": "text",
+                "text": " with "
+              },
+              {
+                "type": "inline_math",
+                "latex": "2\\le a+1<b+1"
+              },
+              {
+                "type": "text",
+                "text": ": "
+              },
+              {
+                "type": "inline_math",
+                "latex": "2\\times30,3\\times20,4\\times15,5\\times12,6\\times10"
+              },
+              {
+                "type": "text",
+                "text": ". So 5 pairs."
               }
             ],
-            "mark_type": "B",
+            "mark_type": "A",
             "mark_value": 1
           }
         ]
@@ -548,55 +736,81 @@
         "prompt": [
           {
             "type": "text",
-            "text": "Find the value of "
+            "text": "Some two-digit numbers are equal to "
           },
           {
             "type": "inline_math",
-            "latex": "y"
+            "latex": "a\\circ b"
           },
           {
             "type": "text",
-            "text": " for which "
+            "text": ", where "
           },
           {
             "type": "inline_math",
-            "latex": "y\\star(y\\star 2)=2y"
+            "latex": "a"
           },
           {
             "type": "text",
-            "text": ". Give your answer as a fraction."
+            "text": " is the tens digit and "
+          },
+          {
+            "type": "inline_math",
+            "latex": "b"
+          },
+          {
+            "type": "text",
+            "text": " is the units digit of the number. For example, if 47 were one of them, then "
+          },
+          {
+            "type": "inline_math",
+            "latex": "4\\circ7"
+          },
+          {
+            "type": "text",
+            "text": " would equal 47. Find the sum of all such two-digit numbers."
           }
         ],
         "marks": 2,
         "primary_outcome": "5.2",
         "secondary_outcomes": [],
         "response": {
-          "type": "algebraic_expression",
-          "comparison_mode": "symbolic_equivalence",
-          "canonical_expression": "8/5",
-          "canonical_latex": "\\frac{8}{5}",
-          "variables": [],
-          "domain_constraints": [],
-          "accepted_equivalents": [],
-          "checker_config": {
-            "form": "simplest_fraction"
-          }
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "531",
+          "canonical_latex": "531",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": null
         },
         "hints": [
           {
             "stage": 1,
             "content": [
               {
+                "type": "text",
+                "text": "The two-digit number with tens digit "
+              },
+              {
                 "type": "inline_math",
-                "latex": "y\\star2=3y-4"
+                "latex": "a"
               },
               {
                 "type": "text",
-                "text": ", so the left side is "
+                "text": " and units digit "
               },
               {
                 "type": "inline_math",
-                "latex": "3y-2(3y-4)"
+                "latex": "b"
+              },
+              {
+                "type": "text",
+                "text": " is "
+              },
+              {
+                "type": "inline_math",
+                "latex": "10a+b"
               },
               {
                 "type": "text",
@@ -609,23 +823,23 @@
             "content": [
               {
                 "type": "text",
-                "text": "Simplify to "
+                "text": "Set "
               },
               {
                 "type": "inline_math",
-                "latex": "8-3y"
+                "latex": "ab+a+b=10a+b"
               },
               {
                 "type": "text",
-                "text": " and solve "
+                "text": " and simplify. What must "
               },
               {
                 "type": "inline_math",
-                "latex": "8-3y=2y"
+                "latex": "b"
               },
               {
                 "type": "text",
-                "text": "."
+                "text": " be?"
               }
             ]
           }
@@ -635,8 +849,44 @@
             "position": 1,
             "content": [
               {
-                "type": "display_math",
-                "latex": "3y-2(3y-4)=8-3y"
+                "type": "inline_math",
+                "latex": "ab+a+b=10a+b"
+              },
+              {
+                "type": "text",
+                "text": " gives "
+              },
+              {
+                "type": "inline_math",
+                "latex": "ab=9a"
+              },
+              {
+                "type": "text",
+                "text": ", and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "a\\ne0"
+              },
+              {
+                "type": "text",
+                "text": ", so "
+              },
+              {
+                "type": "inline_math",
+                "latex": "b=9"
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "a"
+              },
+              {
+                "type": "text",
+                "text": " can be any digit from 1 to 9."
               }
             ],
             "mark_type": "M",
@@ -646,8 +896,8 @@
             "position": 2,
             "content": [
               {
-                "type": "display_math",
-                "latex": "8=5y\\;\\Rightarrow\\;y=\\frac{8}{5}"
+                "type": "inline_math",
+                "latex": "19+29+\\cdots+99=531"
               }
             ],
             "mark_type": "A",
@@ -668,7 +918,7 @@
       "authored_by": "Claude",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": null
+      "review_notes": "Rewritten on 21 Dec 2026 (stage 3, round 4) to be a genuine hard question; needs re-approval before publishing."
     }
   },
   {
@@ -680,7 +930,7 @@
     "school_level": "secondary_1",
     "topic_code": "N5",
     "primary_outcome": "5.3",
-    "title": "Celsius and Fahrenheit",
+    "title": "Pentagons and hexagons on a ball",
     "difficulty": 4,
     "calculator_allowed": false,
     "question_type": "structured",
@@ -688,15 +938,47 @@
     "stem": [
       {
         "type": "text",
-        "text": "A temperature of "
+        "text": "A ball is made of "
       },
       {
         "type": "inline_math",
-        "latex": "C"
+        "latex": "p"
       },
       {
         "type": "text",
-        "text": " degrees Celsius is "
+        "text": " pentagons and "
+      },
+      {
+        "type": "inline_math",
+        "latex": "h"
+      },
+      {
+        "type": "text",
+        "text": " hexagons, stitched together edge to edge. Every edge is shared by exactly two faces, and exactly three edges meet at every corner. For any such shape, Euler's formula says"
+      },
+      {
+        "type": "display_math",
+        "latex": "V-E+F=2,"
+      },
+      {
+        "type": "text",
+        "text": "where "
+      },
+      {
+        "type": "inline_math",
+        "latex": "V"
+      },
+      {
+        "type": "text",
+        "text": " is the number of corners, "
+      },
+      {
+        "type": "inline_math",
+        "latex": "E"
+      },
+      {
+        "type": "text",
+        "text": " the number of edges and "
       },
       {
         "type": "inline_math",
@@ -704,7 +986,7 @@
       },
       {
         "type": "text",
-        "text": " degrees Fahrenheit, where $$F=1.8C+32.$$"
+        "text": " the number of faces."
       }
     ],
     "parts": [
@@ -714,7 +996,15 @@
         "prompt": [
           {
             "type": "text",
-            "text": "At one temperature, the readings in Celsius and in Fahrenheit are the same number. Find this temperature, in degrees Celsius."
+            "text": "The ball has 20 hexagons. Find "
+          },
+          {
+            "type": "inline_math",
+            "latex": "p"
+          },
+          {
+            "type": "text",
+            "text": "."
           }
         ],
         "marks": 3,
@@ -723,18 +1013,12 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "-40",
-          "canonical_latex": "-40",
+          "canonical_answer": "12",
+          "canonical_latex": "12",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
-          "unit": {
-            "canonical": "°C",
-            "accepted": [
-              "°C"
-            ],
-            "required": false
-          }
+          "unit": null
         },
         "hints": [
           {
@@ -742,15 +1026,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Put "
-              },
-              {
-                "type": "inline_math",
-                "latex": "F=C"
-              },
-              {
-                "type": "text",
-                "text": " in the formula."
+                "text": "Count the edges from the faces: each pentagon has 5 edges and each hexagon 6, but every edge is counted twice."
               }
             ]
           },
@@ -759,15 +1035,47 @@
             "content": [
               {
                 "type": "text",
-                "text": "Solve "
+                "text": "Count the corners from the edges: each edge has 2 ends, and each corner is the end of 3 edges. Write "
               },
               {
                 "type": "inline_math",
-                "latex": "C=1.8C+32"
+                "latex": "V"
               },
               {
                 "type": "text",
-                "text": ". Expect a negative answer."
+                "text": ", "
+              },
+              {
+                "type": "inline_math",
+                "latex": "E"
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "F"
+              },
+              {
+                "type": "text",
+                "text": " in terms of "
+              },
+              {
+                "type": "inline_math",
+                "latex": "p"
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "h"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ]
           }
@@ -777,8 +1085,20 @@
             "position": 1,
             "content": [
               {
-                "type": "display_math",
-                "latex": "C=1.8C+32"
+                "type": "inline_math",
+                "latex": "F=p+h"
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "E=\\frac{5p+6h}{2}"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ],
             "mark_type": "M",
@@ -788,8 +1108,16 @@
             "position": 2,
             "content": [
               {
-                "type": "display_math",
-                "latex": "-0.8C=32"
+                "type": "text",
+                "text": "Each corner is the end of 3 edges, so "
+              },
+              {
+                "type": "inline_math",
+                "latex": "V=\\frac{2E}{3}=\\frac{5p+6h}{3}"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ],
             "mark_type": "M",
@@ -799,8 +1127,28 @@
             "position": 3,
             "content": [
               {
-                "type": "display_math",
-                "latex": "C=-40"
+                "type": "inline_math",
+                "latex": "\\frac{5p+6h}{3}-\\frac{5p+6h}{2}+p+h=2"
+              },
+              {
+                "type": "text",
+                "text": " simplifies to "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\frac{p}{6}=2"
+              },
+              {
+                "type": "text",
+                "text": ", so "
+              },
+              {
+                "type": "inline_math",
+                "latex": "p=12"
+              },
+              {
+                "type": "text",
+                "text": ". (The number of hexagons cancels.)"
               }
             ],
             "mark_type": "A",
@@ -814,7 +1162,7 @@
         "prompt": [
           {
             "type": "text",
-            "text": "Find the temperature, in degrees Celsius, at which the Fahrenheit reading is twice the Celsius reading."
+            "text": "Another ball is made in the same way with 30 hexagons. How many corners does it have?"
           }
         ],
         "marks": 2,
@@ -823,18 +1171,12 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "160",
-          "canonical_latex": "160",
+          "canonical_answer": "80",
+          "canonical_latex": "80",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
-          "unit": {
-            "canonical": "°C",
-            "accepted": [
-              "°C"
-            ],
-            "required": false
-          }
+          "unit": null
         },
         "hints": [
           {
@@ -842,15 +1184,15 @@
             "content": [
               {
                 "type": "text",
-                "text": "Put "
+                "text": "Look at what happened to "
               },
               {
                 "type": "inline_math",
-                "latex": "F=2C"
+                "latex": "h"
               },
               {
                 "type": "text",
-                "text": " in the formula."
+                "text": " in part (a)."
               }
             ]
           },
@@ -859,11 +1201,11 @@
             "content": [
               {
                 "type": "text",
-                "text": "Solve "
+                "text": "The number of pentagons is the same. Now use "
               },
               {
                 "type": "inline_math",
-                "latex": "2C=1.8C+32"
+                "latex": "V=\\frac{5p+6h}{3}"
               },
               {
                 "type": "text",
@@ -877,8 +1219,20 @@
             "position": 1,
             "content": [
               {
-                "type": "display_math",
-                "latex": "0.2C=32"
+                "type": "inline_math",
+                "latex": "h"
+              },
+              {
+                "type": "text",
+                "text": " cancelled in part (a), so again "
+              },
+              {
+                "type": "inline_math",
+                "latex": "p=12"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ],
             "mark_type": "M",
@@ -888,8 +1242,8 @@
             "position": 2,
             "content": [
               {
-                "type": "display_math",
-                "latex": "C=160"
+                "type": "inline_math",
+                "latex": "V=\\frac{5\\times12+6\\times30}{3}=80"
               }
             ],
             "mark_type": "A",
@@ -910,7 +1264,7 @@
       "authored_by": "Claude",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": null
+      "review_notes": "Rewritten on 21 Dec 2026 (stage 3, round 4) to be a genuine hard question; needs re-approval before publishing."
     }
   },
   {
@@ -1362,7 +1716,7 @@
     "school_level": "secondary_1",
     "topic_code": "N5",
     "primary_outcome": "5.4",
-    "title": "Two phone plans",
+    "title": "A plan with free minutes",
     "difficulty": 4,
     "calculator_allowed": false,
     "question_type": "structured",
@@ -1378,7 +1732,7 @@
       },
       {
         "type": "text",
-        "text": " costs $10 a month plus $0.10 for each minute of calls. Plan "
+        "text": " charges $0.10 for each minute of calls, with no monthly fee. Plan "
       },
       {
         "type": "inline_math",
@@ -1386,7 +1740,7 @@
       },
       {
         "type": "text",
-        "text": " costs $30 a month, which includes the first 100 minutes of calls; each minute after that costs $0.05. In one month, "
+        "text": " charges $9 a month, which includes the first 120 minutes of calls; each minute after that costs $0.25. In one month, "
       },
       {
         "type": "inline_math",
@@ -1398,11 +1752,11 @@
       },
       {
         "type": "inline_math",
-        "latex": "m>100"
+        "latex": "m"
       },
       {
         "type": "text",
-        "text": "."
+        "text": " is a whole number."
       }
     ],
     "parts": [
@@ -1437,8 +1791,8 @@
         "response": {
           "type": "algebraic_expression",
           "comparison_mode": "symbolic_equivalence",
-          "canonical_expression": "10+m/10",
-          "canonical_latex": "10+0.1m",
+          "canonical_expression": "m/10",
+          "canonical_latex": "\\frac{m}{10}",
           "variables": [
             "m"
           ],
@@ -1454,7 +1808,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "There is a fixed part and a part for each minute."
+                "text": "Each minute costs $0.10."
               }
             ]
           },
@@ -1463,7 +1817,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Each minute costs $0.10."
+                "text": "Multiply."
               }
             ]
           }
@@ -1473,11 +1827,23 @@
             "position": 1,
             "content": [
               {
-                "type": "display_math",
-                "latex": "10+0.1m"
+                "type": "inline_math",
+                "latex": "\\frac{m}{10}"
+              },
+              {
+                "type": "text",
+                "text": " dollars (or "
+              },
+              {
+                "type": "inline_math",
+                "latex": "0.1m"
+              },
+              {
+                "type": "text",
+                "text": ")."
               }
             ],
-            "mark_type": "B",
+            "mark_type": "A",
             "mark_value": 1
           }
         ]
@@ -1488,7 +1854,15 @@
         "prompt": [
           {
             "type": "text",
-            "text": "Find an expression, in terms of "
+            "text": "Given that "
+          },
+          {
+            "type": "inline_math",
+            "latex": "m>120"
+          },
+          {
+            "type": "text",
+            "text": ", find an expression, in terms of "
           },
           {
             "type": "inline_math",
@@ -1513,8 +1887,8 @@
         "response": {
           "type": "algebraic_expression",
           "comparison_mode": "symbolic_equivalence",
-          "canonical_expression": "25+m/20",
-          "canonical_latex": "25+0.05m",
+          "canonical_expression": "m/4-21",
+          "canonical_latex": "\\frac{m}{4}-21",
           "variables": [
             "m"
           ],
@@ -1530,15 +1904,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Only "
-              },
-              {
-                "type": "inline_math",
-                "latex": "m-100"
-              },
-              {
-                "type": "text",
-                "text": " minutes are charged."
+                "text": "Only the minutes after the first 120 are charged."
               }
             ]
           },
@@ -1547,15 +1913,15 @@
             "content": [
               {
                 "type": "text",
-                "text": "Expand "
+                "text": "There are "
               },
               {
                 "type": "inline_math",
-                "latex": "30+0.05(m-100)"
+                "latex": "m-120"
               },
               {
                 "type": "text",
-                "text": " and collect the number terms."
+                "text": " such minutes."
               }
             ]
           }
@@ -1565,8 +1931,8 @@
             "position": 1,
             "content": [
               {
-                "type": "display_math",
-                "latex": "30+0.05(m-100)"
+                "type": "inline_math",
+                "latex": "9+0.25(m-120)"
               }
             ],
             "mark_type": "M",
@@ -1576,8 +1942,12 @@
             "position": 2,
             "content": [
               {
-                "type": "display_math",
-                "latex": "25+0.05m"
+                "type": "inline_math",
+                "latex": "=0.25m-21"
+              },
+              {
+                "type": "text",
+                "text": " dollars."
               }
             ],
             "mark_type": "A",
@@ -1591,7 +1961,31 @@
         "prompt": [
           {
             "type": "text",
-            "text": "For how many minutes of calls do the two plans cost the same?"
+            "text": "For how many whole numbers of minutes "
+          },
+          {
+            "type": "inline_math",
+            "latex": "m"
+          },
+          {
+            "type": "text",
+            "text": " is plan "
+          },
+          {
+            "type": "inline_math",
+            "latex": "B"
+          },
+          {
+            "type": "text",
+            "text": " cheaper than plan "
+          },
+          {
+            "type": "inline_math",
+            "latex": "A"
+          },
+          {
+            "type": "text",
+            "text": "?"
           }
         ],
         "marks": 3,
@@ -1600,18 +1994,12 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "300",
-          "canonical_latex": "300",
+          "canonical_answer": "49",
+          "canonical_latex": "49",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
-          "unit": {
-            "canonical": "minutes",
-            "accepted": [
-              "minutes"
-            ],
-            "required": false
-          }
+          "unit": null
         },
         "hints": [
           {
@@ -1619,7 +2007,15 @@
             "content": [
               {
                 "type": "text",
-                "text": "Set your two expressions equal."
+                "text": "Plan "
+              },
+              {
+                "type": "inline_math",
+                "latex": "B"
+              },
+              {
+                "type": "text",
+                "text": " has one rule up to 120 minutes and another after that. Look at each range separately."
               }
             ]
           },
@@ -1628,11 +2024,27 @@
             "content": [
               {
                 "type": "text",
-                "text": "Solve "
+                "text": "Up to 120 minutes, plan "
               },
               {
                 "type": "inline_math",
-                "latex": "10+0.1m=25+0.05m"
+                "latex": "B"
+              },
+              {
+                "type": "text",
+                "text": " costs $9. After that, compare "
+              },
+              {
+                "type": "inline_math",
+                "latex": "0.25m-21"
+              },
+              {
+                "type": "text",
+                "text": " with "
+              },
+              {
+                "type": "inline_math",
+                "latex": "0.1m"
               },
               {
                 "type": "text",
@@ -1646,8 +2058,40 @@
             "position": 1,
             "content": [
               {
-                "type": "display_math",
-                "latex": "10+0.1m=25+0.05m"
+                "type": "text",
+                "text": "For "
+              },
+              {
+                "type": "inline_math",
+                "latex": "m\\le120"
+              },
+              {
+                "type": "text",
+                "text": ": "
+              },
+              {
+                "type": "inline_math",
+                "latex": "B"
+              },
+              {
+                "type": "text",
+                "text": " is cheaper when "
+              },
+              {
+                "type": "inline_math",
+                "latex": "0.1m>9"
+              },
+              {
+                "type": "text",
+                "text": ", so "
+              },
+              {
+                "type": "inline_math",
+                "latex": "m=91"
+              },
+              {
+                "type": "text",
+                "text": " to 120: 30 values."
               }
             ],
             "mark_type": "M",
@@ -1657,8 +2101,48 @@
             "position": 2,
             "content": [
               {
-                "type": "display_math",
-                "latex": "0.05m=15"
+                "type": "text",
+                "text": "For "
+              },
+              {
+                "type": "inline_math",
+                "latex": "m>120"
+              },
+              {
+                "type": "text",
+                "text": ": "
+              },
+              {
+                "type": "inline_math",
+                "latex": "0.25m-21<0.1m"
+              },
+              {
+                "type": "text",
+                "text": " gives "
+              },
+              {
+                "type": "inline_math",
+                "latex": "0.15m<21"
+              },
+              {
+                "type": "text",
+                "text": ", so "
+              },
+              {
+                "type": "inline_math",
+                "latex": "m<140"
+              },
+              {
+                "type": "text",
+                "text": ": "
+              },
+              {
+                "type": "inline_math",
+                "latex": "m=121"
+              },
+              {
+                "type": "text",
+                "text": " to 139, 19 values."
               }
             ],
             "mark_type": "M",
@@ -1668,8 +2152,8 @@
             "position": 3,
             "content": [
               {
-                "type": "display_math",
-                "latex": "m=300"
+                "type": "inline_math",
+                "latex": "30+19=49"
               }
             ],
             "mark_type": "A",
@@ -1690,7 +2174,7 @@
       "authored_by": "Claude",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": null
+      "review_notes": "Rewritten on 21 Dec 2026 (stage 3, round 4) to be a genuine hard question; needs re-approval before publishing."
     }
   },
   {
@@ -1702,7 +2186,7 @@
     "school_level": "secondary_1",
     "topic_code": "N5",
     "primary_outcome": "5.4",
-    "title": "Passing money around",
+    "title": "The loser pays double",
     "difficulty": 5,
     "calculator_allowed": false,
     "question_type": "structured",
@@ -1710,31 +2194,31 @@
     "stem": [
       {
         "type": "text",
-        "text": "Ali has "
+        "text": "Ali, Ben and Chen play a game in three rounds. In each round one player loses, and the loser gives each of the other two players as much money as that player already has (so each of the others doubles their money). Ali loses round 1, Ben loses round 2 and Chen loses round 3. Ali starts with "
       },
       {
         "type": "inline_math",
-        "latex": "3x"
+        "latex": "a"
       },
       {
         "type": "text",
-        "text": " dollars, Ben has "
+        "text": " dollars, Ben with "
       },
       {
         "type": "inline_math",
-        "latex": "(x+20)"
+        "latex": "b"
       },
       {
         "type": "text",
-        "text": " dollars and Chen has "
+        "text": " dollars and Chen with "
       },
       {
         "type": "inline_math",
-        "latex": "(3x-10)"
+        "latex": "c"
       },
       {
         "type": "text",
-        "text": " dollars. First Ali gives one third of his money to Ben. Then Ben gives $15 to Chen."
+        "text": " dollars."
       }
     ],
     "parts": [
@@ -1748,11 +2232,27 @@
           },
           {
             "type": "inline_math",
-            "latex": "x"
+            "latex": "a"
           },
           {
             "type": "text",
-            "text": ", for the amount Ben has after both gifts, in dollars."
+            "text": ", "
+          },
+          {
+            "type": "inline_math",
+            "latex": "b"
+          },
+          {
+            "type": "text",
+            "text": " and "
+          },
+          {
+            "type": "inline_math",
+            "latex": "c"
+          },
+          {
+            "type": "text",
+            "text": ", for the amount Ali has after round 1, in dollars."
           }
         ],
         "marks": 2,
@@ -1761,10 +2261,12 @@
         "response": {
           "type": "algebraic_expression",
           "comparison_mode": "symbolic_equivalence",
-          "canonical_expression": "2*x+5",
-          "canonical_latex": "2x+5",
+          "canonical_expression": "a-b-c",
+          "canonical_latex": "a-b-c",
           "variables": [
-            "x"
+            "a",
+            "b",
+            "c"
           ],
           "domain_constraints": [],
           "accepted_equivalents": [],
@@ -1778,15 +2280,15 @@
             "content": [
               {
                 "type": "text",
-                "text": "One third of Ali's money is "
+                "text": "Ali gives Ben "
               },
               {
                 "type": "inline_math",
-                "latex": "x"
+                "latex": "b"
               },
               {
                 "type": "text",
-                "text": " dollars."
+                "text": " dollars. What does he give Chen?"
               }
             ]
           },
@@ -1795,11 +2297,11 @@
             "content": [
               {
                 "type": "text",
-                "text": "Ben has "
+                "text": "Subtract both gifts from "
               },
               {
                 "type": "inline_math",
-                "latex": "x+20+x-15"
+                "latex": "a"
               },
               {
                 "type": "text",
@@ -1813,8 +2315,24 @@
             "position": 1,
             "content": [
               {
-                "type": "display_math",
-                "latex": "(x+20)+x-15"
+                "type": "text",
+                "text": "Ali gives "
+              },
+              {
+                "type": "inline_math",
+                "latex": "b"
+              },
+              {
+                "type": "text",
+                "text": " dollars to Ben and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "c"
+              },
+              {
+                "type": "text",
+                "text": " dollars to Chen."
               }
             ],
             "mark_type": "M",
@@ -1824,8 +2342,8 @@
             "position": 2,
             "content": [
               {
-                "type": "display_math",
-                "latex": "2x+5"
+                "type": "inline_math",
+                "latex": "a-b-c"
               }
             ],
             "mark_type": "A",
@@ -1839,15 +2357,7 @@
         "prompt": [
           {
             "type": "text",
-            "text": "After both gifts, Chen has $50 less than Ali and Ben have together. Find "
-          },
-          {
-            "type": "inline_math",
-            "latex": "x"
-          },
-          {
-            "type": "text",
-            "text": "."
+            "text": "At the end of the game each player has $32. How much did Ali start with, in dollars?"
           }
         ],
         "marks": 3,
@@ -1856,8 +2366,8 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "50",
-          "canonical_latex": "50",
+          "canonical_answer": "52",
+          "canonical_latex": "52",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
@@ -1869,23 +2379,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "After the gifts Ali has "
-              },
-              {
-                "type": "inline_math",
-                "latex": "2x"
-              },
-              {
-                "type": "text",
-                "text": " and Chen has "
-              },
-              {
-                "type": "inline_math",
-                "latex": "3x+5"
-              },
-              {
-                "type": "text",
-                "text": "."
+                "text": "Work backwards from the end, one round at a time."
               }
             ]
           },
@@ -1894,15 +2388,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Solve "
-              },
-              {
-                "type": "inline_math",
-                "latex": "3x+5=2x+(2x+5)-50"
-              },
-              {
-                "type": "text",
-                "text": "."
+                "text": "Before round 3, Ali and Ben each had half of what they ended with; Chen had paid them both."
               }
             ]
           }
@@ -1913,19 +2399,11 @@
             "content": [
               {
                 "type": "text",
-                "text": "Ali: "
+                "text": "Before round 3: Ali 16, Ben 16, Chen "
               },
               {
                 "type": "inline_math",
-                "latex": "2x"
-              },
-              {
-                "type": "text",
-                "text": "; Chen: "
-              },
-              {
-                "type": "inline_math",
-                "latex": "3x-10+15=3x+5"
+                "latex": "32+16+16=64"
               },
               {
                 "type": "text",
@@ -1939,8 +2417,16 @@
             "position": 2,
             "content": [
               {
-                "type": "display_math",
-                "latex": "3x+5=4x-45"
+                "type": "text",
+                "text": "Before round 2: Ali 8, Chen 32, Ben "
+              },
+              {
+                "type": "inline_math",
+                "latex": "16+8+32=56"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ],
             "mark_type": "M",
@@ -1950,8 +2436,16 @@
             "position": 3,
             "content": [
               {
-                "type": "display_math",
-                "latex": "x=50"
+                "type": "text",
+                "text": "Before round 1: Ben 28, Chen 16, Ali "
+              },
+              {
+                "type": "inline_math",
+                "latex": "8+28+16=52"
+              },
+              {
+                "type": "text",
+                "text": ". Ali started with $52."
               }
             ],
             "mark_type": "A",
@@ -1965,7 +2459,7 @@
         "prompt": [
           {
             "type": "text",
-            "text": "Next, Ali and Chen each spend the same amount of money. Chen now has twice as much as Ali. How much did each of them spend, in dollars?"
+            "text": "In another game with the same rules and the same order of losers, all three players again end with equal amounts of money. This time Ben starts with $35. How much does each player end with, in dollars?"
           }
         ],
         "marks": 3,
@@ -1974,18 +2468,12 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "45",
-          "canonical_latex": "45",
+          "canonical_answer": "40",
+          "canonical_latex": "40",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
-          "unit": {
-            "canonical": "$",
-            "accepted": [
-              "$"
-            ],
-            "required": false
-          }
+          "unit": null
         },
         "hints": [
           {
@@ -1993,15 +2481,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "With "
-              },
-              {
-                "type": "inline_math",
-                "latex": "x=50"
-              },
-              {
-                "type": "text",
-                "text": ", Ali has $100 and Chen has $155 before spending."
+                "text": "In part (b), compare Ben's starting amount with the final amount."
               }
             ]
           },
@@ -2010,23 +2490,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Let each spend "
-              },
-              {
-                "type": "inline_math",
-                "latex": "s"
-              },
-              {
-                "type": "text",
-                "text": " dollars and solve "
-              },
-              {
-                "type": "inline_math",
-                "latex": "155-s=2(100-s)"
-              },
-              {
-                "type": "text",
-                "text": "."
+                "text": "Halving and adding are both fair to scaling: if every final amount is multiplied by the same number, so is every starting amount."
               }
             ]
           }
@@ -2037,7 +2501,23 @@
             "content": [
               {
                 "type": "text",
-                "text": "Ali has $100 and Chen has $155."
+                "text": "Working backwards uses only halving and adding, so the starting amounts are always in the ratio "
+              },
+              {
+                "type": "inline_math",
+                "latex": "52:28:16=13:7:4"
+              },
+              {
+                "type": "text",
+                "text": " of the final amounts "
+              },
+              {
+                "type": "inline_math",
+                "latex": "32:32:32"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ],
             "mark_type": "M",
@@ -2047,8 +2527,16 @@
             "position": 2,
             "content": [
               {
-                "type": "display_math",
-                "latex": "155-s=200-2s"
+                "type": "text",
+                "text": "Ben's start is "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\frac{28}{32}=\\frac{7}{8}"
+              },
+              {
+                "type": "text",
+                "text": " of the final amount."
               }
             ],
             "mark_type": "M",
@@ -2058,8 +2546,16 @@
             "position": 3,
             "content": [
               {
-                "type": "display_math",
-                "latex": "s=45"
+                "type": "text",
+                "text": "Final amount "
+              },
+              {
+                "type": "inline_math",
+                "latex": "=35\\times\\frac{8}{7}=40"
+              },
+              {
+                "type": "text",
+                "text": " dollars each."
               }
             ],
             "mark_type": "A",
@@ -2080,7 +2576,7 @@
       "authored_by": "Claude",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": null
+      "review_notes": "Rewritten on 21 Dec 2026 (stage 3, round 4) to be a genuine hard question; needs re-approval before publishing."
     }
   },
   {
@@ -2092,7 +2588,7 @@
     "school_level": "secondary_1",
     "topic_code": "N5",
     "primary_outcome": "5.5",
-    "title": "Hexagonal tables",
+    "title": "A sequence of fractions",
     "difficulty": 5,
     "calculator_allowed": false,
     "question_type": "structured",
@@ -2100,7 +2596,15 @@
     "stem": [
       {
         "type": "text",
-        "text": "Hexagonal tables are pushed together in a straight row. One table seats 6 people, a row of 2 tables seats 10 people and a row of 3 tables seats 14 people."
+        "text": "A sequence of fractions begins"
+      },
+      {
+        "type": "display_math",
+        "latex": "\\frac{2}{5},\\ \\frac{5}{9},\\ \\frac{8}{13},\\ \\frac{11}{17},\\ \\ldots"
+      },
+      {
+        "type": "text",
+        "text": "The numerators and the denominators each follow a linear pattern. The fractions are written exactly as the patterns give them, even if they could be simplified."
       }
     ],
     "parts": [
@@ -2118,7 +2622,7 @@
           },
           {
             "type": "text",
-            "text": ", for the number of people a row of "
+            "text": ", for the "
           },
           {
             "type": "inline_math",
@@ -2126,7 +2630,7 @@
           },
           {
             "type": "text",
-            "text": " tables seats."
+            "text": "th fraction."
           }
         ],
         "marks": 2,
@@ -2135,8 +2639,8 @@
         "response": {
           "type": "algebraic_expression",
           "comparison_mode": "symbolic_equivalence",
-          "canonical_expression": "4*n+2",
-          "canonical_latex": "4n+2",
+          "canonical_expression": "(3*n-1)/(4*n+1)",
+          "canonical_latex": "\\frac{3n-1}{4n+1}",
           "variables": [
             "n"
           ],
@@ -2152,7 +2656,15 @@
             "content": [
               {
                 "type": "text",
-                "text": "Each extra table adds the same number of seats."
+                "text": "Find the "
+              },
+              {
+                "type": "inline_math",
+                "latex": "n"
+              },
+              {
+                "type": "text",
+                "text": "th term of 2, 5, 8, 11, … and of 5, 9, 13, 17, … separately."
               }
             ]
           },
@@ -2161,15 +2673,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "The number of seats goes up by 4 each time. Compare "
-              },
-              {
-                "type": "inline_math",
-                "latex": "4n"
-              },
-              {
-                "type": "text",
-                "text": " with 6, 10, 14."
+                "text": "Numerators go up by 3, denominators by 4."
               }
             ]
           }
@@ -2180,7 +2684,23 @@
             "content": [
               {
                 "type": "text",
-                "text": "The common difference is 4."
+                "text": "Numerators "
+              },
+              {
+                "type": "inline_math",
+                "latex": "3n-1"
+              },
+              {
+                "type": "text",
+                "text": ", denominators "
+              },
+              {
+                "type": "inline_math",
+                "latex": "4n+1"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ],
             "mark_type": "M",
@@ -2190,8 +2710,8 @@
             "position": 2,
             "content": [
               {
-                "type": "display_math",
-                "latex": "4n+2"
+                "type": "inline_math",
+                "latex": "\\frac{3n-1}{4n+1}"
               }
             ],
             "mark_type": "A",
@@ -2205,7 +2725,15 @@
         "prompt": [
           {
             "type": "text",
-            "text": "A café has 50 tables. They are set out as 10 rows of 5 tables. How many people can be seated?"
+            "text": "Which term of the sequence is equal to "
+          },
+          {
+            "type": "inline_math",
+            "latex": "\\frac{2}{3}"
+          },
+          {
+            "type": "text",
+            "text": "?"
           }
         ],
         "marks": 2,
@@ -2214,8 +2742,8 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "220",
-          "canonical_latex": "220",
+          "canonical_answer": "5",
+          "canonical_latex": "5",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
@@ -2227,15 +2755,23 @@
             "content": [
               {
                 "type": "text",
-                "text": "One row of 5 tables seats "
+                "text": "Set the "
               },
               {
                 "type": "inline_math",
-                "latex": "4(5)+2"
+                "latex": "n"
               },
               {
                 "type": "text",
-                "text": " people."
+                "text": "th term equal to "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\frac{2}{3}"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ]
           },
@@ -2244,114 +2780,11 @@
             "content": [
               {
                 "type": "text",
-                "text": "Multiply by the number of rows."
-              }
-            ]
-          }
-        ],
-        "solution": [
-          {
-            "position": 1,
-            "content": [
-              {
-                "type": "text",
-                "text": "One row seats 22."
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 1
-          },
-          {
-            "position": 2,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "10\\times22=220"
-              }
-            ],
-            "mark_type": "A",
-            "mark_value": 1
-          }
-        ]
-      },
-      {
-        "position": 3,
-        "label": "c",
-        "prompt": [
-          {
-            "type": "text",
-            "text": "The 50 tables are set out instead as "
-          },
-          {
-            "type": "inline_math",
-            "latex": "r"
-          },
-          {
-            "type": "text",
-            "text": " equal rows. Find an expression, in terms of "
-          },
-          {
-            "type": "inline_math",
-            "latex": "r"
-          },
-          {
-            "type": "text",
-            "text": ", for the number of people that can be seated. Simplify your answer."
-          }
-        ],
-        "marks": 2,
-        "primary_outcome": "5.5",
-        "secondary_outcomes": [],
-        "response": {
-          "type": "algebraic_expression",
-          "comparison_mode": "symbolic_equivalence",
-          "canonical_expression": "200+2*r",
-          "canonical_latex": "200+2r",
-          "variables": [
-            "r"
-          ],
-          "domain_constraints": [],
-          "accepted_equivalents": [],
-          "checker_config": {
-            "form": "any"
-          }
-        },
-        "hints": [
-          {
-            "stage": 1,
-            "content": [
-              {
-                "type": "text",
-                "text": "Each row has "
+                "text": "Cross-multiply: "
               },
               {
                 "type": "inline_math",
-                "latex": "\\frac{50}{r}"
-              },
-              {
-                "type": "text",
-                "text": " tables."
-              }
-            ]
-          },
-          {
-            "stage": 2,
-            "content": [
-              {
-                "type": "text",
-                "text": "Each row seats "
-              },
-              {
-                "type": "inline_math",
-                "latex": "4\\times\\frac{50}{r}+2"
-              },
-              {
-                "type": "text",
-                "text": " people; multiply by "
-              },
-              {
-                "type": "inline_math",
-                "latex": "r"
+                "latex": "3(3n-1)=2(4n+1)"
               },
               {
                 "type": "text",
@@ -2365,8 +2798,8 @@
             "position": 1,
             "content": [
               {
-                "type": "display_math",
-                "latex": "r\\left(\\frac{200}{r}+2\\right)"
+                "type": "inline_math",
+                "latex": "9n-3=8n+2"
               }
             ],
             "mark_type": "M",
@@ -2376,8 +2809,123 @@
             "position": 2,
             "content": [
               {
-                "type": "display_math",
-                "latex": "200+2r"
+                "type": "inline_math",
+                "latex": "n=5"
+              },
+              {
+                "type": "text",
+                "text": ": the 5th term is "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\frac{14}{21}=\\frac{2}{3}"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
+      },
+      {
+        "position": 3,
+        "label": "c",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "For each term, work out "
+          },
+          {
+            "type": "inline_math",
+            "latex": "4\\times"
+          },
+          {
+            "type": "text",
+            "text": "(numerator) "
+          },
+          {
+            "type": "inline_math",
+            "latex": "-\\ 3\\times"
+          },
+          {
+            "type": "text",
+            "text": "(denominator). Show that the answer is the same for every term, and find it."
+          }
+        ],
+        "marks": 2,
+        "primary_outcome": "5.5",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "-7",
+          "canonical_latex": "-7",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": null
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Use your expressions from part (a)."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Expand "
+              },
+              {
+                "type": "inline_math",
+                "latex": "4(3n-1)-3(4n+1)"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "inline_math",
+                "latex": "4(3n-1)-3(4n+1)=12n-4-12n-3"
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "inline_math",
+                "latex": "=-7"
+              },
+              {
+                "type": "text",
+                "text": " for every "
+              },
+              {
+                "type": "inline_math",
+                "latex": "n"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ],
             "mark_type": "A",
@@ -2391,7 +2939,7 @@
         "prompt": [
           {
             "type": "text",
-            "text": "How many tables are in each row if exactly 250 people can be seated?"
+            "text": "How many of the first 100 terms can be simplified?"
           }
         ],
         "marks": 2,
@@ -2400,8 +2948,8 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "2",
-          "canonical_latex": "2",
+          "canonical_answer": "14",
+          "canonical_latex": "14",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
@@ -2413,15 +2961,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Solve "
-              },
-              {
-                "type": "inline_math",
-                "latex": "200+2r=250"
-              },
-              {
-                "type": "text",
-                "text": " to find the number of rows."
+                "text": "If a whole number divides both the numerator and the denominator, what must it also divide, by part (c)?"
               }
             ]
           },
@@ -2430,7 +2970,15 @@
             "content": [
               {
                 "type": "text",
-                "text": "Then share the 50 tables among the rows."
+                "text": "Any common factor divides 7, so it is 7. When is "
+              },
+              {
+                "type": "inline_math",
+                "latex": "3n-1"
+              },
+              {
+                "type": "text",
+                "text": " a multiple of 7?"
               }
             ]
           }
@@ -2440,8 +2988,28 @@
             "position": 1,
             "content": [
               {
-                "type": "display_math",
-                "latex": "2r=50\\;\\Rightarrow\\;r=25"
+                "type": "text",
+                "text": "A common factor divides "
+              },
+              {
+                "type": "inline_math",
+                "latex": "4(3n-1)-3(4n+1)=-7"
+              },
+              {
+                "type": "text",
+                "text": ", so it must be 7. The 5th term "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\frac{14}{21}"
+              },
+              {
+                "type": "text",
+                "text": " works, and then every 7th term after it: "
+              },
+              {
+                "type": "inline_math",
+                "latex": "n=5,12,19,\\ldots"
               }
             ],
             "mark_type": "M",
@@ -2451,8 +3019,20 @@
             "position": 2,
             "content": [
               {
-                "type": "display_math",
-                "latex": "50\\div25=2"
+                "type": "inline_math",
+                "latex": "n=7k+5\\le100"
+              },
+              {
+                "type": "text",
+                "text": " for "
+              },
+              {
+                "type": "inline_math",
+                "latex": "k=0"
+              },
+              {
+                "type": "text",
+                "text": " to 13: 14 terms."
               }
             ],
             "mark_type": "A",
@@ -2473,7 +3053,7 @@
       "authored_by": "Claude",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": null
+      "review_notes": "Rewritten on 21 Dec 2026 (stage 3, round 4) to be a genuine hard question; needs re-approval before publishing."
     }
   },
   {
@@ -2485,7 +3065,7 @@
     "school_level": "secondary_1",
     "topic_code": "N5",
     "primary_outcome": "5.6",
-    "title": "An algebraic magic square",
+    "title": "Four numbers in a magic square",
     "difficulty": 5,
     "calculator_allowed": false,
     "question_type": "structured",
@@ -2493,7 +3073,7 @@
     "stem": [
       {
         "type": "text",
-        "text": "In a magic square, every row, every column and both diagonals have the same sum. Some of the entries of a "
+        "text": "In a magic square, every row, every column and both diagonals have the same sum. Four of the numbers in a "
       },
       {
         "type": "inline_math",
@@ -2501,11 +3081,11 @@
       },
       {
         "type": "text",
-        "text": " magic square are shown below; the three empty squares hold numbers that are not shown."
+        "text": " magic square are shown below; the other five squares are empty."
       },
       {
         "type": "display_math",
-        "latex": "\\begin{array}{|c|c|c|}\\hline x+5 & 2x-5 & 3x-3\\\\ \\hline x & 2x-1 & \\phantom{0} \\\\ \\hline \\phantom{0} & 3x & \\phantom{0} \\\\ \\hline\\end{array}"
+        "latex": "\\begin{array}{|c|c|c|}\\hline x+5 & 2x-5 & \\phantom{00}\\\\ \\hline \\phantom{00} & \\phantom{00} & \\phantom{00} \\\\ \\hline \\phantom{00} & 3x & x-1 \\\\ \\hline\\end{array}"
       }
     ],
     "parts": [
@@ -2523,7 +3103,7 @@
           },
           {
             "type": "text",
-            "text": ", for the sum of the top row. Simplify your answer."
+            "text": ", for the sum of the top-left and bottom-right numbers. Simplify your answer."
           }
         ],
         "marks": 1,
@@ -2532,8 +3112,8 @@
         "response": {
           "type": "algebraic_expression",
           "comparison_mode": "symbolic_equivalence",
-          "canonical_expression": "6*x-3",
-          "canonical_latex": "6x-3",
+          "canonical_expression": "2*x+4",
+          "canonical_latex": "2x+4",
           "variables": [
             "x"
           ],
@@ -2549,7 +3129,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Add the three expressions in the top row."
+                "text": "Add the two expressions."
               }
             ]
           },
@@ -2557,16 +3137,8 @@
             "stage": 2,
             "content": [
               {
-                "type": "text",
-                "text": "Collect the "
-              },
-              {
                 "type": "inline_math",
-                "latex": "x"
-              },
-              {
-                "type": "text",
-                "text": " terms and the number terms separately."
+                "latex": "(x+5)+(x-1)"
               }
             ]
           }
@@ -2576,11 +3148,11 @@
             "position": 1,
             "content": [
               {
-                "type": "display_math",
-                "latex": "(x+5)+(2x-5)+(3x-3)=6x-3"
+                "type": "inline_math",
+                "latex": "2x+4"
               }
             ],
-            "mark_type": "B",
+            "mark_type": "A",
             "mark_value": 1
           }
         ]
@@ -2591,7 +3163,7 @@
         "prompt": [
           {
             "type": "text",
-            "text": "Use the middle column to find "
+            "text": "Find "
           },
           {
             "type": "inline_math",
@@ -2621,31 +3193,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "The middle column is "
-              },
-              {
-                "type": "inline_math",
-                "latex": "2x-5"
-              },
-              {
-                "type": "text",
-                "text": ", "
-              },
-              {
-                "type": "inline_math",
-                "latex": "2x-1"
-              },
-              {
-                "type": "text",
-                "text": ", "
-              },
-              {
-                "type": "inline_math",
-                "latex": "3x"
-              },
-              {
-                "type": "text",
-                "text": ". Add them."
+                "text": "The diagonal and the middle column both pass through the centre square."
               }
             ]
           },
@@ -2654,7 +3202,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Set the middle column's sum equal to the top row's sum."
+                "text": "Both lines have the same sum and share the centre, so the other two numbers in each line have the same total."
               }
             ]
           }
@@ -2665,11 +3213,30 @@
             "content": [
               {
                 "type": "text",
-                "text": "Middle column: "
+                "text": "Diagonal and middle column have the same sum and share the centre."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "So "
               },
               {
                 "type": "inline_math",
-                "latex": "7x-6"
+                "latex": "(x+5)+(x-1)=(2x-5)+3x"
+              },
+              {
+                "type": "text",
+                "text": ", that is "
+              },
+              {
+                "type": "inline_math",
+                "latex": "2x+4=5x-5"
               },
               {
                 "type": "text",
@@ -2680,21 +3247,10 @@
             "mark_value": 1
           },
           {
-            "position": 2,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "7x-6=6x-3"
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 1
-          },
-          {
             "position": 3,
             "content": [
               {
-                "type": "display_math",
+                "type": "inline_math",
                 "latex": "x=3"
               }
             ],
@@ -2709,7 +3265,7 @@
         "prompt": [
           {
             "type": "text",
-            "text": "Find the number in the bottom right corner."
+            "text": "Find the number in the top right corner."
           }
         ],
         "marks": 2,
@@ -2718,8 +3274,8 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "2",
-          "canonical_latex": "2",
+          "canonical_answer": "6",
+          "canonical_latex": "6",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
@@ -2731,15 +3287,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "With "
-              },
-              {
-                "type": "inline_math",
-                "latex": "x=3"
-              },
-              {
-                "type": "text",
-                "text": ", the top left is 8, the centre is 5 and every line adds up to 15."
+                "text": "Add the middle row, the middle column and both diagonals. Each of these four lines goes through the centre."
               }
             ]
           },
@@ -2748,7 +3296,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Use the diagonal from the top left to the bottom right."
+                "text": "These four lines together cover every square once and the centre four times. So 4 times the line sum equals 3 times the line sum plus 3 times the centre."
               }
             ]
           }
@@ -2759,11 +3307,43 @@
             "content": [
               {
                 "type": "text",
-                "text": "Each line adds up to "
+                "text": "Four lines through the centre: "
               },
               {
                 "type": "inline_math",
-                "latex": "6(3)-3=15"
+                "latex": "4S=3S+3\\times"
+              },
+              {
+                "type": "text",
+                "text": "centre, so the line sum "
+              },
+              {
+                "type": "inline_math",
+                "latex": "S"
+              },
+              {
+                "type": "text",
+                "text": " is 3 times the centre. The diagonal "
+              },
+              {
+                "type": "inline_math",
+                "latex": "8,\\ \\text{centre},\\ 2"
+              },
+              {
+                "type": "text",
+                "text": " gives "
+              },
+              {
+                "type": "inline_math",
+                "latex": "10+\\text{centre}=3\\times\\text{centre}"
+              },
+              {
+                "type": "text",
+                "text": ", so the centre is 5 and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "S=15"
               },
               {
                 "type": "text",
@@ -2777,8 +3357,12 @@
             "position": 2,
             "content": [
               {
-                "type": "display_math",
-                "latex": "15-8-5=2"
+                "type": "text",
+                "text": "Top row: "
+              },
+              {
+                "type": "inline_math",
+                "latex": "15-8-1=6"
               }
             ],
             "mark_type": "A",
@@ -2814,7 +3398,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Use the left column, or the other diagonal."
+                "text": "Use the bottom row."
               }
             ]
           },
@@ -2823,7 +3407,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "The left column has 8 and 3 in it."
+                "text": "The line sum is 15."
               }
             ]
           }
@@ -2833,11 +3417,11 @@
             "position": 1,
             "content": [
               {
-                "type": "display_math",
-                "latex": "15-8-3=4"
+                "type": "inline_math",
+                "latex": "15-9-2=4"
               }
             ],
-            "mark_type": "B",
+            "mark_type": "A",
             "mark_value": 1
           }
         ]
@@ -2855,7 +3439,7 @@
       "authored_by": "Claude",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": null
+      "review_notes": "Rewritten on 21 Dec 2026 (stage 3, round 4) to be a genuine hard question; needs re-approval before publishing."
     }
   }
 ]

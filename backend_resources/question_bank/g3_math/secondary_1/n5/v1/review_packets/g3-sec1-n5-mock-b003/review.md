@@ -7,7 +7,7 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 - Editorial reviewer:
 - Review date:
 
-## n5-l5-715 — Sharing stamps
+## n5-l5-715 — Sums with one number left out
 
 [Open this question in the HTML preview](index.html#n5-l5-715)
 
@@ -18,7 +18,7 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
 
-## n5-l4-716 — Where the power goes
+## n5-l4-716 — Where the brackets go
 
 [Open this question in the HTML preview](index.html#n5-l4-716)
 
@@ -29,7 +29,7 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
 
-## n5-l5-717 — Fencing square pens
+## n5-l5-717 — The hands of a clock
 
 [Open this question in the HTML preview](index.html#n5-l5-717)
 
@@ -40,7 +40,7 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
 
-## n5-l4-718 — Rows of matchstick squares
+## n5-l4-718 — Numbers going back and forth
 
 [Open this question in the HTML preview](index.html#n5-l4-718)
 
@@ -51,7 +51,7 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
 
-## n5-l4-719 — Two triangles with equal perimeters
+## n5-l4-719 — A number wall
 
 [Open this question in the HTML preview](index.html#n5-l4-719)
 
@@ -62,7 +62,7 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
 
-## n5-l4-720 — A missing number and its mean
+## n5-l4-720 — Signs that take turns
 
 [Open this question in the HTML preview](index.html#n5-l4-720)
 
@@ -73,7 +73,7 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
 
-## n5-l4-721 — Five consecutive numbers
+## n5-l4-721 — Take away the digit sum
 
 [Open this question in the HTML preview](index.html#n5-l4-721)
 
@@ -84,12 +84,12 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
 
-## n5-l5-722 — A number and its reverse
+## n5-l5-722 — A common bracket
 
 [Open this question in the HTML preview](index.html#n5-l5-722)
 
 - Outcome: `5.8`
-- Difficulty: `5`
+- Difficulty: `4`
 - Marks: `8`
 - Mathematics decision: `pending`
 - Editorial decision: `pending`

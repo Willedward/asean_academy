@@ -7,7 +7,7 @@
   "school_level": "secondary_1",
   "topic_code": "N5",
   "primary_outcome": "5.3",
-  "title": "Celsius and Fahrenheit",
+  "title": "Pentagons and hexagons on a ball",
   "difficulty": 4,
   "calculator_allowed": false,
   "question_type": "structured",
@@ -15,15 +15,47 @@
   "stem": [
     {
       "type": "text",
-      "text": "A temperature of "
+      "text": "A ball is made of "
     },
     {
       "type": "inline_math",
-      "latex": "C"
+      "latex": "p"
     },
     {
       "type": "text",
-      "text": " degrees Celsius is "
+      "text": " pentagons and "
+    },
+    {
+      "type": "inline_math",
+      "latex": "h"
+    },
+    {
+      "type": "text",
+      "text": " hexagons, stitched together edge to edge. Every edge is shared by exactly two faces, and exactly three edges meet at every corner. For any such shape, Euler's formula says"
+    },
+    {
+      "type": "display_math",
+      "latex": "V-E+F=2,"
+    },
+    {
+      "type": "text",
+      "text": "where "
+    },
+    {
+      "type": "inline_math",
+      "latex": "V"
+    },
+    {
+      "type": "text",
+      "text": " is the number of corners, "
+    },
+    {
+      "type": "inline_math",
+      "latex": "E"
+    },
+    {
+      "type": "text",
+      "text": " the number of edges and "
     },
     {
       "type": "inline_math",
@@ -31,7 +63,7 @@
     },
     {
       "type": "text",
-      "text": " degrees Fahrenheit, where $$F=1.8C+32.$$"
+      "text": " the number of faces."
     }
   ],
   "parts": [
@@ -41,7 +73,15 @@
       "prompt": [
         {
           "type": "text",
-          "text": "At one temperature, the readings in Celsius and in Fahrenheit are the same number. Find this temperature, in degrees Celsius."
+          "text": "The ball has 20 hexagons. Find "
+        },
+        {
+          "type": "inline_math",
+          "latex": "p"
+        },
+        {
+          "type": "text",
+          "text": "."
         }
       ],
       "marks": 3,
@@ -50,18 +90,12 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "-40",
-        "canonical_latex": "-40",
+        "canonical_answer": "12",
+        "canonical_latex": "12",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
-        "unit": {
-          "canonical": "°C",
-          "accepted": [
-            "°C"
-          ],
-          "required": false
-        }
+        "unit": null
       },
       "hints": [
         {
@@ -69,15 +103,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Put "
-            },
-            {
-              "type": "inline_math",
-              "latex": "F=C"
-            },
-            {
-              "type": "text",
-              "text": " in the formula."
+              "text": "Count the edges from the faces: each pentagon has 5 edges and each hexagon 6, but every edge is counted twice."
             }
           ]
         },
@@ -86,111 +112,43 @@
           "content": [
             {
               "type": "text",
-              "text": "Solve "
+              "text": "Count the corners from the edges: each edge has 2 ends, and each corner is the end of 3 edges. Write "
             },
             {
               "type": "inline_math",
-              "latex": "C=1.8C+32"
+              "latex": "V"
             },
             {
               "type": "text",
-              "text": ". Expect a negative answer."
-            }
-          ]
-        }
-      ],
-      "solution": [
-        {
-          "position": 1,
-          "mark_type": "M",
-          "mark_value": 1,
-          "content": [
-            {
-              "type": "display_math",
-              "latex": "C=1.8C+32"
-            }
-          ]
-        },
-        {
-          "position": 2,
-          "mark_type": "M",
-          "mark_value": 1,
-          "content": [
-            {
-              "type": "display_math",
-              "latex": "-0.8C=32"
-            }
-          ]
-        },
-        {
-          "position": 3,
-          "mark_type": "A",
-          "mark_value": 1,
-          "content": [
-            {
-              "type": "display_math",
-              "latex": "C=-40"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "position": 2,
-      "label": "b",
-      "prompt": [
-        {
-          "type": "text",
-          "text": "Find the temperature, in degrees Celsius, at which the Fahrenheit reading is twice the Celsius reading."
-        }
-      ],
-      "marks": 2,
-      "primary_outcome": "5.3",
-      "secondary_outcomes": [],
-      "response": {
-        "type": "numeric",
-        "comparison_mode": "exact_numeric",
-        "canonical_answer": "160",
-        "canonical_latex": "160",
-        "accepted_answers": [],
-        "absolute_tolerance": null,
-        "rounding_precision": null,
-        "unit": {
-          "canonical": "°C",
-          "accepted": [
-            "°C"
-          ],
-          "required": false
-        }
-      },
-      "hints": [
-        {
-          "stage": 1,
-          "content": [
-            {
-              "type": "text",
-              "text": "Put "
+              "text": ", "
             },
             {
               "type": "inline_math",
-              "latex": "F=2C"
+              "latex": "E"
             },
             {
               "type": "text",
-              "text": " in the formula."
-            }
-          ]
-        },
-        {
-          "stage": 2,
-          "content": [
-            {
-              "type": "text",
-              "text": "Solve "
+              "text": " and "
             },
             {
               "type": "inline_math",
-              "latex": "2C=1.8C+32"
+              "latex": "F"
+            },
+            {
+              "type": "text",
+              "text": " in terms of "
+            },
+            {
+              "type": "inline_math",
+              "latex": "p"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "h"
             },
             {
               "type": "text",
@@ -206,8 +164,154 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "0.2C=32"
+              "type": "inline_math",
+              "latex": "F=p+h"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "E=\\frac{5p+6h}{2}"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Each corner is the end of 3 edges, so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "V=\\frac{2E}{3}=\\frac{5p+6h}{3}"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "mark_type": "A",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "inline_math",
+              "latex": "\\frac{5p+6h}{3}-\\frac{5p+6h}{2}+p+h=2"
+            },
+            {
+              "type": "text",
+              "text": " simplifies to "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{p}{6}=2"
+            },
+            {
+              "type": "text",
+              "text": ", so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "p=12"
+            },
+            {
+              "type": "text",
+              "text": ". (The number of hexagons cancels.)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "position": 2,
+      "label": "b",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Another ball is made in the same way with 30 hexagons. How many corners does it have?"
+        }
+      ],
+      "marks": 2,
+      "primary_outcome": "5.3",
+      "secondary_outcomes": [],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "80",
+        "canonical_latex": "80",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "hints": [
+        {
+          "stage": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Look at what happened to "
+            },
+            {
+              "type": "inline_math",
+              "latex": "h"
+            },
+            {
+              "type": "text",
+              "text": " in part (a)."
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "The number of pentagons is the same. Now use "
+            },
+            {
+              "type": "inline_math",
+              "latex": "V=\\frac{5p+6h}{3}"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "inline_math",
+              "latex": "h"
+            },
+            {
+              "type": "text",
+              "text": " cancelled in part (a), so again "
+            },
+            {
+              "type": "inline_math",
+              "latex": "p=12"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -217,8 +321,8 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "C=160"
+              "type": "inline_math",
+              "latex": "V=\\frac{5\\times12+6\\times30}{3}=80"
             }
           ]
         }
@@ -237,6 +341,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten on 21 Dec 2026 (stage 3, round 4) to be a genuine hard question; needs re-approval before publishing."
   }
 }

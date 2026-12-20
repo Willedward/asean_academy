@@ -7,7 +7,7 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 - Editorial reviewer:
 - Review date:
 
-## n5-l4-019 — Hiring a van
+## n5-l4-019 — Dots inside a triangle
 
 [Open this question in the HTML preview](index.html#n5-l4-019)
 
@@ -18,7 +18,7 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
 
-## n5-l4-020 — Ages in six years
+## n5-l4-020 — Sharing out pens
 
 [Open this question in the HTML preview](index.html#n5-l4-020)
 
@@ -29,7 +29,7 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
 
-## n5-l4-021 — Two sequences cross
+## n5-l4-021 — Numbers in both sequences
 
 [Open this question in the HTML preview](index.html#n5-l4-021)
 
@@ -40,7 +40,7 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
 
-## n5-l5-008 — Four consecutive odd numbers
+## n5-l5-008 — Sums of consecutive numbers
 
 [Open this question in the HTML preview](index.html#n5-l5-008)
 

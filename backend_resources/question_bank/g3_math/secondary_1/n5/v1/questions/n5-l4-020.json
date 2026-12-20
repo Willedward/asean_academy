@@ -7,7 +7,7 @@
   "school_level": "secondary_1",
   "topic_code": "N5",
   "primary_outcome": "5.4",
-  "title": "Ages in six years",
+  "title": "Sharing out pens",
   "difficulty": 4,
   "calculator_allowed": false,
   "question_type": "structured",
@@ -20,15 +20,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Mei is "
-        },
-        {
-          "type": "inline_math",
-          "latex": "x"
-        },
-        {
-          "type": "text",
-          "text": " years old. Her brother is 3 years older than Mei, and their mother is 4 times as old as Mei. In 6 years' time, their mother's age will be 15 more than the sum of the ages of Mei and her brother. Find Mei's age now."
+          "text": "A teacher has some pens to share among the students in her class. If she gives every student 3 pens, she has 8 pens left over. If instead she tries to give every student 5 pens, she can give 5 pens to every student except the last one, and the last student gets at least 1 pen but fewer than 3 pens. How many pens does she have?"
         }
       ],
       "marks": 5,
@@ -37,18 +29,12 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "12",
-        "canonical_latex": "12",
+        "canonical_answer": "26",
+        "canonical_latex": "26",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
-        "unit": {
-          "canonical": "years",
-          "accepted": [
-            "years"
-          ],
-          "required": false
-        }
+        "unit": null
       },
       "hints": [
         {
@@ -56,39 +42,23 @@
           "content": [
             {
               "type": "text",
-              "text": "Write each age in 6 years' time in terms of "
+              "text": "Let the class have "
             },
             {
               "type": "inline_math",
-              "latex": "x"
+              "latex": "s"
             },
             {
               "type": "text",
-              "text": ": Mei "
+              "text": " students. Write the number of pens in terms of "
             },
             {
               "type": "inline_math",
-              "latex": "x+6"
+              "latex": "s"
             },
             {
               "type": "text",
-              "text": ", her brother "
-            },
-            {
-              "type": "inline_math",
-              "latex": "x+9"
-            },
-            {
-              "type": "text",
-              "text": ", their mother "
-            },
-            {
-              "type": "inline_math",
-              "latex": "4x+6"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": " from the first sentence."
             }
           ]
         },
@@ -97,11 +67,19 @@
           "content": [
             {
               "type": "text",
-              "text": "Solve "
+              "text": "The second way gives "
             },
             {
               "type": "inline_math",
-              "latex": "4x+6=(x+6)+(x+9)+15"
+              "latex": "5(s-1)"
+            },
+            {
+              "type": "text",
+              "text": " pens to the others. The pens left for the last student are between 1 and 2. Write this as two inequalities in "
+            },
+            {
+              "type": "inline_math",
+              "latex": "s"
             },
             {
               "type": "text",
@@ -118,31 +96,23 @@
           "content": [
             {
               "type": "text",
-              "text": "In 6 years: Mei "
+              "text": "With "
             },
             {
               "type": "inline_math",
-              "latex": "x+6"
+              "latex": "s"
             },
             {
               "type": "text",
-              "text": ", brother "
+              "text": " students there are "
             },
             {
               "type": "inline_math",
-              "latex": "x+9"
+              "latex": "3s+8"
             },
             {
               "type": "text",
-              "text": ", mother "
-            },
-            {
-              "type": "inline_math",
-              "latex": "4x+6"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": " pens."
             }
           ]
         },
@@ -152,8 +122,16 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "4x+6=(2x+15)+15"
+              "type": "text",
+              "text": "The last student gets "
+            },
+            {
+              "type": "inline_math",
+              "latex": "(3s+8)-5(s-1)=13-2s"
+            },
+            {
+              "type": "text",
+              "text": " pens."
             }
           ]
         },
@@ -163,8 +141,20 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "4x+6=2x+30"
+              "type": "inline_math",
+              "latex": "1\\le13-2s\\le2"
+            },
+            {
+              "type": "text",
+              "text": ", so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "11\\le2s\\le12"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -174,8 +164,28 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "2x=24"
+              "type": "inline_math",
+              "latex": "s"
+            },
+            {
+              "type": "text",
+              "text": " is a whole number, so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "2s=12"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "s=6"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -185,8 +195,12 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "x=12"
+              "type": "inline_math",
+              "latex": "3\\times6+8=26"
+            },
+            {
+              "type": "text",
+              "text": " pens (check: five students get 25, the last gets 1)."
             }
           ]
         }
@@ -205,6 +219,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten on 21 Dec 2026 (stage 3, round 4) to be a genuine hard question; needs re-approval before publishing."
   }
 }
