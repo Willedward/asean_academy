@@ -7,7 +7,7 @@
   "school_level": "secondary_2",
   "topic_code": "N7",
   "primary_outcome": "7.6",
-  "title": "Recovering a linear expression from a graph",
+  "title": "Which end is closed?",
   "difficulty": 4,
   "calculator_allowed": false,
   "question_type": "structured",
@@ -15,7 +15,39 @@
   "stem": [
     {
       "type": "text",
-      "text": "Use the data display together with the information in the question."
+      "text": "The number line shows all the solutions of the inequality "
+    },
+    {
+      "type": "inline_math",
+      "latex": "-12<ax+b\\le21"
+    },
+    {
+      "type": "text",
+      "text": ", where "
+    },
+    {
+      "type": "inline_math",
+      "latex": "a"
+    },
+    {
+      "type": "text",
+      "text": " and "
+    },
+    {
+      "type": "inline_math",
+      "latex": "b"
+    },
+    {
+      "type": "text",
+      "text": " are constants and "
+    },
+    {
+      "type": "inline_math",
+      "latex": "a\\neq0"
+    },
+    {
+      "type": "text",
+      "text": "."
     },
     {
       "type": "asset_ref",
@@ -29,23 +61,15 @@
       "prompt": [
         {
           "type": "text",
-          "text": "The number line shows the solution of "
+          "text": "Find the value of "
         },
         {
           "type": "inline_math",
-          "latex": "-12\\le ax+b<21"
+          "latex": "ab"
         },
         {
           "type": "text",
-          "text": ", where a and b are constants and "
-        },
-        {
-          "type": "inline_math",
-          "latex": "a>0"
-        },
-        {
-          "type": "text",
-          "text": ". Find the value of ab."
+          "text": "."
         }
       ],
       "marks": 5,
@@ -54,8 +78,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "-9",
-        "canonical_latex": "-9",
+        "canonical_answer": "-36",
+        "canonical_latex": "-36",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -67,23 +91,15 @@
           "content": [
             {
               "type": "text",
-              "text": "The two ends of the graph give one equation each in "
+              "text": "Look carefully at which end of the solution is included (filled circle) and which is not. Which part of "
             },
             {
               "type": "inline_math",
-              "latex": "a"
+              "latex": "-12<ax+b\\le21"
             },
             {
               "type": "text",
-              "text": " and "
-            },
-            {
-              "type": "inline_math",
-              "latex": "b"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": " can give an included end?"
             }
           ]
         },
@@ -92,81 +108,23 @@
           "content": [
             {
               "type": "text",
-              "text": "Substitute each end of the graph for "
+              "text": "Only "
             },
             {
               "type": "inline_math",
-              "latex": "x"
+              "latex": "ax+b\\le21"
             },
             {
               "type": "text",
-              "text": " in "
+              "text": " can give an included end, and it gives the lower end "
             },
             {
               "type": "inline_math",
-              "latex": "ax+b"
+              "latex": "-3"
             },
             {
               "type": "text",
-              "text": " to write two simultaneous equations, then solve them."
-            }
-          ]
-        }
-      ],
-      "solution": [
-        {
-          "position": 1,
-          "content": [
-            {
-              "type": "text",
-              "text": "The graph shows "
-            },
-            {
-              "type": "inline_math",
-              "latex": "-3\\le x<8"
-            },
-            {
-              "type": "text",
-              "text": ", so "
-            },
-            {
-              "type": "inline_math",
-              "latex": "ax+b"
-            },
-            {
-              "type": "text",
-              "text": " equals -12 at "
-            },
-            {
-              "type": "inline_math",
-              "latex": "x=-3"
-            },
-            {
-              "type": "text",
-              "text": " and equals 21 at "
-            },
-            {
-              "type": "inline_math",
-              "latex": "x=8"
-            },
-            {
-              "type": "text",
-              "text": "."
-            },
-            {
-              "type": "display_math",
-              "latex": "-3a+b=-12,\\quad 8a+b=21\\Rightarrow 11a=33\\Rightarrow a=3,\\ b=-3"
-            }
-          ],
-          "mark_type": "M",
-          "mark_value": 4
-        },
-        {
-          "position": 2,
-          "content": [
-            {
-              "type": "text",
-              "text": "Multiply "
+              "text": ". What does that tell you about the sign of "
             },
             {
               "type": "inline_math",
@@ -174,23 +132,194 @@
             },
             {
               "type": "text",
-              "text": " and "
+              "text": "?"
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "The filled circle at "
             },
             {
               "type": "inline_math",
-              "latex": "b"
+              "latex": "-3"
+            },
+            {
+              "type": "text",
+              "text": " must come from "
+            },
+            {
+              "type": "inline_math",
+              "latex": "ax+b\\le21"
+            },
+            {
+              "type": "text",
+              "text": ", and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "-3"
+            },
+            {
+              "type": "text",
+              "text": " is the lower end."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Solving "
+            },
+            {
+              "type": "inline_math",
+              "latex": "ax+b\\le21"
+            },
+            {
+              "type": "text",
+              "text": " gives "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x\\ge"
+            },
+            {
+              "type": "text",
+              "text": " something only when "
+            },
+            {
+              "type": "inline_math",
+              "latex": "a<0"
+            },
+            {
+              "type": "text",
+              "text": " (the inequality sign reverses), so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "a<0"
             },
             {
               "type": "text",
               "text": "."
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Then "
             },
             {
-              "type": "display_math",
-              "latex": "ab=3\\times(-3)=-9"
+              "type": "inline_math",
+              "latex": "x=-3"
+            },
+            {
+              "type": "text",
+              "text": " gives "
+            },
+            {
+              "type": "inline_math",
+              "latex": "ax+b=21"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x=8"
+            },
+            {
+              "type": "text",
+              "text": " gives "
+            },
+            {
+              "type": "inline_math",
+              "latex": "ax+b=-12"
+            },
+            {
+              "type": "text",
+              "text": ": "
+            },
+            {
+              "type": "inline_math",
+              "latex": "-3a+b=21"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "8a+b=-12"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
-          ],
+          ]
+        },
+        {
+          "position": 4,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Subtracting: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "11a=-33"
+            },
+            {
+              "type": "text",
+              "text": ", so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "a=-3"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "b=12"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "position": 5,
           "mark_type": "A",
-          "mark_value": 1
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "display_math",
+              "latex": "ab=-36"
+            }
+          ]
         }
       ]
     }
@@ -381,6 +510,6 @@
     "authored_by": "OpenAI Codex",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": "Diagram regenerated from the content data with nextscholar-data-chart-svg-v1; awaiting Mathematics and editorial review."
+    "review_notes": "Rewritten on 20 Dec 2026 (stage 3); difficulty 4 follows the 20 Dec 2026 independent audit; needs re-approval before publishing again."
   }
 }

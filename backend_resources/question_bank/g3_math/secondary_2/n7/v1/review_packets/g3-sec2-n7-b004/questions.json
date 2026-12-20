@@ -1305,7 +1305,7 @@
     "school_level": "secondary_2",
     "topic_code": "N7",
     "primary_outcome": "7.10",
-    "title": "Two-digit code and its reverse",
+    "title": "Buses passing a walker",
     "difficulty": 4,
     "calculator_allowed": false,
     "question_type": "structured",
@@ -1318,23 +1318,23 @@
         "prompt": [
           {
             "type": "text",
-            "text": "A two-digit code has tens digit "
+            "text": "A man walks along a straight road at a steady speed. Buses run along the road in both directions. All the buses travel at the same steady speed, and in each direction a bus sets off from the terminus at regular intervals of "
           },
           {
             "type": "inline_math",
-            "latex": "x"
+            "latex": "T"
           },
           {
             "type": "text",
-            "text": " and units digit "
+            "text": " minutes, so the buses are equally spaced. Every 12 minutes a bus overtakes the man from behind, and every 4 minutes he meets a bus coming towards him. Find "
           },
           {
             "type": "inline_math",
-            "latex": "y"
+            "latex": "T"
           },
           {
             "type": "text",
-            "text": ". Their sum is 7, and the code exceeds its reversed code by 27. Form a pair of linear equations and find the original code."
+            "text": "."
           }
         ],
         "marks": 5,
@@ -1343,12 +1343,18 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "52",
-          "canonical_latex": "52",
+          "canonical_answer": "6",
+          "canonical_latex": "6",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
-          "unit": null
+          "unit": {
+            "canonical": "minutes",
+            "accepted": [
+              "minutes"
+            ],
+            "required": false
+          }
         },
         "hints": [
           {
@@ -1356,19 +1362,27 @@
             "content": [
               {
                 "type": "text",
-                "text": "Represent the number as "
+                "text": "Let the man's speed be "
               },
               {
                 "type": "inline_math",
-                "latex": "10x+y"
+                "latex": "w"
               },
               {
                 "type": "text",
-                "text": " and the reversed number as "
+                "text": " and a bus's speed be "
               },
               {
                 "type": "inline_math",
-                "latex": "10y+x"
+                "latex": "b"
+              },
+              {
+                "type": "text",
+                "text": " (in metres per minute). The gap between two buses going the same way is "
+              },
+              {
+                "type": "inline_math",
+                "latex": "bT"
               },
               {
                 "type": "text",
@@ -1381,15 +1395,31 @@
             "content": [
               {
                 "type": "text",
-                "text": "The digit sum gives "
+                "text": "A bus closes the gap "
               },
               {
                 "type": "inline_math",
-                "latex": "x+y=7"
+                "latex": "bT"
               },
               {
                 "type": "text",
-                "text": ". Write a second equation by subtracting the reversed number from the original and setting the result equal to 27, then solve the pair."
+                "text": " on the man at a speed of "
+              },
+              {
+                "type": "inline_math",
+                "latex": "b-w"
+              },
+              {
+                "type": "text",
+                "text": " from behind, and at "
+              },
+              {
+                "type": "inline_math",
+                "latex": "b+w"
+              },
+              {
+                "type": "text",
+                "text": " head-on."
               }
             ]
           }
@@ -1400,51 +1430,27 @@
             "content": [
               {
                 "type": "text",
-                "text": "Let the digits be "
+                "text": "The gap between buses is "
               },
               {
                 "type": "inline_math",
-                "latex": "x"
+                "latex": "bT"
               },
               {
                 "type": "text",
-                "text": " and "
+                "text": ". From behind, a bus gains on the man at "
               },
               {
                 "type": "inline_math",
-                "latex": "y"
+                "latex": "b-w"
               },
               {
                 "type": "text",
-                "text": ". "
-              },
-              {
-                "type": "display_math",
-                "latex": "x+y=7,\\quad(10x+y)-(10y+x)=27\\Rightarrow9(x-y)=27\\Rightarrow x-y=3"
-              },
-              {
-                "type": "text",
-                "text": " Add the equations: "
+                "text": ": "
               },
               {
                 "type": "inline_math",
-                "latex": "2x=10"
-              },
-              {
-                "type": "text",
-                "text": ", so "
-              },
-              {
-                "type": "inline_math",
-                "latex": "x=5"
-              },
-              {
-                "type": "text",
-                "text": " and "
-              },
-              {
-                "type": "inline_math",
-                "latex": "y=2"
+                "latex": "12(b-w)=bT"
               },
               {
                 "type": "text",
@@ -1452,18 +1458,63 @@
               }
             ],
             "mark_type": "M",
-            "mark_value": 4
+            "mark_value": 1
           },
           {
             "position": 2,
             "content": [
               {
                 "type": "text",
-                "text": "So the code is "
+                "text": "Head-on, the closing speed is "
               },
               {
+                "type": "inline_math",
+                "latex": "b+w"
+              },
+              {
+                "type": "text",
+                "text": ": "
+              },
+              {
+                "type": "inline_math",
+                "latex": "4(b+w)=bT"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 3,
+            "content": [
+              {
                 "type": "display_math",
-                "latex": "52"
+                "latex": "12b-12w=4b+4w\\;\\Rightarrow\\;b=2w"
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 4,
+            "content": [
+              {
+                "type": "display_math",
+                "latex": "bT=4(b+w)=4\\times3w=12w=6b"
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 5,
+            "content": [
+              {
+                "type": "display_math",
+                "latex": "T=6"
               }
             ],
             "mark_type": "A",
@@ -1487,7 +1538,7 @@
       "authored_by": "OpenAI Codex",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": "Awaiting Mathematics and editorial review."
+      "review_notes": "Rewritten on 20 Dec 2026 (stage 3); difficulty 4 follows the 20 Dec 2026 independent audit; needs re-approval before publishing again."
     }
   },
   {
@@ -4470,7 +4521,7 @@
     "school_level": "secondary_2",
     "topic_code": "N7",
     "primary_outcome": "7.6",
-    "title": "Recovering a linear expression from a graph",
+    "title": "Which end is closed?",
     "difficulty": 4,
     "calculator_allowed": false,
     "question_type": "structured",
@@ -4478,7 +4529,39 @@
     "stem": [
       {
         "type": "text",
-        "text": "Use the data display together with the information in the question."
+        "text": "The number line shows all the solutions of the inequality "
+      },
+      {
+        "type": "inline_math",
+        "latex": "-12<ax+b\\le21"
+      },
+      {
+        "type": "text",
+        "text": ", where "
+      },
+      {
+        "type": "inline_math",
+        "latex": "a"
+      },
+      {
+        "type": "text",
+        "text": " and "
+      },
+      {
+        "type": "inline_math",
+        "latex": "b"
+      },
+      {
+        "type": "text",
+        "text": " are constants and "
+      },
+      {
+        "type": "inline_math",
+        "latex": "a\\neq0"
+      },
+      {
+        "type": "text",
+        "text": "."
       },
       {
         "type": "asset_ref",
@@ -4492,23 +4575,15 @@
         "prompt": [
           {
             "type": "text",
-            "text": "The number line shows the solution of "
+            "text": "Find the value of "
           },
           {
             "type": "inline_math",
-            "latex": "-12\\le ax+b<21"
+            "latex": "ab"
           },
           {
             "type": "text",
-            "text": ", where a and b are constants and "
-          },
-          {
-            "type": "inline_math",
-            "latex": "a>0"
-          },
-          {
-            "type": "text",
-            "text": ". Find the value of ab."
+            "text": "."
           }
         ],
         "marks": 5,
@@ -4517,8 +4592,8 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "-9",
-          "canonical_latex": "-9",
+          "canonical_answer": "-36",
+          "canonical_latex": "-36",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
@@ -4530,23 +4605,15 @@
             "content": [
               {
                 "type": "text",
-                "text": "The two ends of the graph give one equation each in "
+                "text": "Look carefully at which end of the solution is included (filled circle) and which is not. Which part of "
               },
               {
                 "type": "inline_math",
-                "latex": "a"
+                "latex": "-12<ax+b\\le21"
               },
               {
                 "type": "text",
-                "text": " and "
-              },
-              {
-                "type": "inline_math",
-                "latex": "b"
-              },
-              {
-                "type": "text",
-                "text": "."
+                "text": " can give an included end?"
               }
             ]
           },
@@ -4555,23 +4622,31 @@
             "content": [
               {
                 "type": "text",
-                "text": "Substitute each end of the graph for "
+                "text": "Only "
               },
               {
                 "type": "inline_math",
-                "latex": "x"
+                "latex": "ax+b\\le21"
               },
               {
                 "type": "text",
-                "text": " in "
+                "text": " can give an included end, and it gives the lower end "
               },
               {
                 "type": "inline_math",
-                "latex": "ax+b"
+                "latex": "-3"
               },
               {
                 "type": "text",
-                "text": " to write two simultaneous equations, then solve them."
+                "text": ". What does that tell you about the sign of "
+              },
+              {
+                "type": "inline_math",
+                "latex": "a"
+              },
+              {
+                "type": "text",
+                "text": "?"
               }
             ]
           }
@@ -4582,23 +4657,85 @@
             "content": [
               {
                 "type": "text",
-                "text": "The graph shows "
+                "text": "The filled circle at "
               },
               {
                 "type": "inline_math",
-                "latex": "-3\\le x<8"
+                "latex": "-3"
               },
               {
                 "type": "text",
-                "text": ", so "
+                "text": " must come from "
               },
               {
                 "type": "inline_math",
-                "latex": "ax+b"
+                "latex": "ax+b\\le21"
               },
               {
                 "type": "text",
-                "text": " equals -12 at "
+                "text": ", and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "-3"
+              },
+              {
+                "type": "text",
+                "text": " is the lower end."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Solving "
+              },
+              {
+                "type": "inline_math",
+                "latex": "ax+b\\le21"
+              },
+              {
+                "type": "text",
+                "text": " gives "
+              },
+              {
+                "type": "inline_math",
+                "latex": "x\\ge"
+              },
+              {
+                "type": "text",
+                "text": " something only when "
+              },
+              {
+                "type": "inline_math",
+                "latex": "a<0"
+              },
+              {
+                "type": "text",
+                "text": " (the inequality sign reverses), so "
+              },
+              {
+                "type": "inline_math",
+                "latex": "a<0"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 3,
+            "content": [
+              {
+                "type": "text",
+                "text": "Then "
               },
               {
                 "type": "inline_math",
@@ -4606,34 +4743,11 @@
               },
               {
                 "type": "text",
-                "text": " and equals 21 at "
+                "text": " gives "
               },
               {
                 "type": "inline_math",
-                "latex": "x=8"
-              },
-              {
-                "type": "text",
-                "text": "."
-              },
-              {
-                "type": "display_math",
-                "latex": "-3a+b=-12,\\quad 8a+b=21\\Rightarrow 11a=33\\Rightarrow a=3,\\ b=-3"
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 4
-          },
-          {
-            "position": 2,
-            "content": [
-              {
-                "type": "text",
-                "text": "Multiply "
-              },
-              {
-                "type": "inline_math",
-                "latex": "a"
+                "latex": "ax+b=21"
               },
               {
                 "type": "text",
@@ -4641,15 +4755,81 @@
               },
               {
                 "type": "inline_math",
-                "latex": "b"
+                "latex": "x=8"
+              },
+              {
+                "type": "text",
+                "text": " gives "
+              },
+              {
+                "type": "inline_math",
+                "latex": "ax+b=-12"
+              },
+              {
+                "type": "text",
+                "text": ": "
+              },
+              {
+                "type": "inline_math",
+                "latex": "-3a+b=21"
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "8a+b=-12"
               },
               {
                 "type": "text",
                 "text": "."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 4,
+            "content": [
+              {
+                "type": "text",
+                "text": "Subtracting: "
               },
               {
+                "type": "inline_math",
+                "latex": "11a=-33"
+              },
+              {
+                "type": "text",
+                "text": ", so "
+              },
+              {
+                "type": "inline_math",
+                "latex": "a=-3"
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "b=12"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 5,
+            "content": [
+              {
                 "type": "display_math",
-                "latex": "ab=3\\times(-3)=-9"
+                "latex": "ab=-36"
               }
             ],
             "mark_type": "A",
@@ -4844,7 +5024,7 @@
       "authored_by": "OpenAI Codex",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": "Diagram regenerated from the content data with nextscholar-data-chart-svg-v1; awaiting Mathematics and editorial review."
+      "review_notes": "Rewritten on 20 Dec 2026 (stage 3); difficulty 4 follows the 20 Dec 2026 independent audit; needs re-approval before publishing again."
     }
   }
 ]

@@ -7,7 +7,7 @@
   "school_level": "secondary_2",
   "topic_code": "N7",
   "primary_outcome": "7.10",
-  "title": "Tickets for a show",
+  "title": "Pumping out a tank that is still filling",
   "difficulty": 4,
   "calculator_allowed": false,
   "question_type": "structured",
@@ -20,7 +20,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Adult tickets for a show cost \\$12 and child tickets cost \\$7. A group buys 30 tickets for \\$295 in total. How many child tickets do they buy?"
+          "text": "A tank is full of water. A pipe keeps pouring water into the tank at a steady rate, and is never turned off. Some identical pumps, each removing water at the same steady rate, are switched on together to empty the tank. With 4 pumps the tank is empty after exactly 15 hours. With 7 pumps it is empty after exactly 6 hours. How many pumps are needed to empty the full tank in exactly 3 hours?"
         }
       ],
       "marks": 4,
@@ -29,8 +29,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "13",
-        "canonical_latex": "13",
+        "canonical_answer": "12",
+        "canonical_latex": "12",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -42,23 +42,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Let there be "
-            },
-            {
-              "type": "inline_math",
-              "latex": "a"
-            },
-            {
-              "type": "text",
-              "text": " adult and "
-            },
-            {
-              "type": "inline_math",
-              "latex": "c"
-            },
-            {
-              "type": "text",
-              "text": " child tickets. Write one equation for the number of tickets and one for the cost."
+              "text": "Measure water in pump-hours (the amount one pump removes in one hour). There are two unknowns: the water in the full tank and the water the pipe adds each hour."
             }
           ]
         },
@@ -66,28 +50,8 @@
           "stage": 2,
           "content": [
             {
-              "type": "inline_math",
-              "latex": "a+c=30"
-            },
-            {
               "type": "text",
-              "text": " and "
-            },
-            {
-              "type": "inline_math",
-              "latex": "12a+7c=295"
-            },
-            {
-              "type": "text",
-              "text": ". Substitute "
-            },
-            {
-              "type": "inline_math",
-              "latex": "a=30-c"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": "In 15 hours, 4 pumps remove the full tank plus 15 hours of inflow. Write a similar equation for 7 pumps, then subtract."
             }
           ]
         }
@@ -99,8 +63,40 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "a+c=30,\\quad 12a+7c=295"
+              "type": "text",
+              "text": "Let the full tank hold "
+            },
+            {
+              "type": "inline_math",
+              "latex": "V"
+            },
+            {
+              "type": "text",
+              "text": " and the pipe add "
+            },
+            {
+              "type": "inline_math",
+              "latex": "w"
+            },
+            {
+              "type": "text",
+              "text": " each hour (in pump-hours). "
+            },
+            {
+              "type": "inline_math",
+              "latex": "60=V+15w"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "42=V+6w"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -110,8 +106,32 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "12(30-c)+7c=295"
+              "type": "text",
+              "text": "Subtracting: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "18=9w"
+            },
+            {
+              "type": "text",
+              "text": ", so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "w=2"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "V=30"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -121,8 +141,24 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "360-5c=295"
+              "type": "text",
+              "text": "With "
+            },
+            {
+              "type": "inline_math",
+              "latex": "n"
+            },
+            {
+              "type": "text",
+              "text": " pumps for 3 hours: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "3n=30+3\\times2=36"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -133,7 +169,7 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "c=13"
+              "latex": "n=12"
             }
           ]
         }
@@ -152,6 +188,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten on 20 Dec 2026 (stage 3); difficulty 4 follows the 20 Dec 2026 independent audit; needs re-approval before publishing again."
   }
 }

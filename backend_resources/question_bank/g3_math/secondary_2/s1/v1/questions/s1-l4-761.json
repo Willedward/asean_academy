@@ -7,15 +7,15 @@
   "school_level": "secondary_2",
   "topic_code": "S1",
   "primary_outcome": "1.8",
-  "title": "A family's ages",
-  "difficulty": 4,
+  "title": "What if the next test ...",
+  "difficulty": 3,
   "calculator_allowed": false,
   "question_type": "structured",
   "status": "draft",
   "stem": [
     {
       "type": "text",
-      "text": "Two years ago, the mean age of a family of four was 21 years. Since then a baby has been born, and the mean age of the five family members is now 18.6 years. Ages are counted in whole years."
+      "text": "Ravi has taken some tests, each marked out of 100. If he scores 100 in his next test, his mean mark over all his tests will be 76. If instead he scores 70 in his next test, his mean mark will be 71."
     }
   ],
   "parts": [
@@ -25,7 +25,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "How old is the baby now, in years?"
+          "text": "How many tests has Ravi taken so far?"
         }
       ],
       "marks": 3,
@@ -34,18 +34,12 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "1",
-        "canonical_latex": "1",
+        "canonical_answer": "5",
+        "canonical_latex": "5",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
-        "unit": {
-          "canonical": "years",
-          "accepted": [
-            "years"
-          ],
-          "required": false
-        }
+        "unit": null
       },
       "hints": [
         {
@@ -53,15 +47,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Two years ago the four ages added up to "
-            },
-            {
-              "type": "inline_math",
-              "latex": "4\\times21=84"
-            },
-            {
-              "type": "text",
-              "text": ". Each person is now 2 years older."
+              "text": "The only difference between the two cases is the next mark. How does a difference of 30 marks change the mean?"
             }
           ]
         },
@@ -70,15 +56,23 @@
           "content": [
             {
               "type": "text",
-              "text": "The five ages now add up to "
+              "text": "With "
             },
             {
               "type": "inline_math",
-              "latex": "5\\times18.6"
+              "latex": "n"
             },
             {
               "type": "text",
-              "text": "."
+              "text": " tests so far, the mean is worked out over "
+            },
+            {
+              "type": "inline_math",
+              "latex": "n+1"
+            },
+            {
+              "type": "text",
+              "text": " tests in both cases."
             }
           ]
         }
@@ -91,11 +85,11 @@
           "content": [
             {
               "type": "text",
-              "text": "The four ages now total "
+              "text": "The totals in the two cases differ by "
             },
             {
               "type": "inline_math",
-              "latex": "84+4\\times2=92"
+              "latex": "100-70=30"
             },
             {
               "type": "text",
@@ -110,11 +104,27 @@
           "content": [
             {
               "type": "text",
-              "text": "The five ages now total "
+              "text": "The means differ by "
             },
             {
               "type": "inline_math",
-              "latex": "5\\times18.6=93"
+              "latex": "76-71=5"
+            },
+            {
+              "type": "text",
+              "text": ", and both are over "
+            },
+            {
+              "type": "inline_math",
+              "latex": "n+1"
+            },
+            {
+              "type": "text",
+              "text": " tests: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{30}{n+1}=5"
             },
             {
               "type": "text",
@@ -128,8 +138,20 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "93-92=1"
+              "type": "inline_math",
+              "latex": "n+1=6"
+            },
+            {
+              "type": "text",
+              "text": ", so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "n=5"
+            },
+            {
+              "type": "text",
+              "text": " tests."
             }
           ]
         }
@@ -141,7 +163,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "In how many years' time will the mean age of the five family members be 23.6 years?"
+          "text": "Find Ravi's mean mark for the tests he has taken so far."
         }
       ],
       "marks": 2,
@@ -150,18 +172,12 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "5",
-        "canonical_latex": "5",
+        "canonical_answer": "71.2",
+        "canonical_latex": "71.2",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
-        "unit": {
-          "canonical": "years",
-          "accepted": [
-            "years"
-          ],
-          "required": false
-        }
+        "unit": null
       },
       "hints": [
         {
@@ -169,7 +185,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Each year the total of the five ages grows by 5."
+              "text": "Use either case to find his total so far."
             }
           ]
         },
@@ -177,16 +193,8 @@
           "stage": 2,
           "content": [
             {
-              "type": "text",
-              "text": "The total must reach "
-            },
-            {
               "type": "inline_math",
-              "latex": "5\\times23.6=118"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "latex": "6\\times76-100"
             }
           ]
         }
@@ -198,8 +206,16 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "93+5t=118"
+              "type": "text",
+              "text": "Total so far "
+            },
+            {
+              "type": "inline_math",
+              "latex": "=6\\times76-100=356"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -210,7 +226,7 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "t=5"
+              "latex": "\\frac{356}{5}=71.2"
             }
           ]
         }
@@ -229,6 +245,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten on 20 Dec 2026 (stage 3); difficulty 3 follows the 20 Dec 2026 independent audit; needs re-approval before publishing again."
   }
 }

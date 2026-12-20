@@ -7,39 +7,15 @@
   "school_level": "secondary_2",
   "topic_code": "N7",
   "primary_outcome": "7.6",
-  "title": "Choosing a phone plan",
-  "difficulty": 4,
+  "title": "Sharing out pencils",
+  "difficulty": 3,
   "calculator_allowed": false,
   "question_type": "structured",
   "status": "draft",
   "stem": [
     {
       "type": "text",
-      "text": "Plan "
-    },
-    {
-      "type": "inline_math",
-      "latex": "A"
-    },
-    {
-      "type": "text",
-      "text": " costs \\$20 a month plus \\$0.10 per minute of calls. Plan "
-    },
-    {
-      "type": "inline_math",
-      "latex": "B"
-    },
-    {
-      "type": "text",
-      "text": " costs \\$5 a month plus \\$0.25 per minute. Plan "
-    },
-    {
-      "type": "inline_math",
-      "latex": "C"
-    },
-    {
-      "type": "text",
-      "text": " costs \\$35 a month with free calls."
+      "text": "A teacher shares a box of pencils among some pupils. If each pupil gets 3 pencils, there are 20 pencils left over. If instead she gives 5 pencils to each pupil in turn, every pupil gets 5 pencils except the last pupil, who gets at least one pencil but fewer than 5."
     }
   ],
   "parts": [
@@ -49,23 +25,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Find the smallest whole number of minutes in a month for which plan "
-        },
-        {
-          "type": "inline_math",
-          "latex": "A"
-        },
-        {
-          "type": "text",
-          "text": " is cheaper than plan "
-        },
-        {
-          "type": "inline_math",
-          "latex": "B"
-        },
-        {
-          "type": "text",
-          "text": "."
+          "text": "Find the greatest possible number of pupils."
         }
       ],
       "marks": 3,
@@ -74,8 +34,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "101",
-        "canonical_latex": "101",
+        "canonical_answer": "12",
+        "canonical_latex": "12",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -87,23 +47,31 @@
           "content": [
             {
               "type": "text",
-              "text": "Let "
+              "text": "Let there be "
             },
             {
               "type": "inline_math",
-              "latex": "m"
+              "latex": "n"
             },
             {
               "type": "text",
-              "text": " be the number of minutes. Solve "
+              "text": " pupils, so there are "
             },
             {
               "type": "inline_math",
-              "latex": "20+0.1m<5+0.25m"
+              "latex": "3n+20"
             },
             {
               "type": "text",
-              "text": "."
+              "text": " pencils. In the second sharing, how many pencils do the first "
+            },
+            {
+              "type": "inline_math",
+              "latex": "n-1"
+            },
+            {
+              "type": "text",
+              "text": " pupils get?"
             }
           ]
         },
@@ -111,12 +79,16 @@
           "stage": 2,
           "content": [
             {
+              "type": "text",
+              "text": "The last pupil gets "
+            },
+            {
               "type": "inline_math",
-              "latex": "15<0.15m"
+              "latex": "3n+20-5(n-1)"
             },
             {
               "type": "text",
-              "text": ". Take care: the answer must make the inequality strictly true."
+              "text": " pencils, which is at least 1 and at most 4."
             }
           ]
         }
@@ -128,8 +100,16 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "20+0.1m<5+0.25m"
+              "type": "text",
+              "text": "The last pupil gets "
+            },
+            {
+              "type": "inline_math",
+              "latex": "3n+20-5(n-1)=25-2n"
+            },
+            {
+              "type": "text",
+              "text": " pencils."
             }
           ]
         },
@@ -140,7 +120,7 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "15<0.15m,\\quad m>100"
+              "latex": "1\\le25-2n\\le4\\;\\Rightarrow\\;10.5\\le n\\le12"
             }
           ]
         },
@@ -150,8 +130,20 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "m=101"
+              "type": "inline_math",
+              "latex": "n=11"
+            },
+            {
+              "type": "text",
+              "text": " or "
+            },
+            {
+              "type": "inline_math",
+              "latex": "12"
+            },
+            {
+              "type": "text",
+              "text": "; the greatest is 12."
             }
           ]
         }
@@ -163,23 +155,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Find the smallest whole number of minutes for which plan "
-        },
-        {
-          "type": "inline_math",
-          "latex": "C"
-        },
-        {
-          "type": "text",
-          "text": " is cheaper than plan "
-        },
-        {
-          "type": "inline_math",
-          "latex": "A"
-        },
-        {
-          "type": "text",
-          "text": "."
+          "text": "Find the smallest possible number of pencils in the box."
         }
       ],
       "marks": 2,
@@ -188,8 +164,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "151",
-        "canonical_latex": "151",
+        "canonical_answer": "53",
+        "canonical_latex": "53",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -201,15 +177,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Solve "
-            },
-            {
-              "type": "inline_math",
-              "latex": "35<20+0.1m"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": "Use the smallest possible number of pupils from part (a)."
             }
           ]
         },
@@ -218,11 +186,7 @@
           "content": [
             {
               "type": "inline_math",
-              "latex": "m>150"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "latex": "3\\times11+20"
             }
           ]
         }
@@ -234,8 +198,8 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "0.1m>15,\\quad m>150"
+              "type": "text",
+              "text": "The smallest possible number of pupils is 11."
             }
           ]
         },
@@ -246,7 +210,7 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "m=151"
+              "latex": "3\\times11+20=53"
             }
           ]
         }
@@ -265,6 +229,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten on 20 Dec 2026 (stage 3); difficulty 3 follows the 20 Dec 2026 independent audit; needs re-approval before publishing again."
   }
 }

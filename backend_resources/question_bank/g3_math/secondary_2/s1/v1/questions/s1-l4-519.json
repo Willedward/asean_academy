@@ -7,8 +7,8 @@
   "school_level": "secondary_2",
   "topic_code": "S1",
   "primary_outcome": "1.10",
-  "title": "A missing frequency",
-  "difficulty": 4,
+  "title": "How high could the real mean be?",
+  "difficulty": 3,
   "calculator_allowed": false,
   "question_type": "structured",
   "status": "draft",
@@ -28,7 +28,7 @@
         },
         {
           "type": "text",
-          "text": " minutes, that some people waited at a clinic. Waiting times: "
+          "text": " minutes, that 25 people waited at a clinic. Every time is a whole number of minutes. "
         },
         {
           "type": "inline_math",
@@ -36,7 +36,7 @@
         },
         {
           "type": "text",
-          "text": ": 5 people; "
+          "text": ": 4 people; "
         },
         {
           "type": "inline_math",
@@ -44,7 +44,7 @@
         },
         {
           "type": "text",
-          "text": ": 8 people; "
+          "text": ": 6 people; "
         },
         {
           "type": "inline_math",
@@ -52,15 +52,7 @@
         },
         {
           "type": "text",
-          "text": ": "
-        },
-        {
-          "type": "inline_math",
-          "latex": "x"
-        },
-        {
-          "type": "text",
-          "text": " people; "
+          "text": ": 10 people; "
         },
         {
           "type": "inline_math",
@@ -68,15 +60,7 @@
         },
         {
           "type": "text",
-          "text": ": 11 people. The estimated mean waiting time is 23 minutes. Find "
-        },
-        {
-          "type": "inline_math",
-          "latex": "x"
-        },
-        {
-          "type": "text",
-          "text": "."
+          "text": ": 5 people. The estimated mean found from mid-values is 21.4 minutes, but the actual mean may be different. Find the greatest possible value of the actual mean waiting time, in minutes."
         }
       ],
       "marks": 5,
@@ -85,12 +69,18 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "11",
-        "canonical_latex": "11",
+        "canonical_answer": "26.4",
+        "canonical_latex": "26.4",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
-        "unit": null
+        "unit": {
+          "canonical": "minutes",
+          "accepted": [
+            "minutes"
+          ],
+          "required": false
+        }
       },
       "hints": [
         {
@@ -98,15 +88,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Use the mid-values 5, 15, 25 and 35. The estimated total time is "
-            },
-            {
-              "type": "inline_math",
-              "latex": "5(5)+15(8)+25x+35(11)"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": "The mid-value estimate pretends every time is in the middle of its class. What is the largest time each person in a class could really have waited?"
             }
           ]
         },
@@ -115,15 +97,23 @@
           "content": [
             {
               "type": "text",
-              "text": "Set the estimated total divided by "
+              "text": "Every time in "
             },
             {
               "type": "inline_math",
-              "latex": "24+x"
+              "latex": "0<t\\le10"
             },
             {
               "type": "text",
-              "text": " equal to 23 and solve."
+              "text": " is at most 10, every time in "
+            },
+            {
+              "type": "inline_math",
+              "latex": "10<t\\le20"
+            },
+            {
+              "type": "text",
+              "text": " is at most 20, and so on. Use these largest values."
             }
           ]
         }
@@ -136,15 +126,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Total: "
-            },
-            {
-              "type": "inline_math",
-              "latex": "25+120+25x+385=530+25x"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": "The actual mean is greatest when every time is as large as its class allows."
             }
           ]
         },
@@ -155,15 +137,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Number of people: "
-            },
-            {
-              "type": "inline_math",
-              "latex": "24+x"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": "The largest whole-number times are 10, 20, 30 and 40 minutes."
             }
           ]
         },
@@ -174,7 +148,7 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "530+25x=23(24+x)"
+              "latex": "4\\times10+6\\times20+10\\times30+5\\times40=660"
             }
           ]
         },
@@ -185,7 +159,7 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "2x=22"
+              "latex": "\\frac{660}{25}"
             }
           ]
         },
@@ -196,7 +170,7 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "x=11"
+              "latex": "26.4\\text{ minutes}"
             }
           ]
         }
@@ -215,6 +189,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten on 20 Dec 2026 (stage 3); difficulty 3 follows the 20 Dec 2026 independent audit; needs re-approval before publishing again."
   }
 }

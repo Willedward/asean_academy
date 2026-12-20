@@ -7,15 +7,15 @@
   "school_level": "secondary_2",
   "topic_code": "N7",
   "primary_outcome": "7.10",
-  "title": "Reversing the digits",
-  "difficulty": 4,
+  "title": "When Ali was as old as Ben is now",
+  "difficulty": 3,
   "calculator_allowed": false,
   "question_type": "structured",
   "status": "draft",
   "stem": [
     {
       "type": "text",
-      "text": "The digits of a two-digit number add up to 11. When the digits are reversed, the new number is 27 more than the original number."
+      "text": "Ali is older than Ben. Ali is now twice as old as Ben was when Ali was as old as Ben is now. The sum of their present ages is 63 years."
     }
   ],
   "parts": [
@@ -25,7 +25,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Find the original number."
+          "text": "Find Ali's present age, in years."
         }
       ],
       "marks": 4,
@@ -34,12 +34,18 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "47",
-        "canonical_latex": "47",
+        "canonical_answer": "36",
+        "canonical_latex": "36",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
-        "unit": null
+        "unit": {
+          "canonical": "years",
+          "accepted": [
+            "years"
+          ],
+          "required": false
+        }
       },
       "hints": [
         {
@@ -47,7 +53,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Let the tens digit be "
+              "text": "Let their present ages be "
             },
             {
               "type": "inline_math",
@@ -55,7 +61,7 @@
             },
             {
               "type": "text",
-              "text": " and the units digit be "
+              "text": " and "
             },
             {
               "type": "inline_math",
@@ -63,15 +69,15 @@
             },
             {
               "type": "text",
-              "text": ". The number is "
+              "text": ". How many years ago was Ali "
             },
             {
               "type": "inline_math",
-              "latex": "10a+b"
+              "latex": "b"
             },
             {
               "type": "text",
-              "text": "."
+              "text": " years old, and how old was Ben then?"
             }
           ]
         },
@@ -79,28 +85,32 @@
           "stage": 2,
           "content": [
             {
-              "type": "inline_math",
-              "latex": "a+b=11"
-            },
-            {
               "type": "text",
-              "text": " and "
+              "text": "Ali was "
             },
             {
               "type": "inline_math",
-              "latex": "(10b+a)-(10a+b)=27"
+              "latex": "b"
             },
             {
               "type": "text",
-              "text": ", which simplifies to "
+              "text": " years old "
             },
             {
               "type": "inline_math",
-              "latex": "b-a=3"
+              "latex": "a-b"
             },
             {
               "type": "text",
-              "text": "."
+              "text": " years ago. Ben was then "
+            },
+            {
+              "type": "inline_math",
+              "latex": "b-(a-b)=2b-a"
+            },
+            {
+              "type": "text",
+              "text": " years old."
             }
           ]
         }
@@ -112,8 +122,32 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "a+b=11"
+              "type": "text",
+              "text": "Ali was "
+            },
+            {
+              "type": "inline_math",
+              "latex": "b"
+            },
+            {
+              "type": "text",
+              "text": " years old "
+            },
+            {
+              "type": "inline_math",
+              "latex": "a-b"
+            },
+            {
+              "type": "text",
+              "text": " years ago, when Ben was "
+            },
+            {
+              "type": "inline_math",
+              "latex": "b-(a-b)=2b-a"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -124,7 +158,7 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "9b-9a=27,\\quad b-a=3"
+              "latex": "a=2(2b-a)\\;\\Rightarrow\\;3a=4b"
             }
           ]
         },
@@ -134,8 +168,32 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "a=4,\\quad b=7"
+              "type": "text",
+              "text": "With "
+            },
+            {
+              "type": "inline_math",
+              "latex": "a+b=63"
+            },
+            {
+              "type": "text",
+              "text": ": "
+            },
+            {
+              "type": "inline_math",
+              "latex": "a+\\frac{3a}{4}=63"
+            },
+            {
+              "type": "text",
+              "text": ", so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "7a=252"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -146,7 +204,7 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "47"
+              "latex": "a=36"
             }
           ]
         }
@@ -158,7 +216,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Find the number formed by reversing the digits."
+          "text": "How old was Ben when Ali was as old as Ben is now?"
         }
       ],
       "marks": 1,
@@ -167,12 +225,18 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "74",
-        "canonical_latex": "74",
+        "canonical_answer": "18",
+        "canonical_latex": "18",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
-        "unit": null
+        "unit": {
+          "canonical": "years",
+          "accepted": [
+            "years"
+          ],
+          "required": false
+        }
       },
       "hints": [
         {
@@ -180,7 +244,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Swap the two digits."
+              "text": "Ben is now 27. How many years ago was Ali 27?"
             }
           ]
         },
@@ -188,8 +252,8 @@
           "stage": 2,
           "content": [
             {
-              "type": "text",
-              "text": "Check: it should be 27 more."
+              "type": "inline_math",
+              "latex": "2b-a"
             }
           ]
         }
@@ -197,12 +261,24 @@
       "solution": [
         {
           "position": 1,
-          "mark_type": "B",
+          "mark_type": "A",
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "74"
+              "type": "inline_math",
+              "latex": "36-27=9"
+            },
+            {
+              "type": "text",
+              "text": " years ago, Ben was "
+            },
+            {
+              "type": "inline_math",
+              "latex": "27-9=18"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         }
@@ -221,6 +297,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten on 20 Dec 2026 (stage 3); difficulty 3 follows the 20 Dec 2026 independent audit; needs re-approval before publishing again."
   }
 }

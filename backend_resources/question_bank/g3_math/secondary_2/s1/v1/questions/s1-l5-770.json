@@ -7,15 +7,23 @@
   "school_level": "secondary_2",
   "topic_code": "S1",
   "primary_outcome": "1.8",
-  "title": "Digits the wrong way round",
-  "difficulty": 5,
+  "title": "A mean with a fraction",
+  "difficulty": 4,
   "calculator_allowed": false,
   "question_type": "structured",
   "status": "draft",
   "stem": [
     {
       "type": "text",
-      "text": "The mean of 20 test marks was worked out as 56.1. Then the teacher found that one two-digit mark had been copied with its two digits the wrong way round. With this mark corrected, the mean is 54.75."
+      "text": "Mei's test marks are whole numbers out of 20. She has taken fewer than 20 tests so far, and her mean mark is "
+    },
+    {
+      "type": "inline_math",
+      "latex": "13.375"
+    },
+    {
+      "type": "text",
+      "text": "."
     }
   ],
   "parts": [
@@ -25,21 +33,24 @@
       "prompt": [
         {
           "type": "text",
-          "text": "By how much was the total of the marks too large?"
+          "text": "Find the two possible numbers of tests she has taken so far. Give them in increasing order."
         }
       ],
       "marks": 2,
       "primary_outcome": "1.8",
       "secondary_outcomes": [],
       "response": {
-        "type": "numeric",
-        "comparison_mode": "exact_numeric",
-        "canonical_answer": "27",
-        "canonical_latex": "27",
-        "accepted_answers": [],
-        "absolute_tolerance": null,
-        "rounding_precision": null,
-        "unit": null
+        "type": "algebraic_expression",
+        "comparison_mode": "ordered_numeric_list",
+        "canonical_expression": "[8,16]",
+        "canonical_latex": "8,\\;16",
+        "variables": [],
+        "domain_constraints": [],
+        "accepted_equivalents": [],
+        "checker_config": {
+          "order": "ascending",
+          "allow_equivalent_fractions": true
+        }
       },
       "hints": [
         {
@@ -47,7 +58,15 @@
           "content": [
             {
               "type": "text",
-              "text": "Find the total of the 20 marks for each mean."
+              "text": "Write "
+            },
+            {
+              "type": "inline_math",
+              "latex": "13.375"
+            },
+            {
+              "type": "text",
+              "text": " as a fraction in its simplest form. Her total mark must be a whole number."
             }
           ]
         },
@@ -55,8 +74,28 @@
           "stage": 2,
           "content": [
             {
+              "type": "inline_math",
+              "latex": "13.375=\\frac{107}{8}"
+            },
+            {
               "type": "text",
-              "text": "Subtract."
+              "text": ". If she has taken "
+            },
+            {
+              "type": "inline_math",
+              "latex": "n"
+            },
+            {
+              "type": "text",
+              "text": " tests, her total is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{107n}{8}"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         }
@@ -68,24 +107,28 @@
           "mark_value": 1,
           "content": [
             {
+              "type": "inline_math",
+              "latex": "13.375=\\frac{107}{8}"
+            },
+            {
               "type": "text",
-              "text": "Totals: "
+              "text": ", so her total "
             },
             {
               "type": "inline_math",
-              "latex": "20\\times56.1=1\\,122"
+              "latex": "\\frac{107n}{8}"
             },
             {
               "type": "text",
-              "text": " and "
+              "text": " is a whole number only if "
             },
             {
               "type": "inline_math",
-              "latex": "20\\times54.75=1\\,095"
+              "latex": "n"
             },
             {
               "type": "text",
-              "text": "."
+              "text": " is a multiple of 8."
             }
           ]
         },
@@ -95,8 +138,28 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "1\\,122-1\\,095=27"
+              "type": "inline_math",
+              "latex": "n<20"
+            },
+            {
+              "type": "text",
+              "text": ", so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "n=8"
+            },
+            {
+              "type": "text",
+              "text": " or "
+            },
+            {
+              "type": "inline_math",
+              "latex": "16"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         }
@@ -108,7 +171,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "The digits of the correct mark add up to 11. Find the correct mark."
+          "text": "After one more test, her mean mark is a whole number, and it is higher than before. Find her mark in this test."
         }
       ],
       "marks": 4,
@@ -117,8 +180,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "47",
-        "canonical_latex": "47",
+        "canonical_answer": "19",
+        "canonical_latex": "19",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -130,27 +193,11 @@
           "content": [
             {
               "type": "text",
-              "text": "Let the copied mark be "
+              "text": "Try each number of tests from part (a). The new mean is the new total divided by "
             },
             {
               "type": "inline_math",
-              "latex": "10a+b"
-            },
-            {
-              "type": "text",
-              "text": " and the correct mark "
-            },
-            {
-              "type": "inline_math",
-              "latex": "10b+a"
-            },
-            {
-              "type": "text",
-              "text": ". Their difference is "
-            },
-            {
-              "type": "inline_math",
-              "latex": "9(a-b)"
+              "latex": "n+1"
             },
             {
               "type": "text",
@@ -163,23 +210,23 @@
           "content": [
             {
               "type": "text",
-              "text": "Solve "
+              "text": "For "
             },
             {
               "type": "inline_math",
-              "latex": "9(a-b)=27"
+              "latex": "n=8"
             },
             {
               "type": "text",
-              "text": " together with "
+              "text": " the total is 107; for "
             },
             {
               "type": "inline_math",
-              "latex": "a+b=11"
+              "latex": "n=16"
             },
             {
               "type": "text",
-              "text": "."
+              "text": " it is 214. Her new mark is from 0 to 20."
             }
           ]
         }
@@ -191,8 +238,20 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "(10a+b)-(10b+a)=9(a-b)=27"
+              "type": "inline_math",
+              "latex": "n=8"
+            },
+            {
+              "type": "text",
+              "text": ": new mean "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{107+m}{9}"
+            },
+            {
+              "type": "text",
+              "text": ". To be a whole number above 13.375 it must be 14 or more."
             }
           ]
         },
@@ -202,8 +261,28 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "a-b=3,\\quad a+b=11"
+              "type": "inline_math",
+              "latex": "\\frac{107+m}{9}=14"
+            },
+            {
+              "type": "text",
+              "text": " gives "
+            },
+            {
+              "type": "inline_math",
+              "latex": "m=19"
+            },
+            {
+              "type": "text",
+              "text": "; a mean of 15 would need "
+            },
+            {
+              "type": "inline_math",
+              "latex": "m=28>20"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -213,8 +292,28 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "a=7,\\quad b=4"
+              "type": "inline_math",
+              "latex": "n=16"
+            },
+            {
+              "type": "text",
+              "text": ": new mean "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{214+m}{17}"
+            },
+            {
+              "type": "text",
+              "text": "; 14 would need "
+            },
+            {
+              "type": "inline_math",
+              "latex": "m=24>20"
+            },
+            {
+              "type": "text",
+              "text": ", so this case is impossible."
             }
           ]
         },
@@ -225,7 +324,7 @@
           "content": [
             {
               "type": "text",
-              "text": "The copied mark was 74, so the correct mark is 47."
+              "text": "Her mark was 19."
             }
           ]
         }
@@ -237,7 +336,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "A 21st student's mark, 60, is then added. Find the mean of the 21 correct marks."
+          "text": "After that, she scores 20 in every test. How many more tests does she need for her mean mark to be at least 16?"
         }
       ],
       "marks": 2,
@@ -246,8 +345,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "55",
-        "canonical_latex": "55",
+        "canonical_answer": "5",
+        "canonical_latex": "5",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -259,7 +358,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Use the correct total, 1095."
+              "text": "She has taken 9 tests with a total of 126."
             }
           ]
         },
@@ -267,8 +366,8 @@
           "stage": 2,
           "content": [
             {
-              "type": "text",
-              "text": "Add 60 and divide by 21."
+              "type": "inline_math",
+              "latex": "\\frac{126+20j}{9+j}\\ge16"
             }
           ]
         }
@@ -281,7 +380,7 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "1\\,095+60=1\\,155"
+              "latex": "126+20j\\ge144+16j\\;\\Rightarrow\\;j\\ge4.5"
             }
           ]
         },
@@ -291,8 +390,8 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "1\\,155\\div21=55"
+              "type": "text",
+              "text": "She needs 5 more tests."
             }
           ]
         }
@@ -311,6 +410,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten on 20 Dec 2026 (stage 3); difficulty 4 follows the 20 Dec 2026 independent audit; needs re-approval before publishing again."
   }
 }

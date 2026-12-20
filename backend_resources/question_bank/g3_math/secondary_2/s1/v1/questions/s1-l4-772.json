@@ -7,7 +7,7 @@
   "school_level": "secondary_2",
   "topic_code": "S1",
   "primary_outcome": "1.9",
-  "title": "The owner's pay",
+  "title": "Judges' scores",
   "difficulty": 4,
   "calculator_allowed": false,
   "question_type": "structured",
@@ -15,7 +15,7 @@
   "stem": [
     {
       "type": "text",
-      "text": "A small company has nine people. The monthly pay, in dollars, of the eight workers is 2000, 2000, 2200, 2400, 2500, 2600, 3000 and 3200. The owner's pay is more than any worker's pay. The mean pay of all nine people is 3 times the median pay."
+      "text": "Seven judges each give a performer a whole-number score from 0 to 10. The mean of the seven scores is 7. To reduce the effect of one unusual judge, the highest score and the lowest score are removed (one of each), and the mean of the remaining five scores is 7.4."
     }
   ],
   "parts": [
@@ -25,7 +25,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Find the owner's monthly pay, in dollars."
+          "text": "Find the smallest possible value of the lowest score."
         }
       ],
       "marks": 3,
@@ -34,18 +34,12 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "47600",
-        "canonical_latex": "47\\,600",
+        "canonical_answer": "2",
+        "canonical_latex": "2",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
-        "unit": {
-          "canonical": "$",
-          "accepted": [
-            "$"
-          ],
-          "required": false
-        }
+        "unit": null
       },
       "hints": [
         {
@@ -53,7 +47,7 @@
           "content": [
             {
               "type": "text",
-              "text": "The owner's pay is the largest, so the median of the nine is the 5th value in order."
+              "text": "Find the total of all seven scores and the total of the middle five. What do the highest and lowest add up to?"
             }
           ]
         },
@@ -62,15 +56,7 @@
           "content": [
             {
               "type": "text",
-              "text": "The median is 2500, so the mean is 7500. Total pay "
-            },
-            {
-              "type": "inline_math",
-              "latex": "=9\\times7\\,500"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": "The highest and the lowest add up to 12, and no score is more than 10."
             }
           ]
         }
@@ -83,19 +69,35 @@
           "content": [
             {
               "type": "text",
-              "text": "Median "
+              "text": "Total of seven: "
             },
             {
               "type": "inline_math",
-              "latex": "=2\\,500"
+              "latex": "49"
             },
             {
               "type": "text",
-              "text": ", so the mean is "
+              "text": ". Total of the middle five: "
             },
             {
               "type": "inline_math",
-              "latex": "7\\,500"
+              "latex": "37"
+            },
+            {
+              "type": "text",
+              "text": ". So highest "
+            },
+            {
+              "type": "inline_math",
+              "latex": "+"
+            },
+            {
+              "type": "text",
+              "text": " lowest "
+            },
+            {
+              "type": "inline_math",
+              "latex": "=12"
             },
             {
               "type": "text",
@@ -110,23 +112,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Total "
-            },
-            {
-              "type": "inline_math",
-              "latex": "=67\\,500"
-            },
-            {
-              "type": "text",
-              "text": "; the workers' total is "
-            },
-            {
-              "type": "inline_math",
-              "latex": "19\\,900"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": "The highest is at most 10, so the lowest is at least 2."
             }
           ]
         },
@@ -136,8 +122,16 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "67\\,500-19\\,900=47\\,600"
+              "type": "text",
+              "text": "It is possible: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "2,7,7,7,8,8,10"
+            },
+            {
+              "type": "text",
+              "text": ". The smallest lowest score is 2."
             }
           ]
         }
@@ -149,7 +143,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "By how many dollars is the mean pay of the nine people greater than the mean pay of the eight workers?"
+          "text": "Find the greatest possible value of the lowest score."
         }
       ],
       "marks": 2,
@@ -158,18 +152,12 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "5012.5",
-        "canonical_latex": "5\\,012.5",
+        "canonical_answer": "4",
+        "canonical_latex": "4",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
-        "unit": {
-          "canonical": "$",
-          "accepted": [
-            "$"
-          ],
-          "required": false
-        }
+        "unit": null
       },
       "hints": [
         {
@@ -177,7 +165,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Find the mean of the eight workers' pay."
+              "text": "The middle five scores must all lie between the lowest and the highest, and add up to 37."
             }
           ]
         },
@@ -186,7 +174,31 @@
           "content": [
             {
               "type": "text",
-              "text": "Subtract it from 7500."
+              "text": "If the lowest is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "L"
+            },
+            {
+              "type": "text",
+              "text": ", the highest is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "12-L"
+            },
+            {
+              "type": "text",
+              "text": ", so the middle five add up to at most "
+            },
+            {
+              "type": "inline_math",
+              "latex": "5(12-L)"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         }
@@ -199,11 +211,43 @@
           "content": [
             {
               "type": "text",
-              "text": "Workers' mean: "
+              "text": "With lowest "
             },
             {
               "type": "inline_math",
-              "latex": "19\\,900\\div8=2\\,487.5"
+              "latex": "L"
+            },
+            {
+              "type": "text",
+              "text": " and highest "
+            },
+            {
+              "type": "inline_math",
+              "latex": "12-L"
+            },
+            {
+              "type": "text",
+              "text": ", the middle five total at most "
+            },
+            {
+              "type": "inline_math",
+              "latex": "5(12-L)"
+            },
+            {
+              "type": "text",
+              "text": ", so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "5(12-L)\\ge37"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "L\\le4.6"
             },
             {
               "type": "text",
@@ -217,8 +261,20 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "7\\,500-2\\,487.5=5\\,012.5"
+              "type": "inline_math",
+              "latex": "L=4"
+            },
+            {
+              "type": "text",
+              "text": " works: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "4,7,7,7,8,8,8"
+            },
+            {
+              "type": "text",
+              "text": ". The greatest lowest score is 4."
             }
           ]
         }
@@ -237,6 +293,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten on 20 Dec 2026 (stage 3); difficulty 4 follows the 20 Dec 2026 independent audit; needs re-approval before publishing again."
   }
 }

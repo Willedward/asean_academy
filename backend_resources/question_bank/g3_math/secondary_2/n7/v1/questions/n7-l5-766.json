@@ -7,31 +7,15 @@
   "school_level": "secondary_2",
   "topic_code": "N7",
   "primary_outcome": "7.10",
-  "title": "A mystery fraction",
-  "difficulty": 5,
+  "title": "A hundred birds for a hundred dollars",
+  "difficulty": 4,
   "calculator_allowed": false,
   "question_type": "structured",
   "status": "draft",
   "stem": [
     {
       "type": "text",
-      "text": "When 1 is added to both the numerator and the denominator of a fraction, it becomes "
-    },
-    {
-      "type": "inline_math",
-      "latex": "\\frac{2}{3}"
-    },
-    {
-      "type": "text",
-      "text": ". When 1 is subtracted from both the numerator and the denominator, it becomes "
-    },
-    {
-      "type": "inline_math",
-      "latex": "\\frac{1}{2}"
-    },
-    {
-      "type": "text",
-      "text": "."
+      "text": "A farmer spends exactly \\$100 on exactly 100 birds. Hens cost \\$5 each and ducks cost \\$3 each. Chicks are sold only in groups of 3, and each group of 3 chicks costs \\$1. He buys at least one hen, at least one duck and at least one group of chicks."
     }
   ],
   "parts": [
@@ -41,23 +25,21 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Find the fraction."
+          "text": "In how many different ways can he do this?"
         }
       ],
       "marks": 4,
       "primary_outcome": "7.10",
       "secondary_outcomes": [],
       "response": {
-        "type": "algebraic_expression",
-        "comparison_mode": "symbolic_equivalence",
-        "canonical_expression": "3/5",
-        "canonical_latex": "\\frac{3}{5}",
-        "variables": [],
-        "domain_constraints": [],
-        "accepted_equivalents": [],
-        "checker_config": {
-          "form": "simplest_fraction"
-        }
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "3",
+        "canonical_latex": "3",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
       },
       "hints": [
         {
@@ -65,27 +47,35 @@
           "content": [
             {
               "type": "text",
-              "text": "Let the fraction be "
+              "text": "Let him buy "
             },
             {
               "type": "inline_math",
-              "latex": "\\frac{n}{d}"
+              "latex": "h"
             },
             {
               "type": "text",
-              "text": ". Write "
+              "text": " hens, "
             },
             {
               "type": "inline_math",
-              "latex": "\\frac{n+1}{d+1}=\\frac{2}{3}"
+              "latex": "d"
             },
             {
               "type": "text",
-              "text": " and "
+              "text": " ducks and "
             },
             {
               "type": "inline_math",
-              "latex": "\\frac{n-1}{d-1}=\\frac{1}{2}"
+              "latex": "c"
+            },
+            {
+              "type": "text",
+              "text": " chicks. Write one equation for the number of birds and one for the cost, then eliminate "
+            },
+            {
+              "type": "inline_math",
+              "latex": "c"
             },
             {
               "type": "text",
@@ -98,23 +88,39 @@
           "content": [
             {
               "type": "text",
-              "text": "Cross-multiply: "
+              "text": "Eliminating "
             },
             {
               "type": "inline_math",
-              "latex": "3n+1=2d"
+              "latex": "c"
             },
             {
               "type": "text",
-              "text": " and "
+              "text": " gives "
             },
             {
               "type": "inline_math",
-              "latex": "d=2n-1"
+              "latex": "7h+4d=100"
             },
             {
               "type": "text",
-              "text": "."
+              "text": ". Which values of "
+            },
+            {
+              "type": "inline_math",
+              "latex": "h"
+            },
+            {
+              "type": "text",
+              "text": " make "
+            },
+            {
+              "type": "inline_math",
+              "latex": "d"
+            },
+            {
+              "type": "text",
+              "text": " a positive whole number?"
             }
           ]
         }
@@ -127,7 +133,7 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "3(n+1)=2(d+1),\\quad 3n+1=2d"
+              "latex": "h+d+c=100,\\qquad5h+3d+\\frac{c}{3}=100\\;\\Rightarrow\\;15h+9d+c=300"
             }
           ]
         },
@@ -137,8 +143,24 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "2(n-1)=d-1,\\quad d=2n-1"
+              "type": "text",
+              "text": "Subtracting: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "14h+8d=200"
+            },
+            {
+              "type": "text",
+              "text": ", so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "7h+4d=100"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -148,8 +170,44 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "3n+1=4n-2,\\quad n=3,\\ d=5"
+              "type": "inline_math",
+              "latex": "4d=100-7h"
+            },
+            {
+              "type": "text",
+              "text": " means "
+            },
+            {
+              "type": "inline_math",
+              "latex": "h"
+            },
+            {
+              "type": "text",
+              "text": " is a multiple of 4, and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "d>0"
+            },
+            {
+              "type": "text",
+              "text": " needs "
+            },
+            {
+              "type": "inline_math",
+              "latex": "h<\\frac{100}{7}"
+            },
+            {
+              "type": "text",
+              "text": ": "
+            },
+            {
+              "type": "inline_math",
+              "latex": "h=4,8,12"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -159,8 +217,20 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "\\frac{3}{5}"
+              "type": "inline_math",
+              "latex": "(h,d,c)=(4,18,78),\\,(8,11,81),\\,(12,4,84)"
+            },
+            {
+              "type": "text",
+              "text": "; "
+            },
+            {
+              "type": "inline_math",
+              "latex": "c"
+            },
+            {
+              "type": "text",
+              "text": " is a multiple of 3 each time. So there are 3 ways."
             }
           ]
         }
@@ -172,15 +242,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "What number must be added to both the numerator and the denominator to make the fraction "
-        },
-        {
-          "type": "inline_math",
-          "latex": "\\frac{5}{6}"
-        },
-        {
-          "type": "text",
-          "text": "?"
+          "text": "What is the greatest number of ducks he can buy?"
         }
       ],
       "marks": 2,
@@ -189,8 +251,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "7",
-        "canonical_latex": "7",
+        "canonical_answer": "18",
+        "canonical_latex": "18",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -202,15 +264,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Solve "
-            },
-            {
-              "type": "inline_math",
-              "latex": "\\frac{3+k}{5+k}=\\frac{5}{6}"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": "Use your list from part (a)."
             }
           ]
         },
@@ -218,12 +272,8 @@
           "stage": 2,
           "content": [
             {
-              "type": "inline_math",
-              "latex": "18+6k=25+5k"
-            },
-            {
               "type": "text",
-              "text": "."
+              "text": "Fewer hens means more ducks."
             }
           ]
         }
@@ -235,8 +285,28 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "18+6k=25+5k"
+              "type": "inline_math",
+              "latex": "d=\\frac{100-7h}{4}"
+            },
+            {
+              "type": "text",
+              "text": " is greatest when "
+            },
+            {
+              "type": "inline_math",
+              "latex": "h"
+            },
+            {
+              "type": "text",
+              "text": " is smallest, "
+            },
+            {
+              "type": "inline_math",
+              "latex": "h=4"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -247,7 +317,7 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "k=7"
+              "latex": "d=\\frac{100-28}{4}=18"
             }
           ]
         }
@@ -259,15 +329,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "What number must be subtracted from the numerator only to make the fraction "
-        },
-        {
-          "type": "inline_math",
-          "latex": "\\frac{1}{5}"
-        },
-        {
-          "type": "text",
-          "text": "?"
+          "text": "When he buys as many hens as possible, how many chicks does he buy?"
         }
       ],
       "marks": 1,
@@ -276,8 +338,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "2",
-        "canonical_latex": "2",
+        "canonical_answer": "84",
+        "canonical_latex": "84",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -289,7 +351,15 @@
           "content": [
             {
               "type": "text",
-              "text": "The denominator stays 5."
+              "text": "The most hens is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "h=12"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -297,8 +367,8 @@
           "stage": 2,
           "content": [
             {
-              "type": "text",
-              "text": "The numerator must become 1."
+              "type": "inline_math",
+              "latex": "c=100-h-d"
             }
           ]
         }
@@ -306,12 +376,32 @@
       "solution": [
         {
           "position": 1,
-          "mark_type": "B",
+          "mark_type": "A",
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "3-2=1,\\text{ so subtract }2"
+              "type": "inline_math",
+              "latex": "h=12"
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "inline_math",
+              "latex": "d=4"
+            },
+            {
+              "type": "text",
+              "text": ", so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "c=100-12-4=84"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         }
@@ -330,6 +420,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten on 20 Dec 2026 (stage 3); difficulty 4 follows the 20 Dec 2026 independent audit; needs re-approval before publishing again."
   }
 }

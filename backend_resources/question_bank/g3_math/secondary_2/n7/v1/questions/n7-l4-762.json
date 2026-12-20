@@ -7,8 +7,8 @@
   "school_level": "secondary_2",
   "topic_code": "N7",
   "primary_outcome": "7.7",
-  "title": "A triangle between two lines",
-  "difficulty": 4,
+  "title": "Cutting a triangle in half",
+  "difficulty": 3,
   "calculator_allowed": false,
   "question_type": "structured",
   "status": "draft",
@@ -19,7 +19,7 @@
     },
     {
       "type": "inline_math",
-      "latex": "y=2x+4"
+      "latex": "x+y=10"
     },
     {
       "type": "text",
@@ -27,7 +27,7 @@
     },
     {
       "type": "inline_math",
-      "latex": "y=-x+7"
+      "latex": "y=2x-2"
     },
     {
       "type": "text",
@@ -57,7 +57,23 @@
         },
         {
           "type": "text",
-          "text": "-coordinate of the point where the two lines meet."
+          "text": "-coordinate of the point where the lines "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x+y=10"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y=2x-2"
+        },
+        {
+          "type": "text",
+          "text": " meet."
         }
       ],
       "marks": 2,
@@ -79,11 +95,19 @@
           "content": [
             {
               "type": "text",
-              "text": "Solve "
+              "text": "Substitute "
             },
             {
               "type": "inline_math",
-              "latex": "2x+4=-x+7"
+              "latex": "y=2x-2"
+            },
+            {
+              "type": "text",
+              "text": " into "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x+y=10"
             },
             {
               "type": "text",
@@ -95,16 +119,8 @@
           "stage": 2,
           "content": [
             {
-              "type": "text",
-              "text": "Then substitute "
-            },
-            {
               "type": "inline_math",
-              "latex": "x"
-            },
-            {
-              "type": "text",
-              "text": " into either equation."
+              "latex": "x+2x-2=10"
             }
           ]
         }
@@ -117,7 +133,7 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "3x=3,\\quad x=1"
+              "latex": "x+2x-2=10\\;\\Rightarrow\\;x=4"
             }
           ]
         },
@@ -128,7 +144,7 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "y=6"
+              "latex": "y=2\\times4-2=6"
             }
           ]
         }
@@ -140,7 +156,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Find the area of the triangle."
+          "text": "A straight line passes through the point found in part (a) and divides the triangle into two parts of equal area. Find the gradient of this line."
         }
       ],
       "marks": 3,
@@ -149,8 +165,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "27",
-        "canonical_latex": "27",
+        "canonical_answer": "-4",
+        "canonical_latex": "-4",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -162,7 +178,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Find where each line crosses the "
+              "text": "The line cuts the triangle into two smaller triangles with the same height. What must be true about their bases on the "
             },
             {
               "type": "inline_math",
@@ -170,15 +186,7 @@
             },
             {
               "type": "text",
-              "text": "-axis by putting "
-            },
-            {
-              "type": "inline_math",
-              "latex": "y=0"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": "-axis?"
             }
           ]
         },
@@ -187,7 +195,7 @@
           "content": [
             {
               "type": "text",
-              "text": "The base is on the "
+              "text": "The two bases must be equal, so the line passes through the midpoint of the side on the "
             },
             {
               "type": "inline_math",
@@ -195,15 +203,7 @@
             },
             {
               "type": "text",
-              "text": "-axis and the height is the "
-            },
-            {
-              "type": "inline_math",
-              "latex": "y"
-            },
-            {
-              "type": "text",
-              "text": "-coordinate from part (a)."
+              "text": "-axis."
             }
           ]
         }
@@ -216,7 +216,7 @@
           "content": [
             {
               "type": "text",
-              "text": "The lines cross the "
+              "text": "The triangle's base on the "
             },
             {
               "type": "inline_math",
@@ -224,19 +224,19 @@
             },
             {
               "type": "text",
-              "text": "-axis at "
+              "text": "-axis runs from "
             },
             {
               "type": "inline_math",
-              "latex": "x=-2"
+              "latex": "(1,0)"
             },
             {
               "type": "text",
-              "text": " and "
+              "text": " to "
             },
             {
               "type": "inline_math",
-              "latex": "x=7"
+              "latex": "(10,0)"
             },
             {
               "type": "text",
@@ -251,19 +251,11 @@
           "content": [
             {
               "type": "text",
-              "text": "Base "
+              "text": "Both parts are triangles with the same height 6, so their bases are equal: the line passes through the midpoint "
             },
             {
               "type": "inline_math",
-              "latex": "=9"
-            },
-            {
-              "type": "text",
-              "text": ", height "
-            },
-            {
-              "type": "inline_math",
-              "latex": "=6"
+              "latex": "(5.5,0)"
             },
             {
               "type": "text",
@@ -278,7 +270,7 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "\\frac{1}{2}\\times9\\times6=27"
+              "latex": "\\text{gradient}=\\frac{6-0}{4-5.5}=-4"
             }
           ]
         }
@@ -297,6 +289,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten on 20 Dec 2026 (stage 3); difficulty 3 follows the 20 Dec 2026 independent audit; needs re-approval before publishing again."
   }
 }

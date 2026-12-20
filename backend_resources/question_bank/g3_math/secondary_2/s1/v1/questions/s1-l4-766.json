@@ -7,7 +7,7 @@
   "school_level": "secondary_2",
   "topic_code": "S1",
   "primary_outcome": "1.10",
-  "title": "Adding late entries",
+  "title": "Grouping the data twice",
   "difficulty": 4,
   "calculator_allowed": false,
   "question_type": "structured",
@@ -15,15 +15,55 @@
   "stem": [
     {
       "type": "text",
-      "text": "A set of grouped data has an estimated mean of 31. Five more values, all in the class "
+      "text": "There are 40 values, all greater than 0 and at most 40. Lina groups them into the four classes "
     },
     {
       "type": "inline_math",
-      "latex": "50<v\\le60"
+      "latex": "0<v\\le10"
     },
     {
       "type": "text",
-      "text": ", are added, and the estimated mean rises to 34."
+      "text": ", "
+    },
+    {
+      "type": "inline_math",
+      "latex": "10<v\\le20"
+    },
+    {
+      "type": "text",
+      "text": ", "
+    },
+    {
+      "type": "inline_math",
+      "latex": "20<v\\le30"
+    },
+    {
+      "type": "text",
+      "text": " and "
+    },
+    {
+      "type": "inline_math",
+      "latex": "30<v\\le40"
+    },
+    {
+      "type": "text",
+      "text": ", and her estimated mean (using mid-values) is 22.5. Tom groups the same 40 values into the two classes "
+    },
+    {
+      "type": "inline_math",
+      "latex": "0<v\\le20"
+    },
+    {
+      "type": "text",
+      "text": " and "
+    },
+    {
+      "type": "inline_math",
+      "latex": "20<v\\le40"
+    },
+    {
+      "type": "text",
+      "text": ", and his estimated mean (using mid-values) is 24."
     }
   ],
   "parts": [
@@ -33,7 +73,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "How many values were there before the five were added?"
+          "text": "How many of the values are greater than 20?"
         }
       ],
       "marks": 3,
@@ -42,8 +82,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "35",
-        "canonical_latex": "35",
+        "canonical_answer": "28",
+        "canonical_latex": "28",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -55,23 +95,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Let there be "
-            },
-            {
-              "type": "inline_math",
-              "latex": "n"
-            },
-            {
-              "type": "text",
-              "text": " values. Their estimated total is "
-            },
-            {
-              "type": "inline_math",
-              "latex": "31n"
-            },
-            {
-              "type": "text",
-              "text": "; each new value counts as the mid-value 55."
+              "text": "Tom's estimate uses only two mid-values, 10 and 30."
             }
           ]
         },
@@ -80,11 +104,19 @@
           "content": [
             {
               "type": "text",
-              "text": "Solve "
+              "text": "If "
             },
             {
               "type": "inline_math",
-              "latex": "31n+5(55)=34(n+5)"
+              "latex": "n"
+            },
+            {
+              "type": "text",
+              "text": " values are greater than 20, Tom's estimate is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{10(40-n)+30n}{40}"
             },
             {
               "type": "text",
@@ -100,8 +132,24 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "31n+275=34n+170"
+              "type": "text",
+              "text": "Let "
+            },
+            {
+              "type": "inline_math",
+              "latex": "n"
+            },
+            {
+              "type": "text",
+              "text": " values be greater than 20: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{10(40-n)+30n}{40}=24"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -112,7 +160,7 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "3n=105"
+              "latex": "400+20n=960"
             }
           ]
         },
@@ -123,7 +171,7 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "n=35"
+              "latex": "n=28"
             }
           ]
         }
@@ -135,15 +183,23 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Instead of only five, how many values in the class "
+          "text": "How many of the values are in the class "
         },
         {
           "type": "inline_math",
-          "latex": "50<v\\le60"
+          "latex": "0<v\\le10"
         },
         {
           "type": "text",
-          "text": " would need to be added to the original data to raise the estimated mean to 40?"
+          "text": " or in the class "
+        },
+        {
+          "type": "inline_math",
+          "latex": "20<v\\le30"
+        },
+        {
+          "type": "text",
+          "text": "?"
         }
       ],
       "marks": 3,
@@ -152,8 +208,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "21",
-        "canonical_latex": "21",
+        "canonical_answer": "26",
+        "canonical_latex": "26",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -165,15 +221,7 @@
           "content": [
             {
               "type": "text",
-              "text": "The original estimated total is "
-            },
-            {
-              "type": "inline_math",
-              "latex": "31\\times35=1\\,085"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": "Compare the mid-value each estimate gives to a value in each of the four classes."
             }
           ]
         },
@@ -182,15 +230,23 @@
           "content": [
             {
               "type": "text",
-              "text": "Solve "
+              "text": "For values in "
             },
             {
               "type": "inline_math",
-              "latex": "1\\,085+55m=40(35+m)"
+              "latex": "0<v\\le10"
             },
             {
               "type": "text",
-              "text": "."
+              "text": " or "
+            },
+            {
+              "type": "inline_math",
+              "latex": "20<v\\le30"
+            },
+            {
+              "type": "text",
+              "text": ", Lina's mid-value is 5 less than Tom's; for the other two classes it is 5 more."
             }
           ]
         }
@@ -202,8 +258,24 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "1\\,085+55m=1\\,400+40m"
+              "type": "text",
+              "text": "Lina's mid-value is 5 less than Tom's for the classes "
+            },
+            {
+              "type": "inline_math",
+              "latex": "0<v\\le10"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "20<v\\le30"
+            },
+            {
+              "type": "text",
+              "text": ", and 5 more for the other two classes."
             }
           ]
         },
@@ -213,8 +285,32 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "15m=315"
+              "type": "text",
+              "text": "Lina's total is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "40\\times(24-22.5)=60"
+            },
+            {
+              "type": "text",
+              "text": " less than Tom's. If "
+            },
+            {
+              "type": "inline_math",
+              "latex": "m"
+            },
+            {
+              "type": "text",
+              "text": " values are in those two classes: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "5(40-m)-5m=-60"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -225,7 +321,7 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "m=21"
+              "latex": "200-10m=-60\\;\\Rightarrow\\;m=26"
             }
           ]
         }
@@ -244,6 +340,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten on 20 Dec 2026 (stage 3); difficulty 4 follows the 20 Dec 2026 independent audit; needs re-approval before publishing again."
   }
 }

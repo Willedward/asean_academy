@@ -7,27 +7,15 @@
   "school_level": "secondary_2",
   "topic_code": "N7",
   "primary_outcome": "7.6",
-  "title": "Integers in a range",
-  "difficulty": 4,
+  "title": "A taxi fare",
+  "difficulty": 3,
   "calculator_allowed": false,
   "question_type": "structured",
   "status": "draft",
   "stem": [
     {
-      "type": "inline_math",
-      "latex": "x"
-    },
-    {
       "type": "text",
-      "text": " is an integer such that "
-    },
-    {
-      "type": "inline_math",
-      "latex": "-7<3x-1\\le11"
-    },
-    {
-      "type": "text",
-      "text": "."
+      "text": "A taxi charges \\$3.00 for the first kilometre. After the first kilometre, it charges \\$0.25 for every 400 m, or part of 400 m, that it travels. For example, a journey of 1.5 km costs \\$3.50."
     }
   ],
   "parts": [
@@ -37,15 +25,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Find the sum of all the possible values of "
-        },
-        {
-          "type": "inline_math",
-          "latex": "x"
-        },
-        {
-          "type": "text",
-          "text": "."
+          "text": "Ali's taxi fare is \\$11.25. Find the greatest possible length of his journey, in km."
         }
       ],
       "marks": 3,
@@ -54,12 +34,18 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "9",
-        "canonical_latex": "9",
+        "canonical_answer": "14.2",
+        "canonical_latex": "14.2",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
-        "unit": null
+        "unit": {
+          "canonical": "km",
+          "accepted": [
+            "km"
+          ],
+          "required": false
+        }
       },
       "hints": [
         {
@@ -67,7 +53,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Add 1 throughout, then divide throughout by 3."
+              "text": "How many charges of \\$0.25 make up the fare after the first \\$3.00?"
             }
           ]
         },
@@ -75,12 +61,24 @@
           "stage": 2,
           "content": [
             {
+              "type": "text",
+              "text": "There are 33 charges, so the distance after the first kilometre is more than "
+            },
+            {
               "type": "inline_math",
-              "latex": "-2<x\\le4"
+              "latex": "32\\times0.4"
             },
             {
               "type": "text",
-              "text": ". List the integers."
+              "text": " km but at most "
+            },
+            {
+              "type": "inline_math",
+              "latex": "33\\times0.4"
+            },
+            {
+              "type": "text",
+              "text": " km."
             }
           ]
         }
@@ -92,8 +90,12 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "-6<3x\\le12"
+              "type": "inline_math",
+              "latex": "11.25-3=8.25=33\\times0.25"
+            },
+            {
+              "type": "text",
+              "text": ", so there are 33 charges of \\$0.25."
             }
           ]
         },
@@ -103,8 +105,20 @@
           "mark_value": 1,
           "content": [
             {
+              "type": "text",
+              "text": "If the journey is "
+            },
+            {
               "type": "inline_math",
-              "latex": "-2<x\\le4"
+              "latex": "d"
+            },
+            {
+              "type": "text",
+              "text": " km, then "
+            },
+            {
+              "type": "inline_math",
+              "latex": "32\\times0.4<d-1\\le33\\times0.4"
             },
             {
               "type": "text",
@@ -112,7 +126,7 @@
             },
             {
               "type": "inline_math",
-              "latex": "x=-1,0,1,2,3,4"
+              "latex": "13.8<d\\le14.2"
             },
             {
               "type": "text",
@@ -126,8 +140,8 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "9"
+              "type": "text",
+              "text": "The greatest possible length is 14.2 km."
             }
           ]
         }
@@ -139,15 +153,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "How many of these values also satisfy "
-        },
-        {
-          "type": "inline_math",
-          "latex": "5-2x>-1"
-        },
-        {
-          "type": "text",
-          "text": "?"
+          "text": "Ben's journey is exactly 2 km longer than Ali's. Find Ben's taxi fare, in dollars."
         }
       ],
       "marks": 2,
@@ -156,8 +162,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "4",
-        "canonical_latex": "4",
+        "canonical_answer": "12.5",
+        "canonical_latex": "12.5",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -169,15 +175,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Solve "
-            },
-            {
-              "type": "inline_math",
-              "latex": "5-2x>-1"
-            },
-            {
-              "type": "text",
-              "text": ". Dividing by a negative number reverses the inequality sign."
+              "text": "Use the range of Ali's journey from part (a) to find the range of Ben's journey."
             }
           ]
         },
@@ -186,11 +184,19 @@
           "content": [
             {
               "type": "inline_math",
-              "latex": "x<3"
+              "latex": "15.8<"
             },
             {
               "type": "text",
-              "text": "."
+              "text": " Ben's distance "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\le16.2"
+            },
+            {
+              "type": "text",
+              "text": ". How many lots of 400 m is that after the first kilometre?"
             }
           ]
         }
@@ -202,8 +208,36 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "-2x>-6,\\quad x<3"
+              "type": "inline_math",
+              "latex": "15.8<"
+            },
+            {
+              "type": "text",
+              "text": " Ben's distance "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\le16.2"
+            },
+            {
+              "type": "text",
+              "text": ", so after the first kilometre he travels more than "
+            },
+            {
+              "type": "inline_math",
+              "latex": "14.8=37\\times0.4"
+            },
+            {
+              "type": "text",
+              "text": " km but at most "
+            },
+            {
+              "type": "inline_math",
+              "latex": "15.2=38\\times0.4"
+            },
+            {
+              "type": "text",
+              "text": " km: always 38 charges."
             }
           ]
         },
@@ -213,12 +247,8 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "inline_math",
-              "latex": "-1,0,1,2"
-            },
-            {
-              "type": "text",
-              "text": ": 4 values."
+              "type": "display_math",
+              "latex": "3+38\\times0.25=\\$12.50"
             }
           ]
         }
@@ -237,6 +267,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten on 20 Dec 2026 (stage 3); difficulty 3 follows the 20 Dec 2026 independent audit; needs re-approval before publishing again."
   }
 }

@@ -51,7 +51,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Find the column with the most dots."
+              "text": "Which column has the most dots?"
             }
           ]
         },
@@ -60,7 +60,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Read its number of books."
+              "text": "Count the dots above each number."
             }
           ]
         }
@@ -68,7 +68,7 @@
       "solution": [
         {
           "position": 1,
-          "mark_type": "B",
+          "mark_type": "A",
           "mark_value": 1,
           "content": [
             {
@@ -107,7 +107,7 @@
           "content": [
             {
               "type": "text",
-              "text": "With 20 values, the median is halfway between the 10th and 11th."
+              "text": "The median is the mean of the 10th and 11th values."
             }
           ]
         },
@@ -116,7 +116,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Count the dots from the left."
+              "text": "Count from the left: 2, then 6, then 11."
             }
           ]
         }
@@ -124,12 +124,12 @@
       "solution": [
         {
           "position": 1,
-          "mark_type": "B",
+          "mark_type": "A",
           "mark_value": 1,
           "content": [
             {
               "type": "text",
-              "text": "The 7th to 11th values are all 2, so the median is 2."
+              "text": "6 students read 0 or 1 books and 11 read 2 or fewer, so the 10th and 11th values are both 2."
             }
           ]
         }
@@ -144,7 +144,7 @@
           "text": "Find the mean."
         }
       ],
-      "marks": 2,
+      "marks": 1,
       "primary_outcome": "1.8",
       "secondary_outcomes": [],
       "response": {
@@ -163,7 +163,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Multiply each number of books by its number of dots, then add."
+              "text": "Find the total number of books."
             }
           ]
         },
@@ -171,8 +171,8 @@
           "stage": 2,
           "content": [
             {
-              "type": "text",
-              "text": "Divide by 20."
+              "type": "inline_math",
+              "latex": "0\\times2+1\\times4+2\\times5+3\\times4+4\\times3+5\\times2"
             }
           ]
         }
@@ -180,23 +180,12 @@
       "solution": [
         {
           "position": 1,
-          "mark_type": "M",
-          "mark_value": 1,
-          "content": [
-            {
-              "type": "display_math",
-              "latex": "0(2)+1(4)+2(5)+3(4)+4(3)+5(2)=48"
-            }
-          ]
-        },
-        {
-          "position": 2,
           "mark_type": "A",
           "mark_value": 1,
           "content": [
             {
               "type": "display_math",
-              "latex": "48\\div20=2.4"
+              "latex": "\\frac{48}{20}=2.4"
             }
           ]
         }
@@ -208,7 +197,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Some more students join. Each of them read 5 books, and the mean for everyone becomes 3. How many students join?"
+          "text": "Some of the 20 students are boys and the rest are girls. The mean number of books read by the boys is 2, and the mean for the girls is 3. How many of the students are girls?"
         }
       ],
       "marks": 2,
@@ -217,8 +206,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "6",
-        "canonical_latex": "6",
+        "canonical_answer": "8",
+        "canonical_latex": "8",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -230,15 +219,23 @@
           "content": [
             {
               "type": "text",
-              "text": "Let "
+              "text": "Let there be "
             },
             {
               "type": "inline_math",
-              "latex": "n"
+              "latex": "g"
             },
             {
               "type": "text",
-              "text": " students join. Write the new total and the new number of students."
+              "text": " girls. Write the total number of books in terms of "
+            },
+            {
+              "type": "inline_math",
+              "latex": "g"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -246,16 +243,8 @@
           "stage": 2,
           "content": [
             {
-              "type": "text",
-              "text": "Solve "
-            },
-            {
               "type": "inline_math",
-              "latex": "\\frac{48+5n}{20+n}=3"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "latex": "2(20-g)+3g=48"
             }
           ]
         }
@@ -268,7 +257,7 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "48+5n=60+3n"
+              "latex": "2(20-g)+3g=48"
             }
           ]
         },
@@ -279,7 +268,7 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "n=6"
+              "latex": "g=8"
             }
           ]
         }
@@ -291,10 +280,10 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Find the median number of books for everyone after they join."
+          "text": "Every student who read 0 or 1 books is a boy. What is the greatest possible number of boys who read exactly 2 books?"
         }
       ],
-      "marks": 1,
+      "marks": 2,
       "primary_outcome": "1.8",
       "secondary_outcomes": [],
       "response": {
@@ -313,7 +302,7 @@
           "content": [
             {
               "type": "text",
-              "text": "There are now 26 values."
+              "text": "There are 12 boys with 24 books altogether. The 6 boys who read 0 or 1 books read only 4 books. What about the other 6 boys?"
             }
           ]
         },
@@ -322,7 +311,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Find the 13th and 14th values."
+              "text": "The other 6 boys read 20 books, each reading 2 or more. If many of them read 2, the rest must read a lot: the most anyone read is 5."
             }
           ]
         }
@@ -330,12 +319,75 @@
       "solution": [
         {
           "position": 1,
-          "mark_type": "B",
+          "mark_type": "M",
           "mark_value": 1,
           "content": [
             {
               "type": "text",
-              "text": "Values up to 2 books fill the first 11 places; the 12th to 15th are 3. So the median is 3."
+              "text": "The other 6 boys read "
+            },
+            {
+              "type": "inline_math",
+              "latex": "24-4=20"
+            },
+            {
+              "type": "text",
+              "text": " books. If "
+            },
+            {
+              "type": "inline_math",
+              "latex": "t"
+            },
+            {
+              "type": "text",
+              "text": " of them read 2, the other "
+            },
+            {
+              "type": "inline_math",
+              "latex": "6-t"
+            },
+            {
+              "type": "text",
+              "text": " read "
+            },
+            {
+              "type": "inline_math",
+              "latex": "20-2t"
+            },
+            {
+              "type": "text",
+              "text": " books, at most 5 each: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "20-2t\\le5(6-t)"
+            },
+            {
+              "type": "text",
+              "text": ", so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "t\\le3\\frac{1}{3}"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "mark_type": "A",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "inline_math",
+              "latex": "t=3"
+            },
+            {
+              "type": "text",
+              "text": " works (2, 2, 2, 4, 5, 5 for these boys). The greatest number is 3."
             }
           ]
         }
@@ -668,6 +720,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten on 20 Dec 2026 (stage 3); difficulty 4 follows the 20 Dec 2026 independent audit; needs re-approval before publishing again."
   }
 }

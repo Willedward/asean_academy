@@ -7,15 +7,15 @@
   "school_level": "secondary_2",
   "topic_code": "N7",
   "primary_outcome": "7.10",
-  "title": "A boat on a river",
-  "difficulty": 5,
+  "title": "Trains, a platform and a bridge",
+  "difficulty": 3,
   "calculator_allowed": false,
   "question_type": "structured",
   "status": "draft",
   "stem": [
     {
       "type": "text",
-      "text": "A boat travels 36 km downstream in 2 hours and returns the same 36 km upstream in 3 hours. The boat's speed in still water and the speed of the current stay the same."
+      "text": "A train travels at a steady speed. It takes 20 seconds to pass completely through a station platform 240 m long, from the moment its front reaches the platform to the moment its back leaves it. At the same speed it takes 32 seconds to pass completely over a bridge 600 m long."
     }
   ],
   "parts": [
@@ -25,7 +25,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Find the speed of the boat in still water, in km/h."
+          "text": "Find the speed of the train, in m/s."
         }
       ],
       "marks": 3,
@@ -34,15 +34,15 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "15",
-        "canonical_latex": "15",
+        "canonical_answer": "30",
+        "canonical_latex": "30",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
         "unit": {
-          "canonical": "km/h",
+          "canonical": "m/s",
           "accepted": [
-            "km/h"
+            "m/s"
           ],
           "required": false
         }
@@ -53,23 +53,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Downstream speed "
-            },
-            {
-              "type": "inline_math",
-              "latex": "=b+c"
-            },
-            {
-              "type": "text",
-              "text": " and upstream speed "
-            },
-            {
-              "type": "inline_math",
-              "latex": "=b-c"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": "While passing the platform, how far does the front of the train travel? Remember the train's own length."
             }
           ]
         },
@@ -77,8 +61,28 @@
           "stage": 2,
           "content": [
             {
+              "type": "text",
+              "text": "Let the train be "
+            },
+            {
               "type": "inline_math",
-              "latex": "b+c=18"
+              "latex": "L"
+            },
+            {
+              "type": "text",
+              "text": " m long with speed "
+            },
+            {
+              "type": "inline_math",
+              "latex": "v"
+            },
+            {
+              "type": "text",
+              "text": " m/s: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "L+240=20v"
             },
             {
               "type": "text",
@@ -86,7 +90,7 @@
             },
             {
               "type": "inline_math",
-              "latex": "b-c=12"
+              "latex": "L+600=32v"
             },
             {
               "type": "text",
@@ -102,8 +106,24 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "b+c=\\frac{36}{2}=18"
+              "type": "text",
+              "text": "The front travels the platform's length plus the train's length: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "L+240=20v"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "L+600=32v"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -114,7 +134,7 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "b-c=\\frac{36}{3}=12"
+              "latex": "360=12v"
             }
           ]
         },
@@ -125,7 +145,7 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "b=15"
+              "latex": "v=30\\text{ m/s}"
             }
           ]
         }
@@ -137,7 +157,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Find the speed of the current, in km/h."
+          "text": "Find the length of the train, in m."
         }
       ],
       "marks": 1,
@@ -146,15 +166,15 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "3",
-        "canonical_latex": "3",
+        "canonical_answer": "360",
+        "canonical_latex": "360",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
         "unit": {
-          "canonical": "km/h",
+          "canonical": "m",
           "accepted": [
-            "km/h"
+            "m"
           ],
           "required": false
         }
@@ -169,7 +189,7 @@
             },
             {
               "type": "inline_math",
-              "latex": "b+c=18"
+              "latex": "L+240=20v"
             },
             {
               "type": "text",
@@ -181,8 +201,8 @@
           "stage": 2,
           "content": [
             {
-              "type": "text",
-              "text": "Or halve the difference of the two speeds."
+              "type": "inline_math",
+              "latex": "20\\times30-240"
             }
           ]
         }
@@ -190,12 +210,12 @@
       "solution": [
         {
           "position": 1,
-          "mark_type": "B",
+          "mark_type": "A",
           "mark_value": 1,
           "content": [
             {
               "type": "display_math",
-              "latex": "c=3"
+              "latex": "L=600-240=360\\text{ m}"
             }
           ]
         }
@@ -207,7 +227,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "A faster boat makes the upstream trip of 36 km in 2 hours on the same river. How long does it take to travel the 36 km downstream, in hours?"
+          "text": "A second train, 200 m long, passes completely through the same platform in 11 seconds at its own steady speed. How long, in seconds, does it take to pass completely over the bridge?"
         }
       ],
       "marks": 3,
@@ -216,15 +236,15 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "3/2",
-        "canonical_latex": "3/2",
+        "canonical_answer": "20",
+        "canonical_latex": "20",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
         "unit": {
-          "canonical": "h",
+          "canonical": "seconds",
           "accepted": [
-            "h"
+            "seconds"
           ],
           "required": false
         }
@@ -235,7 +255,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Its upstream speed is 18 km/h. Find its speed in still water using the current from part (b)."
+              "text": "Use the same idea as in part (a) to find the speed of the second train."
             }
           ]
         },
@@ -244,7 +264,23 @@
           "content": [
             {
               "type": "text",
-              "text": "Its downstream speed is its still-water speed plus the current."
+              "text": "The second train travels "
+            },
+            {
+              "type": "inline_math",
+              "latex": "200+240"
+            },
+            {
+              "type": "text",
+              "text": " m in 11 s. Over the bridge, it must travel "
+            },
+            {
+              "type": "inline_math",
+              "latex": "200+600"
+            },
+            {
+              "type": "text",
+              "text": " m."
             }
           ]
         }
@@ -257,15 +293,15 @@
           "content": [
             {
               "type": "text",
-              "text": "Still-water speed "
+              "text": "Speed "
             },
             {
               "type": "inline_math",
-              "latex": "=18+3=21"
+              "latex": "=\\frac{200+240}{11}=40"
             },
             {
               "type": "text",
-              "text": " km/h."
+              "text": " m/s."
             }
           ]
         },
@@ -276,15 +312,15 @@
           "content": [
             {
               "type": "text",
-              "text": "Downstream speed "
+              "text": "Over the bridge, the front travels "
             },
             {
               "type": "inline_math",
-              "latex": "=21+3=24"
+              "latex": "200+600=800"
             },
             {
               "type": "text",
-              "text": " km/h."
+              "text": " m."
             }
           ]
         },
@@ -295,7 +331,7 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "36\\div24=1.5"
+              "latex": "\\frac{800}{40}=20\\text{ s}"
             }
           ]
         }
@@ -314,6 +350,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten on 20 Dec 2026 (stage 3); difficulty 3 follows the 20 Dec 2026 independent audit; needs re-approval before publishing again."
   }
 }

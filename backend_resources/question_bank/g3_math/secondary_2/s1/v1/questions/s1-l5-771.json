@@ -8,14 +8,14 @@
   "topic_code": "S1",
   "primary_outcome": "1.8",
   "title": "A square among the data",
-  "difficulty": 5,
+  "difficulty": 3,
   "calculator_allowed": false,
   "question_type": "structured",
   "status": "draft",
   "stem": [
     {
       "type": "text",
-      "text": "The four numbers "
+      "text": "The five numbers "
     },
     {
       "type": "inline_math",
@@ -39,7 +39,23 @@
     },
     {
       "type": "text",
-      "text": " and 7 have a mean of 9.5."
+      "text": ", "
+    },
+    {
+      "type": "inline_math",
+      "latex": "5"
+    },
+    {
+      "type": "text",
+      "text": " and "
+    },
+    {
+      "type": "inline_math",
+      "latex": "9"
+    },
+    {
+      "type": "text",
+      "text": " have a mean of 9 and a median of 9."
     }
   ],
   "parts": [
@@ -49,7 +65,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Find the two possible values of "
+          "text": "Find "
         },
         {
           "type": "inline_math",
@@ -64,17 +80,14 @@
       "primary_outcome": "1.8",
       "secondary_outcomes": [],
       "response": {
-        "type": "algebraic_expression",
-        "comparison_mode": "ordered_numeric_list",
-        "canonical_expression": "[-7,4]",
-        "canonical_latex": "-7,\\;4",
-        "variables": [],
-        "domain_constraints": [],
-        "accepted_equivalents": [],
-        "checker_config": {
-          "order": "ascending",
-          "allow_equivalent_fractions": true
-        }
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "4",
+        "canonical_latex": "4",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
       },
       "hints": [
         {
@@ -82,15 +95,15 @@
           "content": [
             {
               "type": "text",
-              "text": "The four numbers add up to "
+              "text": "Use the mean to form an equation in "
             },
             {
               "type": "inline_math",
-              "latex": "4\\times9.5=38"
+              "latex": "x"
             },
             {
               "type": "text",
-              "text": "."
+              "text": ". It has two solutions."
             }
           ]
         },
@@ -98,8 +111,12 @@
           "stage": 2,
           "content": [
             {
+              "type": "inline_math",
+              "latex": "x^2+3x+17=45"
+            },
+            {
               "type": "text",
-              "text": "This gives a quadratic equation: collect the terms on one side and factorise."
+              "text": ". Check each solution against the median."
             }
           ]
         }
@@ -112,7 +129,7 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "x+x^2+2x+3+7=38"
+              "latex": "x+x^2+2x+3+5+9=45\\;\\Rightarrow\\;x^2+3x-28=0"
             }
           ]
         },
@@ -123,7 +140,7 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "x^2+3x-28=0"
+              "latex": "(x+7)(x-4)=0\\;\\Rightarrow\\;x=-7\\text{ or }4"
             }
           ]
         },
@@ -133,8 +150,20 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "(x+7)(x-4)=0"
+              "type": "inline_math",
+              "latex": "x=-7"
+            },
+            {
+              "type": "text",
+              "text": ": the numbers are "
+            },
+            {
+              "type": "inline_math",
+              "latex": "-11,-7,5,9,49"
+            },
+            {
+              "type": "text",
+              "text": ", with median 5, not 9."
             }
           ]
         },
@@ -144,8 +173,28 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "x=-7\\text{ or }x=4"
+              "type": "inline_math",
+              "latex": "x=4"
+            },
+            {
+              "type": "text",
+              "text": ": the numbers are "
+            },
+            {
+              "type": "inline_math",
+              "latex": "4,5,9,11,16"
+            },
+            {
+              "type": "text",
+              "text": ", with median 9. So "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x=4"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         }
@@ -157,15 +206,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "For the positive value of "
-        },
-        {
-          "type": "inline_math",
-          "latex": "x"
-        },
-        {
-          "type": "text",
-          "text": ", find the median of the four numbers."
+          "text": "One of the five numbers is removed, and the mean of the remaining four numbers is 10. Which number was removed?"
         }
       ],
       "marks": 2,
@@ -174,8 +215,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "9",
-        "canonical_latex": "9",
+        "canonical_answer": "5",
+        "canonical_latex": "5",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -187,15 +228,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Work out the four numbers when "
-            },
-            {
-              "type": "inline_math",
-              "latex": "x=4"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": "Compare the totals before and after."
             }
           ]
         },
@@ -203,8 +236,8 @@
           "stage": 2,
           "content": [
             {
-              "type": "text",
-              "text": "Put them in order. The median is the mean of the middle two."
+              "type": "inline_math",
+              "latex": "45-4\\times10"
             }
           ]
         }
@@ -217,7 +250,15 @@
           "content": [
             {
               "type": "text",
-              "text": "The numbers are 4, 16, 11 and 7; in order 4, 7, 11, 16."
+              "text": "The total falls from 45 to "
+            },
+            {
+              "type": "inline_math",
+              "latex": "4\\times10=40"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -227,8 +268,8 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "\\frac{7+11}{2}=9"
+              "type": "text",
+              "text": "The number 5 was removed."
             }
           ]
         }
@@ -240,15 +281,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "For the negative value of "
-        },
-        {
-          "type": "inline_math",
-          "latex": "x"
-        },
-        {
-          "type": "text",
-          "text": ", find the median of the four numbers."
+          "text": "Instead, a sixth number is added to the five numbers. The mean and the median of the six numbers are both 10. Find the number that was added."
         }
       ],
       "marks": 2,
@@ -257,8 +290,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "0",
-        "canonical_latex": "0",
+        "canonical_answer": "15",
+        "canonical_latex": "15",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -270,15 +303,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Work out the four numbers when "
-            },
-            {
-              "type": "inline_math",
-              "latex": "x=-7"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": "Use the mean to find the new number, then check the median."
             }
           ]
         },
@@ -286,8 +311,8 @@
           "stage": 2,
           "content": [
             {
-              "type": "text",
-              "text": "Put them in order, taking care with the negative numbers."
+              "type": "inline_math",
+              "latex": "6\\times10-45"
             }
           ]
         }
@@ -300,39 +325,15 @@
           "content": [
             {
               "type": "text",
-              "text": "The numbers are "
+              "text": "The new number is "
             },
             {
               "type": "inline_math",
-              "latex": "-7"
+              "latex": "60-45=15"
             },
             {
               "type": "text",
-              "text": ", 49, "
-            },
-            {
-              "type": "inline_math",
-              "latex": "-11"
-            },
-            {
-              "type": "text",
-              "text": " and 7; in order "
-            },
-            {
-              "type": "inline_math",
-              "latex": "-11"
-            },
-            {
-              "type": "text",
-              "text": ", "
-            },
-            {
-              "type": "inline_math",
-              "latex": "-7"
-            },
-            {
-              "type": "text",
-              "text": ", 7, 49."
+              "text": "."
             }
           ]
         },
@@ -342,8 +343,24 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "\\frac{-7+7}{2}=0"
+              "type": "text",
+              "text": "Check: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "4,5,9,11,15,16"
+            },
+            {
+              "type": "text",
+              "text": " has median "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{9+11}{2}=10"
+            },
+            {
+              "type": "text",
+              "text": ". The number added is 15."
             }
           ]
         }
@@ -362,6 +379,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten on 20 Dec 2026 (stage 3); difficulty 3 follows the 20 Dec 2026 independent audit; needs re-approval before publishing again."
   }
 }

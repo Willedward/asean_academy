@@ -8,7 +8,7 @@
   "topic_code": "S1",
   "primary_outcome": "1.5",
   "title": "A smudged dot diagram",
-  "difficulty": 5,
+  "difficulty": 4,
   "calculator_allowed": false,
   "question_type": "structured",
   "status": "draft",
@@ -23,7 +23,7 @@
     },
     {
       "type": "text",
-      "text": " students who have 4 brothers and sisters have been rubbed out. The mean for all the students is 2."
+      "text": " students who have 4 brothers and sisters have been rubbed out. For all the students, the mean is a whole number and the median is 2."
     },
     {
       "type": "asset_ref",
@@ -67,15 +67,15 @@
           "content": [
             {
               "type": "text",
-              "text": "The 18 students shown have "
+              "text": "Write the mean in terms of "
             },
             {
               "type": "inline_math",
-              "latex": "0(3)+1(6)+2(5)+3(4)=28"
+              "latex": "k"
             },
             {
               "type": "text",
-              "text": " brothers and sisters in all."
+              "text": ". Which whole numbers can it be?"
             }
           ]
         },
@@ -84,15 +84,15 @@
           "content": [
             {
               "type": "text",
-              "text": "Solve "
+              "text": "The mean "
             },
             {
               "type": "inline_math",
-              "latex": "\\frac{28+4k}{18+k}=2"
+              "latex": "\\frac{28+4k}{18+k}"
             },
             {
               "type": "text",
-              "text": "."
+              "text": " is between 1 and 4. Try a mean of 2 and of 3, then check the median."
             }
           ]
         }
@@ -105,7 +105,15 @@
           "content": [
             {
               "type": "text",
-              "text": "Shown total: 28."
+              "text": "The 18 dots show a total of 28, so the mean is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{28+4k}{18+k}"
+            },
+            {
+              "type": "text",
+              "text": ", which is more than 1 and less than 4."
             }
           ]
         },
@@ -115,8 +123,32 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
+              "type": "text",
+              "text": "Mean 2: "
+            },
+            {
+              "type": "inline_math",
               "latex": "28+4k=36+2k"
+            },
+            {
+              "type": "text",
+              "text": ", so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "k=4"
+            },
+            {
+              "type": "text",
+              "text": ". A mean of 3 would need 26 rubbed-out dots, since "
+            },
+            {
+              "type": "inline_math",
+              "latex": "28+4\\times26=132=3\\times44"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -126,8 +158,24 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
+              "type": "text",
+              "text": "With "
+            },
+            {
+              "type": "inline_math",
+              "latex": "k=26"
+            },
+            {
+              "type": "text",
+              "text": " there are 44 students and only 18 answers of 3 or less, so the median is 4. So "
+            },
+            {
+              "type": "inline_math",
               "latex": "k=4"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         }
@@ -139,7 +187,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Find the median for all the students."
+          "text": "Find the mean for all the students."
         }
       ],
       "marks": 1,
@@ -161,7 +209,15 @@
           "content": [
             {
               "type": "text",
-              "text": "There are 22 students, so the median is between the 11th and 12th answers."
+              "text": "Use "
+            },
+            {
+              "type": "inline_math",
+              "latex": "k"
+            },
+            {
+              "type": "text",
+              "text": " from part (a)."
             }
           ]
         },
@@ -169,8 +225,8 @@
           "stage": 2,
           "content": [
             {
-              "type": "text",
-              "text": "Count the dots from the left."
+              "type": "inline_math",
+              "latex": "\\frac{28+16}{22}"
             }
           ]
         }
@@ -178,12 +234,12 @@
       "solution": [
         {
           "position": 1,
-          "mark_type": "B",
+          "mark_type": "A",
           "mark_value": 1,
           "content": [
             {
-              "type": "text",
-              "text": "The 10th to 14th answers are 2, so the median is 2."
+              "type": "display_math",
+              "latex": "\\frac{44}{22}=2"
             }
           ]
         }
@@ -195,7 +251,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Some more students, each with no brothers or sisters, are asked. What is the smallest number of them that makes the median for everyone equal to 1?"
+          "text": "More students are then asked, and each of them has 4 brothers and sisters. Just enough of them are asked to make 4 the only mode. Find the mean for all the students then. Give your answer as a decimal."
         }
       ],
       "marks": 3,
@@ -204,8 +260,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "5",
-        "canonical_latex": "5",
+        "canonical_answer": "2.24",
+        "canonical_latex": "2.24",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -217,31 +273,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Adding "
-            },
-            {
-              "type": "inline_math",
-              "latex": "z"
-            },
-            {
-              "type": "text",
-              "text": " zeros puts the answer 1 in places "
-            },
-            {
-              "type": "inline_math",
-              "latex": "4+z"
-            },
-            {
-              "type": "text",
-              "text": " to "
-            },
-            {
-              "type": "inline_math",
-              "latex": "9+z"
-            },
-            {
-              "type": "text",
-              "text": " when the answers are put in order."
+              "text": "Which value is the mode at the moment, and how many dots does it have?"
             }
           ]
         },
@@ -250,23 +282,7 @@
           "content": [
             {
               "type": "text",
-              "text": "The middle place of "
-            },
-            {
-              "type": "inline_math",
-              "latex": "22+z"
-            },
-            {
-              "type": "text",
-              "text": " answers must lie in that range. Try the smallest "
-            },
-            {
-              "type": "inline_math",
-              "latex": "z"
-            },
-            {
-              "type": "text",
-              "text": " that works, both odd and even totals."
+              "text": "1 has 6 dots. 4 needs at least 7 dots."
             }
           ]
         }
@@ -279,23 +295,7 @@
           "content": [
             {
               "type": "text",
-              "text": "The 1s fill places "
-            },
-            {
-              "type": "inline_math",
-              "latex": "4+z"
-            },
-            {
-              "type": "text",
-              "text": " to "
-            },
-            {
-              "type": "inline_math",
-              "latex": "9+z"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": "The mode is now 1, with 6 dots, and 4 has 4 dots. 4 needs 7 dots, so 3 more students are asked."
             }
           ]
         },
@@ -306,19 +306,11 @@
           "content": [
             {
               "type": "text",
-              "text": "For an odd total, the middle place "
+              "text": "There are now 25 students with a total of "
             },
             {
               "type": "inline_math",
-              "latex": "\\frac{23+z}{2}\\le9+z"
-            },
-            {
-              "type": "text",
-              "text": " gives "
-            },
-            {
-              "type": "inline_math",
-              "latex": "z\\ge5"
+              "latex": "44+12=56"
             },
             {
               "type": "text",
@@ -332,20 +324,8 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "inline_math",
-              "latex": "z=5"
-            },
-            {
-              "type": "text",
-              "text": ": 27 answers, the 14th is 1. ("
-            },
-            {
-              "type": "inline_math",
-              "latex": "z=4"
-            },
-            {
-              "type": "text",
-              "text": " gives the 13th and 14th as 1 and 2, median 1.5.)"
+              "type": "display_math",
+              "latex": "\\frac{56}{25}=2.24"
             }
           ]
         }
@@ -649,6 +629,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten on 20 Dec 2026 (stage 3); difficulty 4 follows the 20 Dec 2026 independent audit; needs re-approval before publishing again."
   }
 }

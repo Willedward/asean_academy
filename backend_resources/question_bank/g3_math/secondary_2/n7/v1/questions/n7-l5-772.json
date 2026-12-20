@@ -7,15 +7,39 @@
   "school_level": "secondary_2",
   "topic_code": "N7",
   "primary_outcome": "7.9",
-  "title": "Two ages",
-  "difficulty": 5,
+  "title": "Perimeter and area of a right-angled triangle",
+  "difficulty": 4,
   "calculator_allowed": false,
   "question_type": "structured",
   "status": "draft",
   "stem": [
     {
       "type": "text",
-      "text": "Ali is 4 years older than Ben. In 3 years' time, the product of their ages will be 221."
+      "text": "This question is about right-angled triangles. In each part, the shorter sides are "
+    },
+    {
+      "type": "inline_math",
+      "latex": "a"
+    },
+    {
+      "type": "text",
+      "text": " cm and "
+    },
+    {
+      "type": "inline_math",
+      "latex": "b"
+    },
+    {
+      "type": "text",
+      "text": " cm and the longest side is "
+    },
+    {
+      "type": "inline_math",
+      "latex": "c"
+    },
+    {
+      "type": "text",
+      "text": " cm."
     }
   ],
   "parts": [
@@ -25,7 +49,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Find Ben's age now."
+          "text": "A right-angled triangle has perimeter 30 cm and area 30 cm². Find the length of its shortest side, in cm."
         }
       ],
       "marks": 4,
@@ -34,15 +58,15 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "10",
-        "canonical_latex": "10",
+        "canonical_answer": "5",
+        "canonical_latex": "5",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
         "unit": {
-          "canonical": "years",
+          "canonical": "cm",
           "accepted": [
-            "years"
+            "cm"
           ],
           "required": false
         }
@@ -53,19 +77,11 @@
           "content": [
             {
               "type": "text",
-              "text": "Let Ben be "
+              "text": "You know "
             },
             {
               "type": "inline_math",
-              "latex": "b"
-            },
-            {
-              "type": "text",
-              "text": " years old now. In 3 years their ages are "
-            },
-            {
-              "type": "inline_math",
-              "latex": "b+3"
+              "latex": "a+b=30-c"
             },
             {
               "type": "text",
@@ -73,11 +89,35 @@
             },
             {
               "type": "inline_math",
-              "latex": "b+7"
+              "latex": "ab=60"
             },
             {
               "type": "text",
-              "text": "."
+              "text": ". Which identity connects "
+            },
+            {
+              "type": "inline_math",
+              "latex": "(a+b)^2"
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "inline_math",
+              "latex": "a^2+b^2"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "ab"
+            },
+            {
+              "type": "text",
+              "text": "?"
             }
           ]
         },
@@ -85,20 +125,32 @@
           "stage": 2,
           "content": [
             {
-              "type": "text",
-              "text": "Solve "
-            },
-            {
               "type": "inline_math",
-              "latex": "(b+3)(b+7)=221"
+              "latex": "(a+b)^2=a^2+b^2+2ab=c^2+120"
             },
             {
               "type": "text",
-              "text": ", which is "
+              "text": ". Use it to find "
             },
             {
               "type": "inline_math",
-              "latex": "b^2+10b-200=0"
+              "latex": "c"
+            },
+            {
+              "type": "text",
+              "text": " first, then find "
+            },
+            {
+              "type": "inline_math",
+              "latex": "a"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "b"
             },
             {
               "type": "text",
@@ -114,8 +166,28 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "(b+3)(b+7)=221"
+              "type": "inline_math",
+              "latex": "a+b=30-c"
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "inline_math",
+              "latex": "ab=60"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "a^2+b^2=c^2"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -126,7 +198,7 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "b^2+10b-200=0"
+              "latex": "(30-c)^2=c^2+2\\times60\\;\\Rightarrow\\;900-60c=120\\;\\Rightarrow\\;c=13"
             }
           ]
         },
@@ -136,8 +208,48 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "(b+20)(b-10)=0"
+              "type": "text",
+              "text": "So "
+            },
+            {
+              "type": "inline_math",
+              "latex": "a+b=17"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "ab=60"
+            },
+            {
+              "type": "text",
+              "text": ": "
+            },
+            {
+              "type": "inline_math",
+              "latex": "a(17-a)=60"
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "inline_math",
+              "latex": "a^2-17a+60=0"
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "inline_math",
+              "latex": "(a-5)(a-12)=0"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -147,8 +259,8 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "b=10"
+              "type": "text",
+              "text": "The sides are 5, 12 and 13; the shortest side is 5 cm."
             }
           ]
         }
@@ -160,7 +272,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "How many years ago was Ali's age twice Ben's age?"
+          "text": "Another right-angled triangle has perimeter 40 cm and area 60 cm². Find the length of its longest side, in cm."
         }
       ],
       "marks": 2,
@@ -169,15 +281,15 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "6",
-        "canonical_latex": "6",
+        "canonical_answer": "17",
+        "canonical_latex": "17",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
         "unit": {
-          "canonical": "years",
+          "canonical": "cm",
           "accepted": [
-            "years"
+            "cm"
           ],
           "required": false
         }
@@ -188,15 +300,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Ali is now 14. Let it be "
-            },
-            {
-              "type": "inline_math",
-              "latex": "t"
-            },
-            {
-              "type": "text",
-              "text": " years ago."
+              "text": "Use the same identity as in part (a)."
             }
           ]
         },
@@ -204,16 +308,8 @@
           "stage": 2,
           "content": [
             {
-              "type": "text",
-              "text": "Solve "
-            },
-            {
               "type": "inline_math",
-              "latex": "14-t=2(10-t)"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "latex": "(40-c)^2=c^2+240"
             }
           ]
         }
@@ -226,7 +322,7 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "14-t=20-2t"
+              "latex": "(40-c)^2=c^2+4\\times60\\;\\Rightarrow\\;1600-80c=240"
             }
           ]
         },
@@ -237,7 +333,7 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "t=6"
+              "latex": "c=17"
             }
           ]
         }
@@ -249,7 +345,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "In how many years will their ages add up to 50?"
+          "text": "For the triangle in part (b), find the difference between the lengths of the two shorter sides, in cm."
         }
       ],
       "marks": 1,
@@ -258,15 +354,15 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "13",
-        "canonical_latex": "13",
+        "canonical_answer": "7",
+        "canonical_latex": "7",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
         "unit": {
-          "canonical": "years",
+          "canonical": "cm",
           "accepted": [
-            "years"
+            "cm"
           ],
           "required": false
         }
@@ -276,8 +372,8 @@
           "stage": 1,
           "content": [
             {
-              "type": "text",
-              "text": "Their ages add up to 24 now, and the total grows by 2 each year."
+              "type": "inline_math",
+              "latex": "(b-a)^2=(a+b)^2-4ab"
             }
           ]
         },
@@ -285,12 +381,16 @@
           "stage": 2,
           "content": [
             {
+              "type": "inline_math",
+              "latex": "a+b=23"
+            },
+            {
               "type": "text",
-              "text": "Solve "
+              "text": " and "
             },
             {
               "type": "inline_math",
-              "latex": "24+2t=50"
+              "latex": "ab=120"
             },
             {
               "type": "text",
@@ -302,12 +402,24 @@
       "solution": [
         {
           "position": 1,
-          "mark_type": "B",
+          "mark_type": "A",
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "t=13"
+              "type": "inline_math",
+              "latex": "(b-a)^2=23^2-4\\times120=49"
+            },
+            {
+              "type": "text",
+              "text": ", so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "b-a=7"
+            },
+            {
+              "type": "text",
+              "text": " cm (the sides are 8 and 15)."
             }
           ]
         }
@@ -326,6 +438,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten on 20 Dec 2026 (stage 3); difficulty 4 follows the 20 Dec 2026 independent audit; needs re-approval before publishing again."
   }
 }
