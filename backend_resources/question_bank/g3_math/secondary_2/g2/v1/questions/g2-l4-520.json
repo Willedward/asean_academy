@@ -7,12 +7,69 @@
   "school_level": "secondary_2",
   "topic_code": "G2",
   "primary_outcome": "2.3",
-  "title": "A line parallel to the base",
+  "title": "A right angle inside a square",
   "difficulty": 4,
   "calculator_allowed": false,
   "question_type": "structured",
   "status": "draft",
-  "stem": [],
+  "stem": [
+    {
+      "type": "inline_math",
+      "latex": "ABCD"
+    },
+    {
+      "type": "text",
+      "text": " is a square with sides of 12 cm, with the corners in order. "
+    },
+    {
+      "type": "inline_math",
+      "latex": "E"
+    },
+    {
+      "type": "text",
+      "text": " can be any point on side "
+    },
+    {
+      "type": "inline_math",
+      "latex": "BC"
+    },
+    {
+      "type": "text",
+      "text": ". For each position of "
+    },
+    {
+      "type": "inline_math",
+      "latex": "E"
+    },
+    {
+      "type": "text",
+      "text": ", the point "
+    },
+    {
+      "type": "inline_math",
+      "latex": "F"
+    },
+    {
+      "type": "text",
+      "text": " on side "
+    },
+    {
+      "type": "inline_math",
+      "latex": "CD"
+    },
+    {
+      "type": "text",
+      "text": " is chosen so that "
+    },
+    {
+      "type": "inline_math",
+      "latex": "\\angle AEF=90^\\circ"
+    },
+    {
+      "type": "text",
+      "text": "."
+    }
+  ],
   "parts": [
     {
       "position": 1,
@@ -20,99 +77,11 @@
       "prompt": [
         {
           "type": "text",
-          "text": "In triangle "
+          "text": "Find the greatest possible length of "
         },
         {
           "type": "inline_math",
-          "latex": "ABC"
-        },
-        {
-          "type": "text",
-          "text": ", "
-        },
-        {
-          "type": "inline_math",
-          "latex": "D"
-        },
-        {
-          "type": "text",
-          "text": " is a point on "
-        },
-        {
-          "type": "inline_math",
-          "latex": "AB"
-        },
-        {
-          "type": "text",
-          "text": " and "
-        },
-        {
-          "type": "inline_math",
-          "latex": "E"
-        },
-        {
-          "type": "text",
-          "text": " is a point on "
-        },
-        {
-          "type": "inline_math",
-          "latex": "AC"
-        },
-        {
-          "type": "text",
-          "text": " such that "
-        },
-        {
-          "type": "inline_math",
-          "latex": "DE"
-        },
-        {
-          "type": "text",
-          "text": " is parallel to "
-        },
-        {
-          "type": "inline_math",
-          "latex": "BC"
-        },
-        {
-          "type": "text",
-          "text": ". "
-        },
-        {
-          "type": "inline_math",
-          "latex": "AD=x"
-        },
-        {
-          "type": "text",
-          "text": " cm, "
-        },
-        {
-          "type": "inline_math",
-          "latex": "DB=(x+3)"
-        },
-        {
-          "type": "text",
-          "text": " cm, "
-        },
-        {
-          "type": "inline_math",
-          "latex": "DE=4"
-        },
-        {
-          "type": "text",
-          "text": " cm and "
-        },
-        {
-          "type": "inline_math",
-          "latex": "BC=10"
-        },
-        {
-          "type": "text",
-          "text": " cm. Find the length of "
-        },
-        {
-          "type": "inline_math",
-          "latex": "AB"
+          "latex": "CF"
         },
         {
           "type": "text",
@@ -125,18 +94,12 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "15",
-        "canonical_latex": "15",
+        "canonical_answer": "3",
+        "canonical_latex": "3",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
-        "unit": {
-          "canonical": "cm",
-          "accepted": [
-            "cm"
-          ],
-          "required": false
-        }
+        "unit": null
       },
       "hints": [
         {
@@ -144,27 +107,19 @@
           "content": [
             {
               "type": "text",
-              "text": "Triangles "
+              "text": "Let "
             },
             {
               "type": "inline_math",
-              "latex": "ADE"
+              "latex": "BE=x"
             },
             {
               "type": "text",
-              "text": " and "
+              "text": ". Find two similar triangles that contain "
             },
             {
               "type": "inline_math",
-              "latex": "ABC"
-            },
-            {
-              "type": "text",
-              "text": " are similar, so "
-            },
-            {
-              "type": "inline_math",
-              "latex": "\\frac{AD}{AB}=\\frac{DE}{BC}"
+              "latex": "CF"
             },
             {
               "type": "text",
@@ -176,20 +131,40 @@
           "stage": 2,
           "content": [
             {
-              "type": "inline_math",
-              "latex": "AB=x+(x+3)=2x+3"
-            },
-            {
               "type": "text",
-              "text": ". Solve "
+              "text": "Triangles "
             },
             {
               "type": "inline_math",
-              "latex": "\\frac{x}{2x+3}=\\frac{4}{10}"
+              "latex": "ABE"
             },
             {
               "type": "text",
-              "text": "."
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "ECF"
+            },
+            {
+              "type": "text",
+              "text": " are similar. Write "
+            },
+            {
+              "type": "inline_math",
+              "latex": "CF"
+            },
+            {
+              "type": "text",
+              "text": " in terms of "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x"
+            },
+            {
+              "type": "text",
+              "text": ", then complete the square."
             }
           ]
         }
@@ -201,8 +176,28 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "\\frac{x}{2x+3}=\\frac{4}{10}"
+              "type": "inline_math",
+              "latex": "\\angle BAE=90^\\circ-\\angle AEB=\\angle CEF"
+            },
+            {
+              "type": "text",
+              "text": ", so triangles "
+            },
+            {
+              "type": "inline_math",
+              "latex": "ABE"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "ECF"
+            },
+            {
+              "type": "text",
+              "text": " are similar."
             }
           ]
         },
@@ -212,8 +207,32 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "10x=8x+12"
+              "type": "text",
+              "text": "With "
+            },
+            {
+              "type": "inline_math",
+              "latex": "BE=x"
+            },
+            {
+              "type": "text",
+              "text": ": "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{CF}{EC}=\\frac{BE}{AB}"
+            },
+            {
+              "type": "text",
+              "text": ", so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "CF=\\frac{x(12-x)}{12}"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -224,7 +243,7 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "x=6"
+              "latex": "x(12-x)=36-(x-6)^2\\le36"
             }
           ]
         },
@@ -234,8 +253,24 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "AB=2(6)+3=15"
+              "type": "text",
+              "text": "The greatest value is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{36}{12}=3"
+            },
+            {
+              "type": "text",
+              "text": " cm, when "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x=6"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         }
@@ -254,6 +289,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten on 20 Dec 2026 (stage 3); difficulty 4 after independent audit; needs re-approval before publishing again."
   }
 }

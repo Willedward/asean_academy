@@ -7,15 +7,19 @@
   "school_level": "secondary_2",
   "topic_code": "G2",
   "primary_outcome": "2.3",
-  "title": "Cutting a triangle into three pieces",
-  "difficulty": 5,
+  "title": "Three lines through a point in a triangle",
+  "difficulty": 4,
   "calculator_allowed": false,
   "question_type": "structured",
   "status": "draft",
   "stem": [
     {
+      "type": "inline_math",
+      "latex": "P"
+    },
+    {
       "type": "text",
-      "text": "In triangle "
+      "text": " is a point inside triangle "
     },
     {
       "type": "inline_math",
@@ -23,55 +27,15 @@
     },
     {
       "type": "text",
-      "text": ", "
+      "text": ". Through "
     },
     {
       "type": "inline_math",
-      "latex": "D"
+      "latex": "P"
     },
     {
       "type": "text",
-      "text": " is on "
-    },
-    {
-      "type": "inline_math",
-      "latex": "AB"
-    },
-    {
-      "type": "text",
-      "text": " with "
-    },
-    {
-      "type": "inline_math",
-      "latex": "AD:DB=2:3"
-    },
-    {
-      "type": "text",
-      "text": ", and "
-    },
-    {
-      "type": "inline_math",
-      "latex": "E"
-    },
-    {
-      "type": "text",
-      "text": " is on "
-    },
-    {
-      "type": "inline_math",
-      "latex": "AC"
-    },
-    {
-      "type": "text",
-      "text": " with "
-    },
-    {
-      "type": "inline_math",
-      "latex": "DE"
-    },
-    {
-      "type": "text",
-      "text": " parallel to "
+      "text": ", three straight lines are drawn: one parallel to "
     },
     {
       "type": "inline_math",
@@ -79,31 +43,15 @@
     },
     {
       "type": "text",
-      "text": ". "
+      "text": ", one parallel to "
     },
     {
       "type": "inline_math",
-      "latex": "F"
+      "latex": "CA"
     },
     {
       "type": "text",
-      "text": " is on "
-    },
-    {
-      "type": "inline_math",
-      "latex": "BC"
-    },
-    {
-      "type": "text",
-      "text": " with "
-    },
-    {
-      "type": "inline_math",
-      "latex": "EF"
-    },
-    {
-      "type": "text",
-      "text": " parallel to "
+      "text": " and one parallel to "
     },
     {
       "type": "inline_math",
@@ -111,15 +59,63 @@
     },
     {
       "type": "text",
-      "text": ". The area of triangle "
+      "text": ". They cut triangle "
     },
     {
       "type": "inline_math",
-      "latex": "ADE"
+      "latex": "ABC"
     },
     {
       "type": "text",
-      "text": " is 8 cm²."
+      "text": " into three small triangles, each with a vertex at "
+    },
+    {
+      "type": "inline_math",
+      "latex": "P"
+    },
+    {
+      "type": "text",
+      "text": ", and three parallelograms, one at each vertex of "
+    },
+    {
+      "type": "inline_math",
+      "latex": "ABC"
+    },
+    {
+      "type": "text",
+      "text": ". The small triangle with a side on "
+    },
+    {
+      "type": "inline_math",
+      "latex": "BC"
+    },
+    {
+      "type": "text",
+      "text": " has area 4 cm², the one with a side on "
+    },
+    {
+      "type": "inline_math",
+      "latex": "CA"
+    },
+    {
+      "type": "text",
+      "text": " has area 9 cm², and the one with a side on "
+    },
+    {
+      "type": "inline_math",
+      "latex": "AB"
+    },
+    {
+      "type": "text",
+      "text": " has area 49 cm². The side of the 4 cm² triangle that lies on "
+    },
+    {
+      "type": "inline_math",
+      "latex": "BC"
+    },
+    {
+      "type": "text",
+      "text": " is 4 cm long."
     }
   ],
   "parts": [
@@ -129,7 +125,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Find the area of triangle "
+          "text": "Each small triangle is similar to triangle "
         },
         {
           "type": "inline_math",
@@ -137,7 +133,15 @@
         },
         {
           "type": "text",
-          "text": ", in cm²."
+          "text": ". Find the length of the side of the 49 cm² triangle that is parallel to "
+        },
+        {
+          "type": "inline_math",
+          "latex": "BC"
+        },
+        {
+          "type": "text",
+          "text": ", in cm."
         }
       ],
       "marks": 2,
@@ -146,18 +150,12 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "50",
-        "canonical_latex": "50",
+        "canonical_answer": "14",
+        "canonical_latex": "14",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
-        "unit": {
-          "canonical": "cm²",
-          "accepted": [
-            "cm²"
-          ],
-          "required": false
-        }
+        "unit": null
       },
       "hints": [
         {
@@ -165,31 +163,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Triangles "
-            },
-            {
-              "type": "inline_math",
-              "latex": "ADE"
-            },
-            {
-              "type": "text",
-              "text": " and "
-            },
-            {
-              "type": "inline_math",
-              "latex": "ABC"
-            },
-            {
-              "type": "text",
-              "text": " are similar with "
-            },
-            {
-              "type": "inline_math",
-              "latex": "\\frac{AD}{AB}=\\frac{2}{5}"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": "Compare the areas of the 4 cm² and 49 cm² triangles."
             }
           ]
         },
@@ -198,7 +172,23 @@
           "content": [
             {
               "type": "text",
-              "text": "Areas scale by the square of the length ratio."
+              "text": "Areas "
+            },
+            {
+              "type": "inline_math",
+              "latex": "4:49"
+            },
+            {
+              "type": "text",
+              "text": " means lengths "
+            },
+            {
+              "type": "inline_math",
+              "latex": "2:7"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         }
@@ -210,8 +200,24 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "\\left(\\frac{5}{2}\\right)^2=\\frac{25}{4}"
+              "type": "text",
+              "text": "Area ratio "
+            },
+            {
+              "type": "inline_math",
+              "latex": "4:49"
+            },
+            {
+              "type": "text",
+              "text": ", so length ratio "
+            },
+            {
+              "type": "inline_math",
+              "latex": "2:7"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -222,7 +228,7 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "8\\times\\frac{25}{4}=50"
+              "latex": "4\\times\\frac{7}{2}=14"
             }
           ]
         }
@@ -234,15 +240,15 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Find the area of the trapezium "
+          "text": "Find the length of the side of the 9 cm² triangle that is parallel to "
         },
         {
           "type": "inline_math",
-          "latex": "DBCE"
+          "latex": "BC"
         },
         {
           "type": "text",
-          "text": ", in cm²."
+          "text": ", in cm."
         }
       ],
       "marks": 1,
@@ -251,18 +257,12 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "42",
-        "canonical_latex": "42",
+        "canonical_answer": "6",
+        "canonical_latex": "6",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
-        "unit": {
-          "canonical": "cm²",
-          "accepted": [
-            "cm²"
-          ],
-          "required": false
-        }
+        "unit": null
       },
       "hints": [
         {
@@ -270,23 +270,7 @@
           "content": [
             {
               "type": "text",
-              "text": "The trapezium is triangle "
-            },
-            {
-              "type": "inline_math",
-              "latex": "ABC"
-            },
-            {
-              "type": "text",
-              "text": " without triangle "
-            },
-            {
-              "type": "inline_math",
-              "latex": "ADE"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": "Compare the areas 4 and 9."
             }
           ]
         },
@@ -295,7 +279,15 @@
           "content": [
             {
               "type": "text",
-              "text": "Subtract."
+              "text": "Length ratio "
+            },
+            {
+              "type": "inline_math",
+              "latex": "2:3"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         }
@@ -303,12 +295,12 @@
       "solution": [
         {
           "position": 1,
-          "mark_type": "B",
+          "mark_type": "A",
           "mark_value": 1,
           "content": [
             {
               "type": "display_math",
-              "latex": "50-8=42"
+              "latex": "4\\times\\frac{3}{2}=6"
             }
           ]
         }
@@ -324,7 +316,7 @@
         },
         {
           "type": "inline_math",
-          "latex": "EFC"
+          "latex": "ABC"
         },
         {
           "type": "text",
@@ -337,18 +329,12 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "18",
-        "canonical_latex": "18",
+        "canonical_answer": "144",
+        "canonical_latex": "144",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
-        "unit": {
-          "canonical": "cm²",
-          "accepted": [
-            "cm²"
-          ],
-          "required": false
-        }
+        "unit": null
       },
       "hints": [
         {
@@ -356,39 +342,15 @@
           "content": [
             {
               "type": "text",
-              "text": "Triangle "
+              "text": "Walk along "
             },
             {
               "type": "inline_math",
-              "latex": "EFC"
+              "latex": "BC"
             },
             {
               "type": "text",
-              "text": " is similar to triangle "
-            },
-            {
-              "type": "inline_math",
-              "latex": "ABC"
-            },
-            {
-              "type": "text",
-              "text": ", because "
-            },
-            {
-              "type": "inline_math",
-              "latex": "EF"
-            },
-            {
-              "type": "text",
-              "text": " is parallel to "
-            },
-            {
-              "type": "inline_math",
-              "latex": "AB"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": ". It is split into three pieces. Match each piece with a side of one of the small triangles."
             }
           ]
         },
@@ -396,20 +358,16 @@
           "stage": 2,
           "content": [
             {
-              "type": "inline_math",
-              "latex": "\\frac{AE}{AC}=\\frac{2}{5}"
-            },
-            {
               "type": "text",
-              "text": ", so "
+              "text": "The two outer pieces of "
             },
             {
               "type": "inline_math",
-              "latex": "\\frac{EC}{AC}=\\frac{3}{5}"
+              "latex": "BC"
             },
             {
               "type": "text",
-              "text": "."
+              "text": " are opposite sides of parallelograms, equal to sides of the other two small triangles."
             }
           ]
         }
@@ -421,24 +379,28 @@
           "mark_value": 1,
           "content": [
             {
+              "type": "inline_math",
+              "latex": "BC"
+            },
+            {
               "type": "text",
-              "text": "Triangles "
+              "text": " is made of the 4 cm side of the triangle on "
             },
             {
               "type": "inline_math",
-              "latex": "EFC"
+              "latex": "BC"
             },
             {
               "type": "text",
-              "text": " and "
+              "text": " and two sides of parallelograms, which equal the sides of the other two triangles parallel to "
             },
             {
               "type": "inline_math",
-              "latex": "ABC"
+              "latex": "BC"
             },
             {
               "type": "text",
-              "text": " are similar."
+              "text": "."
             }
           ]
         },
@@ -448,16 +410,8 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "text",
-              "text": "Length ratio "
-            },
-            {
-              "type": "inline_math",
-              "latex": "\\frac{EC}{AC}=\\frac{3}{5}"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "type": "display_math",
+              "latex": "BC=4+6+14=24\\text{ cm}"
             }
           ]
         },
@@ -467,8 +421,28 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "50\\times\\frac{9}{25}=18"
+              "type": "text",
+              "text": "Triangle "
+            },
+            {
+              "type": "inline_math",
+              "latex": "ABC"
+            },
+            {
+              "type": "text",
+              "text": " is the 4 cm² triangle enlarged by "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{24}{4}=6"
+            },
+            {
+              "type": "text",
+              "text": ": "
+            },
+            {
+              "type": "inline_math",
+              "latex": "4\\times36=144"
             }
           ]
         }
@@ -480,11 +454,11 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Find the area of the parallelogram "
+          "text": "Find the area of the parallelogram at vertex "
         },
         {
           "type": "inline_math",
-          "latex": "DBFE"
+          "latex": "A"
         },
         {
           "type": "text",
@@ -497,18 +471,12 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "24",
-        "canonical_latex": "24",
+        "canonical_answer": "42",
+        "canonical_latex": "42",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
-        "unit": {
-          "canonical": "cm²",
-          "accepted": [
-            "cm²"
-          ],
-          "required": false
-        }
+        "unit": null
       },
       "hints": [
         {
@@ -516,31 +484,31 @@
           "content": [
             {
               "type": "text",
-              "text": "Triangle "
+              "text": "The line through "
             },
             {
               "type": "inline_math",
-              "latex": "ABC"
+              "latex": "P"
             },
             {
               "type": "text",
-              "text": " is made of triangle "
+              "text": " parallel to "
             },
             {
               "type": "inline_math",
-              "latex": "ADE"
+              "latex": "BC"
             },
             {
               "type": "text",
-              "text": ", triangle "
+              "text": " cuts off a triangle at "
             },
             {
               "type": "inline_math",
-              "latex": "EFC"
+              "latex": "A"
             },
             {
               "type": "text",
-              "text": " and the parallelogram."
+              "text": ". What is it made of?"
             }
           ]
         },
@@ -549,7 +517,31 @@
           "content": [
             {
               "type": "text",
-              "text": "Use your answers to parts (a) and (c)."
+              "text": "It is the parallelogram at "
+            },
+            {
+              "type": "inline_math",
+              "latex": "A"
+            },
+            {
+              "type": "text",
+              "text": " plus the 9 cm² and 49 cm² triangles, and its side parallel to "
+            },
+            {
+              "type": "inline_math",
+              "latex": "BC"
+            },
+            {
+              "type": "text",
+              "text": " is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "6+14"
+            },
+            {
+              "type": "text",
+              "text": " cm."
             }
           ]
         }
@@ -561,8 +553,40 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "50-8-18"
+              "type": "text",
+              "text": "The triangle cut off at "
+            },
+            {
+              "type": "inline_math",
+              "latex": "A"
+            },
+            {
+              "type": "text",
+              "text": " has side "
+            },
+            {
+              "type": "inline_math",
+              "latex": "6+14=20"
+            },
+            {
+              "type": "text",
+              "text": " cm parallel to "
+            },
+            {
+              "type": "inline_math",
+              "latex": "BC"
+            },
+            {
+              "type": "text",
+              "text": ", so its area is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "4\\times\\left(\\frac{20}{4}\\right)^2=100"
+            },
+            {
+              "type": "text",
+              "text": " cm²."
             }
           ]
         },
@@ -573,7 +597,7 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "24"
+              "latex": "100-9-49=42"
             }
           ]
         }
@@ -592,6 +616,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten on 20 Dec 2026 (stage 3); difficulty 4 after independent audit; needs re-approval before publishing again."
   }
 }

@@ -7,12 +7,25 @@
   "school_level": "secondary_2",
   "topic_code": "G4",
   "primary_outcome": "4.1",
-  "title": "A slipping ladder",
+  "title": "A rope pegged to the ground",
   "difficulty": 4,
   "calculator_allowed": false,
   "question_type": "structured",
   "status": "draft",
-  "stem": [],
+  "stem": [
+    {
+      "type": "text",
+      "text": "Two vertical poles stand on level ground with their feet 6 m apart. One pole is 3 m tall and the other is 5 m tall. A rope is tied to the top of the shorter pole, runs in a straight line down to a peg "
+    },
+    {
+      "type": "inline_math",
+      "latex": "P"
+    },
+    {
+      "type": "text",
+      "text": " on the ground between the poles, and then runs in a straight line up to the top of the taller pole. The peg can be placed anywhere on the ground between the feet of the poles."
+    }
+  ],
   "parts": [
     {
       "position": 1,
@@ -20,7 +33,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "A ladder 6.5 m long leans against a vertical wall, with its foot on level ground 2.5 m from the wall. The foot of the ladder slides a further 1.4 m away from the wall. How far does the top of the ladder slide down the wall, in m?"
+          "text": "Find the shortest possible length of the rope, in m."
         }
       ],
       "marks": 5,
@@ -29,18 +42,12 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "4/5",
-        "canonical_latex": "4/5",
+        "canonical_answer": "10",
+        "canonical_latex": "10",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
-        "unit": {
-          "canonical": "m",
-          "accepted": [
-            "m"
-          ],
-          "required": false
-        }
+        "unit": null
       },
       "hints": [
         {
@@ -48,7 +55,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Use Pythagoras' theorem to find the height of the top of the ladder before and after it slides."
+              "text": "Imagine the shorter pole reflected in the ground, so that its top is 3 m below ground level. How does the length of rope change?"
             }
           ]
         },
@@ -57,15 +64,7 @@
           "content": [
             {
               "type": "text",
-              "text": "After sliding, the foot is "
-            },
-            {
-              "type": "inline_math",
-              "latex": "2.5+1.4=3.9"
-            },
-            {
-              "type": "text",
-              "text": " m from the wall."
+              "text": "The rope from the reflected top to the peg is as long as the real piece. The shortest path between two points is a straight line."
             }
           ]
         }
@@ -78,15 +77,31 @@
           "content": [
             {
               "type": "text",
-              "text": "Before: "
+              "text": "Reflect the shorter pole in the ground: its top "
             },
             {
               "type": "inline_math",
-              "latex": "\\sqrt{6.5^2-2.5^2}=\\sqrt{36}=6"
+              "latex": "S'"
             },
             {
               "type": "text",
-              "text": " m."
+              "text": " is 3 m below the ground, and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "S'P=SP"
+            },
+            {
+              "type": "text",
+              "text": " for every peg "
+            },
+            {
+              "type": "inline_math",
+              "latex": "P"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -97,7 +112,39 @@
           "content": [
             {
               "type": "text",
-              "text": "After: the foot is 3.9 m from the wall."
+              "text": "So the rope length equals "
+            },
+            {
+              "type": "inline_math",
+              "latex": "S'P+PT"
+            },
+            {
+              "type": "text",
+              "text": ", which is shortest when "
+            },
+            {
+              "type": "inline_math",
+              "latex": "S'"
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "inline_math",
+              "latex": "P"
+            },
+            {
+              "type": "text",
+              "text": " and the top "
+            },
+            {
+              "type": "inline_math",
+              "latex": "T"
+            },
+            {
+              "type": "text",
+              "text": " of the taller pole are in a straight line."
             }
           ]
         },
@@ -107,8 +154,32 @@
           "mark_value": 1,
           "content": [
             {
-              "type": "display_math",
-              "latex": "\\sqrt{6.5^2-3.9^2}=\\sqrt{42.25-15.21}=\\sqrt{27.04}"
+              "type": "text",
+              "text": "From "
+            },
+            {
+              "type": "inline_math",
+              "latex": "S'"
+            },
+            {
+              "type": "text",
+              "text": " to "
+            },
+            {
+              "type": "inline_math",
+              "latex": "T"
+            },
+            {
+              "type": "text",
+              "text": ": 6 m across and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "3+5=8"
+            },
+            {
+              "type": "text",
+              "text": " m up."
             }
           ]
         },
@@ -119,7 +190,7 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "=5.2\\text{ m}"
+              "latex": "S'T^2=6^2+8^2=100"
             }
           ]
         },
@@ -130,7 +201,7 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "6-5.2=0.8"
+              "latex": "S'T=10"
             }
           ]
         }
@@ -149,6 +220,6 @@
     "authored_by": "Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten on 20 Dec 2026 (stage 3); difficulty 4 after independent audit; needs re-approval before publishing again."
   }
 }
